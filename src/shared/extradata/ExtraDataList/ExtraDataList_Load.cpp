@@ -102,6 +102,7 @@ public:
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BaseExtraList;
 
@@ -872,7 +873,7 @@ public:
 inline BGSWaterCollisionManager::BGSWaterUpdateI* ExtraDataList::GetWaterUpdate()
 {
     BGSWaterCollisionManager::BGSWaterUpdateI* update = nullptr;
-    if (ExtraWaterData* water = static_cast<ExtraWaterData*>(GetByType(0xaa)))
+    if (ExtraWaterData* water = static_cast<ExtraWaterData*>(GetByType(EXTRA_WATER_DATA)))
         update = water->m_water;
     return update;
 }
@@ -888,7 +889,7 @@ inline bool IsNearZero(float value)
 }
 inline void ExtraDataList::SetEnableStateParentFlags(unsigned char flags)
 {
-    if (ExtraEnableStateParent* parent = static_cast<ExtraEnableStateParent*>(GetByType(0x36)))
+    if (ExtraEnableStateParent* parent = static_cast<ExtraEnableStateParent*>(GetByType(EXTRA_ENABLESTATEPARENT)))
         parent->m_flags = flags;
 }
 
@@ -976,7 +977,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','P','P','A'):
     {
-        ExtraPackageEvent* extra = static_cast<ExtraPackageEvent*>(GetByType(0x6b));
+        ExtraPackageEvent* extra = static_cast<ExtraPackageEvent*>(GetByType(EXTRA_PATROL_REF_DATA));
         PackageEventData* events = extra ? extra->m_events : nullptr;
         apFile->NextChunk();
         events->m_action.Load(apFile);
@@ -985,7 +986,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     case FTOK('X','R','G','B'):
     case FTOK('X','R','G','D'):
     {
-        ExtraRagDollData* extra = static_cast<ExtraRagDollData*>(GetByType(0x14));
+        ExtraRagDollData* extra = static_cast<ExtraRagDollData*>(GetByType(EXTRA_RAGDOLLDATA));
         RagDollData* ragdoll;
         if (extra) {
             ragdoll = extra->data;
@@ -1022,7 +1023,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','L','O','C'):
     {
-        ExtraLock* extra = static_cast<ExtraLock*>(GetByType(0x2a));
+        ExtraLock* extra = static_cast<ExtraLock*>(GetByType(EXTRA_LOCK));
         struct LockRecord { unsigned level, keyFormId; unsigned char flags; unsigned trailingData; } filedata;
         apFile->GetChunkData(&filedata, sizeof(filedata));
         REFR_LOCK* lock;
@@ -1050,7 +1051,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     {
         unsigned uicount = 0;
         apFile->GetChunkData(&uicount, sizeof(uicount));
-        if (ExtraPoison* extra = static_cast<ExtraPoison*>(GetByType(0x3e)))
+        if (ExtraPoison* extra = static_cast<ExtraPoison*>(GetByType(EXTRA_POISON)))
             extra->m_count = uicount;
         break;
     }
@@ -1062,7 +1063,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','P','D','D'):
     {
-        ExtraProjectedDecalData* decal = static_cast<ExtraProjectedDecalData*>(GetByType(0xbe));
+        ExtraProjectedDecalData* decal = static_cast<ExtraProjectedDecalData*>(GetByType(EXTRA_PROJECTED_DECAL_DATA));
         if (!decal) {
             decal = new ExtraProjectedDecalData();
             ExtraDataList_AddExtra(this, decal);
@@ -1087,7 +1088,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     {
         const unsigned uisize = apFile->GetChunkSize();
         if (uisize) {
-            ExtraGIDBuffer* gid = static_cast<ExtraGIDBuffer*>(GetByType(0xb2));
+            ExtraGIDBuffer* gid = static_cast<ExtraGIDBuffer*>(GetByType(EXTRA_GID_BUFFER));
             if (!gid) {
                 gid = new ExtraGIDBuffer();
                 ExtraDataList_AddExtra(this, gid);
@@ -1116,7 +1117,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','A','P','D'):
     {
-        ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(GetByType(0x52));
+        ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(GetByType(EXTRA_ACTIVATE_REF));
         if (!activate) {
             activate = new ExtraActivateRef();
             ExtraDataList_AddExtra(this, activate);
@@ -1175,7 +1176,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     case FTOK('X','W','P','G'):
     case FTOK('X','W','P','N'):
     {
-        Workshop::ExtraData* extra = static_cast<Workshop::ExtraData*>(GetByType(0xbf));
+        Workshop::ExtraData* extra = static_cast<Workshop::ExtraData*>(GetByType(EXTRA_WORKSHOP));
         if (!extra) {
             extra = new Workshop::ExtraData();
             ExtraDataList_AddExtra(this, extra);
@@ -1200,7 +1201,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         const unsigned* words = static_cast<const unsigned*>(scrapBuffer.pPtr);
         apFile->GetChunkData(scrapBuffer.pPtr, wordCount * sizeof(unsigned));
 
-        ExtraCombinedRefs* refs = static_cast<ExtraCombinedRefs*>(GetByType(0xc5));
+        ExtraCombinedRefs* refs = static_cast<ExtraCombinedRefs*>(GetByType(EXTRA_CELL_COMBINEDREFS));
         if (!refs) {
             refs = new ExtraCombinedRefs(words[1], words[0]);
             ExtraDataList_AddExtra(this, refs);
@@ -1236,7 +1237,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         MemoryManager::AutoScrapBuffer scrapBuffer(byteCount, 8);
         const ScrapView<const unsigned> references(scrapBuffer);
         apFile->GetChunkData(scrapBuffer.pPtr, count * sizeof(unsigned));
-        ExtraPreVisRefs* refs = static_cast<ExtraPreVisRefs*>(GetByType(0x15));
+        ExtraPreVisRefs* refs = static_cast<ExtraPreVisRefs*>(GetByType(EXTRA_CELL_PREVISREFS));
         if (!refs) {
             refs = new ExtraPreVisRefs(count);
             ExtraDataList_AddExtra(this, refs);
@@ -1256,7 +1257,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','P','L','K'):
     {
-        ExtraPowerLinks* extra = static_cast<ExtraPowerLinks*>(GetByType(0xd0));
+        ExtraPowerLinks* extra = static_cast<ExtraPowerLinks*>(GetByType(EXTRA_POWER_LINKS));
         if (!extra) {
             extra = new ExtraPowerLinks();
             ExtraDataList_AddExtra(this, extra);
@@ -1273,7 +1274,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','M','R','K'):
     {
-        ExtraMapMarker* extra = static_cast<ExtraMapMarker*>(GetByType(0x2c));
+        ExtraMapMarker* extra = static_cast<ExtraMapMarker*>(GetByType(EXTRA_MAPMARKER));
         MapMarkerData* marker = extra ? extra->m_marker : nullptr;
         if (!marker) {
             marker = new MapMarkerData();
@@ -1284,7 +1285,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','T','E','L'):
     {
-        ExtraTeleport* extra = static_cast<ExtraTeleport*>(GetByType(0x2b));
+        ExtraTeleport* extra = static_cast<ExtraTeleport*>(GetByType(EXTRA_TELEPORT));
         DoorTeleportData* teleport = extra ? extra->m_teleport : nullptr;
         if (!teleport) {
             teleport = new DoorTeleportData();
@@ -1392,7 +1393,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
         for (unsigned index = 0; !hasCurrent && index < currentCount * 4; ++index)
             hasCurrent = !IsNearZero(components[index]);
         if (hasCurrent) {
-            ExtraWaterData* water = static_cast<ExtraWaterData*>(GetByType(0xaa));
+            ExtraWaterData* water = static_cast<ExtraWaterData*>(GetByType(EXTRA_WATER_DATA));
             if (!water) {
                 water = new ExtraWaterData(nullptr);
                 ExtraDataList_AddExtra(this, water);
@@ -1421,7 +1422,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
             apFile->GetChunkData(&uiid, sizeof(uiid));
             SetOwnershipFormID(uiid, false);
         } else {
-            ExtraOwnership* ownership = static_cast<ExtraOwnership*>(GetByType(0x21));
+            ExtraOwnership* ownership = static_cast<ExtraOwnership*>(GetByType(EXTRA_OWNERSHIP));
             if (!ownership) {
                 ownership = new ExtraOwnership();
                 ExtraDataList_AddExtra(this, ownership);
@@ -1511,7 +1512,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','A','C','R'):
     {
-        ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(GetByType(0x52));
+        ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(GetByType(EXTRA_ACTIVATE_REF));
         if (!activate) {
             activate = new ExtraActivateRef();
             ExtraDataList_AddExtra(this, activate);
@@ -1613,7 +1614,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','A','P','R'):
     {
-        ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(GetByType(0x52));
+        ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(GetByType(EXTRA_ACTIVATE_REF));
         if (!activate) {
             activate = new ExtraActivateRef();
             ExtraDataList_AddExtra(this, activate);
@@ -1697,7 +1698,7 @@ void ExtraDataList::Load(TESFile* apFile, TESForm* apOwner)
     }
     case FTOK('X','I','L','W'):
     {
-        ExtraInteriorLODWorldspace* extra = static_cast<ExtraInteriorLODWorldspace*>(GetByType(0xbe));
+        ExtraInteriorLODWorldspace* extra = static_cast<ExtraInteriorLODWorldspace*>(GetByType(EXTRA_PROJECTED_DECAL_DATA));
         if (!extra) {
             extra = new ExtraInteriorLODWorldspace();
             ExtraDataList_AddExtra(this, extra);

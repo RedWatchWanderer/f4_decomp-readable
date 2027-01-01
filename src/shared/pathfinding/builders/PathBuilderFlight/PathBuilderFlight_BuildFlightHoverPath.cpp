@@ -474,7 +474,7 @@ void PathBuilderFlight::GetMaxSpeeds(const BSTSmartPointer<PathingRequestFly, BS
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspRequest->hTarget, spref);
     if (spref)
     {
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         const IMovementState* pState = pActor;
         if (aspRequest->pFlyParameters)
             arfSpeed = BSNavmeshMath_DoTrianglesOverlap2D_part_2(pState, aspRequest->pFlyParameters->GetSpeed());
@@ -689,7 +689,7 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
         return;
     BSScrapArray<InteractionUtils::InteractionData> interactionsA(8);
     TESObjectREFR* pRef = arspRef;
-    Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+    Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
     if (pActor)
     {
         const TESRace* pRace = pActor->pRace;
@@ -725,11 +725,11 @@ bool PathBuilderFlight::BuildFlightHoverPath(const BSTSmartPointer<PathingReques
     if (pRef)
     {
         int iProcessLevel = 3;
-        Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+        Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
         if (pActor && pActor->pCurrentProcess)
             iProcessLevel = Actor_GetProcessLevel(pActor);
 
-        pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+        pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
         if (pActor)
             IMovementState_GetDirectionAngles(pActor, movementAngle, false);
         else

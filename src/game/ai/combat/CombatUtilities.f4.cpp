@@ -28,6 +28,9 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmesh.h"
 #include "types/EquippedItemData.h"
+#include "enums/WEAPON_TYPE.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1410aeac0  game/ai/combat/CombatUtilities.cpp:309
 namespace ns_CombatUtilities_GetWeaponReach {
@@ -369,7 +372,7 @@ bool CombatUtilities::CalculateExactLOS(Actor* apAttacker, TESObjectREFR* apTarg
     bool bresult = false;  // Q14: holds the outcome across the pick, kept for the bytes (the PDB lists no such local)
     if (aiCollisionLayer == -1)
         aiCollisionLayer = 41;
-    Actor* targetActor = apTarget ? (apTarget->cFormType == 65 ? static_cast<Actor*>(apTarget) : 0) : 0;  // Q14: the target as an actor, kept for the bytes
+    Actor* targetActor = apTarget ? (apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0) : 0;  // Q14: the target as an actor, kept for the bytes
     CFilter icolFilter = apAttacker ? apAttacker->GetCollisionFilter() :
         (targetActor ? targetActor->GetCollisionFilter() : CFilter());
     SpecificItemCollector collector(icolFilter);
@@ -705,34 +708,34 @@ float CombatUtilities::CalculateItemDPS(Actor *apAttacker,
                          BGSObjectInstanceT<TESObjectWEAP>(0, 0), 0);
   MagicItem *pMagicItem = 0;
   switch (pItem->GetFormType()) {
-  case 0x18:
-  case 0x19:
-  case 0x1a:
+  case ENCH_ID:
+  case SPEL_ID:
+  case SCRL_ID:
     pMagicItem = static_cast<MagicItem *>(pItem);
     break;
-  case 0x2b: {
+  case WEAP_ID: {
     BGSObjectInstanceT<TESObjectWEAP> weapon(
         static_cast<TESObjectWEAP *>(pItem), arItem.spInstanceData);
     TESObjectWEAP *pWeapon = weapon.GetObject();
-    if (!apSecondaryItem && (pWeapon->eType == 7 || pWeapon->eType == 9))
+    if (!apSecondaryItem && (pWeapon->eType == WEAPON_BOW || pWeapon->eType == WEAPON_GUN))
       apSecondaryItem =
           weapon.spInstanceData
               ? static_cast<TESObjectWEAP::InstanceData *>(
                     weapon.spInstanceData.pointer)
                     ->pAmmo
               : pWeapon->weaponData.pAmmo;
-    if (pWeapon->eType == 8) {
+    if (pWeapon->eType == WEAPON_STAFF) {
       pMagicItem = pWeapon->pFormEnchanting;
     } else {
       TESAmmo *pAmmo =
-          apSecondaryItem && apSecondaryItem->cFormType == 0x2c
+          apSecondaryItem && apSecondaryItem->cFormType == AMMO_ID
               ? static_cast<TESAmmo *>(apSecondaryItem)
               : 0;
       fDPS = CombatFormulas_CalcWeaponDamagePerSecond(apAttacker, apTarget, weapon, pAmmo);
     }
     break;
   }
-  case 0x7b: {
+  case SHOU_ID: {
     TESShout *pShout = static_cast<TESShout *>(pItem);
     pMagicItem = pShout->Variations[TESShout_GetHighestVariation(pShout)].pSpell;
     break;
@@ -825,7 +828,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_position.setZero();
     m_normal.setZero();
@@ -907,7 +910,7 @@ bool CalculateLOSInternal(Actor *apActor, const NiPoint3 &arStartLocation,
   bhkPickData pickData;
   hknpClosestHitCollector collector;
   pickData.pnpCollector = &collector;
-  pickData.eCollectorType = 1;
+  pickData.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
   unsigned group =
       apActor ? apActor->GetCurrentCollisionGroup() : BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->Acquire();
   pickData.npCastQuery.m_filterData.m_collisionFilterInfo = group << 16;

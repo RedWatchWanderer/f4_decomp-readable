@@ -1539,7 +1539,7 @@ hkResult* hkArrayBase_hknpMotionManager_CellData_reserve(CellDataArray* array, h
             n = doubled;
         hkArrayUtil_reserve(result, alloc, (void**)&array->m_data, n, 16);
     } else {
-        result->m_enum = 0;
+        result->m_enum = HK_SUCCESS;
     }
     return result;
 }

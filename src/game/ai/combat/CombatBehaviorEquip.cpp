@@ -24,6 +24,7 @@
 #include "types/CombatInventory.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "enums/BSContainer.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x141105e40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -354,14 +355,14 @@ uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
                     const uint32_t value1111 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);
                     return (static_cast<uint32_t>((static_cast<int32_t>(value1111) >> 12)) & 15);
                 } else {
-                    return 0;
+                    return CombatInventoryItem::NONE;
                 }
             }
         } else {
-            return 0;
+            return CombatInventoryItem::NONE;
         }
     } else {
-        return 0;
+        return CombatInventoryItem::NONE;
     }
 }
 }   // namespace ns_CombatBehaviorEquipContext_GetEquipmentType

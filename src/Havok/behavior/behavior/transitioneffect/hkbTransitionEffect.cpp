@@ -270,20 +270,20 @@ hkbTransitionEffect::SelfTransitionMode hkbTransitionEffect::computeSelfTransiti
     if (context.isActive(toGenerator)) {
         hkbBehaviorGraph* rootBeh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
         if (rootBeh->getNodeClone(toGenerator)->m_syncInfo) {
-            if (m_selfTransitionMode == 0) {
+            if (m_selfTransitionMode == hkbTransitionEffect::SELF_TRANSITION_MODE_CONTINUE_IF_CYCLIC_BLEND_IF_ACYCLIC) {
                 hkbBehaviorGraph* beh = context.m_behavior ? context.m_behavior : context.m_character->m_rootBehavior;
                 hkbGeneratorSyncInfo* sync = (toGenerator->m_type >= 0x30 && toGenerator->m_type <= 0x3f)
                     ? toGenerator->m_syncInfo
                     : beh->getNodeClone(toGenerator)->m_syncInfo;
                 return sync->m_isCyclic ? (SelfTransitionMode)0x81 : (SelfTransitionMode)3;
             }
-            if (m_selfTransitionMode == 1) {
+            if (m_selfTransitionMode == hkbTransitionEffect::SELF_TRANSITION_MODE_CONTINUE) {
                 return (SelfTransitionMode)0x81;
             }
             return (SelfTransitionMode)m_selfTransitionMode;
         }
     }
-    return (SelfTransitionMode)1;
+    return hkbTransitionEffect::SELF_TRANSITION_MODE_CONTINUE;
 }
 }   // namespace ns_hkbTransitionEffect_computeSelfTransitionMode
 

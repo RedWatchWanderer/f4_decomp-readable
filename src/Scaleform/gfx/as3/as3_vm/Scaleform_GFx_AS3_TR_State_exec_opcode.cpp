@@ -1,4 +1,6 @@
 #include "f4_common.h"
+#include "enums/Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "enums/Scaleform_GFx_AS3_TR_Block_EType.h"
 
 // Scaleform_GFx_AS3_TR_State_exec_opcode: per-opcode step of a bytecode pass (reasoned name kept as the address).
 // One switch over the opcode; most cases read the operands and hand over to a per-opcode routine.
@@ -217,7 +219,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_dxnslate(this);
         break;
     case 0x09:
-        Scaleform_GFx_AS3_Tracer_AddBlock(tr, this, bcp - 1, 0, true);
+        Scaleform_GFx_AS3_Tracer_AddBlock(tr, this, bcp - 1, Scaleform::GFx::AS3::TR::Block_EType::tUnknown, true);
         break;
     case 0x0c:
     case 0x0d:
@@ -256,7 +258,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_hasnext(this);
         break;
     case 0x20:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x20);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushnull);
         Scaleform_GFx_AS3_TR_State_PushOp(this, Scaleform_GFx_AS3_Value_GetNull());
         break;
     case 0x21:
@@ -272,15 +274,15 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_pushshort(this, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0x26:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x26);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushtrue);
         opStack.PushBack(Value(true));
         break;
     case 0x27:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x27);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushfalse);
         opStack.PushBack(Value(false));
         break;
     case 0x28:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x28);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_pushnan);
         opStack.PushBack(Value(Scaleform_GFx_NumberUtil_NaN()));
         break;
     case 0x29:
@@ -290,7 +292,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_dup(this);
         break;
     case 0x2b:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x2b);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_swap);
         Scaleform_GFx_AS3_TR_State_SwapOp(this);
         break;
     case 0x2c:
@@ -365,13 +367,13 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         }
         break;
     case 0x48:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x48);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_returnvalue);
         Scaleform_GFx_AS3_TR_State_PopOp(this, 1);
-        Scaleform_GFx_AS3_Tracer_AddBlock(tr, this, bcp, 1, true);
+        Scaleform_GFx_AS3_Tracer_AddBlock(tr, this, bcp, Scaleform::GFx::AS3::TR::Block_EType::tDead, true);
         break;
     case 0x47:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x47);
-        Scaleform_GFx_AS3_Tracer_AddBlock(tr, this, bcp, 1, true);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_returnvoid);
+        Scaleform_GFx_AS3_Tracer_AddBlock(tr, this, bcp, Scaleform::GFx::AS3::TR::Block_EType::tDead, true);
         break;
     case 0x49:
         Scaleform_GFx_AS3_TR_State_exec_constructsuper(this, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
@@ -440,7 +442,7 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_setglobalslot(this, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0x70:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x70);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_convert_s);
         Scaleform_GFx_AS3_TR_State_exec_1OpString(this);
         break;
     case 0x71:
@@ -462,13 +464,13 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_convert_b(this);
         break;
     case 0x77:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x77);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_convert_o);
         break;
     case 0x78:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x78);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_checkfilter);
         break;
     case 0x85:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x85);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_coerce_s);
         if (opStack.Back().GetKind() != 10)
             Scaleform_GFx_AS3_TR_State_exec_1OpString(this);
         break;
@@ -479,28 +481,28 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_negate(this);
         break;
     case 0x91:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x91);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_increment);
         Scaleform_GFx_AS3_TR_State_exec_1OpNumber(this);
         break;
     case 0x92:
         Scaleform_GFx_AS3_TR_State_exec_inclocal(this, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0x93:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x93);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_decrement);
         Scaleform_GFx_AS3_TR_State_exec_1OpNumber(this);
         break;
     case 0x94:
         Scaleform_GFx_AS3_TR_State_exec_declocal(this, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0x95:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x95);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_typeof);
         Scaleform_GFx_AS3_TR_State_exec_1OpString(this);
         break;
     case 0x96:
         Scaleform_GFx_AS3_TR_State_exec_not(this);
         break;
     case 0x97:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0x97);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_bitnot);
         Scaleform_GFx_AS3_TR_State_exec_1OpSInt(this);
         break;
     case 0x9b:
@@ -516,70 +518,70 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_divide(this);
         break;
     case 0xa4:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xa4);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_modulo);
         Scaleform_GFx_AS3_TR_State_exec_2OpNumber(this);
         break;
     case 0xa5:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xa5);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_lshift);
         Scaleform_GFx_AS3_TR_State_exec_2OpSInt(this);
         break;
     case 0xa6:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xa6);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_rshift);
         Scaleform_GFx_AS3_TR_State_exec_2OpSInt(this);
         break;
     case 0xa7:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xa7);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_urshift);
         Scaleform_GFx_AS3_TR_State_exec_2OpUInt(this);
         break;
     case 0xa8:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xa8);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_bitand);
         Scaleform_GFx_AS3_TR_State_exec_2OpSInt(this);
         break;
     case 0xa9:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xa9);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_bitor);
         Scaleform_GFx_AS3_TR_State_exec_2OpSInt(this);
         break;
     case 0xaa:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xaa);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_bitxor);
         Scaleform_GFx_AS3_TR_State_exec_2OpSInt(this);
         break;
     case 0xab:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xab);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_equals);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xac:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xac);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_strictequals);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xad:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xad);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_lessthan);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xae:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xae);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_lessequals);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xaf:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xaf);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_greaterthan);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xb0:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xb0);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_greaterequals);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xb3:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xb3);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_istypelate);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xb1:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xb1);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_instanceof);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xb2:
         Scaleform_GFx_AS3_TR_State_exec_istype(this, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0xb4:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xb4);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_in);
         Scaleform_GFx_AS3_TR_State_exec_2OpBoolean(this);
         break;
     case 0xc0:
@@ -634,18 +636,18 @@ void State::Scaleform_GFx_AS3_TR_State_exec_opcode(int opcode, unsigned __int64&
         Scaleform_GFx_AS3_TR_State_exec_setlocal3(this);
         break;
     case 0xef:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xef);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_debug);
         Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(tr, code[(bcp)++]);
         Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(tr, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(tr, code[(bcp)++]);
         Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(tr, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0xf0:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xf0);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_debugline);
         Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(tr, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0xf1:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, 0xf1);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(tr, Scaleform::GFx::AS3::Abc::Code_OpCode::op_debugfile);
         Scaleform_GFx_AS3_Tracer_PushNewOpCodeArg0(tr, Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(code, &bcp));
         break;
     case 0xf2:

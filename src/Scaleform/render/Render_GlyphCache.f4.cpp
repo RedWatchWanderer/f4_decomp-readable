@@ -3,6 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "shared/TableType.h"
+#include "enums/Scaleform_Render_GlyphCache_TextureUpdateMethod.h"
 
 // @f4 0x142430f20  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_Ptr_Render_VectorGlyphShape_Render_GlyphCache {
@@ -1439,7 +1440,7 @@ bool GlyphCache::updateTextureGlyph(const GlyphNode* node)
     }
 
     pRQCaches->SetCacheLocked(1);
-    if (Method == 1)
+    if (Method == ::Scaleform::Render::GlyphCache_TextureUpdateMethod::TU_MultipleUpdate)
     {
         unsigned updX, updY;
         if (!UpdatePacker.Allocate(w, h, &updX, &updY))

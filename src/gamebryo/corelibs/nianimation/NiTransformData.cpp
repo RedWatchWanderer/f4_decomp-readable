@@ -543,7 +543,7 @@ void NiTransformData::SetPosAnim(NiPosKey *pkKeys, unsigned int uiNumKeys, int e
 	{
 		m_usNumPosKeys = 0;
 		m_pkPosKeys = nullptr;
-		m_ePosType = 0;
+		m_ePosType = NiAnimationKey::NOINTERP;
 		m_ucPosSize = 0;
 	}
 }
@@ -723,15 +723,15 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     l38 = (uint64_t)0;
     h8 = 0;
     if (((uint16_t)t1 != (uint16_t)0x0)) {
-        NiAnimationKey_CopySequence(2, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkRotKeys, (uint32_t)(uint16_t)t1, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkRotKeys, (uint32_t)(uint16_t)t1, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
         NiTransformData_ReplaceRotAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eRotType);
     }
     if (((uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys != (uint16_t)0x0)) {
-        NiAnimationKey_CopySequence(1, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkPosKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+        NiAnimationKey_CopySequence(NiAnimationKey::POSKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkPosKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumPosKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
         NiTransformData_ReplacePosAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_ePosType);
     }
     if (((uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys != (uint16_t)0x0)) {
-        NiAnimationKey_CopySequence(0, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkScaleKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+        NiAnimationKey_CopySequence(NiAnimationKey::FLOATKEY, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType, (uint8_t*)*(uint64_t *)&((fields::NiTransformData *)self)->m_pkScaleKeys, (uint32_t)(uint16_t)((fields::NiTransformData *)self)->m_usNumScaleKeys, fStartTime, fEndTime, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
         NiTransformData_ReplaceScaleAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t *)&((fields::NiTransformData *)self)->m_eScaleType);
     }
     t2 = *(uint64_t*)(aspTransformData);

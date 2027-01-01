@@ -250,7 +250,7 @@ void hkStringBuf_replace(void*, unsigned char, unsigned char, int);
 
 void s_convertFileNameToNative(void* apArg1)
 {
-    hkStringBuf_replace(apArg1, 0x2f, 0x5c, 1);
+    hkStringBuf_replace(apArg1, 0x2f, 0x5c, hkStringBuf::REPLACE_ALL);
 }
 
 // @f4 0x1416dd5f0  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:102

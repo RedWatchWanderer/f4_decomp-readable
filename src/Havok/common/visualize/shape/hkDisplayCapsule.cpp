@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
+#include "enums/hkDisplayGeometryType.h"
 
 // @f4 0x141928e60  Havok/common/visualize/shape/hkDisplayCapsule.cpp:16
 namespace ns_hkDisplayCapsule_ctor {
@@ -60,7 +61,7 @@ hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
-    apThis->m_type = 8;
+    apThis->m_type = HK_DISPLAY_CAPSULE;
     (&apThis->m0)[0] = hkDisplayGeometry_vftable;
     apThis->m20 = g_vectorfConstants_29_m128_f32_0;
     apThis->m30 = g_vectorfConstants_30_m128_f32_0;

@@ -12,6 +12,8 @@
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
 #include "types/Calendar.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/PROCESS_TYPE.h"
 
 // src: PC_PDB_2019 0x140d828f0
 
@@ -397,11 +399,11 @@ static __forceinline bool TargetHasIgnoreKeyword(Actor* apTarget) {
 }
 
 static __forceinline TESNPC* AsNPC(TESForm* apForm) {
-    return apForm ? (apForm->cFormType == 0x2d ? static_cast<TESNPC*>(apForm) : 0) : 0;
+    return apForm ? (apForm->cFormType == NPC__ID ? static_cast<TESNPC*>(apForm) : 0) : 0;
 }
 
 static __forceinline Actor* AsActor(TESObjectREFR* apRef) {
-    return apRef ? (apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0) : 0;
+    return apRef ? (apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0) : 0;
 }
 
 void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainumb, int aiTotal, TESForm* apowner, bool abAllowWarning)
@@ -413,7 +415,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     bool bplayer = (this == TESObjectREFR::pPlayerRefr);
 
     bool bNoWarning;
-    if ((apObj && apObj->pObject->cFormType == 0x2d) ||
+    if ((apObj && apObj->pObject->cFormType == NPC__ID) ||
         (apRef && apRef->kKeywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), apObj ? apObj->pInstanceData : 0)))
     {
         bNoWarning = true;
@@ -487,7 +489,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
 
     BSTSingletonSDMBase_pinstanceS_ProcessLists->AddtoGlobalCrimeList(pCrime);
 
-    if (pOwner && pOwner->cFormType == 0x0e)
+    if (pOwner && pOwner->cFormType == FACT_ID)
         pOwnerFaction = static_cast<TESFaction*>(pOwner);
     else
         pOwnerNPC = static_cast<TESNPC*>(pOwner);
@@ -550,7 +552,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
     pCrime->pCrimeFaction = pVictim->GetCrimeTrackingFaction();
 
     bool binhigh = false;
-    if (pVictim->GetProcessLevel() == 0)
+    if (pVictim->GetProcessLevel() == PROCESS_TYPE_HIGH)
         binhigh = true;
 
     if (bDetected &&

@@ -18,6 +18,24 @@ class TESFile;
 class BGSShaderParticleGeometryData : public TESForm
 {
 public:
+    // src: PC_PDB_2019
+    enum DataID
+    {
+        DATA_GRAVITY_VELOCITY,
+        DATA_ROTATION_VELOCITY,
+        DATA_PARTICLE_SIZE_X,
+        DATA_PARTICLE_SIZE_Y,
+        DATA_CENTER_OFFSET_MIN,
+        DATA_CENTER_OFFSET_MAX,
+        DATA_START_ROTATION_RANGE,
+        DATA_NUM_SUBTEXTURES_X,
+        DATA_NUM_SUBTEXTURES_Y,
+        DATA_PARTICLE_TYPE,
+        DATA_BOX_SIZE,
+        DATA_PARTICLE_DENSITY,
+        DATA_ID_COUNT,
+    };
+
     virtual ~BGSShaderParticleGeometryData();
     float QDataF(int) const;
     unsigned int QDataU(int) const;

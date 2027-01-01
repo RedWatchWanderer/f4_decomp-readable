@@ -7,6 +7,17 @@
 class MovementMessageFreezeDirection : public MovementMessage
 {
 public:
+    // src: PC_PDB_2019
+    enum FreezeMessageType
+    {
+        MMFD_INVALID = -1,
+        MMFD_FREEZE,
+        MMFD_BLEND,
+        MMFD_MOVESTOP,
+        MMFD_DEPRECATED_1,
+        MMFD_MOVESTART,
+    };
+
     virtual ~MovementMessageFreezeDirection();
 
     int eFreeze;   // 0x10

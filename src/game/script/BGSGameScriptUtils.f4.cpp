@@ -1318,7 +1318,7 @@ bool GameScript::CheckDetectionLOSValid(Actor* apViewer, TESObjectREFR* apTarget
 {
     if (apViewer) {
         if (apTarget) {
-            Actor* targetActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
+            Actor* targetActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0;
             bool bretVal = targetActor != 0;
             if (!bretVal) {
                 if (apViewer != TESObjectREFR_pPlayerRefr) {
@@ -1751,7 +1751,7 @@ uint32_t LocalFn(IVirtualMachine* aVM) {
         if (name && *name) {
             TESForm* n = TESForm_GetFormByString(name, 0x2c);
             if (n) {
-                if (n->cFormType == 0x50) {
+                if (n->cFormType == QUST_ID) {
                     questFormIDToTrack = n->iFormID;
                     TESForm* s = n;
                     Msg1 m;

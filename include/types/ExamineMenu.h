@@ -17,6 +17,16 @@ namespace Scaleform { namespace GFx { class Value; }}
 class ExamineMenu : public WorkbenchMenuBase
 {
 public:
+    // src: PC_PDB_2019
+    enum INSPECT_MODE_STATE
+    {
+        IMS_MOD_SLOT_SELECT,
+        IMS_SELECT_NEW_MOD,
+        IMS_INV_COMPONENT_SELECT,
+        IMS_ITEM_SELECT,
+        IMS_CONFIRM,
+    };
+
     virtual ~ExamineMenu();
     virtual int GetInventoryEntryEquipState(const InventoryUserUIInterfaceEntry &) const;
     virtual void ShowCurrent3D();

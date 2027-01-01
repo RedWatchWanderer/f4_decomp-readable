@@ -24,6 +24,7 @@
 #include "types/CustomActorPackageData.h"
 #include "types/BGSLocation.h"
 #include "types/BGSTopicSubtypeUnion.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406c9800  shared/ai/BGSProcedureDialogueActivate.cpp:184
 namespace ns_BGSProcedureDialogueActivate_Process {
@@ -205,12 +206,12 @@ void BGSProcedureDialogueActivate::Process(BGSProcessContext &arContext) const {
     rexecState->pLocation = BGSAIWorldLocationRefRadius::Allocate(refPtr, 128.0f);
   }
   switch (Actor_GetProcessLevel(arContext.GetActor())) {
-  case 0:
-  case 1:
+  case PROCESS_TYPE_HIGH:
+  case PROCESS_TYPE_MIDDLE_HIGH:
     rexecState->ProcessHigh(arContext);
     break;
-  case 2:
-  case 3:
+  case PROCESS_TYPE_MIDDLE_LOW:
+  case PROCESS_TYPE_LOW:
     rexecState->ProcessLow(arContext);
     break;
   }

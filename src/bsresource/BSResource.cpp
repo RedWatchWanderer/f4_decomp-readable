@@ -2552,7 +2552,7 @@ struct LocationTree
 int LocationTree::Traverse(void* apPath)
 {
     Location* first = this->first;
-    int eresult = 0;
+    int eresult = BSResource::EC_NONE;
     if (!first || (eresult = first->DoDelete(apPath)) != 0)
     {
         Location* second = this->second;
@@ -4669,7 +4669,7 @@ int BSResource_DevNull_NullStream_DoOpen()
 int BSResource_DevNull_NullStream_DoRead(void* a_unused1, void* a_unused2, void* a_unused3, void** auiRead)
 {
 	*auiRead = 0;
-	return 0;
+	return BSResource::EC_NONE;
 }
 
 // @f4 0x141b81e70  bsresource/BSResource.cpp:971
@@ -4758,7 +4758,7 @@ void BSResource_DevNull_DoUnmount()
 int BSResource_DevNull_NullStream_DoWrite(void* a_unused1, void* a_unused2, void* a_unused3, void** auiWrite)
 {
 	*auiWrite = 0;
-	return 0;
+	return BSResource::EC_NONE;
 }
 
 // @f4 0x141b82150  bscore/BSTScatterTable.h:301
@@ -5385,12 +5385,12 @@ int BSResource_Location_Mount(Job* job)
 {
     if (!job->done) {
         int errorcode = job->DoMount();
-        if (errorcode == 0) {
+        if (errorcode == BSResource::EC_NONE) {
             job->done = true;
         }
         return errorcode;
     }
-    return 0;
+    return BSResource::EC_NONE;
 }
 
 // @f4 0x141b82b40  bscore/BSTArray.inl:1478

@@ -12855,7 +12855,7 @@ struct CallbackContext
 uint32_t CallbackContext::BSScript_ClearDiskLoadedBoundInfoFunctor_operator_call()
 {
 	target->BSScript_ObjectBindPolicy_ClearDiskLoadedBoundInfo();
-	return 1;
+	return BSContainer::Continue;
 }
 
 // @f4 0x1426e98e0  bsscript/BSScriptObjectBindPolicy.cpp:129

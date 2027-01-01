@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "types/hkbGeneratorOutputUtils.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "enums/hkbGeneratorOutput_TrackTypes.h"
 
 // @f4 0x14188ab20  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:564
 namespace ns_hkbGeneratorOutputUtils_scaleTracks {
@@ -52,7 +53,7 @@ void hkbGeneratorOutputUtils::scaleTracks(hkReal scalar, hkbGeneratorOutput &out
   for (int i = 3; i < output.m_tracks->m_numTracks; ++i) {
     if (i != 3 && i != 4 && output.isValid(i)) {
       hkbGeneratorOutput::Track track = output.accessTrack(i);
-      if (track.m_header->m_type == 0) {
+      if (track.m_header->m_type == hkbGeneratorOutput_TrackTypes::TRACK_TYPE_REAL) {
         float *data = reinterpret_cast<float *>(track.m_data);
         const int numFloats = (track.m_header->m_elementSizeBytes * track.m_header->m_numData) >> 2;
         for (int k = 0; k < numFloats; ++k)

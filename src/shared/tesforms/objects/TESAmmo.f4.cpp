@@ -13,6 +13,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/BSTArrayIterator.h"
 #include "NiAVObject.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14030c6b0  shared/tesforms/objects/TESAmmo.cpp:67
 namespace ns_TESAmmo_ctor {
@@ -130,7 +131,7 @@ public:
 
 // src: PC_PDB_2019 0x14030c6b0
 TESAmmo::TESAmmo() {
-  cFormType = 44;
+  cFormType = AMMO_ID;
   memset(&data, 0, sizeof(data));
   BGSLocalizedString_SetString(&ShortDesc, 0);
   ShellCasing.InitializeDataComponent();

@@ -609,7 +609,7 @@ void PipboyInventoryData::PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, Pipbo
         InitResistComparisonDifference(apItemObj);
         uiArmorHandle = apItemObj->GetPrimitiveMember<unsigned int>(PipboyInventoryData_HandleIDKeySC)->Value;
         const BGSInventoryItem* pItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(uiArmorHandle);
-        if (pItem && pItem->pObject && pItem->pObject->cFormType == 0x1d)  // ARMO_ID
+        if (pItem && pItem->pObject && pItem->pObject->cFormType == ARMO_ID)  // ARMO_ID
         {
             TESBoundObject* pObject = pItem->pObject;
             for (unsigned int uiIndex = 0; uiIndex < aComparisonItems.QSize(); ++uiIndex)

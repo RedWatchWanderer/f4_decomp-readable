@@ -31,6 +31,8 @@
 #include "types/_RTL_CRITICAL_SECTION_DEBUG.h"
 #include "types/hkBlockStreamCommandWriter.h"
 #include "types/hkCommand.h"
+#include "types/hknpActivationBehavior.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x141a71080  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 extern __m128 hkMath_hkSse_signMask;
@@ -225,7 +227,7 @@ hknpCharacterRigidBodyCinfo::hknpCharacterRigidBodyCinfo()
 	m_supportDistance = 0.1f;
 	m_hardSupportDistance = 0.0f;
 	m_reservedBodyId = 0x7fffffff;
-	m_additionMode = 2;
+	m_additionMode = ::hknpWorld::ADD_BODY_IN_NEXT_STEP;
 	m_additionFlags = 0;
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_ctor
@@ -1778,7 +1780,7 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
     _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v3);
     __m128 v4 = _mm_load_ps(reinterpret_cast<const float*>(position));
     _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v4);
-    hknpWorld_setBodyTransform(self->m_world, static_cast<uint32_t>(self->m_bodyId), transform, 1);
+    hknpWorld_setBodyTransform(self->m_world, static_cast<uint32_t>(self->m_bodyId), transform, hknpActivationBehavior::ACTIVATE);
 }
 }   // namespace ns_hknpCharacterRigidBody_setPosition
 

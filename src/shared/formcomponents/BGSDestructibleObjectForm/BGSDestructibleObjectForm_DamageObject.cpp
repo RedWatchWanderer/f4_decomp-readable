@@ -118,6 +118,7 @@ public:
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "TESFileContainer.h"
+#include "ENUM_FORM_ID.h"
 
 class ActorValueInfo;
 class BGSExplosion;
@@ -870,7 +871,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, float afDamag
     if (fHealth == 0.0f) return;
     float fPercentFactor = 1.0f / static_cast<float>(uiMaxHealth);
     unsigned char uiOldStagePercent = static_cast<unsigned char>(FloatCeil(fHealth * 100.0f * fPercentFactor));
-    TESObjectREFR* pActorRef = (apRef->cFormType == 0x41) ? apRef : 0;
+    TESObjectREFR* pActorRef = (apRef->cFormType == ACHR_ID) ? apRef : 0;
     float fRemainingHealth = fHealth - afDamage;
     if (pActorRef) { ActorValueInfo* pHealthAV = ActorValue::QInstance().pHEALTH; fRemainingHealth = pActorRef->GetActorValue(*pHealthAV); }
     if (!(fRemainingHealth > 0.0f)) fRemainingHealth = 0.0f;

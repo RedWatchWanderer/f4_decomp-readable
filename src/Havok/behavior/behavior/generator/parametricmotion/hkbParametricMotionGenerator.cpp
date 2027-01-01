@@ -15,6 +15,8 @@
 #include "shared/hkObj.h"
 #include "shared/hkRefObj.h"
 #include "types/hkGeometry.h"
+#include "enums/hkbNodeType.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x1419b0c20  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hkbParametricMotionGenerator {
@@ -619,7 +621,7 @@ bool hkbParametricMotionGenerator::isValid(const hkbCharacter* character, hkStri
             errorString = "At least one of the child clips is null.";
             return false;
         }
-        if (clip->m_type != 4) {
+        if (clip->m_type != HKB_NODE_TYPE_CLIP_GENERATOR) {
             errorString = "hkbParametricMotionGenerator must only contain clip generators.";
             return false;
         }
@@ -628,7 +630,7 @@ bool hkbParametricMotionGenerator::isValid(const hkbCharacter* character, hkStri
         }
         if (clip->m_animationControl && clip->m_animationControl->m_binding && clip->m_animationControl->m_binding->m_animation) {
             hkaAnimatedReferenceFrame* frame = clip->m_animationControl->m_binding->m_animation->m_extractedMotion;
-            if (!frame || frame->m_frameType != 2) {
+            if (!frame || frame->m_frameType != ::hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC) {
                 errorString = "All clips must contain parameterized extracted motion.";
                 return false;
             }

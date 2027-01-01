@@ -15,6 +15,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshVertex.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1407895d0  shared/pathfinding/searches/NavMeshSearchFlee.cpp:142
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -287,7 +288,7 @@ bool NavMeshSearchFlee::GetNodeConnections(const Node *apNode,
     edge.pNavMesh = apNode->NodeData.pNavMesh;
     edge.usTriangle = apNode->NodeData.usTriangle;
     edge.iEdgeIndex = i;
-    if (BSNavmesh::GetEdgeType(edge) == 1)
+    if (BSNavmesh::GetEdgeType(edge) == EIT_LEDGE_UP)
       continue;
     if (potherMesh->Triangle(usotherTri).ucTraversalFlags & 8) {
       if ((spCurrentRequest->ActorAttributes.uiData & 12) == 8)

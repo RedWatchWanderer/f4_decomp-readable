@@ -32,6 +32,7 @@
 #include "types/NiNode.h"
 #include "SEX.h"
 #include "types/BGSKeyword.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
@@ -2727,7 +2728,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BODY_MORPH_REGION(ScatterTable
 
 // @f4 0x1405d0160  shared/formcomponents/TESForm.h:235
 // Returns zero.
-int ConcreteObjectFormFactory_TESNPC_45_13_0_GetObjectCategory() { return 0; }
+int ConcreteObjectFormFactory_TESNPC_45_13_0_GetObjectCategory() { return CATEGORY_ACTOR; }
 
 // @f4 0x1405d0170  shared/formcomponents/TESForm.h:233
 namespace ns_ConcreteObjectFormFactory_TESNPC_45_13_0_GetObjectName {
@@ -3182,7 +3183,7 @@ void* BSFlattenedBoneRef::BSFlattenedBoneRef_GetRotate() const
 // @f4 0x1405d0430  shared/tesforms/character/TESRace.h:717
 float TESRace_GetSexFaceOffset(int aeSex)
 {
-    if (aeSex == 0)
+    if (aeSex == SEX_MALE)
     {
         return -2.0f;
     }
@@ -4998,7 +4999,7 @@ void BGSTypedKeywordValueArray_2_RemoveKeyword(D24F0List* list, D24F0Form* apKey
     }
     uint32_t found = 0xFFFFFFFF;
     for (uint32_t i = 0; i < list->count; ++i) {
-        if (BGSKeyword_GetTypedKeywordByIndex(2, list->indices[i].value) == apKeyword) {
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, list->indices[i].value) == apKeyword) {
             found = i;
             i = list->count;
         }

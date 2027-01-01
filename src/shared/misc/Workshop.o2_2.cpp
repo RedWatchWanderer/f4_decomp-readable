@@ -2161,10 +2161,10 @@ int32_t Workshop_WorkshopReferenceEventSink_ProcessEvent_Bleedout(void* self, vo
     if (ptr != nullptr)
     {
         Workshop_HandleTurretLifeStateChange(ptr);
-        return 0;
+        return Continue;
     }
 
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140247f60  shared/misc/Workshop.cpp:12017
@@ -11491,7 +11491,7 @@ namespace ns_Workshop_hknpCountIntersectingRefsCollector_addHit {
 typedef BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> SnapPointPtr;
 
 static inline const TESObjectREFR *AsActor(const TESObjectREFR *apReference) {
-  return apReference->cFormType == 65 ? apReference : 0;
+  return apReference->cFormType == ACHR_ID ? apReference : 0;
 }
 
 struct hknpCollisionResult {
@@ -13768,14 +13768,14 @@ unsigned short hkRelArray::getSize() const
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int hknpCapsuleShape_getType()
 {
-    return 3;
+    return hknpShapeType::CAPSULE;
 }
 
 // @f4 0x140254410  Havok/physics/physics/collide/shape/convex/polytope/hknpConvexPolytopeShape.h:75
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hknpConvexPolytopeShape_getType()
 {
-    return 1;
+    return hknpShapeType::CONVEX_POLYTOPE;
 }
 
 // @f4 0x140254420  Havok/physics/physics/collide/query/collector/hknpFlippedShapeCastQueryCollector.inl:24
@@ -13848,10 +13848,10 @@ static inline unsigned short alignUp16(unsigned short x) { return (unsigned shor
 // src: PC_PDB_2019 0x140254440
 void hknpConvexPolytopeShape::init(int numVertices, int numFaces, int numIndices, int sizeOfBaseClass)
 {
-    m_flags |= 2;
+    m_flags |= ::hknpShape::IS_CONVEX_POLYTOPE_SHAPE;
     if (numFaces < 256)
     {
-        m_flags |= 0x100;
+        m_flags |= ::hknpShape::USE_SMALL_FACE_INDICES;
     }
     int numPlanes = (numFaces + 3) & ~3;
 

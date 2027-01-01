@@ -8,6 +8,7 @@
 #include "shared/CheckResult.h"
 #include "shared/Subject.h"
 #include "shared/ThunkInfo.h"
+#include "enums/Scaleform_GFx_AS3.h"
 
 // @f4 0x142406230  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Extensions_5 {
@@ -13226,7 +13227,7 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::FocusManager::getFocus(
         AvmDisplayObj* avmObj = focused->GetAvmObj();
         Instances::fl_display::DisplayObject* as3Obj = avmObj->GetAS3Obj();
         if (as3Obj &&
-            (as3Obj->GetTraits().GetTraitsType() == 0x12 ||
+            (as3Obj->GetTraits().GetTraitsType() == ::Scaleform::GFx::AS3::Traits_InteractiveObject ||
              as3Obj->GetTraits().GetTraitsType() >= 0x18)) {
             result.SetPtr(static_cast<Instances::fl_display::InteractiveObject*>(as3Obj));
         } else {

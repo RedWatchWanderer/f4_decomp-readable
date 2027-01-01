@@ -12,6 +12,7 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/hkbBehaviorQueryUtils.h"
 #include "types/hkbAnimationBindingWithTriggers.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141a7f5f0  Havok/behavior/utilities/utils/hkbBehaviorQueryUtils.cpp:56
 namespace ns_hkbBehaviorQueryUtils_getLoadedAnimations {
@@ -449,7 +450,7 @@ bool hkbBehaviorQueryUtils::isStateActive(const hkbBehaviorGraph* behavior, cons
         const hkArray<hkbNodeInfo*>& activeNodes = *behavior->m_activeNodes;
         for (int i = 0; i < activeNodes.getSize(); ++i) {
             hkbNodeInfo* info = activeNodes[i];
-            if (info->m_node->m_type == 8) {
+            if (info->m_node->m_type == HKB_NODE_TYPE_STATE_MACHINE) {
                 hkbStateMachine* sm = static_cast<hkbStateMachine*>(info->m_node);
                 int currentStateId = sm->m_currentStateId;
                 int index = sm->getStateIndex(currentStateId);

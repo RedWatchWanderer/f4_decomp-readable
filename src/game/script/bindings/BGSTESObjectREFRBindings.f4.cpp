@@ -111,6 +111,12 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/NiCamera.h"
 #include "BSScript_IVirtualMachine.h"
+#include "ActorValue.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1413fbad0  game/script/bindings/BGSTESObjectREFRBindings.cpp:335
 namespace ns_GameScript_LogOPError {
@@ -1604,7 +1610,7 @@ namespace GameScript
 void MoveObjectTo(TESObjectREFR& aObj, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahDestFurniture, TESObjectCELL* apTargetCell,
                   TESWorldSpace* apTargetWorldSpace, const NiPoint3& aTargetPosition, const NiPoint3& aTargetRotation)
 {
-    Actor* pActor = (aObj.cFormType == 0x41) ? static_cast<Actor*>(&aObj) : 0;
+    Actor* pActor = (aObj.cFormType == ACHR_ID) ? static_cast<Actor*>(&aObj) : 0;
     bool bIsPlayer = (&aObj == TESObjectREFR_pPlayerRefr);
     if (!aObj.Get3D() && aObj.spExtraList->HasType(0x3c))
         aObj.MoveHavokSaveData(aTargetPosition, aTargetRotation);
@@ -1876,7 +1882,7 @@ namespace GameScript
 
 inline TESObjectREFR* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? apRef : 0;
+    return apRef->cFormType == ACHR_ID ? apRef : 0;
 }
 
 // Stand-ins for the function-local `static BSScript::Variable noneVar;` (BSScript_Variable_QNoneValue_noneVar), its init guard (0x145a69260)
@@ -4408,7 +4414,7 @@ public:
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 enum IO_TASK_PRIORITY
@@ -6805,7 +6811,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
     {
         if (!apSelf->IsTemporary())
         {
-            if (apSelf->data.pObjectReference->cFormType == 0x5a)
+            if (apSelf->data.pObjectReference->cFormType == EXPL_ID)
             {
                 LogFormError(apSelf, "cannot disable an explosion", apVM, auiStackID, BSScript::ErrorLogger::kError);
             }
@@ -6838,7 +6844,7 @@ bool DisableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IV
                     }
                     else
                     {
-                        Actor* pActor = apSelf->cFormType == 0x41 ? static_cast<Actor*>(apSelf) : 0;
+                        Actor* pActor = apSelf->cFormType == ACHR_ID ? static_cast<Actor*>(apSelf) : 0;
                         if (pActor && pActor->GetCurrentProcess())
                         {
                             if (pActor->kUpdateLock.TryLock())
@@ -7298,7 +7304,7 @@ bool EnableImpl(TESObjectREFR* apSelf, bool abFade, bool abLatent, BSScript::IVi
     bool bQueued = false;
     if (!apSelf->IsTemporary())
     {
-        if (apSelf->data.pObjectReference->cFormType == 0x5a)
+        if (apSelf->data.pObjectReference->cFormType == EXPL_ID)
         {
             LogFormError(apSelf, "cannot enable explosions", apVM, auiStackID, BSScript::ErrorLogger::kError);
         }
@@ -7725,7 +7731,7 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesOfTy
                                                                                     TESObjectREFR* apSelf, TESForm* arg1, float arg2)
 {
     BSScript::ArrayWrapper<TESObjectREFR*> kResult(*apVM);
-    if (arg1 && (arg1->IsBoundObject() || arg1->cFormType == 0x5e))
+    if (arg1 && (arg1->IsBoundObject() || arg1->cFormType == FLST_ID))
     {
         BSScrapArray<TESBoundObject*> boundObjects(16);
         if (arg1->IsBoundObject())
@@ -8121,10 +8127,10 @@ BSScript::ArrayWrapper<TESObjectREFR*> mem_ObjectReference_FindAllReferencesWith
                                                                                          TESObjectREFR* apSelf, TESForm* arg1, float arg2)
 {
     BSScript::ArrayWrapper<TESObjectREFR*> kResult(*apVM);
-    if (arg1 && (arg1->cFormType == 4 || arg1->cFormType == 0x5e))
+    if (arg1 && (arg1->cFormType == KYWD_ID || arg1->cFormType == FLST_ID))
     {
         BSScrapArray<BGSKeyword*> keywordA(16);
-        if (arg1->cFormType == 4)
+        if (arg1->cFormType == KYWD_ID)
         {
             keywordA.push_back(reinterpret_cast<BGSKeyword*>(arg1));
         }
@@ -8737,13 +8743,13 @@ float mem_ObjectReference_GetTransmitterDistance(BSScript::IVirtualMachine* apVM
     {
         ExtraDataList* extra = apSelf->extraList;
         BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
-        has = extra->list.HasExtra(0x64);
+        has = extra->list.HasExtra(EXTRA_RADIO_DATA);
     }
     if (!has) {
         {
             ExtraDataList* extra = apSelf->extraList;
             BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
-            has = extra->list.HasExtra(0x82);
+            has = extra->list.HasExtra(EXTRA_RADIO_REPEATER);
         }
         if (!has) {
             GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "is not a radio transmitter",
@@ -9927,7 +9933,7 @@ extern void MagicCaster_InterruptCast(void* sub, uint32_t a);
 
 // src: PC_PDB_2019 0x141408b00
 void LocalFn(void* apVM, void* auiStackID, Actor* apSelf) {
-    Actor* obj = (apSelf->cFormType == 0x41) ? apSelf : 0;
+    Actor* obj = (apSelf->cFormType == ACHR_ID) ? apSelf : 0;
     if (obj) {
         Actor_InterruptCast(obj, 0);
         return;
@@ -9936,7 +9942,7 @@ void LocalFn(void* apVM, void* auiStackID, Actor* apSelf) {
     Entry1408b00* e;
     {
         ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0x31);
+        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_MAGICCASTER);
     }
     if (e && e->sub18) {
         MagicCaster_InterruptCast(e->sub18, 0);
@@ -10001,7 +10007,7 @@ void mem_ObjectReference_MakeTransmitterRepeater(BSScript::IVirtualMachine* apVM
         {
             ExtraDataList* extra = arg1->extraList;
             BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
-            has = extra->list.HasExtra(0x64);
+            has = extra->list.HasExtra(EXTRA_RADIO_DATA);
         }
         if (!has) {
             GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf),
@@ -10015,7 +10021,7 @@ void mem_ObjectReference_MakeTransmitterRepeater(BSScript::IVirtualMachine* apVM
     {
         ExtraDataList* extra = apSelf->extraList;
         BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
-        hasSelf = extra->list.HasExtra(0x64);
+        hasSelf = extra->list.HasExtra(EXTRA_RADIO_DATA);
     }
     if (hasSelf) {
         GameScript::LogFormError(reinterpret_cast<const TESForm*>(apSelf), "cannot become a repeater if it is already a transmitter",
@@ -10339,9 +10345,9 @@ namespace GameScript
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
                 bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
-                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -10664,9 +10670,9 @@ namespace GameScript
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
                 bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
-                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -10972,9 +10978,9 @@ namespace GameScript
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
                 bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
-                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -12109,12 +12115,12 @@ void LogFormError(const TESForm* apForm, const char* apMessage, BSScript::IVirtu
 bool mem_ObjectReference_PlayAnimation(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, const BSFixedString& arg1)
 {
     bool bResult = false;
-    if (!(apSelf->cFormType == 0x41 ? apSelf : 0))
+    if (!(apSelf->cFormType == ACHR_ID ? apSelf : 0))
     {
         bResult = apSelf->kAnimGraphHolder.NotifyAnimationGraphImpl(arg1);
         if (!bResult)
         {
-            if (apSelf->eModelState != 2)
+            if (apSelf->eModelState != MODEL_STATE_LOADED)
             {
                 if (apSelf->IsDeleted())
                     LogFormError(apSelf, "model was not loaded when we tried to play an animation on it (but it was disabled)", apVM, auiStackID, BSScript::ErrorLogger::kError);
@@ -12943,7 +12949,7 @@ namespace GameScript
         if (arg1)
         {
             AIProcess* pbaseProcess = arg1->pCurrentProcess;
-            if (pbaseProcess && Actor_GetProcessLevel(arg1) == 0)
+            if (pbaseProcess && Actor_GetProcessLevel(arg1) == PROCESS_TYPE_HIGH)
             {
                 NiPointer<TESObjectREFR> spsourceRef = BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull).get();
                 if (apSelf->pRef)
@@ -13428,17 +13434,17 @@ bool GameScript_mem_ObjectReference_RemoveDependentAnimatedObjectReference(IVirt
             }
             else
             {
-                GameScript_LogFormError_TESForm(arg1, "Cannot remove unanimated object from being dependent.", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(arg1, "Cannot remove unanimated object from being dependent.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         }
         else
         {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_48_uint(apVM, "Cannot remove none object from being dependent.", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_48_uint(apVM, "Cannot remove none object from being dependent.", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
     {
-        GameScript_LogFormError_TESForm(self, "Cannot remove dependent object from an unanimated self.", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(self, "Cannot remove dependent object from an unanimated self.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     return result;
@@ -13851,11 +13857,11 @@ void GameScript_mem_ObjectReference_RemoveMod(BSScript::IVirtualMachine* apVM, u
             BGSObjectInstanceExtra* modExtra = 0;
             {
                 BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> guard(extra->lock20);
-                modExtra = reinterpret_cast<BGSObjectInstanceExtra*>(extra->base8.GetExtraData(0x35));
+                modExtra = reinterpret_cast<BGSObjectInstanceExtra*>(extra->base8.GetExtraData(EXTRA_OBJECTINSTANCE));
             }
             if (modExtra) {
                 if (modExtra->RemoveMod(arg1, 0xff) < static_cast<unsigned int>(-1)) {
-                    ref->extra100->RemoveExtra(0xba);
+                    ref->extra100->RemoveExtra(EXTRA_INSTANCE_DATA);
                     ref->extra100->CreateInstanceData(base, true);
                     GameScript_A0x4e78afc4_Reload3DHelper(ref);
                 } else {
@@ -14615,7 +14621,7 @@ namespace GameScript
 void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Actor* apActor, TESObjectREFR* apTarget, bool abInsideHead)
 {
     BGSSoundOutput* pOutput = abInsideHead ? reinterpret_cast<BGSSoundOutput*>(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pObjectArray[193]) : 0;
-    Actor* pactor = (apSelf->cFormType == 0x41) ? static_cast<Actor*>(apSelf) : 0;
+    Actor* pactor = (apSelf->cFormType == ACHR_ID) ? static_cast<Actor*>(apSelf) : 0;
     if (pactor)
     {
         if (apTopic)
@@ -14642,7 +14648,7 @@ void SayTopic(TESObjectREFR* apSelf, TESTopic* apTopic, TESTopicInfo* apInfo, Ac
                     pactor->UpdateSoundCallBack(true);
                     return;
                 }
-                if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactor) != 0
+                if (pPlayer_2->IsSleepingorResting() || Actor_GetProcessLevel(pactor) != PROCESS_TYPE_HIGH
                     || (pactor->GetEssential(true) && pactor->kActorState.nLifeState == 7 && !(static_cast<bool>((pactor->m_uFlags >> 26) & 1))))
                 {
                     DialogueItem voice;
@@ -14944,9 +14950,9 @@ namespace GameScript
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
                 bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
-                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be rotated", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -15410,9 +15416,9 @@ namespace GameScript
             TESObjectREFR* prefToMove = apSelf->pRef;
             if (prefToMove)
             {
-                Actor* pActor = prefToMove->cFormType == 0x41 ? static_cast<Actor*>(prefToMove) : 0;
+                Actor* pActor = prefToMove->cFormType == ACHR_ID ? static_cast<Actor*>(prefToMove) : 0;
                 bool bIsPlayer = prefToMove == TESObjectREFR_pPlayerRefr;
-                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == 0x5a)
+                if (!prefToMove->CanBeMoved() || prefToMove->data.pObjectReference->cFormType == EXPL_ID)
                 {
                     LogFormError(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::kError);
                     bFailed = true;
@@ -20263,13 +20269,13 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
             if (entry->key == apKeyword) {
                 uint32_t value = entry->value;
-                if (GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_operator_call(arFunc, &value) != 1) {
+                if (GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_operator_call(arFunc, &value) != BSContainer::Continue) {
                     break;
                 }
             }
@@ -36053,14 +36059,14 @@ extern bool GameScript_GetWorkshopResourceObjectsLinkedRefChildVisitor_CheckItem
 
 static inline bool IsDisabled(const TESObjectREFR &arRefr) { return (arRefr.iFormFlags & 0x800) != 0; }
 static inline bool IsDeleted(const TESObjectREFR &arRefr) { return (arRefr.iFormFlags & 0x20) != 0; }
-static inline bool IsHidden(const ActorValueInfo &arInfo) { return (arInfo.uFlags & 2) != 0; }
+static inline bool IsHidden(const ActorValueInfo &arInfo) { return (arInfo.uFlags & ActorValue::DEPRECATED) != 0; }
 
 static __forceinline void ForEachResourceValue(ActorValueInfoIterator aIter, const ActorValueInfoArray &arArray,
                                                unsigned int count, CountResourcesClosure &arClosure) {
     ActorValueInfoIterator last = arArray.end(count);
     for (; aIter != last; ++aIter) {
         ActorValueInfo *pInfo = *aIter;
-        if (pInfo && pInfo->eAVType == 9 && !IsHidden(*pInfo)) {
+        if (pInfo && pInfo->eAVType == ActorValue_AVType::RESOURCE && !IsHidden(*pInfo)) {
             if (BGSTESObjectREFRBindings_lambda_a27eebe4_operator_call(&arClosure, pInfo) == BSContainer::kStop)
                 break;
         }

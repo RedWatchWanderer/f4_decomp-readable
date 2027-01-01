@@ -17,6 +17,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x14278abd0  bsscript/BSScriptUnlinkedTypes.cpp:493
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_dtor {
@@ -1631,7 +1632,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     BSFixedString sretType;
     if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sretType))
     {
-        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function return type from store."), asFilename, 3);
+        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function return type from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
         ok = false;
     }
     else
@@ -1643,7 +1644,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     {
         ok = abReadDocString ? BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &sdocString) : BSScript_Internal_ReadableStringTable_SkipString(aStringTable, aInput);
         if (!ok)
-            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function docstring from store."), asFilename, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function docstring from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
         else
             docString = sdocString;
     }
@@ -1653,7 +1654,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         this->userFlags = userFlags;
     else
     {
-        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function user-flags from store."), asFilename, 3);
+        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function user-flags from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
         ok = false;
     }
     unsigned char flags = 0;
@@ -1661,7 +1662,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     {
         if (!aInput->ReadValue(flags))
         {
-            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function flags from store."), asFilename, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function flags from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
             ok = false;
         }
     }
@@ -1673,7 +1674,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     {
         if (!aInput->ReadValue(numParams))
         {
-            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function param count from store."), asFilename, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function param count from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
             ok = false;
         }
     }
@@ -1689,13 +1690,13 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &name))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function parameter name from store."), asFilename,
-                          3);
+                          ::BSScript::ErrorLogger::ERR_FATAL);
             ok = false;
         }
         if (ok && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
         {
             BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function parameter type from store."), asFilename,
-                          3);
+                          ::BSScript::ErrorLogger::ERR_FATAL);
             ok = false;
         }
         if (ok)
@@ -1709,7 +1710,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
     unsigned short numLocals = 0;
     if (ok && !aInput->ReadValue(numLocals))
     {
-        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function locals count from store."), asFilename, 3);
+        BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function locals count from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
         ok = false;
     }
     else
@@ -1726,13 +1727,13 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
             if (!BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &name))
             {
                 BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function local name from store."), asFilename,
-                              3);
+                              ::BSScript::ErrorLogger::ERR_FATAL);
                 ok = false;
             }
             if (ok && !BSScript_Internal_ReadableStringTable_ReadString(aStringTable, aInput, &type))
             {
                 BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function type name from store."), asFilename,
-                              3);
+                              ::BSScript::ErrorLogger::ERR_FATAL);
                 ok = false;
             }
             if (ok)
@@ -1746,7 +1747,7 @@ bool Function::ReadFromStorage(StringTable *aStringTable, Store *aInput, unsigne
         unsigned short instructionCount = 0;
         if (ok && !aInput->ReadValue(instructionCount))
         {
-            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function code size from store."), asFilename, 3);
+            BSScript_ErrorLogger_PostCachedError_char(arErrorLogger, ErrorMessage("Error reading function code size from store."), asFilename, ::BSScript::ErrorLogger::ERR_FATAL);
             ok = false;
         }
         if (instructionCount)

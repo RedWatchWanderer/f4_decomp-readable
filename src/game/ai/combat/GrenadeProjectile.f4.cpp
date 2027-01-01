@@ -88,7 +88,7 @@ public:
 
 // src: PC_PDB_2019 0x140fb8760
 GrenadeProjectile::GrenadeProjectile() : bCollisionGroupReset(false) {
-    cFormType = 0x44;
+    cFormType = PGRE_ID;
     pDecalGroup = new BGSDecalGroup;
 }
 }   // namespace ns_GrenadeProjectile_ctor
@@ -781,11 +781,11 @@ void GrenadeProjectile::AddInitialVelocity()
         NiPointer<TESObjectREFR> spshooterRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(hShooter), spshooterRef);
         // Form type 0x41: the shooter is an actor.
-        if (spshooterRef && (spshooterRef->cFormType == 0x41 ? spshooterRef.m_pObject : 0))
+        if (spshooterRef && (spshooterRef->cFormType == ACHR_ID ? spshooterRef.m_pObject : 0))
         {
             float fspeedMult = fSpeedMult;
             TESObjectREFR* pShooter = spshooterRef;
-            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModActorGrenadeSpeedMult, pShooter->cFormType == 0x41 ? static_cast<Actor*>(pShooter) : 0, &fspeedMult);
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModActorGrenadeSpeedMult, pShooter->cFormType == ACHR_ID ? static_cast<Actor*>(pShooter) : 0, &fspeedMult);
             fSpeedMult = fspeedMult;
         }
     }

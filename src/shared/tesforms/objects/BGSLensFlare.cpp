@@ -12,6 +12,7 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 #include "types/BSLensFlareSpriteRenderData.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402ef740  shared/tesforms/objects/BGSLensFlare.cpp:42
 namespace ns_BGSLensFlare_ctor {
@@ -593,7 +594,7 @@ struct BSLensFlareRenderData {
 // src: PDB 1.10.155 - BGSLensFlare : TESForm, BSLensFlareRenderData
 struct BGSLensFlare : TESForm, BSLensFlareRenderData {
     __forceinline BGSLensFlare() {
-        cFormType = 0x9b;
+        cFormType = LENS_ID;
         __vftable = BGSLensFlare_vftable;
         FadeDistRadiusScale = 1.0f;
         ColorInfluence = 0.0f;
@@ -648,7 +649,7 @@ enum class ENUM_FORM_ID;
 // src: BGSLensFlare factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSLensFlareFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x9b);
+    return static_cast<ENUM_FORM_ID>(LENS_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_GetFormID
 
@@ -694,7 +695,7 @@ enum class OBJECT_TYPE;
 // src: BGSLensFlare factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSLensFlareFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x7b);
+    return static_cast<OBJECT_TYPE>(OBJECT_LENS_FLARE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_GetObjectType
 

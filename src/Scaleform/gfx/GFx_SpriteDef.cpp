@@ -9,6 +9,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/MemoryHeap.h"
 #include "shared/ASStringNode.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x142314030  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -3769,7 +3770,7 @@ long long Scaleform_ArrayBase_GetSize_TimelineSnapshot(Self* self)
 int Scaleform_GFx_SpriteDef_GetTagCount() { return 0; }
 
 // @f4 0x142316860  Scaleform/gfx/GFx_SpriteDef.h:98
-int Scaleform_GFx_SpriteDef_GetType(void* self) { return 3; }
+int Scaleform_GFx_SpriteDef_GetType(void* self) { return Scaleform::GFx::CharacterDef::Sprite; }
 
 // @f4 0x142316870  Scaleform/gfx/GFx_SpriteDef.h:114
 namespace ns_Scaleform_GFx_SpriteDef_GetVersion {

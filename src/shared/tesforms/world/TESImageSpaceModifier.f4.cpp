@@ -360,7 +360,7 @@ extern "C" const float TESImageSpaceModifier_fOpDefault[];
 // src: PC_PDB_2019 0x14039abe0
 bool TESImageSpaceModifier::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x5d)
+    if (TESFile_GetTESForm(apFile) != IMAD_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);

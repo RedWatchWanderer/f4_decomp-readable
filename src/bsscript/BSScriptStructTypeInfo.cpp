@@ -2237,7 +2237,7 @@ int BSTHashMapBase_CopyKV_operator_call_BSFixedString_BSTDefaultScrapScatterTabl
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uint(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14271b110

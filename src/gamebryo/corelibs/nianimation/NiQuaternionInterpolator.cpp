@@ -14,6 +14,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 #include "types/NiKeyBasedInterpolator.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c434e0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:238
 namespace ns_NiQuaternionInterpolator_CopyMembers {
@@ -482,7 +483,7 @@ class NiQuaternionInterpolator;
 
 unsigned int NiQuaternionInterpolator_GetKeyContent(const NiQuaternionInterpolator*)
 {
-    return 2u;
+    return NiAnimationKey::ROTKEY;
 }
 
 // @f4 0x141c43ae0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:79

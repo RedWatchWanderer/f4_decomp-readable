@@ -14,6 +14,7 @@
 #include "fields/HUDMarkerData.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDMarkerData.h"
+#include "enums/MarkerIconTypes.h"
 
 // @f4 0x140a385e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerData_lambda_3917b636_operator_call {
@@ -114,22 +115,22 @@ int atexit(void (*)());
 const BSFixedStringCS& HUDMarkerData::GetMajorFrame() const
 {
 	switch (eMarkerIconType) {
-	case 1:
+	case MIT_MARKER_QUEST:
 		return nsHUDMarkerData::QCSQuest();
-	case 2:
+	case MIT_MARKER_QUEST_DOOR:
 		return nsHUDMarkerData::QCSQuestDoor();
-	case 3:
+	case MIT_MARKER_PLAYERSET:
 		return nsHUDMarkerData::QCSPlayerSet();
-	case 4:
+	case MIT_MARKER_ENEMY:
 		return nsHUDMarkerData::QCSEnemy();
-	case 5:
-	case 7:
-	case 8:
-	case 9:
+	case MIT_MARKER_LOCATIONS:
+	case MIT_MARKER_POWER_ARMOR:
+	case MIT_MARKER_DOGMEAT:
+	case MIT_MARKER_TEAMMATE:
 		return nsHUDMarkerData::QCSLocation();
-	case 6:
+	case MIT_MARKER_ENEMY_TARGETED:
 		return nsHUDMarkerData::QCSEnemyTargeted();
-	case 10:
+	case MIT_MARKER_RECON:
 		return nsHUDMarkerData::QCSRecon();
 	}
 	if (!(BSFixedStringCS_QEmptyString_local_static_guard & 1)) {

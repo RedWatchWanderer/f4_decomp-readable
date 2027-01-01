@@ -18,6 +18,7 @@
 #include "types/PlayerCamera.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // src: PC_PDB_2019 0x140e60860
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -356,7 +357,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
             ExtraAnimGraphPreload* preload;
             {
                 BSAutoReadLock locker(&extras->lock);
-                preload = static_cast<ExtraAnimGraphPreload*>(extras->list.GetExtraData(0xCE));
+                preload = static_cast<ExtraAnimGraphPreload*>(extras->list.GetExtraData(EXTRA_ANIM_GRAPH_PRELOAD));
             }
             if (preload && preload->ready)
             {
@@ -389,7 +390,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                         Virtual<void (*)(IAnimationGraphManagerHolder*, bool)>(holder, 3)(holder, false);
                     }
                 }
-                apActor->spExtraList.pPtr->RemoveExtra(0xCE);
+                apActor->spExtraList.pPtr->RemoveExtra(EXTRA_ANIM_GRAPH_PRELOAD);
             }
             process->pMiddleHigh->bLoadGraphs = !usedPreload && !(pSaveLoadGame && TestFlag(pSaveLoadGame->flags, 1));
 

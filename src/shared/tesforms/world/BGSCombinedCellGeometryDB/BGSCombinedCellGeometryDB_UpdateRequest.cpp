@@ -8,6 +8,7 @@
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 enum IO_TASK_PRIORITY {};
 class QueuedFile {
@@ -235,7 +236,7 @@ BSResource::ErrorCode UpdateRequest(Handle &arHandle, NiPointer<QueuedFile> &ars
             ExtraDataList *list = apCell->spExtraList.pPtr;
             BSReadWriteLock *lock = &list->ExtraRWLock;
             ReadGuard guard(lock);
-            refs = static_cast<ExtraCombinedRefs *>(list->ExtraData.GetExtraData(0xc5));
+            refs = static_cast<ExtraCombinedRefs *>(list->ExtraData.GetExtraData(EXTRA_CELL_COMBINEDREFS));
         }
         if (refs) {
             ID id(unsigned(bits) & ~0x7fU, unsigned(bits >> 32));

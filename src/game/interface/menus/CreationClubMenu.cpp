@@ -48,6 +48,10 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 #include "shared/BSSystemFile.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x140b46030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
@@ -228,7 +232,7 @@ CreationClubMenu* CreationClubMenu_ctor(CreationClubMenu* menu)
     else if (!(fSteamPollDuration_uValue_str >= 0.0f))
         fSteamPollDuration_uValue_str = 0.0f;
 
-    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->pUIMovie, "Main_CreationClub", "root1.CreationClub_mc", 1, 0.0f))
+    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->pUIMovie, "Main_CreationClub", "root1.CreationClub_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
     {
         BSGFxObject_make_unique_ptr_Movie_22(&menu->pFilterHolder, menu->pUIMovie, "root1.CreationClub_mc");
         BSGFxObject_make_unique_ptr_Value_10(&menu->pHeaderPanel, &menu->MenuObj, "Header_mc");
@@ -241,7 +245,7 @@ CreationClubMenu* CreationClubMenu_ctor(CreationClubMenu* menu)
         menu->ShaderFXObjectsA.Push(menu->pDetailsPanel);
         BSGFxObject_make_unique_ptr_Value_13(&menu->pCCButtons, &menu->MenuObj, "CCButtons_mc");
         menu->ShaderFXObjectsA.Push(menu->pCCButtons);
-        GameMenuBase_SetUpButtonBar(menu, menu->pFilterHolder, "ButtonHintBar_mc", 3);
+        GameMenuBase_SetUpButtonBar(menu, menu->pFilterHolder, "ButtonHintBar_mc", PLAYER_SET_COLOR);
         BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pHeaderPanel, &NiColor_WHITE, 1.0f);
         BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pWalletPanel, &NiColor_WHITE, 1.0f);
         BSGFxShaderFXTarget_CreateAndSetFiltersToColor_NiColor(menu->pCategoryListPanel, &NiColor_WHITE, 1.0f);
@@ -520,7 +524,7 @@ uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
             }
         }
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140b46f70  sdk/stb/stb_image.h:1054
@@ -6643,7 +6647,7 @@ namespace Scaleform {
                 if (IsManagedValue()) {
                     ReleaseManagedValue();
                 }
-                Type = 0;
+                Type = ::Scaleform::GFx::Value::VT_Undefined;
             }
             bool IsManagedValue() const { return (Type >> 6) & 1; }
             void ReleaseManagedValue()
@@ -6754,7 +6758,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -6815,7 +6819,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -6876,7 +6880,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -9007,7 +9011,7 @@ int BSContainer_ArrayElementDeleter_operator_call_AsyncModRequest(void* owner, I
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140b5bc00  bscore/bstarrayalg.h:114
@@ -9990,7 +9994,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
@@ -11090,7 +11094,7 @@ ModManager::DownloadedTextureData* ModManager::DownloadedTextureData::GetBestDat
 // Returns the fixed count three.
 int CreationClubMenu_GetColorType()
 {
-    return 3;
+    return PLAYER_SET_COLOR;
 }
 
 // @f4 0x140b5d5d0  bscore/BSTArray.inl:865

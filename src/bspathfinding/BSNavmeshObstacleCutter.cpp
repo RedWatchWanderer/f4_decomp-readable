@@ -203,7 +203,7 @@ bool BSNavmeshObstacleCutter::ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstac
     arNavmesh.Vertices.Resize(pUndoData->iFirstAddedVertexIndex);
     arNavmesh.Triangles.Resize(pUndoData->iFirstAddedTriangleIndex);
     if (abUpdateState) {
-        pUndoData->eState = 3;
+        pUndoData->eState = BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_RESET;
     }
     return true;
 }

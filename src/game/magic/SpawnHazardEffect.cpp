@@ -726,7 +726,7 @@ void SpawnHazardEffect::SpawnHazard() {
         spawnData.bIgnoreRadiusCheck = true;
         spawnData.fMagnitude = GetMagnitude();
         float fScale = QEffectSetting()->data.fHazardScale;
-        bool bDualCast = (uiFlags & 0x1000) != 0;
+        bool bDualCast = (uiFlags & ::ActiveEffect::DUAL_CAST) != 0;
         MagicItem* pItem = pSpell;
         spawnData.InheritAndScale(pItem, QEffectSetting(), bDualCast, fScale);
         hHazard = BSPointerHandleManagerInterface<Hazard, HandleManager>::GetHandle(Hazard::Spawn(spawnData));

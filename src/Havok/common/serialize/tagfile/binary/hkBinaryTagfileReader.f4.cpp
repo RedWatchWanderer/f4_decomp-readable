@@ -15,6 +15,7 @@
 #include "types/hkStridedBasicArray.h"
 #include "types/hkDataRefCounted.h"
 #include "types/hkDataClass_MemberInfo.h"
+#include "enums/hkBinaryTagfile_TagType.h"
 
 // @f4 0x1417e32b0  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:639
 namespace ns_Reader_readObjectIntoValue_hkDataObject_Value {
@@ -110,7 +111,7 @@ template<> void Reader::readObjectIntoValue<hkDataObject_Value>(hkDataObject_Val
             pending->add(value);
         }
     } else {
-        hkDataObject obj = readObjectTopLevel(0, 0);
+        hkDataObject obj = readObjectTopLevel(hkBinaryTagfile::TAG_NONE, 0);
         value = obj;
     }
 }

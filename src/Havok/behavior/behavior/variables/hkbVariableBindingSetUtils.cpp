@@ -10,6 +10,8 @@
 #include "types/hkCriticalSection.h"
 #include "types/hkbVariableValueSet.h"
 #include "types/hkaMirroredSkeleton.h"
+#include "enums/hkbVariableBindingSet_Binding_BindingType.h"
+#include "enums/hkbVariableBindingSet_Binding_InternalBindingFlags.h"
 
 // @f4 0x1418d1690  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.cpp:24
 void hkbSyncVariableSetup_setRootBehavior(uint64_t *self,int64_t rootBehavior)
@@ -222,7 +224,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
   int variableType;
   hkbVariableValueSet *variableValues;
   int variableIndex;
-  if (b.m_bindingType == 0) {
+  if (b.m_bindingType == hkbVariableBindingSet_Binding_BindingType::BINDING_TYPE_VARIABLE) {
     variableValues = syncVariableSetup.m_variableValues;
     variableIndex = syncVariableSetup.m_variableIdMap[b.m_variableIndex];
     variableType = syncVariableSetup.m_variableInfos[b.m_variableIndex].m_type;
@@ -238,7 +240,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
     if (reverse) {
       return;
     }
-  } else if (reverse != (b.m_flags & 1)) {
+  } else if (reverse != (b.m_flags & hkbVariableBindingSet_Binding_InternalBindingFlags::FLAG_OUTPUT)) {
     return;
   }
   if (variableIndex == -1 || !variableValues) {
@@ -286,7 +288,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
     changed = copyVariableToMemberInternal<float>(syncVariableSetup, b, value, variableIndex, memberDataPtr, reverse);
     break;
   case 5: {
-    if (b.m_bindingType == 1) {
+    if (b.m_bindingType == hkbVariableBindingSet_Binding_BindingType::BINDING_TYPE_CHARACTER_PROPERTY) {
       hkReferencedObject_lockAll();
     }
     if (!variableValues->m_variantVariableValues[variableValues->m_wordVariableValues[variableIndex].m_value]) {
@@ -318,7 +320,7 @@ void hkbVariableBindingSetUtils::copyVariablesToMembersInternal(hkbSyncVariableS
       }
       *member = object;
     }
-    if (b.m_bindingType == 1) {
+    if (b.m_bindingType == hkbVariableBindingSet_Binding_BindingType::BINDING_TYPE_CHARACTER_PROPERTY) {
       hkReferencedObject_unlockAll();
     }
     break;
@@ -629,21 +631,21 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<short>(hkbSyncVari
                                                                     hkbVariableValue &value, int variableIndex,
                                                                     void *memberDataPtr, const bool reverse) {
   switch (b.m_memberType) {
-  case 1:
+  case hkClassMember::TYPE_BOOL:
     return VariableToMemberCopier<short, hkBool>::copy(value, variableIndex, static_cast<hkBool *>(memberDataPtr), reverse);
-  case 3:
-  case 4:
+  case hkClassMember::TYPE_INT8:
+  case hkClassMember::TYPE_UINT8:
     VariableToMemberCopier<short, signed char>::copy(syncVariableSetup, value, variableIndex, static_cast<signed char *>(memberDataPtr), reverse);
     break;
-  case 5:
-  case 6:
+  case hkClassMember::TYPE_INT16:
+  case hkClassMember::TYPE_UINT16:
     VariableToMemberCopier<short, short>::copy(syncVariableSetup, value, variableIndex, static_cast<short *>(memberDataPtr), reverse);
     break;
-  case 7:
-  case 8:
+  case hkClassMember::TYPE_INT32:
+  case hkClassMember::TYPE_UINT32:
     VariableToMemberCopier<short, int>::copy(syncVariableSetup, value, variableIndex, static_cast<int *>(memberDataPtr), reverse);
     break;
-  case 11:
+  case hkClassMember::TYPE_REAL:
     VariableToMemberCopier<short, float>::copy(syncVariableSetup, value, variableIndex, static_cast<float *>(memberDataPtr), reverse);
     break;
   default:
@@ -721,21 +723,21 @@ bool hkbVariableBindingSetUtils::copyVariableToMemberInternal<int>(hkbSyncVariab
                                                                     hkbVariableValue &value, int variableIndex,
                                                                     void *memberDataPtr, const bool reverse) {
   switch (b.m_memberType) {
-  case 1:
+  case hkClassMember::TYPE_BOOL:
     return VariableToMemberCopier<int, hkBool>::copy(value, variableIndex, static_cast<hkBool *>(memberDataPtr), reverse);
-  case 3:
-  case 4:
+  case hkClassMember::TYPE_INT8:
+  case hkClassMember::TYPE_UINT8:
     VariableToMemberCopier<int, signed char>::copy(syncVariableSetup, value, variableIndex, static_cast<signed char *>(memberDataPtr), reverse);
     break;
-  case 5:
-  case 6:
+  case hkClassMember::TYPE_INT16:
+  case hkClassMember::TYPE_UINT16:
     VariableToMemberCopier<int, short>::copy(syncVariableSetup, value, variableIndex, static_cast<short *>(memberDataPtr), reverse);
     break;
-  case 7:
-  case 8:
+  case hkClassMember::TYPE_INT32:
+  case hkClassMember::TYPE_UINT32:
     VariableToMemberCopier<int, int>::copy(syncVariableSetup, value, variableIndex, static_cast<int *>(memberDataPtr), reverse);
     break;
-  case 11:
+  case hkClassMember::TYPE_REAL:
     VariableToMemberCopier<int, float>::copy(syncVariableSetup, value, variableIndex, static_cast<float *>(memberDataPtr), reverse);
     break;
   default:

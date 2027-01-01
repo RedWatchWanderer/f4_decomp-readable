@@ -160,7 +160,7 @@ void AbsorbEffect::ValueModifierEffect_ClearTargetImpl()
     if (ShouldModifyOnFinish() && IsFlag16() && !IsFlag17())
     {
         Finish();
-        uiFlags |= 0x20000;
+        uiFlags |= ActiveEffect::FINISHED;
     }
     ActiveEffect_ClearTargetImpl();
 }

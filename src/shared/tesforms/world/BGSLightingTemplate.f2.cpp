@@ -3,6 +3,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1403791f0  shared/tesforms/world/BGSLightingTemplate.cpp:48
 enum ChunkID
@@ -215,7 +216,7 @@ public:
 // src: symbol map (BGSLightingTemplate::Load)
 bool BGSLightingTemplate::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x70)
+    if (apFile->GetTESForm() != LGTM_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();

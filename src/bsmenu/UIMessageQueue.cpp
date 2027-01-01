@@ -7,6 +7,7 @@
 #include <memory>
 #include <stdint.h>
 #include "BSFixedString.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14204cb10  bsmenu/UIMessageQueue.cpp:17
 namespace ns_UIMessageQueue_ctor {
@@ -418,7 +419,7 @@ uint64_t FindUIMessageFunc_operator_call(uint64_t *argument1,int64_t *apMessage)
   if (((length == 0) || (*(int64_t *)(*apMessage + 8) == *(int64_t *)*argument1)) &&
      (*(int *)(*apMessage + 0x10) == *(int *)(argument1 + 1))) {
     *(uint8_t *)((int64_t)argument1 + 0xc) = 1;
-    return 0;
+    return BSContainer::Stop;
   }
-  return 1;
+  return BSContainer::Continue;
 }

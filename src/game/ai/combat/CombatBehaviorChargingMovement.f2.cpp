@@ -54,6 +54,8 @@
 #include "types/CombatNavmeshSearchNode.h"
 #include "types/CombatMeleeAttackEvent.h"
 #include "types/CombatPathingGoalPolicyStandard.h"
+#include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14084b830  game/ai/combat/CombatBehaviorChargingMovement.cpp:2481
 namespace ns_CombatBehaviorAnimate_Update {
@@ -839,7 +841,7 @@ void CombatBehaviorAOEAttack::Update()
     {
         spPath->Update();
 
-        if (spPath->eState != 6 && CombatBehaviorAccessors::GetCurrentContext()->CheckMoveTarget())
+        if (spPath->eState != ::CombatPath::FAILED && CombatBehaviorAccessors::GetCurrentContext()->CheckMoveTarget())
         {
             CombatActorPtr sptarget;
             Actor* pAcquiredTarget;
@@ -3927,7 +3929,7 @@ extern int BSTArray_ForEach_lambda_d7f30910(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -4269,7 +4271,7 @@ extern int BSTArray_ForEach_lambda_d7f30910(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -4609,7 +4611,7 @@ extern int BSTArray_ForEach_lambda_d7f30910(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -4945,7 +4947,7 @@ extern int BSTArray_ForEach_lambda_d7f30910(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_d7f30910(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -5338,7 +5340,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_d7f30910(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_d7f30910(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -5600,7 +5602,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_d7f30910(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_d7f30910(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }

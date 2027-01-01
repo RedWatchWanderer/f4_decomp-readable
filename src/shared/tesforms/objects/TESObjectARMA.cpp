@@ -32,6 +32,8 @@
 #include "types/TESObject.h"
 #include "types/TESRaceForm.h"
 #include "shared/HandleManager.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14032dd10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -943,7 +945,7 @@ TESModel* TESObjectARMA::GetBipedTESModel(TESForm* apObj, TESObjectREFR* apRef) 
     TESNPC* pownerNPC = TESObjectREFR_GetOwnerAsNPC(apRef);
     int32_t eSex = pownerNPC ? TESActorBase_GetSex(pownerNPC) : 0;
 
-    TESObjectREFR* pActor = (apRef->cFormType == 0x41) ? apRef : 0;
+    TESObjectREFR* pActor = (apRef->cFormType == ACHR_ID) ? apRef : 0;
     if (pActor && apRef->IsFacebones()) {
         TESModel* pModel = TESObjectARMA_GetFacebonesTESModel(pbipedModel, eSex);
         if (pModel) {
@@ -2023,7 +2025,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectARMA factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectARMAFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x69);
+    return static_cast<ENUM_FORM_ID>(ARMA_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMA_105_GetFormID
 
@@ -2076,7 +2078,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectARMA factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectARMAFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectCategory
 
@@ -2100,7 +2102,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, TESObjectARMA factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(57);
+    return static_cast<OBJECT_TYPE>(OBJECT_ARMOR_ADDON);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMA_105_57_1_GetObjectType
 

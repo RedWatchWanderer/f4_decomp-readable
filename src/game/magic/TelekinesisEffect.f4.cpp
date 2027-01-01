@@ -11,6 +11,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/bhkWorld.h"
 #include "types/ActiveEffect.h"
+#include "types/TelekinesisEffect.h"
 
 // @f4 0x140c8a270  game/magic/TelekinesisEffect.cpp:101
 namespace ns_TelekinesisEffect_Instantiate {
@@ -190,7 +191,7 @@ void TelekinesisEffect::Update(float afSecondsElapsed) {
   if (!(distance >= fMagicTelekinesisDistanceMin_uValue_str)) {
     distance = fMagicTelekinesisDistanceMin_uValue_str;
     if (!eState) {
-      eState = 1;
+      eState = ::TelekinesisEffect::HOLD;
       fThrowVelocity = 0;
     }
   }

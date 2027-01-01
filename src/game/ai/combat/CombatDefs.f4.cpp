@@ -5,6 +5,7 @@
 #include "TESFileContainer.h"
 #include <intrin.h>
 #include "shared/HandleManager.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1408aab30  game/ai/combat/CombatDefs.cpp:68
 // src: PC_PDB_2019 0x1408aab30 (function name, parameter)
@@ -247,7 +248,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the member's body, as its game's own copies have it)
-inline Actor* TESForm::IsActor() { return (cFormType == 0x41) ? static_cast<Actor*>(this) : 0; }
+inline Actor* TESForm::IsActor() { return (cFormType == ACHR_ID) ? static_cast<Actor*>(this) : 0; }
 
 // src: PDB 1.10.155 (class template, the constructors, members at their offsets; the size, 0x10)
 template <class T>

@@ -50,6 +50,8 @@
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkBlockStreamAllocator.h"
+#include "types/hknpCollisionFilter.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1418d41e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -2007,7 +2009,7 @@ public:
   virtual void addHit(const hknpCollisionResult &);
   hknpClosestHitCollector() {
     m_hints = 0;
-    m_hit.m_queryType = 0;
+    m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hit.m_hitResult = 0;
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     m_hit.m_position.setZero();
@@ -5425,7 +5427,7 @@ void* hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface(hknpGroupCollisionFilt
 {
     hknpGroupCollisionFilterBase_ctor_hkbnpPhysicsInterface(apArg1);
     apArg1->m0 = hknpGroupCollisionFilter_vftable;
-    apArg1->m_type = 2;
+    apArg1->m_type = hknpCollisionFilter::TYPE_GROUP;
     return apArg1;
 }
 }   // namespace ns_hknpGroupCollisionFilter_ctor_hkbnpPhysicsInterface

@@ -10,6 +10,14 @@ class hknpWorld;
 struct hknpTriggerEvent : public hknpBinaryBodyEvent
 {
 public:
+    // src: PC_PDB_2019
+    enum Status
+    {
+        STATUS_ENTERED,
+        STATUS_EXITED,
+        STATUS_UPDATED,
+    };
+
     void printCommand(hknpWorld *, hkOstream &) const;
 
     uint8_t m_source[0x1];   // hkEnum<enum hknpTriggerEvent::Source,unsigned char>, 0x10

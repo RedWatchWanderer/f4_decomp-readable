@@ -274,7 +274,7 @@ BSEventNotifyControl GameScript::QuestCallbackMgr::ProcessEvent(
     const TESQuestStartStopEvent &aEvt,
     BSTEventSource<TESQuestStartStopEvent> *) {
   TESForm *form = TESForm_GetFormByNumericID(aEvt.uiQuestFormID);
-  if (form && form->cFormType == 0x50) {
+  if (form && form->cFormType == QUST_ID) {
     TESQuest *quest = static_cast<TESQuest *>(form);
     if (!aEvt.bStarted) {
       GameVM *rgameVM = BSTSingletonSDMBase_pinstanceS_GameVM;

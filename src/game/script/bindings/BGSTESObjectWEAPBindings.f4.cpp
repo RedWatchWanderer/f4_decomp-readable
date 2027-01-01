@@ -214,7 +214,7 @@ void mem_Weapon_Fire(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, T
     {
         if (TESObjectREFR_IsCellLoaded(arg1))
         {
-            Actor* pActor = arg1->cFormType == 0x41 ? static_cast<Actor*>(arg1) : 0;
+            Actor* pActor = arg1->cFormType == ACHR_ID ? static_cast<Actor*>(arg1) : 0;
             TaskQueueInterface_pInstance->QueueWeaponFire(apSelf, arg1, (apSelf && pActor) ? pActor->GetWeaponEquipIndex(apSelf) : BGSEquipIndex_DEFAULT, arg2);
         }
         else

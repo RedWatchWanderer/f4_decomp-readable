@@ -801,9 +801,9 @@ bool QueueWithOverflow_Pop_BSPointerHandle_2048(void* table, uint32_t& key);
 int ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem(KeyHandler* handler, void* aItem)
 {
     uint32_t topItem = 0;
-    int eretVal = 2;
+    int eretVal = EmptyQueue;
     if (QueueWithOverflow_Pop_BSPointerHandle_2048(&handler->table, topItem))
-        eretVal = handler->ProcessItemImpl(topItem, aItem) ? 0 : 1;
+        eretVal = handler->ProcessItemImpl(topItem, aItem) ? Success : Discard;
     return eretVal;
 }
 }   // namespace ns_ProcessQueuePolicyBase_ReferenceQueuePolicy_PopProcessedItem
@@ -1122,7 +1122,7 @@ uint32_t DoNothingProcessPolicy_Actor3DQueuePolicy_ProcessNow(char* self, char* 
             reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
         }
     }
-    return 0;
+    return Success;
 }
 
 // @f4 0x140d33060  bssystem/IDeferredDeleter.h:398
@@ -1143,7 +1143,7 @@ uint32_t DoNothingProcessPolicy_AnimationQueuePolicy_ProcessNow(char* self, char
             }
         }
     }
-    return 0;
+    return Success;
 }
 
 // @f4 0x140d330b0  bssystem/IDeferredDeleter.h:398
@@ -1172,7 +1172,7 @@ uint32_t DoNothingProcessPolicy_CloneReserverQueuePolicy_ProcessNow(char* self, 
             reinterpret_cast<NiRefObject*>(value1)->DecRefCount();
         }
     }
-    return 0;
+    return Success;
 }
 
 // @f4 0x140d33140  bssystem/IDeferredDeleter.h:398
@@ -1193,7 +1193,7 @@ uint32_t DoNothingProcessPolicy_QueuedFileQueuePolicy_ProcessNow(char* self, cha
             }
         }
     }
-    return 0;
+    return Success;
 }
 
 // @f4 0x140d33180  game/misc/DeferredDeleter.cpp:61

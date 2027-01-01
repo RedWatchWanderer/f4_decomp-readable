@@ -29,6 +29,7 @@
 #include "NiPointer.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
@@ -3945,7 +3946,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x141c9aa50
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }
@@ -4414,7 +4415,7 @@ void ResourcePool::BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB_NiPointer_N
     {
         BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(this, apEntry, &cargs, false);
     }
-    else if (BSResource_EntryDBBaseUtil_ForceWaitAction(apEntry, arIEntryDB) == 1)
+    else if (BSResource_EntryDBBaseUtil_ForceWaitAction(apEntry, arIEntryDB) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
     {
         ReleaseRing& ring = DeferredReleases();
         unsigned int bucket = ring.currentQueue + 63;
@@ -5778,12 +5779,12 @@ uint32_t BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor(int64_t argument1, int6
   uint32_t eresult;
 
   pentry = *arHandle;
-  eresult = 1;
+  eresult = BSResource::EC_NOT_EXIST;
   if (pentry != 0) {
     BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB((uint64_t)(argument1 + 0x100), (uint64_t)pentry, (uint64_t)abFlush, (uint64_t)auiMaxPriority, (uint64_t)argument1);
     uint32_t state = *(uint32_t *)(pentry + 0xc) & 0x70000000;
     if (state == 0x30000000 || state == 0x40000000) {
-      eresult = 0;
+      eresult = BSResource::EC_NONE;
     }
   }
   return eresult;

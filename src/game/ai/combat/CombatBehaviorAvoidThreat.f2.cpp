@@ -38,6 +38,7 @@
 #include "types/TESCombatStyle.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BSNavmesh.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410e0360  game/ai/combat/CombatBehaviorAvoidThreat.cpp:198
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {
@@ -2120,7 +2121,7 @@ extern int BSTArray_ForEach_lambda_5fa5b3a9(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_5fa5b3a9(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_5fa5b3a9(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -2455,7 +2456,7 @@ extern int BSTArray_ForEach_lambda_5fa5b3a9(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_5fa5b3a9(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_5fa5b3a9(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

@@ -39,6 +39,7 @@
 #include "types/Crime.h"
 #include "types/AlarmPackage.h"
 #include "enums/BSContainer.h"
+#include "enums/PackageNS.h"
 
 // @f4 0x140f4fea0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AlarmPackage_lambda_3917b636_operator_call {
@@ -136,7 +137,7 @@ public:
 Crime::Crime() : Lock(BSReadWriteLock())
 {
     iRefCount = 0;
-    ecrime = -1;
+    ecrime = PackageNS::CRIME_TYPE_NONE;
     hCrimetarget.value = hCriminal.value = 0;
     breported = false;
     pObjectStolen = 0;

@@ -259,7 +259,7 @@ class BSMultiBoundAABB;
 
 unsigned int BSMultiBoundAABB_QType(const BSMultiBoundAABB*)
 {
-    return 0x1u;
+    return BSMultiBoundShape::BS_SHAPE_AABB;
 }
 
 // @f4 0x141cabca0  bsmain/BSMultiBoundAABB.cpp:41

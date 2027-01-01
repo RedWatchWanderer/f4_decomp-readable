@@ -661,7 +661,7 @@ void BGSDynamicPersistenceManager::RunQueuedTasks()
     for (uint32_t i = 0; i < currentTaskArray.base.size; ++i) {
         QueuedPromoteReferencesTask** data = (QueuedPromoteReferencesTask**)currentTaskArray.data;
         QueuedPromoteReferencesTask* item = data[i];
-        if (item->eState != 6) {
+        if (item->eState != BS_TASK_STATE_CANCELED) {
             item->Start();
             data[i]->Finish();
         }

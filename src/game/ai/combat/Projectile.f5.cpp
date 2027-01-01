@@ -66,6 +66,9 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/ACTOR_LOS_LOCATION.h"
 #include "enums/MagicSystem.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x140fcada0  game/ai/combat/Projectile.cpp:5581
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -294,7 +297,7 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
   bool result = false;
   if (arLaunchData.shooter) {
     BGSProjectile *base = arLaunchData.projectileBase;
-    Actor *actor = arLaunchData.shooter->cFormType == 65
+    Actor *actor = arLaunchData.shooter->cFormType == ACHR_ID
                        ? static_cast<Actor *>(arLaunchData.shooter)
                        : 0;
     result = true;
@@ -452,7 +455,7 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
                           (static_cast<unsigned char>(base->flags >> 17) & 1)
                               ? 1.f
                               : base->gravity,
-                          3, false)
+                          ACTOR_LOS_LOCATION_TORSO, false)
                     : CombatUtilities_GetTargetAttackLocation(spattackTarget, ACTOR_LOS_LOCATION_TORSO),
                 arLaunchData.origin);
             arLaunchData.zAngle = NiPoint3_GetUnclampedZAngleFromVector(&targetVector);
@@ -1243,15 +1246,15 @@ void Projectile::UpdateInInventory()
         if (sptarget)
         {
             // 0x41 is the form type of an actor reference.
-            Actor* pActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(sptarget.m_pObject) : 0;
+            Actor* pActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(sptarget.m_pObject) : 0;
             if (pActor)
             {
                 AIProcess* pproc = pActor->pCurrentProcess;
                 if (pproc)
                 {
                     pproc->SetPlantedExplosive(true);
-                    pproc->ProcessGreet(pActor, (DIALOGUE_TYPE)3, (DIALOGUE_SUBTYPE)0x1F, pActor, 0, false, false, false, false);
-                    pproc->SetupSpecialIdle(*pActor, (DEFAULT_OBJECT)0x2B, 0, true, 0);
+                    pproc->ProcessGreet(pActor, (DIALOGUE_TYPE)DT_COMBAT, (DIALOGUE_SUBTYPE)DST_COMBAT_AVOID_THREAT, pActor, 0, false, false, false, false);
+                    pproc->SetupSpecialIdle(*pActor, (DEFAULT_OBJECT)DO_ACTION_ACTIVATE, 0, true, 0);
                 }
             }
         }
@@ -1421,7 +1424,7 @@ float Projectile::GetDistanceDamageMult(TESObjectREFR *apTarget) const {
     NiPointer<TESObjectREFR> spshooter;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hShooter, spshooter);
     Actor *shooter = 0;
-    if (spshooter && spshooter->cFormType == 0x41)
+    if (spshooter && spshooter->cFormType == ACHR_ID)
       shooter = static_cast<Actor *>(spshooter.m_pObject);
     float distance = fDistanceMoved;
     if (apTarget && GetCheckImpactDistance()) {
@@ -1853,7 +1856,7 @@ extern GlobalState *BSTSingletonSDMBase_pinstanceS_VATS;
 extern NiMatrix3 NiMatrix3_IDENTITY;
 
 static inline Actor *AsActor(TESObjectREFR *p) {
-    return p ? (p->cFormType == 0x41 ? static_cast<Actor *>(p) : 0) : 0;
+    return p ? (p->cFormType == ACHR_ID ? static_cast<Actor *>(p) : 0) : 0;
 }
 
 struct ActorCause { ActorHandle actor; };

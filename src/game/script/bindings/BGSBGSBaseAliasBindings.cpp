@@ -11,6 +11,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/Sink.h"
 #include "BSFixedString.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413a5640  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -855,7 +856,7 @@ struct IObjectHandlePolicyVtbl
 const void* BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(Variable* akVar, void* arVM)
 {
     const void* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == BSScript::TypeInfo_RawType::OBJECT;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
@@ -1135,7 +1136,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

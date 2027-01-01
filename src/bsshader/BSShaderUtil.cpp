@@ -3556,7 +3556,7 @@ uint32_t BSTObjectArena_ForEach_BSShaderUtil(UnkShapeBucketList* a_list, UnkComb
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x142823360  bsshader/BSFadeNode.h:318
@@ -4121,7 +4121,7 @@ typedef int (*GeometryVisitor)(SceneGeometry* a_geometry);
 // Visits every geometry under an object until the visitor returns 1.
 int BSVisit_TraverseScenegraphGeometries_BSVisitControl(NiAVObject* apAVObject, GeometryVisitor visitor)
 {
-	int econtrol = 0;
+	int econtrol = BSVisit::Continue;
 	if (apAVObject)
 	{
 		SceneGeometry* pgeom = apAVObject->IsGeometry();
@@ -4135,7 +4135,7 @@ int BSVisit_TraverseScenegraphGeometries_BSVisitControl(NiAVObject* apAVObject, 
 			if (pnode)
 			{
 				unsigned int icount = pnode->m_children.m_size;
-				for (unsigned int i = 0; i < icount && econtrol != 1; ++i)
+				for (unsigned int i = 0; i < icount && econtrol != BSVisit::Stop; ++i)
 				{
 					NiAVObject* child = pnode->m_children.m_data[i];
 					econtrol = BSVisit_TraverseScenegraphGeometries_BSVisitControl(child, visitor);
@@ -4179,14 +4179,14 @@ int BSShaderUtil_lambda_053cdb09_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(NiAVObject* apAVObject, void* visitor)
 {
-    int econtrol = 0;
+    int econtrol = BSVisit::Continue;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSShaderUtil_lambda_053cdb09_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (econtrol == 1)
+                if (econtrol == BSVisit::Stop)
                     break;
                 NiAVObject* child = pnode->children[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_lambda_053cdb09(child, visitor);
@@ -4483,14 +4483,14 @@ int DoSetProjectedUVColor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(NiAVObject* apAVObject, void* visitor)
 {
-    int econtrol = 0;
+    int econtrol = BSVisit::Continue;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVColor_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (econtrol == 1)
+                if (econtrol == BSVisit::Stop)
                     break;
                 NiAVObject* child = pnode->children[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(child, visitor);
@@ -4533,14 +4533,14 @@ int DoSetProjectedUVData_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(NiAVObject* apAVObject, void* visitor)
 {
-    int econtrol = 0;
+    int econtrol = BSVisit::Continue;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVData_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (econtrol == 1)
+                if (econtrol == BSVisit::Stop)
                     break;
                 NiAVObject* child = pnode->children[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(child, visitor);
@@ -4583,14 +4583,14 @@ int DoSetProjectedUVParams_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(NiAVObject* apAVObject, void* visitor)
 {
-    int econtrol = 0;
+    int econtrol = BSVisit::Continue;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = DoSetProjectedUVParams_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (econtrol == 1)
+                if (econtrol == BSVisit::Stop)
                     break;
                 NiAVObject* child = pnode->children[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(child, visitor);

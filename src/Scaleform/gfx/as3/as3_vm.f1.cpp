@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "types/Scaleform_Render_ShapeDataInterface.h"
+#include "enums/Scaleform_GFx_AS3_Abc_Code_OpCode.h"
 
 // @f4 0x142051760  Scaleform/kernel/SF_MsgFormat.h:1768
 namespace ns_Scaleform_AsString_unsigned_long {
@@ -4919,7 +4920,7 @@ public:
 // src: PC_PDB_2019 0x1420dcdf0
 void Scaleform::GFx::AS3::TR::State::exec_applytype(unsigned long arg_count)
 {
-    Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(pTracer, 0x53, arg_count);
+    Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(pTracer, ::Scaleform::GFx::AS3::Abc::Code_OpCode::op_applytype, arg_count);
 
     VM* vm = pTracer->CF->pFile->VMRef;
 

@@ -44,6 +44,7 @@
 #include "types/TESPackage.h"
 #include "types/bhkCharacterMoveFinishEvent.h"
 #include "types/bhkCharacterStateChangeEvent.h"
+#include "ActorValue.h"
 
 // @f4 0x140df6270  game/ai/Actor_ActorValueOwner.cpp:1531
 namespace ns_Actor_RestoreHealth {
@@ -848,9 +849,9 @@ void Actor_InvisibilityModifiedCallback(Actor* actor, const ActorValueInfo&, flo
     if (actor && change != 0.0f)
     {
         if (oldValue == 0.0f)
-            actor->ucFlags |= 2;
+            actor->ucFlags |= MagicTarget::MTF_INVISIBLE;
         else if (oldValue == -change)
-            actor->ucFlags &= ~2;
+            actor->ucFlags &= ~MagicTarget::MTF_INVISIBLE;
     }
 }
 
@@ -1335,8 +1336,8 @@ public:
     int iPermanentCacheIndex;                 // +180
 
     // Names are guesses: flag 0x10 pairs with iFullCacheIndex, flag 0x20 with iPermanentCacheIndex.
-    bool IsFullCached() const { return (uFlags & 0x10) != 0; }
-    bool IsPermanentCached() const { return (uFlags & 0x20) != 0; }
+    bool IsFullCached() const { return (uFlags & ActorValue::CACHE) != 0; }
+    bool IsPermanentCached() const { return (uFlags & ActorValue::CACHE_PERMANENT) != 0; }
 };
 
 class ModBaseActorValueFunctor

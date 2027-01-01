@@ -288,7 +288,7 @@ bool Script::CurrentFurnitureHasKeywordConditionFunction(ConditionCheckParams& a
     if (arData.pActionRef && apParam1) {
         // Only an actor can occupy furniture.
         TESObjectREFR* pRef = arData.pActionRef;
-        Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+        Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
         if (pActor && pActor->pCurrentProcess) {
             // Ask the process for the handle of the furniture the actor occupies; which of its two getters answers
             // depends on the actor state flags at bits 18 and 19. Each getter fills a buffer of its own.
@@ -306,7 +306,7 @@ bool Script::CurrentFurnitureHasKeywordConditionFunction(ConditionCheckParams& a
                 LookupRefByHandle(*reinterpret_cast<const BSPointerHandle<TESObjectREFR>*>(puiHandle)));
             if (spref) {
                 // The result is 1 when the parameter is a keyword (form type 4) and the furniture has it.
-                if (static_cast<TESForm*>(apParam1)->cFormType == 4
+                if (static_cast<TESForm*>(apParam1)->cFormType == KYWD_ID
                     && spref->keywordFormBase.HasKeyword(static_cast<BGSKeyword*>(apParam1), 0))
                     afReturnValue = 1.0f;
             }
@@ -839,7 +839,7 @@ class Actor;
 class TESObjectREFR
 {
 public:
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
     char pad00[0x1a];
     unsigned char cFormType;
 };
@@ -930,7 +930,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     bool IsFurniture() const;
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 
     char pad30[0xe0 - 0x30];
     TESFurniture* pBaseObject;
@@ -1072,7 +1072,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     bool IsFurniture() const;
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 
     char pad30[0xe0 - 0x30];
     TESFurniture* pBaseObject;

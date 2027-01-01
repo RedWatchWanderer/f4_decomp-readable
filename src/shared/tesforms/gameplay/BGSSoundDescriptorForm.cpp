@@ -16,6 +16,7 @@
 #include "types/BSAudioManager.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1404bea90  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:121
 // A form that describes a sound; only the fields this constructor writes.
@@ -46,7 +47,7 @@ BGSSoundDescriptorForm::BGSSoundDescriptorForm()
     this->vtable = BGSSoundDescriptorForm_vftable_TESForm;
     this->field20 = BGSSoundDescriptorForm_vftable_BSISoundDescriptor;
     this->pImpl = 0;
-    this->cFormType = 0x84;
+    this->cFormType = SNDR_ID;
 }
 
 // @f4 0x1404bead0  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:127
@@ -504,7 +505,7 @@ void* BGSSoundDescriptorForm_InitSDM(void) {
 // Returns the fixed size of the buffer this class family allocates.
 int32_t BGSSoundDescriptorForm_GetClassFormType()
 {
-    return 0x84;
+    return SNDR_ID;
 }
 
 // @f4 0x1404bf060  shared/tesforms/gameplay/BGSSoundDescriptorForm.cpp:274
@@ -1360,7 +1361,7 @@ enum class ENUM_FORM_ID;
 // src: BGSSoundDescriptorForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSSoundDescriptorFormFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x84);
+    return static_cast<ENUM_FORM_ID>(SNDR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundDescriptorForm_132_GetFormID
 

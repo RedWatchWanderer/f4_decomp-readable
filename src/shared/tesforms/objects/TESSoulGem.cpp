@@ -7,6 +7,9 @@
 #include "TESForm.h"
 #include <new>
 #include "shared/IFormFactory.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
+#include "enums/SOUL_LEVEL.h"
 
 // @f4 0x14035b650  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -148,7 +151,7 @@ TESSoulGem* TESSoulGem_ctor(TESSoulGem* gem)
     gem->componentVtable128 = &TESSoulGem_vftable_BaseFormComponent;
     gem->componentVtable130 = &TESSoulGem_vftable_IKeywordFormBase;
     gem->componentVtable148 = &TESSoulGem_vftable_BGSFeaturedItemMessage;
-    gem->cFormType = 0x36;
+    gem->cFormType = SLGM_ID;
     gem->pLinkedSoulGem = 0;
     gem->cCurrentSoul = 0;
     gem->cSoulCapacity = 0;
@@ -474,19 +477,19 @@ extern uint32_t TESSoulGem_iSoulLevelValueGrand_uValue_str;
 uint32_t GetConfiguredCategoryValue(uint32_t aeVal) {
   uint32_t value = 0;
   switch (aeVal) {
-  case 1:
+  case SOUL_PETTY:
     value = TESSoulGem_iSoulLevelValuePetty_uValue_str;
     break;
-  case 2:
+  case SOUL_LESSER:
     value = TESSoulGem_iSoulLevelValueLesser_uValue_str;
     break;
-  case 3:
+  case SOUL_COMMON:
     value = TESSoulGem_iSoulLevelValueCommon_uValue_str;
     break;
-  case 4:
+  case SOUL_GREATER:
     value = TESSoulGem_iSoulLevelValueGreater_uValue_str;
     break;
-  case 5:
+  case SOUL_GRAND:
     value = TESSoulGem_iSoulLevelValueGrand_uValue_str;
     break;
   default:
@@ -809,7 +812,7 @@ enum class ENUM_FORM_ID;
 // src: TESSoulGem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESSoulGemFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x36);
+    return static_cast<ENUM_FORM_ID>(SLGM_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESSoulGem_54_GetFormID
 
@@ -833,7 +836,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESSoulGem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESSoulGemFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_INVALID);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESSoulGem_54_97_9_GetObjectCategory
 
@@ -863,7 +866,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<TESSoulGem, 54, 97, 9>::GetObjectType() const
 {
-    return 97;
+    return OBJECT_SOUL_GEM;
 }
 
 // @f4 0x1429ca3d0  shared/tesforms/objects/TESSoulGem.cpp:30

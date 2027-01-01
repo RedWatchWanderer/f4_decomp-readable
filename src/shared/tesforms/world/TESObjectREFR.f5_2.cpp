@@ -12,6 +12,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "types/NiCamera.h"
 #include "types/BGSPrimitive.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1404070d0  shared/tesforms/world/TESObjectREFR.cpp:7517
 namespace ns_TESObjectREFR_InitHavokForAcousticSpace {
@@ -278,11 +279,11 @@ void InitHavokForAcousticSpace(TESObjectREFR* self)
     body.m_materialId = hknpMaterialId(systemData->m_materials.getSize());
 
     hknpMaterial& material = systemData->m_materials.expandOne();
-    material.m_triggerType = 1;
+    material.m_triggerType = ::hknpMaterial::TRIGGER_TYPE_BROAD_PHASE;
     if (NiPoint3::ZERO.x != self->data.Angle.x || NiPoint3::ZERO.y != self->data.Angle.y ||
         NiPoint3::ZERO.z != self->data.Angle.z)
     {
-        material.m_triggerType = 2;
+        material.m_triggerType = ::hknpMaterial::TRIGGER_TYPE_NARROW_PHASE;
         material.m_triggerManifoldTolerance = 0.1f;
     }
     material.synchronizeFlags();
@@ -305,7 +306,7 @@ void InitHavokForAcousticSpace(TESObjectREFR* self)
     {
         WorldLock lock(world);
         hknpBSWorld* physicsWorld = world->world;
-        hknpEventSignal& event = hknpWorld_getEventSignal_hknpBodyId(physicsWorld, 0, object->GetBodyId());
+        hknpEventSignal& event = hknpWorld_getEventSignal_hknpBodyId(physicsWorld, hknpEventType::TRIGGER, object->GetBodyId());
         hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&event, BGSAcousticSpaceListener::ContactEvent, "AcousticSpace");
     }
 }

@@ -48,6 +48,8 @@
 #include "types/ExtraDataList.h"
 #include "types/TESFullName.h"
 #include "TESObjectREFR.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140335c80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectBOOK_lambda_3917b636_operator_call {
@@ -302,7 +304,7 @@ TESObjectBOOK* TESObjectBOOK::TESObjectBOOK_ctor()
     part160.field00 = TESObjectBOOK_vftable_BGSFeaturedItemMessage;
 
     part190.TESDescription_ctor();
-    cFormType = 0x1e;
+    cFormType = BOOK_ID;
     values170.Clear();
     pInventoryModel = 0;
     TESForm_InitializeData();
@@ -797,7 +799,7 @@ void    BGSKeywordForm_Load(void* keywords, TESFile* file);
 
 bool TESObjectBOOK::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x1e)
+    if (TESFile_GetTESForm(apFile) != BOOK_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
@@ -2651,7 +2653,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectBOOK factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectBOOKFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x1e);
+    return static_cast<ENUM_FORM_ID>(BOOK_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectBOOK_30_GetFormID
 
@@ -2692,7 +2694,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectBOOK factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectBOOKFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectCategory
 
@@ -2716,7 +2718,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, TESObjectBOOK factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(2);
+    return static_cast<OBJECT_TYPE>(OBJECT_BOOK);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectBOOK_30_2_1_GetObjectType
 
@@ -2767,9 +2769,9 @@ bool OLD_DATA_IsFlagSet(uint8_t* flags, uint32_t aeFlag)
 bool IsInitialEvenOperation(uint32_t aeFlag) {
   bool bisTeachingFlag = false;
   switch (aeFlag) {
-  case 0:
-  case 2:
-  case 4:
+  case OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE:
+  case OBJ_BOOK::BOOKFLAG_TEACHES_SPELL:
+  case OBJ_BOOK::BOOKFLAG_ADDS_PERK:
     bisTeachingFlag = true;
   }
   return bisTeachingFlag;
@@ -3196,9 +3198,9 @@ void OBJ_BOOK_SetFlag(OBJ_BOOK* flags, int32_t mode, bool enable);
 
 void OBJ_BOOK::TurnOffTeachingFlagsExcept(int32_t aeException)
 {
-    for (int32_t eflag = 0; eflag < 5; ++eflag)
+    for (int32_t eflag = OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE; eflag < 5; ++eflag)
     {
-        if ((eflag == 0 || eflag == 2 || eflag == 4) && eflag != aeException)
+        if ((eflag == OBJ_BOOK::BOOKFLAG_ADVANCES_ACTOR_VALUE || eflag == OBJ_BOOK::BOOKFLAG_TEACHES_SPELL || eflag == OBJ_BOOK::BOOKFLAG_ADDS_PERK) && eflag != aeException)
             OBJ_BOOK_SetFlag(this, eflag, false);
     }
 }

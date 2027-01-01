@@ -26,6 +26,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSScaleformRenderer.h"
 #include "types/NiNode.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1401dc830  shared/misc/LocalMap.cpp:219
 namespace ns_LocalMapCamera_ctor {
@@ -608,7 +609,7 @@ public:
     char cellData[0x44];
     unsigned char cCellState;
     unsigned char GetState() const { return cCellState; }
-    bool IsAttached() const { return GetState() == 8; }
+    bool IsAttached() const { return GetState() == ::TESObjectCELL::CS_ATTACHED; }
     static void GetOverlappedCells(const NiPoint3&, const NiPoint3&, OverlappedCellArena&);
 };
 struct GridCell {

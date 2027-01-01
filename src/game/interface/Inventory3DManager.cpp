@@ -72,6 +72,7 @@
 #include "enums/BSVisit.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "types/nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
+#include "enums/BS_TASK_STATE.h"
 
 // @f4 0x141289b70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Inventory3DManager_lambda_3917b636_operator_call {
@@ -156,7 +157,7 @@ void BGSCreatedObjectManager_IncrementRef(void*, void*);
 void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TESForm* apItemBase, TESBoundObject* apModelObj, Object3* aspModel, float afBoundRadius)
 {
     apArg1->spItemBase = apItemBase;
-    if ((apItemBase != 0 && (TESForm_IsCreated(apItemBase, apItemBase, apModelObj, aspModel)) != 0) && apItemBase->cFormType == 0x30)
+    if ((apItemBase != 0 && (TESForm_IsCreated(apItemBase, apItemBase, apModelObj, aspModel)) != 0) && apItemBase->cFormType == ALCH_ID)
     {
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apItemBase);
     }
@@ -240,7 +241,7 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 	unsigned char created = TESForm_IsCreated(v2);
 	if ((unsigned char)created)
 	{
-	if (v2->cFormType == 0x30)
+	if (v2->cFormType == ALCH_ID)
 	{
 	BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, v2);
 	return;
@@ -696,7 +697,7 @@ void Inventory3DManager::Display()
     }
 
     nsInventory3DManager::NewInventoryMenuItemLoadTask* m_pObject = spLoadTask;
-    if (m_pObject != nullptr && m_pObject->eState == 5 && QueuedFile_GetAllChildrenFinished(m_pObject))
+    if (m_pObject != nullptr && m_pObject->eState == BS_TASK_STATE_COMPLETED && QueuedFile_GetAllChildrenFinished(m_pObject))
         Inventory3DManager_FinishItemLoadTask(this);
 
     for (unsigned int i = zero; i < LoadedModelsA.size; ++i)
@@ -839,7 +840,7 @@ struct LoadedInventoryModel {
         if (spModel)
             spModel->DecRefCount();
         TESForm *item = pItemBase;
-        if (item && TESForm_IsCreated(item) && item->cFormType == 0x30)
+        if (item && TESForm_IsCreated(item) && item->cFormType == ALCH_ID)
             BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(reinterpret_cast<AlchemyItem *>(item));
     }
 };
@@ -3852,7 +3853,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);

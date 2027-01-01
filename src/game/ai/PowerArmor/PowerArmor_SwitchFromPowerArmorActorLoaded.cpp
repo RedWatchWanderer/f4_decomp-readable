@@ -8,6 +8,7 @@
 #include "BSTSingletonImplicit.h"
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class ActorValueInfo;
 class AIProcess;
@@ -389,12 +390,12 @@ void SwitchFromPowerArmorActorLoaded(Actor& arWearer, PROCESS_TYPE aProcessTypeO
         {
             ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;
             BSAutoWriteLock kLock(&pExtraList->kExtraRWLock);
-            pExtraList->kExtraData.RemoveExtra(0xcd);
+            pExtraList->kExtraData.RemoveExtra(EXTRA_POWER_ARMOR_PRELOAD);
         }
         {
             ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;
             BSAutoWriteLock kLock(&pExtraList->kExtraRWLock);
-            pExtraList->kExtraData.RemoveExtra(0xce);
+            pExtraList->kExtraData.RemoveExtra(EXTRA_ANIM_GRAPH_PRELOAD);
         }
 
         RedoUndoLimbCrippledEffects(arWearer, true);

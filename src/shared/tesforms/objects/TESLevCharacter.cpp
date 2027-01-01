@@ -8,6 +8,9 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "fields/TESLevCharacter.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14031b6a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -344,7 +347,7 @@ struct AllocationContext
 };
 
 bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
-    if(TESFile_GetTESForm(apFile)!=46) return false;
+    if(TESFile_GetTESForm(apFile)!=LVLN_ID) return false;
     TESForm_LoadForm(this,apFile);
     typedef void (*ReadComponent)(TESLevCharacter*, TESFile*);
     typedef void (*SetEditorID)(TESLevCharacter*, const char*);
@@ -841,7 +844,7 @@ enum class ENUM_FORM_ID;
 // src: TESLevCharacter factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESLevCharacterFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x2e);
+    return static_cast<ENUM_FORM_ID>(LVLN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESLevCharacter_46_GetFormID
 
@@ -861,7 +864,7 @@ void* ConcreteFormFactory_TESLevCharacter_46_GetFormName(UnkObject* self) {
 // src: RTTI, virtual slot 6 of the ConcreteObjectFormFactory<VTESLevCharacter> vtable; a no-op stub that always returns zero.
 int ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectCategory()
 {
-    return 0;
+    return CATEGORY_ACTOR;
 }
 
 // @f4 0x14031c610  shared/formcomponents/TESForm.h:233
@@ -884,7 +887,7 @@ enum class OBJECT_TYPE;
 // src: TESLevCharacter factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESLevCharacterFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0xe);
+    return static_cast<OBJECT_TYPE>(OBJECT_LEVCHARACTER);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_GetObjectType
 

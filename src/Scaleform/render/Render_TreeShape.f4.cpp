@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1421dfba0  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_TreeShape_ContextImpl {
@@ -784,7 +785,7 @@ void TreeCacheShapeLayer::forceUpdateImages()
     {
         SorterShapeNode.ClearBundle();
         SorterShapeNode.Key = sk;
-        ComplexShape = (SorterShapeNode.Key.GetType() == 2);
+        ComplexShape = (SorterShapeNode.Key.GetType() == ::Scaleform::Render::SortKey_MeshProvider);
         pMeshKey = 0;
         if (pRoot && pParent)
             pRoot->AddToUpdate(pParent, 0x1000401);

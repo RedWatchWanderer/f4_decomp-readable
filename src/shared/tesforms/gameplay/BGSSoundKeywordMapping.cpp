@@ -41,6 +41,8 @@
 #include "types/BGSKeyword.h"
 #include "types/TESFullName.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402dad70  shared/tesforms/gameplay/BGSSoundKeywordMapping.cpp:31
 namespace ns_BGSSoundKeywordMapping_ctor {
@@ -2771,7 +2773,7 @@ enum class ENUM_FORM_ID;
 // src: BGSSoundKeywordMapping factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSSoundKeywordMappingFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x94);
+    return static_cast<ENUM_FORM_ID>(KSSM_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundKeywordMapping_148_GetFormID
 
@@ -2870,7 +2872,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSSoundKeywordMapping factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSSoundKeywordMappingFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_AUDIO);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundKeywordMapping
 
@@ -2890,7 +2892,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSSoundKeywordMapping factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(115);
+    return static_cast<OBJECT_TYPE>(OBJECT_KEYWORD_SOUND_MAPPING);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundKeywordMapping_148_115_8_GetObjectType
 

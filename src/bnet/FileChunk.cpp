@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <chrono>
 #include <vector>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1425de040
 uint64_t bnet_FileChunk_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4, uint64_t arg5, uint64_t arg6)
@@ -112,9 +113,9 @@ uint64_t bnet_FileChunk_GetNextChunk(Context* context, void* arg, void* tag)
     GuardLock lock(context->guard);
 
     if (context->flag)
-        return 0x17000000000002ULL;
+        return bnet::IllegalFileOperation;
     if (!context->target)
-        return 0x17000000000000ULL;
+        return bnet::InvalidDownloader;
 
     context->flag = 1;
     return context->target->invoke(arg, tag);

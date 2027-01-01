@@ -334,7 +334,7 @@ struct hkpSetLocalRotationsConstraintAtom
 
 hkpSetLocalRotationsConstraintAtom* hkpSetLocalRotationsConstraintAtom_ctor(hkpSetLocalRotationsConstraintAtom* apArg1)
 {
-    apArg1->m_type = 4;
+    apArg1->m_type = hkpConstraintAtom::TYPE_SET_LOCAL_ROTATIONS;
     return apArg1;
 }
 }   // namespace ns_hkpSetLocalRotationsConstraintAtom_ctor

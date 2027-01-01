@@ -20,6 +20,8 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402d25a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInstanceNamingRules_lambda_3917b636_operator_call {
@@ -1513,7 +1515,7 @@ int BGSInstanceNamingRules_lambda_eec7ad35_operator_call(RulePieceVisit* apVisit
 int BGSInstanceNamingRules_lambda_24a47a5a_operator_call(TESForm* apForm, BGSInstanceNamingRules* apRules)
 {
     unsigned int uiCurrentPiece = 0;
-    if (apRules != nullptr && apRules->cFormType == 0x93)
+    if (apRules != nullptr && apRules->cFormType == INNR_ID)
     {
         BGSInstanceNamingRules* pInr = apRules;
         do
@@ -2161,7 +2163,7 @@ uint32_t EventGroups::BSTArray_ForEach_lambda_76c3c6ee(const EventHandle& event)
     {
         begin->group.Visit(*event.event);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1402d4ba0  bscore/BSTArray.h:712
@@ -3212,7 +3214,7 @@ enum class ENUM_FORM_ID;
 // src: BGSInstanceNamingRules factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSInstanceNamingRulesFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x93);
+    return static_cast<ENUM_FORM_ID>(INNR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSInstanceNamingRules_147_GetFormID
 
@@ -3249,7 +3251,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSInstanceNamingRules factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSInstanceNamingRulesFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSInstanceNamingRules
 
@@ -3271,7 +3273,7 @@ enum class OBJECT_TYPE;
 // src: BGSInstanceNamingRules factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSInstanceNamingRulesFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x72);
+    return static_cast<OBJECT_TYPE>(OBJECT_INSTANCE_NAMING);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSInstanceNamingRules_147_114_4_GetObjectType
 

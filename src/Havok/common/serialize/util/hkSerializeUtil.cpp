@@ -17,6 +17,8 @@
 #include "types/hkClass.h"
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataObjectImpl.h"
+#include "enums/hkSerializeUtil_ErrorDetails_ErrorID.h"
+#include "enums/hkSerializeUtil_FormatType.h"
 
 // @f4 0x1415007d0  Havok/common/serialize/util/hkSerializeUtil.cpp:397
 namespace ns_hkSerializeUtil_LoadOptions_getClassNameRegistry {
@@ -309,7 +311,7 @@ namespace hkSerializeUtil {
         int m_pad;
         hkStringPtr defaultMessage;
         inline void raise(int errId, const char* msg) {
-            if (id == 0) {
+            if (id == ::hkSerializeUtil::ErrorDetails_ErrorID::ERRORID_NONE) {
                 id = errId;
                 defaultMessage = msg;
             }
@@ -375,7 +377,7 @@ extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamR
     hkSerializeUtil::detectFormat(streamIn, details, errorOut);
 
     switch (details.m_formatType) {
-    case 2:
+    case ::hkSerializeUtil::FORMAT_PACKFILE_BINARY:
         if (details.m_layoutRules.m_bytesInPointer == hkStructureLayout_HostLayoutRules.m_bytesInPointer &&
             details.m_layoutRules.m_littleEndian == hkStructureLayout_HostLayoutRules.m_littleEndian &&
             details.m_layoutRules.m_reusePaddingOptimization == hkStructureLayout_HostLayoutRules.m_reusePaddingOptimization &&
@@ -392,16 +394,16 @@ extern "C" hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamR
         } else {
             return hkSingleton_hkSerializeDeprecated_s_instance->loadOldPackfileOnHeap(streamIn, &details, errorOut);
         }
-    case 3:
+    case ::hkSerializeUtil::FORMAT_PACKFILE_XML:
         return hkSingleton_hkSerializeDeprecated_s_instance->loadOldPackfileOnHeap(streamIn, &details, errorOut);
-    case 4: {
+    case ::hkSerializeUtil::FORMAT_TAGFILE_BINARY: {
         hkDataWorldDict world;
         if (loadBinaryTagfileIntoWorld(streamIn, &world, errorOut, classReg) == HK_SUCCESS) {
             return hkDataObjectUtil::toObjectWithRegistry(world.getContents(), classReg, typeReg, 1);
         }
         return 0;
     }
-    case 5: {
+    case ::hkSerializeUtil::FORMAT_TAGFILE_XML: {
         hkDataWorldDict world;
         if (loadXmlTagfileIntoWorld(streamIn, &world, errorOut, classReg) == HK_SUCCESS) {
             return hkDataObjectUtil::toObjectWithRegistry(world.getContents(), classReg, typeReg, 1);

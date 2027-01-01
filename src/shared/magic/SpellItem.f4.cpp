@@ -150,7 +150,7 @@ SpellItem::SpellItem()
     data.uiFlags = 0;
     data.eSpellType = MagicSystem::SPELL;
     data.fChargeTime = 0.0f;
-    data.eCastingType = 3;
+    data.eCastingType = MagicSystem::CASTING_COUNT;
     data.eDelivery = MagicSystem::DELIVERY_COUNT;
     data.fRange = 0.0f;
     data.pCastingPerk = 0;

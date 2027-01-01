@@ -105,6 +105,7 @@
 #include "types/BGSKeywordForm.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESNPC.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -327,7 +328,7 @@ int MaterialVisitor::HeadPart_HideHeadPartFunctor_operator_call(MaterialNode* ap
         MaterialNode** end = apPart->Children().GetIterator(apPart->Children().count);
         while (child != end)
         {
-            if (doHideExtraHeadParts.HeadPart_HideHeadPartFunctor_operator_call(*child) != 1)
+            if (doHideExtraHeadParts.HeadPart_HideHeadPartFunctor_operator_call(*child) != BSContainer::Continue)
                 break;
             ++child;
         }
@@ -1422,7 +1423,7 @@ bool TESNPC_HasKeyword(const TESNPC* self, const BGSKeyword* apKeyword, const TB
         if (!(usesTemplate && self->tmpl && (bool)((self->tmpl->flags >> 9) & 1))) {
             if (FemaleKeyword_pForm && FemaleKeyword_pForm == apKeyword) {
                 bool female = (bool)((*(unsigned int*)(b - 0xf0) >> 19) & 1);
-                result = (TESActorBase_GetSex(b - 0x160) == 1) == !female;
+                result = (TESActorBase_GetSex(b - 0x160) == SEX_FEMALE) == !female;
             }
         }
     }
@@ -4222,7 +4223,7 @@ public:
 
 float TESNPC::GetSexFaceOffset()
 {
-    if (GetSex() == 0)
+    if (GetSex() == SEX_MALE)
         return -2.0f;
     return 2.0f;
 }
@@ -5221,14 +5222,14 @@ void TESNPC::UpdateAttachPointsFromRace(TESRace* apOldRace)
 
     if (apOldRace != 0) {
         for (uint32_t i = 0; i < apOldRace->AttachParents_uiSize; ++i) {
-            void* item = BGSKeyword_GetTypedKeywordByIndex(2, apOldRace->AttachParents_pArray[i]);
+            void* item = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, apOldRace->AttachParents_pArray[i]);
             BGSTypedKeywordValueArray_2_RemoveKeyword(&list228, item);
         }
     }
 
     if (prace != 0) {
         for (uint32_t i = 0; i < prace->AttachParents_uiSize; ++i) {
-            void* item = BGSKeyword_GetTypedKeywordByIndex(2, prace->AttachParents_pArray[i]);
+            void* item = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, prace->AttachParents_pArray[i]);
             BGSTypedKeywordValueArray_2_AddKeyword(&list228, item);
         }
     }
@@ -6201,7 +6202,7 @@ extern "C" void* TESNPC_GetObjectVoiceType(TESNPC* self)
 {
     void* pretvoice = nullptr;
     if (self->iFormID == 7) {
-        if (TESActorBase_GetSex(self) == 1) {
+        if (TESActorBase_GetSex(self) == SEX_FEMALE) {
             BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
             void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
             pretvoice = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x88);
@@ -12287,7 +12288,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::TESNPC_lambda_b05b8bcf_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -15240,7 +15241,7 @@ int AddNpcsToListFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && AddNpcsToListFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && AddNpcsToListFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -16504,7 +16505,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_3816f566(Source* source, 
 {
     for (uint32_t i = 0; i < source->count; ++i)
     {
-        uint64_t value = BGSKeyword_GetTypedKeywordByIndex(2, source->values[i]);
+        uint64_t value = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, source->values[i]);
         BGSTypedKeywordValueArray_2_RemoveKeyword(&aFunc->unknown000->unknown228, value);
     }
 }
@@ -16536,7 +16537,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_82f0185d(Source* source, 
 {
     for (uint32_t i = 0; i < source->count; ++i)
     {
-        uint64_t value = BGSKeyword_GetTypedKeywordByIndex(2, source->values[i]);
+        uint64_t value = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, source->values[i]);
         BGSTypedKeywordValueArray_2_AddKeyword(&aFunc->unknown000->unknown228, value);
     }
 }
@@ -20258,7 +20259,7 @@ int BSTHashMapBase_CopyKV_operator_call_BGSCharacterMorph(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_uint_BGSCharacterMorph_Transform_BSTScatterTableHeapAllocator(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1405cd110  shared/formcomponents/TESForm.h:1147
@@ -20468,7 +20469,7 @@ int Collector::TESNPCHelper_MergeHeadPartsFunctor_operator_call(void* apPart)
             void** last = part->end();
             for (; it != last; ++it)
             {
-                if (doMergeExtraParts.TESNPCHelper_MergeHeadPartsFunctor_operator_call(*it) != 1)
+                if (doMergeExtraParts.TESNPCHelper_MergeHeadPartsFunctor_operator_call(*it) != BSContainer::Continue)
                     break;
             }
         }

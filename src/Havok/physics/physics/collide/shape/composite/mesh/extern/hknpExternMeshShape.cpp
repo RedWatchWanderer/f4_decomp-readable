@@ -73,7 +73,7 @@ public:
         : hknpShape(flag)
     {
         if (flag.m_finishing)
-            m_flags |= 4;
+            m_flags |= ::hknpShape::IS_COMPOSITE_SHAPE;
     }
     virtual ~hknpCompositeShape();
 };
@@ -552,5 +552,5 @@ void* hknpExternMeshShape::hknpExternMeshShape_scalar_deleting_dtor(unsigned int
 // Source: Havok/Physics/Physics/Collide/Shape/Composite/Mesh/Extern/hknpExternMeshShape.cpp
 int hknpExternMeshShape_getType()
 {
-    return 6;
+    return hknpShapeType::EXTERN_MESH;
 }

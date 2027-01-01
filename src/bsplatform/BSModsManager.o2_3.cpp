@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <algorithm>
 #include <cstring>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1425947f0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:573
 extern void* bnet_Logger_s_logFct;
@@ -51,7 +52,7 @@ void DynFixedString::Append(const char* pSrc, size_t count) {
         }
     } else if (count != 0) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
     }
 }

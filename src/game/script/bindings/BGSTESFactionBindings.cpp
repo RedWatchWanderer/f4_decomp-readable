@@ -18,6 +18,10 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 #include "types/PlayerCharacter.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSStorageDefs.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x1413e9df0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESFactionBindings_lambda_3917b636_operator_call {
@@ -163,13 +167,13 @@ Out* GameScript_SendPlayerToJailFunctor_operator_call(Request* request, Out* out
 {
     TESForm* pform = TESForm_GetFormByNumericID(request->formId);
     if (pform != 0) {
-        if (pform->cFormType == 0xe) {
+        if (pform->cFormType == FACT_ID) {
             uint8_t flags = request->flags;
             Dispatcher* dispatcher = pPlayer_2;
             DispatcherVtable* vtbl = dispatcher->vtbl;
             vtbl->unk6d0(dispatcher, pform, (flags & 1) != 0, ((flags >> 1) & 1) != 0);
         } else {
-            GameScript_LogFormError_TESForm(pform, "is not a faction and so the player can't be sent to its jail", request->data, request->count, 2);
+            GameScript_LogFormError_TESForm(pform, "is not a faction and so the player can't be sent to its jail", request->data, request->count, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         uint32_t id = request->count;
@@ -249,7 +253,7 @@ bool SendPlayerToJailFunctor::SaveImpl(BSStorage& arStorage)
         uint8_t value = byteValue;
         if (arStorage.UseStreamBuffer && arStorage.upStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != BSStorageDefs::NONE)
                 return false;
             StreamBuffer* buffer = arStorage.upStreamBuffer;
             *buffer->pHead = value;
@@ -1631,7 +1635,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, SendPl
 SendPlayerToJailFunctorFactory* SendPlayerToJailFunctorFactory_Construct(SendPlayerToJailFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SendPlayerToJailFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x12, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_SendPlayerToJailFunctor
@@ -2200,7 +2204,7 @@ void GameScript_DelayFunctorFactory_dtor(SendPlayerToJailFunctorFactory* factory
 void SendPlayerToJailFunctorFactory_Destruct(SendPlayerToJailFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SendPlayerToJailFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x12);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_SendPlayerToJailFunctor
@@ -2250,7 +2254,7 @@ void GameScript_DelayFunctorFactory_dtor(SendPlayerToJailFunctorFactory* factory
 SendPlayerToJailFunctorFactory* SendPlayerToJailFunctorFactory_ScalarDeletingDestructor(SendPlayerToJailFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SendPlayerToJailFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x12);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3371,7 +3375,7 @@ class SendPlayerToJailFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const SendPlayerToJailFunctor*)
 {
-    return 18;
+    return ::GameScript::DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL;
 }
 }
 }   // namespace ns_GameScript_SendPlayerToJailFunctor_GetType
@@ -3869,7 +3873,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_0(BSScript::Variab
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3963,7 +3967,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESFaction, void, bool>::Callback callback, bool arg1,
@@ -4102,11 +4106,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_int_bool(BSScript:
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 static inline int32_t UnpackInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? v->value.i : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? v->value.i : 0;
 }
 
 namespace BSScript {
@@ -4183,7 +4187,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -4260,7 +4264,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESFaction_bool_0_BGSTESFacti
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -4338,7 +4342,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESFaction(BSScript::Variable
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -4511,7 +4515,7 @@ void atexit_GameScript_sSendPlayerToJailFunctorFactory();
 
 void init_GameScript_sSendPlayerToJailFunctorFactory()
 {
-    GameScript_DelayFunctorFactory_RegisterFactory(0x12, sSendPlayerToJailFunctorFactory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SEND_PLAYER_TO_JAIL, sSendPlayerToJailFunctorFactory);
     atexit_atonexit(atexit_GameScript_sSendPlayerToJailFunctorFactory);
 }
 }   // namespace ns_init_GameScript_sSendPlayerToJailFunctorFactory

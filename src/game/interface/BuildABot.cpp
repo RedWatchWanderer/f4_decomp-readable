@@ -92,6 +92,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409e6d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BuildABot_lambda_3917b636_operator_call {
@@ -828,7 +829,7 @@ void BuildABot::ModTreeNode::RebuildChildArray()
     {
         for (unsigned int i = 0; i < mod->AttachParents.uiSize; ++i)
         {
-            BGSKeyword* keyword = BGSKeyword_GetTypedKeywordByIndex(2, mod->AttachParents.pArray[i].KeywordIndex);
+            BGSKeyword* keyword = BGSKeyword_GetTypedKeywordByIndex(::BGSKeyword::AttachPoint, mod->AttachParents.pArray[i].KeywordIndex);
             if (keyword != nullptr)
                 BuildABot_ModTreeNode_AddChild(this, keyword, this->ucIndex, true);
         }
@@ -1979,8 +1980,8 @@ Node* BuildABot_ModTreeNode_AddChild(Node*, void*, uint8_t, bool);
 
 int BuildABot_lambda_c0f20f60_operator_call(Holder* holder, Form* arModAndIdx)
 {
-    if (BGSKeyword_GetTypedKeywordByIndex(2, arModAndIdx->m0->mC0) == RobotWorkBench_TorsoKeyword_pForm ||
-        BGSKeyword_GetTypedKeywordByIndex(2, arModAndIdx->m0->mC0) == RobotWorkBench_LegsKeyword_pForm)
+    if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arModAndIdx->m0->mC0) == RobotWorkBench_TorsoKeyword_pForm ||
+        BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arModAndIdx->m0->mC0) == RobotWorkBench_LegsKeyword_pForm)
     {
         if (*holder->m0 == nullptr)
         {
@@ -1991,7 +1992,7 @@ int BuildABot_lambda_c0f20f60_operator_call(Holder* holder, Form* arModAndIdx)
         }
         if (BGSConstructibleObject_FindRecipe(arModAndIdx->m0) != nullptr)
         {
-            void* keyword = BGSKeyword_GetTypedKeywordByIndex(2, arModAndIdx->m0->mC0);
+            void* keyword = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arModAndIdx->m0->mC0);
             Node* child = BuildABot_ModTreeNode_AddChild(*holder->m0, keyword, arModAndIdx->m8, false);
             int index = -1;
             uint32_t count = child->m30;
@@ -2005,7 +2006,7 @@ int BuildABot_lambda_c0f20f60_operator_call(Holder* holder, Form* arModAndIdx)
             TESForm* tesForm = arModAndIdx->m0;
             for (uint32_t i = 0; i < tesForm->mA8; ++i)
             {
-                void* childKeyword = BGSKeyword_GetTypedKeywordByIndex(2, tesForm->mA0[i]);
+                void* childKeyword = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, tesForm->mA0[i]);
                 if (childKeyword != nullptr)
                     BuildABot_ModTreeNode_AddChild(child, childKeyword, 0, true);
             }
@@ -2363,7 +2364,7 @@ void ChangeRace(Actor& arRobot)
                     arRobot.UpdateMagic(0.0f);
                     arRobot.SwitchRace((TESRace*)pRace, false, false);
                     arRobot.pCurrentProcess->Clear3DUpdateFlag(RESET_3D_SKIN);
-                    arRobot.pExtraList->RemoveExtra(0xba);
+                    arRobot.pExtraList->RemoveExtra(EXTRA_INSTANCE_DATA);
                     arRobot.pExtraList->CreateInstanceData(arRobot.pObjectReference, true);
                     arRobot.SetScale(1.0f);
                     arRobot.Reset3D(false, 0, false, 4);
@@ -2827,14 +2828,14 @@ void BuildABot::FillModSwapData(Unknown_Array& arReplacementA, const BGSListForm
     for (uint32_t i = 0; i < count; ++i) {
         const TESForm* poriginalMod = arOriginalModList.GetItemAtIndex(i);
         const TESForm* replacement = arReplacementModList.GetItemAtIndex(i);
-        if (poriginalMod && poriginalMod->cFormType == 0x90) {
+        if (poriginalMod && poriginalMod->cFormType == OMOD_ID) {
             if (replacement) {
-                if (replacement->cFormType == 0x5e) {
+                if (replacement->cFormType == FLST_ID) {
                     Unknown_AddReplacement addReplacement;
                     addReplacement.replacements = &arReplacementA;
                     addReplacement.original = &poriginalMod;
                     static_cast<const BGSListForm*>(replacement)->ForEachInList(addReplacement);
-                } else if (replacement->cFormType == 0x90) {
+                } else if (replacement->cFormType == OMOD_ID) {
                     arReplacementA.Add(Unknown_Tuple(poriginalMod->iFormID, replacement->iFormID));
                 }
             } else {
@@ -3432,10 +3433,10 @@ void BGSObjectInstanceExtra_AddMod(void* target, Mod* form, uint8_t flag, bool a
 
 int BuildABot_lambda_afbc0fb9_operator_call(Context* context, Mod* arMod, uint8_t aIndex)
 {
-    if (!BGSKeyword_GetTypedKeywordByIndex(2, arMod->unkC0))
+    if (!BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arMod->unkC0))
         return BSContainer::Continue;
 
-    void* resolved = BGSKeyword_GetTypedKeywordByIndex(2, arMod->unkC0);
+    void* resolved = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arMod->unkC0);
     void* list = BuildABot_FindModTreeNode_BGSKeyword(BuildABot_pModRootNode, resolved, aIndex);
     if (BuildABot_pCurrentModNode == list || list == 0)
         return BSContainer::Continue;
@@ -3596,7 +3597,7 @@ void BuildABot_SwapRace(TESObjectREFR& arRobot)
         return;
 
     BuildABot_pCurrentModNode = found;
-    BuildABot_ChangeRace(arRobot.cFormType == 0x41 ? &arRobot : 0);
+    BuildABot_ChangeRace(arRobot.cFormType == ACHR_ID ? &arRobot : 0);
     BuildABot_pCurrentModNode = saved;
 }
 }   // namespace ns_BuildABot_SwapRace
@@ -5115,7 +5116,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::BuildABot_lambda_6698172e_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -5173,7 +5174,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::BuildABot_lambda_89f2ec48_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -8172,7 +8173,7 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
         TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == 0x90) {
+        if (pListForm && pListForm->cFormType == OMOD_ID) {
             BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.original)->iFormID, pListForm->iFormID));
         }
     }
@@ -8443,7 +8444,7 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
         TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == 0x90) {
+        if (pListForm && pListForm->cFormType == OMOD_ID) {
             BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.original)->iFormID, pListForm->iFormID));
         }
     }
@@ -8560,7 +8561,7 @@ struct Cls {
 extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_375966a2(Cls* self, void* aFunc)
 {
     for (uint32_t i = 0; i < self->count; ++i) {
-        void* p = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
+        void* p = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->data[i]);
         if (p != nullptr) {
             void* owner = *static_cast<void**>(aFunc);
             BuildABot_ModTreeNode_AddChild(owner, p, *(static_cast<uint8_t*>(owner) + 0x4c), true);

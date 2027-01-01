@@ -391,7 +391,7 @@ void TESQuest::LoadAllChildData()
     }
     for (TESForm* pform : loadedformsA)
     {
-        if (pform->cFormType == 0x7e)
+        if (pform->cFormType == SCEN_ID)
             static_cast<BGSScene*>(pform)->CopyInheritedPhasesAndActions();
     }
 

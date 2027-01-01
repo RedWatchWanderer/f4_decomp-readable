@@ -223,7 +223,7 @@ uint32_t BGSInventoryList_InventoryWeightFunctor_operator_call(uint64_t arg1)
     const float callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
     const float value3 = *reinterpret_cast<const float*>(arg1 + 0x8);
     *reinterpret_cast<float*>(arg1 + 0x8) = (callResult1 + value3);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401ab280  shared/misc/BGSInventoryList.cpp:972
@@ -239,9 +239,9 @@ extern "C" uint32_t BGSInventoryList_IsQuestObjectFunctor_operator_call(BGSInven
 {
     if (*(uint64_t*)arItem == self->unk00) {
         self->unk0c = BGSInventoryItem_IsQuestObject(arItem, self->unk08);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401ab2c0  shared/misc/BGSInventoryList.cpp:986
@@ -1726,7 +1726,7 @@ void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* apItem, InventoryF
 
 __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aClosure, BGSInventoryItem* apItem)
 {
-    if (apItem->pObject == nullptr || apItem->pObject->cFormType != 34 || !BGSInventoryItem_IsEquipped_uint(apItem, false))
+    if (apItem->pObject == nullptr || apItem->pObject->cFormType != LIGH_ID || !BGSInventoryItem_IsEquipped_uint(apItem, false))
         return BSContainer::Continue;
 
     InventoryFunctors::HasExtraDataFunctor comparitor;
@@ -1917,12 +1917,12 @@ struct ItemVisitor {
 
 // Applies BGSInventoryItem_FindAndWriteStackData to items passing the filter.
 uint32_t ItemVisitor::BGSInventoryList_lambda_e0581ae2_operator_call(void** arItem) {
-    uint32_t eresult = 1;
+    uint32_t eresult = BSContainer::Continue;
     if (!*filter || (*filter)(*arItem, *data)) {
         uint32_t current = *id;
         BGSInventoryItem_FindAndWriteStackData(arItem, a, b, 0, &current);
         if (!*keepGoing) {
-            eresult = 0;
+            eresult = BSContainer::Stop;
         }
     }
     return eresult;
@@ -4741,7 +4741,7 @@ void BGSInventoryItem_SaveGame(void*, void*);
 int SaveGameFunctor_operator_call(void* apArg1, void* arItem)
 {
     BGSInventoryItem_SaveGame(arItem, *(void**)apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401b05c0

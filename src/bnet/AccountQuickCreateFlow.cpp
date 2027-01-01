@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <memory>
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x142652b00
 extern void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy(void*);
@@ -73,7 +74,7 @@ void AuthFlowState::StartAuthStep(void* unused, void* arg3, uint64_t arg4) {
     _bnet_impl_UniquePtrFactory_Create_bnet_BeamAuthResult pair(bnet_impl_Memory_New_BeamAuthResult_BeamUserData(field_190, arg3));
     if (!arg4) {
         fWeight = 0.67f;
-        bnet_AuthenticationFlow_OnBeamAuthenticated(this, field_128, &pair, 0x4000000000001ULL, field_1a0);
+        bnet_AuthenticationFlow_OnBeamAuthenticated(this, field_128, &pair, bnet::BeamLegalDocumentAcceptanceRequired, field_1a0);
     } else {
         fWeight = 1.0f;
         bnet_AuthenticationFlow_OnBeamAuthenticated(this, field_128, &pair, arg4, field_1a0);

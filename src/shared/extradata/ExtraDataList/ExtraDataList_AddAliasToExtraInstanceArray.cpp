@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "types/ExtraDataList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class MemoryManager;
 void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *a1,uint8_t *a2, uint8_t *a3);
@@ -31,7 +32,7 @@ void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *apQuest,u
     uint8_t *this_01;
 
     MemoryContextScope ctx0(0x5e);
-    this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(0x88)));
+    this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(EXTRA_ALIAS_INSTANCE_ARRAY)));
     if (this_00 == (uint8_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

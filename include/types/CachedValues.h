@@ -13,6 +13,27 @@ class BGSLoadFormBuffer;
 class CachedValues
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags
+    {
+        CVF_RADIUS = 1,
+        CVF_WIDTH,
+        CVF_LENGTH = 4,
+        CVF_DPS = 8,
+        CVF_MEDICINE_EFFECTIVENESS_MULT = 16,
+        CVF_EYE_LEVEL = 512,
+        CVF_CONDITION_PREVENTS_RUN = 16384,
+        CVF_FORWARD_LENGTH = 32768,
+        CVF_ACTOR_IS_GHOST = 0x100000,
+        CVF_HEALTH_DAMAGED = 0x200000,
+        CVF_ACTION_POINTS_DAMAGED = 0x400000,
+        CVF_STAMINA_DAMAGED = 0x800000,
+        CVF_RADS_DAMAGED = 0x1000000,
+        CVF_OWNER_IS_NPC = 0x2000000,
+        CVF_OWNER_IS_UNDEAD = 0x4000000,
+        CVF_OWNER_IS_IN_COMBATANT_FACTION = 0x8000000,
+    };
+
     void Revert();
     void SaveGame(BGSSaveFormBuffer *);
     bool IsDirty(int) const;

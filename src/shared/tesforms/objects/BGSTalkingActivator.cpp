@@ -13,6 +13,9 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "enums/BSContainer.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140305d60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTalkingActivator_lambda_3917b636_operator_call {
@@ -128,7 +131,7 @@ BGSTalkingActivator* BGSTalkingActivator_ctor(BGSTalkingActivator* activator)
     TESObjectACTI_ctor(activator);
     activator->formVtable = &BGSTalkingActivator_vftable_TESBoundAnimObject;
     activator->nameVtable = &BGSTalkingActivator_vftable_TESFullName;
-    activator->cFormType = 0x1c;
+    activator->cFormType = TACT_ID;
     activator->modelVtable = &BGSTalkingActivator_vftable_BGSModelMaterialSwap;
     activator->pVoiceType = 0;
     activator->destructionVtable = &BGSTalkingActivator_vftable_BGSDestructibleObjectForm;
@@ -869,7 +872,7 @@ enum class ENUM_FORM_ID;
 // src: BGSTalkingActivator factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSTalkingActivatorFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x1c);
+    return static_cast<ENUM_FORM_ID>(TACT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSTalkingActivator_28_GetFormID
 
@@ -910,7 +913,7 @@ bool TESObjectACTI::GetIgnoredBySandbox() const
 // Virtual slot 6 of the talking activator object form factory; returns zero.
 int ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectCategory()
 {
-	return 0;
+	return CATEGORY_ACTOR;
 }
 
 // @f4 0x140306bc0  shared/formcomponents/TESForm.h:233
@@ -933,7 +936,7 @@ enum class OBJECT_TYPE;
 // src: BGSTalkingActivator factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSTalkingActivatorFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x21);
+    return static_cast<OBJECT_TYPE>(OBJECT_TALKINGACTIVATOR);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTalkingActivator_28_33_0_GetObjectType
 

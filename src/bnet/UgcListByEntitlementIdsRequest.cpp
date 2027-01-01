@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <vector>
 #include "shared/BNetHttpResponse.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14263d140
 namespace ns_bnet_UgcListByEntitlementIdsRequest_ctor {
@@ -79,7 +80,7 @@ namespace bnet
 
     UgcListByEntitlementIdsRequest::UgcListByEntitlementIdsRequest(const Session* apSession, EntitlementIdList akIds,
         const char* apEndpoint, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(akIds, apEndpoint).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(::bnet::Ugc, apSession, BuildUrl(akIds, apEndpoint).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
@@ -139,7 +140,7 @@ struct UgcListByEntitlementIdsRequest : bnet_HttpRequest_ctor_UgcContent::Reques
 
 // src: RTTI
 UgcListByEntitlementIdsRequest::UgcListByEntitlementIdsRequest(const void* auth, const void* host, IdList ids, const void* entitlements, const void* extra)
-    : Request(6, host, BuildUrl(ids, entitlements).c_str(), 0, extra, false)
+    : Request(::bnet::Ugc, host, BuildUrl(ids, entitlements).c_str(), 0, extra, false)
 {
     *reinterpret_cast<void***>(this) = bnet_UgcListByEntitlementIdsRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey();

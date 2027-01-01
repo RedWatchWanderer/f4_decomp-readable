@@ -7250,7 +7250,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_3763d2dd(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_3763d2dd(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -7489,7 +7489,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_3763d2dd(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_3763d2dd(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }

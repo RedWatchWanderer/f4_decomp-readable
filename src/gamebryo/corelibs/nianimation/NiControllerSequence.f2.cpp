@@ -435,7 +435,7 @@ bool Deactivate(NiControllerSequence* sequence, float fEaseOutTime, bool bTransi
     if (fEaseOutTime > 0.0f) {
         sequence->m_fEndTime = fEaseOutTime;
         sequence->m_fStartTime = -FLT_MAX;
-        sequence->m_eState = bTransition ? 4 : 3;
+        sequence->m_eState = bTransition ? ::NiControllerSequence::TRANSSOURCE : ::NiControllerSequence::EASEOUT;
         return true;
     }
     if (sequence->m_fLastTime != -FLT_MAX) {

@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "types/BSInputEventQueue.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/INPUT_DEVICE.h"
 
 // @f4 0x141b2cfe0  bsdevices/BSInputEvent.cpp:22
 namespace ns_ButtonEvent_ctor_BSInputEvent {
@@ -102,7 +103,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 void ButtonEvent::Init(int aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs)
 {
     eDevice = aeDevice;
-    eHandled = 0;
+    eHandled = InputEvent::HR_UNHANDLED;
     _DeviceID = aDeviceID;
     iIDCode = aiButtonID;
     fValue = afValue;
@@ -157,9 +158,9 @@ struct MouseMoveEvent
 
 void MouseMoveEvent::MouseMoveEvent_Init(int aDeviceID, int aiInputX, int aiInputY)
 {
-    eDevice = 1;
+    eDevice = ID_MOUSE;
     _DeviceID = aDeviceID;
-    eHandled = 0;
+    eHandled = InputEvent::HR_UNHANDLED;
     iMouseInputX = aiInputX;
     iMouseInputY = aiInputY;
     BSFixedString_operator_assign(&name, EmptyString());
@@ -195,9 +196,9 @@ struct CursorMoveEvent {
 // CursorMoveEvent::Init // src: PDB 1.10.155
 void CursorMoveEvent::Init(int aDeviceID, int aiPosX, int aiPosY)
 {
-    eDevice = 1;
+    eDevice = ID_MOUSE;
     iDeviceID = aDeviceID;
-    eHandled = 0;
+    eHandled = InputEvent::HR_UNHANDLED;
     iCursorPosX = aiPosX;
     iCursorPosY = aiPosY;
 
@@ -258,9 +259,9 @@ struct ThumbstickEvent
 void ThumbstickEvent::ThumbstickEvent_Init(int aDeviceID, uint32_t aeID, float afXValue, float afYValue,
                                uint32_t aePrevDirection, uint32_t aeCurrentDir)
 {
-    eDevice = 2;
+    eDevice = ID_GAMEPAD;
     _DeviceID = aDeviceID;
-    eHandled = 0;
+    eHandled = InputEvent::HR_UNHANDLED;
     iIDCode = aeID;
     fXValue = afXValue;
     fYValue = afYValue;
@@ -288,7 +289,7 @@ struct KinectEvent {
 // src: reasoned; resets the event value, copies both names (BSFixedString_operator_assign) and clears the handled flag. Name unknown.
 void KinectEvent::Init(void* astrEventName, void* astrHeard)
 {
-    eHandled = 0;
+    eHandled = InputEvent::HR_UNHANDLED;
     BSFixedString_operator_assign(this->first, astrEventName);
     BSFixedString_operator_assign(this->second, astrHeard);
     bDisabled = false;
@@ -369,7 +370,7 @@ struct Node {
 
 extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t auiChar)
 {
-    Node* pevent = static_cast<Node*>(BSInputEventQueue_GetCachedEvent_CharacterEvent(self, 3, &self->unk788, 0xF));
+    Node* pevent = static_cast<Node*>(BSInputEventQueue_GetCachedEvent_CharacterEvent(self, IET_CHAR, &self->unk788, 0xF));
     if (pevent != nullptr) {
         pevent->f28 = auiChar;
         pevent->f08 = 0;

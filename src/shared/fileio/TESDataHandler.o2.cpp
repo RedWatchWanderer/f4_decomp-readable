@@ -33,6 +33,7 @@
 #include "types/PlayerRegionState.h"
 #include "TESObjectREFR.h"
 #include "shared/BSSystemFile.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140128760  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -3265,7 +3266,7 @@ public:
 uint64_t BSResource_Stream_Read_Object::BSResource_Stream_Read()
 {
     if (flags & 1)
-        return 8;
+        return BSResource::EC_UNSUPPORTED;
     return GetSize();
 }
 

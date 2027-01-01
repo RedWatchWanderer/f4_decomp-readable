@@ -24,6 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "enums/BSScript_BoundScript_DiffType.h"
 
 // @f4 0x1426fd2f0  bsscript/BSScriptBoundScript.cpp:120
 namespace ns_BSScript_BoundScript_SimpleValue_ctor_TypeInfo {
@@ -1138,7 +1139,7 @@ int32_t MergedBoundScript::GetDiffType()
     if (second != NULL)
     {
         if ((second->flags & 7) != result)
-            return 2;
+            return BSScript::BoundScript_DiffType::DIFF_INHERITED;
     }
     else if (first != NULL)
     {

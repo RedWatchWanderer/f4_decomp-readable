@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/ConsoleNativeUIMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/UIMessage.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
 
 // @f4 0x141263320  game/interface/menus/ConsoleNativeUIMenu.cpp:22
 namespace ns_ConsoleNativeUIMenu_ctor {
@@ -47,13 +48,13 @@ uint32_t ConsoleNativeUIMenu_ProcessMessage(char* self, char* arMessage)
                 uint32_t value7 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
                 if (value7 == 0x10) {
                     *((self + 0xE0)) = 1;
-                    return 2;
+                    return UIMR_PASS_ON;
                 }
-                return 0;
+                return UIMR_HANDLED;
             }
         }
     }
-    return 0;
+    return UIMR_HANDLED;
 }
 
 // @f4 0x1412633b0  bsmenu/tmenufactory.h:39

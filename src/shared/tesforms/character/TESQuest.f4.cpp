@@ -325,7 +325,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 // src: PC_PDB_2019 0x1405d4b60
 bool TESQuest::Load(TESFile *apFile) {
-  if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != 80)
+  if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != QUST_ID)
     return false;
   TESQuestStage *pNewStage = 0;
   TESQuestStageItem *item = 0;
@@ -5033,7 +5033,7 @@ void TESQuest::LoadAllChildDataForAllQuests()
 	{
 		if (!pForm)
 			continue;
-		if (pForm->cFormType != 0x50)  // the quest form type
+		if (pForm->cFormType != QUST_ID)  // the quest form type
 			continue;
 		TESQuest* pQuest = static_cast<TESQuest*>(pForm);
 		if (!BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetIsQuestStarted(pQuest))
@@ -5061,7 +5061,7 @@ void TESQuest::LoadAllChildDataForAllQuests()
 
 	for (TESForm* pForm : loadedformsA)
 	{
-		if (pForm->cFormType == 0x7e)  // the scene form type
+		if (pForm->cFormType == SCEN_ID)  // the scene form type
 			static_cast<BGSScene*>(pForm)->CopyInheritedPhasesAndActions();
 	}
 

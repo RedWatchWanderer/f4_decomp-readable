@@ -39,6 +39,7 @@
 #include "types/MagicItem.h"
 #include "types/SpellItem.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140e10680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Magic_lambda_3917b636_operator_call {
@@ -930,7 +931,7 @@ float Actor::Actor_CheckResistance(const MagicItem* apSpell, EffectItem* apEffec
         if (apSpell->GetSpellType() == 6)
         {
             EffectSetting* es = apEffect->pEffectSetting;
-            if (es && es->data_eCastingType == 0 && es->data_eDelivery == 0 && apSource && ((const TESObjectREFR*)(this - 0x110))->WearingObject(apSource, 0))
+            if (es && es->data_eCastingType == MagicSystem::CONSTANT_EFFECT && es->data_eDelivery == MagicSystem::SELF && apSource && ((const TESObjectREFR*)(this - 0x110))->WearingObject(apSource, 0))
                 return 1.0f;
         }
         if (apSpell->GetSpellType() != 8 || !apSpell->IsFood())
@@ -2801,7 +2802,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
                 unsigned int spellCount = actorBase->pSpellData->uiNumSpells;
                 for (unsigned int i = 0; i < spellCount; ++i)
                 {
-                    if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, actorBase->pSpellData->pSpellsA[i]) != 1)
+                    if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, actorBase->pSpellData->pSpellsA[i]) != BSContainer::Continue)
                         i = spellCount;
                 }
             }
@@ -2813,7 +2814,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
             unsigned int raceSpellCount = prace->pSpellData->uiNumSpells;
             for (unsigned int i = 0; i < raceSpellCount; ++i)
             {
-                if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, prace->pSpellData->pSpellsA[i]) != 1)
+                if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, prace->pSpellData->pSpellsA[i]) != BSContainer::Continue)
                     i = raceSpellCount;
             }
         }
@@ -2830,7 +2831,7 @@ void Actor::CastPermanentMagic(bool abActorBase, bool abEvery)
         MagicItem** end = this->addedSpells.end();
         for (; begin != end; ++begin)
         {
-            if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, *begin) != 1)
+            if (CastPermanentMagicFunctor_operator_call(&castPermanentMagic, *begin) != BSContainer::Continue)
                 break;
         }
 
@@ -4732,8 +4733,8 @@ extern "C" bool Actor_CanAddActiveEffect(const Actor* self)
 {
     uintptr_t base = reinterpret_cast<uintptr_t>(self) - 0x110;
     void* obj = reinterpret_cast<void*>(base);
-    if (Actor_GetProcessLevel(obj) != 0) {
-        if (Actor_GetProcessLevel(obj) != 1) {
+    if (Actor_GetProcessLevel(obj) != PROCESS_TYPE_HIGH) {
+        if (Actor_GetProcessLevel(obj) != PROCESS_TYPE_MIDDLE_HIGH) {
             return false;
         }
     }
@@ -11900,9 +11901,9 @@ int FindEquippedExtraFunctor_operator_call_Actor_Magic(HashLookupResult* query, 
     if (arEquippedItem->key == query->key)
     {
         BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor(arEquippedItem, query);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140e19ce0  game/ai/Actor_Magic.cpp:709

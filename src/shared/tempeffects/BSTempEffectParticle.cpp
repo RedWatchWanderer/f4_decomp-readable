@@ -483,7 +483,7 @@ BSTempEffectParticle* BSTempEffectParticle::Spawn(TESObjectCELL* apCell, float a
     float afScale, unsigned int auiFlags, NiAVObject* apFollowObject)
 {
     BSTempEffectParticle* particle = 0;
-    if (apCell && apCell->cCellState == 8 && apParticleFilename && *apParticleFilename)
+    if (apCell && apCell->cCellState == TESObjectCELL::CS_ATTACHED && apParticleFilename && *apParticleFilename)
     {
         ScopedMemoryContext context(0x3e);
         BSModelDB::ModelHandle hrpl;
@@ -1331,7 +1331,7 @@ static __forceinline int VisitNode(NiAVObjectScrapSet::Node *apNode, GravityVisi
   NiAVObjectScrapSet::Entry *pEntry = apNode->keys;
   NiAVObjectScrapSet::Node **ppChild = apNode->children;
   do {
-    if (*ppChild && BSTBTreePolicy_IterateNode_NiAVObject(*ppChild, arVisitor) != 1)
+    if (*ppChild && BSTBTreePolicy_IterateNode_NiAVObject(*ppChild, arVisitor) != BSContainer::Continue)
       return 0;
     if (arVisitor.pFunctor->BSTempEffectParticle_lambda_1b931a86_operator_call(pEntry->key) != 1)
       return 0;
@@ -1896,7 +1896,7 @@ void KeyTree::BSTScrapSet_NiAVObject_ForEach_lambda_1b931a86(TreeVisitor* arFunc
             TreeNode** child = node->children;
             void** key = node->keys;
             do {
-                if (*child && (*child)->BSTBTreePolicy_IterateNode_NiAVObject(&visitor) != 1) {
+                if (*child && (*child)->BSTBTreePolicy_IterateNode_NiAVObject(&visitor) != BSContainer::Continue) {
                     return;
                 }
                 if (BSTempEffectParticle_lambda_1b931a86_operator_call(visitor, *key) != 1) {

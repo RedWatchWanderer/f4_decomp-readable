@@ -715,7 +715,7 @@ BSContainer::ForEachResult ZoneActorVisitor::BGSBGSEncounterZoneBindings_lambda_
         TESObjectREFR* pRef = spref;
         if (!pRef->IsDisabled() && !pRef->IsDeleted())
         {
-            Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+            Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
             if (pActor && pActor->GetEncounterZone() == pZone && !pActor->IsDead(false) && (!*ppIncludeKeyword || pRef->GetLinkedRef(*ppIncludeKeyword))
                 && (!*ppExcludeKeyword || !pRef->GetLinkedRef(*ppExcludeKeyword)))
             {
@@ -1121,7 +1121,7 @@ BSContainer::ForEachResult CountZoneActorsFunctor::BGSBGSEncounterZoneBindings_l
         TESObjectREFR* pRef = spref;
         if (!pRef->IsDisabled() && !pRef->IsDeleted())
         {
-            Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+            Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
             if (pActor && pActor->GetEncounterZone() == pZone && !pActor->IsDead(false) && (!*ppIncludeKeyword || pRef->GetLinkedRef(*ppIncludeKeyword))
                 && (!*ppExcludeKeyword || !pRef->GetLinkedRef(*ppExcludeKeyword)))
             {

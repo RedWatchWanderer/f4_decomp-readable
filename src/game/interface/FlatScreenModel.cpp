@@ -11,6 +11,7 @@
 #include "types/UI.h"
 #include "types/NiCamera.h"
 #include "enums/Interface3D.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a01e60  game/interface/FlatScreenModel.cpp:66
 namespace ns_FlatScreenModel_dtor {
@@ -108,7 +109,7 @@ int FlatScreenModel::ProcessEvent(const void* event, void* source)
                 Interface3D_Renderer_Disable(prenderer);
         }
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a01fb0  game/interface/FlatScreenModel.cpp:100

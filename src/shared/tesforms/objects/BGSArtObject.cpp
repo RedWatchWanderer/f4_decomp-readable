@@ -8,6 +8,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "BSFixedString.h"
+#include "enums/BS_TASK_STATE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1402e5200  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -124,7 +126,7 @@ struct BGSArtObjectCloneTask {
 // True when the object has an owner and is in state 5.
 bool BGSArtObjectCloneTask::BGSArtObjectCloneTask_PollAvailableState() const
 {
-    return spClone && eState == 5;
+    return spClone && eState == BS_TASK_STATE_COMPLETED;
 }
 }   // namespace ns_BGSArtObjectCloneTask_PollAvailableState
 
@@ -1548,7 +1550,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSArtObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSArtObjectFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSArtObject_129_84_4_GetObjectCategory
 

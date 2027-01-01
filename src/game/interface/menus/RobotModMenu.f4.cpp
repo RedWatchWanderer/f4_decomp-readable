@@ -46,6 +46,8 @@
 #include "types/ExtraDataList.h"
 #include "types/BaseExtraList.h"
 #include "enums/BSContainer.h"
+#include "ActorValue.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140baad50  game/interface/menus/RobotModMenu.cpp:893
 namespace ns_RobotModMenu_FillModSlotList {
@@ -3192,7 +3194,7 @@ static __forceinline ResistValue* InsertDamagePosition(ResistArray& values, unsi
 
 class ActorValueInfo : public TESForm {
 public:
-    bool IsHidden() const { return (uFlags & 2) != 0; }
+    bool IsHidden() const { return (uFlags & ::ActorValue::DEPRECATED) != 0; }
 
     unsigned char actorValueData[0x14c];
     unsigned uFlags;
@@ -4674,7 +4676,7 @@ void RobotModMenu::ShowBaseBotConfirm(bool ModBuildConfirm) {
     BSExtraData* pExtra = 0;
     {
         BSAutoReadLock lock(pInv->Lock);
-        pExtra = pInv->Extra.GetExtraData(0x35);
+        pExtra = pInv->Extra.GetExtraData(EXTRA_OBJECTINSTANCE);
     }
 
     BSTArray<WorkbenchMenuBase::ModChoiceData, BSTArrayHeapAllocator> Mods;
@@ -5297,7 +5299,7 @@ struct PerkVisitor
 
 int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t aIdx, uint8_t acRank)
 {
-    if (BGSKeyword_GetTypedKeywordByIndex(2, arMod->kindId) == owner->kind && !(bool)((arMod->flags >> 7) & 1)) {
+    if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arMod->kindId) == owner->kind && !(bool)((arMod->flags >> 7) & 1)) {
         TESFullName* fullName = &arMod->fullName;
         const char* name = fullName->GetFullName();
         if (name && *name && *filter == aIdx) {
@@ -5310,7 +5312,7 @@ int PerkVisitor::RobotModMenu_lambda_3e9a314c_operator_call(Perk* arMod, uint8_t
 
             BSFixedString keyIdxPrefix;
             BSFixedString_ctor(&keyIdxPrefix);
-            GetPrefixForKeywordAndIndex(BGSKeyword_GetTypedKeywordByIndex(2, arMod->kindId), aIdx, &keyIdxPrefix, 0);
+            GetPrefixForKeywordAndIndex(BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, arMod->kindId), aIdx, &keyIdxPrefix, 0);
             char ptemp[0x104];
             memset(ptemp, 0, sizeof(ptemp));
             if (last && acRank > 1) {

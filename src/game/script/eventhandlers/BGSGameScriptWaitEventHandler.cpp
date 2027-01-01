@@ -15,6 +15,7 @@
 #include "shared/Member20_Object.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "BSFixedString.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x14147f7e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -329,7 +330,7 @@ void GameScript_WaitEventHandler_DumpEventInformationToLog(uint8_t* self, uint8_
     *(uint64_t*)(l78) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_lambda_231741e1_vftable;
     *(uint64_t*)((uint8_t*)l78 + 0x8) = (uint64_t)(uint8_t*)&h8;
     BSFixedString_ctor(((uint8_t*)l68));
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, ((uint8_t*)l78), 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, ((uint8_t*)l78), BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor(((uint8_t*)l68));
     BSScript_ICachedErrorMessage_dtor(((uint8_t*)l78));
     GameScript_Internal_BroadcastEventManager_DumpEventInformationToLog((self + 0x20), (uint8_t*)((*(uint64_t*)((uint8_t*)indentedPrefix + 0x40) != (uint64_t)0) ? *(uint64_t*)((uint8_t*)indentedPrefix + 0x40) : (uint64_t)""), str_wait, aObject, aScriptName, arLogger);

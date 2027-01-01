@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
+#include "enums/hkDisplayGeometryType.h"
 
 // @f4 0x141aabd00  Havok/common/visualize/shape/hkDisplayCylinder.cpp:17
 namespace ns_hkDisplayCylinder_ctor {
@@ -57,7 +58,7 @@ hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, const hkVec
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
-    apThis->m_type = 9;
+    apThis->m_type = HK_DISPLAY_CYLINDER;
     (&apThis->m0)[0] = hkDisplayGeometry_vftable;
     apThis->m20 = g_vectorfConstants_29_m128_f32_0;
     apThis->m30 = g_vectorfConstants_30_m128_f32_0;

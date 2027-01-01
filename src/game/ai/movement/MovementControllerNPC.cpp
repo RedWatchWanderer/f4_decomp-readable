@@ -52,6 +52,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
 #include "types/MovementControllerNPC.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -354,7 +355,7 @@ struct IdleSelectionMovementData {
   bool bRequestQuickTurn;
   IdleSelectionMovementData() throw();
   __forceinline void Clear() {
-    eType = -1;
+    eType = ::IMovementSelectIdle::MOVEMENT_IDLE_INVALID;
     static_cast<NiPoint3 &>(CurrentMovement.MovementSpeed) = NiPoint3_ZERO;
     static_cast<NiPoint3 &>(CurrentMovement.RotationSpeed) = NiPoint3_ZERO;
     static_cast<NiPoint3 &>(DesiredMovement.Position) = NiPoint3_ZERO;
@@ -548,7 +549,7 @@ bool MovementControllerNPC::SelectIdle(
   bool bret = false;
   if (pActor && Query(IMovementMessageInterface_TypeString)) {
     AIProcess *process = pActor->pCurrentProcess;
-    if (Actor_GetProcessLevel(pActor) == 0) {
+    if (Actor_GetProcessLevel(pActor) == PROCESS_TYPE_HIGH) {
       AIProcess_SetDesiredPathingData(process, arMovementDataC);
       if (MovementControllerNPC_GetActionForPathingIdleType(this, arMovementDataC.eType)) {
         IdleArena resultDataA;
@@ -1062,10 +1063,10 @@ void MovementControllerNPC::SetMotionDriven()
   ThreadContext context(0x4c);
   if (bFullSetLoaded) {
     if (bCurrentlyInSmallDeltaUpdate)
-      eQueuedChange = 1;
+      eQueuedChange = ::MovementControllerNPC::QMTC_MOTION_DRIVEN;
     else if (bFlying) {
       if (ActivateSet(*BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightActorDescription))
-        eMovementType = 3;
+        eMovementType = ::MovementControllerNPC::MT_AI_FLIGHT;
     } else if (bControlsDriven) {
       if (pActor->IsPlayingPathingInterruptibleIdle())
         DoSetMotionDrivenControlsWithTweener();
@@ -1081,9 +1082,9 @@ void MovementControllerNPC::SetMotionDriven()
       DoSetMotionDrivenLand();
   } else if (bFlying) {
     if (ActivateSet(*BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenFlightLowActorDescription))
-      eMovementType = 0xb;
+      eMovementType = ::MovementControllerNPC::MT_AI_FLIGHT_LOW;
   } else if (ActivateSet(*BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenLandLowActorDescription))
-    eMovementType = 0xa;
+    eMovementType = ::MovementControllerNPC::MT_AI_LAND_LOW;
   context.restore();
 }
 }   // namespace ns_MovementControllerNPC_SetMotionDriven
@@ -2248,9 +2249,9 @@ void MovementControllerNPC::DoSetAnimationDriven()
     else
         bActivated = ActivateSet(*BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription);
 
-    if (bActivated && eMovementType != 0)
+    if (bActivated && eMovementType != ::MovementControllerNPC::MT_ANIMATION)
     {
-        eMovementType = 0;
+        eMovementType = ::MovementControllerNPC::MT_ANIMATION;
 
         IMovementSetState* pOther = GetRegisteredState(IMovementSetTweener_TypeString);
         if (pOther)
@@ -2276,7 +2277,7 @@ extern "C" void MovementControllerNPC_DoSetMotionDrivenControls(MovementControll
     if (!MovementControllerAI_ActivateSet(self, BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenControlsActorDescription)) {
         return;
     }
-    self->eMovementType = 1;
+    self->eMovementType = ::MovementControllerNPC::MT_CONTROLS;
     void* psetTweener = reinterpret_cast< ::MovementControllerNPC*>(self)->GetInterface(*reinterpret_cast<const BSFixedString*>(&IMovementSetTweener_TypeString));
     if (psetTweener == nullptr) {
         return;
@@ -2496,7 +2497,7 @@ struct MovementControllerNPC
 void MovementControllerNPC::DoSetNodeFollowing()
 {
     if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription))
-        eMovementType = 6;
+        eMovementType = ::MovementControllerNPC::MT_NODE_FOLLOWING;
 }
 }   // namespace ns_MovementControllerNPC_DoSetNodeFollowing
 
@@ -2616,7 +2617,7 @@ bool MovementControllerAI_ActivateSet(MovementControllerNPC* self, void* arg);
 void MovementControllerNPC::DoSetStaticPathing()
 {
     if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForStaticPathDescription))
-        eMovementType = 0xc;
+        eMovementType = ::MovementControllerNPC::MT_AI_STATIC_PATH;
 }
 }   // namespace ns_MovementControllerNPC_DoSetStaticPathing
 
@@ -3280,23 +3281,23 @@ void MovementControllerNPC_PostUpdateSmallDelta(MovementControllerNPC* controlle
 {
     controller->bCurrentlyInSmallDeltaUpdate = false;
     switch (controller->eQueuedChange) {
-    case 0:
-        controller->eQueuedChange = 0;
+    case ::MovementControllerNPC::QMTC_NONE:
+        controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
-    case 1:
+    case ::MovementControllerNPC::QMTC_MOTION_DRIVEN:
         controller->part.Slot02();
-        controller->eQueuedChange = 0;
+        controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
-    case 2:
+    case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN:
         controller->part.RegisterInterface();
-        controller->eQueuedChange = 0;
+        controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
-    case 3:
+    case ::MovementControllerNPC::QMTC_ANIMATION_DRIVEN_ALLOW_ROTATION:
         controller->part.Slot03();
-        controller->eQueuedChange = 0;
+        controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     default:
-        controller->eQueuedChange = 0;
+        controller->eQueuedChange = ::MovementControllerNPC::QMTC_NONE;
         break;
     }
 }

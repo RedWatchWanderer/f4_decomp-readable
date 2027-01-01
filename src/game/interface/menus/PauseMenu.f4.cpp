@@ -23,6 +23,7 @@
 #include "types/IUIMessageData.h"
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/WARNING_TYPES.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140b7e6d0  game/interface/menus/PauseMenu.cpp:188
 #pragma push_macro("SF_INLINE")
@@ -807,7 +808,7 @@ UI_MESSAGE_RESULTS PauseMenu::ProcessMessage(UIMessage &arMessage) {
         menuObj.Invoke("ProcessUserEvent", &result, params, 2);
         if (result.IsBool() && !result.GetBool()) {
           UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-          queue->AddMessage(InterfaceStrings_QPauseMenu(), 3);
+          queue->AddMessage(InterfaceStrings_QPauseMenu(), UIMT_HIDE);
         }
       } else if (data->str == InterfaceStrings_QMainMenu()) {
         if (!QuitToMainMenuQueued && bSaveGameOnQuitToMainMenu_uValue_str && pSaveLoadManager &&

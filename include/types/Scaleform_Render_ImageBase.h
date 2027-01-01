@@ -9,6 +9,19 @@ namespace Scaleform { namespace Render {
 class ImageBase
 {
 public:
+    // src: PC_PDB_2019
+    enum ImageType
+    {
+        Type_ImageBase,
+        Type_Image,
+        Type_RawImage,
+        Type_GradientImage,
+        Type_TextureImage,
+        Type_SubImage,
+        Type_DrawableImage,
+        Type_Other,
+    };
+
     virtual ~ImageBase();
     virtual void AddRef();
     virtual void Release();

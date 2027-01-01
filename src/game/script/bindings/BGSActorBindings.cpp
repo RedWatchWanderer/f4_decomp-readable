@@ -85,6 +85,11 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "types/BGSKeyword.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/CombatTargetSelector_PRIORITY.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "types/ActionInput.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -325,11 +330,11 @@ bool GameScript_PlayIdle(Actor* apActor, void* apIdle, void* apTarget, BSScript:
         if (apIdle)
         {
             if (apActor->process)
-                return AIProcess_SetupSpecialIdle(apActor->process, apActor, 0x35, apIdle, true, apTarget);
-            GameScript_LogFormError_TESForm(apActor, "has no AI process, so no idle can be played.", apVM, auiStackID, 2);
+                return AIProcess_SetupSpecialIdle(apActor->process, apActor, DO_ACTION_IDLE, apIdle, true, apTarget);
+            GameScript_LogFormError_TESForm(apActor, "has no AI process, so no idle can be played.", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
             return false;
         }
-        BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(apVM, "Cannot play a None idle on an actor", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_36_uint(apVM, "Cannot play a None idle on an actor", auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
         return false;
     }
     BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Cannot play an idle on a None actor");
@@ -524,7 +529,7 @@ bool __fastcall ResurrectFunctor::LoadImpl(void* aStorage, unsigned int, bool* a
     {
         TESForm* form = TESForm_GetFormByNumericID(formID);
         bool isActor;
-        if (form != nullptr && form->cFormType == 65)
+        if (form != nullptr && form->cFormType == ACHR_ID)
         {
             isActor = true;
             BSPointerHandle handle;
@@ -828,7 +833,7 @@ bool GameScript_mem_Actor_ChangeAnimArchetype(VirtualMachine* apVM, uint32_t aui
 {
     if (arg1 != 0) {
         if (BGSKeyword_GetIndexForTypedKeyword(arg1, ::BGSKeyword::AnimArchetype) == 0xffff) {
-            GameScript_LogFormError_TESForm(arg1, "Is not a valid anim archetype", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "Is not a valid anim archetype", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             return false;
         }
     }
@@ -852,7 +857,7 @@ bool GameScript_mem_Actor_ChangeAnimFlavor(Object* apVM, uint32_t auiStackID, Ta
     {
         if (BGSKeyword_GetIndexForTypedKeyword(arg1, BGSKeyword::AnimFlavor) == 0xffff)
         {
-            GameScript_LogFormError_TESForm(arg1, "Is not a valid anim flavor", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "Is not a valid anim flavor", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             return false;
         }
     }
@@ -1033,7 +1038,7 @@ void GameScript_mem_Actor_ClearExpressionOverride(unsigned __int64 apVM, unsigne
 	return;
 	}
 	}
-	GameScript_LogFormError_TESForm(apSelf, "Does not have face animation data, and therefore cannot have their expression override cleared", apVM, (unsigned int)auiStackID, 2);
+	GameScript_LogFormError_TESForm(apSelf, "Does not have face animation data, and therefore cannot have their expression override cleared", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_Actor_ClearExpressionOverride
 
@@ -1561,10 +1566,10 @@ int32_t GameScript_mem_Actor_GetEquippedItemType(VirtualMachine* apVM, uint32_t 
             }
             return 0;
         }
-        BSScript_IVirtualMachine_PostErrorToLogger_char_29(apVM, "Invalid slot index specified", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_29(apVM, "Invalid slot index specified", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return 0;
     }
-    GameScript_LogFormError_TESForm(apSelf, "has no AI and so their equipped item type cannot be obtained", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "has no AI and so their equipped item type cannot be obtained", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return 0;
 }
 }   // namespace ns_GameScript_mem_Actor_GetEquippedItemType
@@ -2302,7 +2307,7 @@ bool mem_Actor_IsDismembered(BSScript::IVirtualMachine* apVM, unsigned int auiSt
     if (BSFixedString_QLength(&arg1) != 0 && elimb == 26) {
         char smessageBuffer[256];
         BSsprintf_char_uint64(smessageBuffer, sizeof(smessageBuffer), "Cannot find limb '%s' in IsDismembered function.", BSFixedString_QString(&arg1));
-        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
     }
     return bretVal;
 }
@@ -2425,7 +2430,7 @@ bool GameScript_mem_Actor_IsEquipped(IVirtualMachine* apVM, unsigned int auiStac
 
     if (arg1 != 0)
     {
-        if (arg1->cFormType == 0x5e)
+        if (arg1->cFormType == FLST_ID)
         {
             FormList* list = static_cast<FormList*>(arg1);
             for (TESForm* object : list->arrayOfForms)
@@ -2441,7 +2446,7 @@ bool GameScript_mem_Actor_IsEquipped(IVirtualMachine* apVM, unsigned int auiStac
         {
             if (arg1->IsBoundObject())
                 return TESObjectREFR_WearingObject(apSelf, reinterpret_cast<TESBoundObject*>(arg1), 0);
-            GameScript_LogFormError_TESForm(arg1, "has no 3d and cannot be equipped", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "has no 3d and cannot be equipped", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
@@ -3096,10 +3101,10 @@ void SendEventWithDiagnostics(void* apVM, unsigned int auiStackID, EventContext*
             FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer),
                              "Failed to send event %s for unspecified reasons",
                              BSFixedString_QString(arg1));
-            GameScript_LogFormError_TESForm(context, smessageBuffer, apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(context, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
-        GameScript_LogFormError_TESForm(context, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(context, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     BSAnimationGraphManager* releasedTarget = target;
     if (releasedTarget && _InterlockedDecrement(&releasedTarget->uiRefCount) == 0)
@@ -3396,7 +3401,7 @@ namespace PapyrusActor
     void ChangeAnimFaceArchetype(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, BGSKeyword* arg1)
     {
         if (arg1 && BGSKeyword_GetIndexForTypedKeyword(arg1, ::BGSKeyword::AnimFaceArchetype) == 0xFFFF)
-            GameScript_LogFormError_TESForm(arg1, "Is not a valid anim face archetype", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "Is not a valid anim face archetype", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
         else
             Actor_ChangeFaceArchetypeExpression(apSelf, arg1);
     }
@@ -3753,7 +3758,7 @@ void GameScript_mem_Actor_SetLookAt(IVirtualMachine* apVM, int auiStackID, Objec
             apSelf->AddChange(0x80000000);
             return;
         }
-        GameScript_LogFormError_TESForm(apSelf, "has no AI process and cannot have its look at target set", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "has no AI process and cannot have its look at target set", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return;
     }
     BSScript_ICachedErrorMessage_ctor(&tmp2);
@@ -3922,7 +3927,7 @@ uint64_t GameScript_mem_Actor_SetRace(uint64_t apVM, uint64_t auiStackID, uint64
         return callResult2;
     }
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apSelf + 0x300);
-    AIProcess_Set3DUpdateFlag(value7, 0x17);
+    AIProcess_Set3DUpdateFlag(value7, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE);
     const uint64_t value9 = BSTSingletonSDMBase_pinstanceS_ModelLoader;
     return ModelLoader_QueueReference(value9, apSelf, IO_TASK_PRIORITY_CRITICAL, 0);
 }
@@ -3960,7 +3965,7 @@ uint64_t GameScript_mem_Actor_SetAvoidPlayer(uint64_t apVM, uint64_t auiStackID,
     if (!(value101 == 0)) {
         return AIProcess_SetAvoidPlayer(value101, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(arg1))));
     } else {
-        const uint64_t callResult561 = GameScript_LogFormError_TESForm(apSelf, reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), 2);
+        const uint64_t callResult561 = GameScript_LogFormError_TESForm(apSelf, reinterpret_cast<uintptr_t>("has no AI process, so cannot SetAvoidPlayer on it."), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
         return callResult561;
     }
 }
@@ -4039,7 +4044,7 @@ void GameScript_mem_Actor_SetSubGraphFloatVariable(VirtualMachine* apVM, unsigne
         BSAnimationGraphManager_ForEachSubGraphManager_GameScript(block, &setVariableFunctor);
         BSFixedString_dtor(&setVariableFunctor.name);
     } else {
-        GameScript_LogFormError_TESForm(self, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(self, "Actor did not have a valid Animation Graph Manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     BSAnimationGraphManager* found = block;
     if (found != 0 && _InterlockedDecrement(&found->uiRefCount) == 0) {
@@ -4169,17 +4174,17 @@ bool GameScript_mem_Actor_SnapIntoInteraction(ScriptVM* apVM, uint32_t auiStackI
                    Reference* arg1)
 {
     if (!apSelf->Get3D())
-        GameScript_LogFormError_TESForm(apSelf, "Cannot call SnapIntoInteraction on actors without 3D", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "Cannot call SnapIntoInteraction on actors without 3D", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 
     bool snapped = false;
     if (Actor_ShouldBeRagdolled(apSelf))
     {
-        GameScript_LogFormError_TESForm(apSelf, "An actor that wants to be ragdolled should not SnapIntoInteraction", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "An actor that wants to be ragdolled should not SnapIntoInteraction", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     else if (arg1)
     {
         if (!arg1->Get3D())
-            GameScript_LogFormError_TESForm(arg1, "Cannot SnapIntoInteraction into an object without 3D", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "Cannot SnapIntoInteraction into an object without 3D", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         else
             snapped = ActorUtils_SnapIntoInteraction(apSelf, arg1);
     }
@@ -4286,7 +4291,7 @@ void GameScript_mem_Actor_StartFrenzyAttack(int apVM, float auiStackID, Owner* a
 
             void* pNew = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(TargetSelector), false, 0);
             if (pNew != NULL)
-                pNew = CombatTargetSelectorRandom_ctor(pNew, pContainer, 3, arg1, arg2);
+                pNew = CombatTargetSelectorRandom_ctor(pNew, pContainer, CombatTargetSelector_PRIORITY::HIGH, arg1, arg2);
 
             CombatController_SetDefaultTargetSelector(pContainer, pNew);
         }
@@ -4654,7 +4659,7 @@ void GameScript_mem_Actor_UnlockOwnedDoorsInCell(ScriptVM* apVM, uint32_t auiSta
     {
         GameScript_LogFormError_TESForm(apSelf,
             "has no parentcell or parentcell is not an interior so can not unlock any doors",
-            apVM, auiStackID, 2);
+            apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_Actor_UnlockOwnedDoorsInCell
@@ -4820,7 +4825,7 @@ void GameScript_mem_Actor_StartSneaking(VirtualMachine* apVM, unsigned int auiSt
     Data zero;
     zero.fData = 0.0f;
     TESActionData actionData;
-    ActionInput_ctor(&actionData, 2, apSelf, manager->field_01a0, nullptr, zero);
+    ActionInput_ctor(&actionData, ActionInput::AP_TRY, apSelf, manager->field_01a0, nullptr, zero);
     BSFixedString_ctor(&actionData.field_28);
     BSFixedString_ctor(&actionData.field_30);
     actionData.field_40 = _mm_setzero_si128();
@@ -10186,7 +10191,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Attach
 AttachAshPileFunctorFactory* AttachAshPileFunctorFactory_Construct(AttachAshPileFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_AttachAshPileFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0xd, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_AttachAshPileFunctor
@@ -10207,7 +10212,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, MoveTo
 MoveToPackLocFunctorFactory* MoveToPackLocFunctorFactory_Construct(MoveToPackLocFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToPackLocFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0xa, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_MoveToPackLocFunctor
@@ -10228,7 +10233,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Resurr
 ResurrectFunctorFactory* ResurrectFunctorFactory_Construct(ResurrectFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ResurrectFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x14, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ResurrectFunctor
@@ -11323,7 +11328,7 @@ void GameScript_DelayFunctorFactory_dtor(AttachAshPileFunctorFactory* factory); 
 void AttachAshPileFunctorFactory_Destruct(AttachAshPileFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_AttachAshPileFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xd);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_AttachAshPileFunctor
@@ -11345,7 +11350,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToPackLocFunctorFactory* factory); 
 void MoveToPackLocFunctorFactory_Destruct(MoveToPackLocFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToPackLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xa);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_MoveToPackLocFunctor
@@ -11367,7 +11372,7 @@ void GameScript_DelayFunctorFactory_dtor(ResurrectFunctorFactory* factory);  // 
 void ResurrectFunctorFactory_Destruct(ResurrectFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ResurrectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x14);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ResurrectFunctor
@@ -11449,7 +11454,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 int GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* arManager)
 {
     BSAnimationGraphManager_ForEachAnimationGraph_float(arManager, apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141399990
@@ -11474,7 +11479,7 @@ void GameScript_DelayFunctorFactory_dtor(AttachAshPileFunctorFactory* factory); 
 AttachAshPileFunctorFactory* AttachAshPileFunctorFactory_ScalarDeletingDestructor(AttachAshPileFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_AttachAshPileFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xd);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -11508,7 +11513,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToPackLocFunctorFactory* factory); 
 MoveToPackLocFunctorFactory* MoveToPackLocFunctorFactory_ScalarDeletingDestructor(MoveToPackLocFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToPackLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xa);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -11542,7 +11547,7 @@ void GameScript_DelayFunctorFactory_dtor(ResurrectFunctorFactory* factory);  // 
 ResurrectFunctorFactory* ResurrectFunctorFactory_ScalarDeletingDestructor(ResurrectFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ResurrectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x14);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -17043,7 +17048,7 @@ ScriptObjectType* BSScript_Object_GetHandle(ScriptObject*);
 
 inline bool IsObject(const ScriptValue* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 uintptr_t BSScript_TypeTraits_Actor_ExtractFromVariable(const ScriptValue* akVar)
@@ -17079,7 +17084,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x6)
@@ -17115,7 +17120,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x7f)
@@ -17151,7 +17156,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0xf)
@@ -17187,7 +17192,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4)
@@ -17223,7 +17228,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x80)
@@ -17259,7 +17264,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x5f)
@@ -17295,7 +17300,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x9)
@@ -17352,7 +17357,7 @@ ScriptObjectType* BSScript_Object_GetHandle(ScriptObject*);
 
 inline bool IsObject(const ScriptValue* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 uintptr_t BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable(const ScriptValue* akVar)
@@ -17388,7 +17393,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x15)
@@ -17424,7 +17429,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x19)
@@ -17460,7 +17465,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x53)
@@ -17496,7 +17501,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0xe)
@@ -17576,7 +17581,7 @@ struct IObjectHandlePolicyVtbl
 const void* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSActorBindings(Variable* akVar, void* arVM)
 {
     const void* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == BSScript::TypeInfo_RawType::OBJECT;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
@@ -17634,7 +17639,7 @@ extern void* BSScript_Object_GetHandle(void* object);
 
 void* BSScript_TypeTraits_TESIdleForm_ExtractFromVariable(void* akVar)
 {
-    bool isReference = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    bool isReference = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     void* source;
     if (isReference && isReference && (source = *BSScript_Variable_AsObjectReference(akVar)) != 0)
     {
@@ -17706,7 +17711,7 @@ struct IObjectHandlePolicyVtbl
 TESObjectREFR* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(Variable* akVar, void* arVM)
 {
     TESObjectREFR* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->VarType) == BSScript::TypeInfo_RawType::OBJECT;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
@@ -17742,7 +17747,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x11)
@@ -17879,7 +17884,7 @@ int32_t BSScript_TypeTraits_int_GetFromStackFrame(const StackFrame* akFrame, uin
     if (auiIndex < akFrame->argumentCount)
     {
         const ScriptValue* value = BSScript_Stack_GetStackFrameVariable(akFrame->arguments, akFrame, auiIndex, auiPageHint);
-        return BSScript_TypeInfo_GetRawType(value) == 3 ? value->integer : 0;
+        return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::INT ? value->integer : 0;
     }
     return 0;
 }

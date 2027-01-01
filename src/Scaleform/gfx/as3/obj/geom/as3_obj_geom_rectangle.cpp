@@ -36,6 +36,7 @@
 #include "shared/ASStringNode.h"
 #include "shared/HandlerBaseA.h"
 #include "shared/HandlerBaseB.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
@@ -14406,7 +14407,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_bottomRightSet(voi
     {
         MovieRoot* root = movie->root;
         DisplayEvent event;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(root, Scaleform_GFx_AS3_VM_Error_ctor(&event, 0x3f1, root));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(root, Scaleform_GFx_AS3_VM_Error_ctor(&event, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, root));
         EventReference* reference = event.reference;
         if (--reference->references == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(reference);
@@ -15196,7 +15197,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj* obj);
 void Matrix3D::decompose() {
     Status st;
     void* o = ((Holder*)ptr)->obj;
-    Scaleform_GFx_AS3_VM_ThrowError(o, Scaleform_GFx_AS3_VM_Error_ctor(&st, 1001, o));
+    Scaleform_GFx_AS3_VM_ThrowError(o, Scaleform_GFx_AS3_VM_Error_ctor(&st, Scaleform::GFx::AS3::VM_ErrorID::eNotImplementedError, o));
     RefObj* obj = st.obj;
     if (--obj->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(obj);
@@ -15239,7 +15240,7 @@ void Vector3D::decrementBy(void* unused, Vector3D* v)
     {
         void* inner = *(void**)((uint8_t*)unk28 + 0x80);
         Holder holder;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&holder, 0x3f1, inner);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&holder, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, result);
         Ref* ref = holder.ref;
         if (--ref->refCount == 0)
@@ -15654,7 +15655,7 @@ void Vector3D::dotProduct(double* result, Vector3D* a)
 	{
 		void* pVM = pTraits->pVM;
 		VMError error;
-		VMError* errorPtr = Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x3f1, pVM);
+		VMError* errorPtr = Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, pVM);
 		Scaleform_GFx_AS3_VM_ThrowTypeError(pVM, errorPtr);
 		ASStringNode* pNode = error.Message.pNode;
 		if (--pNode->RefCount == 0)
@@ -15704,7 +15705,7 @@ void Point::Scaleform_GFx_AS3_Instances_fl_geom_Point_equals(bool* result, Point
     if (!toCompare) {
         Scaleform_GFx_AS3_Instances_fl_geom_Point_equals_Machine* machine = context->machine;
         Scaleform_GFx_AS3_Instances_fl_geom_Point_equals_Message message;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(machine, Scaleform_GFx_AS3_VM_Error_ctor(&message, 0x3f1, machine));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(machine, Scaleform_GFx_AS3_VM_Error_ctor(&message, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, machine));
         Scaleform_GFx_AS3_Instances_fl_geom_Point_equals_Shared* data = message.data;
         if (--data->count == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(data);
@@ -16019,7 +16020,7 @@ void ApplyCoordinateUpdate(CoordinateState* state, void*, const CoordinateUpdate
     {
         UpdateReceiver* receiver = state->context->receiver;
         UpdateMessage message;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(receiver, Scaleform_GFx_AS3_VM_Error_ctor(&message, 1009, receiver));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(receiver, Scaleform_GFx_AS3_VM_Error_ctor(&message, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, receiver));
         UpdateReference* reference = message.reference;
         if (--reference->refCount == 0)
         {
@@ -16077,7 +16078,7 @@ void Matrix3D::interpolate()
 {
     void* owner = pTraits->owner;
     LookupEntry entry;
-    LookupEntry* resolved = Scaleform_GFx_AS3_VM_Error_ctor(&entry, 0x3e9, owner);
+    LookupEntry* resolved = Scaleform_GFx_AS3_VM_Error_ctor(&entry, Scaleform::GFx::AS3::VM_ErrorID::eNotImplementedError, owner);
     Scaleform_GFx_AS3_VM_ThrowError(owner, resolved);
 
     RefObject* object = entry.object;
@@ -16121,7 +16122,7 @@ void Matrix3D::interpolateTo()
 {
     Movie* movie = pTraits->movie;
     MovieValue value;
-    Scaleform_GFx_AS3_VM_ThrowError(movie, Scaleform_GFx_AS3_VM_Error_ctor(&value, 1001, movie));
+    Scaleform_GFx_AS3_VM_ThrowError(movie, Scaleform_GFx_AS3_VM_Error_ctor(&value, Scaleform::GFx::AS3::VM_ErrorID::eNotImplementedError, movie));
     ValueStorage* storage = value.storage;
     if (!--storage->references)
         Scaleform_GFx_ASStringNode_ReleaseNode(storage);
@@ -16609,7 +16610,7 @@ void Rectangle::Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_offsetPoint(void*,
     {
         ScriptVM* vm = traits->vm;
         ScriptError error;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, 1009, vm));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, vm));
         StringNode* message = error.message;
         if (--message->references == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(message);
@@ -16960,7 +16961,7 @@ void Matrix3D::Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_recompose()
 {
     void* h = target->handle;
     Result result;
-    Scaleform_GFx_AS3_VM_ThrowError(h, Scaleform_GFx_AS3_VM_Error_ctor(&result, 0x3e9, h));
+    Scaleform_GFx_AS3_VM_ThrowError(h, Scaleform_GFx_AS3_VM_Error_ctor(&result, Scaleform::GFx::AS3::VM_ErrorID::eNotImplementedError, h));
     Shared* shared = result.shared;
     if (--shared->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(shared);
@@ -18168,7 +18169,7 @@ void Rectangle::topLeftSet(void* result, Point* value)
     if (value == nullptr)
     {
         void* vm = pTraits->pVM;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x3f1, vm));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, vm));
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
         {
@@ -18311,7 +18312,7 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(void
     if (point == 0) {
         VM& vm = GetVM();
         VMError error;
-        vm.Scaleform_GFx_AS3_VM_ThrowTypeError(*Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x3f1, &vm));
+        vm.Scaleform_GFx_AS3_VM_ThrowTypeError(*Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, &vm));
         error.message.Release();
         return;
     }
@@ -18456,7 +18457,7 @@ void Matrix3D::transformVector(Object2& result, Vector3D* v)
     if (!v) {
         LocalVM* vm = pTraits->pVM;
         LocalError err;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, *Scaleform_GFx_AS3_VM_Error_ctor(&err, 1009, vm));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, *Scaleform_GFx_AS3_VM_Error_ctor(&err, Scaleform::GFx::AS3::VM_ErrorID::eConvertNullToObjectError, vm));
         err.Message->Release();
         return;
     }

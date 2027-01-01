@@ -15,6 +15,7 @@
 #include "MemoryManager.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 inline void* operator new(size_t, void* apMemory) { return apMemory; }
 inline void operator delete(void*, void*) {}
@@ -260,7 +261,7 @@ public:
             const Entry* pEntry = pNode->aEntries;
             Node* const* pChild = pNode->aChildren;
             do {
-                if (*pChild && BSTBTreePolicy_IterateNode_lambda_51394d9e(*pChild, &kShim) != 1) {
+                if (*pChild && BSTBTreePolicy_IterateNode_lambda_51394d9e(*pChild, &kShim) != BSContainer::Continue) {
                     return;
                 }
                 (*kShim.pFunctor)(pEntry->kKey);

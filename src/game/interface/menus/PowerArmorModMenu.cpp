@@ -100,7 +100,7 @@ extern char PowerArmorModMenu_vftable_BSInputEventUser[];
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* PowerArmorModMenu_ctor(char* self)
 {
-    ExamineMenu_ctor_WorkbenchMenuBase(self, 2);
+    ExamineMenu_ctor_WorkbenchMenuBase(self, WorkbenchMenuBase::Highlight_World);
     *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
     WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((self + 0x810), 0, 0, 0);
@@ -2210,7 +2210,7 @@ extern "C" void TESObjectREFR_AddTemporaryInventoryItem(void* owner, Temp* temp)
 extern "C" int32_t PowerArmorModMenu_lambda_765d97b0_helper_func_cdecl(BGSInventoryItem* arItem)
 {
     TESBoundObject* object = arItem->pObject;
-    if (object->cFormType == 0x1d)
+    if (object->cFormType == ARMO_ID)
     {
         Temp temp;
         BGSInventoryItem_ctor(&temp, arItem);
@@ -3744,7 +3744,7 @@ uint32_t TESContainer::ForEachContainerObject(Context** arFunc)
             {
                 target->val = val < 1 ? 1 : val;
             }
-            if ((*arFunc)->ptr->cFormType == 0x1d)
+            if ((*arFunc)->ptr->cFormType == ARMO_ID)
             {
                 Local local;
                 BGSInventoryItem_ctor(&local, *arFunc);

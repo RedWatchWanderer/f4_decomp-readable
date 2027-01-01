@@ -16,6 +16,7 @@
 #include "hknpCollisionTypes.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/InitActionI.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140059c20  shared/havok/BGSMotorAction.cpp:495
 namespace ns_BGSMotorAction_GetVelForce {
@@ -60,7 +61,7 @@ bool LocalFn(Obj0059c20* arReference, __m128* arVelForce) {
     void* pextra;
     {
         ScopedReadLock guard(&inner->lock20);
-        pextra = BaseExtraList_GetExtraData(inner->sub8, 0x16);
+        pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_INITACTIONS);
     }
     if (pextra) {
         Sub20* pfan = ExtraInitActions_Find(pextra, 1);
@@ -127,7 +128,7 @@ bool TESObjectREFR::BGSMotorAction_IsOn()
     Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pextra = BaseExtraList_GetExtraData(t->entries, 0x16);
+        pextra = BaseExtraList_GetExtraData(t->entries, EXTRA_INITACTIONS);
     }
     if (pextra)
     {

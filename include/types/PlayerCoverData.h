@@ -7,6 +7,15 @@
 struct PlayerCoverData
 {
 public:
+    // src: PC_PDB_2019
+    enum PEEK_STATE
+    {
+        NONE,
+        OVER,
+        LEFT,
+        RIGHT,
+    };
+
     NiPoint3 CoverLocation;   // 0x0
     NiPoint3 PeekLocation;   // 0xc
     float fPeekTimer;   // 0x18

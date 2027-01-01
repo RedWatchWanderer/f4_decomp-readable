@@ -689,7 +689,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
         return BEYOND_CAST;
     const hknpShape* shapeB = cdBodyB.m_rootShape;
     const hkTransformf* trB;
-    if (shapeB->m_dispatchType == 2) {
+    if (shapeB->m_dispatchType == hknpCollisionDispatchType::COMPOSITE) {
         const hkTransformf& bodyTransform = cdBodyB.m_body->m_transform;
         unsigned leafShapeKey = manifold.m_collisionCache->m_shapeKey;
         hknpShapeCollector& collector = *leafShapeCollector;

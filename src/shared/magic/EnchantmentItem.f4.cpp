@@ -13,6 +13,7 @@
 #include "types/EffectSetting.h"
 #include "shared/QueuedFile.h"
 #include "types/BGSListForm.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140073440  shared/magic/EnchantmentItem.cpp:42
 namespace ns_EnchantmentItem_ctor {
@@ -40,7 +41,7 @@ public:
         float fChargeTime;
         EnchantmentItem* pBaseEnchantment;
         BGSListForm* pWornRestrictions;
-        Data() {iChargeOverride=-1;eSpellType=6;eCastingType=3;eDelivery=5;fChargeTime=0;}
+        Data() {iChargeOverride=-1;eSpellType=MagicSystem::ENCHANTMENT;eCastingType=MagicSystem::CASTING_COUNT;eDelivery=MagicSystem::DELIVERY_COUNT;fChargeTime=0;}
 
     } data;
     EnchantmentItem();
@@ -49,7 +50,7 @@ public:
     {
         data.iCostOverride=-1;
         data.iChargeOverride=-1;
-        data.eCastingType=3;
+        data.eCastingType=MagicSystem::CASTING_COUNT;
         data.iFlags=0;
         (&data.eDelivery)[0]=5;
 
@@ -61,9 +62,9 @@ public:
 };
 // src: PC_PDB_2019 0x140073440
 #ifdef __clang__
-EnchantmentItem::EnchantmentItem() {data.eSpellType=6;cFormType=24;MagicItem::InitializeData();}
+EnchantmentItem::EnchantmentItem() {data.eSpellType=MagicSystem::ENCHANTMENT;cFormType=ENCH_ID;MagicItem::InitializeData();}
 #else
-EnchantmentItem::EnchantmentItem() {data.eSpellType=6;cFormType=24;InitializeData();}
+EnchantmentItem::EnchantmentItem() {data.eSpellType=MagicSystem::ENCHANTMENT;cFormType=ENCH_ID;InitializeData();}
 #endif
 
 }   // namespace ns_EnchantmentItem_ctor

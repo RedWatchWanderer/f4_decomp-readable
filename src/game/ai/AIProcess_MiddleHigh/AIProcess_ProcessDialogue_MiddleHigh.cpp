@@ -8,6 +8,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/TESPackage.h"
 #include "types/PACKAGE_DATA.h"
+#include "enums/PTYPE.h"
 
 // AIProcess::ProcessDialogue_MiddleHigh (AIProcess_MiddleHigh.obj)  // src: PC_PDB_2019 0x140e83100
 // One middle-high dialogue step: when the actor's dialogue target is another actor, it resolves both
@@ -135,7 +136,7 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* apActor)
                         else
                             pcurrent = pTalkerProcess->CurrentPackage.pPackage;
 
-                        if (pcurrent != nullptr && pcurrent->PackData.cPackType != 28)
+                        if (pcurrent != nullptr && pcurrent->PackData.cPackType != PTYPE_IN_GAME_DIALOGUE)
                         {
                             if (pScene != nullptr)
                             {

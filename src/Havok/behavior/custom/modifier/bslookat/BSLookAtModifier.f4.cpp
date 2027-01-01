@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <new>
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f6cae0  Havok/behavior/custom/modifier/bslookat/BSLookAtModifier.cpp:65
 namespace ns_BSLookAtModifier_ctor {
@@ -237,7 +238,7 @@ public:
   }
   bool hasTrack(int track) const {
     return track < m_tracks->m_numTracks &&
-           !(m_tracks->m_trackHeaders[track].m_flags & 16);
+           !(m_tracks->m_trackHeaders[track].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   struct ConstTrack {
     const TrackHeader *header;

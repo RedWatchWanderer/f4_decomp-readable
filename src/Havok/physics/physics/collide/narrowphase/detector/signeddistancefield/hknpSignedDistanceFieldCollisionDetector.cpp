@@ -640,7 +640,7 @@ void hknpCachedVertexReader::readContactPointCache(
 					&decodedShapeTagDataB);
 				cdBodyB->m_material = &tl.m_materials[decodedShapeTagDataB.m_materialId.value()];
 				currentCache->fireManifoldDestroyed(
-					tl, sharedData, *cdBodyA, *cdBodyB, (hknpCollisionCacheDestructReason::Enum)3);
+					tl, sharedData, *cdBodyA, *cdBodyB, (hknpCollisionCacheDestructReason::Enum)::hknpCollisionCacheDestructReason::SHAPE_TAG_CHANGED);
 			}
 			m_cacheWasCopied = false;
 			currentCache = const_cast<hknpSignedDistanceFieldChildCollisionCache*>(

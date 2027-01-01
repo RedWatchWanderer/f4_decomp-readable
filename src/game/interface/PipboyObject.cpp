@@ -2522,7 +2522,7 @@ BSFixedStringPipboyValueEntry* BSFixedStringPipboyValueEntryKernel::GetNewEntry(
 // @f4 0x140c32d90  game/interface/PipboyObject.h:84
 unsigned char PipboyObject_GetType(void* self)
 {
-    return 8;
+    return PipboyValue::SDT_OBJECT;
 }
 
 // @f4 0x140c32da0  bscore/bsthashmap.h:394

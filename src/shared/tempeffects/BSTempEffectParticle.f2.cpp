@@ -9,6 +9,7 @@
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
 #include "types/BGSParticleObjectCloneTask.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140734bf0  shared/tempeffects/BSTempEffectParticle.cpp:386
 namespace ns_BSTempEffectParticle_GetControllerLifetime {
@@ -198,7 +199,7 @@ void BSTempEffectParticle::Init()
     ThreadMarker marker;
 
     if (spCloneTask == 0
-        && (unsigned int)BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, &ModelHandle, true, 7) == 0)
+        && (unsigned int)BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(BSTSingletonSDMBase_pinstanceS_BSModelDB, &ModelHandle, true, 7) == BSResource::EC_NONE)
     {
         CloneFromModelHandle((void**)&spParticleObject, &ModelHandle, uiFlags);
     }

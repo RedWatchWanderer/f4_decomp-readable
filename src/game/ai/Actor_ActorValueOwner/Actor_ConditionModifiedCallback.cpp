@@ -9,6 +9,8 @@
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/BaseExtraList.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 class BGSBodyPart;
 class IFormFactory;
@@ -178,7 +180,7 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
       if (crippled && !ActorMethods(apActor).IsDead(apActor, false) &&
           apActor->pCurrentProcess) {
         AIProcess_SetLastCrippledValue(apActor->pCurrentProcess, &arInfo);
-        AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, 3, 44, apActorSource,
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_COMBAT, DST_COMBAT_CRIPPLED_LIMB, apActorSource,
                       0, false, false, false, false);
       }
       bool impaired =

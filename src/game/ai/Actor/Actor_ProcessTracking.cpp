@@ -17,6 +17,8 @@
 #include "types/UI.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
 
 class bhkCharacterController;
 
@@ -343,7 +345,7 @@ inline bool IsFlagSet(unsigned flags, unsigned bit) {
     return (flags >> bit) & 1;
 }
 inline Actor* AsActor(TESObjectREFR* apRef) {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 inline NiAVObject* Get3D(Actor* actor, NiAVObject*& object) {
@@ -405,9 +407,9 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
     }
 
     const bool bInDialogue =
-        AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess) && AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess)->cPackType == 2;
+        AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess) && AIProcess_GetPackageThatIsRunning_2(self->pCurrentProcess)->cPackType == PTYPE_ESCORT;
     if (htTarget.iBits == hPlayer_2.iBits && pPlayer_2 && self->pCurrentProcess &&
-        self->pCurrentProcess->ucProcessLevel == 0) {
+        self->pCurrentProcess->ucProcessLevel == PROCESS_TYPE_HIGH) {
         ActorKnowledge* pKnowledge = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, pPlayer_2);
         if (pKnowledge) {
             DetectionState* pDetection = ActorKnowledge_RequestDetectionState(pKnowledge, DETECTION_PRIORITY_NORMAL);
@@ -490,7 +492,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                 const bool bSkipTarget = bDisableHeadTracking_uValue_str ? true : bDead;
                 TESBoundObject* pBaseObject = sphtTarget ? sphtTarget->data.pObjectReference : 0;
                 if (!bSkipTarget && sphtTarget && sphtTarget != self &&
-                    !(pBaseObject && reinterpret_cast<TESForm*>(pBaseObject)->cFormType == 0x20)) {
+                    !(pBaseObject && reinterpret_cast<TESForm*>(pBaseObject)->cFormType == DOOR_ID)) {
                     if (pTargetActor) {
                         NiPoint3 lookingAt;
                         htTargetLoc = *Virtuals(pTargetActor)->GetLookingAtLocation(pTargetActor, &lookingAt);

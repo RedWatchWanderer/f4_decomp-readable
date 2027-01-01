@@ -56,6 +56,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x1410aebd0  game/ai/combat/CombatUtilities.cpp:864
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -2805,10 +2806,10 @@ struct ItemFilter {
   bool Accept(const BGSObjectInstance &item) const {
     if (!CombatUtilities::IsOffensiveItem(item))
       return false;
-    if (item.pObject->cFormType == 43) {
+    if (item.pObject->cFormType == WEAP_ID) {
       const TESObjectWEAP *weapon =
           static_cast<const TESObjectWEAP *>(item.pObject);
-      if (weapon->weaponData.eType == 10 || weapon->weaponData.eType == 11)
+      if (weapon->weaponData.eType == WEAPON_GRENADE || weapon->weaponData.eType == WEAPON_MINE)
         return false;
       const TESObjectWEAP::InstanceData *instance =
           static_cast<const TESObjectWEAP::InstanceData *>(item.spInstanceData);

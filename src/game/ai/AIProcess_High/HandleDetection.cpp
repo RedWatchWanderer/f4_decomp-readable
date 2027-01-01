@@ -2,6 +2,7 @@
 #include "Actor.h"
 #include "BSFixedString.h"
 #include "shared/HandleManager.h"
+#include "enums/PTYPE.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
@@ -283,7 +284,7 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
       if (!ActorMethods::of(spowner).IsInCombat(spowner)) {
         FleePackage *flee =
             static_cast<FleePackage *>(AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(spowner->pCurrentProcess));
-        if (flee && flee->cPackType == 22 && !flee->bFleeSucceeded &&
+        if (flee && flee->cPackType == PTYPE_FLEE && !flee->bFleeSucceeded &&
             !GetActorAssistance(spowner) && !GetActorConfidence(spowner)) {
           RefHandle avoided;
           AddAvoidedRef(flee, *GetReferenceHandle(sptarget, &avoided));
@@ -317,7 +318,7 @@ bool HandleDetection(ActorKnowledge *apKnowledge) {
                                                  true, 0, 0, -1.0f, -1.0f);
         FleePackage *flee =
             static_cast<FleePackage *>(AIProcess_GetPackageThatIsRunning_2(spowner->pCurrentProcess));
-        if (flee && flee->cPackType == 22) {
+        if (flee && flee->cPackType == PTYPE_FLEE) {
           RefHandle avoided;
           AddAvoidedRef(flee, *GetHandleFromReference(&avoided, sptarget));
         }

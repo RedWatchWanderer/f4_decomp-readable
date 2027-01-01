@@ -311,7 +311,7 @@ void hknpConvexConvexCollisionDetector::collideConvexConvex(
       static_cast<hknpConvexConvexManifoldCollisionCache *>(cvxCvxCache);
   // Only an expanded cache carries the saved contact block.
   if (cache->m_sizeDiv16 > 2 && cache->m_contactJacobianBlock &&
-      (cache->m_qualityFlagsOrTriggerFlags & 0x400)) {
+      (cache->m_qualityFlagsOrTriggerFlags & hknpBodyQuality::ENABLE_CONTACT_CACHING)) {
     for (;;) {
       const hknpBody &a = *cdBodyA.m_body;
       const hknpBody &b = *cdBodyB.m_body;

@@ -2202,7 +2202,7 @@ struct S {
 void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_4067664c(S* self, void** aFunc)
 {
     for (uint32_t i = 0; i < self->count; i++) {
-        void* r = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
+        void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->data[i]);
         if (r)
             AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*aFunc, &r);
     }
@@ -2222,7 +2222,7 @@ struct S {
 void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d416128d(S* self, void** aFunc)
 {
     for (uint32_t i = 0; i < self->count; i++) {
-        void* r = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
+        void* r = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->data[i]);
         if (r)
             AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(*aFunc, &r);
     }
@@ -2256,7 +2256,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_d8d906d4(HandleList* list
 {
     for (uint32_t i = 0; i < list->count; ++i)
     {
-        uint64_t handle = BGSKeyword_GetTypedKeywordByIndex(2, list->keys[i]);
+        uint64_t handle = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, list->keys[i]);
         HandleSet* set = aFunc->set;
         uint32_t count = set->items.size;
         uint32_t found = UINT32_MAX;

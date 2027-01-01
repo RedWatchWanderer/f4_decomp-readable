@@ -12,6 +12,7 @@
 #include "types/bhkPhysicsSystem.h"
 #include "types/NiCollisionObject.h"
 #include "types/bhkNPCollisionObjectBase.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x14063bfc0  shared/havok/TEShavokUtilities.cpp:459
 namespace ns_TESHavokUtilities_SetTelekinesisObject {
@@ -705,7 +706,7 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector
     hknpClosestHitCollector()
     {
         m_hints = 0;
-        m_hit.m_queryType = 0;
+        m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hit.m_hitResult = 0;
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
         m_hit.m_position.setZero();

@@ -230,7 +230,7 @@ void CookingMenu::BuildConfirmed(bool)
             BSFixedString_dtor(&event.eventName);
             BSFixedString_dtor(&name);
         }
-        TESFurniture* furniture = spWorkbenchRef && spWorkbenchRef->GetObjectReference()->cFormType == 0x2a
+        TESFurniture* furniture = spWorkbenchRef && spWorkbenchRef->GetObjectReference()->cFormType == FURN_ID
             ? static_cast<TESFurniture*>(spWorkbenchRef->GetObjectReference()) : 0;
         if (furniture != 0) ItemCrafted_NotifyOfItemCrafted(furniture, pcobj);
     }
@@ -1968,7 +1968,7 @@ public:
 void Unknown::BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_1a3c5b5d(const Unknown_Lambda& aFunc) const
 {
     for (uint32_t i = 0; i < uiSize; ++i) {
-        if (aFunc(BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(9), pArray[i].KeywordIndex)) == BSContainer::kStop) {
+        if (aFunc(BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter), pArray[i].KeywordIndex)) == BSContainer::kStop) {
             break;
         }
     }

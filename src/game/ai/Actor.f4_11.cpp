@@ -187,7 +187,7 @@ inline BSContainer::ForEachResult GetClothingValueVisitor::operator()(const BGSI
 
 BSContainer::ForEachResult GetClothingValueVisitor_operator_call(GetClothingValueVisitor* apVisitor, const BGSInventoryItem& arItem) {   // src: reasoned (local/parameter name)
     GetClothingValueVisitor& visitor = *apVisitor;   // src: reasoned (local/parameter name)
-    if (arItem.pObject && arItem.pObject->cFormType == 0x1d) {   // src: reasoned (form type 0x1d, armor)
+    if (arItem.pObject && arItem.pObject->cFormType == ARMO_ID) {   // src: reasoned (form type 0x1d, armor)
         ExtraDataList* pExtra = arItem.spStackData.pPtr->spExtra.pPtr;   // Q14: named local, gives the game's temp register
         float fHealth = pExtra->GetHealthPerc();   // src: reasoned (local name)
         if (!(fHealth > 1.0f))   // Q14: written as the negated compare the disassembly shows (ja over the clamp)

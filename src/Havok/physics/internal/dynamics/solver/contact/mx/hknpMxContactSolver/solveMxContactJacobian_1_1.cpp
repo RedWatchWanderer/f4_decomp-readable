@@ -472,7 +472,7 @@ struct hknpContactSolverEvent : hknpBinaryBodyEvent {
         : hknpBinaryBodyEvent(3, a, b, sizeof(*this)) {
         m_contactJacobian = jac;
         m_manifoldIndex = lane;
-        m_contactSolverType = 1;
+        m_contactSolverType = hknpContactSolverType::MX;
     }
 };
 

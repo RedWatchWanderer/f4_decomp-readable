@@ -7,6 +7,7 @@
 #include "hkbGeneratorOutput.h"
 #include "types/hkbCondition.h"
 #include "types/hkbAttachmentManager.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x14198c940  Havok/behavior/internal/hkbCharacterInternal.cpp:86
 namespace ns_hkbCharacter_initializeLua {
@@ -84,8 +85,8 @@ void hkbCharacter::initializeLua() {
         hkbUtils_collectNodesLeafFirst(m_behaviorGraph, m_behaviorGraph, 4, &nodeInfos);
         for (int i = 0; i < nodeInfos.getSize() && !needsLua; ++i) {
             hkbNode* node = nodeInfos[i].m_node;
-            if (node->m_type == 9) needsLua = true;
-            else if (node->m_type == 8) {
+            if (node->m_type == HKB_NODE_TYPE_SCRIPT_GENERATOR) needsLua = true;
+            else if (node->m_type == HKB_NODE_TYPE_STATE_MACHINE) {
                 hkbStateMachine* machine = static_cast<hkbStateMachine*>(node);
                 needsLua = machine->m_wildcardTransitions &&
                     hkbCharacter_hasScriptConditional(&machine->m_wildcardTransitions->m_transitions);

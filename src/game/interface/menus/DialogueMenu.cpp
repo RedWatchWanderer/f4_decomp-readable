@@ -24,6 +24,7 @@
 #include "types/BSInputEnableManager.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/TESAudio.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x14126b180  game/interface/menus/DialogueMenu.cpp:81
 namespace ns_DialogueMenu_ctor {
@@ -158,7 +159,7 @@ DialogueMenu::DialogueMenu(const UIMessage &)
     : CurrentContext(34), IsLookingAtPlayer(false), AreButtonsShown(false) {
   menuFlags |= 0x18800;
   BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "DialogueMenu",
-                "root1.Menu_mc", 1, 0.0f);
+                "root1.Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f);
   BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "DialogueMenu Input Layer");
   SetIsLookingAtPlayer(true);
   if (bUseDialogueCursor_uValue_str)

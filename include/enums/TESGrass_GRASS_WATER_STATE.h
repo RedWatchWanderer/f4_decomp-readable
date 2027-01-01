@@ -1,0 +1,19 @@
+// TESGrass::GRASS_WATER_STATE
+// src: PC_PDB_2019
+#pragma once
+
+namespace TESGrass_GRASS_WATER_STATE
+{
+    enum GRASS_WATER_STATE
+    {
+        GWS_ABOVE_ONLY_ATLEAST,
+        GWS_ABOVE_ONLY_ATMOST,
+        GWS_BELOW_ONLY_ATLEAST,
+        GWS_BELOW_ONLY_ATMOST,
+        GWS_BOTH_ATLEAST,
+        GWS_BOTH_ATMOST,
+        GWS_BOTH_ATMOST_ABOVE,
+        GWS_BOTH_ATMOST_BELOW,
+        GWS_COUNT,
+    };
+}

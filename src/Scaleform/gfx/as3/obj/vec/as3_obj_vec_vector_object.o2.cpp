@@ -21,6 +21,7 @@
 #include "shared/StaticDispatchReceiver_Target.h"
 #include "shared/Local.h"
 #include "shared/ASStringNode.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x1422c6980  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Vector_object_8 {
@@ -6681,7 +6682,7 @@ void Scaleform_GFx_AS3_VectorBase_unsigned_long_PushBack_AS3_Obj_Vec_All(Object*
     {
         void* handle = object->handle;
         Local local;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x466, handle);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, handle);
         Scaleform_GFx_AS3_VM_ThrowRangeError(handle, result);
         RefCounted* ref = local.ref;
         if (--ref->refCount == 0)
@@ -7089,7 +7090,7 @@ void Vector_String::PushBack(ASStringNode* v)
     {
         void* ctx = unk50;
         uint8_t local[16];
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)local, 0x466, ctx);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)local, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, ctx);
         Scaleform_GFx_AS3_VM_ThrowRangeError(ctx, result);
         ASStringNode* tmp = *reinterpret_cast<ASStringNode**>(local + 8);
         if (--tmp->refCount == 0)
@@ -10610,7 +10611,7 @@ CheckResult* Vector_object::SetProperty(CheckResult* result, void* prop_name, vo
     }
 
     void* vmPtr = vm->vm;
-    void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorState, 0x420, vmPtr);
+    void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorState, Scaleform::GFx::AS3::VM_ErrorID::eWriteSealedError, vmPtr);
     Scaleform_GFx_AS3_VM_ThrowReferenceError(vmPtr, error);
 
     RefNode* node = errorState.node;

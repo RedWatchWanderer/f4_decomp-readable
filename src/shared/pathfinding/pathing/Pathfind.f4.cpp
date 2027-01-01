@@ -2115,7 +2115,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     Functor& arFunctor)
 {
     bool bret = (apNavmeshInfo != 0);
-    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(&arFunctor, apNavmeshInfo) == 1) {
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
@@ -2252,7 +2252,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     Functor& arFunctor)
 {
     bool bret = (apNavmeshInfo != 0);
-    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(&arFunctor, apNavmeshInfo) == 1) {
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
@@ -2389,7 +2389,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     Functor& arFunctor)
 {
     bool bret = (apNavmeshInfo != 0);
-    if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(&arFunctor, apNavmeshInfo) == 1) {
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));
@@ -2526,7 +2526,7 @@ bool ForEachConnectedNavmeshWithinRadiusRecursive(
     Functor& arFunctor)
 {
     bool bret = (apNavmeshInfo != 0);
-    if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(&arFunctor, apNavmeshInfo) == 1) {
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(&arFunctor, apNavmeshInfo) == BSContainer::Continue) {
         for (uint16_t i = 0; bret && i < apNavmeshInfo->GetAdjacentMeshCount(); ++i) {
             BSNavmeshInfoMap* pMap = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
             const BSNavmeshInfo* pAdj = pMap->GetNavmeshInfo(apNavmeshInfo->GetAdjacentMeshID(i));

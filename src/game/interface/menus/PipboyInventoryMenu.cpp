@@ -26,6 +26,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DEFAULT_OBJECT.h"
 #include "types/ActionInput.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 // @f4 0x140b8d4f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyInventoryMenu_lambda_3917b636_operator_call {
@@ -300,7 +301,7 @@ void PipboyInventoryMenu_HandleInventoryUpdate()
     if (AIProcess_GetAll3DUpdateFlags(subsystem) == 0)
         return;
 
-    AIProcess_Set3DUpdateFlag(pPlayer_2->pCurrentProcess, 0x10);
+    AIProcess_Set3DUpdateFlag(pPlayer_2->pCurrentProcess, RESET_SCALE);
     AIProcess_Update3dModel(pPlayer_2->pCurrentProcess, pPlayer_2, true);
 }
 }   // namespace ns_PipboyInventoryMenu_HandleInventoryUpdate

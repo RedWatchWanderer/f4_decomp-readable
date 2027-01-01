@@ -10,6 +10,15 @@ namespace Scaleform {
 class Formatter : public Scaleform::FmtResource
 {
 public:
+    // src: PC_PDB_2019
+    enum ParentRef
+    {
+        prNone,
+        prPrev,
+        prNext,
+        prPos,
+    };
+
     virtual ~Formatter();
     virtual void Parse(const Scaleform::StringDataPtr &);
     virtual void Convert();

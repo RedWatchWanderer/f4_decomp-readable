@@ -108,6 +108,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "types/hknpShapeTagCodec.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14021d3b0  shared/misc/Workshop.cpp:1062
 namespace ns_Workshop_lambda_a0bd3c64_operator_call {
@@ -4929,7 +4930,7 @@ void BGSInventoryList::ForEach(const FindFirstLambda& arFunctor) const
     BGSInventoryItem* last = const_cast<InvItemArray&>(DataA).end();
     if (it != last) {
         TESBoundObject* pObj = it->pObject;
-        if (pObj && pObj->cFormType == 0x32)
+        if (pObj && pObj->cFormType == NOTE_ID)
             *arFunctor.pResult = pObj;
     }
 }
@@ -5155,7 +5156,7 @@ extern "C" void BSTScrapSet_TESObjectREFR_ForEach_lambda_9c9d2e4e(Cls* self, voi
     do {
         void* rcx = *reinterpret_cast<void**>(rbx);
         if (rcx != nullptr) {
-            if (BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(rcx, &slot) != 1) {
+            if (BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(rcx, &slot) != BSContainer::Continue) {
                 break;
             }
             rax = slot;
@@ -5804,7 +5805,7 @@ void BSTScrapSet_TESObjectREFR_ForEach_lambda_e48c2df3(SlotOwner* owner, void* a
             void** leading = &node->leadingSlot;
             do {
                 if (*slot != nullptr) {
-                    if (BSTBTreePolicy_IterateNode_lambda_e48c2df3(*slot, &value) != 1) {
+                    if (BSTBTreePolicy_IterateNode_lambda_e48c2df3(*slot, &value) != BSContainer::Continue) {
                         return;
                     }
                 }
@@ -6480,7 +6481,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridC
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -6518,7 +6519,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(GridC
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->cCellState == 8)
+            if (entry && entry->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -6602,7 +6603,7 @@ int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* ar
     for (uint32_t x = 0; x < iDimension; ++x) {
         for (uint32_t y = 0; y < iDimension; ++y) {
             TESObjectCELL* pcell = GridCellArray_Get(x, y)->node;
-            if (!pcell || pcell->cCellState != 8)
+            if (!pcell || pcell->cCellState != ::TESObjectCELL::CS_ATTACHED)
                 continue;
             if (apStartCell) {
                 if (apStartCell != pcell)
@@ -6648,7 +6649,7 @@ int GridCellArray::ForEachAttachedCell(void** arFunctor, TESObjectCELL* apStartC
             TESObjectCELL* pcell = *GridCellArray_Get(this, x, y);
             if (!pcell)
                 continue;
-            if (pcell->cCellState != 8)
+            if (pcell->cCellState != TESObjectCELL::CS_ATTACHED)
                 continue;
             if (apStartCell)
             {
@@ -8917,7 +8918,7 @@ int Workshop_lambda_1066354e_operator_call(FormVisitor* visitor, const uint32_t*
 void ExtraDataList_ForEachLinkedRefChild_lambda_1066354e(ExtraDataOwner* owner, FormVisitor* arFunc, Form* apKeyword)
 {
     ReadAccess access(owner->lock);
-    ExtraFormList* list = BaseExtraList_GetExtraData(&owner->extra, 0x51);
+    ExtraFormList* list = BaseExtraList_GetExtraData(&owner->extra, EXTRA_LINKED_REF_CHILDREN);
     access.Release();
 
     if (list)
@@ -9019,7 +9020,7 @@ int Workshop_lambda_19e96a0f_operator_call(FormVisitor* visitor, const uint32_t*
 void ExtraDataList_ForEachLinkedRefChild_lambda_19e96a0f(ExtraDataOwner* owner, FormVisitor* arFunc, Form* apKeyword)
 {
     ReadAccess access(owner->lock);
-    ExtraFormList* list = BaseExtraList_GetExtraData(&owner->extra, 0x51);
+    ExtraFormList* list = BaseExtraList_GetExtraData(&owner->extra, EXTRA_LINKED_REF_CHILDREN);
     access.Release();
 
     if (list)
@@ -9125,7 +9126,7 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(ExtraDataList* extraLis
 {
     ReadLockScope scope;
     scope.Enter(&extraList->lock);
-    const ExtraLinkedReferences* linked = BaseExtraList_GetExtraData(&extraList->records, 0x51);
+    const ExtraLinkedReferences* linked = BaseExtraList_GetExtraData(&extraList->records, EXTRA_LINKED_REF_CHILDREN);
     scope.Leave();
 
     if (linked)
@@ -9207,7 +9208,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRefChildPair_lambda_6a510735(void
     Found* found;
     {
         BSAutoWriteLock guard(&ExtraRWLock);
-        found = BaseExtraList_GetExtraData(chain, 0x51);
+        found = BaseExtraList_GetExtraData(chain, EXTRA_LINKED_REF_CHILDREN);
     }
     if (found)
     {
@@ -9253,7 +9254,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_0d86108d(pskyCell, arFunc);
         }
     }
@@ -9291,7 +9292,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(this);
-            if (pSky && pSky->cCellState == 8)
+            if (pSky && pSky->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_e6d372fb(pSky, arFunc);
         }
     }
@@ -9433,7 +9434,7 @@ ForEachResult TES::ForEachLoadedCell<lambda_1b331e4343800d0e4e1fa335c350a4a7>(co
         result = GridCellArray_ForEachAttachedCell_lambda_1b331e43(pGridCellA, arFunc, apStartCell);
         if (result == BSContainer::Continue) {
             TESObjectCELL* pskyCell = GetSkyCell();
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == ::TESObjectCELL::CS_ATTACHED)
                 result = Workshop_lambda_1b331e43_operator_call(arFunc, pskyCell);
         }
     }
@@ -9506,7 +9507,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
         result = r;
         if (r == BSContainer::kContinue) {
             TESObjectCELL* pskyCell = GetSkyCell();
-            if (pskyCell && pskyCell->cCellState == 8) {
+            if (pskyCell && pskyCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                 VisitCell(pskyCell, arFunc);
                 result = r;
             }
@@ -9577,7 +9578,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_0d86108d(arFunc);
     }
     goto done;
@@ -9651,7 +9652,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_e6d372fb(arFunc);
     }
     goto done;
@@ -10382,7 +10383,7 @@ void ExtraDataList::ExtraDataList_ForEachPowerLink_SplineUtils_FindOtherEndpoint
     ExtraPowerLinks* links;
     {
         BSAutoReadLock guard(&ExtraRWLock);
-        links = (ExtraPowerLinks*)BaseExtraList_GetExtraData(&ExtraData, 0xd0);
+        links = (ExtraPowerLinks*)BaseExtraList_GetExtraData(&ExtraData, EXTRA_POWER_LINKS);
     }
     if (links) {
         PowerLink* e;
@@ -10453,7 +10454,7 @@ void ExtraDataList::ForEachPowerLink(void* arFunc)
     ModEntryList* list;
     {
         SpinLockHolder holder(&lock);
-        list = (ModEntryList*)BaseExtraList_GetExtraData(&ExtraData, 0xd0);
+        list = (ModEntryList*)BaseExtraList_GetExtraData(&ExtraData, EXTRA_POWER_LINKS);
         holder.Unlock();
     }
     if (!list)
@@ -10467,7 +10468,7 @@ void ExtraDataList::ForEachPowerLink(void* arFunc)
         int b;
         int* p = pref ? &(a = *TESObjectREFR_GetHandle(pref, &tmp)) : &(b = BSUntypedPointerHandle_21_5_hNull);
         int value = *p;
-        if (SplineUtils_GatherDirectlyConnectedSplines_operator_call(arFunc, &value, it->count) != 1)
+        if (SplineUtils_GatherDirectlyConnectedSplines_operator_call(arFunc, &value, it->count) != BSContainer::Continue)
             break;
     }
 }
@@ -10552,7 +10553,7 @@ int Workshop_UpdateAllSplinesFunc_operator_call(ChangeVisitor* visitor, Referenc
 void ExtraDataList::ForEachPowerLink(ChangeVisitor* arFunc)
 {
     ReadAccess access(ExtraRWLock);
-    ChangeList* list = BaseExtraList_GetExtraData(&extra, 0xd0);
+    ChangeList* list = BaseExtraList_GetExtraData(&extra, EXTRA_POWER_LINKS);
     access.Release();
 
     if (list)
@@ -10567,7 +10568,7 @@ void ExtraDataList::ForEachPowerLink(ChangeVisitor* arFunc)
                 ? *TESObjectREFR_GetHandle(pref, &temporary)
                 : ReferenceHandle(BSUntypedPointerHandle_21_5_hNull);
             ReferenceHandle handle = resolved;
-            if (Workshop_UpdateAllSplinesFunc_operator_call(arFunc, &handle, entry->changeFlags) != 1)
+            if (Workshop_UpdateAllSplinesFunc_operator_call(arFunc, &handle, entry->changeFlags) != BSContainer::Continue)
                 break;
         }
     }
@@ -10652,7 +10653,7 @@ void ExtraDataList_ForEachPowerLink_lambda_8ba356db(ReferenceInventory* inventor
 {
     ReadGuard guard;
     guard.Enter(&inventory->lock);
-    InventoryExtra* extra = BaseExtraList_GetExtraData(&inventory->extraData, 0xd0);
+    InventoryExtra* extra = BaseExtraList_GetExtraData(&inventory->extraData, EXTRA_POWER_LINKS);
     guard.Leave();
 
     if (extra)
@@ -10955,7 +10956,7 @@ int BSTArray_ForEachReverse_uint(F4Remover* remover, F4Holder* holder)
                 dst[k] = src[k];
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140228490  shared/tesforms/world/BGSLocation.h:362
@@ -12913,7 +12914,7 @@ uint32_t BSTBTreePolicy_IterateNode_lambda_da5f5823(Node * apNode, Functor & arF
     } while (--uiCount);
 
     Node * pLast = *ppChild;
-    return pLast ? BSTBTreePolicy_IterateNode_lambda_da5f5823(pLast, arFunctor) : 1;
+    return pLast ? BSTBTreePolicy_IterateNode_lambda_da5f5823(pLast, arFunctor) : BSContainer::Continue;
 }
 }   // namespace ns_BSTBTreePolicy_IterateNode_lambda_da5f5823
 
@@ -15698,7 +15699,7 @@ int32_t LinkVisitor::std_Callable_obj_ApplyX_GridConnection(const LinkEntry& ent
         PowerUtils_PowerGrid_AddEdgeToNode(links, source, destination, weight);
         PowerUtils_PowerGrid_AddEdgeToNode(links, destination, source, weight);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14022d260  VC/functional:515

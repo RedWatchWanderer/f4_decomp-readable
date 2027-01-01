@@ -54,6 +54,8 @@
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BSFurnitureMarker.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x140314640  shared/tesforms/objects/TESFurniture.cpp:353
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -767,7 +769,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
             }
 
             if (pActor == TESObjectREFR_pPlayerRefr)
-                AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, 7, 0x79, apTarget, nullptr, false, false,
+                AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_FURNITURE, apTarget, nullptr, false, false,
                               false, false);
 
             bStartCamera = false;

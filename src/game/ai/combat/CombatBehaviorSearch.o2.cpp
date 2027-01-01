@@ -4738,7 +4738,7 @@ void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBi
         apThread->Descend(0);
     } else {
         if (bFailOnFalse)
-            apThread->eStatus = 1;
+            apThread->eStatus = ::CombatBehaviorThread::FAILED;
         apThread->Ascend();
     }
 }

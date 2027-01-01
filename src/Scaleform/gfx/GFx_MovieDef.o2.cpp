@@ -9,6 +9,7 @@
 #include "shared/AllocInfo.h"
 #include "shared/ArrData.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
 
 // @f4 0x1421fc040  Scaleform/kernel/SF_Atomic.h:722
 namespace ns_Scaleform_AtomicOps_Scaleform_GFx_FrameBindData_Load_Acquire {
@@ -4044,7 +4045,7 @@ public:
     uint32_t unk04;
     Resource* pResource;
     __forceinline ~ResourceHandle() {
-        if (HType == 0 && pResource) {
+        if (HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer && pResource) {
             pResource->Release();
         }
     }

@@ -3334,7 +3334,7 @@ void TreeCacheNode::UpdateChildSubtree(const TreeNode::NodeData* data, unsigned 
 {
     unsigned old = Flags;
     unsigned flags = old ^ (((old << 1) ^ old) & 0x40);
-    if (data->States.GetState((StateType)2))
+    if (data->States.GetState((StateType)::Scaleform::Render::State_Scale9))
         flags |= 0x80;
     if (pParent)
         flags |= pParent->Flags & 0xc0;

@@ -29,6 +29,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpActivationMode.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x141d8bcd0  bshavok/bhkUtilFunctions.cpp:486
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -965,10 +966,10 @@ void AttachCollisionObjects(
           hknpWorld_disableConstraint(pWorld, it.id.value());
       }
       hknpBSWorld_attachBodies(pWorld, bodiesToAttach[0], bodiesToAttach.begin() + 1,
-                    bodiesToAttach.getSize() - 1, 2);
+                    bodiesToAttach.getSize() - 1, hknpWorld::KEEP_MASS_PROPERTIES);
       if (aeAttachCollisionObjectsMassMode != AttachCollisionObjectsMassMode::KeepMass) {
         const hknpBSWorld::Body &body = pWorld->getBody(bodiesToAttach[0]);
-        hknpWorld_rebuildMotionMassProperties(pWorld, body.motionId, 0);
+        hknpWorld_rebuildMotionMassProperties(pWorld, body.motionId, hknpWorld::REBUILD_NOW);
         if (aeAttachCollisionObjectsMassMode == AttachCollisionObjectsMassMode::CombinedMass)
           hknpBSWorld_setBodyMass(pWorld, bodiesToAttach[0], totalMass);
       }
@@ -1127,7 +1128,7 @@ void DetachCollisionObjects(
             bodiesToDetach.indexOf(it.getConstraint().m_bodyIdB) != -1)
           hknpWorld_enableConstraint(pworld, it.id.value(), hknpActivationMode::ACTIVATE);
       }
-      hknpBSWorld_detachBodies(pworld, bodiesToDetach.begin(), bodiesToDetach.getSize(), 0);
+      hknpBSWorld_detachBodies(pworld, bodiesToDetach.begin(), bodiesToDetach.getSize(), hknpWorld::REBUILD_MASS_PROPERTIES);
       if (aeDetachCollisionObjectsMassMode ==
           DetachCollisionObjectsMassMode::RestoreMass) {
         for (auto body = bodiesToDetach.begin(), end = bodiesToDetach.end();

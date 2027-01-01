@@ -118,7 +118,7 @@ extern "C" bool NiStream_Save_char(NiStream* self, const char* pcFileName)
     } else {
         self->buf5f0[0] = 0;
     }
-    void* pkOstr = NiFile_GetFile(rdi, 1, 0x8000);
+    void* pkOstr = NiFile_GetFile(rdi, NiFile::WRITE_ONLY, 0x8000);
     if (pkOstr != nullptr) {
         if (reinterpret_cast<NiFile*>(pkOstr)->operator bool()) {
             void** selfVtbl = *reinterpret_cast<void***>(self);

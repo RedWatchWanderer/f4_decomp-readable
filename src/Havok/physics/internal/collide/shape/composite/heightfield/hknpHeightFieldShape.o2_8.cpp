@@ -9,6 +9,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1414f3c00  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:862
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -169,7 +170,7 @@ struct hknpCollisionResult
         m_fraction = 3.40282e+38f;
         m_queryBodyInfo.reset();
         m_hitBodyInfo.reset();
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 };

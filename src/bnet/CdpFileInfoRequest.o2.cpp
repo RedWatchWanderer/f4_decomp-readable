@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <utility>
 #include <memory>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x14269ab40
 struct Member {
@@ -63,32 +64,32 @@ extern "C" uint64_t bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(Cls* s
     buf[1] = 0;
     if (bnet_ElementNode_GetString(json, "sha", buf) != 0) {
         self->Unk30("\"sha\" not found in Json");
-        return 0x2000000000005ULL;
+        return bnet::DataNotFound;
     }
     bnet_JsonSubString_CopyTo_64_1(buf, reinterpret_cast<uint8_t*>(out) + 0x10);
     int chunkSize;
     if (bnet_ElementNode_GetInteger(json, "chunk_size", &chunkSize) != 0) {
         self->Unk30("\"chunk_size\" not found in Json");
-        return 0x2000000000005ULL;
+        return bnet::DataNotFound;
     }
     int cs = chunkSize;
     if (cs < 0) {
         self->Unk30("Negative \"chunk_size\" found in Json");
-        return 0x2000000000006ULL;
+        return bnet::DataInconsistency;
     }
     out->unk00 = static_cast<uint64_t>(cs);
     int index;
     if (bnet_ElementNode_GetInteger(json, "index", &index) != 0) {
         self->Unk30("\"index\" not found in Json");
-        return 0x2000000000005ULL;
+        return bnet::DataNotFound;
     }
     int idx = index;
     if (idx < 0) {
         self->Unk30("Negative \"index\" found in Json");
-        return 0x2000000000006ULL;
+        return bnet::DataInconsistency;
     }
     out->unk08 = static_cast<uint64_t>(idx);
-    return 0;
+    return bnet::Success;
 }
 
 // @f4 0x14269ba90

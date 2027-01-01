@@ -19,6 +19,8 @@
 #include "types/NavMesh.h"
 #include "types/TESObjectSTATData.h"
 #include "types/BSFadeNode.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140346230  shared/tesforms/objects/TESObjectSTAT.cpp:197
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -955,7 +957,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectSTAT factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectSTATFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x24);
+    return static_cast<ENUM_FORM_ID>(STAT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectSTAT_36_GetFormID
 
@@ -979,7 +981,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectSTAT factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectSTATFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectCategory
 
@@ -1003,7 +1005,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, TESObjectSTAT factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(8);
+    return static_cast<OBJECT_TYPE>(OBJECT_STATIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_GetObjectType
 

@@ -525,7 +525,7 @@ bool BGSSynchronizedAnimationInstance::AddCharacter(ObjectRefHandle ahRefr, cons
     bool bResult = true;
     if (spcharRef)
     {
-        Actor* pActor = spcharRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcharRef)) : 0;
+        Actor* pActor = spcharRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcharRef)) : 0;
         if (pActor)
         {
             if (!pActor->ShouldBeRagdolled() && !pActor->IsKnockedOut())

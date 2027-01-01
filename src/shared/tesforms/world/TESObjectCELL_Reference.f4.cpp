@@ -62,6 +62,7 @@
 #include "types/TESFullName.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/TESObjectCELL.h"
+#include "types/BSFaceGenNiNode.h"
 
 // @f4 0x1403e1000  shared/tesforms/world/TESObjectCELL_Reference.cpp:1868
 namespace ns_TESObjectCELL_QueueAttachChild {
@@ -916,7 +917,7 @@ void TESObjectCELL::AddEmittanceRef(ObjectRefHandle ahRef) {
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (pLoadedData && spref && spref->Get3D()) {
-        if (spref->pObjectReference->cFormType == 0x22) {
+        if (spref->pObjectReference->cFormType == LIGH_ID) {
             pLoadedData->EmittanceLightRefMap.kernel.Set(ahRef, spref->Get3D());
         } else {
             TESForm* psource = spref->GetEmittanceSource();
@@ -2494,7 +2495,7 @@ void TESObjectCELL::PerformCellNodeAttach(TESObjectREFR* apRef, NiNode* apParent
                 if (actor->GetEditorDead()) {
                     BSFaceGenNiNode* face = actor->GetFaceNode();
                     if (face) {
-                        face->usFlags |= 0x100;
+                        face->usFlags |= ::BSFaceGenNiNode::FNF_FORCE_MORPH_UPDATES;
                         NiUpdateData data;
                         data.fTime = 0.0f;
                         data.pCamera = nullptr;

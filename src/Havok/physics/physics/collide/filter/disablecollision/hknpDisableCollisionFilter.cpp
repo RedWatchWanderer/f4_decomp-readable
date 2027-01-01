@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "types/hknpCollisionFilter.h"
 
 // @f4 0x141f92890  Havok/physics/physics/collide/filter/disablecollision/hknpDisableCollisionFilter.cpp:18
 namespace ns_hknpDisableCollisionFilter_ctor {
@@ -26,7 +27,7 @@ extern unsigned char hknpDisableCollisionFilter_vftable[];
 hknpDisableCollisionFilter* hknpDisableCollisionFilter_ctor(hknpDisableCollisionFilter* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_type = 0;
+    apArg1->m_type = hknpCollisionFilter::TYPE_UNKNOWN;
     apArg1->m0 = hknpDisableCollisionFilter_vftable;
     return apArg1;
 }

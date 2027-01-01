@@ -38,6 +38,7 @@
 #include "types/IPathSmootherRayCast.h"
 #include "types/ISmoothingRayValidator.h"
 #include "enums/BSContainer.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x1424cc740  bspathfinding/BSPathSmootherPOV.cpp:75
 namespace ns_BSPathSmootherPOVSearch_ctor {
@@ -518,7 +519,7 @@ public:
 void BSPathSmootherPOVSearch::AddGoalPOV()
 {
 	pGoalPOV = new BSPathSmootherPOV();
-	pGoalPOV->eType = 3;
+	pGoalPOV->eType = ::BSPathSmootherPOV::POV_TYPE_GOAL;
 	pGoalPOV->Position = GoalPosition;
 	pGoalPOV->SphereData_fRadius = 0;
 	if (pListener)
@@ -3748,13 +3749,13 @@ Entry* Table::AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_AddNode
 	Entry* pastarNode = 0;
 	LookupContext context = { &unk10, aNodeData };
 	switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(aiKey, afCost, &context, &pastarNode)) {
-	case 0:
+	case ASTAR_CREATED_NEW_NODE:
 		pastarNode->value = afHeuristic;
 		unk68.AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(pastarNode);
 		return pastarNode;
-	case 1:
+	case ASTAR_MUST_SET_LINKDATA:
 		return pastarNode;
-	case 2:
+	case ASTAR_OLD_COST_IS_BETTER:
 		return 0;
 	default:
 		return 0;
@@ -3808,13 +3809,13 @@ TreeNode* WeightedTree::AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_
     search.nodes = nodes;
     search.data = aNodeData;
     switch (AStarSearch_GetOrCreateAStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_CopyConstructNodeHelper(this, aiKey, afCost, &search, &node)) {
-    case 0:
+    case ASTAR_CREATED_NEW_NODE:
         node->value = afHeuristic;
         AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(reinterpret_cast<NodeHeap*>(heap), node);
-    case 1:
+    case ASTAR_MUST_SET_LINKDATA:
         result = node;
         break;
-    case 2:
+    case ASTAR_OLD_COST_IS_BETTER:
         result = 0;
         break;
     }
@@ -4903,7 +4904,7 @@ struct BSPathSmootherPOV {
     bool QLeftVert();
 };
 
-bool BSPathSmootherPOV::QLeftVert() { return eType == 0; }
+bool BSPathSmootherPOV::QLeftVert() { return eType == ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX; }
 }   // namespace ns_BSPathSmootherPOV_QLeftVert
 
 // @f4 0x1424d5ae0  bspathfinding/AStarNode.h:154

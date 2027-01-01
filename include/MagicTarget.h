@@ -28,6 +28,13 @@ class ActiveEffectList;
 class MagicTarget
 {
 public:
+    // src: PC_PDB_2019
+    enum Flag
+    {
+        MTF_UPDATING = 1,
+        MTF_INVISIBLE,
+    };
+
     struct AddTargetData;
     struct SpellDispelData;
     // game/magic/magictarget.h:348  (size 0x20)

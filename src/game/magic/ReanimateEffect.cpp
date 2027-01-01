@@ -527,7 +527,7 @@ void ReanimateEffect::Finish()
 
     if (pObject != nullptr)
     {
-        bool bForceKill = (uiFlags & 0x80000000u) != 0;
+        bool bForceKill = (uiFlags & ActiveEffect::EFFECT_DEAD) != 0;
         if (bForceKill || pObject->vtable->IsDead(pObject, false))
         {
             if (bGettingUp)

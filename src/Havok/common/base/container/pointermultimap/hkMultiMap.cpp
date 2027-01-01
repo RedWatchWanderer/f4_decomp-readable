@@ -2085,7 +2085,7 @@ hkResult hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapIntegralOperat
     if ((m_numElems & 0x7fffffff) * 2 > m_hashMod)
     {
         hkResult res = resizeTable(m_hashMod * 2 + 2);
-        if (res.m_enum != 0)
+        if (res.m_enum != HK_SUCCESS)
         {
             hkResult fail = { 1 };
             return fail;

@@ -846,7 +846,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // a constant accessor returning 8.
 int hknpDynamicCompoundShape_getType()
 {
-    return 8;
+    return hknpShapeType::DYNAMIC_COMPOUND;
 }
 
 // @f4 0x14165d000  Havok/common/base/types/hkhandle.h:78

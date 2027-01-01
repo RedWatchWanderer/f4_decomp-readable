@@ -14,6 +14,9 @@
 #include "shared/ManagedObject.h"
 #include "shared/ValueChainNode.h"
 #include "shared/ScrapBuffer.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140398910  shared/tesforms/world/TESClimate.cpp:87
 namespace ns_TESClimate_dtor {
@@ -267,7 +270,7 @@ public:
 // src: RTTI (TESClimate vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool TESClimate::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x3a)
+    if (apFile->GetTESForm() != CLMT_ID)
         return false;
     LoadForm(apFile);
     SetInitialized(false);
@@ -706,7 +709,7 @@ enum class ENUM_FORM_ID;
 // src: TESClimate factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESClimateFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x3a);
+    return static_cast<ENUM_FORM_ID>(CLMT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESClimate_58_GetFormID
 
@@ -730,7 +733,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESClimate factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESClimateFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLDDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectCategory
 
@@ -754,7 +757,7 @@ enum class OBJECT_TYPE;
 // src: TESClimate factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESClimateFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x38);
+    return static_cast<OBJECT_TYPE>(OBJECT_CLIMATE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_GetObjectType
 

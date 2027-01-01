@@ -10,6 +10,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "types/NiBox.h"
 #include "types/NiStream.h"
+#include "types/NiIntersector.h"
 
 // @f4 0x141be2b10  gamebryo/corelibs/nicollision/NiBoxBV.cpp:85
 namespace ns_NiBoxBV_BoxSphereTestIntersect {
@@ -609,7 +610,7 @@ bool NiBoxBV_BoxCapsuleTestIntersect(float fTime, NiBoxBV* kBV0, void* kV0,
     Intersector kIntersector;
     NiBoxCapsuleIntersector_ctor(&kIntersector, kBV0, kBV1, fTime, 0.001f, 0.0001f, 0x20);
     NiIntersector_Test(&kIntersector, kV0, kV1);
-    bool result = NiIntersector_GetIntersectionType(&kIntersector) == 3 || NiIntersector_GetIntersectionType(&kIntersector) == 2;
+    bool result = NiIntersector_GetIntersectionType(&kIntersector) == NiIntersector::IT_OVERLAP || NiIntersector_GetIntersectionType(&kIntersector) == NiIntersector::IT_CONTACT;
     NiIntersector_dtor(&kIntersector);
     return result;
 }

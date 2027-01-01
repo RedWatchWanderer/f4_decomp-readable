@@ -3,6 +3,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1402e0aa0  shared/tesforms/gameplay/BGSTransform.cpp:38
 namespace ns_BGSTransform_Load {
@@ -14,7 +15,7 @@ void TESForm_LoadForm(TESForm*,TESFile*);void TESForm_SetInitialized(TESForm*,bo
 extern __declspec(thread) int etMemContextS;class AllocationContext{public:int previous;AllocationContext():previous(etMemContextS){etMemContextS=98;}~AllocationContext(){etMemContextS=previous;}};
 class MemoryManager{public:class AutoScrapBuffer{public:void*data;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
 class BGSTransform:public TESForm{public:struct TransformData{float translation[3],rotation[3],scale[3];}Data;virtual bool Load(TESFile*);};
-bool BGSTransform::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=7)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
+bool BGSTransform::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=TRNS_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.data;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}
 case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x444e424f:ReadBounds(apFile);break;

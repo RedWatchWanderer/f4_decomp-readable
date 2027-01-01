@@ -6,6 +6,7 @@
 #include <string.h>
 #include "types/BSGFxFunctionBase.h"
 #include "types/BSFixedStringCS.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x1420f0690  bsmenu/components/BSGFxObject.cpp:26
 void BSFixedStringCS_ctor_char(void* str, const char* text); // constructs a fixed string
@@ -91,7 +92,7 @@ void BSTArrayBase_ctor(BSTArrayBase* base);
 BSGFxObject* BSGFxObject_ctor_BSGFxObjectInit(BSGFxObject* object, void* arParentMovie, BSGFxObjectInit* arObjectInit)
 {
     object->pObjectInterface = 0;
-    object->Type = 0;
+    object->Type = Scaleform::GFx::Value::VT_Undefined;
     Scaleform_GFx_Movie_CreateObject(arParentMovie, object, BSFixedStringCS_QString(arObjectInit), arObjectInit->pConstructorParamsA, arObjectInit->ConstructorParamsCount);
     BSTArrayHeapAllocator_ctor(&object->allocator);
     BSTArrayBase_ctor(&object->base);
@@ -669,7 +670,7 @@ bool BSGFxObject::GetMemberBool(const char* apMemberName) const
 {
     BSGFxObject result;
     result.pObjectInterface = 0;
-    result.Type = 0;
+    result.Type = Scaleform::GFx::Value::VT_Undefined;
     Scaleform_GFx_Value_ObjectInterface_GetMember(pObjectInterface, payload.managedData, apMemberName, &result,
                   (Type & 0x8f) == 10);
     bool value = result.payload.boolean;

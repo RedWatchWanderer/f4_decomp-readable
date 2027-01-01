@@ -13,6 +13,20 @@ class hkClass;
 class hknpConstraint
 {
 public:
+    // src: PC_PDB_2019
+    enum FlagsEnum
+    {
+        NO_FLAGS,
+        IS_EXPORTABLE,
+        IS_IMMEDIATE,
+        IS_DISABLED = 4,
+        IS_DESTRUCTION_INTERNAL = 8,
+        AUTO_REMOVE_ON_DESTRUCTION_RESET = 16,
+        AUTO_REMOVE_ON_DESTRUCTION = 32,
+        RAISE_CONSTRAINT_FORCE_EVENTS = 64,
+        RAISE_CONSTRAINT_FORCE_EXCEEDED_EVENTS = 128,
+    };
+
     void initImmediate(hknpBodyId, hknpBodyId, hkpConstraintData *);
     bool isValid() const;
     unsigned int isEnabled() const;

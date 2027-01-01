@@ -624,7 +624,7 @@ bool TESNPC::GetActivateText(TESObjectREFR *apItemActivated,
                              BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString) {
   bool bretVal = false;
   if (apItemActivated) {
-    Actor *actor = apItemActivated->cFormType == 0x41
+    Actor *actor = apItemActivated->cFormType == ACHR_ID
                        ? static_cast<Actor *>(apItemActivated)
                        : 0;
     if (actor) {

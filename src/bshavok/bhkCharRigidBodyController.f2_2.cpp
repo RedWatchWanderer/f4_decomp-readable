@@ -11,6 +11,8 @@
 #include <intrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "enums/COL_LAYER.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141dcc1f0  bshavok/bhkCharRigidBodyController.cpp:758
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -283,7 +285,7 @@ struct hknpCollisionResult {
         m_fraction = contact.m_contactPoint.m_separatingNormal(3);
         m_queryBodyInfo.set(id, contact.m_characterShapeKey);
         m_hitBodyInfo.set(contact.m_otherBodyId, contact.m_otherBodyShapeKey);
-        m_queryType = 4;
+        m_queryType = hknpCollisionQueryType::GET_CLOSEST_POINTS;
         m_hitResult = 0;
     }
 };
@@ -555,7 +557,7 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
         iFlags |= 0x400;
 
     eSupportMaterial = 0;
-    eSupportLayer = 0;
+    eSupportLayer = L_UNIDENTIFIED;
     hknpCharacterProxy::Contact contact;
     hkVector4f avgSupportNorm = g_vectorfConstants_2_m128_f32_0;
     bool foundSupport = false;

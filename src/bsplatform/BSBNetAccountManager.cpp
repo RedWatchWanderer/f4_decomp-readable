@@ -35,6 +35,7 @@
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 #include "shared/BSStringT.h"
 #include "enums/BSPlatform.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1425b3760  bsplatform/BSBNetAccountManager.cpp:628
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -10084,7 +10085,7 @@ void bnet_impl_detail_FixedString_Append_32_uint64(void* self, const char* src, 
 void bnet_impl_detail_FixedString_Append_char_32(void* self, const char* pSrc) {
     if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -10105,7 +10106,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -10175,7 +10176,7 @@ void bnet_impl_detail_FixedString_Append_1024_uint64(void* self, const char* src
 void bnet_impl_detail_FixedString_Append_char_1024(void* self, const char* pSrc) {
     if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -10208,7 +10209,7 @@ struct FixedString {
 static inline void LogWarning(const char* message)
 {
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", message);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", message);
     }
 }
 
@@ -10259,7 +10260,7 @@ void bnet_impl_detail_FixedString_Append_96_uint64(void* self, const char* src, 
 void bnet_impl_detail_FixedString_Append_char_96(void* self, const char* pSrc) {
     if (!pSrc) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -10280,7 +10281,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 

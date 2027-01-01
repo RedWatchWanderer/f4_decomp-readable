@@ -1,6 +1,7 @@
 // Functions of bnet/AddFingerprintRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142655e30
 extern unsigned __int64 bnet_ENDPOINT_3;
@@ -61,7 +62,7 @@ struct AddFingerprintRequest : bnet_HttpRequest_ctor_bnet_std_
 };
 
 AddFingerprintRequest::AddFingerprintRequest(void* arg2, void* user, void* callback)
-    : bnet_HttpRequest_ctor_bnet_std_(1, arg2, bnet_AccountUtil_GenerateAddFingerprintUrl((const char*)bnet_ENDPOINT_3, bnet_User_GetId(user)).m_url.c_str(), 1, callback, false)
+    : bnet_HttpRequest_ctor_bnet_std_(bnet::Beam, arg2, bnet_AccountUtil_GenerateAddFingerprintUrl((const char*)bnet_ENDPOINT_3, bnet_User_GetId(user)).m_url.c_str(), 1, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);

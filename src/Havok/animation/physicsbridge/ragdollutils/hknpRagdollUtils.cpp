@@ -109,7 +109,7 @@ namespace hknpRagdollUtils {
             }
         }
         hkResult res;
-        res.m_enum = (mapOut.m_size <= 0) ? 1 : 0;
+        res.m_enum = (mapOut.m_size <= 0) ? HK_FAILURE : HK_SUCCESS;
         return res;
     }
 }

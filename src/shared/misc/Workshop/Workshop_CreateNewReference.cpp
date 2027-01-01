@@ -42,7 +42,7 @@ extern "C" void Actor_SetUnconscious_(Actor* actor, bool unconscious);
 void* ResolveExtraOrBaseReferenceData(const void* reference);
 
 inline Actor* AsActor(TESObjectREFR* reference) {
-    return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : nullptr;
+    return reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : nullptr;
 }
 
 class TESBoundObject : public TESForm {};
@@ -323,7 +323,7 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
     TESForm* base = menuNode->pForm;
     if (!base) {
         base = recipe->createdObject;
-        if (base->cFormType == 0x5e) {
+        if (base->cFormType == FLST_ID) {
             Workshop_uiCurrentFormListIndex = 0;
             base = static_cast<BGSListForm*>(base)->GetItemAtIndex(0);
         }

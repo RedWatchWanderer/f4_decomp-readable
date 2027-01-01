@@ -15,6 +15,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BaseExtraList.h"
 #include "enums/IO_TASK_PRIORITY.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class NiAVObject;
 class TESActorBase;
@@ -267,7 +268,7 @@ bool Script::SpawnDupeFunction(const SCRIPT_PARAMETER* apParameters, const char*
         ExtraLeveledCreature* pLeveledCreature;
         {
             BSAutoReadLock locker(&pExtraList->ExtraRWLock);
-            pLeveledCreature = static_cast<ExtraLeveledCreature*>(BaseExtraList_GetExtraData(&pExtraList->ExtraData, 0x2D));
+            pLeveledCreature = static_cast<ExtraLeveledCreature*>(BaseExtraList_GetExtraData(&pExtraList->ExtraData, EXTRA_LEVELEDCREATURE));
         }
         if (pLeveledCreature)
             pBase = TESActorBaseData_CreateTemplateActorBase(pLeveledCreature->pOriginalBase, &pLeveledCreature->pTemplateBase);

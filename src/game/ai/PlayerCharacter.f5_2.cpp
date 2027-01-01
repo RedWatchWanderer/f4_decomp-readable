@@ -74,6 +74,9 @@
 #include "types/BSLight.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/PTYPE.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/PlayerCharacter.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140e9ac60  game/ai/PlayerCharacter.cpp:1449
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -2787,7 +2790,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -3007,7 +3010,7 @@ public:
     float GetHitFraction(const hknpCollisionResult &arResult) const;
     void SetAllHitsCollector(hknpCollisionQueryCollector *apCollector) {
         pnpCollector = apCollector;
-        eCollectorType = 0;
+        eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
     }
 };
 
@@ -3147,7 +3150,7 @@ void PlayerCharacter::UpdateMouseSprings() {
         float fDistance = fGrabDistance;
         NiPoint3 origin;
         NiPoint3 dir;
-        GetEyeVector(origin, dir, eGrabType == 1);
+        GetEyeVector(origin, dir, eGrabType == ::PlayerCharacter::GRAB_NORMAL);
         NiPointer<NiNode> spcameraRoot;
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetCameraRoot(spcameraRoot);
         if (!BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInFreeCameraMode() && !(ucFlagsdfe & 0x10) && spcameraRoot)
@@ -3172,7 +3175,7 @@ void PlayerCharacter::UpdateMouseSprings() {
                 }
                 float fNewDistance = fFraction * fDistance;
                 fDistance = fNewDistance < 0.0f ? 0.0f : fNewDistance;
-                if (eGrabType == 2)
+                if (eGrabType == ::PlayerCharacter::GRAB_TELEKINESIS)
                     fGrabDistance = fDistance;
             }
         }
@@ -3181,13 +3184,13 @@ void PlayerCharacter::UpdateMouseSprings() {
         connectionPoint.setTransformedPos(firstGrabBodyTransform, GrabSpringA[0]->getLocalPosition());
         connectionPoint.sub(worldPosition);
         float fLength = connectionPoint.length<3>().getReal() * fHk2BSScaleSC_PlayerCharacter;
-        if (eGrabType != 2 && fLength > 96.0f) {
+        if (eGrabType != ::PlayerCharacter::GRAB_TELEKINESIS && fLength > 96.0f) {
             DestroyMouseSprings();
         } else if (fLength > fZKeyMaxContactDistance.uValue.f && fZKeyMaxContactMassRatio.uValue.f < 1.0f) {
             DestroyMouseSprings();
         } else {
             NiPoint3 worldPos = origin + dir * fDistance;
-            if (eGrabType == 2)
+            if (eGrabType == ::PlayerCharacter::GRAB_TELEKINESIS)
                 worldPos += dir * 30.0f;
             hkVector4f worldPosHK;
             worldPosHK(3) = 0.0f;
@@ -3677,7 +3680,7 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
                     else
                     {
                         TESForm* pForm = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().unknown0bc8;
-                        if (pForm && pForm->cFormType == 0x22) // kFormTypeLIGH
+                        if (pForm && pForm->cFormType == LIGH_ID) // kFormTypeLIGH
                             plightObj = (TESObjectLIGH*)pForm;
                         else
                             plightObj = 0;

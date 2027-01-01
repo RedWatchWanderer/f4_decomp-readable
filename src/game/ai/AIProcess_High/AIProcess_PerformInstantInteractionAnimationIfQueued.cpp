@@ -3,6 +3,7 @@
 #include "shared/ProcessLists.h"
 #include "shared/SubgraphHandle.h"
 #include "types/BGSKeyword.h"
+#include "enums/MODEL_STATE.h"
 
 class TES;
 class TESFurniture;
@@ -107,7 +108,7 @@ bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool 
                 TESObjectREFR* const pFurniture = spfurniture;
                 // The event helper borrows the resolved pointer. Keep ownership in the scoped reference.
                 const RetainedFurniture retainFurniture(pFurniture);
-                if (!pFurniture || pFurniture->eModelState != 1) {
+                if (!pFurniture || pFurniture->eModelState != MODEL_STATE_QUEUED) {
                     pMiddleHigh->queuedInstantInteractionAnimation = false;
                     if (pFurniture) {
                         AIProcess_SetupAnimationForSitSleep(this, arActor, pFurniture);

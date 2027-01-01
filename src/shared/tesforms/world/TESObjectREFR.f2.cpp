@@ -80,6 +80,8 @@
 #include "BSSoundHandle.h"
 #include "types/BGSKeyword.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
+#include "enums/COMMAND_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1403eebb0  shared/tesforms/world/TESObjectREFR.cpp:14376
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
@@ -1149,7 +1151,7 @@ public:
 // src: PC_PDB_2019 0x1403f85b0
 void TESObjectREFR::SetScale(float afNewscale)
 {
-    if (!objectReference || !objectReference->methods->IsBoundObject(objectReference) || objectReference->cFormType == 9 ||
+    if (!objectReference || !objectReference->methods->IsBoundObject(objectReference) || objectReference->cFormType == TXST_ID ||
         objectReference == pWaterCurrentMarker || objectReference == pCellWaterCurrentMarker)
     {
         float fScale = afNewscale * 100.0f;
@@ -1183,7 +1185,7 @@ void TESObjectREFR::SetScale(float afNewscale)
             p3D->fLocalScale = fabsf(fNewScale);
             if (changeScale)
             {
-                TESObjectREFR* pActor = cFormType == 0x41 ? this : 0;
+                TESObjectREFR* pActor = cFormType == ACHR_ID ? this : 0;
                 if (pActor)
                     pActor->methods->UpdateScale(pActor);
                 else
@@ -2533,7 +2535,7 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
         ownedByOther = false;
     const ActorValueInfo& moralityValue = *BSTSingletonImplicit<ActorValue>::QInstance().pMORALITY;
     float morality = apActor->actorValues.GetActorValue(moralityValue);
-    Actor* target = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+    Actor* target = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
     if (target) {
         if (target->TestFlag(1) || target == apActor || apActor->IsInCombatWithActor(target) ||
             target->GetShouldAttackActor(pPlayer_2, -1))
@@ -2555,7 +2557,7 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
     }
     result = pObjectReference->methods->CalculateDoFavor(pObjectReference, apActor, ownedByOther, this, morality);
 checkCarry:
-    if (result && target && target->pCurrentProcess && target->pCurrentProcess->QCommandType() == 6) {
+    if (result && target && target->pCurrentProcess && target->pCurrentProcess->QCommandType() == COMMAND_RETRIEVE) {
         BGSKeyword* keyword = DogmeatKeyword_pForm;
         if (!keyword) goto done;
         TBO_InstanceData* instance = spExtraList->GetInstanceData();
@@ -2612,7 +2614,7 @@ static inline float PackNormal(float component)
 // src: PC_PDB_2019 0x14040e9e0
 bool GetDistant3DDataFromFile(TESFile* apFile, DISTANT_3D_REF_DATA* apData)
 {
-    if (!apData || !apFile || TESFile_GetTESForm(apFile) != 64)
+    if (!apData || !apFile || TESFile_GetTESForm(apFile) != REFR_ID)
         return false;
 
     float fscale = 1.0f;
@@ -2942,7 +2944,7 @@ public:
 
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 extern TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject* apAVObjectIn) throw();
@@ -3089,7 +3091,7 @@ void TESObjectREFR::TransChangeCallback(bhkNPCollisionObjectBase* apCollision, u
         else
             pRef->AddChange(4);
 
-        if (pRef->pObjectReference->cFormType == 0x22 && !pRef->TestFormFlag(7)) {
+        if (pRef->pObjectReference->cFormType == LIGH_ID && !pRef->TestFormFlag(7)) {
             if (pRef->location.z < TESObjectREFR_GetRelevantWaterHeight(pRef)) {
                 TESForm_SetFireOff(pRef, true);
                 TESObjectREFR_RemoveAddonNodes(static_cast<NiNode*>(pRef->Get3D()));
@@ -3736,7 +3738,7 @@ void TESObjectREFR::CheckActorValueStorage(ActorValueInfo const& arInfo)
     {
         LockRef guard = { &pList->lock };
         guard.p->LockForRead();
-        pExtra = pList->base.GetExtraData(0xc2);
+        pExtra = pList->base.GetExtraData(EXTRA_ACTOR_VALUE_STORAGE);
         if (guard.p)
             guard.p->UnlockRead();
     }
@@ -3759,7 +3761,7 @@ void TESObjectREFR::CheckActorValueStorage(ActorValueInfo const& arInfo)
         ExtraDataList* pList2 = pExtraList;
         LockRef guard2 = { &pList2->lock };
         guard2.p->LockForWrite();
-        pList2->base.RemoveExtra(0xc2);
+        pList2->base.RemoveExtra(EXTRA_ACTOR_VALUE_STORAGE);
         if (guard2.p)
             guard2.p->UnlockWrite();
     }

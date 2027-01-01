@@ -33,6 +33,7 @@
 #include "types/MuzzleFlash.h"
 #include "types/MovieResource.h"
 #include "types/BaseExtraList.h"
+#include "enums/MODEL_STATE.h"
 
 // @f4 0x140d24b50  game/misc/DeferredDeleter.cpp:614
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -4689,9 +4690,9 @@ namespace
             spref->SetDelete(true);
             if (spref->Get3D())
                 spref->Set3D(0, true);
-            else if (spref->eModelState == 1)
+            else if (spref->eModelState == MODEL_STATE_QUEUED)
                 BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(spref);
-            Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+            Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
             if (pActor)
             {
                 pActor->StopCombat();

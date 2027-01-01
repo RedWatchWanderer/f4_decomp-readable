@@ -2361,9 +2361,9 @@ public:
 // Binds the targets, then sets the texel size and three scaled offsets from the screen size.
 void Unknown::BSImagespaceShaderFXAA_Render(Unknown_Arg* arg)
 {
-    ImageSpaceTexture_SetFilterMode(unk48->unk08, 1);
-    ImageSpaceEffect_SetTexture(2, unk48->unk08, 1);
-    ImageSpaceEffect_SetTexture(3, unk48->unk08, 1);
+    ImageSpaceTexture_SetFilterMode(unk48->unk08, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceEffect_SetTexture(2, unk48->unk08, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceEffect_SetTexture(3, unk48->unk08, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     Unknown_Point2 size(static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
     float texelY = 1.0f / size.y;
     float texelX = 1.0f / size.x;

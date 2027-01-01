@@ -215,7 +215,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays()
         if (!(Data.iFlags & 0x27))
             return true;
         pfindfile = TESForm_GetFile(this, -1)->GetThreadSafeFile(0x4000);
-        if (!pfindfile->FindForm(this) || static_cast<unsigned char>(pfindfile->GetTESForm()) != 0x4b)
+        if (!pfindfile->FindForm(this) || static_cast<unsigned char>(pfindfile->GetTESForm()) != LAND_ID)
             return false;
         ifindoffset = pfindfile->GetFileOffset();
     } else {

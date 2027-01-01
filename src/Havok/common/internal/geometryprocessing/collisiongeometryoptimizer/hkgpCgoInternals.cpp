@@ -15,6 +15,7 @@
 #include "shared/AllocatorVtable.h"
 #include "fields/hkgpCgoInternal.h"
 #include "types/hkGeometry.h"
+#include "enums/hkgpCgo_Config_VertexSemantic.h"
 
 // @f4 0x1419ef240  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hkgpCgoInternals {
@@ -652,16 +653,16 @@ bool hkgpCgoInternal::processVertex(const ProcessConfig &pcfg, const hkVector4f 
     error.add(pcfg.m_vtxError);
   hkSimdFloat32 limit = pcfg.m_maxError;
   switch (m_config.m_semantic) {
-  case 1:
+  case hkgpCgo_Config_VertexSemantic::VS_WEIGHT:
     limit.setInterpolate(minDistance, maxDistance, pcfg.m_vertexW);
     break;
-  case 2:
+  case hkgpCgo_Config_VertexSemantic::VS_DISTANCE:
     limit = pcfg.m_vertexW;
     break;
-  case 3:
+  case hkgpCgo_Config_VertexSemantic::VS_FACTOR:
     error.mul(pcfg.m_vertexW);
     break;
-  case 4:
+  case hkgpCgo_Config_VertexSemantic::VS_OFFSET:
     error.add(pcfg.m_vertexW);
     break;
   }

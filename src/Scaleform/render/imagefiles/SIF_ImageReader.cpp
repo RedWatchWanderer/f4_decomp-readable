@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/MemoryHeap.h"
+#include "enums/Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x1424227f0  Scaleform/render/imagefiles/SIF_ImageReader.cpp:34
 namespace ns_Scaleform_Render_SIF_SIFFileImageSource_ctor {
@@ -363,7 +364,7 @@ bool SIFFileImageSource::Decode(ImageData* pdest, CopyScanlineFunc copyScanline,
 // Returns the fixed value 0xb; what the value means is not known yet.
 int Scaleform_Render_SIF_FileReader_GetFormat()
 {
-    return 0xb;
+    return Scaleform::Render::ImageFile_SIF;
 }
 
 // @f4 0x142422ca0  Scaleform/render/imagefiles/SIF_ImageReader.cpp:39

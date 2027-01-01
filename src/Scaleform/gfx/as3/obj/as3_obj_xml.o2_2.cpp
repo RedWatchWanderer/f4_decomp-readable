@@ -16,6 +16,8 @@
 #include "types/Scaleform_GFx_AS3_Instances_fl_GlobalObjectScript.h"
 #include "types/Scaleform_GFx_AS3_Instances_fl_XML.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_XMLParser_Kind.h"
 
 // @f4 0x142183030  Scaleform/gfx/as3/obj/as3_obj_string.cpp:1089
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_Compare {
@@ -968,7 +970,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObject_Construct(GlobalObject* self)
     Traits* holder = self->pTraits;
     void* obj = holder->unk80;
     TempResult temp;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&temp, 0x3ef, obj);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&temp, Scaleform::GFx::AS3::VM_ErrorID::eConstructOfNonFunctionError, obj);
     Scaleform_GFx_AS3_VM_ThrowTypeError(obj, result);
     RefCounted* ref = temp.unk08;
     if (--ref->refCount == 0)
@@ -1029,7 +1031,7 @@ void Scaleform_GFx_AS3_Classes_fl_Math_Construct(Math* object)
     void* unk80 = inner->pVM;
 
     ObjectHandle local;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&local, 0x434, unk80);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&local, Scaleform::GFx::AS3::VM_ErrorID::eMathNotConstructorError, unk80);
     Scaleform_GFx_AS3_VM_ThrowTypeError(unk80, result);
 
     RefCounted* refObj = local.refObj;
@@ -1156,7 +1158,7 @@ void Scaleform::GFx::AS3::Classes::fl::Number::Construct(
     {
         Scaleform::GFx::AS3::VM* vm = this->pTraits->pVM;
         VMError err;
-        void* pErr = Scaleform_GFx_AS3_VM_Error_ctor(&err, 0x427, vm);
+        void* pErr = Scaleform_GFx_AS3_VM_Error_ctor(&err, ::Scaleform::GFx::AS3::VM_ErrorID::eWrongArgumentCountError, vm);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, pErr);
         Scaleform::GFx::AS3::ASStringNode* node = err.pNode;
         if (--node->RefCount == 0)
@@ -4009,7 +4011,7 @@ static inline void Release(XMLParser* object)
 
 void Scaleform_GFx_AS3_XMLParser_EndElementExpatCallback(XMLParser* local, const char* name)
 {
-    Scaleform_GFx_AS3_XMLParser_SetNodeKind(local, 1);
+    Scaleform_GFx_AS3_XMLParser_SetNodeKind(local, Scaleform::GFx::AS3::XMLParser_Kind::kElement);
     Scaleform_ArrayDataDH_Resize_AS3(&local->next, local->count - 1);
 
     XMLParser** slot = &local->head;
@@ -4195,7 +4197,7 @@ int Scaleform_GFx_AS3_Instances_fl_XML_EqualsInternal(XML* a, XML* other)
     if (aKind != bKind)
         return Scaleform::GFx::AS3::false3;
 
-    return a->field40 != other->field40 ? 2 : 0;
+    return a->field40 != other->field40 ? Scaleform::GFx::AS3::false3 : Scaleform::GFx::AS3::undefined3;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_EqualsInternal
 
@@ -4762,7 +4764,7 @@ void Scaleform_GFx_AS3_Instances_CheckTypeTF_Execute(CheckTypeTF* apArg1, void* 
     {
         Traits* vmHolder2 = apArg1->pTraits;
         void* vm2 = vmHolder2->m80;
-        void* result3 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x40a, vm2);
+        void* result3 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eCheckTypeFailedError, vm2);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm2, result3);
         Object4* ref = tmp.m8;
         if (--ref->m18 != 0)
@@ -4948,7 +4950,7 @@ void Scaleform_GFx_AS3_Instances_CheckTypeTF_ExecuteUnsafe(CheckTypeTF* apArg1, 
     if (result2 == 0)
     {
         void* value4 = apArg1->pTraits_pObject->m80;
-        void* result3 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x40a, value4);
+        void* result3 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eCheckTypeFailedError, value4);
         Scaleform_GFx_AS3_VM_ThrowTypeError(value4, result3);
         Object4* ref = tmp.m8;
         if (--ref->m18 != 0)
@@ -10718,7 +10720,7 @@ public:
 };
 
 int BGSActionData::Scaleform_GFx_AS3_Instances_fl_XML_GetKind() {
-    return 0;
+    return Scaleform::GFx::AS3::Instances::fl::XML::kNone;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_GetKind
 
@@ -10736,21 +10738,21 @@ XML::Kind XMLElement::GetKind() const { return Element; }
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_GFx_AS3_Instances_fl_XMLComment_GetKind()
 {
-    return 3;
+    return Scaleform::GFx::AS3::Instances::fl::XML::kComment;
 }
 
 // @f4 0x142192a60  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:939
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_GFx_AS3_Instances_fl_XMLElement_GetKind()
 {
-    return 1;
+    return Scaleform::GFx::AS3::Instances::fl::XML::kElement;
 }
 
 // @f4 0x142192a70  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:3047
 // Fixed result: always reports four.
 int Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_GetKind()
 {
-    return 4;
+    return Scaleform::GFx::AS3::Instances::fl::XML::kInstruction;
 }
 
 // @f4 0x142192a80  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:2884
@@ -15211,7 +15213,7 @@ uint8_t* Scaleform_GFx_AS3_Instances_fl_XMLList_HasOneItem(Owner* owner, uint8_t
     if (owner->state60 != 1) {
         void* arg = owner->inner->ptr80;
         Temp temp;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x43e, arg);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&temp, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, result);
 
         RefCounted* ref = temp.ref;

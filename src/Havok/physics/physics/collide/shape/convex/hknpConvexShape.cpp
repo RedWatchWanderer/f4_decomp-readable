@@ -16,6 +16,7 @@
 #include "shared/hkDiagonalizedMassProperties.h"
 #include "types/hknpCollisionQuery.h"
 #include "types/hknpShapeKeyMask.h"
+#include "enums/hknpShape_MassConfig_Quality.h"
 
 // @f4 0x14164caf0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hknpConvexShape {
@@ -378,7 +379,7 @@ hknpConvexShape::BuildConfig::BuildConfig()
 	m_buildFaces = true;
 	m_buildMassProperties = true;
 	hknpShape::MassConfig mc;
-	mc.m_quality = (hknpShape::MassConfig::Quality)2;
+	mc.m_quality = (hknpShape::MassConfig::Quality)hknpShape_MassConfig_Quality::QUALITY_HIGH;
 	mc.m_inertiaFactor = 1.5f;
 	mc.m_massOrNegativeDensity = -1.0f;
 	m_massConfig = mc;
@@ -444,7 +445,7 @@ hknpConvexShape::hknpConvexShape(hkFinishLoadedObjectFlag flag)
     : hknpShape(flag)
 {
     if (flag.m_finishing)
-        m_flags |= 1;
+        m_flags |= ::hknpShape::IS_CONVEX_SHAPE;
 }
 }   // namespace ns_hknpConvexShape_ctor
 
@@ -1000,7 +1001,7 @@ void hknpConvexShape::buildMassProperties(const MassConfig& massConfig, hkDiagon
 {
 	const int numVertices = hknpConvexShapeUtil::getNumberOfUniqueVertices(this);
 	const hkResult result = hknpShapeUtil::buildHullMassProperties(massConfig, m_vertices.begin(), numVertices, m_convexRadius, massPropertiesOut);
-	if (result.m_enum == 1)
+	if (result.m_enum == HK_FAILURE)
 		hknpShape::buildMassProperties(massConfig, massPropertiesOut);
 }
 }   // namespace ns_hknpConvexShape_buildMassProperties

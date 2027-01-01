@@ -13,6 +13,7 @@
 #include "shared/ASStringManager.h"
 #include "shared/ASStringNode.h"
 #include "shared/Container.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x14221be60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_NetStatusEvent_scalar_deleting_dtor {
@@ -1561,7 +1562,7 @@ void Event::AS3Constructor(unsigned int argc, const Value* argv)
     {
         void* settings = services->settings;
         Error temp;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x427, settings));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, ::Scaleform::GFx::AS3::VM_ErrorID::eWrongArgumentCountError, settings));
         ASStringNode* shared = temp.Message;
         if (--shared->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(shared);

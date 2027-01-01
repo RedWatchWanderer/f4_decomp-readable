@@ -12,6 +12,7 @@
 #include "types/hkpAngFrictionConstraintAtom.h"
 #include "types/hkpConstraintAtom.h"
 #include "types/hkpConeLimitConstraintAtom.h"
+#include "enums/hkpRagdollConstraintData_MotorIndex.h"
 
 // @f4 0x14192f9f0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:75
 namespace ns_hkpRagdollConstraintData_Atoms_ctor_hkFinishLoadedObjectFlag {
@@ -409,7 +410,7 @@ void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
 {
-    hkpRagdollConstraintData_setMotor(apArg1, 0, apArg2);
+    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_TWIST, apArg2);
 }
 
 // @f4 0x1419302a0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:289
@@ -436,7 +437,7 @@ void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
 {
-    hkpRagdollConstraintData_setMotor(apArg1, 1, apArg2);
+    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_PLANE, apArg2);
 }
 
 // @f4 0x1419302d0  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:328
@@ -463,7 +464,7 @@ void hkpRagdollConstraintData_setMotor(void*, int, void*);
 
 void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
 {
-    hkpRagdollConstraintData_setMotor(apArg1, 2, apArg2);
+    hkpRagdollConstraintData_setMotor(apArg1, hkpRagdollConstraintData_MotorIndex::MOTOR_CONE, apArg2);
 }
 
 // @f4 0x141930300  Havok/physics/constraint/data/ragdoll/hkpRagdollConstraintData.cpp:316

@@ -63,7 +63,7 @@ void* BGSCameraPath_ctor(BGSCameraPath* apArg1)
     apArg1->data = 0;
     (&apArg1->pParentPath)[0] = 0;
     apArg1->pPrevPath = 0;
-    apArg1->cFormType = 0x64;
+    apArg1->cFormType = CPTH_ID;
     return apArg1;
 }
 }   // namespace ns_BGSCameraPath_ctor
@@ -581,7 +581,7 @@ union PathIDs { uint64_t all; struct { uint32_t parent; uint32_t previous; } id;
 // src: symbol map (BGSCameraPath::Load)
 bool BGSCameraPath::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x64)
+    if (apFile->GetTESForm() != CPTH_ID)
         return false;
     if (this == BGSCameraPathManager::GetDefaultPath()) {
         NiFormArray* roots = pCameraPathManager->GetRootPathArray();
@@ -2296,7 +2296,7 @@ enum class ENUM_FORM_ID;
 // src: BGSCameraPath factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSCameraPathFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x64);
+    return static_cast<ENUM_FORM_ID>(CPTH_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraPath_100_GetFormID
 

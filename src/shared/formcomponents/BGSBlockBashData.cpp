@@ -382,9 +382,9 @@ inline SharedFormPart* GetSharedPart(TESForm* form)
 {
     if (form) {
         switch (form->GetFormType()) {
-        case 0x1D:
+        case ARMO_ID:
             return static_cast<Form1D*>(form);
-        case 0x2B:
+        case WEAP_ID:
             return static_cast<Form2B*>(form);
         }
     }

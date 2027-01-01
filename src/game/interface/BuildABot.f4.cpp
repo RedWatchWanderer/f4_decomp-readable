@@ -39,6 +39,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BSInputEventQueue.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409e6e20  game/interface/BuildABot.cpp:671
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -420,12 +421,12 @@ extern ScatterTable<unsigned int, unsigned int> BuildABot_EquipWeapFirstKeywords
 extern const BGSListForm *RobotWorkBench_EquipWeapFirstKeywordList_pForm;
 
 inline Actor *AsActor(TESForm *apForm) {
-  return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
+  return apForm->cFormType == ACHR_ID ? static_cast<Actor *>(apForm) : 0;
 }
 inline bool IsModOrList(const TESForm *apForm) {
   if (!apForm) return false;
-  if (apForm->cFormType == 0x90) return true;
-  if (apForm->cFormType == 0x5e) return true;
+  if (apForm->cFormType == OMOD_ID) return true;
+  if (apForm->cFormType == FLST_ID) return true;
   return false;
 }
 
@@ -479,10 +480,10 @@ void BuildABot::SetEnable(bool abEnabled) {
           TESForm *pRace = pRaceList->GetItemAtIndex(uiRace);
           if (pRace) {
             TESForm *pMods = pModLists->GetItemAtIndex(uiRace);
-            if (pMods && pMods->cFormType == 0x5e) {
+            if (pMods && pMods->cFormType == FLST_ID) {
               unsigned int raceFormID = pRace->iFormID;
               static_cast<BGSListForm *>(pMods)->ArrayOfForms.ForEach([&](TESForm *apMod) {
-                if (apMod && apMod->cFormType == 0x90) {
+                if (apMod && apMod->cFormType == OMOD_ID) {
                   unsigned int modFormID = apMod->iFormID;
                   SetAt(BuildABot_ModFormToRaceFormMap_at_8, modFormID, raceFormID);
                 }
@@ -521,10 +522,10 @@ void BuildABot::SetEnable(bool abEnabled) {
           TESForm *pexclusionListItem = pRemovalList->GetItemAtIndex(uiItem);
           TESForm *premovalListItem = pExclusionList->GetItemAtIndex(uiItem);
           if (IsModOrList(premovalListItem) && IsModOrList(pexclusionListItem)) {
-            if (pexclusionListItem->cFormType == 0x5e) {
+            if (pexclusionListItem->cFormType == FLST_ID) {
               static_cast<BGSListForm *>(pexclusionListItem)->ArrayOfForms.ForEach([&](TESForm *apRemoval) {
-                if (apRemoval && apRemoval->cFormType == 0x90) {
-                  if (premovalListItem->cFormType == 0x90) {
+                if (apRemoval && apRemoval->cFormType == OMOD_ID) {
+                  if (premovalListItem->cFormType == OMOD_ID) {
                     BuildABot_ModExclusionA.push_back(BSTTuple<unsigned int, unsigned int>(
                         apRemoval->iFormID, premovalListItem->iFormID));
                   } else {
@@ -533,7 +534,7 @@ void BuildABot::SetEnable(bool abEnabled) {
                   }
                 }
               });
-            } else if (premovalListItem->cFormType == 0x90) {
+            } else if (premovalListItem->cFormType == OMOD_ID) {
               BuildABot_ModExclusionA.push_back(BSTTuple<unsigned int, unsigned int>(
                   pexclusionListItem->iFormID, premovalListItem->iFormID));
             } else {
@@ -563,13 +564,13 @@ void BuildABot::SetEnable(bool abEnabled) {
             unsigned int modFormID = apMod->iFormID;
             SetAt(BuildABot_AssignedModToIndexMap_at_8, modFormID, static_cast<unsigned char>(ui));
           };
-          if (pItem->cFormType == 0x90) {
+          if (pItem->cFormType == OMOD_ID) {
             kInsert(pItem);
           } else {
             const HeapArray<TESForm *> &rForms = static_cast<const BGSListForm *>(pItem)->ArrayOfForms;
             for (HeapArray<TESForm *>::const_iterator it = rForms.begin(), kEnd = rForms.end(); it != kEnd; ++it) {
               const TESForm *pMod = *it;
-              if (pMod && pMod->cFormType == 0x90)
+              if (pMod && pMod->cFormType == OMOD_ID)
                 kInsert(pMod);
             }
           }
@@ -897,7 +898,7 @@ void BuildModTree()
     {
         ExtraDataList* plist = sprobot->spExtraList;
         BSAutoReadLock locker(&plist->kExtraRWLock);
-        pobjectInstanceExtra = (BGSObjectInstanceExtra*)plist->kExtraData.GetExtraData(0x35);
+        pobjectInstanceExtra = (BGSObjectInstanceExtra*)plist->kExtraData.GetExtraData(EXTRA_OBJECTINSTANCE);
     }
 
     if (!BuildABot_pModRootNode && pobjectInstanceExtra)
@@ -1038,7 +1039,7 @@ void BuildABot_UpdateActorModEffects(Actor& arRobot) {
     for (TESForm* item : *list) {
         if (item && TESContainer_ContainerCanHoldForm(item)) {
             bool found = false;
-            if (item->cFormType == 0x2b) {
+            if (item->cFormType == WEAP_ID) {
                 Visitor visit = { &item, &forcedInvItemA, &found };
                 Visitor* visitor = &visit;
                 BSTScatterTableBase_ForEachImpl_lambda_a2667641(BuildABot_EquipWeapFirstKeywords_at_8, &visitor);
@@ -1560,7 +1561,7 @@ namespace BuildABot {
         {
             ExtraDataList* pList = arRobot.spExtraList;
             BSAutoReadLock locker(&pList->kExtraRWLock);
-            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->kExtraData.GetExtraData(0x35));
+            pInstanceExtra = reinterpret_cast<BGSObjectInstanceExtra*>(pList->kExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
         }
         bool bChanged = false;
         for (ModAndIdx* it = arModAndIdxA.begin().pItem; it != arModAndIdxA.end().pItem; ++it) {

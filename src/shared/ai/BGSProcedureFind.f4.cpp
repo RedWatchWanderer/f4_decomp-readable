@@ -19,6 +19,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSCameraShot.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x1406d1c60  shared/ai/BGSProcedureFind.cpp:278
 namespace ns_BGSProcedureFind_Process {
@@ -428,23 +429,23 @@ void BGSProcedureFind::Process(BGSProcessContext &arContext) const {
         bool bSearchContainers = true;
         if (eTargType == PACK_TARG_OBJ_TYPE && pTarget) {
           switch (pTarget->GetTargObjectType()) {
-          case 0:
-          case 2:
-          case 3:
-          case 6:
-          case 7:
-          case 8:
-          case 9:
-          case 11:
-          case 12:
-          case 13:
-          case 14:
-          case 15:
-          case 16:
-          case 17:
-          case 19:
-          case 20:
-          case 29:
+          case POTYPE_NONE:
+          case POTYPE_ARMO:
+          case POTYPE_BOOK:
+          case POTYPE_INGR:
+          case POTYPE_LIGH:
+          case POTYPE_MISC:
+          case POTYPE_FLOR:
+          case POTYPE_WEAP:
+          case POTYPE_AMMO:
+          case POTYPE_KEYM:
+          case POTYPE_ALCH:
+          case POTYPE_FOOD:
+          case POTYPE_CLOT:
+          case POTYPE_WEAR:
+          case POTYPE_WEAP_MELEE:
+          case POTYPE_WEAP_RANGED:
+          case POTYPE_HEADTRACK:
             break;
           default:
             bSearchContainers = false;

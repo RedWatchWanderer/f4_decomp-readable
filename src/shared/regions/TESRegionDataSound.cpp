@@ -8,6 +8,7 @@
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
 #include "types/BGSMusicType.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028f6b0  shared/regions/TESRegionDataSound.cpp:33
 struct S {
@@ -308,7 +309,7 @@ class TESRegionDataSound;
 
 unsigned int TESRegionDataSound_GetID(const TESRegionDataSound*)
 {
-    return 0x7u;
+    return REGION_DATA_SOUND_ID;
 }
 
 // @f4 0x14028fb60  shared/regions/TESRegionDataSound.cpp:278

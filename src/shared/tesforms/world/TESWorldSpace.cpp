@@ -2824,17 +2824,17 @@ bool TESWorldSpace_IsFixedRef(TESObjectREFR* apRef)
     {
         switch (apRef->data_pObjectReference->cFormType)
         {
-        case 0x12:
-        case 0x1b:
-        case 0x1f:
-        case 0x20:
-        case 0x24:
-        case 0x25:
-        case 0x28:
-        case 0x29:
-        case 0x2a:
-        case 0x2e:
-        case 0x37:
+        case SOUN_ID:
+        case ACTI_ID:
+        case CONT_ID:
+        case DOOR_ID:
+        case STAT_ID:
+        case SCOL_ID:
+        case TREE_ID:
+        case FLOR_ID:
+        case FURN_ID:
+        case LVLN_ID:
+        case TERM_ID:
             accepted = true;
             break;
         }
@@ -3777,7 +3777,7 @@ void TESWorldSpace::AddToSky(TESObjectREFR* apRef) {
 
     TESObjectCELL* pParentCell = apRef->parentCell;
     pcell->AddReference(apRef, false);
-    if (!pParentCell || pParentCell->cCellState != 8)
+    if (!pParentCell || pParentCell->cCellState != ::TESObjectCELL::CS_ATTACHED)
         apRef->RegisterWithPrecomputedVisibility();
 
     if (!BGSLargeRefData::IsLargeRef(apRef))
@@ -3854,7 +3854,7 @@ void TESWorldSpace_RemoveFromSky(Self* self, TESObjectREFR* form)
     if (!pcell)
         return;
     TESObjectREFR* typed = 0;
-    if (form->cFormType == 0x41)
+    if (form->cFormType == ACHR_ID)
         typed = form;
     void* before = 0;
     if (typed)
@@ -5486,7 +5486,7 @@ int AddSkyCellDataToArrayFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && AddSkyCellDataToArrayFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && AddSkyCellDataToArrayFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -7709,7 +7709,7 @@ int32_t BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call(void* unused1
 {
     if (apItem)
         delete apItem;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14049b930  bscore/bsthashmaputils.h:36
@@ -8066,7 +8066,7 @@ int32_t LargeRefDataUpdateFunc_operator_call(void* param_rcx, void* apRef)
         BGSLargeRefData_AddOverlapDataForRef(val);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14049bd70  shared/tesforms/world/TESWorldSpace.cpp:628
@@ -9388,7 +9388,7 @@ enum class ENUM_FORM_ID;
 // src: TESWorldSpace factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESWorldSpaceFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x4a);
+    return static_cast<ENUM_FORM_ID>(WRLD_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESWorldSpace_74_GetFormID
 

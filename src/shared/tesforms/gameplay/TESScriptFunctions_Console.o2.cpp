@@ -90,6 +90,8 @@
 #include "enums/Workshop.h"
 #include "types/BSShaderManager.h"
 #include "types/ConsoleData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x14052d6b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12472
 // Always true (a trivial override).
@@ -309,7 +311,7 @@ bool Script_SetPathSprinting(void* apParameters, unsigned int apCompiledParams, 
                    void* auiOffset)
 {
     int sprinting = 0;
-    TESObjectREFR* actor = (aResult->cFormType == 0x41) ? aResult : NULL;
+    TESObjectREFR* actor = (aResult->cFormType == ACHR_ID) ? aResult : NULL;
     const char* message;
 
     if (actor != NULL)
@@ -393,7 +395,7 @@ bool Script::ToggleMotionDriven(SCRIPT_PARAMETER const* apParameters, char const
                                 float& arfReturnValue, unsigned int& aruiOffset)
 {
     unsigned int imotionType = 2;
-    TESObjectREFR* pActor = (apRefObject->cFormType == 0x41) ? apRefObject : 0;
+    TESObjectREFR* pActor = (apRefObject->cFormType == ACHR_ID) ? apRefObject : 0;
 
     if (pActor) {
         if (Script_ParseParameters(apParameters, apCompiledParams, aruiOffset, apRefObject, apContainer,
@@ -494,7 +496,7 @@ bool Script_ToggleControlsDriven(const SCRIPT_PARAMETER* apParameters, const cha
                    Unknown_Script* apScript, Unknown_Locals* apScriptLocals, double* arfReturnValue, unsigned int& aruiOffset)
 {
     uint32_t mode = 2;
-    TESObjectREFR* actor = object->cFormType == 0x41 ? object : nullptr;
+    TESObjectREFR* actor = object->cFormType == ACHR_ID ? object : nullptr;
     if (actor) {
         if (Script_ParseParameters(apParameters, apCompiledParams, &aruiOffset, object, apContainer, apScript, apScriptLocals, &mode)) {
             if (Actor_QMovementControllerNPC(actor)->unk00) {
@@ -2229,7 +2231,7 @@ struct TESObjectREFR
 
     TESObjectREFR* AsActor()
     {
-        return cFormType == 0x41 ? this : 0;
+        return cFormType == ACHR_ID ? this : 0;
     }
 };
 
@@ -4641,11 +4643,11 @@ uint32_t StartQuestsFunctor(uint64_t apForm)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(apForm + 0xf4);
     if ((value1 & 1) != 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
     BGSStoryTeller_BeginStartUpQuest(value2, apForm);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140535690  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12048
@@ -4812,7 +4814,7 @@ uint32_t TreeNode::ClearSayOnceFlagFunctor(TreeNode* node)
             ++i;
         } while (result == 1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140535860  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12320
@@ -4863,7 +4865,7 @@ void Script_ResetDialogueFlags_MobDialogueFlagResetter_Operate(void* context, Ac
 
     ExtraDataList* record = apActor->spExtraList;
     AutoWriteLock guard(reinterpret_cast<ReadWriteLock*>(&record->ExtraRWLock));
-    BaseExtraList_RemoveExtra_uchar(reinterpret_cast<FlagSet*>(record->flags), 0x6f);
+    BaseExtraList_RemoveExtra_uchar(reinterpret_cast<FlagSet*>(record->flags), EXTRA_SAY_ONCE_A_DAY_TOPIC_INFO);
 }
 }   // namespace ns_Script_ResetDialogueFlags_MobDialogueFlagResetter_Operate
 
@@ -4921,7 +4923,7 @@ struct TESObjectREFR
 
     Actor* AsActor()
     {
-        return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
+        return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0;
     }
 };
 
@@ -5063,7 +5065,7 @@ BSResourceNiBinaryStream* BinaryStreamWithRescan(const char* apFilename)
 {
     BSResourceNiBinaryStream* memory = AllocateResourceStream();
     BSResourceNiBinaryStream* stream = memory ? BSResourceNiBinaryStream_ctor_char(memory, apFilename, false, 0, false) : 0;
-    if (stream->eLastError == BSResource::EC_NOT_EXIST && BSResource_RescanFor(apFilename, 0, false) == 0)
+    if (stream->eLastError == BSResource::EC_NOT_EXIST && BSResource_RescanFor(apFilename, 0, false) == BSResource::EC_NONE)
     {
         stream->dispatch[0](stream, 1);
         BSResourceNiBinaryStream* replacement = AllocateResourceStream();
@@ -5728,7 +5730,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_operator_call(void*, TES
 	if (apRef)
 	{
 	apRef->ResetInventory(0);
-	if ((apRef->cFormType == 0x41 ? apRef : 0))
+	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, apRef->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
@@ -5943,7 +5945,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(TESObj
 	if (apRef)
 	{
 	apRef->ResetInventory(0);
-	if ((apRef->cFormType == 0x41 ? apRef : 0))
+	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, apRef->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
@@ -6175,7 +6177,7 @@ int Context::TESScriptFunctions_Console_lambda_0b13e2fc_operator_call(TESObjectR
         float d2 = TESObjectREFR_GetDistanceSqFromReference(apRef, pPlayer_2, 0, 0, true);
         if (d2 > r2 * r2)
         {
-            if (apRef->Get3D() && apRef->data_pObjectReference->cFormType != 0x22 && !TESObjectREFR_IsMarker(apRef))
+            if (apRef->Get3D() && apRef->data_pObjectReference->cFormType != LIGH_ID && !TESObjectREFR_IsMarker(apRef))
                 Script_AddPendingDisabledReference(apRef, 0);
         }
     }
@@ -11651,7 +11653,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(GridC
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -11689,7 +11691,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(GridC
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -12754,7 +12756,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pskyCell, arFunc);
         }
     }
@@ -12792,7 +12794,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_573b1479(pskyCell, arFunc);
         }
     }
@@ -12830,7 +12832,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pskyCell, arFunc);
         }
     }
@@ -12899,7 +12901,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_0b13e2fc(arFunc);
     }
     goto done;
@@ -12972,7 +12974,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_573b1479(arFunc);
     }
     goto done;
@@ -13045,7 +13047,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->ForEachReference(arFunc);
     }
     goto done;
@@ -13100,8 +13102,8 @@ void TESQuest_ForEachObjective_lambda_6a8ffa4d(const TESQuest* quest, const lamb
 {
     for (BGSQuestObjectiveArray::Iterator it = quest->m_listObjectives.begin(), end = quest->m_listObjectives.end(); it != end; ++it) {
         BGSQuestObjective* objective = *it;
-        BGSQuestObjective_SetState(objective, static_cast<QUEST_OBJECTIVE_STATE>(1));
-        BGSQuestObjective_SetState(objective, static_cast<QUEST_OBJECTIVE_STATE>(3));
+        BGSQuestObjective_SetState(objective, static_cast<QUEST_OBJECTIVE_STATE>(QOS_DISPLAYED));
+        BGSQuestObjective_SetState(objective, static_cast<QUEST_OBJECTIVE_STATE>(QOS_COMPLETED_DISPLAYED));
     }
 }
 }   // namespace ns_TESQuest_ForEachObjective_lambda_6a8ffa4d
@@ -16057,7 +16059,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const float& remaining)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", timerID, remaining);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140546770  VC/xrefwrap:431
@@ -17417,7 +17419,7 @@ void* OutputInfoStream_Init(OutputInfoStream* self, void* path)
     NiBinaryStream_ctor(self);
     *(void**)self = OutputInfoStream_vftable;
 
-    BSSystemFile_ctor_char(self->member, path, 1, 2, 0, 0, 0);
+    BSSystemFile_ctor_char(self->member, path, BSSystemFile::AM_RDWR, BSSystemFile::OM_CREAT, 0, 0, 0);
 
     self->field220 = 0;
     return self;

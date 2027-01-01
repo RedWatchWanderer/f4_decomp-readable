@@ -19,6 +19,8 @@
 #include "enums/D3D_FEATURE_LEVEL.h"
 #include "enums/DXGI_FORMAT.h"
 #include "enums/DXGI_SWAP_EFFECT.h"
+#include "enums/DXGI_MODE_SCALING.h"
+#include "enums/_NvAPI_Status.h"
 
 // @f4 0x141d11160  bsgraphics/win32/BSGraphicsRenderer.cpp:8534
 namespace ns_BSGraphics_Renderer_SetPerFrameConstants {
@@ -499,7 +501,7 @@ void CreateD3DAndSwapChain() {
     bool bfound = false;
     for (unsigned i = 0; i < uinummodes; ++i) {
       if (pmodes[i].Width == BSGraphics_gState_uiScreenWidth && pmodes[i].Height == BSGraphics_gState_uiScreenHeight) {
-        if (pmodes[i].Scaling != 0)
+        if (pmodes[i].Scaling != DXGI_MODE_SCALING_UNSPECIFIED)
           BSGraphics_pData->iScaling = 2;
         if (!bfound) {
           BSGraphics_pData->RefreshRate = pmodes[i].RefreshRate;
@@ -567,7 +569,7 @@ void CreateD3DAndSwapChain() {
   padapter->Release();
   pdxgifactory->Release();
 
-  BSGraphics_pData->bNvAPIInitialized = NvAPI_Initialize() == 0;
+  BSGraphics_pData->bNvAPIInitialized = NvAPI_Initialize() == NVAPI_OK;
   NVGodrays_Initialize();
 
   ID3D11Device *pDevice11 = 0;

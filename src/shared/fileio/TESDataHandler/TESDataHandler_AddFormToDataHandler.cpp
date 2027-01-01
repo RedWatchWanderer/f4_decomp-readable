@@ -147,7 +147,7 @@ bool TESDataHandler::AddFormToDataHandler(TESForm* pNew)
 
     switch (pNew->cFormType)
     {
-    case 63:
+    case CELL_ID:
     {
         MemoryContextScope cellContext(0x67);
         TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pNew);
@@ -170,28 +170,28 @@ bool TESDataHandler::AddFormToDataHandler(TESForm* pNew)
         }
         break;
     }
-    case 61:
+    case REGN_ID:
         pRegionList->listRegions.AddHead(static_cast<TESRegion*>(pNew), 0, 0);
         BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&pFormArrayA[61], pNew);
         break;
-    case 74:
+    case WRLD_ID:
     {
         MemoryContextScope cellContext(0x67);
         BSTArray_TESForm_BSTArrayHeapAllocator_Insert(&pFormArrayA[74], 0, pNew);
         break;
     }
-    case 82:
+    case PACK_ID:
         BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&pFormArrayA[82], pNew);
         break;
-    case 64:
-    case 66:
-    case 67:
-    case 68:
-    case 69:
-    case 70:
-    case 71:
-    case 72:
-    case 73:
+    case REFR_ID:
+    case PMIS_ID:
+    case PARW_ID:
+    case PGRE_ID:
+    case PBEA_ID:
+    case PFLA_ID:
+    case PCON_ID:
+    case PBAR_ID:
+    case PHZD_ID:
     {
         TESObjectREFR* pRef = dynamic_cast<TESObjectREFR*>(pNew);
         if (!pRef)
@@ -216,7 +216,7 @@ bool TESDataHandler::AddFormToDataHandler(TESForm* pNew)
             TESObjectREFR_SetVisibleDistant(pRef, true);
         break;
     }
-    case 21:
+    case MGEF_ID:
     {
         BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&pFormArrayA[21], pNew);
         EffectSetting* psetting = dynamic_cast<EffectSetting*>(pNew);
@@ -224,12 +224,12 @@ bool TESDataHandler::AddFormToDataHandler(TESForm* pNew)
             EffectSettingCollection::AddEffect(psetting);
         break;
     }
-    case 98:
+    case AVIF_ID:
         if (static_cast<ActorValueInfo*>(pNew)->AVType() == 5)
             ActorValue::AddConditionActorValue(static_cast<ActorValueInfo*>(pNew));
         BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&pFormArrayA[98], pNew);
         break;
-    case 97:
+    case ADDN_ID:
         AddAddonNode(static_cast<BGSAddonNode*>(pNew));
     default:
         BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(&pFormArrayA[pNew->cFormType], pNew);

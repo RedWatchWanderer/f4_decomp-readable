@@ -26,6 +26,7 @@
 #include "BSPointerHandle.h"
 #include "Setting.h"
 #include "shared/BGSPreloadable.h"
+#include "enums/Explosion_Flags.h"
 
 // @f4 0x140faa9c0  game/ai/combat/Explosion.cpp:426
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -974,9 +975,9 @@ Explosion::Explosion(SpawnExplosionData &arData)
         fImageSpaceRadius =
             static_cast<BGSExplosion *>(this->data.objectReference)->data.imageSpaceRadius * arData.fScale;
         if (static_cast<BGSExplosion *>(this->data.objectReference)->data.IsIgnoreImageSpaceSwap())
-            uiFlags |= 0x10;
+            uiFlags |= Explosion_Flags::IGNORE_IS_SWAP;
         else
-            uiFlags &= ~0x10u;
+            uiFlags &= ~Explosion_Flags::IGNORE_IS_SWAP;
         if (arData.pExplosionBase->data.spawnProjectile && arData.pExplosionBase->data.projectileCount)
         {
             ProjectileLaunchData data;
@@ -1022,7 +1023,7 @@ Explosion::Explosion(SpawnExplosionData &arData)
     ClosestPointNormal = NiPoint3_ZERO;
     fScale = arData.fScale;
     if (arData.pEffect && !arData.pEffect->IsHostile())
-        uiFlags |= 0x80;
+        uiFlags |= Explosion_Flags::NON_HOSTILE;
 }
 
 static_assert(sizeof(Explosion) == 1536, "Explosion size");

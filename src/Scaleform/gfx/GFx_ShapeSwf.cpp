@@ -14,6 +14,7 @@
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_GFx_ShapeDataBase.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x142318690  Scaleform/kernel/sf_hash.h:933
 extern void Scaleform_HashSetBase_add_uint_HashsetCachedEntry(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1720,7 +1721,7 @@ struct Obj {
 void* Scaleform_GFx_LoadProcess_GetTempBindData(Obj* self) { return self->m_value; }
 
 // @f4 0x14231a9f0  Scaleform/gfx/GFx_Shape.h:118
-int Scaleform_GFx_ShapeBaseCharacterDef_GetType(void* self) { return 1; }
+int Scaleform_GFx_ShapeBaseCharacterDef_GetType(void* self) { return Scaleform::GFx::CharacterDef::Shape; }
 
 // @f4 0x14231aa00  Scaleform/gfx/GFx_ShapeSwf.cpp:63
 namespace ns_Scaleform_GFx_FillStyleSwfReader_HasTextureFill {

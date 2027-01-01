@@ -40,6 +40,7 @@
 #include "types/NiVisibleArray.h"
 #include "enums/BSGraphics.h"
 #include "types/ImageSpaceManager.h"
+#include "enums/Interface3D.h"
 
 // @f4 0x140ae57c0  game/interface/Interface3DRenderer.cpp:215
 namespace ns_Interface3D_Renderer_InitSDM {
@@ -1343,19 +1344,19 @@ public:
         int dest = iCustomRenderTarget;
         if (dest == -1) {
             switch (postfx) {
-            case 2:
-            case 3:
+            case ::Interface3D::PE_HUD_GLASS:
+            case ::Interface3D::PE_HUD_GLASS_WITH_MOD:
                 dest = 63;
                 break;
             default:
                 switch (omsize) {
-                case 0:
+                case ::Interface3D::OM_PIPBOY:
                     dest = 60;
                     break;
-                case 1:
+                case ::Interface3D::OM_FULL_FRAME:
                     dest = 63;
                     break;
-                case 2:
+                case ::Interface3D::OM_FULL_FRAME_TEXT:
                     dest = 64;
                     break;
                 }
@@ -1373,9 +1374,9 @@ public:
 
     bool IsPostFXDeferredStyle() const {
         switch (postfx) {
-        case 4:
-        case 5:
-        case 6:
+        case ::Interface3D::PE_MOD_MENU:
+        case ::Interface3D::PE_MOD_MENU_HIGHLIGHT_ALL:
+        case ::Interface3D::PE_MOD_MENU_HIGHLIGHT_ALL_NO_PULSE_OR_SCANLINES:
             return true;
         default:
             return false;
@@ -1385,7 +1386,7 @@ public:
         BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, c.r, c.g, c.b, c.a);
     }
     bool UsesDeferredRenderer() const {
-        if (IsPostFXDeferredStyle() || postfx == 3)
+        if (IsPostFXDeferredStyle() || postfx == ::Interface3D::PE_HUD_GLASS_WITH_MOD)
             return true;
         return false;
     }
@@ -1452,17 +1453,17 @@ void Interface3D::Renderer::RenderPrepassesAndMenus() {
             pEffect->bDrawingMenus = false;
         } else {
             SetClear(ClearColor);
-            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? 0 : 3);
+            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? BSGraphics::SRTM_CLEAR : 3);
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, BSGraphics::SRTM_NO_CLEAR, 0, false);
         }
         break;
     default:
         SetClear(ClearColor);
-        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? 0 : 3);
+        BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, bOffscreen ? menuTarget : target, bClearRenderTarget ? BSGraphics::SRTM_CLEAR : 3);
         if (omsize == 2) {
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
         } else {
-            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, bClearDepthStencilOffscreen ? 0 : 3, 0, false);
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, depth, bClearDepthStencilOffscreen ? BSGraphics::SRTM_CLEAR : 3, 0, false);
             if (bClearDepthStencilOffscreen)
                 BSGraphics_Renderer_ClearDepthStencil(&BSGraphics_gRenderer, BSGraphics::CLEAR_DEPTH_STENCIL_TARGET_ALL);
         }
@@ -1612,7 +1613,7 @@ public:
 };
 // src: PC_PDB_2019 0x140ae8c10
 void Renderer::DrawPostFX() {
-  if (postfx == 1) {
+  if (postfx == ::Interface3D::PE_PIPBOY) {
     pipfx.SetPulse(fPipboyPulseIntensity.uValue.f, fPipboyPulseRate.uValue.f);
     pipfx.SetFlicker(fPipboyFlickerFrequency.uValue.f,
                      fPipboyFlickerBrightness.uValue.f);
@@ -1636,19 +1637,19 @@ void Renderer::DrawPostFX() {
     dest = iCustomRenderTarget;
     if (dest == -1) {
       switch (postfx) {
-      case 2:
-      case 3:
+      case ::Interface3D::PE_HUD_GLASS:
+      case ::Interface3D::PE_HUD_GLASS_WITH_MOD:
         dest = 63;
         break;
       default: {
         switch (omsize) {
-        case 0:
+        case ::Interface3D::OM_PIPBOY:
           dest = 60;
           break;
-        case 1:
+        case ::Interface3D::OM_FULL_FRAME:
           dest = 63;
           break;
-        case 2:
+        case ::Interface3D::OM_FULL_FRAME_TEXT:
           dest = 64;
           break;
         }
@@ -1660,19 +1661,19 @@ void Renderer::DrawPostFX() {
       input = iCustomRenderTarget;
       if (input == -1) {
         switch (postfx) {
-        case 2:
-        case 3:
+        case ::Interface3D::PE_HUD_GLASS:
+        case ::Interface3D::PE_HUD_GLASS_WITH_MOD:
           input = 63;
           break;
         default: {
           switch (omsize) {
-          case 0:
+          case ::Interface3D::OM_PIPBOY:
             input = 60;
             break;
-          case 1:
+          case ::Interface3D::OM_FULL_FRAME:
             input = 63;
             break;
-          case 2:
+          case ::Interface3D::OM_FULL_FRAME_TEXT:
             input = 64;
             break;
           }
@@ -1683,19 +1684,19 @@ void Renderer::DrawPostFX() {
       input = swap;
       if (input == -1) {
         switch (postfx) {
-        case 2:
-        case 3:
+        case ::Interface3D::PE_HUD_GLASS:
+        case ::Interface3D::PE_HUD_GLASS_WITH_MOD:
           input = 63;
           break;
         default: {
           switch (omsize) {
-          case 0:
+          case ::Interface3D::OM_PIPBOY:
             input = 61;
             break;
-          case 1:
+          case ::Interface3D::OM_FULL_FRAME:
             input = 63;
             break;
-          case 2:
+          case ::Interface3D::OM_FULL_FRAME_TEXT:
             input = 64;
             break;
           }
@@ -1703,16 +1704,16 @@ void Renderer::DrawPostFX() {
         }
       }
     }
-    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, bPipboyDisableFX.uValue.b ? 72 : 66, input,
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, bPipboyDisableFX.uValue.b ? 72 : ::ImageSpaceManager::EFFECT_PIPBOY_SCREEN, input,
                   dest, 0);
   } else if (postfx - 2u <= 1u) {
-    int menuTarget = omsize == 0 ? 60 : 52;
+    int menuTarget = omsize == ::Interface3D::OM_PIPBOY ? 60 : 52;
     MenuEffect *effect = ImageSpaceManager_pInstance->effects->menuEffect;
     ReadGuard guard(CachedQuadsLock);
     effect->renderer = this;
     BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 0, BSGraphics::SRTM_NO_CLEAR, 0, false);
-    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_HUD_GLASS, 63, postfx == 3 ? menuTarget : 62, 0);
-    if (postfx == 3)
+    ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_HUD_GLASS, 63, postfx == ::Interface3D::PE_HUD_GLASS_WITH_MOD ? menuTarget : 62, 0);
+    if (postfx == ::Interface3D::PE_HUD_GLASS_WITH_MOD)
       ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager_pInstance, ::ImageSpaceManager::EFFECT_MOD_MENU, 37,
                     iCustomRenderTarget == -1 ? 63 : iCustomRenderTarget, 0);
   } else if (postfx >= 4 && postfx <= 6) {
@@ -1725,7 +1726,7 @@ void Renderer::DrawPostFX() {
       BSGraphics_Renderer_ClearColor(&BSGraphics_gRenderer);
       BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
     }
-    if (postfx == 6) {
+    if (postfx == ::Interface3D::PE_MOD_MENU_HIGHLIGHT_ALL_NO_PULSE_OR_SCANLINES) {
       ImageSpaceEffectModMenu_bScanlines = false;
       ImageSpaceEffectModMenu_bPulse = false;
     } else {
@@ -1736,19 +1737,19 @@ void Renderer::DrawPostFX() {
     target = iCustomRenderTarget;
     if (target == -1) {
       switch (postfx) {
-      case 2:
-      case 3:
+      case ::Interface3D::PE_HUD_GLASS:
+      case ::Interface3D::PE_HUD_GLASS_WITH_MOD:
         target = 63;
         break;
       default: {
         switch (omsize) {
-        case 0:
+        case ::Interface3D::OM_PIPBOY:
           target = 60;
           break;
-        case 1:
+        case ::Interface3D::OM_FULL_FRAME:
           target = 63;
           break;
-        case 2:
+        case ::Interface3D::OM_FULL_FRAME_TEXT:
           target = 64;
           break;
         }
@@ -2142,7 +2143,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
     BSShaderUtil_AccumulateScene(apCamera, apSSN, culler, true);
 
     if (!abUseForwardRenderer) {
-        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, bClearDepthStencil ? 1 : 3, 0, false);
+        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, bClearDepthStencil ? BSGraphics::SRTM_CLEAR_DEPTH : 3, 0, false);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 0x1a, BSGraphics::SRTM_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 1, 0x1b, BSGraphics::SRTM_CLEAR);
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 2, 0x1d, BSGraphics::SRTM_CLEAR);
@@ -2173,7 +2174,7 @@ void Interface3D::Renderer::DrawModel(NiAVObject *apRoot, ShadowSceneNode *apSSN
         BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 5, -1, BSGraphics::SRTM_CLEAR);
     } else {
         unsigned uiWidth = static_cast<unsigned>(static_cast<float>(BSGraphics_gRenderTargetManager.RenderTargetDataA[static_cast<int>(auiTarget)].uiWidth) * BSGraphics_gRenderTargetManager.fWidthRatio);
-        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, uiWidth == uPipboyTargetWidth_uValue_str ? 3 : 1, bClearDepthStencil ? 5 : 3, 0, false);
+        BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, uiWidth == uPipboyTargetWidth_uValue_str ? 3 : 1, bClearDepthStencil ? BSGraphics::SRTM_INIT : 3, 0, false);
         if (apRoot == pElementRequiringFullVieport)
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
         else

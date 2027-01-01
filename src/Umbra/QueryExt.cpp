@@ -11,6 +11,7 @@
 #include <cmath>
 #include <cstdint>
 #include "NiPoint3.h"
+#include "enums/Umbra_Query_ErrorCode.h"
 
 // @f4 0x1428a8310
 void Umbra_Query_ctor_Tome(void* apThis);
@@ -1352,7 +1353,7 @@ int Umbra_QueryExt_queryLocalLights(void* query, ImpIndexList* result, const voi
 {
     QueryContext context(!query ? 0 : reinterpret_cast<QueryState*>((reinterpret_cast<uintptr_t>(query) + 7) & ~uintptr_t(7)), 0);
     if (!context.state->tome)
-        return 6;
+        return ::Umbra::Query_ErrorCode::ERROR_NO_TOME;
 
     result->size = 0;
     int* path = Umbra_QueryContext_bitVectorFromIndexList(&context, *reinterpret_cast<const int*>(reinterpret_cast<const char*>(context.state->tome) + 0x7c), params);
@@ -1471,7 +1472,7 @@ S32 Umbra_QueryExt_queryShortestPath(void* ext, U32 flags, Umbra::Path* path, co
         state = (Umbra::QueryState*)(((IntPtr)ext + 7) & ~(IntPtr)7);
     Umbra::QueryContext ctx(state, flags);
     if (!*ctx.m_imp)
-        return 6;
+        return ::Umbra::Query_ErrorCode::ERROR_NO_TOME;
     Umbra::Path* p;
     if (!path)
         p = (Umbra::Path*)0;
@@ -1480,7 +1481,7 @@ S32 Umbra_QueryExt_queryShortestPath(void* ext, U32 flags, Umbra::Path* path, co
     p->m_status = 0;
     Umbra::PathFinder* pf = (Umbra::PathFinder*)new (ctx.m_alloc.allocate(0x5ed8, 0)) Umbra::TraversalStorage(ctx);
     if (!pf)
-        return 2;
+        return ::Umbra::Query_ErrorCode::ERROR_OUT_OF_MEMORY;
     if (ctx.m_error == 0)
         pf->find(*p, *from, *to, maxDist);
     pf->~PathFinder();
@@ -1497,7 +1498,7 @@ void Umbra_QueryState_setWorkMem(Object* object, char* buffer, size_t size);
 int Umbra_QueryExt_setWorkMem(char* storage, char* buffer, size_t size)
 {
     if (buffer && !size) {
-        return 3;
+        return Umbra::Query_ErrorCode::ERROR_INVALID_ARGUMENT;
     }
     Object* object;
     if (!storage) {
@@ -1506,5 +1507,5 @@ int Umbra_QueryExt_setWorkMem(char* storage, char* buffer, size_t size)
         object = reinterpret_cast<Object*>((reinterpret_cast<uintptr_t>(storage) + 7) & ~static_cast<uintptr_t>(7));
     }
     Umbra_QueryState_setWorkMem(object, buffer, size);
-    return 0;
+    return Umbra::Query_ErrorCode::ERROR_OK;
 }

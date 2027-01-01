@@ -593,7 +593,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
     TESContainer* pContainer = 0;
     if (data.pObjectReference)
         pContainer = (TESContainer*)TESForm_GetFormComponent_2(data.pObjectReference, 0x544e4343);
-    Actor* pActor = cFormType == 0x41 ? (Actor*)this : 0;
+    Actor* pActor = cFormType == ACHR_ID ? (Actor*)this : 0;
     if (pContainer) {
         ContainerObject** pcontainerObjectsA = pContainer->pContainerObjectA;
         uint32_t uinumcontainerObjects = pContainer->uiNumContainerObjects;
@@ -602,13 +602,13 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
             ContainerObject* pcont = pcontainerObjectsA[i];
             if (pcont && pcont->pObj) {
                 BGSKeywordForm* pKeywords;
-                if (pcont->pObj->cFormType == 0x38) {
+                if (pcont->pObj->cFormType == LVLI_ID) {
                     bInit = true;
                     i = uinumcontainerObjects;
                 } else if ((pKeywords = (BGSKeywordForm*)TESForm_GetFormComponent_2(pcont->pObj, 0x544a424f)) != 0 && pKeywords->uiNumKeywords) {
                     bInit = true;
                     i = uinumcontainerObjects;
-                } else if (!bInit && pcont->pObj->cFormType == 0x2b) {
+                } else if (!bInit && pcont->pObj->cFormType == WEAP_ID) {
                     bInit = pcont->pObj->pTemplateData != 0;
                 }
             }

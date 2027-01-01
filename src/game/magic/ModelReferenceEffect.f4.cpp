@@ -12,6 +12,7 @@
 #include "types/BSAnimationGraphManager.h"
 #include "types/NiNode.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
+#include "types/ModelReferenceEffect.h"
 
 // @f4 0x140c74a20  game/magic/ModelReferenceEffect.cpp:90
 namespace ns_ModelReferenceEffect_dtor {
@@ -407,9 +408,9 @@ bool ModelReferenceEffect::Init() // src: PC_PDB_2019 0x140c74af0
         if (sptarget->Get3D()) {
             if (sptarget == TESObjectREFR_pPlayerRefr) {
                 if (sptarget->IsUsingFirstPerson3D()) {
-                    uiFlags |= 2;
+                    uiFlags |= ::ModelReferenceEffect::THIRDPERSON;
                 } else {
-                    uiFlags &= ~2u;
+                    uiFlags &= ~::ModelReferenceEffect::THIRDPERSON;
                 }
             }
             if (pArtObject) {

@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x14144ed40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -493,7 +494,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4f)
@@ -737,7 +738,7 @@ struct IObjectHandlePolicyVtbl
 bool BSScript_TypeTraits_TESTopicInfo_TypeMatches(Variable* akVar, void* arVM)
 {
     bool result = false;
-    bool bisObj = BSScript_TypeInfo_GetRawType(&akVar->VarType) == 1;
+    bool bisObj = BSScript_TypeInfo_GetRawType(&akVar->VarType) == BSScript::TypeInfo_RawType::OBJECT;
     if (bisObj & bisObj)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;

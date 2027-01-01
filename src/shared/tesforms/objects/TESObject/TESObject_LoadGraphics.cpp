@@ -4,6 +4,7 @@
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
 #include "NiObject.h"
+#include "enums/BSResource.h"
 
 struct BSMaterialObject
 {
@@ -282,7 +283,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
     char const* pFilename = GetModelFileName(apRef);
     NiAVObject* pResult = 0;
     ModelHandle modelHandle;
-    if (!bLoadMarkers_uValue_str && apRef && TESObjectREFR_IsMarker(apRef) && apRef->data.pObjectReference->cFormType != 0x22)
+    if (!bLoadMarkers_uValue_str && apRef && TESObjectREFR_IsMarker(apRef) && apRef->data.pObjectReference->cFormType != LIGH_ID)
     {
         if (BSModelDB_GetCached(pFilename, &modelHandle))
         {
@@ -299,7 +300,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
         BSMaterialObject* pMaterial = 0;
         TESForm* pBase = apRef ? apRef->data.pObjectReference : 0;
         NiNode* pCached = nullptr;
-        if (pBase && pBase->cFormType == 0x24)
+        if (pBase && pBase->cFormType == STAT_ID)
         {
             TESObjectSTAT* pBaseMaterial = static_cast<TESObjectSTAT*>(pBase);
             BGSMaterialObject* pHolder = pBaseMaterial->pMaterialHolder;
@@ -372,7 +373,7 @@ NiAVObject* TESObject::LoadGraphics(TESObjectREFR* apRef)
             args.bUseErrorMarker = true;
             args.bPerformProcess = true;
             args.bLoadTextures = true;
-            if (BSModelDB_Demand_BSResource(pFilename, &modelHandle, &args) == 0)
+            if (BSModelDB_Demand_BSResource(pFilename, &modelHandle, &args) == BSResource::EC_NONE)
             {
                 pResult = modelHandle.pEntry ? modelHandle.pEntry->pValue : pCached;
             }

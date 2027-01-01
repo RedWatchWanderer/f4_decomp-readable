@@ -17,6 +17,8 @@
 #include "enums/MagicSystem.h"
 #include "types/BGSEquipType.h"
 #include "types/SpellItem.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14007d200  bsmain/BSModelDB.h:365
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -2214,7 +2216,7 @@ enum class ENUM_FORM_ID;
 // src: SpellItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetSpellItemFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x19);
+    return static_cast<ENUM_FORM_ID>(SPEL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_SpellItem_25_GetFormID
 
@@ -2237,7 +2239,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: SpellItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetSpellItemFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MAGIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectCategory
 
@@ -2261,7 +2263,7 @@ enum class OBJECT_TYPE;
 // src: SpellItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetSpellItemFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0xf);
+    return static_cast<OBJECT_TYPE>(OBJECT_SPELLMAKING);
 }
 }   // namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_GetObjectType
 

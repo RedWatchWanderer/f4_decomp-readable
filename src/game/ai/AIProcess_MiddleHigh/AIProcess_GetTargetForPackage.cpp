@@ -20,6 +20,8 @@
 #include "ActorPackage.h"
 #include "types/BGSKeyword.h"
 #include "types/ActorPackageData.h"
+#include "enums/ACQUIRE_TYPE.h"
+#include "enums/PTYPE.h"
 
 // Private stand-ins for types without complete shared headers (layouts from the PDB facts; unproven where noted).
 
@@ -289,7 +291,7 @@ private:
 class Actor : public TESObjectREFR
 {
 };
-inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0; }
+inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; }
 
 class TESNPC : public TESForm
 {
@@ -386,7 +388,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
             bIsCurrentPackage = true;   // Q14: whether this is the current package, kept for the bytes (the PDB lists no such local)
         switch (apPackage->PackData_cPackType)
         {
-        case 15:
+        case PTYPE_DIALOGUE:
         {
             bool bSame = false;
             {
@@ -399,21 +401,21 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                 aspTarget = apActor;
             break;
         }
-        case 28:
+        case PTYPE_IN_GAME_DIALOGUE:
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptargetactor(static_cast<DialoguePackage*>(apPackage)->GetTargetOfConversation());
             aspTarget = sptargetactor;
             break;
         }
-        case 1:
-        case 2:
-        case 7:
+        case PTYPE_FOLLOW:
+        case PTYPE_ESCORT:
+        case PTYPE_ACCOMPANY:
         {
             if (apPackage->IsTargetAnActor(apActor))
                 aspTarget = apPackage->GetEscortTargetForPackage(apActor, false);
             break;
         }
-        case 13:
+        case PTYPE_PATROL:
         {
             if (bIsCurrentPackage && CurrentPackage.pData)
             {
@@ -547,7 +549,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                     if (eTargType == 1)
                     {
                         TESForm* pTargetForm = PackageTarget_GetTargObject(pTarget);   // Q14: the target form, kept for the bytes (the PDB lists no such local)
-                        if (pTargetForm->cFormType == 0x5e)
+                        if (pTargetForm->cFormType == FLST_ID)
                         {
                             if (!pTargetFormList)
                             {
@@ -562,7 +564,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                             results.iType = 0;
                             results.pForm = pItem ? pItem : results.pForm;
                         }
-                        else if (pTargetForm->cFormType == 0xe)
+                        else if (pTargetForm->cFormType == FACT_ID)
                         {
                             results.pSecondForm = pTargetForm;
                             results.iType = 0x19;
@@ -613,7 +615,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pAcquireObject->unknown000, spref);
 
-                if (pAcquireObject->eType == 3)
+                if (pAcquireObject->eType == ACQUIRE_TYPE_BUY_NPC)
                 {
                     if (spref && AsActor(spref))
                     {

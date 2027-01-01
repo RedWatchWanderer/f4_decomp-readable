@@ -38,6 +38,7 @@
 #include "types/MenuModeChangeEvent.h"
 #include "shared/Counted.h"
 #include "enums/BSContainer.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -1309,9 +1310,9 @@ void UI::CloseAllMenus() {
             && entry->key.pData != InterfaceStrings_QCursorMenu().pData
             && entry->key.pData != InterfaceStrings_QButtonBarMenu().pData) {
             if (menuStack.Find(entry->menu) != 0xFFFFFFFFu
-                || UIMessageQueue_HasMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, entry->key, 1)) {
+                || UIMessageQueue_HasMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, entry->key, UIMT_SHOW)) {
                 const BSFixedString& closing = InterfaceStrings_QClosingAllMenus();
-                BSUIMessageData_SendUIStringMessage(entry->key, 3, closing);
+                BSUIMessageData_SendUIStringMessage(entry->key, UIMT_HIDE, closing);
             }
         }
 
@@ -5149,7 +5150,7 @@ int32_t SetCaptureThreadIDFunc_operator_call(void* param_rcx, void* param_rdx, v
         IMenu_SetCaptureThreadID(ptr);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x142048050

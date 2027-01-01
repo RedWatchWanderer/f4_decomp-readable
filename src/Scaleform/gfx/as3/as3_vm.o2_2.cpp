@@ -19,6 +19,11 @@
 #include "types/Scaleform_GFx_AS3_InstanceTraits_Traits.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "enums/Scaleform_GFx_AS3_MovieRoot_ActionEntry_EntryType.h"
+#include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
+#include "enums/Scaleform_GFx_AS3_Value_TraceNullType.h"
 
 // @f4 0x1420755b0
 namespace ns_Scaleform_HashNode_scalar_deleting_dtor_Function {
@@ -7467,7 +7472,7 @@ void Scaleform_GFx_AS3_InstanceTraits_CTraits_AddInterfaceSlots2This(CTraits* st
         } else {
             ErrorInfo info;
             VM* failedManager = s->pVM;
-            void* message = Scaleform_GFx_AS3_VM_Error_ctor(&info, 0x3f6, failedManager);
+            void* message = Scaleform_GFx_AS3_VM_Error_ctor(&info, Scaleform::GFx::AS3::VM_ErrorID::eClassNotFoundError, failedManager);
             Scaleform_GFx_AS3_VM_ThrowErrorInternal(failedManager, message, &Scaleform_GFx_AS3_fl_VerifyErrorTI);
             Counter* counter = info.counter;
             if (--counter->refCount == 0)
@@ -7821,7 +7826,7 @@ void Value::AddRefInternal() const
     case kString:
         _1.VStr->AddRef();
         break;
-    case 11: case 12: case 13: case 14: case 15:
+    case Scaleform::GFx::AS3::Value::kNamespace: case 12: case ::Scaleform::GFx::AS3::Value_KindType::kClass: case ::Scaleform::GFx::AS3::Value_KindType::kFunction: case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
         if (_1.VObj)
             _1.VObj->AddRef();
         break;
@@ -8612,7 +8617,7 @@ struct ActionQueueType {
 void ActionQueueType::AddToFreeList(ActionEntry* pentry)
 {
     ActionEntry* const& ref = pentry;
-    ref->Type = 0;
+    ref->Type = ::Scaleform::GFx::AS3::MovieRoot_ActionEntry_EntryType::Entry_None;
     if (ref->pCharacter)
         ref->pCharacter->Release();
     ref->pCharacter = 0;
@@ -9058,10 +9063,10 @@ void FrameCounter::AdvanceFrame(bool nextFrame, float framePos)
         pMovieRoot->actionQueueCount = 0;
     }
 
-    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(pMovieRoot, 0);
-    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(pMovieRoot, 1);
+    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(pMovieRoot, Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Highest);
+    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(pMovieRoot, Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_High);
     Scaleform_GFx_AS3_FrameCounter_QueueFrameActions(this);
-    Scaleform_GFx_AS3_MovieRoot_RequeueActionQueue(pMovieRoot, 6, 6 - 3);
+    Scaleform_GFx_AS3_MovieRoot_RequeueActionQueue(pMovieRoot, Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Manual, 6 - 3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_FrameCounter_AdvanceFrame
 
@@ -12002,13 +12007,13 @@ void Scaleform_GFx_AS3_Class_Call(Class* owner, void* arg2, void* arg3, unsigned
         if (owner->target->unk58(argv))
             return;
         object = owner->target->unk80;
-        result = Scaleform_GFx_AS3_VM_Error_ctor(&message, 0x40a, object);
+        result = Scaleform_GFx_AS3_VM_Error_ctor(&message, Scaleform::GFx::AS3::VM_ErrorID::eCheckTypeFailedError, object);
         name = &Scaleform_GFx_AS3_fl_TypeErrorTI;
     }
     else
     {
         object = owner->target->unk80;
-        result = Scaleform_GFx_AS3_VM_Error_ctor(&message, 0x458, object);
+        result = Scaleform_GFx_AS3_VM_Error_ctor(&message, Scaleform::GFx::AS3::VM_ErrorID::eCoerceArgumentCountError, object);
         name = &Scaleform_GFx_AS3_fl_RangeErrorTI;
     }
 
@@ -12162,7 +12167,7 @@ int Scaleform_GFx_AS3_TR_State_CanBeNull(Node* root, uint64_t tr)
     else
         matched = 0;
 
-    return (uint8_t)matched ? 0 : 2;
+    return (uint8_t)matched ? Scaleform::GFx::AS3::Value_TraceNullType::NotNull : Scaleform::GFx::AS3::Value_TraceNullType::NullOrNot;
 }
 }   // namespace ns_Scaleform_GFx_AS3_TR_State_CanBeNull
 
@@ -12346,7 +12351,7 @@ struct Tracer {
 // Returns 0 when the ref sits in one of the holder's four slots, else 2.
 int32_t Tracer::CanBeNull(Ref* tr)
 {
-    return HasRef(middle->inner->holder, tr) ? 0 : 2;
+    return HasRef(middle->inner->holder, tr) ? Scaleform::GFx::AS3::Value_TraceNullType::NotNull : Scaleform::GFx::AS3::Value_TraceNullType::NullOrNot;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_CanBeNull_InstanceTraits
 
@@ -17652,7 +17657,7 @@ void Scaleform_GFx_AS3_Class_Construct(Class* apThis, Value& _this, unsigned int
     if ((type - 0xc <= 3 || type == 0xa) && _this.obj == 0)
     {
         Error err;
-        void* pErr = Scaleform_GFx_AS3_VM_Error_ctor(&err, 0x3e8, vm);
+        void* pErr = Scaleform_GFx_AS3_VM_Error_ctor(&err, Scaleform::GFx::AS3::VM_ErrorID::eOutOfMemoryError, vm);
         Scaleform_GFx_AS3_VM_ThrowErrorInternal(vm, pErr, Scaleform_GFx_AS3_fl_errors_MemoryErrorTI);
         ASStringNode* node = err.message;
         if (--node->refCount == 0)
@@ -17726,7 +17731,7 @@ void Scaleform_GFx_AS3_Instance_Construct(Instance* owner)
     void* target = inner->unk80;
 
     uint64_t out[2];
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor(&out, 0x45b, target);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor(&out, Scaleform::GFx::AS3::VM_ErrorID::eNotConstructorError, target);
     Scaleform_GFx_AS3_VM_ThrowErrorInternal(target, result, &Scaleform_GFx_AS3_fl_TypeErrorTI);
 
     RefCounted* ref = (RefCounted*)out[1];
@@ -17866,7 +17871,7 @@ bool VM::Construct(char const* gname, VMAppDomain& appDomain, Value& result, uns
     }
     else if (!HandleException)
     {
-        VMError* err = Scaleform_GFx_AS3_VM_Error_ctor(error, 0x429, *this);
+        VMError* err = Scaleform_GFx_AS3_VM_Error_ctor(error, ::Scaleform::GFx::AS3::VM_ErrorID::eUndefinedVarError, *this);
         Scaleform_GFx_AS3_VM_ThrowErrorInternal(*this, err, (const void*)&Scaleform_GFx_AS3_fl_ReferenceErrorTI);
         ASStringNode* node = error.node;
         if (!--node->refCount)
@@ -18943,19 +18948,19 @@ public:
     {
         switch (GetKind())
         {
-        case 10:
+        case ::Scaleform::GFx::AS3::Value_KindType::kString:
             ++data.string->refCount;
             break;
-        case 11:
-        case 12:
-        case 13:
-        case 14:
-        case 15:
+        case ::Scaleform::GFx::AS3::Value_KindType::kNamespace:
+        case ::Scaleform::GFx::AS3::Value_KindType::kObject:
+        case ::Scaleform::GFx::AS3::Value_KindType::kClass:
+        case ::Scaleform::GFx::AS3::Value_KindType::kFunction:
+        case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
             if (data.object)
                 data.object->AddRef();
             break;
-        case 16:
-        case 17:
+        case ::Scaleform::GFx::AS3::Value_KindType::kThunkClosure:
+        case ::Scaleform::GFx::AS3::Value_KindType::kVTableIndClosure:
             if (data.method)
                 data.method->AddRef();
             break;

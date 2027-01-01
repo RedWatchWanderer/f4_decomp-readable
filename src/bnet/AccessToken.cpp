@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <memory>
+#include "enums/bnet_AccessToken_Type.h"
 
 // @f4 0x1425df500
 namespace ns_bnet_AccessToken_dtor {
@@ -241,10 +242,10 @@ int32_t bnet_AccessToken_GetTokenTypeFromStatusCode(uint32_t messageCode)
 {
     switch (messageCode)
     {
-    case 0x4f4c: return 5;
-    case 0x4f4d: return 4;
-    case 0x4f4e: return 3;
-    default: return 0;
+    case 0x4f4c: return bnet::AccessToken_Type::OTP;
+    case 0x4f4d: return bnet::AccessToken_Type::LegalDocument;
+    case 0x4f4e: return bnet::AccessToken_Type::GracePeriod;
+    default: return bnet::AccessToken_Type::Basic;
     }
 }
 

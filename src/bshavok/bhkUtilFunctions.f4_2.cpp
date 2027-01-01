@@ -66,8 +66,8 @@ public:
     virtual void calcAabb() const;
     virtual const void* getMutationSignals() const;
 
-    inline const hknpConvexShape* asConvexShape() const { return (m_flags & 1) ? reinterpret_cast<const hknpConvexShape*>(this) : 0; }
-    inline const hknpConvexShape* asConvexPolytopeShape() const { return (m_flags & 2) ? reinterpret_cast<const hknpConvexShape*>(this) : 0; }
+    inline const hknpConvexShape* asConvexShape() const { return (m_flags & ::hknpShape::IS_CONVEX_SHAPE) ? reinterpret_cast<const hknpConvexShape*>(this) : 0; }
+    inline const hknpConvexShape* asConvexPolytopeShape() const { return (m_flags & ::hknpShape::IS_CONVEX_POLYTOPE_SHAPE) ? reinterpret_cast<const hknpConvexShape*>(this) : 0; }
 
     unsigned short m_flags;
     float m_convexRadius;
@@ -187,8 +187,8 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
         hkVector4f newScale;
         newScale.setMul(scaled.m_scale, aScale);
         void* mem = HeapAlloc(0x70);
-        newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, scaled.m_childShape->asConvexShape(), newScale, 0) : 0;
-    } else if (arOldShape.m_flags & 1) {
+        newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, scaled.m_childShape->asConvexShape(), newScale, ::hknpShape::SCALE_SURFACE) : 0;
+    } else if (arOldShape.m_flags & ::hknpShape::IS_CONVEX_SHAPE) {
         if (type == 2) {
             const hknpConvexShape& convex = static_cast<const hknpConvexShape&>(arOldShape);
             const hkVector4f* vertices = convex.m_vertices.begin();
@@ -198,7 +198,7 @@ hknpShape* bhkUtilFunctions::ScaleShape(const hknpShape& arOldShape, const hkVec
             void* mem = HeapAlloc(0x70);
             newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexShape(), aScale, ::hknpShape::SCALE_SURFACE) : 0;
         }
-    } else if (arOldShape.m_flags & 2) {
+    } else if (arOldShape.m_flags & ::hknpShape::IS_CONVEX_POLYTOPE_SHAPE) {
         void* mem = HeapAlloc(0x70);
         newShape = mem ? hknpScaledConvexShape_ctor_hknpConvexShape(mem, arOldShape.asConvexPolytopeShape(), aScale, ::hknpShape::SCALE_SURFACE) : 0;
     } else if (type == 12) {

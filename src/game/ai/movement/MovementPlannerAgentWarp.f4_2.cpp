@@ -18,6 +18,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "shared/IMovementPlannerAgent.h"
 #include "shared/BSPathingLockData.h"
+#include "shared/BSPathingActorAttributes.h"
 
 // @f4 0x140f3cb00  game/ai/movement/MovementPlannerAgentWarp.cpp:80
 namespace ns_MovementPlannerAgentWarp_ctor {
@@ -290,10 +291,10 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(BSTSmartPointer<BSPathingReq
                 }
                 aspOutRequest->Restrictions.spAvoidNodeArray.Assign(nodes);
             }
-            aspOutRequest->SearchParameters.uiFlags |= 1;
+            aspOutRequest->SearchParameters.uiFlags |= BSPathingSearchParameters::ALLOW_INCOMPLETE_PATH;
             BSPathingRequest* request=aspOutRequest.ptr;
-            if (Actor_DoesSwim(pActor)) request->ActorAttributes.ucTraversalFlags |= 2;
-            else request->ActorAttributes.ucTraversalFlags &= ~2u;
+            if (Actor_DoesSwim(pActor)) request->ActorAttributes.ucTraversalFlags |= ::BSPathingActorAttributes::CAN_SWIM;
+            else request->ActorAttributes.ucTraversalFlags &= ~::BSPathingActorAttributes::CAN_SWIM;
             float radius = pActor->movement.methods->getMovementRadius(&pActor->movement);
             aspOutRequest->ActorAttributes.fRadius = radius;
             float height = pActor->movement.methods->getMovementHeight(&pActor->movement);

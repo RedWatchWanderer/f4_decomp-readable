@@ -1,5 +1,6 @@
 // Functions of bsanimation/BShkbGraphInspection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x14172b300  bsanimation/BShkbGraphInspection.cpp:91
 class hkbBlendCurveUtils
@@ -44,7 +45,7 @@ public:
 // `anonymous namespace'::GetRecursionInfoFromTransitionEffect (PC_PDB_2019 0x14172b300)
 void GetRecursionInfoFromTransitionEffect(const hkbNode& arTransition, float afOffsetTime, float& arfBlendFraction, float& arfToWeightFraction)
 {
-    if (arTransition.m_type == 0x30)
+    if (arTransition.m_type == HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT)
     {
         const hkbBlendingTransitionEffect& effect = static_cast<const hkbBlendingTransitionEffect&>(arTransition);
         float total = effect.m_toGeneratorStartTimeFraction + effect.m_duration;
@@ -59,7 +60,7 @@ void GetRecursionInfoFromTransitionEffect(const hkbNode& arTransition, float afO
         else if (effect.m_flags & 4)
             arfToWeightFraction = 0.0f;
     }
-    else if (arTransition.m_type == 0x31)
+    else if (arTransition.m_type == HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT)
     {
         arfBlendFraction = 0.0f;
         arfToWeightFraction = 0.0f;

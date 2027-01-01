@@ -37,6 +37,7 @@
 #include "types/VatsEffectControl.h"
 #include "types/BSInputDeviceManager.h"
 #include "enums/BSContainer.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b178e0  game/interface/menus/ExamineMenu.cpp:504
 namespace ns_ExamineMenu_ctor_WorkbenchMenuBase {
@@ -601,7 +602,7 @@ public:
       pObjectInterface->ObjectRelease(this, object);
       pObjectInterface = 0;
     }
-    Type = 0;
+    Type = ::Scaleform::GFx::Value::VT_Undefined;
   }
 };
 } // namespace GFx

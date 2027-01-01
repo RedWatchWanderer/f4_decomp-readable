@@ -293,7 +293,7 @@ struct TESObjectREFR
 
     InventoryItem* AsItem()
     {
-        return cFormType == 0x41 ? reinterpret_cast<InventoryItem*>(this) : 0;
+        return cFormType == ACHR_ID ? reinterpret_cast<InventoryItem*>(this) : 0;
     }
 };
 

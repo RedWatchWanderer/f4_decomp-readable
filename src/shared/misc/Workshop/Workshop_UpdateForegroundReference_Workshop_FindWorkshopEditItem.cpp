@@ -729,10 +729,10 @@ void UpdateForegroundReference(TFunctor& arFunctor, const ContextData& arContext
                 }
                 else if (pref && pref != TESObjectREFR_pPlayerRefr && !pref->IsMarker() && !pref->spExtraList.pPtr->GetPrimitive())
                 {
-                    if (pref->data.pObjectReference->cFormType == 0x26)
+                    if (pref->data.pObjectReference->cFormType == MSTT_ID)
                     {
                         TESObjectREFR* plinkedRef = pref->GetLinkedRef(0);
-                        if (plinkedRef && plinkedRef->data.pObjectReference->cFormType == 0x29)
+                        if (plinkedRef && plinkedRef->data.pObjectReference->cFormType == FLOR_ID)
                         {
                             pref = plinkedRef;
                         }

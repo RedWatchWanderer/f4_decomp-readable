@@ -9,6 +9,7 @@
 #include "BaseFormComponent.h"
 #include "types/BGSPerk.h"
 #include "types/BGSPerkRankArray.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401463e0  shared/formcomponents/BGSPerkRankArray.cpp:32
 namespace ns_BGSPerkRankArray_ctor {
@@ -331,16 +332,16 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     uint32_t outputValue1;
     if (arg2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
     outputValue1 = value1;
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     if (value2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t callResult1 = TESForm_GetFile(value2, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
@@ -348,7 +349,7 @@ uint32_t InitItemPerkRankDataVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSPerk_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(arg2) = callResult4;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140146d80

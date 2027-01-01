@@ -16,6 +16,7 @@
 #include <windows.h>
 #include <process.h>
 #include <algorithm>
+#include "enums/Umbra_Tome_Status.h"
 
 // @f4 0x1428a32a0
 namespace ns_Umbra_Allocator_scalar_deleting_dtor {
@@ -203,30 +204,30 @@ uint32_t Umbra_ImpTome_computeCRC32();
 int Umbra_checkStatus(const uint32_t* header, uint8_t checkHash)
 {
     if (header == 0)
-        return 1;
+        return Umbra::Tome_Status::STATUS_UNINITIALIZED;
 
     uint32_t word = *header;
     if ((word & 0xFFFF0000) != 0xD6000000) {
         uint32_t swapped = ((word >> 8) & 0xFF) | ((word & 0xFF) << 8);
-        return swapped == 0xD600 ? 5 : 2;
+        return swapped == 0xD600 ? Umbra::Tome_Status::STATUS_BAD_ENDIAN : Umbra::Tome_Status::STATUS_CORRUPT;
     }
 
     uint32_t low = word & 0xFFFF;
     if (low > 0x12)
-        return 4;
+        return Umbra::Tome_Status::STATUS_NEWER_VERSION;
     if (low < 0x12)
-        return 3;
+        return Umbra::Tome_Status::STATUS_OLDER_VERSION;
     if (((uintptr_t)header & 0xF) != 0)
-        return 6;
+        return Umbra::Tome_Status::STATUS_BAD_ALIGN;
 
     if (checkHash) {
         uint32_t stored = header[1];
         if (stored != 0xD15AB1ED) {
             if (Umbra_ImpTome_computeCRC32() != stored)
-                return 2;
+                return Umbra::Tome_Status::STATUS_CORRUPT;
         }
     }
-    return 0;
+    return Umbra::Tome_Status::STATUS_OK;
 }
 
 // @f4 0x1428a5a50

@@ -724,7 +724,7 @@ struct CombatBehaviorThread
 void CombatBehaviorThread::Ascend(unsigned __int64 apNode)
 {
 	unsigned __int64 u1382 = pCurrentNode;
-	eState = 0;
+	eState = ::CombatBehaviorThread::ASCENDING;
 	pCurrentNode = apNode;
 	pPreviousNode = u1382;
 }
@@ -769,7 +769,7 @@ struct CombatBehaviorThread
 void CombatBehaviorThread::Descend(unsigned __int64 apNode)
 {
 	unsigned __int64 u1382 = pCurrentNode;
-	eState = 2;
+	eState = ::CombatBehaviorThread::DESCENDING;
 	pCurrentNode = apNode;
 	pPreviousNode = u1382;
 }

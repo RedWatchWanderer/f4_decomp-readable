@@ -24,6 +24,8 @@
 #include <DirectXMath.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "shared/hknpQueryFilterData.h"
+#include "enums/Explosion_Flags.h"
+#include "types/hknpCollisionQueryType.h"
 
 // Q14: the kit's NiPoint3A declares no alignment: a private subclass, aligned to 16 bytes, for the points used as SIMD values
 struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
@@ -198,7 +200,7 @@ NiCamera* Main_WorldRootCamera();                   // Main::MenuRootCamera
 // Q14: the reference as an actor when its form type says so
 inline TESObjectREFR* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? apRef : 0;
+    return apRef->cFormType == ACHR_ID ? apRef : 0;
 }
 
 // Q14: the collision filter word: the layer and flags in the low half, the group in the high half
@@ -506,7 +508,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_hitResult = 0;
@@ -1143,7 +1145,7 @@ void Explosion::ApplyImpactDecals()
     if (pParentCell && GetFlag(1) && !GetFlag(0))
     {
         bool bDone = false;
-        uiFlags |= 1;
+        uiFlags |= Explosion_Flags::DECALS_PLACED;
         bhkWorld* pworld = pParentCell->GetHavokWorld();
         StartTimeBudget(fDebrisDecalTimer.Float());
         hknpBSWorld* pNpWorld = pworld->pWorld;

@@ -164,6 +164,13 @@
 #include "types/hknpCharacterState.h"
 #include "types/PlayerCharacter.h"
 #include "types/TESFullName.h"
+#include "enums/BSContainer.h"
+#include "enums/COMMAND_REFUSAL_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/SUBTITLE_PRIORITY.h"
+#include "types/ActionInput.h"
 
 // @f4 0x140d6d930  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_lambda_3917b636_operator_call {
@@ -1330,7 +1337,7 @@ private:
 
 class AIProcess {
 public:
-    bool IsHighProcess() const { return ucProcessLevel == 0; }
+    bool IsHighProcess() const { return ucProcessLevel == PROCESS_TYPE_HIGH; }
 
 private:
     unsigned char beforeLevel[0xdf];
@@ -2688,7 +2695,7 @@ void Actor::Predestroy() // src: PC_PDB_2019 0x140d6f440
             if (BSSoundHandle_IsValid(&handle))
                 handle.Release(true);
 
-            extraList->RemoveExtra(0x4E);
+            extraList->RemoveExtra(EXTRA_SOUND);
         }
     }
 
@@ -2950,7 +2957,7 @@ void Actor::ClearCached3DData()
     {
         CachedValues* pcachedValues = pprocess->pCachedValues;
         if (pcachedValues != 0)
-            pcachedValues->iFlags &= 0xffff7df8u;
+            pcachedValues->iFlags &= ~(CachedValues::CVF_RADIUS | CachedValues::CVF_WIDTH | CachedValues::CVF_LENGTH | CachedValues::CVF_EYE_LEVEL | CachedValues::CVF_FORWARD_LENGTH);
 
         AIProcess_SetActorHeight(pprocess, 0.0);
         AIProcess_ClearMuzzleFlashes(pprocess);
@@ -3747,7 +3754,7 @@ public:
 template <class T>
 inline T* FormCast(TESForm* apForm)
 {
-    return apForm->cFormType == 45 ? reinterpret_cast<T*>(apForm) : nullptr;
+    return apForm->cFormType == NPC__ID ? reinterpret_cast<T*>(apForm) : nullptr;
 }
 
 // A form table iterator compared against a raw end pointer.
@@ -4431,7 +4438,7 @@ void*Actor::GetPickUpSound(Actor* apBoundObj, bool abPickUp, bool abUse)
 {
     if (apBoundObj != 0)
     {
-        if (abUse && apBoundObj->cFormType == 0x30)
+        if (abUse && apBoundObj->cFormType == ALCH_ID)
             return apBoundObj->unk1c0;
 
         if (abPickUp)
@@ -5988,7 +5995,7 @@ bool Actor::Actor_HasNoRumors()
     ExtraDataList* container = spExtraList;
     LockHolder holder;
     holder.Enter(&container->ExtraRWLock);
-    ExtraRecord* pextra = BaseExtraList_GetExtraData(&container->ExtraData_pHead, 0x4d);
+    ExtraRecord* pextra = BaseExtraList_GetExtraData(&container->ExtraData_pHead, EXTRA_NO_RUMORS);
     holder.Leave();
     if (pextra)
     {
@@ -7116,11 +7123,11 @@ bool Actor::IsJumping()
             if (pcon == 0)
                 goto L_false;
             void* stateContext = &pcon->stateContext;
-            if (hknpCharacterContext_getState(stateContext) == 2)
+            if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_IN_AIR)
                 goto L_true;
-            if (hknpCharacterContext_getState(stateContext) == 1)
+            if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_JUMPING)
                 goto L_true;
-            if (hknpCharacterContext_getState(stateContext) != 6)
+            if (hknpCharacterContext_getState(stateContext) != hknpCharacterState::HK_CHARACTER_USER_STATE_1)
                 goto L_false;
             if (((ActorVTable*)*(void**)this)->check(this))
                 goto L_false;
@@ -7918,7 +7925,7 @@ extern "C" uint32_t Actor_GetCurrentProcessType(void* rcx)
     }
     else
     {
-        return 0xffffffff;
+        return PROCESS_TYPE_NONE;
     }
 }
 
@@ -8006,7 +8013,7 @@ bool Actor::GetAlertSearch()
     if (process != nullptr)
     {
         TESPackage* ppack = process->CurrentPackage.pPackage;
-        if (ppack != nullptr && ppack->cPackType == 30)
+        if (ppack != nullptr && ppack->cPackType == PTYPE_SEARCH_FOR_ATTACKER)
         {
             int procType = ppack->ePROCEDURE_TYPE;
             int runIndex = AIProcess_GetProcedureIndexRunning(process);
@@ -8378,7 +8385,7 @@ unsigned char Actor::GetGhost()
     {
         ExtraDataList* pPtr = extraList;
         ReadGuard guard((BSSpinLock*)&pPtr->extraRWLock);
-        hasGhostExtra = (unsigned char)BaseExtraList_HasExtra(&pPtr->extraData, 0x1f);
+        hasGhostExtra = (unsigned char)BaseExtraList_HasExtra(&pPtr->extraData, EXTRA_GHOST);
     }
 
     if (hasGhostExtra)
@@ -8473,15 +8480,15 @@ void Actor::SetGhost(bool abflag) {
     if (data_pObjectReference->sub68.GetIsGhost() == abflag) {
         ExtraDataList* t = spExtraList;
         AutoWriteLock guard(&t->lock20);
-        BaseExtraList_RemoveExtra_uchar(t->data08, 0x1f);
+        BaseExtraList_RemoveExtra_uchar(t->data08, EXTRA_GHOST);
     } else {
         ExtraDataList_SetGhost(spExtraList, abflag);
     }
     if (pCurrentProcess && pCurrentProcess->pCachedValues) {
         if (abflag) {
-            pCurrentProcess->pCachedValues->iFlags |= 0x100000u;
+            pCurrentProcess->pCachedValues->iFlags |= CachedValues::CVF_ACTOR_IS_GHOST;
         } else {
-            pCurrentProcess->pCachedValues->iFlags &= ~0x100000u;
+            pCurrentProcess->pCachedValues->iFlags &= ~CachedValues::CVF_ACTOR_IS_GHOST;
         }
     }
     AddChange(0x80000000u);
@@ -8601,7 +8608,7 @@ void Actor_DrawWeaponMagicHands(Actor* actor, bool draw)
 
         Data data = { 0.0f };
         Object2* manager = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        ActionInput_ctor(&actionData, 1, actor, manager->action1, 0, data);
+        ActionInput_ctor(&actionData, ActionInput::AP_QUEUE, actor, manager->action1, 0, data);
         BSFixedString_ctor((BSFixedString*)&actionData.str1);
         BSFixedString_ctor((BSFixedString*)&actionData.str2);
         actionData.unk40 = _mm_castps_si128(_mm_setzero_ps());
@@ -8632,7 +8639,7 @@ void Actor_DrawWeaponMagicHands(Actor* actor, bool draw)
 
         Data data = { 0.0f };
         Object2* manager = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-        ActionInput_ctor(&actionData, 1, actor, manager->action2, 0, data);
+        ActionInput_ctor(&actionData, ActionInput::AP_QUEUE, actor, manager->action2, 0, data);
         BSFixedString_ctor((BSFixedString*)&actionData.str1);
         BSFixedString_ctor((BSFixedString*)&actionData.str2);
         actionData.unk40 = _mm_castps_si128(_mm_setzero_ps());
@@ -9490,7 +9497,7 @@ public:
 
 // src: PC_PDB_2019 0x140d74990
 bool Actor::UpdateSkyCellSkin() {
-  if (GetProcessLevel() != 0)
+  if (GetProcessLevel() != PROCESS_TYPE_HIGH)
     return false;
   TESObjectCELL *pparentCell = pParentCell;
   TESNPC *pNPC = GetNPC();
@@ -11452,7 +11459,7 @@ void Actor::Resurrect(bool abResetInventory, bool abAttach3D) {
     RestoreFullHealthAndConditions();
     DispelAllSpells(true);
     if (eCriticalStage) {
-        eCriticalStage = 0;
+        eCriticalStage = ACS_NONE;
         if (Get3D())
             TaskQueueInterface_pInstance->QueueActorApplyCriticalStage(this);
     }
@@ -11800,11 +11807,11 @@ namespace PowerArmor { void InitiatePowerArmorEnter(Actor&, TESObjectREFR&, bool
 bool Actor::PutActorInChairBedQuick(TESObjectREFR *apFurniture, unsigned auiIndex) {
     bool breturnVal = false;
     if (!pPlayer_2->IsSleepingorResting() ||
-        GetProcessLevel() == 0) {
+        GetProcessLevel() == PROCESS_TYPE_HIGH) {
         if (pCurrentProcess && !spExtraList->IsUsingAnimPreloadData())
             pCurrentProcess->ClearFurniture(*this, SitSleepNormal);
         if (apFurniture && !apFurniture->HasFormFlag(11) && !apFurniture->HasFormFlag(5)) {
-            bool bhas3D = apFurniture->Get3D() && apFurniture->eModelState != 1;
+            bool bhas3D = apFurniture->Get3D() && apFurniture->eModelState != MODEL_STATE_QUEUED;
             TESObjectCELL *pcell = apFurniture->pParentCell;
             if (apFurniture->IsPerch() || bhas3D || (pcell && pcell->cCellState >= 2)) {
                 breturnVal = InitializeChairBedQuickAnim(*apFurniture, auiIndex, !bhas3D);
@@ -13589,7 +13596,7 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
 {
     bool bhasGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->unk48);
     uint8_t bgraphDriven;
-    if (!bhasGraphManager && self->eModelState == 2) {
+    if (!bhasGraphManager && self->eModelState == MODEL_STATE_LOADED) {
         bgraphDriven = 0;
     } else {
         bgraphDriven = 1;
@@ -17657,7 +17664,7 @@ public:
 // src: PC_PDB_2019 0x140d87060
 float Actor::GetMoveModeSpeed() const
 {
-    const bool binHigh = GetProcessLevel() == 0;
+    const bool binHigh = GetProcessLevel() == PROCESS_TYPE_HIGH;
     const bool bforceFast = !binHigh && IsRunAllowed() && !m_uFlags.GetBit(14);
     const bool bSneaking = binHigh && GetGraphVariableBool(0xc);
     Movement::MaxSpeeds maxSpeeds;
@@ -20662,7 +20669,7 @@ uint32_t TESObjectREFR_CalculateWouldDoFavor(void*, void*);
 bool Actor_WouldDoPlayerAFavor(void* object, void* apRef)
 {
     if (apRef != 0) {
-        if (TESObjectREFR_CalculateWouldDoFavor(apRef, object) != 0) {
+        if (TESObjectREFR_CalculateWouldDoFavor(apRef, object) != COMMAND_REFUSAL_NONE) {
             return false;
         }
     }
@@ -22738,7 +22745,7 @@ bool Actor::CanAttackActor(Actor* apActor)
             if (pcombatGroup != 0)
             {
                 void* result;
-                if (CombatGroup_ForEachTargetT_lambda_ffaa2836(pcombatGroup, &result, 0) == 0)
+                if (CombatGroup_ForEachTargetT_lambda_ffaa2836(pcombatGroup, &result, 0) == BSContainer::Stop)
                     goto return_true;
             }
             if (Actor_GetShouldAttackActor(apActor, pPlayer_2, 255))
@@ -23296,7 +23303,7 @@ bool Actor::InitiateTresPassPackage(TrespassPackage* apPack) // src: PC_PDB_2019
 		|| ((ActorVTbl*)aActor->vtable)->IsDead(aActor, false)
 		|| (aActor->pCurrentProcess != nullptr
 			&& aActor->pCurrentProcess->pPackage != nullptr
-			&& aActor->pCurrentProcess->pPackage->cPackType == 21)
+			&& aActor->pCurrentProcess->pPackage->cPackType == PTYPE_ALARM)
 		|| Actor_IsFleeing(aActor)
 		|| bit12(aActor->uiFlags)
 		|| (apPack != nullptr && apPack->iNumberActors > 1))
@@ -23319,7 +23326,7 @@ bool Actor::InitiateTresPassPackage(TrespassPackage* apPack) // src: PC_PDB_2019
 
 	TESForm* pform = apPack->pOwner;
 	bool result = false;
-	if (pform->cFormType == 45 && pform == aActor->pObjectReference)
+	if (pform->cFormType == NPC__ID && pform == aActor->pObjectReference)
 		result = true;
 	else if (TESObjectCELL_IsActorCellOwner(aActor->pParentCell, aActor))
 		result = true;
@@ -23511,7 +23518,7 @@ void Actor::VoiceSoundFunctionEx(BSSoundHandle& arOutHandle, TESTopic* apTopic, 
                 SayToCallBack(reinterpret_cast<void*>(static_cast<size_t>(iFormID)), true);
         }
         if (!abNeverSubtitle)
-            SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, pResponse->cText, ptopicinfo, ptopicinfo && ptopicinfo->ucSubtitlePriority == 3);
+            SubtitleManager_ShowSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager, this, pResponse->cText, ptopicinfo, ptopicinfo && ptopicinfo->ucSubtitlePriority == SP_FORCE);
     }
 }
 }   // namespace ns_Actor_VoiceSoundFunctionEx
@@ -23916,11 +23923,11 @@ void Actor::EndDialogue() {
     return;
   bool runOnce = true;
   TESPackage *ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess);
-  if (!ppack || ppack->PackData.cPackType != 0x1c) {
+  if (!ppack || ppack->PackData.cPackType != PTYPE_IN_GAME_DIALOGUE) {
     runOnce = false;
     ppack = pCurrentProcess->CurrentPackage.pPackage;
   }
-  if (ppack && ppack->PackData.cPackType == 0x1c) {
+  if (ppack && ppack->PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
     DialoguePackage *dialogue = static_cast<DialoguePackage *>(ppack);
     ActorHandle hconact = dialogue->GetActorStartedConversation();
     ActorHandle htaract = dialogue->GetTargetOfConversation();
@@ -24815,7 +24822,7 @@ bool Actor::IsAngryWithPlayer() {
     } else if (pCurrentProcess) {
       TESPackage *ppack = pCurrentProcess->pCurrentPackage;
       if (!ppack ||
-          (ppack->cPackType != 0x22 && ppack->cPackType != 0x23)) {
+          (ppack->cPackType != PTYPE_STEAL_WARNING && ppack->cPackType != PTYPE_PICKPOCKET_WARNING)) {
         BSSimpleList<Crime *> *pcrimeslist = pExtraList->GetPlayerCrimeList();
         int iitemvalue = 0;
         ActorHandle hactor;
@@ -26441,7 +26448,7 @@ struct Actor
 void Actor::RemoveFleeTarget(TESObjectREFR* apRef)
 {
     FleePackage* current = GetInteraction();
-    if (!current || current->PackData_cPackType != 0x16)
+    if (!current || current->PackData_cPackType != PTYPE_FLEE)
         return;
 
     FleePackage* interaction = GetInteraction();
@@ -26976,7 +26983,7 @@ bool Actor::GetShowHealthBar()
         const ActorValueInfo& rHealth = *ActorValue::QInstance().pHealth;
         if (!(GetHealth() >= rBaseValues.GetActorValue(rHealth)))
         {
-            if (!IsDead(false) && GetProcessLevel() == 0)
+            if (!IsDead(false) && GetProcessLevel() == PROCESS_TYPE_HIGH)
             {
                 NiCamera* pCamera = Main_spWorldRoot->pCamera;
                 if (NodeInFrustum(Get3D(), pCamera) && !(GetDistanceSqFromReference(pPlayer_2, false, false, true) > 490000.0f))
@@ -27229,7 +27236,7 @@ bool Actor::ProcessInWater(hknpBodyId aBodyId, float afWaterHeight, float afDelt
           if (pCurrentProcess) {
             bhkCharacterController *pcontroller = pCurrentProcess->GetCharController();
             if (pcontroller && pcontroller->GetCharacterProxy()) {
-              if (pcontroller->context.getState() == 5)
+              if (pcontroller->context.getState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0)
                 pcontroller->fWaterHeight = HavokToWorld(GetRelevantWaterHeight());
               hkAabb aabb;
               pWorldNP->getBodyAabb(aBodyId, aabb);
@@ -29957,25 +29964,25 @@ bool Actor::Actor_ShouldQueueEquipObject(TESBoundObject* apObject) const
 
     switch (apObject->cFormType)
     {
-    case 0x1a:
-    case 0x1d:
-    case 0x22:
-    case 0x2b:
-    case 0x2c:
-    case 0x33:
+    case SCRL_ID:
+    case ARMO_ID:
+    case LIGH_ID:
+    case WEAP_ID:
+    case AMMO_ID:
+    case PROJ_ID:
         if (pCurrentProcess == nullptr
             || pCurrentProcess->ucProcessLevel > 1
             || *(unsigned int*)((unsigned __int64)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1e0) > 0
             || ((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1) != 0
-            || (ExtraDataList_HasExtra(spExtraList, 0xbb)
+            || (ExtraDataList_HasExtra(spExtraList, EXTRA_POWER_ARMOR)
                 && ExtraDataList_GetPowerArmorState(spExtraList) != 2))
         {
             shouldQueue = false;
         }
         break;
-    case 0x1e:
-    case 0x21:
-    case 0x30:
+    case BOOK_ID:
+    case INGR_ID:
+    case ALCH_ID:
         shouldQueue = false;
         break;
     default:

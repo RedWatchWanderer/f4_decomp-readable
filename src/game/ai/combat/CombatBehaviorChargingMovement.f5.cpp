@@ -40,6 +40,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/MovementMessage.h"
 #include "types/BSPathingNode.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1408467a0  game/ai/combat/CombatBehaviorChargingMovement.cpp:416
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2522,7 +2523,7 @@ void CombatBehaviorSideswipe::Update()
         pThread->SetFailed(true);
         pThread->Ascend();
     }
-    else if (spPath->eState == 6)
+    else if (spPath->eState == ::CombatPath::FAILED)
     {
         if (++uiConsecutiveSideswipePathFailures <= uiCombatChargingRepathThresholdFail_uValue_str)
         {
@@ -2548,7 +2549,7 @@ void CombatBehaviorSideswipe::Update()
         if (pFailedPath->eState - 1 <= 3 && GetContext()->CheckMoveTarget() &&
             fCombatChargingSideswipeRelentTime_uValue_str > GetContext()->fTimeInCloseProximityToTarget)
         {
-            if (spPath->eState == 2)
+            if (spPath->eState == ::CombatPath::FOLLOWING)
                 uiConsecutiveSideswipePathFailures = 0;
             return;
         }

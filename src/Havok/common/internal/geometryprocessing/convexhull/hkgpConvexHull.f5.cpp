@@ -5,6 +5,9 @@
 #include <new.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hkgpCgo_Config_SolverAccuracy.h"
+#include "enums/hkgpCgo_Config_VertexCombinator.h"
+#include "enums/hkgpCgo_Config_VertexSemantic.h"
 
 // @f4 0x141812ea0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:604
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -3251,8 +3254,8 @@ struct hkgpCgo
     {
         __forceinline Config()
         {
-            m_semantic = 0;
-            m_combinator = 0;
+            m_semantic = hkgpCgo_Config_VertexSemantic::VS_NONE;
+            m_combinator = hkgpCgo_Config_VertexCombinator::VC_MIN;
             _mm_store_ps(&m_maxAngle, xmm_0000000040490fdb000000007f7fffee);
             m_updateThreshold = 0;
             m_degenerateTolerance = 1.0e-7f;
@@ -3750,7 +3753,7 @@ bool hkgpConvexHullImpl::decimateVertices(int numVerticesToKeep, bool containmen
                 {
                     cgoConfig.m_maxShrink = 1.0f;
                 }
-                cgoConfig.m_solverAccuracy = 0x40;
+                cgoConfig.m_solverAccuracy = hkgpCgo_Config_SolverAccuracy::SA_HIGH;
                 hkgpCgo::optimize(cgoConfig, geometry, nullptr, nullptr);
                 hkgpConvexHull *hull = m_hull;
                 const hkgpConvexHull::BuildConfig &original = hull->getConfiguration();

@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/Scaleform_Heap_SegVisitor.h"
+#include "enums/Scaleform_Heap_MemVisitor_Category.h"
 
 // @f4 0x14241e5d0  Scaleform/kernel/heappt/HeapPT_Bookkeeper.cpp:94
 namespace ns_Scaleform_HeapPT_Bookkeeper_Alloc {
@@ -345,7 +346,7 @@ void Collection::Accept(MemVisitor* visitor, uint32_t flags)
             it = (ListNode*)it->link.next;
         }
         if (flags & 8)
-            Scaleform_HeapPT_FreeBin_VisitMem(&block, visitor, extra, 5);
+            Scaleform_HeapPT_FreeBin_VisitMem(&block, visitor, extra, Scaleform::Heap::MemVisitor_Category::Cat_BookkeeperFree);
     }
 }
 }   // namespace ns_Scaleform_HeapPT_Bookkeeper_VisitMem

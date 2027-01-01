@@ -24,6 +24,7 @@ public:
   }
 };
 #include "hkPlanarPrelude.h"
+#include "types/hknpCharacterState.h"
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 
@@ -223,9 +224,9 @@ bool RefInWater::Update(float afDeltaTime, float afWaterHeight,
         ref->pLoadedData->fRelevantWaterHeight = height;
       if (ref->pLoadedData)
         ref->pLoadedData->pCurrentWaterType = apWaterType;
-      if (Actor *actor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0) {
+      if (Actor *actor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0) {
         bhkCharacterController *controller = actor->GetCharController();
-        if (controller && hknpCharacterContext_getState(&controller->Context) == 5)
+        if (controller && hknpCharacterContext_getState(&controller->Context) == hknpCharacterState::HK_CHARACTER_USER_STATE_0)
           controller->SetWaterHeight(ref->GetRelevantWaterHeight());
       }
     }

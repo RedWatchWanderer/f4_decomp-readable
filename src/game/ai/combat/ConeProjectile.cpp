@@ -42,6 +42,9 @@
 #include "types/ConeProjectile.h"
 #include "types/VATS.h"
 #include "types/hknpCollisionQuery.h"
+#include "enums/BGSProjectile_BGSProjectileFlags.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fa7660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
@@ -736,7 +739,7 @@ public:
 
     bool IgnoresGravity() const { return ((iFlags >> 17) & 1) != 0; }
     float GetGravity() const { if (IgnoresGravity()) return real_3f800000; return fGravity; }
-    bool GetFlag1() const { return (iFlags & 1) != 0; }
+    bool GetFlag1() const { return (iFlags & BGSProjectile_BGSProjectileFlags::HITSCAN) != 0; }
     static const float real_3f800000;
 };
 
@@ -830,7 +833,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -884,7 +887,7 @@ class bhkPickData {
 public:
     class NiAVObject *GetNiAVObject(const hknpRayCastQueryResult &arResult) const throw();
     void SetCollector(hknpCollisionQueryCollector *apCollector) {
-        pnpCollector = apCollector; eCollectorType = 0;
+        pnpCollector = apCollector; eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
     }
 
     hknpRayCastQuery npCastQuery;

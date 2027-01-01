@@ -7,6 +7,7 @@
 #include "fields/ImageSpaceEffectDepthOfFieldSplitScreen.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
+#include "enums/ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode.h"
 
 // @f4 0x1428d1810  bsshader/ImageSpaceEffectDepthOfFieldSplitScreen.cpp:50
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_dtor {
@@ -358,7 +359,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     uint32_t settings = static_cast<uint32_t>(manager->mode);
     uint32_t emode = settings & 3;
     float fblurfront = emode > 1 ? 0.0f : 1.0f;
-    float fblurback = (emode == 0 || emode == 2) ? 1.0f : 0.0f;
+    float fblurback = (emode == ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode::DOF_FRONT_BACK || emode == ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode::DOF_BACK) ? 1.0f : 0.0f;
     const float fnosky = (settings & 4) > 0 ? 1.0f : 0.0f;
     ImageSpaceShaderParam* pass = effect->passes.entries[3];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
@@ -371,7 +372,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
         blur->kernelRadius = static_cast<float>(kernel);
         const uint32_t variant = (ImageSpaceEffectBlur_bForceBlurInComputeShaders ? 47 : 23) - 1 + kernel;
         ImageSpaceEffect_SetEffect(effect, 1, ImageSpaceManager_pInstance->effects[variant], blur, 3);
-        Stage* composite = emode == 2 ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];
+        Stage* composite = emode == ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode::DOF_BACK ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];
         effect->stages.SetAt(3, composite);
     }
     if (FocusOverride* params = ImageSpaceManager_pInstance->overrideParams) {
@@ -382,7 +383,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
     }
     emode = settings & 3;
     fblurfront = emode > 1 ? 0.0f : 1.0f;
-    fblurback = (emode == 0 || emode == 2) ? 1.0f : 0.0f;
+    fblurback = (emode == ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode::DOF_FRONT_BACK || emode == ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode::DOF_BACK) ? 1.0f : 0.0f;
     pass = effect->passes.entries[4];
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 0, fdepth - (fdepth - frange), (frange + fdepth) - fdepth, fdepth, fRenderDepthMaxDepth_uValue_str);
     ImageSpaceShaderParam_SetPixelConstant_2(pass, 1, fstrength, fblurfront, fblurback, fnosky);
@@ -408,7 +409,7 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen_UpdateParams(ImageEffect* effect, c
         blur->kernelRadius = static_cast<float>(kernel);
         const uint32_t variant = (ImageSpaceEffectBlur_bForceBlurInComputeShaders ? 47 : 23) - 1 + kernel;
         ImageSpaceEffect_SetEffect(effect, 2, ImageSpaceManager_pInstance->effects[variant], blur, 4);
-        Stage* composite = emode == 2 ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
+        Stage* composite = emode == ImageSpaceEffectDepthOfFieldSplitScreen_DepthOfFieldMode::DOF_BACK ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
         effect->stages.SetAt(4, composite);
     }
     return true;

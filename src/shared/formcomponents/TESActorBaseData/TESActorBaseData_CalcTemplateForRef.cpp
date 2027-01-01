@@ -46,6 +46,7 @@
 #include "types/BGSScene.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/BSAnimationUpdateData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BGSInventoryList;
 enum BIPED_OBJECT;
@@ -434,7 +435,7 @@ public:
 // Q14: the reference as an actor, or null when it is not one
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 namespace BGSMod
@@ -760,7 +761,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
     ScopedMemoryContext kContext(100);
     if (!apRef || !actorData.usTemplateUseFlags)
         return;
-    if (!pBaseTemplateForm || pBaseTemplateForm->cFormType != 0x2e)
+    if (!pBaseTemplateForm || pBaseTemplateForm->cFormType != LVLN_ID)
     {
         bool bFound = false;
         TESForm** ppTemplates = ppTemplateFormA;
@@ -769,7 +770,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
         unsigned int i = 0;
         for (unsigned int uiMask = 1; i < 13 && !bFound; ++i)
         {
-            bFound = uiMask && ppTemplates[i] && ppTemplates[i]->cFormType == 0x2e;
+            bFound = uiMask && ppTemplates[i] && ppTemplates[i]->cFormType == LVLN_ID;
             uiMask = (uiMask << 1) | (uiMask >> 31);
         }
         if (!bFound)
@@ -794,7 +795,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
             ptemplate = plegend;
         else
             ptemplate = GetTemplateForm(i);
-        if (ptemplate && ptemplate->cFormType == 0x2e)
+        if (ptemplate && ptemplate->cFormType == LVLN_ID)
         {
             TESLevCharacter* plevc = static_cast<TESLevCharacter*>(ptemplate);
             ListPickMap::entry_type* pEntry = 0;
@@ -805,7 +806,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
                 BSScrapArray<CALCED_OBJECT> calcobjA(16);
                 plevc->leveledList.CalculateCurrentFormListForRef(apRef, calcobjA, plegend != 0);
                 TESForm* pfirst = calcobjA.size ? calcobjA[0].pForm : 0;
-                ptemplate = (pfirst && pfirst->cFormType == 0x2d) ? pfirst : FallBackLeveledActorBase_pForm;
+                ptemplate = (pfirst && pfirst->cFormType == NPC__ID) ? pfirst : FallBackLeveledActorBase_pForm;
                 if (!GetCalcForEachTemplate())
                     listpickmap.Insert(plevc, ptemplate);
                 if (i == 0 && calcobjA.size)
@@ -830,8 +831,8 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
     apRef->SetLeveledCreature(poriginalBase, ptemplateA);
     apRef->SetObjectReference(pnewbase);
     Actor* pactor = AsActor(apRef);
-    apRef->spExtraList.pPtr->RemoveExtra(0x35);
-    apRef->spExtraList.pPtr->RemoveExtra(0xba);
+    apRef->spExtraList.pPtr->RemoveExtra(EXTRA_OBJECTINSTANCE);
+    apRef->spExtraList.pPtr->RemoveExtra(EXTRA_INSTANCE_DATA);
     BGSMod::Template::Items::CreateInstanceDataForReference(apRef, &traitfilter, traitfilter.IsEmpty());
     if (!abSkipInit)
     {

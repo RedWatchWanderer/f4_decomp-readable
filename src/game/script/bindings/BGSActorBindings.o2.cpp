@@ -11,6 +11,8 @@
 #include "shared/NiRefObj.h"
 #include "BSFixedString.h"
 #include "shared/ScriptVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x1413a0200  bsscript/bsscripttypetraitsobject.inl:340
 namespace ns_BSScript_TypeTraits_BGSKeyword_GetFromStackFrame_BGSActorBindings {
@@ -341,7 +343,7 @@ class AttachAshPileFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const AttachAshPileFunctor*)
 {
-    return 13;
+    return ::GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE;
 }
 }
 }   // namespace ns_GameScript_AttachAshPileFunctor_GetType
@@ -356,7 +358,7 @@ class MoveToPackLocFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const MoveToPackLocFunctor*)
 {
-    return 10;
+    return ::GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC;
 }
 }
 }   // namespace ns_GameScript_MoveToPackLocFunctor_GetType
@@ -371,7 +373,7 @@ class ResurrectFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const ResurrectFunctor*)
 {
-    return 20;
+    return ::GameScript::DelayFunctor::FUNCTOR_RESURRECT;
 }
 }
 }   // namespace ns_GameScript_ResurrectFunctor_GetType
@@ -2475,7 +2477,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_int_0_BGSActorBindings(
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -2834,7 +2836,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_SpellItem_0(BSScript::V
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -2911,7 +2913,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectWEAP(BSScript::Varia
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3043,7 +3045,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_0_BGSActorBindings_2(BS
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3846,7 +3848,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<Actor, void, bool>::Callback callback, bool arg1,
@@ -4629,7 +4631,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings_3(BSScript::Variable& baseValue, BSScript::NativeFunction1<Actor, bool, bool>::Callback callback, bool arg1,
@@ -4785,7 +4787,7 @@ extern "C" void BSScript_NativeFunction2_MarshallAndDispatch_Actor(Holder* first
     if (arStackFrame->count > 1)
     {
         Item* item = (Item*)BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(item) == 4)
+        if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::FLOAT)
             value = item->unk08;
         else
             value = 0.0f;
@@ -5255,7 +5257,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_int(BSScript::Variable&
 }
 
 static inline int32_t UnpackInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? v->value.i : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? v->value.i : 0;
 }
 
 namespace BSScript {
@@ -5333,7 +5335,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -5412,7 +5414,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_BGSOutfit(BSScript::Var
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -5491,7 +5493,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSPerk(BSScript::Variable& b
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -5570,7 +5572,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_SpellItem_0(BSScript::V
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -5649,7 +5651,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESFaction_int(BSScript
 }
 
 static inline int32_t UnpackInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? v->value.i : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? v->value.i : 0;
 }
 
 namespace BSScript {
@@ -5728,7 +5730,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESForm_int(BSScript::Variabl
 }
 
 static inline int32_t UnpackInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? v->value.i : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? v->value.i : 0;
 }
 
 namespace BSScript {
@@ -5807,7 +5809,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_TESObjectREFR_bool(BSSc
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -5884,7 +5886,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_0_BGSActorBindings
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -6114,7 +6116,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_bool_SpellItem(BSScript
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -6269,7 +6271,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_Actor_float(BSScript::Variabl
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -6348,7 +6350,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_BGSHeadPart(BSScript::Variabl
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -6428,7 +6430,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_Actor_TESForm(BSScript::Varia
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -6506,7 +6508,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_Actor_bool(BSScript::Variable
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -6598,7 +6600,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
 static inline bool UnpackBool(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
     if (idx < frame.size) {
         const Variable* v = BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, idx, baseIdx);
-        if (BSScript_TypeInfo_GetRawType(v) == 5) {
+        if (BSScript_TypeInfo_GetRawType(v) == BSScript::TypeInfo_RawType::BOOL) {
             return v->raw != 0;
         }
     }
@@ -7691,7 +7693,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7721,7 +7723,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7751,7 +7753,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7781,7 +7783,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7811,7 +7813,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7841,7 +7843,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7872,7 +7874,7 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 bool BSScript_TypeTraits_BGSOutfit_TypeMatches(Self* akVar)
 {
-    bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     if (bisObj) {
         void* object = *BSScript_Variable_AsObjectReference(akVar);
         bisObj = object && BSScript_Object_pHandlePolicy->HandleIsType(0x80, BSScript_Object_GetHandle(object));
@@ -7914,7 +7916,7 @@ struct Handler {
 
 // BSScript_TypeTraits_BGSPerk_TypeMatches: checks whether the requester may dispatch an item to the handler.
 bool BSScript_TypeTraits_BGSPerk_TypeMatches(Requester* akVar) {
-    bool permitted = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    bool permitted = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     const bool* flag = &permitted;
     if (*flag) {
         Holder* pobj = BSScript_Variable_AsObjectReference(akVar);
@@ -7949,7 +7951,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -7986,7 +7988,7 @@ ScriptObjectType* BSScript_Object_GetHandle(ScriptObject* object);
 
 inline bool IsObject(const ScriptValue* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 bool BSScript_TypeTraits_BGSVoiceType_TypeMatches(const ScriptValue* akVar)
@@ -8025,7 +8027,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -8055,7 +8057,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -8085,7 +8087,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -8115,7 +8117,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -8146,7 +8148,7 @@ uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
 bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar)
 {
-    bool bisObj = (BSScript_TypeInfo_GetRawType() == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (bisObj)
     {
         ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
@@ -8176,7 +8178,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -8206,7 +8208,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -8241,10 +8243,10 @@ int BSScript_TypeInfo_GetRawType(Variable* self);
 Item** BSScript_Variable_AsObjectReference(Variable* self);
 void* BSScript_Object_GetHandle(Item* item);
 
-bool Variable::IsReady() { return BSScript_TypeInfo_GetRawType(this) == 1; }
+bool Variable::IsReady() { return BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::OBJECT; }
 bool Variable::BSScript_TypeTraits_TESRace_TypeMatches()
 {
-    bool bisObj = BSScript_TypeInfo_GetRawType(this) == 1;
+    bool bisObj = BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::OBJECT;
     Item** pobj = bisObj ? BSScript_Variable_AsObjectReference(this) : 0;
     if (bisObj && *pobj && BSScript_Object_pHandlePolicy->HandleIsType(0x11, BSScript_Object_GetHandle(*pobj)))
         return true;
@@ -8476,7 +8478,7 @@ void atexit_GameScript_sAttachAshPileFunctorFactory();
 
 void init_GameScript_sAttachAshPileFunctorFactory()
 {
-    GameScript_DelayFunctorFactory_RegisterFactory(0xd, sAttachAshPileFunctorFactory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE, sAttachAshPileFunctorFactory);
     atexit_atonexit(atexit_GameScript_sAttachAshPileFunctorFactory);
 }
 }   // namespace ns_init_GameScript_sAttachAshPileFunctorFactory
@@ -8520,7 +8522,7 @@ void atexit_GameScript_sMoveToPackLocFunctorFactory();
 
 void init_GameScript_sMoveToPackLocFunctorFactory()
 {
-    GameScript_DelayFunctorFactory_RegisterFactory(0xa, sMoveToPackLocFunctorFactory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC, sMoveToPackLocFunctorFactory);
     atexit_atonexit(atexit_GameScript_sMoveToPackLocFunctorFactory);
 }
 }   // namespace ns_init_GameScript_sMoveToPackLocFunctorFactory
@@ -8534,7 +8536,7 @@ void atexit_GameScript_sResurrectFunctorFactory();
 
 void init_GameScript_sResurrectFunctorFactory()
 {
-    GameScript_DelayFunctorFactory_RegisterFactory(0x14, sResurrectFunctorFactory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT, sResurrectFunctorFactory);
     atexit_atonexit(atexit_GameScript_sResurrectFunctorFactory);
 }
 }   // namespace ns_init_GameScript_sResurrectFunctorFactory
@@ -8749,7 +8751,7 @@ extern void GameScript_DelayFunctorFactory_dtor(void* thisPtr);
 void atexit_GameScript_sAttachAshPileFunctorFactory()
 {
     sAttachAshPileFunctorFactory = (unsigned __int64)&GameScript_ConcreteDelayFunctorFactory_vftable_AttachAshPileFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xd);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ATTACH_ASH_PILE);
     GameScript_DelayFunctorFactory_dtor(&sAttachAshPileFunctorFactory);
 }
 }   // namespace ns_atexit_GameScript_sAttachAshPileFunctorFactory
@@ -8790,7 +8792,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToPackLocFunctorFactory* factory); 
 void MoveToPackLocFunctorFactory_DestroyGlobal()
 {
     sMoveToPackLocFunctorFactory.vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToPackLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xa);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_PACK_LOC);
     GameScript_DelayFunctorFactory_dtor(&sMoveToPackLocFunctorFactory);
 }
 }   // namespace ns_atexit_GameScript_sMoveToPackLocFunctorFactory
@@ -8813,7 +8815,7 @@ void GameScript_DelayFunctorFactory_dtor(ResurrectFunctorFactory* factory);  // 
 void ResurrectFunctorFactory_DestroyGlobal()
 {
     sResurrectFunctorFactory.vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ResurrectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x14);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESURRECT);
     GameScript_DelayFunctorFactory_dtor(&sResurrectFunctorFactory);
 }
 }   // namespace ns_atexit_GameScript_sResurrectFunctorFactory

@@ -13,6 +13,7 @@
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "enums/BSPlatform.h"
+#include "enums/bnet_AuthScheme.h"
 
 // @f4 0x1425b2790  bsplatform/BSBNetAccountManager.cpp:47
 // src: REASONED initializes selected object fields from the argument and defaults.
@@ -1000,7 +1001,7 @@ namespace BSPlatform {
 uint64_t Manager::SubmitAsync(Func aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (BSPlatform_BSBNetAccountManager_IsLoggedIn(this, true)) {
-        AsyncOp asyncProxy = bnet_Account_IsAccountLinkable(pSession, 2, CallbackBind(this, BSPlatform_BSBNetAccountManager_OnIsAccountLinkable));
+        AsyncOp asyncProxy = bnet_Account_IsAccountLinkable(pSession, bnet::STEAM, CallbackBind(this, BSPlatform_BSBNetAccountManager_OnIsAccountLinkable));
         uiReqId = asyncProxy.uiRequestId;
         if (uiReqId != (uint64_t)-1) {
             BSAsyncRequest* pReq = new BSAsyncRequest(asyncProxy, std::move(aCallback));
@@ -3773,7 +3774,7 @@ void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyLink(unsigned
     {
         BSPlatform::BNetResult eresult;
         if (!aeErrorCode)
-            eresult = abResult ? BSPlatform::kSuccess : static_cast<BSPlatform::BNetResult>(0x6B);
+            eresult = abResult ? BSPlatform::kSuccess : static_cast<BSPlatform::BNetResult>(::BSPlatform::BNET_ACCOUNT_NOT_LINKED);
         else
             eresult = BSPlatform_GetBNetResult(aeErrorCode);
         if (prequest->callback)

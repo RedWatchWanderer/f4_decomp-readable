@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "types/BSScript_IFunction.h"
 
 // @f4 0x1427ac7e0  bsscript/BSScriptInternalScriptFunction.cpp:31
 namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_ctor {
@@ -516,10 +517,10 @@ int BSScript_Internal_ScriptFunction_Call(void* object, Stack* const& apStack, v
     if (inner != nullptr && inner->uiFrames > 0)
     {
         if (abInScriptTasklet)
-            return 1;
-        return BSScript_Internal_VirtualMachine_StartScriptExecution(arkVM, inner) ? 2 : 3;
+            return BSScript::IFunction::CR_SETUPFORVM;
+        return BSScript_Internal_VirtualMachine_StartScriptExecution(arkVM, inner) ? BSScript::IFunction::CR_INPROGRESS : BSScript::IFunction::CR_FAILED_RETRY;
     }
-    return 4;
+    return BSScript::IFunction::CR_FAILED_ABORT;
 }
 }   // namespace ns_BSScript_Internal_ScriptFunction_Call
 

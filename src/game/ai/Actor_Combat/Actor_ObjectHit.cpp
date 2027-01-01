@@ -81,6 +81,7 @@ inline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& mat) const
 #include "Setting.h"
 #include <intrin.h>
 #include <math.h>
+#include "types/hknpCollisionQueryType.h"
 
 class Actor;
 class TESObjectCELL;
@@ -612,7 +613,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_hitResult = 0;
@@ -1083,7 +1084,7 @@ bool Actor_GetWeaponMovement(Actor* self, BGSEquipIndex aEquipIndex, NiPoint3& a
 // Q14: the reference as an actor when its form type says so
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 float Actor_GetForwardLength(const Actor* apActor);   // the actor's forward length
@@ -1287,7 +1288,7 @@ Actor* Actor::ObjectHit(BGSEquipIndex aEquipIndex)
 
                       BGSMaterialType* pMaterial = BGSMaterialType::GetMaterialFromID(uiMaterial);
                       // Q14: the PDB does not list weapon; the local and its name are ours.
-                      BGSObjectInstanceT<TESObjectWEAP> weapon = item.pObject->cFormType == 0x2b ? BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(item.pObject), item.spInstanceData) : BGSObjectInstanceT<TESObjectWEAP>(0, 0);
+                      BGSObjectInstanceT<TESObjectWEAP> weapon = item.pObject->cFormType == WEAP_ID ? BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(item.pObject), item.spInstanceData) : BGSObjectInstanceT<TESObjectWEAP>(0, 0);
                       BGSImpactDataSet* pImpactDataSet = 0;
                       if (TestBit(hitData.uiFlags, 15) || (weapon.pObject && (weapon->weaponData.cType == 7 || weapon->weaponData.cType == 9)))
                       {

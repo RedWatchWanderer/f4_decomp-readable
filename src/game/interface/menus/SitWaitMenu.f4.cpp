@@ -305,7 +305,7 @@ void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
         {
             if (spFurnitureRef.p) {
                 TESForm *pBase = spFurnitureRef.p->pBaseObject;
-                if (pBase && pBase->cFormType == 0x2a) {
+                if (pBase && pBase->cFormType == FURN_ID) {
                     TESFurniture *pFurniture = static_cast<TESFurniture *>(pBase);
                     if (!pFurniture->IsWorkbench(0) && pFurniture->CanSitOn() && !pFurniture->CanSleepOn() && pPlayer_2->CanPassTime(spFurnitureRef.p, false, true)) {
                         BGSKeyword *pKeyword = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pFurnitureKeyword;

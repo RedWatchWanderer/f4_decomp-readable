@@ -32,6 +32,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 #include "types/InputEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140b095f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ContainerMenuBase_lambda_3917b636_operator_call {
@@ -637,7 +638,7 @@ extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
         Func func = reinterpret_cast<Func>(vtable[0xE8 / 8]);
         func(obj, nullptr);
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140b0bb30  game/interface/menus/ContainerMenuBase.cpp:980

@@ -9,6 +9,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <intrin.h>
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BSGeometry;
 class BGSConstructibleObject;
@@ -277,7 +278,7 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
 
     if (BuildABot_QueueRevertMod) {
         if (BuildABot_pOriginalObjectInstanceExtra) {
-            pActor->spExtraList.pPtr->RemoveExtra(0x35);
+            pActor->spExtraList.pPtr->RemoveExtra(EXTRA_OBJECTINSTANCE);
             ExtraDataList* pExtras = pActor->spExtraList.pPtr;
             pExtras->AddExtra(BGSObjectInstanceExtra::MakeCopy(*BuildABot_pOriginalObjectInstanceExtra));
         }
@@ -305,7 +306,7 @@ void BuildABot::PreviewMod(const BGSMod::Attachment::Mod* apNewMod)
         BGSObjectInstanceExtra* pModExtra = 0;
         {
             BSAutoReadLock<BSReadWriteLock> lock(pExtras->kLock);
-            pModExtra = static_cast<BGSObjectInstanceExtra*>(pExtras->GetExtraData(0x35));
+            pModExtra = static_cast<BGSObjectInstanceExtra*>(pExtras->GetExtraData(EXTRA_OBJECTINSTANCE));
         }
 
         const BGSMod::Attachment::Mod* pModToAdd;

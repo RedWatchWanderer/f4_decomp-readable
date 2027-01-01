@@ -37,6 +37,7 @@
 #include "types/BSNavmeshObstacleData.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSNavmeshObstacleUndoData.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x1424ace00  bspathfinding/BSNavmesh.cpp:629
 namespace ns_BSNavmesh_DoClearNavMesh {
@@ -1267,7 +1268,7 @@ bool BSNavmesh::FindPortalTriangles(const BSNavmeshInfo *apNavMeshInfo,
         const int index = i;
         const BSNavmeshEdgeExtraInfo *info =
             static_cast<const BSNavmeshEdgeExtraInfo *>(ExtraEdgeInfo.data);
-        if (info[location.triangle->Triangles[location.edge]].eType != -1 &&
+        if (info[location.triangle->Triangles[location.edge]].eType != EIT_INVALID &&
             info[tri.Triangles[edge]].Portal.OtherMeshID == apNavMeshInfo->NavMeshID) {
           arOUTPortalTriangleIndicesA.Add(index);
           break;
@@ -1855,20 +1856,20 @@ bool BSNavmesh::RemoveObstacle(unsigned aiUndoDataIndex, bool abUpdateState) {
   unsigned i = Obstacles.size - 1;
   for (; i != aiUndoDataIndex - 1; --i) {
     switch (Obstacles.data[i]->eState) {
-    case 1:
+    case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_ACTIVE:
       cutter.UndoNavmeshCut(*this, *Obstacles.data[i], abUpdateState);
       if (i > aiUndoDataIndex) {
         const NiPointer<BSNavmeshObstacleData> &obstacle =
             Obstacles.data[i]->spObstacle;
         obstaclesToReAdd.push(obstacle);
       }
-    case 2:
+    case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_UNDONE:
       cutter.ResetNavmesh(*this, *Obstacles.data[i], abUpdateState);
-    case 3:
+    case ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_RESET:
       RemoveObstacleUndoData(i);
     }
   }
-  for (; i != ~0u && Obstacles.data[i]->eState == 2; --i) {
+  for (; i != ~0u && Obstacles.data[i]->eState == ::BSNavmeshObstacleUndoData::OBSTACLE_UNDO_STATE_UNDONE; --i) {
     cutter.ResetNavmesh(*this, *Obstacles.data[i], abUpdateState);
     RemoveObstacleUndoData(i);
   }

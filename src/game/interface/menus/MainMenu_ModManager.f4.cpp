@@ -25,6 +25,7 @@
 #include "shared/BSSystemFile.h"
 #include "types/ControlMap.h"
 #include "enums/ModManager.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b64670  game/interface/menus/MainMenu_ModManager.cpp:113
 namespace ns_ModManagerPluginUtility_GetPluginFilesFromManifest {
@@ -5062,7 +5063,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     bool GetElement(unsigned int idx, Value* pval) const

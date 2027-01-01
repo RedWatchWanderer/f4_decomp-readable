@@ -34,6 +34,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1412c8bb0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:246
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
@@ -1471,7 +1472,7 @@ bool GameScript::Internal::CallbackList::Load(BSScript::IVMSaveLoadInterface con
 {
     unsigned int uiCount = 0;
     bool bResult;
-    if (aStorage.ReadString(sEventName, false) == 0)
+    if (aStorage.ReadString(sEventName, false) == ::BSStorageDefs::NONE)
         bResult = ReadValue(aStorage, uiCount);
     else
         bResult = false;

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include "shared/BNetHttpResponse.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142621ca0
 namespace ns_bnet_UgcBrowseRequest_ctor_UgcBrowseInfo {
@@ -80,7 +81,7 @@ void bnet_BaseHttpRequest_AddUserToken_User_bool(_bnet_HttpRequest_ctor_UgcPaged
 void bnet_BaseHttpRequest_AddLanguage(_bnet_HttpRequest_ctor_UgcPagedContentListResult* self);
 
 UgcBrowseRequest::UgcBrowseRequest(User& user, GlobalInfo& info, char* a3, UgcBrowseInfo& browseInfo, char* a5, Callback& callback)
-    : _bnet_HttpRequest_ctor_UgcPagedContentListResult(6, info, bnet_UgcUtil_GenerateBrowseUrlByAuthor(a3, browseInfo, a5).c_str(), 0, callback, 0)
+    : _bnet_HttpRequest_ctor_UgcPagedContentListResult(bnet::Ugc, info, bnet_UgcUtil_GenerateBrowseUrlByAuthor(a3, browseInfo, a5).c_str(), 0, callback, 0)
 {
     *(void**)this = (void*)bnet_UgcBrowseRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);

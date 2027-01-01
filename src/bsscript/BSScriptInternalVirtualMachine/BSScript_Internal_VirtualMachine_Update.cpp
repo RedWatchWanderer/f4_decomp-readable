@@ -1,6 +1,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "BSScript_IVirtualMachine.h"
 #include "BSScript_ICachedErrorMessage.h"
+#include "enums/BSScript_Stack_FreezeState.h"
 
 namespace BSScript {
 struct StatsEvent {
@@ -208,7 +209,7 @@ void VirtualMachine::Update(float afUpdateBudget) {
                 logger.PostCachedError(CachedErrorMessageImpl<const char*>("VM is freezing..."), ErrorLogger::ERR_INFO);
                 BSAutoLock<BSSpinLock> running(kRunningStacksLock);
                 for (Stack* stack : kAllRunningStacks)
-                    stack->eFreezeState = 1;
+                    stack->eFreezeState = BSScript::Stack_FreezeState::FREEZE_FREEZING;
                 eFreezeState = Freezing;
             }
         } else {
@@ -218,7 +219,7 @@ void VirtualMachine::Update(float afUpdateBudget) {
                 BSAutoLock<BSSpinLock> running(kRunningStacksLock);
                 for (Stack* stack : kAllRunningStacks)
                     if (stack->eState)
-                        stack->eFreezeState = 0;
+                        stack->eFreezeState = BSScript::Stack_FreezeState::FREEZE_UNFROZEN;
                 eFreezeState = Running;
             }
             ProcessResetQueue(resetBudget);

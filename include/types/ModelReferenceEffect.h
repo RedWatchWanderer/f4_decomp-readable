@@ -20,6 +20,16 @@ class NiRTTI;
 class ModelReferenceEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags
+    {
+        ATTACHED = 1,
+        THIRDPERSON,
+        WAITING = 4,
+        DONE = 8,
+        ART_READY = 16,
+    };
+
     virtual ~ModelReferenceEffect();
     virtual const NiRTTI *GetRTTI() const;
     virtual bool Init();

@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "types/hclTransformSetUsageTracker.h"
+#include "types/hclTransformSetUsage.h"
 
 // @f4 0x141ebc6b0  Havok/cloth/internal/cloth/operator/meshbonedeform/hclSimpleMeshBoneDeformOperatorCpu.cpp:24
 namespace ns_hclSimpleMeshBoneDeformOperator_ctor_hclSimpleMeshBoneDeformOperatorCpu {
@@ -161,7 +162,7 @@ void hclSimpleMeshBoneDeformOperator_getTransformSetUsage(const hclSimpleMeshBon
     int64_t count = object->count;
     for (int64_t index = 0; index < count; ++index)
     {
-        tracker.flagTransformWritten(object->m_outputTransformSetIdx, object->entries[index].m_boneOffset >> 6, (hclTransformSetUsage::Component)0);
+        tracker.flagTransformWritten(object->m_outputTransformSetIdx, object->entries[index].m_boneOffset >> 6, (hclTransformSetUsage::Component)::hclTransformSetUsage::COMPONENT_TRANSFORM);
     }
 }
 }   // namespace ns_hclSimpleMeshBoneDeformOperator_getTransformSetUsage

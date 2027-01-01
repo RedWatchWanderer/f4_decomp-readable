@@ -10,6 +10,7 @@
 #include "types/bhkCharacterController.h"
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class TES;
 class TESWorldSpace;
@@ -65,7 +66,7 @@ static inline bool QHavokLoaded(const TESObjectREFR *ref) {
     return false;
 }
 inline Actor *AsActor(TESObjectREFR *apRef) {
-    return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
 }
 
 extern BGSLocation *TESObjectREFR_GetCurrentLocation(const TESObjectREFR *self);
@@ -189,7 +190,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
         }
         if (pnewcell && poldcell && Methods(apRef)->Get3D(apRef) &&
             (pnewcell->IsInterior() || poldcell->IsInterior()) &&
-            ExtraDataList_HasExtra(apRef->spExtraList.pPtr, 0x5c)) {
+            ExtraDataList_HasExtra(apRef->spExtraList.pPtr, EXTRA_DISMEMBERED_LIMBS)) {
             NiNode *prootnode = Methods(apRef)->Get3D(apRef)->IsNode();
             if (prootnode) {
                 FixupRootNode kfunctor(pactor, prootnode);

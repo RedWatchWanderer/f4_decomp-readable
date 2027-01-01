@@ -19,6 +19,7 @@
 #include "types/hkBool.h"
 #include "types/hkbBehaviorGraph.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1414ab050
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
@@ -735,7 +736,7 @@ struct EntryDBBase
 
 void EntryDBBase::CancelEntry(Entry *apEntry)
 {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) != 1)
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) != BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
         return;
 
     EntryBucketQueue &queue = ReleaseQueue;

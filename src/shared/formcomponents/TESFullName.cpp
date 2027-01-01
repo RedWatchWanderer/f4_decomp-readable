@@ -173,7 +173,7 @@ void TESFullName_LoadFullNameChunk(RecordOwner* apFullName, void* apFile)
 {
     if (apFile == 0)
         return;
-    if (apFullName != 0 && TESFile_GetTESChunk(apFile) == 0x4C4C5546)
+    if (apFullName != 0 && TESFile_GetTESChunk(apFile) == FULL_ID)
         BGSLocalizedString_LoadChunk(&apFullName->unk08, apFile);
 }
 

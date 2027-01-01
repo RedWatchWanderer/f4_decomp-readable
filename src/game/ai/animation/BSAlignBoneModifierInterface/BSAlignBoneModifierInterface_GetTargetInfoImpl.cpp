@@ -481,7 +481,7 @@ void BSAlignBoneModifierInterface::GetTargetInfoImpl(const hkbContext& arContext
     if (!pData)
         return;
     Actor* pActor = pData->unknown380;
-    if (!pActor || pActor->cFormType != 0x41)
+    if (!pActor || pActor->cFormType != ACHR_ID)
         return;
     // Q14: Switch on the context. Only the weapon-grip context supplies a connect point.
     switch (aModifierContext) {

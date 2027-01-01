@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "types/ScrapHeap.h"
+#include "types/WorkbenchMenuBase.h"
 
 // @f4 0x140ba35b0  game/interface/menus/PowerArmorModMenu.cpp:210
 namespace ns_PowerArmorModMenu_HighlightWeaponPart {
@@ -1257,7 +1258,7 @@ Object2* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_CreateMenu()
     Object2* result = Scaleform_Memory_pGlobalHeap->vf10(0x850, 0);
     if (result)
     {
-        ExamineMenu_ctor_WorkbenchMenuBase(result, 2);
+        ExamineMenu_ctor_WorkbenchMenuBase(result, WorkbenchMenuBase::Highlight_World);
         result->m0 = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
         result->m10 = PowerArmorModMenu_vftable_BSInputEventUser;
         WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject(&result->m810, 0, 0, 0);

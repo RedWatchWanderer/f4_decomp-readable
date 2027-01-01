@@ -61,6 +61,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BSPathingCell.h"
 #include "enums/BSContainer.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1424d6c20  bspathfinding/BSDynamicNavmesh.cpp:758
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1123,7 +1124,7 @@ class hknpConvexShape : public hknpShape {
 public:
   __declspec(align(16)) hkRelArray<hkcdVertex> m_vertices;
   hknpConvexShape(int numVertices, float radius) : hknpShape(1, radius) {
-    m_flags |= 1;
+    m_flags |= ::hknpShape::IS_CONVEX_SHAPE;
     m_vertices.m_offset = 16;
     m_vertices.m_size = static_cast<hkUint16>(numVertices);
   }
@@ -1163,7 +1164,7 @@ struct hknpCollisionResult {
   BodyInfo m_queryBodyInfo, m_hitBodyInfo;
   unsigned m_queryType, m_hitResult;
   __forceinline void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_position.setZero();
     m_normal.setZero();

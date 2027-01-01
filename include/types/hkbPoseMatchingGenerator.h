@@ -13,6 +13,13 @@ class hkbContext;
 class hkbPoseMatchingGenerator : public hkbBlenderGenerator
 {
 public:
+    // src: PC_PDB_2019
+    enum Mode
+    {
+        MODE_MATCH,
+        MODE_PLAY,
+    };
+
     virtual ~hkbPoseMatchingGenerator();
     static const hkClass &staticClass();
     virtual void activate(const hkbContext &);

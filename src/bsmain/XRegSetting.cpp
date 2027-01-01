@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <windows.h>
 #include "NiPoint3.h"
+#include "enums/Setting_SETTING_TYPE.h"
 
 // @f4 0x141cf7710  bsmain/XRegSetting.cpp:72
 namespace ns_RegSettingCollection_WriteSetting {
@@ -155,7 +156,7 @@ int Setting::RegSettingCollection_GetType()
 {
     int etype = Setting_DataType(pKey);
     if (etype)
-        return etype != 6 ? 4 : 1;
+        return etype != Setting_SETTING_TYPE::ST_STRING ? 4 : 1;
     return 3;
 }
 }   // namespace ns_RegSettingCollection_GetType

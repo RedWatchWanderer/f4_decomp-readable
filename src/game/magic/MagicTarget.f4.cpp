@@ -347,7 +347,7 @@ void MagicTarget::UpdateTarget(float afSecondsElapsed) {
         if (!actor || !actor->pCurrentProcess)
             return;
     }
-    ucFlags |= 1;
+    ucFlags |= ::MagicTarget::MTF_UPDATING;
     BSScrapArray<ActiveEffect*> removeeffectA;
     removeeffectA.Reserve(32);
     {
@@ -371,7 +371,7 @@ void MagicTarget::UpdateTarget(float afSecondsElapsed) {
             queue->QueueRemoveActiveEffect(ref->GetHandle(), *effect);
         }
     }
-    ucFlags &= ~1;
+    ucFlags &= ~::MagicTarget::MTF_UPDATING;
     DispelQueuedSpells();
 }
 }   // namespace ns_MagicTarget_UpdateTarget
@@ -1217,8 +1217,8 @@ public:
     unsigned __int64 unknown008;
     EffectSetting* pEffectSetting;
     // Q14: invented accessors (tested pointer, then field), giving the repeated null test of the setting pointer
-    bool Check0f0() const { return pEffectSetting && pEffectSetting->data_eCastingType == 0; }
-    bool Check0f4() const { return pEffectSetting && pEffectSetting->data_eDelivery == 0; }
+    bool Check0f0() const { return pEffectSetting && pEffectSetting->data_eCastingType == ::MagicSystem::CONSTANT_EFFECT; }
+    bool Check0f4() const { return pEffectSetting && pEffectSetting->data_eDelivery == ::MagicSystem::SELF; }
     unsigned __int64 unknown018;
     unsigned __int64 Conditions_pHead;
     float GetFullDuration() const;
@@ -1754,7 +1754,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
         Actor* pActor = static_cast<Actor*>(this);
         if (pActor && arData.pEffectItem) {
             fnewduration = arData.pEffectItem->GetFullDuration();
-            BGSEntryPoint::ENTRY_POINT eEntryPoint = espellType != (MagicSystem::SpellType)10 ? (BGSEntryPoint::ENTRY_POINT)13 : (BGSEntryPoint::ENTRY_POINT)12;
+            BGSEntryPoint::ENTRY_POINT eEntryPoint = espellType != (MagicSystem::SpellType)::MagicSystem::ADDICTION ? (BGSEntryPoint::ENTRY_POINT)13 : (BGSEntryPoint::ENTRY_POINT)12;
             if (eEntryPoint == ::BGSEntryPoint::MODIFY_ADDICTION_DURATION || !arData.pEffectItem->IsHostile())
                 BGSEntryPoint::HandleEntryPoint(eEntryPoint, pActor, &fnewduration);
         }
@@ -1763,7 +1763,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     bool bDispel = arData.pEffectItem ? !EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x10) : false;
 
     bool bWorn;
-    if (arData.pSource && arData.pEffectItem && espellType == ::MagicSystem::ENCHANTMENT && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == 0x2d || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
+    if (arData.pSource && arData.pEffectItem && espellType == ::MagicSystem::ENCHANTMENT && arData.pEffectItem->Check0f0() && arData.pEffectItem->Check0f4() && (arData.pSource->cFormType == NPC__ID || GetTargetStatsObject()->WearingObject(arData.pSource, 0)))
         bWorn = true;
     else
         bWorn = false;
@@ -1784,7 +1784,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
             goto done;
         }
     } else if (bDispel) {
-        Dispel(arData.pSpell, BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(arData.pCaster), arData.pSource, arData.pEffectItem, (MagicSystem::CastingSource)4);
+        Dispel(arData.pSpell, BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(arData.pCaster), arData.pSource, arData.pEffectItem, (MagicSystem::CastingSource)::MagicSystem::CASTING_SOURCE_COUNT);
     }
 
     if (!CanAddActiveEffect())

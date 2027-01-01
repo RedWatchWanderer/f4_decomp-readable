@@ -37,6 +37,10 @@
 #include "enums/HUDColorTypes.h"
 #include "enums/UserEvents.h"
 #include "types/BGSChargenUtils.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140b3c330  game/interface/menus/LooksMenu.cpp:328
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -76,7 +80,7 @@ public:
             pObjectInterface->ObjectRelease(this, mValue.pData);
             pObjectInterface = 0;
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
     bool IsManaged() const { return (Type >> 6) & 1; }
     bool IsDisplayObject() const { return (Type & 0x8f) == 10; }
@@ -86,7 +90,7 @@ public:
             pObjectInterface->ObjectRelease(this, mValue.pData);
             pObjectInterface = 0;
         }
-        Type = 5;
+        Type = ::Scaleform::GFx::Value::VT_Number;
         mValue.NValue = v;
     }
     double GetNumber() const { return mValue.NValue; }
@@ -324,7 +328,7 @@ extern float fGamepadCursorSpeedLooksMenu_G_uValue_str;
 extern ImageSpaceManagerData* ImageSpaceManager_pInstance;
 extern bool TextureManagerDoDetachedDegrades;
 
-inline Actor* AsActorUnchecked(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0; }
+inline Actor* AsActorUnchecked(TESObjectREFR* apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; }
 // the constructor argument is read after the allocation in the listing, as a new-expression does
 #define NEW_APPEARANCE_EDITOR(apMem, apRef) ((apMem = MemoryManager::Instance().Allocate(0x548, 0, false)) != 0 ? BGSChargenUtils_ctor(apMem, AsActorUnchecked(apRef), true) : 0)
 inline TESObjectREFR* NewReference()
@@ -408,7 +412,7 @@ LooksMenu::LooksMenu(const UIMessage&)
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LOOKSMENU);
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "LooksMenu", "root1.LooksMenu_mc", 2, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "LooksMenu", "root1.LooksMenu_mc", ::Scaleform::GFx::Movie_ScaleModeType::SM_ExactFit, 0.0f);
     BSGFxObject_make_unique_ptr_Value_46(&pBracketExtents, &menuObj, "FeaturePanel_mc.Brackets_mc.BracketExtents_mc");
     shaderFXObjects.Add(pBracketExtents.get());
     SendHUDMessage_PushHudMode(HUDMode_QLooksMenu());
@@ -444,8 +448,8 @@ LooksMenu::LooksMenu(const UIMessage&)
     shaderFXObjects.Add(filterHolder.get());
     SetUpButtonBar(*filterHolder, "ButtonHintBar_mc", HUDColorTypes_0);
     BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Looks Menu Input Layer");
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, 2);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, 2);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, UserEvents::SENDER_MENU);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, UserEvents::SENDER_MENU);
     BSKeyboardDevice* pKeyboard = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
     pKeyboard->pVirtuals->Slot07(pKeyboard, fLooksMenuDirectionRepeatRateShort_uValue_str, fLooksMenuDirectionRepeatRateLong_uValue_str, true);
     BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink(LooksMenuUtils_pChargenUtils[0], static_cast<BSTEventSink<ChargenCharacterUpdateEvent>*>(this));
@@ -500,7 +504,7 @@ LooksMenu::LooksMenu(const UIMessage&)
     BSTSingletonSDMBase_pinstanceS_MenuCursor->fValue = fGamepadCursorSpeedLooksMenu_G_uValue_str;
     DirtyA[0] = false;
     DirtyA[1] = false;
-    menuObj.SetMember("isFemale", Scaleform::GFx::Value(static_cast<unsigned int>(TESActorBase_GetSex(Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())) == 1)));
+    menuObj.SetMember("isFemale", Scaleform::GFx::Value(static_cast<unsigned int>(TESActorBase_GetSex(Actor_GetNPC(LooksMenuUtils_pChargenUtils[0]->GetActor())) == SEX_FEMALE)));
     menuObj.SetMember("editMode", Scaleform::GFx::Value(LooksMenuUtils_EditMode));
 
     MotionBlurEffect* peffect = ImageSpaceManager_pInstance->pEffects->pMotionBlur;
@@ -1045,7 +1049,7 @@ LooksMenu::~LooksMenu() {
         BGSChargenUtils_DoUpdate(LooksMenuUtils_pChargenUtils[0]);
     }
     if (LooksMenuUtils_EditMode <= 1 && LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[0]->pActor == TESObjectREFR_pPlayerRefr) {
-        TESNPC *pnpc = Actor_GetSex(pPlayer_2) == 0 ? PlayerSpouseMale_pForm : PlayerSpouseFemale_pForm;
+        TESNPC *pnpc = Actor_GetSex(pPlayer_2) == SEX_MALE ? PlayerSpouseMale_pForm : PlayerSpouseFemale_pForm;
         if (pnpc) {
             BGSChargenUtils_CopyToNPC(LooksMenuUtils_pChargenUtils[0], *pnpc);
             pnpc->AddChange(0x800);
@@ -1991,7 +1995,7 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
     // The right stick turns the head or body.
     if (apEvent->uiUnknown30 == 12 && mode.mValue.UIValue != 2)
     {
-        apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(2);
+        apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(::InputEvent::HR_HANDLED_STOP);
         MoveHead(apEvent->fXValue * apEvent->fXValue * apEvent->fXValue
                      * fLooksMenuHeadTrackYawScale.uValue.f * appTimer_fDelta,
                  apEvent->fYValue * apEvent->fYValue * apEvent->fYValue
@@ -2000,12 +2004,12 @@ void LooksMenu::HandleEvent(const ThumbstickEvent* apEvent)
     else if (apEvent->uiUnknown30 == 12 && mode.mValue.UIValue == 2)
     {
         const float fAngle = DEG_60_LooksMenu;
-        apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(2);
+        apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(::InputEvent::HR_HANDLED_STOP);
         MoveAroundBody(fAngle * apEvent->fXValue * appTimer_fDelta);
     }
     else if (apEvent->uiUnknown30 == 11 && mode.mValue.UIValue == 2)
     {
-        apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(2);
+        apEvent->eHandled = static_cast<InputEvent::HANDLED_RESULT>(::InputEvent::HR_HANDLED_STOP);
         NiPoint2 currLoc;
         BGSChargenUtils::ConvertWeightToTriangleCoord(currLoc, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetWeight());
         currLoc.x += appTimer_fDelta * apEvent->fXValue * movementScale;
@@ -2326,7 +2330,7 @@ class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     Actor* AsActor() {
-        return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : nullptr;
+        return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : nullptr;
     }
 
     TESFileArray* SourceFiles;
@@ -2673,7 +2677,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         if (!faceGenLoadPending && !bdoNotInterrupt) {
             void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ExitConfirmCallback));
             LooksMenuUtils::ExitConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ExitConfirmCallback() : nullptr;
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm character", pCallback, static_cast<WARNING_TYPES>(0x1A), "$OK", "$CANCEL", nullptr, nullptr, false);
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm character", pCallback, static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), "$OK", "$CANCEL", nullptr, nullptr, false);
             aParams.pRetVal->SetBoolean(true);
         } else {
             aParams.pRetVal->SetBoolean(false);
@@ -2697,7 +2701,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 LooksMenu_uiSelectedCharacter = (prevChar == 0) ? 1u : 0u;
                 if (LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess != nullptr) {
                     TESIdleForm* pIdle = (LooksMenu_uiSelectedCharacter == 0) ? AnimationSystemUtils_GetMaleToMirrorFrontIdle() : AnimationSystemUtils_GetFemaleToMirrorFrontIdle();
-                    LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(0x35), pIdle, false, nullptr);
+                    LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, false, nullptr);
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().AnimGraphHolder.GetAnimationVariableFloat(strLookAtGainC, fLookAtOnGain);
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().AnimGraphHolder.SetGraphVariable(strLookAtGainC, fLooksMenuLookAtHeadOnGain.uValue.f);
                 }
@@ -2757,7 +2761,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 if (dirty.GetBool()) {
                     void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ChangePresetConfirmCallback));
                     LooksMenuUtils::ChangePresetConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ChangePresetConfirmCallback(*this, newPreset) : nullptr;
-                    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm change preset", pCallback, static_cast<WARNING_TYPES>(0x1A), "$OK", "$CANCEL", nullptr, nullptr, false);
+                    BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$Confirm change preset", pCallback, static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), "$OK", "$CANCEL", nullptr, nullptr, false);
                 } else {
                     CommitCharacterPresetChange(newPreset);
                 }
@@ -2882,7 +2886,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 break;
             }
             if (pIdle != nullptr) {
-                pPlayer_2->pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(0x35), pIdle, true, nullptr);
+                pPlayer_2->pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, true, nullptr);
                 NiPoint2 currLoc;
                 BGSChargenUtils::ConvertWeightToTriangleCoord(currLoc, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetWeight());
                 Scaleform::GFx::Value args[2] = {
@@ -2914,7 +2918,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 break;
             }
             if (pIdle != nullptr) {
-                pPlayer_2->pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(0x35), pIdle, true, nullptr);
+                pPlayer_2->pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, true, nullptr);
             }
             aParams.pRetVal->SetBoolean(true);
         } else {

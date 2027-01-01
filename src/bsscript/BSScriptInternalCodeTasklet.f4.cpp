@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include <utility>
 #include "shared/BSBitReader.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x14276e380  bsscript/BSScriptInternalCodeTasklet.cpp:403
 namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo {
@@ -1334,7 +1335,7 @@ void CodeTasklet::HandleIntegerSubtract(ByteCode::PackedInstructionStream* akArg
             BSScript_Internal_CodeTasklet_SetVariable_BSScriptInternalCodeTasklet(this, &srcArg1.destination, &result, false, callbacks.resolve, callbacks.update, callbacks.filter);
         } else {
             char serrorText[1024];
-            BSScript_FormatError_Stack(vm, "Cannot do integer subtraction on non-integers", 2, serrorText,
+            BSScript_FormatError_Stack(vm, "Cannot do integer subtraction on non-integers", ::BSScript::ErrorLogger::ERR_ERROR, serrorText,
                 sizeof(serrorText));
             ErrorLogger* errorLogger = logger;
             CachedErrorMessageImpl<char*> error(serrorText);
@@ -2214,17 +2215,17 @@ void CodeTasklet::HandleIDivide(BSBitReader &akArgStream) {
                     false);
       } else {
         char serrorText[1024];
-        BSScript_FormatError_Stack(pStack, "Cannot divide by zero", 2, serrorText,
+        BSScript_FormatError_Stack(pStack, "Cannot divide by zero", ::BSScript::ErrorLogger::ERR_ERROR, serrorText,
                       sizeof(serrorText));
         ErrorLogger &logger = rkErrorLogger;
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), ::BSScript::ErrorLogger::ERR_ERROR);
       }
     } else {
       char serrorText[1024];
-      BSScript_FormatError_Stack(pStack, "Cannot do integer division on non-integers", 2,
+      BSScript_FormatError_Stack(pStack, "Cannot do integer division on non-integers", ::BSScript::ErrorLogger::ERR_ERROR,
                     serrorText, sizeof(serrorText));
       ErrorLogger &logger = rkErrorLogger;
-      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), ::BSScript::ErrorLogger::ERR_ERROR);
     }
   }
 }
@@ -2647,17 +2648,17 @@ void CodeTasklet::HandleIMod(BSBitReader &akArgStream) {
                     false);
       } else {
         char serrorText[1024];
-        BSScript_FormatError_Stack(pStack, "Cannot divide by zero", 2, serrorText,
+        BSScript_FormatError_Stack(pStack, "Cannot divide by zero", ::BSScript::ErrorLogger::ERR_ERROR, serrorText,
                       sizeof(serrorText));
         ErrorLogger &logger = rkErrorLogger;
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), ::BSScript::ErrorLogger::ERR_ERROR);
       }
     } else {
       char serrorText[1024];
-      BSScript_FormatError_Stack(pStack, "Cannot do integer division on non-integers", 2,
+      BSScript_FormatError_Stack(pStack, "Cannot do integer division on non-integers", ::BSScript::ErrorLogger::ERR_ERROR,
                     serrorText, sizeof(serrorText));
       ErrorLogger &logger = rkErrorLogger;
-      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, CachedErrorMessageImpl<char *>(serrorText), ::BSScript::ErrorLogger::ERR_ERROR);
     }
   }
 }
@@ -6359,7 +6360,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
                       serrorText, sizeof serrorText);
         ErrorLogger &logger = rkErrorLogger;
         CachedErrorMessageImpl<char *> msg(serrorText);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, ::BSScript::ErrorLogger::ERR_ERROR);
       }
       break;
     default:
@@ -6374,7 +6375,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
                       serrorText, sizeof serrorText);
         ErrorLogger &logger = rkErrorLogger;
         CachedErrorMessageImpl<char *> msg(serrorText);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, ::BSScript::ErrorLogger::ERR_ERROR);
       }
       break;
     }
@@ -6389,7 +6390,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
     BSScript_FormatError_Stack(pStack, serror, 2, serrorText, sizeof serrorText);
     ErrorLogger &logger = rkErrorLogger;
     CachedErrorMessageImpl<char *> msg(serrorText);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, 2);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &msg, ::BSScript::ErrorLogger::ERR_ERROR);
   }
   return success;
 }
@@ -6426,12 +6427,12 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
       ErrorLogger &logger = rkErrorLogger;
       SelfLambda lambda = {this};
       ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_vftable, lambda);
-      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, ::BSScript::ErrorLogger::ERR_ERROR);
     } else if (TypeInfo(TypeInfo::Integer) != startIndexVar.VarType) {
       ErrorLogger &logger = rkErrorLogger;
       SelfLambda lambda = {this};
       ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_vftable, lambda);
-      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, ::BSScript::ErrorLogger::ERR_ERROR);
     } else {
       Variable *parrayVar = 0;
       bool found;
@@ -6452,7 +6453,7 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
               ErrorLogger &logger = rkErrorLogger;
               SelfLambda lambda = {this};
               ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_vftable, lambda);
-              BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
+              BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, ::BSScript::ErrorLogger::ERR_ERROR);
             } else {
               unsigned ivarIndex = pstructTypeInfo->GetVariableIndex(svarName);
               int found = BSScript_Internal_CodeTasklet_FindArrayElementImpl(this, BSScript_Variable_AsArrayReference(arrayVar),
@@ -6465,13 +6466,13 @@ void CodeTasklet::HandleArrayFindStruct(BSBitReader &arArgStream,
             NamedLambda lambda = {this, svarName};
             ErrorLogger &logger = rkErrorLogger;
             ErrorMessage<NamedLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_vftable, lambda);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, ::BSScript::ErrorLogger::ERR_ERROR);
           }
         } else {
           ErrorLogger &logger = rkErrorLogger;
           SelfLambda lambda = {this};
           ErrorMessage<SelfLambda> error(&BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_vftable, lambda);
-          BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, 2);
+          BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &error, ::BSScript::ErrorLogger::ERR_ERROR);
         }
       }
     }
@@ -7587,11 +7588,11 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
         success = true;
       } else {
         char serrorText[1024];
-        BSScript_FormatError_Stack(pStack, "Static functions cannot set state", 2,
+        BSScript_FormatError_Stack(pStack, "Static functions cannot set state", ::BSScript::ErrorLogger::ERR_ERROR,
                       serrorText, sizeof serrorText);
         ErrorLogger &logger = rkErrorLogger;
         CachedErrorMessageImpl<char *> msg(serrorText);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, ::BSScript::ErrorLogger::ERR_ERROR);
       }
       break;
     default:
@@ -7602,11 +7603,11 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
         success = true;
       } else {
         char serrorText[1024];
-        BSScript_FormatError_Stack(pStack, "Static functions cannot set member variables", 2,
+        BSScript_FormatError_Stack(pStack, "Static functions cannot set member variables", ::BSScript::ErrorLogger::ERR_ERROR,
                       serrorText, sizeof serrorText);
         ErrorLogger &logger = rkErrorLogger;
         CachedErrorMessageImpl<char *> msg(serrorText);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, ::BSScript::ErrorLogger::ERR_ERROR);
       }
       break;
     }
@@ -7618,10 +7619,10 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
                   "Attempting to manipulate variable \"%s\" was not "
                   "successfully looked up",
                   BSFixedString_QString(&svarName));
-    BSScript_FormatError_Stack(pStack, serror, 2, serrorText, sizeof serrorText);
+    BSScript_FormatError_Stack(pStack, serror, ::BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof serrorText);
     ErrorLogger &logger = rkErrorLogger;
     CachedErrorMessageImpl<char *> msg(serrorText);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, 2);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, msg, ::BSScript::ErrorLogger::ERR_ERROR);
   }
   return success;
 }
@@ -8410,7 +8411,7 @@ void BooleanComparisonError::BSScript_Internal_CachedErrorMessageImpl_lambda_a13
 	if (m_name.m_data == BSFixedString_QEmptyString_empty.m_data)
 	{
 		char buffer[1024];
-		BSScript_FormatError_Stack(m_owner->m_context->pStack, "Boolean values cannot be greater than another", 2, buffer, 1024);
+		BSScript_FormatError_Stack(m_owner->m_context->pStack, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
 		m_name = buffer;
 	}
 	BSFixedString_operator_assign(arMessage, &m_name);
@@ -8484,7 +8485,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ab282576_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Array start index must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8559,7 +8560,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be greater than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8634,7 +8635,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_bd382ebe_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Array add count must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Array add count must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8709,7 +8710,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_cb6ba699_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot cleared", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot cleared", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8784,7 +8785,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_d81cd7ed_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be less than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8859,7 +8860,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_db105bbc_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot access a variable of a None struct", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot access a variable of a None struct", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -8934,7 +8935,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e13128af_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be greater than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Object values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9009,7 +9010,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Array element index must be an integer", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9084,7 +9085,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be less than another", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9159,7 +9160,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_eaaf9a1e_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be added to", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be added to", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9234,7 +9235,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f264e7f2_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be indexed", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Variable isn't an array and cannot be indexed", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }
@@ -9309,7 +9310,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2db2796_GetErrorMsg(ErrorV
     if (value->text == EmptyString())
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot compare non-identical types", 2, buffer,
+        BSScript_FormatError_Stack(value->source->messages->pStack, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer,
                       sizeof(buffer));
         value->text = buffer;
     }

@@ -830,7 +830,7 @@ hkbModifierGenerator::hkbModifierGenerator(hkFinishLoadedObjectFlag flag)
     hkbGeneratorPartitionInfo_ctor(m_partitionInfo);
     m_vtable = &hkbModifierGenerator_vftable;
     if (flag.m_finishing)
-        m_type = 6;
+        m_type = HKB_NODE_TYPE_MODIFIER_GENERATOR;
     m_flags |= 1;
 }
 

@@ -15,6 +15,7 @@
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
 #include "types/BGSMaterialSwap.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // Names and layouts: src: PDB 1.10.155 unless noted.
 
@@ -487,7 +488,7 @@ void QueuedReference::QueueModels()
                     ExtraDataList* extraList = spref->spExtraList.pPtr;
                     {
                         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(extraList->ExtraRWLock);
-                        BaseExtraList_RemoveExtra_uchar(&extraList->BaseExtras, 0xd4);
+                        BaseExtraList_RemoveExtra_uchar(&extraList->BaseExtras, EXTRA_REF_FURNITURE_ENTRY_DATA);
                     }
                     const IKeywordFormBase* keywords;
                     if (inPowerArmor)

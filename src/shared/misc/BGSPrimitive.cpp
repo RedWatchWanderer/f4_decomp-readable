@@ -625,7 +625,7 @@ public:
 BSPortal::BSPortal()
 {
     enabled = true;
-    kCullResult = 0;
+    kCullResult = BSMultiBoundShape::BS_CULL_UNTESTED;
     unk138 = 0;
     unk130 = 0;
     node = 0;

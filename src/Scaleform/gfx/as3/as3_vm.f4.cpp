@@ -17,6 +17,9 @@
 #include "shared/MemoryHeap.h"
 #include "enums/Scaleform_GFx_AS3.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x142050400  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1360 {
@@ -9484,7 +9487,7 @@ void MovieRoot::ASValue2GFxValue(const Value &value,
       break;
     }
     if (((value.GetKind() >= 12 && value.GetKind() <= 15) ||
-         value.GetKind() == 10) &&
+         value.GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString) &&
         !value.value.V1)
       type = V::Null;
   }
@@ -77799,7 +77802,7 @@ protected:
     void ReleaseManagedValue();
 public:
     bool IsManaged() const { return (Type >> 6) & 1; }
-    void CleanUp() { if (IsManaged()) ReleaseManagedValue(); Type = 0; }
+    void CleanUp() { if (IsManaged()) ReleaseManagedValue(); Type = ::Scaleform::GFx::Value::VT_Undefined; }
 };
 
 namespace AS3 {
@@ -96708,7 +96711,7 @@ namespace Scaleform
             {
                 if (IsManagedValue())
                     ReleaseManagedValue();
-                Type = 0;
+                Type = ::Scaleform::GFx::Value::VT_Undefined;
             }
 
             bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
@@ -97099,7 +97102,7 @@ namespace Scaleform
                 class Multiname
                 {
                 public:
-                    bool IsAnyType() const { return Kind == 0 && NameIndex == 0 && Ind == 0; }
+                    bool IsAnyType() const { return Kind == ::Scaleform::GFx::AS3::Abc::MN_QName && NameIndex == 0 && Ind == 0; }
                     SInt32 GetNamespaceInd() const { return Ind; }
                     SInt32 GetNextMultinameIndex() const { return NextIndex; }
                     SInt32 GetNameInd() const { return NameIndex; }
@@ -101664,7 +101667,7 @@ CheckResult Scaleform_GFx_AS3_SetProperty(VM& vm, const Value& _this, const Mult
         return prop.SetSlotValue(vm, value);
 
     VM::Error error;
-    vm.ThrowErrorInternal(*error.Scaleform_GFx_AS3_VM_Error_ctor(0x420, vm), Scaleform_GFx_AS3_fl_ReferenceErrorTI);
+    vm.ThrowErrorInternal(*error.Scaleform_GFx_AS3_VM_Error_ctor(::Scaleform::GFx::AS3::VM_ErrorID::eWriteSealedError, vm), Scaleform_GFx_AS3_fl_ReferenceErrorTI);
     error.Destroy();
     return false;
 }
@@ -132850,11 +132853,11 @@ public:
             ++VS._1.VStr->RefCount;
             break;
         // Kinds 11-15 keep their object in the first slot, 16-17 in the second.
-        case 11: case 12: case 13: case 14: case 15:
+        case ::Scaleform::GFx::AS3::Value_KindType::kNamespace: case ::Scaleform::GFx::AS3::Value_KindType::kObject: case ::Scaleform::GFx::AS3::Value_KindType::kClass: case ::Scaleform::GFx::AS3::Value_KindType::kFunction: case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
             if (VS._1.VObj)
                 VS._1.VObj->AddRef();
             break;
-        case 16: case 17:
+        case ::Scaleform::GFx::AS3::Value_KindType::kThunkClosure: case ::Scaleform::GFx::AS3::Value_KindType::kVTableIndClosure:
             if (VS._2.VObj)
                 VS._2.VObj->AddRef();
             break;
@@ -141494,7 +141497,7 @@ class Multiname
 public:
     int GetKind() const { return Kind & 3; }
     bool IsNameLate() const { return ((unsigned)Kind >> 2) & 1; }
-    bool IsRunTime() const { return GetKind() == 1 && !IsNameLate(); }
+    bool IsRunTime() const { return GetKind() == ::Scaleform::GFx::AS3::Abc::MN_RTQName && !IsNameLate(); }
 
     long Ind;              // 00
     long NextIndex;        // 04
@@ -150597,7 +150600,7 @@ public:
     int  GetKind() const      { return Flags & kKindMask; }
     bool IsRefCounted() const { return GetKind() > 9; }
     bool IsWeakRef() const    { return ((Flags >> 9) & 1) != 0; }
-    bool IsUndefined() const  { return GetKind() == 0; }
+    bool IsUndefined() const  { return GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kUndefined; }
     bool IsObjectKind() const
     {
         const int k = GetKind();

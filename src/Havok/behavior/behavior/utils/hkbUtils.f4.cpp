@@ -3,6 +3,7 @@
 #include <new>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141881fa0  Havok/behavior/behavior/utils/hkbUtils.cpp:25
 namespace ns_hkbUtils_computeAllNodeValidities {
@@ -416,7 +417,7 @@ private:
 // src: PC_PDB_2019 0x141883230
 void hkbUtils::collectNodesLeafFirstInternal(hkbNode* rootNodeTemplate, hkbBehaviorGraph const* behavior, int flags, hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator>& nodeInfo, hkPointerMap<hkbNode const*, int, hkContainerHeapAllocator>& nodeToIndexMap)
 {
-	if (behavior && rootNodeTemplate->m_type == 1)
+	if (behavior && rootNodeTemplate->m_type == HKB_NODE_TYPE_BEHAVIOR_GRAPH)
 	{
 		behavior = static_cast<const hkbBehaviorGraph*>(rootNodeTemplate);
 	}

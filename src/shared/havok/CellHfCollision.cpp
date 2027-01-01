@@ -31,6 +31,7 @@
 #include "types/hkpConstraintData.h"
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
+#include "types/hkRefCountedProperties.h"
 
 // @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -992,7 +993,7 @@ uint32_t BSTArray_ForEach_lambda_c751aa84(ObjectArray* object)
         Element* element = *current;
         element->unknown178();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14005d2a0  bscore/BSTArray.h:700
@@ -4795,7 +4796,7 @@ void hknpShape::setProperty(uint16_t index, hkReferencedObject* value)
             object = hkRefCountedProperties_ctor(object);
         *(void* *)&(this)->m_properties = object;
     }
-    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, index, value, 0);
+    hkRefCountedProperties_addPropertyInternal(*(void* *)&(this)->m_properties, index, value, hkRefCountedProperties::REFERENCE_COUNT_INCREMENT);
 }
 
 

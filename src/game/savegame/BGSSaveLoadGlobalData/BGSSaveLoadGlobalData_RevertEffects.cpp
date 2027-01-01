@@ -165,7 +165,7 @@ void BGSSaveLoadGlobalData::RevertEffects()
     while (plist)
     {
         ImageSpaceModifierInstance* pModifier = plist->m_item;
-        if (pModifier && !(pModifier->uiFlags & 1))
+        if (pModifier && !(pModifier->uiFlags & ImageSpaceModifierInstance::PERMANENT))
         {
             ImageSpaceModifierInstancePtr spModifier = pModifier;
             plist->Remove(spModifier);

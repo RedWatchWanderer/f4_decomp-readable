@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTSingletonImplicit.h"
 #include "AIProcess.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140e10bc0  game/ai/Actor_Magic.cpp:1527
 
@@ -334,7 +335,7 @@ void Actor::UpdateAlpha()
     {
         ExtraDataList* pList = QExtraList();
         BSAutoReadLock lock(&pList->kLock);
-        bRefractive = pList->kList.HasExtra(0x47);
+        bRefractive = pList->kList.HasExtra(EXTRA_REFRACTION_PROPERTY);
     }
     if (bRefractive) {
         return SetRefraction(true, static_cast<ExtraRefractionProperty*>(GetRefractionPropertyExtraData(QExtraList()))->fRefraction);

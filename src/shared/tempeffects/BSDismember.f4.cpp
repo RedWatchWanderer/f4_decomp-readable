@@ -49,6 +49,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BGSBodyPartDefs.h"
 #include "enums/BSContainer.h"
+#include "types/BSDismembermentLimbExtraData.h"
 
 // @f4 0x1402adc00  shared/tempeffects/BSDismember.cpp:1167
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
@@ -1203,7 +1204,7 @@ void BGSDismembermentManager::HandleLimbReplacement(const DISMEMBERMENT_CREATION
             pActor->ProcessNonLethalDismemberment(pbodyPartData ? pbodyPartData->GetBodyPart(arInput.eLimb) : 0);
             ProcessDismemberedLimb(arInput, arLimbreplacement, aspPrevLimbReplacement);
             if (arLimbreplacement) {
-                BSDismembermentLimbExtraData* pExtraData = new BSDismembermentLimbExtraData(arInput.eLimb, (BSDismembermentLimbExtraData::GEOMETRY_TYPE)0);
+                BSDismembermentLimbExtraData* pExtraData = new BSDismembermentLimbExtraData(arInput.eLimb, (BSDismembermentLimbExtraData::GEOMETRY_TYPE)::BSDismembermentLimbExtraData::GEOMETRY_TYPE_LIMB);
                 arLimbreplacement->RemoveExtraData(BSDismembermentLimbExtraData_sTag);
                 arLimbreplacement->AddExtraData(reinterpret_cast<NiExtraData*>(pExtraData));
             }

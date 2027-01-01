@@ -1,0 +1,14 @@
+// MovementCorrection::CORRECTION_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+namespace MovementCorrection_CORRECTION_TYPE
+{
+    enum CORRECTION_TYPE
+    {
+        CORRECTION_TYPE_NONE,
+        CORRECTION_TYPE_TARGET_POS_VEL_AND_IDLE,
+        CORRECTION_TYPE_FIXED_DELTA,
+        CORRECTION_TYPE_UPDATE_TO_FACE_TARGET,
+    };
+}

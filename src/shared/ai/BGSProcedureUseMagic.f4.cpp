@@ -17,6 +17,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x14070bc90  shared/ai/BGSProcedureUseMagic.cpp:281
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -581,7 +582,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 void* picker = BGSProcedureBase_ParameterArray_GetParam_2(&parameters, 1, key)->object;
                 MagicItem* item = 0;
                 switch (PackageTarget_GetTargType(picker)) {
-                case 1: {
+                case PTT_OBJECT: {
                     MagicItem* p = PackageTarget_GetTargObject(picker);
                     if (p && p->IsUsable())
                         item = p;
@@ -589,7 +590,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                         goto picked;
                     break;
                 }
-                case 2:
+                case PTT_TYPE:
                     pExecState->item = 0;
                     pExecState->itemKind = PackageTarget_GetTargObjectType(picker);
                     goto picked;
@@ -701,7 +702,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                     EntryIterator it(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer);
                     EntryIterator end(inventory->DataA_iSize == 0 ? 0 : inventory->DataA_pBuffer + inventory->DataA_iSize);
                     for (; it != end; ++it) {
-                        if (GetObjectbyPackObjTypeFunctor_operator_call(&findObj, it.ptr) != 1)
+                        if (GetObjectbyPackObjTypeFunctor_operator_call(&findObj, it.ptr) != BSContainer::Continue)
                             break;
                     }
                 } else {

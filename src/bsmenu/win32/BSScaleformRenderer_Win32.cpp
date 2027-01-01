@@ -15,6 +15,7 @@
 #include "shared/ObjectSlot.h"
 #include "types/ID3D11View.h"
 #include "types/SFRendererInitializedEvent.h"
+#include "enums/Scaleform_Render_ImageFormat.h"
 
 // @f4 0x14204d5b0  bsmenu/win32/BSScaleformRenderer_Win32.cpp:60
 namespace ns_BSScaleformRenderer_dtor {
@@ -2093,7 +2094,7 @@ int Scaleform_AtomicOps_int_ExchangeAdd_NoSync(volatile long* p, int val)
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_TextureManager_GetDrawableImageFormat()
 {
-    return 1;
+    return Scaleform::Render::Image_R8G8B8A8;
 }
 
 // @f4 0x14204eda0  Scaleform/src/kernel/SF_RefCount.h:530

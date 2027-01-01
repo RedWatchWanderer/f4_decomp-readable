@@ -54,6 +54,7 @@
 #include "types/BarterMenu.h"
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140af96f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BarterMenu_lambda_3917b636_operator_call {
@@ -2196,9 +2197,9 @@ bool ContainerExcludeOriginalRefQualifier(const BSExtraData* apExtraData)
 {
     switch (apExtraData->cEtype)
     {
-    case 0x20:
-    case 0x24:
-    case 0x49:
+    case EXTRA_ORIGINAL_REFERENCE:
+    case EXTRA_COUNT:
+    case EXTRA_FAVORITE:
         return false;
     }
     return true;

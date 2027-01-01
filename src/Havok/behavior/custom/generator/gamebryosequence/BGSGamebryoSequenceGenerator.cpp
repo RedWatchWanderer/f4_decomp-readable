@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14171d6d0  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.cpp:39
 struct LumHandle {
@@ -205,7 +206,7 @@ public:
   bool m_deleteTracks;
 
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   int getNumPoseLocal() const {
     if (hasTrack(2)) return m_tracks->m_trackHeaders[2].m_numData;
@@ -1012,7 +1013,7 @@ public:
   bool m_deleteTracks;
 
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   int getNumPoseLocal() const {
     if (hasTrack(2)) return m_tracks->m_trackHeaders[2].m_numData;

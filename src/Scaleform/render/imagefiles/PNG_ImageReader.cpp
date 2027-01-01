@@ -10,6 +10,7 @@
 #include "shared/RefCounted.h"
 #include "types/Scaleform_File.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x142421020  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 struct Object;
@@ -634,14 +635,14 @@ int PngContext::Scaleform_Render_PNG_GFxPngReadInfo()
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_PNG_FileReader_GetFormat()
 {
-    return 0x4;
+    return Scaleform::Render::ImageFile_PNG;
 }
 
 // @f4 0x142422090  Scaleform/render/imagefiles/png_imagefile.h:59
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_PNG_FileWriter_GetFormat()
 {
-    return 0x4;
+    return Scaleform::Render::ImageFile_PNG;
 }
 
 // @f4 0x1424220a0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:454

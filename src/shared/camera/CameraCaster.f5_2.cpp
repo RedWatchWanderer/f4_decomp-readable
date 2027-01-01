@@ -15,6 +15,7 @@
 #include "hknpCollisionTypes.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140823130  shared/camera/CameraCaster.cpp:244
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -150,7 +151,7 @@ struct hknpCollisionResult {
   hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;

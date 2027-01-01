@@ -431,7 +431,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
         TESForm* pBase = apRequester->pObjectReference;
         if (apRequester->GetFormFlag(7) || (data.flags & 0x20) ||
             (apRequester->pParentCell && apRequester->GetRelevantWaterHeight() > apRequester->Location.z)) {
-            if (pBase->cFormType == 0x22 && TESObjectREFR::HasAddonNodes(static_cast<NiNode*>(apModel)))
+            if (pBase->cFormType == LIGH_ID && TESObjectREFR::HasAddonNodes(static_cast<NiNode*>(apModel)))
                 apRequester->SetFireOff(true);
             if (apRequester->GetFormFlag(7)) {
                 NiAVObject* pfireRoot = BSUtilities::GetObjectByName(apModel, FixedStrings_strTorchFire, true, true);
@@ -440,7 +440,7 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
                 StopParticlesRecursive(static_cast<NiNode*>(apModel));
                 TESObjectREFR::RemoveMasterParticleAddonNodes(static_cast<NiNode*>(apModel));
             }
-            TESObjectREFR* pActor = apRequester->cFormType == 0x41 ? apRequester : 0;
+            TESObjectREFR* pActor = apRequester->cFormType == ACHR_ID ? apRequester : 0;
             if (!pActor && ((data.flags & 0x20) || apRequester->GetFormFlag(7)) && !Workshop::IsPowered(*apRequester))
                 return 0;
         }

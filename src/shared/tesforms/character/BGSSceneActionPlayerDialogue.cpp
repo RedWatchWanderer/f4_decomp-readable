@@ -28,6 +28,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/SCENE_ACTION_TYPE.h"
+#include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
 
 // @f4 0x1402c40d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionPlayerDialogue_lambda_3917b636_operator_call {
@@ -1117,7 +1118,7 @@ void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionTyp
         break;
       }
     }
-    if (TESTopicInfo_GetSuccessLevel(apInfo) == -1)
+    if (TESTopicInfo_GetSuccessLevel(apInfo) == CC_SUCCESS_NONE)
       challenge = TESTopicInfo_GetChallengeLevel(apInfo);
   }
   bool said = false;

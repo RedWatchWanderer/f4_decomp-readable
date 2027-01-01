@@ -8,6 +8,16 @@ class hkClass;
 class hkxIndexBuffer : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum IndexType
+    {
+        INDEX_TYPE_INVALID,
+        INDEX_TYPE_TRI_LIST,
+        INDEX_TYPE_TRI_STRIP,
+        INDEX_TYPE_TRI_FAN,
+        INDEX_TYPE_MAX_ID,
+    };
+
     virtual ~hkxIndexBuffer();
     int getNumTriangles() const;
     bool getTriangleIndices(unsigned int, unsigned int &, unsigned int &, unsigned int &);

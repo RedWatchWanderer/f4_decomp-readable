@@ -26,6 +26,7 @@
 #include "types/TOPIC_INFO_DATA.h"
 #include "types/TESTopic.h"
 #include "types/BGSScene.h"
+#include "enums/SUBTITLE_PRIORITY.h"
 
 // @f4 0x14061fa30  shared/tesforms/character/TESTopicInfo.cpp:1217
 namespace ns_TESTopicInfo_Load {
@@ -225,7 +226,7 @@ void    TESTopic_InsertInfo(void* manager, TESTopicInfo* info, uint32_t index);
 
 bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x4f)
+    if (TESFile_GetTESForm(apFile) != INFO_ID)
         return false;
     if (!TESTopic_pLastTopic)
         return false;
@@ -468,7 +469,7 @@ bool TESTopicInfo::TESTopicInfo_Load(TESFile* apFile)
     if (!(bool)((flags >> 5) & 1))
         TESTopic_InsertInfo(TESTopic_pLastTopic, this, iPrevInfoID);
     if (!(bool)((formFlags >> 6) & 1) && (m_Data_usFlags & 0x200))
-        ucSubtitlePriority = 3;
+        ucSubtitlePriority = SP_FORCE;
     return true;
 }
 }   // namespace ns_TESTopicInfo_Load

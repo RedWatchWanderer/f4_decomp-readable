@@ -15,6 +15,8 @@
 #include "types/BGSSaveLoadFileEntry.h"
 #include "types/_FILETIME.h"
 #include "types/_SYSTEMTIME.h"
+#include "Scaleform_GFx_Value.h"
+#include "types/UISaveLoadManager.h"
 
 // @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
@@ -357,7 +359,7 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 // @f4 0x1412bc280  game/interface/UISaveLoadManager.cpp:226
 int UISaveLoadManager_CanSaveOnCurrentDevice()
 {
-    return 0;
+    return UISaveLoadManager::UISD_SUCCESS;
 }
 
 // @f4 0x1412bc290  game/interface/UISaveLoadManager.cpp:236
@@ -1088,7 +1090,7 @@ void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* ap
 
     Scaleform::GFx::Value newValue;
     newValue.pObjectInterface = 0;
-    newValue.Type = 0;
+    newValue.Type = ::Scaleform::GFx::Value::VT_Undefined;
     UIUtils_CreateManagedString(*arPanelObj.pObjectInterface->pMovie, &newValue, ptemp);
 
     arPanelObj.pObjectInterface->SetMember(arPanelObj.mValue.pObject, "text", newValue,

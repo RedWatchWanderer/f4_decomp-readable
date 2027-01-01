@@ -9,6 +9,19 @@ class hkbNode;
 struct hkbNodeInfo
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags
+    {
+        FLAG_NONE,
+        FLAG_IGNORE_EVENTS,
+        FLAG_IS_GENERATOR,
+        FLAG_SYNC_TO_PARENT = 4,
+        FLAG_STOPPED = 8,
+        FLAG_HAS_ACTIVATE_BEEN_CALLED = 16,
+        FLAG_TOUCHED = 32,
+        FLAG_IS_MODIFIER_ENABLED = 64,
+    };
+
     bool ignoreEvents() const;
     bool isGenerator() const;
     void assignIsGenerator(bool);

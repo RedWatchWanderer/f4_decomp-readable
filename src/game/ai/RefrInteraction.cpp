@@ -38,6 +38,7 @@
 #include "shared/IBSTCreator.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140f1c550  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RefrInteraction_lambda_3917b636_operator_call {
@@ -1241,7 +1242,7 @@ void RefrInteraction_Sync(TESObjectREFR* reference)
     ExtraDataList* extras = reference->spExtraList;
     ExtraDataReadScope scope;
     scope.Enter(extras->lock);
-    const bool present = BaseExtraList_HasExtra(&extras->records, 0xa9);
+    const bool present = BaseExtraList_HasExtra(&extras->records, EXTRA_ACTOR_INTERACTION);
     scope.Leave();
 
     if (present)
@@ -1285,7 +1286,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
     v2 = *(int64_t *)(a1 + 0x100);
     w_self.v = (uint8_t *)(v2 + 0x20);
     ((BSReadWriteLock *)(w_self.v))->LockForRead();
-    v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(0xa9);
+    v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
     if (w_self.v != (uint8_t *)0x0) {
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }
@@ -1756,13 +1757,13 @@ extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, ui
     typedef uint32_t (__fastcall *Fn88)(RefrInteraction*);
     typedef void (__fastcall *Fn70)(RefrInteraction*);
     uint32_t estatus = reinterpret_cast<Fn88>(self->vtable[0x88 / 8])(self);
-    if (estatus != 2) {
+    if (estatus != SyncQueueObj::SYNC_FAIL) {
         RefrInteraction_AssignHelper(self, true);
-        if (abInstant != 0 && estatus == 0) {
+        if (abInstant != 0 && estatus == SyncQueueObj::SYNC_OK) {
             reinterpret_cast<Fn70>(self->vtable[0x70 / 8])(self);
         }
     }
-    return estatus != 2;
+    return estatus != SyncQueueObj::SYNC_FAIL;
 }
 }   // namespace ns_RefrInteraction_BeginInteractionHelper
 
@@ -1800,7 +1801,7 @@ struct UnkObject
 int RefrInteraction_SyncImpl(UnkObject* obj)
 {
 	obj->ready = 1;
-	return 0;
+	return SyncQueueObj::SYNC_OK;
 }
 
 // @f4 0x140f1db90  game/ai/RefrInteraction.cpp:560

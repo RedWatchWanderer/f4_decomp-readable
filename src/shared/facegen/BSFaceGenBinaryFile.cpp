@@ -21,6 +21,7 @@
 #include "types/FutBinaryFileC.h"
 #include "enums/FutErrorCodeE.h"
 #include "types/BSResource_Stream.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140669d20  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -109,7 +110,7 @@ extern "C" bool BSResourceFaceGenBinaryFile_openForRead_BSFaceGenBinaryFile(Cls*
     } else {
         ptr = other;
     }
-    if (BSResource_GetOrCreateStream(ptr, &local, 0, 0) == 0) {
+    if (BSResource_GetOrCreateStream(ptr, &local, 0, 0) == BSResource::EC_NONE) {
         result = BSResourceFaceGenBinaryFile_openForRead_BSTSmartPointer(self, other, &local);
     }
     Ref* rc = static_cast<Ref*>(local);

@@ -39,6 +39,7 @@
 #include "types/BipedAnim.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140e0eaa0  game/ai/Actor_Interaction.cpp:225
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1468,7 +1469,7 @@ bool LocalFn(ObjE0efa0* self) {
     bool b;
     {
         ScopedReadLock guard(&inner->lock20);
-        b = BaseExtraList_HasExtra(inner->sub8, 0xa9);
+        b = BaseExtraList_HasExtra(inner->sub8, EXTRA_ACTOR_INTERACTION);
     }
     return b && TESObjectREFR_GetInteraction(self, &ptr.p) && ptr.p->CanInteractionTeleport();
 }
@@ -1783,7 +1784,7 @@ ObjectRefHandle Actor::Actor_GetRiderHandle()
         {
             ExtraData* extra = GetExtra();
             ReadLockScope scope(&extra->lock);
-            hasLink = extra->list.BaseExtraList_HasExtra(0xa9);
+            hasLink = extra->list.BaseExtraList_HasExtra(EXTRA_ACTOR_INTERACTION);
         }
         if (hasLink && TESObjectREFR_GetInteraction(spinteraction)) {
             result.handle = spinteraction.object->handle;
@@ -2041,7 +2042,7 @@ bool Actor::GetRider(NiPointer<Actor>& arspRider) const {
         bool hasExtra;
         {
             BSAutoReadLock readLock(list->lock);
-            hasExtra = list->baseExtraList.HasExtra(0xA9);
+            hasExtra = list->baseExtraList.HasExtra(EXTRA_ACTOR_INTERACTION);
         }
         if (hasExtra && GetInteraction(spinteraction) && spinteraction->GetActor(arspRider)) {
             return true;
@@ -2539,7 +2540,7 @@ public:
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 // When an interaction package (mount or dismount, types 0x29 and 0x2a) fails, both the actor and its target stop the

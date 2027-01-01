@@ -29,6 +29,8 @@
 #include "types/BGSScene.h"
 #include "types/MenuModeChangeEvent.h"
 #include "types/MemoryManager.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/DialogueQueuedControlsSwitch.h"
 
 // @f4 0x140e97440  game/ai/PlayerCharacter.cpp:963
 namespace ns_PlayerCharacter_ctor {
@@ -1018,7 +1020,7 @@ PlayerCharacter::PlayerCharacter()
     bPositioning = false;
     bHealthTutorialShown = false;
     bMagickaTutorialShown = false;
-    eQueuedSwitch = 0;
+    eQueuedSwitch = None;
     CharGenHUDMode = 0;
     bStaminaTutorialShown = false;
     bGoToJailQueued = false;
@@ -1142,7 +1144,7 @@ PlayerCharacter::PlayerCharacter()
     BSInputEnableManager_RegisterForOtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this);
 
     hActorDoingPlayerCommand = BSUntypedPointerHandle_21_5_hNull;
-    aeAnimationObjectAction = 0x35;
+    aeAnimationObjectAction = DO_ACTION_IDLE;
     CachedVelocity = NiPoint3_ZERO;
     hLastRiddenMount = BSUntypedPointerHandle_21_5_hNull;
     hLightTarget = BSUntypedPointerHandle_21_5_hNull;

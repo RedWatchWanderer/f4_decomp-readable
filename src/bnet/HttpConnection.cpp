@@ -10,6 +10,7 @@
 #include <vector>
 #include <stdlib.h>
 #include <string.h>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x142620170
 struct UnkObject {
@@ -103,7 +104,7 @@ extern "C" int bnet_HttpConnection_Close(Cls* self)
         WinHttpCloseHandle(self->handle0);
         self->handle0 = nullptr;
     }
-    return 0;
+    return bnet::Success;
 }
 }   // namespace ns_bnet_HttpConnection_Close
 
@@ -148,7 +149,7 @@ uint64_t bnet_WindowsToSDKError_GetLastError();
 uint64_t Session::bnet_HttpConnection_Connect(Config* config)
 {
     if (connection)
-        return 0x3000000000004ULL;
+        return bnet::AlreadyConnected;
     flag = *((uint8_t*)config + 0x242);
     session = WinHttpOpen(L"bnet", 0, 0, 0, 0x10000000);
     if (!session)
@@ -165,5 +166,5 @@ uint64_t Session::bnet_HttpConnection_Connect(Config* config)
         return error;
     }
     WinHttpSetOption(connection, 0x54, &option, 4);
-    return 0;
+    return bnet::Success;
 }

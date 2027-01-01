@@ -38,6 +38,7 @@
 #include "enums/BSContainer.h"
 #include "types/BGSCharacterTint_Entry.h"
 #include "types/BGSCharacterTint_PaletteEntry.h"
+#include "enums/BGSCharacterTint_EntryType.h"
 
 // @f4 0x1402a44c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCharacterTint_lambda_3917b636_operator_call {
@@ -78,7 +79,7 @@ bool BGSCharacterTint_lambda_4b841932_operator_call(void* context, ManagedObject
 // @f4 0x1402a4560  shared/tesforms/character/BGSCharacterTint.cpp:70
 int BGSCharacterTint_GetEntryType(int aeSlot)
 {
-    if (aeSlot < 7) return 0;
+    if (aeSlot < 7) return BGSCharacterTint::Type_Mask;
     return 1 + (aeSlot >= 0x15);
 }
 
@@ -1286,7 +1287,7 @@ void BGSCharacterTint_Entry_LoadFromImpl()
 // src: RTTI - BGSCharacterTint::MaskEntry, virtual function slot 5.
 int BGSCharacterTint_MaskEntry_GetType()
 {
-	return 0;
+	return BGSCharacterTint::Type_Mask;
 }
 
 // @f4 0x1402a58c0  shared/tesforms/character/BGSCharacterTint.cpp:233
@@ -1946,11 +1947,11 @@ struct Mask {
 
 // Loads the entry text (TETT) and its type (TETB).
 void Mask::BGSCharacterTint_Template_Mask_LoadImpl(TESFile* apFile) {
-    if (TESFile_GetTESChunk(apFile) == 0x54455454) {
+    if (TESFile_GetTESChunk(apFile) == TTET_ID) {
         char ctexture[0x104];
         TESFile_GetChunkData_char(apFile, ctexture);
         cMaskTextureName = ctexture;
-        if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == 0x42455454) {
+        if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == TTEB_ID) {
             uint32_t uiop = 0;
             TESFile_GetChunkData_uint(apFile, &uiop, 4);
             eBlendOp = uiop >= 5 ? 0 : uiop;
@@ -5746,7 +5747,7 @@ int BSContainer_ArrayElementDeleter_BGSCharacterTint_Entry_operator_call(void* o
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1402aa1b0  shared/formcomponents/TESForm.h:1147

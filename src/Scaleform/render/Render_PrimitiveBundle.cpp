@@ -17,6 +17,8 @@
 #include "shared/Resource.h"
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_Render_RenderQueueItem_QIPrepareResult.h"
+#include "enums/Scaleform_Render_SortKeyTransition.h"
 
 // @f4 0x142397c10  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
@@ -5250,8 +5252,8 @@ struct TypedEntry
 int Scaleform_Render_SKI_BlendMode_GetRangeTransition(const TypedEntry* entry, void* context, TypedEntry* const* other)
 {
     if ((*other)->kind == 7 && entry->kind == 6)
-        return 2;
-    return 0;
+        return Scaleform::Render::SKT_End;
+    return Scaleform::Render::SKT_Skip;
 }
 
 // @f4 0x14239ab00  Scaleform/render/Render_PrimitiveBundle.cpp:619
@@ -5273,8 +5275,8 @@ struct Scaleform_Render_SKI_Filter_GetRangeTransition_Rule
 int32_t Scaleform_Render_SKI_Filter_GetRangeTransition_Rule::Scaleform_Render_SKI_Filter_GetRangeTransition(void* unused, Scaleform_Render_SKI_Filter_GetRangeTransition_Typed* const* other) const
 {
     if ((*other)->type == 9 && type == 8)
-        return 2;
-    return 0;
+        return Scaleform::Render::SKT_End;
+    return Scaleform::Render::SKT_Skip;
 }
 
 // @f4 0x14239ab20  Scaleform/render/Render_PrimitiveBundle.cpp:459
@@ -5329,8 +5331,8 @@ struct Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition_Rule
 int32_t Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition_Rule::Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition(void* unused, Scaleform_Render_SKI_ProjectionMatrix3D_GetRangeTransition_Typed* const* other) const
 {
     if ((*other)->type == 13 && type == 12)
-        return 2;
-    return 0;
+        return Scaleform::Render::SKT_End;
+    return Scaleform::Render::SKT_Skip;
 }
 
 // @f4 0x14239ab70  Scaleform/render/Render_PrimitiveBundle.cpp:793
@@ -5352,8 +5354,8 @@ struct Scaleform_Render_SKI_UserData_GetRangeTransition_Rule
 int32_t Scaleform_Render_SKI_UserData_GetRangeTransition_Rule::Scaleform_Render_SKI_UserData_GetRangeTransition(void* unused, Scaleform_Render_SKI_UserData_GetRangeTransition_Typed* const* other) const
 {
     if ((*other)->type == 15 && type == 14)
-        return 2;
-    return 0;
+        return Scaleform::Render::SKT_End;
+    return Scaleform::Render::SKT_Skip;
 }
 
 // @f4 0x14239ab90  Scaleform/render/Render_PrimitiveBundle.cpp:678
@@ -5375,13 +5377,13 @@ struct Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition_Rule
 int32_t Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition_Rule::Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition(void* unused, Scaleform_Render_SKI_ViewMatrix3D_GetRangeTransition_Typed* const* other) const
 {
     if ((*other)->type == 11 && type == 10)
-        return 2;
-    return 0;
+        return Scaleform::Render::SKT_End;
+    return Scaleform::Render::SKT_Skip;
 }
 
 // @f4 0x14239abb0  Scaleform/render/Render_Bundle.h:182
 // Returns zero.
-int Scaleform_Render_SortKeyInterface_GetRangeTransition() { return 0; }
+int Scaleform_Render_SortKeyInterface_GetRangeTransition() { return Scaleform::Render::SKT_Skip; }
 
 // @f4 0x14239abc0  Scaleform/kernel/sf_array.h:451
 namespace ns_Scaleform_ArrayBase_GetSize_ComplexPrimitiveBundle {
@@ -5655,7 +5657,7 @@ uint32_t Scaleform_Render_ComplexPrimitiveBundle_Prepare(uint64_t self, uint64_t
 {
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(qp + 0x2c);
     if (value101 != 0) {
-        return 0;
+        return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
     } else {
         const uint64_t value261 = *reinterpret_cast<const uint64_t*>(item + 0x8);
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -5664,10 +5666,10 @@ uint32_t Scaleform_Render_ComplexPrimitiveBundle_Prepare(uint64_t self, uint64_t
         const uint64_t callResult501 = Scaleform_Render_MeshCache_PrepareComplexMesh(value461, value411, static_cast<uint32_t>(static_cast<uint8_t>(waitForCache)), waitForCache);
         if ((static_cast<uint8_t>(callResult501) != 0) || (item == (*reinterpret_cast<const uint64_t*>(qp + 0x48)))) {
             *reinterpret_cast<uint64_t*>(qp + 0x48) = 0;
-            return 0;
+            return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
         } else {
             *reinterpret_cast<uint64_t*>(qp + 0x48) = item;
-            return 1;
+            return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_NeedCache;
         }
     }
 }

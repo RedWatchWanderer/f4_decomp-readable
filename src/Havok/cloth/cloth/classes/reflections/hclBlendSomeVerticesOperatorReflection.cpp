@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hclOperatorType.h"
 
 // @f4 0x141df5620  Havok/cloth/cloth/classes/reflections/hclBlendSomeVerticesOperatorReflection.cpp:81
 // Does nothing (an empty override or callback).
@@ -110,7 +111,7 @@ hclOperator* hclOperator_ctor_hkFinishLoadedObjectFlag(hclOperator* apThis)
 {
 	apThis->pVtable = hclOperator_vftable;
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
-	apThis->m_type = 0;
+	apThis->m_type = HCL_OPERATOR_INVALID;
 	return apThis;
 }
 }   // namespace ns_hclOperator_ctor_hkFinishLoadedObjectFlag

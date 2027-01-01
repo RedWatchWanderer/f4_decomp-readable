@@ -9,6 +9,7 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/TESPackage.h"
 #include "types/HighProcessData.h"
+#include "enums/PTYPE.h"
 
 enum ACTOR_ASSISTANCE : int;
 enum FIGHT_REACTION : int;
@@ -85,7 +86,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
         }
         else
         {
-            bincombat = package && package->PackData.cPackType == 16
+            bincombat = package && package->PackData.cPackType == PTYPE_USEWEAPON
                           ? false
                           : AIProcess_EnterCombat_MiddleHigh(self, apActor, apTarget, apAlly);
             if (self->pHigh->bUnequippedArmorToSwim)
@@ -107,7 +108,7 @@ bool EnterCombat(AIProcess* self, Actor* apActor, Actor* apTarget, Actor* apAlly
                     AIProcess_StopCurrentIdle(self, *apActor, false, true);
                 BSFixedString sCombatAnger("CombatAnger");
                 bool changed = false;
-                if (Actor_GetSex(apActor) == 1)
+                if (Actor_GetSex(apActor) == SEX_FEMALE)
                 {
                     char buffer[256];
                     BSsprintf_char_uint64(buffer, sizeof(buffer), "%s%s", sexName_1, sCombatAnger.QString());

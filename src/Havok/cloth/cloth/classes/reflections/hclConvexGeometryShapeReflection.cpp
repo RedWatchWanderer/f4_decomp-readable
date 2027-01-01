@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include <new>
 #include "havok_base.h"
+#include "enums/hclShapeType.h"
 
 // @f4 0x141dfaca0  Havok/cloth/cloth/classes/reflections/hclConvexGeometryShapeReflection.cpp:79
 namespace ns_finishLoadedObjecthclConvexGeometryShape {
@@ -73,7 +74,7 @@ extern void* hclConvexGeometryShape_vftable[];
 
 hclConvexGeometryShape* hclConvexGeometryShape_ctor(hclConvexGeometryShape* apThis)
 {
-	apThis->m_type = 9;
+	apThis->m_type = HCL_SHAPE_TYPE_CONVEX_GEOMETRY;
 	apThis->pVtable = hclConvexGeometryShape_vftable;
 	return apThis;
 }

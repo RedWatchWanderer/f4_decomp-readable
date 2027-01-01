@@ -409,7 +409,7 @@ void BGSKeywordForm_RemoveKeyword(BGSKeywordForm *form, BGSKeyword *keyword);
 void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, const TESBoundObject *apObj, __int64 acRank)
 {
   BGSKeyword *pform = arMod->Data.pform;
-  if (pform == nullptr || pform->cFormType != 4)
+  if (pform == nullptr || pform->cFormType != KYWD_ID)
     return;
 
   void **getVtable = *(void ***)&arData;
@@ -428,7 +428,7 @@ void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, cons
     {
       void **formVtable = *(void ***)pkeywords;
       ((CopyComponentFn)formVtable[6])(pkeywords, source);
-      if (apObj->cFormType == 45)
+      if (apObj->cFormType == NPC__ID)
       {
         KeywordContainer *prace = apObj->keywordData;
         if (prace != nullptr)

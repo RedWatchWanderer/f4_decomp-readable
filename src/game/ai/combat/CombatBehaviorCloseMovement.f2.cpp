@@ -33,6 +33,7 @@
 #include "Actor.h"
 #include "types/CombatDelegateBase.h"
 #include "types/CombatEventSource.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410f7a60  game/ai/combat/CombatBehaviorCloseMovement.cpp:187
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {
@@ -1643,7 +1644,7 @@ extern int BSTArray_ForEach_lambda_e4f36d39(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e4f36d39(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e4f36d39(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -1977,7 +1978,7 @@ extern int BSTArray_ForEach_lambda_e4f36d39(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e4f36d39(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e4f36d39(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

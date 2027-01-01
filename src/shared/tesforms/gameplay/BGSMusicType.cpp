@@ -13,6 +13,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404bb220  shared/tesforms/gameplay/BGSMusicType.cpp:60
 namespace ns_BGSMusicType_DoUpdate {
@@ -1264,7 +1265,7 @@ enum class ENUM_FORM_ID;
 // src: BGSMusicType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSMusicTypeFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x71);
+    return static_cast<ENUM_FORM_ID>(MUSC_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMusicType_113_GetFormID
 
@@ -1296,7 +1297,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSMusicType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSMusicTypeFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_AUDIO);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMusicType_113_68_8_GetObjectCategory
 

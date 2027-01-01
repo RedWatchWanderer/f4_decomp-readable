@@ -38,6 +38,7 @@
 #include "enums/Rumble.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x14129c0b0  game/interface/menus/LockpickingMenu.cpp:170
 namespace ns_LockpickingMenu_ctor {
@@ -264,7 +265,7 @@ LockpickingMenu::LockpickingMenu(const UIMessage &)
   menuFlags |= 0x408021;
   AppResourceCaching_Pause();
   if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, *this, &uiMovie, "LockpickingMenu",
-                    "root1.LockpickingMenu_mc", 3, 0.0f)) {
+                    "root1.LockpickingMenu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_NoBorder, 0.0f)) {
     spLockRoot = new NiNode(0);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&shaderTarget, &menuObj);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(shaderTarget, GAMEPLAY_HUD_COLOR, 1.0f);

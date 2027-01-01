@@ -17,6 +17,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSPathingCell.h"
 #include "types/ObstacleTaskNavMeshOperation.h"
+#include "enums/OBSTACLE_TASK_RESULT.h"
 
 // @f4 0x140766650  shared/pathfinding/obstacle/NavMeshObstacleTask.cpp:85
 namespace ns_ObstacleTaskData_ctor {
@@ -611,7 +612,7 @@ bool ObstacleTaskData::ReplaceNavMesh()
         BSNavmesh* pNewMesh = spNewNavMesh.get();
         bool bResult = false;
         for (unsigned int i = 0; i < Operations.size && !bResult; ++i)
-            bResult = static_cast<ObstacleTaskNavMeshOperation*>(Operations.data)[i].eResult == 0;
+            bResult = static_cast<ObstacleTaskNavMeshOperation*>(Operations.data)[i].eResult == OBSTACLE_TASK_RESULT_SUCCESS;
 
         BSNavmesh* pSrcMesh = spSrcMesh.get();
         if (bResult) {

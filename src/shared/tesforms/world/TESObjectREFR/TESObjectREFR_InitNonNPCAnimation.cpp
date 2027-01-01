@@ -28,6 +28,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/BGSBehaviorRootData.h"
 #include "types/DialogueResponse.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class NiCamera;
 class NiUpdateData {
@@ -259,7 +260,7 @@ bool TESObjectREFRAnimation::InitNonNPCAnimation(NiNode &arNodeForAnim) {
         bool originalOpen = TESObjectREFR_GetOriginalOpenByDefaultState(this);
         bool open = originalOpen != HasOpenStateChange();
         bool snapInitial = Get3D() && GetBit(sInGameFormFlags, 2) &&
-                           spExtraList.pPtr->HasExtra(0xad);
+                           spExtraList.pPtr->HasExtra(EXTRA_ATTACH_REF_CHILDREN);
         if (snapInitial) {
           bdooranimset = BGSOpenCloseForm::SetOpenState(this, originalOpen, true);
           TESObjectREFR_StoreRefAttachNodeInitialPosition(this);

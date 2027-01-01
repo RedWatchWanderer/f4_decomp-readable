@@ -190,7 +190,7 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x78);
             if (!(value5 != 0)) {
                 *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
-                if (!(eoldState != 1)) {
+                if (!(eoldState != BS_TASK_STATE_QUEUED)) {
                     const uint64_t value7 = pIOManager_2;
                     IOManager_RemoveTask(value7, self, 3);
                     return;

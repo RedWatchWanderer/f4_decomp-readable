@@ -266,7 +266,7 @@ bool FlightActionHelper::ConfigureConstraint(Actor &arActor,
       bhkWorld *world =
           arActor.parentCell ? TESObjectCELL_GetbhkWorld(arActor.parentCell) : 0;
       Actor *actorB =
-          target->cFormType == 0x41 ? static_cast<Actor *>(target) : 0;
+          target->cFormType == ACHR_ID ? static_cast<Actor *>(target) : 0;
       NiAVObject *pattachNodeB = actorB ? Actor_GetNodeFromBodyPart(actorB, BGSBodyPartDefs::LIMB_FLY_GRAB) : 0;
       bhkNPCollisionObject *collisionB = pattachNodeB ? bhkNPCollisionObject_GetbhkNPCollisionObject(pattachNodeB) : 0;
       if (!collisionB) {

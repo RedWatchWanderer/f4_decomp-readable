@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "types/_FILETIME.h"
+#include "enums/hkFileSystem_Result.h"
 
 // @f4 0x1416dd080  Havok/common/base/system/io/platform/win32/hkWin32FileSystem.cpp:133
 namespace ns_hkWin32FileSystem_openWriter {
@@ -182,11 +183,11 @@ int hkWin32FileSystem_stat(hkWin32FileSystem* self, const char* path, hkFileSyst
         unsigned long attr = GetFileAttributesW(hkUtf8::WideFromUtf8(sb).cString());
         if (attr == 0xffffffff)
         {
-            return 1;
+            return hkFileSystem_Result::RESULT_ERROR;
         }
         hkFileSystem::TimeStamp zero; zero.m_time = 0;
         entryOut.setAll(self, sb, hkFileSystem::Entry::F_ISDIR, zero, 0);
-        return 0;
+        return hkFileSystem_Result::RESULT_OK;
     }
 
     void* h = FindFirstFileW(hkUtf8::WideFromUtf8(sb).cString(), &findData);
@@ -199,9 +200,9 @@ int hkWin32FileSystem_stat(hkWin32FileSystem* self, const char* path, hkFileSyst
             s_convertWindowsFiletimeToUnixTime(findData.ftLastWriteHigh, findData.ftLastWriteLow),
             s_combineHiLoDwords(findData.nFileSizeHigh, findData.nFileSizeLow));
         FindClose(h);
-        return 0;
+        return hkFileSystem_Result::RESULT_OK;
     }
-    return 1;
+    return hkFileSystem_Result::RESULT_ERROR;
 }
 
 

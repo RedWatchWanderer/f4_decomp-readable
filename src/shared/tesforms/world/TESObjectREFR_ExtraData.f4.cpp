@@ -73,6 +73,7 @@
 #include "types/TESModel.h"
 #include "types/ExtraLock.h"
 #include "types/NiCamera.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14047bbd0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:154
 namespace ns_TESObjectREFR_HasUsedMarker {
@@ -113,7 +114,7 @@ bool LocalFn(Obj47bbd0* self) {
     void* pextra;
     {
         ScopedReadLock innerGuard(&inner->lock20);
-        pextra = BaseExtraList_GetExtraData(inner->sub8, 0x12);
+        pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_USEDMARKERS);
     }
     return pextra && ExtraUsedMarkers_HasUsedMarker(pextra);
 }
@@ -167,13 +168,13 @@ bool LocalFn(Obj47bc70* self, uint32_t aiMarkerIndex, uint8_t abIgnoreReservatio
     void* pextra;
     {
         ScopedReadLock g1(&i1->lock20);
-        pextra = BaseExtraList_GetExtraData(i1->sub8, 0x12);
+        pextra = BaseExtraList_GetExtraData(i1->sub8, EXTRA_USEDMARKERS);
     }
     Inner100* i2 = self->inner100;
     void* preserved;
     {
         ScopedReadLock g2(&i2->lock20);
-        preserved = BaseExtraList_GetExtraData(i2->sub8, 0x7e);
+        preserved = BaseExtraList_GetExtraData(i2->sub8, EXTRA_RESERVEDMARKERS);
     }
     if (pextra) {
         SubE0* sub = self->subE0;
@@ -231,13 +232,13 @@ uint32_t* LocalFn(Obj47bd90* self, uint32_t* pOut, uint32_t aiMarkerIndex, uint8
         Inner47bd90* in1 = self->inner100;
         *pOut = 0;
         ScopedReadLock g1(&in1->lock20);
-        pextra = BaseExtraList_GetExtraData(in1->sub8, 0x12);
+        pextra = BaseExtraList_GetExtraData(in1->sub8, EXTRA_USEDMARKERS);
     }
     void* preserved;
     {
         Inner47bd90* in2 = self->inner100;
         ScopedReadLock g2(&in2->lock20);
-        preserved = BaseExtraList_GetExtraData(in2->sub8, 0x7e);
+        preserved = BaseExtraList_GetExtraData(in2->sub8, EXTRA_RESERVEDMARKERS);
     }
     if (pextra && self->subE0 && (self->subE0->b1a == 0x2a || self->subE0->b1a == 0x37)) {
         uint32_t tmp;
@@ -549,7 +550,7 @@ bool TESObjectREFR::SetMarkerUsed(unsigned int aiMarkerIndex, Actor& arActor, bo
     }
     if (bResult && &arActor != TESObjectREFR_pPlayerRefr && !abVal && bWasUsed)
     {
-        ExtraReservedMarkers* pReserved = static_cast<ExtraReservedMarkers*>(spExtraList->GetExtraData(0x7e));
+        ExtraReservedMarkers* pReserved = static_cast<ExtraReservedMarkers*>(spExtraList->GetExtraData(EXTRA_RESERVEDMARKERS));
         if (pReserved)
             pReserved->SetMarkerReserved(aiMarkerIndex, &arActor, false);
     }
@@ -1030,7 +1031,7 @@ float TESObjectREFR::TESObjectREFR_GetRadioMinWeakSignalDistance()
     Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pextra = BaseExtraList_GetExtraData(t->entries, 0x64);
+        pextra = BaseExtraList_GetExtraData(t->entries, EXTRA_RADIO_DATA);
     }
     if (pextra)
         return pextra->value;
@@ -1321,7 +1322,7 @@ bool TESObjectREFR::GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData&
     {
         ReadGuard guard(spExtraList.pPtr->lock);
         const ExtraRadioReceiver* pextra =
-            static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(0xc0));
+            static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(EXTRA_RADIO_RECEIVER));
         if (pextra) {
             arOutData = pextra->data;
             found = true;
@@ -1330,7 +1331,7 @@ bool TESObjectREFR::GetCurrentReceiverData(TESObjectACTIDefs::RadioReceiverData&
     if (!found) {
         bool hasReceiver = false;
         TESBoundObject* base = data.pObjectReference;
-        if (base && base->cFormType == 0x1b) {
+        if (base && base->cFormType == ACTI_ID) {
             const TESObjectACTI* activator = static_cast<const TESObjectACTI*>(base);
             bool isRadio = (activator->uiFlags >> 4) & 1;
             if (isRadio) {
@@ -1737,7 +1738,7 @@ void TESObjectREFR::StartSavedAnimSounds() {
     ExtraAnimSounds* pSounds;
     {
         BSAutoReadLock kLock(&pList->lock);
-        pSounds = static_cast<ExtraAnimSounds*>(pList->extra.GetExtraData(0xcf));
+        pSounds = static_cast<ExtraAnimSounds*>(pList->extra.GetExtraData(EXTRA_ANIM_SOUNDS));
     }
     if (pSounds) {
         for (auto& rEntry : pSounds->kSounds) {
@@ -2007,7 +2008,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   {
     ExtraDataList *list = spExtraList;
     ExtraReadLock guard(list->lock);
-    ownership = static_cast<ExtraOwnership *>(list->base.GetExtraData(0x21));
+    ownership = static_cast<ExtraOwnership *>(list->base.GetExtraData(EXTRA_OWNERSHIP));
   }
   if (!ownership && pParentCell) {
     TESBoundObject *base = data.objectReference;
@@ -2018,7 +2019,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
     }
     if (data.objectReference->cFormType != Activator)
       ownership = static_cast<ExtraOwnership *>(
-          ExtraDataList_GetExtraData(pParentCell->extraList, 0x21));
+          ExtraDataList_GetExtraData(pParentCell->extraList, EXTRA_OWNERSHIP));
   }
   if (ownership) {
     if (ownership->ownerRefID) {
@@ -3004,7 +3005,7 @@ void TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive() {
         spref->SetDisabled(bDisabled);
         if (!bDisabled) {
           Actor *pActor =
-              spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
+              spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
           if (pActor && !pActor->currentProcess) {
             pActor->currentProcess = new AIProcess;
             pActor->ChangeProcessLevel(pActor->GetDesiredProcessLevel());

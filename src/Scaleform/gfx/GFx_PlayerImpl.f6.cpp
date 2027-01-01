@@ -1,6 +1,8 @@
 // Functions of Scaleform/gfx/GFx_PlayerImpl in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "Scaleform_GFx_Value.h"
+#include "enums/Scaleform_MsgFormat_Sink_DataType.h"
 
 // @f4 0x1420f4eb0  Scaleform/kernel/sf_alg.h:171
 namespace ns_Scaleform_Alg_QuickSortSliced_AutoTabSortFunctor {
@@ -3456,7 +3458,7 @@ ASString MovieImpl::CreateNewInstanceName()
     ++InstanceNameCount;
     char pbuffer[48] = {0};
     MsgFormat::Sink sink;
-    sink.Type = 2;
+    sink.Type = ::Scaleform::MsgFormat_Sink_DataType::tDataPtr;
     sink.BufferSize = sizeof(pbuffer);
     sink.pBuffer = pbuffer;
     {
@@ -3513,15 +3515,15 @@ public:
 String Value::ToString() const {
     String result;
     switch (GetType()) {
-    case 0: result = String("undefined"); break;
-    case 1: result = String("null"); break;
-    case 2: result = String(Data.BValue ? "true" : "false"); break;
-    case 5: { char buf[64]; result = String(NumberUtil::ToString(Data.NValue,buf,sizeof(buf),10)); break; }
-    case 3: { char buf[32]; SFsprintf(buf,sizeof(buf),"%d",Data.IValue); result = String(buf); break; }
-    case 4: { char buf[32]; SFsprintf(buf,sizeof(buf),"%u",Data.UIValue); result = String(buf); break; }
-    case 6: result = String(IsManaged() ? *Data.ManagedString : Data.StringValue); break;
-    case 7: result = String(Data.WString); break;
-    case 8: case 9: case 10: case 11: pObjectInterface->ToString(&result,*this); break;
+    case Scaleform::GFx::Value::VT_Undefined: result = String("undefined"); break;
+    case Scaleform::GFx::Value::VT_Null: result = String("null"); break;
+    case Scaleform::GFx::Value::VT_Boolean: result = String(Data.BValue ? "true" : "false"); break;
+    case Scaleform::GFx::Value::VT_Number: { char buf[64]; result = String(NumberUtil::ToString(Data.NValue,buf,sizeof(buf),10)); break; }
+    case Scaleform::GFx::Value::VT_Int: { char buf[32]; SFsprintf(buf,sizeof(buf),"%d",Data.IValue); result = String(buf); break; }
+    case Scaleform::GFx::Value::VT_UInt: { char buf[32]; SFsprintf(buf,sizeof(buf),"%u",Data.UIValue); result = String(buf); break; }
+    case Scaleform::GFx::Value::VT_String: result = String(IsManaged() ? *Data.ManagedString : Data.StringValue); break;
+    case ::Scaleform::GFx::Value::VT_StringW: result = String(Data.WString); break;
+    case Scaleform::GFx::Value::VT_Object: case Scaleform::GFx::Value::VT_Array: case Scaleform::GFx::Value::VT_DisplayObject: case Scaleform::GFx::Value::VT_Closure: pObjectInterface->ToString(&result,*this); break;
     default: result = "<bad type>"; break;
     }
     return result;

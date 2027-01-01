@@ -29,6 +29,7 @@
 #include "types/bhkCollisionQueryResultHandle.h"
 #include "types/bhkCollisionQueryResult.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/hknpCollisionFilter.h"
 
 // @f4 0x141dbcb40  bshavok/bhkCollisionQuery.cpp:300
 namespace ns_bhkCollisionQuery_InitSDM {
@@ -3801,7 +3802,7 @@ hknpBSCustomCollisionFilter& hkArray<hknpBSCustomCollisionFilter, hkContainerHea
     {
         hknpBSCustomCollisionFilter* filter = &m_data[m_size];
         filter->m_memSizeAndRefCount = 0xffff0001;
-        filter->m_type = 4;
+        filter->m_type = hknpCollisionFilter::TYPE_USER;
         filter->vtable = hknpBSCustomCollisionFilter_vftable;
         filter->CollideAgainstLayers = 0;
         filter->CustomFilter = 0;

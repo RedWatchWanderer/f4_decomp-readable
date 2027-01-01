@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkDiagonalizedMassProperties.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x14151e670  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.cpp:73
 namespace ns_hknpTriangleShape_createEmptyTriangleShape {
@@ -586,5 +587,5 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // Fixed result: always reports four.
 int hknpTriangleShape_getType()
 {
-    return 4;
+    return hknpShapeType::TRIANGLE;
 }

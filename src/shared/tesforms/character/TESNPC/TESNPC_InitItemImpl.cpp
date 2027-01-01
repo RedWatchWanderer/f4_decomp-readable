@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "TESForm.h"
 #include "ActorValueOwner.h"
+#include "types/BGSKeyword.h"
 
 class Actor;
 class ActorValueInfo;
@@ -241,7 +242,7 @@ void TESNPC::InitItemImpl()
     TESRace* pkRace = pRace;
     if (pkRace) {
         for (unsigned int i = 0; i < pkRace->uiAttachParentCount; ++i)
-            BGSTypedKeywordValueArray_2_AddKeyword(AttachParents, BGSKeyword_GetTypedKeywordByIndex(2, pkRace->pAttachParentArray[i]));
+            BGSTypedKeywordValueArray_2_AddKeyword(AttachParents, BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, pkRace->pAttachParentArray[i]));
     }
 
     if (baseData.GetFlag2()) {
@@ -366,7 +367,7 @@ soundDone:;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pDefOutfit));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
         TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == 0x80)
+        if (pForm && pForm->cFormType == OTFT_ID)
             pDefOutfit = static_cast<BGSOutfit*>(pForm);
         else
             pDefOutfit = 0;
@@ -376,7 +377,7 @@ soundDone:;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pSleepOutfit));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
         TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == 0x80)
+        if (pForm && pForm->cFormType == OTFT_ID)
             pSleepOutfit = static_cast<BGSOutfit*>(pForm);
         else
             pSleepOutfit = 0;
@@ -386,7 +387,7 @@ soundDone:;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pCrimeFaction));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
         TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == 0xe)
+        if (pForm && pForm->cFormType == FACT_ID)
             pCrimeFaction = static_cast<TESFaction*>(pForm);
         else
             pCrimeFaction = 0;
@@ -396,7 +397,7 @@ soundDone:;
         uiID = static_cast<unsigned int>(reinterpret_cast<uintptr_t>(pDefaultPackList));
         TESForm_AddCompileIndex(uiID, TESForm_GetFile(this, -1));
         TESForm* pForm = TESForm_GetFormByNumericID(uiID);
-        if (pForm && pForm->cFormType == 0x5e)
+        if (pForm && pForm->cFormType == FLST_ID)
             pDefaultPackList = static_cast<BGSListForm*>(pForm);
         else
             pDefaultPackList = 0;

@@ -209,7 +209,7 @@ bool DoorLock::IsAnOwner(const ActorLockData& arActorLockData, bool abUseFaction
         if (pOwnershipForm != reinterpret_cast<TESForm*>(arActorLockData.pActorBase))
         {
             TESFaction* pFaction = 0;
-            if (pOwnershipForm->cFormType == 0xe)
+            if (pOwnershipForm->cFormType == FACT_ID)
                 pFaction = reinterpret_cast<TESFaction*>(pOwnershipForm);
             if (!pFaction || !abUseFaction)
             {

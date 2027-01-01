@@ -231,7 +231,7 @@ public:
     virtual void vfunc_5f8();
     virtual bool IsDead(bool abNotEssential) const;   // slot +0x600
     const NiPoint3& GetLocation() const { return data.Location; }
-    bool IsActor() const { return cFormType == 0x41; }
+    bool IsActor() const { return cFormType == ACHR_ID; }
     void* unk60;
     void* pSinksA_pBuffer;
     void* unk70;

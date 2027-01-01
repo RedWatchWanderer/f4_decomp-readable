@@ -23,6 +23,7 @@
 #include "AITimeStamp.h"
 #include "types/ActorKnowledge.h"
 #include "enums/BSContainer.h"
+#include "enums/DETECTION_PRIORITY.h"
 
 // @f4 0x140f5d120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorKnowledge_lambda_3917b636_operator_call {
@@ -495,7 +496,7 @@ extern "C" int ActorKnowledge_lambda_9a28fc3d_operator_call(Cls* self, void** sp
     void* rax = self->unk00;
     void* rdx = *reinterpret_cast<void**>(rax);
     int epriority = reinterpret_cast<DetectionListener*>(rcx)->DetectionUpdated(reinterpret_cast<ActorKnowledge*>(rdx));
-    if (epriority != 0 && *self->unk08 == 0) {
+    if (epriority != DETECTION_PRIORITY_NONE && *self->unk08 == 0) {
         int* rcx2 = self->unk18;
         if (epriority > *rcx2) {
             *rcx2 = epriority;

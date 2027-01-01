@@ -10,6 +10,7 @@
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbRagdollInterface.h"
+#include "types/hknpPhysicsSystem.h"
 
 // @f4 0x141735f50  Havok/behavior/physicsbridge/ragdoll/hkbnpRagdollInterface.cpp:30
 namespace ns_hkbnpRagdollInterface_ctor_hknpRagdollData {
@@ -88,7 +89,7 @@ hkbnpRagdollInterface::hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInter
     m_ragdoll.setAndDontIncrementRefCount(new hknpRagdoll(ragdollData, m_physicsInterface->m_world,
                                                           hkTransformf::getIdentity(), hknpWorld::DO_NOT_ADD_BODY,
                                                           hknpWorld::DEFAULT_ADDITION_FLAGS,
-                                                          (hknpPhysicsSystem::Flags)5));
+                                                          (hknpPhysicsSystem::Flags)::hknpPhysicsSystem::DEFAULT_FLAGS));
     cacheRigidBodyHandles();
 }
 }   // namespace ns_hkbnpRagdollInterface_ctor_hknpRagdollData

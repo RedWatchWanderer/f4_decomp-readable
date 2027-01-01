@@ -97,6 +97,7 @@
 #include "types/CombatPathStateChangeEvent.h"
 #include "enums/BSContainer.h"
 #include "types/CombatObjectBase.h"
+#include "enums/COMBAT_STANCE.h"
 
 // @f4 0x14089c520  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1426,7 +1427,7 @@ struct CombatController {
     void ClearStance();
 };
 
-void CombatController::ClearStance() { eDesiredStance = 0; }
+void CombatController::ClearStance() { eDesiredStance = COMBAT_STANCE_NONE; }
 }   // namespace ns_CombatController_ClearStance
 
 // @f4 0x14089ef30  game/ai/combat/CombatController.cpp:996

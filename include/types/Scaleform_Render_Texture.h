@@ -9,6 +9,16 @@ namespace Scaleform { namespace Render {
 class Texture
 {
 public:
+    // src: PC_PDB_2019
+    enum CreateState
+    {
+        State_InitPending,
+        State_InitFailed,
+        State_Valid,
+        State_Lost,
+        State_Dead,
+    };
+
     virtual ~Texture();
     virtual bool Initialize();
     virtual bool IsValid() const;

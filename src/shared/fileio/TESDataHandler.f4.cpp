@@ -69,6 +69,7 @@
 #include "types/BGSObjectVisibilityManager.h"
 #include "types/BGSKeyword.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "types/NiFile.h"
 
 // @f4 0x14010e140  shared/fileio/TESDataHandler.cpp:713
 namespace ns_TESDataHandler_ctor {
@@ -386,7 +387,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill)
     bool bRemoveFromArray = true;
 
     switch (pForm->cFormType) {
-    case 0x3f:
+    case CELL_ID:
     {
         ScopedMemoryContext kCellContext(0x67);
         TESObjectCELL* pCell = dynamic_cast<TESObjectCELL*>(pForm);
@@ -407,14 +408,14 @@ void TESDataHandler::ReleaseForm(TESForm* pKill)
         bRemoveFromArray = false;
         break;
     }
-    case 0x4a:
+    case WRLD_ID:
     {
         ScopedMemoryContext kWorldContext(0x67);
         RemoveFirstEqual(pFormArray[0x4a], pKill);
         bRemoveFromArray = false;
         break;
     }
-    case 0x4f:
+    case INFO_ID:
     {
         TESTopicInfo* pinfo = dynamic_cast<TESTopicInfo*>(pForm);
         if (pinfo && pinfo->pParentTopic) {
@@ -423,17 +424,17 @@ void TESDataHandler::ReleaseForm(TESForm* pKill)
         bRemoveFromArray = false;
         break;
     }
-    case 0x15:
+    case MGEF_ID:
         EffectSettingCollection::RemoveEffect(static_cast<EffectSetting*>(pForm));
         break;
-    case 0x61:
+    case ADDN_ID:
         RemoveAddonNode(dynamic_cast<BGSAddonNode*>(pForm));
         break;
-    case 0x40:
-    case 0x4b:
-    case 0x4c:
-    case 0x51:
-    case 0x64:
+    case REFR_ID:
+    case LAND_ID:
+    case NAVM_ID:
+    case IDLE_ID:
+    case CPTH_ID:
         bRemoveFromArray = false;
         break;
     default:
@@ -987,7 +988,7 @@ namespace
                             if (_stricmp(acLine, apCellID) == 0)
                             {
                                 TESForm* pForm = TESForm_GetFormByEditorID_char(pWorldID + 1);
-                                if (pForm && pForm->cFormType == 0x4a)
+                                if (pForm && pForm->cFormType == WRLD_ID)
                                 {
                                     apWorld = static_cast<TESWorldSpace*>(pForm);
                                     aiOutX = atoi(pX + 1);
@@ -1380,7 +1381,7 @@ void TESDataHandler_RunCellEditorIDLookUp_::ListCells(std::function<void(const c
             }
             else if (type == formEnumString_63_iFormString)
             {
-                if (TESFile_GetTESChunk(file) == 0x44494445)
+                if (TESFile_GetTESChunk(file) == EDID_ID)
                 {
                     int size = file->chunkSize + 1;
                     AutoScrapBuffer pfileIDB;
@@ -3079,12 +3080,12 @@ bool TESDataHandler::CompileFiles(bool abDownloadedContentOnly)
     iTotalForms = 0;
     for (TESFile* openFile : CompiledFileCollection.FileA)
     {
-        if (openFile->OpenTES((NiFile::OpenMode)0, false))
+        if (openFile->OpenTES((NiFile::OpenMode)::NiFile::READ_ONLY, false))
             iTotalForms += openFile->fileHeaderInfo.iFormCount;
     }
     for (TESFile* openFile : CompiledFileCollection.SmallFileA)
     {
-        if (openFile->OpenTES((NiFile::OpenMode)0, false))
+        if (openFile->OpenTES((NiFile::OpenMode)::NiFile::READ_ONLY, false))
             iTotalForms += openFile->fileHeaderInfo.iFormCount;
     }
 
@@ -3693,14 +3694,14 @@ bool TESDataHandler::ClearData() {
       if (pform) {
         pmap->erase(it);
         switch (pform->cFormType) {
-        case 3:
-        case 110:
-        case 111:
-        case 154:
-        case 158:
+        case GMST_ID:
+        case DOBJ_ID:
+        case DFOB_ID:
+        case NOCM_ID:
+        case OVIS_ID:
           clearformsA.Add(pform);
           break;
-        case 98:
+        case AVIF_ID:
           if (static_cast<bool>(
                   static_cast<TemporaryFlagForm *>(pform)->bTemporary)) {
             pform->SetFormEditorID(0);
@@ -4252,7 +4253,7 @@ BSPointerHandle<TESObjectREFR> TESDataHandler::CreateBarterContainer(TESObjectRE
     TESDataHandler_spBarterContainer->SetObjectReference(pDefLootBag);
     apVendor->CopyInventoryList(TESDataHandler_spBarterContainer, true, false);
     TESDataHandler_spBarterContainer->SetItemOriginalReference(apVendor->GetHandle(), false, 0);
-    Actor* pActor = apVendor->cFormType == 0x41 ? static_cast<Actor*>(apVendor) : 0;
+    Actor* pActor = apVendor->cFormType == ACHR_ID ? static_cast<Actor*>(apVendor) : 0;
     if (pActor)
     {
         TESFaction* pFaction = pActor->pVendorFaction;
@@ -4626,7 +4627,7 @@ bool TESDataHandler::FillBarterContainer(TESObjectREFR* apRef, __int64 aiFilterD
                     case AMMO_ID:
                     case KEYM_ID:
                     case ALCH_ID:
-                    case 143: {
+                    case COBJ_ID: {
                         BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spnewExtra;
                         spnewExtra = new ExtraDataList();
                         spnewExtra->DuplicateExtraListForContainer(apRef->spExtraList);

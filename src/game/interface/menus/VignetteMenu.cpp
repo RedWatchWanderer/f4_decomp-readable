@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x140be9cb0  game/interface/menus/VignetteMenu.cpp:30
 class __declspec(novtable) SWFToCodeFunctionHandler {
@@ -60,7 +61,7 @@ VignetteMenu::VignetteMenu()
     menuFlags |= 0x800;
     field68 = 0x22;
     field64 = 3;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", 2, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", Scaleform::GFx::Movie_ScaleModeType::SM_ExactFit, 0.0f);
 }
 
 // @f4 0x140be9d60  game/interface/menus/VignetteMenu.cpp:45

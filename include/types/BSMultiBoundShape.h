@@ -20,6 +20,16 @@ class BSMultiBoundShape : public NiObject
 {
 public:
     // src: PC_PDB_2019
+    enum BSMBShapeType
+    {
+        BS_SHAPE_INVALID,
+        BS_SHAPE_AABB,
+        BS_SHAPE_OBB,
+        BS_SHAPE_SPHERE,
+        BS_SHAPE_CAPSULE,
+    };
+
+    // src: PC_PDB_2019
     enum BSMBIntersectResult
     {
         BS_INTERSECT_NONE,

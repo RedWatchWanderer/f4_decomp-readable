@@ -1568,7 +1568,7 @@ void BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived();
 int BSTValueEventSink_DisplayFatigueWarningEvent_ProcessEvent()
 {
     BSTValueEventSink_DisplayFatigueWarningEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a36610  bscore/BSTGlobalEvent.h:123

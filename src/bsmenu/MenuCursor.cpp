@@ -478,7 +478,7 @@ extern "C" void MenuCursor_RegisterCursor(MenuCursor* self)
     int eax = self->iCursorPosY;
     int r9d = self->iCursorPosX;
     void* rcx = BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer;
-    void* rbx = BSGFxEventBuffer_GetMouseEvent(rcx, 1, 0, r9d, eax, 0.0f, 0);
+    void* rbx = BSGFxEventBuffer_GetMouseEvent(rcx, Scaleform::GFx::Event::MouseMove, 0, r9d, eax, 0.0f, 0);
     void* rax = InterfaceStrings_QTopMenu();
     BSUIScaleformData_SendUIScaleformEvent(rax, rbx);
 }
@@ -505,7 +505,7 @@ void MenuCursor::MenuCursor_UnregisterCursor()
     if (uiRegisteredCursors != 0) {
         --uiRegisteredCursors;
         if (uiRegisteredCursors == 0) {
-            void* arg = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, 1, 0, -1, -1, 0.0f, 0);
+            void* arg = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, Scaleform::GFx::Event::MouseMove, 0, -1, -1, 0.0f, 0);
             BSUIScaleformData_SendUIScaleformEvent(InterfaceStrings_QTopMenu(), arg);
         }
     }
@@ -570,7 +570,7 @@ void MenuCursor::MenuCursor_SetCursorPos(int aiX, int aiY)
     iCursorPosY = ClampToMargins(aiY, iMinCursorY, iMaxCursorY, fTopConstraintPct, fBottomConstraintPct);
     if (uiRegisteredCursors > 0)
     {
-        Event* event = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, 1, 0, iCursorPosX, iCursorPosY, 0.0f, 0);
+        Event* event = BSGFxEventBuffer_GetMouseEvent(BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer, Scaleform::GFx::Event::MouseMove, 0, iCursorPosX, iCursorPosY, 0.0f, 0);
         BSUIScaleformData_SendUIScaleformEvent(InterfaceStrings_QTopMenu(), event);
     }
 }

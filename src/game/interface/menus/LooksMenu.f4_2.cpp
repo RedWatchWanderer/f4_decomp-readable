@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "BSTSingletonSDM.h"
 #include "types/TaskQueueInterface.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140b42670  game/interface/menus/LooksMenu.cpp:2474
 namespace ns_LooksMenu_ComputeWeightPoint {
@@ -276,7 +277,7 @@ class TESForm : public BaseFormComponent
 public:
     virtual ~TESForm();
 
-    Actor* IsActor() { return (cFormType == 0x41) ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0; }
 
 private:
     TESFileContainer SourceFiles;      // 08

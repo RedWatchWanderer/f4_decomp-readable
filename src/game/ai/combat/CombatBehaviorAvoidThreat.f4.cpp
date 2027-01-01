@@ -62,6 +62,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatBehaviorContextAvoidThreat.h"
 #include "types/TESCombatStyle.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410e0190  game/ai/combat/CombatBehaviorAvoidThreat.cpp:175
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldEvade {
@@ -840,7 +841,7 @@ void CombatBehaviorEvadeThreat::Update() {
   } else {
     spPath->Update();
     BSPathingLocation destination;
-    if (spPath->eState == 6) {
+    if (spPath->eState == ::CombatPath::FAILED) {
       CombatBehaviorThread *pThread = CombatBehaviorController_pCurrentThread;
       pThread->SetFailed(true);
       pThread->Ascend();

@@ -480,7 +480,7 @@ int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* 
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140cea3b0  bscore/BSTArray.inl:584

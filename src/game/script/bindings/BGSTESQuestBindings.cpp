@@ -19,6 +19,8 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x141448cb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESQuestBindings_lambda_3917b636_operator_call {
@@ -116,7 +118,7 @@ void GameScript_mem_Quest_CompleteQuest(unsigned __int64 apVM, unsigned int auiS
 	unsigned int questFormIDToTrack = GameScript_GetQuestFormIDToTrack(apVM);
 	if ((unsigned int)questFormIDToTrack == u142)
 	{
-	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, (unsigned int)auiStackID, 0);
+	GameScript_LogFormError_TESForm(apSelf, "Quest completed", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_INFO);
 	}
 }
 }   // namespace ns_GameScript_mem_Quest_CompleteQuest
@@ -228,7 +230,7 @@ bool IsQuestObjectiveStateValid(void* apVM, unsigned int auiStackID, void* apSel
 
     char serrorBuffer[0x104];
     FormatTextBuffer(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
-    GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_Quest_IsObjectiveCompleted
@@ -255,7 +257,7 @@ bool GameScript_mem_Quest_IsObjectiveDisplayed(void* apVM, uint32_t auiStackID, 
     {
         char serrorBuffer[260];
         BSsprintf_char_uint64(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
-        GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, serrorBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return false;
 }
@@ -287,7 +289,7 @@ bool QuestFunctions::GameScript_mem_Quest_IsObjectiveFailed(uint32_t auiStackID,
     }
     char serrorBuffer[0x104];
     FormatTextBuffer(serrorBuffer, sizeof(serrorBuffer), "unknown quest objective %u", arg1);
-    GameScript_LogFormError_TESForm(apSelf, serrorBuffer, this, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, serrorBuffer, this, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_Quest_IsObjectiveFailed
@@ -482,11 +484,11 @@ void GameScript_mem_Quest_SetObjectiveDisplayed(IVirtualMachine* apVM, uint32_t 
             return;
         char buffer[0x400];
         BSsprintf_char_uint64(buffer, sizeof(buffer), "Objective %u %s", arg1, arg2 ? "displayed" : "not displayed");
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 0);
+        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
     } else {
         char buffer[0x104];
         BSsprintf_char_uint64(buffer, sizeof(buffer), "unknown quest objective %u", arg1);
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_Quest_SetObjectiveDisplayed
@@ -523,7 +525,7 @@ void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t aui
             if (!((uint8_t)(state - 2) <= 3)) {
             bool one = (1 == state);
             if (one == false) one = (bool)(0);
-            BGSQuestObjective_SetState(objective, one ? 5 : 4);
+            BGSQuestObjective_SetState(objective, one ? QOS_FAILED_DISPLAYED : QOS_FAILED);
 
             }
         } else {
@@ -534,11 +536,11 @@ void GameScript_mem_Quest_SetObjectiveFailed(IVirtualMachine* apVM, uint32_t aui
             return;
         char buffer[0x400];
         BSsprintf_char_uint64(buffer, sizeof(buffer), "Objective %u %s", arg1, arg2 ? "failed" : "not failed");
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 0);
+        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_INFO);
     } else {
         char buffer[0x104];
         BSsprintf_char_uint64(buffer, sizeof(buffer), "unknown quest objective %u", arg1);
-        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, buffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_Quest_SetObjectiveFailed
@@ -3527,7 +3529,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBaseAlias(BSScript::Variab
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3621,7 +3623,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESQuest, void, bool>::Callback callback, bool arg1,
@@ -3708,7 +3710,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline int UnpackInt(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 3 ? variable->value.i : 0;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::INT ? variable->value.i : 0;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_int(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESQuest, bool, int>::Callback callback, int arg1,
@@ -3777,7 +3779,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESQuest_bool_0_BGSTESQuestBi
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3924,11 +3926,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESQuest(BSScript::Variable& 
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -4005,11 +4007,11 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_TESQuest(BSScript::Variable& 
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {

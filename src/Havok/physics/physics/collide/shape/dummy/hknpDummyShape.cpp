@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "havok_base.h"
 #include "types/hknpShapeSignals.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x141e25090  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.cpp:16
 namespace ns_hknpDummyShape_ctor {
@@ -292,7 +293,7 @@ uint64_t* hknpDummyShape_getMutationSignals(Word50Holder* object)
 // The type enumeration value for a dummy shape is 15.
 extern "C" int hknpDummyShape_getType(void* self)
 {
-    return 15;
+    return hknpShapeType::DUMMY;
 }
 
 // @f4 0x141e25390  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:74

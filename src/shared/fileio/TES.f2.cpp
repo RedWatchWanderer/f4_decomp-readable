@@ -943,7 +943,7 @@ public:
         for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
             for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
-                if (pCell && pCell->cCellState == 8) {
+                if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
                         if (apStartCell != pCell)
                             continue;
@@ -1169,7 +1169,7 @@ public:
         for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
             for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
-                if (pCell && pCell->cCellState == 8) {
+                if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
                         if (apStartCell != pCell)
                             continue;
@@ -1395,7 +1395,7 @@ public:
         for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
             for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
-                if (pCell && pCell->cCellState == 8) {
+                if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
                         if (apStartCell != pCell)
                             continue;
@@ -1621,7 +1621,7 @@ public:
         for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
             for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
-                if (pCell && pCell->cCellState == 8) {
+                if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
                         if (apStartCell != pCell)
                             continue;
@@ -1847,7 +1847,7 @@ public:
         for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
             for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
-                if (pCell && pCell->cCellState == 8) {
+                if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
                         if (apStartCell != pCell)
                             continue;
@@ -2073,7 +2073,7 @@ public:
         for (unsigned int x = 0; x < uiDimension && result == BSContainer::kContinue; ++x) {
             for (unsigned int y = 0; y < uiDimension && result == BSContainer::kContinue; ++y) {
                 TESObjectCELL* pCell = Get(x, y)->pCell;
-                if (pCell && pCell->cCellState == 8) {
+                if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     if (apStartCell) {
                         if (apStartCell != pCell)
                             continue;

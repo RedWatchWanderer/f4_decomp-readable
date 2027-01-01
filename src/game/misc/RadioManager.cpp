@@ -62,6 +62,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "BSHandleRefObject.h"
+#include "enums/BSPathing_DOOR_LOCK_DISPOSITION.h"
 
 // @f4 0x140cc0a60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_RadioManager_lambda_3917b636_operator_call {
@@ -2924,7 +2925,7 @@ float RadioPathSearch(TESObjectREFR& arTransmitter, TESObjectREFR& arReceiver, f
     BSPathingLocation end;
     Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &start, &arTransmitter);
     Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &end, &arReceiver);
-    float result = Pathing_ComputeTeleportDoorPathLength(BSTSingletonSDMBase_pinstanceS_Pathing, &start, &end, aMaxRange, nullptr, 3);
+    float result = Pathing_ComputeTeleportDoorPathLength(BSTSingletonSDMBase_pinstanceS_Pathing, &start, &end, aMaxRange, nullptr, BSPathing_DOOR_LOCK_DISPOSITION::DOOR_LOCK_DISPOSITION_RADIO);
     BSPathingLocation_dtor(&end);
     BSPathingLocation_dtor(&start);
     return result;

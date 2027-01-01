@@ -5,6 +5,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "types/SafeZoneMenu.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x1412afa20  game/interface/menus/SafeZoneMenu.cpp:17
 namespace ns_SafeZoneMenu_ctor {
@@ -28,7 +29,7 @@ extern "C" SafeZoneMenu* SafeZoneMenu_ctor(SafeZoneMenu* self)
     GameMenuBase_ctor(self);
     self->vtable = &SafeZoneMenu_vftable_SWFToCodeFunctionHandler;
     self->vtable10 = &SafeZoneMenu_vftable_BSInputEventUser;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, self, &self->unk40, "SafeZone", "", 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, self, &self->unk40, "SafeZone", "", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f);
     self->ucDepthPriority = 0x12;
     return self;
 }

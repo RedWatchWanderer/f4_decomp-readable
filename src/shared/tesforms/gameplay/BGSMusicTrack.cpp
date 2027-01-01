@@ -170,7 +170,7 @@ void Owner::BGSMusicTrack_InitItem()
 // @f4 0x1404ba2a0  shared/tesforms/gameplay/BGSMusicTrack.cpp:73
 bool BGSMusicTrack_IsConditionChunk(void*, uint32_t aeChunk)
 {
-    return aeChunk == 0x43544943;
+    return aeChunk == CITC_ID;
 }
 
 // @f4 0x1404ba2b0  shared/tesforms/gameplay/BGSMusicTrack.cpp:80

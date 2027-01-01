@@ -1199,6 +1199,21 @@ public:
 class hknpCsContactJacWriter;
 struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
+    // src: PC_PDB_2019
+    enum PropertyKey
+    {
+        BUFFER_SIZE_PROPERTY,
+        FIRST_PROPERTY_KEY,
+        RESTITUTION_PROPERTY = 1,
+        SOFT_CONTACT_PROPERTY,
+        RESERVED_PROPERTY,
+        USER_PROPERTY_0,
+        USER_PROPERTY_1,
+        USER_PROPERTY_2,
+        USER_PROPERTY_3,
+        NUM_PROPERTY_KEYS,
+    };
+
     // src: PC_PDB_2019 (hknpconvexconvexcollisioncache.inl:119-300)
     __forceinline int getNumContactPoints() const { return m_numContactPoints; }
     __forceinline void setNumContactPointsAssumingSameCacheSize(int numContactPoints)

@@ -22,6 +22,8 @@
 #include "BSTArray_inst.h"
 #include "shared/BSStorage.h"
 #include "enums/BSContainer.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14146c770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptTimerEventHandler_lambda_3917b636_operator_call {
@@ -638,7 +640,7 @@ bool TimerEventHandler::LoadWaitingTimer(const BSStorage& aStorage, unsigned aui
 {
     int itimeOffset = 0;
     unsigned uistackID = 0;
-    bool loaded = aStorage.Read(itimeOffset) == 0 && aStorage.Read(uistackID) == 0;
+    bool loaded = aStorage.Read(itimeOffset) == BSStorageDefs::NONE && aStorage.Read(uistackID) == BSStorageDefs::NONE;
     if (loaded) {
         if (auiMaxTime && static_cast<unsigned>(abs(itimeOffset)) > auiMaxTime) {
             TimerErrorContext context = {uistackID, itimeOffset, auiCurTime};
@@ -2254,7 +2256,7 @@ int BGSGameScriptTimerEventHandler_lambda_94ff71a3_operator_call(__int64 obj, __
                 third2 = (__int64)&locals.third;
                 locals.second = fourth2;
                 BSFixedString_ctor(third2);
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, 0);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
                 BSFixedString_dtor((__int64)&locals.third);
                 BSScript_ICachedErrorMessage_dtor((__int64)&locals);
             }
@@ -2332,7 +2334,7 @@ int BGSGameScriptTimerEventHandler_lambda_bab57426_operator_call(__int64 obj, __
                 third2 = (__int64)&locals.third;
                 locals.second = fourth2;
                 BSFixedString_ctor(third2);
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, 0);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value6, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
                 BSFixedString_dtor((__int64)&locals.third);
                 BSScript_ICachedErrorMessage_dtor((__int64)&locals);
             }
@@ -2888,7 +2890,7 @@ extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_5d47a0
             *(const void**)(locals.message) = BSScript_Internal_CachedErrorMessageImpl_lambda_5ae28fa0_vftable;
             *(void**)(locals.message + 8) = &locals.capture;
             BSFixedString_ctor(locals.name);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, locals.message, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, locals.message, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor(locals.name);
             BSScript_ICachedErrorMessage_dtor(locals.message);
         }
@@ -2952,7 +2954,7 @@ extern "C" void GameScript_Internal_ScriptTimer_DumpToLogIfMatches_lambda_db3fb6
             *(const void**)(locals.message) = BSScript_Internal_CachedErrorMessageImpl_lambda_a066242f_vftable;
             *(void**)(locals.message + 8) = &locals.capture;
             BSFixedString_ctor(locals.name);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, locals.message, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, locals.message, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor(locals.name);
             BSScript_ICachedErrorMessage_dtor(locals.message);
         }
@@ -4636,7 +4638,7 @@ int BSStorage_Read_int(BSStorage* stream, unsigned int* arkValue)
 {
     unsigned int value;
     int eresult = stream->Read(4, &value);
-    if (eresult == 0) {
+    if (eresult == BSStorageDefs::NONE) {
         *arkValue = value;
     }
     return eresult;

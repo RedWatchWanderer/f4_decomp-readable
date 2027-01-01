@@ -28,6 +28,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1401a5530  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1433,7 +1434,7 @@ bool BGSInventoryItem::CanBePickedUp() const
         }
 
         TESBoundObject* pObj = pObject;
-        if (pObj->cFormType == 0x2B && (static_cast<uint8_t>(pObj->uiFlags >> 19) & 1) != 0)
+        if (pObj->cFormType == WEAP_ID && (static_cast<uint8_t>(pObj->uiFlags >> 19) & 1) != 0)
         {
             return false;
         }
@@ -1938,7 +1939,7 @@ void BGSInventoryItem::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             ExtraDataList* extra = stack->extra;
             struct LockRef { BSReadWriteLock* p; } lr = { &extra->lock };
             lr.p->LockForRead();
-            BSExtraData* data = extra->base.GetExtraData(0xba);
+            BSExtraData* data = extra->base.GetExtraData(EXTRA_INSTANCE_DATA);
             if (lr.p) lr.p->UnlockRead();
             if (data) {
                 StackData* sd = (StackData*)data;
@@ -5702,7 +5703,7 @@ uint32_t OwnedCountVisitor::GetStealValueFunctor_operator_call(ItemStack* arStac
 	if (match)
 		total += arStack->count * valueEach;
 	remaining -= arStack->count;
-	return remaining > 0 ? 1 : 0;
+	return remaining > 0 ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_GetStealValueFunctor_operator_call
 

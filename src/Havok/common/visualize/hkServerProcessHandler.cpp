@@ -219,7 +219,7 @@ hkResult hkServerProcessHandler::registerProcess(const char* name, int id)
     hkOArchive_write16u(m_outStream, (unsigned short)len);
     m_outStream->writeRaw(name, len);
     hkResult r;
-    r.m_enum = 0;
+    r.m_enum = HK_SUCCESS;
     return r;
 }
 }   // namespace ns_hkServerProcessHandler_registerProcess
@@ -324,7 +324,7 @@ hkResult hkServerProcessHandler::createProcess(int id)
     hkResult status;
 
     if (hkServerProcessHandler_findProcessByTag(this, id) >= 0) {
-        status.m_enum = 0;
+        status.m_enum = HK_SUCCESS;
         return status;
     }
 
@@ -347,9 +347,9 @@ hkResult hkServerProcessHandler::createProcess(int id)
         uint32_t info;
         dispatch(&info, id);
 
-        status.m_enum = 0;
+        status.m_enum = HK_SUCCESS;
     } else {
-        status.m_enum = 1;
+        status.m_enum = HK_FAILURE;
     }
     return status;
 }
@@ -657,7 +657,7 @@ hkResult hkServerProcessHandler::registerAllAvailableProcesss()
         registerProcess((const char*)((uintptr_t)factory->m_entries[i].m_name & ~(uintptr_t)1), i);
     }
     hkResult result;
-    result.m_enum = 0;
+    result.m_enum = HK_SUCCESS;
     return result;
 }
 }   // namespace ns_hkServerProcessHandler_registerAllAvailableProcesss

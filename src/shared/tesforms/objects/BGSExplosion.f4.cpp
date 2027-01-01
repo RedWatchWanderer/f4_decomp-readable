@@ -13,6 +13,7 @@
 #include "types/TESFullName.h"
 #include "enums/ENUM_LOD_MULT.h"
 #include "NiRefObject.h"
+#include "enums/SOUND_LEVEL.h"
 
 // @f4 0x1402ed140  shared/tesforms/objects/BGSExplosion.cpp:158
 namespace ns_BGSExplosion_ctor {
@@ -85,7 +86,7 @@ struct BGSExplosionData {
         fVerticalOffsetMult = 0;
         uiFlags = 0;
         pSpawnProjectile = 0;
-        eSoundLevel = 1;
+        eSoundLevel = SOUND_LEVEL_NORMAL;
         ProjectileVector = NiPoint3_ZERO;
         fProjectileSpread = 0;
         uiProjectileCount = 0;
@@ -122,7 +123,7 @@ public:
 
 // src: PC_PDB_2019 0x1402ed140
 BGSExplosion::BGSExplosion() {
-    cFormType = 0x5a;
+    cFormType = EXPL_ID;
     Data.Clear();
     usAmountofEnchantment = 1;
 }

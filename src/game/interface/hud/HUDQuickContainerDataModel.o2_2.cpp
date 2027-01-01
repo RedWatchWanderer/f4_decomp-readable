@@ -22,6 +22,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/InventoryItemDisplayData.h"
 #include "types/MenuModeChangeEvent.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a91080  game/interface/hud/HUDQuickContainerDataModel.cpp:1217
 namespace ns_HUDQuickContainerDataModel_ShouldHandleEvent {
@@ -300,7 +301,7 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_HUDModeEvent(Record* record, vo
 {
     HUDModes_OnHUDModesChanged(&record->collection, *item);
     HUDQuickContainerDataModel_UpdateRolloverSuppressed(reinterpret_cast<char*>(record) - 0x18);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a918f0  game/interface/hud/HUDQuickContainerDataModel.cpp:935
@@ -344,7 +345,7 @@ int HUDQuickContainerDataModel_ProcessEvent_MenuModeChangeEvent(Source* source, 
         }
         BSTEventSource_QuickContainerStateRequiresUpdate_Notify(&manager->part, &request);
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a91a40  game/interface/hud/HUDQuickContainerDataModel.cpp:949

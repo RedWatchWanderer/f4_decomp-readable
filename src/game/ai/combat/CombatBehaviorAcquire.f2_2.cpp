@@ -683,7 +683,7 @@ void CombatBehaviorAcquireFurniture::Update() {
                 static_cast<TESFurnitureData *>(spfurniture->pBaseObject)
                     ->pAssociatedForm;
             BGSObjectInstance weapon(
-                pForm && pForm->cFormType == 0x2b ? pForm : 0, 0);
+                pForm && pForm->cFormType == WEAP_ID ? pForm : 0, 0);
             if (weapon.pObject) {
               TESBoundObject *pAmmo =
                   weapon.spInstanceData

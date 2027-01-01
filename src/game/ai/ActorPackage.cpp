@@ -432,7 +432,7 @@ void ActorPackage::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if ((ucActorPackageFlags & 1) != 0) {
         uint32_t ipackageID = BGSSaveLoadGame_GetChangedFormID(pSaveLoadGame, (uint32_t)pPackage);
         TESForm* pform = (TESForm*)TESForm_GetFormByNumericID(ipackageID);
-        if (pform != nullptr && pform->cFormType == 0x52) {
+        if (pform != nullptr && pform->cFormType == PACK_ID) {
             pPackage = (TESPackage*)pform;
             _InterlockedIncrement(&pform->uiRefCount);
         } else {

@@ -12,6 +12,7 @@
 #include "types/Calendar.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "enums/BGSSandbox.h"
+#include "enums/BGSSandbox_ACTIVITY.h"
 
 class TESQuest;
 class TESIdleForm;
@@ -260,11 +261,11 @@ public:
       bMightHaveNextLocation, bReservationWasStolen;
   bool hasFurnitureForActivity() const {
     switch (eActivity) {
-    case 0:
+    case BGSSandbox::ACTIVITY_SLEEP:
       return bBed;
-    case 1:
-    case 2:
-    case 3:
+    case BGSSandbox::ACTIVITY_BREAKFAST:
+    case BGSSandbox::ACTIVITY_LUNCH:
+    case BGSSandbox::ACTIVITY_DINNER:
       return bChair;
     default:
       return false;
@@ -272,12 +273,12 @@ public:
   }
   void clearActivityFurniture() {
     switch (eActivity) {
-    case 0:
+    case BGSSandbox::ACTIVITY_SLEEP:
       bBed = false;
       break;
-    case 1:
-    case 2:
-    case 3:
+    case BGSSandbox::ACTIVITY_BREAKFAST:
+    case BGSSandbox::ACTIVITY_LUNCH:
+    case BGSSandbox::ACTIVITY_DINNER:
       bChair = false;
       break;
     }
@@ -318,11 +319,11 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
       if (spoldTarget.ptr != spnewTarget.ptr) {
         int proc = PotentialTargets[auiNextTargetIndex].eProcedure;
         if (proc != 2 && proc != 4 && proc != 5)
-          eState = 4;
+          eState = BGSSandbox::STATE_TESTING_FURNITURE_PATHS;
       }
     }
   }
-  if (eState != 4) {
+  if (eState != BGSSandbox::STATE_TESTING_FURNITURE_PATHS) {
     if (auiNextTargetIndex != ~0u) {
       SandBoxTarget &target = PotentialTargets[auiNextTargetIndex];
       int proc = target.eProcedure;
@@ -332,9 +333,9 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hCurrentTargetObject, spoldTarget);
       if (proc != -1 &&
           (proc != eProcedure || spoldTarget.ptr != spnewTarget.ptr) &&
-          (proc != 3 || eProcedure != 2 ||
+          (proc != 3 || eProcedure != BGSSandbox::PROCEDURE_EAT ||
            (spnewTarget.ptr != spoldTarget.ptr && spoldTarget.ptr)) &&
-          (proc != 2 || eProcedure != 3 ||
+          (proc != 2 || eProcedure != BGSSandbox::PROCEDURE_EAT_SITTING ||
            (spnewTarget.ptr != spoldTarget.ptr && spnewTarget.ptr))) {
         Actor *actor = arContext.package->rProcessingActor;
         AIProcess *pproc = actor->pCurrentProcess;
@@ -384,8 +385,8 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
           cCurrentTargetMarker = uitargetMarker == ~0u ? 0 : static_cast<unsigned char>(uitargetMarker);
         }
         ucProcedureWeight[eProcedure] = 1;
-        if (eProcedure == 2) {
-          eProcedure = -1;
+        if (eProcedure == BGSSandbox::PROCEDURE_EAT) {
+          eProcedure = BGSSandbox::PROCEDURE_NONE;
           RefOwner spprev;
           BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hPrevTargetObject, spprev);
           if (spprev.ptr) {
@@ -395,7 +396,7 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(markerUser, spcurrentUser);
             if (!spcurrentUser.ptr || spcurrentUser.ptr == &arActor) {
               TESObjectREFR_SetMarkerReserved(spprev.ptr, uitargetMarker, &arActor, true, false);
-              eProcedure = 2;
+              eProcedure = BGSSandbox::PROCEDURE_EAT;
               ObjectRefHandle& current = hCurrentTargetObject;
               current = hPrevTargetObject;
               cCurrentTargetMarker = previousMarker;
@@ -405,9 +406,9 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
         }
         AIProcess_SetTarget(arActor.pCurrentProcess, &arActor, ObjectRefHandle(hCurrentTargetObject));
         fLastTimeChanged = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-        eState = 1;
+        eState = BGSSandbox::STATE_GETTING_UP;
       }
-      if (eProcedure == -1)
+      if (eProcedure == BGSSandbox::PROCEDURE_NONE)
         bShouldPickNewProcedure = true;
       else if (sameProcedure) {
         fProcedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(fEnergy, eProcedure);
@@ -415,18 +416,18 @@ unsigned BGSProcedureSandboxExecState::PickProcedure(
       }
     } else {
       bShouldPickNewProcedure = true;
-      eProcedure = -1;
+      eProcedure = BGSSandbox::PROCEDURE_NONE;
     }
     if (BGSProcedureSandboxExecState_IsActivityActive(this)) {
       bool usingFurniture = hasFurnitureForActivity();
       if (usingFurniture && eProcedure != BGSProcedureSandboxExecState_ProceduresForActivities[eActivity] &&
-          !(eProcedure == 2 && BGSProcedureSandboxExecState_ProceduresForActivities[eActivity] == 3)) {
+          !(eProcedure == BGSSandbox::PROCEDURE_EAT && BGSProcedureSandboxExecState_ProceduresForActivities[eActivity] == 3)) {
         clearActivityFurniture();
       }
     }
     if (bReservationWasStolen) {
       bReservationWasStolen = false;
-      if (sameProcedure || eProcedure == -1) {
+      if (sameProcedure || eProcedure == BGSSandbox::PROCEDURE_NONE) {
         bShouldPickNewProcedure = false;
         BGSProcedureSandboxExecState_SetProcedureAndTarget(this, arContext, BGSSandbox::PROCEDURE_WANDER, invalidTarget());
       }

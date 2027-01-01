@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141cf9ab0  bsmain/BSNiNodeUtils.cpp:59
 void BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(void* object, void** item);
@@ -107,5 +108,5 @@ int GeometryValueVisitor_Visit(GeometryValueVisitor* visitor, VisitedObject* apA
         if (pgeom && pgeom->target)
             pgeom->target->value = visitor->value;
     }
-    return 0;
+    return BSVisit::Continue;
 }

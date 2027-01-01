@@ -638,7 +638,7 @@ static __forceinline bool IsKillVel(const TESObjectREFR* apRef)
 }
 static __forceinline const Actor* AsActor(const TESObjectREFR* apRef)
 {
-    return (apRef->cFormType == 0x41) ? static_cast<const Actor*>(apRef) : 0;
+    return (apRef->cFormType == ACHR_ID) ? static_cast<const Actor*>(apRef) : 0;
 }
 static __forceinline bool IsFlag9(const TESObjectREFR* apRef)
 {

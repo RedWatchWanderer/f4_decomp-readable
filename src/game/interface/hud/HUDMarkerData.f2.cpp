@@ -24,6 +24,7 @@
 #include "types/DoorTeleportData.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/MapMarkerSubCategories.h"
 
 // @f4 0x140a386e0  game/interface/hud/HUDMarkerData.cpp:175
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -373,9 +374,9 @@ const BSFixedStringCS& HUDMarkerData::GetMinorFrame() const
         return BSFixedStringCS_QEmptyString_empty;
     case 5:
         switch (eMapMarkerSubCategories) {
-        case 1: return QCSUndiscovered();
-        case 2: return QCSDiscovered();
-        case 3: return QCSTargeted();
+        case UNDISCOVERED: return QCSUndiscovered();
+        case DISCOVERED: return QCSDiscovered();
+        case TARGETED: return QCSTargeted();
         default: goto empty;
         }
     case 1: case 2: case 3: case 4:

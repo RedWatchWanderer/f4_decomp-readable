@@ -1,6 +1,7 @@
 // Functions of bnet/Ugc in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_HttpMethod.h"
 
 // @f4 0x1425e2f70
 namespace ns_bnet_Ugc_DownloadContent {
@@ -475,7 +476,7 @@ bnet::AsyncOperationProxy FollowUgcAuthorById(__int64 iContext, const char* pUse
     const char* pPath = kPath.c_str();
     RequestTag kTag;
     return bnet_g_bnet->Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668))
-        LocalC(iContext, (__int64)&kTag, (__int64)pPath, 1, iCallback)));
+        LocalC(iContext, (__int64)&kTag, (__int64)pPath, ::bnet::Post, iCallback)));
 }
 }   // namespace ns_bnet_Ugc_FollowAuthorFromUserId
 
@@ -609,7 +610,7 @@ bnet::AsyncOperationProxy FollowUgcAuthor(__int64 iContext, const char* pUserNam
     const char* pPath = kPath.c_str();
     RequestTag kTag;
     return bnet_g_bnet->Push(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(new (bnet_impl_Memory_s_allocator(0x22668))
-        LocalC(iContext, (__int64)&kTag, (__int64)pPath, 1, iCallback)));
+        LocalC(iContext, (__int64)&kTag, (__int64)pPath, ::bnet::Post, iCallback)));
 }
 }   // namespace ns_bnet_Ugc_FollowAuthorFromUsername
 

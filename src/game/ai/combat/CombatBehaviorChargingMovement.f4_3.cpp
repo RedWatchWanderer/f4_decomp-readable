@@ -10,6 +10,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSNavmeshVertex.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140874260  game/ai/combat/CombatTunnelPath.inl:34
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -222,7 +223,7 @@ public:
     bool CheckLocation(const NiPoint3& arLocation, float afRadius) const
     {
         CombatMathUtilities::Sphere kSphere(arLocation, afRadius);
-        return Shapes.BSTArray_ForEach_lambda_d7f30910(lambda_d7f309108005e42297cc784045c26c59(kSphere)) == 1;
+        return Shapes.BSTArray_ForEach_lambda_d7f30910(lambda_d7f309108005e42297cc784045c26c59(kSphere)) == BSContainer::Continue;
     }
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 
@@ -683,7 +684,7 @@ public:
     bool CheckLocation(const NiPoint3& arLocation, float afRadius) const
     {
         CombatMathUtilities::Sphere kSphere(arLocation, afRadius);
-        return Shapes.BSTArray_ForEach_lambda_d7f30910(lambda_d7f309108005e42297cc784045c26c59(kSphere)) == 1;
+        return Shapes.BSTArray_ForEach_lambda_d7f30910(lambda_d7f309108005e42297cc784045c26c59(kSphere)) == BSContainer::Continue;
     }
     bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
 

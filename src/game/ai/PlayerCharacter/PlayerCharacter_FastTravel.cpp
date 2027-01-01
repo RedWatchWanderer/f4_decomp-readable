@@ -8,6 +8,7 @@
 #include "types/BGSKeyword.h"
 #include "types/PLAYER_TARGET_LOC.h"
 #include "enums/INTERACTION_EXIT.h"
+#include "types/hknpCharacterState.h"
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 template <class T> class NiPointer {
@@ -313,7 +314,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   if (commandActor)
     Actor_SetCommandState(commandActor, false, false);
   Actor_SetSwimming(this, false);
-  Actor_GetCharController(this)->eWantState = 0;
+  Actor_GetCharController(this)->eWantState = hknpCharacterState::HK_CHARACTER_ON_GROUND;
   if (stateOf(*this).GetSitSleepState() && !Actor_CanInteractionTeleport(this))
     Actor_StopInteractingQuick(this, true, true, true);
   if (arTargetLocationData.fFastTravelDist == FLT_MAX)

@@ -49,6 +49,7 @@
 #include "enums/BSVisit.h"
 #include "types/BGSDecalNode.h"
 #include "types/BSTempEffect.h"
+#include "enums/TEMP_EFFECT_TYPE.h"
 
 // @f4 0x140180530  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDecalManager_lambda_3917b636_operator_call {
@@ -6369,7 +6370,7 @@ enum class TEMP_EFFECT_TYPE : int;
 // src: RTTI and CommonLibF4, BSTempEffectScreenSpaceDecal::GetType, slot 0x2F.
 extern "C" TEMP_EFFECT_TYPE BSTempEffectScreenSpaceDecal_GetType(const BSTempEffect*)
 {
-    return static_cast<TEMP_EFFECT_TYPE>(2);  // kDecal
+    return static_cast<TEMP_EFFECT_TYPE>(TEMP_EFFECT_DECAL);  // kDecal
 }
 }   // namespace ns_BSTempEffectScreenSpaceDecal_GetType
 

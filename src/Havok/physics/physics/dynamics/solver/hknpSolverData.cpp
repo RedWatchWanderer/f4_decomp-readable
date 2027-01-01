@@ -574,7 +574,7 @@ void hknpSolverData::addImmediateContactConstraint(hknpBodyId bodyIdA, hknpBodyI
     const hknpMaterial* materialA = childMaterialA ? childMaterialA : &materialLibrary->getEntry(bodyA.m_materialId);
     const hknpMaterial* materialB = childMaterialB ? childMaterialB : &materialLibrary->getEntry(bodyB.m_materialId);
 
-    if (world->getContactSolverType() == 1)
+    if (world->getContactSolverType() == hknpContactSolverType::MX)
     {
         hknpMxJacobianSorter sorter(&jacWriter);
         hknpMxContactJacobianBase<1>* mxJac;

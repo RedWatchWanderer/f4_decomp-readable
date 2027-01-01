@@ -10,6 +10,35 @@ class CombatInventoryItemResource;
 class CombatInventoryItem : public CombatFormObject
 {
 public:
+    // src: PC_PDB_2019
+    enum TYPE
+    {
+        NONE,
+        MELEE,
+        RANGED,
+        BLOCK,
+        MAGIC,
+        UNUSED,
+        STAFF,
+        POTION,
+        SCROLL,
+        TORCH,
+        TYPE_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum CATEGORY
+    {
+        OFFENSIVE,
+        RESTORE,
+        BUFF,
+        DEFENSIVE,
+        TACTICAL,
+        SUPPORT,
+        MISC,
+        CATEGORY_COUNT,
+    };
+
     virtual ~CombatInventoryItem();
     virtual float GetMinRange() const;
     virtual float GetMaxRange() const;

@@ -1112,7 +1112,7 @@ void GlyphQueue::Scaleform_Render_GlyphQueue_CleanUpFont(uint64_t font)
                 {
                     Resource* resource = entry->resource;
                     if (resource && resource->owned && resource->object)
-                        Scaleform_Render_FenceImpl_WaitFence(resource->object, 1);
+                        Scaleform_Render_FenceImpl_WaitFence(resource->object, Scaleform::Render::FenceType_Fragment);
                     if (entry->resource)
                         Scaleform_Render_Fence_Release(entry->resource);
                     entry->resource = 0;
@@ -2347,11 +2347,11 @@ bool Scaleform_Render_GlyphQueue_IsPinned(GlyphSlot* slot, bool waitOn)
     {
         Fence* sub = slot->unk60;
         if (sub->unk0a && sub->target)
-            Scaleform_Render_FenceImpl_WaitFence(sub->target, 1);
+            Scaleform_Render_FenceImpl_WaitFence(sub->target, Scaleform::Render::FenceType_Fragment);
     }
     else if (slot->unk60 && slot->unk60->unk0a && slot->unk60->target)
     {
-        if (Scaleform_Render_FenceImpl_IsPending(slot->unk60->target, 1))
+        if (Scaleform_Render_FenceImpl_IsPending(slot->unk60->target, Scaleform::Render::FenceType_Fragment))
             return true;
     }
 
@@ -2923,7 +2923,7 @@ void Scaleform_Render_Fence_Release(Fence* ref);
 
 void Scaleform_Render_GlyphQueue_UnpinSlot(GlyphSlot* slot, Fence* fence)
 {
-    if (fence && fence->active && fence->resource && Scaleform_Render_FenceImpl_IsPending(fence->resource, 1)) {
+    if (fence && fence->active && fence->resource && Scaleform_Render_FenceImpl_IsPending(fence->resource, Scaleform::Render::FenceType_Fragment)) {
         bool replace = true;
         if (slot->current) {
             if (!fence->resource)

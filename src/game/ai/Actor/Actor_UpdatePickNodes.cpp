@@ -21,6 +21,7 @@
 #include "types/BaseExtraList.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/hknpCollisionQueryType.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -64,7 +65,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();

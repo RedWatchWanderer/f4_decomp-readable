@@ -39,6 +39,9 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "enums/BSContainer.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/CameraCollisionRigImpl_SAMPLE_STATE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140822cf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CameraCaster_lambda_3917b636_operator_call {
@@ -1788,7 +1791,7 @@ bool IsValidCollision(ShapeCastResult* arShapeCastResult,
                 if (ref)
                 {
                     AddRef(ref);
-                    TESObjectREFR* checkRef = (ref->cFormType == 0x41) ? ref : 0;
+                    TESObjectREFR* checkRef = (ref->cFormType == ACHR_ID) ? ref : 0;
                     if (checkRef)
                     {
                         if (ref == TESObjectREFR_pPlayerRefr)
@@ -5830,7 +5833,7 @@ extern void BSSpring_SpringState_NiPoint2_Simulate(DampedPoint *, float, const N
 
 NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
   CameraCollisionRigImpl_ProcessSamples(this);
-  if (eSampleState == 2) {
+  if (eSampleState == CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_READY) {
     NiPoint2 adjustment = NiPoint2_ZERO;
     float ftotalSampleWeight = 0.0f;
     for (unsigned row = 0; row < 4; ++row) {
@@ -5849,7 +5852,7 @@ NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
     }
     filter.stiffness = fCameraCollisionRigSpring_uValue_str;
     BSSpring_SpringState_NiPoint2_Simulate(&filter, appTimer_fRealTimeDelta, adjustment);
-    eSampleState = 0;
+    eSampleState = CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_INVALID;
   }
   return filter.position;
 }
@@ -5890,7 +5893,7 @@ public:
         reset();
   }
   void reset() {
-    m_hit.m_queryType = 0;
+    m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hit.m_hitResult = 0;
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     m_hit.m_position.setZero();
@@ -5972,7 +5975,7 @@ void CameraCollisionRigImpl::ProcessSamples() {
       allValid = allValid && !(SampleHitFractions[i][j] < 0.0f);
     }
   }
-  eSampleState = pending ? 1 : (allValid ? 2 : 0);
+  eSampleState = pending ? CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_PENDING : (allValid ? 2 : 0);
 }
 }   // namespace ns_CameraCollisionRigImpl_ProcessSamples
 #pragma pop_macro("g_vectorfConstants")

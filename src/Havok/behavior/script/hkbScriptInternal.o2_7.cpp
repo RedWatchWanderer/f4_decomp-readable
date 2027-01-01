@@ -863,7 +863,7 @@ void hkbInternal_hks_MemoryManager_release(void*, void*, void*, int);
 
 int hkbInternal_hks_HksCharacterBuffer_dtor(HksCharacterBuffer* apArg1)
 {
-    hkbInternal_hks_MemoryManager_release(apArg1->m0->m_global, apArg1->m8, apArg1->m10, 0xd);
+    hkbInternal_hks_MemoryManager_release(apArg1->m0->m_global, apArg1->m8, apArg1->m10, hkbInternal::hks::Alloc_CharacterBuffer);
     apArg1->m10 = 0;
     apArg1->m8 = 0;
     return 0;

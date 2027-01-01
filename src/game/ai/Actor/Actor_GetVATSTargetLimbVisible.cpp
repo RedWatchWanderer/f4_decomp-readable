@@ -10,6 +10,8 @@
 #include "shared/hknpQueryFilterData.h"
 #include "AIProcess.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 class hknpCollisionFilter;
 struct hknpCollisionQuery {
@@ -38,7 +40,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -100,7 +102,7 @@ class bhkPickData {
     bhkPickData(CFilter aiFilter, const NiPoint3A &arFrom, const NiPoint3A &arTo);
     void SetCollector(hknpCollisionQueryCollector *apCollector) {
         pnpCollector = apCollector;
-        eCollectorType = 0;
+        eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
     }
 };
 

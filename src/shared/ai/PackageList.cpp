@@ -14,6 +14,7 @@
 #include "shared/ValueChainNode.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/TESPackage.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
 
 // @f4 0x1407253a0  shared/ai/PackageList.cpp:59
 TwoPointers* PackageList_ctor(TwoPointers* ptr)
@@ -569,7 +570,7 @@ bool PackageList_GetIsValidPackage(TESPackage* apPackage, BSString* arcReason, T
         const uint32_t formID = PackageCheckFormID(apPackage);
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arcReason, "Template package '%s' (%08X) is invalid",
                       reinterpret_cast<PackageCheckFormVirtuals58*>(apPackage)->GetFormEditorID(), formID);
-    } else if (TESPackage_QInterruptOverrideType(apPackage) == 4) {
+    } else if (TESPackage_QInterruptOverrideType(apPackage) == PIO_COMBAT) {
         const uint32_t formID = PackageCheckFormID(apPackage);
         BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(arcReason, "Combat override package '%s' (%08X) is invalid",
                       reinterpret_cast<PackageCheckFormVirtuals58*>(apPackage)->GetFormEditorID(), formID);

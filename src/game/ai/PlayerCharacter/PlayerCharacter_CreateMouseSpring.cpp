@@ -27,6 +27,7 @@
 #include "OBJ_REFR.h"
 #include "shared/HandleManager.h"
 #include "types/NiNode.h"
+#include "enums/COL_LAYER.h"
 
 // src: PC_PDB_2019 0x140eaea50 (function name, parameters and locals)
 
@@ -1294,7 +1295,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
     bool bresult = false;
     if (apObject && apObject->pParentCell)
     {
-        Actor* pactor = apObject->cFormType == 0x41 ? static_cast<Actor*>(apObject) : 0;
+        Actor* pactor = apObject->cFormType == ACHR_ID ? static_cast<Actor*>(apObject) : 0;
         if (pactor)
         {
             if (!bAllowHavokGrabTheLiving_uValue_str && !apObject->IsDead(true))
@@ -1456,7 +1457,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
                         felasticityScale = fforceScale;
                     }
                 }
-                else if (pcollisionObject->GetCollisionFilterInfo().GetLayer() == 0xe)
+                else if (pcollisionObject->GetCollisionFilterInfo().GetLayer() == L_TRAP)
                 {
                     felasticityScale = 0.1f;
                     fforceScale = 0.5f;

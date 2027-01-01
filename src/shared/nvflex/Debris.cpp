@@ -29,59 +29,60 @@
 #include "shared/TraversalChildren.h"
 #include "shared/TraversalNode.h"
 #include "enums/BSVisit.h"
+#include "enums/NVFlex_DebrisType.h"
 
 // @f4 0x14025dfc0  shared/nvflex/Debris.cpp:29
 int NVFlex_StringToDebrisType(const char* material)
 {
     if (strcmp(material, "DT_STONE") == 0)
-        return 11;
+        return NVFlex::DT_STONE;
     if (strcmp(material, "DT_STONE_BRICK") == 0)
-        return 12;
+        return NVFlex::DT_STONE_BRICK;
     if (strcmp(material, "DT_STONE_CONCRETE") == 0)
-        return 13;
+        return NVFlex::DT_STONE_CONCRETE;
     if (strcmp(material, "DT_DIRT") == 0)
-        return 3;
+        return NVFlex::DT_DIRT;
     if (strcmp(material, "DT_EGG") == 0)
-        return 4;
+        return NVFlex::DT_EGG;
     if (strcmp(material, "DT_GLASS") == 0)
-        return 5;
+        return NVFlex::DT_GLASS;
     if (strcmp(material, "DT_GLASS_CERAMIC") == 0)
-        return 6;
+        return NVFlex::DT_GLASS_CERAMIC;
     if (strcmp(material, "DT_PLASTIC") == 0)
-        return 10;
+        return NVFlex::DT_PLASTIC;
     if (strcmp(material, "DT_WOOD") == 0)
-        return 15;
+        return NVFlex::DT_WOOD;
     if (strcmp(material, "DT_METAL") == 0)
-        return 8;
+        return NVFlex::DT_METAL;
     if (strcmp(material, "DT_BONE") == 0)
-        return 0;
+        return NVFlex::DT_BONE;
     if (strcmp(material, "DT_TIRE") == 0)
-        return 14;
+        return NVFlex::DT_TIRE;
     if (strcmp(material, "DT_PAPER") == 0)
-        return 9;
+        return NVFlex::DT_PAPER;
     if (strcmp(material, "DT_CLOTH") == 0)
-        return 1;
+        return NVFlex::DT_CLOTH;
     if (strcmp(material, "DT_DEATHCLAW") == 0)
-        return 17;
+        return NVFlex::DT_DEATHCLAW;
     if (strcmp(material, "DT_GOO") == 0)
-        return 7;
+        return NVFlex::DT_GOO;
     if (strcmp(material, "DT_CREATURE") == 0)
-        return 2;
+        return NVFlex::DT_CREATURE;
     if (strcmp(material, "DT_EXTRA_A") == 0)
-        return 18;
+        return NVFlex::DT_EXTRA_A;
     if (strcmp(material, "DT_EXTRA_B") == 0)
-        return 19;
+        return NVFlex::DT_EXTRA_B;
     if (strcmp(material, "DT_EXTRA_C") == 0)
-        return 20;
+        return NVFlex::DT_EXTRA_C;
     if (strcmp(material, "DT_EXTRA_D") == 0)
-        return 21;
+        return NVFlex::DT_EXTRA_D;
     if (strcmp(material, "DT_EXTRA_E") == 0)
-        return 22;
+        return NVFlex::DT_EXTRA_E;
     if (strcmp(material, "DT_EXTRA_F") == 0)
-        return 23;
+        return NVFlex::DT_EXTRA_F;
     if (strcmp(material, "DT_EXPLOSION") == 0)
-        return 16;
-    return 25;
+        return NVFlex::DT_EXPLOSION;
+    return NVFlex::DT_UNKNOWN;
 }
 
 // @f4 0x14025e450  shared/nvflex/Debris.cpp:511
@@ -166,53 +167,53 @@ extern const char* BSFixedString_QString(const void* material);
 
 int NVFlex_CalculateBaseDebrisType(const char* nifName, const void* matName, const char* collideeName)
 {
-    int returnType = 25;
+    int returnType = NVFlex::DT_UNKNOWN;
     if (_strnicmp("Explosion", nifName, 9) == 0)
-        return 16;
+        return NVFlex::DT_EXPLOSION;
 
     if (_strnicmp("Effects\\ImpactBallistic", nifName, 23) == 0) {
         nifName += 23;
         if (_strnicmp("Dirt", nifName, 4) == 0) {
-            returnType = 3;
+            returnType = NVFlex::DT_DIRT;
         } else if (_strnicmp("Glass", nifName, 5) == 0) {
-            returnType = 5;
+            returnType = NVFlex::DT_GLASS;
             if (BSstristr_BGSModelMaterialSwap(collideeName, "Egg"))
-                returnType = 4;
+                returnType = NVFlex::DT_EGG;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Ceramic"))
-                returnType = 6;
+                returnType = NVFlex::DT_GLASS_CERAMIC;
         } else if (_strnicmp("Metal", nifName, 5) == 0) {
-            returnType = 8;
+            returnType = NVFlex::DT_METAL;
         } else if (_strnicmp("Generic", nifName, 7) == 0) {
             if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Plastic"))
-                returnType = 10;
+                returnType = NVFlex::DT_PLASTIC;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Bone"))
-                returnType = 0;
+                returnType = NVFlex::DT_BONE;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "cloth"))
-                returnType = 1;
+                returnType = NVFlex::DT_CLOTH;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Tire"))
-                returnType = 14;
+                returnType = NVFlex::DT_TIRE;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Paper"))
-                returnType = 9;
+                returnType = NVFlex::DT_PAPER;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "wood"))
-                returnType = 15;
+                returnType = NVFlex::DT_WOOD;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "stone"))
-                returnType = 11;
+                returnType = NVFlex::DT_STONE;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "concrete"))
-                returnType = 13;
+                returnType = NVFlex::DT_STONE_CONCRETE;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "brick"))
-                returnType = 12;
+                returnType = NVFlex::DT_STONE_BRICK;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Ceramic"))
-                returnType = 6;
+                returnType = NVFlex::DT_GLASS_CERAMIC;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "metal"))
-                returnType = 8;
+                returnType = NVFlex::DT_METAL;
         } else if (_strnicmp("Stone", nifName, 5) == 0) {
-            returnType = 11;
+            returnType = NVFlex::DT_STONE;
             if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Brick"))
-                returnType = 12;
+                returnType = NVFlex::DT_STONE_BRICK;
             else if (BSstristr_BGSModelMaterialSwap(BSFixedString_QString(matName), "Concrete"))
-                returnType = 13;
+                returnType = NVFlex::DT_STONE_CONCRETE;
         } else if (_strnicmp("Wood", nifName, 4) == 0) {
-            returnType = 15;
+            returnType = NVFlex::DT_WOOD;
         }
     } else {
         printf("UNKNOWN NIF %s : %s\n", nifName, BSFixedString_QString(matName));

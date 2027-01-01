@@ -239,7 +239,7 @@ BSEventNotifyControl MusicEventSink::MusicEventSink_ProcessEvent(const BSMusicEv
             uint32_t index = MusicQueue.Find(type);
             if (index != 0xffffffff && type->IsRemovalQueued()) {
                 aEvt.pMusicType->uiFlags &= ~BSIMusicType::MST_REMOVAL_QUEUED;
-                if (aEvt.pMusicType->eTypeStatus == 3 || aEvt.pMusicType->eTypeStatus == 4) {
+                if (aEvt.pMusicType->eTypeStatus == BSIMusicTrack::MS_FINISHING || aEvt.pMusicType->eTypeStatus == BSIMusicTrack::MS_FINISHED) {
                     aEvt.pMusicType->DoFinish(true);
                     aEvt.pMusicType->DoPrepare();
                 }

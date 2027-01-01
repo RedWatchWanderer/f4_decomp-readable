@@ -407,7 +407,7 @@ void TESObjectWEAP::EjectShellCasing(
         return;
     }
 
-    Actor* pActor = (arSource.cFormType == 0x41) ? static_cast<Actor*>(&arSource) : nullptr;
+    Actor* pActor = (arSource.cFormType == ACHR_ID) ? static_cast<Actor*>(&arSource) : nullptr;
     TESAmmo* pAmmo = pActor ? pActor->GetCurrentAmmo(aEquipIndex) : pWeap->QAmmo(arWeapon.QInstanceData());
     if (!pAmmo || pAmmo->QShellCasing().GetModelLength() == 0 || Main_iSceneIsComplex != 0)
     {
@@ -1519,7 +1519,7 @@ void TESObjectWEAP::Fire(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, TESO
         return;
 
     // only actor references (form type 0x41, ACHR_ID) have a process, a combat controller and ammunition
-    Actor* pactor = apSource->cFormType == 0x41 ? static_cast<Actor*>(apSource) : 0;
+    Actor* pactor = apSource->cFormType == ACHR_ID ? static_cast<Actor*>(apSource) : 0;
     bool bisPlayer = apSource->QIsPlayer();
     AIProcess* pactorAIProcess = pactor ? pactor->pCurrentProcess : 0;
     TESAmmo* pammo = apAmmo ? apAmmo : (pactor ? pactor->GetCurrentAmmo(aEquipIndex) : arWeapon->QAmmo(arWeapon.QInstanceData()));

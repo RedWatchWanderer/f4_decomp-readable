@@ -258,7 +258,7 @@ void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 ap
 	if (apActor)
 	{
 	TESForm* v0 = arEquippedItem->Item_pObject;
-	if (arEquippedItem->Item_pObject->cFormType == 0x19)
+	if (arEquippedItem->Item_pObject->cFormType == SPEL_ID)
 	{
 	unsigned __int64 u102 = arEquippedItem->pEquipSlot;
 	ActorEquipManager_UnequipSpell_BGSEquipSlot(auiArg0, apActor, v0, arEquippedItem->pEquipSlot);
@@ -597,7 +597,7 @@ ActorEquipManager::CanEquip(Actor &arActor,
   const BGSInventoryItem *item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arhItem.id);
   if (item) {
     const BGSInventoryItem::Stack *pstack = item->GetStackAt(auiStackID);
-    if (pstack && item->object && item->object->GetFormType() != 0x2c) {
+    if (pstack && item->object && item->object->GetFormType() != AMMO_ID) {
       BGSKeywordForm *pbaseKeywords = BGSKeywordForm::GetFormAsKeywordForm(item->object);
       bool inPowerArmor = PowerArmor::QActorInPowerArmor(arActor);
       if (pstack->IsEquipped())
@@ -609,7 +609,7 @@ ActorEquipManager::CanEquip(Actor &arActor,
         result = kKeyword;
       TESBoundObject *object = item->object;
       switch (item->object->GetFormType()) {
-      case 0x1d: {
+      case ARMO_ID: {
         TESObjectARMO *armor = FormCast<TESObjectARMO>(object);
         bool bitemIsPowerArmorArmor = pstack->HasKeyword(PowerArmor_GetArmorKeyword(), pbaseKeywords);
         if (!inPowerArmor) {
@@ -624,13 +624,13 @@ ActorEquipManager::CanEquip(Actor &arActor,
         }
         break;
       }
-      case 0x23: {
+      case MISC_ID: {
         TESObjectMISC *misc = FormCast<TESObjectMISC>(object);
-        if (misc->GetFormType() == 0x23 && misc->IsFlag7())
+        if (misc->GetFormType() == MISC_ID && misc->IsFlag7())
           result = kMiscFlagged;
         break;
       }
-      case 0x2b: {
+      case WEAP_ID: {
         TESObjectWEAP *weapon = FormCast<TESObjectWEAP>(object);
         const TESObjectWEAP::InstanceData *pweapdata =
             reinterpret_cast<const TESObjectWEAP::InstanceData *>(
@@ -639,7 +639,7 @@ ActorEquipManager::CanEquip(Actor &arActor,
           result = kPowerArmorBlocked;
         break;
       }
-      case 0x30:
+      case ALCH_ID:
         if (ActorUtils::IsIncorrectHealObject(*object, arActor))
           result = kFail;
         break;
@@ -3383,7 +3383,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (UnequipFormTypeFunctor_operator_call(arFunctor, it.p) != 1)
+            if (UnequipFormTypeFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
     }

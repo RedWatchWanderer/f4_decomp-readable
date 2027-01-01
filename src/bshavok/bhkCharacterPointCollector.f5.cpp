@@ -11,6 +11,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141e1b0e0  bshavok/bhkCharacterPointCollector.cpp:76
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -44,7 +45,7 @@ struct hknpCollisionResult {
   };
   hknpCollisionResult() { clear(); }
   void clear() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_position.setZero();
     m_normal.setZero();

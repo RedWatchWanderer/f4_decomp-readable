@@ -361,7 +361,7 @@ bool Script::RemoveItemFunction(const SCRIPT_PARAMETER* apParameters, const char
         static_cast<BGSListForm*>(pform)->ForEachInList(func);
     }
 
-    Actor* actor = (apRefObject->cFormType == 0x41) ? static_cast<Actor*>(apRefObject) : 0;
+    Actor* actor = (apRefObject->cFormType == ACHR_ID) ? static_cast<Actor*>(apRefObject) : 0;
     for (TESBoundObject* item : removeA) {
         int iActualCount = icount;
         if (actor) {

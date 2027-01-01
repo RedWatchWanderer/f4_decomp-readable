@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <new>
 #include "shared/Input.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142697730
 extern void* bnet_UgcChunkedUploadCompletionRequest_ENDPOINT;
@@ -47,7 +48,7 @@ UgcChunkedUploadCompletionRequest::UgcChunkedUploadCompletionRequest(
     void* uploadId,
     void* checksum,
     void* callback)
-    : HttpRequestBase(6, context, bnet_UgcChunkedUploadCompletionRequest_ENDPOINT, 1, callback, false) {
+    : HttpRequestBase(bnet::Ugc, context, bnet_UgcChunkedUploadCompletionRequest_ENDPOINT, 1, callback, false) {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddUserToken_InternalUser(this, url);

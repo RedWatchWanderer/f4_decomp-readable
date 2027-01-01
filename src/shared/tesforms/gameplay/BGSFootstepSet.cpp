@@ -11,6 +11,8 @@
 #include "shared/PointerEntry.h"
 #include "types/BGSFootstep.h"
 #include "types/BGSImpactDataSet.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -750,7 +752,7 @@ enum class ENUM_FORM_ID;
 // src: BGSFootstepSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSFootstepSetFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x73);
+    return static_cast<ENUM_FORM_ID>(FSTS_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_GetFormID
 
@@ -774,7 +776,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSFootstepSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSFootstepSetFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectCategory
 
@@ -798,7 +800,7 @@ enum class OBJECT_TYPE;
 // src: BGSFootstepSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSFootstepSetFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x4a);
+    return static_cast<OBJECT_TYPE>(OBJECT_FOOTSTEPSET);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_GetObjectType
 

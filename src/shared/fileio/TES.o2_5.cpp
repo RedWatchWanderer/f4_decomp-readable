@@ -9,6 +9,7 @@
 #include "shared/CFilter.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140105270  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -727,7 +728,7 @@ struct hknpCollisionResult
 
     __forceinline void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();

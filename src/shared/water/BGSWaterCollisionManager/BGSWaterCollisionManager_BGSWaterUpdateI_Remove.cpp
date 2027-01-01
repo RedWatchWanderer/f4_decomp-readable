@@ -249,7 +249,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Remove(hknpBodyId aBodyId, hknpB
                         spref->pLoadedData->pCurrentWaterType = nullptr;
                     }
                     TESObjectREFR* pRefr = spref;
-                    Actor* pActor = pRefr->cFormType == 65 ? static_cast<Actor*>(pRefr) : nullptr;
+                    Actor* pActor = pRefr->cFormType == ACHR_ID ? static_cast<Actor*>(pRefr) : nullptr;
                     if (pActor)
                     {
                         TaskQueueInterface* pTaskQueue = TaskQueueInterface_pInstance;

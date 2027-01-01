@@ -5,6 +5,8 @@
 #include "havok_base.h"
 #include "shared/hkbEventProperty.h"
 #include "types/hkbBindableCollector.h"
+#include "enums/BSCyclicBlendTransitionGenerator_CurrentBlendMode.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141f63e60  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:138
 extern unsigned long hkMonitorStream_m_instance;
@@ -78,7 +80,7 @@ static float MaxBlendRateTimeMultiplier = 3.0f;
 void BSCyclicBlendTransitionGenerator::update(const hkbContext& arContext, float afTimestep)
 {
     hkMonitorStream::getInstance().timer("TtBSCyclicBlendTransitionGenerator::update");
-    if (m_currentMode != 1 && m_currentMode != 4 && m_pBlenderGenerator->m_type == 3) {
+    if (m_currentMode != BSCyclicBlendTransitionGenerator_CurrentBlendMode::MODE_FROZEN && m_currentMode != BSCyclicBlendTransitionGenerator_CurrentBlendMode::MODE_LOCKED && m_pBlenderGenerator->m_type == HKB_NODE_TYPE_BLENDER_GENERATOR) {
         hkbBlenderGenerator* active = GetActiveBlenderFromTemplate(arContext, m_pBlenderGenerator);
         if (active->m_flags & hkbBlenderGenerator::FLAG_PARAMETRIC_BLEND) {
             active->m_blendParameter = m_fBlendParameter;
@@ -96,8 +98,8 @@ void BSCyclicBlendTransitionGenerator::update(const hkbContext& arContext, float
             if (end < start) end += 1.0f;
             float nextWeight = hkMath::clamp((m_fBlendParameter - start) / (end - start), 0.0f, 1.0f);
             float previousWeight = 1.0f - nextWeight;
-            if (m_currentMode == 0) {
-                m_currentMode = 2;
+            if (m_currentMode == BSCyclicBlendTransitionGenerator_CurrentBlendMode::MODE_DEFAULT) {
+                m_currentMode = BSCyclicBlendTransitionGenerator_CurrentBlendMode::MODE_BLENDING;
                 for (int i = 0; i < active->m_children.getSize(); ++i) {
                     float weight = i == previous ? previousWeight : i == next ? nextWeight : 0.0f;
                     active->m_children[m_sortedChildren[i]]->m_weight = weight;

@@ -5475,7 +5475,7 @@ public:
 };
 
 int BGSActionData::Scaleform_Formatter_GetParentRef() {
-    return 0;
+    return Scaleform::Formatter::prNone;
 }
 
 // @f4 0x1421b85d0  Scaleform/kernel/sf_locale.h:54

@@ -8,6 +8,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "hkbContext.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141edee70  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.cpp:17
 namespace ns_hkbGetWorldFromModelModifier_ctor {
@@ -36,7 +37,7 @@ public:
 
 hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier()
 {
-    hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x4d);
+    hkbNode_ctor_hkbNodeType(this, (hkbNodeType)HKB_NODE_TYPE_GET_WORLD_FROM_MODEL_MODIFIER);
     m_enable_m_bool = (uint8_t)0x1;
     ((void**)this)[0] = hkbGetWorldFromModelModifier_vftable;
     m_translationOut.unk00 = g_vectorfConstants_2_m128_f32_0;

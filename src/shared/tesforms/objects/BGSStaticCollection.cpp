@@ -58,6 +58,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -6643,7 +6645,7 @@ enum class ENUM_FORM_ID;
 // src: BGSStaticCollection factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSStaticCollectionFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x25);
+    return static_cast<ENUM_FORM_ID>(SCOL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSStaticCollection_37_GetFormID
 
@@ -6712,7 +6714,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSStaticCollection factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSStaticCollectionFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_INVALID);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_GetObjectCategory
 
@@ -6739,7 +6741,7 @@ enum class OBJECT_TYPE;
 // src: BGSStaticCollection factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSStaticCollectionFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x45);
+    return static_cast<OBJECT_TYPE>(OBJECT_STATICCOLLECTION);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_GetObjectType
 

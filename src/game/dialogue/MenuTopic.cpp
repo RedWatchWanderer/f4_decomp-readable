@@ -618,7 +618,7 @@ public:
   bool ChangeGunState(GUN_STATE);
 };
 inline Actor *TESObjectREFR::AsActor() {
-  return cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
+  return cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
 }
 class PlayerCharacter : public Actor {
 public:

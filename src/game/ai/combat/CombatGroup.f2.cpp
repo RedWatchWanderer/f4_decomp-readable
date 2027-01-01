@@ -29,6 +29,8 @@
 #include "types/CombatDialogueManager.h"
 #include "types/BGSWorldLocation.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSContainer.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x141024ba0  game/ai/combat/CombatGroup.cpp:446
 namespace ns_CombatSearchLocation_GetModifiedScore {
@@ -1303,7 +1305,7 @@ void CombatGroup::UpdateSearchLocations()
         if (rLocation.TimeStamp.IsValid() && rLocation.GetScore() >= fCombatSearchLocationRemoveScoreThreshold.uValue.f)
         {
             SearchLocationAssignedFunctor functor = { rLocation };
-            bool bAssigned = ForEachActiveMemberT(functor, false) != 0;
+            bool bAssigned = ForEachActiveMemberT(functor, false) != BSContainer::Stop;
             SearchLocations[i].SetAssigned(bAssigned);
         }
         else
@@ -1530,7 +1532,7 @@ TESObjectREFR *CombatGroup::FindSearchDoor(Actor *apMember,
   BGSWorldLocation memberWorldLoc = apMember->GetWorldLocation();
   float closest = afMaxDistance * afMaxDistance;
   TESObjectREFR *result = 0;
-  bool highProcess = Actor_GetProcessLevel(apMember) == 0;
+  bool highProcess = Actor_GetProcessLevel(apMember) == PROCESS_TYPE_HIGH;
   for (unsigned i = 0; i < SearchTeleportDoors.size; ++i) {
     const CombatSearchDoor &door = SearchTeleportDoors[i];
     NiPointer<TESObjectREFR> spdoor;
@@ -1761,7 +1763,7 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
             Actor* const pMember = spmember.pPtr;
             if (pMember)
             {
-                if (Actor_GetProcessLevel(pMember) == 0)
+                if (Actor_GetProcessLevel(pMember) == PROCESS_TYPE_HIGH)
                 {
                     DetectionState* pState = pMember->RequestDetectionState(sptarget, DETECTION_PRIORITY_COMBAT);
                     if (apCombatTarget->DetectionLevel.Merge(pState ? pState->DetectionLevel : DetectionLevels()))
@@ -1775,7 +1777,7 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
                 }
                 else
                 {
-                    DetectionLevels levels = (Actor_GetProcessLevel(sptarget) != 0 && IsWithinShareRange(pMember, sptarget))
+                    DetectionLevels levels = (Actor_GetProcessLevel(sptarget) != PROCESS_TYPE_HIGH && IsWithinShareRange(pMember, sptarget))
                                                  ? DetectionLevels(100, 100)
                                                  : DetectionLevels();
                     if (apCombatTarget->DetectionLevel.Merge(levels))

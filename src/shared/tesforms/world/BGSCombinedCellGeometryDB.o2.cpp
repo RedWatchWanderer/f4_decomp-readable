@@ -22,6 +22,7 @@
 #include "TESForm.h"
 #include "types/BSThread.h"
 #include "shared/IOTask.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x140370730  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
@@ -1257,7 +1258,7 @@ struct Obj {
 
 extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* apGeom)
 {
-    int eresult = 0;
+    int eresult = BSVisit::Continue;
     if (self->unk34 != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
         void* ptri = vtbl->func50(apGeom);
@@ -1266,7 +1267,7 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
         }
     }
     if (self->unk34 == 6) {
-        eresult = 1;
+        eresult = BSVisit::Stop;
     }
     return eresult;
 }

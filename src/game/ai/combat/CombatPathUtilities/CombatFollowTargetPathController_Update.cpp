@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "types/BSNavmeshInfo.h"
 #include "ActorState.h"
+#include "enums/COMBAT_STANCE.h"
 
 extern float AITimer_fTimer;
 extern const float fCombatFollowTargetUpdateTime_uValue_str;
@@ -319,7 +320,7 @@ void CombatFollowTargetPathController::Update(CombatPath* apPath)
             {
                 bool actorCombat = (pactor->nStance == 1);
                 if (btargetCrouching != actorCombat)
-                    CombatController_ChangeStance(pactor->pCombatController, btargetCrouching ? 2 : 1);
+                    CombatController_ChangeStance(pactor->pCombatController, btargetCrouching ? COMBAT_STANCE_CROUCH : COMBAT_STANCE_NORMAL);
             }
 
             bool btargetAiming = Flags.TestBit(1) && static_cast<int>(ptarget->nWeaponState) >= 3;

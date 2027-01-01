@@ -10806,7 +10806,7 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, uint64_t arg2)
     localState1.value4 = 0;
     BSTEventSource_InventoryInterface_CountChangedEvent_Notify((value10 + 8), reinterpret_cast<uintptr_t>(&localState1));
     InventoryInterface_Handle_dtor(reinterpret_cast<uintptr_t>(&localState2));
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140ede440

@@ -39,6 +39,9 @@
 #include "types/PipboySpecialMenu.h"
 #include "types/PipboyStatsMenu.h"
 #include "types/PipboyWorkshopMenu.h"
+#include "enums/HUDColorTypes.h"
+#include "enums/PipboyManager_PipboyScreenEffectTriggerType.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x140b92f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMenu_lambda_3917b636_operator_call {
@@ -304,7 +307,7 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
     ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, apThis, &apThis->m40, "PipboyMenu", "root1.Menu_mc", 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, apThis, &apThis->m40, "PipboyMenu", "root1.Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&apThis->pFilterHolder__Myptr, &apThis->m20);
     {
       __declspec(align(8)) Object3* sub2 = (Object3*)&apThis->m70;
@@ -321,7 +324,7 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
           *p = value21;
       }
     }
-    GameMenuBase_SetUpButtonBar(apThis, apThis->pFilterHolder__Myptr, "ButtonHintBar_mc", 2);
+    GameMenuBase_SetUpButtonBar(apThis, apThis->pFilterHolder__Myptr, "ButtonHintBar_mc", GAMEPLAY_HUD_COLOR);
     apThis->ucDepthPriority = 8;
     SendHUDMessage_PushHudMode((HUDMode_QPipboy()));
     PlayerCamera_SetAllowAutoVanityMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
@@ -337,7 +340,7 @@ void* PipboyMenu_ctor(PipboyMenu* apThis, void* unusedArg2)
     PipboyRenderAreaPowerArmor.m8 = 0.15f;
     PipboyRenderAreaPowerArmor.mc = 0.85f;
     PipboyManager_AddMenuToPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, apThis, &PipboyRenderArea, &PipboyRenderAreaPowerArmor);
-    PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, 9);
+    PipboyDataManager_RegisterSink(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, &apThis->m240, PipboyDataManager::PLAYER_INFO);
     apThis->PerformFastTravelCheck = !TESObjectREFR_GetInterior(pPlayer_2) && PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6;
     uint32_t tmp4;
     tmp4 = 0;
@@ -2174,7 +2177,7 @@ void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
     *((self + 0x25A)) = abShow;
     PipboyMenu_RefreshCursor(self);
     char* value2 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-    PipboyManager_TriggerScreenEffect(value2, 3);
+    PipboyManager_TriggerScreenEffect(value2, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
 }
 
 // @f4 0x140b960f0  game/interface/menus/PipboyMenu.cpp:153

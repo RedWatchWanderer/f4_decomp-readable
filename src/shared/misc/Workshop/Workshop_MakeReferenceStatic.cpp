@@ -201,7 +201,7 @@ public:
   void EvaluatePackage(bool, bool);
 };
 static inline Actor *AsActor(TESObjectREFR &ref) {
-  return ref.cFormType == 0x41 ? static_cast<Actor *>(&ref) : 0;
+  return ref.cFormType == ACHR_ID ? static_cast<Actor *>(&ref) : 0;
 }
 class NiCollisionObject;
 class NiAVObject {

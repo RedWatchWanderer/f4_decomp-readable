@@ -68,6 +68,8 @@
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
 #include "NiAVObject.h"
+#include "enums/Explosion_Flags.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fa9b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_3917b636_operator_call {
@@ -2185,7 +2187,7 @@ void Explosion::UpdateAudioLifetime()
     BSTArray_ForEach_lambda_6b8bcab9(&SoundHandleA, &visitor);
     if (bready)
     {
-        uiFlags |= 0x200;
+        uiFlags |= Explosion_Flags::SOUND_TEST_DONE;
         uint64_t longest = 0;
         TrackedItem** item = SoundHandleA.begin();
         TrackedItem** end = SoundHandleA.end();
@@ -5529,7 +5531,7 @@ struct hknpCollisionResult {
   BodyInfo m_queryBodyInfo, m_hitBodyInfo;
   unsigned m_queryType, m_hitResult;
   __forceinline void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_position.setZero();
     m_normal.setZero();

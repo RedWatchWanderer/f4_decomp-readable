@@ -19,6 +19,8 @@
 #include "types/BGSKeyword.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/AMMO_DATA.h"
+#include "enums/HitData_Flag.h"
+#include "enums/WEAPON_TYPE.h"
 
 // src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
 inline void* operator new(size_t aSize)
@@ -690,7 +692,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 
 	bool bCanQueue = (weapon.pObject == 0 && pammo == 0)
 		|| (weapon.pObject != 0 && ((pammo != 0 && iInventoryAmmoTotal > (int)uiQueuedAmmoUsed) || (unsigned int)(static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType + 1) <= 7));
-	int iGroup = MapCategoryToGroup(weapon.pObject != 0 ? static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType : 0);
+	int iGroup = MapCategoryToGroup(weapon.pObject != 0 ? static_cast<TESObjectWEAP*>(weapon.pObject)->WeaponData.eType : WEAPON_HAND_TO_HAND);
 	if (!bCanQueue)
 	{
 		SendHUDMessage::ShowHUDMessage(sNoAmmo_uValue_str, 0, true, true);
@@ -795,7 +797,7 @@ void VATSMenuPrivate::VatsMenuObj::QueueAction()
 			if (ActionPoints_IsAttackAction(actionInfo.eAction))
 			{
 				HitData& rHitData = spCommand->hitData;
-				rHitData.uiFlags |= 0x3000;
+				rHitData.uiFlags |= HitData_Flag::HD_IGNORE_CRITICAL | HitData_Flag::HD_PREDICT_DAMAGE;
 				rHitData.InitializeHitData(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>(spCommand));
 			}
 			BSTSingletonSDMBase_pinstanceS_VATS->QueueAction(*spCommand);

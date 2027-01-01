@@ -587,14 +587,14 @@ public:
     {
         static AlchemyItem* Acquire(AlchemyItem* apPtr)
         {
-            if (apPtr && apPtr->IsCreated() && apPtr->cFormType == 0x30)
+            if (apPtr && apPtr->IsCreated() && apPtr->cFormType == ALCH_ID)
                 BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->IncrementRef(apPtr);
             return apPtr;
         }
 
         static void Release(AlchemyItem* apPtr)
         {
-            if (apPtr && apPtr->IsCreated() && apPtr->cFormType == 0x30)
+            if (apPtr && apPtr->IsCreated() && apPtr->cFormType == ALCH_ID)
                 BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->DecrementRef(apPtr);
         }
     };

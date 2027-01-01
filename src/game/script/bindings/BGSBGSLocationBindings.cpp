@@ -23,6 +23,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocationRefType.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413aa5f0  game/script/bindings/BGSBGSLocationBindings.cpp:28
 namespace ns_GameScript_mem_Location_AddLinkedLocation {
@@ -62,7 +63,7 @@ void GameScript_mem_Location_AddLinkedLocation(ScriptVirtualMachine* apVM, uint3
     reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->PostCachedErrorToLogger(*reinterpret_cast<const BSScript::ICachedErrorMessage*>(&message), auiStackID, (BSScript::ErrorLogger::Severity)2);
     BSFixedString_dtor(&name);
     BSScript_ICachedErrorMessage_dtor(&message);    } else if (!arg2) {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint(apVM, "Cannot link locations with None Keyword", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_40_uint(apVM, "Cannot link locations with None Keyword", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     } else {
         BGSLocation_AddLocationLink(apSelf, arg1, arg2);
     }
@@ -223,7 +224,7 @@ bool mem_Location_IsLinkedLocation(IVirtualMachine* apVM, unsigned int auiStackI
     }
     else if (arg2 == nullptr)
     {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(apVM, "Cannot evaluate links for None Keyword", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_39_uint(apVM, "Cannot evaluate links for None Keyword", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     else
     {
@@ -2557,7 +2558,7 @@ extern ScriptObjectRef_1413ade50* BSScript_Variable_AsObjectReference(const void
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType_1413ade50(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x5)
@@ -3341,7 +3342,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSLocation, void, bool>::Callback callback, bool arg1,
@@ -3628,7 +3629,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -4015,7 +4016,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "enums/Umbra_OcclusionBuffer_ErrorCode.h"
 
 // @f4 0x1428abab0
 namespace ns_Umbra_OcclusionBuffer_clear {
@@ -95,10 +96,10 @@ int Umbra_OcclusionBuffer_getBuffer(void* ctx, void* arg2, const WorkConfig* cfg
         ctx = reinterpret_cast<void*>((reinterpret_cast<uintptr_t>(ctx) + 15) & ~static_cast<uintptr_t>(15));
     }
     if (!arg2) {
-        return 4;
+        return Umbra::OcclusionBuffer_ErrorCode::ERROR_INVALID_POINTER;
     }
     if (!static_cast<WorkContext*>(ctx)->initialized) {
-        return 5;
+        return Umbra::OcclusionBuffer_ErrorCode::ERROR_EMPTY_BUFFER;
     }
 
     WorkConfig defaultCfg;

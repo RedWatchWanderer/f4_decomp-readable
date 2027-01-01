@@ -10,6 +10,7 @@
 #include "shared/OwnerStandIn.h"
 #include "NiAVObject.h"
 #include "fields/BGSTerrainNode.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407c5010  shared/distantterrain/BGSTerrainNode.cpp:134
 namespace ns_BGSTerrainNode_dtor {
@@ -858,7 +859,7 @@ void BGSTerrainNode::SetMapMode()
 {
     // Land LOD: show this node's chunk when it is at the map-mode level, otherwise hide the previous one.
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedTerrainLOD && !IsLandRequested()) {
-        if (!spLand && BGSBtrDB_Demand(spLand, this, GetLODCellSize(), sX, sY) == 1) {
+        if (!spLand && BGSBtrDB_Demand(spLand, this, GetLODCellSize(), sX, sY) == ::BSResource::EC_NOT_EXIST) {
             flags = (flags & ~0xeu) | 0x10;
         }
         if (spLand && spLand->IsLoaded()) {
@@ -871,7 +872,7 @@ void BGSTerrainNode::SetMapMode()
 
     // Object LOD, the same way.
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedObjectMapLOD && !AreObjectsRequested()) {
-        if (!spObjects && BGSBtoDB_Demand(spObjects, this, GetLODCellSize(), sX, sY) == 1) {
+        if (!spObjects && BGSBtoDB_Demand(spObjects, this, GetLODCellSize(), sX, sY) == ::BSResource::EC_NOT_EXIST) {
             flags = (flags & ~0xe0u) | 0x100;
         }
         if (spObjects && spObjects->IsLoaded()) {
@@ -1141,7 +1142,7 @@ void BGSTerrainNode::LoadMapData()
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedTerrainLOD && !IsLandRequested() && !MapChunkHandle) {
         if (ChunkHandle) {
             BSResource_Replicate_BGSTerrainChunk(MapChunkHandle, ChunkHandle);
-        } else if (BGSBtrDB_Request(MapChunkHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == 1) {
+        } else if (BGSBtrDB_Request(MapChunkHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == ::BSResource::EC_NOT_EXIST) {
             uiNodeState = (uiNodeState & ~0xeu) | 0x10;
         }
     }
@@ -1150,7 +1151,7 @@ void BGSTerrainNode::LoadMapData()
     if (GetLODCellSize() == BGSTerrainNode_Settings_uLockedObjectMapLOD && !AreObjectsRequested() && !MapBlockHandle) {
         if (BlockHandle && BlockHandle->IsLoaded()) {
             BSResource_Replicate_BGSDistantObjectBlock(MapBlockHandle, BlockHandle);
-        } else if (BGSBtoDB_Request(MapBlockHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == 1) {
+        } else if (BGSBtoDB_Request(MapBlockHandle, this, GetLODCellSize(), sBaseCellX, sBaseCellY) == ::BSResource::EC_NOT_EXIST) {
             uiNodeState = (uiNodeState & ~0xe0u) | 0x100;
         }
     }

@@ -167,10 +167,10 @@ BSResource::ErrorCode BSResource::LooseFileLocation::RenameFile(char const* apSo
     }
 
     switch (BSSystemFile::RenameFile(sourcePath, destPath, true)) {
-    case 0: return kNone;
-    case 1: return kFileError;
-    case 2: return kNotExist;
-    case 4: return kInvalidPath;
+    case BSSystemFile::EC_NONE: return kNone;
+    case BSSystemFile::EC_INVALID_FILE: return kFileError;
+    case BSSystemFile::EC_NOT_EXIST: return kNotExist;
+    case BSSystemFile::EC_INVALID_PATH: return kInvalidPath;
     default: return kFileError;
     }
 }
@@ -206,13 +206,13 @@ int LooseFileLocation::BSResource_LooseFileLocation_DeleteFileA(const char* apSo
         ++write;
     }
     switch (BSSystemFile_DeleteFileA(path)) {
-    case 0:
+    case BSSystemFile::EC_NONE:
         return 0;
-    case 1:
+    case BSSystemFile::EC_INVALID_FILE:
         return 3;
-    case 2:
+    case BSSystemFile::EC_NOT_EXIST:
         return 1;
-    case 4:
+    case BSSystemFile::EC_INVALID_PATH:
         return 2;
     default:
         return 3;
@@ -540,13 +540,13 @@ int Folder::BSResource_LooseFileLocation_DoDelete(void* apPath)
     BSResource_TranslatedPath_TranslatePath(apPath, path.path + BSFixedString_QLength(&name), &path.first, &path.second);
     switch (BSSystemFile_DeleteFileA(path.path))
     {
-    case 0:
+    case BSSystemFile::EC_NONE:
         return 0;
-    case 1:
+    case BSSystemFile::EC_INVALID_FILE:
         return 3;
-    case 2:
+    case BSSystemFile::EC_NOT_EXIST:
         return 1;
-    case 4:
+    case BSSystemFile::EC_INVALID_PATH:
         return 2;
     default:
         return 3;
@@ -3830,7 +3830,7 @@ BufferResult BSResource_StreamBuffer_BSResource_LooseFileSBTraits_LockAtWrite(Bu
         if (distance) {
           BSSystemFile *file = stream->file;
           result = recordStatus(
-              file, BSSystemFile_DoSeek(file, distance, 1, stream->position));
+              file, BSSystemFile_DoSeek(file, distance, ::BSSystemFile::SM_CUR, stream->position));
           if (result == Success && within) {
             FilePosition bytes = 0;
             result = BSResource_LooseFileSBTraits_ReadAt(stream, stream->file, stream->buffer,

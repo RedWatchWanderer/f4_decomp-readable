@@ -38,6 +38,8 @@
 #include "types/hknpEventHandlerInput.h"
 #include "types/hknpEvent.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/DEBUGTEXT_LOCATION.h"
+#include "enums/OBSTACLE_TASK_TYPE.h"
 
 // @f4 0x140757450  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:472
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -359,7 +361,7 @@ void NavMeshObstacleManager::OnDoorOpen(TESObjectREFR* apDoorRef)
 
     unsigned int id = apDoorRef->GetFormID();
     TESBoundObject* object = apDoorRef->GetObjectReference();
-    if (object->cFormType == 0x20) {
+    if (object->cFormType == DOOR_ID) {
         if (!(static_cast<TESObjectDOOR*>(object)->cFlags & 0x10))
             AddObstacleForReference(apDoorRef);
         if (!ClosedDoorMap.HasKey(id))
@@ -691,7 +693,7 @@ void NavMeshObstacleManager::OnDoorClose(TESObjectREFR* apDoorRef)
 
     unsigned int id = apDoorRef->GetFormID();
     TESBoundObject* object = apDoorRef->GetObjectReference();
-    if (object->cFormType == 0x20) {
+    if (object->cFormType == DOOR_ID) {
         if (!(static_cast<TESObjectDOOR*>(object)->cFlags & 0x10))
             RemoveObstacleForReference(apDoorRef);
         if (!OpenDoorMap.HasKey(id))
@@ -1230,12 +1232,12 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
 {
     apText->Print(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Background Tasks:");
     for (uint32_t i = 0; i < BackgroundTasks.size; ++i)
-        BackgroundTasks[i]->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(0), apText);
+        BackgroundTasks[i]->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
     apText->SkipLine(static_cast<DEBUGTEXT_LOCATION>(0), 3);
     apText->Print(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Next Batch:");
     DebugTextPrinterFunctor ftor(apText);
     for (BSTHashMap<unsigned int, ObstacleTaskData*, BSTDefaultScatterTable>::iterator it = CurrentNavMeshTaskMap.begin(), itEnd = CurrentNavMeshTaskMap.end(); it != itEnd; ++it)
-        it->second->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(0), apText);
+        it->second->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
     apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Current Navmeshes:");
     if (tes_2->GetCurrentCell()) {
         int cellx;
@@ -2843,7 +2845,7 @@ void NavMeshObstacleManager::ProcessRemovedDoors()
                 BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator itEnd3 = obst->NavmeshInfoA.iend();
                 BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::iterator& iter3 = it3;   // Q14: the walk goes through a reference
                 for (; iter3 != itEnd3; ++iter3)
-                    GetTaskForNavMesh(*iter3)->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(0x40));
+                    GetTaskForNavMesh(*iter3)->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_REMOVE_DOOR));
             }
             ClosedDoorMap.RemoveAt(doorId);
         } else {
@@ -3471,7 +3473,7 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int aiRefID, T
             if (spObstacle->bLarge) {
                 for (uint32_t j = 0; j < spObstacle->NavmeshInfoA.size; ++j) {
                     BSNavmeshInfo* pInfo = spObstacle->NavmeshInfoA[j];
-                    GetTaskForNavMesh(pInfo)->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(0x21));
+                    GetTaskForNavMesh(pInfo)->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE));
                 }
                 spObstacle->NavmeshInfoA.Free();
             }
@@ -3494,7 +3496,7 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int aiRefID, T
                 BSTArray<NiPointer<NavMesh>, BSScrapArrayAllocator>::iterator& iter = it;   // Q14: the walk goes through a reference
                 for (; iter != itEnd; ++iter) {
                     NiPointer<NavMesh> spNavmesh = *iter;
-                    GetTaskForNavMesh(spNavmesh->QNavmeshInfo())->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(0x11));
+                    GetTaskForNavMesh(spNavmesh->QNavmeshInfo())->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE));
                     AddUnique(spObstacle->NavmeshInfoA, spNavmesh->QNavmeshInfo());
                 }
             }
@@ -4474,7 +4476,7 @@ void NavMeshObstacleManager::ReallyAddObstaclesForReference(TESObjectREFR* apRef
             BSTArray<NiPointer<NavMesh>, BSScrapArrayAllocator>::iterator& iter = it;   // Q14: the walk goes through a reference
             for (; iter != itEnd; ++iter) {
                 NiPointer<NavMesh> spNavmesh = *iter;
-                GetTaskForNavMesh(spNavmesh->QNavmeshInfo())->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(0x10));
+                GetTaskForNavMesh(spNavmesh->QNavmeshInfo())->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_ADD_OBSTACLE));
                 AddUnique(spObstacle->NavmeshInfoA, spNavmesh->QNavmeshInfo());
             }
         }
@@ -4841,7 +4843,7 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned int aiFo
             RemoveFirstEqualFast(ObstaclesUpdateA, spObstacle);
             if (spObstacle->NavmeshInfoA.size) {
                 for (uint32_t j = 0; j < spObstacle->NavmeshInfoA.size; ++j)
-                    GetTaskForNavMesh(spObstacle->NavmeshInfoA[j])->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(0x20));
+                    GetTaskForNavMesh(spObstacle->NavmeshInfoA[j])->AddOperation(spObstacle, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE));
                 spObstacle->NavmeshInfoA.Free();
             }
         }
@@ -6430,7 +6432,7 @@ BSContainer::ForEachResult ClosedDoorFunctor::NavMeshObstacleManager_lambda_3e74
                 BSTArray<NiPointer<NavMesh>, BSScrapArrayAllocator>::iterator itEnd = navmeshes.iend();
                 BSTArray<NiPointer<NavMesh>, BSScrapArrayAllocator>::iterator& iter = it;   // Q14: the walk goes through a reference
                 for (; iter != itEnd; ++iter) {
-                    pManager->GetTaskForNavMesh((*iter)->QNavmeshInfo())->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(0x30));
+                    pManager->GetTaskForNavMesh((*iter)->QNavmeshInfo())->AddOperation(obst, static_cast<OBSTACLE_TASK_TYPE>(OBSTACLE_TASK_TYPE_ADD_DOOR));
                     AddUnique(obst->NavmeshInfoA, (*iter)->QNavmeshInfo());
                 }
             }

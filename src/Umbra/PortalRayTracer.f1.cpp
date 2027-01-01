@@ -3,6 +3,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include <emmintrin.h>
+#include "enums/Umbra_Query_ErrorCode.h"
 
 // @f4 0x142907ea0
 namespace ns_Umbra_PortalRayTracer_init {
@@ -203,13 +204,13 @@ namespace Umbra {
 int32_t PortalRayTracer::initStartCell(StartCell* outCell) {
     CellLocation loc = m_context->findCell(m_cameraPos);
     if (loc.tile == -1 || loc.cell == -1) {
-        return 5;
+        return ::Umbra::Query_ErrorCode::ERROR_OUTSIDE_SCENE;
     }
 
     MappedTile mappedTile;
     ns_Umbra_PortalRayTracer_init::Umbra_QueryContext_mapTile_MappedTile(m_context, &mappedTile, loc.tile);
     if (mappedTile.tile->objectCount == 0) {
-        return 3;
+        return ::Umbra::Query_ErrorCode::ERROR_INVALID_ARGUMENT;
     }
 
     m_tileMetric = mappedTile.tile->getMetric();
@@ -233,7 +234,7 @@ int32_t PortalRayTracer::initStartCell(StartCell* outCell) {
         rasterizer.clearDepth = 0.0f;
     }
 
-    return 0;
+    return ::Umbra::Query_ErrorCode::ERROR_OK;
 }
 
 } // namespace Umbra

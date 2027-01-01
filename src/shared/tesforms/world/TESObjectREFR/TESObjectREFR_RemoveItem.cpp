@@ -435,7 +435,7 @@ static __forceinline ObjectRefHandle GetHandle(TESObjectREFR* apRef) {
 
 static __forceinline bool IsFemaleWithDistinctModel(TESObjectREFR* apOwner, TESObjectREFR* apDroppedRef) {
     TESBoundObject* pbase = apOwner->data.pObjectReference;
-    if (pbase->cFormType == 0x2d && TESActorBase_GetSex(static_cast<TESNPC*>(pbase)) == 1) {
+    if (pbase->cFormType == NPC__ID && TESActorBase_GetSex(static_cast<TESNPC*>(pbase)) == SEX_FEMALE) {
         TESBipedModelForm* pbiped = dynamic_cast<TESBipedModelForm*>(apDroppedRef->data.pObjectReference);
         if (pbiped && TESBipedModelForm_GetWorldTESModel_SEX(pbiped, SEX_FEMALE) != TESBipedModelForm_GetWorldTESModel_SEX(pbiped, SEX_MALE))
             return true;
@@ -573,7 +573,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         IsOnlyEquippedStack onlyFunctor(pstack, bonlyStack);
                         pitem->ForEachStack(onlyFunctor);
                         if (bonlyStack) {
-                            Actor* pactor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+                            Actor* pactor = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
                             if (pactor) {
                                 {
                                     BGSObjectInstance instance(arData.pObject, 0);
@@ -609,7 +609,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                                     ExtraDataList_SetStartingWorldOrCellForRef(spextra, spdroppedRef);
                             }
                             TESObjectCELL* pcell = pParentCell;
-                            Actor* pactor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+                            Actor* pactor = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
                             if ((!TESObjectREFR_GetHasOwner(spdroppedRef) && pcell && TESObjectCELL_GetOwner(pcell) && (bplayer || (pactor && !TESObjectCELL_IsActorCellOwner(pcell, pactor)))) ||
                                 IsFemaleWithDistinctModel(this, spdroppedRef))
                                 TESObjectREFR_SetOwner(spdroppedRef, data.pObjectReference);
@@ -622,7 +622,7 @@ ObjectRefHandle TESObjectREFR::RemoveItem(RemoveItemData& arData) {
                         spextra->RemoveExtra(0x95);
                         if (arData.eReason == IRR_STEALING && !TESContainer_IsGold(arData.pObject)) {
                             TESForm* powner;
-                            Actor* pactor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+                            Actor* pactor = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
                             if (pactor) {
                                 powner = ExtraDataList_GetLevCreaOriginalBase(spExtraList);
                                 if (!powner)

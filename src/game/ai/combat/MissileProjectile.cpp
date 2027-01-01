@@ -107,7 +107,7 @@ MissileProjectile::MissileProjectile()
 {
     Assign(DismemberedLimbOffset, NiPoint3_ZERO);
     spModelCollision = 0; eImpactResult = IR_NONE; bWaitingToInitialize3D = false; bDeferProcessImpale = false;
-    cFormType = 0x42;
+    cFormType = PMIS_ID;
 }
 }   // namespace ns_MissileProjectile_ctor
 
@@ -1079,7 +1079,7 @@ void MissileProjectile::Initialize3D()
     BGSProjectile* base = GetProjectileBase();
     if ((static_cast<uint8_t>(base->flags >> 8) & 1) != 0 && impactsSize != 0)
     {
-        if (eImpactResult == 3 || eImpactResult == 4)
+        if (eImpactResult == IR_IMPALE || eImpactResult == IR_STICK)
         {
             TESObjectREFR* spcollidee = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(impactsData->collideeHandle, spcollidee);
@@ -1096,12 +1096,12 @@ void MissileProjectile::Initialize3D()
         }
     }
 
-    if (eImpactResult == 4)
+    if (eImpactResult == IR_STICK)
     {
         ProcessStick();
     }
 
-    if (eImpactResult == 2 || eImpactResult == 4)
+    if (eImpactResult == IR_BOUNCE || eImpactResult == IR_STICK)
     {
         if (bWaitingToInitialize3D || (static_cast<uint8_t>(pSaveLoadGame->flags >> 1) & 1) != 0)
         {

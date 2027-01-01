@@ -148,7 +148,7 @@ public:
 GrenadeProjectile::GrenadeProjectile(const ProjectileLaunchData& arLaunchData) : Projectile(arLaunchData)
 {
     bCollisionGroupReset = false;
-    cFormType = 0x44;
+    cFormType = PGRE_ID;
     MagicCaster* pcaster = DetermineMagicCaster();   // the caster the shot came from, a call result used twice (the PDB lists no such local)
     BGSProjectile* pProjectileBase = GetProjectileBase();   // the projectile form, a call result used for the flag test and the proximity (the PDB lists no such local)
     if (pProjectileBase->IsFlagSet(BGSProjectile::EXPLOSION_ALT_TRIGGER) && pProjectileBase->Data.explosionProximity > 0.0f && pcaster) {

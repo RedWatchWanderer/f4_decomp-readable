@@ -16,6 +16,15 @@ class BSFixedString;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing
 {
 public:
+    // src: PC_PDB_2019
+    enum PATH_FOLLOWER_STATE
+    {
+        PATH_FOLLOWER_STATE_IDLE,
+        PATH_FOLLOWER_STATE_FOLLOWING_VIRTUAL_PATH,
+        PATH_FOLLOWER_STATE_PATH_COMPLETE,
+        PATH_FOLLOWER_STATE_PATH_INTERRUPTED,
+    };
+
     virtual ~MovementAgentPathFollowerVirtual();
     virtual void UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &);
     virtual void ClearPath();

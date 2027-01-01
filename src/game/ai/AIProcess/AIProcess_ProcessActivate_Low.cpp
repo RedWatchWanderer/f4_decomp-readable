@@ -12,6 +12,7 @@
 #include "types/HighProcessData.h"
 #include "types/PACKAGE_DATA.h"
 #include "types/PACK_SCHED_DATA.h"
+#include "enums/PTYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -306,7 +307,7 @@ enum PROCESS_TYPE
 // The form as an actor, or null when it is not one.
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 // Tests one bit of a flag word by its number.
@@ -368,7 +369,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
     PackageTarget* ptarg = pPackage->pPackTarg;
     if (ptarg->GetTargType() == PACK_TARG_TYPE_REF || ptarg->GetTargType() == PACK_TARG_TYPE_ALIAS)
         iNumberItemsActivate = 0;
-    if (pPackage->PackData.cPackType == 9 && !pPackage->IsActorAtLocation(apActor, false, 300.0f, false))
+    if (pPackage->PackData.cPackType == PTYPE_AMBUSH && !pPackage->IsActorAtLocation(apActor, false, 300.0f, false))
         AddToProcedureIndexRunning(apActor, -2);
 
     float fRadius = CurrentPackage.pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
@@ -448,7 +449,7 @@ bool AIProcess::ProcessActivate_Low(Actor* apActor, bool abInterateindex)
         TESObjectREFR_ActivateRef(sptarget, apActor, 0, 1, false, false, false);
         return true;
     }
-    if (pPackage->PackData.cPackType == 2) {
+    if (pPackage->PackData.cPackType == PTYPE_ESCORT) {
         apActor->pCurrentProcess->AddToProcedureIndexRunning(apActor, 2);
         return true;
     }

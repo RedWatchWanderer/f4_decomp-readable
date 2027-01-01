@@ -142,7 +142,7 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
         return;
     BSScrapArray<InteractionUtils::InteractionData> actionIdlesA(8);
     TESObjectREFR* pRef = arspRef;
-    Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+    Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
     if (pActor) {
         if (apTargetRef) {
             TESRace* pRace = pActor->pRace;

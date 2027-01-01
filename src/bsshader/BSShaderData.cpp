@@ -37,6 +37,7 @@
 #include "enums/Json.h"
 #include "types/BSShaderManager.h"
 #include "types/BSShaderTextureSet.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1427bd630  bsshader/BSShaderData.cpp:265
 namespace ns_BSShaderData_ctor {
@@ -1917,7 +1918,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     if (tileU)
         eClampMode = (btileV ? 1u : 0u) + 2;
     else
-        eClampMode = btileV ? 1u : 0u;
+        eClampMode = btileV ? BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_WRAP_T : 0u;
 
     if (Json_Value_isMember_jsoncpp_2(root, U_OFFSET_JSON_NAME))
         UVoffset_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(root, U_OFFSET_JSON_NAME));
@@ -1932,14 +1933,14 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     const char* pblend = ReadText(root, val, ALPHA_BLEND_MODE_JSON_NAME, BLEND_MODE_NONE);
     bAlphaBlend = pblend && *pblend && _stricmp(pblend, BLEND_MODE_NONE) != 0;
     if (_stricmp(pblend, BLEND_MODE_STANDARD) == 0) {
-        eAlphaSrcBlendMode = 6;
-        eAlphaDestBlendMode = 7;
+        eAlphaSrcBlendMode = NiAlphaProperty::ALPHA_SRCALPHA;
+        eAlphaDestBlendMode = NiAlphaProperty::ALPHA_INVSRCALPHA;
     } else if (_stricmp(pblend, BLEND_MODE_ADDITIVE) == 0) {
-        eAlphaSrcBlendMode = 6;
-        eAlphaDestBlendMode = 0;
+        eAlphaSrcBlendMode = NiAlphaProperty::ALPHA_SRCALPHA;
+        eAlphaDestBlendMode = NiAlphaProperty::ALPHA_ONE;
     } else if (_stricmp(pblend, BLEND_MODE_MULTIPLICATIVE) == 0) {
-        eAlphaSrcBlendMode = 4;
-        eAlphaDestBlendMode = 1;
+        eAlphaSrcBlendMode = NiAlphaProperty::ALPHA_DESTCOLOR;
+        eAlphaDestBlendMode = NiAlphaProperty::ALPHA_ZERO;
     }
 
     ucAlphaTestRef = static_cast<uint8_t>(ReadInteger(root, val, ALPHA_TEST_REF_JSON_NAME, 128));
@@ -2188,7 +2189,7 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* apTarget)
     uint8_t shaderData[0x1e0];
     BSShaderData_ctor(shaderData);
     void* p = BSFixedString_QString(reinterpret_cast<uint8_t*>(psprop) + 0x10);
-    if (BSMaterialDB_Demand(p, shaderData, 0) == 0) {
+    if (BSMaterialDB_Demand(p, shaderData, 0) == BSResource::EC_NONE) {
         BSShaderData_ApplyMaterialData(shaderData, apTarget, 0);
     }
     BSShaderData_dtor(shaderData);

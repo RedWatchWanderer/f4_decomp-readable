@@ -4433,7 +4433,7 @@ void BSTValueEventSink_QuickContainerStateEvent_OnEventReceived();
 int BSTValueEventSink_QuickContainerStateEvent_ProcessEvent()
 {
     BSTValueEventSink_QuickContainerStateEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a8e9e0  bscore/BSTGlobalEvent.h:123

@@ -347,7 +347,7 @@ void NiPosData::SetAnim(void* pkKeys, unsigned int uiNumKeys, int eType)
     {
         m_uiNumKeys = 0;
         m_pkKeys = 0;
-        m_eType = 0;
+        m_eType = NiAnimationKey::NOINTERP;
         m_ucKeySize = 0;
         return;
     }

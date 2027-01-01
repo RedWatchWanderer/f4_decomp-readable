@@ -1,6 +1,7 @@
 // Functions of bnet/UgcListFeaturedContentRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/BNetHttpResponse.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14263c740
 namespace ns_bnet_UgcListFeaturedContentRequest_ctor_Ugc_ListFeaturedParams {
@@ -74,7 +75,7 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
         const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(::bnet::Ugc, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
@@ -156,7 +157,7 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const Session* apSession, const char* apEndpoint,
         const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(::bnet::Ugc, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
@@ -237,7 +238,7 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const char* apBody, const Session* apSession,
         const char* apEndpoint, const UgcListFeaturedContentOptions& akOptions, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(::bnet::Ugc, apSession, BuildUrl(apSession, apEndpoint, akOptions).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);
@@ -320,7 +321,7 @@ namespace bnet
 
     UgcListFeaturedContentRequest::UgcListFeaturedContentRequest(const char* apBody, const Session* apSession,
         const char* apEndpoint, const UgcContentListCallback& akCallback) :
-        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(6, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
+        HttpRequestUgcContentList_bnet_HttpRequest_ctor_UgcContent(::bnet::Ugc, apSession, BuildUrl(apSession, apEndpoint, GetCurrentPlatform()).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);

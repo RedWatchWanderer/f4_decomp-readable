@@ -27,6 +27,7 @@
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
+#include "types/WorkbenchMenuBase.h"
 
 // @f4 0x140be9ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -1092,9 +1093,9 @@ void WorkbenchMenuBase::WorkbenchMenuBase_SetHighlightMode(int32_t aeMode)
     if (p3DRenderer) {
         uint32_t state = 0;
         if (spWorkbenchRef) {
-            if (eHighlightMode == 0) {
+            if (eHighlightMode == ::WorkbenchMenuBase::Highlight_ModMenu) {
                 state = 4;
-            } else if (eHighlightMode == 1) {
+            } else if (eHighlightMode == ::WorkbenchMenuBase::Highlight_All) {
                 state = 5;
             }
         }
@@ -1829,7 +1830,7 @@ namespace BSTArrayInternal {
 struct InventoryItemFunctor {
 	static bool Matches(const TESBoundObject* apObject)
 	{
-		return apObject && apObject->cFormType == 0x23 && apObject->GetFlag(7);
+		return apObject && apObject->cFormType == MISC_ID && apObject->GetFlag(7);
 	}
 
 	bool operator()(const BGSInventoryItem& arLeft, const BGSInventoryItem& arRight) const

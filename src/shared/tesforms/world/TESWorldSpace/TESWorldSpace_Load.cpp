@@ -133,7 +133,7 @@ protected:
 bool TESWorldSpace::Load(TESFile *apFile)
 {
     MemoryContext kContext(0x68);
-    if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != 0x4a)
+    if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != WRLD_ID)
         return false;
     if (TESFile_GetMaster(apFile))
         CreateOffsetData(apFile)->uiFileOffset = apFile->uiFileOffset;
@@ -353,7 +353,7 @@ bool TESWorldSpace::Load(TESFile *apFile)
             LvlDataCellWidthY = ptemp[3];
             unsigned int uiSize = LvlDataCellWidthY * LvlDataCellWidthX;
             pLvlDataCellA = static_cast<unsigned char *>(MemoryManager::Instance().Allocate(uiSize, 0, false));
-            if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == 0x56454c57) {
+            if (TESFile_NextChunk(apFile) && TESFile_GetTESChunk(apFile) == WLEV_ID) {
                 if (apFile->m_actualChunkSize != uiSize)
                     memset(pLvlDataCellA, 0, uiSize);
                 TESFile_GetChunkData_uint(apFile, pLvlDataCellA, uiSize);

@@ -13,6 +13,7 @@
 #include "fields/hkbCharacterControllerModifier.h"
 #include "shared/hkbSpatialQueryInterface.h"
 #include "types/hkbPhysicsInterface.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ecda60  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.cpp:30
 namespace ns_hkbCharacterControllerModifier_ctor {
@@ -48,7 +49,7 @@ public:
 
 hkbCharacterControllerModifier::hkbCharacterControllerModifier()
 {
-    hkbNode_ctor_hkbNodeType(this, (hkbNodeType)0x42);
+    hkbNode_ctor_hkbNodeType(this, (hkbNodeType)HKB_NODE_TYPE_CHARACTER_CONTROLLER_MODIFIER);
     m_enable_m_bool = (uint8_t)0x1;
     ((void**)this)[0] = hkbCharacterControllerModifier_vftable;
     m_controlData.unk00 = (uint32_t)0x3f800000;
@@ -292,7 +293,7 @@ public:
 hkbCharacterControllerModifier::hkbCharacterControllerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag)
 {
     if (flag.m_finishing)
-        m_type = 0x42;
+        m_type = HKB_NODE_TYPE_CHARACTER_CONTROLLER_MODIFIER;
 }
 
 // @f4 0x141ecdd90  Havok/behavior/behavior/modifier/charactercontroller/hkbCharacterControllerModifier.h:67

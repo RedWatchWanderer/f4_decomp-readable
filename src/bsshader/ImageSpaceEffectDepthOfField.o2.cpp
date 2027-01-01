@@ -4,6 +4,7 @@
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "types/ImageSpaceTexture.h"
+#include "enums/ImageSpaceEffectDepthOfField_DepthOfFieldMode.h"
 
 // @f4 0x1428d0890  bsshader/ImageSpaceEffectDepthOfField.cpp:53
 namespace ns_ImageSpaceEffectDepthOfField_dtor {
@@ -241,7 +242,7 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
     const float ffarnear = ffar * nearPlane;
     const uint32_t emode = settings & 3;
     const float fblurfront = emode > 1 ? 0.0f : 1.0f;
-    const float fblurback = (emode == 0 || emode == 2) ? 1.0f : 0.0f;
+    const float fblurback = (emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_FRONT_BACK || emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_BACK) ? 1.0f : 0.0f;
     const float fnosky = (settings & 4) > 0 ? 1.0f : 0.0f;
     const float fmindistance = fdepth - frange;
     const float fmaxdistance = frange + fdepth;
@@ -276,9 +277,9 @@ bool ImageSpaceEffectDepthOfField_UpdateParams(ImageEffect* effect, const ImageS
         stage->shaders.entries[i]->enabled = false;
     Stage* composite;
     if (effect->mode->masked)
-        composite = emode == 2 ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
+        composite = emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_BACK ? ImageSpaceManager_pInstance->effects[95] : ImageSpaceManager_pInstance->effects[87];
     else
-        composite = emode == 2 ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];
+        composite = emode == ImageSpaceEffectDepthOfField_DepthOfFieldMode::DOF_BACK ? ImageSpaceManager_pInstance->effects[94] : ImageSpaceManager_pInstance->effects[86];
     effect->stages.SetAt(2, composite);
     return true;
 }

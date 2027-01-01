@@ -931,7 +931,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
     {
     if (apTargetRef != nullptr)
     {
-        Actor *target = apTargetRef->cFormType == 65 ? (Actor *)apTargetRef : nullptr;
+        Actor *target = apTargetRef->cFormType == ACHR_ID ? (Actor *)apTargetRef : nullptr;
 
 
             if (target != nullptr && this->pSpell->vtable->GetDelivery(this->pSpell) == 2
@@ -946,7 +946,7 @@ void Projectile::CastSpell(TESObjectREFR *apTargetRef, const NiPoint3 *arHitLoca
 
                 TESObjectREFR *m_pObject = spshooter.m_pObject;
                 Actor *shooter = nullptr;
-                if (m_pObject != nullptr && m_pObject->cFormType == 65)
+                if (m_pObject != nullptr && m_pObject->cFormType == ACHR_ID)
                     shooter = (Actor *)m_pObject;
 
 
@@ -1267,7 +1267,7 @@ public:
   AIProcess *pCurrentProcess;
 };
 inline Actor *AsActor(TESObjectREFR *obj) {
-  return obj ? (obj->cFormType == 65 ? static_cast<Actor *>(obj) : 0) : 0;
+  return obj ? (obj->cFormType == ACHR_ID ? static_cast<Actor *>(obj) : 0) : 0;
 }
 class BGSProjectile : public TESBoundObject {
 public:

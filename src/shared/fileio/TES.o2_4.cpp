@@ -12,6 +12,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "TESObjectREFR.h"
 #include "types/INIPrefSettingCollection.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1400f41d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -233,7 +234,7 @@ void BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(Target* target);
 int CollectReferences_operator_call(Target** slot)
 {
     BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(*slot);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140108300  shared/fileio/TES.cpp:10735
@@ -408,7 +409,7 @@ int CollectEligibleEntry(BSTArrayHeapAllocator* allocator, Entry* entry)
             new (static_cast<Entry**>(allocator->data) + index) Entry*(entry);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140108430  shared/fileio/TES.cpp:8458
@@ -589,7 +590,7 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferenceP
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140108730  shared/fileio/TES.cpp:1064
@@ -622,7 +623,7 @@ int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h)
         Markers* m = (Markers *)((TESObjectREFR *)h->ref)->Get3D();
         (*(SetFn**)m)[45](m, self->flag);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401087a0

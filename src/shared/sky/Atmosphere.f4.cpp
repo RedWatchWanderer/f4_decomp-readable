@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "types/BSFogProperty.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140644a50  shared/sky/Atmosphere.cpp:86
 namespace ns_Atmosphere_Init {
@@ -272,7 +273,7 @@ void Atmosphere::Init(NiNode* apSkyRoot, BSFogProperty* apFog)
 
     ModelHandle handle;
     BSModelDB::ArgsType kArgs;
-    if (BSModelDB_Demand_BSResource("Meshes\\Sky\\Atmosphere.nif", handle, kArgs) == 0)
+    if (BSModelDB_Demand_BSResource("Meshes\\Sky\\Atmosphere.nif", handle, kArgs) == ::BSResource::EC_NONE)
     {
         NiAVObject* pObject = static_cast<ModelEntry*>(handle.pEntry)->pData;
         if (pObject)

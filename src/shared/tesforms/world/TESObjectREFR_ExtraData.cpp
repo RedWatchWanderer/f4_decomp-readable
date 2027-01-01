@@ -66,6 +66,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "hknpCollisionTypes.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14047ba30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_ExtraData_lambda_3917b636_operator_call {
@@ -317,7 +318,7 @@ bool TESObjectREFR::HasUsersOtherThan(Actor* apOtherThanThis, bool abIgnoreReser
       ExtraDataList* list = spExtraList;
       ReadGuard guard = { &list->ExtraRWLock };
       BSReadWriteLock_LockForRead(guard.pLock);
-      BSExtraData* extra = BaseExtraList_GetExtraData(&list->ExtraData, 0x7e);
+      BSExtraData* extra = BaseExtraList_GetExtraData(&list->ExtraData, EXTRA_RESERVEDMARKERS);
       if (guard.pLock)
         BSReadWriteLock_UnlockRead(guard.pLock);
       reservation = extra;
@@ -390,7 +391,7 @@ void Target::Fn() {
         }
         Sub100* s = sub100;
         AutoWriteLock guard(&s->lock);
-        BaseExtraList_RemoveExtra_uchar(s->unk08, 0x12);
+        BaseExtraList_RemoveExtra_uchar(s->unk08, EXTRA_USEDMARKERS);
     }
 }
 }   // namespace ns_TESObjectREFR_FreeUpAllMarkers
@@ -1022,7 +1023,7 @@ float TESObjectREFR::GetRadioMaxWeakSignalDistance()
     void* pextra;
     {
         LockGuard guard(&holder->lock);
-        pextra = BaseExtraList_GetExtraData(&holder->field08, 0x64);
+        pextra = BaseExtraList_GetExtraData(&holder->field08, EXTRA_RADIO_DATA);
     }
 
     if (pextra != NULL)
@@ -1199,7 +1200,7 @@ void TESObjectREFR::RemoveAnimSound(const uint64_t* arSoundKey)
         ReadGuard guard;
         guard.lock = list->lock;
         BSReadWriteLock_LockForRead(guard.lock);
-        pextra = (ExtraSet*)BaseExtraList_GetExtraData(list->extras, 0xcf);
+        pextra = (ExtraSet*)BaseExtraList_GetExtraData(list->extras, EXTRA_ANIM_SOUNDS);
         if (guard.lock)
             BSReadWriteLock_UnlockRead(guard.lock);
     }
@@ -1211,7 +1212,7 @@ void TESObjectREFR::RemoveAnimSound(const uint64_t* arSoundKey)
         if (BSTScatterTableKernel_ConditionalRemoveAt_ExtraAnimSounds((char*)pextra + 0x20, pextra->entries, crc, arSoundKey, &out))
         {
             if (pextra->capacity - pextra->freeCount == 0)
-                ExtraDataList_RemoveExtra_uchar(spExtraList, 0xcf);
+                ExtraDataList_RemoveExtra_uchar(spExtraList, EXTRA_ANIM_SOUNDS);
         }
     }
 }
@@ -1835,7 +1836,7 @@ float TESObjectREFR::GetTimeLeft()
             {
                 ReadLockGuard guard = { &list->lock };
                 BSReadWriteLock_LockForRead(guard.lock);
-                extra = BaseExtraList_GetExtraData(list->baseList, 0x27);
+                extra = BaseExtraList_GetExtraData(list->baseList, EXTRA_TIMELEFT);
                 if (guard.lock)
                     BSReadWriteLock_UnlockRead(guard.lock);
             }
@@ -2065,7 +2066,7 @@ void* TESObjectREFR::GetOwnerRawForm()
         if (!powner)
         {
             BGSEncounterZone* base = baseForm;
-            if (!(base && (base->cFormType == 0x2a || base->cFormType == 0x37)))
+            if (!(base && (base->cFormType == FURN_ID || base->cFormType == TERM_ID)))
             {
                 uint8_t type = base->cFormType;
                 if (!(type == 0x1b || type == 0x20 || type == 0x31))
@@ -3614,7 +3615,7 @@ void ExtraDataList_SetModRank(void*, uint32_t) throw();
 void TESObjectREFR::TESObjectREFR_CalcLooseModRank()
 {
     TESBoundObject* c = data_pObjectReference;
-    if (c->cFormType == 0x23 && (bool)((c->iFormFlags >> 7) & 1))
+    if (c->cFormType == MISC_ID && (bool)((c->iFormFlags >> 7) & 1))
     {
         void* pmod = TESObjectMISC_GetDefaultMod(c);
         if (pmod)
@@ -4344,7 +4345,7 @@ void** TESObjectREFR::GetLocRefTypeArray()
     ReferenceData* data = spExtraList;
     ReadLockScope scope;
     scope.Enter(&data->extras.lock);
-    ExtraRecord* pextralrt = BaseExtraList_GetExtraData(&data->extras, 0x8b);
+    ExtraRecord* pextralrt = BaseExtraList_GetExtraData(&data->extras, EXTRA_LOCATIONREFTYPE);
     scope.Leave();
     return pextralrt ? &pextralrt->value : 0;
 }
@@ -4817,13 +4818,13 @@ void ExtraDataList_SetAcousticParent(void*, Object5);
 
 void TESObjectREFR::SetAcousticParent(Object5 aParentSpace)
 {
-    if (data_pObjectReference != 0 && data_pObjectReference->cFormType == 0x12)
+    if (data_pObjectReference != 0 && data_pObjectReference->cFormType == SOUN_ID)
     {
         Object3* tmp = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&aParentSpace, &tmp);
         Object3* spref = tmp;
         Object6* value5 = (Object6*)spref;
-        if (spref != 0 && spref->me0 != 0 && spref->me0->cFormType == 0x13)
+        if (spref != 0 && spref->me0 != 0 && spref->me0->cFormType == ASPC_ID)
         {
             ExtraDataList_SetAcousticParent(spExtraList_pPtr, aParentSpace);
         }

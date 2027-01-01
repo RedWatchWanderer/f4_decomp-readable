@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "types/BGSKeyword.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c79ea0  game/magic/PeakValueModifierEffect.cpp:115
 namespace ns_PeakValueModifierEffect_FindListPosition {
@@ -150,9 +151,9 @@ void PeakValueModifierEffect::FindListPosition() {
     pinsertAfter->spNext.assign(this);
     spNext.assign(next);
   } else {
-    uiFlags |= 0x400;
+    uiFlags |= ::ActiveEffect::IS_PEAK_LIST_HEAD;
     if (poldHead) {
-      poldHead->uiFlags &= ~0x400u;
+      poldHead->uiFlags &= ~::ActiveEffect::IS_PEAK_LIST_HEAD;
       ActiveEffect_UpdateEffect(poldHead, 0.0f);
       spNext.assign(poldHead);
     }

@@ -14,6 +14,7 @@
 #include "fields/hkbGeneratorTransitionEffect.h"
 #include "hkbContext.h"
 #include "types/hkbBlendCurveUtils.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x1418d3000  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffect.cpp:83
 namespace ns_hkbGeneratorTransitionEffect_ctor {
@@ -110,7 +111,7 @@ public:
 };
 
 hkbGeneratorTransitionEffect::hkbGeneratorTransitionEffect()
-    : hkbTransitionEffect((hkbNodeType)0x31), m_transitionGenerator(), m_blendInDuration(0.0f), m_blendOutDuration(0.0f), m_syncToGeneratorStartTime(), m_timeInTransition(0.0f), m_duration(0.0f), m_effectiveBlendInDuration(0.0f), m_effectiveBlendOutDuration(0.0f), m_toGeneratorState(), m_echoTransitionGenerator(), m_toGeneratorSelfTransitionMode(), m_justActivated(), m_updateActiveNodes(), m_stage()
+    : hkbTransitionEffect((hkbNodeType)HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT), m_transitionGenerator(), m_blendInDuration(0.0f), m_blendOutDuration(0.0f), m_syncToGeneratorStartTime(), m_timeInTransition(0.0f), m_duration(0.0f), m_effectiveBlendInDuration(0.0f), m_effectiveBlendOutDuration(0.0f), m_toGeneratorState(), m_echoTransitionGenerator(), m_toGeneratorSelfTransitionMode(), m_justActivated(), m_updateActiveNodes(), m_stage()
 {
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_ctor

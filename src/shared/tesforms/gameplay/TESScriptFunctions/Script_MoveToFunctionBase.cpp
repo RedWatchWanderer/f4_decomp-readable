@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "NiTransform.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class TESWorldSpace;
 
@@ -223,10 +224,10 @@ void Script::MoveToFunctionBase(TESObjectREFR *apMoveRef, TESObjectREFR *apTarge
       loc.hFurnitureRef = furniture;
       pPlayer_2->RequestPositionPlayer(loc);
     }
-  } else if (Actor *actor = apMoveRef->cFormType == 65 ? static_cast<Actor *>(apMoveRef) : 0) {
+  } else if (Actor *actor = apMoveRef->cFormType == ACHR_ID ? static_cast<Actor *>(apMoveRef) : 0) {
     Actor_WarpTo(actor, position, rotation.z, 0, pCell, world, true, false, false);
   } else {
-    if (!Dispatch(apMoveRef)->Get3D(apMoveRef) && apMoveRef->spExtraList.pPtr->HasExtra(60))
+    if (!Dispatch(apMoveRef)->Get3D(apMoveRef) && apMoveRef->spExtraList.pPtr->HasExtra(EXTRA_SAVED_HAVOK_DATA))
       TESObjectREFR_MoveHavokSaveData(apMoveRef, position, rotation);
     TESObjectREFR_SetLocationOnReference(apMoveRef, position);
     TESObjectREFR_SetAngleOnReference(apMoveRef, rotation);

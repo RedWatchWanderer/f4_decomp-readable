@@ -603,7 +603,7 @@ bool ConeProjectile::CheckLOS(TESObjectREFR* apCollidee, bhkWorld* apWorld, cons
     CFilter aFilter(0x60000);
     Actor* apActor = 0;
     if (apCollidee)
-        apActor = apCollidee->cFormType == 0x41 ? (Actor*)apCollidee : 0;
+        apActor = apCollidee->cFormType == ACHR_ID ? (Actor*)apCollidee : 0;
     if (apActor && apActor->GetCharController())
     {
         aFilter.uiFilter = ((bhkNPCollisionObject*)apActor->GetCharController())->GetCollisionFilterInfo().usGroup << 16;

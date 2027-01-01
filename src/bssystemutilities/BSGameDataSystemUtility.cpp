@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <new>
+#include "enums/BSResource.h"
 
 // @f4 0x14292b870  bssystemutilities/BSGameDataSystemUtility.cpp:81
 namespace ns_BSGameDataSystemUtility_dtor {
@@ -624,7 +625,7 @@ void ReadInCCList()
 
     StreamPtr spstream;
     spstream.pPtr = nullptr;
-    if (BSResource_GetOrCreateStream(pCCListFilename, &spstream, false, nullptr) == 0)
+    if (BSResource_GetOrCreateStream(pCCListFilename, &spstream, false, nullptr) == BSResource::EC_NONE)
     {
         Stream* pPtr = spstream.pPtr;
         AddRef(&pPtr->uiFlags);

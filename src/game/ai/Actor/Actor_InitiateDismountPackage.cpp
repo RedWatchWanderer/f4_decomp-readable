@@ -10,6 +10,7 @@
 #include <new>
 #include "types/ActorMover.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/COL_LAYER.h"
 extern BSFixedString fsjumpStateSC;
 extern unsigned int S93_Actor;
 extern void __cdecl atexit_Actor_InitiateDismountPackage_fsjumpStateSC();
@@ -88,7 +89,7 @@ public:
     bool QNoCollision() const { return ((uiFilter >> 15) & 1) != 0; }
     void SetNoCollision(bool abSet)
     {
-        if (GetLayer() == 0x1e)
+        if (GetLayer() == L_CHARCONTROLLER)
         {
             if (abSet)
                 uiFilter |= 0x8000;
@@ -787,7 +788,7 @@ bool Actor::InitiateDismountPackage()
                                 checkGoodType.bCheckHitTolerance = true;
                                 CFilter filter = pcontroller->bhkNPCollisionObject_GetCollisionFilterInfo();
                                 bool bRestoreNoCollision;   // assigned on each path
-                                if (filter.GetLayer() == 0x1e)
+                                if (filter.GetLayer() == L_CHARCONTROLLER)
                                     bRestoreNoCollision = filter.QNoCollision();
                                 else
                                     bRestoreNoCollision = false;

@@ -886,7 +886,7 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(const void* arFunctor, const N
 
                     TESObjectCELL* cell = cells->Get(static_cast<unsigned int>(row), column)->pCell;
                     if (cell != 0)
-                        if (cell->cCellState == 8)
+                        if (cell->cCellState == TESObjectCELL::CS_ATTACHED)
                             result = PlayerCharacter_lambda_09d1b657_operator_call(&context, cell);
                     ++column;
                 } while (column < cells->iDimension);
@@ -957,7 +957,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
         result = r;
         if (r == BSContainer::kContinue) {
             TESObjectCELL* pskyCell = GetSkyCell();
-            if (pskyCell && pskyCell->cCellState == 8) {
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 VisitCell(pskyCell);
                 result = r;
             }

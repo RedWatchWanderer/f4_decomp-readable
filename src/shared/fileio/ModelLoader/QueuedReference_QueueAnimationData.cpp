@@ -245,7 +245,7 @@ class BipedPtr : public BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCo
 };
 
 static __forceinline Actor *AsActor(TESObjectREFR *ref) {
-    return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 
 // src: PC_PDB_2019 0x1400e2a30

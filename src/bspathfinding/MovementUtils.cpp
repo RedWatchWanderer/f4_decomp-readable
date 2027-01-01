@@ -11,6 +11,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include "NiMatrix3.h"
+#include "enums/Movement_SPEED_DIRECTION.h"
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
@@ -259,8 +260,8 @@ float ComputeCurrentSpeedForDirection(const NiPoint3 &arDirectionVector, float a
       else
         fNorm = fWalk;
     }
-    int xDir = arDirectionVector.x >= 0.0f ? 1 : 0;
-    int yDir = arDirectionVector.y < 0.0f ? 3 : 2;
+    int xDir = arDirectionVector.x >= 0.0f ? ::Movement::RIGHT : 0;
+    int yDir = arDirectionVector.y < 0.0f ? ::Movement::BACK : ::Movement::FORWARD;
     float fSpeedX;
     if (fNorm <= 1.0f)
       fSpeedX = fNorm * arCurrentMaxSpeeds.speeds[xDir][1];

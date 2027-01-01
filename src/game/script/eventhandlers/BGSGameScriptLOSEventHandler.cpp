@@ -28,6 +28,7 @@
 #include "enums/BSContainer.h"
 #include "BSScript_IVirtualMachine.h"
 #include "types/GameScript_Internal_LOSEventData.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14132fd00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptLOSEventHandler_lambda_3917b636_operator_call {
@@ -470,7 +471,7 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
     tmp.b = ((unsigned char(*)(LOSEventData*))apThis->vtbl[2])(apThis);
     if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
+        if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != BSStorageDefs::NONE)
         {
             goto fail;
         }
@@ -488,7 +489,7 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
     tmp.q = ((unsigned __int64(*)(IVMSaveLoadInterface*, StreamBuffer*))aSaveLoadInterface->vtbl[8])(aSaveLoadInterface, apThis->pObject);
     if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(&arStorage, 8) != 0)
+        if (BSStorage_PrepareStreamBuffer(&arStorage, 8) != BSStorageDefs::NONE)
         {
             goto fail;
         }
@@ -514,7 +515,7 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arSt
     tmp.b = apThis->eEventType;
     if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
+        if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != BSStorageDefs::NONE)
         {
             goto fail;
         }
@@ -4186,7 +4187,7 @@ public:
 // Virtual slot 2 of the event data vtable; always reports zero.
 int GameScript::Internal::LOSDetectionEventData::LOSType()
 {
-    return 0;
+    return ::GameScript::Internal::LOSEventData::DATA_TYPE_DETECTION;
 }
 }   // namespace ns_GameScript_Internal_LOSDetectionEventData_LOSType
 
@@ -4194,7 +4195,7 @@ int GameScript::Internal::LOSDetectionEventData::LOSType()
 // src: reasoned - constant getter
 int GameScript_Internal_LOSDirectEventData_LOSType()
 {
-    return 1;
+    return GameScript::Internal::LOSEventData::DATA_TYPE_DIRECT;
 }
 
 // @f4 0x141335ba0  game/script/eventhandlers/BGSGameScriptLOSEventHandler.cpp:68

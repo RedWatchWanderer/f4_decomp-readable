@@ -16,6 +16,8 @@
 #include "types/ContainerItemExtra.h"
 #include "types/LEVELED_OBJECT.h"
 #include "types/TESLeveledList.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14031e180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_3917b636_operator_call {
@@ -75,7 +77,7 @@ extern "C" TESLevSpell* TESLevSpell_ctor(TESLevSpell* self)
     TESLeveledList_ctor(&self->vtable68);
     self->vtable = &TESLevSpell_vftable_TESBoundObject;
     self->vtable68 = &TESLevSpell_vftable_TESLeveledList;
-    self->cFormType = 0x55;
+    self->cFormType = LVSP_ID;
     TESForm_SetInitialized(self, true);
     return self;
 }
@@ -1118,7 +1120,7 @@ enum class ENUM_FORM_ID;
 // src: TESLevSpell factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESLevSpellFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x55);
+    return static_cast<ENUM_FORM_ID>(LVSP_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESLevSpell_85_GetFormID
 
@@ -1158,7 +1160,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESLevSpell factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESLevSpellFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MAGIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectCategory
 
@@ -1182,7 +1184,7 @@ enum class OBJECT_TYPE;
 // src: TESLevSpell factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESLevSpellFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x1b);
+    return static_cast<OBJECT_TYPE>(OBJECT_LEVSPELL);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_GetObjectType
 

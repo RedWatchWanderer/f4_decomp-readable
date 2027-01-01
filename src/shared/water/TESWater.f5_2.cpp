@@ -16,6 +16,7 @@
 #include "types/TESWaterReflections.h"
 #include "types/TESWaterNormals.h"
 #include "types/WaterShaderData.h"
+#include "enums/TESWaterDisplacement_eDisplacementFlag.h"
 
 // @f4 0x1407dd210  shared/water/TESWater.cpp:369
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -828,7 +829,7 @@ void TESWaterSystem::UpdateWaterSystem(BSCullingProcess* apCullingProcess)
                                 unsigned int stencilBit = waterObject->spWaterDisplacement_m_pObject->SetStencilBit();
                                 if (stencilBit)
                                 {
-                                    waterObject->spWaterDisplacement_m_pObject->ucFlags |= 1;
+                                    waterObject->spWaterDisplacement_m_pObject->ucFlags |= TESWaterDisplacement_eDisplacementFlag::DISPLACEMENT_FLAG_DIRTY;
                                     geometryData->unknown074 = 1 << stencilBit;
                                 }
                             }

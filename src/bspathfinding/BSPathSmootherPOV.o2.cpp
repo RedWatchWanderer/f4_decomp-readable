@@ -10,6 +10,7 @@
 #include <math.h>
 #include <type_traits>
 #include "types/ScrapHeap.h"
+#include "types/BSPathSmootherPOV.h"
 
 // @f4 0x1424cd7d0  bspathfinding/BSPathSmootherPOV.cpp:355
 namespace ns_BSPathSmootherPOVSearch_AddPOVForVert {
@@ -144,7 +145,7 @@ void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &ar
                                             bool abMakeLeftPOV) {
   const BSFastNavmeshVertHandle &rVert = arVerts[aiIndex].Vert;
   BSPathSmootherPOV *ppov = new BSPathSmootherPOV;
-  ppov->eType = abMakeLeftPOV ? 0 : 1;
+  ppov->eType = abMakeLeftPOV ? ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX : ::BSPathSmootherPOV::POV_TYPE_RIGHT_VERTEX;
   ppov->Edge = arVerts[aiIndex].Edge;
   ppov->Bound.Center = rVert.Location();
   ppov->Bound.fRadius = rRequest.fRadius;

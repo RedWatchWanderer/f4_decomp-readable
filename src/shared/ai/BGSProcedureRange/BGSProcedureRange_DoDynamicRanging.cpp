@@ -909,7 +909,7 @@ static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "Actor");
 static_assert(offsetof(BSActorPathingMessage, spSolution) == 0x10, "BSActorPathingMessage");
 static_assert(offsetof(BSFastNavmeshEdgeLocation, kLocation) == 0x18, "BSFastNavmeshEdgeLocation");
 
-static inline Actor* AsActor(TESObjectREFR* pRef) { return pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0; }
+static inline Actor* AsActor(TESObjectREFR* pRef) { return pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0; }
 
 // Q14: Read the two components needed for the first cross term, Z then Y.
 static inline void GetUpYZ(NiPoint3& up, const NiPoint3& axis)

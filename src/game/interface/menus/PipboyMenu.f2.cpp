@@ -8,6 +8,8 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 #include "types/ActionInput.h"
+#include "enums/PipboyManager_LOWER_REASON.h"
+#include "enums/PipboyManager_PipboyScreenEffectTriggerType.h"
 
 // @f4 0x140b94080  game/interface/menus/PipboyMenu.cpp:392
 namespace ns_PipboyMenu_Call {
@@ -220,7 +222,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
         break;
 
     case 1:
-        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
+        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
         UIUtils_PlayMenuSound_char("UIMenuPopUpGeneric");
         break;
 
@@ -230,7 +232,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
             Scaleform_GFx_Value_operator_assign(data, params->pArgs);
             data->Set("CurrentPage", Value(CurrPage));
             data->Set("CurrentTab", Value(StoredTabs[CurrPage]));
-            PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 0);
+            PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_PIPBOY_OPEN);
             PipboyInventoryMenu_UpdatePageFilter(&menu->inventory);
             PipboyInventoryMenu_UpdateStoredSelections(&menu->inventory);
             PipboyMenu_OnEnterPage(menu, CurrPage);
@@ -248,7 +250,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
                         UIUtils_PlayPipboySound("UIPipBoyRotaryVerticalDown");
                     else
                         UIUtils_PlayPipboySound("UIPipBoyRotaryVerticalUp");
-                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 2);
+                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_CATEGORY_CHANGE);
                     CurrPage = params->pArgs->data.integer;
                     menu->dataObject.Set("CurrentPage", Value(params->pArgs->data.integer));
                     menu->dataObject.Set("CurrentTab", Value(StoredTabs[CurrPage]));
@@ -272,7 +274,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
                     sound = "UIPipBoyRotaryHorizontalLeft";
                 }
                 UIUtils_PlayPipboySound(sound);
-                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 1);
+                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_TAB_CHANGE);
                 StoredTabs[CurrPage] = params->pArgs->data.integer;
                 menu->dataObject.Set("CurrentTab", Value(params->pArgs->data.integer));
                 switch (CurrPage) {
@@ -295,7 +297,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
         break;
 
     case 7:
-        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 2);
+        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_PERK_GRID);
         PipboyStatsMenu_StopPerkSound(&menu->quest);
         UIUtils_PlayMenuSound_char("UIMenuOK");
         break;
@@ -383,7 +385,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
                     PipboyInventoryMenu_DisableItem3D(&menu->inventory);
                 else
                     PipboyInventoryMenu_EnableItem3D(&menu->inventory);
-                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
+                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
             }
         }
         break;
@@ -484,7 +486,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
         break;
 
     case 35:
-        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 4);
+        PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_MAP_CHANGE);
         PipboyMenu_SetMapTab(menu, StoredTabs[3] == 1);
         PipboyMenu_UpdatePipboyData(menu);
         break;
@@ -503,7 +505,7 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
             if (arg->GetType() == Value::Boolean) {
                 menu->favorites = arg->data.boolean;
                 PipboyMenu_RefreshCursor(menu);
-                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
+                PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
             }
         }
         break;
@@ -528,13 +530,13 @@ void PipboyMenu_Call(PipboyMenu* menu, Params* params)
                 if (arg->data.boolean) {
                     menu->favorites = true;
                     PipboyMenu_RefreshCursor(menu);
-                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
+                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
                     UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuUp");
                     BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("OnEnterPipBoyFavorites")));
                 } else {
                     menu->favorites = false;
                     PipboyMenu_RefreshCursor(menu);
-                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
+                    PipboyManager_TriggerScreenEffect(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_PipboyScreenEffectTriggerType::PSETT_SMALL_TRANSITION);
                     UIUtils_PlayPipboySound("UIPipBoyFavoriteMenuDown");
                     BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &MenuModeEvent(BSFixedString("OnExitPipBoyFavorites")));
                 }

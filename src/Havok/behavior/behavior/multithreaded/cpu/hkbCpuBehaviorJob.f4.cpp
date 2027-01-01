@@ -3,6 +3,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141fafb60  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:824
 template <class T>
@@ -251,7 +252,7 @@ void hkbCpuBehaviorJob::computeChildren(hkbGenerateNodesJob& job, hkbBehaviorGra
         int nodeIndex = outsideChildIndexMap.getKey(it) - 1;
         int nodeSetupIndex = outsideChildIndexMap.getValue(it);
         int cpuOutputIndex = partitionInfo[nodeIndex].m_cpuOutputIndex;
-        job.m_nodeSetups[nodeSetupIndex].m_nodeType = 0xe;
+        job.m_nodeSetups[nodeSetupIndex].m_nodeType = HKB_NODE_TYPE_OTHER_GENERATOR;
         job.m_nodeSetups[nodeSetupIndex].m_trackReadWriteFlags = 1;
         job.m_nodeSetups[nodeSetupIndex].m_cpuOutputIndex = cpuOutputIndex;
         job.m_nodeSetups[nodeSetupIndex].m_spuOutputIndex = job.m_numIntermediateOutputsSpu;

@@ -28,6 +28,9 @@
 #include "types/BGSLocation.h"
 #include "types/PackageLocation.h"
 #include "enums/BSContainer.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACK_INTERRUPT_LOCATION.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 // @f4 0x140726450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -87,7 +90,7 @@ extern void* PackageLocation_vftable[];
 
 PackageLocation* PackageLocation_ctor(PackageLocation* apThis)
 {
-	apThis->eLocType = 3;
+	apThis->eLocType = PLT_EDITORLOC;
 	apThis->pVtable = PackageLocation_vftable;
 	apThis->uc = 0;
 	apThis->pObject = 0;
@@ -155,29 +158,29 @@ PackageLocation::PackageLocation(PACK_LOC_FILE* apPLFile)
     iRad = apPLFile->iRadius;
     uiRefCollectionIndex = apPLFile->uiRefCollectionIndex;
     switch (eLocType) {
-    case 1:
+    case PLT_CELL:
         pCell = (TESObjectCELL*)(uintptr_t)apPLFile->iFormID;
         iRad = 0;
         break;
-    case 0:
-    case 5:
-    case 8:
-    case 9:
-    case 10:
-    case 14:
+    case PLT_REFERENCE:
+    case PLT_TYPE:
+    case PLT_REF_ALIAS:
+    case PLT_LOC_ALIAS:
+    case PLT_INTERRUPT_DATA:
+    case PLT_REF_COLLECTION:
         uiAliasID = apPLFile->iFormID;
         break;
-    case 4:
-    case 6:
+    case PLT_OBJECT:
+    case PLT_LINKEDREF:
         pObject = (TESForm*)(uintptr_t)apPLFile->iFormID;
         break;
-    case 2:
-    case 3:
-    case 12:
-    case 13:
+    case PLT_CURRLOC:
+    case PLT_EDITORLOC:
+    case PLT_SELF:
+    case PLT_EDITOR_CELL:
         pObject = 0;
         break;
-    case 11:
+    case PLT_PACK_DATA_TARGET:
         uiPackDataUID = (uint8_t)apPLFile->iFormID;
         break;
     }
@@ -279,31 +282,31 @@ void PackageLocation::SetLocType(PACK_LOC_TYPE aeLoctype)
     eLocType = (char)aeLoctype;
     uiRefCollectionIndex = 0;
     switch (eLocType) {
-    case 0:
+    case PLT_REFERENCE:
         iRefHandle = 0;
         break;
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 12:
+    case PLT_CURRLOC:
+    case PLT_EDITORLOC:
+    case PLT_OBJECT:
+    case PLT_TYPE:
+    case PLT_LINKEDREF:
+    case PLT_SELF:
         pObject = 0;
         break;
-    case 1:
-    case 13:
+    case PLT_CELL:
+    case PLT_EDITOR_CELL:
         pObject = 0;
         iRad = 0;
         break;
-    case 8:
-    case 9:
-    case 14:
+    case PLT_REF_ALIAS:
+    case PLT_LOC_ALIAS:
+    case PLT_REF_COLLECTION:
         uiAliasID = (uint32_t)-1;
         break;
-    case 10:
+    case PLT_INTERRUPT_DATA:
         eInterruptLoc = (PACK_INTERRUPT_LOCATION)-1;
         break;
-    case 11:
+    case PLT_PACK_DATA_TARGET:
         uiPackDataUID = (uint8_t)-1;
         break;
     }
@@ -355,7 +358,7 @@ TESObjectREFR* PackageLocation::GetLocReference() const
 {
 
     TESObjectREFR* p = nullptr;
-    if (eLocType == 0) {
+    if (eLocType == PLT_REFERENCE) {
         PointerHandle handle = { iRefHandle };
         NiPointerRef spref = { nullptr };
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &spref);
@@ -380,7 +383,7 @@ struct PackageLocation {
     void* GetLocCell();
 };
 
-void* PackageLocation::GetLocCell() { return eLocType == 1 ? pObject : 0; }
+void* PackageLocation::GetLocCell() { return eLocType == PLT_CELL ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocCell
 
 // @f4 0x1407267b0  shared/ai/PackageLocation.cpp:1037
@@ -394,7 +397,7 @@ struct PackageLocation {
     void* GetLocObject();
 };
 
-void* PackageLocation::GetLocObject() { return eLocType == 4 ? pObject : 0; }
+void* PackageLocation::GetLocObject() { return eLocType == PLT_OBJECT ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocObject
 
 // @f4 0x1407267d0  shared/ai/PackageLocation.cpp:1068
@@ -403,7 +406,7 @@ int PackageLocation_GetLocInterruptData(void* apRecord)
 {
     if (*((unsigned char*)apRecord + 8) == 0xA)
         return *((int*)((char*)apRecord + 0x18));
-    return -1;
+    return PIL_NONE;
 }
 
 // @f4 0x1407267f0  shared/ai/PackageLocation.cpp:1091
@@ -433,7 +436,7 @@ struct PackageLocation {
     int GetLocObjectType();
 };
 
-int PackageLocation::GetLocObjectType() { return eLocType == 5 ? eObjType : 0; }
+int PackageLocation::GetLocObjectType() { return eLocType == PLT_TYPE ? eObjType : POTYPE_NONE; }
 }   // namespace ns_PackageLocation_GetLocObjectType
 
 // @f4 0x140726830  shared/ai/PackageLocation.cpp:1049
@@ -446,7 +449,7 @@ struct PackageLocation {
     void* GetLocLinkedRefKeyword();
 };
 
-void* PackageLocation::GetLocLinkedRefKeyword() { return eLocType == 6 ? pObject : 0; }
+void* PackageLocation::GetLocLinkedRefKeyword() { return eLocType == PLT_LINKEDREF ? pObject : 0; }
 }   // namespace ns_PackageLocation_GetLocLinkedRefKeyword
 
 // @f4 0x140726850  shared/ai/PackageLocation.cpp:967
@@ -458,7 +461,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint32_t PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef)
 {
     uint32_t outputValue1;
-    self->eLocType = 0;
+    self->eLocType = PLT_REFERENCE;
     if (!(reinterpret_cast<uint64_t>(apRef) == 0)) {
         const uint32_t value2 = apRef->m_uiRefCount;
         if (!((value2 & 0x3ff) != 0)) {
@@ -562,7 +565,7 @@ static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
 void PackageLocation::PackageLocation_SetRefAlias(unsigned int auiAliasID)
 {
-    eLocType = 8;
+    eLocType = PLT_REF_ALIAS;
     eObjType = auiAliasID;
 }
 }   // namespace ns_PackageLocation_SetRefAlias
@@ -584,7 +587,7 @@ struct PackageLocation
 
 void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned int auiRefCollectionIndex)
 {
-	eLocType = 0xe;
+	eLocType = PLT_REF_COLLECTION;
 	eObjType = (unsigned int)auiAliasID;
 	uiRefCollectionIndex = (unsigned int)auiRefCollectionIndex;
 }
@@ -610,7 +613,7 @@ static_assert(offsetof(PackageLocation, eLocType) == 0x08, "");
 static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
 void PackageLocation::SetLocAlias(unsigned int auiAliasID) {
-    eLocType = 9;
+    eLocType = PLT_LOC_ALIAS;
     eObjType = auiAliasID;
 }
 }   // namespace ns_PackageLocation_SetLocAlias
@@ -934,25 +937,25 @@ class PackageLocation : public IAIWorldLocationHandle
 public:
     bool Compare(PackageLocation* apCompare);
 
-    PACKAGE_OBJECT_TYPE GetLocObjectType() const { return eLocType == 5 ? eObjType : (PACKAGE_OBJECT_TYPE)0; }
+    PACKAGE_OBJECT_TYPE GetLocObjectType() const { return eLocType == PLT_TYPE ? eObjType : (PACKAGE_OBJECT_TYPE)0; }
     // src: reasoned name (cell location accessor, type 1)
-    TESObjectCELL* GetLocCell() const { return eLocType == 1 ? pCell : 0; }
+    TESObjectCELL* GetLocCell() const { return eLocType == PLT_CELL ? pCell : 0; }
     // src: reasoned name (object location accessor, type 4)
-    TESForm* GetLocObject() const { return eLocType == 4 ? pObject : 0; }
+    TESForm* GetLocObject() const { return eLocType == PLT_OBJECT ? pObject : 0; }
     // src: reasoned name (interrupt location accessor, type 10)
-    PACK_INTERRUPT_LOCATION GetLocInterrupt() const { return eLocType == 10 ? eInterruptLoc : (PACK_INTERRUPT_LOCATION)-1; }
+    PACK_INTERRUPT_LOCATION GetLocInterrupt() const { return eLocType == PLT_INTERRUPT_DATA ? eInterruptLoc : (PACK_INTERRUPT_LOCATION)-1; }
     // src: reasoned name (package data location accessor, type 11)
-    uint8_t GetLocPackDataUID() const { return eLocType == 11 ? uiPackDataUID : (uint8_t)-1; }
+    uint8_t GetLocPackDataUID() const { return eLocType == PLT_PACK_DATA_TARGET ? uiPackDataUID : (uint8_t)-1; }
     // src: reasoned name (location form accessor, type 6)
-    TESForm* GetLocForm() const { return eLocType == 6 ? pLocForm : 0; }
+    TESForm* GetLocForm() const { return eLocType == PLT_LINKEDREF ? pLocForm : 0; }
 
 private:
     uint32_t GetRadius() const
     {
         switch (eLocType) {
-        case -1:
-        case 1:
-        case 13:
+        case PLT_NONE:
+        case PLT_CELL:
+        case PLT_EDITOR_CELL:
             return 0;
         }
         return iRad;
@@ -962,7 +965,7 @@ private:
     BSPointerHandle<TESObjectREFR> GetLocReferenceHandle() const
     {
         BSPointerHandle<TESObjectREFR> handle;
-        if (eLocType == 0)
+        if (eLocType == PLT_REFERENCE)
             handle.m_handle.m_handle = iRefHandle;
         return handle;
     }
@@ -1000,10 +1003,10 @@ bool PackageLocation::Compare(PackageLocation* apCompare)
         return true;
     if (GetLocObjectType() != apCompare->GetLocObjectType())
         return true;
-    if (eLocType == 8 || eLocType == 9 || eLocType == 14) {
+    if (eLocType == PLT_REF_ALIAS || eLocType == PLT_LOC_ALIAS || eLocType == PLT_REF_COLLECTION) {
         if (uiAliasID != apCompare->uiAliasID)
             return true;
-        if (eLocType == 14 && uiRefCollectionIndex != apCompare->uiRefCollectionIndex)
+        if (eLocType == PLT_REF_COLLECTION && uiRefCollectionIndex != apCompare->uiRefCollectionIndex)
             return true;
     }
     if (GetLocInterrupt() != apCompare->GetLocInterrupt())
@@ -1360,15 +1363,15 @@ public:
     bool GetIsValidLocation(TESForm* apForm) const;
 
     // src: reasoned name (cell location accessor, type 1)
-    TESObjectCELL* GetLocCell() const { return eLocType == 1 ? pCell : 0; }
+    TESObjectCELL* GetLocCell() const { return eLocType == PLT_CELL ? pCell : 0; }
     // src: reasoned name (object location accessor, type 4)
-    TESForm* GetLocObject() const { return eLocType == 4 ? pObject : 0; }
+    TESForm* GetLocObject() const { return eLocType == PLT_OBJECT ? pObject : 0; }
 
     // src: reasoned name (reference handle of a near-reference location, type 0)
     BSPointerHandle<TESObjectREFR> GetLocReferenceHandle() const
     {
         BSPointerHandle<TESObjectREFR> handle;
-        if (eLocType == 0)
+        if (eLocType == PLT_REFERENCE)
             handle.m_handle.m_handle = iRefHandle;
         return handle;
     }
@@ -1394,12 +1397,12 @@ bool PackageLocation::GetIsValidLocation(TESForm* apForm) const
     bool result = false;
     if (apForm) {
         switch (eLocType) {
-        case 1:
-            if (apForm->cFormType == 0x3f && apForm == GetLocCell())
+        case PLT_CELL:
+            if (apForm->cFormType == CELL_ID && apForm == GetLocCell())
                 result = true;
             break;
-        case 0:
-            if (apForm->cFormType == 0x40) {
+        case PLT_REFERENCE:
+            if (apForm->cFormType == REFR_ID) {
                 const BSPointerHandle<TESObjectREFR> handle = GetLocReferenceHandle();
                 NiPointer<TESObjectREFR> spref;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, spref);
@@ -1409,33 +1412,33 @@ bool PackageLocation::GetIsValidLocation(TESForm* apForm) const
                     ref->handleRefObject.DecRefHandle();
             }
             break;
-        case 4: {
+        case PLT_OBJECT: {
             TESForm* pLocObj = GetLocObject();
             if (pLocObj) {
                 if (pLocObj == apForm)
                     result = true;
-                else if (pLocObj->cFormType == 0x5e)     // list form: it may hold the form itself
+                else if (pLocObj->cFormType == FLST_ID)     // list form: it may hold the form itself
                     result = static_cast<BGSListForm*>(pLocObj)->GetItemIndex(apForm) >= 0;
-                else if (pLocObj->cFormType == 0xe      // faction: the actor may be a member
-                         && apForm->cFormType == 0x2d)
+                else if (pLocObj->cFormType == FACT_ID      // faction: the actor may be a member
+                         && apForm->cFormType == NPC__ID)
                     result = static_cast<TESNPC*>(apForm)->actorData.GetFactionRank(static_cast<TESFaction*>(pLocObj), false) > -1;
             }
             break;
         }
-        case 5:
-            if (apForm->cFormType == 5)
+        case PLT_TYPE:
+            if (apForm->cFormType == LCRT_ID)
                 result = true;
             break;
-        case 3:
+        case PLT_EDITORLOC:
             result = true;
             break;
-        case 6:
+        case PLT_LINKEDREF:
             result = true;
             break;
-        case 12:
+        case PLT_SELF:
             result = true;
             break;
-        case 13:
+        case PLT_EDITOR_CELL:
             result = true;
             break;
         }
@@ -2004,9 +2007,9 @@ struct PackageLocation {
 uint32_t PackageLocation::GetRadius()
 {
     switch (eLocType) {
-    case -1:
-    case 1:
-    case 0xd:
+    case PLT_NONE:
+    case PLT_CELL:
+    case PLT_EDITOR_CELL:
         return 0;
     default:
         return iRad;

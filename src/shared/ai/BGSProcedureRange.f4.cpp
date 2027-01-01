@@ -39,6 +39,9 @@
 #include "types/RangeLeaderInfo.h"
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140015080  shared/ai/BGSProcedureRange.cpp:689
 namespace ns_BGSProcedureRange_UpdateLeader {
@@ -1883,7 +1886,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_position.setZero();
     m_normal.setZero();
@@ -1953,7 +1956,7 @@ bool TestLOS(const NiPoint3 &arStart, const NiPoint3 &arEnd, const CFilter &arCo
   bhkPickData kpickRes;
   hknpClosestHitCollector kcollector;
   kpickRes.pnpCollector = &kcollector;
-  kpickRes.eCollectorType = 1;
+  kpickRes.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
   kpickRes.npCastQuery.m_filterData.m_collisionFilterInfo = (arCollisionFilter.QCollisionGroup() << 16) | 0x29;
   kpickRes.SetStartEnd(arStart, arEnd);
   NiAVObject *pPicked = tes_2->Pick(kpickRes);
@@ -2343,7 +2346,7 @@ public:
 bool TESObjectREFR::HasExtraDataA9() {
     ExtraDataList* list = this->extraList;
     BSAutoReadLock lock(&list->extraRWLock);
-    return BaseExtraList_HasExtra(&list->baseExtraList, 0xA9);
+    return BaseExtraList_HasExtra(&list->baseExtraList, EXTRA_ACTOR_INTERACTION);
 }
 }   // namespace ns_TESObjectREFR_HasInteraction
 

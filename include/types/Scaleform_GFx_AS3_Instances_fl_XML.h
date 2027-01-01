@@ -13,6 +13,17 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 class XML : public Scaleform::GFx::AS3::Instances::fl::Object
 {
 public:
+    // src: PC_PDB_2019
+    enum Kind
+    {
+        kNone,
+        kElement,
+        kText,
+        kComment,
+        kInstruction,
+        kAttr,
+    };
+
     virtual void *GetInScopeNamespaces() const;   // returns const Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>,2,Scaleform::ArrayDefaultPolicy> *
     virtual void AddInScopeNamespace(const Scaleform::GFx::AS3::Instances::fl::Namespace &);
     virtual void AppendChild(void *);   // const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> &

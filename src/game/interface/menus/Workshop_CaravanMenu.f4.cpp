@@ -30,6 +30,8 @@
 #include "BSTArray_inst.h"
 #include "enums/BackgroundColorTypes.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x140c00ab0  game/interface/menus/Workshop_CaravanMenu.cpp:305
 namespace ns_Workshop_CaravanMenu_ctor {
@@ -223,7 +225,7 @@ Workshop_CaravanMenu::Workshop_CaravanMenu(const UIMessage&)
     menuFlags |= 0x8848409;
     const char* movieName = InterfaceStrings::QWorkshop_CaravanMenu().QString();
     BSScaleformManager::GetSingleton()->LoadMovie(*this, uiMovie, movieName,
-                             "root1", static_cast<Scaleform::GFx::Movie::ScaleModeType>(2), 0.0f);
+                             "root1", static_cast<Scaleform::GFx::Movie::ScaleModeType>(::Scaleform::GFx::Movie_ScaleModeType::SM_ExactFit), 0.0f);
     SendHUDMessage_PushHudMode(HUDMode::QWorkshopCaravanMode());
     // Size of the complete FX object, including its four embedded shader targets.
     void* storage = MemoryManager::GetSingleton().Allocate(0x370, 0, false);
@@ -301,7 +303,7 @@ namespace Scaleform
                     pObjectInterface->ObjectRelease(this, pData);
                     pObjectInterface = 0;
                 }
-                Type = 0;
+                Type = ::Scaleform::GFx::Value::VT_Undefined;
             }
 
             bool IsDisplayObject() const { return (Type & 0x8f) == 0xa; }

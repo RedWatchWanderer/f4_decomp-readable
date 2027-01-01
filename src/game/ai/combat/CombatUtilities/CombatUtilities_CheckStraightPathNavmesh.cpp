@@ -123,7 +123,7 @@ extern float Actor_GetFloatHeight(const Actor*);  // Actor::GetFloatHeight
 
 static inline Actor* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : nullptr;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : nullptr;
 }
 
 // The traversal test calls slot 90 through the actor's primary virtual table.

@@ -13,6 +13,13 @@ class hkClass;
 class hknpAction : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Result
+    {
+        RESULT_OK,
+        RESULT_REMOVE,
+    };
+
     virtual ~hknpAction();
     virtual void getBodies(const hknpBodyId *&, int &) const;
     virtual void removeBody(hknpBodyId);

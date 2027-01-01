@@ -7,6 +7,7 @@
 #include <string>
 #include <sstream>
 #include <stdlib.h>
+#include "types/BSMsgDialogSystemUtility.h"
 
 // @f4 0x14292d7e0  bssystemutilities/BSMsgDialogSystemUtility.cpp:25
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -98,7 +99,7 @@ class BSMsgDialogSystemUtility;
 
 int BSMsgDialogSystemUtility_RunDialog(const BSMsgDialogSystemUtility*)
 {
-    return 0;
+    return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
 }
 
 // @f4 0x14292d8b0  bssystemutilities/BSMsgDialogSystemUtility.h:72

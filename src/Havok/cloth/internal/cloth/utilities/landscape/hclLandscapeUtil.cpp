@@ -11,6 +11,7 @@
 #include <emmintrin.h>
 #include <stdint.h>
 #include "shared/hclConstraintSet.h"
+#include "enums/hclShapeType.h"
 
 // @f4 0x141fb8170  Havok/cloth/internal/cloth/utilities/landscape/hclLandscapeUtil.cpp:545
 namespace ns_hclLandscapeUtil_computeContactPlanesBegin {
@@ -318,25 +319,25 @@ void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* s
 
     switch (shape->m_type)
     {
-    case 0: // hclSphereShape
+    case HCL_SHAPE_TYPE_SPHERE: // hclSphereShape
         collideParticlesAndConvex_hclSphereShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
-    case 2: // hclCapsuleShape
+    case HCL_SHAPE_TYPE_CAPSULE: // hclCapsuleShape
         collideParticlesAndConvex_hclCapsuleShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
-    case 3: // hclTaperedCapsuleShape
+    case HCL_SHAPE_TYPE_TAPERED_CAPSULE: // hclTaperedCapsuleShape
         collideParticlesAndConvex_hclTaperedCapsuleShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
-    case 5: // hclConvexHeightFieldShape
+    case HCL_SHAPE_TYPE_CONVEX_HEIGHTFIELD: // hclConvexHeightFieldShape
         collideParticlesAndConvex_hclConvexHeightFieldShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
-    case 9: // hclConvexGeometryShape
+    case HCL_SHAPE_TYPE_CONVEX_GEOMETRY: // hclConvexGeometryShape
         collideParticlesAndConvex_hclConvexGeometryShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
-    case 11: // hclConvexPlanesShape
+    case HCL_SHAPE_TYPE_CONVEX_PLANES: // hclConvexPlanesShape
         collideParticlesAndConvex_hclConvexPlanesShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
-    case 1: // hclPlaneShape
+    case HCL_SHAPE_TYPE_PLANE: // hclPlaneShape
         collideParticlesAndConvex_hclPlaneShape(positions, previousPositions, numActiveParticles, particleAabbs->m_data, convex, &radius, &collisionTolerance, contactPlanes);
         break;
     default:

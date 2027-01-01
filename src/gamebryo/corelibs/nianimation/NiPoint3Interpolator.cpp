@@ -10,6 +10,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiPosData.h"
 #include "types/NiPoint3Interpolator.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c42a00  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:234
 namespace ns_NiPoint3Interpolator_CopyMembers {
@@ -480,7 +481,7 @@ struct DataOwner
 unsigned int DataOwner::NiPoint3Interpolator_GetKeyType()
 {
 	if (!m_data)
-		return 0;
+		return NiAnimationKey::NOINTERP;
 	return m_data->m_value;
 }
 
@@ -489,7 +490,7 @@ class NiPoint3Interpolator;
 
 unsigned int NiPoint3Interpolator_GetKeyContent(const NiPoint3Interpolator*)
 {
-    return 1u;
+    return NiAnimationKey::POSKEY;
 }
 
 // @f4 0x141c42f90  gamebryo/corelibs/nianimation/NiPoint3Interpolator.cpp:78

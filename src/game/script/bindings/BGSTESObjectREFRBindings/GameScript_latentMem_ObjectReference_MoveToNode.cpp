@@ -180,11 +180,11 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
   bool result = true;
   TESObjectREFR *reference = apSelf->pRef;
   if (reference) {
-    Actor *actor = reference->cFormType == 65 ? static_cast<Actor *>(reference) : 0;
+    Actor *actor = reference->cFormType == ACHR_ID ? static_cast<Actor *>(reference) : 0;
     bool isPlayer = reference == TESObjectREFR_pPlayerRefr;
-    if (TESObjectREFR_CanBeMoved(reference) && reference->data.pObjectReference->cFormType != 90) {
+    if (TESObjectREFR_CanBeMoved(reference) && reference->data.pObjectReference->cFormType != EXPL_ID) {
       if (isPlayer && Methods(actor)->IsDead(actor, false)) {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(apVM, "Cannot move the player because they are dead", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_45_uint(apVM, "Cannot move the player because they are dead", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
       } else if (arg1) {
         NiAVObject *targetRoot = Methods(arg1)->Get3D(arg1);
         if (targetRoot) {
@@ -201,13 +201,13 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
                                 "cannot be moved with a matching node because "
                                 "its 3D has no node named '%s'",
                                 arg3.QString());
-                  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, message, apVM, auiStackID, 2);
+                  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, message, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
                   // A missing named source node completes the latent call.
                   goto complete;
                 }
               } else {
                 GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved with a matching node because it has no 3D",
-                              apVM, auiStackID, 2);
+                              apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
                 // A missing source scene uses the same failure return.
                 goto complete;
               }
@@ -259,18 +259,18 @@ bool latentMem_ObjectReference_MoveToNode(VirtualMachine *apVM, unsigned auiStac
           char message[260];
           BSsprintf_char_uint64(message, sizeof(message), "does not have a node named '%s'",
                         arg2.QString());
-          GameScript_LogFormError_TESForm(arg1, message, apVM, auiStackID, 2);
+          GameScript_LogFormError_TESForm(arg1, message, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         } else
           GameScript_LogFormError_TESForm(arg1, "does not have any 3d and so cannot be moved to", apVM, auiStackID,
-                        2);
+                        BSScript::ErrorLogger::ERR_ERROR);
       } else
-        GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved to a None object's location", apVM, auiStackID, 2);
+        GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved to a None object's location", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
       // The accepted-reference branches have already reported their specific
       // failure.
       goto complete;
     }
   }
-  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved", apVM, auiStackID, 2);
+  GameScript_LogFormError_RefrOrInventoryObj(*apSelf, "cannot be moved", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 complete:
   apVM->ReturnFromLatent(auiStackID, NoneVariable());
 done:

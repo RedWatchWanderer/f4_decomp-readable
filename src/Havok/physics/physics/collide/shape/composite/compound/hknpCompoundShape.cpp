@@ -743,7 +743,7 @@ inline hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
     : hknpShape(flag)
 {
     if (flag.m_finishing)
-        m_flags |= 4;
+        m_flags |= ::hknpShape::IS_COMPOSITE_SHAPE;
 }
 
 struct hknpShapeSignals

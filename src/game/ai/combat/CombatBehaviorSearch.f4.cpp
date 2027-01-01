@@ -54,6 +54,7 @@
 #include "types/CombatSearchLocation.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSPathingLOSGridMap.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411960d0  game/ai/combat/CombatBehaviorSearch.cpp:163
 namespace ns_CombatBehaviorContextSearch_FindSearchLocation {
@@ -1642,7 +1643,7 @@ public:
   unsigned hActor, eState, eLastState, eSpeed;
   AITimer RetryTimer, WaitTimer;
   bool Active() const { return eState >= 1 && eState <= 4; }
-  bool Failed() const { return eState == 6; }
+  bool Failed() const { return eState == ::CombatPath::FAILED; }
   void Stop();
 };
 

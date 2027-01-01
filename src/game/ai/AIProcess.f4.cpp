@@ -49,6 +49,8 @@
 #include "types/PackageTarget.h"
 #include "types/PackageLocation.h"
 #include "BSReadWriteLock.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140e28af0  game/ai/AIProcess.cpp:444
 namespace ns_AIProcess_VisitProcedureTree {
@@ -2288,7 +2290,7 @@ static bool UsesHeading(Reference* target) {
 }
 static bool HasLocationType3(TESPackage* package) {
     void* location=Field<void*>(package,0x38);
-    return location && PackageLocation_GetLocType(location)==3;
+    return location && PackageLocation_GetLocType(location)==PLT_EDITORLOC;
 }
 static int Procedure(AIProcess* process,TESPackage* package) {
     int type=Field<int>(package,0xc0);
@@ -2344,7 +2346,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                     void* cell=TESPackage_GetLocationCell(current,actor);
                     Actor_SetPathfindingGoal_NiPoint3(actor,TESPackage_GetLocationCoord(current,&points[0],actor),cell,world,fradius,0);
                 }
-                if (Actor_GetProcessLevel(actor)==2 && AtDestination(CurrentPackage_pPackage,actor)) {
+                if (Actor_GetProcessLevel(actor)==PROCESS_TYPE_MIDDLE_LOW && AtDestination(CurrentPackage_pPackage,actor)) {
                     if (UsesHeading(target) || HasLocationType3(CurrentPackage_pPackage)) {
                         Actor_SetHeading_float(actor,target ? Field<float>(target,0xc8) : actor->GetRotation(&points[1])->z);
                     }
@@ -2419,7 +2421,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             case 0x37: AIProcess_ProcessCustom(this,actor,changed,true,appTimer_fDelta); break;
             }
         }
-        if (Actor_GetCurrentProcessType(actor)==2 && CurrentPackage_pPackage && Procedure(this,CurrentPackage_pPackage)==0x37) {
+        if (Actor_GetCurrentProcessType(actor)==PROCESS_TYPE_MIDDLE_LOW && CurrentPackage_pPackage && Procedure(this,CurrentPackage_pPackage)==0x37) {
             if (!(Field<unsigned char>(this,0xde)&0x20)) {
                 AIProcess_PackageDone(this,actor,CurrentPackage_pPackage);
                 Field<unsigned char>(this,0xde)|=0x20;

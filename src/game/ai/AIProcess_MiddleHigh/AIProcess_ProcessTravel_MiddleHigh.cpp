@@ -14,6 +14,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 class TESWorldSpace;
 
@@ -342,7 +343,7 @@ void ProcessTravel_MiddleHigh(AIProcess *self, Actor *apActor, bool abNewpackage
       }
     } else {
       if ((pref && pref->data.pObjectReference->IsHeadingMarker()) ||
-          (package->pPackLoc && PackageLocation_GetLocType(package->pPackLoc) == 3)) {
+          (package->pPackLoc && PackageLocation_GetLocType(package->pPackLoc) == PLT_EDITORLOC)) {
         if (!Actor_DidPathingFail(apActor) && state == 0)
           Actor_SetHeading_float(apActor, pref ? pref->data.Angle.z : Heading(apActor));
       }

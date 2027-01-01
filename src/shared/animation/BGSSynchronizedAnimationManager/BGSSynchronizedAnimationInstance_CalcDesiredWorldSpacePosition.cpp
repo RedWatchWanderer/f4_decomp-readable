@@ -328,7 +328,7 @@ inline bool IsFollower(const CharacterData& arCharacter, const CharacterData* ap
 // A form as the class its type names, or null; 0x41 is the type of an actor.
 // src: PDB 1.10.155 (GetFormAsTypeChecked<Actor>)
 template <class T> T* GetFormAsTypeChecked(TESForm* apForm);
-template <> inline Actor* GetFormAsTypeChecked<Actor>(TESForm* apForm) { return apForm && apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0; }
+template <> inline Actor* GetFormAsTypeChecked<Actor>(TESForm* apForm) { return apForm && apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : 0; }
 
 // A vector scaled by a number.
 // Q14: the shared header's operator fills a local instead; with it 2171 bytes of the function differ (3236 bytes long

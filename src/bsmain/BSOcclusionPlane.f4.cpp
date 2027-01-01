@@ -7,6 +7,7 @@
 #include "NiMatrix3.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cc9af0  bsmain/BSOcclusionPlane.cpp:39
 namespace ns_BSOcclusionPlane_ctor {
@@ -96,7 +97,7 @@ BSOcclusionPlane::BSOcclusionPlane() {
   kCenter.z = NiPoint3_ZERO.z;
   kHalfExtents = NiPoint2(50.0f, 50.0f);
   kRotation = NiMatrix3_IDENTITY;
-  kCullResult = 0;
+  kCullResult = BSMultiBoundShape::BS_CULL_UNTESTED;
   bTwoSided = true;
   for (unsigned int i = 0; i < 4; ++i)
     pLinkedPlanes[i] = 0;

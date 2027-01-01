@@ -13,6 +13,18 @@ class NiPoint3;
 class CombatArea : public CombatObject
 {
 public:
+    // src: PC_PDB_2019
+    enum PRIORITY
+    {
+        NONE,
+        LOW,
+        MEDIUM,
+        HIGH,
+        VERY_HIGH,
+        CRITICAL,
+        PRIORITY_COUNT,
+    };
+
     virtual ~CombatArea();
     virtual bool CheckLocation(const NiPoint3 &, float) const;
     virtual bool CheckLocation(const BGSWorldLocation &, float) const;

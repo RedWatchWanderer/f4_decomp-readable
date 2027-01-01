@@ -28,6 +28,33 @@ class ActiveEffectReferenceEffectController;
 class ActiveEffect : public BSIntrusiveRefCounted
 {
 public:
+    // src: PC_PDB_2019
+    enum ActiveEffectFlags
+    {
+        NO_HITEFFECT_FORCED = 1,
+        NO_HITEFFECT_SHADER,
+        NO_HITEFFECT_NIF = 4,
+        NO_SOUND = 8,
+        NO_INTIAL_FLARE = 16,
+        DEFERRED_SOUND = 32,
+        DEFERRED_HITEFFECT = 64,
+        HAS_CONDITIONS = 128,
+        FROM_WORN_ENCHANTMENT = 256,
+        USE_CACHED_MAGNITUDE = 512,
+        IS_PEAK_LIST_HEAD = 1024,
+        IS_PEAK_OVERRIDE = 2048,
+        DUAL_CAST = 4096,
+        CASTER_MAINTAINED = 8192,
+        PERMANENT = 16384,
+        INACTIVE = 32768,
+        STARTED = 0x10000,
+        FINISHED = 0x20000,
+        DONE = 0x40000,
+        CUSTOM_SKILL_USE_FLAG = 0x80000,
+        QUEUED_FOR_REMOVAL = 0x40000000,
+        EFFECT_DEAD = -2147483648,
+    };
+
     virtual ~ActiveEffect();
     virtual void AdjustForPerks(Actor *, MagicTarget *);
     virtual void OnAdd(MagicTarget *);

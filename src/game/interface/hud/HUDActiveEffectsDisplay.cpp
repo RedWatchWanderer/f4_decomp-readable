@@ -2481,7 +2481,7 @@ void BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived();
 int BSTValueEventSink_PlayerActiveEffectIconsEvent_ProcessEvent()
 {
     BSTValueEventSink_PlayerActiveEffectIconsEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a09540  bscore/BSTGlobalEvent.h:123

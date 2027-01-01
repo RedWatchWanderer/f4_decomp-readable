@@ -197,7 +197,7 @@ bool NavMesh::Load(TESFile *apFile) {
     }
   }
 
-  if (static_cast<unsigned char>(apFile->GetTESForm()) != 0x4c)
+  if (static_cast<unsigned char>(apFile->GetTESForm()) != NAVM_ID)
     return false;
   if (!IsDeleted()) {
     do {

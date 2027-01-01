@@ -200,18 +200,18 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
     if (!file)
         return false;
 
-    if (TESFile_GetTESChunk(file) == 0x4e545042)
+    if (TESFile_GetTESChunk(file) == BPTN_ID)
     {
         BGSLocalizedString_LoadChunk(&unk40, file);
         if (!TESFile_NextChunk(file))
             return false;
     }
-    if (TESFile_GetTESChunk(file) == 0x4d414e50)
+    if (TESFile_GetTESChunk(file) == PNAM_ID)
     {
         if (!TESFile_NextChunk(file))
             return false;
     }
-    if (TESFile_GetTESChunk(file) != 0x4e4e5042)
+    if (TESFile_GetTESChunk(file) != BPNN_ID)
         return false;
 
     {
@@ -225,7 +225,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (!TESFile_NextChunk(file))
         return false;
-    if (TESFile_GetTESChunk(file) != 0x544e5042)
+    if (TESFile_GetTESChunk(file) != BPNT_ID)
         return false;
 
     {
@@ -239,12 +239,12 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (!TESFile_NextChunk(file))
         return false;
-    if (TESFile_GetTESChunk(file) == 0x494e5042)
+    if (TESFile_GetTESChunk(file) == BPNI_ID)
     {
         if (!TESFile_NextChunk(file))
             return false;
     }
-    if (TESFile_GetTESChunk(file) != 0x444e5042)
+    if (TESFile_GetTESChunk(file) != BPND_ID)
         return false;
 
     if (file->version < 0x4e)
@@ -260,7 +260,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (!TESFile_NextChunk(file))
         return false;
-    if (TESFile_GetTESChunk(file) != 0x314d414e)
+    if (TESFile_GetTESChunk(file) != NAM1_ID)
         return false;
 
     if (file->chunkSize)
@@ -275,7 +275,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
 
     if (file->version < 3)
     {
-        if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != 0x324d414e)
+        if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM2_ID)
             return file->version < 2;
         if (file->chunkSize)
         {
@@ -284,7 +284,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
             TESFile_GetChunkData_char(file, buffer.data);
             MemoryManager_AutoScrapBuffer_dtor(&buffer);
         }
-        if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != 0x334d414e)
+        if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM3_ID)
             return file->version < 2;
         if (file->chunkSize)
         {
@@ -295,7 +295,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
         }
     }
 
-    if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != 0x344d414e)
+    if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM4_ID)
         return file->version < 2;
 
     if (file->chunkSize)
@@ -308,7 +308,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
         MemoryManager_AutoScrapBuffer_dtor(&buffer);
     }
 
-    if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != 0x354d414e)
+    if (!TESFile_NextChunk(file) || TESFile_GetTESChunk(file) != NAM5_ID)
         return true;
 
     if (file->chunkSize != 0)
@@ -320,47 +320,47 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
     char cbuffer[0x104];
     char tempName[0x104];
 
-    if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == 0x4d414e45)
+    if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == ENAM_ID)
     {
         TESFile_GetChunkData_char(file, cbuffer);
         BSFixedString_operator_assign_2(&unk18, BSFixedString(cbuffer));
     }
-    if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == 0x4d414e46)
+    if (TESFile_NextChunk(file) && TESFile_GetTESChunk(file) == FNAM_ID)
     {
         TESFile_GetChunkData_char(file, cbuffer);
         BSFixedString_operator_assign_2(&unk20, BSFixedString(cbuffer));
     }
     if (TESFile_NextChunk(file))
     {
-        if (TESFile_GetTESChunk(file) == 0x4d414e42)
+        if (TESFile_GetTESChunk(file) == BNAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
             unk128 = value;
             TESFile_NextChunk(file);
         }
-        if (TESFile_GetTESChunk(file) == 0x4d414e49)
+        if (TESFile_GetTESChunk(file) == INAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
             unk130 = value;
             TESFile_NextChunk(file);
         }
-        if (TESFile_GetTESChunk(file) == 0x4d414e4a)
+        if (TESFile_GetTESChunk(file) == JNAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
             unk138 = value;
             TESFile_NextChunk(file);
         }
-        if (TESFile_GetTESChunk(file) == 0x4d414e43)
+        if (TESFile_GetTESChunk(file) == CNAM_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
             unk140 = value;
             TESFile_NextChunk(file);
         }
-        if (TESFile_GetTESChunk(file) == 0x324d414e)
+        if (TESFile_GetTESChunk(file) == NAM2_ID)
         {
             uint32_t value = 0;
             TESFile_GetChunkData_uint(file, &value, 4);
@@ -369,7 +369,7 @@ bool BGSBodyPart::BGSBodyPart_Load(TESFile* file)
         }
     }
 
-    if (TESFile_GetTESChunk(file) != 0x4d414e44)
+    if (TESFile_GetTESChunk(file) != DNAM_ID)
         return true;
 
     TESFile_GetChunkData_char(file, cbuffer);

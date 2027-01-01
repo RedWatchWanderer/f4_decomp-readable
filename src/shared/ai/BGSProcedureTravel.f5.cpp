@@ -88,7 +88,7 @@ inline bool GetActorFlag22(const Actor *actor) {
   memcpy(&flags, actor->m_uFlags, sizeof flags);
   return (flags >> 22) & 1;
 }
-inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0; }
+inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0; }
 
 class TESPackage {
 public:
@@ -514,7 +514,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   if (!AIProcess_GetPackageIdleDone(pprocess))
     AIProcess_ResetPackageIdleTimer(pprocess);
   if (GetActorFlag22(pactor) && !bIgnoreHeading && pDestination->HasAngle() && istate == 0 &&
-      !AIProcess_GetForceRotate(pprocess) && AIProcess_GetCurrentHeadTrackType(pactor->pCurrentProcess) == 0) {
+      !AIProcess_GetForceRotate(pprocess) && AIProcess_GetCurrentHeadTrackType(pactor->pCurrentProcess) == AIProcess::HEAD_TRACK_TYPE_DEFAULT) {
     Actor_RequestRotate(pactor, pDestination->GetAngle(), pDestination->GetAngleTolerance());
   }
   if (ppackage->GetPackFlag1() && !TESPackage_GetOncePerDay(ppackage))

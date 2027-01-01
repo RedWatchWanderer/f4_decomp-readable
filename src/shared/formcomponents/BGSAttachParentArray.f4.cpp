@@ -495,7 +495,7 @@ void BGSTypedKeywordValueArray<2>::LoadData(TESFile* apFile, TESForm* apOwner) {
             TypedKeywordValue* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(2));
+                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::AttachPoint));
             }
         }
     }

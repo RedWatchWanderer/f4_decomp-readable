@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "havok_base.h"
 #include "types/hkBool.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x141930db0  Havok/physics/constraint/data/pulley/hkpPulleyConstraintData.cpp:14
 namespace ns_hkpPulleyConstraintData_ctor {
@@ -166,7 +167,7 @@ struct hkpPulleyConstraintAtom
 
 hkpPulleyConstraintAtom* hkpPulleyConstraintAtom_ctor(hkpPulleyConstraintAtom* apArg1)
 {
-    apArg1->m_type = 0x14;
+    apArg1->m_type = hkpConstraintAtom::TYPE_PULLEY;
     return apArg1;
 }
 }   // namespace ns_hkpPulleyConstraintAtom_ctor

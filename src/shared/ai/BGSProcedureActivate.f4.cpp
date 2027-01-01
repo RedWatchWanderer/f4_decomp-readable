@@ -489,7 +489,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                     if (iCount < iNum)
                         iNum = iCount;
                     bool bCanActivate = sptarget->unk600(false);
-                    Actor* pTargetActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
+                    Actor* pTargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
                     if (pTargetActor) {
                         if (pActor == pTargetActor && pActivateItem->GetAcquireType() == 0) {
                             int iLeft = iNumToActivate - iNum;

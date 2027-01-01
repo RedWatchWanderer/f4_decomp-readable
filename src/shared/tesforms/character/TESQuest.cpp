@@ -116,6 +116,8 @@
 #include "enums/BSContainer.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
+#include "enums/QUEST_OBJECTIVE_STATE.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x1405d3f40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuest_lambda_3917b636_operator_call {
@@ -543,7 +545,7 @@ TESQuest::TESQuest()
   pStartEventData = 0;
   uiCurrentInstanceID = 0;
   bAlreadyRun = false;
-  cFormType = 80;
+  cFormType = QUST_ID;
   uiEventID = ~0u;
 }
 static_assert(sizeof(TESQuest) == 752, "quest layout");
@@ -1773,7 +1775,7 @@ struct TESQuest
 void TESQuest::TESQuest_SetAllObjectivesComplete()
 {
     for (ListedObject** object = objects.begin(), **last = objects.end(); object != last; ++object)
-        BGSQuestObjective_SetState(*object, (*object)->IsOddKind() ? 3 : 2);
+        BGSQuestObjective_SetState(*object, (*object)->IsOddKind() ? QOS_COMPLETED_DISPLAYED : QOS_COMPLETED);
 }
 }   // namespace ns_TESQuest_SetAllObjectivesComplete
 
@@ -1860,7 +1862,7 @@ void TESQuest::TESQuest_SetAllObjectivesFailed()
         if (*item) {
             uint8_t state = (*item)->state;
             if (!IsSettledState(state)) {
-                (*item)->BGSQuestObjective_SetState(IsPendingState(state) ? 5 : 4);
+                (*item)->BGSQuestObjective_SetState(IsPendingState(state) ? QOS_FAILED_DISPLAYED : QOS_FAILED);
             }
         }
     }
@@ -2291,7 +2293,7 @@ void TESQuest::SetFailed(bool abFailed)
         if ((uint8_t)((uint32_t)data_usFlags >> 5) & 1)
             SendHUDMessage_DisplayQuestFailed(this);
         StateEvent ev;
-        if (data_ucQuestType != 6) {
+        if (data_ucQuestType != QTYPE_MISCELLANEOUS) {
             ev.type = 0;
             ev.object = this;
             data_usFlags &= 0xf7ff;
@@ -5549,7 +5551,7 @@ bool TESQuest::CanRefBeAlias(TESObjectREFR* apRef, bool abAllowDead, bool abAllo
         bResult = false;
     } else {
         if (!abAllowDead) {
-            Actor* pActor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;   // src: reasoned (form type 0x41, actor)
+            Actor* pActor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;   // src: reasoned (form type 0x41, actor)
             if (pActor && pActor->IsDead(false)) {
                 if (!pActor->GetRefRespawns() || !pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false))
                     bResult = false;
@@ -16044,7 +16046,7 @@ int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(GridCellArra
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -16356,7 +16358,7 @@ int CheckUnloadedRefsFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && CheckUnloadedRefsFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && CheckUnloadedRefsFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -16382,7 +16384,7 @@ int GetAllGoodLocationsFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && GetAllGoodLocationsFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && GetAllGoodLocationsFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -16423,7 +16425,7 @@ void FormRegistry::TESDataHandler_ForEachFormOfType_LocationUnloadedUniqueActorF
     for (; cursor != end; ++cursor)
     {
         FormRecord* record = *cursor;
-        if (record && LocationUnloadedUniqueActorFunctor_operator_call(visitor, record) == 0)
+        if (record && LocationUnloadedUniqueActorFunctor_operator_call(visitor, record) == BSContainer::Stop)
             break;
     }
 }
@@ -18149,7 +18151,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pskyCell, arFunc);
         }
     }
@@ -18218,7 +18220,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(arFunc);
     }
     goto done;

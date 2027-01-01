@@ -16,6 +16,8 @@
 #include "Actor.h"
 #include "types/ENCOUNTER_ZONE_GAME_DATA.h"
 #include "types/BGSLocation.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1403726a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -280,7 +282,7 @@ struct BGSEncounterZone{void** dispatch;unsigned long long unk08,unk10,unk18;Zon
 unsigned char TESFile_GetTESForm(TESFile*);void TESForm_LoadForm(BGSEncounterZone*,TESFile*);void TESForm_SetInitialized(BGSEncounterZone*,bool);int TESFile_GetTESChunk(TESFile*);bool TESFile_NextChunk(TESFile*);bool TESFile_GetChunkData_uint(TESFile*,void*,unsigned);void TESForm_LoadVMData(BGSEncounterZone*,TESFile*);void TESForm_LoadSoundTagComponent(BGSEncounterZone*,TESFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(TESFile*,ZoneData*);void BGSMod_Template_Items_Load(void*,TESFile*);
 // src: PC_PDB_2019 0x1403729e0
 bool BGSEncounterZone::BGSEncounterZone_Load(TESFile* apFile){
- if(TESFile_GetTESForm(apFile)!=0x6a)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(apFile);
+ if(TESFile_GetTESForm(apFile)!=ECZN_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(apFile);
  typedef void(*Read)(BGSEncounterZone*,TESFile*);typedef void(*Name)(BGSEncounterZone*,const char*);typedef void*(*Template)(BGSEncounterZone*);
  while(chunk){switch(chunk){
  case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
@@ -1197,7 +1199,7 @@ public:
     ENCOUNTER_ZONE_DATA Data;
     ENCOUNTER_ZONE_GAME_DATA GameData;
     BGSEncounterZone() {
-        cFormType = 106;
+        cFormType = ECZN_ID;
         memset(&Data, 0, sizeof(Data));
         memset(&GameData, 0, sizeof(GameData));
     }
@@ -1230,7 +1232,7 @@ enum class ENUM_FORM_ID;
 // src: BGSEncounterZone factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSEncounterZoneFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x6a);
+    return static_cast<ENUM_FORM_ID>(ECZN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormID
 
@@ -1254,7 +1256,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSEncounterZone factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSEncounterZoneFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLDDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectCategory
 
@@ -1280,7 +1282,7 @@ public:
 // The factory's registered object type for BGSEncounterZone.
 unsigned int EncounterZoneFormFactory::ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType() const
 {
-    return 61;
+    return OBJECT_ENCOUNTERZONE;
 }
 
 // @f4 0x1403738f0  shared/tesforms/world/BGSEncounterZone.h:121

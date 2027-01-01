@@ -44,6 +44,7 @@
 #include "types/BSShaderData.h"
 #include "types/BSGeometry.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400f4420  shared/fileio/TES.cpp:10464
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -343,7 +344,7 @@ void TES::ClearTransitionCells()
 {
     for (TESObjectCELL* pCell : TransitionCellA)
     {
-        pCell->spExtraList->RemoveExtra(0x7f);
+        pCell->spExtraList->RemoveExtra(EXTRA_CELL_TRANSCOUNT);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pCell);
     }
     TransitionCellA.Clear();

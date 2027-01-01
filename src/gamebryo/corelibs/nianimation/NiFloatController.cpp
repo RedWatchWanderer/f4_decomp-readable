@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "NiRefObject.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c566a0  gamebryo/corelibs/nianimation/NiFloatController.cpp:65
 uint64_t NiTimeController_CopyMembers();
@@ -436,7 +437,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
             allocated->m_numKeys = 0;
             allocated->vtable = (void**)NiFloatData_vftable;
             allocated->m_keys = 0;
-            allocated->m_eType = 0;
+            allocated->m_eType = NiAnimationKey::NOINTERP;
             allocated->m_ucKeySize = 0;
             newData = allocated;
         }

@@ -354,7 +354,7 @@ public:
 
 inline Actor* TESObjectREFR::IsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 class PlayerCharacter : public Actor

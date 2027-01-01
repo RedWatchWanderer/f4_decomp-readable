@@ -9,6 +9,7 @@
 #include "shared/hkStringMapOperations.h"
 #include "types/hkRemoteObjectClientSideListener.h"
 #include "types/hkbBehaviorGraphData.h"
+#include "enums/hkbCharacterInfo_Event.h"
 
 // @f4 0x141f437c0  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:46
 namespace ns_hkbClientCharacterState_ctor_uint64 {
@@ -766,7 +767,7 @@ public:
 // src: PC_PDB_2019 0x141f45830
 void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
   switch (info.m_event) {
-  case 0: {
+  case hkbCharacterInfo_Event::REMOVED_FROM_WORLD: {
     hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
     if (state) {
       hkStringPtr instanceName(state->m_instanceName);
@@ -783,7 +784,7 @@ void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
     }
     break;
   }
-  case 1: {
+  case hkbCharacterInfo_Event::SHOWN: {
     hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
     if (state) {
       state->m_visible = true;
@@ -793,7 +794,7 @@ void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
     }
     break;
   }
-  case 2: {
+  case hkbCharacterInfo_Event::HIDDEN: {
     hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
     if (state) {
       state->m_visible = false;
@@ -803,7 +804,7 @@ void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
     }
     break;
   }
-  case 3: {
+  case hkbCharacterInfo_Event::ACTIVATED: {
     hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
     if (state) {
       for (int i = 0; i < m_listeners.getSize(); ++i)
@@ -812,7 +813,7 @@ void hkbBehaviorClient::handleCharacterInfo(const hkbCharacterInfo &info) {
     }
     break;
   }
-  case 4: {
+  case hkbCharacterInfo_Event::DEACTIVATED: {
     hkbClientCharacterState *state = getCharacterStateById(info.m_characterId);
     if (state) {
       for (int i = 0; i < m_listeners.getSize(); ++i)

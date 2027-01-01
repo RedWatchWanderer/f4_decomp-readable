@@ -9,6 +9,8 @@
 #include "havok_base.h"
 #include <windows.h>
 #include "types/hkMeshSystem.h"
+#include "enums/hkVertexFormat_ComponentType.h"
+#include "enums/hkVertexFormat_ComponentUsage.h"
 
 // @f4 0x142000110  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:144
 namespace ns_hkMeshVertexBufferUtil_getElementVectorArray_Buffer {
@@ -95,7 +97,7 @@ hkResult hkMeshVertexBufferUtil::getElementVectorArray(const hkMeshVertexBuffer:
             return HK_FAILURE;
     }
 
-    if (buffer.m_element.m_usage == 8) {
+    if (buffer.m_element.m_usage == hkVertexFormat_ComponentUsage::USAGE_BLEND_WEIGHTS_LAST_IMPLIED) {
         for (int i = numVertices - 1; i >= 0; --i) {
             hkVector4f v;
             v.load<3>(out + (i << 2));
@@ -1798,10 +1800,10 @@ bool hkMeshVertexBufferUtil_bufferIsSkinnable(hkMeshVertexBuffer* vertexBuffer)
     hkVertexFormat_ctor_hkMeshVertexBuffer(vertexFmt);
     void** vt = *(void***)(void*)vertexBuffer;
     ((void(__cdecl*)(void*, void*))vt[6])(vertexBuffer, vertexFmt);
-    if (hkVertexFormat_findElementIndex(vertexFmt, 1, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(vertexFmt, 2, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(vertexFmt, 4, 0) >= 0) goto yes;
-    if (hkVertexFormat_findElementIndex(vertexFmt, 5, 0) >= 0) goto yes;
+    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_POSITION, 0) >= 0) goto yes;
+    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_NORMAL, 0) >= 0) goto yes;
+    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_TANGENT, 0) >= 0) goto yes;
+    if (hkVertexFormat_findElementIndex(vertexFmt, hkVertexFormat_ComponentUsage::USAGE_BINORMAL, 0) >= 0) goto yes;
     return false;
 yes:
     return true;
@@ -1832,10 +1834,10 @@ bool hkMeshVertexBufferUtil_bufferHasWeights(hkMeshVertexBuffer* vertexBuffer)
     State vertexFmt;
     hkVertexFormat_ctor_hkMeshVertexBuffer(&vertexFmt);
     vertexBuffer->getVertexFormat(&vertexFmt);
-    int a = hkVertexFormat_findElementIndex(&vertexFmt, 7, 0);
-    int b = hkVertexFormat_findElementIndex(&vertexFmt, 6, 0);
+    int a = hkVertexFormat_findElementIndex(&vertexFmt, hkVertexFormat_ComponentUsage::USAGE_BLEND_WEIGHTS, 0);
+    int b = hkVertexFormat_findElementIndex(&vertexFmt, hkVertexFormat_ComponentUsage::USAGE_BLEND_MATRIX_INDEX, 0);
     if (b < 0)
-        b = hkVertexFormat_findElementIndex(&vertexFmt, 8, 0);
+        b = hkVertexFormat_findElementIndex(&vertexFmt, hkVertexFormat_ComponentUsage::USAGE_BLEND_WEIGHTS_LAST_IMPLIED, 0);
     return a >= 0 && b >= 0;
 }
 }   // namespace ns_hkMeshVertexBufferUtil_bufferHasWeights
@@ -3291,7 +3293,7 @@ void hkMeshVertexBufferUtil_interpolateNormalize(
               *b = static_cast<const float *>(bIn);
   float *dst = static_cast<float *>(dstIn);
   switch (element.m_dataType) {
-  case 8: {
+  case hkVertexFormat_ComponentType::TYPE_ARGB32: {
     const unsigned *left = static_cast<const unsigned *>(aIn),
                    *right = static_cast<const unsigned *>(bIn);
     unsigned *out = static_cast<unsigned *>(dstIn);
@@ -3318,7 +3320,7 @@ void hkMeshVertexBufferUtil_interpolateNormalize(
     }
     break;
   }
-  case 10: {
+  case hkVertexFormat_ComponentType::TYPE_FLOAT32: {
     hkVector4f va, vb, v;
     switch (n) {
     case 3: {
@@ -3343,7 +3345,7 @@ void hkMeshVertexBufferUtil_interpolateNormalize(
   default:
     hkMeshVertexBufferUtil_interpolate_2(element, aIn, bIn, interp, dstIn);
     break;
-  case 11:
+  case hkVertexFormat_ComponentType::TYPE_VECTOR4:
     for (int i = 0; i < n; i++) {
       hkVector4f va, vb, v;
       va.load<4, HK_IO_NATIVE_ALIGNED>(a + i * 4);

@@ -161,7 +161,7 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
                                         NiPointer<NiAVObject> spItemModel, unsigned __int64 aHash) {
   if (!spItemModel)
     return;
-  if (apItemBase->cFormType == 0x2b)
+  if (apItemBase->cFormType == WEAP_ID)
     RemoveScabbard(spItemModel->IsNode());
 
   NiUpdateData updateData;
@@ -197,9 +197,9 @@ void Inventory3DManager::AddLoadedModel(TESForm *apItemBase, TESBoundObject *apM
     LoadedInventoryModel &model = static_cast<LoadedInventoryModel *>(models.data)[i];
     bool bMatch;
     // Special previews use the item hash to distinguish instances of the same model.
-    if (apModelObj->cFormType != 0x2b && apModelObj->cFormType != 0x1d &&
-        (apModelObj->cFormType != 0x24 || !IsTemporary(apModelObj)) &&
-        apModelObj->cFormType != 0x2c)
+    if (apModelObj->cFormType != WEAP_ID && apModelObj->cFormType != ARMO_ID &&
+        (apModelObj->cFormType != STAT_ID || !IsTemporary(apModelObj)) &&
+        apModelObj->cFormType != AMMO_ID)
       bMatch = model.pModelObj == apModelObj;
     else
       bMatch = model.hash == aHash;

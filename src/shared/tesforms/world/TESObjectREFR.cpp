@@ -159,6 +159,7 @@
 #include "enums/OBJECT_ACTION.h"
 #include "enums/SCENE_ACTION_TYPE.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1403eb0c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectREFR_lambda_3917b636_operator_call {
@@ -1743,7 +1744,7 @@ public:
 
 class Actor : public TESObjectREFR {};
 inline Actor *AsActor(TESForm *apForm) {
-  return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
+  return apForm->cFormType == ACHR_ID ? static_cast<Actor *>(apForm) : 0;
 }
 
 class TES {
@@ -3544,7 +3545,7 @@ struct TESObjectREFR
 
 inline TESObjectREFR* TESObjectREFR_GetCenterOnCreation_AsActor(TESObjectREFR* form)
 {
-    return form->cFormType == 0x41 ? form : NULL;
+    return form->cFormType == ACHR_ID ? form : NULL;
 }
 
 bool TESObjectREFR::TESObjectREFR_GetCenterOnCreation()
@@ -3568,7 +3569,7 @@ struct TESObjectREFR {
 // Sets or clears flag 0x100000, except on forms of type 0x41.
 void TESObjectREFR::SetCenterOnCreation(bool abVal)
 {
-    TESObjectREFR* typed = cFormType == 0x41 ? this : nullptr;
+    TESObjectREFR* typed = cFormType == ACHR_ID ? this : nullptr;
     if (typed)
         return;
     if (abVal)
@@ -3841,7 +3842,7 @@ struct TESObjectREFR
 // True when the base form is a movable static (0x26) and the reference's motion blur bit is set.
 bool TESObjectREFR::GetMotionBlur() const
 {
-    if (data_pObjectReference->cFormType != 0x26)
+    if (data_pObjectReference->cFormType != MSTT_ID)
         return false;
     return ((iFormFlags >> 9) & 1) ? true : false;
 }
@@ -3882,7 +3883,7 @@ struct TESObjectREFR
 bool TESObjectREFR::GetEditorDead()
 {
     bool hasFlag = false;
-    TESObjectREFR* typed = cFormType == 0x41 ? this : 0;
+    TESObjectREFR* typed = cFormType == ACHR_ID ? this : 0;
     if (typed)
         hasFlag = ((iFormFlags >> 9) & 1) ? true : false;
     return hasFlag;
@@ -3908,7 +3909,7 @@ struct TESObjectREFR
 // For a form of type 0x41: sets or clears flag 0x200.
 void TESObjectREFR::TESObjectREFR_SetEditorDead(bool abVal)
 {
-	TESObjectREFR* form = cFormType == 0x41 ? this : 0;
+	TESObjectREFR* form = cFormType == ACHR_ID ? this : 0;
 	if (form)
 	{
 		if (abVal)
@@ -3936,7 +3937,7 @@ struct TESObjectREFR
 // True when the form is of type 0x41 and has flag bit 13 set.
 bool TESObjectREFR::GetEditorUnconscious()
 {
-    TESObjectREFR* typed = cFormType == 0x41 ? this : 0;
+    TESObjectREFR* typed = cFormType == ACHR_ID ? this : 0;
     bool result = false;
     if (typed != 0)
         result = (iFormFlags >> 13) & 1;
@@ -3950,7 +3951,7 @@ namespace ns_TESObjectREFR_SetEditorUnconscious {
 struct TESObjectREFR
 {
     void TESObjectREFR_SetEditorUnconscious(bool set);
-    TESObjectREFR* AsType41() { return cFormType == 0x41 ? this : NULL; }
+    TESObjectREFR* AsType41() { return cFormType == ACHR_ID ? this : NULL; }
 
     uint8_t  unk00[0x10];
     uint32_t iFormFlags;    // 0x10
@@ -5092,7 +5093,7 @@ bool TESObjectREFR::TESObjectREFR_GetInaccessible()
 {
     TESBoundObject* p = data_pObjectReference;
     bool bretval = false;
-    if (p->cFormType == 0x20) {
+    if (p->cFormType == DOOR_ID) {
         if ((iFormFlags & 0x100u) != 0) {
             bretval = true;
         }
@@ -6162,7 +6163,7 @@ bool TESObjectREFR::IsPromoted() // src: PDB 1.10.155 TESObjectREFR::IsPromoted
     ExtraPromotedRef* pextra;
     {
         ReadGuard guard(&extraList->extraRWLock);
-        pextra = BaseExtraList_GetExtraData(&extraList->extraData, 0x8C);
+        pextra = BaseExtraList_GetExtraData(&extraList->extraData, EXTRA_PROMOTED_REF);
     }
     return pextra != nullptr && pextra->owners.size != 0;
 }
@@ -6777,7 +6778,7 @@ bool TESObjectREFR::IsWaterRef(TESObjectREFR* apRef, __int64)
                     pbaseobj = apRef->data.pObjectReference;
                     if (pbaseobj != nullptr)
                     {
-                        if (pbaseobj->cFormType == 27 &&
+                        if (pbaseobj->cFormType == ACTI_ID &&
                             reinterpret_cast<void* (*)(TESBoundObject*)>(pbaseobj->vtable[75])(
                                 pbaseobj) != nullptr)
                             return true;
@@ -6826,7 +6827,7 @@ bool TESObjectREFR_IsNotWaterRef(TESObjectREFR* apRef, void* aiFilterData)
 	if (!apRef || apRef->IsDeleted() || apRef->pParentCell != aiFilterData)
 		return false;
 	TESBoundObject* pbaseobj = apRef->data_pObjectReference;
-	if (pbaseobj && pbaseobj->cFormType == 0x1b && pbaseobj->GetWaterType())
+	if (pbaseobj && pbaseobj->cFormType == ACTI_ID && pbaseobj->GetWaterType())
 		return false;
 	return true;
 }
@@ -7490,7 +7491,7 @@ void TESObjectREFR_HavokActivateCallback(const uint32_t* ap3D)
     if (reference)
     {
         reference->handle.IncrementReference();
-        TESObjectREFR* actor = reference->cFormType == 0x41 ? reference : 0;
+        TESObjectREFR* actor = reference->cFormType == ACHR_ID ? reference : 0;
         if (!actor && reference->pParentCell)
         {
             ReferenceTarget* target = reference->Get3D();
@@ -7686,7 +7687,7 @@ void TESObjectREFR_HavokDeactivateCallback()
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
-        if ((result->cFormType == 0x41 ? result : 0) == 0 && result->pParentCell != (result->cFormType == 0x41 ? result : 0))
+        if ((result->cFormType == ACHR_ID ? result : 0) == 0 && result->pParentCell != (result->cFormType == ACHR_ID ? result : 0))
         {
             void* result2 = result->Get3D();
             unsigned char result3 = TESObjectREFR_IsHavokStillActive(result2);
@@ -8622,9 +8623,9 @@ extern "C" bool TESObjectREFR_GetOriginalOpenByDefaultState(TESObjectREFR* self)
 {
     bool ok = BGSSaveLoadGame_GetChange(pSaveLoadGame, self, 0x400000);
     if (ok) {
-        return !ExtraDataList_GetAction(self->spExtraList, 8);
+        return !ExtraDataList_GetAction(self->spExtraList, OBJECT_ACTION_OPEN_BY_DEFAULT);
     }
-    return ExtraDataList_GetAction(self->spExtraList, 8);
+    return ExtraDataList_GetAction(self->spExtraList, OBJECT_ACTION_OPEN_BY_DEFAULT);
 }
 }   // namespace ns_TESObjectREFR_GetOriginalOpenByDefaultState
 
@@ -8656,7 +8657,7 @@ struct TESObjectREFR
 
 inline TESObjectREFR* TESObjectREFR_Is3DCritical_AsActor(TESObjectREFR* form)
 {
-    return form->cFormType == 0x41 ? form : NULL;
+    return form->cFormType == ACHR_ID ? form : NULL;
 }
 
 bool TESObjectREFR::TESObjectREFR_Is3DCritical()
@@ -9089,11 +9090,11 @@ namespace PowerArmor
 // in power armor, rebuild it from the power armor frame's keywords or its own, then mark the form changed.
 void TESObjectREFR::PostKeywordsModified()
 {
-    Actor* pactor = (cFormType == 0x41) ? static_cast<Actor*>(this) : 0;
+    Actor* pactor = (cFormType == ACHR_ID) ? static_cast<Actor*>(this) : 0;
     bool binPowerArmor = pactor && PowerArmor::QActorInPowerArmor(*pactor);
     if (IsFurniture() || (pactor && (pactor->QFlag1() || binPowerArmor)))
     {
-        spExtraList->RemoveExtra(0xd4);
+        spExtraList->RemoveExtra(EXTRA_REF_FURNITURE_ENTRY_DATA);
         const IKeywordFormBase* pKeywords = binPowerArmor ? PowerArmor::GetDefaultFrameFurniture() : static_cast<const IKeywordFormBase*>(this);
         if (pKeywords)
             spExtraList->CreateFurnitureEntryData(*pKeywords, IO_TASK_PRIORITY_DEFAULT);
@@ -10286,7 +10287,7 @@ float TESObjectREFR::GetScale()
 {
     float fscale = (float)usRefScale * 0.01f;
     TESNPC* form = data_pObjectReference;
-    if (form && form->cFormType == 0x2d) {
+    if (form && form->cFormType == NPC__ID) {
         fscale *= TESNPC_GetHeight(form, this, GetWeapon());
     }
     return fscale;
@@ -10450,7 +10451,7 @@ void TESObjectREFR::EnsureStartingPosition()
         uint8_t hasExtra;
         {
             BSReadLocker locker(&extraList->lock);
-            hasExtra = BaseExtraList_HasExtra(&extraList->data, 0xE);
+            hasExtra = BaseExtraList_HasExtra(&extraList->data, EXTRA_STARTINGPOSITION);
         }
         if (!hasExtra) {
             typedef void (*MoveFn)(TESObjectREFR*, const char*);
@@ -10840,7 +10841,7 @@ bool TESObjectREFR::HasLight()
 {
     ExtraDataList* shared = spExtraList;
     ScopedReadLock locker(&shared->lock);
-    return BaseExtraList_HasExtra(&shared->ExtraData, 0x29);
+    return BaseExtraList_HasExtra(&shared->ExtraData, EXTRA_LIGHT);
 }
 }   // namespace ns_TESObjectREFR_HasLight
 
@@ -11063,7 +11064,7 @@ bool TESObjectREFR::TESObjectREFR_HasSpellEffectLight()
 {
     ExtraDataList* d = spExtraList;
     BSAutoWriteLock guard(&d->ExtraRWLock);
-    return BaseExtraList_HasExtra(d->list, 0x3f);
+    return BaseExtraList_HasExtra(d->list, EXTRA_MAGIC_LIGHT);
 }
 }   // namespace ns_TESObjectREFR_HasSpellEffectLight
 
@@ -11371,7 +11372,7 @@ void TESObjectREFR_UpdateRefLight(TESObjectREFR* object, float afDelta)
 
     TESObjectLIGH* form = object->data_pObjectReference;
     TESObjectLIGH* light = 0;
-    if (form->cFormType == 0x22)
+    if (form->cFormType == LIGH_ID)
         light = form;
 
     LightStorage lightData;
@@ -15548,7 +15549,7 @@ float TESObjectREFR_GetActorValue(const TESObjectREFR* owner, const void* arInfo
     {
         BSAutoReadLock guard = { &extraList->readWriteLock };
         BSReadWriteLock_LockForRead(guard.lock);
-        extra = BaseExtraList_GetExtraData(&extraList->baseExtraList, 0xc2);
+        extra = BaseExtraList_GetExtraData(&extraList->baseExtraList, EXTRA_ACTOR_VALUE_STORAGE);
         if (guard.lock)
             BSReadWriteLock_UnlockRead(guard.lock);
     }
@@ -15746,7 +15747,7 @@ void TESObjectREFR::RestoreActorValue(const ActorValueInfo& arInfo, float afAmou
     LockHolder holder;
     holder.pLock = &pExtraList->lock;
     holder.pLock->LockForRead();
-    BSExtraData* pExtra = pExtraList->baseExtraList.GetExtraData(0xC2);
+    BSExtraData* pExtra = pExtraList->baseExtraList.GetExtraData(EXTRA_ACTOR_VALUE_STORAGE);
     if (holder.pLock)
         holder.pLock->UnlockRead();
     if (!pExtra)
@@ -16260,7 +16261,7 @@ void TESObjectREFR::TESObjectREFR_RemoveNonAliasInventoryItems()
 {
     if (pInventoryList)
     {
-        Actor* pactor = cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
+        Actor* pactor = cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0;
         if (pactor && PowerArmor_QActorInPowerArmor(pactor))
         {
             PowerArmor_ResetActorInPowerArmor(pactor, true);
@@ -16398,12 +16399,12 @@ bool TESObjectREFR::CanCollectObject() const
         if (Get3D() && !IsDisabled() && !AnimGraphHolder.HasAnimationGraphManager() && !IsSkyStaticRef() && !IsMarker())
         {
             bcollectable = (!IsNonOccluderOrCollected() && !pBaseObject->IsNonOccluderOrCollected());
-            bcollectable = bcollectable && (spExtraList->GetByType(0x6d) == nullptr);
-            bcollectable = bcollectable && (!spExtraList->HasExtra(0x8b) && !GetBaseLocationRefType());
+            bcollectable = bcollectable && (spExtraList->GetByType(EXTRA_OCCLUSION_SHAPE) == nullptr);
+            bcollectable = bcollectable && (!spExtraList->HasExtra(EXTRA_LOCATIONREFTYPE) && !GetBaseLocationRefType());
             bcollectable = bcollectable && HasSafeLinkData(*spExtraList);
-            bcollectable = bcollectable && !spExtraList->HasExtra(0x36);
-            bcollectable = bcollectable && (!spExtraList->HasExtra(0xac) && !spExtraList->HasExtra(0xad));
-            bcollectable = bcollectable && !spExtraList->HasExtra(0x63);
+            bcollectable = bcollectable && !spExtraList->HasExtra(EXTRA_ENABLESTATEPARENT);
+            bcollectable = bcollectable && (!spExtraList->HasExtra(EXTRA_ATTACH_REF) && !spExtraList->HasExtra(EXTRA_ATTACH_REF_CHILDREN));
+            bcollectable = bcollectable && !spExtraList->HasExtra(EXTRA_EMITTANCE_SOURCE);
             bcollectable = bcollectable && !BGSDestructibleObjectForm::IsDestructible(pBaseObject);
             bcollectable = bcollectable && !(Workshop::HasRecipe(*this) && Workshop::FindNearestValidWorkshop(*this));
             bcollectable = bcollectable && !TESHavokUtilities::Should3DRagDoll(this, Get3D());
@@ -17386,7 +17387,7 @@ public:
 // src: PC_PDB_2019 0x140404320
 void TESObjectREFR::QueueEmbeddedWeapons(TESModelDB::TESQueuedHandles& arQueue, BSModelDB::DBTraits::ArgsType& arArgs)
 {
-    TESObjectREFR* pActor = cFormType == 0x41 ? this : 0;
+    TESObjectREFR* pActor = cFormType == ACHR_ID ? this : 0;
     if (pActor && Get3D() && MakeInventoryChanges())
     {
         BGSInventoryList* pList = pInventoryList;
@@ -17396,7 +17397,7 @@ void TESObjectREFR::QueueEmbeddedWeapons(TESModelDB::TESQueuedHandles& arQueue, 
         for (; it != itEnd; ++it)
         {
             TESForm* pObject = it->pObject;
-            if (pObject->cFormType == 0x2b)
+            if (pObject->cFormType == WEAP_ID)
             {
                 const TESObjectWEAP* pWeapon = static_cast<const TESObjectWEAP*>(pObject);
                 if (pWeapon->IsEmbeddedWeapon() && pWeapon->pEmbeddedWeaponMod)
@@ -17475,7 +17476,7 @@ void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
     void* value22 = 0;
     void* value23 = apRef3D;
     void* value24 = apWeapon;
-    if ((cFormType == 0x41 ? this : 0) != 0)
+    if ((cFormType == ACHR_ID ? this : 0) != 0)
     {
         auto t1 = data_pObjectReference->m1b8;
         void* ppartdata = TESRace_GetBodyPartData(t1, apWeapon, apRef3D);
@@ -17603,7 +17604,7 @@ void TESObjectREFR::DetachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
 {
     unsigned char ucattachmentIndex;
     StackObj20 tmp3;
-    if ((cFormType == 0x41 ? this : 0) != 0)
+    if ((cFormType == ACHR_ID ? this : 0) != 0)
     {
         void* hoist0 = data_pObjectReference->m1b8;
         void* ppartdata = TESRace_GetBodyPartData(hoist0, apWeapon, apRef3D);
@@ -17911,10 +17912,10 @@ static inline PortalNode* FindPortalNode(PortalNode* pHead, BSPortal* pPortal)
 
 static inline TESForm* ResolveDecalForm(TESObjectREFR* r)
 {
-    TESForm* a = (r->pObjectReference && r->pObjectReference->cFormType == 9) ? r->pObjectReference : 0;
+    TESForm* a = (r->pObjectReference && r->pObjectReference->cFormType == TXST_ID) ? r->pObjectReference : 0;
     if (a)
         return a;
-    TESFormB* b = (r->pObjectReference && r->pObjectReference->cFormType == 0x33) ? (TESFormB*)r->pObjectReference : 0;
+    TESFormB* b = (r->pObjectReference && r->pObjectReference->cFormType == PROJ_ID) ? (TESFormB*)r->pObjectReference : 0;
     return b ? b->GetLinked() : 0;
 }
 
@@ -17932,7 +17933,7 @@ void TESObjectREFR::Release3DRelatedData()
     if (TESObjectREFR_IsFurniture(this)) {
         ExtraDataList* pExtra = spExtraList;
         WriteLockGuard kGuard(&pExtra->kLock);
-        BaseExtraList_RemoveExtra_uchar((BaseExtraList*)pExtra->kBase, 0xd4);
+        BaseExtraList_RemoveExtra_uchar((BaseExtraList*)pExtra->kBase, EXTRA_REF_FURNITURE_ENTRY_DATA);
     }
     if (ResolveDecalForm(this) && !TESForm_IsCreated(this)) {
         BGSDecalGroup* pGroup = GetDecalGroup();
@@ -17943,7 +17944,7 @@ void TESObjectREFR::Release3DRelatedData()
         if (pParentCell && pParentCell->cCellState != 1)
             TESObjectCELL_RemoveDecalRef(pParentCell, hRef);
     }
-    if (pObjectReference && pObjectReference->cFormType == 0x13 && pParentCell) {
+    if (pObjectReference && pObjectReference->cFormType == ASPC_ID && pParentCell) {
         TESAudio_ExitAcousticSpaceBound(*this);
         BGSAcousticSpaceListener_Evict(*this);
     }
@@ -18161,7 +18162,7 @@ void TESObjectREFR::Set3DVerySimple(NiAVObject* replacement)
             }
         }
         TESObjectREFR_RegisterWithPrecomputedVisibility(this);
-        if (TESObjectREFR_TracksLoadEvents(this) && pParentCell && pParentCell->cCellState == 8)
+        if (TESObjectREFR_TracksLoadEvents(this) && pParentCell && pParentCell->cCellState == ::TESObjectCELL::CS_ATTACHED)
             TESObjectREFR_Events_SendObjectLoaded(iFormID, true);
     }
     else if (pLoadedData)
@@ -20882,7 +20883,7 @@ void TESObjectREFR::TalkingSequenceStart()
     ExtraSayToTopicInfo* psayextra = ExtraDataList_GetSayToExtra(spExtraList);
     if (psayextra == nullptr)
         return;
-    if (pObjectReference->cFormType != 28)
+    if (pObjectReference->cFormType != TACT_ID)
         return;
     if (pObject == nullptr)
         return;
@@ -22046,7 +22047,7 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
     {
         Object5* result = ExtraDataList_GetMultiBound(spExtraList_pPtr);
         Object5* value30 = (Object5*)pprim;
-        if (result != 0 && pprim->eType != 2)
+        if (result != 0 && pprim->eType != ::BGSPrimitive::PRIMITIVE_SPHERE)
         {
             ExtraDataList_SetMultiBound(spExtraList_pPtr, 0);
             Object3* shape = pprim->MakeMultiBoundShape((uint8_t*)this + 0xc0);
@@ -24936,7 +24937,7 @@ void TESObjectREFR::AttachSound(bool abAttach)
             if (GetCurrentReceiverData(receiverData))
                 RadioManager::RegisterRadioReceiver(*this, receiverData);
 
-            Actor* pActor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+            Actor* pActor = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
             if (pActor)
                 ActorSounds::UpdateAwakeSound(*pActor);
         }
@@ -24946,12 +24947,12 @@ void TESObjectREFR::AttachSound(bool abAttach)
         // Base forms that carry a looping sound.
         switch (data.pUnknown20->cFormType)
         {
-        case 0x12:
-        case 0x1B:
-        case 0x20:
-        case 0x22:
-        case 0x26:
-        case 0x37:
+        case SOUN_ID:
+        case ACTI_ID:
+        case DOOR_ID:
+        case LIGH_ID:
+        case MSTT_ID:
+        case TERM_ID:
             RefrAudioUtils::KillRefrLoopingSound(*this);
             break;
         }
@@ -24961,7 +24962,7 @@ void TESObjectREFR::AttachSound(bool abAttach)
         if (GetCurrentReceiverData(receiverData))
             RadioManager::UnregisterRadioReceiver(*this);
 
-        Actor* pActor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+        Actor* pActor = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
         if (pActor)
         {
             spExtraList.pPtr->EndCreatureAwakeSound();
@@ -26402,7 +26403,7 @@ void BSFixedString_QLength(void*);
 
 void TESObjectREFR::InitCollisionObject()
 {
-	if (data_pObjectReference->cFormType == 0x22)
+	if (data_pObjectReference->cFormType == LIGH_ID)
 	{
 	Result0* r0 = V144();
 	Result0* v0 = r0;

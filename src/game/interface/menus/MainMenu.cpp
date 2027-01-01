@@ -583,7 +583,7 @@ void UISaveLoadManager_LoadSavedGame(unsigned __int64, unsigned int);
 void MainMenu::DoLoadGame(int auiArg1)
 {
 	AppResourceCaching_Pause();
-	eMainMenuExitCondition = 3;
+	eMainMenuExitCondition = MainMenu::MMEC_LOAD_GAME;
 	Main_DoBeforeNewOrLoad();
 	UISaveLoadManager_LoadSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, (unsigned int)auiArg1);
 }
@@ -646,7 +646,7 @@ void MainMenu::ContinueLastSavedGame()
 	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 	if ((unsigned char)continueLastSavedGame)
 	{
-	eMainMenuExitCondition = 2;
+	eMainMenuExitCondition = ::MainMenu::MMEC_CONTINUE;
 	AppResourceCaching_Pause();
 	unsigned __int64 doBeforeNewOrLoad = Main_DoBeforeNewOrLoad();
 	unsigned __int64 v0 = doBeforeNewOrLoad;
@@ -704,7 +704,7 @@ void MainMenu::StartNewGame()
             player->flagged = TESDataHandler_CheckModsLoaded(BSTSingletonSDMBase_pinstanceS_TESDataHandler, 0);
             BGSSaveLoadManager_CreateNewPlayerID(pSaveLoadManager);
             SendHUDMessage_ShowHUD();
-            eMainMenuExitCondition = 1;
+            eMainMenuExitCondition = MainMenu::MMEC_NEW_GAME;
         }
     }
     MainMenu_bNewGameSelected = 1;

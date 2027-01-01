@@ -42,6 +42,7 @@
 #include "types/BGSBaseAlias.h"
 #include "enums/BSContainer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140838f30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DialogueCameraState_lambda_3917b636_operator_call {
@@ -395,7 +396,7 @@ void DialogueCameraState::Begin() {
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer, "DialogueCamera Input Layer");
     if (spInputLayer.ptr) {
         iInputLayerID_2 = spInputLayer.ptr->uiLayerID;
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer.ptr->uiLayerID, 0xd40, false, 2);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer.ptr->uiLayerID, 0xd40, false, UserEvents::SENDER_MENU);
     }
 }
 }   // namespace ns_DialogueCameraState_Begin

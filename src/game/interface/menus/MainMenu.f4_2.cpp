@@ -10,6 +10,7 @@
 #include "types/BackgroundScreenModel.h"
 #include "types/MoviePlayer.h"
 #include "types/BSSystemUtility.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14129ff30  game/interface/menus/MainMenu.cpp:1191
 namespace ns_MainMenu_ctor {
@@ -428,7 +429,7 @@ MainMenu::MainMenu(const UIMessage&)
             BSsprintf_char_uint64(sztexBuf, sizeof(sztexBuf), "Textures\\Interface\\DLCBannerDLC0%u%s.dds", dlc,
                 index > dlc ? "Grey" : "");
             BSTextureDB::NameContext ctx(sztexBuf);
-            if (BSTextureDB_Demand(ctx.pName, sptexture, true, false, 0, false, false, true) == 0)
+            if (BSTextureDB_Demand(ctx.pName, sptexture, true, false, 0, false, false, true) == BSResource::EC_NONE)
                 BSScaleformExternalTexture_SetTexture(&DLCImageTextures[index], sptexture.m_pObject);
         }
     }

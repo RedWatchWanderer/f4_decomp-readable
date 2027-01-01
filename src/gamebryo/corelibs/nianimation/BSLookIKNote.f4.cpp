@@ -133,10 +133,10 @@ bool BSLookIKNote::ParseTextKey(const NiTextKey* apTextKey)
 		{
 			ptext++;
 			if (strncmp(ptext, "Start", 5) == 0)
-				eState = 1;
+				eState = BSLookIKNote::BS_LIK_START;
 			if (strncmp(ptext, "Stop", 4) != 0)
 				return bret;
-			eState = 2;
+			eState = BSLookIKNote::BS_LIK_STOP;
 			return bret;
 		}
 	}

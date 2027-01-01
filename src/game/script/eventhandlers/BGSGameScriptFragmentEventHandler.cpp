@@ -26,6 +26,7 @@
 #include "types/TESScenePhaseEvent.h"
 #include "types/ScrapHeap.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x141307560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptFragmentEventHandler_lambda_3917b636_operator_call {
@@ -457,7 +458,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         bool b1 = src.b8;
         Variable tmp(TypeInfo(5));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 5) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
         }
         tmp.Swap(arArgs.data[1]);
@@ -735,7 +736,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t f142 = src.p0->f14;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f142;
         }
         tmp.Swap(arArgs.data[0]);
@@ -803,7 +804,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t f0c2 = src.p0->f0c;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f0c2;
         }
         tmp.Swap(arArgs.data[0]);
@@ -811,7 +812,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t f0e2 = src.p0->f0e;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f0e2;
         }
         tmp.Swap(arArgs.data[1]);
@@ -4783,7 +4784,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t v0 = src.f0;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v0;
         }
         tmp.Swap(arArgs.data[0]);
@@ -5622,7 +5623,7 @@ void* BSScript_TypeTraits_unsigned_int_CreateVarFromValue(Object* apArg1, int ak
     (*(int*)&tmp) = 3;
     apArg1->m0 = tmp;
     (&apArg1->m8)[0] = 0;
-    if (BSScript_TypeInfo_GetRawType(apArg1, akValue) == 3)
+    if (BSScript_TypeInfo_GetRawType(apArg1, akValue) == BSScript::TypeInfo_RawType::INT)
     {
         apArg1->m8 = (void*)(unsigned __int64)(unsigned int)akValue;
     }

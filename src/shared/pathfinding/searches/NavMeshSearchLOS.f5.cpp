@@ -15,6 +15,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSPathingLOSMap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x14078aed0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -280,7 +281,7 @@ bool NavMeshSearchLOS::GetNodeConnections(const Node *apNode,
     edge.pNavMesh = apNode->NodeData.pNavMesh;
     edge.usTriangle = apNode->NodeData.usTriangle;
     edge.iEdgeIndex = i;
-    if (BSNavmesh::GetEdgeType(edge) == 1)
+    if (BSNavmesh::GetEdgeType(edge) == EIT_LEDGE_UP)
       continue;
     if (potherMesh != apNode->NodeData.pNavMesh) {
       BSPathingLOSMap *map = spLOSMap;

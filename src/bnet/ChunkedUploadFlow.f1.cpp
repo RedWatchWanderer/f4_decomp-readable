@@ -11,6 +11,7 @@
 #include <string.h>
 #include <utility>
 #include "shared/CbBase.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x142616660
 namespace ns_bnet_ChunkedUploadFlow_ctor {
@@ -287,7 +288,7 @@ ChunkedUploadFlow::ChunkedUploadFlow(const void*, const SessionRef& connection,
             activeSession, &destination, filename, platform, type, chunkLimit, bound);
         bnet_detail_Composite_Push(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(request), JobOptions()));
     } else {
-        CompleteWithError(0x17000000000007ULL, HttpResponseInfo());
+        CompleteWithError(::bnet::InvalidFileSize, HttpResponseInfo());
     }
 }
 }
@@ -786,7 +787,7 @@ unsigned long long ChunkedUploadFlow::InternalUploadNextChunk() {
     }
     Sha256Update(reinterpret_cast<Sha256Context *>(hash), chunkData, chunkBytes);
     if (finished)
-        return 0x3000000000008ULL;
+        return ::bnet::Cancelled;
     if (chunkIndex < chunkLimit) {
         ++chunkIndex;
         OwnedJob job;
@@ -801,15 +802,15 @@ unsigned long long ChunkedUploadFlow::InternalUploadNextChunk() {
                     bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(bnet_impl_Memory_New_UgcChunkUploadRequest(current, destination, filename, chunkSize, chunkIndex, chunkData, chunkBytes, completion)),
                     JobOptions());
             } else {
-                CompleteWithError(0x2000000000003ULL, HttpResponseInfo());
-                return 0x2000000000003ULL;
+                CompleteWithError(::bnet::UserExpired, HttpResponseInfo());
+                return ::bnet::UserExpired;
             }
         }
         uploadHandle.bnet_AsyncOperationProxy_operator_assign(Handle(job.job));
         Add(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(static_cast<OwnedJob &&>(job)));
-        return 0;
+        return ::bnet::Success;
     }
-    return 0x17000000000002ULL;
+    return ::bnet::IllegalFileOperation;
 }
 }
 }   // namespace ns_bnet_ChunkedUploadFlow_InternalUploadNextChunk
@@ -1123,7 +1124,7 @@ void ChunkedUploadFlow::OnChunkUploaded(unsigned __int64,
     Completion completion(this, method);
     QueueCompletion(this, active.session, text, completion);
   } else
-    CompleteWithError(0x2000000000003ULL, info);
+    CompleteWithError(::bnet::UserExpired, info);
 }
 } // namespace bnet
 }   // namespace ns_bnet_ChunkedUploadFlow_OnChunkUploaded
@@ -1397,7 +1398,7 @@ void bnet::ChunkedUploadFlow::OnUploadExistingUploadCancelled(void* sender, void
     }
     else
     {
-        bnet_ChunkedUploadFlow_CompleteWithError(0x2000000000003, info);
+        bnet_ChunkedUploadFlow_CompleteWithError(::bnet::UserExpired, info);
     }
 }
 }   // namespace ns_bnet_ChunkedUploadFlow_OnUploadExistingUploadCancelled
@@ -1570,7 +1571,7 @@ void ChunkedUploadFlow::OnUploadInitiated(unsigned __int64 uiFirst, unsigned __i
                         RetryCallback(this, &ChunkedUploadFlow::OnUploadExistingUploadCancelled))),
                     JobOptions()))));
             } else {
-                bnet_ChunkedUploadFlow_CompleteWithError((BNetError)0x2000000000003ULL, arInfo);
+                bnet_ChunkedUploadFlow_CompleteWithError((BNetError)::bnet::UserExpired, arInfo);
             }
         } else {
             bnet_ChunkedUploadFlow_CompleteWithError(error, arInfo);

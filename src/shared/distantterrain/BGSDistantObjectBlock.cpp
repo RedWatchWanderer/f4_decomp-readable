@@ -7748,7 +7748,7 @@ struct Owner
 
 int BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = 1;
+    int eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->ref;
     if (pentry)
     {
@@ -7758,7 +7758,7 @@ int BSResource_EntryDB_BGSBtoDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHand
         }
         uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000)
-            eresult = 0;
+            eresult = BSResource::EC_NONE;
     }
     return eresult;
 }

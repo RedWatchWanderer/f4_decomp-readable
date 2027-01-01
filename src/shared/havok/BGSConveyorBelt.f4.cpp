@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include "BSTArray_inst.h"
 #include "enums/BGSConveyorBelt.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140057080  shared/havok/BGSConveyorBelt.cpp:510
 namespace ns_BGSConveyorBelt_Remove {
@@ -60,7 +61,7 @@ uint32_t TESObjectREFR::BGSConveyorBelt_Remove() {
     ExtraEntry* entry;
     {
         BSAutoReadLock guard(&list->ExtraRWLock);
-        entry = BaseExtraList_GetExtraData(list->data, 0x16);
+        entry = BaseExtraList_GetExtraData(list->data, EXTRA_INITACTIONS);
     }
     if (entry) {
         ExtraPart* part = ExtraInitActions_Find(entry, 2);
@@ -113,7 +114,7 @@ bool LocalFn(Obj0057120* arReference) {
     void* e;
     {
         ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0x16);
+        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_INITACTIONS);
     }
     if (e) {
         s = ExtraInitActions_Find(e, 2);
@@ -165,7 +166,7 @@ bool LocalFn(Obj0057380* arReference) {
     void* e;
     {
         ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0x16);
+        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_INITACTIONS);
     }
     if (e) {
         Sub30* s = ExtraInitActions_Find(e, 2);
@@ -343,7 +344,7 @@ Result* TESObjectREFR::BGSConveyorBelt_GetConveyorBelt()
     Found* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pextra = BaseExtraList_GetExtraData(t->entries, 0x16);
+        pextra = BaseExtraList_GetExtraData(t->entries, EXTRA_INITACTIONS);
     }
     if (pextra)
         return ExtraInitActions_Find(pextra, 2);

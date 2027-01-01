@@ -122,7 +122,7 @@ hkResult hkDataObjectToNative::fillNativeEnumMember(void* address, hkClassMember
     if (type != 0x18 && type != 0x1f)
     {
         hkResult result;
-        result.m_enum = 1;
+        result.m_enum = HK_FAILURE;
         return result;
     }
     if (member.m_enum != 0)
@@ -131,7 +131,7 @@ hkResult hkDataObjectToNative::fillNativeEnumMember(void* address, hkClassMember
         hkClassMember_setEnumValue(&member, address, enumValue);
     }
     hkResult result;
-    result.m_enum = 0;
+    result.m_enum = HK_SUCCESS;
     return result;
 }
 }   // namespace ns_hkDataObjectToNative_fillNativeEnumMember

@@ -3508,7 +3508,7 @@ void Owner::StopLoopingSoundOnRefr(uint16_t aFadeMS)
         }
         ExtraDataList* l = list;
         BSAutoWriteLock guard(&l->lock);
-        l->set.BaseExtraList_RemoveExtra_uchar(0x4e);
+        l->set.BaseExtraList_RemoveExtra_uchar(EXTRA_SOUND);
     }
 }
 }   // namespace ns_StopLoopingSoundOnRefr
@@ -5245,7 +5245,7 @@ ActorValueStorage* GetActorValueStorage(const TESObjectREFR& arReference)
     ExtraDataList* pExtraList = arReference.spExtraList;
     LockRef ref = { &pExtraList->lock };
     ref.ReadLock();
-    BSExtraData* pExtra = pExtraList->base.GetExtraData(0xc2);
+    BSExtraData* pExtra = pExtraList->base.GetExtraData(EXTRA_ACTOR_VALUE_STORAGE);
     ref.ReadUnlock();
     return pExtra ? &pExtra->storage : nullptr;
 }
@@ -12011,17 +12011,17 @@ extern bool DoAttachedModsHavePhysicsRec(Condition* condition, uint8_t mode);
 
 uint32_t NiNode_ForEachChild_lambda_c3ffef73(const NiNode* conditions, const ConditionVisit* aFunctor) {
     uint32_t uicurChild = 0;
-    uint32_t econtinue = 1;
+    uint32_t econtinue = BSContainer::Continue;
     do {
         if (uicurChild >= conditions->m_kChildren_m_usSize)
             break;
         Condition* pchild = conditions->m_kChildren_m_pBase[uicurChild];
         if (pchild) {
             *aFunctor->matched = DoAttachedModsHavePhysicsRec(pchild, *aFunctor->mode);
-            econtinue = *aFunctor->matched ? 0 : 1;
+            econtinue = *aFunctor->matched ? BSContainer::Stop : BSContainer::Continue;
         }
         ++uicurChild;
-    } while (econtinue == 1);
+    } while (econtinue == BSContainer::Continue);
     return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_lambda_c3ffef73
@@ -14734,7 +14734,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (BGSInventoryList_CanUnequipObjectFunctor_operator_call(arFunctor, it.p) != 1)
+            if (BGSInventoryList_CanUnequipObjectFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
     }
@@ -14833,7 +14833,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (FindEquippedObjectFunctor_operator_call(arFunctor, it.p) != 1)
+            if (FindEquippedObjectFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
     }
@@ -15261,7 +15261,7 @@ BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindOutfitFunctor>
         ExtraDataList* pExtra = pStack->spExtra;
         BSReadWriteLock* pLock = &pExtra->extraRWLock;
         pLock->LockForRead();
-        bool bHas = pExtra->extraData.HasExtra(0x8e);
+        bool bHas = pExtra->extraData.HasExtra(EXTRA_OUTFIT_ITEM);
         if (pLock)
             pLock->UnlockRead();
         int bFound;
@@ -22170,7 +22170,7 @@ GetBestWeaponFunctor* GetBestWeaponFunctor_ctor(GetBestWeaponFunctor* pThis,
     if (abUseCannotWear) {
         pThis->eBipedObject = (static_cast<unsigned int>(aeWType) <= 0xB)
                                  ? weaponToBipedObject[aeWType]
-                                 : 0x20;
+                                 : BO_WEAPON_HAND;
     }
     return pThis;
 }

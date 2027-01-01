@@ -10,6 +10,7 @@
 #include "Actor.h"
 #include "shared/IBSTCreator.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140f64c80  game/ai/animation/ActorEventSystem.cpp:27
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -461,7 +462,7 @@ bool LoadResponseDefinition<ActorAnimationResponseDictionaryLookup>(const BSFixe
     bool bResult = false;
     BSTSmartPointer<BSResource::Stream> spstream;
 
-    if (BSResource::GetOrCreateStream(smyPath, spstream, false, 0) == 0)
+    if (BSResource::GetOrCreateStream(smyPath, spstream, false, 0) == ::BSResource::EC_NONE)
     {
         BSResourceNiBinaryStream responseDataFile(spstream, true, false);
         if (responseDataFile)
@@ -1074,7 +1075,7 @@ bool LoadResponseDefinition<MapResponseLookup>(const BSFixedString& arsIdentifie
     bool bResult = false;
     BSTSmartPointer<BSResource::Stream> spstream;
 
-    if (BSResource::GetOrCreateStream(smyPath, spstream, false, 0) == 0)
+    if (BSResource::GetOrCreateStream(smyPath, spstream, false, 0) == ::BSResource::EC_NONE)
     {
         BSResourceNiBinaryStream responseDataFile(spstream, true, false);
         if (responseDataFile)

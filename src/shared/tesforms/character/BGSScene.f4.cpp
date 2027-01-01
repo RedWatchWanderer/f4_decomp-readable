@@ -3453,7 +3453,7 @@ public:
 
 static inline Actor* CastRefToActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 // src: PC_PDB_2019 0x140590810

@@ -32,6 +32,7 @@
 #include <DirectXMath.h>
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
+#include "types/hknpCollisionQueryType.h"
 
 class Actor;
 class TESAmmo;
@@ -322,7 +323,7 @@ struct hknpCollisionResult
 
     void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_hitResult = 0;

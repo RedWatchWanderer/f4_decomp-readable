@@ -60,6 +60,9 @@
 #include "types/CombatBlackboardFlag.h"
 #include "types/BSPathingSolution.h"
 #include "enums/BSContainer.h"
+#include "types/BSPathingAvoidNode.h"
+#include "types/CombatAnimation.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14113a6e0  game/ai/combat/CombatBehaviorFlee.cpp:138
 namespace ns_CombatBehaviorContextFlee_CheckShouldFlee {
@@ -586,7 +589,7 @@ public:
 		kCenter = arCenter;
 		fRadius = afRadius;
 		fCost = afCost;
-		eType = 0;
+		eType = ::BSPathingAvoidNode::AVOID_NODE_SPHERE;
 	}
 
 	NiPoint3 kCenter;
@@ -1017,8 +1020,8 @@ public:
 	};
 	static float CalculateSpeed(Actor* apActor, SPEED aeSpeed);
 	void AddPathController(CombatPathController* apController);
-	bool IsDone() const { return eState == 5 || eState == 6; }
-	bool IsFailed() const { return eState == 6; }
+	bool IsDone() const { return eState == ::CombatPath::COMPLETED || eState == ::CombatPath::FAILED; }
+	bool IsFailed() const { return eState == ::CombatPath::FAILED; }
 
 	uint32_t hActor_iBits;
 	uint32_t eState;
@@ -1909,8 +1912,8 @@ public:
 	virtual void Start();
 
 	void AddPathController(CombatPathController* apController);
-	bool IsDone() const { return eState == 5 || eState == 6; }
-	bool IsFailed() const { return eState == 6; }
+	bool IsDone() const { return eState == ::CombatPath::COMPLETED || eState == ::CombatPath::FAILED; }
+	bool IsFailed() const { return eState == ::CombatPath::FAILED; }
 
 	uint32_t hActor_iBits;
 	uint32_t eState;
@@ -1939,8 +1942,8 @@ public:
 void CombatBehaviorFleeToCover::Update()
 {
 	spPath->Update();
-	if (spCoverSearch && (spPath->eLastState == 1 || spPath->eLastState == 7)
-		&& !(spPath->eState == 1 || spPath->eState == 3 || spPath->eState == 7 || spPath->eState == 9)
+	if (spCoverSearch && (spPath->eLastState == ::CombatPath::BUILDING || spPath->eLastState == ::CombatPath::QUEUED)
+		&& !(spPath->eState == ::CombatPath::BUILDING || spPath->eState == ::CombatPath::RETRYING || spPath->eState == ::CombatPath::QUEUED || spPath->eState == ::CombatPath::REQUEUING)
 		&& spCoverSearchResult->GetResult(spCoverLocation))
 	{
 		spCoverSearch = 0;
@@ -2247,7 +2250,7 @@ void CombatBehaviorPanic::Enter()
     // proxy owning the reference it is 9 bytes shorter.
     BSScopedHandleRef<Actor> spattacker(attacker.spObject.m_pObject);
     // Leave the behavior when the attacker cannot play the panic animation.
-    if (!CombatAnimation::Execute(attacker.GetPointer(), (CombatAnimation::ANIM)0x21, ActionInput::Data()))
+    if (!CombatAnimation::Execute(attacker.GetPointer(), (CombatAnimation::ANIM)::CombatAnimation::PANIC, ActionInput::Data()))
         CombatBehaviorController_pCurrentThread->Ascend();
 }
 }   // namespace ns_CombatBehaviorPanic_Enter

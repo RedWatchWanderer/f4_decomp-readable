@@ -9,6 +9,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "shared/ProcessLists.h"
 #include "enums/DEFAULT_OBJECT.h"
+#include "enums/PROCESS_TYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -150,7 +151,7 @@ struct GameState {
 extern GameState *pSaveLoadGame;
 // src: PC_PDB_2019 0x1401c0e60
 void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipIndex) {
-    if (!apTorch || apTorch->cFormType != 34)
+    if (!apTorch || apTorch->cFormType != LIGH_ID)
         return;
     NiPointer<TESObjectREFR> spactorRef;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hActorRef, spactorRef);
@@ -159,7 +160,7 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
         return;
 
     int slot;
-    if (apTorch->cFormType != 43)
+    if (apTorch->cFormType != WEAP_ID)
         slot = aEquipIndex.uiIndex > 0 ? TESObjectREFR_GetShieldObject(spactorRef) : 32;
     else
         slot = aEquipIndex.uiIndex > 0 ? TESObjectREFR_GetShieldObject(spactorRef) :
@@ -196,10 +197,10 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
     }
 
     TESObjectREFR *reference = spactorRef;
-    Actor *actor = reference->cFormType == 65 ? static_cast<Actor *>(reference) : nullptr;
+    Actor *actor = reference->cFormType == ACHR_ID ? static_cast<Actor *>(reference) : nullptr;
     if (actor && static_cast<WEAPON_STATE>(actor->nWeaponState) < 3) {
         AIProcess *process = actor->pCurrentProcess;
-        if (process && Actor_GetProcessLevel(actor) == 0 && Methods(actor)->GetBiped(actor).pPtr == this &&
+        if (process && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH && Methods(actor)->GetBiped(actor).pPtr == this &&
             (!pSaveLoadGame || !pSaveLoadGame->HasFlag(1)))
             AIProcess_FindSpecialIdletoPlay(process, *actor, DO_ACTION_ACTIVATE, apTorch, 0);
     }

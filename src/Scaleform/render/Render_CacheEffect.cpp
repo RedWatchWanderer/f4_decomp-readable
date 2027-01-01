@@ -3077,42 +3077,42 @@ void* Scaleform_Render_ViewMatrix3DEffect_GetSourceNode(ViewMatrix3DEffect* self
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_BlendModeEffect_GetType()
 {
-    return 0x1;
+    return Scaleform::Render::State_BlendMode;
 }
 
 // @f4 0x14244fb10  Scaleform/render/Render_CacheEffect.h:213
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_FilterEffect_GetType()
 {
-    return 0x3;
+    return Scaleform::Render::State_Filter;
 }
 
 // @f4 0x14244fb20  Scaleform/render/Render_CacheEffect.h:170
 // Returns the fixed value 0x4; what the value means is not known yet.
 int Scaleform_Render_MaskEffect_GetType()
 {
-    return 0x4;
+    return Scaleform::Render::State_MaskNode;
 }
 
 // @f4 0x14244fb30  Scaleform/render/Render_CacheEffect.h:257
 // Returns the fixed value 0x6; what the value means is not known yet.
 int Scaleform_Render_ProjectionMatrix3DEffect_GetType()
 {
-    return 0x6;
+    return Scaleform::Render::State_ProjectionMatrix3D;
 }
 
 // @f4 0x14244fb40  Scaleform/render/Render_CacheEffect.h:273
 // Returns the fixed value 0x7; what the value means is not known yet.
 int Scaleform_Render_UserDataEffect_GetType()
 {
-    return 0x7;
+    return Scaleform::Render::State_UserData;
 }
 
 // @f4 0x14244fb50  Scaleform/render/Render_CacheEffect.h:236
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_Render_ViewMatrix3DEffect_GetType()
 {
-    return 0x5;
+    return Scaleform::Render::State_ViewMatrix3D;
 }
 
 // @f4 0x14244fb60  Scaleform/render/Render_MatrixPool.h:382
@@ -3559,7 +3559,7 @@ Pair* Scaleform_Render_SortKey_ctor_UserDataState(void* buffer, uint32_t code, v
 void UserDataEffect::rebuildBundles(UserDataState* state)
 {
     void* buffer[2];
-    Pair* pair = Scaleform_Render_SortKey_ctor_UserDataState(buffer, 14, state->pData);
+    Pair* pair = Scaleform_Render_SortKey_ctor_UserDataState(buffer, Scaleform::Render::SortKey_UserDataStart, state->pData);
 
     VTable* sourceVtable = *(VTable**)pair->first;
     void* sourceArg = pair->second;

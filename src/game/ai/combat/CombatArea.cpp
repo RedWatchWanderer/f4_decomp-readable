@@ -4057,7 +4057,7 @@ struct Visitor
 uint32_t Visitor::BSTSetBase_SetForEachConstShimFunctor_lambda_5a5097b3_operator_call(void* akKey)
 {
     (*owner)->set.BSTScatterTableBase_SetAtImpl_PipboyMapData_4(akKey, akKey);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141000360  bscore/bstset.h:155

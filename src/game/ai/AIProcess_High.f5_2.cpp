@@ -46,6 +46,7 @@
 #include "NiPoint3A.h"
 #include "enums/PackageNS.h"
 #include "Actor.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 // @f4 0x140e4ac30  game/ai/AIProcess_High.cpp:12851
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
@@ -1940,7 +1941,7 @@ void AIProcess::ProcessTakeBackItem_High(Actor *apActor) {
     AIProcess_StopCurrentIdle(this, *apActor, false, true);
     if (!IMovementState_RequestedMoving(&apActor->movement)) {
       AIProcess_SetCurrentActionComplete(this, true);
-      AIProcess_FindSpecialIdletoPlay(this, *apActor, 43, pPlayer_2->data.pObjectReference,
+      AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, pPlayer_2->data.pObjectReference,
                     pPlayer_2);
       CrimeList *list = ExtraDataList_GetPlayerCrimeList(apActor->spExtraList);
       while (list && list->m_item) {

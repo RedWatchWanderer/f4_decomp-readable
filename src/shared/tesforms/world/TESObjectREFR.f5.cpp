@@ -52,6 +52,8 @@
 #include "types/BSAudioManager.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ShaderReferenceEffect.h"
+#include "enums/PROCESS_TYPE.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1403ed0f0  shared/tesforms/world/TESObjectREFR.cpp:1451
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -297,7 +299,7 @@ public:
 };
 
 inline bool TESObjectREFR::GetStartsDead() const {
-    const Actor *pActor = cFormType == 0x41 ? static_cast<const Actor *>(this) : 0;
+    const Actor *pActor = cFormType == ACHR_ID ? static_cast<const Actor *>(this) : 0;
     if (pActor && iFormID != 7)
         return IsFlag9();
     if (IsFlag23())
@@ -433,7 +435,7 @@ void TESObjectREFR::InitItemImpl() {
     TESForm *pBase = data.pObjectReference;
     if (pBase == pBoundMarker || pBase == pRoomMarker) {
         float fScale = (float)usRefScale / 100.0f;
-        if (pBase && pBase->cFormType == 0x2d)
+        if (pBase && pBase->cFormType == NPC__ID)
             fScale *= static_cast<TESNPC *>(pBase)->GetHeight(this, GetVisualsRace());
         if (fScale != 1.0f) {
             MultiBoundMarkerData *pData = GetMultiBoundData();
@@ -452,17 +454,17 @@ void TESObjectREFR::InitItemImpl() {
         }
     }
     TESForm *pDoor = data.pObjectReference;
-    if (pDoor && pDoor->cFormType == 0x20 && (static_cast<TESObjectDOOR *>(pDoor)->flags & 2) && GetLock())
+    if (pDoor && pDoor->cFormType == DOOR_ID && (static_cast<TESObjectDOOR *>(pDoor)->flags & 2) && GetLock())
         RemoveLock();
     BGSMod::Template::Items::CreateInstanceDataForReference(this, 0, true);
-    Actor *pActor = cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
+    Actor *pActor = cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
     if (pActor) {
         if (!pActor->HasEditorLocation())
             pActor->InitEditorLocation();
         if (pActor != TESObjectREFR_pPlayerRefr && GetStartsDead()) {
             pActor->SetLifeState(2);
             ProcessLists *pLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            pLists->RemoveReference(pActor->GetActorHandle(), static_cast<PROCESS_TYPE>(3));
+            pLists->RemoveReference(pActor->GetActorHandle(), static_cast<PROCESS_TYPE>(PROCESS_TYPE_LOW));
         }
         pActor->CalculateGuard();
         Actor_CalculateMount(pActor);
@@ -484,7 +486,7 @@ void TESObjectREFR::InitItemImpl() {
         unsigned uiFormID = iFormID;
         if ((unsigned char)(uiFormID >> 24) != preffile->GetCompileIndex() || HasLocationRefType(0)) {
             TESForm *pform = TESForm::GetFormByNumericID(BGSLocation::GetPluginLocData(GetHandle()));
-            BGSLocation *pLocation = pform && pform->cFormType == 0x6b ? static_cast<BGSLocation *>(pform) : 0;
+            BGSLocation *pLocation = pform && pform->cFormType == LCTN_ID ? static_cast<BGSLocation *>(pform) : 0;
             if (pLocation)
                 pLocation->AddSpecialRef(this);
         }
@@ -816,7 +818,7 @@ public:
     TESNPC* QBaseNPC() const { return reinterpret_cast<TESNPC*>(data.pObjectReference); }
     TESNPC* GetActorNPC()
     {
-        TESObjectREFR* pActor = cFormType == 0x41 ? this : 0;
+        TESObjectREFR* pActor = cFormType == ACHR_ID ? this : 0;
         return pActor ? QBaseNPC() : 0;
     }
     unsigned short GetCalcLevel(bool abAdjustLevel) const;
@@ -1767,11 +1769,11 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
     body.m_flags.orWith(TRIGGER_BODY_FLAG);
     body.m_materialId = hknpMaterialId(systemData->m_materials.getSize());
     hknpMaterial& material = systemData->m_materials.expandOne();
-    material.m_triggerType = 1;
+    material.m_triggerType = ::hknpMaterial::TRIGGER_TYPE_BROAD_PHASE;
     if (!box || NiPoint3::ZERO.x != self->data.Angle.x || NiPoint3::ZERO.y != self->data.Angle.y ||
         NiPoint3::ZERO.z != self->data.Angle.z)
     {
-        material.m_triggerType = 2;
+        material.m_triggerType = ::hknpMaterial::TRIGGER_TYPE_NARROW_PHASE;
         material.m_triggerManifoldTolerance = 0.1f;
     }
     material.synchronizeFlags();
@@ -1790,7 +1792,7 @@ void InitHavokForPrimitiveTrigger(TESObjectREFR* self)
     object->methods->SetWorld(object, world);
     WorldLock lock(world);
     hknpBSWorld* physicsWorld = world->world;
-    hknpEventSignal& event = hknpWorld_getEventSignal_hknpBodyId(physicsWorld, 0, object->GetBodyId());
+    hknpEventSignal& event = hknpWorld_getEventSignal_hknpBodyId(physicsWorld, hknpEventType::TRIGGER, object->GetBodyId());
     if (!hkSignal2_hasSubscription(&event, 0, ActiveTriggers::ContactEvent))
         hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&event, ActiveTriggers::ContactEvent, "TrapListener");
 }

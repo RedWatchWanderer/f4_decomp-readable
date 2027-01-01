@@ -17,6 +17,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSZoomData.h"
 #include "types/BGSPickupPutdownSounds.h"
+#include "enums/WEAPON_TYPE.h"
 
 struct FORM {
   unsigned int form;
@@ -299,7 +300,7 @@ extern bool TESFile_GetChunkDataStructStream_TESObjectWEAP_RangedData(TESFile *s
 bool TESObjectWEAP::Load(TESFile *apFile) {
   unsigned int uitempID = 0;
   // The listing compares only the low byte of the form type.
-  if (static_cast<unsigned char>(apFile->GetTESForm()) != 0x2b)
+  if (static_cast<unsigned char>(apFile->GetTESForm()) != WEAP_ID)
     return false;
   TESForm_LoadForm(this, apFile);
   TESForm_SetInitialized(this, false);
@@ -568,6 +569,6 @@ bool TESObjectWEAP::Load(TESFile *apFile) {
       break;
   }
   if (WeaponData.eType < -1 || WeaponData.eType > 11)
-    WeaponData.eType = 0;
+    WeaponData.eType = WEAPON_HAND_TO_HAND;
   return true;
 }

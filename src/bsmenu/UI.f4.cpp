@@ -37,6 +37,8 @@
 #include "types/TutorialEvent.h"
 #include "types/MenuModeChangeEvent.h"
 #include "enums/UserEvents.h"
+#include "enums/UI_DEPTH_PRIORITY.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x142041d60  bsmenu/UI.cpp:102
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -951,7 +953,7 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
             const unsigned uioldMenuMode = uiMenuMode;
             Scaleform::Ptr<IMenu> spcurrMenu;
             if (message.QMenu() == InterfaceStrings::QTopMenu())
-                GetTopMenu(spcurrMenu, static_cast<UI_DEPTH_PRIORITY>(0x15));
+                GetTopMenu(spcurrMenu, static_cast<UI_DEPTH_PRIORITY>(UIDP_COUNT));
             else
                 GetMenu(message.QMenu(), spcurrMenu);
             if (!spcurrMenu && message.QType() != UIM_SHOW)
@@ -1119,7 +1121,7 @@ void UI::ProcessMessages() // src: PC_PDB_2019 0x142042430
     bClosingAllMenus = false;
     Scaleform::Ptr<IMenu> sptopMenu;
     UIMessage topMenuUpdateMessage(InterfaceStrings::QTopMenu(), UIM_UPDATE);
-    GetTopMenu(sptopMenu, static_cast<UI_DEPTH_PRIORITY>(15));
+    GetTopMenu(sptopMenu, static_cast<UI_DEPTH_PRIORITY>(UIDP_MESSAGE));
     if (sptopMenu) {
         MenuIterator where;
         if (FindOpenMenu(sptopMenu, where)) {
@@ -1655,7 +1657,7 @@ void UI::DisplayLoadingText(const char* apFormat, ...)
     PrintFormattedV(pMessage->pString, const_cast<char*>(apFormat), kArgs);
     va_end(kArgs);
     UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    pQueue->AddMessage(InterfaceStrings::QLoadingMenu(), (UI_MESSAGE_TYPE)0, pdata);
+    pQueue->AddMessage(InterfaceStrings::QLoadingMenu(), (UI_MESSAGE_TYPE)UIMT_UPDATE, pdata);
 }
 }   // namespace ns_UI_DisplayLoadingText
 

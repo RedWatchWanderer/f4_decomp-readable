@@ -14932,9 +14932,9 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor *apActor, bool abFlag) {
       apActor->IsRunningRunOnce())
     return false;
   switch (apActor->State.GetSitSleepState()) {
-  case 0:
+  case SIT_SLEEP_NORMAL:
   case 3:
-  case 7:
+  case SIT_SLEEP_IS_SLEEPING:
     break;
   default:
     return false;

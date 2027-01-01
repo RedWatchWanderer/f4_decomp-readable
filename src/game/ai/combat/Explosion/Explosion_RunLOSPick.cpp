@@ -8,6 +8,7 @@
 #include <math.h>
 #include "NiTransform.h"
 #include "NiObjectNET.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
 
 class NiAVObject;
 class Explosion;
@@ -211,7 +212,7 @@ bool Explosion::RunLOSPick(const Explosion* apExplosion, const NiPoint3A& aLocat
             actorCenter.x = p3D->m_kWorldBound.m_kCenter.x;
             actorCenter.y = p3D->m_kWorldBound.m_kCenter.y;
             actorCenter.z = p3D->m_kWorldBound.m_kCenter.z;
-            Actor* pActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
+            Actor* pActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0;
             AIProcess* pProcess = pActor ? GetCurrentProcess(pActor) : 0;
             if (pProcess && AIProcess_GetPoseBound(pProcess) != 0)
             {
@@ -250,7 +251,7 @@ bool Explosion::RunLOSPick(const Explosion* apExplosion, const NiPoint3A& aLocat
             ExplosionClosestHitCollector collector(apExplosion, *pWorld->pWorld);
             hknpCollisionQueryCollector* pCollector = &collector;
             pd.pCollector = pCollector;
-            pd.eCollectorType = 1;
+            pd.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
             pd.uiPickFlags = 0x20026216;
             pWorld->PickObject(pd);
 

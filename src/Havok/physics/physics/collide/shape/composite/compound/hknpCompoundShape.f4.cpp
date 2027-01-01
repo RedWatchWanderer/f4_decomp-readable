@@ -790,7 +790,7 @@ hkResult hknpCompoundShape::buildSurfaceGeometry(const BuildSurfaceGeometryConfi
         __declspec(align(16)) char scaledShapeBuffer[sizeof(hknpScaledConvexShapeBase)];
         if ((flags & 8) && type <= 1) {
             hknpScaledConvexShapeBase* scaled = new(scaledShapeBuffer) hknpScaledConvexShapeBase(
-                (shape->m_flags & 1) ? static_cast<const hknpConvexShape*>(shape) : 0,
+                (shape->m_flags & ::hknpShape::IS_CONVEX_SHAPE) ? static_cast<const hknpConvexShape*>(shape) : 0,
                 instance.m_scale, ScaleMode(!(flags & 32)));
             scaled->setMemorySizeAndFlags(0);
             shape = scaled;

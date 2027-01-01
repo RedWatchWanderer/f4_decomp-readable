@@ -473,7 +473,7 @@ void TESObjectCELL::InitItem(BGSLoadFormBuffer& arBuffer)
         NiPointer<TESObjectREFR> spRef(pReferences[i].m_pObject);
         if (spRef) {
             if (!spRef->IsInitialized()) {
-                Actor* pActor = spRef->cFormType == 0x41 ? static_cast<Actor*>(spRef.m_pObject) : 0;
+                Actor* pActor = spRef->cFormType == ACHR_ID ? static_cast<Actor*>(spRef.m_pObject) : 0;
                 if (pActor) {
                     initactorsA.Add(pActor);
                 } else {

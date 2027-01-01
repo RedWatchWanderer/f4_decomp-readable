@@ -37,7 +37,7 @@ static __forceinline void HavokToWorld(NiPoint3 &arPos, const hkVector4f &center
 
 // src: PC_PDB_2019 0x140bd4620
 void GetTargetPosition(const TESObjectREFR &arTarget, NiPoint3 &arPos) {
-  const TESObjectREFR *pActor = arTarget.cFormType == 0x41 ? &arTarget : 0;
+  const TESObjectREFR *pActor = arTarget.cFormType == ACHR_ID ? &arTarget : 0;
   AIProcess *paiProcess = pActor ? GetProcess(static_cast<const Actor &>(arTarget)) : 0;
   if (paiProcess) {
     bhkNPCollisionObject *pposeBound = AIProcess_GetPoseBound(paiProcess);

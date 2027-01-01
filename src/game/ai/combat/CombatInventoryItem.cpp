@@ -620,7 +620,7 @@ class CombatInventoryItem;
 
 int CombatInventoryItem_GetType(const CombatInventoryItem*)
 {
-    return 0;
+    return ::CombatInventoryItem::NONE;
 }
 }   // namespace ns_CombatInventoryItem_GetType
 
@@ -1418,7 +1418,7 @@ class CombatInventoryItemMelee;
 
 unsigned int CombatInventoryItemMelee_GetType(const CombatInventoryItemMelee*)
 {
-    return 0x1u;
+    return CombatInventoryItem::MELEE;
 }
 }   // namespace ns_CombatInventoryItemMelee_GetType
 
@@ -1482,12 +1482,12 @@ int CombatInventoryItemMelee_GetEquipType(CombatInventoryItemMelee* apArg1, unsi
             BGSKeywordForm* sub = (BGSKeywordForm*)&tmp.m0->m158;
             if (sub->GetFormComponentType(KeywordCanUnarmedBlock_DO_pForm, tmp.m8) == 0)
             {
-                return 0;
+                return CombatInventoryItem::NONE;
             }
         }
-        return 3;
+        return CombatInventoryItem::BLOCK;
     }
-    return 0;
+    return CombatInventoryItem::NONE;
 }
 }   // namespace ns_CombatInventoryItemMelee_GetEquipType
 
@@ -1564,7 +1564,7 @@ public:
 uint32_t CombatInventoryItemMelee::GetCategory()
 {
     BGSObjectInstance instance(item);
-    return CombatUtilities_IsSecondaryItem(instance) ? 5 : 0;
+    return CombatUtilities_IsSecondaryItem(instance) ? CombatInventoryItem::SUPPORT : CombatInventoryItem::OFFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemMelee_GetCategory
 
@@ -1974,7 +1974,7 @@ class CombatInventoryItemRanged;
 
 unsigned int CombatInventoryItemRanged_GetType(const CombatInventoryItemRanged*)
 {
-    return 0x2u;
+    return CombatInventoryItem::RANGED;
 }
 }   // namespace ns_CombatInventoryItemRanged_GetType
 
@@ -1983,13 +1983,13 @@ extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t au
 {
     if (auiSlotIndex == 0)
     {
-        return 2;
+        return CombatInventoryItem::RANGED;
     }
     if (auiSlotIndex == 1)
     {
-        return 1;
+        return CombatInventoryItem::MELEE;
     }
-    return 0;
+    return CombatInventoryItem::NONE;
 }
 
 // @f4 0x14104eda0  game/ai/combat/CombatInventoryItem.cpp:92
@@ -2243,7 +2243,7 @@ class CombatInventoryItemGrenade;
 
 unsigned int CombatInventoryItemGrenade_GetCategory(const CombatInventoryItemGrenade*)
 {
-    return 0x5u;
+    return CombatInventoryItem::SUPPORT;
 }
 }   // namespace ns_CombatInventoryItemGrenade_GetCategory
 
@@ -2778,7 +2778,7 @@ class CombatInventoryItemShield;
 
 unsigned int CombatInventoryItemShield_GetType(const CombatInventoryItemShield*)
 {
-    return 0x3u;
+    return CombatInventoryItem::BLOCK;
 }
 }   // namespace ns_CombatInventoryItemShield_GetType
 
@@ -2788,7 +2788,7 @@ class CombatInventoryItemShield;
 
 unsigned int CombatInventoryItemShield_GetCategory(const CombatInventoryItemShield*)
 {
-    return 0x3u;
+    return CombatInventoryItem::DEFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemShield_GetCategory
 
@@ -2938,7 +2938,7 @@ class CombatInventoryItemOneHandedBlock;
 
 unsigned int CombatInventoryItemOneHandedBlock_GetCategory(const CombatInventoryItemOneHandedBlock*)
 {
-    return 0x6u;
+    return CombatInventoryItem::MISC;
 }
 }   // namespace ns_CombatInventoryItemOneHandedBlock_GetCategory
 
@@ -3389,7 +3389,7 @@ class CombatInventoryItemTorch;
 
 unsigned int CombatInventoryItemTorch_GetType(const CombatInventoryItemTorch*)
 {
-    return 0x9u;
+    return CombatInventoryItem::TORCH;
 }
 }   // namespace ns_CombatInventoryItemTorch_GetType
 
@@ -3399,7 +3399,7 @@ class CombatInventoryItemTorch;
 
 unsigned int CombatInventoryItemTorch_GetEquipType(const CombatInventoryItemTorch*)
 {
-    return 0x3u;
+    return CombatInventoryItem::BLOCK;
 }
 }   // namespace ns_CombatInventoryItemTorch_GetEquipType
 
@@ -3409,7 +3409,7 @@ class CombatInventoryItemTorch;
 
 unsigned int CombatInventoryItemTorch_GetCategory(const CombatInventoryItemTorch*)
 {
-    return 0x3u;
+    return CombatInventoryItem::DEFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemTorch_GetCategory
 
@@ -4358,7 +4358,7 @@ class CombatInventoryItemMagic;
 
 unsigned int CombatInventoryItemMagic_GetType(const CombatInventoryItemMagic*)
 {
-    return 0x4u;
+    return CombatInventoryItem::MAGIC;
 }
 }   // namespace ns_CombatInventoryItemMagic_GetType
 
@@ -4369,7 +4369,7 @@ uint32_t CombatInventoryItemMagic_GetEquipType(uint64_t self, uint64_t auiSlotIn
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x38);
     if (!((value2 & 1) == 0)) {
         if (!(static_cast<uint32_t>(auiSlotIndex) == 0)) {
-            return 0;
+            return CombatInventoryItem::NONE;
         }
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x24);
         return (static_cast<uint32_t>((static_cast<int32_t>(value3) >> 4)) & 15);
@@ -4772,7 +4772,7 @@ int SearchTreeNode_FindValue(SearchTreeNode* node, void* context, SearchTreeKey*
             }
             return result;
         }
-        return 1;
+        return BSContainer::Continue;
     }
     return node->value != (*key)->value;
 }

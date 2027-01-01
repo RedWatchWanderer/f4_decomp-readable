@@ -11,6 +11,7 @@
 #include "SEX.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "types/BGSAttackDataMap.h"
+#include "ENUM_FORM_ID.h"
 
 class TESNPC;
 class TESRace;
@@ -422,7 +423,7 @@ public:
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-inline TESNPC* CastToNPC(TESForm* apForm) { return apForm->cFormType == 0x2D ? static_cast<TESNPC*>(apForm) : 0; }
+inline TESNPC* CastToNPC(TESForm* apForm) { return apForm->cFormType == NPC__ID ? static_cast<TESNPC*>(apForm) : 0; }
 
 inline void FreeHeadParts(BGSHeadPart**& arpHeadPartsA, uint32_t& aruiCount)
 {

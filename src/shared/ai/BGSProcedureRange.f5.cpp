@@ -214,7 +214,7 @@ bool BGSProcedureRange::DoGuidedRanging(BGSProcessContext &arContext) const
   bool guided = false;
   TESObjectREFR *ref = state.spLeaderRef;
   Actor *leader =
-      ref ? (ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0) : 0;
+      ref ? (ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0) : 0;
   if (leader) {
     Actor *ractor = &arContext.rParams.rProcessingActor;
     if (BGSProcedureRangeExecState_ShouldIdle(&state) &&

@@ -305,13 +305,13 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
     TESBoundObject* prefbound = apRef->pObjectReference;
     ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(prefbound->cFormType);
     bool bMatches = false;
-    bool bIsActor = (apRef->cFormType == 0x41 ? apRef : 0) != 0;
+    bool bIsActor = (apRef->cFormType == ACHR_ID ? apRef : 0) != 0;
     if (!pFilter->pSearch)
         return true;
     {
         if (pFilter->eObjectType && TESPackage::FormMatchesPackageObjectType(prefbound, pFilter->eObjectType))
         {
-            Actor* pActor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+            Actor* pActor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
             if (pFilter->pFaction && pActor)
                 bMatches = pActor->IsInFaction(pFilter->pFaction);
             else

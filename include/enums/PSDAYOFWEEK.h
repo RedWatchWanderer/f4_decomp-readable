@@ -1,0 +1,20 @@
+// PSDAYOFWEEK
+// src: PC_PDB_2019
+#pragma once
+
+enum PSDAYOFWEEK
+{
+    PSD_NONE = -1,
+    PSD_SUNDAY,
+    PSD_MONDAY,
+    PSD_TUESDAY,
+    PSD_WEDNESDAY,
+    PSD_THURSDAY,
+    PSD_FRIDAY,
+    PSD_SATURDAY,
+    PSD_WEEKDAY,
+    PSD_WEEKEND,
+    PSD_MWF,
+    PSD_TT,
+    PSD_COUNT,
+};

@@ -15,6 +15,8 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/ScatterEntry.h"
 #include "types/ScrapHeap.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
@@ -60,7 +62,7 @@ BGSCollisionLayer* BGSCollisionLayer_ctor(BGSCollisionLayer* object)
     BSFixedString_ctor(&object->Name);
     BSTArrayHeapAllocator_ctor(&object->storage);
     BSTArrayBase_ctor(&object->count);
-    object->cFormType = 0x88;
+    object->cFormType = COLL_ID;
     return object;
 }
 }   // namespace ns_BGSCollisionLayer_ctor
@@ -1642,7 +1644,7 @@ enum class ENUM_FORM_ID;
 // src: BGSCollisionLayer factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSCollisionLayerFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x88);
+    return static_cast<ENUM_FORM_ID>(COLL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormID
 
@@ -1728,7 +1730,7 @@ public:
 // The factory's registered object type for BGSCollisionLayer.
 unsigned int CollisionLayerFormFactory::ConcreteObjectFormFactory_BGSCollisionLayer_136_99_4_GetObjectType() const
 {
-    return 99;
+    return OBJECT_COLLISION_LAYER;
 }
 
 // @f4 0x1404a8290  bscore/BSTScatterTable.h:217

@@ -6,6 +6,8 @@
 #include "havok_base.h"
 #include <windows.h>
 #include "types/hkgpJobQueue.h"
+#include "enums/hkgpCgo_Config_VertexCombinator.h"
+#include "enums/hkgpCgo_Config_VertexSemantic.h"
 
 // @f4 0x1419ef4b0  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:152
 namespace ns_hkgpCgoInternal_ICollapse_bind {
@@ -836,10 +838,10 @@ bool hkgpCgoInternal::processVertex(const ProcessConfig& pcfg, const hkVector4f&
     if (m_config.m_useAccumulatedError) error.add(pcfg.m_vtxError);
     hkSimdFloat32 limit = pcfg.m_maxError;
     switch (m_config.m_semantic) {
-        case 1: limit = minDistance + (maxDistance-minDistance)*pcfg.m_vertexW; break;
-        case 3: error.mul(pcfg.m_vertexW); break;
-        case 4: error.add(pcfg.m_vertexW); break;
-        case 2: limit = pcfg.m_vertexW; break;
+        case hkgpCgo_Config_VertexSemantic::VS_WEIGHT: limit = minDistance + (maxDistance-minDistance)*pcfg.m_vertexW; break;
+        case hkgpCgo_Config_VertexSemantic::VS_FACTOR: error.mul(pcfg.m_vertexW); break;
+        case hkgpCgo_Config_VertexSemantic::VS_OFFSET: error.add(pcfg.m_vertexW); break;
+        case hkgpCgo_Config_VertexSemantic::VS_DISTANCE: limit = pcfg.m_vertexW; break;
     }
     limit.setMin(limit,pcfg.m_maxError);
     if (error < limit) {
@@ -885,7 +887,7 @@ void hkgpCgoInternal::updateEdge(ProcessConfig& pcfg, EdgeInfo* e)
     const VertexInfo& v1 = m_vertices[pcfg.m_edgeIndices[1]];
     pcfg.m_vtxError = hkSimdFloat32::fromFloat(hkMath::max2(v0.m_error,v1.m_error));
     switch (m_config.m_combinator) {
-    case 0: {
+    case hkgpCgo_Config_VertexCombinator::VC_MIN: {
         hkVector4f w0; w0.setAll(pcfg.m_edgeVertices[0].getW());
         hkVector4f w1; w1.setAll(pcfg.m_edgeVertices[1].getW());
         hkVector4f combined;
@@ -893,7 +895,7 @@ void hkgpCgoInternal::updateEdge(ProcessConfig& pcfg, EdgeInfo* e)
         pcfg.m_vertexW = hkSimdFloat32::convert(combined.m_quad);
         break;
     }
-    case 1: {
+    case hkgpCgo_Config_VertexCombinator::VC_MAX: {
         hkVector4f w0; w0.setAll(pcfg.m_edgeVertices[0].getW());
         hkVector4f w1; w1.setAll(pcfg.m_edgeVertices[1].getW());
         hkVector4f combined;
@@ -901,7 +903,7 @@ void hkgpCgoInternal::updateEdge(ProcessConfig& pcfg, EdgeInfo* e)
         pcfg.m_vertexW = hkSimdFloat32::convert(combined.m_quad);
         break;
     }
-    case 2: {
+    case hkgpCgo_Config_VertexCombinator::VC_MEAN: {
         hkVector4f w0; w0.setBroadcast<3>(pcfg.m_edgeVertices[0]);
         hkVector4f w1; w1.setBroadcast<3>(pcfg.m_edgeVertices[1]);
         const hkSimdFloat32 first = hkSimdFloat32::convert(w0.m_quad);

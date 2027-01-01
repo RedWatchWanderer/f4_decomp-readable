@@ -3449,7 +3449,7 @@ uint32_t Check::AnimationSystemUtils_SetGraphVariableFunctor_int_operator_call(S
     {
         passed = BShkbAnimationGraph_SetVariableImpl_int(*source, this, value) || passed;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1408207e0  shared/animation/AnimationSystemUtils.h:211
@@ -3572,7 +3572,7 @@ struct AllAnswersVisitor {
 uint32_t ResetVariableFunctor_operator_call(AllAnswersVisitor* visitor)
 {
     visitor->all = visitor->object->Ask() && visitor->all;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140820970

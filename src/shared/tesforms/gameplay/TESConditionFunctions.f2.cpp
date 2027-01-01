@@ -21,6 +21,8 @@
 #include "types/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "enums/LANDING_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1404c6dc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5035
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -842,7 +844,7 @@ public:
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // src: PC_PDB_2019 ConditionCheckParams
@@ -2222,7 +2224,7 @@ bool Cmd_GetIsCrashLandRequest_Eval(ConditionCheckParams& arData, void* param1, 
     if (arData.m_actionRef) {
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
-            if (actor->GetFlightLandingRequestType() == 2)
+            if (actor->GetFlightLandingRequestType() == LANDING_TYPE_CRASH)
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 if (afReturnValue != 0.0f) {
@@ -2275,7 +2277,7 @@ bool Cmd_GetIsHastyLandRequest_Eval(ConditionCheckParams& arData, void* param1, 
     if (arData.m_actionRef) {
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
-            if (actor->GetFlightLandingRequestType() == 1)
+            if (actor->GetFlightLandingRequestType() == LANDING_TYPE_HASTY)
                 afReturnValue = 1.0f;
             if (Script_m_bSystemOutput) {
                 if (afReturnValue != 0.0f) {
@@ -2572,7 +2574,7 @@ bool Script::GetPathingTargetSpeedConditionFunction(ConditionCheckParams& arData
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             AIProcess* process = actor->m_currentProcess;
-            if (actor->Actor_GetProcessLevel() == 0) {
+            if (actor->Actor_GetProcessLevel() == PROCESS_TYPE_HIGH) {
                 const NiPoint3& nv = process->AIProcess_QPathingDesiredMovementSpeed();
                 afReturnValue = sqrtf(nv.x*nv.x + nv.y*nv.y + nv.z*nv.z);
                 if (Script_m_bSystemOutput.logFlag)
@@ -2644,7 +2646,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 		PathingForm* actor = form->formType == 0x41 ? form : 0;
 		if (actor)
 		{
-		if (Actor_GetProcessLevel(actor) == 0)
+		if (Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH)
 		{
 		void* pprocess = actor->middleProcess;
 		float value;
@@ -2801,7 +2803,7 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionContext *arData,
   if (arData->reference) {
     Actor *actor = arData->reference->asActor();
     if (actor) {
-      if (Actor_GetProcessLevel(actor) == 0) {
+      if (Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH) {
         AIProcess *pprocess = actor->currentProcess;
         float degrees = 0.0f;
         switch (static_cast<int>(apParam1)) {

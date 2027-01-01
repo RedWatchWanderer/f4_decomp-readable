@@ -613,7 +613,7 @@ inline bool IsNearlyEqual(float left, float right, float tolerance)
 
 bool TESNPC::Load(TESFile* apFile)
 {
-    if (static_cast<unsigned char>(apFile->GetTESForm()) != 45)
+    if (static_cast<unsigned char>(apFile->GetTESForm()) != NPC__ID)
         return false;
 
     iFileOffset = apFile->recordOffset;

@@ -11,6 +11,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413ced10  game/script/bindings/BGSIngredientItemBindings.cpp:20
 // src: STRING "Ingredient" (the script object type name it passes); reasoned name. It forwards the type id 0x21 and
@@ -834,7 +835,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x21)
@@ -1154,7 +1155,7 @@ static int32_t GetCount(StackFrame* stack)
     uint32_t index = BSScript_Stack_GetPageForFrame(stack->rkParent, stack);
     if (stack->uiSize > 0) {
         ScriptValue* v = BSScript_Stack_GetStackFrameVariable(stack->rkParent, stack, 0, index);
-        if (BSScript_TypeInfo_GetRawType(v) == 3) {
+        if (BSScript_TypeInfo_GetRawType(v) == BSScript::TypeInfo_RawType::INT) {
             int32_t n = v->intValue;
             if (n < 0)
                 n = 0;
@@ -1189,7 +1190,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

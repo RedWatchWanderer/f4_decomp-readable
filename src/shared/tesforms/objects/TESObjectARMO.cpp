@@ -43,6 +43,9 @@
 #include "enums/BSContainer.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESBoundObject.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140330b60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectARMO_lambda_3917b636_operator_call {
@@ -2514,7 +2517,7 @@ bool TESObjectARMO::Protects(const ActorValueInfo& arCondition, bool abOnly) con
     bool bresult = false;
     bool bfoundDifferent = false;
     TESRace* prace = pRace;
-    if (prace && arCondition.eAVType == 5)
+    if (prace && arCondition.eAVType == ActorValue_AVType::CONDITION)
     {
         for (int i = 0; i < 32u; ++i)
         {
@@ -3868,7 +3871,7 @@ struct EntryVisitor
 
 int EntryVisitor::TESObjectARMO_lambda_aed367fd_operator_call(const Entry* arData)
 {
-    int eres = 1;
+    int eres = BSContainer::Continue;
     TESForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -5350,7 +5353,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectARMO factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectARMOFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x1d);
+    return static_cast<ENUM_FORM_ID>(ARMO_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectARMO_29_GetFormID
 
@@ -5393,7 +5396,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectARMO factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectARMOFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMO_29_1_1_GetObjectCategory
 
@@ -5417,7 +5420,7 @@ enum class OBJECT_TYPE;
 // src: TESObjectARMO factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESObjectARMOFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x1);
+    return static_cast<OBJECT_TYPE>(OBJECT_ARMOR);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectARMO_29_1_1_GetObjectType
 

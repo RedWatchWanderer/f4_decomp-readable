@@ -53,6 +53,9 @@
 #include "types/NiCamera.h"
 #include "enums/BSGraphics.h"
 #include "enums/DirectX.h"
+#include "enums/BSContainer.h"
+#include "enums/BSD3DResourceCreator_EscalationResourceId.h"
+#include "enums/BSSystemMonitor_TIMER.h"
 
 // @f4 0x141d097b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4431
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -81,7 +84,7 @@ struct RendererData
 void BSGraphics_WaitBufferUntilReady_bool(Buffer* apBuffer, bool aShouldEscalateRequest)
 {
     if (aShouldEscalateRequest && apBuffer->PendingRequests > 0)
-        BSD3DResourceCreator_EscalatePriorityForResource(((RendererData*)BSGraphics_pData)->D3DResourceCreator, apBuffer, 0);
+        BSD3DResourceCreator_EscalatePriorityForResource(((RendererData*)BSGraphics_pData)->D3DResourceCreator, apBuffer, BSD3DResourceCreator_EscalationResourceId::Buffer);
 
     if (apBuffer != nullptr && apBuffer->PendingRequests > 0)
         WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, 0xFFFFFFFF, 0);
@@ -145,7 +148,7 @@ void WaitBufferUntilReady(Buffer const* apBuffer, ID3D11DeviceContext* apContext
         return;
 
     if (apBuffer->PendingRequests > 0)
-        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->creator, apBuffer, 0);
+        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->creator, apBuffer, BSD3DResourceCreator_EscalationResourceId::Buffer);
 
     while (apBuffer->PendingCopy)
         BSD3DResourceCreator_Flush(BSGraphics_pData->creator, apContext);
@@ -177,7 +180,7 @@ struct StructuredBuffer
 void BSGraphics_WaitStructuredBufferUntilReady(StructuredBuffer* apBuffer, bool aShouldEscalateRequest)
 {
     if (aShouldEscalateRequest && apBuffer->m_uiCount > 0)
-        BSD3DResourceCreator_EscalatePriorityForResource(*(void**)(BSGraphics_pData + 8), apBuffer, 1);
+        BSD3DResourceCreator_EscalatePriorityForResource(*(void**)(BSGraphics_pData + 8), apBuffer, BSD3DResourceCreator_EscalationResourceId::StructuredBuffer);
     if (apBuffer != NULL && apBuffer->m_uiCount > 0)
         WaitForSingleObjectEx(apBuffer->m_pWaitTarget->hEvent, 0xFFFFFFFF, 0);
 }
@@ -2367,8 +2370,8 @@ void BSSystemMonitor_StartTimer(int index) throw();
 
 void BSGraphics_Renderer_End(uint8_t* skip)
 {
-    BSSystemMonitor_StopTimer(1);
-    BSSystemMonitor_StartTimer(2);
+    BSSystemMonitor_StopTimer(BSSystemMonitor_TIMER::TIMER_FRAME_DURATION_CPU);
+    BSSystemMonitor_StartTimer(BSSystemMonitor_TIMER::TIMER_FRAME_DURATION_GPU);
     if (*skip == 0)
     {
         BSGraphics_PresentBarrier = 1;
@@ -2387,8 +2390,8 @@ void BSGraphics_Renderer_End(uint8_t* skip)
     {
         *skip = 0;
     }
-    BSSystemMonitor_StopTimer(2);
-    BSSystemMonitor_StartTimer(1);
+    BSSystemMonitor_StopTimer(BSSystemMonitor_TIMER::TIMER_FRAME_DURATION_GPU);
+    BSSystemMonitor_StartTimer(BSSystemMonitor_TIMER::TIMER_FRAME_DURATION_CPU);
     BSGraphics_gState_bInsideFrame = 0;
 }
 }   // namespace ns_BSGraphics_Renderer_End
@@ -6844,7 +6847,7 @@ void Renderer::UpdateStructuredBuffer(StructuredBuffer* apBuffer, const void* ap
                                       unsigned int auiElementCount)
 {
     if (apBuffer->PendingRequests > 0)
-        BSGraphics_pData->pCreator->EscalatePriorityForResource(apBuffer, (BSD3DResourceCreator::EscalationResourceId)1);
+        BSGraphics_pData->pCreator->EscalatePriorityForResource(apBuffer, (BSD3DResourceCreator::EscalationResourceId)BSD3DResourceCreator_EscalationResourceId::StructuredBuffer);
     if (apBuffer->PendingRequests > 0)
         WaitForSingleObjectEx(apBuffer->pRequestEventToWait->hEvent, 0xffffffff, 0);
     unsigned int uiCount = auiElementCount;
@@ -12511,7 +12514,7 @@ static inline void WaitForTexture(StreamedTexture* texture, ID3D11DeviceContext*
     if (texture)
     {
         if (texture->pending > 0)
-            BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->loader, texture, 0);
+            BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->loader, texture, BSD3DResourceCreator_EscalationResourceId::Buffer);
         while (texture->busy)
             BSD3DResourceCreator_Flush(BSGraphics_pData->loader, context);
         if (texture->pending > 0)
@@ -12523,7 +12526,7 @@ static inline void WaitForBuffer(StreamedBuffer* buffer)
 {
     if (buffer->pending > 0)
     {
-        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->loader, buffer, 1);
+        BSD3DResourceCreator_EscalatePriorityForResource(BSGraphics_pData->loader, buffer, BSD3DResourceCreator_EscalationResourceId::StructuredBuffer);
         if (buffer->pending > 0)
             WaitForSingleObjectEx(*buffer->event, 0xFFFFFFFF, 0);
     }
@@ -21792,7 +21795,7 @@ public:
 unsigned int BSContainer_HashMapDeleter_operator_call_uint64(void*, void*, Arg2* apItem)
 {
 	apItem->Release();
-	return 1;
+	return BSContainer::Continue;
 }
 
 // @f4 0x141d1ddc0

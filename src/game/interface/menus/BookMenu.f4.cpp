@@ -36,6 +36,8 @@
 #include "enums/Interface3D.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/BSResource.h"
+#include "enums/PipboyManager_LOWER_REASON.h"
 
 // @f4 0x141257720  game/interface/menus/BookMenu.cpp:201
 namespace ns_BookMenu_ctor {
@@ -546,7 +548,7 @@ void BookMenu::OpenBookMenu(const BSStringT<char, -1, DynamicMemoryManagementPol
     BookMenu_fScale = afScale;
     if (PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager)) {
         BookMenu_BookLoc = aLocation;
-        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 1);
+        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_BOOK);
     } else {
         UIMessageQueue *queue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         BookMenu_BookLoc.x = -23.0f;
@@ -1284,7 +1286,7 @@ void BookMenu::PrepareBookText(char* astrBookText, unsigned __int64 auiStrLength
                     {
                         BookTextures[uiIndex].LoadPNG(pathFixedString);
                     }
-                    else if (BSTextureDB::Demand(strTexturePath, sptexture, true, false, 0, false, false, true) == 0 && sptexture)
+                    else if (BSTextureDB::Demand(strTexturePath, sptexture, true, false, 0, false, false, true) == ::BSResource::EC_NONE && sptexture)
                     {
                         sptexture->m_kName = pathFixedString;
                         BookTextures[uiIndex].SetTexture(NiPointer<NiTexture>(sptexture));
@@ -1483,7 +1485,7 @@ void BookMenu::LoadBook() {
         Interface3D_Renderer_MainScreen_SetBackgroundMode(prenderer,Interface3D::BG_LIVE);
         Interface3D_Renderer_MainScreen_SetScreenAttached3D(prenderer,spBookModel.p);
         Interface3D_Renderer_Offscreen_SetRenderTargetSize(prenderer,Interface3D::OM_FULL_FRAME_TEXT);
-        Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer,2,"Base Page1",0);
+        Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer,Interface3D::SM_SCREEN_ATTACHED,"Base Page1",0);
         Interface3D_Renderer_Offscreen_SetPostEffect(prenderer,Interface3D::PE_NONE);
         prenderer->enabledTargets=1;
         Rect renderArea = {fFPBookViewportX1,fFPBookViewportX2,fFPBookViewportY1,fFPBookViewportY2};

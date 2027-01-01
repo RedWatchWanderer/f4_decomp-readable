@@ -1,0 +1,10 @@
+// QUICK_FURN_INIT
+// src: PC_PDB_2019
+#pragma once
+
+enum QUICK_FURN_INIT
+{
+    QFI_FAILURE,
+    QFI_SUCCESS,
+    QFI_WAITING_FOR_3D,
+};

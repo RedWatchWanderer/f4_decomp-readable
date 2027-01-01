@@ -5542,7 +5542,7 @@ void CombatBehaviorTreeNodeEvaluateFunction<TExpression>::Update(CombatBehaviorT
     ContextEntry* pEntries = (pTable->flags & 0x80000000u) ? pTable->inlineEntries : pTable->pHeap;
     CombatBehaviorContextFlee* pContext = reinterpret_cast<CombatBehaviorContextFlee*>(pTable->base + pEntries[uiIndex].offset);
     if (!Expression.Evaluate(pContext))
-        apThread->eStatus = 1;
+        apThread->eStatus = CombatBehaviorThread::FAILED;
     if (pCurrentNode == apThread->pCurrentNode)
         apThread->Ascend();
 }

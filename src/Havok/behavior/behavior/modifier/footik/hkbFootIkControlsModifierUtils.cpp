@@ -9,6 +9,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkbEventProperty.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141fcbca0  Havok/behavior/behavior/modifier/footik/hkbFootIkControlsModifierUtils.cpp:19
 namespace ns_hkbFootIkControlsModifierUtils_modifyInternal {
@@ -27,7 +28,7 @@ public:
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   float *accessData(int id) {
     return reinterpret_cast<float *>(reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[id].m_dataOffset);
@@ -61,7 +62,7 @@ extern void hkbFootIkControlsModifierUtils_setLegOutputProperties(class hkbFootI
 void hkbFootIkControlsModifierUtils::modifyInternal(hkbFootIkControlsModifier &mod, hkbGeneratorOutput &inOut, const hkbFootIkDriver::InternalLegData *internalLegData, int numInternalLegData)
 {
   hkbGeneratorOutput::Tracks *tracks = inOut.m_tracks;
-  if (tracks->m_numTracks > 20 && !(tracks->m_trackHeaders[20].m_flags & 16)) {
+  if (tracks->m_numTracks > 20 && !(tracks->m_trackHeaders[20].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)) {
     float *data = reinterpret_cast<float *>(reinterpret_cast<char *>(tracks) + tracks->m_trackHeaders[20].m_dataOffset);
     if (tracks->m_trackHeaders[20].m_numData > 0) {
       for (int i = mod.m_legs.getSize(); i < numInternalLegData; ++i) {

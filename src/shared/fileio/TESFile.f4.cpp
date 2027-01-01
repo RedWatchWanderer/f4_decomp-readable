@@ -14,6 +14,8 @@
 #include "types/FORM_GROUP.h"
 #include "types/FORM.h"
 #include "types/TESObjectCELL.h"
+#include "enums/TES_RETURN_CODE.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x14012d740  shared/fileio/TESFile.cpp:226
 namespace ns_TESFile_ctor {
@@ -162,15 +164,15 @@ public:
             if (m_pLockedFile)
                 delete m_pLockedFile;
             m_pLockedFile = 0;
-            if (BSSystemFile_DeleteFileA(path) != 0)
+            if (BSSystemFile_DeleteFileA(path) != BSSystemFile::EC_NONE)
             {
-                m_lastError = 9;
+                m_lastError = TES_ERROR_FILE_OPEN;
                 BSCoreMessage_Command("ShowNext", 0, 0, 0);
                 return false;
             }
             if (rename(tempPath, path) != 0)
             {
-                m_lastError = 9;
+                m_lastError = TES_ERROR_FILE_OPEN;
                 BSCoreMessage_Command("ShowNext", 0, 0, 0);
                 return false;
             }
@@ -283,7 +285,7 @@ TESFile::TESFile(const char* ppath, const char* pfilename, unsigned int auiBuffe
         mapCapacity = 0;
     mapFree = 0;
     mapGood = 0;
-    m_lastError = 0;
+    m_lastError = TES_ERROR_NONE;
     m_filesize = 0;
     m_fileoffset = 0;
     m_formoffset = 0;
@@ -303,7 +305,7 @@ TESFile::TESFile(const char* ppath, const char* pfilename, unsigned int auiBuffe
     ZeroStruct(&m_currentform, sizeof(m_currentform));
     memset(&m_FileInfo, 0, sizeof(m_FileInfo));
     memset(&DeletedFormTime, 0, sizeof(DeletedFormTime));
-    m_currentchunkID = 0;
+    m_currentchunkID = NO_CHUNK;
     m_actualChunkSize = 0;
     memset(&fileHeaderInfo, 0, sizeof(fileHeaderInfo));
     fileHeaderInfo.nextFormID = 0x800;
@@ -578,7 +580,7 @@ bool TESFile::CloseTES(bool abForceClose) {
         delete m_pLockedFile;
         m_pLockedFile = 0;
         if (BSSystemFile_DeleteFileA(szFilename) || rename(szTempname, szFilename)) {
-            m_lastError = 9;
+            m_lastError = TES_ERROR_FILE_OPEN;
             BSCoreMessage_Command("ShowNext", 0, 0, 0);
             return false;
         }
@@ -661,7 +663,7 @@ inline bool TESFile::CloseTES(bool abForceClose) {
         delete m_pLockedFile;
         m_pLockedFile = 0;
         if (BSSystemFile_DeleteFileA(szFilename) || rename(szTempname, szFilename)) {
-            m_lastError = 9;
+            m_lastError = TES_ERROR_FILE_OPEN;
             BSCoreMessage_Command("ShowNext", 0, 0, 0);
             return false;
         }
@@ -676,7 +678,7 @@ bool TESFile::DeleteTES() {
     char szFilename[260];
     strcpy_s(szFilename, m_Path);
     strcat_s(szFilename, m_Filename);
-    return BSSystemFile_DeleteFileA(szFilename) == 0;
+    return BSSystemFile_DeleteFileA(szFilename) == BSSystemFile::EC_NONE;
 }
 }   // namespace ns_TESFile_DeleteTES
 
@@ -829,7 +831,7 @@ public:
     if (!m_currentform.form) {
       if (!ReadFormHeader())
         return 0;
-      m_currentchunkID = 0;
+      m_currentchunkID = NO_CHUNK;
       m_actualChunkSize = 0;
       ReadChunkHeader();
     }

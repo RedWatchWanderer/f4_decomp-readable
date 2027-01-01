@@ -52,7 +52,7 @@ public:
 // Sets the state to 20 and calls slot 2.
 void BSSysInfoSystemUtility::Destroy()
 {
-    eLanguage = 20;
+    eLanguage = ::BSSysInfoSystemUtility::LANGUAGE_UNKNOWN;
     Notify();
 }
 }   // namespace ns_BSSysInfoSystemUtility_Destroy
@@ -79,8 +79,8 @@ int BSSysInfoSystemUtility_GetLanguage(const char* apLanguage)
 // Values up to 5 stay; 8 stays; everything else becomes 1.
 int32_t BSSysInfoSystemUtility_GetEFIGSLanguage(int32_t aLang)
 {
-    if (aLang > 5 && aLang != 8) {
-        aLang = 1;
+    if (aLang > 5 && aLang != BSSysInfoSystemUtility::LANGUAGE_JAPANESE) {
+        aLang = BSSysInfoSystemUtility::LANGUAGE_ENGLISH;
     }
     return aLang;
 }

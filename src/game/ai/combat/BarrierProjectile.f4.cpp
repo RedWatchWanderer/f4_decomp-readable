@@ -350,7 +350,7 @@ void BarrierProjectile::OnLeaveBarrier(unsigned int aiArrayIndex) {
                 if ((unsigned char)(pEffect->pEffectSetting->iFlags >> 25) & 1) {
                     ActiveEffect* pActive = pTarget->FindEffect(pSpell, pEffect);
                     if (pActive)
-                        pActive->uiFlags |= 0x80000000;
+                        pActive->uiFlags |= ActiveEffect::EFFECT_DEAD;
                 }
             }
         }

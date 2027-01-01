@@ -15,6 +15,7 @@
 #include "shared/ActorHandle.h"
 #include "MagicTarget.h"
 #include "enums/EffectArchetypes.h"
+#include "enums/SOUL_LEVEL.h"
 
 // @f4 0x140c839d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SoulTrapEffect_lambda_3917b636_operator_call {
@@ -161,7 +162,7 @@ bool SoulTrapEffect_CheckTarget(CheckTargetArgs* arArgs)
         && !((IsDead)ptarget->vtable[0xc0])(ptarget, false)
         && (ptarget->flags & 0x1e0000) != 0x20000
         && !Actor_GetEssential(ptarget, !caster.m_pObject->IsPlayerRef())
-        && Actor_GetSoulLevel(ptarget) != 0;
+        && Actor_GetSoulLevel(ptarget) != SOUL_NONE;
 
     if (caster != 0) {
         HandleRefObject* ref = &caster.m_pObject->handleRef;

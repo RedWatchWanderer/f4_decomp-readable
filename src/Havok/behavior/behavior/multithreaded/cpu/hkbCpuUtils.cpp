@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include <emmintrin.h>
 #include "shared/hkBitFieldStorage.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x142020580  Havok/behavior/behavior/multithreaded/cpu/hkbCpuUtils.cpp:630
 namespace ns_hkbCpuUtils_canModifyOnSpu {
@@ -125,48 +126,48 @@ int hkbCpuUtils::computeSpuBytes(hkbModifier* node, hkbBehaviorGraph::GenerateWo
     hkMonitorStream::getInstance()->timer("TtcomputeSpuBytes - Mod");
     int size = 0;
     switch (node->m_type) {
-        case 0x48: size = 128; break;
-    case 0x4b: size = 128; break;
-    case 0x4c: size = 128; break;
-    case 0x4d: size = 128; break;
-    case 0x4e: size = 128; break;
-    case 0x52: size = 128; break;
-    case 0x54: size = 128; break;
-    case 0x57: size = 128; break;
-    case 0x55: {
+        case HKB_NODE_TYPE_DELAYED_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_FOOT_IK_CONTROLS_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_GET_WORLD_FROM_MODEL_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_HAND_IK_CONTROLS_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_MODIFIER_LIST: size = 128; break;
+    case HKB_NODE_TYPE_MOVE_CHARACTER_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_ROTATE_CHARACTER_MODIFIER: size = 128; break;
+    case HKB_NODE_TYPE_POWERED_RAGDOLL_CONTROLS_MODIFIER: {
         const hkbPoweredRagdollControlsModifier* controls = static_cast<hkbPoweredRagdollControlsModifier*>(node);
         size = 256;
         if (controls->m_bones) size += alignedTransferSize(2 * controls->m_bones->m_boneIndices.getSize());
         if (controls->m_boneWeights) size += alignedTransferSize(4 * controls->m_boneWeights->m_boneWeights.getSize());
         break;
     }
-    case 0x56: {
+    case HKB_NODE_TYPE_RIGID_BODY_RAGDOLL_CONTROLS_MODIFIER: {
         const hkbRigidBodyRagdollControlsModifier* controls = static_cast<hkbRigidBodyRagdollControlsModifier*>(node);
         size = 256;
         if (controls->m_bones) size += alignedTransferSize(2 * controls->m_bones->m_boneIndices.getSize());
         break;
     }
-    case 0x4f: {
+    case HKB_NODE_TYPE_KEYFRAME_BONES_MODIFIER: {
         const hkbKeyframeBonesModifier* keys = static_cast<hkbKeyframeBonesModifier*>(node);
         size = 128;
         if (keys->m_keyframedBonesList) size += alignedTransferSize(2 * keys->m_keyframedBonesList->m_boneIndices.getSize());
         if (keys->m_keyframeInfo.getSize() > 0) size += alignedTransferSize(48 * keys->m_keyframeInfo.getSize());
         break;
     }
-        case 0x42: size = 256; break;
-    case 0x58: size = 256; break;
-    case 0x5b: size = 256; break;
-    case 0x41: {
+        case HKB_NODE_TYPE_CHARACTER_CONTROLLER_MODIFIER: size = 256; break;
+    case HKB_NODE_TYPE_SET_WORLD_FROM_MODEL_MODIFIER: size = 256; break;
+    case HKB_NODE_TYPE_TWIST_MODIFIER: size = 256; break;
+    case HKB_NODE_TYPE_ATTRIBUTE_MODIFIER: {
         const hkbAttributeModifier* attributes = static_cast<hkbAttributeModifier*>(node);
         size = 128;
         if (attributes->m_assignments.getSize() > 0) size += alignedTransferSize(8 * attributes->m_assignments.getSize());
         break;
     }
-    case 0x51:
+    case HKB_NODE_TYPE_MIRROR_MODIFIER:
         size = 128 + computeSpuBytesForMirroredSkeleton(*data.m_context.m_character->m_setup->m_animationSkeleton);
         size += alignedTransferSize(48 * data.m_output.m_tracks->poseSize());
         break;
-    case 0x50:
+    case HKB_NODE_TYPE_LOOK_AT_MODIFIER:
         size = 256 + alignedTransferSize(2 * data.m_context.m_character->m_setup->m_animationSkeleton->m_parentIndices.getSize());
         break;
     }
@@ -625,7 +626,7 @@ public:
 bool canRecycleOutput(const hkbNodeInfo& nodeInfo, const void* data, short numBonesInOutput)
 {
     const hkbGenerator* gen = static_cast<const hkbGenerator*>(nodeInfo.m_nodeClone);
-    if (nodeInfo.m_activeChildren.getSize() > 0 || gen->m_type == 6) {
+    if (nodeInfo.m_activeChildren.getSize() > 0 || gen->m_type == HKB_NODE_TYPE_MODIFIER_GENERATOR) {
         if (gen->canRecycleOutput()) {
             const hkbGenerator* childGen = static_cast<const hkbGenerator*>(nodeInfo.m_activeChildren[0].m_nodeClone);
             if (childGen->m_nodeInfo->m_numParents == 1) {

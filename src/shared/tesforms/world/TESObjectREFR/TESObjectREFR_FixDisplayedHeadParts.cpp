@@ -347,7 +347,7 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
     return;
   TESNPC *pNPC;
   TESRace *pRace;
-  if (pBase->cFormType == 0x2d) {
+  if (pBase->cFormType == NPC__ID) {
     pNPC = static_cast<TESNPC *>(pBase);
     pRace = pNPC->pFormRace;
   } else {
@@ -362,7 +362,7 @@ void FixDisplayedHeadParts(TESObjectREFR *self, BSFaceGenNiNode *apFaceNode, boo
     pFaceGeometry = apFaceNode->GetObjectByName(FixedStrings_strRaceHeadSkinned);
   if (!pFaceGeometry) {
     bool bFaceNodeReady = false;
-    Actor *pActor = self->cFormType == 0x41 ? static_cast<Actor *>(self) : 0;
+    Actor *pActor = self->cFormType == ACHR_ID ? static_cast<Actor *>(self) : 0;
     AIProcess *pprocess = pActor ? GetCurrentProcess(pActor) : 0;
     if (pprocess) {
       BSFaceGenNiNode *presult = AIProcess_GetFaceSkinnedNode(pprocess);

@@ -25,6 +25,7 @@
 #include "shared/ValueBuffer.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x14165d190  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -5249,7 +5250,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -5648,7 +5649,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -7096,7 +7097,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -7741,7 +7742,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -9398,7 +9399,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -9778,7 +9779,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -10186,7 +10187,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -10565,7 +10566,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -14901,7 +14902,7 @@ struct hknpCollisionResult {
     m_fraction = 3.40282e38f;
     m_queryBodyInfo.reset();
     m_hitBodyInfo.reset();
-    m_queryType = (hknpCollisionQueryType::Enum)0;
+    m_queryType = (hknpCollisionQueryType::Enum)::hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
   }
 };
@@ -20231,7 +20232,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -22347,7 +22348,7 @@ struct hknpCollisionResult
         m_queryBodyInfo.m_shapeKey = 0xffffffff;
         m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
         m_hitBodyInfo.m_shapeKey = 0xffffffff;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();

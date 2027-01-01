@@ -29,6 +29,7 @@
 #include "types/BSActorPathingMessageQueue.h"
 #include "types/PathingTaskData.h"
 #include "enums/BSContainer.h"
+#include "enums/PathManagerImpl_PATH_MANAGER_STATE.h"
 
 // @f4 0x1424a4370  bspathfinding/BSPathManager.cpp:1984
 namespace ns_BSPathManagerUtils_QIsTaskletThread {
@@ -1417,7 +1418,7 @@ struct PathManagerImpl {
 
 bool PathManagerImpl::TaskTryLock() {
     LockGuard guard(&lock);
-    bool bret = (eState == 0);
+    bool bret = (eState == PathManagerImpl_PATH_MANAGER_STATE::PATH_MANAGER_STATE_IDLE);
     if (bret) {
         ++iCurrentTaskCount;
     }

@@ -12,6 +12,8 @@
 #include "types/Scaleform_GFx_AS3_ShapeObject.h"
 #include "types/Scaleform_GFx_AS3_Traits.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_Abc_Code_OpCode.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x14208a9f0  Scaleform/gfx/as3/as3_vm.h:2381
 namespace ns_Scaleform_GFx_AS3_VM_CreateObject {
@@ -3403,7 +3405,7 @@ void Tracer::Scaleform_GFx_AS3_Tracer_EmitGetAbsObject2(TR::State& st, const Val
         offset = -1;
         break;
     }
-    Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(this, 0xB5, (unsigned __int64)value.VStr + offset);
+    Scaleform_GFx_AS3_Tracer_PushNewOpCode_uint64_AS3_All_2(this, ::Scaleform::GFx::AS3::Abc::Code_OpCode::op_getabsobject, (unsigned __int64)value.VStr + offset);
 
     VMAbcFile* pFile = CF->pFile;
     if (value.VStr != pFile->VMRef->GlobalObject.pObject)
@@ -3516,7 +3518,7 @@ bool Tracer::EmitGetSlot(TR::State& st, const Value& value, unsigned __int64 ind
     switch (kind) {
     case 8:
     case 9:
-        PushNewOpCode((Abc::Code::OpCode)0xb6, (unsigned int)(index + 1));
+        PushNewOpCode((Abc::Code::OpCode)::Scaleform::GFx::AS3::Abc::Code_OpCode::op_getabsslot, (unsigned int)(index + 1));
         return true;
     default:
         break;
@@ -3638,7 +3640,7 @@ void Tracer::EmitPopPrevResult(TR::State& st)
         break;
     }
     default:
-        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(this, 41);
+        Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(this, ::Scaleform::GFx::AS3::Abc::Code_OpCode::op_pop);
         break;
     }
 }
@@ -8902,7 +8904,7 @@ void ForEachChild_GC(RefCountCollector<328>* prcc, const Value& v, GCOp op)
     {
         switch (v.GetKind())
         {
-        case 11: case 12: case 13: case 14: case 15:
+        case 11: case ::Scaleform::GFx::AS3::Value_KindType::kObject: case ::Scaleform::GFx::AS3::Value_KindType::kClass: case ::Scaleform::GFx::AS3::Value_KindType::kFunction: case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
             if (v.value.VObj[0])
             {
                 const RefCountBaseGC<328>** p = 0;
@@ -8911,7 +8913,7 @@ void ForEachChild_GC(RefCountCollector<328>* prcc, const Value& v, GCOp op)
                 op(prcc, p);
             }
             break;
-        case 16: case 17:
+        case ::Scaleform::GFx::AS3::Value_KindType::kThunkClosure: case ::Scaleform::GFx::AS3::Value_KindType::kVTableIndClosure:
             if (v.value.VObj[1])
                 op(prcc, (const RefCountBaseGC<328>**)&v.value.VObj[1]);
             break;
@@ -17850,28 +17852,28 @@ public:
 
 const ClassTraits::Traits& VM::GetClassTraits(const Value& v) const {
     switch (v.GetKind()) {
-    case 1:
+    case ::Scaleform::GFx::AS3::Value_KindType::kBoolean:
         return *TraitsBoolean;
-    case 2:
+    case ::Scaleform::GFx::AS3::Value_KindType::kInt:
         return *TraitsInt;
-    case 3:
+    case ::Scaleform::GFx::AS3::Value_KindType::kUInt:
         return *TraitsUInt;
-    case 4:
+    case ::Scaleform::GFx::AS3::Value_KindType::kNumber:
         return *TraitsNumber;
-    case 10:
+    case ::Scaleform::GFx::AS3::Value_KindType::kString:
         return v.value.VStr ? *TraitsString : *TraitsNull;
-    case 13:
+    case ::Scaleform::GFx::AS3::Value_KindType::kClass:
         return *v.value.VNs->pTraits;
-    case 11:
+    case ::Scaleform::GFx::AS3::Value_KindType::kNamespace:
         return *TraitsFunction;
-    case 5:
-    case 7:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
+    case ::Scaleform::GFx::AS3::Value_KindType::kThunk:
+    case ::Scaleform::GFx::AS3::Value_KindType::kVTableInd:
+    case ::Scaleform::GFx::AS3::Value_KindType::kFunction:
+    case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
+    case ::Scaleform::GFx::AS3::Value_KindType::kThunkClosure:
+    case ::Scaleform::GFx::AS3::Value_KindType::kVTableIndClosure:
         return *TraitsObject;
-    case 9:
+    case ::Scaleform::GFx::AS3::Value_KindType::kClassTraits:
         return *v.value.VCTraits;
     default: {
         Object* obj = v.value.VObj;

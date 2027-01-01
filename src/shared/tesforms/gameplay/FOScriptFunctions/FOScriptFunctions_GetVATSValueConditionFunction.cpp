@@ -125,7 +125,7 @@ extern bool Actor_GetIsDualCasting(const Actor *);
 // The second argument selects the casting hand by its 32-bit index.
 extern MagicCaster *Actor_GetMagicCasterAt(Actor *, MagicSystem::CastingSource);
 static inline Actor *AsActor(TESObjectREFR *p) {
-  return p->cFormType == 65 ? static_cast<Actor *>(p) : 0;
+  return p->cFormType == ACHR_ID ? static_cast<Actor *>(p) : 0;
 }
 struct BGSObjectInstance {
   TESForm *pObject;

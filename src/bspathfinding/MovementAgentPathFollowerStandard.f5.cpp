@@ -51,6 +51,7 @@
 #include "types/PathFollowerStateTurnToAngle.h"
 #include "types/PathFollowerStateShortcut.h"
 #include "types/BSPathingFaceTarget.h"
+#include "types/MovementAgentPathFollowerStandard.h"
 
 // @f4 0x1425051d0  bspathfinding/MovementAgentPathFollowerStandard.cpp:1146
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -813,7 +814,7 @@ void MovementAgentPathFollowerStandard::StartPlayEndIdleState(const PathFollower
 
     PlayIdleState.Init(arUpdateData, spStoredIdle, spthisAsPlayIdleResult);
     pCurrentState = &PlayIdleState;
-    eState = 6;
+    eState = ::MovementAgentPathFollowerStandard::PLAYING_END_IDLE;
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_StartPlayEndIdleState
 

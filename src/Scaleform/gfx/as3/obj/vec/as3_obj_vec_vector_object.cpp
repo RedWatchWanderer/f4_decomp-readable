@@ -8,6 +8,7 @@
 #include "shared/RefCounted.h"
 #include "shared/CheckResult.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x1422abaa0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_double_ulong {
@@ -7099,7 +7100,7 @@ void Scaleform_GFx_AS3_VectorBase_double_Pop_double(Source* source, double* out)
     {
         void* task = source->task;
         Scratch scratch;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((Variant*)&scratch, 0x466, (uint8_t*)task);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((Variant*)&scratch, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, (uint8_t*)task);
         Scaleform_GFx_AS3_VM_ThrowRangeError((uint8_t*)task, (Object*)result);
         RefNode* node = scratch.node;
         if (--node->refCount == 0)
@@ -7174,7 +7175,7 @@ void Scaleform_GFx_AS3_VectorBase_Pop_Value(Owner* owner, void* target)
 
     if (owner->flag != 0) {
         uint8_t* resource = owner->resource;
-        Object* buffer = Scaleform_GFx_AS3_VM_Error_ctor(&variant, 0x466, resource);
+        Object* buffer = Scaleform_GFx_AS3_VM_Error_ctor(&variant, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, resource);
         Scaleform_GFx_AS3_VM_ThrowRangeError(resource, buffer);
         Object* held = (Object*)variant.value;
         if (--held->refCount == 0)
@@ -7737,7 +7738,7 @@ void Scaleform_GFx_AS3_VectorBase_Shift_Ptr(LocalObject* object, Counted** holde
     if (object->flag) {
         void* obj = object->unk10;
         Local local;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((Variant*)&local, 0x466, (uint8_t*)obj);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((Variant*)&local, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, (uint8_t*)obj);
         Scaleform_GFx_AS3_VM_ThrowRangeError((uint8_t*)obj, (Object*)result);
         Counted* counted = local.counted;
         if (--counted->refCount == 0)
@@ -19466,7 +19467,7 @@ void Scaleform_GFx_AS3_ArrayBase_AppendCoerce_AS3_Obj_Vec_All(Array* arr, ArrayB
     {
         VM* vm = arr->vm;
         Error error;
-        Scaleform_GFx_AS3_VM_ThrowRangeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x466, *vm));
+        Scaleform_GFx_AS3_VM_ThrowRangeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, *vm));
         ErrorNode* node = error.node;
         if (--node->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
@@ -19488,7 +19489,7 @@ void Scaleform_GFx_AS3_ArrayBase_AppendCoerce_AS3_Obj_Vec_All(Array* arr, ArrayB
             {
                 VM* vm = arr->vm;
                 Error error;
-                Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x40a, *vm));
+                Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eCheckTypeFailedError, *vm));
                 ErrorNode* node = error.node;
                 if (--node->refCount == 0)
                     Scaleform_GFx_ASStringNode_ReleaseNode(node);

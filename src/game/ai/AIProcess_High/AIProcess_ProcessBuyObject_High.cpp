@@ -216,7 +216,7 @@ namespace TESObjectREFR_Events {
 
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 static inline bool TestFlagBit(const unsigned int& auiFlags, unsigned int auiBit)
@@ -333,7 +333,7 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
                     }
                 } else {
                     TESForm* pownerform = TESObjectREFR_GetOwner(spref2);
-                    if (pownerform && pownerform->cFormType == 0x2d) {
+                    if (pownerform && pownerform->cFormType == NPC__ID) {
                         TESForm* pOwner2 = TESObjectREFR_GetOwner(spref2);
                         if (pOwner2) {
                             NiPointer<Actor> spOwner;

@@ -682,7 +682,7 @@ bool CreateFolderAndParents(const char *asPath)
     if (soriginalPath[uilastChar - 1] == '/' || soriginalPath[uilastChar - 1] == '\\')
         soriginalPath[uilastChar - 1] = 0;
     int ecMakeDir = BSSystemDir_MakeDir(soriginalPath);
-    if (ecMakeDir == 0 || ecMakeDir == 3)
+    if (ecMakeDir == BSSystemFile::EC_NONE || ecMakeDir == BSSystemFile::EC_ALREADY_EXISTS)
         return true;
     size_t z = 0;
     char sdir[260];
@@ -700,7 +700,7 @@ bool CreateFolderAndParents(const char *asPath)
     bool r = CreateFolderAndParents(sparent);
     if (r) {
         int ecOPMakeDir = BSSystemDir_MakeDir(soriginalPath);
-        r = (ecOPMakeDir == 0 || ecOPMakeDir == 3);
+        r = (ecOPMakeDir == BSSystemFile::EC_NONE || ecOPMakeDir == BSSystemFile::EC_ALREADY_EXISTS);
     }
     return r;
 }

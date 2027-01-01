@@ -15,6 +15,7 @@
 #include <stdint.h>
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x142701ff0  bsscript/BSScriptStack.cpp:311
 namespace ns_BSScript_StackFrame_PreSave {
@@ -1488,7 +1489,7 @@ extern const char* sInvalidC;
 
 static inline void Report(void* logger, const BSScript::LocalICachedErrorMessage& message)
 {
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, (CachedErrorMessage*)&message, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, (CachedErrorMessage*)&message, ::BSScript::ErrorLogger::ERR_INFO);
 }
 
 // Writes a script stack's summary to the error logger, one line per property.
@@ -1715,7 +1716,7 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 	CachedString_BSFixedString_ctor stranslatedFrame;
 	TranslateStackFrame(akFrame, &stranslatedFrame, abVerbose);
 	FormatTextBuffer(sbuffer, 0x400, "%s%s", asPrefix, stranslatedFrame.QString());
-	arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
+	arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), ::BSScript::ErrorLogger::ERR_INFO);
 
 	BSTSmartPointer<IFunction> function(akFrame->owningFunction);
 	if (abVerbose)
@@ -1734,7 +1735,7 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 			uint32_t len = (uint32_t)strlen(sbuffer);
 			FormatTextBuffer(sbuffer + len, sizeof(sbuffer) - len, "\tLine: %u", uilineNumber);
 		}
-		arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
+		arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), ::BSScript::ErrorLogger::ERR_INFO);
 	}
 
 	uint32_t count = akFrame->size;
@@ -1797,7 +1798,7 @@ void Stack::DumpFrameDebugInfo(StackFrame* akFrame, const char* asPrefix, ErrorL
 			{
 				FormatTextBuffer(sbuffer, 0x400, "%s\t[index %u]: %s", asPrefix, i, svarString);
 			}
-			arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), 0);
+			arkErrorLogger->BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(BSScript::Internal::CachedErrorMessageImpl<char*>(sbuffer), ::BSScript::ErrorLogger::ERR_INFO);
 		} while (++i, varOffset += sizeof(Variable), i < count);
 	}
 }

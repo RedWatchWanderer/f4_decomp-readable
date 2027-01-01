@@ -11,6 +11,7 @@
 #include "types/hknpPrepareNarrowPhaseTask.h"
 #include "types/hknpPrepare2ndRoundNarrowPhaseTask.h"
 #include "types/hknpBuildConstraintJacobiansTask.h"
+#include "enums/hknpMultithreadedSimulation_Stage.h"
 
 // @f4 0x1417790d0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:422
 namespace ns_hknpMultithreadedSimulation_collideStage1 {
@@ -2035,7 +2036,7 @@ void hknpMultithreadedSimulation::solveStage2(hknpSimulationThreadContext* threa
     HK_TIMER_STREAM_CMD(timerStream, "Et");
 
     m_solverTask = 0;
-    m_nextStage = 0;
+    m_nextStage = hknpMultithreadedSimulation_Stage::STAGE_COLLIDE_1;
     HK_TIMER_STREAM_CMD(timerStream, "Et");
 }
 }   // namespace ns_hknpMultithreadedSimulation_solveStage2

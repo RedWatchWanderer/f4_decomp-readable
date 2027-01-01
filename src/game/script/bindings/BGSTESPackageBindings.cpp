@@ -18,6 +18,7 @@
 #include "types/TESPackage.h"
 #include "types/TESCustomPackageData.h"
 #include "enums/BSContainer.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x141447bc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESPackageBindings_lambda_3917b636_operator_call {
@@ -392,7 +393,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x52)
@@ -617,7 +618,7 @@ uint64_t BSScript_Object_GetHandle(const ScriptObject* object);
 
 inline bool IsScriptObject(const ScriptVariable* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar)

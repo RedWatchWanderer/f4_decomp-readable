@@ -26,6 +26,7 @@
 #include "shared/CombatBlackboardMemberBase.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
 
 // @f4 0x14108c560  game/ai/combat/CombatState.cpp:975
 namespace ns_CombatUnreachableTarget_SaveGame {
@@ -1139,7 +1140,7 @@ void CombatState::TargetChanged() {
   TargetLastSeenLocation = NiPoint3_ZERO;
   TargetLastVisibleLocation = NiPoint3_ZERO;
   fTargetLastSeenTimeStamp = AITimeStamp();
-  eTargetLOSLocation = 0;
+  eTargetLOSLocation = ACTOR_LOS_LOCATION_NONE;
   fTargetLastDetectedTimeStamp = AITimeStamp();
   fTargetVisibility = 1.0f;
   fTargetLastObstructedTimeStamp = AITimeStamp();

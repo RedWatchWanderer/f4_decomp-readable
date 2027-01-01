@@ -776,14 +776,14 @@ void TES::AttachModel(TESObjectREFR* apRef, TESObjectCELL* apCell, QueuedReferen
                 }
                 if (apRef->IsUnderwaterFlagSet() && apRef->QUnderwater())
                     TESObjectREFR::RemoveMasterParticleAddonNodes((NiNode*)p3D);
-                else if (apRef->HasLoadedFlag2() && apCell && apCell->cCellState == 8)
+                else if (apRef->HasLoadedFlag2() && apCell && apCell->cCellState == ::TESObjectCELL::CS_ATTACHED)
                     TESObjectREFR::AddMasterParticleAddonNodes((NiNode*)p3D, false);
                 apRef->AddLight();
                 if (type == 0x22)
                     ((TESObjectLIGH*)apRef->GetObjectReference())->FixGravity(apRef->data.Angle);
             }
         }
-        Actor* pactor = apRef->GetFormType() == 0x41 ? (Actor*)apRef : 0;
+        Actor* pactor = apRef->GetFormType() == ACHR_ID ? (Actor*)apRef : 0;
         if (pactor) {
             pactor->UpdateAlpha();
             pactor->ClearCached3DData();
@@ -1113,7 +1113,7 @@ void TES::UpdateGridLights()
         for (unsigned int y = 0; y < uGridsToLoad.uValue.u; ++y)
         {
             TESObjectCELL* pcell = pGridCellA->Get(x, y)->pCell;
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
                 pcell->AttachLights(true);
         }
     }
@@ -1121,7 +1121,7 @@ void TES::UpdateGridLights()
     if (pWorldSpace)
     {
         TESObjectCELL* pskycell = pWorldSpace->GetSkyCell();
-        if (pskycell && pskycell->cCellState == 8)
+        if (pskycell && pskycell->cCellState == TESObjectCELL::CS_ATTACHED)
             pskycell->AttachLights(true);
     }
 }

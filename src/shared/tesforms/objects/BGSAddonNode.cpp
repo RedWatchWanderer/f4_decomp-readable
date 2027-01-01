@@ -28,6 +28,7 @@
 #include "types/BSAudioManager.h"
 #include "BSSoundHandle.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1402e11d0  shared/tesforms/objects/BGSAddonNode.cpp:37
 namespace ns_BGSAddonNode_ctor {
@@ -73,7 +74,7 @@ BGSAddonNode* BGSAddonNode_ctor(BGSAddonNode* self)
     memset(&self->Data, 0, sizeof(self->Data));
     self->pSound = 0;
     self->pLight = 0;
-    self->cFormType = 0x61;
+    self->cFormType = ADDN_ID;
     return self;
 }
 }   // namespace ns_BGSAddonNode_ctor
@@ -2626,7 +2627,7 @@ enum class ENUM_FORM_ID;
 // src: BGSAddonNode factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSAddonNodeFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x61);
+    return static_cast<ENUM_FORM_ID>(ADDN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSAddonNode_97_GetFormID
 
@@ -2713,7 +2714,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSAddonNode factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSAddonNodeFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAddonNode_97_41_6_GetObjectCategory
 

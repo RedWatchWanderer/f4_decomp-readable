@@ -941,7 +941,7 @@ namespace
     BGSSoundDescriptorForm* GetDescriptorForTag(TESObjectREFR& arRef, const BSFixedString& arTag)
     {
         BGSSoundDescriptorForm* psound = 0;
-        Actor* pActor = arRef.cFormType == 0x41 ? static_cast<Actor*>(&arRef) : 0;
+        Actor* pActor = arRef.cFormType == ACHR_ID ? static_cast<Actor*>(&arRef) : 0;
         AIProcess* pProcess = pActor ? pActor->GetCurrentProcess() : 0;
         if (pProcess)
         {

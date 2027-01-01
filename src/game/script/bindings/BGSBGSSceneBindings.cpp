@@ -14,6 +14,7 @@
 #include "MemoryManager.h"
 #include "types/QueuedPromoteQuestTask.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413b5900  shared/tesforms/character/BGSBaseAlias.h:166
 struct Owner6 {
@@ -159,7 +160,7 @@ void ReportAction(void* apVM, uint32_t auiStackID, Owner* apSelf)
     BGSScene_SetSceneActive(apSelf, true);
     return;
 report:
-    GameScript_LogFormError_TESForm(apSelf, "cannot start scene because its parent quest was not running", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "cannot start scene because its parent quest was not running", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_Scene_Start
 
@@ -1283,7 +1284,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
@@ -1664,7 +1665,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSScene, void, bool>::Callback callback, bool arg1,
@@ -1733,7 +1734,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_BGSScene_bool_0_BGSBGSSceneBi
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -1782,7 +1783,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

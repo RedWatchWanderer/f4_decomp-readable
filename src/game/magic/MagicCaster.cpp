@@ -4163,7 +4163,7 @@ struct EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct {
 
 extern "C" void EffectSetting_ForEachCastingSound_PrepareSoundFunctor(EffectSetting_ForEachCastingSound_PrepareSoundFunctor_Struct* functor)
 {
-    int32_t eid = 0;
+    int32_t eid = MagicSystem::ESSID_DRAWSHEATHE_LPM;
     do {
         void* obj = functor->unk00;
         void* arg = functor->unk08;

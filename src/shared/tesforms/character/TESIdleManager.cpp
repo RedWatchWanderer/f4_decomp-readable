@@ -1315,7 +1315,7 @@ bool TESIdleManager::CollectActionIdlesForRoot(
 {
 
     TESForm* pform = BGSDefaultObjectManager::QInstance().pDefaultObjects[static_cast<int>(auiAction)];
-    BGSAction* pAction = (pform && pform->cFormType == 6) ? static_cast<BGSAction*>(pform) : nullptr;
+    BGSAction* pAction = (pform && pform->cFormType == AACT_ID) ? static_cast<BGSAction*>(pform) : nullptr;
     uint32_t uiIndex = pAction ? pAction->uiIndex : 0;
     TESIdleForm* pactionroot = pAction ? static_cast<TESIdleForm*>(arRoot.ActionAnimA.GetFormAt(uiIndex)) : nullptr;
 
@@ -2196,7 +2196,7 @@ int ObjectEventFinder_operator_call(void* arg, TESIdleForm* node);
 
 void TESIdleForm::TESIdleForm_ForEachIdle_ObjectEventFinder(void* arFunc)
 {
-    if (ObjectEventFinder_operator_call(arFunc, this) == 1 && pChildIdles)
+    if (ObjectEventFinder_operator_call(arFunc, this) == BSContainer::Continue && pChildIdles)
     {
         uint32_t uiindex = 0;
         bool done = false;
@@ -2841,7 +2841,7 @@ int BSContainer_ArrayElementDeleter_TESIdleForm_operator_call(void* owner, Inter
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1405ad120  shared/tesforms/character/TESIdleManager.cpp:878

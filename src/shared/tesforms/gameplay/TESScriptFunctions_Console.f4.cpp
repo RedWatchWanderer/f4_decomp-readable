@@ -2439,7 +2439,7 @@ bool CalculateAliasFromString(const char* const apString, const Script* const ap
     if (questName.QLength())
     {
         TESForm* pForm = 0;
-        if (CalculateFormFromString(questName.QString(), apScript, apScriptLocals, pForm) && pForm && pForm->cFormType == 0x50)   // a quest
+        if (CalculateFormFromString(questName.QString(), apScript, apScriptLocals, pForm) && pForm && pForm->cFormType == QUST_ID)   // a quest
             pquestForm = static_cast<TESQuest*>(pForm);
         else
             pquestForm = 0;
@@ -4474,7 +4474,7 @@ int TESObjectCELL::ForEachReference() {
         TESObjectREFR* item = ReferencesA_pBuffer[i];
         if (item) {
             item->Call588(0);
-            TESObjectREFR* checked = (item->cFormType == 0x41) ? item : 0;
+            TESObjectREFR* checked = (item->cFormType == ACHR_ID) ? item : 0;
             if (checked && TES_IsCellLoaded(tes_2, item->pParentCell, 0)) {
                 ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, item, IO_TASK_PRIORITY_HIGH, 0);
             }
@@ -4695,7 +4695,7 @@ public:
     virtual void E139();
     virtual NiAVObject* GetSub();
 
-    TESObjectREFR* AsType41() { return cFormType == 0x41 ? this : 0; }
+    TESObjectREFR* AsType41() { return cFormType == ACHR_ID ? this : 0; }
 
     char pad08[0x1a - 8];
     uint8_t cFormType;               // 0x1a

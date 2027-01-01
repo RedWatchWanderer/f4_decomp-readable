@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <algorithm>
 #include <xutility>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1425f24d0
 namespace ns_bnet_Network_PlatformNetworkHandler_dtor {
@@ -50,6 +51,6 @@ int32_t bnet_Network_PlatformNetworkHandler_Close_Network::bnet_Network_Platform
         WSACleanup();
         started = false;
     }
-    return 0;
+    return bnet::Success;
 }
 }   // namespace ns_bnet_Network_PlatformNetworkHandler_Close

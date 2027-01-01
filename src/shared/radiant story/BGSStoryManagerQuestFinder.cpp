@@ -26,6 +26,7 @@
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/BGSStoryManagerEventNode.h"
 #include "types/ScrapHeap.h"
+#include "types/BGSStoryManager.h"
 
 // @f4 0x1407f23a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStoryManagerQuestFinder_lambda_3917b636_operator_call {
@@ -516,15 +517,15 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(
     ConditionCheckParams paramdata(pPlayer_2, pPlayer_2, nullptr);
     paramdata.pScopeEvent = pEvent;
     if (iCurrentCursorDepth < 0 && !aQuest.Conditions.IsTrue(paramdata)) {
-        BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(12), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
+        BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_FAILEDCONDITIONSONQUEST), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
     } else {
         bool btimedout = false;
         if (aQuest.FillAliases(pEvent, pTimer, &btimedout)) {
             pFoundQuestA->Add(&aQuest);
-            BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(11), pEvent, &aQuest, pLastQuestParent, (pLastQuestParent->iFlags & 0x20000) == 0, 0.0f, 0.0f);
+            BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_STARTEDQUEST), pEvent, &aQuest, pLastQuestParent, (pLastQuestParent->iFlags & 0x20000) == 0, 0.0f, 0.0f);
             result = VISIT_STOP;
         } else if (btimedout) {
-            BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(14), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
+            BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_TIMEDOUTFILLINGALIASESONQUEST), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
             Unknown_TreeFormArray& ancestry = CursorAncestry;
             ancestry.Clear();
             iCurrentCursorDepth = -1;
@@ -532,7 +533,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(
                 iCurrentCursorDepth = 0;
                 ancestry.BSTArray_BGSStoryManagerTreeForm_BSTArrayHeapAllocator_Add_TESQuest(&aQuest);
             }
-            for (BGSStoryManagerNodeBase* pitem = pLastQuestParent; pitem && pitem->cFormType != 0x76; pitem = pitem->pParent) {
+            for (BGSStoryManagerNodeBase* pitem = pLastQuestParent; pitem && pitem->cFormType != SMEN_ID; pitem = pitem->pParent) {
                 ++iCurrentCursorDepth;
                 Unknown_HeapFunctor functor;
                 functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -548,7 +549,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuest(
             }
             result = VISIT_SKIP_CHILDREN;
         } else {
-            BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(13), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
+            BSTSingletonSDMBase_pinstanceS_BGSStoryManager->AddLogEntry(static_cast<BGSStoryManager::LOG_ENTRY_TYPE>(::BGSStoryManager::LOG_ENTRY_FAILEDTOFILLALIASESONQUEST), pEvent, &aQuest, pLastQuestParent, false, 0.0f, 0.0f);
         }
     }
     aQuest.iLastVisitorID = iQueryID;

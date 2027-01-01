@@ -83,6 +83,7 @@
 #include "types/CombatBehaviorAccessors.h"
 #include "shared/CombatPathingGoalPolicyWithdraw.h"
 #include "enums/BSCRC32.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -7673,7 +7674,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyCharge::IsGoal(
     RESULT eresult = RESULT_NONE;
     if (spLOSMap)
     {
-        if (spLOSMap->eState == 3)
+        if (spLOSMap->eState == CombatTargetLocationSearch::SUCCESS)
         {
             eresult = RESULT_DONE;
         }
@@ -7792,7 +7793,7 @@ public:
         CombatPathingGoalPolicy::RESULT eResult = CombatPathingGoalPolicy::RESULT_NONE;
         if (pFlankTarget)
         {
-            if (pFlankTarget->eState == 3)
+            if (pFlankTarget->eState == ::CombatTargetLocationSearch::SUCCESS)
                 eResult = CombatPathingGoalPolicy::RESULT_GOAL;
         }
         else
@@ -7936,7 +7937,7 @@ public:
         CombatPathingGoalPolicy::RESULT eResult = CombatPathingGoalPolicy::RESULT_NONE;
         if (pFlankTarget)
         {
-            if (pFlankTarget->eState == 3)
+            if (pFlankTarget->eState == ::CombatTargetLocationSearch::SUCCESS)
                 eResult = CombatPathingGoalPolicy::RESULT_GOAL;
         }
         else
@@ -10427,7 +10428,7 @@ struct CombatBehaviorThread {
 // src: reasoned name. Whether the state is 2.
 bool CombatBehaviorThread::QAborted() const
 {
-    return eStatus == 2;
+    return eStatus == ::CombatBehaviorThread::ABORTED;
 }
 }   // namespace ns_CombatBehaviorThread_QAborted
 
@@ -10651,7 +10652,7 @@ struct CombatPath
 
 bool CombatPath::QBuilding() const
 {
-    return eState == 1;
+    return eState == ::CombatPath::BUILDING;
 }
 }   // namespace ns_CombatPath_QBuilding
 
@@ -10667,7 +10668,7 @@ struct CombatPath
 
 bool CombatPath::QBuilt() const
 {
-    return eState == 8;
+    return eState == ::CombatPath::BUILT;
 }
 }   // namespace ns_CombatPath_QBuilt
 
@@ -11192,7 +11193,7 @@ void CombatSharedPathT_CombatCoveredPath_Queue(StatedRequest_b8* request)
     if (request->state - 5 > 1) {
         request->QueueRequest();
     }
-    CombatPath_SetState(request, 7);
+    CombatPath_SetState(request, CombatPath::QUEUED);
     request->outerState = 7;
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_Queue
@@ -11245,7 +11246,7 @@ void CombatSharedPathT_CombatPath_Queue(StatedRequest_80* request)
     if (request->state - 5 > 1) {
         request->QueueRequest();
     }
-    CombatPath_SetState(request, 7);
+    CombatPath_SetState(request, CombatPath::QUEUED);
     request->outerState = 7;
 }
 }   // namespace ns_CombatSharedPathT_CombatPath_Queue
@@ -12343,7 +12344,7 @@ void Cls::CombatSharedPathT_CombatCoveredPath_RetryPath()
         if (fB8 == 7) {
             int six = 6;
             bool b = CombatPath_StartRetryWaitTimer(this);
-            int estate = b ? 9 : six;
+            int estate = b ? CombatPath::REQUEUING : six;
             int arg = six;
             if (estate != six) {
                 arg = f14;
@@ -12392,7 +12393,7 @@ void CombatSharedPathT_CombatPath_RetryPath(Object* apThis)
 	unsigned char canRetryPath = CombatPath_CanRetryPath();
 	if (!(unsigned char)canRetryPath)
 	{
-	CombatPath_SetState(apThis, 6);
+	CombatPath_SetState(apThis, CombatPath::FAILED);
 	apThis->u80 = 6;
 	return;
 	}
@@ -12400,10 +12401,10 @@ void CombatSharedPathT_CombatPath_RetryPath(Object* apThis)
 	if (apThis->u80 == 7)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(apThis);
-	unsigned int estate = (unsigned char)startRetryWaitTimer ? 9 : 6;
+	unsigned int estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142;
 	u142 = 6;
-	if ((estate) != 6)
+	if ((estate) != CombatPath::FAILED)
 	{
 	u142 = apThis->u14;
 	}

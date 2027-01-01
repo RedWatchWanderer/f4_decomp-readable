@@ -20,6 +20,7 @@
 #include "NiPointer.h"
 #include "NiRefObject.h"
 #include "shared/BSPathingSolution.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14000c490  bsmain/BSModelDB.h:365
 namespace ns_BGSDeferredPathHelper_lambda_3763db3e_ctor {
@@ -1604,7 +1605,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSModelDB(void* arena, HandleStateWor
 uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = 0;
+    uint32_t eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -1613,7 +1614,7 @@ uint32_t BSResource_EntryDB_BSModelDB_DBTraits_Force(uint8_t* arena, HandleState
 
         state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            eresult = 1;
+            eresult = BSResource::EC_NOT_EXIST;
     }
 
     return eresult;

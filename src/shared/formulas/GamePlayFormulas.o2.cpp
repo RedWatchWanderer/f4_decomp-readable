@@ -12,6 +12,7 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 #include "types/BGSEntryPoint.h"
+#include "enums/LOCK_LEVEL.h"
 
 // @f4 0x1406639d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GamePlayFormulas_lambda_3917b636_operator_call {
@@ -468,7 +469,7 @@ float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {
     float result;
     TESObjectREFR* target = 0;
-    if (form.cFormType == 0x41)
+    if (form.cFormType == ACHR_ID)
         target = &form;
     result = fActorSwimBreathTime_uValue_str;
 
@@ -570,16 +571,16 @@ float GamePlayFormulas_GetLockXPReward(unsigned int aeLockLevel)
 	float uResult = 0.0f;
 	switch (aeLockLevel)
 	{
-	case 0:
+	case LL_EASY:
 		uResult = 30.0f;
 		break;
-	case 1:
+	case LL_AVERAGE:
 		uResult = 40.0f;
 		break;
-	case 2:
+	case LL_HARD:
 		uResult = 50.0f;
 		break;
-	case 3:
+	case LL_VERYHARD:
 		uResult = 60.0f;
 		break;
 	}

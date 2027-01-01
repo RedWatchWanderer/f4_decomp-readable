@@ -1971,20 +1971,20 @@ struct SelfVtbl
 int ResetParticleSystems(Self* apGeom)
 {
     if (apGeom == NULL)
-        return 0;
+        return BSVisit::Continue;
     void* p = apGeom->m_pVtbl->m_pfn10(apGeom);
     if (p == NULL)
-        return 0;
+        return BSVisit::Continue;
     do
     {
         if (p == &NiParticleSystem_ms_RTTI)
         {
             apGeom->m_b19c = 1;
-            return 0;
+            return BSVisit::Continue;
         }
         p = *(void**)((char*)p + 8);
     } while (p != NULL);
-    return 0;
+    return BSVisit::Continue;
 }
 
 // @f4 0x1401d0700  shared/misc/GlobalFunc.cpp:1496

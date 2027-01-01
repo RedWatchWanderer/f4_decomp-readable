@@ -7,6 +7,13 @@
 class hknpBuildConstraintJacobiansTask : public hkTask
 {
 public:
+    // src: PC_PDB_2019
+    enum InputType
+    {
+        ACTIVE_CONSTRAINTS,
+        ACTIVATED_CONSTRAINTS,
+    };
+
     virtual ~hknpBuildConstraintJacobiansTask();
     virtual void process();
 

@@ -36,7 +36,7 @@ void hkaDefaultAnimatedReferenceFrame_operator_assign(hkaAngularReferenceFrame*,
 hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame(hkaAngularReferenceFrame* apArg1, void* baseReferenceFrame)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_frameType = 1;
+    apArg1->m_frameType = hkaAnimatedReferenceFrame::REFERENCE_FRAME_DEFAULT;
     (&apArg1->m_referenceFrameSamples_m_data)[0] = 0;
     (&apArg1->m_referenceFrameSamples_m_size)[0] = 0;
     (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0] = 0x80000000;
@@ -47,7 +47,7 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedRefere
     base = baseReferenceFrame;
     hkaDefaultAnimatedReferenceFrame_operator_assign(self, base);
     self->m0 = hkaAngularReferenceFrame_vftable;
-    self->m_frameType = 2;
+    self->m_frameType = hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC;
     hkaAngularReferenceFrame_initialize(self, base);
     return self;
 }
@@ -68,7 +68,7 @@ extern unsigned char hkaAngularReferenceFrame_vftable[];
 
 hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkFinishLoadedObjectFlag(hkaAngularReferenceFrame* apArg1)
 {
-    apArg1->m_frameType = 2;
+    apArg1->m_frameType = hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC;
     apArg1->m0 = hkaAngularReferenceFrame_vftable;
     return apArg1;
 }

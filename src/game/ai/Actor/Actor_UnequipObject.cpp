@@ -587,7 +587,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
             {
                 switch (apObject->cFormType)
                 {
-                case 0x1d:
+                case ARMO_ID:
                 {
                     BGSObjectInstance armor(apObject, pstack->pExtra->GetInstanceData());
                     bool bfound = false;
@@ -619,7 +619,7 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                         PowerArmor::HandleUnequipArmor(*this, *static_cast<TESObjectARMO*>(armor.pObject));
                     break;
                 }
-                case 0x2b:
+                case WEAP_ID:
                 {
                     bool bunequip = true;
                     BGSObjectInstance weapon(apObject, pstack->pExtra->GetInstanceData());
@@ -706,9 +706,9 @@ void Actor::UnequipObject(TESBoundObject* apObject, ObjectEquipParams& arParams)
                     }
                     break;
                 }
-                case 0x1a:
-                case 0x22:
-                case 0x2c:
+                case SCRL_ID:
+                case LIGH_ID:
+                case AMMO_ID:
                     RemoveActorWornItem(hitem, uiNumber, uiStackID, equipIndex, false);
                     if (this == TESObjectREFR_pPlayerRefr && arParams.bPlayEquipSounds)
                         PlayPickUpSound(apObject, false, false);

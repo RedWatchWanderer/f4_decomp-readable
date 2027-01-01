@@ -4,6 +4,9 @@
 #include <math.h>
 #include "TESForm.h"
 #include <intrin.h>
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x14071a940  shared/ai/Package.cpp:6530
 namespace ns_TESPackage_GetLocationRadius {
@@ -74,7 +77,7 @@ uint32_t TESPackage::GetLocationRadius(Actor* apActor)
         TESObjectREFR* pref = pLoc->GetRunningPackageLocReference(apActor);
         if (pref) {
             TESBoundObject* pbound = pref->pObjectReference;
-            if (pbound->cFormType == 0x1b && (float)pLoc->GetRadius() == 0.0f) {
+            if (pbound->cFormType == ACTI_ID && (float)pLoc->GetRadius() == 0.0f) {
                 NiPoint3 dimensions = pbound->GetBoundMax();
                 dimensions -= pbound->GetBoundMin();
                 float smallest = dimensions.x;
@@ -474,9 +477,9 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
     bool bresult = false;
     if (pPackLoc && apActor) {
         const SIT_SLEEP_STATE esitSleepState = apActor->actorState.GetSitSleepState();
-        if (!bInfurniture && (esitSleepState == 3 || esitSleepState == 7))
+        if (!bInfurniture && (esitSleepState == 3 || esitSleepState == SIT_SLEEP_IS_SLEEPING))
             bInfurniture = true;
-        if (pPackLoc->GetLocType() == 3 && !apActor->HasEditorLocation()) {
+        if (pPackLoc->GetLocType() == PLT_EDITORLOC && !apActor->HasEditorLocation()) {
             bresult = true;
         } else {
             TESWorldSpace* pWorld = GetLocationWorld(apActor);
@@ -523,7 +526,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                     if (!iRadius && pPackLoc) {
                         if (pRef) {
                             if (pRef->IsFurniture() && pRef->pObjectReference && apActor->currentProcess) {
-                                if (apActor->GetProcessLevel() == 0)
+                                if (apActor->GetProcessLevel() == PROCESS_TYPE_HIGH)
                                     loccoord = *apActor->currentProcess->GetFurnitureEntryPosition();
                                 iRadius = 20;
                                 bexactpos = true;
@@ -531,13 +534,13 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                                 iRadius = 20;
                                 bexactpos = true;
                             } else {
-                                Actor* pact = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+                                Actor* pact = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                                 if (pact) {
-                                    if (apActor->GetProcessLevel() == 0 && apActor->IsMountingActor() && pact->IsMountable()) {
+                                    if (apActor->GetProcessLevel() == PROCESS_TYPE_HIGH && apActor->IsMountingActor() && pact->IsMountable()) {
                                         loccoord = *apActor->currentProcess->GetActorMountEntryPosition();
                                         iRadius = 20;
                                         bexactpos = true;
-                                    } else if (pact->actorState.GetSitSleepState() == 7) {
+                                    } else if (pact->actorState.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING) {
                                         iRadius = 90;
                                         bexactpos = true;
                                     } else {
@@ -552,7 +555,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                                         iRadius = 0;
                                 }
                             }
-                        } else if (pPackLoc->GetLocType() == 3) {
+                        } else if (pPackLoc->GetLocType() == PLT_EDITORLOC) {
                             iRadius = 10;
                             bexactpos = true;
                         }
@@ -567,7 +570,7 @@ bool TESPackage::IsActorAtLocation(Actor* apActor, bool bignoredistance, float a
                     if (bInfurniture && pRef && pRef->IsFurniture() && apActor->currentProcess) {
                         const float fDX = loccoord.x - apActor->location.x;
                         const float fDY = loccoord.y - apActor->location.y;
-                        if (!(sqrtf(fDX * fDX + fDY * fDY) >= 100.0f) && (esitSleepState == 3 || esitSleepState == 7))
+                        if (!(sqrtf(fDX * fDX + fDY * fDY) >= 100.0f) && (esitSleepState == 3 || esitSleepState == SIT_SLEEP_IS_SLEEPING))
                             bresult = true;
                     } else {
                         bresult = apActor->IsAtPoint(loccoord, fradius, !bexactpos, true);

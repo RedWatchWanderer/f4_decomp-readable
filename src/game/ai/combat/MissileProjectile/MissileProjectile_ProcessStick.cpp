@@ -428,7 +428,7 @@ void MissileProjectile::ProcessStick()
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rimpact.hCollidee, spcollidee);
             TESObjectREFRVirtuals* pactor = 0;
             if (spcollidee)
-                pactor = (spcollidee->cFormType == 0x41)
+                pactor = (spcollidee->cFormType == ACHR_ID)
                     ? static_cast<TESObjectREFRVirtuals*>(static_cast<TESObjectREFR*>(spcollidee)) : nullptr;
             if (pactor)
             {

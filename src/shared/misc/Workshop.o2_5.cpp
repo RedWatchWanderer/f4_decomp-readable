@@ -53,6 +53,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/NiTimeController.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1401edcb0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1831
 namespace ns_hkMath_quadAsin_Workshop {
@@ -526,7 +527,7 @@ void Workshop::Workshop_HandleReferenceEvent(TESObjectREFR& arWorkshop, TESObjec
     ExtraDataList* extras = arWorkshop.spExtraList;
     LocalReadGuard guard = { &extras->ExtraRWLock };
     guard.pLock->LockForRead();
-    LocalBSExtraData* extra = extras->ExtraData.GetExtraData(0xBF);
+    LocalBSExtraData* extra = extras->ExtraData.GetExtraData(EXTRA_WORKSHOP);
     if (guard.pLock)
         guard.pLock->UnlockRead();
 
@@ -748,7 +749,7 @@ struct TESObjectREFR {
 // Returns the low flag bit of the resolved object.  src: reasoned name
 uint8_t Workshop_HasRecipe(TESObjectREFR* arRef)
 {
-    TESObjectREFR* pKind = (arRef->cFormType == 0x41) ? arRef : 0;
+    TESObjectREFR* pKind = (arRef->cFormType == ACHR_ID) ? arRef : 0;
     TESBoundObject* pResolved = pKind ? (TESBoundObject*)TESObjectREFR_GetOriginalObjectReference(arRef) : arRef->data_pObjectReference;
 
     bool bInverse = !(bool)(pResolved->m_ucFlags18 & 1);
@@ -841,7 +842,7 @@ void BSCRC32_GenerateCRC_2(uint32_t* checksum, uint32_t key, uint32_t seed);
 // Returns false when the reference's base form is in the excluded form-ID set.
 bool Workshop_WorkshopCanSelectRef(TESObjectREFR* reference)
 {
-    TESObjectREFR* actor = reference->cFormType == 0x41 ? reference : 0;
+    TESObjectREFR* actor = reference->cFormType == ACHR_ID ? reference : 0;
     TESBoundObject* base;
     if (actor)
     {
@@ -966,7 +967,7 @@ bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
     if (!result)
     {
         TESBoundObject* bound = arRef->pObjectReference;
-        if (bound != nullptr && bound->cFormType == 0x23 && bound->unk158 != 0)
+        if (bound != nullptr && bound->cFormType == MISC_ID && bound->unk158 != 0)
         {
             result = true;
             goto done;
@@ -974,7 +975,7 @@ bool Workshop_WorkshopCanScrapRef(TESObjectREFR* arRef, bool aIgnoreInventory)
 
         result = false;
         if (inventoryItem && !aIgnoreInventory)
-            result = ExtraDataList_GetExtraData(arRef->pExtraList, 0x35) != nullptr;
+            result = ExtraDataList_GetExtraData(arRef->pExtraList, EXTRA_OBJECTINSTANCE) != nullptr;
     }
 
 done:
@@ -1963,7 +1964,7 @@ void Workshop_PrepareToMoveStackedItem(TESObjectREFR& object, void* arParentLoca
 {
     Workshop_StackLocationsValid = 1;
 
-    TESObjectREFR* found = object.cFormType == 0x41 ? &object : 0;
+    TESObjectREFR* found = object.cFormType == ACHR_ID ? &object : 0;
     TESBoundObject* data;
     if (found != 0)
         data = TESObjectREFR_GetOriginalObjectReference(&object);
@@ -2431,7 +2432,7 @@ const uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* handle);
 // Workshop_GetWorkshopContainer: points out at the reference's linked reference, or at its own handle for one form type.
 void Workshop_GetWorkshopContainer(TESObjectREFR& self, SmartPtr& arspOutWorkshopCont)
 {
-    if (self.baseForm->cFormType == 0x1f) {
+    if (self.baseForm->cFormType == CONT_ID) {
         uint32_t handle;
         const uint32_t* h = TESObjectREFR_GetHandle(&self, &handle);
         ResolveHandle(h, arspOutWorkshopCont);

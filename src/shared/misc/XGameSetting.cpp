@@ -6,6 +6,8 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include <stdint.h>
+#include "CHUNK_ID.h"
+#include "enums/Setting_SETTING_TYPE.h"
 
 // @f4 0x140254bb0  shared/misc/XGameSetting.cpp:135
 namespace ns_GameSettingCollection_ReadSetting_Setting {
@@ -77,10 +79,10 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
     bool result = false;
     if (apFile) {
         TESFile_NextChunk(apFile);
-        if (TESFile_GetTESChunk(apFile) == 0x41544144) {
+        if (TESFile_GetTESChunk(apFile) == DATA_ID) {
             unsigned char raw[8];
             switch (Setting_DataType(arSetting.pKey)) {
-            case 6: {
+            case Setting_SETTING_TYPE::ST_STRING: {
                 BGSLocalizedString_ctor(raw);
                 BGSLocalizedString_LoadChunk(raw, apFile);
                 Setting_operator_assign_char(&arSetting, BGSLocalizedString_QString(raw));
@@ -88,16 +90,16 @@ bool DefaultReadSetting(TESFile* apFile, Setting& arSetting)
                 BSFixedStringCS_dtor(raw);
                 break;
             }
-            case 5:
+            case Setting_SETTING_TYPE::ST_FLOAT:
                 result = TESFile_GetChunkData_uint(apFile, raw, 4);
                 if (result) {
                     arSetting.uValue.f = *(float*)raw;
                     SettingHandlerMap_SettingUpdated(&arSetting);
                 }
                 break;
-            case 0:
-            case 3:
-            case 4:
+            case Setting_SETTING_TYPE::ST_BINARY:
+            case Setting_SETTING_TYPE::ST_INT:
+            case Setting_SETTING_TYPE::ST_UINT:
                 result = TESFile_GetChunkData_uint(apFile, raw, 4);
                 if (result) {
                     arSetting.uValue.i = *(int*)raw;

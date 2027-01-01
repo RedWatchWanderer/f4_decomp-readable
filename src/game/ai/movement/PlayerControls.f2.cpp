@@ -51,6 +51,7 @@
 #include "enums/Workshop.h"
 #include "types/ActionInput.h"
 #include "types/BGSEntryPoint.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -1530,7 +1531,7 @@ void AttackBlockHandler::HandleDualAttackEvent(const ButtonEvent &arEvent) {
     }
   } else if (arEvent.QJustPressed()) {
     BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(static_cast<DEFAULT_OBJECT>(0x29),
-                            static_cast<ActionInput::ACTIONPRIORITY>(2));
+                            static_cast<ActionInput::ACTIONPRIORITY>(::ActionInput::AP_TRY));
     if (eCheckForPowerAttack == kNone) {
       eCheckForPowerAttack = kCheck;
       pInitialDelay = &fInitialPowerBashDelay_G;
@@ -1540,7 +1541,7 @@ void AttackBlockHandler::HandleDualAttackEvent(const ButtonEvent &arEvent) {
     HandlePowerAttacks(arEvent.heldDownSecs);
   } else if (arEvent.QReleased()) {
     BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(static_cast<DEFAULT_OBJECT>(0x2a),
-                            static_cast<ActionInput::ACTIONPRIORITY>(2));
+                            static_cast<ActionInput::ACTIONPRIORITY>(::ActionInput::AP_TRY));
     if (eCheckForPowerAttack == kCheck) {
       eCheckForPowerAttack = kNone;
       uiNumPowerAttacks = 0;
@@ -2605,7 +2606,7 @@ void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
     if (wantLayer && self->spInputLayer == nullptr)
     {
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &self->spInputLayer, "Toggle POV Input Layer");
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, self->spInputLayer->uiLayerID, 0x100u, false, 2);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, self->spInputLayer->uiLayerID, 0x100u, false, UserEvents::SENDER_MENU);
     }
     else if (!self->rData->bTogglePOV && self->spInputLayer != nullptr)
     {
@@ -2972,7 +2973,7 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	BSInputEnableLayer* p282 = spInputLayer;
 	if (p282)
 	{
-	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->uiLayerID, 0x100, 0, 2);
+	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->uiLayerID, 0x100, 0, UserEvents::SENDER_MENU);
 	}
 	}
 	}

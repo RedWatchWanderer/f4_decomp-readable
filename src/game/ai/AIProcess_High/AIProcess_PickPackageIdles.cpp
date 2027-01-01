@@ -14,6 +14,8 @@
 #include "shared/TESPackageData.h"
 #include "types/PackageLocation.h"
 #include "types/PackageTarget.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/PTYPE.h"
 
 // AIProcess::PickPackageIdles (AIProcess_High.obj)  // src: PC_PDB_2019 0x140e4b420
 // Picks the idle the running package plays.  A package of idle type that the actor still has to
@@ -121,7 +123,7 @@ bool AIProcess_SetupSpecialIdle(AIProcess* apProcess, Actor& arActor, int aeObje
 void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
 {
     TESPackage* pPackage = AIProcess_GetPackageThatIsRunning_2(this_);
-    if (pPackage && pPackage->cPackType == 28)
+    if (pPackage && pPackage->cPackType == PTYPE_IN_GAME_DIALOGUE)
         pPackage = apActor->spExtraList.pPtr->GetPackageExtra();
 
     NiPointer<TESObjectREFR> sptarget;
@@ -201,7 +203,7 @@ void AIProcess_PickPackageIdles(AIProcess* this_, Actor* apActor)
             }
 
             if (this_->pMiddleHigh->pCurrentIdle)
-                AIProcess_SetupSpecialIdle(this_, *apActor, 53, this_->pMiddleHigh->pCurrentIdle, true, nullptr);
+                AIProcess_SetupSpecialIdle(this_, *apActor, DO_ACTION_IDLE, this_->pMiddleHigh->pCurrentIdle, true, nullptr);
 
         }
 

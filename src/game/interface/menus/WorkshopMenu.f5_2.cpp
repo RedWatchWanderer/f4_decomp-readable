@@ -569,7 +569,7 @@ WorkshopMenuGeometry::WorkshopMenuGeometry() {
   if (p3DRenderer) {
     Interface3D_Renderer_MainScreen_SetBackgroundMode(p3DRenderer, ::Interface3D::BG_LIVE);
     Interface3D_Renderer_Offscreen_SetRenderTargetSize(p3DRenderer, ::Interface3D::OM_FULL_FRAME);
-    Interface3D_Renderer_Offscreen_SetDisplayMode(p3DRenderer, 2, 0, "Materials\\Interface\\HUDGlass.BGEM");
+    Interface3D_Renderer_Offscreen_SetDisplayMode(p3DRenderer, ::Interface3D::SM_SCREEN_ATTACHED, 0, "Materials\\Interface\\HUDGlass.BGEM");
     Interface3D_Renderer_Offscreen_SetPostEffect(p3DRenderer, ::Interface3D::PE_NONE);
     p3DRenderer->UseLongRangeCamera = true;
     p3DRenderer->bPostAA = true;

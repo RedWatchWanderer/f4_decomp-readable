@@ -27,6 +27,7 @@
 #include "shared/TESCondition.h"
 #include "types/BGSNumericIDIndex.h"
 #include "enums/BSContainer.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1405f8d70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESQuestStage_lambda_3917b636_operator_call {
@@ -1311,7 +1312,7 @@ uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
     uint8_t out1;
     char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
-    if (eresult == 0) {
+    if (eresult == BSStorageDefs::NONE) {
         uint8_t value3 = out1;
         *arkValue = value3;
     }
@@ -2008,7 +2009,7 @@ static inline bool writeInline(BSStorage* writer, T& value)
 {
     const uint32_t size = (uint32_t)sizeof(T);
     if (writer->UseStreamBuffer && writer->upStreamBuffer != 0) {
-        if (BSStorage_PrepareStreamBuffer(writer, size) != 0)
+        if (BSStorage_PrepareStreamBuffer(writer, size) != BSStorageDefs::NONE)
             return false;
         StreamBuffer* buffer = writer->upStreamBuffer;
         *(T*)buffer->pHead = value;

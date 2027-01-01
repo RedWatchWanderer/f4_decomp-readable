@@ -14,6 +14,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/MenuOpenCloseEvent.h"
 #include "enums/INPUT_DEVICE.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1409e6010  game/interface/BSIdleInputWatcher.cpp:97
 void* InterfaceStrings_QLoadingMenu();
@@ -45,20 +46,20 @@ int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 
     void* c = *(void**)InterfaceStrings_QMainMenu();
     if (arEvent->value != c)
-        return 0;
+        return Continue;
 
 matched:
     if (arEvent->flag != 0)
     {
         ++state->counter;
-        return 0;
+        return Continue;
     }
 
     if (state->counter != 0)
         --state->counter;
 
     state->tick = GetTickCount64();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1409e6090  game/interface/BSIdleInputWatcher.cpp:78

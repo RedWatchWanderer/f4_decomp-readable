@@ -7,6 +7,16 @@
 class hkbAttachmentSetup : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum AttachmentType
+    {
+        ATTACHMENT_TYPE_KEYFRAME_RIGID_BODY,
+        ATTACHMENT_TYPE_BALL_SOCKET_CONSTRAINT,
+        ATTACHMENT_TYPE_RAGDOLL_CONSTRAINT,
+        ATTACHMENT_TYPE_SET_WORLD_FROM_MODEL,
+        ATTACHMENT_TYPE_NONE,
+    };
+
     virtual ~hkbAttachmentSetup();
 
     float m_blendInTime;   // 0x10

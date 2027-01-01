@@ -2374,7 +2374,7 @@ float BGSScene::BGSScene_GetDialogueActionPlayerFOV(float* afChange)
     void** last = end();
     for (; it != last; ++it)
     {
-        if (CalculateDialogueActionPlayerFOVFunctor_operator_call(&func, *it) != 1)
+        if (CalculateDialogueActionPlayerFOVFunctor_operator_call(&func, *it) != BSContainer::Continue)
             break;
     }
     *afChange = func.second;
@@ -2433,7 +2433,7 @@ void BGSScene::BGSScene_CompleteActionforRef(WorldReference* apRef)
     QuestAlias** end = Aliases().End();
     for (; entry != end; ++entry)
     {
-        if (func.CompleteReferenceCurrentActionFunctor_operator_call(*entry) != 1)
+        if (func.CompleteReferenceCurrentActionFunctor_operator_call(*entry) != BSContainer::Continue)
             break;
     }
 }
@@ -2504,7 +2504,7 @@ void BGSScene::SetCurrentActionComplete(TESObjectREFR* apRef, int32_t aeType)
 
     for (; it != end; ++it)
     {
-        if (BGSScene_SetCurrentActionCompleteFunctor_operator_call(&func, *it) != 1)
+        if (BGSScene_SetCurrentActionCompleteFunctor_operator_call(&func, *it) != BSContainer::Continue)
             break;
     }
 }
@@ -4221,7 +4221,7 @@ void BGSScene::BGSScene_UpdateCurrentPhaseActions()
     void** last = items.end();
     for (; it != last; ++it)
     {
-        if (BGSScene_UpdateCurrentPhaseActionsFunctor_operator_call(&func, *it) != 1)
+        if (BGSScene_UpdateCurrentPhaseActionsFunctor_operator_call(&func, *it) != BSContainer::Continue)
             break;
     }
     if (func.valid)
@@ -4349,7 +4349,7 @@ uint32_t ProcessOperationThreeObject(void *context, void *apAction) {
   (void)context;
   if (((BGSSceneAction *)apAction)->GetActionType() == 3)
     BGSSceneActionPlayerDialogue_ResetSpeechChallengeInfo(apAction);
-  return 1;
+  return BSContainer::Continue;
 }
 
 // @f4 0x14058ffa0  shared/tesforms/character/BGSScene.cpp:1834
@@ -4462,7 +4462,7 @@ int32_t BGSScene_ResetAllSceneActionsFunctor_operator_call(void* param_rcx, void
         func(apAction, 0);
     }
 
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140590040  shared/tesforms/character/BGSScene.cpp:1853
@@ -5047,17 +5047,17 @@ uint32_t BGSScene_GetOnlyStartSceneActionActiveInPhaseFunctor_operator_call(uint
                     const uint16_t value7 = *reinterpret_cast<const uint16_t*>(value6 + 0xe);
                     if (!(value7 != static_cast<uint16_t>(static_cast<uint32_t>(value5)))) {
                         *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 0;
-                        return 1;
+                        return BSContainer::Continue;
                     }
-                    return 1;
+                    return BSContainer::Continue;
                 }
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1405914a0  shared/tesforms/character/BGSBaseAlias.h:166

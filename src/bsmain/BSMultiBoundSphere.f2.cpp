@@ -71,7 +71,7 @@ uint32_t BSMultiBoundSphere::BSMultiBoundSphere_CheckBound_NiBound(const Sphere&
     {
         return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
     }
-    return distance - (aTargetBound.radius + sphere.radius) <= 0.0f ? 1 : 0;
+    return distance - (aTargetBound.radius + sphere.radius) <= 0.0f ? BSMultiBoundShape::BS_INTERSECT_PARTIAL : BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundSphere_CheckBound_NiBound
 

@@ -322,7 +322,7 @@ public:
 static inline const NiPoint3A& GetLocationOnReference(const TESObjectREFR* reference) { return reference->data.Location; }
 static inline const NiPoint3A& GetAngleOnReference(const TESObjectREFR* reference) { return reference->data.Angle; }
 static inline AIProcess* GetCurrentProcess(const Actor* actor) { return actor->pCurrentProcess; }
-static inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0; }
+static inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : 0; }
 
 bhkNPCollisionObject* AIProcess_GetPoseBound(const AIProcess* process);
 bool Actor_IsOnMovingObject(const Actor* actor, bool aCheckMinimumSpeed);

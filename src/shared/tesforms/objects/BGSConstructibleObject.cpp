@@ -43,6 +43,7 @@
 #include "types/TESDescription.h"
 #include "enums/BSContainer.h"
 #include "enums/LeveledListAllBelowForce.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1402e74c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1445,7 +1446,7 @@ bool BGSConstructibleObject::RequiredItemArrayHasItem(BSTArray<RequiredItem, BST
                 *apiOutNeedsMore = uirequiredcount;
             bhasit = false;
             if (apOutItemA) {
-                if (prequireditem->cFormType == 8) {   // component
+                if (prequireditem->cFormType == CMPO_ID) {   // component
                     unsigned int uiscaledcount = uirequiredcount;
                     unsigned int uihas = 0;
                     BSTArray_ForEach_lambda_aa5ef523(apOutItemA, HasComponentClosure(uihas, prequireditem, uiscaledcount, bhasit, apiOutNeedsMore));
@@ -1702,7 +1703,7 @@ struct Lambda
 
 BSContainer::ForEachResult Lambda::BGSConstructibleObject_lambda_8bb27b98_operator_call(TESForm* apForm, unsigned int auiValue) const
 {
-    if (apForm->cFormType == 0x38)
+    if (apForm->cFormType == LVLI_ID)
     {
         ScrapArrayStorage calcedobjA;
         calcedobjA.allocator.heap = 0;
@@ -3165,7 +3166,7 @@ enum class ENUM_FORM_ID;
 // src: BGSConstructibleObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSConstructibleObjectFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x8f);
+    return static_cast<ENUM_FORM_ID>(COBJ_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSConstructibleObject_143_GetFormID
 
@@ -3230,7 +3231,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSConstructibleObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSConstructibleObjectFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSConstructibleObject
 

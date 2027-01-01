@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "shared/hkStridedVertices.h"
 #include "types/hkGeometry.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x1417baa50  Havok/physics/physics/collide/shape/hknpShapeUtil.cpp:427
 #pragma push_macro("g_vectorfConstants")
@@ -432,7 +433,7 @@ public:
 
     const hknpConvexShape* asConvexShape() const
     {
-        return (m_flags & 1) ? reinterpret_cast<const hknpConvexShape*>(this) : 0;
+        return (m_flags & ::hknpShape::IS_CONVEX_SHAPE) ? reinterpret_cast<const hknpConvexShape*>(this) : 0;
     }
 
     hkUint16 m_flags;                        // 0x10
@@ -611,7 +612,7 @@ void _buildShapeDisplayGeometriesRecursive(const hknpShape* shape, const hkTrans
                     hkBool flip = (instance.getFlags() & hknpShapeInstance::FLIP_ORIENTATION) != 0;
                     const hknpShape* childShape = instance.m_shape;
                     __declspec(align(16)) hkUint8 scaledShapeBuffer[sizeof(hknpScaledConvexShapeBase)];
-                    if (childShape->m_dispatchType == 1 && !newScale.allExactlyEqual<3>(hkVector4::getConstant<HK_QUADREAL_1>()))
+                    if (childShape->m_dispatchType == hknpCollisionDispatchType::CONVEX && !newScale.allExactlyEqual<3>(hkVector4::getConstant<HK_QUADREAL_1>()))
                     {
                         hknpShape::ScaleMode mode = (instance.getFlags() & hknpShapeInstance::SCALE_SURFACE) ? hknpShape::SCALE_SURFACE : hknpShape::SCALE_VERTICES;
                         hknpScaledConvexShapeBase* scaledShape = new (scaledShapeBuffer) hknpScaledConvexShapeBase(childShape->asConvexShape(), newScale, mode);

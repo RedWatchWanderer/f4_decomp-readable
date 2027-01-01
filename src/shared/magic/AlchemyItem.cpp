@@ -27,6 +27,9 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSMaterialSwap.h"
+#include "enums/MagicSystem.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140069b10  shared/magic/AlchemyItem.cpp:72
 namespace ns_AlchemyItem_dtor {
@@ -1315,7 +1318,7 @@ class AlchemyItem;
 
 unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
 {
-    return 0x1u;
+    return MagicSystem::FIRE_AND_FORGET;
 }
 
 // @f4 0x14006ac70  shared/magic/MagicItem.h:334
@@ -1406,7 +1409,7 @@ void* GetIndexedRegistryEntry(int32_t aeObject)
 // Returns zero.
 int AlchemyItem_GetDelivery()
 {
-    return 0;
+    return MagicSystem::SELF;
 }
 
 // @f4 0x14006ad00  shared/formcomponents/TESForm.h:455
@@ -1543,7 +1546,7 @@ enum class ENUM_FORM_ID;
 // src: AlchemyItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetAlchemyItemFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x30);
+    return static_cast<ENUM_FORM_ID>(ALCH_ID);
 }
 }   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormID
 
@@ -1637,7 +1640,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: AlchemyItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetAlchemyItemFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MAGIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectCategory
 
@@ -1681,7 +1684,7 @@ enum class OBJECT_TYPE;
 // src: AlchemyItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetAlchemyItemFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x11);
+    return static_cast<OBJECT_TYPE>(OBJECT_ALCHEMY);
 }
 }   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectType
 
@@ -1838,7 +1841,7 @@ class AlchemyItem;
 
 unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
 {
-    return 0x7u;
+    return MagicSystem::POTION;
 }
 
 // @f4 0x14006aed0  shared/tesforms/objects/TESObject.h:98

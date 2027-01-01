@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstddef>
 #include "BSTSingletonImplicit.h"
+#include "enums/ActorValue_AVType.h"
 
 class BGSEquipSlot;
 class CombatController;
@@ -172,7 +173,7 @@ CombatInventoryResourceManager::ActorValueEntry& CombatInventoryResourceManager:
 {
     unsigned int uiIndex = 0;
     if (apActorValue) {
-        if (apActorValue->eAVType == 6
+        if (apActorValue->eAVType == ActorValue_AVType::CHARGE
             && pInventory->EquippedItemArray.Find(apItem) == 0xFFFFFFFF) {
             if (pInventory->ItemDataMap.GetCount(apItem->GetObjectInstance()) == 1
                 && pInventory->EquippedItemArray.Find(apItem->GetObjectInstance()) != 0xFFFFFFFF) {

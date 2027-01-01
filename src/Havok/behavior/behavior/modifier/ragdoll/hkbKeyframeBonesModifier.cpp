@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ee8e70  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.cpp:60
 namespace ns_hkbKeyframeBonesModifier_collectBindables {
@@ -198,7 +199,7 @@ hkbKeyframeBonesModifier* hkbKeyframeBonesModifier_ctor_hkFinishLoadedObjectFlag
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbKeyframeBonesModifier_vftable;
     if (flag.flag != 0)
-        self->m_type = 0x4f;
+        self->m_type = HKB_NODE_TYPE_KEYFRAME_BONES_MODIFIER;
     self->m_userData |= 1;
     return self;
 }

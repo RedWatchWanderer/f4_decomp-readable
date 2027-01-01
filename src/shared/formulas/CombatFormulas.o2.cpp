@@ -58,6 +58,8 @@
 #include "types/DestructibleObjectData.h"
 #include "enums/BSContainer.h"
 #include "types/BGSEntryPoint.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x14065ef90  shared/formulas/CombatFormulas.cpp:1176
 namespace ns_CombatFormulas_GetDamageSkillMultiplier {
@@ -164,26 +166,26 @@ float CombatFormulas::CalcWeaponDamage(
   float bonus = 0, meleeMult = 1, conditionBonus = 0;
   if (apWeapon) {
     switch (apWeapon->eType) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
+    case WEAPON_ONE_HAND_SWORD:
+    case WEAPON_ONE_HAND_DAGGER:
+    case WEAPON_ONE_HAND_AXE:
+    case WEAPON_ONE_HAND_MACE:
+    case WEAPON_TWO_HAND_SWORD:
+    case WEAPON_TWO_HAND_AXE:
       conditionBonus = GamePlayFormulas_CalculateItemHealthDamageBonus(afCondition);
       if (actor)
         meleeMult += actor->get(BSTSingletonImplicit_ActorValue_QInstance().pMELEE_DAMAGE);
       break;
-    case -1:
-    case 0:
+    case WEAPON_NONE:
+    case WEAPON_HAND_TO_HAND:
       if (actor)
         bonus = actor->get(BSTSingletonImplicit_ActorValue_QInstance().pUNARMED_DAMAGE);
       conditionBonus = GamePlayFormulas_CalculateItemHealthDamageBonus(afCondition);
       break;
-    case 7:
+    case WEAPON_BOW:
       conditionBonus = GamePlayFormulas_CalculateItemHealthDamageBonus(afCondition);
       break;
-    case 9:
+    case WEAPON_GUN:
       if (actor && !apAmmo)
         meleeMult += actor->get(BSTSingletonImplicit_ActorValue_QInstance().pMELEE_DAMAGE);
       break;
@@ -191,7 +193,7 @@ float CombatFormulas::CalcWeaponDamage(
   } else if (actor && !apAmmo) {
     bonus = actor->get(BSTSingletonImplicit_ActorValue_QInstance().pUNARMED_DAMAGE);
   }
-  float fskill = actor && skill && skill->eAVType == 2
+  float fskill = actor && skill && skill->eAVType == ActorValue_AVType::SKILL
                          ? ActorValueOwner_GetClampedActorValue(actor, *skill)
                          : 100.0f;
   float skillMult = actor && skill && skill->eAVType == 2
@@ -204,7 +206,7 @@ float CombatFormulas::CalcWeaponDamage(
     fdamageWeapon = TESObjectWEAP_CalculateAttackDamage(*apWeapon, apAmmo) * baseMultiplier;
   }
   if (actor && actor->ops->isPlayer(actor) && apWeapon &&
-      apWeapon->eType == 0) {
+      apWeapon->eType == WEAPON_HAND_TO_HAND) {
     float strengthMult = fDamageStrengthMult_uValue_str;
     const ActorValueInfo *value = BSTSingletonImplicit_ActorValue_QInstance().pSTRENGTH;
     float strengthBase = fDamageStrengthBase_uValue_str;
@@ -541,15 +543,15 @@ float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTarget
     const float base = HitData_PredictBaseDamage(apActorForm);
     float fdamagePerSecond = CombatFormulas_CalcWeaponAttacksPerSecond(apActorForm, arWeapon) * base;
     TESNPC* weapon;
-    if (apActorForm->cFormType == 0x2D) {
+    if (apActorForm->cFormType == NPC__ID) {
         weapon = reinterpret_cast<TESNPC*>(apActorForm);
-    } else if (apActorForm->cFormType == 0x41) {
+    } else if (apActorForm->cFormType == ACHR_ID) {
         weapon = apActorForm->GetBase()->weapon;
     } else {
         weapon = NULL;
     }
     if (!apCombatStyle) {
-        if (apActorForm->cFormType == 0x41) {
+        if (apActorForm->cFormType == ACHR_ID) {
             apCombatStyle = Actor_GetCombatStyle(apActorForm);
         } else if (weapon) {
             apCombatStyle = weapon->GetNoiseData();
@@ -1713,7 +1715,7 @@ float CombatFormulas::CalculateAimModelWobble(Actor& arActor)
         EquippedItemCallback kItem = {&kWeapon};
         AIProcess_ForEachEquippedItem_lambda_54d8df1c(arActor.pCurrentProcess, 0x2b, kItem);
     }
-    BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x66), &arActor, &factorStability);
+    BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(::BGSEntryPoint::MOD_ACTOR_SCOPE_STABILITY), &arActor, &factorStability);
 
     float fWobble = 1.0f - fweaponStability * factorStability;
     if (fWobble > 1.0f) {

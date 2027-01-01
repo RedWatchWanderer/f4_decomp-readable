@@ -99,6 +99,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -328,7 +329,7 @@ public:
 
 float TESObjectREFR::CombatUtilities_GetForwardExtent()
 {
-    TESObjectREFR* cast = cFormType == 0x41 ? this : 0;
+    TESObjectREFR* cast = cFormType == ACHR_ID ? this : 0;
     if (cast)
         return Actor_GetForwardLength(cast);
     char buffer[16];
@@ -528,7 +529,7 @@ float TESObjectREFR_GetScale(void* form);
 
 float TESObjectREFR::CombatUtilities_GetForwardCollisionExtent()
 {
-    TESObjectREFR* actor = cFormType == 0x41 ? this : 0;
+    TESObjectREFR* actor = cFormType == ACHR_ID ? this : 0;
     if (actor) {
         char* mover = Actor_GetCharController(actor);
         if (mover) {
@@ -724,7 +725,7 @@ public:
 
 static inline float GetRefExtent(const TESObjectREFR* apRef) {
     if (apRef) {
-        const Actor* pActor = (apRef->cFormType == 0x41) ? static_cast<const Actor*>(apRef) : 0;
+        const Actor* pActor = (apRef->cFormType == ACHR_ID) ? static_cast<const Actor*>(apRef) : 0;
         if (pActor) {
             return Actor_GetForwardLength(pActor);
         }
@@ -855,7 +856,7 @@ struct TESObjectREFR {
 // src: reasoned name (FUN_ placeholder until the owning class is known)
 NiPoint3 CombatUtilities_GetTargetAttackLocation(TESObjectREFR* apTarget, int aeLOSLocation)
 {
-    TESObjectREFR* typed = apTarget->cFormType == 0x41 ? apTarget : 0;
+    TESObjectREFR* typed = apTarget->cFormType == ACHR_ID ? apTarget : 0;
     if (typed) {
         NiPoint3 scratch;
         const NiPoint3& found = *typed->vtbl->GetLookupPosition(typed, &scratch, aeLOSLocation ? aeLOSLocation : 3);
@@ -6482,7 +6483,7 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const BGSEq
 	if ( CombatUtilities::IsOffensiveItem( rpItem->item ) )
 	{
 		TESForm* pObject = rpItem->item.pObject;
-		if ( pObject->cFormType == 0x2b )
+		if ( pObject->cFormType == WEAP_ID )
 		{
 			TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>( pObject );
 			if ( IsWeaponExcluded( pWeapon, rpItem->item ) )
@@ -9572,7 +9573,7 @@ struct hknpCollisionResult
 
     void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_fraction = 3.40282e+38f;

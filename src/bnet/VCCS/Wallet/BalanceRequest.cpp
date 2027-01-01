@@ -3,6 +3,7 @@
 #include <new>
 #include <vector>
 #include "shared/BNetHttpResponse.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142684ef0
 namespace ns_bnet_VCCS_Wallet_BalanceRequest_ctor_char {
@@ -59,7 +60,7 @@ public:
 };
 
 BalanceRequest::BalanceRequest(const void* a1, const void* a2, const void* a3, const void* a4, const void* a5)
-    : _bnet_HttpRequest_ctor_Balance(10, a2, bnet_VCCS_Wallet_BuildUrl(a4).c_str(), 0, a5, false)
+    : _bnet_HttpRequest_ctor_Balance(::bnet::VCCS, a2, bnet_VCCS_Wallet_BuildUrl(a4).c_str(), 0, a5, false)
 {
     (void)a3;
     bnet_BaseHttpRequest_AddBNETKey(this);

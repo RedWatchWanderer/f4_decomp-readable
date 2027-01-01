@@ -14,6 +14,7 @@
 #include "types/FORM.h"
 #include "types/SCRIPT_FUNCTION.h"
 #include "enums/BSContainer.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14072bac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
@@ -223,7 +224,7 @@ BGSKeyword* CONDITION_ITEM_DATA::GetLinkedKeyword()
     if (m_byte29 == 4)
     {
         BGSKeyword* candidate = (BGSKeyword*)TESForm_GetFormByNumericID(m_uField0c);
-        if (candidate && candidate->cFormType == 4)
+        if (candidate && candidate->cFormType == KYWD_ID)
             pkey = candidate;
     }
     return pkey;
@@ -542,7 +543,7 @@ void TESConditionItem::InitItem(BF40Loader* apOwner)
         uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this->form));
         TESForm_AddCompileIndex(&formID, TESForm_GetFile(apOwner, -1));
         TESGlobal* form = TESForm_GetFormByNumericID(formID);
-        this->form = form && form->cFormType == 0x0B ? form : NULL;
+        this->form = form && form->cFormType == GLOB_ID ? form : NULL;
     }
 }
 }   // namespace ns_TESConditionItem_InitItem

@@ -20,6 +20,7 @@ extern "C" __declspec(align(16)) const int HK_MASKTOCMP_F[64];
 #include "NiPoint2.h"
 #include "AIProcess.h"
 #include "hkcdRay.h"
+#include "types/hknpCollisionQueryType.h"
 
 namespace DirectX {
 struct XMVECTORI32 {
@@ -176,7 +177,7 @@ struct hknpCollisionResult {
   unsigned m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;

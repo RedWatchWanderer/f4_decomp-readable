@@ -84,6 +84,9 @@
 #include "enums/ContainerMenuMode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/PlayerCharacter.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/ITEM_REMOVE_REASON.h"
+#include "shared/BGSOpenCloseForm.h"
 
 // @f4 0x141263750  game/interface/menus/ContainerMenu.cpp:347
 namespace ns_ContainerMenu_ctor {
@@ -493,7 +496,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
     case UIMT_UPDATE:
         if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->containerHandle.id));
-            if (!container.ref || BGSOpenCloseForm_GetOpenState(container.ref) != 2) {
+            if (!container.ref || BGSOpenCloseForm_GetOpenState(container.ref) != BGSOpenCloseForm::OBJECT_OPENING) {
                 UI* ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                 UI_UpdateMenuMode(ui, InterfaceStrings_QContainerMenu(), true);
                 menu->ContainerIsAnimatingOpen = false;
@@ -572,7 +575,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
             BSTEventSource_TutorialEvent_Notify(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->eventSource, &TutorialEvent(BSFixedString("PickpocketingExited")));
         ContainerMenu_RemoveTempItems(menu);
         if (container.ref) {
-            if (BGSOpenCloseForm_GetOpenState(container.ref) == 1)
+            if (BGSOpenCloseForm_GetOpenState(container.ref) == BGSOpenCloseForm::OBJECT_OPEN)
                 BGSOpenCloseForm_HandleActivate(container.ref, pPlayer_2);
             value = menu->mode;
             if ((value == 1 || value == 8) && menu->uiValueStolenFromContainer > 0) {
@@ -1056,7 +1059,7 @@ extern bool ContainerMenu_ShouldPlantExplosiveWeapon(const ContainerMenu *, cons
 extern bool ContainerMenu_PlantExplosiveWeapon(ContainerMenu *, const BGSInventoryItem &);
 extern void ContainerMenu_RemovePowerArmorBatteries(ContainerMenu *);
 
-inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0; }
+inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0; }
 
 // src: PC_PDB_2019 0x141264300
 ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUIInterfaceEntry &arEntry,
@@ -1075,7 +1078,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
     eresult = (pobj && spcontainer) ? TRANSFER_4 : TRANSFER_0;
     if (!abFromContainer && eresult == TRANSFER_4) {
       TESBoundObject *pcontainerObject = spcontainer->pObjectReference;
-      TESObjectCONT *pcont = pcontainerObject && pcontainerObject->cFormType == 0x1f ? static_cast<TESObjectCONT *>(pcontainerObject) : 0;
+      TESObjectCONT *pcont = pcontainerObject && pcontainerObject->cFormType == CONT_ID ? static_cast<TESObjectCONT *>(pcontainerObject) : 0;
       if (pcont && pcont->pContentFilter) {
         bool canContain = false;
         BGSListForm_ForEachInList_lambda_d94bfea7(pcont->pContentFilter, CanContainFunc(pobj, canContain, pinst));
@@ -1144,7 +1147,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
                 ChestLooted_NotifyOfChestLooted(spcontainer->GetHandle());
             }
             bContainerAccessed = true;
-            data.eReason = eMode == 3 ? 5 : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
+            data.eReason = eMode == 3 ? IRR_STORE_IN_TEAMMATE : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
             if (eMode == 1 || eMode == 8) {
               TESForm *pplayerBase = pPlayer_2->pObjectReference;
               if (BGSInventoryInterface_GetItemOwnership(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle) != pplayerBase) {
@@ -1159,7 +1162,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
             pobj->HandleRemoveItemFromContainer(spcontainer);
           } else {
             ExtraDataList *plist = spcontainer->pExtraList;
-            ExtraAliasInstanceArray *paliasextra = static_cast<ExtraAliasInstanceArray *>(ExtraDataList_GetExtraData(plist, 0x88));
+            ExtraAliasInstanceArray *paliasextra = static_cast<ExtraAliasInstanceArray *>(ExtraDataList_GetExtraData(plist, EXTRA_ALIAS_INSTANCE_ARRAY));
             BSTArrayT<TESQuest *, BSScrapArrayAllocator> questarray;
             if (paliasextra) {
               BSTArrayT<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::iterator it = paliasextra->aAliases.begin();
@@ -1190,7 +1193,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
                 UIMessageQueue *pqueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
                 UIMessageQueue_AddMessage(pqueue, InterfaceStrings_QContainerMenu(), UIMT_HIDE);
               }
-              data.eReason = eMode == 3 ? 5 : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
+              data.eReason = eMode == 3 ? IRR_STORE_IN_TEAMMATE : ((eMode == 1 || eMode == 2 || eMode == 8) ? 1 : 4);
               if (eMode == 8) {
                 uiValueStolenFromContainer += Max<unsigned int>(
                     1, BGSInventoryInterface_GetStealValue(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry.InvHandle, arEntry.StackIndices[0], spcontainer, uicount,
@@ -1217,7 +1220,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
       }
     }
   }
-  if (bwasEquipped && eresult == TRANSFER_4 && eMode == 3) {
+  if (bwasEquipped && eresult == TRANSFER_4 && eMode == TEAMMATE) {
     NiPointer<TESObjectREFR> spref;
     spref.m_pObject = ResolveRef(hContainerRef);
     if (spref) {
@@ -1574,7 +1577,7 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
     const BGSInventoryItem* apItem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEntry.hInvHandle);
     if (apItem) {
         if (ahInventoryRef != hPlayer_2) {
-            if (eMode != 3) {
+            if (eMode != TEAMMATE) {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRef;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahInventoryRef, spRef);
                 arMenuObj.SetMember("isStealing",
@@ -1585,7 +1588,7 @@ void ContainerMenu::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInventoryRe
             TESForm* object = apItem->object;
             arMenuObj.SetMember("suppressQuantityMenu",
                 Scaleform::GFx::Value(!(TESWeightForm::GetFormWeight(object, apItem->GetInstanceData(stack)) > 0.0f)));
-        } else if (eMode == 4 || ShouldPlantExplosiveWeapon(*apItem)) {
+        } else if (eMode == POWER_ARMOR || ShouldPlantExplosiveWeapon(*apItem)) {
             arMenuObj.SetMember("suppressQuantityMenu", Scaleform::GFx::Value(true));
         }
     }
@@ -2867,7 +2870,7 @@ class TESForm : public BaseFormComponent
 public:
     virtual ~TESForm();
 
-    Actor* IsActor() { return (cFormType == 0x41) ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0; }
 
 private:
     TESFileContainer SourceFiles;      // 08
@@ -3790,7 +3793,7 @@ public:
     virtual ~TESForm();
 
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
-    Actor* IsActor() { return (cFormType == 0x41) ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0; }
 
 private:
     TESFileContainer SourceFiles;      // 08
@@ -4111,11 +4114,11 @@ bool ContainerMenu::GetCanEquipItem(int aItemIndex, bool aInContainer)
             {
                 switch (pBaseObject->GetFormType())
                 {
-                case 0x2b:   // the PDB's WEAP_ID
+                case WEAP_ID:   // the PDB's WEAP_ID
                     result = pEquipper->CanUseWeapon(BGSObjectInstanceT<TESObjectWEAP>(static_cast<TESObjectWEAP*>(pBaseObject), 0), true);
                     break;
 
-                case 0x1d:   // the PDB's ARMO_ID
+                case ARMO_ID:   // the PDB's ARMO_ID
                     {
                         TESNPC* pNPC = pEquipper->GetNPC();
                         result = pNPC && pNPC->GetRace() && static_cast<TESObjectARMO*>(pBaseObject)->UseArmor(pNPC->GetRace());
@@ -4344,7 +4347,7 @@ void ContainerMenu::ToggleItemEquipped(int aItemIndex, bool aInContainer)
             if (apItem != nullptr)
             {
                 TESBoundObject* pObject = apItem->pObject;
-                if (pObject != nullptr && pObject->cFormType != 44)
+                if (pObject != nullptr && pObject->cFormType != AMMO_ID)
                 {
                     if (this->eMode == TEAMMATE)
                         pPlayer->uiMoreFlags |= 0x1000;
@@ -5109,7 +5112,7 @@ class Actor : public TESObjectREFR {
 public:
     int RequestDetectionLevel(Actor*, DETECTION_PRIORITY);
 };
-inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0; }
+inline Actor* AsActor(TESObjectREFR* reference) { return reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : 0; }
 extern Actor* pPlayer_2;enum ContainerMenuMode { CONTAINER_NORMAL=0 };
 class ContainerMenuBase {
 public:

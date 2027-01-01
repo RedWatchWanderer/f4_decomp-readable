@@ -8,6 +8,7 @@ extern "C" const char str_P_P4_Other_DevRel_Clients_Bethesda_Insti[];
 #define HK_DISABLE_OLD_VECTOR4_INTERFACE
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #include "hkcdRay.h"
+#include "enums/hkcdStaticMeshTreeBase_CompressionMode.h"
 
 // Compressed mesh shape raycast leaf processor: tests each leaf primitive (triangle, quad, or custom
 // sphere/capsule/convex) against the query ray, applies shape key mask, shape tag codec, and collision
@@ -1009,17 +1010,17 @@ struct hkcdStaticMeshTree : public hkcdStaticMeshTreeBase
 			const hkUint16 dataOffset = m_sharedVerticesIndex[m_primitives[localIndex].m_indices[0] + 1];
 			switch (getCustomPrimitiveCompressionMode(localIndex))
 			{
-				case 0:
+				case hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL:
 					decompressCustomPrimitiveVertices<SharedCodec, hkUint64>(m_sharedCodec, count, &m_sharedVertices[dataOffset], verticesOut);
 					break;
-				case 1:
+				case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_4:
 				{
 					CodecParameters parms;
 					PackedCodec::setupParameters(aabb, parms);
 					decompressCustomPrimitiveVertices<PackedCodec, hkUint32>(parms, count, reinterpret_cast<const hkUint32*>(&*(m_sharedVertices + dataOffset)), verticesOut);
 				}
 				break;
-				case 2:
+				case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_2:
 				{
 					CodecParameters parms;
 					hkcdStaticMeshTreeBase::VertexCODEC<hkUint16, 5, 5>::setupParameters(aabb, parms);

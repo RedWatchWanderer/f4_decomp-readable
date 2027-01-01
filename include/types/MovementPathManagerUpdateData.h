@@ -6,6 +6,13 @@
 struct MovementPathManagerUpdateData
 {
 public:
+    // src: PC_PDB_2019
+    enum UPDATE_TYPE
+    {
+        SMALL_DELTA_UPDATE,
+        LARGE_DELTA_UPDATE,
+    };
+
     float fTimeDelta;   // 0x0
     int eUpdateType;   // 0x4
 };   // 0x8

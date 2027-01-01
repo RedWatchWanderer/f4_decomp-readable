@@ -21,6 +21,8 @@
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404a2b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
@@ -458,7 +460,7 @@ public:
 // src: symbol map (BGSCameraShot::Load)
 bool BGSCameraShot::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x63)
+    if (apFile->GetTESForm() != CAMS_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();
@@ -1618,7 +1620,7 @@ enum class ENUM_FORM_ID;
 // src: BGSCameraShot factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSCameraShotFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x63);
+    return static_cast<ENUM_FORM_ID>(CAMS_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSCameraShot_99_GetFormID
 
@@ -1678,7 +1680,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSCameraShot factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSCameraShotFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectCategory
 
@@ -1702,7 +1704,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSCameraShot factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(43);
+    return static_cast<OBJECT_TYPE>(OBJECT_CAMERASHOT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_GetObjectType
 

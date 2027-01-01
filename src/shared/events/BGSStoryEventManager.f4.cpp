@@ -9,6 +9,7 @@
 #include "shared/HandleManager.h"
 #include "BSTSingletonImplicit.h"
 #include "types/BGSKeyword.h"
+#include "enums/BGSStoryEventMember_DATA_TYPE.h"
 
 // @f4 0x1407ed030  shared/events/BGSStoryEventManager.cpp:86
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -244,30 +245,30 @@ void BGSStoryEventManager::BuildDisplayStringsForEvent(
     strcpy_s(apBuffer[i], member.QName());
     strcat_s(apBuffer[i], ": ");
     switch (member.eType) {
-    case 0: {
+    case BGSStoryEventMember_DATA_TYPE::REF: {
       BSPointerHandleSmartPointer<
           BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >
           spref(arEvent.QRef(i));
       strcat_s(apBuffer[i], spref ? spref->GetFormEditorID() : "nullptr");
       break;
     }
-    case 1: {
+    case BGSStoryEventMember_DATA_TYPE::FORM: {
       BGSKeyword *pKeyword = arEvent.QKeyword(i);
       strcat_s(apBuffer[i], pKeyword ? pKeyword->GetFormEditorID() : "nullptr");
       break;
     }
-    case 2: {
+    case BGSStoryEventMember_DATA_TYPE::LOCATION: {
       TESForm *pForm = arEvent.QForm(i);
       strcat_s(apBuffer[i], pForm ? pForm->GetFormEditorID() : "nullptr");
       break;
     }
-    case 3: {
+    case BGSStoryEventMember_DATA_TYPE::VALUE: {
       char pvalue[16];
       BSsprintf_char_uint64(pvalue, 16, "%u", arEvent.QValue(i));
       strcat_s(apBuffer[i], pvalue);
       break;
     }
-    case 4: {
+    case BGSStoryEventMember_DATA_TYPE::KEYWORD: {
       TESForm *pForm = BGSStoryEvent_QKeyword(&arEvent, i);
       strcat_s(apBuffer[i], pForm ? pForm->GetFormEditorID() : "nullptr");
       break;

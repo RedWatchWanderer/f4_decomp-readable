@@ -173,6 +173,7 @@ struct ObjectstoAcquire
     int count;
 };
 #include "AIProcess.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 extern const __m128 DirectX_g_XMInfinity;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
@@ -415,7 +416,7 @@ static __forceinline void EndProcedureAction(AIProcess *process, TESPackage *pac
 }
 static inline Actor *AsActor(TESObjectREFR *reference)
 {
-    return reference->cFormType == 0x41 ? static_cast<Actor *>(reference) : nullptr;
+    return reference->cFormType == ACHR_ID ? static_cast<Actor *>(reference) : nullptr;
 }
 
 // ActorState.h supplies an unresolved declaration for DoGetSitSleepState at slot 36.
@@ -740,7 +741,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                     {
                         pHigh->b578 = true;
                         AIProcess_SetActionHeadTrackTarget(this, apActor, target);
-                        if (AIProcess_FindSpecialIdletoPlay(this, *apActor, 0x2b, target->data.pObjectReference, target))
+                        if (AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, target->data.pObjectReference, target))
                         {
                             pHigh->idleTimer = 1.0f;
                             return false;
@@ -774,7 +775,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
                 {
                     pHigh->b578 = true;
                     AIProcess_SetActionHeadTrackTarget(this, apActor, target);
-                    AIProcess_FindSpecialIdletoPlay(this, *apActor, 0x2b, target->data.pObjectReference, target);
+                    AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, target->data.pObjectReference, target);
                     return false;
                 }
                 AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
@@ -841,7 +842,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             {
                 if (pHigh->BeginIdle())
                 {
-                    AIProcess_FindSpecialIdletoPlay(this, *apActor, 0x2b, target->data.pObjectReference, target);
+                    AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, target->data.pObjectReference, target);
                     AIProcess_SetActionHeadTrackTarget(this, apActor, target);
                     return false;
                 }
@@ -930,7 +931,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             {
                 if (pHigh->BeginIdle())
                 {
-                    AIProcess_FindSpecialIdletoPlay(this, *apActor, 0x2b, target->data.pObjectReference, target);
+                    AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, target->data.pObjectReference, target);
                     AIProcess_SetActionHeadTrackTarget(this, apActor, target);
                     return false;
                 }
@@ -960,7 +961,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
             }
             if (pHigh->BeginIdle())
             {
-                AIProcess_FindSpecialIdletoPlay(this, *apActor, 0x2b, target->data.pObjectReference, target);
+                AIProcess_FindSpecialIdletoPlay(this, *apActor, DO_ACTION_ACTIVATE, target->data.pObjectReference, target);
                 AIProcess_SetActionHeadTrackTarget(this, apActor, target);
                 return false;
             }

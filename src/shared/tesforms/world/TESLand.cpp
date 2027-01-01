@@ -1922,7 +1922,7 @@ void TESObjectLAND::UpdateCullState()
                 bool bCull = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
                 TESObjectCELL* cell = pParentCell;
                 if (cell) {
-                    bCull |= (cell->cCellState != 8 || cell->GetHideLand(iblock) >= 1);
+                    bCull |= (cell->cCellState != ::TESObjectCELL::CS_ATTACHED || cell->GetHideLand(iblock) >= 1);
                     bCull |= (IsNoHide() && pParentCell->iHideLandCount == 0);
                 }
                 pblock->SetAppCulled(bCull);
@@ -3228,7 +3228,7 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
     for (unsigned char ucblock = 0; ucblock < 4; ++ucblock) {
         pquadstrips[ucblock] = 0;
         NiNode* pquadNode = pLoadedData->ppMesh[ucblock];
-        if (pquadNode && (TESObjectCELL_GetHideLand_uint(pParentCell, ucblock) != 2 || abForce)) {
+        if (pquadNode && (TESObjectCELL_GetHideLand_uint(pParentCell, ucblock) != ::TESObjectCELL::QUAD_MISSING || abForce)) {
             pquadstrips[ucblock] = pquadNode->m_usSize > 0 && pquadNode->m_ppkData[0] ? pquadNode->m_ppkData[0]->IsGeometry() : 0;
         }
     }
@@ -5019,7 +5019,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectLAND factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectLANDFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x4b);
+    return static_cast<ENUM_FORM_ID>(LAND_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_GetFormID
 

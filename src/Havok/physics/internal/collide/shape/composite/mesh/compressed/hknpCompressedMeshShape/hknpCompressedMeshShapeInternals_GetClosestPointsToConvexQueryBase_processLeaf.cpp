@@ -9,6 +9,7 @@
 #include "types/hknpBodyIdPair.h"
 #include "types/hknpCompositeShape.h"
 #include "types/hknpShapeKeyMask.h"
+#include "enums/hkcdStaticMeshTreeBase_CompressionMode.h"
 
 extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint;  // 1/2047, 1/2047, 1/1023
 extern const hkVector4f hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_ushort;  // 1/31, 1/31, 1/63
@@ -470,18 +471,18 @@ template <class Config, class Run> struct hkcdStaticMeshTree : hkcdStaticMeshTre
             const int headerIndex = primitive.m_indices[0];
             const hkUint16 firstShared = m_sharedVerticesIndex[headerIndex + 1];
             switch (getCustomPrimitiveCompressionMode(localIndex)) {
-            case 0:
+            case hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL:
                 decompressCustomPrimitiveVertices<SharedCodec>(m_sharedParms, numVertices,
                                                                &m_sharedVertices[firstShared], verticesOut);
                 break;
-            case 1: {
+            case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_4: {
                 CodecParameters codecParameters;
                 PackedCodec::setupParameters(aabb, codecParameters);
                 decompressCustomPrimitiveVertices<PackedCodec>(
                     codecParameters, numVertices,
                     reinterpret_cast<const unsigned *>(&m_sharedVertices[firstShared]), verticesOut);
             } break;
-            case 2: {
+            case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_2: {
                 CodecParameters codecParameters;
                 SmallCodec::setupParameters(aabb, codecParameters);
                 decompressCustomPrimitiveVertices<SmallCodec>(
@@ -543,7 +544,7 @@ struct hknpCompressedMeshShapeInternals : hknpCompositeShape {
             *numVerticesOut = 4;
         } else {
             hkAabb aabb;
-            if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == 0)
+            if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL)
                 aabb.setEmpty();
             else
                 decoder.getPrimitiveAabb(primitiveIndex, aabb);

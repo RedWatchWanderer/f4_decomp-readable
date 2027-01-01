@@ -17,6 +17,7 @@
 #include "shared/DetectionLevels.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTempEffect.h"
+#include "types/ActorKnowledge.h"
 
 // @f4 0x140f5fba0  game/ai/detection/DetectionManager.cpp:101
 namespace ns_DetectionManager_RunDetection {
@@ -442,7 +443,7 @@ void DetectionManager::RunDetection(ActorKnowledge* apActorKnowledge)
             bRunDetection = false;
     } else {
         bRunDetection = false;
-        apActorKnowledge->iFlags |= 1;
+        apActorKnowledge->iFlags |= ::ActorKnowledge::INVALID;
     }
 
     NiPointer<DetectionState> spstate;

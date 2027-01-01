@@ -30,6 +30,7 @@
 #include "shared/CombatPtr.h"
 #include "shared/HandlePolicy.h"
 #include "shared/CombatBlackboardKey.h"
+#include "types/CombatArea.h"
 
 // @f4 0x140ffb880  game/ai/combat/CombatArea.cpp:208
 namespace ns_CombatAreaShape_SetupPathingRequest {
@@ -1205,7 +1206,7 @@ CombatAreaHoldPosition::CombatAreaHoldPosition(CombatController *apCombatControl
     const long eligible = EligibleIndex(kind, index);
     active = active > eligible ? active : eligible;
   }
-  ePriority = arHoldAreaArray[0].hRef.iBits == hPlayer_2 ? 5 : 3;
+  ePriority = arHoldAreaArray[0].hRef.iBits == hPlayer_2 ? ::CombatArea::CRITICAL : ::CombatArea::HIGH;
   SetActiveArea(static_cast<int>(active));
   {
     CombatDelegateBase delegate;

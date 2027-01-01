@@ -40,6 +40,8 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/Sky.h"
 #include "types/CellLoaderTask.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "shared/BGSOpenCloseForm.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -581,7 +583,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	ExteriorCellLoader_RemoveCell_uint(apThis->pLoader, pcell->iFormID);
 	if (((unsigned char)(pcell->iFormFlags >> 4) & 1))
 	{
-	ExtraDataList_RemoveExtra_uchar(pcell->spExtraList, 0x7f);
+	ExtraDataList_RemoveExtra_uchar(pcell->spExtraList, EXTRA_CELL_TRANSCOUNT);
 	}
 	}
 	else
@@ -1673,7 +1675,7 @@ extern "C" void TESObjectDOOR_AttachTransitionCell(void* self);
 
 extern "C" int ExteriorCellLoader_lambda_eac3d95a_operator_call(void** self, void* arRef)
 {
-    if (BGSOpenCloseForm_GetOpenState(arRef) == 1) {
+    if (BGSOpenCloseForm_GetOpenState(arRef) == BGSOpenCloseForm::OBJECT_OPEN) {
         void* ptel = TESObjectREFR_GetTeleport(arRef);
         if (ptel != nullptr) {
             void* v = *static_cast<void**>(*self);
@@ -1920,7 +1922,7 @@ uint32_t LinkedDoors::ExteriorCellLoader_lambda_67051cf4_operator_call(void*, BS
     TESObjectREFR* pRef = spref;
     if (pRef) {
         Context* pCtx = pContext;
-        if (BGSOpenCloseForm::GetOpenState(pRef) == 1) {
+        if (BGSOpenCloseForm::GetOpenState(pRef) == ::BGSOpenCloseForm::OBJECT_OPEN) {
             DoorTeleportData* pTeleport = pRef->GetTeleport();
             if (pTeleport && pTeleport->pLinkedDoor == *pCtx->ppDoor)
                 TESObjectDOOR::AttachTransitionCell(*pRef);

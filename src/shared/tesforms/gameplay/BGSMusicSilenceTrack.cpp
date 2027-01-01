@@ -11,6 +11,7 @@
 #include "MemoryManager.h"
 #include "shared/BSIMusicTrack.h"
 #include "enums/BSCRC32.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1404b88d0  shared/tesforms/gameplay/BGSMusicSilenceTrack.cpp:39
 extern int uiSilenceClassKey;
@@ -67,7 +68,7 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* apFile)
     {
         if (BGSMusicTrack_IsConditionChunk(chunkid))
             BGSMusicTrack_LoadConditions(apFile);
-        else if (chunkid == 0x56544C46)     // 'FLTV'
+        else if (chunkid == FLTV_ID)     // 'FLTV'
             apFile->TESFile_GetChunkData_uint(&duration, sizeof(duration));
         if (!apFile->TESFile_NextChunk())
             break;

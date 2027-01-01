@@ -135,7 +135,7 @@ struct hknpContactImpulseEvent : hknpContactSolverEvent
     float m_contactImpulses[4];
     unsigned getShapeKey(int body) const
     {
-        if (m_contactSolverType == 1)
+        if (m_contactSolverType == hknpContactSolverType::MX)
             return m_contactJacobian.manifolds[m_manifoldIndex].shapeKey[body];
         return hknpStreamContactJacobianUtil_getJacModMfoldData(hknpStreamContactJacobianUtil_getJacModHdr(m_contactJacobian.stream))->shapeKey[body];
     }

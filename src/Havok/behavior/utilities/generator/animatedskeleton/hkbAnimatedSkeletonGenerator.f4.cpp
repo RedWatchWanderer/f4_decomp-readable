@@ -7,6 +7,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "hkbContext.h"
 #include "types/hkbNodeInfo.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141f42ed0  Havok/behavior/utilities/generator/animatedskeleton/hkbAnimatedSkeletonGenerator.cpp:22
 namespace ns_hkbAnimatedSkeletonGenerator_ctor {
@@ -155,7 +156,7 @@ public:
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks>id && !(m_tracks->m_trackHeaders[id].m_flags&16);
+    return m_tracks->m_numTracks>id && !(m_tracks->m_trackHeaders[id].m_flags&::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   hkQsTransformf *transforms(int id) {
     return reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(m_tracks)+m_tracks->m_trackHeaders[id].m_dataOffset);

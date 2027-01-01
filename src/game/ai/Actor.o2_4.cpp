@@ -10689,7 +10689,7 @@ int AddPackagesToListFunc_VisitPackage(Container* object, void* value)
     {
         AddUnique_TESPackage_BSScrapArrayAllocator(object->unknown008, &value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140df5520  game/ai/Actor.cpp:2967

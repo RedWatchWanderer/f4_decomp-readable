@@ -27,6 +27,7 @@
 #include "types/ExtraDataList.h"
 #include "types/hknpEventSignal.h"
 #include "types/hknpEventType.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1406372c0  shared/havok/LoadedAreaBound.cpp:449
 namespace ns_LoadedAreaBound_KillSDM {
@@ -337,7 +338,7 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
             bodyCInfo.m_materialId = hknpMaterialId(psystemData->m_materials.getSize());
 
             hknpMaterial& material = psystemData->m_materials.expandOne();
-            material.m_triggerType = 1;
+            material.m_triggerType = ::hknpMaterial::TRIGGER_TYPE_BROAD_PHASE;
             material.synchronizeFlags();
 
             psystemData->m_referencedObjects.pushBack(shape);
@@ -351,7 +352,7 @@ void LoadedAreaBound::Create(TESObjectCELL& arCell, const hkAabb& arboundAABB)
                 collisionObject->vtable->SetWorld(collisionObject, arCell.GetHavokWorld());
             LoadedAreaBound_pBoundCollisionsAS[i] = collisionObject;
 
-            hknpEventSignal& contactSignal = hknpWorld_getEventSignal_hknpBodyId(pWorld, 0, collisionObject->GetBodyId());
+            hknpEventSignal& contactSignal = hknpWorld_getEventSignal_hknpBodyId(pWorld, hknpEventType::TRIGGER, collisionObject->GetBodyId());
             if (!hkSignal2_hasSubscription(&contactSignal, 0, &LoadedAreaBound::ContactEvent))
                 hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(&contactSignal, &LoadedAreaBound::ContactEvent, "BoundListener");
 
@@ -479,7 +480,7 @@ bool LoadedAreaBound::WarpPhysicsBody(
   if ((body.m_collisionFilterInfo & 0x7f) == 30) {
     TESObjectREFR *pref = TESHavokUtilities::FindBodyIdRef(arWorld, aBodyId);
     if (pref) {
-      Actor *actor = pref->cFormType == 65 ? static_cast<Actor *>(pref) : 0;
+      Actor *actor = pref->cFormType == ACHR_ID ? static_cast<Actor *>(pref) : 0;
       if (actor && (!actor->pParentCell || !actor->pParentCell->TestFlag(13))) {
         hkAabb bodyAabb;
         arWorld.getBodyAabb(aBodyId, bodyAabb);
@@ -794,7 +795,7 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
                     arWarpedBodyIds.pushBack(current);
                 }
 
-                Actor* actor = ref ? (ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0) : 0;
+                Actor* actor = ref ? (ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0) : 0;
                 PenetrationPtr spragdollPenUtil;
                 if (actor && actor->GetRagdollPenetrationUtil(spragdollPenUtil)) {
                     spragdollPenUtil.pPtr->bAttemptToInitializeNextUpdate = true;
@@ -847,7 +848,7 @@ class TESObjectCELL {
     bool GetMaxHeight(float &) const;
 };
 struct GridCell {
-    bool IsAttached() const { return pCell && pCell->cCellState == 8; }
+    bool IsAttached() const { return pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED; }
     TESObjectCELL *pCell;
 };
 namespace BSContainer {

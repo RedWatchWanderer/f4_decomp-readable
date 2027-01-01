@@ -19,6 +19,7 @@
 #include "types/BGSDialogueBranch.h"
 #include "types/BSInputEventReceiver.h"
 #include "types/InputEvent.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140c60970  game/magic/JetpackEffect.cpp:182
 namespace ns_JetpackEffect_HandleEvent {
@@ -397,11 +398,11 @@ void JetpackEffect_Update(JetpackEffect* effect, float afSecondsElapsed)
     if (!pcon) {
         return;
     }
-    if (hknpCharacterContext_getState(pcon->state) == 6) {
+    if (hknpCharacterContext_getState(pcon->state) == hknpCharacterState::HK_CHARACTER_USER_STATE_1) {
         JetpackEffect_UpdateJetpack(effect, &afSecondsElapsed);
         return;
     }
-    if (hknpCharacterContext_getState(pcon->state) == 0 && 0.0f < effect->fJetpackActiveTime) {
+    if (hknpCharacterContext_getState(pcon->state) == hknpCharacterState::HK_CHARACTER_ON_GROUND && 0.0f < effect->fJetpackActiveTime) {
         if (effect->bJetpackThrustActive) {
             JetpackEffect_JetpackStop(effect);
         }

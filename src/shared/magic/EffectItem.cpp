@@ -715,7 +715,7 @@ void* GetLightBaseForm(const void* reference)
         *reinterpret_cast<const uint8_t* const*>(
             static_cast<const uint8_t*>(reference) + 0x10);
 
-    if (EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(data + 0xd0)) == 0x16) {
+    if (EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(data + 0xd0)) == SCPT_ID) {
         const uint8_t* form =
             *reinterpret_cast<const uint8_t* const*>(data + 0x78);
         if (form && form[0x1a] == 0x16) {

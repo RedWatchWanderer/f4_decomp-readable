@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCollisionQueryType.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -42,7 +43,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;

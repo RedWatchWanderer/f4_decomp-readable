@@ -43,6 +43,7 @@
 #include "shared/Condition.h"
 #include "enums/BSContainer.h"
 #include "types/BGSProcedureTreeConditionalItem.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
 
 // @f4 0x140705700  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -223,7 +224,7 @@ __forceinline IProcedureTreeItem* L5810Make(L5810Registry* registry, const L5810
 IProcedureTreeItem* LoadProcedureTreeItem(L5810Loader* apFile)
 {
     IProcedureTreeItem* object = NULL;
-    if (TESFile_GetTESChunk(apFile) == 0x4D414E41) {
+    if (TESFile_GetTESChunk(apFile) == ANAM_ID) {
         char ctypeName[260];
         TESFile_GetChunkData_char(apFile, ctypeName);
         TESFile_NextChunk(apFile);
@@ -4192,7 +4193,7 @@ void ApplyFlagOverrides(Holder* holder, IProcedureTreeItem* package)
 
     if (pproc)
     {
-        if (TESPackage_QInterruptOverrideType(rpack->pPackage) == 4)
+        if (TESPackage_QInterruptOverrideType(rpack->pPackage) == PIO_COMBAT)
         {
             if (package->CanHaveFlagOverrides() && !package->GetCombatProcedure())
                 rpack->flags |= 0x100000;

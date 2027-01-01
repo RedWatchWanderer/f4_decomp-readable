@@ -16,6 +16,7 @@
 #include "BSTSingletonSDM.h"
 #include "shared/NiBinaryStream.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x141b27a00  bsdevices/ControlMap.cpp:288
 namespace ns_ControlMap_SwitchGamepadBindings {
@@ -1011,7 +1012,7 @@ void ControlMap::DoLoadControlMapFile(const char* strMappings)
             if (valueToken != 0)
                 sscanf_s(valueToken, "%x", &pEntry->eUserEventGroupFlag);
             else
-                pEntry->eUserEventGroupFlag = static_cast<UserEvents::USER_EVENT_FLAG>(-1);
+                pEntry->eUserEventGroupFlag = static_cast<UserEvents::USER_EVENT_FLAG>(::UserEvents::UEF_ALL);
         }
 
         for (int device = 0; device < 3; ++device)

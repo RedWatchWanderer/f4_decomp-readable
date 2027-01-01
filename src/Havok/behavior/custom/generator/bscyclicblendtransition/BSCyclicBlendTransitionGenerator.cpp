@@ -8,6 +8,8 @@
 #include "havok_base.h"
 #include "shared/hkbEventProperty.h"
 #include "hkbContext.h"
+#include "enums/hkbNodeType.h"
+#include "types/hkbBlendCurveUtils.h"
 
 // @f4 0x141f63b90  Havok/behavior/custom/generator/bscyclicblendtransition/BSCyclicBlendTransitionGenerator.cpp:40
 namespace ns_BSCyclicBlendTransitionGenerator_ctor {
@@ -74,7 +76,7 @@ void* BSCyclicBlendTransitionGenerator_ctor(BSCyclicBlendTransitionGenerator* ap
     apArg1->m_TransitionInEvent_m_payload = 0;
     apArg1->m_fBlendParameter = 0;
     apArg1->m_fTransitionDuration = 0x3e4ccccd;
-    apArg1->m_eBlendCurve = 0;
+    apArg1->m_eBlendCurve = hkbBlendCurveUtils::BLEND_CURVE_SMOOTH;
     apArg1->m_pTransitionBlenderGeneratorsA_m_data = 0;
     apArg1->m_pTransitionBlenderGeneratorsA_m_size = 0;
     apArg1->m_pTransitionBlenderGeneratorsA_m_capacityAndFlags = 0x80000000;
@@ -405,7 +407,7 @@ bool BSCyclicBlendTransitionGenerator::isValid(const hkbCharacter*, hkStringPtr&
     hkBool bValid = false;
     if (!m_pBlenderGenerator) {
         arErrorString = "Blender Generator not set.";
-    } else if (m_pBlenderGenerator->m_type != 3) {
+    } else if (m_pBlenderGenerator->m_type != HKB_NODE_TYPE_BLENDER_GENERATOR) {
         arErrorString = "Attached a non blender generator.";
     } else if (!(m_fTransitionDuration > 0.0f)) {
         arErrorString = "Please set a positive number for the duration of the blend.";
@@ -601,7 +603,7 @@ extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(B
     if (apGenerator == nullptr) {
         goto fail;
     }
-    if (apGenerator->m_type != 3) {
+    if (apGenerator->m_type != HKB_NODE_TYPE_BLENDER_GENERATOR) {
         goto fail;
     }
     {

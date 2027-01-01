@@ -901,7 +901,7 @@ NiPoint3 PlayerCharacter::UpdateMagnetism(const NiPoint3&, const NiPoint3& arAng
         NiPointer<TESObjectREFR> spmagnetismRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hmagnetismRef, spmagnetismRef);
         Actor* ptarget = 0;
-        if (spmagnetismRef && spmagnetismRef->cFormType == 0x41)
+        if (spmagnetismRef && spmagnetismRef->cFormType == ACHR_ID)
             ptarget = static_cast<Actor*>(static_cast<TESObjectREFR*>(spmagnetismRef));
         PlayerMagnetismUtil::ActorTargetFinder targetFinder;
         if (!ptarget && !spmagnetismRef && targetFinder.bIsValid)

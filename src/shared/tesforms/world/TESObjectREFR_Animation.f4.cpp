@@ -24,6 +24,7 @@
 #include "types/BIPOBJECT.h"
 #include "types/NiNode.h"
 #include "types/AnimationStreamSaveGame.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140430d30  shared/tesforms/world/TESObjectREFR_Animation.cpp:182
 namespace ns_TESObjectREFR_CheckAndFixSkinAndBoneOrder {
@@ -952,7 +953,7 @@ struct Object
 void Object::ExtraDataList_RemoveAnimationGraphManager()
 {
     WriteLocker locker(&lock);
-    BaseExtraList_RemoveExtra_uchar(list, 0x10);
+    BaseExtraList_RemoveExtra_uchar(list, EXTRA_HAVOKANIM);
 }
 
 // @f4 0x1429ce110  shared/tesforms/world/TESObjectREFR_Animation.cpp:79

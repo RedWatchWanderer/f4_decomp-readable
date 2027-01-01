@@ -69,6 +69,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SOUND_MSG.h"
 #include "types/BSAudio.h"
+#include "enums/PROCESS_AUDIO_MESSAGE_RESULT.h"
 
 // @f4 0x141ac8b60  bsaudio/BSAudioManager.cpp:4184
 namespace ns_BSAudioManager_SyncedPlaybackManager_GetSyncFamily {
@@ -1118,7 +1119,7 @@ bool BSAudioManager::BSAudioManager_GetSoundHandleFromResolution(BSSoundHandle* 
     BSGameSound* pnewSound = GetGameSoundFromResolution(arRes, auiUsageFlags, serial);
     if (pnewSound) {
         SetInitialMapEntry(pnewSound->id, arRes->type, &StateMapRWLock, list);
-        BSAudioManager_ComposeMessage(0x16, pnewSound->id, 0, pnewSound, 0, &NiPoint3_ZERO);
+        BSAudioManager_ComposeMessage(MADD_SOUND_TO_LIST, pnewSound->id, 0, pnewSound, 0, &NiPoint3_ZERO);
         BSSoundHandle result;
         result.id = pnewSound->id;
         result.generation = 0;
@@ -3603,7 +3604,7 @@ extern "C" void BSAudioManager_PostPrepareStuff(Cls* self, Cls* arSound)
         SoundMessageList_SwapContents(p, tmpQueue);
         while (tmpQueue[0] != 0 || tmpQueue[1] != 0) {
             void* item = SoundMessageList_RemoveHead(tmpQueue);
-            if (BSAudioManager_ProcessMessage(self, item) == 0) {
+            if (BSAudioManager_ProcessMessage(self, item) == PAMR_PROCESSED) {
                 BSAudioManager_FreeMessage(self, item);
             }
         }
@@ -5355,7 +5356,7 @@ extern "C" int BSAudioManager_lambda_34468085_operator_call(Cls* self, uint32_t 
     void** p = self->field08;
     Node* plocalMsg = static_cast<Node*>(BSAudioManager_GetFreeMessage(self->field00, *p));
     plocalMsg->field38 = auiFwdID;
-    if (BSAudioManager_ProcessMessage(self->field00, plocalMsg) != 1) {
+    if (BSAudioManager_ProcessMessage(self->field00, plocalMsg) != PAMR_DEFERRED) {
         BSAudioManager_FreeMessage(self->field00, plocalMsg);
     }
     return BSContainer::Continue;
@@ -5433,7 +5434,7 @@ int Owner::BSAudioManager_lambda_12d2e65b_operator_call(uint32_t auiKey, Obj* ap
     {
         Entry* entry = BSAudioManager_GetFreeMessage(list, *key);
         entry->value = auiKey;
-        if (BSAudioManager_ProcessMessage(list, entry) != 1)
+        if (BSAudioManager_ProcessMessage(list, entry) != PAMR_DEFERRED)
             BSAudioManager_FreeMessage(list, entry);
     }
     return BSContainer::Continue;
@@ -7747,7 +7748,7 @@ int IdList::BSTArray_unsigned_int_BSScrapArrayAllocator_ForEach_lambda_34468085(
     for (uint32_t id : ids) {
         Instance* instance = BSAudioManager_GetFreeMessage(functor.manager, *functor.source);
         instance->id = id;
-        if (BSAudioManager_ProcessMessage(functor.manager, instance) != 1) BSAudioManager_FreeMessage(functor.manager, instance);
+        if (BSAudioManager_ProcessMessage(functor.manager, instance) != PAMR_DEFERRED) BSAudioManager_FreeMessage(functor.manager, instance);
     }
     return BSContainer::Continue;
 }
@@ -8016,7 +8017,7 @@ extern "C" void BSTScrapSet_BSGameSound_ForEach_lambda_971cc72a(Cls* self, void*
     do {
         void* rcx = *reinterpret_cast<void**>(rbx);
         if (rcx != nullptr) {
-            if (BSTBTreePolicy_IterateNode_BSGameSound(rcx, &argHome) != 1) {
+            if (BSTBTreePolicy_IterateNode_BSGameSound(rcx, &argHome) != BSContainer::Continue) {
                 return;
             }
         }

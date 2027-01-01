@@ -4,6 +4,8 @@
 #include <assert.h>
 #include <intrin.h>
 #include <type_traits>
+#include "enums/bnet_BNet_ErrorCode.h"
+#include "enums/bnet_Language.h"
 
 // @f4 0x1425b0050
 namespace ns_bnet_BNet_DoInitialize {
@@ -122,10 +124,10 @@ int bnet_BNet_DoInitialize(void* title, int environment, void* platform,
     const StartupOptions* options, void* dispatcher)
 {
     if (bnet_BNet_s_initialized)
-        return 1;
+        return bnet::BNet_ErrorCode::ErrorAlreadyInitialized;
 
     if (!bnet_BNetOption_IsAnySystemEnabled(options))
-        return 2;
+        return bnet::BNet_ErrorCode::ErrorNoServersActivated;
 
     bnet_BNet_s_initialized = true;
     const int serviceFlags = options->serviceFlags;
@@ -158,7 +160,7 @@ int bnet_BNet_DoInitialize(void* title, int environment, void* platform,
     bnet_g_bnet = session;
     if (logger.release)
         logger.release(logger.context);
-    return 0;
+    return bnet::BNet_ErrorCode::Success;
 }
 }   // namespace ns_bnet_BNet_DoInitialize
 
@@ -179,7 +181,7 @@ long bnet_BNet_GetLanguage()
     {
         return _InterlockedOr(&bnet_g_bnet->state, 0);
     }
-    return 15;
+    return bnet::UNKNOWN_LANGUAGE;
 }
 }   // namespace ns_bnet_BNet_GetLanguage
 

@@ -83,7 +83,7 @@ struct TESObjectREFR
 
     const TESObjectREFR* AsActor() const
     {
-        return cFormType == 0x41 ? this : 0;
+        return cFormType == ACHR_ID ? this : 0;
     }
 
     ExtraDataList* GetExtraData() const
@@ -117,7 +117,7 @@ OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventDa
         && !TESObjectREFR_IsAnOwner(&arContainer, pPlayer_2, true, false)
         && !ExtraDataList_GetOwnedNoCrime(arContainer.GetExtraData()))
     {
-        eMode = 1;
+        eMode = STEALING_FROM_CONTAINER;
     }
     return this;
 }
@@ -536,10 +536,10 @@ bool ContainerMenu::ContainerMenu_IsPlantedExplosiveWeapon(BGSInventoryItem* arI
 {
     bool bresult = false;
     Stack* pstack = BGSInventoryItem_GetStackAt(arItem, auiStackID);
-    if (eMode == 2 && pstack && pstack->IsBit5())
+    if (eMode == PICKPOCKET && pstack && pstack->IsBit5())
     {
         TESObjectWEAP* obj = arItem->pObject;
-        TESObjectWEAP* pweapon = obj->cFormType == 0x2b ? obj : 0;
+        TESObjectWEAP* pweapon = obj->cFormType == WEAP_ID ? obj : 0;
         if (pweapon && (uint8_t)(pweapon->WeaponData_eType - 10) <= 1)
         {
             BGSProjectile* r = TESObjectWEAP_GetProjectile(pweapon, pweapon->WeaponData_pAmmo, 0);
@@ -2179,7 +2179,7 @@ void BGSListForm_ForEachInList_lambda_d94bfea7(BGSListForm *pListForm, TransferI
            itEnd = pListForm->ArrayOfForms.end();
        it != itEnd; ++it) {
     TESForm *pForm = *it;
-    if (pForm->cFormType != 4) {
+    if (pForm->cFormType != KYWD_ID) {
       *arFunc->canContain = (*arFunc->pobj == pForm);
     } else {
       if (BGSKeywordForm_GetFormAsKeywordForm(*arFunc->pobj) != nullptr) {
@@ -2757,7 +2757,7 @@ struct nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object
 uint32_t nsContainerMenu_CanPickPocketAliasChecker_operator_call_Object::nsContainerMenu_CanPickPocketAliasChecker_operator_call(const nsContainerMenu_CanPickPocketAliasChecker_operator_call_Data* arRefAlias)
 {
     clear = arRefAlias->IsBit21() ? false : true;
-    return clear ? 1 : 0;
+    return clear ? BSContainer::Continue : BSContainer::Stop;
 }
 
 // @f4 0x141269270  game/interface/menus/ContainerMenu.cpp:122

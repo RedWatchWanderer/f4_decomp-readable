@@ -25,6 +25,7 @@
 #include "AIProcess.h"
 #include "types/IVisitProcedures.h"
 #include "enums/BSContainer.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140713f50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureWait_lambda_3917b636_operator_call {
@@ -165,7 +166,7 @@ void BGSProcedureWait::Process(BGSProcessContext& arContext) const
     Actor& ractor = arContext.params.actor;
     AIProcess* pproc = ractor.GetProcess();
     if (pproc) {
-        const float deltaTime = ractor.GetProcessLevel() == 0 ? arContext.params.deltaTime : pproc->GetTimeDelta();
+        const float deltaTime = ractor.GetProcessLevel() == PROCESS_TYPE_HIGH ? arContext.params.deltaTime : pproc->GetTimeDelta();
         BGSProcedureWaitExecState& state = static_cast<BGSProcedureWaitExecState&>(*arContext.execState);
         if (state.remainingTime < 0.0f) {
             const BGSPackageDataFloat* duration =

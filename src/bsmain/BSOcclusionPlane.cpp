@@ -490,12 +490,12 @@ struct BSOcclusionPlane_GetJoinedPlaneType_Struct
 extern "C" uint32_t BSOcclusionPlane_GetJoinedPlaneType(BSOcclusionPlane_GetJoinedPlaneType_Struct* self)
 {
     if (self->unk110 != 0 || self->unk120 != 0) {
-        return 2;
+        return BSOcclusionPlane::BSOP_LINKTYPE_CHILD;
     }
     if (self->unk118 != 0 || self->unk128 != 0) {
-        return 1;
+        return BSOcclusionPlane::BSOP_LINKTYPE_PARENT;
     }
-    return 0;
+    return BSOcclusionPlane::BSOP_LINKTYPE_NONE;
 }
 
 // @f4 0x141ccaf80  bsmain/BSOcclusionPlane.cpp:75

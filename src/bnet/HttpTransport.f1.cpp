@@ -5,6 +5,7 @@
 #include <vector>
 #include <type_traits>
 #include <utility>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1426d8d90
 namespace ns_bnet_HttpTransport_LogRequest {
@@ -78,7 +79,7 @@ static __forceinline void append(RequestLog &log, const char *data,
     }
   } else if (chars && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 &&
              bnet_Logger_s_maxDetail >= 0) {
-    bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+    bnet_Logger_Log_bnet_BdkMemoryLogT(::bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
   }
 }
 
@@ -185,7 +186,7 @@ void HttpTransport::LogRequest(const BaseHttpRequest &request) {
   }
 
   if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1)
-    bnet_Logger_Log_bnet_BdkNetworkLogT_char(2, "\n%s", log.data());
+    bnet_Logger_Log_bnet_BdkNetworkLogT_char(::bnet::Debug, "\n%s", log.data());
 }
 } // namespace bnet
 }   // namespace ns_bnet_HttpTransport_LogRequest
@@ -282,7 +283,7 @@ void bnet::ResponseLogger::bnet_HttpTransport_LogResponse(const ResponseInfo& re
             logLevel = bnet_Logger_s_minSeverity;
         }
         if (bnet_Logger_s_logFct && logLevel <= 1 && bnet_Logger_s_maxDetail >= 1) {
-            bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "\tHeader: %s", headers);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(::bnet::Trace, "\tHeader: %s", headers);
         }
     }
 

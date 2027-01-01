@@ -310,7 +310,7 @@ static __forceinline TESBoundObject *GetFoodFromPackage(TESPackage *apPackage) {
     if (!form)
       return 0;
   }
-  if (form->cFormType == 0x5e) {
+  if (form->cFormType == FLST_ID) {
     BGSListForm *list = reinterpret_cast<BGSListForm *>(form);
     form = list->GetItemAtFormListIndex(BSRandom::UnsignedInt(list->QSizeOfArray()));
   }
@@ -381,12 +381,12 @@ void ProcessEat_High(AIProcess *self, Actor *apActor, TESObjectREFR *apLocRef) {
       NiPointer<TESObjectREFR> spref;
       BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->pAcquireObject->hRef, spref);
       if (spref && self->pAcquireObject->eType == ACQUIRE_BUY) {
-        Actor *actor = spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
+        Actor *actor = spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
         if (actor) {
           AIProcess_SetTarget(self, apActor, ObjectRefHandle(self->pAcquireObject->hRef));
         } else {
           TESForm *owner = TESObjectREFR_GetOwner(spref);
-          if (owner && owner->cFormType == 0x2d) {
+          if (owner && owner->cFormType == NPC__ID) {
             ObjectRefHandle ownerHandle =
                 ToObjectRefHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(reinterpret_cast<TESNPC *>(owner), false));
             if (IsHandleInUse(ownerHandle))

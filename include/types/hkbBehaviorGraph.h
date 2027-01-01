@@ -28,6 +28,13 @@ class hkbVariableValueSet;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
+    // src: PC_PDB_2019
+    enum VariableMode
+    {
+        VARIABLE_MODE_DISCARD_WHEN_INACTIVE,
+        VARIABLE_MODE_MAINTAIN_VALUES_WHEN_INACTIVE,
+    };
+
     virtual ~hkbBehaviorGraph();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

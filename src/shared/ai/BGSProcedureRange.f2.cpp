@@ -535,7 +535,7 @@ protected:
 float BGSProcedureRangeExecState::EvalWaypointForActor(
     const Actor *const apActor, const BSNavmeshWaypoint &arWaypoint) const {
   Actor *leader =
-      spLeaderRef->cFormType == 0x41 ? static_cast<Actor *>(spLeaderRef) : 0;
+      spLeaderRef->cFormType == ACHR_ID ? static_cast<Actor *>(spLeaderRef) : 0;
   float score = 0.f;
   if (leader) {
     NiPoint3 leaderPos = leader->data.Location, actorPos = apActor->data.Location,

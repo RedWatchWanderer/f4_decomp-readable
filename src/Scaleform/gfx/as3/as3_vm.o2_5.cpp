@@ -9,6 +9,8 @@
 #include "enums/Scaleform_GFx.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
 #include "enums/Scaleform_GFx_AS3_TR.h"
+#include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
+#include "enums/Scaleform_GFx_EventId_IdCode.h"
 
 // @f4 0x1420b3590  Scaleform/kernel/sf_array.h:452
 namespace ns_Scaleform_ArrayBase_IsEmpty_ArrayDataDH {
@@ -11611,7 +11613,7 @@ void Scaleform_GFx_AS3_EventChains_QueueEvents(void*, int);
 
 void Scaleform_GFx_AS3_MovieRoot_NotifyOnResize(MovieRoot* apArg1)
 {
-    Scaleform_GFx_AS3_EventChains_QueueEvents(&apArg1->m150, 0x1000014);
+    Scaleform_GFx_AS3_EventChains_QueueEvents(&apArg1->m150, Scaleform::GFx::EventId_IdCode::Event_Resize);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyOnResize
 
@@ -12069,7 +12071,7 @@ bool EventHandler::Scaleform_GFx_AS3_AvmDisplayObj_OnEvent(const EventId &id) {
   case 0x1000016:
     if (hasHandlers()) {
       DisplayObject *object = display;
-      ActionEntry *entry = Scaleform_GFx_AS3_MovieRoot_InsertEmptyAction(display->root, 3);
+      ActionEntry *entry = Scaleform_GFx_AS3_MovieRoot_InsertEmptyAction(display->root, ::Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Frame);
 
       entry->type = 1;
       if (object)
@@ -12143,7 +12145,7 @@ bool EventHandler::Scaleform_GFx_AS3_AvmDisplayObj_OnEvent(const EventId &id) {
   case 2:
     if (hasHandlers() && (flags & 2)) {
       DisplayObject *object = display;
-      ActionEntry *entry = Scaleform_GFx_AS3_MovieRoot_InsertEmptyAction(display->root, 2);
+      ActionEntry *entry = Scaleform_GFx_AS3_MovieRoot_InsertEmptyAction(display->root, ::Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_EnterFrame);
 
       entry->type = 1;
       if (object)
@@ -15729,9 +15731,9 @@ private:
 void MovieRoot::OnMovieFocus(bool set)
 {
     if (set)
-        Scaleform_GFx_AS3_EventChains_Dispatch(&mEventChains, 0x1000011);
+        Scaleform_GFx_AS3_EventChains_Dispatch(&mEventChains, ::Scaleform::GFx::EventId_IdCode::Event_Activate);
     else
-        Scaleform_GFx_AS3_EventChains_Dispatch(&mEventChains, 0x1000012);
+        Scaleform_GFx_AS3_EventChains_Dispatch(&mEventChains, ::Scaleform::GFx::EventId_IdCode::Event_Deactivate);
 }
 
 } } } // namespace Scaleform::GFx::AS3
@@ -15751,6 +15753,6 @@ void Scaleform_GFx_AS3_EventChains_QueueEvents(void*, int);
 
 void Scaleform_GFx_AS3_MovieRoot_OnNextFrame(MovieRoot* apArg1)
 {
-    Scaleform_GFx_AS3_EventChains_QueueEvents(&apArg1->m150, 2);
+    Scaleform_GFx_AS3_EventChains_QueueEvents(&apArg1->m150, Scaleform::GFx::EventId_IdCode::Event_EnterFrame);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_OnNextFrame

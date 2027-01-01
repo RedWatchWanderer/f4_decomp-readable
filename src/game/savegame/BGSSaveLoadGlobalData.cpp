@@ -32,6 +32,7 @@
 #include "shared/FixedString.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/BSContainer.h"
+#include "types/ImageSpaceModifierInstance.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -1581,7 +1582,7 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer)
   unsigned uicountPosition = BGSSaveGameBuffer_StartVariableSizedValue(apSaveGameBuffer);
   for (BSSimpleList<ImageSpaceModifierInstance *> *plist = &tes_2->kActiveEffects; plist; plist = plist->m_pkNext) {
     ImageSpaceModifierInstance *pmod = plist->m_item;
-    if (pmod && !(pmod->uiFlags & 1)) {
+    if (pmod && !(pmod->uiFlags & ::ImageSpaceModifierInstance::PERMANENT)) {
       ImageSpaceModifierInstanceForm *pinstanceForm = pmod->IsForm();
       if (pinstanceForm) {
         float fstrength = pinstanceForm->fStrength;
@@ -1968,7 +1969,7 @@ int AddToGlobalsMapFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && AddToGlobalsMapFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && AddToGlobalsMapFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }

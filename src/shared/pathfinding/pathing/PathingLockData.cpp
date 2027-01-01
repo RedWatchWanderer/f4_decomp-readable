@@ -346,7 +346,7 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
         TESForm* pactorForm = TESForm_GetFormByNumericID(uiactorID);
         if (pactorForm != 0)
         {
-            Object* actor = (pactorForm->cFormType == 0x41) ? (Object*)pactorForm : 0;
+            Object* actor = (pactorForm->cFormType == ACHR_ID) ? (Object*)pactorForm : 0;
             if (actor != 0)
             {
                 Handle handle;

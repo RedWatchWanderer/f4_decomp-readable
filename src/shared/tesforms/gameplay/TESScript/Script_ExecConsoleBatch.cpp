@@ -14,6 +14,7 @@
 #include "types/IStringForwarder.h"
 #include "shared/NiBinaryStream.h"
 #include "types/SCRIPT_HEADER.h"
+#include "ENUM_FORM_ID.h"
 
 // src: PC_PDB_2019 0x140042ee0 (operator new[])
 inline void* __cdecl operator new[](unsigned __int64 aSize)
@@ -208,7 +209,7 @@ public:
         fProfilerTimer = 0.0f;
         fQuestScriptDelay = 0.0f;
         fQuestScriptGetSecondsBuffer = 0.0f;
-        cFormType = 0x16;
+        cFormType = SCPT_ID;
     }
 
     virtual bool Load(TESFile* apFile);

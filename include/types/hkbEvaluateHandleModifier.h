@@ -14,6 +14,13 @@ class hkbGeneratorOutput;
 class hkbEvaluateHandleModifier : public hkbModifier
 {
 public:
+    // src: PC_PDB_2019
+    enum HandleChangeMode
+    {
+        HANDLE_CHANGE_MODE_ABRUPT,
+        HANDLE_CHANGE_MODE_CONSTANT_VELOCITY,
+    };
+
     virtual ~hkbEvaluateHandleModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

@@ -5,6 +5,7 @@
 #include <stdarg.h>
 #include "shared/ObjectSlot.h"
 #include "types/Scaleform_GFx_StateBag.h"
+#include "types/Scaleform_GFx_State.h"
 
 // @f4 0x142129a50  Scaleform/kernel/SF_MsgFormat.h:1041
 namespace ns_Scaleform_MsgFormat_FormatD1_float {
@@ -134,7 +135,7 @@ LogState::LogState(Log* log)
     vptr_State = Scaleform_RefCountImplCore_vftable;
     RefCount = 1;
     vptr_State = Scaleform_GFx_LogState_vftable_State;
-    SType = 2;
+    SType = ::Scaleform::GFx::State::State_Log;
     vptr_LogBase = Scaleform_GFx_LogState_vftable_LogBase;
     if (log)
         Scaleform_RefCountImpl_AddRef(log);

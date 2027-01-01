@@ -34,6 +34,7 @@
 #include "types/BGSInstancedQuestObjective.h"
 #include "types/BGSQuestObjective.h"
 #include "enums/BSContainer.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x140c35000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
@@ -208,7 +209,7 @@ TESQuest* TESForm_GetFormByNumericID(uint32_t id); // looks a form up by id
 TESQuest* PipboyQuestData_GetQuestFromInfo(uint32_t auiFormID)
 {
     TESQuest* form = TESForm_GetFormByNumericID(auiFormID);
-    if (form && form->cFormType == 0x50)
+    if (form && form->cFormType == QUST_ID)
         return form;
     return NULL;
 }
@@ -232,7 +233,7 @@ public:
   unsigned uiInstanceID;
   bool IsMisc() const {
     TESQuest *quest = pObjective->pOwningQuest;
-    return quest && quest->ucQuestType == 6;
+    return quest && quest->ucQuestType == QTYPE_MISCELLANEOUS;
   }
 };
 namespace PlayerCharacterQuestEvent {
@@ -849,7 +850,7 @@ inline bool GetCount(BGSInstancedQuestObjective* entry, int32_t& value)
 
 void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestObjective* entry)
 {
-    void* questData = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == 6 ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
+    void* questData = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == QTYPE_MISCELLANEOUS ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
     if (!questData)
         return;
     PipboyArray* objectiveArray = PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(questData, &PipboyQuestData_ObjectiveArrayKeySC);
@@ -2631,7 +2632,7 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSInstancedQuestObjective(Entry* apSta
 // kind is 6. The value is a compile-time constant, so no state is read.
 unsigned char PipboyPrimitiveValue_BSFixedString_GetType()
 {
-    return 6;
+    return PipboyValue::SDT_STRING;
 }
 
 // @f4 0x140c3a3c0  game/interface/PipboyQuestData.cpp:100

@@ -18,6 +18,7 @@
 #include "shared/SmartPtr.h"
 #include "types/DoorTeleportData.h"
 #include "types/PackageLocation.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 class TESWorldSpace;
 class TESObjectCELL;
@@ -224,7 +225,7 @@ bool Actor_IsPathingComplete(Actor*);
 
 static __forceinline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : nullptr;
 }
 
 static __forceinline bool IsEscortTarget(Actor* apActor, TESObjectREFR* apTarget)
@@ -346,7 +347,7 @@ bool AIProcess_ProcessEscortOneHour_MiddleHigh(AIProcess* apProcess, Actor* apAc
                     ObjectRefHandle hDropped;
                     (*reinterpret_cast<const ActorVirtuals* const*>(apActor))->AddObjectToContainer(apActor, &hDropped, kInstance, nullptr, iCount, pDropLoc, nullptr);
                 }
-                if (PackageTarget_GetTargObjectType(pTarget) == 0xb || (PackageTarget_GetTargObjectType(pTarget) >= 0x10 && PackageTarget_GetTargObjectType(pTarget) <= 0x14)) {
+                if (PackageTarget_GetTargObjectType(pTarget) == POTYPE_WEAP || (PackageTarget_GetTargObjectType(pTarget) >= 0x10 && PackageTarget_GetTargObjectType(pTarget) <= 0x14)) {
                     while (!IsListEmpty(&apProcess->ObjectList)) {
                         apProcess->pAcquireObject = apProcess->ObjectList.m_item;
                         BSSimpleList_ObjectstoAcquire_Remove(&apProcess->ObjectList, apProcess->pAcquireObject, nullptr, nullptr);

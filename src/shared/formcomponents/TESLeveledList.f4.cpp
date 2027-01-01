@@ -599,7 +599,7 @@ TESLeveledList* TESLeveledList::AddCalcedObject(BSScrapArray<CALCED_OBJECT>& arC
         if (apExtra)
             temp.ExtraData.Copy(apExtra);
         arCont.Add(temp);
-        if (apObject->cFormType == 0x2b)
+        if (apObject->cFormType == WEAP_ID)
             pResult = static_cast<TESObjectWEAP*>(apObject)->WeaponData.pNPCAddAmmoList;
     }
     return pResult;

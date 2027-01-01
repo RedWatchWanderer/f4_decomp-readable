@@ -47,6 +47,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSScript_IVirtualMachine.h"
 #include "types/GameScript_Internal_AnimationCallbacks.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -301,7 +302,7 @@ void AnimationEventCallback::DumpEventInformationToLog(void* apLinePrefix, void*
     message.capture = &capture;
     BSFixedString_ctor(&message.text);
 
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &message, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &message, BSScript::ErrorLogger::ERR_INFO);
 
     BSFixedString_dtor(&message.text);
     BSScript_ICachedErrorMessage_dtor(&message);
@@ -821,7 +822,7 @@ void __fastcall AnimCallbackMgr::DumpEventInformationToLog(void* apLinePrefix, u
         fn.vft = &BSScript_Internal_CachedErrorMessageImpl_lambda_845510b3_vftable;
         fn.pArg = &argCopy;
         BSFixedString_ctor(&fn.f10);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &fn, 0);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &fn, BSScript::ErrorLogger::ERR_INFO);
         BSFixedString_dtor(&fn.f10);
         BSScript_ICachedErrorMessage_dtor(&fn);
     }
@@ -869,7 +870,7 @@ int32_t GameScript_SendEventFunctor(void* unused, const void** apEvent)
 {
     if (*apEvent != nullptr)
         GameScript_Internal_AnimationEventCallback_Send(const_cast<void*>(*apEvent));
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1412cc1d0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:169
@@ -879,7 +880,7 @@ int32_t GameScript_GraphDeadFunctor(void* unused, const void** apEvent)
 {
     if (*apEvent != nullptr)
         GameScript_Internal_AnimationEventCallback_SendGraphDead(const_cast<void*>(*apEvent));
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1412cc220  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:358
@@ -3221,7 +3222,7 @@ struct BSStorage {
 
     bool WriteU64(uint64_t v) {
         if (UseStreamBuffer && upStreamBuffer) {
-            if (BSStorage_PrepareStreamBuffer(this, 8) != 0) {
+            if (BSStorage_PrepareStreamBuffer(this, 8) != BSStorageDefs::NONE) {
                 return false;
             }
             StreamBuffer* b = upStreamBuffer;
@@ -4006,7 +4007,7 @@ uint32_t BSStorage_Read_unsigned_int64(char* self, char* arkValue)
     char* ucbytes;
     char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, char**)>(self))[4](self, 8, &ucbytes);
-    if (eresult == 0) {
+    if (eresult == BSStorageDefs::NONE) {
         char* value3 = ucbytes;
         *reinterpret_cast<char**>(arkValue) = value3;
     }
@@ -5973,7 +5974,7 @@ struct AllVisitor
 uint32_t AllVisitor::GameScript_SaveMapFunctor_operator_call_BSScript(void* key, VisitedItem* const& akValue)
 {
     succeeded = succeeded && akValue && GameScript_Internal_AnimationEventCallback_Save(akValue, second, first);
-    return succeeded ? 1 : 0;
+    return succeeded ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_GameScript_SaveMapFunctor_operator_call_BSScript
 
@@ -6002,7 +6003,7 @@ struct AllVisitor
 uint32_t AllVisitor::GameScript_SaveMapFunctor_operator_call_BSFixedString(void* key, VisitedItem* const& akValue)
 {
     succeeded = succeeded && akValue && GameScript_Internal_CallbackList_Save(akValue, second, first);
-    return succeeded ? 1 : 0;
+    return succeeded ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_GameScript_SaveMapFunctor_operator_call_BSFixedString
 

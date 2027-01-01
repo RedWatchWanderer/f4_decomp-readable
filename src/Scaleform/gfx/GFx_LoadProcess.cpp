@@ -5,6 +5,8 @@
 #include <new>
 #include "BSTArray.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "enums/Scaleform_GFx_LoadProcess_LoadStateType.h"
+#include "types/Scaleform_GFx_Resource.h"
 
 // @f4 0x1421ffd80  Scaleform/kernel/SF_RefCount.h:438
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Resource_operator_assign_ImageResource {
@@ -603,7 +605,7 @@ SubImageResource::SubImageResource(Object2* pbase, Object6* baseid, Object5* rec
     {
         value4 = 0;
     }
-    Scaleform_GFx_ImageResource_ctor_Image(this, value4, 1);
+    Scaleform_GFx_ImageResource_ctor_Image(this, value4, Scaleform::GFx::Resource::Use_Bitmap);
     if (value4 != 0)
     {
         value4->Release();
@@ -3471,7 +3473,7 @@ public:
 };
 // src: PC_PDB_2019 0x142202a40
 void LoadProcess::CommitFrameTags() {
-    if (LoadState == 1) {
+    if (LoadState == ::Scaleform::GFx::LoadProcess_LoadStateType::LS_LoadingSprite) {
         LogState *log = pLoadStates->pLog;
         Frame frame = makeFrame(FrameTags[LoadState], pLoadData);
         pTimelineDef->SetLoadingPlaylistFrame(frame, log);

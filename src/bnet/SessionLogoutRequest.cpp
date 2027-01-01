@@ -4,6 +4,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include <new>
+#include "enums/bnet_HttpMethod.h"
 
 // @f4 0x1426972a0
 namespace ns_bnet_SessionLogoutRequest_ctor {
@@ -61,7 +62,7 @@ private:
 // src: RTTI SessionLogoutRequest and the "/logout" endpoint.
 SessionLogoutRequest::SessionLogoutRequest(const Session& session, const RequestContext* context,
     const char*, const char* clientId, const LogoutCallback& callback)
-    : BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std(kPost, context, "/logout", 1, callback, false)
+    : BaseHttpRequest_bnet_HttpRequest_ctor_bnet_std(kPost, context, "/logout", ::bnet::Post, callback, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddPlatform(this);

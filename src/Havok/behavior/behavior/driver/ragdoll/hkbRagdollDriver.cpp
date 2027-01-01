@@ -35,6 +35,7 @@
 #include "types/hkbEventPayload.h"
 #include "types/hkbEventQueue.h"
 #include "types/hkbWorldFromModelModeData.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x1416fd900  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:168
 namespace ns_hkbRagdollDriver_ctor {
@@ -551,7 +552,7 @@ public:
 
     bool isValid(int track) const
     {
-        return m_tracks->m_masterHeader.m_numTracks > track && !(m_tracks->m_trackHeaders[track].m_flags & 0x10);
+        return m_tracks->m_masterHeader.m_numTracks > track && !(m_tracks->m_trackHeaders[track].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
     }
 
     int getNumPoseLocal() const
@@ -678,7 +679,7 @@ void hkbRagdollDriver::postPhysics(const hkbContext& context, float timeRemainde
             if (!m_ragdollPoseWasUsed && !m_allBonesKeyframed)
             {
                 extractRagdollPoseInternal(context, inOut, rigidBodyOnFraction, poweredOnFraction, true,
-                    m_worldFromModelModeDataInternal.m_mode == 2, -1, -1, -1);
+                    m_worldFromModelModeDataInternal.m_mode == ::hkbWorldFromModelModeData::WORLD_FROM_MODEL_MODE_COMPUTE, -1, -1, -1);
             }
             m_lastFrameRigidBodyOnFraction = rigidBodyOnFraction;
             m_lastFramePoweredOnFraction = poweredOnFraction;

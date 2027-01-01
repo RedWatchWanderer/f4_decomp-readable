@@ -545,7 +545,7 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
     ImageSpaceTexture_SetTextureRenderTarget(&dest, aiDestTarget);
 
     if (pEffect) {
-        pEffect->SetTexture(0, &dest, (BSGraphics::TextureFilterMode)0);
+        pEffect->SetTexture(0, &dest, (BSGraphics::TextureFilterMode)::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
 
         BSTriShape** shape = bEnablePartialRender
             ? &spPartialScreenTriShape
@@ -554,7 +554,7 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffectEnum aiEffect, int aiDestTa
                 : &spScreenTriShape);
 
         pEffect->Render(*shape, apParam);
-        pEffect->SetTexture(0, nullptr, (BSGraphics::TextureFilterMode)0);
+        pEffect->SetTexture(0, nullptr, (BSGraphics::TextureFilterMode)::BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     }
 
     dest.~ImageSpaceTexture();

@@ -14,6 +14,14 @@ class hkbContext;
 class hkbParametricMotionGenerator : public hkbProceduralBlenderGenerator
 {
 public:
+    // src: PC_PDB_2019
+    enum MotionSpaceType
+    {
+        MST_UNKNOWN,
+        MST_ANGULAR,
+        MST_DIRECTIONAL,
+    };
+
     virtual ~hkbParametricMotionGenerator();
     bool isValid(int) const;
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

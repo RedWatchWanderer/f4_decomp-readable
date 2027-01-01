@@ -79,6 +79,11 @@
 #include "types/TESFullName.h"
 #include "types/TESModel.h"
 #include "enums/BSContainer.h"
+#include "enums/COMMAND_REFUSAL_TYPE.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1403278f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectACTI_lambda_3917b636_operator_call {
@@ -1660,18 +1665,18 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, u
 	{
 	if (afArg4 > 2.0f)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->u300, apArg1, 4, 0x16, pPlayer_2, 0, 0, 0, 1, 0);
-	return 3;
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->u300, apArg1, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, 0, 0, 0, 1, 0);
+	return COMMAND_REFUSAL_MORAL;
 	}
 	}
 	unsigned char canInteract = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
 	if (!(unsigned char)canInteract)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->u300, apArg1, 4, 0x14, pPlayer_2, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->u300, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer_2, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
 	AIProcess_SetDoingCommand(apArg1->u300, 0);
-	return 2;
+	return COMMAND_REFUSAL_IMPOSSIBLE;
 	}
-	return 0;
+	return COMMAND_REFUSAL_NONE;
 }
 
 // @f4 0x1403292b0  shared/tesforms/objects/TESObjectACTI.cpp:575
@@ -5327,7 +5332,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectACTI factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectACTIFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x1b);
+    return static_cast<ENUM_FORM_ID>(ACTI_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectACTI_27_GetFormID
 
@@ -5465,7 +5470,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectACTI factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectACTIFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_GetObjectCategory
 
@@ -5490,7 +5495,7 @@ enum class OBJECT_TYPE;
 // The activator factory specializes the object-type template argument to zero.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESObjectACTI_27_0_3_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0);
+    return static_cast<OBJECT_TYPE>(OBJECT_ACTIVATOR);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectACTI_27_0_3_GetObjectType
 

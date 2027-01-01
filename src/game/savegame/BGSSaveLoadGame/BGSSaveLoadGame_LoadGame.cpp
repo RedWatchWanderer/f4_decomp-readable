@@ -424,7 +424,7 @@ bool BGSSaveLoadGame::HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlag
 		if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(arpForm->iFormID) || TESObjectREFR_MoveToEditorLocation(pref, 0, false))
 		{
 			aUnrevertibleChanges.iFlags &= ~0xeu;
-			Actor* pactor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
+			Actor* pactor = pref->cFormType == ACHR_ID ? static_cast<Actor*>(pref) : 0;
 			if (aUnrevertibleChanges.iFlags == 0 && pactor != 0)
 				QueueInitPackageLocations(pactor);
 		}

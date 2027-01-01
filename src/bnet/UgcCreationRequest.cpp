@@ -3,6 +3,7 @@
 #include <vector>
 #include <new>
 #include "shared/CbBase.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x14262bf40
 namespace ns_bnet_UgcCreationRequest_ctor {
@@ -116,7 +117,7 @@ public:
     void Append(const char *text) {
         if (!text) {
             if (LogWarnings())
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(::bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_4096_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
@@ -216,7 +217,7 @@ UgcCreationRequest::UgcCreationRequest(const User &user, const GlobalInfo &conte
         bnet_impl_JsonBuilder_ArrayBegin_char(&json, "platforms");
         bnet_impl_JsonBuilder_Push_char(&json, bnet_PlatformEnumToString(bnet_GetCurrentPlatform()));
         if (LogWarnings())
-            bnet_Logger_Log_bnet_UgcLogT(4, "Endpoint recommends at least one platform should be specified in UGC Create");
+            bnet_Logger_Log_bnet_UgcLogT(::bnet::Warning, "Endpoint recommends at least one platform should be specified in UGC Create");
     }
     bnet_impl_JsonBuilder_ArrayEnd(&json);
     if (info.m_requiredMods.m_size) {

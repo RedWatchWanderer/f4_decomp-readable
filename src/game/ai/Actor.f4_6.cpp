@@ -254,7 +254,7 @@ static __forceinline Actor *FindWitness(TESFaction *faction) {
   for (TESForm *form : *BSTSingletonSDMBase_pinstanceS_TESDataHandler) {
     if (!form)
       continue;
-    TESNPC *npc = form->cFormType == 45 ? static_cast<TESNPC *>(form) : 0;
+    TESNPC *npc = form->cFormType == NPC__ID ? static_cast<TESNPC *>(form) : 0;
     if (!npc || !npc->actorData.GetFlag(5))
       continue;
     if (!ownerNPC && TESActorBaseData_IsInFaction(&npc->actorData, faction))
@@ -297,7 +297,7 @@ void TrespassAlarm(Actor *self, TESObjectREFR *apRef, TESForm *apOwnership, int 
     if (apOwnership) {
       Actor *witness = 0;
 
-      if (apOwnership->cFormType == 14) {
+      if (apOwnership->cFormType == FACT_ID) {
         TESFaction *faction = static_cast<TESFaction *>(apOwnership);
         witness = ActorSmartPointer(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(faction, false, true));
         if (!witness) {

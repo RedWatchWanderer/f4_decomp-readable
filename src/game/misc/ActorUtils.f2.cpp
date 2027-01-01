@@ -15,6 +15,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "types/BSUtilities.h"
 #include "ActorValueOwner.h"
+#include "enums/ACTOR_AGGRESSION.h"
 
 // @f4 0x140ca67a0  game/misc/ActorUtils.cpp:736
 namespace ns_ActorUtils_ApplyActorRotation {
@@ -156,7 +157,7 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 
 bool ActorUtils_ShouldFrenziedAttack(Aggressor& arAggressor, Target const& arTarget, bool& arAttack)
 {
-    bool frenzied = Actor_GetActorAggression() == 3;
+    bool frenzied = Actor_GetActorAggression() == ACTOR_AGGRESSION_FRENZIED;
     arAttack = frenzied;
     if (frenzied)
     {

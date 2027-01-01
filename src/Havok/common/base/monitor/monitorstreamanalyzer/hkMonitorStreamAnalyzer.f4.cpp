@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
+#include "enums/hkMonitorStreamAnalyzer_Node_NodeType.h"
 
 // @f4 0x141a9e570  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:2338
 namespace ns_hkMonitorStreamColorTable_addColor {
@@ -1925,7 +1926,7 @@ void hkBuildSizePerName(const hkMonitorStreamAnalyzer::Node* node, hkCachedHashM
                 break;
         }
         if (j < 0)
-            n = new (info->m_children.expandBy(1)) hkMonitorStreamAnalyzer::Node(0, childName, (hkMonitorStreamAnalyzer::Node::NodeType)0);
+            n = new (info->m_children.expandBy(1)) hkMonitorStreamAnalyzer::Node(0, childName, (hkMonitorStreamAnalyzer::Node::NodeType)hkMonitorStreamAnalyzer_Node_NodeType::NODE_TYPE_TIMER);
         for (int i = 0; i < 12; i++) {
             n->m_value[i] += child->m_value[i];
             n->m_count[i] += child->m_count[i];
@@ -1941,7 +1942,7 @@ void hkBuildSizePerName(const hkMonitorStreamAnalyzer::Node* node, hkCachedHashM
                 break;
         }
         if (j < 0)
-            n = new (info->m_parents.expandBy(1)) hkMonitorStreamAnalyzer::Node(0, parentName, (hkMonitorStreamAnalyzer::Node::NodeType)0);
+            n = new (info->m_parents.expandBy(1)) hkMonitorStreamAnalyzer::Node(0, parentName, (hkMonitorStreamAnalyzer::Node::NodeType)hkMonitorStreamAnalyzer_Node_NodeType::NODE_TYPE_TIMER);
         const hkMonitorStreamAnalyzer::Node* parent = node->m_parent;
         for (int i = 0; i < 12; i++) {
             n->m_value[i] += parent->m_value[i];

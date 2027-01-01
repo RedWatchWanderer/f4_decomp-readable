@@ -219,7 +219,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
     bool moving = IMovementState_RequestedMoving(&reinterpret_cast<ActorComponents *>(apActor)->movement);
     Actor *&warned = spwarnedActor.m_pObject;
     if (!moving && process->pHigh)
-      SetHeadTrackTargetActorsOnly(*process->pHigh, *process->pMiddleHigh, apActor, 1, warned,
+      SetHeadTrackTargetActorsOnly(*process->pHigh, *process->pMiddleHigh, apActor, AIProcess::HEAD_TRACK_TYPE_ACTION, warned,
                     AIProcess_GetFaceAnimationData(process, *apActor));
     if (process->pHigh->greeting) {
       greeting = true;

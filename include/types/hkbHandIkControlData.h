@@ -11,6 +11,13 @@ class hkbHandle;
 struct hkbHandIkControlData
 {
 public:
+    // src: PC_PDB_2019
+    enum HandleChangeMode
+    {
+        HANDLE_CHANGE_MODE_ABRUPT,
+        HANDLE_CHANGE_MODE_CONSTANT_VELOCITY,
+    };
+
     hkVector4f m_targetPosition;   // 0x0
     hkQuaternionf m_targetRotation;   // 0x10
     hkVector4f m_targetNormal;   // 0x20

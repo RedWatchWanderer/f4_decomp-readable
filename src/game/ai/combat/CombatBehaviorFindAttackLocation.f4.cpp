@@ -54,6 +54,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 #include "shared/TESObjectWEAP.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141107740  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:78
 namespace ns_CombatBehaviorContextFindAttackLocation_Enter {
@@ -831,7 +832,7 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
         for (int i = 0; i < 2; ++i) {
 
           NiPoint3 newLocation = start + distance * (bleft ? leftVector : -leftVector);
-          float fspeed = CombatPath_CalculateSpeed_DIRECTION(spattacker.actor, 2, bleft ? 2 : 3);
+          float fspeed = CombatPath_CalculateSpeed_DIRECTION(spattacker.actor, ::CombatPath::SPEED_FAST_WALK, bleft ? ::CombatPath::LEFT : ::CombatPath::RIGHT);
           if (CombatController_CheckStraightPath(pController, newLocation, fspeed,
                             fCombatFindLateralAttackLocationDistanceMin.uValue.f, flags)) {
             spPath = CombatPathUtilities_CreateStraightPath(spattacker.actor, newLocation, CombatPath_SMALL_RADIUS, 2);

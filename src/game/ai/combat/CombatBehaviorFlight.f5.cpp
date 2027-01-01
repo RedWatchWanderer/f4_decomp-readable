@@ -27,6 +27,7 @@
 #include "shared/CombatState.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -999,7 +1000,7 @@ class CombatPath : public NiRefObject {
     virtual void Queue();
     virtual void Start();
     unsigned hActor, eState;
-    bool Failed() const { return eState == 6; }
+    bool Failed() const { return eState == ::CombatPath::FAILED; }
     bool Active() const { return eState >= 1 && eState <= 4; }
 };
 
@@ -1246,7 +1247,7 @@ public:
     virtual void Update();
     unsigned hActor;
     int eState;
-    bool failed() const { return eState == 6; }
+    bool failed() const { return eState == ::CombatPath::FAILED; }
     bool running() const { return eState >= 1 && eState <= 4; }
 };
 

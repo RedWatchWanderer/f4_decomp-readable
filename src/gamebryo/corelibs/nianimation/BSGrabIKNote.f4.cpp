@@ -107,9 +107,9 @@ bool BSGrabIKNote::ParseTextKey(const NiTextKey* apTextKey)
 			{
 				++ptext;
 				if (strncmp(ptext, "Start", 5) == 0)
-					eState = 1;
+					eState = BSGrabIKNote::BS_GIK_START;
 				if (strncmp(ptext, "Stop", 4) == 0)
-					eState = 2;
+					eState = BSGrabIKNote::BS_GIK_STOP;
 			}
 		}
 		else

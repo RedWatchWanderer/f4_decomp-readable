@@ -39,6 +39,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 #include "MagicTarget.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c85120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SummonCreatureEffect_lambda_3917b636_operator_call {
@@ -1815,11 +1816,11 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
             ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v6), fdistance, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
             ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));
             ((BSSoundHandle *)((uint8_t *)&handle))->Play();
-            return 0;
+            return Continue;
         }
-        return 0;
+        return Continue;
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140c87140  game/magic/SummonCreatureEffect.cpp:241

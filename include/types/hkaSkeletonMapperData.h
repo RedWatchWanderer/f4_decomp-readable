@@ -8,6 +8,13 @@
 class hkaSkeletonMapperData
 {
 public:
+    // src: PC_PDB_2019
+    enum MappingType
+    {
+        HK_RAGDOLL_MAPPING,
+        HK_RETARGETING_MAPPING,
+    };
+
     __declspec(align(8)) uint8_t m_skeletonA[0x8];   // hkRefPtr<hkaSkeleton const >, 0x0
     __declspec(align(8)) uint8_t m_skeletonB[0x8];   // hkRefPtr<hkaSkeleton const >, 0x8
     __declspec(align(8)) uint8_t m_partitionMap[0x10];   // hkArray<short,hkContainerHeapAllocator>, 0x10

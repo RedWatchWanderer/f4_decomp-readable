@@ -12,6 +12,13 @@ class hkProcessHandler;
 class hkProcess
 {
 public:
+    // src: PC_PDB_2019
+    enum ProcessType
+    {
+        HK_PROCESS_TYPE_UNKNOWN = -1,
+        HK_PROCESS_TYPE_BEHAVIOR = 1,
+    };
+
     virtual ~hkProcess();
     virtual int getProcessTag();
     virtual int getType() const;

@@ -13,6 +13,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141cac9c0  bsmain/BSMultiBoundOBB.cpp:45
 namespace ns_BSMultiBoundOBB_CreateClone {
@@ -290,7 +291,7 @@ class BSMultiBoundOBB;
 
 unsigned int BSMultiBoundOBB_QType(const BSMultiBoundOBB*)
 {
-    return 0x2u;
+    return BSMultiBoundShape::BS_SHAPE_OBB;
 }
 
 // @f4 0x141cacc90  bsmain/BSMultiBoundOBB.cpp:180

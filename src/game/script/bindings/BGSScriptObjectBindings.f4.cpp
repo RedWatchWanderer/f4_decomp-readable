@@ -35,6 +35,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESFaction.h"
 #include "types/TESWeather.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x1413d66c0  game/script/bindings/BGSScriptObjectBindings.cpp:54
 namespace ns_GameScript_mem_ScriptObject_AddInventoryEventFilter {
@@ -213,7 +214,7 @@ void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, 
             Unknown_Ref ref(apSelf);
             GameScript_InventoryEventHandler_AddInventoryEventFilter(reventHandler, &ref, arg1);
         } else {
-            GameScript_LogFormError_TESForm(arg1, "is not a valid inventory item or form list", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "is not a valid inventory item or form list", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot add an inventory filter to an unbound script");
@@ -631,7 +632,7 @@ bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM
             Unknown_Ref ref(apSelf);
             result = GameScript_AnimCallbackMgr_AddEvent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(arg1->formID, arg2), ref);
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_57(apVM, "Cannot register for an animation event on an None object", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_57(apVM, "Cannot register for an animation event on an None object", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive animation events");
@@ -844,7 +845,7 @@ void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, u
                 apVM->PostCachedErrorToLogger(&message, auiStackID, 2);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, "Cannot register for a custom event on an None object", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, "Cannot register for a custom event on an None object", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive custom events");
@@ -1392,10 +1393,10 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM,
                 Unknown_Ref ref(apSelf);
                 GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstHandle, arg3, secondHandle, arg4);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS gain events with a None target", auiStackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS gain events with a None target", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS gain events with a None source", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS gain events with a None source", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive LOS events");
@@ -1607,10 +1608,10 @@ void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM,
                 Unknown_Ref ref(apSelf);
                 GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(BSTSingletonSDMBase_pinstanceS_LOSEventHandler, &ref, firstInfo, arg3, secondInfo, arg4);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS lost events with a None target", auiStackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS lost events with a None target", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS lost events with a None source", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot register for LOS lost events with a None source", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive LOS events");
@@ -1802,13 +1803,13 @@ void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachin
                     Unknown_Ref ref(apSelf);
                     GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, firstType, secondType, arg3);
                 } else {
-                    BSScript_IVirtualMachine_PostErrorToLogger_char_72(apVM, "Cannot register for a distance less than event with a negative distance", auiStackID, 2);
+                    BSScript_IVirtualMachine_PostErrorToLogger_char_72(apVM, "Cannot register for a distance less than event with a negative distance", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
                 }
             } else {
-                GameScript_LogHandleError(secondType, "is not a valid object to check distance with", apVM, auiStackID, 2);
+                GameScript_LogHandleError(secondType, "is not a valid object to check distance with", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         } else {
-            GameScript_LogHandleError(firstType, "is not a valid object to check distance with", apVM, auiStackID, 2);
+            GameScript_LogHandleError(firstType, "is not a valid object to check distance with", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive distance events");
@@ -2001,13 +2002,13 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
                     Unknown_Ref ref(apSelf);
                     GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(BSTSingletonSDMBase_pinstanceS_DistanceEventHandler, &ref, first, second, arg3);
                 } else {
-                    BSScript_IVirtualMachine_PostErrorToLogger_char_75(apVM, "Cannot register for a distance greater than event with a negative distance", auiStackID, 2);
+                    BSScript_IVirtualMachine_PostErrorToLogger_char_75(apVM, "Cannot register for a distance greater than event with a negative distance", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
                 }
             } else {
-                GameScript_LogHandleError(second, "is not a valid object to check distance with", apVM, auiStackID, 2);
+                GameScript_LogHandleError(second, "is not a valid object to check distance with", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         } else {
-            GameScript_LogHandleError(first, "is not a valid object to check distance with", apVM, auiStackID, 2);
+            GameScript_LogHandleError(first, "is not a valid object to check distance with", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageString message("Cannot register unbound script to receive animation events");

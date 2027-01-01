@@ -527,7 +527,7 @@ bool TESTopic::InitDialogueItem(
                 const char* ext = TESResponse_sFileTypeGame_uValue_str;
                 Actor* player = pPlayer_2;
                 const char* voiceFile = BSFixedString_QString(&outvoicefilename);
-                const char* sexTag = Actor_GetSex(player) == 0 ? "M" : "F";
+                const char* sexTag = Actor_GetSex(player) == SEX_MALE ? "M" : "F";
                 BSsprintf_char_uint64(
                     voicePath,
                     260,
@@ -542,7 +542,7 @@ bool TESTopic::InitDialogueItem(
 
         if (bAddPrefix) {
             char displayPath[260];
-            const char* title = Actor_GetSex(pPlayer_2) == 0 ? sDefaultPlayerAddressDisplayMr_uValue_str : sDefaultPlayerAddressDisplayMiss_uValue_str;
+            const char* title = Actor_GetSex(pPlayer_2) == SEX_MALE ? sDefaultPlayerAddressDisplayMr_uValue_str : sDefaultPlayerAddressDisplayMiss_uValue_str;
             BSsprintf_char_uint64(displayPath, 260, "%s %s", title, BSFixedStringCS_QString(&outdisplayname));
             BSFixedStringCS_operator_shl(&outdisplayname, displayPath);
         }
@@ -555,7 +555,7 @@ bool TESTopic::InitDialogueItem(
         DialogueItem_InsertResponse(&arOutItem, response);
 
         if (bAddPrefix && bUseSeparatePlayerAddressTitle_uValue_str) {
-            if (Actor_GetSex(pPlayer_2) == 0) {
+            if (Actor_GetSex(pPlayer_2) == SEX_MALE) {
                 BSFixedString_operator_shl(&outvoicefilename, sDefaultPlayerAddressFileMr_uValue_str);
             } else {
                 BSFixedString_operator_shl(&outvoicefilename, sDefaultPlayerAddressFileMiss_uValue_str);

@@ -66,6 +66,7 @@
 #include "types/CombatBehaviorSurround.h"
 #include "shared/OwnedObject.h"
 #include "types/BSPathingSolution.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410f76e0  game/ai/combat/CombatBehaviorCloseMovement.cpp:150
 namespace ns_CombatBehaviorContextCloseMovement_CheckOutOfPosition {
@@ -1631,7 +1632,7 @@ static inline CombatController *Controller() {
 void CombatBehaviorFallback::Update() {
   if (spPath) {
     spPath->Update();
-    if (spPath->eState == 6) {
+    if (spPath->eState == ::CombatPath::FAILED) {
       CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
       thread->SetFailed(true);
       thread->Ascend();
@@ -2104,7 +2105,7 @@ public:
   unsigned hActor, eState, eLastState, eSpeed;
   AITimer RetryTimer, WaitTimer;
   bool Active() const { return eState >= 1 && eState <= 4; }
-  bool Failed() const { return eState == 6; }
+  bool Failed() const { return eState == ::CombatPath::FAILED; }
   void Stop() throw();
 };
 
@@ -2276,7 +2277,7 @@ public:
     void Stop();
     ActorHandle hActor;
     unsigned eState;
-    bool IsFailed() const { return eState == 6; }
+    bool IsFailed() const { return eState == ::CombatPath::FAILED; }
     bool IsActive() const { return eState >= 1 && eState <= 4; }
 };
 class CombatBehaviorAction : public CombatBehavior {};
@@ -2508,7 +2509,7 @@ void CombatBehaviorCircleDistant::Enter() {
       if (!(radius > minimum))
         radius = minimum;
       controller = CurrentController();
-      float speed = CombatPath_CalculateSpeed_DIRECTION(attacker, 2, bleft ? 2 : 3);
+      float speed = CombatPath_CalculateSpeed_DIRECTION(attacker, ::CombatPath::SPEED_FAST_WALK, bleft ? ::CombatPath::LEFT : ::CombatPath::RIGHT);
       if (controller->CheckStraightPath(newLocation, speed, radius, 1)) {
         spPath = CombatPathUtilities::CreateStraightPath(attacker, newLocation, -1.0f, 2);
         spPath.pObject->Start();

@@ -273,7 +273,7 @@ struct hkpCogWheelConstraintAtom
 
 hkpCogWheelConstraintAtom* hkpCogWheelConstraintAtom_ctor(hkpCogWheelConstraintAtom* apThis)
 {
-	apThis->m_type = 0x16;
+	apThis->m_type = hkpConstraintAtom::TYPE_COG_WHEEL;
 	return apThis;
 }
 }   // namespace ns_hkpCogWheelConstraintAtom_ctor

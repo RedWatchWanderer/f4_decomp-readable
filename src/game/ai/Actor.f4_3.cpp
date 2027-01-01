@@ -52,6 +52,11 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/TESPackage.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "enums/PC_FACTION_FLAG.h"
+#include "enums/PTYPE.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hkcdRayQueryFlags.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140d72ae0  game/ai/Actor.cpp:17934
 namespace ns_Actor_IsOnMovingObject {
@@ -183,7 +188,7 @@ bool Actor::IsOnMovingObject(bool aCheckMinimumSpeed) const
             TESBoundObject* pBase = pRef ? pRef->GetObjectReference() : 0;
             // activators (0x1b) and statics, static collections and movable statics (0x24-0x26) count only when they
             // carry form flag 0x800; anything else under the actor is moving
-            if (pBase && (pBase->cFormType == 0x1b || static_cast<unsigned char>(pBase->cFormType - 0x24) <= 2))
+            if (pBase && (pBase->cFormType == ACTI_ID || static_cast<unsigned char>(pBase->cFormType - 0x24) <= 2))
                 bOnMovingObject = (pBase->iFormFlags & 0x800) > 0;
             else
                 bOnMovingObject = true;
@@ -693,7 +698,7 @@ bool Actor::IsEscortingPlayer()
     if (pCurrentProcess) {
         TESPackage* pPackage = pCurrentProcess->GetPackageThatIsRunning();
         // package type 2: escort
-        if (pPackage && pPackage->PackData.cPackType == 2
+        if (pPackage && pPackage->PackData.cPackType == PTYPE_ESCORT
             && GetHandleRef(pCurrentProcess->GetTarget()) == GetPlayerRef()) {
             return true;
         }
@@ -779,7 +784,7 @@ struct hknpCollisionResult {
   unsigned m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;
@@ -841,7 +846,7 @@ public:
   bhkPickData(CFilter, const NiPoint3 &, const NiPoint3 &) throw();
   void SetCollector(hknpCollisionQueryCollector *apCollector) {
     pnpCollector = apCollector;
-    eCollectorType = 0;
+    eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
   }
 };
 
@@ -980,7 +985,7 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   float distance = maxDistance;
   bool blocked = false;
   bhkPickData pd(CFilter(GetCollisionGroup() << 16), fromPos, toPos);
-  pd.npCastQuery.m_flags |= 4;
+  pd.npCastQuery.m_flags |= hkcdRayQueryFlags::ENABLE_INSIDE_HITS;
   hknpAllHitsCollector collector;
   pd.SetCollector(&collector);
   pd.CustomCollideLayers = GetVATSPickFilter();
@@ -1381,7 +1386,7 @@ void Actor::DoDeathStuff() {
   }
   if (hMyKiller == hPlayer_2 && GetFlag(2) && actorBase)
     TESActorBaseData_SetPCFactionFlags(reinterpret_cast<TESActorBaseData *>(&actorBase->actorData),
-                  0);
+                  PC_FACTIONFLAG_MURDER);
   {
     Handle killer = {hMyKiller};
     TESObjectREFR_Events_SendDeath(NiPointer<TESObjectREFR>(GetHandle()),

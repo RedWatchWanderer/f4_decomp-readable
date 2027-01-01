@@ -8,6 +8,7 @@
 #include "shared/hkBitFieldStorage.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
+#include "enums/hkcdStaticMeshTreeBase_CompressionMode.h"
 
 extern const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 extern const hkSimdFloat32 hkcdRayCastTriangle_g_tolerance;
@@ -508,14 +509,14 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
 			const hkUint16 dataOffset = m_sharedVerticesIndex[m_primitives[primitiveIndex].getIndex(0) + 1];
 			switch (getCustomPrimitiveCompressionMode(primitiveIndex))
 			{
-			case 0:
+			case hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL:
 				{
 					const hkUint64* data = &m_sharedVertices[dataOffset];
 					decompressCustomPrimitiveVertices<SharedCodec, hkUint64>(m_sharedParms, count, data, verticesOut);
 				}
 				break;
 
-			case 1:
+			case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_4:
 				{
 					CodecParameters config;
 					PackedCodec::setupParameters(aabb, config);
@@ -524,7 +525,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
 				}
 				break;
 
-			case 2:
+			case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_2:
 				{
 					CodecParameters config;
 					Custom16Codec::setupParameters(aabb, config);

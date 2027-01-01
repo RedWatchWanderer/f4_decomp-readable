@@ -18,6 +18,7 @@
 #include "BSFixedString.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSAction.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14084d300  game/ai/combat/CombatBehaviorChargingMovement.cpp:3008
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -871,7 +872,7 @@ public:
     unsigned int uiRequestID;                           // +0x010
     int eState;                                // +0x014
     bool IsActive() const { return eState >= 1 && eState <= 4; }
-    bool IsFailed() const { return eState == 6; }
+    bool IsFailed() const { return eState == ::CombatPath::FAILED; }
     unsigned int eSearchState;                          // +0x018
 };
 

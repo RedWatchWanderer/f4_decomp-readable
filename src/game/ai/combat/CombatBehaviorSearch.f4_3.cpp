@@ -13,6 +13,7 @@
 #include "shared/CombatRange.h"
 #include "types/CombatGroup.h"
 #include "types/CombatSearchLocation.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x1411994d0  game/ai/combat/CombatBehaviorSearch.cpp:1248
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -298,7 +299,7 @@ void CombatBehaviorSearchTakeCover::Enter() {
 
             CombatCoverSearch *cover = spCoverSearch.ptr;
             Point3 point(cover->location.x, cover->location.y, height + cover->location.z);
-            aim = new (mem) CombatAimController(CombatBehaviorController_pCurrentThread->pController->GetCombatController(), 3, &point);
+            aim = new (mem) CombatAimController(CombatBehaviorController_pCurrentThread->pController->GetCombatController(), ::CombatAimController::MEDIUM, &point);
         }
         spAimController = aim;
         CombatAimController *a = spAimController.ptr;

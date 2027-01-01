@@ -177,6 +177,7 @@ class BGSObjectInstance
 };
 
 #include "NiPointer.h"
+#include "enums/PTYPE.h"
 
 template <class Handle> class BSPointerHandleManager
 {
@@ -379,7 +380,7 @@ bool GatherDetectionFormulaData(Actor &arActor, Actor &arTarget, DetectionFormul
         BGSObjectInstance actorInstance(&actor, 0);
 
         TESPackage *package = actor.pCurrentProcess->CurrentPackage.pPackage;
-        arDetectionData.iAmbush = package && package->PackData.cPackType == 9
+        arDetectionData.iAmbush = package && package->PackData.cPackType == PTYPE_AMBUSH
                                       ? (AIProcess_IsActorInsideAmbushArea(actor.pCurrentProcess, &actor, &target) ? 1 : 2)
                                       : 0;
         arDetectionData.fModifiedLightLevel = arDetectionData.fLightLevel =

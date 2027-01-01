@@ -520,7 +520,7 @@ void CombatBehaviorFindObject::EvaluateTurret(TESObjectREFR* apTurret, float afD
 {
     CombatAcquireObject ammoItem;
     TESForm* pWeaponForm = apTurret->data.pObjectReference->unknown180;
-    BGSObjectInstanceT<TESObjectWEAP> turretWeapon(pWeaponForm && pWeaponForm->cFormType == 0x2b ? static_cast<TESObjectWEAP*>(pWeaponForm) : 0, 0);
+    BGSObjectInstanceT<TESObjectWEAP> turretWeapon(pWeaponForm && pWeaponForm->cFormType == WEAP_ID ? static_cast<TESObjectWEAP*>(pWeaponForm) : 0, 0);
 
     if (arSearchData.CheckLocation(apTurret->GetWorldLocation(), afDistanceSquared) != ACQUIRE_RESULT_VALID)
         return;

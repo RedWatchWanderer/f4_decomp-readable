@@ -42,6 +42,7 @@
 #include "enums/GUN_STATE.h"
 #include "types/ActionInput.h"
 #include "NiRefObject.h"
+#include "types/PlayerCoverData.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -993,9 +994,9 @@ void PlayerCharacter::PlayerCharacter_EnterIronSights()
 {
     if (!PlayerCharacter_CanUseCover())
         return;
-    if (CoverData_ePeekState == 0 && (!PlayerCharacter_CanEnterIronSights() || !CoverData_bGunBlocked))
+    if (CoverData_ePeekState == PlayerCoverData::NONE && (!PlayerCharacter_CanEnterIronSights() || !CoverData_bGunBlocked))
         return;
-    if (CoverData_ePeekState == 1)
+    if (CoverData_ePeekState == PlayerCoverData::OVER)
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SNEAK, ActionInput::AP_TRY);
     else
         CoverData_fPeekTimer = 0;

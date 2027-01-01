@@ -12,6 +12,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_Render_HAL.h"
+#include "enums/Scaleform_Render_MatrixPoolImpl_MatrixPool_SqueezeType.h"
 
 // @f4 0x142323070  Scaleform/render/render_viewport.h:137
 namespace ns_Scaleform_Render_Viewport_GetClippedRect_int {
@@ -1429,7 +1430,7 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(void*, unsigned in
 void Renderer2DImpl::EndDisplay()
 {
 	Scaleform_Render_HAL_EndDisplay(u50);
-	Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(&kd48, 0);
+	Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(&kd48, Scaleform::Render::MatrixPoolImpl::MatrixPool_SqueezeType::Squeeze_Incremental);
 }
 }   // namespace ns_Scaleform_Render_Renderer2DImpl_EndDisplay
 

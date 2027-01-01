@@ -126,7 +126,7 @@ PlayerCharacter::EvaluateForCommandType(Actor *apActor, TESObjectREFR *apTarget)
             }
             break;
         case NPC: {
-            Actor *pact = apTarget->cFormType == 65 ? static_cast<Actor *>(apTarget) : 0;
+            Actor *pact = apTarget->cFormType == ACHR_ID ? static_cast<Actor *>(apTarget) : 0;
             if (workshop)
                 result = NoCommand;
             else if (pact) {

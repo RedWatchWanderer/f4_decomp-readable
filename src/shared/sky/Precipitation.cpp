@@ -26,6 +26,7 @@
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
 #include "enums/BSContainer.h"
 #include "types/BSShaderManager.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -272,10 +273,10 @@ void Precipitation::RenderOcclusionMap() {
       BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
       BSGraphics_gRenderer.SetClearColor(1.0f, 1.0f, 1.0f, 1.0f);
       BSGraphics_gRenderTargetManager.AcquireRenderTarget(0x56);
-      BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0x56, (BSGraphics::SetRenderTargetMode)0);
-      BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(8, (BSGraphics::SetRenderTargetMode)0, 0, false);
+      BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0x56, (BSGraphics::SetRenderTargetMode)::BSGraphics::SRTM_CLEAR);
+      BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(8, (BSGraphics::SetRenderTargetMode)::BSGraphics::SRTM_CLEAR, 0, false);
       BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
-      BSGraphics_gRenderer.ClearDepthStencil((BSGraphics::ClearDepthStencilTarget)3);
+      BSGraphics_gRenderer.ClearDepthStencil((BSGraphics::ClearDepthStencilTarget)::BSGraphics::CLEAR_DEPTH_STENCIL_TARGET_ALL);
       BSGraphics_gRenderer.Flush();
       BSGraphics_gRenderer.RestorePreviousClearColor();
       BSGraphics_gRenderTargetManager.ReleaseRenderTarget(0x56);

@@ -10,6 +10,7 @@
 #include "shared/HkReferencedObject.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14198bf70  Havok/behavior/behavior/driver/charactercontroller/hkbCharacterControllerDriver.cpp:32
 namespace ns_hkbCharacterControllerDriver_ctor {
@@ -120,7 +121,7 @@ public:
     TrackHeader m_trackHeaders[1];
   } *m_tracks;
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   char *accessData(int id) const {
     return reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[id].m_dataOffset;

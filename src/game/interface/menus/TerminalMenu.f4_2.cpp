@@ -36,6 +36,8 @@
 #include "types/BSFixedStringCS.h"
 #include "types/BGSMessage.h"
 #include "types/BGSStoryEventManager.h"
+#include "enums/BSResource.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140bc94d0  game/interface/menus/TerminalMenu.cpp:2141
 #pragma push_macro("SF_INLINE")
@@ -926,7 +928,7 @@ void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
     } else {
       NiPointer<NiTexture> sptexture;
       if (BSTextureDB_Demand(arstrFilePath.QString(), sptexture, true, false, 0,
-                        false, false, true) == 0 &&
+                        false, false, true) == BSResource::EC_NONE &&
           sptexture) {
         if (!sptexture->m_kName.QLength())
           sptexture->m_kName = arstrFilePath;
@@ -3629,7 +3631,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRef_lambda_8a3e806b(void* arFunc)
     HoldNode* pextra;
     {
         HoldGuard guard(reinterpret_cast<HoldLock*>(&lock));
-        pextra = BaseExtraList_GetExtraData(&pool, 0x50);
+        pextra = BaseExtraList_GetExtraData(&pool, EXTRA_LINKED_REF);
     }
     if (pextra)
     {

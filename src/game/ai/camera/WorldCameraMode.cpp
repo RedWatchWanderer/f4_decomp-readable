@@ -1005,13 +1005,13 @@ void WorldCameraMode::SwitchWorldToLOD()
             for (uint32_t y = 0; y < pgrid->uiLength; ++y)
             {
                 TESObjectCELL* pcell = pgrid->Get(x, y)->pCell;
-                if (pcell && pcell->cCellState == 8)
+                if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
                     CullCellNodes(pcell);
             }
         }
 
         TESObjectCELL* psky = ptes->GetSkyCell();
-        if (psky && psky->cCellState == 8)
+        if (psky && psky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             CullCellNodeFunctor_operator_call(&kcullFunc, psky);
     }
     }
@@ -1311,7 +1311,7 @@ uint32_t GridCellArray_ForEachAttachedCell_CullCellNodeFunctor(GridCellArray* gr
         for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -1346,7 +1346,7 @@ class TESObjectCELL
 public:
     char pad00[0x44];
     uint8_t cCellState;
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 };
 
 class LocalGridCellArray;

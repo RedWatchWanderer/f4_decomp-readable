@@ -25,6 +25,7 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 #include "Actor.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140c87da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -754,7 +755,7 @@ void CalmEffect_Start(CalmEffect* effect)
                 CombatManager_StopCombatWithActor(BSTSingletonSDMBase_pinstanceS_CombatManager, ptargetActor);
             } else if (ptargetActor->pCurrentProcess && Actor_IsFleeing(ptargetActor)) {
                 TESPackage* package = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(ptargetActor->pCurrentProcess);
-                if (package && package->PackData_cPackType == 0x16) {
+                if (package && package->PackData_cPackType == PTYPE_FLEE) {
                     Actor_EndInterruptPackage(ptargetActor, 0);
                 }
             }

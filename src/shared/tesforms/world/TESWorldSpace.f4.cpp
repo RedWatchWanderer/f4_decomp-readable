@@ -467,7 +467,7 @@ void TESWorldSpace::InitItemImpl()
         if (tempint)
         {
             TESForm* f = Resolve(tempint);
-            if (f && f->cFormType == 0x70)
+            if (f && f->cFormType == LGTM_ID)
                 pLightingTemplate = static_cast<BGSLightingTemplate*>(f);
             else
                 pLightingTemplate = 0;
@@ -477,7 +477,7 @@ void TESWorldSpace::InitItemImpl()
         if (tempint)
         {
             TESForm* f = Resolve(tempint);
-            if (f && f->cFormType == 0x6b)
+            if (f && f->cFormType == LCTN_ID)
                 pLocation = static_cast<BGSLocation*>(f);
             else
             {
@@ -607,7 +607,7 @@ struct File{void* field0;void* field8;void* field10;void* field18;void* field20;
 struct Grid{unsigned* offsets;void* field8;float minX,minY,maxX,maxY;unsigned base;};struct FileList{void* data;unsigned count;};
 inline int Coordinate(float value){float integer=(float)(int)value;if(!(value-integer>=0.f))integer-=1.f;return (int)integer>>12;}
 struct TESWorldSpace{void* field0;FileList* sources;File* TESForm_GetFile(unsigned);Grid* TESWorldSpace_GetOffsetData(File*);int TESWorldSpace_GetIndexForCellCoord(File*,int,int);bool TESWorldSpace_GetExtCellDataFromFileByEditorID(const char*,int*,int*);};
-bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned ioffset=grid->offsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+grid->base);if(file->TESFile_GetTESForm()!=63)continue;if(file->TESFile_GetTESChunk()!=0x44494445)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
+bool TESWorldSpace::TESWorldSpace_GetExtCellDataFromFileByEditorID(const char* apCellID,int* aiOutX,int* aiOutY){Tag tag(0x68);unsigned count=sources?sources->count:0;for(unsigned i=0;i<count;++i){File* file=TESForm_GetFile(i)->TESFile_GetThreadSafeFile(0x4000);Grid* grid=TESWorldSpace_GetOffsetData(file);if(!grid)continue;int x=Coordinate(grid->minX);int startY=Coordinate(grid->minY);int endX=Coordinate(grid->maxX);int endY=Coordinate(grid->maxY);for(;x<=endX;++x){for(int y=startY;y<=endY;++y){int index=TESWorldSpace_GetIndexForCellCoord(file,x,y);if(index==-1)continue;unsigned ioffset=grid->offsets[(unsigned)index];if(!ioffset)continue;file->TESFile_SetOffset(ioffset+grid->base);if(file->TESFile_GetTESForm()!=CELL_ID)continue;if(file->TESFile_GetTESChunk()!=EDID_ID)continue;int bytes=file->chunkSize+1;char* buffer=(char*)Allocate(bytes);memset(buffer,0,bytes);file->TESFile_GetChunkData_char(buffer);if(_stricmp(buffer,apCellID)!=0){Free(buffer);continue;}*aiOutX=x;*aiOutY=y;Free(buffer);return true;}}}return false;}
 }   // namespace ns_TESWorldSpace_GetExtCellDataFromFileByEditorID
 
 // @f4 0x140493070  shared/tesforms/world/TESWorldSpace.cpp:2352

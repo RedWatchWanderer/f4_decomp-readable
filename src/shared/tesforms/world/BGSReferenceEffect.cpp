@@ -12,6 +12,8 @@
 #include "shared/ScrapBuffer.h"
 #include "TESForm.h"
 #include "types/TESEffectShader.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14038d6c0  shared/tesforms/world/BGSReferenceEffect.cpp:25
 namespace ns_BGSReferenceEffect_ctor {
@@ -732,7 +734,7 @@ enum class ENUM_FORM_ID;
 // src: BGSReferenceEffect factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSReferenceEffectFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x3c);
+    return static_cast<ENUM_FORM_ID>(RFCT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_GetFormID
 
@@ -756,7 +758,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSReferenceEffect factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSReferenceEffectFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLDDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectCategory
 
@@ -782,7 +784,7 @@ public:
 // The factory's registered object type for BGSReferenceEffect.
 unsigned int ReferenceEffectFormFactory::ConcreteObjectFormFactory_BGSReferenceEffect_60_89_7_GetObjectType() const
 {
-    return 89;
+    return OBJECT_REFERENCE_EFFECT;
 }
 
 // @f4 0x1429cb040  shared/tesforms/world/BGSReferenceEffect.cpp:19

@@ -294,7 +294,7 @@ void ConstructUnloadedRef(const UnloadedRefData& arData, NiPointer<TESObjectREFR
     {
         arspOutRef.m_pObject->InitItem();
         TESForm* pForm = arspOutRef.m_pObject;
-        Actor* pActor = pForm->cFormType == 65 ? static_cast<Actor*>(pForm) : 0;
+        Actor* pActor = pForm->cFormType == ACHR_ID ? static_cast<Actor*>(pForm) : 0;
         if (pActor)
         {
             const bool bDisabled = (pActor->iFormFlags & 0x800) != 0;

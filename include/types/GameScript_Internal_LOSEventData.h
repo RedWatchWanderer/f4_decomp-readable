@@ -11,6 +11,14 @@ namespace GameScript { namespace Internal {
 class LOSEventData
 {
 public:
+    // src: PC_PDB_2019
+    enum DataType
+    {
+        DATA_TYPE_DETECTION,
+        DATA_TYPE_DIRECT,
+        DATA_TYPE_COUNT,
+    };
+
     virtual ~LOSEventData();
     virtual bool Update(bool &, const BSScript::IObjectHandlePolicy &, void *);   // const BSTThreadScrapFunction<void __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,bool,TESObjectREFR *,TESObjectREFR *)> &
     virtual int LOSType() const;

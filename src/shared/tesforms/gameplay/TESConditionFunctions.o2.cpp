@@ -37,6 +37,8 @@
 #include "types/BGSKeyword.h"
 #include "types/PipboyRadioController.h"
 #include "enums/BSContainer.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1404da680  game/ai/AIProcess.h:1395
 namespace ns_TESConditionFunctions_lambda_151a48a7_operator_call {
@@ -1838,7 +1840,7 @@ GetItemCountFunctor* GetItemCountFunctor::GetItemCountFunctor_ctor(TESForm* apFo
             uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(TESForm*));
             new (static_cast<TESForm**>(allocator.data) + index) TESForm*(apForm);
         }
-        else if (apForm->cFormType == 0x5e)
+        else if (apForm->cFormType == FLST_ID)
         {
             BGSListForm_ForEachInList_GetItemCountFunctor(apForm, this);
         }
@@ -2696,7 +2698,7 @@ int BSScript_TypeInfo_GetRawType(Variable* object);
 bool Variable::AsBool()
 {
     bool result = false;
-    if (BSScript_TypeInfo_GetRawType(this) == 5)
+    if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::BOOL)
         result = target != 0;
     return result;
 }
@@ -2715,7 +2717,7 @@ struct Variable {
 };
 
 float Variable::AsFloat() {
-    if (BSScript_TypeInfo_GetRawType(this) == 4) {
+    if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::FLOAT) {
         return unk_field_8;
     }
     return 0.0f;
@@ -2740,7 +2742,7 @@ struct TargetObject {
 };
 
 int32_t BSScript_Variable_AsInt(TargetObject* self) {
-    if (BSScript_TypeInfo_GetRawType(self) == 3) {
+    if (BSScript_TypeInfo_GetRawType(self) == BSScript::TypeInfo_RawType::INT) {
         return (int32_t)self->unk_field_2;
     }
     return 0;
@@ -2905,7 +2907,7 @@ struct TargetObject {
 };
 
 int32_t BSScript_TypeTraits_int_ExtractFromVariable(TargetObject* akVar) {
-    if (BSScript_TypeInfo_GetRawType(akVar) == 3) {
+    if (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::INT) {
         return (int32_t)akVar->unk_field_2;
     }
     return 0;
@@ -2924,7 +2926,7 @@ struct Variable {
 };
 
 float BSScript_TypeTraits_float_ExtractFromVariable(Variable* akVar) {
-    if (BSScript_TypeInfo_GetRawType(akVar) == 4) {
+    if (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::FLOAT) {
         return akVar->unk_field_8;
     }
     return 0.0f;
@@ -3253,7 +3255,7 @@ bool Actor::IsSeatedOnMount()
         char* block = (char*)spExtraList;
         LockGuard guard(block + 0x20);
 
-        bool found = BaseExtraList_HasExtra(block + 8, 0xa9);
+        bool found = BaseExtraList_HasExtra(block + 8, EXTRA_ACTOR_INTERACTION);
         guard.Release();
 
         if (found)

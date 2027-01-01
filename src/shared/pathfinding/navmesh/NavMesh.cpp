@@ -4728,7 +4728,7 @@ int BSTHashMapBase_CopyKV_operator_call_uint_BSTDefaultScatterTable(void* apArg1
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BGSAnimationSubGraphDataSingleton_2(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140745c60  bscore/bstset.h:171

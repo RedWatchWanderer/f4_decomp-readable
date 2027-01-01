@@ -109,7 +109,7 @@ hkResult hkDataWorldCloner::clone()
     hkDataWorldCloner_decRef(sourceRef, -1);
 
     hkResult result;
-    result.m_enum = 0;
+    result.m_enum = HK_SUCCESS;
     return result;
 }
 }   // namespace ns_hkDataWorldCloner_clone

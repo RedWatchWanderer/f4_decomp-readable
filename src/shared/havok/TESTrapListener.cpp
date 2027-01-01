@@ -35,6 +35,7 @@
 #include "types/MemoryManager.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1406407f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrapListener_lambda_3917b636_operator_call {
@@ -712,7 +713,7 @@ protected:
 void TESTrapListener::onBodyRemovedSignalImpl(hknpBSWorld* apWorld, hknpBodyId aBodyID) {
     const hknpBody& body = apWorld->getBody(aBodyID);
     const hknpMaterialLibrary* materials = apWorld->getMaterialLibrary();
-    if (materials->getEntry(body.m_materialId).m_triggerType != 0) {
+    if (materials->getEntry(body.m_materialId).m_triggerType != ::hknpMaterial::TRIGGER_TYPE_NONE) {
         hknpEventSignal& signal = apWorld->getEventSignal(hknpEventType::CONTACT, aBodyID);
         if (signal.hasSubscription(static_cast<void*>(0), ActiveTriggers::ContactEvent))
             signal.unsubscribe(0, ActiveTriggers::ContactEvent);
@@ -1284,7 +1285,7 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
         {
             pworld = bhkNPCollisionObject_AccessWorld(apColObj);
             result5 = bhkNPCollisionObject_GetBodyId(apColObj, &tmp);
-            rsignal = hknpWorld_getEventSignal_hknpBodyId(pworld, 0, result5->m0);
+            rsignal = hknpWorld_getEventSignal_hknpBodyId(pworld, hknpEventType::TRIGGER, result5->m0);
             result7 = hkSignal2_hasSubscription(rsignal, 0, ActiveTriggers_ContactEvent);
             if (result7 != 0)
             {

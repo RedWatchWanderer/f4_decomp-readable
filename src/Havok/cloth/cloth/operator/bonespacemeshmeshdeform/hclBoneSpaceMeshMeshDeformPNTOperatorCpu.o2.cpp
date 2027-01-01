@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "shared/Member40_Object.h"
 #include "enums/hclOperatorType.h"
+#include "types/hclBufferUsage.h"
 
 // @f4 0x141eb5930  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTOperatorCpu.cpp:15
 namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_ctor_hclBoneSpaceMeshMeshDeformPNTOperatorCpu {
@@ -160,10 +161,10 @@ void hclBoneSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned 
 void hclBoneSpaceMeshMeshDeformPNTOperator_getBufferUsage(hclBoneSpaceMeshMeshDeformPNTOperator* apThis, unsigned __int64 tracker)
 {
 	hclBufferUsageTracker_flagTrianglesRead(tracker, apThis->m_inputBufferIdx);
-	hclBufferUsageTracker_flagAllVerticesRead(tracker, apThis->m_inputBufferIdx, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, 1);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, 2);
+	hclBufferUsageTracker_flagAllVerticesRead(tracker, apThis->m_inputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_NORMAL);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, tracker, apThis->m_outputBufferIdx, hclBufferUsage::COMPONENT_TANGENT);
 }
 }   // namespace ns_hclBoneSpaceMeshMeshDeformPNTOperator_getBufferUsage
 

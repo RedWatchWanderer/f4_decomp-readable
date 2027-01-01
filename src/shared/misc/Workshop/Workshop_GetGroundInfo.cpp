@@ -21,6 +21,7 @@
 #include "shared/hknpMaterialIdDiscriminant.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/TESObjectCELL.h"
+#include "types/hknpCollisionQueryType.h"
 
 class hknpShape;
 
@@ -397,7 +398,7 @@ public:
     virtual void reset()
     {
         pSettledRef = nullptr;
-        m_hit.m_queryType = 0;
+        m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hit.m_hitResult = 0;
         m_hit.m_fraction = 3.40282e+38f;
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();

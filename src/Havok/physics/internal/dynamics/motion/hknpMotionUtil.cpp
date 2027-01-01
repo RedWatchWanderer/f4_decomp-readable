@@ -214,7 +214,7 @@ void hknpMotionUtil::calcSweptBodyAabb(hknpBody* body, const hknpMotion& motion,
 
     hkAabb sweptAabb;
 
-    if ((quality.m_requestedFlags & 0x80) == 0 && (quality.m_requestedFlags & 0x20000) != 0 && body->m_timAngle > 0x12)
+    if ((quality.m_requestedFlags & ::hknpBodyQuality::ENABLE_NEIGHBOR_WELDING) == 0 && (quality.m_requestedFlags & ::hknpBodyQuality::USE_DISCRETE_AABB_EXPANSION) != 0 && body->m_timAngle > 0x12)
     {
         // Time of impact: sweep the shape's aabb along the motion.
         hkSimdFloat32 minSweepDistance;
@@ -1320,7 +1320,7 @@ void hknpMotionUtil::updateAllBodies(const hknpSimulationThreadContext* tl, cons
                 hkSimdFloat32 maxContactDistance = (anyDirectionExpansion + linearDirectionExpansion) * solverInfo.m_distanceToLinearTim;
                 maxContactDistance.storeSaturateUint16(&body.m_maxContactDistance);
 
-                if (!(quality.m_requestedFlags & 0x80) && (quality.m_requestedFlags & 0x20000) && body.m_timAngle > 18)
+                if (!(quality.m_requestedFlags & ::hknpBodyQuality::ENABLE_NEIGHBOR_WELDING) && (quality.m_requestedFlags & ::hknpBodyQuality::USE_DISCRETE_AABB_EXPANSION) && body.m_timAngle > 18)
                 {
                     hkSimdFloat32 lookAhead = hkSimdFloat32::fromFloat(body.m_transform.getTranslation()(3));
                     hkSimdFloat32 halfTolerance = solverInfo.m_collisionTolerance * hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>();

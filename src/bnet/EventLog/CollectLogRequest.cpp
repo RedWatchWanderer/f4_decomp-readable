@@ -7,6 +7,7 @@
 #include <new>
 #include "shared/Input.h"
 #include "shared/WideStringStorage.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14260b570
 namespace ns_bnet_EventLog_CollectLogRequest_ctor {
@@ -27,7 +28,7 @@ void bnet_HttpRequest_ctor_bnet_std(CollectLogRequest* self, int id, void* conte
 
 CollectLogRequest* bnet_EventLog_CollectLogRequest_ctor(CollectLogRequest* self, void* context, void* extra)
 {
-    bnet_HttpRequest_ctor_bnet_std(self, 14, context, "", 1, extra, false);
+    bnet_HttpRequest_ctor_bnet_std(self, bnet::EventLogging, context, "", 1, extra, false);
 
     self->vtable = &bnet_EventLog_CollectLogRequest_vftable;
     memset(&self->unk22668, 0, 0x22);

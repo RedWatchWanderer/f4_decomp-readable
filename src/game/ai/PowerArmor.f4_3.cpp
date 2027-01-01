@@ -22,6 +22,9 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/CombatController.h"
 #include "types/BGSEquipSlot.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/INPUT_DEVICE_LIGHT_STATE.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 // @f4 0x1409ccfd0  game/ai/PowerArmor.cpp:3221
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -978,10 +981,10 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
                 if (panimPreload->IsFinishedLoading()) {
                     panimPreload->bFlag156 = true;
                 } else {
-                    arWearer.spExtraList->RemoveExtra(0xce);
+                    arWearer.spExtraList->RemoveExtra(EXTRA_ANIM_GRAPH_PRELOAD);
                 }
             }
-            arWearer.pCurrentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(0x520));
+            arWearer.pCurrentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(RESET_SKELETON | RESET_HAVOK | RESET_KEEP_HEAD));
             arWearer.pCurrentProcess->Update3dModel(&arWearer, true);
         }
 
@@ -1028,7 +1031,7 @@ void PowerArmor::SwitchToPowerArmor(Actor& arWearer, TESObjectREFR* apArmorFurni
     PowerArmor_EventHandlerInstance_SpinLock_OwningThread.Unlock();
 
     if (&arWearer == TESObjectREFR_pPlayerRefr) {
-        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->SetInputDeviceLightState(static_cast<INPUT_DEVICE_LIGHT_STATE>(1), true);
+        BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->SetInputDeviceLightState(static_cast<INPUT_DEVICE_LIGHT_STATE>(DEVICE_LIGHT_STATE_POWER_ARMOR), true);
         ImageSpaceEffectModMenu_UsePowerArmorColor = true;
         if (pPlayer_2->IsPipboyLightOn()) {
             pPlayer_2->TogglePipboyLight();

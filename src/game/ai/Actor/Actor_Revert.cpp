@@ -431,6 +431,7 @@ template <class T0> class CombatFlagsT;
 template <class T0, class T1> class BSTArray;
 
 #include "NiPointer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {
@@ -1378,7 +1379,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     {
         ExtraDataList* pextraList = spExtraList;
         BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> locker(pextraList->ExtraRWLock);
-        pextraList->ExtraData.RemoveExtra(0x98);
+        pextraList->ExtraData.RemoveExtra(EXTRA_ATTACHED_ARROWS_3D);
     }
     RemoveFarSkinObject();
 
@@ -1504,7 +1505,7 @@ void Actor::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     RemoveBadPositionExtraData(spExtraList);
     if (pCurrentProcess)
         pCurrentProcess->ResetFaceData(*this, 0.0f);
-    ucFlags &= ~2;
+    ucFlags &= ~MagicTarget::MTF_INVISIBLE;
 
     TESFaction* pcrimeFaction = GetCrimeTrackingFaction();
     TESFaction* pplayerFaction = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pPlayerFaction;

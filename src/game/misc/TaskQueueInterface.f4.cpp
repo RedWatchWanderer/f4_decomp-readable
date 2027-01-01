@@ -43,6 +43,9 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/BGSInventoryItem.h"
 #include "types/Crime.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/MODEL_STATE.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140d586f0  game/misc/TaskQueueInterface.cpp:360
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1424,8 +1427,8 @@ void TaskQueueInterface::TaskQueueInterface_QueueSet3DNull(TESObjectREFR* apRef)
     task.type = 0x15;
     task.target = apRef;
     _InterlockedIncrement(&apRef->refCount);
-    if (apRef->eModelState == 2) {
-        apRef->eModelState = 4;
+    if (apRef->eModelState == MODEL_STATE_LOADED) {
+        apRef->eModelState = MODEL_STATE_QUEUED_UNLOAD;
     }
     uint32_t ownerThread;
     if (TaskQueueInterface_bActive && (ownerThread = TaskQueueInterface_ThreadID, ownerThread != GetCurrentThreadId())) {
@@ -2320,7 +2323,7 @@ void TaskQueueInterface::QueueNonActorMagicCasterUpdate(TESObjectREFR& arCaster,
     {
         ExtraDataList* eh = arCaster.extra;
         ReadLockGuard guard(&eh->lock);
-        ed = eh->ExtraData.GetExtraData(0x31);
+        ed = eh->ExtraData.GetExtraData(EXTRA_MAGICCASTER);
     }
     if (!ed || !TESObjectREFR_IsCellAttached(&arCaster)) {
         return;
@@ -4640,7 +4643,7 @@ void TaskQueueInterface::QueueRemoveActiveEffect(const uint32_t& ahTarget, Activ
     if (arEffect.TestFlag(30)) {
         return;
     }
-    arEffect.uiFlags |= 0x40000000;
+    arEffect.uiFlags |= ::ActiveEffect::QUEUED_FOR_REMOVAL;
     _InterlockedIncrement(&arEffect.refCount);
     BSPackedTask task;
     memset(&task, 0, sizeof(task));

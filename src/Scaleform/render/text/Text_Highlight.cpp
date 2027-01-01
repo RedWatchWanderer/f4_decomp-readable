@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "enums/Scaleform_Render_Text_HighlightInfo_UnderlineStyle.h"
 
 // @f4 0x1423e74b0  Scaleform/kernel/sf_alg.h:564
 void Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* apThis, int aiA, void* apB, void* apC, void* apD);
@@ -1319,7 +1320,7 @@ struct HighlightInfo : public NewOverrideBase<StatRender_Text_Mem>
     void Reset() { BackgroundColor = TextColor = UnderlineColor = 0; Flags = 0; }
     void Prepend(const HighlightInfo& mergee);
     UnderlineStyle GetUnderlineStyle() const { return UnderlineStyle(Flags & Flag_UnderlineStyle); }
-    bool  HasUnderlineStyle() const { return GetUnderlineStyle() != 0; }
+    bool  HasUnderlineStyle() const { return GetUnderlineStyle() != Scaleform::Render::Text::HighlightInfo::Underline_None; }
     void  ClearUnderlineStyle() { Flags &= ~Flag_UnderlineStyle; }
     void  SetUnderlineStyle(UnderlineStyle us) { ClearUnderlineStyle(); Flags |= (us & Flag_UnderlineStyle); }
     void SetBackgroundColor(const Color& backgr) { Flags |= Flag_Background; BackgroundColor = backgr; }
@@ -1453,7 +1454,7 @@ struct HighlightInfo
     void Reset() { BackgroundColor = TextColor = UnderlineColor = 0; Flags = 0; }
 
     UByte GetUnderlineStyle() const { return Flags & Flag_UnderlineStyle; }
-    bool  HasUnderlineStyle() const { return GetUnderlineStyle() != 0; }
+    bool  HasUnderlineStyle() const { return GetUnderlineStyle() != ::Scaleform::Render::Text::HighlightInfo_UnderlineStyle::Underline_None; }
     void  SetUnderlineStyle(UByte us) { Flags &= ~Flag_UnderlineStyle; Flags |= (us & Flag_UnderlineStyle); }
 
     void SetBackgroundColor(const Color& c) { Flags |= Flag_Background; BackgroundColor = c.Raw; }

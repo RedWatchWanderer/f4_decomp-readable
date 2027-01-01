@@ -11,6 +11,7 @@
 #include "types/BSResource_Stream.h"
 #include "types/BSScript_ObjectTypeInfo.h"
 #include "types/GameScript_Store.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1413580b0  game/script/BGSGameScriptStore.cpp:222
 namespace ns_GameScript_Store_dtor {
@@ -325,7 +326,7 @@ BSStorageDefs::ErrorCode GameScript::Store::Read(size_t auiNumBytes, uint8_t *au
             } while (auiNumBytes != 0 && !this->GetIsEOS());
 
             if (!this->GetIsGood() || auiNumBytes != 0) {
-                return (BSStorageDefs::ErrorCode)1;
+                return (BSStorageDefs::ErrorCode)::BSStorageDefs::FAILED;
             }
             return BSStorageDefs::NONE;
         }
@@ -636,7 +637,7 @@ void* GameScript_Store_StoreName(Store* self) {
 // Returns the fixed value 0x2; what the value means is not known yet.
 int BSScript_IStore_Write()
 {
-    return 0x2;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 
 // @f4 0x142ad47e0  game/script/BGSGameScriptStore.cpp:32

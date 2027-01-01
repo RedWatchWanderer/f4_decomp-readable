@@ -8,6 +8,7 @@
 #include "types/BSGFxEventBuffer.h"
 #include "types/ExtraDataList.h"
 #include "types/InputEvent.h"
+#include "enums/Scaleform_GFx_Event_EventType.h"
 
 // @f4 0x1412aaa00  game/interface/MenuControls.cpp:228
 namespace ns_GFxConvertHandler_HandleEvent_ButtonEvent {
@@ -157,16 +158,16 @@ inline Scaleform::GFx::Event* GFxConvertHandler::GetGFxKeyboardEvent(unsigned in
     if (auiCode > 0xE5)
         return 0;
     if (apEvent->IsDown())
-        return (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)5, (Scaleform::Key::Code)auiCode, 0, 0, 0);
+        return (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)::Scaleform::GFx::Event_EventType::KeyDown, (Scaleform::Key::Code)auiCode, 0, 0, 0);
     if (apEvent->IsUp()) {
-        Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)6, (Scaleform::Key::Code)auiCode, 0, 0, 0);
+        Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)::Scaleform::GFx::Event_EventType::KeyUp, (Scaleform::Key::Code)auiCode, 0, 0, 0);
         GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime = 0.0f;
         return pKey;
     }
     float fNext = GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime == 0.0f ? fKeyboardRepeatDelay_G.uValue.f : fKeyboardRepeatRate_G.uValue.f + GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime;
     if (fNext > apEvent->fHeldDownSecs)
         return 0;
-    Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)5, (Scaleform::Key::Code)auiCode, 0, 0, 0);
+    Scaleform::GFx::Event* pKey = (Scaleform::GFx::Event*)BSTSingletonSDMBase_pinstanceS_BSGFxEventBuffer->GetKeyEvent((Scaleform::GFx::Event::EventType)::Scaleform::GFx::Event_EventType::KeyDown, (Scaleform::Key::Code)auiCode, 0, 0, 0);
     GFxConvertHandler_GetGFxKeyboardEvent_flastRepeatTime = apEvent->fHeldDownSecs;
     return pKey;
 }
@@ -735,6 +736,6 @@ void ScreenshotHandler::HandleEvent(const ButtonEvent* apEvent)
 
         bScreenshotQueued = apEvent->QUserEvent()->pData == UserEvents_QScreenshot_ScreenshotStr.pData;
     }
-    const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
+    const_cast<ButtonEvent*>(apEvent)->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_ScreenshotHandler_HandleEvent

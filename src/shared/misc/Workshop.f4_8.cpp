@@ -11,6 +11,7 @@
 #include "TESObjectREFR.h"
 #include "ActorValue.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCollisionFilter.h"
 
 // @f4 0x140201610  shared/misc/Workshop.cpp:3729
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -115,7 +116,7 @@ public:
   bool IgnoreNoCollisionFlag;
   hknpBSCustomCollisionFilter()
       : CollideAgainstLayers(0x37c16777eULL), CustomFilter() {
-    m_type = 4;
+    m_type = ::hknpCollisionFilter::TYPE_USER;
   }
 };
 

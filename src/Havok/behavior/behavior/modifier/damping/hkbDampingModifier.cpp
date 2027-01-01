@@ -11,6 +11,7 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
 #include "fields/hkbDampingModifier.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ece9d0  Havok/behavior/behavior/modifier/damping/hkbDampingModifier.cpp:28
 #pragma push_macro("HK_FORCE_INLINE")
@@ -263,7 +264,7 @@ hkbDampingModifier* hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(hkbDampingM
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbDampingModifier_vftable;
     if (flag.flag != 0)
-        self->m_type = 0x47;
+        self->m_type = HKB_NODE_TYPE_DAMPING_MODIFIER;
     *(uint64_t *)&((fields::hkbDampingModifier *)self)->m_userData |= 1;
     return self;
 }

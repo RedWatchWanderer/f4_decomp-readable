@@ -237,7 +237,7 @@ void DialogueCameraState::UpdateActorsAndAction(BGSScene *apScene) {
     bool bswapped = false;
     bool bwait = false;
     if (splistener && spspeaker != TESObjectREFR_pPlayerRefr && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen) {
-        Actor *pactor = spspeaker->cFormType == 0x41 ? static_cast<Actor *>(spspeaker.m_pObject) : 0;
+        Actor *pactor = spspeaker->cFormType == ACHR_ID ? static_cast<Actor *>(spspeaker.m_pObject) : 0;
         if (pactor && pactor->pCurrentProcess) {
             BSFaceGenAnimationData *pfaceData = AIProcess_GetFaceAnimationData(pactor->pCurrentProcess, *pactor);
             if (pfaceData) {

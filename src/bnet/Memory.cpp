@@ -27,6 +27,7 @@
 #include <Windows.h>
 #include "shared/MovePair.h"
 #include "shared/Tail.h"
+#include "enums/bnet__impl_Memory_ErrorCode.h"
 
 // @f4 0x1425a80c0
 namespace ns_bnet_impl_Memory_PlacementNew_StringCountryPair {
@@ -452,11 +453,11 @@ int bnet_impl_Memory_Initialize(void* apArg1)
 {
     if (bnet_impl_Memory_s_initialized != 0)
     {
-        return 1;
+        return bnet::_impl::Memory_ErrorCode::ErrorAlreadyInitialized;
     }
     bnet_Allocator_operator_assign(bnet_impl_Memory_s_allocator, apArg1);
     bnet_impl_Memory_s_initialized = 1;
-    return 0;
+    return bnet::_impl::Memory_ErrorCode::Success;
 }
 }   // namespace ns_bnet_impl_Memory_Initialize
 

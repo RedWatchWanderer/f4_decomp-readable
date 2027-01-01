@@ -344,8 +344,8 @@ bool Script::HelpFunction(const SCRIPT_PARAMETER* apParameters, const char* apCo
                 if (it.entry)
                     form = it.entry->value;
                 ++it;
-                if (form && form->cFormType != 0xb &&
-                    (form->cFormType != 0x3f || (static_cast<TESObjectCELL*>(form)->sCellFlags & 1)) &&
+                if (form && form->cFormType != GLOB_ID &&
+                    (form->cFormType != CELL_ID || (static_cast<TESObjectCELL*>(form)->sCellFlags & 1)) &&
                     (!formType || formType == form->cFormType)) {
                     const char* name = form->GetFormEditorID();
                     if (!name || !name[0])

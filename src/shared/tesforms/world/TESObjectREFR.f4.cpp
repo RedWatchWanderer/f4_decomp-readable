@@ -104,6 +104,10 @@
 #include "enums/BSContainer.h"
 #include "enums/COL_LAYER.h"
 #include "enums/FLY_STATE.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/BSResource.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 // @f4 0x1403eb950  shared/tesforms/world/TESObjectREFR.cpp:634
 namespace ns_TESObjectREFR_Predestroy {
@@ -274,7 +278,7 @@ void TESObjectREFR::Predestroy() {
     BSDoorHavokController::ReleaseDoor(this);
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
       Script::RemoveDelayedScriptActionReference(this);
-      if ((iFormFlags & 0x40000) && cFormType != 0x41) {
+      if ((iFormFlags & 0x40000) && cFormType != ACHR_ID) {
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ReferDestructorNullOut(this);
         pPlayer_2->RemoveAllActionsForObject(this);
         BSTSingletonSDMBase_pinstanceS_ProcessLists->NullOutTargetRef(this, true);
@@ -440,7 +444,7 @@ LocalFound:
     Record* record;
     {
         ScopeLock guard(lock);
-        record = (Record*)BaseExtraList_GetExtraData(&manager->lookup, 0xe);
+        record = (Record*)BaseExtraList_GetExtraData(&manager->lookup, EXTRA_STARTINGPOSITION);
     }
 
     if (record != 0)
@@ -693,7 +697,7 @@ void TESObjectREFR::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             SetDisabled(spenableParent->IsDisabled());
     }
     UpdateEnableStateChildrenFlagsRecursive();
-    const TESObjectREFR* pAsActor = cFormType == 0x41 ? this : 0;   // an actor (ACHR) has more extra-data change flags
+    const TESObjectREFR* pAsActor = cFormType == ACHR_ID ? this : 0;   // an actor (ACHR) has more extra-data change flags
     if (apLoadGameBuffer->uiChangeFlags & (pAsActor ? 0xa6061b40 : 0xa6021f40))
         pExtraList->InitLoadGame(apLoadGameBuffer);
     if ((apLoadGameBuffer->uiChangeFlags & 0x8000020) && pInventoryList)
@@ -1162,7 +1166,7 @@ bool TESObjectREFR::AddAddonNodes(NiNode* apNode)
             {
                 BSModelDB::DBTraits::ArgsType argstype;
                 NiPointer<NiNode> spnode;
-                if (BSModelDB_Demand(paddonNode->kModel.GetModel(), spnode, argstype) == 0)
+                if (BSModelDB_Demand(paddonNode->kModel.GetModel(), spnode, argstype) == BSResource::EC_NONE)
                 {
                     NiAVObject* pClone = static_cast<NiAVObject*>(NiObject_Clone(spnode.m_pObject));
                     pNode->AttachChild(pClone, true);
@@ -3615,7 +3619,7 @@ public:
 extern TESAmmo* Actor_GetCurrentAmmo(const Actor* self, BGSEquipIndex aEquipIndex);
 extern BaseFormComponent* TESForm_GetFormComponent_2(TESForm* self, unsigned int auiComponentType); // TESForm::GetFormComponent (private)
 
-inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0; }
+inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; }
 // The handle of a reference that still has handle references (inline at three sites here; GetHandle itself is a call).
 inline ObjectRefHandle MakeHandle(TESObjectREFR* apRef)
 {
@@ -3774,8 +3778,8 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                 if (bSplit) {
                     spNextExtra.Assign(new ExtraDataList);
                     spNextExtra->CopyList(aspExtra.pPtr);
-                    spNextExtra->RemoveExtra(0x35);
-                    spNextExtra->RemoveExtra(0xba);
+                    spNextExtra->RemoveExtra(EXTRA_OBJECTINSTANCE);
+                    spNextExtra->RemoveExtra(EXTRA_INSTANCE_DATA);
                 }
                 if (needsUniqueID) {
                     unsigned short usuniqueID = FindNextUniqueID();
@@ -3815,7 +3819,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
             if (this == TESObjectREFR_pPlayerRefr && apObj) {
                 BGSKeywordForm* pKeywordForm = BGSKeywordForm::GetFormAsKeywordForm(apObj);
                 bool bFeatured = pKeywordForm && pKeywordForm->HasKeyword(GetFeaturedItemKeyword(), aspExtra->GetInstanceData());
-                bool bBook = apObj->cFormType == 0x1e;
+                bool bBook = apObj->cFormType == BOOK_ID;
                 unsigned int featuredStack = 0xffffffffu;
                 if (bFeatured) {
                     ObjectRefHandle hPlayer = hPlayer_2;
@@ -3848,7 +3852,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                     }
                 }
                 if (featuredStack == 0xffffffffu) {
-                    if (apObj->cFormType == 0x23) {
+                    if (apObj->cFormType == MISC_ID) {
                         ComponentArray* pComponents = static_cast<TESObjectMISC*>(apObj)->pComponents;
                         if (pComponents && pComponents->uiSize != 0) {
                             ObjectRefHandle hPlayer = hPlayer_2;
@@ -3868,7 +3872,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
                 PowerArmor::HandleAddInventoryItem(*pThisActor, apObj, aspExtra);
             if (this == TESObjectREFR_pPlayerRefr) {
                 HUDInventoryChangeMessageEvent::HandlePlayerItemAdded(apObj, *aspExtra.pPtr, auiCount);
-                if (apObj->cFormType == 0x2c) {
+                if (apObj->cFormType == AMMO_ID) {
                     BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
                     if (weapon.pObject) {
                         TESObjectWEAP::InstanceData* pWeaponData = static_cast<TESObjectWEAP::InstanceData*>(weapon.spInstanceData.pPtr);
@@ -5287,7 +5291,7 @@ public:
       : InventoryScoringFunctor(user), eCombatWeaponType(combatType),
         eWeaponType(weaponType), eBipedObject(static_cast<BIPED_OBJECT>(-1)) {
     if (useCannotWear)
-      eBipedObject = unsigned(weaponType) <= 11 ? weaponToBipedObject[weaponType] : static_cast<BIPED_OBJECT>(32);
+      eBipedObject = unsigned(weaponType) <= 11 ? weaponToBipedObject[weaponType] : static_cast<BIPED_OBJECT>(BO_WEAPON_HAND);
   }
 };
 class BSTSmallArrayHeapAllocatorCore {
@@ -6082,7 +6086,7 @@ float TESObjectREFR::Compute(void* arInfo)
     Target* t;
     {
         Guard g(in->lock);
-        t = BaseExtraList_GetExtraData((uint8_t*)in + 8, 0xc2);
+        t = BaseExtraList_GetExtraData((uint8_t*)in + 8, EXTRA_ACTOR_VALUE_STORAGE);
     }
     if (t)
     {
@@ -6150,7 +6154,7 @@ float LocalFn(Obj4006e0* self, ActorValueInfo* arInfo) {
     Entry4006e0* e;
     {
         ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0xc2);
+        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_ACTOR_VALUE_STORAGE);
     }
     if (e && e->sub18) {
         val = ActorValueStorage_GetBaseActorValue(e->sub18, arInfo);
@@ -6211,7 +6215,7 @@ float TESObjectREFR::TESObjectREFR_GetModifier(int32_t aeModifier, ValueKey* arI
     ValueExtra* extra;
     {
         BSAutoReadLock locker(&extras->lock);
-        extra = BaseExtraList_GetExtraData(reinterpret_cast<BaseExtraList*>(extras->list), 0xc2);
+        extra = BaseExtraList_GetExtraData(reinterpret_cast<BaseExtraList*>(extras->list), EXTRA_ACTOR_VALUE_STORAGE);
     }
     if (extra) {
         ValueTable* table = reinterpret_cast<ValueTable*>(extra->table);
@@ -8042,7 +8046,7 @@ void LocalFn(Obj0402cb0* self, void* apRoot) {
     void* e;
     {
         ScopedReadLock guard(&inner->lock20);
-        e = BaseExtraList_GetExtraData(inner->sub8, 0x35);
+        e = BaseExtraList_GetExtraData(inner->sub8, EXTRA_OBJECTINSTANCE);
     }
     TESObjectREFR_InitModHavok(p, apRoot, e, self->type1a == 0x41);
 }
@@ -9013,7 +9017,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
     bool bskipmarker = false;
     if (!bLoadMarkers_uValue_str && ref->parentCell && ref->parentCell->IsMarker()) {
         TESObject* cell = ref->parentCell;
-        if (cell && cell->cFormType != 0x22 && cell != pPortalMarker && cell != pRoomMarker && cell != pPlaneMarker
+        if (cell && cell->cFormType != LIGH_ID && cell != pPortalMarker && cell != pRoomMarker && cell != pPlaneMarker
             && cell != pCollisionMarker)
             bskipmarker = true;
     }
@@ -9060,7 +9064,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
             if (Actor_DoesFly(actor) && actor->combatGroup && ref->baseForm
                 && (bool)((ref->baseForm->iFormFlags >> 13) & 1)
                 && !(bool)((pSaveLoadGame->flags >> 1) & 1)
-                && !AIProcess_Get3DUpdateFlag(actor->combatGroup, 0x80)) {
+                && !AIProcess_Get3DUpdateFlag(actor->combatGroup, RESET_SKY_CELL_SKIN)) {
                 int32_t state = actor->process.GetState();
                 if (state != 3 && state != 7) {
                     actor->process.SetState(0);
@@ -9082,7 +9086,7 @@ void TESObjectREFR_UpdateReference3D(ObjectRef* ref)
 
     if (ref->parentCell && ref->parentCell->IsMarker()) {
         TESObject* cell = ref->parentCell;
-        if (cell && cell->cFormType != 0x22 && ref->Get3D())
+        if (cell && cell->cFormType != LIGH_ID && ref->Get3D())
             ref->Get3D()->SetAppCulled(!bShowMarkersGame_uValue_str);
     }
 }
@@ -9707,7 +9711,7 @@ bool LocalFn(TESObjectREFR* self, void* arstrResultString) {
     Entry40bb30* pextra;
     {
         ScopedReadLock guard(&inner->lock20);
-        pextra = BaseExtraList_GetExtraData(inner->sub8, 0xc4);
+        pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_ACTIVATE_TEXT);
     }
     if (pextra && pextra->sub18) {
         void* r = pextra->sub18->sub20.vfn40();
@@ -10781,7 +10785,7 @@ void TESObjectREFR::Enable(bool aResetInventory) {
                 pActor->ResetInventory(!pActor->ShouldRespawn());
                 if (!TestFlagBit(pActor->uiMoreFlags, 12)) {
                     BGSOutfit *pOutfit = pActor->GetNPC()->pDefOutfit;
-                    AddWornOutfitImpl(pOutfit, pParentCell ? pParentCell->cCellState != 0 : false);
+                    AddWornOutfitImpl(pOutfit, pParentCell ? pParentCell->cCellState != ::TESObjectCELL::CS_NOTLOADED : false);
                 }
             }
             break;
@@ -11227,7 +11231,7 @@ void TESObjectREFR::TESObjectREFR_MoveToStartingLocation() {
     ExtraData* pextra;
     {
         AutoReadLock locker(&list->lock);
-        pextra = list->base.BaseExtraList_GetExtraData(0xe);
+        pextra = list->base.BaseExtraList_GetExtraData(EXTRA_STARTINGPOSITION);
     }
     if (pextra) {
         TESObjectREFR_SetAngleOnReference(pextra->valueB);
@@ -11278,7 +11282,7 @@ void LocalFn(Obj040ef80* self, NiPoint3* arOutLoc) {
     Entry30* pextra;
     {
         ScopedReadLock guard(&inner->lock20);
-        pextra = BaseExtraList_GetExtraData(inner->sub8, 0xe);
+        pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_STARTINGPOSITION);
     }
     if (pextra) {
         arOutLoc->x = pextra->pt18.x;
@@ -13664,7 +13668,7 @@ enum ForEachResult {
 // Adds the item's object to the array when the item carries extra data 0x8e.
 inline void Collect(Unknown_Array*& objects, BGSInventoryItem copy)
 {
-    if (copy.HasExtra(static_cast<EXTRA_DATA_TYPE>(0x8e))) {
+    if (copy.HasExtra(static_cast<EXTRA_DATA_TYPE>(EXTRA_OUTFIT_ITEM))) {
         objects->Add(copy.pObject);
     }
 }
@@ -13730,7 +13734,7 @@ void ExtraDataList::ForEachLinkedRef(const Callback& arFunc) const {
     LinkedRefs* pextra;
     {
         ReadGuard guard(lock);
-        pextra=static_cast<LinkedRefs*>(base.GetExtraData(0x50));
+        pextra=static_cast<LinkedRefs*>(base.GetExtraData(EXTRA_LINKED_REF));
     }
     if (pextra) {
         bool continued = true;

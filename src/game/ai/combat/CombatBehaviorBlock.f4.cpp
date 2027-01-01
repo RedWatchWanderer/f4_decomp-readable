@@ -22,6 +22,7 @@
 #include "shared/CombatBehaviorAction.h"
 #include "shared/CombatBehaviorAttacker.h"
 #include "shared/CombatBehaviorContextBase.h"
+#include "types/CombatAnimation.h"
 
 // @f4 0x1410f1860  game/ai/combat/CombatBehaviorBlock.cpp:82
 namespace ns_CombatBehaviorContextBlock_Enter {
@@ -297,7 +298,7 @@ void CombatBehaviorContextBlock::Enter()
     // owning it, the pointer is read back from the stack before the release and the function is 12 bytes shorter.
     BSScopedHandleRef<Actor> spattacker(attacker.spObject);
     // Set flag bit 0 of the behavior thread when the attacker cannot execute combat animation 6.
-    if (!CombatAnimation::CanExecute(attacker.GetPointer(), (CombatAnimation::ANIM)6))
+    if (!CombatAnimation::CanExecute(attacker.GetPointer(), (CombatAnimation::ANIM)::CombatAnimation::START_BLOCK))
         CombatBehaviorController_pCurrentThread->uiFlags |= 1;
 }
 }   // namespace ns_CombatBehaviorContextBlock_Enter
@@ -2469,7 +2470,7 @@ void CombatBehaviorBlock::Exit()
     if (!(-FLT_MAX >= BlockTimer.fTargetTime)) {
         ActionInput::Data input;
         Actor* attacker = CombatHandlePtr(CombatBehaviorController_pCurrentThread->pControl->pCombatController->GetAttacker());
-        CombatAnimation::Execute(attacker, (CombatAnimation::ANIM)7, input);
+        CombatAnimation::Execute(attacker, (CombatAnimation::ANIM)::CombatAnimation::STOP_BLOCK, input);
     }
 }
 }   // namespace ns_CombatBehaviorBlock_Exit

@@ -10,6 +10,8 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/Form.h"
 #include "MemoryManager.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413f7b70  game/script/bindings/BGSTESObjectCELLBindings.cpp:30
 namespace ns_GameScript_mem_Cell_EnableFastTravel {
@@ -94,7 +96,7 @@ void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
     char* value1 = tes_2;
     uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
     if (result2 != 0) {
-        GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, 0x1);
+        GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
     }
     uint32_t value5 = auiStackID | 0xffffffff;
     TESObjectCELL_SetDetachTime_uint(apSelf, value5, 0);
@@ -1954,7 +1956,7 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Runs the target through the manager's validation steps.  src: reasoned name
 void* ValidationTarget_Validate(ValidationTarget* akVar)
 {
-    bool valid = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    bool valid = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     if (valid)
     {
         ValidationComponent* component = *BSScript_Variable_AsObjectReference(akVar);
@@ -2494,7 +2496,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectCELL, void, float>::Callback callback, float arg1,
@@ -2709,7 +2711,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_bool(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectCELL, void, bool>::Callback callback, bool arg1,
@@ -2983,7 +2985,7 @@ bool BSScript_NativeFunction6_StubHandler_CallStub_TESObjectCELL(BSScript::Varia
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3037,7 +3039,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

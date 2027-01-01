@@ -184,7 +184,7 @@ namespace hknpStreamContactSolverTypes
         {
             switch (manifold.m_manifoldType)
             {
-            case 0:
+            case ::hknpManifoldBase::TYPE_NORMAL:
                 m_maxImpulse = maxImpulse;
                 m_clipImpulseFraction = clipImpulseFraction;
                 m_friction = friction;
@@ -194,7 +194,7 @@ namespace hknpStreamContactSolverTypes
                 m_bodyFlags.setAll(bodyFlags.get());
                 m_qualityFlags = qualityFlags;
                 break;
-            case 1:
+            case ::hknpManifoldBase::TYPE_TRIGGER:
                 m_maxImpulse.setZero();
                 m_clipImpulseFraction = 0xff;
                 m_friction.setZero();
@@ -204,7 +204,7 @@ namespace hknpStreamContactSolverTypes
                 m_bodyFlags.setAll(bodyFlags.get());
                 m_qualityFlags = qualityFlags;
                 break;
-            case 2:
+            case ::hknpManifoldBase::TYPE_TOI:
                 m_maxImpulse.setZero();
                 m_clipImpulseFraction = 0xff;
                 m_friction = friction;
@@ -214,7 +214,7 @@ namespace hknpStreamContactSolverTypes
                 m_bodyFlags.setAll(bodyFlags.get());
                 m_qualityFlags = qualityFlags;
                 break;
-            case 3:
+            case ::hknpManifoldBase::TYPE_DISABLED:
                 m_maxImpulse.setZero();
                 m_clipImpulseFraction = 0xff;
                 m_friction.setZero();
@@ -906,7 +906,7 @@ __forceinline hkUint8 getModifierTypes(const BuildConfig& bcfg, const hknpManifo
     {
         modTypes |= 1;
     }
-    if (manifold.m_manifoldType == 2)
+    if (manifold.m_manifoldType == ::hknpManifoldBase::TYPE_TOI)
     {
         modTypes |= 0x10;
     }

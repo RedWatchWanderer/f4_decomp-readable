@@ -70,7 +70,7 @@ static inline bool HasKeyword(IKeywordFormBase &keywords, BGSKeyword *key) {
     return (*reinterpret_cast<const KeywordSlots *const *>(&keywords))->HasKeyword(&keywords, key, 0);
 }
 static inline TESBoundObject *Original(TESObjectREFR *ref) {
-    TESObjectREFR *placed = ref->cFormType == 0x41 ? ref : 0;
+    TESObjectREFR *placed = ref->cFormType == ACHR_ID ? ref : 0;
     return placed ? TESObjectREFR_GetOriginalObjectReference(ref) : ref->data.pObjectReference;
 }
 static inline bool CanStore(TESObjectREFR &ref) {

@@ -1,0 +1,14 @@
+// PathManagerImpl::PATH_MANAGER_STATE
+// src: PC_PDB_2019
+#pragma once
+
+namespace PathManagerImpl_PATH_MANAGER_STATE
+{
+    enum PATH_MANAGER_STATE
+    {
+        PATH_MANAGER_STATE_IDLE,
+        PATH_MANAGER_STATE_WAITING_FOR_PAUSE,
+        PATH_MANAGER_STATE_PAUSED,
+        PATH_MANAGER_STATE_WAITING_FOR_RESUME,
+    };
+}

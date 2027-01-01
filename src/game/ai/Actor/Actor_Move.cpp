@@ -12,6 +12,7 @@
 #include "types/BGSFootIkRaycastInterfaceDB.h"
 #include "enums/EffectArchetypes.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "types/hknpCharacterState.h"
 class hknpBSWorld;
 class hknpCharacterContext;
 class BSFadeNode;
@@ -397,7 +398,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
             (!Actor_ShouldBeRagdolled(self) || CV(pController)->GetBody())) {
             __declspec(align(16)) NiPoint3A refAngle;
             _mm_store_ps(&refAngle.x, _mm_load_ps(&self->data.Angle.x));
-            if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 6 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
+            if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
                 refAngle.x = 0.0f;
             MoveData md(refAngle, deltaMove, afDeltaTime, abDefer);
             if (!bPlayer) {
@@ -432,7 +433,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
             } else {
                 SubscribeControllerToWorld(*pController);
                 eResult = bhkCharacterController_Move(pController, md);
-                if (self == TESObjectREFR_pPlayerRefr && hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 5 && pController->fUnk344 < 0.5f) {
+                if (self == TESObjectREFR_pPlayerRefr && hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && pController->fUnk344 < 0.5f) {
                     NiPoint3 pos2 = self->data.Location;
                     float fWater = TESObjectREFR_GetRelevantWaterHeight(self) - 10.0f;
                     if (pos2.z < fWater) {
@@ -478,7 +479,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                 if (!bhkCharacterController_IsRBController(pController)) {
                     __declspec(align(16)) NiPoint3A rot;
                     _mm_store_ps(&rot.x, _mm_load_ps(&self->data.Angle.x));
-                    if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == 6 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
+                    if (hknpCharacterContext_getState(reinterpret_cast<hknpCharacterContext*>(pController->context)) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && MagicTarget_FindEffect(self, EffectArchetypes::JETPACK, true))
                         rot.x = 0.0f;
                     _mm_store_ps(&deltaMove.x, _mm_mul_ps(GetUpDownwardVelocity, vHk2BSScaleSC_Actor));
                     SubscribeControllerToWorld(*pController);

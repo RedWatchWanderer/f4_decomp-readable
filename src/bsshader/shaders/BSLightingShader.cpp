@@ -361,7 +361,7 @@ uint32_t BSLightingShader_SetupTechnique(BSLightingShader* pass, uint32_t auiCur
             BSLightingShader_MaterialSetupTextureFilterAniso(12);
             break;
         case 14:
-            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 10, BSGraphics_gState_pDefaultHighFreqNormalMap_m_pObject ? BSGraphics_gState_pDefaultHighFreqNormalMap_m_pObject->texture : 0, 3);
+            BSGraphics_Renderer_SetTexture_TextureAddressMode(&BSGraphics_gRenderer, 10, BSGraphics_gState_pDefaultHighFreqNormalMap_m_pObject ? BSGraphics_gState_pDefaultHighFreqNormalMap_m_pObject->texture : 0, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
             { RenderState* st; if (BSGraphics_pCurContext) st = &BSGraphics_pCurContext->state; else st = &BSGraphics_pDefaultContext->state; uint32_t* f = &st->filterMode[10]; if (*f != 0) { *f = 0; st->samplersDirty |= 0x400; } }
             break;
         case 8:

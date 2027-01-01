@@ -139,12 +139,12 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
   if (!door)
     return;
   door->IncRefCount();
-  if (door->pObjectReference->cFormType == 32 && !(door->TestFlag(23)) &&
+  if (door->pObjectReference->cFormType == DOOR_ID && !(door->TestFlag(23)) &&
       !door->GetInaccessible()) {
     if (abThresholdEntered && Actor_IsOnMount(pPlayer_2)) {
       SendHUDMessage_ShowHUDMessage(sNotAllowedToUseAutoDoorsWhileonHorse_uValue_str, 0, true, true);
     } else if (pPlayer_2->pCurrentProcess &&
-               AIProcess_GetFadeState(pPlayer_2->pCurrentProcess) != 4 &&
+               AIProcess_GetFadeState(pPlayer_2->pCurrentProcess) != AIProcess::FADE_TELEPORT_OUT &&
                (BSInputEnableManager_OtherEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 2) ||
                 !BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 0x40))) {
       bool showRollover = false;

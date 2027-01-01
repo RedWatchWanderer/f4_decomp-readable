@@ -35,6 +35,7 @@
 #include "types/NiNode.h"
 #include "types/ProjectileLaunchData.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140c650e0  game/magic/MagicCaster.cpp:1380
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -450,7 +451,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e+38f;

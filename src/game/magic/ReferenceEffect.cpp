@@ -984,7 +984,7 @@ void ReferenceEffect::GetAimVectorEndpoint(TESObjectREFR* apReference, NiPoint3&
     if (apReference)
     {
         arEndPointOut = apReference->kPosition;
-        Actor* pactor = apReference->cFormType == 0x41 ? (Actor*)apReference : 0;
+        Actor* pactor = apReference->cFormType == ACHR_ID ? (Actor*)apReference : 0;
         if (!pactor)
         {
             NiAVObject* pref3D = apReference->Get3D();

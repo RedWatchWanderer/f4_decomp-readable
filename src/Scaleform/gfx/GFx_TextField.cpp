@@ -15,6 +15,8 @@
 #include "types/Scaleform_GFx_Translator.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_Text_EditorKitBase.h"
+#include "enums/Scaleform_GFx_Text_StyleManager_States.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x14228e6b0  Scaleform/kernel/SF_RefCount.h:409
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -3467,7 +3469,7 @@ public:
     mutable int  State;
     bool IsLoadingFinished() const { return State == LoadingFinished; }
     bool IsError() const           { return State == LoadingError; }
-    void SetReady() const          { State = 0; }
+    void SetReady() const          { State = ::Scaleform::GFx::Text::StyleManager_States::Ready; }
 };
 
 class EditorKit
@@ -7558,7 +7560,7 @@ void* Scaleform_GFx_StateBag_GetTranslator(StateBag* apArg1, Object2* apArg2)
 // Fixed result: always reports four.
 int Scaleform_GFx_TextField_GetType()
 {
-    return 4;
+    return Scaleform::GFx::CharacterDef::TextField;
 }
 
 // @f4 0x142295080  Scaleform/gfx/gfx_player.h:1554

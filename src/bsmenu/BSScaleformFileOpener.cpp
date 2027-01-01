@@ -22,6 +22,7 @@
 #include "shared/VolInt.h"
 #include "NiPointer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x142114650  bsmenu/BSScaleformFileOpener.cpp:139
 extern "C" void* Scaleform_RefCountImplCore_vftable;
@@ -3351,7 +3352,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1421175b0
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         Queue.Push(apEntry);
     }
 }

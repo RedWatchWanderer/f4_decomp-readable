@@ -4329,7 +4329,7 @@ namespace BSScript
 // TESForm::As<Actor>() as the image inlines it (form type 0x41 = ACHR)
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 namespace BGSMod
@@ -4480,7 +4480,7 @@ public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
 };
 
-inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0; }
+inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; }
 
 // BSScript::Internal::CreateVarFromValue<Actor>
 BSScript::Variable BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptBasicEventHandler(Actor* apValue, BSScript::IVirtualMachine& arVM);

@@ -20,6 +20,34 @@ class ActorValueInfo;
 class ActorValue : public BSTSingletonImplicit<ActorValue>
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags
+    {
+        DEPRECATED = 2,
+        ENUMERATION = 4,
+        NO_SCRIPT_MODAV = 8,
+        CACHE = 16,
+        CACHE_PERMANENT = 32,
+        ALWAYS_CLAMP = 64,
+        IMPLICIT_BASE_0 = 1024,
+        IMPLICIT_BASE_1 = 2048,
+        IMPLICIT_BASE_100 = 4096,
+        IMPLICIT_USER_DEFINED = 8192,
+        AVAILABLE_FLAG = 16384,
+        DERIVED_ALWAYS = 32768,
+        BASE_USE_AUTOCALCED_VALUE = 0x10000,
+        MIN_ONE = 0x100000,
+        MAX_TEN = 0x200000,
+        MAX_ONE_HUNDRED = 0x400000,
+        SCALE_BY_100 = 0x800000,
+        PERCENTAGE = 0x1000000,
+        DAMAGE_MIN_ZERO = 0x2000000,
+        DAMAGE_IS_POSITIVE = 0x4000000,
+        GOD_MODE_NO_DAMAGE = 0x8000000,
+        DOES_NOT_RECOVER = 0x10000000,
+        HARDCODED = -2147483648,
+    };
+
     enum AVType : int;
 
     static const ActorValueInfo* RemapActorValueIndex(int aiIndex);   // 0x14069b3a0

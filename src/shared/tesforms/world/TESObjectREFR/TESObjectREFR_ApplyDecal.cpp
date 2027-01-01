@@ -261,9 +261,9 @@ void TESObjectREFR::ApplyDecal()
 {
     BSAutoMemContext kMemContext(0x21);
 
-    BGSTextureSet* ptexset = (GetObjectReference() && GetObjectReference()->cFormType == 9)
+    BGSTextureSet* ptexset = (GetObjectReference() && GetObjectReference()->cFormType == TXST_ID)
         ? static_cast<BGSTextureSet*>(GetObjectReference())
-        : (GetObjectReference() && GetObjectReference()->cFormType == 0x33)
+        : (GetObjectReference() && GetObjectReference()->cFormType == PROJ_ID)
             ? static_cast<BGSProjectile*>(GetObjectReference())->decalTextureSet
             : 0;
     if (ptexset)
@@ -279,7 +279,7 @@ void TESObjectREFR::ApplyDecal()
             NiPoint3A direction;
             if (data.pObjectReference)
             {
-                if (data.pObjectReference->cFormType == 9)
+                if (data.pObjectReference->cFormType == TXST_ID)
                 {
                     direction.x = rot.m_pEntry[1].v.x;
                     direction.y = rot.m_pEntry[1].v.y;
@@ -294,7 +294,7 @@ void TESObjectREFR::ApplyDecal()
                     rot.m_pEntry[2].v.y = direction.y;
                     rot.m_pEntry[2].v.z = direction.z;
                 }
-                else if (data.pObjectReference->cFormType == 0x33)
+                else if (data.pObjectReference->cFormType == PROJ_ID)
                 {
                     // Rows 1 and 0 are negated in place; this statement order reproduces the game's code.
                     rot.m_pEntry[1].v.y = -rot.m_pEntry[1].v.y;

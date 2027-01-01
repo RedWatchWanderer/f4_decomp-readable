@@ -98,7 +98,7 @@ struct CreatedFormPtr {
     TESForm *ptr;
     CreatedFormPtr(const CreatedFormPtr &rhs) : ptr(rhs.ptr) {
         TESForm *form = rhs.ptr;
-        if (form && TESForm_IsCreated(form) && form->cFormType == 48)
+        if (form && TESForm_IsCreated(form) && form->cFormType == ALCH_ID)
             BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager->IncrementRef(static_cast<AlchemyItem *>(form));
     }
 };

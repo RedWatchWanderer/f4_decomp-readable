@@ -28,6 +28,8 @@
 #include "types/BGSDirectionalAmbientLightingColors.h"
 #include "types/TESModel.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14048bd70  shared/tesforms/world/TESWeather.cpp:412
 uint32_t WeatherUtils_AverageColors(uint32_t auiColor1, uint32_t auiColor2)
@@ -268,7 +270,7 @@ TESWeather* TESWeather::TESWeather_ctor()
         component += sizeof(BGSDirectionalAmbientLightingColors);
     } while (--remaining >= 0);
     TESModel_ctor(&this->Aurora);
-    this->cFormType = 0x39;
+    this->cFormType = WTHR_ID;
     TESWeather_InitializeData(this);
     return this;
 }
@@ -1833,7 +1835,7 @@ enum class ENUM_FORM_ID;
 // src: TESWeather factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESWeatherFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x39);
+    return static_cast<ENUM_FORM_ID>(WTHR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESWeather_57_GetFormID
 
@@ -1889,7 +1891,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESWeather factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESWeatherFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLDDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectCategory
 
@@ -1913,7 +1915,7 @@ enum class OBJECT_TYPE;
 // src: TESWeather factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESWeatherFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x37);
+    return static_cast<OBJECT_TYPE>(OBJECT_WEATHER);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectType
 

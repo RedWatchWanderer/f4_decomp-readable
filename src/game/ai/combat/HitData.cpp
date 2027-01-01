@@ -37,6 +37,10 @@
 #include "types/ExtraDataList.h"
 #include "enums/BSContainer.h"
 #include "BSHandleRefObject.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/HitData_Flag.h"
+#include "enums/STAGGER_MAGNITUDE.h"
+#include "types/BGSEntryPoint.h"
 
 // @f4 0x140fbdd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HitData_lambda_3917b636_operator_call {
@@ -320,7 +324,7 @@ struct HitData
 
 void HitData::HitData_ClearData()
 {
-    eDamageLimb = -1;
+    eDamageLimb = BGSBodyPartDefs::LIMB_NONE;
     p90 = 0;
     p98 = 0;
     pa0 = 0;
@@ -1129,7 +1133,7 @@ void HitData::InitializeExplosionData(
     Actor *apExplosionOwner, Actor *apTarget,
     const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, BGSExplosion &arExplosion,
     float afDamage, float afPower) {
-  uiFlags |= 0x100000;
+  uiFlags |= HitData_Flag::HD_EXPLOSION;
   if (apExplosionOwner)
     hAggressor = apExplosionOwner->GetActorHandle();
   if (apTarget)
@@ -1148,7 +1152,7 @@ void HitData::InitializeExplosionData(
   if (apExplosionOwner && apExplosionOwner == TESObjectREFR_pPlayerRefr)
     BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x63,
                                     apExplosionOwner, &Weapon, &fHealthDamage);
-  BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x7c, apTarget,
+  BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)::BGSEntryPoint::MOD_INCOMING_EXPLOSION_DAMAGE, apTarget,
                                   &fHealthDamage);
   AdjustAttackDamage();
   fHealthDamage += fcritDamageHealth;
@@ -1180,11 +1184,11 @@ struct HitData
 
 void HitData::SetAllDamageToZero()
 {
-	uiFlags = uiFlags & 0xfffffe07;
+	uiFlags = uiFlags & ~(HitData_Flag::HD_CRITICAL | HitData_Flag::HD_CRITICAL_ON_DEATH | HitData_Flag::HD_FATAL | HitData_Flag::HD_DISMEMBER_LIMB | HitData_Flag::HD_EXPLODE_LIMB | HitData_Flag::HD_CRIPPLE_LIMB);
 	u90 = 0;
 	fTargetedLimbDamage = 0;
 	ua4 = 0;
-	eStagger = 0;
+	eStagger = STAGGER_NONE;
 }
 }   // namespace ns_HitData_SetAllDamageToZero
 
@@ -1588,7 +1592,7 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
     float result = 0.0f;
     if (bCritical)
     {
-        uiFlags |= 8;
+        uiFlags |= HitData_Flag::HD_CRITICAL;
         if (pWeapon != nullptr)
         {
             float mult = (pInstanceData != nullptr) ? pInstanceData->criticalMultiplier : pWeapon->criticalMultiplier;
@@ -1601,9 +1605,9 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
                     ? (((pInstanceData->flags >> 8) & 1) != 0)
                     : (((pWeapon->flags2a8 >> 8) & 1) != 0);
                 if (significant)
-                    uiFlags |= 0x10;
+                    uiFlags |= HitData_Flag::HD_CRITICAL_ON_DEATH;
                 else
-                    uiFlags &= ~0x10u;
+                    uiFlags &= ~HitData_Flag::HD_CRITICAL_ON_DEATH;
                 pCriticalEffect = (pInstanceData != nullptr) ? pInstanceData->criticalEffect : pWeapon->criticalEffect;
             }
         }
@@ -2285,7 +2289,7 @@ void HitData::MultLimbDamage()
     NiPointerActor target = sptarget;
     if (target.pObject)
     {
-        if (eDamageLimb != 0xFFFFFFFFu)
+        if (eDamageLimb != BGSBodyPartDefs::LIMB_NONE)
         {
             BGSBodyPartData* data = Actor_GetBodyPartData(target.pObject);
             if (data)

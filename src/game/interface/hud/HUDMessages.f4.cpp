@@ -18,6 +18,7 @@
 #include "types/ShowingFeaturedItemVaultBoyEvent.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDMessageDisplayDataEvent.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a3dae0  game/interface/hud/HUDMessages.cpp:28
 #pragma push_macro("SF_INLINE")
@@ -591,7 +592,7 @@ public:
             pObjectInterface->ObjectRelease(this, mValue.pData);
             pObjectInterface = 0;
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     bool IsManagedValue() const { return (Type >> 6) & 1; }

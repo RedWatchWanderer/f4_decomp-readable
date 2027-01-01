@@ -5,6 +5,7 @@
 #include <memory>
 #include <stdexcept>
 #include "shared/Input.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14262e010
 namespace ns_bnet_UgcFlagRequest_ctor {
@@ -78,7 +79,7 @@ struct UgcFlagRequest : bnet_HttpRequest_ctor_bnet_std::Request {
 
 // src: RTTI
 UgcFlagRequest::UgcFlagRequest(const void* auth, const void* host, const void* contentId, const void* message, int abuseType, const void* extra)
-    : Request(6, host, "/ugc-content/flag", 1, extra, false)
+    : Request(::bnet::Ugc, host, "/ugc-content/flag", 1, extra, false)
 {
     *reinterpret_cast<void***>(this) = bnet_UgcFlagRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey();

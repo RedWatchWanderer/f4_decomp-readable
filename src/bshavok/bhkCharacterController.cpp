@@ -1895,7 +1895,7 @@ extern float fBS2HkScaleSC_bhkCharacterController;
 void bhkCharacterController::Jump(float afHeight)
 {
 	float v0 = fBS2HkScaleSC_bhkCharacterController;
-	eWantState = 1;
+	eWantState = hknpCharacterState::HK_CHARACTER_JUMPING;
 	fJumpHeight = v0 * afHeight;
 }
 }   // namespace ns_bhkCharacterController_Jump
@@ -3726,10 +3726,10 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* apW
 // @f4 0x141d9dd30  bshavok/bhkCharacterController.cpp:2875
 bool bhkCharacterController_CheckLayerPenetration(int aeLayer)
 {
-    if (aeLayer == 4 || aeLayer == 5 || aeLayer == 6 || aeLayer == 7 ||
-        aeLayer == 10 || aeLayer == 11 || aeLayer == 12 ||
-        aeLayer == 16 || aeLayer == 17 ||
-        aeLayer == 22 || aeLayer == 23 || aeLayer == 24 || aeLayer == 29)
+    if (aeLayer == L_CLUTTER || aeLayer == L_WEAPON || aeLayer == L_PROJECTILE || aeLayer == L_SPELL ||
+        aeLayer == L_PROPS || aeLayer == L_WATER || aeLayer == L_TRIGGER ||
+        aeLayer == L_CLOUDTRAP || aeLayer == L_GROUND ||
+        aeLayer == L_ACTORZONE || aeLayer == L_PROJECTILEZONE || aeLayer == L_GASTRAP || aeLayer == L_CLUTTER_LARGE)
     {
         return false;
     }

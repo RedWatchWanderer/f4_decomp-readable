@@ -11,6 +11,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/PACKAGE_DATA.h"
 #include "types/PackageLocation.h"
+#include "enums/PTYPE.h"
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
@@ -213,7 +214,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
 
     if (spTarget)
     {
-        Actor* pTargetActor = spTarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spTarget)) : 0;
+        Actor* pTargetActor = spTarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spTarget)) : 0;
         if (pTargetActor && !(PackData.iPackFlags & 0x800))
         {
             if (Actor_IsFollowing(apActor))
@@ -231,7 +232,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
                 if (bAddFollower)
                     Actor_AddFollower(pTargetActor, apActor, GetPackageRadiusActorToRefTarget(apActor, false));
             }
-            else if (PackData.cPackType == 2 && pTargetActor != pPlayer)
+            else if (PackData.cPackType == PTYPE_ESCORT && pTargetActor != pPlayer)
             {
                 Actor_AddFollower(apActor, pTargetActor, GetPackageRadiusActorToRefTarget(apActor, false));
             }

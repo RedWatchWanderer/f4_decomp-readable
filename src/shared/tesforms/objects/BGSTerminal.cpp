@@ -22,6 +22,10 @@
 #include "enums/OBJECT_TYPE.h"
 #include "enums/PACKAGE_OBJECT_TYPE.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/BGSTerminal_MenuItem_Flag.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x140306cf0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -239,13 +243,13 @@ int BGSTerminal_MenuItem_GetResultType(const FlagsHolder* holder)
 {
     uint8_t flags = holder->flags;
     if (flags & 4)
-        return 2;
+        return BGSTerminal_MenuItem_Flag::TMIFLAG_SUBMENU;
     if (flags & 8)
-        return 3;
+        return BGSTerminal_MenuItem_Flag::TMIFLAG_TEXT;
     if (flags & 0x10)
-        return 4;
+        return BGSTerminal_MenuItem_Flag::TMIFLAG_IMAGE;
     if (flags & 0x20)
-        return 5;
+        return BGSTerminal_MenuItem_Flag::TMIFLAG_HOLOTAPE;
     return -1;
 }
 
@@ -964,7 +968,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
     else
     {
         if (bplayerActivated)
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActionRef->process, apActionRef, 7, 0x78, apItemActivated, 0, false, false, false, false);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActionRef->process, apActionRef, DT_MISCELLANEOUS, DST_MISC_PLAYER_ACTIVATE_TERMINALS, apItemActivated, 0, false, false, false, false);
 
         if (plock && (plock->cFlags & 1) && (bplayerActivated || !TESObjectREFR_IsAnOwner(apItemActivated, apActionRef, true, 0)))
         {
@@ -2355,7 +2359,7 @@ enum class ENUM_FORM_ID;
 // src: BGSTerminal factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSTerminalFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x37);
+    return static_cast<ENUM_FORM_ID>(TERM_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSTerminal_55_GetFormID
 
@@ -2452,7 +2456,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSTerminal factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSTerminalFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTerminal_55_116_3_GetObjectCategory
 

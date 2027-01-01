@@ -25,6 +25,7 @@
 #include "types/BGSScene.h"
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14059cc60  shared/tesforms/character/BGSSceneActionTimer.cpp:94
 namespace ns_BGSSceneActionTimer_ctor {
@@ -2440,7 +2441,7 @@ namespace
             {
                 uint32_t uiTimerValue = uiTimer;
 
-                if (arkStorage.Write(uiTimerValue) == 0)
+                if (arkStorage.Write(uiTimerValue) == ::BSStorageDefs::NONE)
                     return true;
             }
         }

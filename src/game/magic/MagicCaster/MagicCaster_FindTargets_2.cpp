@@ -441,7 +441,7 @@ extern bool Actor_GetGhost(const Actor *self);
 // @f4-second-body 0x140c68790
 BSContainer::ForEachResult MagicCaster_FindTargetsInAreaFunctor_operator_call(MagicCaster::FindTargetsInAreaFunctor &visitor,
                                          TESObjectREFR *apObject) {
-    NiPointer<Actor> actor(apObject->cFormType == 0x41 ? static_cast<Actor *>(apObject) : 0);
+    NiPointer<Actor> actor(apObject->cFormType == ACHR_ID ? static_cast<Actor *>(apObject) : 0);
     MagicTarget *target = (*reinterpret_cast<ReferenceDispatch **>(apObject))->GetMagicTarget(apObject);
     const bool isCaster = actor && actor.m_pObject == visitor.pActorCaster;
     if (target && !isCaster && target != visitor.pTarget &&

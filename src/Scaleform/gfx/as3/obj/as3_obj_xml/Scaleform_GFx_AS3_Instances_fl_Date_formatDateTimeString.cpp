@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <math.h>
+#include "enums/Scaleform_MsgFormat_Sink_DataType.h"
 extern const char *Scaleform_GFx_AS3_Instances_fl_Date_DayNames[];
 extern const char *Scaleform_GFx_AS3_Instances_fl_Date_MonthNames[];
 namespace Scaleform {
@@ -12,7 +13,7 @@ public:
     char *Buf;
     size_t Size;
     Sink(char *b, size_t n) {
-      Type = 2;
+      Type = Scaleform::MsgFormat_Sink_DataType::tDataPtr;
       Buf = b;
       Size = n;
     }
@@ -22,7 +23,7 @@ public:
       Buffer(char *p, size_t l) : ptr(p), len(l) {}
     };
     Sink(const Buffer &str) {
-      Type = 2;
+      Type = Scaleform::MsgFormat_Sink_DataType::tDataPtr;
       Buf = str.ptr;
       Size = str.len;
     }

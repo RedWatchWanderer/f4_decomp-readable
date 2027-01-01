@@ -21,6 +21,8 @@
 #include "Actor.h"
 #include "NiPointer.h"
 #include "shared/CombatBehaviorAction.h"
+#include "enums/ACTOR_STANCE.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411bc330  game/ai/combat/CombatBehaviorUseCover.cpp:813
 namespace ns_CombatBehaviorContextCover_CalculateSuppressiveFireScore {
@@ -2206,9 +2208,9 @@ public:
 	virtual void Start();
 
 	void AddPathController(CombatPathController* apController);
-	bool IsDoneState() const { return eState == 5 || eState == 6; }
-	bool IsDone() const { return eState == 5 || eState == 6; }
-	bool IsFailed() const { return eState == 6; }
+	bool IsDoneState() const { return eState == ::CombatPath::COMPLETED || eState == ::CombatPath::FAILED; }
+	bool IsDone() const { return eState == ::CombatPath::COMPLETED || eState == ::CombatPath::FAILED; }
+	bool IsFailed() const { return eState == ::CombatPath::FAILED; }
 
 	uint32_t hActor_iBits;
 	uint32_t eState;
@@ -2285,7 +2287,7 @@ public:
 void CombatBehaviorChangeCoverPosition::Update()
 {
 	spPath->Update();
-	if (spPath->eState == 8)
+	if (spPath->eState == ::CombatPath::BUILT)
 	{
 		ActorSmartPtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pTree->pController->GetAttacker());
 		CombatBehaviorContextCover* pContext = CombatBehaviorController_pCurrentThread->GetCurrentObject().Get<CombatBehaviorContextCover>();
@@ -3505,10 +3507,10 @@ struct CombatCoverLocation {
   int eActorStance;
   bool attacking() const {
     switch (eActorStance) {
-    case 2:
-    case 3:
-    case 4:
-    case 5:
+    case STANCE_COVER_VERY_LOW:
+    case STANCE_COVER_LOW:
+    case STANCE_COVER_MID:
+    case STANCE_COVER_HIGH:
       return true;
     default:
       return false;

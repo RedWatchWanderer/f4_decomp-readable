@@ -9,6 +9,7 @@
 #include "shared/FormFactoryBase.h"
 #include "types/FORM.h"
 #include "types/ScrapHeap.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140563bb0  shared/tesforms/character/BGSEquipSlot.cpp:52
 namespace ns_BGSEquipSlot_ClearData {
@@ -674,7 +675,7 @@ class BGSEquipSlot : public TESForm {
 public:
     virtual ~BGSEquipSlot();
     BGSEquipSlot() {
-        cFormType = 124;
+        cFormType = EQUP_ID;
         uiFlags = 0;
         pConditionActorValue = nullptr;
     }

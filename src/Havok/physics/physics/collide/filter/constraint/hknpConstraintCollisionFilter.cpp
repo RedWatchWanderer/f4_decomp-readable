@@ -14,6 +14,7 @@
 #include "shared/hkPtrAndInt.h"
 #include "shared/hkSlot.h"
 #include "shared/hkSignal.h"
+#include "types/hknpCollisionFilter.h"
 
 // @f4 0x14176a8b0  Havok/physics/physics/collide/filter/constraint/hknpConstraintCollisionFilter.cpp:15
 namespace ns_hknpConstraintCollisionFilter_ctor_hknpCollisionFilter {
@@ -32,7 +33,7 @@ hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionF
 {
 	hknpPairCollisionFilter_ctor_hknpCollisionFilter(apThis);
 	apThis->pVtable = hknpConstraintCollisionFilter_vftable;
-	apThis->m_type = 1;
+	apThis->m_type = hknpCollisionFilter::TYPE_CONSTRAINT;
 	apThis->m_subscribedWorld = 0;
 	return apThis;
 }

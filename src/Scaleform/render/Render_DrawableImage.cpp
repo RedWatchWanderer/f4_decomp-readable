@@ -15,6 +15,9 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_DrawableImage.h"
 #include "types/Scaleform_Render_ImageBase.h"
+#include "enums/Scaleform_Render.h"
+#include "enums/Scaleform_Render_ContextImpl_Context_CaptureMode.h"
+#include "enums/Scaleform_Render_DICommandType.h"
 
 // @f4 0x1422d0be0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_ImageBase_ctor_Render_DrawableImage {
@@ -11426,7 +11429,7 @@ void Scaleform_Render_DrawableImageContext_ExecuteNextCapture(DrawableImageConte
 {
     void* ptr = holder->RContext;
     if (ptr != 0)
-        Scaleform_Render_ContextImpl_Context_NextCapture(ptr, notify, 0);
+        Scaleform_Render_ContextImpl_Context_NextCapture(ptr, notify, Scaleform::Render::ContextImpl::Context_CaptureMode::Capture_Immediate);
 }
 }   // namespace ns_Scaleform_Render_DrawableImageContext_ExecuteNextCapture
 
@@ -11725,7 +11728,7 @@ public:
 // src: PC_PDB_2019 0x1422d9d60
 unsigned int DrawableImage::GetMipmapCount() const
 {
-    return 6;
+    return ::Scaleform::Render::ImageBase::Type_DrawableImage;
 }
 
 } // namespace Render
@@ -12633,14 +12636,14 @@ Scaleform::Render::Texture* Scaleform_Render_DrawableImage_GetTexture(Scaleform:
 // Fixed result: always reports four.
 int Scaleform_Render_DICommand_ApplyFilter_GetType()
 {
-    return 4;
+    return Scaleform::Render::DICommandType_ApplyFilter;
 }
 
 // @f4 0x1422da530  Scaleform/render/Render_DrawableImage_Queue.h:423
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_Render_DICommand_Clear_GetType()
 {
-    return 3;
+    return Scaleform::Render::DICommandType_Clear;
 }
 
 // @f4 0x1422da540  Scaleform/render/Render_DrawableImage_Queue.h:628
@@ -12648,14 +12651,14 @@ int Scaleform_Render_DICommand_Clear_GetType()
 // a constant accessor returning 8.
 int Scaleform_Render_DICommand_ColorTransform_GetType()
 {
-    return 8;
+    return Scaleform::Render::DICommandType_ColorTransform;
 }
 
 // @f4 0x1422da550  Scaleform/render/Render_DrawableImage_Queue.h:650
 // Returns the command type of a compare command.
 int Scaleform_Render_DICommand_Compare_GetType()
 {
-    return 9;
+    return Scaleform::Render::DICommandType_Compare;
 }
 
 // @f4 0x1422da560  Scaleform/render/Render_DrawableImage_Queue.h:565
@@ -12664,7 +12667,7 @@ int Scaleform_Render_DICommand_Compare_GetType()
 // Returns the DICommandType constant for a texture-creation command.
 unsigned int Scaleform_Render_DICommand_CopyChannel_GetType()
 {
-    return 6u;
+    return Scaleform::Render::DICommandType_CopyChannel;
 }
 
 // @f4 0x1422da570  Scaleform/render/Render_DrawableImage_Queue.h:592
@@ -12683,7 +12686,7 @@ DICommandType DICommand_CopyPixels::GetType() const { return CopyPixels; }
 // Returns the DICommandType enum value for a filled-rectangle command.
 int Scaleform_Render_DICommand_CreateTexture_GetType()
 {
-    return 2;
+    return Scaleform::Render::DICommandType_CreateTexture;
 }
 
 // @f4 0x1422da590  Scaleform/render/Render_DrawableImage_Queue.h:537
@@ -12739,7 +12742,7 @@ DICommandType DICommand_GetColorBoundsRect::GetType() const
 // src: PC_PDB_2019 0x1422da5b0
 int Scaleform_Render_DICommand_FloodFill_GetType()
 {
-    return 0xb;
+    return Scaleform::Render::DICommandType_FloodFill;
 }
 
 // @f4 0x1422da5c0  Scaleform/render/Render_DrawableImage_Queue.h:709
@@ -12766,7 +12769,7 @@ DICommandType DICommand_GetPixel32::GetType() const { return GetPixel32; }
 // Returns the DICommandType value 14 (DICommand_HitTest's command type).
 int Scaleform_Render_DICommand_GetPixels_GetType()
 {
-    return 14;
+    return Scaleform::Render::DICommandType_GetPixels;
 }
 
 // @f4 0x1422da5f0  Scaleform/render/Render_DrawableImage_Queue.h:773
@@ -12775,7 +12778,7 @@ int Scaleform_Render_DICommand_GetPixels_GetType()
 // src: PC_PDB_2019 0x1422da5f0
 int Scaleform_Render_DICommand_Histogram_GetType()
 {
-    return 15;
+    return Scaleform::Render::DICommandType_Histogram;
 }
 
 // @f4 0x1422da600  Scaleform/render/Render_DrawableImage_Queue.h:813
@@ -12783,7 +12786,7 @@ int Scaleform_Render_DICommand_Histogram_GetType()
 // constant for the noise draw command (value 0x10).
 int Scaleform_Render_DICommand_HitTest_GetType()
 {
-    return 0x10;
+    return Scaleform::Render::DICommandType_HitTest;
 }
 
 // @f4 0x1422da610  Scaleform/render/Render_DrawableImage_Queue.h:835
@@ -13155,7 +13158,7 @@ void Scaleform_Render_DrawableImageContext_OnNextCapture(DrawableImageContext* a
 {
     if (apArg1->pNext != 0)
     {
-        Scaleform_Render_ContextImpl_Context_NextCapture(apArg1->pNext, notify, 0);
+        Scaleform_Render_ContextImpl_Context_NextCapture(apArg1->pNext, notify, Scaleform::Render::ContextImpl::Context_CaptureMode::Capture_Immediate);
     }
     if (apArg1->TreeRootKillList_Data_Size != 0)
     {
@@ -13754,13 +13757,13 @@ void* DrawableImage::getMappedData()
         {
             if (mc0->Data != 0)
             {
-                if ((Scaleform_Render_FenceImpl_IsPending(mc0->Data, 1)) != 0)
+                if ((Scaleform_Render_FenceImpl_IsPending(mc0->Data, Scaleform::Render::FenceType_Fragment)) != 0)
                 {
                     if (mc0->HasData != 0)
                     {
                         if (mc0->Data != 0)
                         {
-                            Scaleform_Render_FenceImpl_WaitFence(mc0->Data, 1);
+                            Scaleform_Render_FenceImpl_WaitFence(mc0->Data, Scaleform::Render::FenceType_Fragment);
                         }
                     }
                 }

@@ -59,6 +59,7 @@
 #include "types/BSNavmesh.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1408ab830  game/ai/combat/CombatCoveredPath.cpp:654
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -2243,7 +2244,7 @@ bool CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>::GetNode
             q.point = sum;
             q.radius = request->ActorAttributes.fRadius;
             LocationQueryRef ref = {&q};
-            if (BSTArray_ForEach_lambda_2ebd2f63(request->spSearchArea, ref) != 1)
+            if (BSTArray_ForEach_lambda_2ebd2f63(request->spSearchArea, ref) != ::BSContainer::Continue)
               continue;
           }
 

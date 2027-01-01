@@ -6,6 +6,7 @@
 #include "shared/IProcedureTreeExecState.h"
 #include "shared/HandleManager.h"
 #include "TESForm.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406e2450  shared/ai/BGSProcedureGuard.cpp:483
 class Actor;
@@ -308,7 +309,7 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
 {
     Actor* guard = &arContext.rParams.rActor;
     AIProcess* pproc = guard->currentProcess;
-    if (!pproc || Actor_GetProcessLevel(guard) != 0 || !pWarnAndAttackArea->IsInSameSpaceAs(guard))
+    if (!pproc || Actor_GetProcessLevel(guard) != PROCESS_TYPE_HIGH || !pWarnAndAttackArea->IsInSameSpaceAs(guard))
         return;
 
     PackageTarget* pmodifiedSuspicion = pSuspiciousOf;

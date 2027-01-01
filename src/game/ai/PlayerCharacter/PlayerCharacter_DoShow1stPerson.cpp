@@ -387,7 +387,7 @@ void PlayerCharacter::DoShow1stPerson(bool abFirstPerson)
 
     CachedValues* pCachedValues = pCurrentProcess->pCachedValues;
     if (pCachedValues != nullptr)
-        pCachedValues->iFlags &= ~0x200u;
+        pCachedValues->iFlags &= ~CachedValues::CVF_EYE_LEVEL;
 
     for (unsigned int i = 0; i < 4; ++i)
     {

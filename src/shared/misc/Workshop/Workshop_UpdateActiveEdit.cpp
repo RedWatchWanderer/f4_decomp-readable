@@ -1919,7 +1919,7 @@ static inline bool workshopIs3DLoaded(const TESObjectREFR *apRef) {
 }
 
 static inline Actor *workshopAsActor(TESObjectREFR *apRef) {
-    return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
 }
 
 struct WorkshopItemGrabbedEvent {
@@ -2095,7 +2095,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
       return;
     }
     TESBoundObject *baseObj = (spref->data).pObjectReference;
-    if ((baseObj != 0) && (baseObj->cFormType == 0x20)) {
+    if ((baseObj != 0) && (baseObj->cFormType == DOOR_ID)) {
       NavMeshObstacleManager_OnDoorRemove((NavMeshObstacleManager*)(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager), spref);
     }
     if (TESObjectREFR_IsSpline(spref)) {
@@ -2275,7 +2275,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
           if (WorkshopStackedItemParentObject_pForm != (BGSKeyword *)0x0) {
             TESObjectREFR_SetLinkedRef(pChildRef, 0, WorkshopStackedItemParentObject_pForm);
           }
-          TESObjectREFR *const actorRef = pChildRef->cFormType == 0x41 ? pChildRef : nullptr;
+          TESObjectREFR *const actorRef = pChildRef->cFormType == ACHR_ID ? pChildRef : nullptr;
           pBaseObj = actorRef ? TESObjectREFR_GetOriginalObjectReference(pChildRef) : pChildRef->data.pObjectReference;
           uBaseFormID = pBaseObj->iFormID;
           BSCRC32_GenerateCRC_2(&uHashCRC, uBaseFormID, 0);

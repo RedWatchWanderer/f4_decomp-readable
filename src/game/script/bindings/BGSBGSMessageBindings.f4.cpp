@@ -18,6 +18,8 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x1413af080  game/script/bindings/BGSBGSMessageBindings.cpp:61
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -233,7 +235,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         if (text)
             MemoryManager::Instance().Deallocate(text, false);
     } else {
-        LogFormError(apSelf, "contains an invalid message format string and so will not have numbers inserted", apVM, auiStackID, static_cast<BSScript::ErrorLogger::Severity>(2));
+        LogFormError(apSelf, "contains an invalid message format string and so will not have numbers inserted", apVM, auiStackID, static_cast<BSScript::ErrorLogger::Severity>(::BSScript::ErrorLogger::ERR_ERROR));
     }
 
     if (apSelf->Flags & 1) {
@@ -254,7 +256,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         IMessageBoxCallback* callback = memory ? new (memory) ScriptMessageBoxCallback(apVM, auiStackID) : 0;
         MessageMenuManager* manager = BSTSingletonSDMBase_pinstanceS_MessageMenuManager;   // Q14: the menu manager, kept for the bytes (the PDB lists no such local)
-        manager->Create_VariableButtons("", smessage.QString(), callback, static_cast<WARNING_TYPES>(0x1a), kbuttonText, true, false);
+        manager->Create_VariableButtons("", smessage.QString(), callback, static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), kbuttonText, true, false);
     } else {
         if (smessage.QLength())
             SendHUDMessage::ShowHUDMessage(smessage.QString(), 0, true, true);

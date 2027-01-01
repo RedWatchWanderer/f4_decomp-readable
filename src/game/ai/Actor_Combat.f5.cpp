@@ -20,6 +20,9 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "shared/ActorStance.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/BIPED_OBJECT.h"
+#include "enums/WEAPON_TYPE.h"
+#include "types/ImageSpaceModifierInstance.h"
 
 // @f4 0x140dfd890  game/ai/Actor_Combat.cpp:2712
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -785,9 +788,9 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
     BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> spBipedTrue = GetBiped(true);
 
     if (spBipedFalse.pPtr)
-        spBipedFalse->SetBipObjectGraphVar(static_cast<BIPED_OBJECT>(0x29), FixedStrings_strWeaponCharge, (int)uiAmmoCount);
+        spBipedFalse->SetBipObjectGraphVar(static_cast<BIPED_OBJECT>(BO_WEAPON_GUN), FixedStrings_strWeaponCharge, (int)uiAmmoCount);
     if (spBipedTrue.pPtr && spBipedTrue != spBipedFalse)
-        spBipedTrue->SetBipObjectGraphVar(static_cast<BIPED_OBJECT>(0x29), FixedStrings_strWeaponCharge, (int)uiAmmoCount);
+        spBipedTrue->SetBipObjectGraphVar(static_cast<BIPED_OBJECT>(BO_WEAPON_GUN), FixedStrings_strWeaponCharge, (int)uiAmmoCount);
 
     if (bFlag3)
         ActorSounds::RefreshWeaponIdleSound(*this, arWeapon, aEquipIndex);
@@ -814,7 +817,7 @@ unsigned int Actor::UseAmmo(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, B
     unsigned int uiUsedCount = uiSelectedCount - uiAmmoCount;
     if (buseAmmo && (int)uiUsedCount > 0)
     {
-        float fAmmoHealth = pammo->cFormType == 0x2c ? (float)static_cast<TESAmmo*>(pammo)->data_uiHealth : 0.0f;   // kFormType
+        float fAmmoHealth = pammo->cFormType == AMMO_ID ? (float)static_cast<TESAmmo*>(pammo)->data_uiHealth : 0.0f;   // kFormType
         if (fAmmoHealth > 0.0f)
         {
             const BGSInventoryItem* pammoInvItem = GetInventoryItem(pammo);
@@ -1820,7 +1823,7 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
         }
 
         if (currentWeapon.pObject && !apProjectile) {
-            if (static_cast<TESObjectWEAP *>(currentWeapon.pObject)->eType != 9) {
+            if (static_cast<TESObjectWEAP *>(currentWeapon.pObject)->eType != WEAPON_GUN) {
                 CastEnchantmentClosure castenchfunc = {this, aEquipIndex, apTarget, currentWeapon};
                 if (pInventoryList) {
                     EnchantmentItem *penchantment = 0;
@@ -1854,7 +1857,7 @@ void Actor::CombatHit(Actor *apTarget, BGSEquipIndex aEquipIndex, Projectile *ap
                     ImageSpaceModifierInstanceForm *pimod =
                         ImageSpaceModifierInstanceForm::Trigger(CombatGunButtImageSpaceModifier_DO_pForm, 1.0f, 0);
                     if (pimod)
-                        pimod->uiFlags |= 8;
+                        pimod->uiFlags |= ImageSpaceModifierInstance::MENU_IMOD;
                 }
             }
         }

@@ -23,6 +23,8 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "BSHandleRefObject.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x141421910  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
@@ -153,7 +155,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, AddIte
 AddItemFunctorFactory* AddItemFunctorFactory_Construct(AddItemFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_AddItemFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x13, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_ADD_ITEM, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_AddItemFunctor_19_ctor
@@ -174,7 +176,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, ApplyH
 ApplyHavokImpulseFunctorFactory* ApplyHavokImpulseFunctorFactory_Construct(ApplyHavokImpulseFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ApplyHavokImpulseFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x10, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_APPLY_HAVOK_IMPULSE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ApplyHavokImpulseFunctor
@@ -195,7 +197,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, ClearD
 ClearDestructionFunctorFactory* ClearDestructionFunctorFactory_Construct(ClearDestructionFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ClearDestructionFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x1b, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_CLEAR_DESTRUCTION, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ClearDestructionFunctor
@@ -216,7 +218,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Damage
 DamageObjectFunctorFactory* DamageObjectFunctorFactory_Construct(DamageObjectFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DamageObjectFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x2, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_DAMAGE_OBJECT, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_DamageObjectFunctor
@@ -237,7 +239,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Delete
 DeleteFunctorFactory* DeleteFunctorFactory_Construct(DeleteFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DeleteFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x5, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_DELETE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_ctor
@@ -258,7 +260,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Disabl
 DisableFunctorFactory* DisableFunctorFactory_Construct(DisableFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DisableFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x4, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_DISABLE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DisableFunctor_4_ctor
@@ -277,7 +279,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t type, DelayFunctorF
 DelayFunctorFactory* GameScript_ConcreteDelayFunctorFactory_ctor(DelayFunctorFactory* factory)
 {
     factory->dispatch = GameScript_ConcreteDelayFunctorFactory_vftable_DropObjectFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(12, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_DROP_OBJECT, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_DropObjectFunctor
@@ -298,7 +300,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, DropRe
 DropRefFunctorFactory* DropRefFunctorFactory_Construct(DropRefFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DropRefFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x1e, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_DROP_REF, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DropRefFunctor_30_ctor
@@ -319,7 +321,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Enable
 EnableFunctorFactory* EnableFunctorFactory_Construct(EnableFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_EnableFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x3, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_ENABLE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_EnableFunctor_3_ctor
@@ -340,7 +342,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, ForceA
 ForceAddRemoveRagdollFunctorFactory* ForceAddRemoveRagdollFunctorFactory_Construct(ForceAddRemoveRagdollFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ForceAddRemoveRagdollFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0xf, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_ADD_REMOVE_RAGDOLL, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ForceAddRemoveRagdollFunctor
@@ -361,7 +363,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, MoveTo
 MoveToFunctorFactory* MoveToFunctorFactory_Construct(MoveToFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x0, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_MoveToFunctor_0_ctor
@@ -382,7 +384,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, MoveTo
 MoveToNearestNavmeshLocFunctorFactory* MoveToNearestNavmeshLocFunctorFactory_Construct(MoveToNearestNavmeshLocFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToNearestNavmeshLocFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x1a, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_NEAREST_NAVMESH, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_MoveToNearestNavmeshLocFunctor
@@ -403,7 +405,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, MoveTo
 MoveToOwnEditorLocFunctorFactory* MoveToOwnEditorLocFunctorFactory_Construct(MoveToOwnEditorLocFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToOwnEditorLocFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x1, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_OWN_EDITOR_LOC, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_MoveToOwnEditorLocFunctor
@@ -424,7 +426,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, NonLat
 NonLatentDeleteFunctorFactory* NonLatentDeleteFunctorFactory_Construct(NonLatentDeleteFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_NonLatentDeleteFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x9, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_NON_LATENT_DELETE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_NonLatentDeleteFunctor
@@ -445,7 +447,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Remove
 RemoveComponentFunctorFactory* RemoveComponentFunctorFactory_Construct(RemoveComponentFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_RemoveComponentFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x1d, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_REMOVE_COMPONENT, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_RemoveComponentFunctor
@@ -466,7 +468,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Remove
 RemoveItemFunctorFactory* RemoveItemFunctorFactory_Construct(RemoveItemFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_RemoveItemFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x17, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_REMOVE_ITEM, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_RemoveItemFunctor
@@ -487,7 +489,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, ResetF
 ResetFunctorFactory* ResetFunctorFactory_Construct(ResetFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ResetFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x11, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_RESET_REFR, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_ResetFunctor_17_ctor
@@ -508,7 +510,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, SetAng
 SetAngleFunctorFactory* SetAngleFunctorFactory_Construct(SetAngleFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetAngleFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x7, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_ANGLE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_SetAngleFunctor_7_ctor
@@ -529,7 +531,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, SetMot
 SetMotionTypeFunctorFactory* SetMotionTypeFunctorFactory_Construct(SetMotionTypeFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetMotionTypeFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x8, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_MOTION_TYPE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_SetMotionTypeFunctor
@@ -550,7 +552,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, SetPos
 SetPositionFunctorFactory* SetPositionFunctorFactory_Construct(SetPositionFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetPositionFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x6, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_POSITION, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_SetPositionFunctor
@@ -571,7 +573,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, SetSca
 SetScaleFunctorFactory* SetScaleFunctorFactory_Construct(SetScaleFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetScaleFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0xb, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_SCALE, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_SetScaleFunctor
@@ -592,7 +594,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, WaitFo
 WaitFor3DFunctorFactory* WaitFor3DFunctorFactory_Construct(WaitFor3DFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_WaitFor3DFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x18, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_3D, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_WaitFor3DFunctor
@@ -613,7 +615,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, WaitFo
 WaitForResourceRecalcFunctorFactory* WaitForResourceRecalcFunctorFactory_Construct(WaitForResourceRecalcFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_WaitForResourceRecalcFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x1c, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_RESOURCE_RECALC, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_WaitForResourceRecalcFunctor
@@ -5530,7 +5532,7 @@ void GameScript_DelayFunctorFactory_dtor(AddItemFunctorFactory* factory);  // De
 void AddItemFunctorFactory_Destruct(AddItemFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_AddItemFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x13);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ADD_ITEM);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_AddItemFunctor_19_dtor
@@ -5552,7 +5554,7 @@ void GameScript_DelayFunctorFactory_dtor(ApplyHavokImpulseFunctorFactory* factor
 void ApplyHavokImpulseFunctorFactory_Destruct(ApplyHavokImpulseFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ApplyHavokImpulseFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x10);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_APPLY_HAVOK_IMPULSE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ApplyHavokImpulseFunctor
@@ -5574,7 +5576,7 @@ void GameScript_DelayFunctorFactory_dtor(ClearDestructionFunctorFactory* factory
 void ClearDestructionFunctorFactory_Destruct(ClearDestructionFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ClearDestructionFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1b);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CLEAR_DESTRUCTION);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ClearDestructionFunctor
@@ -5596,7 +5598,7 @@ void GameScript_DelayFunctorFactory_dtor(DamageObjectFunctorFactory* factory);  
 void DamageObjectFunctorFactory_Destruct(DamageObjectFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DamageObjectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x2);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DAMAGE_OBJECT);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_DamageObjectFunctor
@@ -5618,7 +5620,7 @@ void GameScript_DelayFunctorFactory_dtor(DeleteFunctorFactory* factory);  // Del
 void DeleteFunctorFactory_Destruct(DeleteFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DeleteFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x5);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DELETE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DeleteFunctor_5_dtor
@@ -5640,7 +5642,7 @@ void GameScript_DelayFunctorFactory_dtor(DisableFunctorFactory* factory);  // De
 void DisableFunctorFactory_Destruct(DisableFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DisableFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x4);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DISABLE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DisableFunctor_4_dtor
@@ -5662,7 +5664,7 @@ void GameScript_DelayFunctorFactory_dtor(DropObjectFunctorFactory* factory);  //
 void DropObjectFunctorFactory_Destruct(DropObjectFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DropObjectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xc);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DROP_OBJECT);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_DropObjectFunctor
@@ -5684,7 +5686,7 @@ void GameScript_DelayFunctorFactory_dtor(DropRefFunctorFactory* factory);  // De
 void DropRefFunctorFactory_Destruct(DropRefFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DropRefFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1e);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DROP_REF);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_DropRefFunctor_30_dtor
@@ -5706,7 +5708,7 @@ void GameScript_DelayFunctorFactory_dtor(EnableFunctorFactory* factory);  // Del
 void EnableFunctorFactory_Destruct(EnableFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_EnableFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x3);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ENABLE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_EnableFunctor_3_dtor
@@ -5728,7 +5730,7 @@ void GameScript_DelayFunctorFactory_dtor(ForceAddRemoveRagdollFunctorFactory* fa
 void ForceAddRemoveRagdollFunctorFactory_Destruct(ForceAddRemoveRagdollFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ForceAddRemoveRagdollFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xf);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ADD_REMOVE_RAGDOLL);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ForceAddRemoveRagdollFunctor
@@ -5750,7 +5752,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToFunctorFactory* factory);  // Del
 void MoveToFunctorFactory_Destruct(MoveToFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x0);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_MoveToFunctor_0_dtor
@@ -5772,7 +5774,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToNearestNavmeshLocFunctorFactory* 
 void MoveToNearestNavmeshLocFunctorFactory_Destruct(MoveToNearestNavmeshLocFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToNearestNavmeshLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1a);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_NEAREST_NAVMESH);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_MoveToNearestNavmeshLocFunctor
@@ -5794,7 +5796,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToOwnEditorLocFunctorFactory* facto
 void MoveToOwnEditorLocFunctorFactory_Destruct(MoveToOwnEditorLocFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToOwnEditorLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_OWN_EDITOR_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_MoveToOwnEditorLocFunctor
@@ -5816,7 +5818,7 @@ void GameScript_DelayFunctorFactory_dtor(NonLatentDeleteFunctorFactory* factory)
 void NonLatentDeleteFunctorFactory_Destruct(NonLatentDeleteFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_NonLatentDeleteFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x9);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_NON_LATENT_DELETE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_NonLatentDeleteFunctor
@@ -5838,7 +5840,7 @@ void GameScript_DelayFunctorFactory_dtor(RemoveComponentFunctorFactory* factory)
 void RemoveComponentFunctorFactory_Destruct(RemoveComponentFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_RemoveComponentFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1d);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_REMOVE_COMPONENT);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_RemoveComponentFunctor
@@ -5860,7 +5862,7 @@ void GameScript_DelayFunctorFactory_dtor(RemoveItemFunctorFactory* factory);  //
 void RemoveItemFunctorFactory_Destruct(RemoveItemFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_RemoveItemFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x17);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_REMOVE_ITEM);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_RemoveItemFunctor
@@ -5882,7 +5884,7 @@ void GameScript_DelayFunctorFactory_dtor(ResetFunctorFactory* factory);  // Dela
 void ResetFunctorFactory_Destruct(ResetFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ResetFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x11);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_RESET_REFR);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_ResetFunctor_17_dtor
@@ -5904,7 +5906,7 @@ void GameScript_DelayFunctorFactory_dtor(SetAngleFunctorFactory* factory);  // D
 void SetAngleFunctorFactory_Destruct(SetAngleFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetAngleFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x7);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_ANGLE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_SetAngleFunctor_7_dtor
@@ -5926,7 +5928,7 @@ void GameScript_DelayFunctorFactory_dtor(SetMotionTypeFunctorFactory* factory); 
 void SetMotionTypeFunctorFactory_Destruct(SetMotionTypeFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetMotionTypeFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x8);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_MOTION_TYPE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_SetMotionTypeFunctor
@@ -5948,7 +5950,7 @@ void GameScript_DelayFunctorFactory_dtor(SetPositionFunctorFactory* factory);  /
 void SetPositionFunctorFactory_Destruct(SetPositionFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetPositionFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x6);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_POSITION);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_SetPositionFunctor
@@ -5970,7 +5972,7 @@ void GameScript_DelayFunctorFactory_dtor(SetScaleFunctorFactory* factory);  // D
 void SetScaleFunctorFactory_Destruct(SetScaleFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetScaleFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xb);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_SCALE);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_SetScaleFunctor
@@ -5992,7 +5994,7 @@ void GameScript_DelayFunctorFactory_dtor(WaitFor3DFunctorFactory* factory);  // 
 void WaitFor3DFunctorFactory_Destruct(WaitFor3DFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_WaitFor3DFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x18);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_3D);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_WaitFor3DFunctor
@@ -6014,7 +6016,7 @@ void GameScript_DelayFunctorFactory_dtor(WaitForResourceRecalcFunctorFactory* fa
 void WaitForResourceRecalcFunctorFactory_Destruct(WaitForResourceRecalcFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_WaitForResourceRecalcFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1c);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_RESOURCE_RECALC);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_WaitForResourceRecalcFunctor
@@ -6941,7 +6943,7 @@ extern "C" int GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rbx) + 0x20);
         reinterpret_cast<BSHandleRefObject*>(rc)->DecRefCount();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14142d530
@@ -7036,7 +7038,7 @@ void GameScript_DelayFunctorFactory_dtor(AddItemFunctorFactory* factory);  // De
 AddItemFunctorFactory* AddItemFunctorFactory_ScalarDeletingDestructor(AddItemFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_AddItemFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x13);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ADD_ITEM);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7070,7 +7072,7 @@ void GameScript_DelayFunctorFactory_dtor(ApplyHavokImpulseFunctorFactory* factor
 ApplyHavokImpulseFunctorFactory* ApplyHavokImpulseFunctorFactory_ScalarDeletingDestructor(ApplyHavokImpulseFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ApplyHavokImpulseFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x10);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_APPLY_HAVOK_IMPULSE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7104,7 +7106,7 @@ void GameScript_DelayFunctorFactory_dtor(ClearDestructionFunctorFactory* factory
 ClearDestructionFunctorFactory* ClearDestructionFunctorFactory_ScalarDeletingDestructor(ClearDestructionFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ClearDestructionFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1b);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CLEAR_DESTRUCTION);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7138,7 +7140,7 @@ void GameScript_DelayFunctorFactory_dtor(DamageObjectFunctorFactory* factory);  
 DamageObjectFunctorFactory* DamageObjectFunctorFactory_ScalarDeletingDestructor(DamageObjectFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DamageObjectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x2);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DAMAGE_OBJECT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7172,7 +7174,7 @@ void GameScript_DelayFunctorFactory_dtor(DeleteFunctorFactory* factory);  // Del
 DeleteFunctorFactory* DeleteFunctorFactory_ScalarDeletingDestructor(DeleteFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DeleteFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x5);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DELETE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7206,7 +7208,7 @@ void GameScript_DelayFunctorFactory_dtor(DisableFunctorFactory* factory);  // De
 DisableFunctorFactory* DisableFunctorFactory_ScalarDeletingDestructor(DisableFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DisableFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x4);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DISABLE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7240,7 +7242,7 @@ void GameScript_DelayFunctorFactory_dtor(DropObjectFunctorFactory* factory);  //
 DropObjectFunctorFactory* DropObjectFunctorFactory_ScalarDeletingDestructor(DropObjectFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DropObjectFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xc);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DROP_OBJECT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7274,7 +7276,7 @@ void GameScript_DelayFunctorFactory_dtor(DropRefFunctorFactory* factory);  // De
 DropRefFunctorFactory* DropRefFunctorFactory_ScalarDeletingDestructor(DropRefFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_DropRefFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1e);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_DROP_REF);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7308,7 +7310,7 @@ void GameScript_DelayFunctorFactory_dtor(EnableFunctorFactory* factory);  // Del
 EnableFunctorFactory* EnableFunctorFactory_ScalarDeletingDestructor(EnableFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_EnableFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x3);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ENABLE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7342,7 +7344,7 @@ void GameScript_DelayFunctorFactory_dtor(ForceAddRemoveRagdollFunctorFactory* fa
 ForceAddRemoveRagdollFunctorFactory* ForceAddRemoveRagdollFunctorFactory_ScalarDeletingDestructor(ForceAddRemoveRagdollFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ForceAddRemoveRagdollFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0xf);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_ADD_REMOVE_RAGDOLL);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7376,7 +7378,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToFunctorFactory* factory);  // Del
 MoveToFunctorFactory* MoveToFunctorFactory_ScalarDeletingDestructor(MoveToFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x0);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7410,7 +7412,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToNearestNavmeshLocFunctorFactory* 
 MoveToNearestNavmeshLocFunctorFactory* MoveToNearestNavmeshLocFunctorFactory_ScalarDeletingDestructor(MoveToNearestNavmeshLocFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToNearestNavmeshLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1a);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_NEAREST_NAVMESH);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7444,7 +7446,7 @@ void GameScript_DelayFunctorFactory_dtor(MoveToOwnEditorLocFunctorFactory* facto
 MoveToOwnEditorLocFunctorFactory* MoveToOwnEditorLocFunctorFactory_ScalarDeletingDestructor(MoveToOwnEditorLocFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_MoveToOwnEditorLocFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_MOVE_TO_OWN_EDITOR_LOC);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7478,7 +7480,7 @@ void GameScript_DelayFunctorFactory_dtor(NonLatentDeleteFunctorFactory* factory)
 NonLatentDeleteFunctorFactory* NonLatentDeleteFunctorFactory_ScalarDeletingDestructor(NonLatentDeleteFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_NonLatentDeleteFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x9);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_NON_LATENT_DELETE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7512,7 +7514,7 @@ void GameScript_DelayFunctorFactory_dtor(RemoveComponentFunctorFactory* factory)
 RemoveComponentFunctorFactory* RemoveComponentFunctorFactory_ScalarDeletingDestructor(RemoveComponentFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_RemoveComponentFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1d);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_REMOVE_COMPONENT);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7546,7 +7548,7 @@ void GameScript_DelayFunctorFactory_dtor(RemoveItemFunctorFactory* factory);  //
 RemoveItemFunctorFactory* RemoveItemFunctorFactory_ScalarDeletingDestructor(RemoveItemFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_RemoveItemFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x17);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_REMOVE_ITEM);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7618,7 +7620,7 @@ void GameScript_DelayFunctorFactory_dtor(SetAngleFunctorFactory* factory);  // D
 SetAngleFunctorFactory* SetAngleFunctorFactory_ScalarDeletingDestructor(SetAngleFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetAngleFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x7);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_ANGLE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7652,7 +7654,7 @@ void GameScript_DelayFunctorFactory_dtor(SetMotionTypeFunctorFactory* factory); 
 SetMotionTypeFunctorFactory* SetMotionTypeFunctorFactory_ScalarDeletingDestructor(SetMotionTypeFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetMotionTypeFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x8);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_MOTION_TYPE);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7686,7 +7688,7 @@ void GameScript_DelayFunctorFactory_dtor(SetPositionFunctorFactory* factory);  /
 SetPositionFunctorFactory* SetPositionFunctorFactory_ScalarDeletingDestructor(SetPositionFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetPositionFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x6);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_POSITION);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7723,7 +7725,7 @@ void GameScript_DelayFunctorFactory_dtor(SetScaleFunctorFactory* factory);
 void* SetScaleFunctorFactory::GameScript_ConcreteDelayFunctorFactory_scalar_deleting_dtor_SetScaleFunctor(uint32_t flags)
 {
     vtable = GameScript_ConcreteDelayFunctorFactory_vftable_SetScaleFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(11);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SET_SCALE);
     GameScript_DelayFunctorFactory_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -7756,7 +7758,7 @@ void GameScript_DelayFunctorFactory_dtor(WaitFor3DFunctorFactory* factory);  // 
 WaitFor3DFunctorFactory* WaitFor3DFunctorFactory_ScalarDeletingDestructor(WaitFor3DFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_WaitFor3DFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x18);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_3D);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -7790,7 +7792,7 @@ void GameScript_DelayFunctorFactory_dtor(WaitForResourceRecalcFunctorFactory* fa
 WaitForResourceRecalcFunctorFactory* WaitForResourceRecalcFunctorFactory_ScalarDeletingDestructor(WaitForResourceRecalcFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_WaitForResourceRecalcFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x1c);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_RESOURCE_RECALC);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -12548,7 +12550,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInventoryObj self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -13093,7 +13095,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInventoryObj self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -13828,7 +13830,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInventoryObj self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -13919,7 +13921,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInv self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -14360,7 +14362,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInventoryObj self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -14451,7 +14453,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInv self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));

@@ -1,6 +1,7 @@
 #define HK_DISABLE_ALL_MATH_CONSTRUCTORS
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hknpShape_MassConfig_Quality.h"
 
 struct hkDiagonalizedMassProperties {
     float m_volume, m_mass;
@@ -60,7 +61,7 @@ class hknpShape : public hkReferencedObject {
     struct MassConfig {
         MassConfig() : m_massOrNegativeDensity(-1.0f) {
             m_inertiaFactor = 1.5f;
-            m_quality = 2;
+            m_quality = hknpShape_MassConfig_Quality::QUALITY_HIGH;
         }
         int m_quality;
         float m_inertiaFactor, m_massOrNegativeDensity;

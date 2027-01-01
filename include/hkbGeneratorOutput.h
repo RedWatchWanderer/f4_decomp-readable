@@ -13,6 +13,16 @@ class hkbGeneratorPartitionInfo;
 class hkbGeneratorOutput
 {
 public:
+    // src: PC_PDB_2019
+    enum TrackFlags
+    {
+        TRACK_FLAG_ADDITIVE_POSE = 1,
+        TRACK_FLAG_ADDITIVE_DEPRECATED_POSE,
+        TRACK_FLAG_PALETTE = 4,
+        TRACK_FLAG_SPARSE = 8,
+        TRACK_FLAG_DISABLED = 16,
+    };
+
     struct Tracks;
 
     Tracks* m_tracks;   // 0x0

@@ -98,7 +98,7 @@ struct Self
 void MemoryManagerFile_Seek(Self* self, int32_t aiPos)
 {
     int64_t uipos;
-    int result = BSSystemFile_DoSeek(&self->m_uFlags, aiPos, 0, &uipos);
+    int result = BSSystemFile_DoSeek(&self->m_uFlags, aiPos, BSSystemFile::SM_SET, &uipos);
     self->m_uFlags = (self->m_uFlags & 0x80000000) | result;
 }
 

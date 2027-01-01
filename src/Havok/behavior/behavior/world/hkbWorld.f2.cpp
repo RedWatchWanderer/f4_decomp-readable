@@ -5,6 +5,7 @@
 #include "types/hkbAttachmentManager.h"
 #include "shared/hkbEvent.h"
 #include "types/hkbPhysicsInterface.h"
+#include "enums/hkbWorldEnums_SimulationState.h"
 
 // @f4 0x1418c3f40  Havok/behavior/behavior/world/hkbWorld.cpp:658
 class hkbCharacter;
@@ -157,5 +158,5 @@ void hkbWorld::singleStepCharacter(hkbCharacter *character, hkReal deltaTime) {
   for (int i = 0; i < m_listeners.getSize(); ++i) {
     m_listeners[i]->postGenerateNoThrow(character, 0.0f);
   }
-  if (m_simulationState == 2) m_simulationState = 1;
+  if (m_simulationState == hkbWorldEnums_SimulationState::SIMULATION_STATE_STEP) m_simulationState = hkbWorldEnums_SimulationState::SIMULATION_STATE_PAUSE;
 }

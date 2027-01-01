@@ -47,6 +47,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/CombatBehaviorThread.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140860af0  game/ai/combat/combatdelegate.h:31
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
@@ -3869,7 +3870,7 @@ int BSTHashMapBase_CopyKV_operator_call_BSTTuple(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTTuple_CombatBehaviorChargingMovement_2(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140864ae0
@@ -10525,7 +10526,7 @@ bool CombatPathingSearchArea::CheckLocation(const Point3* arLocation, float afRa
     sphere.center = *arLocation;
     sphere.radius = afRadius;
     QueryRef ref = { &sphere };
-    return BSTArray_ForEach_lambda_d7f30910(list, &ref) == 1;
+    return BSTArray_ForEach_lambda_d7f30910(list, &ref) == BSContainer::Continue;
 }
 }   // namespace ns_CombatPathingSearchArea_CheckLocation_float
 

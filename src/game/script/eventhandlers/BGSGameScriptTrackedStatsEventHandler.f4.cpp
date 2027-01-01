@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include <string.h>
 #include "shared/AlwaysMatch.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141474b60  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:288
 namespace ns_GameScript_TrackedStatsEventHandler_LoadGame {
@@ -454,11 +455,11 @@ namespace GameScript
         bool StatsEventList::Load(const BSScript::IVMSaveLoadInterface& aSaveLoadInterface, const BSScript::IHandleReaderWriter&, const BSStorage& aStorage, bool& arDataValid)
         {
             uint32_t uiCount = 0;
-            bool bResult = aStorage.Read(uiCount) == 0;
+            bool bResult = aStorage.Read(uiCount) == BSStorageDefs::NONE;
             for (uint32_t i = 0; bResult && i < uiCount; ++i) {
                 uint64_t objectHandle = 0;
                 int iValue;
-                bResult = aStorage.Read(objectHandle) == 0 && aStorage.Read(iValue) == 0;
+                bResult = aStorage.Read(objectHandle) == BSStorageDefs::NONE && aStorage.Read(iValue) == BSStorageDefs::NONE;
                 if (bResult) {
                     BSTSmartPointer<BSScript::Object> spobject;
                     if (aSaveLoadInterface.GetObjectBySaveHandle(objectHandle, spobject)) {

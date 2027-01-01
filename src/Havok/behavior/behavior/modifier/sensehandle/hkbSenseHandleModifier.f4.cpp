@@ -8,6 +8,8 @@
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkLocalFrameCollector.h"
 #include "types/hkLocalFrame.h"
+#include "enums/hkbNodeType.h"
+#include "enums/hkbSenseHandleModifier_SensingMode.h"
 
 // @f4 0x141ef3140  Havok/behavior/behavior/modifier/sensehandle/hkbSenseHandleModifier.cpp:39
 #pragma push_macro("HK_FORCE_INLINE")
@@ -581,21 +583,21 @@ void hkbSenseHandleModifier::senseInRigidBodies(const hkVector4f &sensorPosWS, f
   if (physicsInterface) {
     hkArray<hkReferencedObject *> rigidBodiesArray;
     switch (m_sensingMode) {
-    case 3:
+    case hkbSenseHandleModifier_SensingMode::SENSE_IN_THIS_CHARACTER_RIGID_BODIES:
       if (context.m_character) {
         const hkbRagdollInterface *ragdoll = context.m_character->m_ragdollInterface;
         if (ragdoll)
           hkbRagdollUtils::getRigidBodiesInRagdoll(physicsInterface, ragdoll, m_collisionFilterInfo, rigidBodiesArray, true);
       }
       break;
-    case 4:
+    case hkbSenseHandleModifier_SensingMode::SENSE_IN_GIVEN_CHARACTER_RIGID_BODIES:
       if (m_handleIn && m_handleIn->m_character) {
         const hkbRagdollInterface *ragdoll = m_handleIn->m_character->m_ragdollInterface;
         if (ragdoll)
           hkbRagdollUtils::getRigidBodiesInRagdoll(physicsInterface, ragdoll, m_collisionFilterInfo, rigidBodiesArray, true);
       }
       break;
-    case 5:
+    case hkbSenseHandleModifier_SensingMode::SENSE_IN_GIVEN_RIGID_BODY:
       if (m_handleIn) {
         hkReferencedObject *rb = m_handleIn->m_rigidBody;
         if (rb)
@@ -603,7 +605,7 @@ void hkbSenseHandleModifier::senseInRigidBodies(const hkVector4f &sensorPosWS, f
       }
       break;
     default:
-      context.m_character->getNearbyBodies(sensorPosWS, maxDistance, physicsInterface, rigidBodiesArray, m_collisionFilterInfo, m_sensingMode == 1, m_sensingMode == 2);
+      context.m_character->getNearbyBodies(sensorPosWS, maxDistance, physicsInterface, rigidBodiesArray, m_collisionFilterInfo, m_sensingMode == hkbSenseHandleModifier_SensingMode::SENSE_IN_RIGID_BODIES_OUTSIDE_THIS_CHARACTER, m_sensingMode == hkbSenseHandleModifier_SensingMode::SENSE_IN_OTHER_CHARACTER_RIGID_BODIES);
       break;
     }
     if (name() && hkString_strLen(name()) > 0) {
@@ -745,15 +747,15 @@ void hkbSenseHandleModifier_senseInSkeletons(hkbSenseHandleModifier *modifier, c
                    const hkbContext &context) {
   hkArray<hkbCharacter *> characters;
   switch (modifier->m_sensingMode) {
-  case 6:
+  case hkbSenseHandleModifier_SensingMode::SENSE_IN_OTHER_CHARACTER_SKELETON:
     context.m_character->getNearbyCharacters(maxDistance, characters);
     break;
-  case 7: {
+  case hkbSenseHandleModifier_SensingMode::SENSE_IN_THIS_CHARACTER_SKELETON: {
     hkbCharacter *character = context.m_character;
     characters.pushBack(character);
     break;
   }
-  case 8:
+  case hkbSenseHandleModifier_SensingMode::SENSE_IN_GIVEN_CHARACTER_SKELETON:
     if (modifier->m_handleIn && modifier->m_handleIn->m_character)
       characters.pushBack(modifier->m_handleIn->m_character);
     break;
@@ -1014,7 +1016,7 @@ hkbSenseHandleModifier::hkbSenseHandleModifier(hkFinishLoadedObjectFlag flag)
     : hkbModifier(flag), m_localFrameName(flag), m_sensorLocalFrameName(flag)
 {
     if (flag.m_finishing)
-        m_type = 0x61;
+        m_type = HKB_NODE_TYPE_SENSE_HANDLE_MODIFIER;
 }
 }   // namespace ns_hkbSenseHandleModifier_ctor_hkFinishLoadedObjectFlag
 

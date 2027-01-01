@@ -7,6 +7,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x141e13750  Havok/animation/animation/classes/reflections/hkaParameterizedAnimationReferenceFrameReflection.cpp:82
 namespace ns_finishLoadedObjecthkaParameterizedAnimationReferenceFrame {
@@ -75,7 +76,7 @@ extern unsigned char hkaParameterizedAnimationReferenceFrame_vftable[];
 
 hkaParameterizedAnimationReferenceFrame* hkaParameterizedAnimationReferenceFrame_ctor(hkaParameterizedAnimationReferenceFrame* apArg1)
 {
-    apArg1->m_frameType = 1;
+    apArg1->m_frameType = hkaAnimatedReferenceFrame::REFERENCE_FRAME_DEFAULT;
     apArg1->m0 = hkaParameterizedAnimationReferenceFrame_vftable;
     return apArg1;
 }

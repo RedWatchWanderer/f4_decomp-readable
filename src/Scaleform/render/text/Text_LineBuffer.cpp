@@ -3540,7 +3540,7 @@ namespace Scaleform
                 };
 
                 UnderlineStyle GetUnderlineStyle() const { return UnderlineStyle(Flags & 0x7); }
-                bool HasUnderlineStyle() const { return GetUnderlineStyle() != 0; }
+                bool HasUnderlineStyle() const { return GetUnderlineStyle() != Scaleform::Render::Text::HighlightInfo::Underline_None; }
                 bool HasBackgroundColor() const { return (Flags & 0x8) != 0; }
                 bool HasTextColor() const { return (Flags & 0x10) != 0; }
                 bool HasUnderlineColor() const { return (Flags & 0x20) != 0; }

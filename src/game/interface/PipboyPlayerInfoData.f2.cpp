@@ -14,6 +14,7 @@
 #include "types/PerkPointIncreaseEvent.h"
 #include "types/BSBinarySerializer.h"
 #include "types/PipboyThrottleManager.h"
+#include "enums/ActorValue_AVType.h"
 
 // @f4 0x140c3beb0  game/interface/PipboyPlayerInfoData.cpp:211
 namespace ns_PipboyPlayerInfoData_ProcessEvent_ActorValueEvents {
@@ -160,7 +161,7 @@ BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(
     } else if (arEvent.pActorValue == BSTSingletonImplicit_ActorValue_QInstance().pSTRENGTH ||
                arEvent.Is(BSTSingletonImplicit_ActorValue_QInstance().pATTACK_DAMAGE_MULT)) {
       FillWeaponData();
-    } else if (arEvent.pActorValue->eAVType == 4) {
+    } else if (arEvent.pActorValue->eAVType == ActorValue_AVType::RESISTANCE) {
       FillArmorData();
     }
   }

@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
+#include "ENUM_FORM_ID.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_BGSSynchronizedAnimationManager[16*4]; }
 
 // @f4 0x14080e110  shared/animation/BGSSynchronizedAnimationManager.cpp:1674
@@ -253,7 +254,7 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->hRefr, spRef);
                     TESObjectREFR* pRef = spRef.m_pObject;
                     if (pRef) {
-                        Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+                        Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                         if (pActor)
                             RevertActorForSyncAnim(*pActor);
                     }
@@ -276,7 +277,7 @@ void BGSSynchronizedAnimationInstance::MoveActorsPostPhysics()
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->hRefr, spref);
             TESObjectREFR* pRef = spref.m_pObject;
             if (pRef) {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+                Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                 if (pActor) {
                     bhkCharacterController* pcon = pActor->GetCharController();
                     if (pcon) {

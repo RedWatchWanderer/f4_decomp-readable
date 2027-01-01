@@ -41,6 +41,7 @@
 #include "types/BGSPreviewTransform.h"
 #include "types/BGSSoundTagSet.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x140344340  shared/tesforms/objects/TESObjectMISC.cpp:57
 namespace ns_TESObjectMISC_ctor {
@@ -1125,7 +1126,7 @@ extern BSTHashMap<unsigned int, BGSMod::Attachment::Mod*, BSTDefaultScatterTable
 BGSMod::Attachment::Mod* TESObjectMISC::GetDefaultMod() const
 {
     BGSMod::Attachment::Mod* pMod = 0;
-    if (cFormType == 0x23 && GetFormFlag7())
+    if (cFormType == MISC_ID && GetFormFlag7())
         DefaultModMap.GetValue(GetFormID(), pMod);
     return pMod;
 }
@@ -1166,7 +1167,7 @@ struct TESObjectMISC {
 // Feeds the object's id into the table until the table accepts it.  src: reasoned name
 void TESObjectMISC::SetDefaultMod(void* apMod)
 {
-    if (cFormType != 0x23)
+    if (cFormType != MISC_ID)
         return;
     bool enabled = ((iFormFlags >> 7) & 1) != 0;
     if (!enabled)
@@ -2119,7 +2120,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectMISC factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectMISCFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x23);
+    return static_cast<ENUM_FORM_ID>(MISC_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormID
 
@@ -2181,7 +2182,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectMISC factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectMISCFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectCategory
 

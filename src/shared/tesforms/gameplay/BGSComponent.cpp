@@ -15,6 +15,8 @@
 #include "types/TESValueForm.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSCraftingUseSound.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402cd340  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSComponent_lambda_3917b636_operator_call {
@@ -290,7 +292,7 @@ public:
 // src: RTTI (BGSComponent vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool BGSComponent::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 8)
+    if (apFile->GetTESForm() != CMPO_ID)
         return false;
     LoadForm(apFile);
     SetInitialized(false);
@@ -892,7 +894,7 @@ enum class ENUM_FORM_ID;
 // src: BGSComponent factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSComponentFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x8);
+    return static_cast<ENUM_FORM_ID>(CMPO_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSComponent_8_GetFormID
 
@@ -916,7 +918,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSComponent factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSComponentFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectCategory
 
@@ -940,7 +942,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSComponent factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(109);
+    return static_cast<OBJECT_TYPE>(OBJECT_COMPONENT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectType
 

@@ -4,6 +4,7 @@
 #include "ActorValueOwner.h"
 #include "BSPointerHandle.h"
 #include "types/BGSAction.h"
+#include "enums/STAGGER_MAGNITUDE.h"
 
 class ActorValueInfo;
 class BGSBodyPart;
@@ -243,7 +244,7 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
                     if (Actor_CanMove(arFunctor->arHitActor))
                     {
                         BGSDefaultObjectManager* pDefaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-                        Actor_Stagger(arFunctor->arHitActor, 4, pDefaults->pStaggerExtraLarge, arFunctor->arHitData);
+                        Actor_Stagger(arFunctor->arHitActor, STAGGER_EXTRA_LARGE, pDefaults->pStaggerExtraLarge, arFunctor->arHitData);
                     }
 
                     if ((arFunctor->arExternalBodyPart->Data.usFlags & 0x20) != 0)

@@ -14,6 +14,7 @@
 #include "types/hknpCharacterRigidBodyListener.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/hknpEvent.h"
+#include "enums/hknpCharacterRigidBody_ContactType.h"
 
 // @f4 0x141e1d260  bshavok/bhkCharacterRigidBody.cpp:89
 namespace ns_hknpBSCharacterRigidBody_dtor {
@@ -487,7 +488,7 @@ namespace bhkCharRigidBodyManager
             Position = arInfo.m_position;
             Normal = arInfo.m_separatingNormal;
             pSolverData = apSolverData;
-            fFriction = arInfo.m_contactType == 1 ? 0.0f : 1.0f;
+            fFriction = arInfo.m_contactType == hknpCharacterRigidBody_ContactType::BLOCKING ? 0.0f : 1.0f;
         }
 
         hkVector4f Position;                // +0x00

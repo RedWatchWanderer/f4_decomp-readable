@@ -1251,7 +1251,7 @@ struct hkTypedUnion {
 // src: reasoned; sets kind 0x18 with a 32-bit value and the extra pointer. Name unknown.
 void hkTypedUnion::setEnum(int val, void* eklass)
 {
-    m_type = 0x18;
+    m_type = hkClassMember::TYPE_ENUM;
     m_elem_m_int32 = val;
     m_elem_m_variant_m_class = eklass;
 }
@@ -1273,7 +1273,7 @@ struct hkTypedUnion {
 // src: reasoned; sets kind 0x14 with a pointer-sized value and the extra pointer. Name unknown.
 void hkTypedUnion::setObject(void* orig, void* klass)
 {
-    m_type = 0x14;
+    m_type = hkClassMember::TYPE_POINTER;
     m_elem_m_int64 = orig;
     m_elem_m_variant_m_class = klass;
 }

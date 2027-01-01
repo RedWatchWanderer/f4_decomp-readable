@@ -13,6 +13,8 @@
 #include "MemoryManager.h"
 #include "types/Main.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/Setting_SETTING_TYPE.h"
 
 // @f4 0x141451a60  game/script/bindings/BGSUtilityBindings.cpp:59
 namespace ns_BGSUtilityBindings_lambda_ac92e720_operator_call {
@@ -269,7 +271,7 @@ void GameScript_st_Utility_SetINIInt(IVirtualMachine* apVM, unsigned int auiStac
         }
     }
 
-    if (Setting_DataType(setting->pKey) == 3)
+    if (Setting_DataType(setting->pKey) == Setting_SETTING_TYPE::ST_INT)
     {
         setting->value = arg2;
         SettingHandlerMap_SettingUpdated(setting);
@@ -2871,7 +2873,7 @@ bool CallStub(
     (void)self;
     int32_t ret = apStub(apVM, auiStackID, nullptr, p1, p2);
     Variable temp(TypeInfo(3));
-    if (BSScript_TypeInfo_GetRawType(&temp) == 3) {
+    if (BSScript_TypeInfo_GetRawType(&temp) == BSScript::TypeInfo_RawType::INT) {
         temp.value = static_cast<uint32_t>(ret);
     }
     temp.Swap(arRetValue);
@@ -3285,7 +3287,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUti
 {
     bool r = apStub(apVM, auiStackID, 0, p1);
     Variable tmp(TypeInfo(5));
-    if (BSScript_TypeInfo_GetRawType(&tmp) == 5)
+    if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL)
         tmp.value = r != 0;
     uint64_t a = arRetValue->type.raw;
     arRetValue->type.raw = tmp.type.raw;
@@ -3506,7 +3508,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3603,7 +3605,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BSFixedString_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, BSFixedString, float>::Callback callback, float arg1,
@@ -3671,7 +3673,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_bool_BGSUti
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -3997,7 +3999,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_StaticFunctionTag_BSFixedStrin
     if (arStackFrame->uiSize > 1)
     {
         Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(item) == 5)
+        if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::BOOL)
             flag = item->unk08 != 0;
         else
             flag = false;

@@ -22,6 +22,7 @@
 #include "NiObjectNET.h"
 #include "types/BGSLocation.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/PTYPE.h"
 
 class BGSInventoryList;
 class BSFadeNode;
@@ -150,8 +151,8 @@ bool Actor::CanSkipActorUpdate()
 
     TESPackage* ppack = pCurrentProcess->CurrentPackage.pPackage;
     if (ppack != nullptr
-        && (ppack->PackData.cPackType != 5 || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0)
-        && (ppack->PackData.cPackType != 6 || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0))
+        && (ppack->PackData.cPackType != PTYPE_WANDER || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0)
+        && (ppack->PackData.cPackType != PTYPE_TRAVEL || AIProcess_GetProcedureIndexRunning(pCurrentProcess) == 0))
     {
         return false;
     }

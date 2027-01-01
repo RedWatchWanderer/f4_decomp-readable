@@ -81,6 +81,7 @@
 #include "types/bhkNPCollisionObjectBase.h"
 #include "types/DialogueItem.h"
 #include "types/BGSSaveLoadFormHeader.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400b71e0  shared/extradata/ExtraDataObjects.cpp:164
 namespace ns_ExtraAnimGraphManager_dtor {
@@ -2718,7 +2719,7 @@ void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR* apRef)
             BGSRefAliasInstanceData data = pAliasArrayA[i];
             if ((data.pAlias->QApplyToNonAliasedRefs() || data.pQuest->IsAliasedRef(data.pAlias->GetID(), apRef->GetHandle()))
                 && ((data.pQuest->data.usFlags & TESQuest::QUEST_FLAG_ENABLED) || BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetIsQuestStarted(data.pQuest))) {
-                if (apRef->spExtraList->HasExtra(100)) {
+                if (apRef->spExtraList->HasExtra(EXTRA_RADIO_DATA)) {
                     RadioManager::RegisterRadioTransmitter(*apRef, data.pQuest->iFormID, 0);
                 }
             } else {

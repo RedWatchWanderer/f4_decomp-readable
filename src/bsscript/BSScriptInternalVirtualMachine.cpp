@@ -24,6 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_ObjectTypeInfo.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x14275a040  bsscript/BSScriptInternalVirtualMachine.h:126
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -3591,7 +3592,7 @@ int BSTHashMapBase_CopyKV_operator_call_BSScript(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_BSScriptInternalVirtualMachine_4(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14275de20  bscore/bstscrapset.h:125
@@ -4151,11 +4152,11 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Array(uint64_t arg1, uin
     *reinterpret_cast<uint32_t*>(arg1 + 0x18) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x18) + 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apArray);
     if (value2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
     BSScript_Array_PreSave(value2, value3);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14275e4d0  bsscript/BSScriptInternalVirtualMachine.cpp:309
@@ -4182,11 +4183,11 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_Struct(uint64_t arg1, ui
     *reinterpret_cast<uint32_t*>(arg1 + 0x14) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x14) + 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apStruct);
     if (value2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
     BSScript_Struct_PreSave(value2, value3);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14275e530  bsscript/BSScriptInternalVirtualMachine.cpp:265
@@ -4320,11 +4321,11 @@ uint32_t BSScript_Internal_PreSaveFunctor_operator_call_uint64(uint64_t arg1, ui
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aRelay);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     BSScript_Internal_EventRelay_PreSave(value1, value2);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14275e630  bsscript/BSScriptInternalVirtualMachine.cpp:1398
@@ -11923,7 +11924,7 @@ void MessageSource::BSScript_Internal_CachedErrorMessageImpl_lambda_0333d019_Get
     if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(**context, "Stack too deep (infinite recursion likely) - aborting call and returning None", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack(**context, "Stack too deep (infinite recursion likely) - aborting call and returning None", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &message);
@@ -12506,7 +12507,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_GetErrorMsg(Object
         unsigned char tmp[1024];
         if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
-            BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, 1, tmp, 0x400);
+            BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, BSScript::ErrorLogger::ERR_WARNING, tmp, 0x400);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
         }
     }
@@ -12611,7 +12612,7 @@ BSFixedString* MessageSource::BSScript_Internal_CachedErrorMessageImpl_lambda_6c
     if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[0x400];
-        BSScript_FormatError_Stack(**context, "Unable to obtain function call information - returning None", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack(**context, "Unable to obtain function call information - returning None", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &message);
@@ -13212,7 +13213,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c87d990e_GetErrorMsg(Object
         unsigned char tmp[1024];
         if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
-            BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, 2, tmp, 0x400);
+            BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, BSScript::ErrorLogger::ERR_ERROR, tmp, 0x400);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
         }
     }

@@ -16,6 +16,7 @@
 #include "types/BGSExplosionData.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatBlackboard.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1410855d0  game/ai/combat/CombatManager.cpp:929
 namespace ns_CombatManager_CheckExplosionAttack {
@@ -391,7 +392,7 @@ bool CombatManager::ShouldPlayCombatMusic() const
             else if (pgroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatInnerRadius_uValue_str) != nullptr)
             {
                 if (!bPlayerDetected)
-                    bPlayerDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pgroup, PlayerDetectedCapture(), nullptr) == 0;
+                    bPlayerDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pgroup, PlayerDetectedCapture(), nullptr) == BSContainer::Stop;
                 float fplayerCombatStrength = 0.0f;
                 float fgroupCombatStrength = 0.0f;
                 float fTotalHealth = CalculatePlayerCombatStrength(pgroup, false, fgroupCombatStrength, fplayerCombatStrength); // Q14: total health returned by the member walk, kept for the bytes (the PDB lists no such local)

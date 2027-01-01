@@ -13,6 +13,14 @@ class NiPoint3;
 class CombatNavmeshSearch
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        NONE,
+        FINISHED,
+        FAILED,
+    };
+
     virtual ~CombatNavmeshSearch();
     virtual bool GetNodeConnections(void *, void *);   // const AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> *; BSTSmallArray<AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> *,3> &
     virtual bool IsGoalNode(void *);   // const AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> *

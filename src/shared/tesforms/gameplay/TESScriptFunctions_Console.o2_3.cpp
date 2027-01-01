@@ -2746,7 +2746,7 @@ void ConsoleLog_PrintLine(void* log, const char* format, ...);
 uint32_t PrintRealTimeTimer(const void* context, const uint32_t& timerID, const float& remaining)
 {
     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "\tReal-time timer %u expires in %.2f seconds", timerID, remaining);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140552f60  VC/functional:239

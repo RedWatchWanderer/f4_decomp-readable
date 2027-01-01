@@ -889,7 +889,7 @@ bool CheckLightTarget(CheckTargetArgs& arArgs) {
             spcurrentLightTarget.m_pObject = pRaw;
         }
         if (spcurrentLightTarget.m_pObject) {
-            MagicTarget_Dispel_EffectArchetypes(&spcurrentLightTarget.m_pObject->magicTarget, 12, arArgs.pCaster);
+            MagicTarget_Dispel_EffectArchetypes(&spcurrentLightTarget.m_pObject->magicTarget, EffectArchetypes::LIGHT, arArgs.pCaster);
         }
         if (spcurrentLightTarget.m_pObject != ptarget) {
             PlayerCharacter_SetLightTarget(pPlayer_2, ptarget);

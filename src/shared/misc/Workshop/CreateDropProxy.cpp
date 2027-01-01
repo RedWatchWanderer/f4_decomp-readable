@@ -16,6 +16,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/hknpCollisionQueryType.h"
 
 // Local declarations of the engine and hknp types the drop proxy touches (incomplete layouts inferred from their uses).
 class hknpBody;
@@ -313,7 +314,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e+38f;

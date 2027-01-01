@@ -45,6 +45,7 @@
 #include "types/SCRIPT_HEADER.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404e05e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -992,7 +993,7 @@ Script::Script() : TESForm() {
     fProfilerTimer = 0;
     fQuestScriptDelay = 0;
     fQuestScriptGetSecondsBuffer = 0;
-    cFormType = 22;
+    cFormType = SCPT_ID;
 }
 }   // namespace ns_Script_ctor
 
@@ -1535,7 +1536,7 @@ void    BSStringT_char_1_DynamicMemoryManagementPol_Set(void* name, const char* 
 bool Script::Load(TESFile* pFile)
 {
     ScriptVariable* local = 0;
-    if (TESFile_GetTESForm(pFile) != 0x16)
+    if (TESFile_GetTESForm(pFile) != SCPT_ID)
         return false;
     TESForm_LoadForm(this, pFile);
     int32_t chunk = TESFile_GetTESChunk(pFile);
@@ -1991,7 +1992,7 @@ bool Script_Run(Script *script, TESObjectREFR *ownerObject, ScriptLocals *ownerV
   void *savedContext = Script_pScopeEvent;
   Script_pScopeEvent = context;
   TESObjectREFR *actor =
-      ownerObject ? (ownerObject->cFormType == 0x41 ? ownerObject : 0) : 0;
+      ownerObject ? (ownerObject->cFormType == ACHR_ID ? ownerObject : 0) : 0;
   TESObjectREFR *savedActor = Script_pScopeActor;
   Script_pScopeActor = actor;
   TESObjectREFR *savedReference = Script_pScopeRef;
@@ -2508,7 +2509,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 53:
-                    if (!TESContainer::ContainerCanHoldType(static_cast<ENUM_FORM_ID>(referencedObject->pObject->cFormType)) && referencedObject->pObject->cFormType != 0x5e)
+                    if (!TESContainer::ContainerCanHoldType(static_cast<ENUM_FORM_ID>(referencedObject->pObject->cFormType)) && referencedObject->pObject->cFormType != FLST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2523,7 +2524,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
-                        if (referencedObject->pObject->IsObject() || referencedObject->pObject->cFormType == 0x5e)
+                        if (referencedObject->pObject->IsObject() || referencedObject->pObject->cFormType == FLST_ID)
                             *ppForm = referencedObject->pObject;
                         if (!*ppForm)
                             return false;
@@ -2547,7 +2548,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 6:
-                    if (referencedObject->pObject->cFormType != 0x41)
+                    if (referencedObject->pObject->cFormType != ACHR_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2557,7 +2558,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 9:
-                    if (referencedObject->pObject->cFormType != 0x3f)
+                    if (referencedObject->pObject->cFormType != CELL_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2567,7 +2568,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 27:
-                    if (referencedObject->pObject->cFormType != 0x4a && referencedObject->pObject->cFormType != 0x5e)
+                    if (referencedObject->pObject->cFormType != WRLD_ID && referencedObject->pObject->cFormType != FLST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2601,7 +2602,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 12:
-                    if (referencedObject->pObject->cFormType != 0x12)
+                    if (referencedObject->pObject->cFormType != SOUN_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2611,7 +2612,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 57:
-                    if (referencedObject->pObject->cFormType != 0x71)
+                    if (referencedObject->pObject->cFormType != MUSC_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2621,7 +2622,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 13:
-                    if (referencedObject->pObject->cFormType != 0x4e)
+                    if (referencedObject->pObject->cFormType != DIAL_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2631,7 +2632,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 14:
-                    if (referencedObject->pObject->cFormType != 0x50)
+                    if (referencedObject->pObject->cFormType != QUST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2641,7 +2642,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 15:
-                    if (referencedObject->pObject->cFormType != 0x11)
+                    if (referencedObject->pObject->cFormType != RACE_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2651,7 +2652,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 50:
-                    if (referencedObject->pObject->cFormType != 0x6a)
+                    if (referencedObject->pObject->cFormType != ECZN_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2661,7 +2662,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 59:
-                    if (referencedObject->pObject->cFormType != 4)
+                    if (referencedObject->pObject->cFormType != KYWD_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2671,7 +2672,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 60:
-                    if (referencedObject->pObject->cFormType != 5)
+                    if (referencedObject->pObject->cFormType != LCRT_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2681,7 +2682,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 16:
-                    if (referencedObject->pObject->cFormType != 0xd)
+                    if (referencedObject->pObject->cFormType != CLAS_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2691,7 +2692,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 17:
-                    if (referencedObject->pObject->cFormType != 0xe)
+                    if (referencedObject->pObject->cFormType != FACT_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2701,7 +2702,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 19:
-                    if (referencedObject->pObject->cFormType != 0xb)
+                    if (referencedObject->pObject->cFormType != GLOB_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2711,7 +2712,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 20:
-                    if (referencedObject->pObject->cFormType != 0x2a && referencedObject->pObject->cFormType != 0x37 && referencedObject->pObject->cFormType != 0x5e)
+                    if (referencedObject->pObject->cFormType != FURN_ID && referencedObject->pObject->cFormType != TERM_ID && referencedObject->pObject->cFormType != FLST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2726,7 +2727,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                         *ppForm = 0;
                         if (!referencedObject->pObject)
                             return false;
-                        if (referencedObject->pObject->cFormType != 0x2d)
+                        if (referencedObject->pObject->cFormType != NPC__ID)
                             return false;
                         *ppForm = referencedObject->pObject;
                         if (!*ppForm)
@@ -2734,7 +2735,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 29:
-                    if (referencedObject->pObject->cFormType != 0x52)
+                    if (referencedObject->pObject->cFormType != PACK_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2744,7 +2745,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 30:
-                    if (referencedObject->pObject->cFormType != 0x53)
+                    if (referencedObject->pObject->cFormType != CSTY_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2754,7 +2755,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 33:
-                    if (referencedObject->pObject->cFormType != 0x39)
+                    if (referencedObject->pObject->cFormType != WTHR_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2764,7 +2765,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 42:
-                    if (referencedObject->pObject->cFormType != 0x5d)
+                    if (referencedObject->pObject->cFormType != IMAD_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2774,7 +2775,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 43:
-                    if (referencedObject->pObject->cFormType != 0x5c)
+                    if (referencedObject->pObject->cFormType != IMGS_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2784,7 +2785,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 34:
-                    if (referencedObject->pObject->cFormType != 0x2d)
+                    if (referencedObject->pObject->cFormType != NPC__ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2811,7 +2812,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 36:
-                    if (referencedObject->pObject->cFormType != 0x58)
+                    if (referencedObject->pObject->cFormType != EFSH_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2821,7 +2822,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 37:
-                    if (referencedObject->pObject->cFormType != 0x5e)
+                    if (referencedObject->pObject->cFormType != FLST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2831,7 +2832,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 38:
-                    if (referencedObject->pObject->cFormType != 0xa)
+                    if (referencedObject->pObject->cFormType != MICN_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2841,7 +2842,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 39:
-                    if (referencedObject->pObject->cFormType != 0x5f)
+                    if (referencedObject->pObject->cFormType != PERK_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2851,7 +2852,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 40:
-                    if (referencedObject->pObject->cFormType != 0x32)
+                    if (referencedObject->pObject->cFormType != NOTE_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2861,7 +2862,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 52:
-                    if (referencedObject->pObject->cFormType != 0x6c)
+                    if (referencedObject->pObject->cFormType != MESG_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2871,7 +2872,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 61:
-                    if (referencedObject->pObject->cFormType != 0x6b)
+                    if (referencedObject->pObject->cFormType != LCTN_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2892,7 +2893,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 79:
-                    if (referencedObject->pObject->cFormType != 0x3d)
+                    if (referencedObject->pObject->cFormType != REGN_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2902,7 +2903,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 84:
-                    if (referencedObject->pObject->cFormType != 0xc)
+                    if (referencedObject->pObject->cFormType != DMGT_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2912,7 +2913,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 67:
-                    if (referencedObject->pObject->cFormType != 0x7e)
+                    if (referencedObject->pObject->cFormType != SCEN_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2922,7 +2923,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 69:
-                    if (referencedObject->pObject->cFormType != 0x7f)
+                    if (referencedObject->pObject->cFormType != ASTP_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2932,7 +2933,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 49:
-                    if (referencedObject->pObject->cFormType != 0x65 && referencedObject->pObject->cFormType != 0x5e)
+                    if (referencedObject->pObject->cFormType != VTYP_ID && referencedObject->pObject->cFormType != FLST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2942,7 +2943,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 75:
-                    if (referencedObject->pObject->cFormType != 0x3c)
+                    if (referencedObject->pObject->cFormType != RFCT_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2952,7 +2953,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 77:
-                    if (referencedObject->pObject->cFormType != 0x86)
+                    if (referencedObject->pObject->cFormType != SNCT_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2962,7 +2963,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 80:
-                    if (referencedObject->pObject->cFormType != 6)
+                    if (referencedObject->pObject->cFormType != AACT_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2972,7 +2973,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 5:
-                    if (referencedObject->pObject->cFormType != 0x62)
+                    if (referencedObject->pObject->cFormType != AVIF_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -2982,7 +2983,7 @@ bool Script::ParseParameters(const SCRIPT_PARAMETER* apParameters, const char* a
                     }
                     break;
                 case 86:
-                    if (referencedObject->pObject->cFormType != 4 && referencedObject->pObject->cFormType != 0x5e)
+                    if (referencedObject->pObject->cFormType != KYWD_ID && referencedObject->pObject->cFormType != FLST_ID)
                         return false;
                     {
                         TESForm** ppForm = va_arg(argList, TESForm**);
@@ -5304,7 +5305,7 @@ enum class ENUM_FORM_ID;
 // src: Script factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetScriptFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x16);
+    return static_cast<ENUM_FORM_ID>(SCPT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_Script_22_GetFormID
 
@@ -5426,7 +5427,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: Script factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetScriptFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_INVALID);
 }
 }   // namespace ns_ConcreteObjectFormFactory_Script_22_66_9_GetObjectCategory
 

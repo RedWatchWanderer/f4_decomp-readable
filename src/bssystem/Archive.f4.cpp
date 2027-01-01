@@ -27,6 +27,7 @@
 #include "types/internal_state.h"
 #include "types/z_stream_s.h"
 #include "enums/ARCHIVE_TYPE.h"
+#include "types/NiFile.h"
 
 // @f4 0x141b5a370  bssystem/Archive.cpp:398
 namespace ns_ArchiveManager_OpenMasterArchives {
@@ -1324,7 +1325,7 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 {
 	if (!apFileName)
 		return;
-	BSFile* pFile = static_cast<BSFile*>(FileFinder::GetFile(apFileName, static_cast<NiFile::OpenMode>(0), 0x2800));
+	BSFile* pFile = static_cast<BSFile*>(FileFinder::GetFile(apFileName, static_cast<NiFile::OpenMode>(::NiFile::READ_ONLY), 0x2800));
 	if (!pFile)
 		return;
 	char pstring[260];
@@ -1341,13 +1342,13 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 				const char* pstring2 = pstring;
 				if (pstring[0] == '\\')
 					pstring2 = pstring + 1;
-				ArchiveManager_pInvalidateDirectoryHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(1)));
+				ArchiveManager_pInvalidateDirectoryHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_DIRECTORY)));
 			}
 			else
 			{
 				if (!ArchiveManager_pInvalidateFileNameHashes)
 					ArchiveManager_pInvalidateFileNameHashes = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BSHash*>), 0, false)) BSTArray<BSHash*>;
-				ArchiveManager_pInvalidateFileNameHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring, static_cast<BSHash::HASHPROCESS>(0)));
+				ArchiveManager_pInvalidateFileNameHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_FILENAME)));
 			}
 		}
 		// Q14: the file is deleted in each branch; one delete after the if gives an rsi/rdi rotation and moves the

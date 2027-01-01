@@ -394,7 +394,7 @@ hkResult* hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::reserveExa
         hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, this, size, 16);
         return result;
     }
-    result->m_enum = 0;
+    result->m_enum = HK_SUCCESS;
     return result;
 }
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly

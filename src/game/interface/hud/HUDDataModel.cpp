@@ -515,7 +515,7 @@ void GameUIModel_SetGameColors();
 int GameUIModel_ProcessEvent_ColorUpdateEvent()
 {
     GameUIModel_SetGameColors();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a514e0  game/interface/hud/HUDDataModel.cpp:209

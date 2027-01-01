@@ -20,6 +20,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "enums/BSCRC32.h"
+#include "types/NiFile.h"
 
 // @f4 0x141cdfb40  bsmain/BSStream.cpp:185
 namespace ns_BSStream_ObjectRefRec {
@@ -310,7 +311,7 @@ bool BSStream::BSStream_Load_char_NiBinaryStream(const char* apFileName, NiBinar
     OwnedStream pOwnedStream;
     if (!apStream)
     {
-        apStream = NiFile_GetFile(apFileName, 0, 0x2800);
+        apStream = NiFile_GetFile(apFileName, NiFile::READ_ONLY, 0x2800);
         if (apStream)
         {
             pOwnedStream.p = apStream;
@@ -1994,7 +1995,7 @@ void BSTScatterTableBase_Rehash_NiObjectNET(Table_BSTScatterTableBase_Rehash_NiO
             if (pentry->next)
             {
                 unsigned int hash;
-                BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, pentry->key, 0, 0);
+                BSCRC32_GenerateCRC_char_ForceCaseMode(&hash, pentry->key, BSCRC32::FORCE_CASE_NONE, 0);
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream_2(table, table->entries, hash, pentry);
             }
             ++pentry;
@@ -2127,7 +2128,7 @@ bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, con
         } else {
             ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiObjectNET(this, entries);
             uint32_t existingHash;
-            BSCRC32_GenerateCRC_char_ForceCaseMode(&existingHash, phead->key, 0, 0);
+            BSCRC32_GenerateCRC_char_ForceCaseMode(&existingHash, phead->key, BSCRC32::FORCE_CASE_NONE, 0);
             ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
             if (phead == pcoll) {
                 memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
@@ -2173,7 +2174,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_char_NiObjectNET_BSStre
 {
     int tmp;
     char tmp2;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, apArg2->m0, 0, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, apArg2->m0, BSCRC32::FORCE_CASE_NONE, 0);
     int value = tmp;
     if ((BSTScatterTableKernel_SetAt_BSTScatterTableTraits_char_NiObjectNET_BSStream(apArg1, apArg1->m20, tmp, apArg2, aValue, &tmp2)) == 0)
     {

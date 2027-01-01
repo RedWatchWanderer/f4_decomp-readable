@@ -151,7 +151,7 @@ bool BGSAIWorldLocationPrimitive::Resolve() const
 {
     bool found = false;
     TESObjectCELL* cell = GetParentCell();
-    if (cell && (cell->cCellState == 4 || cell->cCellState == 7 || cell->cCellState == 8) && pPrim) {
+    if (cell && (cell->cCellState == TESObjectCELL::CS_LOADED || cell->cCellState == TESObjectCELL::CS_ATTACHING || cell->cCellState == TESObjectCELL::CS_ATTACHED) && pPrim) {
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(hRef, spref);
         if (spref.m_pObject) {

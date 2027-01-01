@@ -18,6 +18,10 @@
 #include "fields/BGSTextureSet.h"
 #include "types/BSShaderData.h"
 #include "types/BSShaderProperty.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/BSResource.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404c2cc0  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -912,7 +916,7 @@ void BGSTextureSet::GetTexturesFromMaterial()
         return;
 
     const char* text = name.QString();
-    if (BSMaterialDB::Demand(text, *(BSShaderData*)&secondaryName, false) == 0)
+    if (BSMaterialDB::Demand(text, *(BSShaderData*)&secondaryName, false) == ::BSResource::EC_NONE)
         ;
     else
     {
@@ -1444,7 +1448,7 @@ enum class ENUM_FORM_ID;
 // src: BGSTextureSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSTextureSetFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x9);
+    return static_cast<ENUM_FORM_ID>(TXST_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSTextureSet_9_GetFormID
 
@@ -1468,7 +1472,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSTextureSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSTextureSetFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectCategory
 
@@ -1492,7 +1496,7 @@ enum class OBJECT_TYPE;
 // src: BGSTextureSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSTextureSetFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x23);
+    return static_cast<OBJECT_TYPE>(OBJECT_TEXTURESET);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSTextureSet_9_35_4_GetObjectType
 

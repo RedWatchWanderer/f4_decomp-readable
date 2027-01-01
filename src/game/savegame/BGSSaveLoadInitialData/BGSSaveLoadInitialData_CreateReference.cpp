@@ -53,7 +53,7 @@ public:
     OBJ_REFR data;
     char loadedData[0x10];
     ExtraDataList* spExtraList;
-    const TESObjectREFR* AsActor() const { return cFormType == 0x41 ? this : 0; }
+    const TESObjectREFR* AsActor() const { return cFormType == ACHR_ID ? this : 0; }
     void SetRefPersists(bool);
     void SetObjectReference(TESBoundObject* object) {
         struct VTable {

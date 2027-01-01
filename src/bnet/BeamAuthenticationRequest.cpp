@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <algorithm>
 #include <utility>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x1426c3100
 struct Member {
@@ -59,7 +60,7 @@ struct BeamAuthenticationRequest : HttpRequestBase_bnet_HttpRequest_ctor_BeamAut
 };
 
 BeamAuthenticationRequest::BeamAuthenticationRequest(void* a, void* b, void* extra)
-    : HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult(1, a, b, 1, extra, false)
+    : HttpRequestBase_bnet_HttpRequest_ctor_BeamAuthResult(bnet::Beam, a, b, 1, extra, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);

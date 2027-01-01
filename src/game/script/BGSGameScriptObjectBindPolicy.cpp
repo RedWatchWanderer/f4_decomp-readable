@@ -891,35 +891,35 @@ void GameScript_ObjectBindPolicy_ReadExtraInfo(ObjectBindPolicy *aThis, unsigned
             GameScript_ObjectBindPolicy_ReadAliases(aThis, akHandleReaderWriter, ausHandleVersion, akStorage);
         }
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", BSScript::ErrorLogger::ERR_ERROR);
     }
     else if (fragmentKind == 'O')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadTopicInfoFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", BSScript::ErrorLogger::ERR_ERROR);
     }
     else if (fragmentKind == '~')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadSceneFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", BSScript::ErrorLogger::ERR_ERROR);
     }
     else if (fragmentKind == 'R')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadPackageFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", BSScript::ErrorLogger::ERR_ERROR);
     }
     else if (fragmentKind == '_')
     {
         if (akStorage->Read(1, &version) == 0 && version >= 2)
             GameScript_ObjectBindPolicy_ReadPerkFragmentExtraInfo(aThis, uiformID, version, akHandleReaderWriter, ausHandleVersion, akStorage);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_60_BGSGameScriptObjectBindPolicy(aThis->pVM, "Extra bind data version too old. Must be version 2 or newer", BSScript::ErrorLogger::ERR_ERROR);
     }
     else if (fragmentKind == '7')
     {
@@ -1293,7 +1293,7 @@ int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScr
             target->ResolveProperties(firstArg, arQueuedObj, second, false);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14131f1e0  game/script/BGSGameScriptObjectBindPolicy.cpp:1597

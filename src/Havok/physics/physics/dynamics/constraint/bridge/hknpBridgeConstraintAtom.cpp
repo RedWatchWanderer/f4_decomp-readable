@@ -30,7 +30,7 @@ struct hknpBridgeConstraintAtom
 
 hknpBridgeConstraintAtom* hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom* apArg1)
 {
-    apArg1->m_type = 1;
+    apArg1->m_type = hkpConstraintAtom::TYPE_BRIDGE;
     apArg1->m8[0] = 0;
     apArg1->m8[1] = 0;
     apArg1->m8[2] = 0;

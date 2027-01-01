@@ -350,7 +350,7 @@ inline uint32_t AliasHash(void* key)
 
 bool BGSLocAlias::BGSLocAlias_Load(TESFile* file)
 {
-    if (!file || TESFile_GetTESChunk(file) != 0x534c4c41)
+    if (!file || TESFile_GetTESChunk(file) != ALLS_ID)
         return false;
     if (!TESFile_NextChunk(file))
         return false;

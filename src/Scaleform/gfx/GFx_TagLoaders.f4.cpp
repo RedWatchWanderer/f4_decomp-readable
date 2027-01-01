@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "enums/Scaleform_GFx.h"
+#include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
 
 // @f4 0x14212fb40  Scaleform/gfx/GFx_TagLoaders.cpp:300
 namespace ns_Scaleform_GFx_GFx_DefineBitsJpegLoader {
@@ -6011,7 +6012,7 @@ public:
 class ResourceHandle {
 public:
     ~ResourceHandle() {
-        if (HType == 0 && pResource) {
+        if (HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer && pResource) {
             pResource->Release();
         }
     }

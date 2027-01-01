@@ -594,7 +594,7 @@ public:
             BGSEquipSlot** itEnd = parentSlots.end();
             for (; it != itEnd; ++it)
             {
-                if (BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(*it, arFlag, arFunctor) != 1)
+                if (BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(*it, arFlag, arFunctor) != BSContainer::Continue)
                 {
                     return 0;
                 }

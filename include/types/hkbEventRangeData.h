@@ -7,6 +7,13 @@
 struct hkbEventRangeData
 {
 public:
+    // src: PC_PDB_2019
+    enum EventRangeMode
+    {
+        EVENT_MODE_SEND_ON_ENTER_RANGE,
+        EVENT_MODE_SEND_WHEN_IN_RANGE,
+    };
+
     float m_upperBound;   // 0x0
     hkbEventProperty m_event;   // 0x8
     uint8_t m_eventMode[0x1];   // hkEnum<enum hkbEventRangeData::EventRangeMode,signed char>, 0x18

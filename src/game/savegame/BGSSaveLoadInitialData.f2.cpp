@@ -7,6 +7,8 @@
 #include "types/BGSPrimitive.h"
 #include "types/BGSObjectInstanceExtra.h"
 #include "types/INSTANCE_FILTER.h"
+#include "enums/INITIAL_DATA_TYPE.h"
+#include "enums/QUEUED_SUB_BUFFER_TYPE.h"
 
 // @f4 0x140ceb4a0  game/savegame/BGSSaveLoadInitialData.cpp:504
 namespace ns_BGSSaveLoadInitialData_LoadInitialData {
@@ -348,7 +350,7 @@ public:
   void SetEditorLocationForm(TESForm *apSpace);
 };
 inline Actor *AsActor(TESForm *apForm) {
-  return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
+  return apForm->cFormType == ACHR_ID ? static_cast<Actor *>(apForm) : 0;
 }
 
 struct NEW_REFR_DATA {
@@ -449,7 +451,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
       apForm->uiFormID, (ENUM_FORM_ID)apForm->cFormType, aiChangeFlags);
   if (BGSSaveLoadInitialData_iInitialDataTypeData[etype].bCell) {
     CELL_INITIAL_DATA cellData;
-    if (etype != 0) {
+    if (etype != INITIAL_DATA_NONE) {
       char buffer[128];
       apLoadGameBuffer->LoadDataEndian(buffer, BGSSaveLoadInitialData_iInitialDataTypeData[etype].cSize, 1);
       LoadInitialDataStruct(buffer, etype, &cellData);
@@ -459,7 +461,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
   } else if (BGSSaveLoadInitialData_iInitialDataTypeData[etype].bReference) {
     TESObjectREFR *pRef = static_cast<TESObjectREFR *>(apForm);
     REFR_INITIAL_DATA refData;
-    if (etype != 0) {
+    if (etype != INITIAL_DATA_NONE) {
       char buffer[128];
       apLoadGameBuffer->LoadDataEndian(buffer, BGSSaveLoadInitialData_iInitialDataTypeData[etype].cSize, 1);
       LoadInitialDataStruct(buffer, etype, &refData);
@@ -474,9 +476,9 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
     if (pcell && pcell->GetFormFlag(13))
       pworld = pcell->GetWorldSpace();
     switch (etype) {
-    case 4:
-    case 6: {
-      bool blocationInvalid = (etype == 4 && pRef->pParentCell != pcell &&
+    case INITIAL_DATA_REFERENCE_LOCATION:
+    case INITIAL_DATA_MOVED_REFERENCE: {
+      bool blocationInvalid = (etype == INITIAL_DATA_REFERENCE_LOCATION && pRef->pParentCell != pcell &&
                            !pRef->GetRefPersists()) ||
                           !refData.Location.IsOk();
       if (aiChangeFlags.GetFlag(13) && !AsActor(apForm))
@@ -549,13 +551,13 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
       Actor *pActor = AsActor(apForm);
       if (pActor) {
         BGSSaveLoadGame_CancelInitPackageLocations(pSaveLoadGame, pActor);
-        if (etype == 6 && !pActor->HasEditorLocation())
+        if (etype == INITIAL_DATA_MOVED_REFERENCE && !pActor->HasEditorLocation())
           pActor->SetEditorLocationForm(
               TESForm::GetFormByNumericID(refData.uiOriginalLocationID));
       }
       break;
     }
-    case 5: {
+    case INITIAL_DATA_CREATED_REFERENCE: {
       TESBoundObject *pObject = dynamic_cast<TESBoundObject *>(
           TESForm::GetFormByNumericID(refData.uiBaseObjectID));
       if (refData.cFlags & 4) {
@@ -600,7 +602,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
         apForm->uiFormFlags &= ~0x200000;
         pSaveLoadGame->DeleteForm(apForm);
         apLoadGameBuffer->pForm = 0;
-        return (INITIAL_DATA_TYPE)5;
+        return (INITIAL_DATA_TYPE)INITIAL_DATA_CREATED_REFERENCE;
       }
       pRef->Update3DPosition(true);
       Actor *pActor = AsActor(apForm);
@@ -610,9 +612,9 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
     }
     }
     if (aiChangeFlags.GetFlag(2))
-      pSaveLoadGame->QueueSubBuffer((QUEUED_SUB_BUFFER_TYPE)2, apLoadGameBuffer,
+      pSaveLoadGame->QueueSubBuffer((QUEUED_SUB_BUFFER_TYPE)QUEUED_SUB_BUFFER_HAVOK_DATA, apLoadGameBuffer,
                                     0);
-  } else if (etype != 0) {
+  } else if (etype != INITIAL_DATA_NONE) {
     SaveGameWarning("Unknown initial data type %i", etype);
   }
   return etype;

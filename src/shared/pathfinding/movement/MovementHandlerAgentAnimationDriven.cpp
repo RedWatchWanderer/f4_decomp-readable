@@ -32,6 +32,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE.h"
 
 // @f4 0x140280b80  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:39
 namespace ns_MovementHandlerAgentAnimationDriven_ctor {
@@ -137,14 +138,14 @@ TESForm* TESForm_GetFormByNumericID(uint32_t id);
 
 void MovementHandlerAgentAnimationDriven_Activate(MovementHandlerAgentAnimationDriven* holder)
 {
-    holder->State_eTransitionState = 0;
+    holder->State_eTransitionState = MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IDLE;
     if (holder->pRegisterInterface)
     {
         TESForm* pmotionControl = holder->pRegisterInterface->GetInterface(&IMovementMotionDrivenControl_TypeString);
         if (pmotionControl)
         {
             pmotionControl->Notify(0);
-            holder->State_eTransitionState = 1;
+            holder->State_eTransitionState = MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IN_FIRST_TRANSITION;
         }
     }
     TESForm* prefrForm = TESForm_GetFormByNumericID(holder->pMovementState->DoGetNumericID());
@@ -188,14 +189,14 @@ struct MovementHandlerAgentAnimationDriven {
 
 void MovementHandlerAgentAnimationDriven_Deactivate(MovementHandlerAgentAnimationDriven* handler)
 {
-    if (handler->State_eTransitionState == 1) {
+    if (handler->State_eTransitionState == MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IN_FIRST_TRANSITION) {
         if (handler->pRegisterInterface) {
             IMovementMotionDrivenControl* pmotionControl = handler->pRegisterInterface->GetInterface(&IMovementMotionDrivenControl_TypeString);
             if (pmotionControl)
                 pmotionControl->SetActive(true);
         }
     }
-    handler->State_eTransitionState = 0;
+    handler->State_eTransitionState = MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IDLE;
 }
 }   // namespace ns_MovementHandlerAgentAnimationDriven_Deactivate
 
@@ -444,7 +445,7 @@ void MovementHandlerAgentAnimationDriven::LoadGame(BSPathingStreamRead& arStream
     State.eTransitionState = static_cast<StateData::TRANSITION_STATE>(uiState);
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisDelta);
     BSPathingStream::Trait<NiPoint3>::Read(arStream, State.vThisRotationDelta);
-    if (State.eTransitionState != 1 && pRegisterInterface) {
+    if (State.eTransitionState != MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IN_FIRST_TRANSITION && pRegisterInterface) {
         IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
             pmotionControl->SetEnabled(true);

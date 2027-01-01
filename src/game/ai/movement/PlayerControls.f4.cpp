@@ -30,6 +30,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/PlayerControls.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
 
 // @f4 0x140f42a90  game/ai/movement/PlayerControls.cpp:2775
 
@@ -520,7 +521,7 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
           Actor *rider = spControllingActor;
           const ActorValueInfo &points = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
           if (!(rider->GetActorValue(points) > 0.0f))
-            Actor_HeavyBreath(spControllingActor, static_cast<DIALOGUE_SUBTYPE>(110), false);
+            Actor_HeavyBreath(spControllingActor, static_cast<DIALOGUE_SUBTYPE>(DST_MISC_OUT_OFF_BREATH_SOUND), false);
         }
       }
     }
@@ -580,7 +581,7 @@ public:
 class ButtonEvent : public IDEvent
 {
 public:
-    ButtonEvent() : uiIDCode(-1), bDisabled(false), fValue(0.0f), fHeldDownSecs(0.0f) { eEventType = 0; }
+    ButtonEvent() : uiIDCode(-1), bDisabled(false), fValue(0.0f), fHeldDownSecs(0.0f) { eEventType = IET_BUTTON; }
 
     int uiIDCode;             // 0x30
     bool bDisabled;           // 0x34
@@ -1352,7 +1353,7 @@ extern float fPlayerMobilityBothLegsCrippledSpeedMult_uValue_str;         // spe
 void PlayerControls::GetControllerOutput(unsigned int aeNumericID, PlayerControlsMovementData& arNormalizedOutputData)
 {
     TESForm* pcontrolledActor = TESForm_GetFormByNumericID(aeNumericID);
-    Actor* pActor = pcontrolledActor ? (pcontrolledActor->cFormType == 0x41 ? static_cast<Actor*>(pcontrolledActor) : 0) : 0;
+    Actor* pActor = pcontrolledActor ? (pcontrolledActor->cFormType == ACHR_ID ? static_cast<Actor*>(pcontrolledActor) : 0) : 0;
     if (pActor)
     {
         if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->IsInThirdPerson() && Actor_UseScreenSpaceMovement(pActor))

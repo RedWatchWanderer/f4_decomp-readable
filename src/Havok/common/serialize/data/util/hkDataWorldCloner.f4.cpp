@@ -6,6 +6,7 @@
 #include "shared/hkDataObject_Handle.h"
 #include "types/hkDataWorld.h"
 #include "types/hkStridedBasicArray.h"
+#include "types/hkTypeManager.h"
 
 // @f4 0x14193ce00  Havok/common/serialize/data/util/hkDataWorldCloner.cpp:71
 namespace ns_hkDataWorldCloner_copyArray {
@@ -948,7 +949,7 @@ hkDataClassImpl* hkDataWorldCloner::findDestClass(const char* classname) {
         hkDataClass_MemberInfo minfo;
         sc->getMemberInfo(i,minfo);
         hkTypeManager::Type* t = minfo.m_type->findTerminal();
-        if (t->m_subType == 6) findDestClass(hkTypeManager_Type_getTypeName(t));
+        if (t->m_subType == ::hkTypeManager::SUB_TYPE_CLASS) findDestClass(hkTypeManager_Type_getTypeName(t));
     }
     return m_dstWorld.ops->findClass(&m_dstWorld,classname);
 }

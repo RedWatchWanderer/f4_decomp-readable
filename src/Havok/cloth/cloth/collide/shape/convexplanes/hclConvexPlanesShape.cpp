@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
 #include "havok_base.h"
+#include "enums/hclShapeType.h"
 
 // @f4 0x141f84b50  Havok/cloth/cloth/collide/shape/convexplanes/hclConvexPlanesShape.cpp:39
 namespace ns_hclConvexPlanesShape_ctor_hkAabb {
@@ -67,7 +68,7 @@ struct hclConvexPlanesShape {
 hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkArray(hclConvexPlanesShape* object, Source* planeEquations, const __m128* aabb, const __m128* centroid)
 {
     object->m_memSizeAndRefCount = 0xffff0001;
-    object->m_type = 0xb;
+    object->m_type = HCL_SHAPE_TYPE_CONVEX_PLANES;
     (&object->vptr)[0] = hclConvexPlanesShape_vftable;
     object->m_planeEquations_m_capacityAndFlags = 0x80000000;
     object->m_planeEquations_m_data = 0;

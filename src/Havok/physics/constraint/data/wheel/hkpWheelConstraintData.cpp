@@ -703,7 +703,7 @@ struct hkpLinConstraintAtom
 
 hkpLinConstraintAtom* hkpLinConstraintAtom_ctor_hkpWheelConstraintData(hkpLinConstraintAtom* apArg1)
 {
-    apArg1->m_type = 7;
+    apArg1->m_type = hkpConstraintAtom::TYPE_LIN;
     return apArg1;
 }
 }   // namespace ns_hkpLinConstraintAtom_ctor_hkpWheelConstraintData
@@ -720,7 +720,7 @@ struct hkpLinLimitConstraintAtom
 
 hkpLinLimitConstraintAtom* hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData(hkpLinLimitConstraintAtom* apArg1)
 {
-    apArg1->m_type = 9;
+    apArg1->m_type = hkpConstraintAtom::TYPE_LIN_LIMIT;
     return apArg1;
 }
 }   // namespace ns_hkpLinLimitConstraintAtom_ctor_hkpWheelConstraintData
@@ -737,7 +737,7 @@ struct hkpLinSoftConstraintAtom
 
 hkpLinSoftConstraintAtom* hkpLinSoftConstraintAtom_ctor(hkpLinSoftConstraintAtom* apArg1)
 {
-    apArg1->m_type = 8;
+    apArg1->m_type = hkpConstraintAtom::TYPE_LIN_SOFT;
     return apArg1;
 }
 }   // namespace ns_hkpLinSoftConstraintAtom_ctor

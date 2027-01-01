@@ -23,6 +23,7 @@
 #include "types/BSCompoundFrustum.h"
 #include "shared/NiFrustum.h"
 #include "types/BSOcclusionBox.h"
+#include "types/BSOcclusionPlane.h"
 
 // @f4 0x141cf06f0  bsmain/BSCompoundFrustum.cpp:43
 namespace ns_BSCompoundFrustum_ctor {
@@ -2008,7 +2009,7 @@ struct BSOcclusionPlane_GetParentSide_Object
 
 uint32_t BSOcclusionPlane_GetParentSide_Object::BSOcclusionPlane_GetParentSide() const
 {
-    return object ? 0 : 2;
+    return object ? BSOcclusionPlane::BSOP_LINK_XNEG : BSOcclusionPlane::BSOP_LINK_ZNEG;
 }
 
 // @f4 0x141cf32c0  bsmain/BSOcclusionPlane.h:134

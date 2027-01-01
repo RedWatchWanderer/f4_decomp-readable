@@ -72,6 +72,9 @@
 #include "enums/BSContainer.h"
 #include "enums/EffectArchetypes.h"
 #include "enums/FALLOUT_BEHAVIORS.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
+#include "enums/PC_FACTION_FLAG.h"
 
 // @f4 0x140dfd310  game/ai/Actor_Combat.cpp:2598
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -1586,7 +1589,7 @@ void Actor::StopCombat()
             NotifyCombatStateChanged(ACTOR_COMBAT_STATE_NONE);
             PerformAction(BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().pActionIdle, 0);
             TESPackage* ppackage = GetCurrentPackage();
-            if (ppackage && TESPackage_QInterruptOverrideType(ppackage) == 4)
+            if (ppackage && TESPackage_QInterruptOverrideType(ppackage) == PIO_COMBAT)
                 EvaluatePackage(false, false);
         }
         if (pCurrentProcess)
@@ -3532,7 +3535,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
           ActorHandle hact;
           NiPointer<Actor> spact = hact.get();
           TESForm *pOwner = TESObjectREFR_GetOwner(this);
-          if (pOwner->cFormType == 0xe)
+          if (pOwner->cFormType == FACT_ID)
             spact = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh((TESFaction *)pOwner, false, true).get();
           else
             spact = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh((TESNPC *)pOwner, false).get();
@@ -3580,7 +3583,7 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceWEAP &arWeapon,
       SetBeenAttacked(true);
     TESActorBase *pBase = Actor_GetActorBase(this);
     if (pBase && apAttacker == (Actor *)pPlayer_2)
-      TESActorBaseData_SetPCFactionFlags(pBase->GetActorBaseData(), 1);
+      TESActorBaseData_SetPCFactionFlags(pBase->GetActorBaseData(), PC_FACTIONFLAG_ATTACK);
   }
   if (!bAlarmSent && bAttack && !IsInCombat() &&
       apAttacker != (Actor *)pPlayer_2)
@@ -4740,7 +4743,7 @@ public:
         const ExtraHealth* pHealth;
         {
             UnkAutoReadLock kLock(const_cast<BSReadWriteLock&>(kExtraRWLock));
-            pHealth = reinterpret_cast<const ExtraHealth*>(kExtraData.GetExtraData(0x25));
+            pHealth = reinterpret_cast<const ExtraHealth*>(kExtraData.GetExtraData(EXTRA_HEALTH));
         }
         return pHealth ? pHealth->fHealth : 1.0f;
     }

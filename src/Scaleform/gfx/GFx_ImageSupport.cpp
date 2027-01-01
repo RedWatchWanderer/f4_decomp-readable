@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "shared/Member40_Object.h"
 #include "shared/ObjectSlot.h"
+#include "enums/Scaleform_Render_ImageFormat.h"
 
 // @f4 0x142301c10  Scaleform/render/imagefiles/Render_ImageFileUtil.h:210
 namespace ns_Scaleform_Render_ImageScanlineBuffer_4096_ctor {
@@ -227,17 +228,17 @@ void memset_2(void*, int, void*);
 
 Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width, int format)
 {
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, 3, width, 3, &apArg1->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, Scaleform::Render::Image_R8G8B8, width, Scaleform::Render::Image_R8G8B8, &apArg1->m40, 0x800);
     Object2* sub = (Object2*)&apArg1->m840;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub, 9, width, 9, &sub->m40, 0x400);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub, Scaleform::Render::Image_A8, width, Scaleform::Render::Image_A8, &sub->m40, 0x400);
     Object3* sub2 = (Object3*)&apArg1->mc80;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, 1, width + 2, 1, &sub2->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub2, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, &sub2->m40, 0x800);
     Object4* sub3 = (Object4*)&apArg1->m14c0;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, 1, width + 2, 1, &sub3->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub3, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, &sub3->m40, 0x800);
     Object5* sub4 = (Object5*)&apArg1->m1d00;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, 1, width + 2, 1, &sub4->m40, 0x800);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub4, Scaleform::Render::Image_R8G8B8A8, width + 2, Scaleform::Render::Image_R8G8B8A8, &sub4->m40, 0x800);
     Object6* sub5 = (Object6*)&apArg1->m2558;
-    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub5, 1, width, format, &sub5->m40, 0x1000);
+    Scaleform_Render_ImageScanlineBufferImpl_ctor(sub5, Scaleform::Render::Image_R8G8B8A8, width, format, &sub5->m40, 0x1000);
     apArg1->m3598 = 0;
     apArg1->m35a0 = jin;
     apArg1->m35a8 = width;

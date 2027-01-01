@@ -2,6 +2,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // TESObjectREFR::InitFromLeveledItemBase: resolves a reference placed from a leveled item into one concrete item.
 
@@ -380,8 +381,8 @@ void TESObjectREFR::InitFromLeveledItemBase()
             {
                 extraList->SetCount(1);
             }
-            extraList->RemoveExtra(0x35);
-            extraList->RemoveExtra(0xba);
+            extraList->RemoveExtra(EXTRA_OBJECTINSTANCE);
+            extraList->RemoveExtra(EXTRA_INSTANCE_DATA);
             const INSTANCE_FILTER& filter = calcobjA[0].instanceFilter;
             BGSMod::Template::Items::CreateInstanceDataForReference(this, &filter, filter.IsEmpty());
             extraList->CreateInstanceData(objectReference, true);

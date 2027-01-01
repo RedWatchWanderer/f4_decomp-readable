@@ -18,6 +18,7 @@
 #include "MemoryManager.h"
 #include "types/TESWeather.h"
 #include "types/TaskQueueInterface.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x14144f930  game/script/bindings/BGSTESWeatherBindings.cpp:28
 namespace ns_GameScript_mem_Weather_ForceActive {
@@ -1318,7 +1319,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESWeatherBindings(void* u
 {
     int result = apStub(apVM, auiStackID, 0);
     Variant v(TypeInfo(3));
-    if (BSScript_TypeInfo_GetRawType(&v) == 3) v.value = (uint32_t)result;
+    if (BSScript_TypeInfo_GetRawType(&v) == BSScript::TypeInfo_RawType::INT) v.value = (uint32_t)result;
     Variable* o = arRetValue;
     uint64_t t = o->type; uint64_t nt = v.info.raw; int64_t nv = v.value;
     o->type = nt; v.info.raw = t; v.value = o->value; o->value = nv;
@@ -1578,7 +1579,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x39)
@@ -1992,7 +1993,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESWeather_bool(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESWeather, void, bool>::Callback callback, bool arg1,
@@ -2061,7 +2062,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(BSScript::Variable
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -2193,7 +2194,7 @@ struct ScriptVariable
     uint32_t BSScript_TypeInfo_GetRawType() const;
     const ScriptObjectPtr& BSScript_Variable_AsObjectReference() const;
 
-    bool IsObject() const { return BSScript_TypeInfo_GetRawType() == 1; }
+    bool IsObject() const { return BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT; }
 };
 
 // Maps object handles to game forms.

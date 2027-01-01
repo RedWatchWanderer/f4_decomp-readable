@@ -30,6 +30,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_IFunction.h"
+#include "types/BSScript_ObjectTypeInfo.h"
 
 // @f4 0x1426f3140  bsscript/BSScriptObjectTypeInfo.cpp:159
 namespace ns_BSScript_ObjectTypeInfo_dtor {
@@ -1765,7 +1766,7 @@ void ObjectTypeInfo::GetVariableNameArray(BSScrapArray<BSFixedString>& arOutVari
     ForEachResult result = kContinue;
     if (eLinkedValid == 3) {
         if (pParentTypeInfo)
-            result = static_cast<ForEachResult>(BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor(pParentTypeInfo, &builder, 0));
+            result = static_cast<ForEachResult>(BSScript_ObjectTypeInfo_ForEachVariable_MemberArrayBuilderFunctor(pParentTypeInfo, &builder, ::BSScript::ObjectTypeInfo::PARENTS_FIRST));
 
         VariableInfo* variable = reinterpret_cast<VariableInfo*>(static_cast<BSFixedString*>(pData) + uiUserFlagCount);
         VariableInfo* end = variable + uiVariableCount;

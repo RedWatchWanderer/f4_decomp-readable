@@ -13,6 +13,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "types/LipSynchAnim.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1409c4330  game/ai/NonMorphFaceManagement.cpp:185
 namespace ns_NonMorphFaceManagement_InstanceData_dtor {
@@ -667,7 +668,7 @@ struct ContextVisitor {
 uint32_t ContextVisitor::EachGraphMgrFunctor_operator_call(VisitedItem* arGraphManager)
 {
     BSAnimationGraphManager_ForEachAnimationGraph_float(arGraphManager, context);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1409c5330

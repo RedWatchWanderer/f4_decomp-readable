@@ -20,6 +20,7 @@
 #include "shared/Resource.h"
 #include "BSScript_IVirtualMachine.h"
 #include "types/BSScript_IObjectHandlePolicy.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413d6600  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScriptObjectBindings_lambda_3917b636_operator_call {
@@ -653,17 +654,17 @@ void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent(IVirtualMachin
                 }
                 else
                 {
-                    GameScript_LogFormError_TESForm(arg3, "is not a valid magic effect apply effect filter", apVM, stackID, 2);
+                    GameScript_LogFormError_TESForm(arg3, "is not a valid magic effect apply effect filter", apVM, stackID, BSScript::ErrorLogger::ERR_ERROR);
                 }
             }
             else
             {
-                GameScript_LogHandleError(casterHandle, "is not a valid magic effect apply caster filter", apVM, stackID, 2);
+                GameScript_LogHandleError(casterHandle, "is not a valid magic effect apply caster filter", apVM, stackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         }
         else
         {
-            GameScript_LogHandleError(targetHandle, "is not a valid magic effect apply target", apVM, stackID, 2);
+            GameScript_LogHandleError(targetHandle, "is not a valid magic effect apply target", apVM, stackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
@@ -875,7 +876,7 @@ void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent(Object* apVM, u
         }
         else
         {
-            GameScript_LogHandleError(handle, "is not a valid radiation damage target", apVM, auiStackID, 2);
+            GameScript_LogHandleError(handle, "is not a valid radiation damage target", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
@@ -1096,7 +1097,7 @@ void GameScript_mem_ScriptObject_RegisterForTutorialEvent(IVirtualMachine* apVM,
 
     if (arg1->pData == BSFixedString_QEmptyString_empty.pData)
     {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_69(apVM, "Cannot register script to receive tutorial events with no event name", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_69(apVM, "Cannot register script to receive tutorial events with no event name", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return;
     }
 
@@ -1681,7 +1682,7 @@ void mem_ScriptObject_UnregisterForDistanceEvents(IVirtualMachine *apVM, unsigne
         }
         else
         {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_56_uint(apVM, "Cannot unregister for distance events for a None target", stackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_56_uint(apVM, "Cannot unregister for distance events for a None target", stackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
@@ -1900,7 +1901,7 @@ void mem_ScriptObject_UnregisterForLOS(IVirtualMachine *apVM, unsigned int auiSt
         }
         else
         {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_52(apVM, "Cannot unregister for a LOS event for a None target", stackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_52(apVM, "Cannot unregister for a LOS event for a None target", stackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
@@ -7244,7 +7245,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_Object_0_BGSScriptObjectBindi
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -7547,7 +7548,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_Object_int(Source* source,
     uint32_t extra;
     if (arStackFrame->uiSize > 1) {
         Result* result = reinterpret_cast<Result*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->target, reinterpret_cast<LocalContext*>(arStackFrame), 1, uipageHint));
-        if (BSScript_TypeInfo_GetRawType(result) == 3) {
+        if (BSScript_TypeInfo_GetRawType(result) == BSScript::TypeInfo_RawType::INT) {
             extra = result->value;
         } else {
             extra = 0;
@@ -8545,7 +8546,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_Object(BSScript::Variable& ba
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -8626,7 +8627,7 @@ bool BSScript_NativeFunction4_StubHandler_CallStub_Object_TESForm(BSScript::Vari
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -8811,7 +8812,7 @@ static inline TESForm *readForm(const StackFrame &frame, unsigned index,
   return 0;
 }
 static inline int extractInteger(Variable *arg) {
-  if (BSScript_TypeInfo_GetRawType(arg) == 3)
+  if (BSScript_TypeInfo_GetRawType(arg) == ::BSScript::TypeInfo_RawType::INT)
     return arg->value.integer;
   return 0;
 }
@@ -8822,7 +8823,7 @@ static inline int readInteger(const StackFrame &frame, unsigned index,
   return 0;
 }
 static inline bool extractBoolean(Variable *arg) {
-  if (BSScript_TypeInfo_GetRawType(arg) == 5)
+  if (BSScript_TypeInfo_GetRawType(arg) == ::BSScript::TypeInfo_RawType::BOOL)
     return arg->value.raw != 0;
   return false;
 }

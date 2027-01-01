@@ -41,11 +41,11 @@ void BGSOverridePackCollection::LoadOverridePack(TESFile* apFile)
         return;
     unsigned int uitempint;
     switch (TESFile_GetTESChunk(apFile)) {
-    case 0x524f434f: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pObserveCorpseOverRidePackList = uitempint; break;
-    case 0x524f4345: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pEnterCombatOverRidePackList = uitempint; break;
-    case 0x4c504346: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pFollowerCommandPackList = uitempint; break;
-    case 0x524c4352: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pElevatorOverRidePackList = uitempint; break;
-    case 0x524f5053: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pSpectatorOverRidePackList = uitempint; break;
-    case 0x524f5747: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pGuardWarnOverRidePackList = uitempint; break;
+    case OCOR_ID: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pObserveCorpseOverRidePackList = uitempint; break;
+    case ECOR_ID: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pEnterCombatOverRidePackList = uitempint; break;
+    case FCPL_ID: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pFollowerCommandPackList = uitempint; break;
+    case RCLR_ID: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pElevatorOverRidePackList = uitempint; break;
+    case SPOR_ID: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pSpectatorOverRidePackList = uitempint; break;
+    case GWOR_ID: uitempint = 0; TESFile_GetChunkData_uint(apFile, &uitempint, 4); pGuardWarnOverRidePackList = uitempint; break;
     }
 }

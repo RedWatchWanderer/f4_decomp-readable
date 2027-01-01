@@ -14,6 +14,14 @@ class hknpMotion;
 struct hknpWorldCinfo
 {
 public:
+    // src: PC_PDB_2019
+    enum LeavingBroadPhaseBehavior
+    {
+        ON_LEAVING_BROAD_PHASE_DO_NOTHING,
+        ON_LEAVING_BROAD_PHASE_REMOVE_BODY,
+        ON_LEAVING_BROAD_PHASE_FREEZE_BODY,
+    };
+
     void setBroadPhaseSize(float);
     void setSolverType(int);
 

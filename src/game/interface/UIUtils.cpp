@@ -43,6 +43,8 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/INPUT_DEVICE.h"
 #include "MagicTarget.h"
+#include "enums/BSContainer.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1412be2b0  game/interface/UIUtils.cpp:109
 namespace ns_UIUtils_PlayPipboySound {
@@ -2271,7 +2273,7 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
     int value6;
     if (result2 == apArg1->m10->m0)
     {
-        result3 = BGSKeyword_GetTypedKeywordByIndex(2, apForm->mc0);
+        result3 = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, apForm->mc0);
         if (result3 != apArg1->m18->m0)
         {
             value5 = apArg1->m18;
@@ -3280,7 +3282,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_a7279062(Source* source, 
 {
     for (uint32_t i = 0; i < source->count; ++i)
     {
-        void* object = BGSKeyword_GetTypedKeywordByIndex(2, source->items[i]);
+        void* object = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, source->items[i]);
         BGSInventoryItem* context = aFunc->context;
         void* extra = aFunc->extra;
         void* unk08 = context->spStackData;
@@ -3832,7 +3834,7 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* arspEffect)
     } else {
         v1 = (uint64_t)0;
     }
-    return (int32_t)1;
+    return (int32_t)BSContainer::Continue;
 }
 }   // namespace ns_UpdateHPGainFunctor_operator_call
 

@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include "types/TESRegionObjectList.h"
 #include "types/TESRegionDataObjects.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028eaa0  shared/regions/TESRegionDataObjects.cpp:25
 namespace ns_TESRegionDataObjects_ctor {
@@ -375,7 +376,7 @@ class TESRegionDataObjects;
 
 unsigned int TESRegionDataObjects_GetID(const TESRegionDataObjects*)
 {
-    return 0x2u;
+    return REGION_DATA_OBJECTS_ID;
 }
 
 // @f4 0x14028f690  shared/regions/TESRegionDataObjects.h:59

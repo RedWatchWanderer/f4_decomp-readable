@@ -8,6 +8,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpDeactivationState.h"
 #include "havok_base.h"
+#include "enums/hknpShape_MassConfig_Quality.h"
 
 // @f4 0x1414bdbd0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:1260
 #pragma push_macro("HK_MASKTOCMP_F")
@@ -1049,7 +1050,7 @@ public:
         {
             m_density = -1.0f;
             m_inertiaFactor = 1.5f;
-            m_quality = 0;
+            m_quality = hknpShape_MassConfig_Quality::QUALITY_LOW;
         }
 
         int m_quality;
@@ -1617,7 +1618,7 @@ public:
         {
             m_density = -1.0f;
             m_inertiaFactor = 1.5f;
-            m_quality = 0;
+            m_quality = hknpShape_MassConfig_Quality::QUALITY_LOW;
         }
 
         int m_quality;
@@ -1779,7 +1780,7 @@ void hknpWorld::rebuildMotionMassProperties(hknpMotionId motionId, RebuildMassPr
     checkReadAccess();
 
     hknpMotion& motion = accessMotion(motionId);
-    if (m_motionPropertiesLibrary->m_entries[motion.m_motionPropertiesId].m_flags & 2)
+    if (m_motionPropertiesLibrary->m_entries[motion.m_motionPropertiesId].m_flags & ::hknpMotionProperties::NEVER_REBUILD_MASS_PROPERTIES)
     {
         return;
     }

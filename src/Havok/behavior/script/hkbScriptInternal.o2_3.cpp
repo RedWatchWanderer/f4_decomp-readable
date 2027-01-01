@@ -11,6 +11,9 @@
 #include <new>
 #include <stdlib.h>
 #include <xmmintrin.h>
+#include "enums/hkbInternal.h"
+#include "enums/hkbInternal_hks.h"
+#include "enums/hkbInternal_hks_Preprocessor_ActionType.h"
 
 // @f4 0x141a4ed60  Havok/script/vm/virtualmachine/hksstruct.h:256
 namespace ns_hkbInternal_hks_StructProto_findSlot_lua_State {
@@ -9589,7 +9592,7 @@ T& HksDynamicVector<T, N, M>::increment()
         if (node->next) {
             m_currentNode = node->next;
         } else {
-            Node* fresh = (Node*)getMemoryNoHeader(m_state, sizeof(Node), (AllocTypes)33);
+            Node* fresh = (Node*)getMemoryNoHeader(m_state, sizeof(Node), (AllocTypes)::hkbInternal::hks::Alloc_Dynamic_Buffer);
             Node* result;
             if (fresh) {
                 Node* last = m_currentNode;
@@ -10942,9 +10945,9 @@ void StructInst::insert(lua_State* s, const HksObject* key, const HksObject* val
             return;
         }
         unsigned int valueType = value->t & 0xf;
-        if (valueType != 0 && slot->m_type != 0) {
+        if (valueType != 0 && slot->m_type != ::hkbInternal::TNIL) {
             if (valueType != slot->m_type
-                || (slot->m_type == 12 && ((ObjRef*)value->v.ptr)->m_header->m_protoIndex != slot->m_protoIndex))
+                || (slot->m_type == ::hkbInternal::TSTRUCT && ((ObjRef*)value->v.ptr)->m_header->m_protoIndex != slot->m_protoIndex))
                 hkbInternal_hks_StructUtil_throwTypeError_lua_State(s, slot, value, "Type check failed:");
         }
         unsigned int idx = slot->m_slotIndex;
@@ -12899,7 +12902,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onAssignmentBodyStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onAssignmentBodyStart();
     }
@@ -13246,7 +13249,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7c, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onAssignmentNextEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onAssignmentNextEnd();
     }
@@ -13401,7 +13404,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onAssignmentNextStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onAssignmentNextStart();
     }
@@ -13691,7 +13694,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x47, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onBreak, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onBreak();
     }
@@ -13856,7 +13859,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x85, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConditionalEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConditionalEnd();
     }
@@ -14020,7 +14023,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x84, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConditionalStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConditionalStart();
     }
@@ -14142,7 +14145,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5a, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConstructorEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConstructorEnd();
     }
@@ -14267,7 +14270,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConstructorListFieldEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConstructorListFieldEnd();
     }
@@ -14391,7 +14394,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5c, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConstructorListFieldStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConstructorListFieldStart();
     }
@@ -14514,7 +14517,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConstructorNextField, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConstructorNextField();
     }
@@ -14635,7 +14638,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x59, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onConstructorStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onConstructorStart();
     }
@@ -15010,7 +15013,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x87, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onDefstructBacktable, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onDefstructBacktable();
     }
@@ -15389,7 +15392,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x8a, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onDefstructEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onDefstructEnd();
     }
@@ -16029,7 +16032,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6a, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionDots, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionDots();
     }
@@ -16160,7 +16163,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x63, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionEnd();
     }
@@ -16297,7 +16300,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x69, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionFalse, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionFalse();
     }
@@ -16446,7 +16449,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x75, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionIndexEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionIndexEnd();
     }
@@ -16594,7 +16597,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x74, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionIndexStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionIndexStart();
     }
@@ -16905,7 +16908,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionListNext, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionListNext();
     }
@@ -17040,7 +17043,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x67, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionNil, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionNil();
     }
@@ -17176,7 +17179,7 @@ void hkbInternal_hks_Preprocessor_onExpressionNumber(Preprocessor* self, float a
 {
     Action t;
     t.unk10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initNumber(&t, 100, self->stateInterface, arg1);
+    hkbInternal_hks_Preprocessor_Action_initNumber(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionNumber, self->stateInterface, arg1);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t))
         self->nextAcceptor->onExpressionNumber(arg1);
 }
@@ -17305,7 +17308,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x62, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionStart();
     }
@@ -17608,7 +17611,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x68, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onExpressionTrue, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onExpressionTrue();
     }
@@ -17857,7 +17860,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFieldSeparator, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFieldSeparator();
     }
@@ -17909,7 +17912,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x14, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForBody, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForBody();
     }
@@ -17963,7 +17966,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x16, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForBodyEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForBodyEnd();
     }
@@ -18016,7 +18019,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x15, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForBodyStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForBodyStart();
     }
@@ -18067,7 +18070,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x13, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForEnd();
     }
@@ -18133,7 +18136,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x22, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForListEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForListEnd();
     }
@@ -18308,7 +18311,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x26, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForListIterSourceStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForListIterSourceStart();
     }
@@ -18678,7 +18681,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x24, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForListIteratorsEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForListIteratorsEnd();
     }
@@ -18745,7 +18748,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x23, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForListIteratorsStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForListIteratorsStart();
     }
@@ -18810,7 +18813,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x21, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForListStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForListStart();
     }
@@ -18874,7 +18877,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x20, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericDefaultStep, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericDefaultStep();
     }
@@ -18930,7 +18933,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x18, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericEnd();
     }
@@ -18989,7 +18992,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericInitValueEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericInitValueEnd();
     }
@@ -19047,7 +19050,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1a, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericInitValueStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericInitValueStart();
     }
@@ -19141,7 +19144,7 @@ void Preprocessor::onForNumericIterator(InternString* arg1) // src: PC_PDB_2019 
     Action t;
     AlignedAction e;
     t.m_token.m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initString(&t, 0x19, m_stateInterface, arg1);
+    hkbInternal_hks_Preprocessor_Action_initString(&t, ::hkbInternal::hks::Preprocessor_ActionType::E_onForNumericIterator, m_stateInterface, arg1);
     // Copy the dispatch action into the callback's action object.
     const __m128 __unaligned* src = (const __m128 __unaligned*)&t;
     e.m_vec[0] = src[0];
@@ -19196,7 +19199,7 @@ uint32_t hkbInternal_hks_Preprocessor_onForNumericIteratorTyped(Preprocessor* co
 {
     Action t;
     t.flags = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initStringString(&t, 0x8d, context->source, arg1, arg2);
+    hkbInternal_hks_Preprocessor_Action_initStringString(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericIteratorTyped, context->source, arg1, arg2);
 
     uint32_t status = hkbInternal_hks_Preprocessor_onIncomingAction(context, t);
     if (status != 0)
@@ -19262,7 +19265,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericLimitValueEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericLimitValueEnd();
     }
@@ -19322,7 +19325,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1c, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericLimitValueStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericLimitValueStart();
     }
@@ -19474,7 +19477,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1f, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericStepValueEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericStepValueEnd();
     }
@@ -19536,7 +19539,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x1e, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForNumericStepValueStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForNumericStepValueStart();
     }
@@ -19586,7 +19589,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x12, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onForStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onForStart();
     }
@@ -19673,7 +19676,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x37, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArglistEmpty, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArglistEmpty();
     }
@@ -19757,7 +19760,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x34, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArglistEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArglistEnd();
     }
@@ -19840,7 +19843,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x33, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArglistStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArglistStart();
     }
@@ -19953,7 +19956,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x51, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArgumentsEmpty, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArgumentsEmpty();
     }
@@ -20216,7 +20219,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x55, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArgumentsListEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArgumentsListEnd();
     }
@@ -20332,7 +20335,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x54, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArgumentsListStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArgumentsListStart();
     }
@@ -20592,7 +20595,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4f, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArgumentsStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArgumentsStart();
     }
@@ -20706,7 +20709,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x52, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionArgumentsTable, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionArgumentsTable();
     }
@@ -20795,7 +20798,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x39, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionBodyEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionBodyEnd();
     }
@@ -20883,7 +20886,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x38, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionBodyStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionBodyStart();
     }
@@ -21002,7 +21005,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x57, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionBodystatEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionBodystatEnd();
     }
@@ -21129,7 +21132,7 @@ void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, i
 {
     Message t;
     t.unk10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_initBoolUint(&t, 0x56, owner->context, arg1, arg2);
+    hkbInternal_hks_Preprocessor_Action_initBoolUint(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionBodystatStart, owner->context, arg1, arg2);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(owner, t))
         owner->callback->onFunctionBodystatStart(arg1, arg2);
 }
@@ -21218,7 +21221,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3a, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionCall, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionCall();
     }
@@ -21680,7 +21683,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x58, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionNameParsed, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionNameParsed();
     }
@@ -22062,7 +22065,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x36, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionParamVararg, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionParamVararg();
     }
@@ -22140,7 +22143,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2e, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onFunctionStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onFunctionStart();
     }
@@ -22613,7 +22616,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4e, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onIndexEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onIndexEnd();
     }
@@ -22722,7 +22725,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x4d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onIndexStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onIndexStart();
     }
@@ -23379,7 +23382,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x41, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onLocalDefAssignmentStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onLocalDefAssignmentStart();
     }
@@ -23474,7 +23477,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3f, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onLocalDefEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onLocalDefEnd();
     }
@@ -23573,7 +23576,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x43, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onLocalDefNoAssignment, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onLocalDefNoAssignment();
     }
@@ -23667,7 +23670,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3e, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onLocalDefStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onLocalDefStart();
     }
@@ -23951,7 +23954,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onLocalFunctionEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onLocalFunctionEnd();
     }
@@ -24168,7 +24171,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x3b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onLocalFunctionStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onLocalFunctionStart();
     }
@@ -24344,7 +24347,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x8c, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onMkStructEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onMkStructEnd();
     }
@@ -24904,7 +24907,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x49, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onPrefixSubExpressionEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onPrefixSubExpressionEnd();
     }
@@ -25186,7 +25189,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x77, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onPrimaryExpressionEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onPrimaryExpressionEnd();
     }
@@ -25336,7 +25339,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x76, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onPrimaryExpressionStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onPrimaryExpressionStart();
     }
@@ -25465,7 +25468,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x61, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRecordFieldAssignment, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRecordFieldAssignment();
     }
@@ -25592,7 +25595,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5f, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRecordFieldEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRecordFieldEnd();
     }
@@ -25880,7 +25883,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x5e, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRecordFieldStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRecordFieldStart();
     }
@@ -25955,7 +25958,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2b, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRepeatBodyEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRepeatBodyEnd();
     }
@@ -26029,7 +26032,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2a, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRepeatBodyStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRepeatBodyStart();
     }
@@ -26106,7 +26109,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRepeatConditionalEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRepeatConditionalEnd();
     }
@@ -26182,7 +26185,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x2c, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRepeatConditionalStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRepeatConditionalStart();
     }
@@ -26255,7 +26258,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x29, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRepeatEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRepeatEnd();
     }
@@ -26327,7 +26330,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x28, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onRepeatStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onRepeatStart();
     }
@@ -26427,7 +26430,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x44, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onReturnEmpty, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onReturnEmpty();
     }
@@ -26664,7 +26667,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x45, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onReturnListStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onReturnListStart();
     }
@@ -27012,7 +27015,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x82, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSimpleStatementEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSimpleStatementEnd();
     }
@@ -27175,7 +27178,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x83, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSimpleStatementFuncall, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSimpleStatementFuncall();
     }
@@ -27336,7 +27339,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x81, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSimpleStatementStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSimpleStatementStart();
     }
@@ -27477,7 +27480,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6d, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSingleExpressionEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSingleExpressionEnd();
     }
@@ -27617,7 +27620,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6c, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSingleExpressionStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSingleExpressionStart();
     }
@@ -27777,7 +27780,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x80, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onStatementEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onStatementEnd();
     }
@@ -27936,7 +27939,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.m_token_m_id = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x7f, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onStatementStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onStatementStart();
     }
@@ -28083,7 +28086,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x73, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSubexpressionEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSubexpressionEnd();
     }
@@ -28225,7 +28228,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x6e, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onSubexpressionStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onSubexpressionStart();
     }
@@ -28629,7 +28632,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x11, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onWhileBodyEnd, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onWhileBodyEnd();
     }
@@ -28677,7 +28680,7 @@ extern "C" int32_t hkbInternal_hks_Preprocessor_onIncomingAction(Prep* self, Act
 void target(Prep* self) {
     Action t;
     t.val10 = 0x400024;
-    hkbInternal_hks_Preprocessor_Action_init(&t, 0x10, self->p10);
+    hkbInternal_hks_Preprocessor_Action_init(&t, hkbInternal::hks::Preprocessor_ActionType::E_onWhileBodyStart, self->p10);
     if (hkbInternal_hks_Preprocessor_onIncomingAction(self, t)) {
         self->obj18->onWhileBodyStart();
     }

@@ -7,6 +7,15 @@
 class NiFile : public NiBinaryStream
 {
 public:
+    // src: PC_PDB_2019
+    enum OpenMode
+    {
+        READ_ONLY,
+        WRITE_ONLY,
+        APPEND_ONLY,
+        READWRITE,
+    };
+
     virtual ~NiFile();
     virtual void Seek(__int64, int);
     virtual unsigned __int64 GetFileSize() const;

@@ -12,6 +12,7 @@
 #include "shared/HandleManager.h"
 #include "shared/BGSNamedPackageData.h"
 #include "types/AIWorldLocationContext.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 // @f4 0x1406a9970  shared/ai/BGSPackageData.cpp:65
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
@@ -333,8 +334,8 @@ void BGSPackageDataLocation::RemapInterruptData(PACK_INTERRUPT_TARGET, PACK_INTE
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, spref);
     if (spref) {
         // Kind 0xa is an interrupt location; kind 0 is near a reference.
-        if (Pointer->GetLocType() == 0xa && Pointer->GetLocInterruptData() == aeLocationData) {
-            Pointer->SetLocType(static_cast<PACK_LOC_TYPE>(0));
+        if (Pointer->GetLocType() == PLT_INTERRUPT_DATA && Pointer->GetLocInterruptData() == aeLocationData) {
+            Pointer->SetLocType(static_cast<PACK_LOC_TYPE>(PLT_REFERENCE));
             Pointer->SetLocReference(spref);
         }
     }

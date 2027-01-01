@@ -601,7 +601,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* apRefObject, BGSImpactDat
         bhkWorld::SetPickCountOverride(true);
         bhkPickData pd;
         pd.SetRay(pickOrigin, pickDir, afPickLength);
-        Actor* pActor = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : 0;
+        Actor* pActor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor*>(apRefObject) : 0;
         if (HasLoadedDataFlag(apRefObject)) {
             if (pActor) {
                 if (Actor_GetCharController(pActor))

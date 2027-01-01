@@ -4,6 +4,7 @@
 #include "types/BaseExtraList.h"
 #include "types/ExtraPromotedRef.h"
 #include "TESForm.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 typedef uint64_t vfunc_t(...);
 
 class ExtraDataList;
@@ -31,7 +32,7 @@ bool ExtraDataList::RemovePromotedRefOwner(::TESForm * apOwner)
     uint8_t *v3;
 
     MemoryContextScope ctx0(0x5e);
-    v3 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(0x8c)));
+    v3 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(EXTRA_PROMOTED_REF)));
     if (v3 != (uint8_t *)0x0) {
         ((::ExtraPromotedRef *)(v3))->RemoveOwner((::TESForm *)(a1));
         if (*(int *)(v3 + 0x28) != 0) {

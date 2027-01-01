@@ -14,6 +14,24 @@ class BSShaderAccumulator;
 class TESWaterReflections : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum eReflectionFlag
+    {
+        REFLECTION_FLAG_DIRTY = 1,
+        REFLECTION_FLAG_STATIC_CUBEMAP,
+        REFLECTION_FLAG_DYNAMIC_CUBEMAP = 4,
+        REFLECTION_FLAG_INTERIOR = 8,
+        REFLECTION_FLAG_SILHOUETTE = 16,
+        REFLECTION_FLAG_LOD_SCENE = 32,
+        REFLECTION_FLAG_FULL_SCENE = 64,
+        REFLECTION_FLAG_LAND = 128,
+        REFLECTION_FLAG_SKY = 256,
+        REFLECTION_FLAG_EXPLOSIONS = 512,
+        REFLECTION_FLAG_SELECTIVE = 1024,
+        REFLECTION_FLAG_DONT_UPDATE = 2048,
+        REFLECTION_FLAG_MAP_MODE = 4096,
+    };
+
     virtual ~TESWaterReflections();
     bool Update();
     bool GetFlag(int);

@@ -4697,7 +4697,7 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
         const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActorHandle = apArg1->m10->m40;
         NiPointer<TESObjectREFR> spactorhandle;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorHandle, spactorhandle);
-        BSDismember_GetReferencePoseForBone_Actor((spactorhandle->cFormType == 0x41 ? spactorhandle.m_pObject : 0), &apArg1->m10->m50->m10, apArg1->m10);
+        BSDismember_GetReferencePoseForBone_Actor((spactorhandle->cFormType == ACHR_ID ? spactorhandle.m_pObject : 0), &apArg1->m10->m50->m10, apArg1->m10);
         BSHandleRefObject* sub = spactorhandle.m_pObject;
         sub->DecRefCount();
         return BSVisit::Stop;
@@ -11200,13 +11200,13 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_Finalize
 // Always reports the same state value.
 int BSTBTreePolicy_NoOpFunctor_operator_call_NiPointer()
 {
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1402bd5b0  bscore/bstbtree.h:113
 // BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember: returns the constant 1.
 // src: reasoned â€” immediate-return shape.
-int BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember(void* self) { return 1; }
+int BSTBTreePolicy_NoOpFunctor_operator_call_BSFixedString_uint_BSDismember_BSDismember(void* self) { return BSContainer::Continue; }
 
 // @f4 0x1402bd5c0  bscore/bstbtree.h:114
 // Does nothing (an empty override or callback).

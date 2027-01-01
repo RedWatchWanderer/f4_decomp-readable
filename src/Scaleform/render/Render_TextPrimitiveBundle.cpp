@@ -10,6 +10,7 @@
 #include "shared/Matrix3x4.h"
 #include "shared/ObjectSlot.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_Render_RenderQueueItem_QIPrepareResult.h"
 
 // @f4 0x142477900  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_Ptr {
@@ -1172,7 +1173,7 @@ uint64_t Scaleform_Render_TextPrimitiveBundle_Prepare(int64_t self,int64_t item,
   uint64_t processPrimitive;
 
   if (*(int *)(qp + 0x2c) != 0) {
-    return 0;
+    return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
   if (item != *(int64_t *)(qp + 0x48)) {
     Scaleform_Render_TextPrimitiveBundle_startPrimitive((uint64_t)(self + -0x38), (uint64_t)(item), (uint64_t)(qp + 0x48), (uint64_t)(qp));

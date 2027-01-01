@@ -669,7 +669,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
             pcurFurnObj->HandleMultiActorFurnitureFullRevert(*this);
     }
     bool bHealthChanged = spExtraList.pPtr->GetObjectHealth() != -1.0f;   // src: reasoned (local name)
-    bool bWorkshopA = data.pObjectReference && data.pObjectReference->cFormType == 0x35 && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
+    bool bWorkshopA = data.pObjectReference && data.pObjectReference->cFormType == BNDS_ID && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
     // Q14: this test goes through the helper while the one above is written out; the two differ that way in the game.
     bool workshopLight = IsBaseFormType(0x22) && Workshop::IsWorkshopItem(*this);   // src: reasoned (local name)
     if (apLoadGameBuffer->iOldChangeFlags.iFlags & (bactor ? 0xa6061b40 : 0xa6021f40))

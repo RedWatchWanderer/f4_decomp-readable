@@ -97,7 +97,7 @@ void HandleUnsupportedItem(const ContextData& arContext, TESObjectREFR& arChild)
     if (WorkshopStackedItemParentObject_pForm) arChild.SetLinkedRef(0, WorkshopStackedItemParentObject_pForm);
     bool ordinaryItem = !arChild.IsProjectile();
     if (TESContainer::ContainerCanHoldForm(arChild.objectReference) && ordinaryItem) return;
-    TESObjectREFR* actor = arChild.cFormType == 0x41 ? &arChild : 0;
+    TESObjectREFR* actor = arChild.cFormType == ACHR_ID ? &arChild : 0;
     unsigned id = (actor ? arChild.GetOriginalObjectReference() : arChild.objectReference)->iFormID;
     if (ContainsForm(id, Workshop_ScrappableItemsMap_pTable, Workshop_ScrappableItemsMap_uiSize, Workshop_ScrappableItemsMap_pTerminator)) {
         ChildPointer spchild(arChild.GetHandle());

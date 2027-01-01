@@ -79,6 +79,8 @@
 #include "enums/ITEM_REMOVE_REASON.h"
 #include "enums/LOGIC_OPERATION_VALUE.h"
 #include "enums/UserEvents.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1401ee010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -1618,7 +1620,7 @@ struct TESObjectREFR {
 // Resolves the effect and forwards the arguments.  src: reasoned name
 void Workshop_AdjustScrapComponentCount_TESObjectREFR(TESObjectREFR* arRef, void* arRewardItem, uint32_t aCount)
 {
-    TESObjectREFR* p = (arRef->cFormType == 0x41) ? arRef : 0;
+    TESObjectREFR* p = (arRef->cFormType == ACHR_ID) ? arRef : 0;
     void* x;
 
     if (p)
@@ -1998,7 +2000,7 @@ extern "C" void* Workshop_GetRecipe_uint(uint32_t x);
 
 void* Workshop_GetRecipe_TESObjectREFR(TESObjectREFR* arItem)
 {
-    TESObjectREFR* q = (arItem->cFormType == 0x41) ? arItem : NULL;
+    TESObjectREFR* q = (arItem->cFormType == ACHR_ID) ? arItem : NULL;
     TESBoundObject* p = q ? TESObjectREFR_GetOriginalObjectReference(arItem) : arItem->data_pObjectReference;
     return Workshop_GetRecipe_uint(p->iFormID);
 }
@@ -2346,7 +2348,7 @@ void CalculatePowerRating(const TESObjectREFR& arWorkshop)
     ExtraData* pworkbenchExtra;
     {
         ReadGuard guard(pLock);
-        pExtraData = BaseExtraList_GetExtraData(&pExtra->extraData, 0xBF);
+        pExtraData = BaseExtraList_GetExtraData(&pExtra->extraData, EXTRA_WORKSHOP);
     }
     pworkbenchExtra = pExtraData;
     if (pExtraData != nullptr)
@@ -3042,7 +3044,7 @@ extern "C" void Workshop_ExtraData_AddDeletedItem_uint(void* self, uint32_t valu
 
 extern "C" void Workshop_ExtraData_AddDeletedItem_TESObjectREFR(void* self, TESObjectREFR* arRefr)
 {
-    void* p = (arRefr->cFormType == 0x41) ? arRefr : nullptr;
+    void* p = (arRefr->cFormType == ACHR_ID) ? arRefr : nullptr;
     if (p != nullptr) {
         p = TESObjectREFR_GetOriginalObjectReference(arRefr);
     } else {
@@ -3134,7 +3136,7 @@ namespace Workshop
 // The base object of a reference (an actor's comes through its extra data).
 inline const TESForm* GetBaseObject(const TESObjectREFR& arRef)
 {
-    const TESObjectREFR* pActor = arRef.cFormType == 0x41 ? &arRef : 0;   // an actor
+    const TESObjectREFR* pActor = arRef.cFormType == ACHR_ID ? &arRef : 0;   // an actor
     if (pActor)
         return static_cast<const TESForm*>(ResolveExtraOrBaseReferenceData(&arRef));
     return reinterpret_cast<const TESForm*>(arRef.data.pObjectReference);
@@ -5603,7 +5605,7 @@ void SplineUtils_DisconnectSpline(TESObjectREFR& reference)
     InventoryOwner* inventory = reference.spExtraList;
     ExtraDataGuard guard;
     guard.Enter(&inventory->lock);
-    BaseExtraList_RemoveExtra_uchar(&inventory->extraData, 0xd0);
+    BaseExtraList_RemoveExtra_uchar(&inventory->extraData, EXTRA_POWER_LINKS);
     guard.Leave();
 
     reference.methods->MarkChanged(&reference, 0x200);
@@ -6213,7 +6215,7 @@ void MakeConnectionsForRadiator(TESObjectREFR& arPowerRadiator,
     while (true) {
         TESObjectREFR* node = *pNodes;
         if (node != nullptr) {
-            if (BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(node, &functor) != 1)
+            if (BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(node, &functor) != BSContainer::Continue)
                 return;
         }
         PowerUtils_ConnectToRadiator(functor.capture->radiator, *pEntries, functor.capture->extra);
@@ -8103,7 +8105,7 @@ extern TESForm* WorkshopAcousticSpaceKeyword_DO_pForm;
 TESObjectREFR* ExtraDataList_GetLinkedRefChild(ExtraDataList* extraList, BGSKeyword* keyword, uint32_t index);
 
 inline BGSKeyword* AsKeyword(TESForm* form) {
-    return (form && form->GetFormType() == 4) ? static_cast<BGSKeyword*>(form) : 0;
+    return (form && form->GetFormType() == KYWD_ID) ? static_cast<BGSKeyword*>(form) : 0;
 }
 
 class LinkedRefHolder {
@@ -8534,7 +8536,7 @@ void TESObjectREFR_SetLinkedRef(TESObjectREFR* source, TESObjectREFR* target, BG
 void TerminalUtils_LinkToTerminal(TESObjectREFR& arTerminal, TESObjectREFR& arTerminalLink)
 {
     BGSKeyword* pterminalLinkKeyword = TerminalUtils_GetTerminalLinkKeyword(&arTerminalLink);
-    if (arTerminal.baseObject->cFormType == 0x37 && pterminalLinkKeyword)
+    if (arTerminal.baseObject->cFormType == TERM_ID && pterminalLinkKeyword)
     {
         TESObjectREFR_SetLinkedRef(&arTerminalLink, &arTerminal, pterminalLinkKeyword);
     }
@@ -10112,7 +10114,7 @@ void Actor::Workshop_HighlightAssignedReferences()
             Found* found;
             {
                 BSAutoWriteLock guard(&t->lock);
-                found = BaseExtraList_GetExtraData(t->entries, 0x51);
+                found = BaseExtraList_GetExtraData(t->entries, EXTRA_LINKED_REF_CHILDREN);
             }
             if (found)
             {
@@ -11500,7 +11502,7 @@ bool Workshop::ItemHasScrapComponents(const TESObjectREFR& arRef)
 {
     bool result = false;
     TESForm* pBase = arRef.pObjectReference;
-    TESObjectMISC* pMisc = pBase && pBase->cFormType == 0x23 ? static_cast<TESObjectMISC*>(pBase) : 0;
+    TESObjectMISC* pMisc = pBase && pBase->cFormType == MISC_ID ? static_cast<TESObjectMISC*>(pBase) : 0;
     if (pMisc)
     {
         BSTArray<ComponentEntry>* pComponents = pMisc->pComponents;
@@ -11671,7 +11673,7 @@ static __forceinline bool InBuildableMap(unsigned int formID)
 
 bool ItemCanBeMoved(TESObjectREFR& arItem) // src: PC_PDB_2019 0x14020e4d0
 {
-    TESObjectREFR* ref = (arItem.cFormType == 0x41) ? &arItem : nullptr;
+    TESObjectREFR* ref = (arItem.cFormType == ACHR_ID) ? &arItem : nullptr;
 
     TESBoundObject* original = ref ? static_cast<TESBoundObject*>(ResolveExtraOrBaseReferenceData(&arItem))
                                    : arItem.data.pObjectReference;
@@ -12255,7 +12257,7 @@ template <class F> static inline void ForEachResourceValue(F &arFunctor) {
   BSTArray<ActorValueInfo *> &rInfos = BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValueInfos;
   for (ActorValueInfo **pIter = rInfos.begin(), **pEnd = rInfos.end(); pIter != pEnd; ++pIter) {
     ActorValueInfo *pInfo = *pIter;
-    if (pInfo && pInfo->eAVType == 9 && !pInfo->GetFlag(2)) {
+    if (pInfo && pInfo->eAVType == ActorValue_AVType::RESOURCE && !pInfo->GetFlag(2)) {
       if (!Workshop_lambda_fda6ddcd_operator_call(&arFunctor, pInfo))
         break;
     }

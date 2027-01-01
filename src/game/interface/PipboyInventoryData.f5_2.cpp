@@ -279,7 +279,7 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
                         const BGSInventoryItem::Stack *apStack,
                         DamageValues &aDamageValuesPerType) {
   TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(arItem.pObject); // the item's weapon form
-  if (!weapon || weapon->cFormType != 0x2b)
+  if (!weapon || weapon->cFormType != WEAP_ID)
     return;
   TESObjectWEAP::InstanceData *data = apStack ? ExtraDataList_GetInstanceData(apStack->spExtra) : 0; // the stack instance data
   if (!data)

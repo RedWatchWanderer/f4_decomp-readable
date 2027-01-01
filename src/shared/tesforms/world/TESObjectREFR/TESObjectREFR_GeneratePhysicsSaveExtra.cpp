@@ -154,7 +154,7 @@ bool TESObjectREFR::GeneratePhysicsSaveExtra()
         if (TestFormFlag(5)) {
             RemoveChange(4);
         } else if (Is3DLoaded() && !spExtraList.pPtr->GetSavedHavokData().Buffer.pBuffer) {
-            Actor* pActor = cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+            Actor* pActor = cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
             bResult = !pActor || pActor->ShouldBeRagdolled() || HasDismemberedLimbs(spExtraList.pPtr);
             if (bResult) {
                 BGSLoadGameSubBuffer savedHavokData;

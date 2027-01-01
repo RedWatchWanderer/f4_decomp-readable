@@ -3543,7 +3543,7 @@ extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* p
 NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeaponBone, bool abActorShooter)
 {
     NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : pObject;
-    if ((WeaponData_eType == 0x0a || WeaponData_eType == 0x0b) && abActorShooter)
+    if ((WeaponData_eType == WEAPON_GRENADE || WeaponData_eType == WEAPON_MINE) && abActorShooter)
         return pChosen;
 
     bool bCreate = true;
@@ -4911,7 +4911,7 @@ bool TESNPC::WeaponUtils_HasObject(uint32_t aiFormID)
         for (uint32_t i = 0; i < uiNumContainerObjects; ++i)
         {
             TESBoundObject* entry = pContainerObjectsA[i]->entry;
-            if (entry->iFormID == aiFormID || (entry->cFormType == 0x38 && entry->leveledList.HasObject(aiFormID)))
+            if (entry->iFormID == aiFormID || (entry->cFormType == LVLI_ID && entry->leveledList.HasObject(aiFormID)))
             {
                 missing = 0;
                 i = uiNumContainerObjects;
@@ -14333,7 +14333,7 @@ void TESObjectWEAP_lambda_c1c4039a_operator_call(Self* self, Other* apMod)
 {
     void* v = self->f00;
     void* p = (char*)apMod + 0x88;
-    if (BGSMod_Container_ForEachPropertyMod_lambda_fb832080(p, v) == 1) {
+    if (BGSMod_Container_ForEachPropertyMod_lambda_fb832080(p, v) == BSContainer::Continue) {
         void* local = v;
         BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(p, &local);
     }
@@ -14593,7 +14593,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::TESObjectWEAP_lambda_9134dd72_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -15343,7 +15343,7 @@ int BGSEquipSlot::BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10( 
         }
         return BSContainer::Continue;
     }
-    return ( pConditionActorValue != **arFunctor ) ? 1 : 0;
+    return ( pConditionActorValue != **arFunctor ) ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BGSEquipSlot_ForEachBaseSlot_lambda_ecbb2f29_lambda_2529ba10
 

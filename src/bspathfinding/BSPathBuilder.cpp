@@ -29,6 +29,8 @@
 #include "types/BSPathingNode.h"
 #include "types/BSPathBuilder.h"
 #include "enums/RAYCASTPATH_RESULT.h"
+#include "enums/BSPathing_FIND_CLOSEST_EDGES_RESULT.h"
+#include "enums/BSPathing_UPDATE_DETAILED_PATH_RESULT.h"
 
 // @f4 0x1425203f0  bspathfinding/BSPathBuilder.cpp:2085
 namespace ns_CheckLineOfSightFilterMisc_CanCrossEdge {
@@ -495,7 +497,7 @@ void BSPathingSolution_ClearCurrentDetailedPath(void* target);
 uint32_t BSPathBuilder_UpdatePathMoveToLow(char* object)
 {
     BSPathingSolution_ClearCurrentDetailedPath(*reinterpret_cast<void**>(object + 0x40));
-    return 1;
+    return BSPathing_UPDATE_DETAILED_PATH_RESULT::CLEARED_DETAILED_PATH;
 }
 
 // @f4 0x142520df0  bspathfinding/BSPathBuilder.cpp:502
@@ -533,7 +535,7 @@ int BSPathBuilder::UpdatePathMoveToHigh(unsigned int aiCurrentVirtualNodeIndex)
     inewLastLoadedNodeIndex = -1;
     if ((BSPathBuilder_FindLoadedNodeIndices(this, aiCurrentVirtualNodeIndex, &inewFirstLoadedNodeIndex, &inewLastLoadedNodeIndex)) == 0)
     {
-        return 0;
+        return BSPathing_UPDATE_DETAILED_PATH_RESULT::NO_CHANGE;
     }
     BSPathingSolution* value = spSolution;
     int value5 = 0;
@@ -877,8 +879,8 @@ checkCurrent:
             if (!BSPathingLocation_HasNavMeshData(&point) || !BSPathingLocation_IsTraversable(&point, search.request->traversalFlags)) {
                 IPathBuilderTracker_Warning(search.Log(), "Start node isn't on the navmesh");
                 switch (BSPathing_FindClosestEdges_BSPathfind(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, point, search.request->traversalFlags, 10, aRetEdges)) {
-                case 1: break;
-                case 2: return BSPathBuilder_BuildPathToValidNavMeshTriangle(&search, point, aRetPath, true, aRetEdges);
+                case BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_ONTRI: break;
+                case BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_OK: return BSPathBuilder_BuildPathToValidNavMeshTriangle(&search, point, aRetPath, true, aRetEdges);
                 default: return RCP_FAILED;
                 }
             }

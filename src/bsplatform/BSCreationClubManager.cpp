@@ -38,6 +38,7 @@
 #include "shared/bnet_UniquePtr_bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_dtor.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "enums/BSPlatform.h"
+#include "enums/bnet_Language.h"
 
 // @f4 0x1425c3fb0  bsplatform/BSCreationClubManager.cpp:69
 namespace ns_BSPlatform_BSCreationClubManager_dtor {
@@ -9082,7 +9083,7 @@ public:
 UgcCreationInfo::UgcCreationInfo(const char *title, const char *description,
                                  Platform platform)
     : m_title(title), m_description(description), m_notesSet(false),
-      m_langSet(false), m_lang(bnet_LanguageEnumToString(2)), m_productNameSet(false) {
+      m_langSet(false), m_lang(bnet_LanguageEnumToString(::bnet::ENGLISH)), m_productNameSet(false) {
   m_platforms.PushBack(platform);
 }
 } // namespace bnet

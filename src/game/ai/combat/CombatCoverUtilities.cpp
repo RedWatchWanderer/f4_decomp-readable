@@ -104,6 +104,8 @@
 #include "enums/COMBAT_STANCE.h"
 #include "enums/COVER_TYPE.h"
 #include "types/CombatAnimation.h"
+#include "enums/ACTOR_STANCE.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -1004,20 +1006,20 @@ struct CombatCoverSearchData {
 // Classify (level, range) into bands 0-6 using the thresholds.
 uint32_t CombatCoverSearchData::CombatCoverSearchData_GetCoverType(uint8_t aucCoverHeight, float afCoverWidth) const
 {
-    uint32_t etype = 0;
+    uint32_t etype = COVER_NONE;
     if (afCoverWidth >= fActorRadius * 2.0f)
     {
         if (aucCoverHeight == BSNavmeshCoverEdgeBase_LEDGE_COVER_HEIGHT)
         {
-            etype = 1;
+            etype = COVER_LEDGE;
         }
         else if (aucCoverHeight >= ucActorHighCoverHeight)
         {
-            etype = 6;
+            etype = COVER_HIGH;
         }
         else if (aucCoverHeight >= ucActorMidCoverHeight)
         {
-            etype = 5;
+            etype = COVER_MID;
         }
         else if (aucCoverHeight >= ucActorLowCoverHeight && aucCoverHeight <= ucActorVeryLowCoverHeight)
         {
@@ -1036,11 +1038,11 @@ uint32_t CombatCoverSearchData::CombatCoverSearchData_GetCoverType(uint8_t aucCo
     {
         if (aucCoverHeight >= ucActorHighCoverHeight)
         {
-            etype = 6;
+            etype = COVER_HIGH;
         }
         else if (aucCoverHeight >= ucActorLowNarrowCoverHeight)
         {
-            etype = 5;
+            etype = COVER_MID;
         }
     }
     return etype;
@@ -2180,7 +2182,7 @@ char CombatCoverSearch::CombatCoverSearch_CheckSearchArea(NiPoint3* arLocation, 
         tmp2 = &tmp;
         tmp.mc = value4;
         tmp.m3 = 0;
-        return BSTArray_ForEach_lambda_162f7a33(((uint8_t*)searchArea) + 0x10, &tmp2) == 1;
+        return BSTArray_ForEach_lambda_162f7a33(((uint8_t*)searchArea) + 0x10, &tmp2) == BSContainer::Continue;
     }
     CombatPathingRequest* request = this->pRequest;
     if (request != 0)
@@ -3793,10 +3795,10 @@ public:
     const NiPoint3& QStanceLocation() const
     {
         switch (eActorStance) {
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case STANCE_COVER_VERY_LOW:
+        case STANCE_COVER_LOW:
+        case STANCE_COVER_MID:
+        case STANCE_COVER_HIGH:
             return AttackLocation;
         default:
             return CoverLocation;
@@ -4749,7 +4751,7 @@ void CombatEnterCoverPathController::Start(CombatPath* apPath)
         case 2: case 3: case 4: case 5: {
             float fDistanceSq = CombatUtilities_CalculateDistanceSquared_NiPoint3(pActor, spCoverLocation->GetLocation());
             if (!(fDistanceSq >= fEnterCoverDistance * fEnterCoverDistance)) {
-                if (CombatUtilities_CheckStraightPath(pActor, pActor->Location, coverLocation, CombatPath_CalculateSpeed_Actor(pActor, 5), -1.0f)) {
+                if (CombatUtilities_CheckStraightPath(pActor, pActor->Location, coverLocation, CombatPath_CalculateSpeed_Actor(pActor, ::CombatPath::SPEED_RUN), -1.0f)) {
                     CombatEnterCoverPathController_EnterCoverLocation(this, pActor, apPath);
                     bEntered = true;
                 }
@@ -20192,7 +20194,7 @@ GoalPolicy* CombatNavmeshSearchT<GoalPolicy, SearchPolicy>::GetGoalPolicy(unsign
     {
         unsigned int auiCRC = 0;
         CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard |= 1u;
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&auiCRC, "CombatPathingGoalPolicyFindCover", 0, 0);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&auiCRC, "CombatPathingGoalPolicyFindCover", BSCRC32::FORCE_CASE_NONE, 0);
         classType = auiCRC;
         CombatPathingGoalPolicyFindCover_GetClassType_uiclassType = auiCRC;
     }

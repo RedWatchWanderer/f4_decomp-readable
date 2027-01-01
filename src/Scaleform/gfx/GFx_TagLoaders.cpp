@@ -11,6 +11,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/RefCounted.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_LoadProcess_LoadStateType.h"
 
 // @f4 0x14212f990  Scaleform/gfx/GFx_TagLoaders.cpp:231
 // Empty stub: returns immediately without touching any state.
@@ -1896,7 +1897,7 @@ void GFx_ButtonCharacterLoader(LoadProcess* p, TagInfo const& tagInfo)
 
     Scaleform_GFx_ButtonDef_Read(ch, p, tagInfo.TagType);
 
-    if (p->LoadState == 0) {
+    if (p->LoadState == ::Scaleform::GFx::LoadProcess_LoadStateType::LS_LoadingRoot) {
         uint32_t rid = chId;
         Scaleform_GFx_MovieDataDef_LoadTaskData_AddResource(p->pLoadData, &rid, ch);
     }

@@ -10,6 +10,7 @@
 #include "stddef.h"
 #include "types/hkRefCountedProperties.h"
 #include "types/bhkNPCollisionObject.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141d9ce30  bshavok/bhkCharacterController.cpp:2208
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -219,7 +220,7 @@ struct hknpCollisionResult
 
     void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();

@@ -10,6 +10,8 @@
 #include "types/Script.h"
 #include "types/SCRIPT_LINE.h"
 #include "types/SCRIPT_HEADER.h"
+#include "enums/COMPILER_NAME.h"
+#include "enums/SCRIPT_ERROR.h"
 
 // @f4 0x1404e72f0  shared/tesforms/gameplay/TESScriptCompiler.cpp:100
 namespace ns_ScriptCompileData_ctor {
@@ -88,9 +90,9 @@ ScriptCompileData::ScriptCompileData()
     memset(&header, 0, sizeof(header));
     memset(pOutput, 0, 8);
     bIsPartialScript = false;
-    eCompilerIndex = 0;
+    eCompilerIndex = DEFAULT_COMPILER;
     pCurrentScript = 0;
     cScriptName.Set("", 0);
-    eLastError = 0;
+    eLastError = ERROR_SCRIPT_NOERROR;
 }
 }   // namespace ns_ScriptCompileData_ctor

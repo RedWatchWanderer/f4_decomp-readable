@@ -555,7 +555,7 @@ inline void RESPONSE_DATA_FILE::LoadFrom(const BSStreamer::ScrapStreamer& arStre
         arStreamer.Read(uiFormID);
         if (uiFormID != (uint32_t)-1) {
             TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
-            pFaceArchetype = pForm && pForm->cFormType == 4 ? (BGSKeyword*)pForm : 0;
+            pFaceArchetype = pForm && pForm->cFormType == KYWD_ID ? (BGSKeyword*)pForm : 0;
         }
     }
     if (arStreamer.m_version < 0x77)
@@ -765,7 +765,7 @@ void TESResponse::InitItem(TESForm* apOwner)
         SetListenerIdle(pListenerIdle);
     }
 
-    TESTopicInfo* pInfo = (apOwner && apOwner->cFormType == 0x4f) ? static_cast<TESTopicInfo*>(apOwner) : 0;
+    TESTopicInfo* pInfo = (apOwner && apOwner->cFormType == INFO_ID) ? static_cast<TESTopicInfo*>(apOwner) : 0;
     TESTopic* pownerTopic = pInfo->pParentTopic;
     TESQuest* pownerQuest = pownerTopic ? pownerTopic->GetOwnerQuest() : 0;
     if (pownerQuest)
@@ -785,7 +785,7 @@ void TESResponse::InitItem(TESForm* apOwner)
 
     unsigned int uiPathID = (unsigned int)(uintptr_t)GetCameraPath();
     TESForm* pPathForm = TESForm::GetFormByNumericID(uiPathID);
-    if (pPathForm && pPathForm->cFormType == 0x64)
+    if (pPathForm && pPathForm->cFormType == CPTH_ID)
         SetCameraPath((BGSCameraPath*)pPathForm);
     else
         SetCameraPath(0);

@@ -10,6 +10,8 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "enums/BackgroundColorTypes.h"
+#include "enums/UserEvents.h"
+#include "enums/WEAPON_TYPE.h"
 
 template<class T> class NiPointer {
     T *m_pObject;
@@ -399,11 +401,11 @@ VatsMenuObj::VatsMenuObj(Movie &arMovie)
       MeleeMinDistToApplyDmgBonus(0), MeleeDmgMultAtMaxDist(0), bWantFreeLook(false), bExitInputPressed(false),
       bCameraFocusedOnPart(false), bMeleeAttacking(false), bPlayerCoverPeeking(false) {
     BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "VATS Menu Input Layer");
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, ~0u, false, 2);
-    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x80a, true, 2);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, ~0u, false, UserEvents::SENDER_MENU);
+    BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x80a, true, UserEvents::SENDER_MENU);
     if (bVATSMovementEvents_uValue_str)
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 1, true, 2);
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, 2);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 1, true, UserEvents::SENDER_MENU);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, UserEvents::SENDER_MENU);
     PlayerControls_SetupHeldStatesForForceRelease(BSTSingletonSDMBase_pinstanceS_PlayerControls);
 
     BodyPartTargetableA.resize(26);
@@ -431,7 +433,7 @@ VatsMenuObj::VatsMenuObj(Movie &arMovie)
     VATS_CreateVATSLight(BSTSingletonSDMBase_pinstanceS_VATS);
     BGSObjectInstanceT<TESObjectWEAP> playerWeapon;
     Actor_GetCurrentWeapon(pPlayer_2, &playerWeapon, BGSEquipIndex_DEFAULT);
-    bMeleeAttacking = ActionPoints_IsMeleeAttackAction(ActionPoints_GetAttackAction(playerWeapon.pObject ? playerWeapon.pObject->WeaponData.eType : 0));
+    bMeleeAttacking = ActionPoints_IsMeleeAttackAction(ActionPoints_GetAttackAction(playerWeapon.pObject ? playerWeapon.pObject->WeaponData.eType : WEAPON_HAND_TO_HAND));
     if (bMeleeAttacking) {
         MeleeMaxStraightLineDist = fVATSMeleeMaxDistance_uValue_str;
         BGSEntryPoint_HandleEntryPoint(0x97, pPlayer_2, &playerWeapon, &MeleeMaxStraightLineDist);

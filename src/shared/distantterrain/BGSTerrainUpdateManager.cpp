@@ -2780,7 +2780,7 @@ public:
 // Returns the constant 4 for this class.
 uint32_t BGSQueuedObjectDowngrade::QUpdateType()
 {
-    return 4;
+    return BGSTerrainUpdateType::OBJECT_DOWNGRADE;
 }
 
 // @f4 0x1407ca8e0  shared/distantterrain/BGSTerrainUpdateManager.h:149
@@ -2794,7 +2794,7 @@ public:
 // Returns the constant 5 for this class.
 uint32_t BGSQueuedObjectInitialLoad::QUpdateType()
 {
-    return 5;
+    return BGSTerrainUpdateType::OBJECT_INITIAL_LOAD;
 }
 
 // @f4 0x1407ca8f0  shared/distantterrain/BGSTerrainUpdateManager.h:117
@@ -2824,7 +2824,7 @@ public:
 // Returns the constant 1 for this class.
 uint32_t BGSQueuedTerrainDowngrade::QUpdateType()
 {
-    return 1;
+    return BGSTerrainUpdateType::LAND_DOWNGRADE;
 }
 
 // @f4 0x1407ca910  shared/distantterrain/BGSTerrainUpdateManager.h:102
@@ -2838,7 +2838,7 @@ public:
 // Returns the constant 2 for this class.
 uint32_t BGSQueuedTerrainInitialLoad::QUpdateType()
 {
-    return 2;
+    return BGSTerrainUpdateType::LAND_INITIAL_LOAD;
 }
 
 // @f4 0x1407ca920  shared/distantterrain/BGSTerrainUpdateManager.h:71

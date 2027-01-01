@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <vector>
 #include "shared/CbBase.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x14262d400
 namespace bnet_std { struct void_t; }
@@ -117,7 +118,7 @@ public:
     void Append(const char *text) {
         if (!text) {
             if (LogWarnings())
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_4096_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));

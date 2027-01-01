@@ -229,7 +229,7 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
         TESBoundObject *object = apObjREFR->data.pObjectReference;
         BGSObjectInstance objInstance(object, ExtraDataList_GetInstanceData(apObjREFR->spExtraList.pPtr));
         switch (object->cFormType) {
-            case 43: {
+            case WEAP_ID: {
                 WeaponInstanceData *data =
                     static_cast<WeaponInstanceData *>(ExtraDataList_GetInstanceData(apObjREFR->spExtraList.pPtr));
                 bool blocked =
@@ -238,7 +238,7 @@ void PlayerCharacter::PickUpObject(TESObjectREFR *apObjREFR, int aiCount, bool a
                     return;
                 break;
             }
-            case 44:
+            case AMMO_ID:
                 if (!CanPickUpAmmo(static_cast<TESAmmo *>(object)->flags))
                     return;
                 break;

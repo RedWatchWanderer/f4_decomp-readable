@@ -1002,7 +1002,7 @@ void _createNewCvxCvxCollisionCache(
     hkString::memClear16(dstCache, sizeof(*dstCache) / 16);
     hknpGskCollisionCache* cache = dstCache;
     const hknpCompositeShape* shapeB = rootShapeB;
-    cache->m_type = 1;
+    cache->m_type = hknpCollisionCacheType::GSK;
     cache->m_sizeDiv16 = 2;
     memset(&cache->m_scratch, 0, sizeof(cache->m_scratch));
     cache->m_linearTim = 0;
@@ -1013,7 +1013,7 @@ void _createNewCvxCvxCollisionCache(
     cache->m_bodyA.m_value = shapeKey;
     cache->m_shapeBmaterialId = decodedShapeTagDataB.m_materialId;
 
-    if (shapeB->m_flags & 4)
+    if (shapeB->m_flags & ::hknpShape::IS_COMPOSITE_SHAPE)
     {
         cache->m_scratch.m_gsk.m_edgeWeldingInfo = shapeB->getEdgeWeldingInfo(shapeKey);
     }

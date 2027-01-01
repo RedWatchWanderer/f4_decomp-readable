@@ -72,6 +72,8 @@
 #include "types/NiTimeController.h"
 #include "types/Script.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1404ef090  shared/tesforms/gameplay/TESScriptFunctions.cpp:420
 namespace ns_Script_MessageFunction {
@@ -525,7 +527,7 @@ public:
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 namespace ActorUtils {
@@ -2319,7 +2321,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (isubtitle > 0)
         bSubtitle = true;
     Actor* pactor = 0;
-    if (apRefObject && apRefObject->cFormType == 0x41)
+    if (apRefObject && apRefObject->cFormType == ACHR_ID)
         pactor = static_cast<Actor*>(apRefObject);
 
     if (ptopic) {
@@ -2328,7 +2330,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
             if (pactor->currentProcess && !pactor->VirtualSlot192(true) && ptarget->currentProcess) {
                 pactor->currentProcess->ClearLipAnim(pactor);
                 pactor->currentProcess->ClearGreetingInfoData();
-                if (pactor->GetCurrentProcessType() == 0) {
+                if (pactor->GetCurrentProcessType() == PROCESS_TYPE_HIGH) {
                     if (!iDoNotForceTargetHeadTrack) {
                         ptarget->currentProcess->ClearScriptHeadTrackTarget(ptarget);
                         ptarget->currentProcess->SetActionHeadTrackTarget(ptarget, pactor);
@@ -2338,7 +2340,7 @@ bool Script::SayToFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
                     pactor->currentProcess->ClearScriptHeadTrackTarget(pactor);
                     pactor->currentProcess->SetActionHeadTrackTarget(pactor, ptarget);
                 }
-                if (!pPlayer_2->IsSleepingorResting() && pactor->GetProcessLevel() == 0
+                if (!pPlayer_2->IsSleepingorResting() && pactor->GetProcessLevel() == PROCESS_TYPE_HIGH
                     && !(pactor->GetEssential(true) && (pactor->uiBoolBits & 0x1e0000) == 0xe0000)) {
                     pactor->hDialogueTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(ptarget);
                     pactor->currentProcess->ProcessGreet(pactor, ptopic, 0, bSubtitle, false, true, true);
@@ -4235,7 +4237,7 @@ bool Script_InterruptCastFunction(void* apParameters, void* apCompiledParams, TE
         BSExtraData* data;
         {
             BSAutoReadLock guard(&list->lock);
-            data = BaseExtraList_GetExtraData(list->data, 0x31);
+            data = BaseExtraList_GetExtraData(list->data, EXTRA_MAGICCASTER);
         }
         MagicCaster* pcaster = dynamic_cast<MagicCaster*>(data);
         if (pcaster) {

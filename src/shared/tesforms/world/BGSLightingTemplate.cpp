@@ -11,6 +11,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/NiColor.h"
 #include "types/BGSGodRays.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140378bb0  shared/tesforms/world/BGSLightingTemplate.cpp:27
 namespace ns_BGSLightingTemplate_ctor {
@@ -34,7 +35,7 @@ extern "C" BGSLightingTemplate* BGSLightingTemplate_ctor(BGSLightingTemplate* se
     self->vtable = &BGSLightingTemplate_vftable;
     INTERIOR_DATA_ctor(reinterpret_cast<uint8_t*>(self) + 0x20);
     BGSDirectionalAmbientLightingColors_ctor(reinterpret_cast<uint8_t*>(self) + 0xB8);
-    self->cFormType = 0x70;
+    self->cFormType = LGTM_ID;
     self->pGodRays = 0;
     return self;
 }
@@ -1214,7 +1215,7 @@ enum class ENUM_FORM_ID;
 // src: BGSLightingTemplate factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSLightingTemplateFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x70);
+    return static_cast<ENUM_FORM_ID>(LGTM_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSLightingTemplate_112_GetFormID
 
@@ -1262,7 +1263,7 @@ public:
 // The factory's registered object type for BGSLightingTemplate.
 unsigned int LightingTemplateFormFactory::ConcreteObjectFormFactory_BGSLightingTemplate_112_87_7_GetObjectType() const
 {
-    return 87;
+    return OBJECT_LIGHTTEMPLATE;
 }
 
 // @f4 0x140379920  shared/misc/BGSDirectionalAmbientLightingColors.h:53

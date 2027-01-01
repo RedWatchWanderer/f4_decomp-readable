@@ -48,6 +48,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406d3c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -219,12 +220,12 @@ void Procedure::BGSProcedureFlee_Process(BGSProcessContext& arContext)
         pproc->AIProcess_SetFleeing(setting ? setting->IsEnabled() : true);
         switch (ractor->GetProcessLevel())
         {
-        case 0:
+        case PROCESS_TYPE_HIGH:
             BGSProcedureFlee_ProcessHigh(arContext);
             break;
-        case 1:
-        case 2:
-        case 3:
+        case PROCESS_TYPE_MIDDLE_HIGH:
+        case PROCESS_TYPE_MIDDLE_LOW:
+        case PROCESS_TYPE_LOW:
             BGSProcedureFlee_ProcessLow(arContext);
             break;
         }

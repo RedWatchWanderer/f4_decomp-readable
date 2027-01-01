@@ -27,6 +27,8 @@
 #include "types/hkbPhysicsInterface.h"
 #include "types/hkbAttachmentManager.h"
 #include "types/hkbEventQueue.h"
+#include "enums/hkbWorldEnums_SimulationState.h"
+#include "enums/hkbWorld_MultithreadingStage.h"
 
 // @f4 0x1418c1e10  Havok/behavior/behavior/world/hkbWorld.cpp:154
 namespace ns_hkbWorld_getUp {
@@ -445,7 +447,7 @@ public:
 
 // src: PC_PDB_2019 0x1418c22b0
 void hkbWorld::stepSingleThreaded(hkReal deltaTime) {
-    if (m_simulationState != 1 && m_simulationState != 3) {
+    if (m_simulationState != hkbWorldEnums_SimulationState::SIMULATION_STATE_PAUSE && m_simulationState != hkbWorldEnums_SimulationState::SIMULATION_STATE_STOP) {
         m_deltaTime = deltaTime;
         hkMonitorStream::getInstance().timer("TtstepSt");
         allocateWorkingData(deltaTime);
@@ -460,8 +462,8 @@ void hkbWorld::stepSingleThreaded(hkReal deltaTime) {
                              m_workingData->m_numCharacters);
         transferSharedEvents();
         deallocateWorkingData();
-        if (m_simulationState == 2)
-            m_simulationState = 1;
+        if (m_simulationState == hkbWorldEnums_SimulationState::SIMULATION_STATE_STEP)
+            m_simulationState = hkbWorldEnums_SimulationState::SIMULATION_STATE_PAUSE;
         if (m_physicsInterface)
             m_physicsInterface->endFrame();
         hkMonitorStream::getInstance().timer("Et");
@@ -628,11 +630,11 @@ void hkbWorld::beginStepMultithreaded(float deltaTime)
     hkbWorld_allocateWorkingData(this);
     if (m_enableMultithreadedUpdate != 0)
     {
-        m_multithreadingStage = 1;
+        m_multithreadingStage = hkbWorld_MultithreadingStage::STAGE_UPDATE;
         return;
     }
     hkbWorld_updateAllCharacters(this, deltaTime);
-    m_multithreadingStage = 2;
+    m_multithreadingStage = hkbWorld_MultithreadingStage::STAGE_GENERATE;
 }
 }   // namespace ns_hkbWorld_beginStepMultithreaded
 
@@ -761,10 +763,10 @@ public:
 // src: PC_PDB_2019 0x1418c2790
 bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
   switch (m_multithreadingStage) {
-  case 0:
+  case hkbWorld_MultithreadingStage::STAGE_NONE:
     m_isMultithreading = false;
     return false;
-  case 1:
+  case hkbWorld_MultithreadingStage::STAGE_UPDATE:
     m_isMultithreading = true;
     for (int i = 0; i < m_workingData->m_numCharacters; ++i) {
       hkbCharacter &character = *m_workingData->m_contexts[i].m_character;
@@ -773,7 +775,7 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
       jobQueue.add(job);
     }
     break;
-  case 2:
+  case hkbWorld_MultithreadingStage::STAGE_GENERATE:
     m_isMultithreading = true;
     for (int i = 0; i < m_workingData->m_numCharacters; ++i) {
       hkbBehaviorJob job(0, sizeof(hkbBehaviorJob));
@@ -781,7 +783,7 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
       jobQueue.add(job);
     }
     break;
-  case 3: {
+  case hkbWorld_MultithreadingStage::STAGE_FINISH: {
     m_isMultithreading = false;
     float deltaTime = m_workingData->m_deltaTime;
     applySceneModifiers(m_workingData->m_contexts,
@@ -792,8 +794,8 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
                          m_workingData->m_numCharacters);
     transferSharedEvents();
     deallocateWorkingData();
-    if (m_simulationState == 2)
-      m_simulationState = 1;
+    if (m_simulationState == hkbWorldEnums_SimulationState::SIMULATION_STATE_STEP)
+      m_simulationState = hkbWorldEnums_SimulationState::SIMULATION_STATE_PAUSE;
     if (m_physicsInterface)
       m_physicsInterface->endFrame();
     hkMonitorStream::getInstance().timer("TtpostGenCb");
@@ -801,7 +803,7 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
       for (int j = 0; j < m_characters.getSize(); ++j)
         m_listeners[i]->postGenerateCallback(m_characters[j], deltaTime);
     hkMonitorStream::getInstance().timer("Et");
-    m_multithreadingStage = 0;
+    m_multithreadingStage = hkbWorld_MultithreadingStage::STAGE_NONE;
     return false;
   }
   }

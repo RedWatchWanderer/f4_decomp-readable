@@ -561,7 +561,7 @@ void TESObjectREFR::FindOverlappedCells(BSTArray<TESObjectCELL*, BSTArrayHeapAll
 
     float fScale = usRefScale * 0.01f;
     TESBoundObject* pObject = data.pObjectReference;
-    if (pObject && pObject->cFormType == 0x2d)  // NPC__ID
+    if (pObject && pObject->cFormType == NPC__ID)  // NPC__ID
         fScale *= static_cast<TESNPC*>(pObject)->GetHeight(*this, GetVisualsRace());
 
     float fExtent = pObject->GetBoundSize() * fScale;

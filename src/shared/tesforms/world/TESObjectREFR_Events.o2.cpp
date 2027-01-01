@@ -6,6 +6,7 @@
 #include <memory>
 #include "shared/ArrayCount.h"
 #include "shared/EventSourceSpinLock.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14043ccb0  bscore/bstarrayalg.h:197
 namespace ns_Find_TESTrackedStatsEvent_ArrayEqualFunctor {
@@ -10447,7 +10448,7 @@ struct DataSource {
 int BSStorage_Read_unsigned_short(DataSource* source, uint16_t* arkValue) {
     uint16_t value;
     int eresult = source->read(2, &value);
-    if (eresult == 0)
+    if (eresult == BSStorageDefs::NONE)
         *arkValue = value;
     return eresult;
 }

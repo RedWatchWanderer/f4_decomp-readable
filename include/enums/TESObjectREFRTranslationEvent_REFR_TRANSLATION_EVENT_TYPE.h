@@ -1,0 +1,13 @@
+// TESObjectREFRTranslationEvent::REFR_TRANSLATION_EVENT_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+namespace TESObjectREFRTranslationEvent_REFR_TRANSLATION_EVENT_TYPE
+{
+    enum REFR_TRANSLATION_EVENT_TYPE
+    {
+        REFR_TRANSLATION_FAIL,
+        REFR_TRANSLATION_SUCCESS,
+        REFR_TRANSLATION_ALMOST_DONE,
+    };
+}

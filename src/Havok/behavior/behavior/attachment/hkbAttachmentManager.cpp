@@ -30,6 +30,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hkRootLevelContainer.h"
 #include "types/hkSimplePropertyValue.h"
+#include "types/hkbAttachmentSetup.h"
 
 // @f4 0x1418c6890  Havok/behavior/behavior/attachment/hkbAttachmentManager.cpp:24
 namespace ns_hkbAttachmentManager_ctor {
@@ -690,7 +691,7 @@ void hkbAttachmentManager::addConstraint(hkbAttachmentInstance *attachment) {
   hkbAttachmentSetup *setup = attachment->m_setup;
   attachment->m_constraint = 0;
   switch (setup->m_attachmentType) {
-  case 1:
+  case ::hkbAttachmentSetup::ATTACHMENT_TYPE_BALL_SOCKET_CONSTRAINT:
     if (m_physicsInterface) {
       hkReferencedObject *bodyA =
           attachment->m_targets.m_attacherHandle.m_rigidBody;
@@ -707,7 +708,7 @@ void hkbAttachmentManager::addConstraint(hkbAttachmentInstance *attachment) {
       }
     }
     break;
-  case 2:
+  case ::hkbAttachmentSetup::ATTACHMENT_TYPE_RAGDOLL_CONSTRAINT:
     if (m_physicsInterface) {
       hkReferencedObject *bodyA =
           attachment->m_targets.m_attacherHandle.m_rigidBody;

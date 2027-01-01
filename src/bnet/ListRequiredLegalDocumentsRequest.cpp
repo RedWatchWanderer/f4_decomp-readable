@@ -1,6 +1,7 @@
 // Functions of bnet/ListRequiredLegalDocumentsRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <utility>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x1426bb720
 namespace ns_bnet_ListRequiredLegalDocumentsRequest_ctor {
@@ -54,7 +55,7 @@ struct ListRequiredLegalDocumentsRequest : HttpRequestBase_bnet_HttpRequest_ctor
 };
 
 ListRequiredLegalDocumentsRequest::ListRequiredLegalDocumentsRequest(void* a, int p3, void* p4, void* extra)
-    : HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument(1, a, Buf_bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo(a, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, p4, p3).Text(), 0, extra, false)
+    : HttpRequestBase_bnet_HttpRequest_ctor_LegalDocument(::bnet::Beam, a, Buf_bnet_LegalUtil_GenerateListRequiredUrl_GlobalInfo(a, bnet_ListRequiredLegalDocumentsRequest_ENDPOINT, p4, p3).Text(), 0, extra, false)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);

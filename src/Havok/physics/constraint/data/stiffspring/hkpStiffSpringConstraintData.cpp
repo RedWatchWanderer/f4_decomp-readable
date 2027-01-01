@@ -8,6 +8,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "shared/AllocatorVtable.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x14192d150  Havok/physics/constraint/data/stiffspring/hkpStiffSpringConstraintData.cpp:14
 namespace ns_hkpStiffSpringConstraintData_ctor {
@@ -218,7 +219,7 @@ struct hkpSetLocalTranslationsConstraintAtom
 
 hkpSetLocalTranslationsConstraintAtom* hkpSetLocalTranslationsConstraintAtom_ctor(hkpSetLocalTranslationsConstraintAtom* apArg1)
 {
-    apArg1->m_type = 3;
+    apArg1->m_type = hkpConstraintAtom::TYPE_SET_LOCAL_TRANSLATIONS;
     return apArg1;
 }
 }   // namespace ns_hkpSetLocalTranslationsConstraintAtom_ctor
@@ -235,7 +236,7 @@ struct hkpStiffSpringConstraintAtom
 
 hkpStiffSpringConstraintAtom* hkpStiffSpringConstraintAtom_ctor(hkpStiffSpringConstraintAtom* apArg1)
 {
-    apArg1->m_type = 6;
+    apArg1->m_type = hkpConstraintAtom::TYPE_STIFF_SPRING;
     return apArg1;
 }
 }   // namespace ns_hkpStiffSpringConstraintAtom_ctor

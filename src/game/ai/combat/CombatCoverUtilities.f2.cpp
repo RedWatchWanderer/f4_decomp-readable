@@ -25,6 +25,7 @@
 #include "types/CombatPathingRequest.h"
 #include "types/CombatCoverUtilities.h"
 #include "enums/ACTOR_STANCE_LOCATION.h"
+#include "enums/ACTOR_STANCE.h"
 
 // @f4 0x141008880  game/ai/combat/CombatCoverUtilities.cpp:305
 namespace ns_CombatCoverEdge_GetCoverHeight_CombatCoverUtilities {
@@ -682,7 +683,7 @@ void CombatCoverLocation::Initialize(const CombatCoverSearchData &arSearchData,
   if (bonEdge || eType <= 4)
     bCanPeek = true;
   else
-    bCanPeek = (Flags.Flags & 0x60) && eActorStance != 4;
+    bCanPeek = (Flags.Flags & 0x60) && eActorStance != STANCE_COVER_MID;
   Flags.SetFlag(0x800, bCanPeek);
 
   bool bCanStand = false;

@@ -22,6 +22,9 @@
 #include "BSTArray_inst.h"
 #include "shared/BSStorage.h"
 #include "enums/BSPlatform.h"
+#include "enums/bnet_BNetServer.h"
+#include "enums/bnet_Country.h"
+#include "enums/bnet_Product_BILoggingPlatform.h"
 
 // @f4 0x142572260  bsplatform/BSBethesdaPlatform.cpp:159
 namespace ns_BSPlatform_BSBethesdaPlatform_Initialize {
@@ -255,7 +258,7 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
         bnetProduct.m_shouldUseBeamAuth = true;
         bnetProduct.m_loggingProductId = 0;
         bnetProduct.m_loggingSecretKey.Clear();
-        bnetProduct.m_BILoggingPlatform = 0;
+        bnetProduct.m_BILoggingPlatform = ::bnet::Product_BILoggingPlatform::INVALID_PLATFORM;
         bnetProduct.m_automatedMetricsLogging = true;
 
         bnet_impl_StringUtil_SafeCopy_char("", bnetProduct.m_name, 0x80);
@@ -279,13 +282,13 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
         bnet::_bnet_ServerInfo_ctor_Gateway bnetServers(*bnet_Gateway_ctor_Environment(&gateway, BSPlatform_ConvertBdk(this->Environment.eEnvironment)));
 
         bnet::_bnet_BNetOption_ctor_Allocator bnetOptions(bnet::_bnet_Allocator_ctor_uint64(malloc, free), 0, 4, false);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 5, true);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 15, true);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 4, true);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 14, true);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 2, true);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 6, true);
-        bnet_BNetOption_SetSystemEnabled(&bnetOptions, 10, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::Cdp, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::CMS, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::Entitlements, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::EventLogging, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::Session, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::Ugc, true);
+        bnet_BNetOption_SetSystemEnabled(&bnetOptions, ::bnet::VCCS, true);
         bnet_BNetOption_SetJobThreadCount(&bnetOptions, uBdkJobThreadCount);
 
 
@@ -741,7 +744,7 @@ bool BSBethesdaPlatform::GetDefaultNewsOptIn()
 {
     bool result = false;
     if (nameLength != 0) {
-        if (_stricmp(nameOf(this), bnet_CountryEnumToString(0xe2)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(0x1d)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(0xaf)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(0xd9)) == 0)
+        if (_stricmp(nameOf(this), bnet_CountryEnumToString(bnet::UNITED_STATES)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(bnet::BRAZIL)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(bnet::RUSSIA)) == 0 || _stricmp(nameOf(this), bnet_CountryEnumToString(bnet::TURKEY)) == 0)
             result = true;
     }
     return result;
@@ -2087,9 +2090,9 @@ int32_t BSPlatform_BSBethesdaPlatform_GetCategoriesList_Object::BSPlatform_BSBet
     {
         if (part)
             return BSPlatform_BSModsManager_GetCategoriesList(part);
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
     }
-    return 5;
+    return BSPlatform::BNET_NOT_ENABLED;
 }
 
 // @f4 0x142574ea0  bsplatform/BSBethesdaPlatform.cpp:2309
@@ -2729,9 +2732,9 @@ int32_t BSPlatform_BSBethesdaPlatform_GetCreationsListFromVccsEntitlements_Objec
     {
         if (part)
             return BSPlatform_BSCreationClubManager_GetCreationsListFromVccsEntitlements(part);
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
     }
-    return 5;
+    return BSPlatform::BNET_NOT_ENABLED;
 }
 
 // @f4 0x142575ba0  bsplatform/BSBethesdaPlatform.cpp:3002
@@ -3084,12 +3087,12 @@ BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_UploadBinaryData(BSPlatform
         }
         else
         {
-            eresult = (BSPlatform::BNetResult)6;
+            eresult = (BSPlatform::BNetResult)::BSPlatform::BNET_NOT_INITIALIZED;
         }
     }
     else
     {
-        eresult = (BSPlatform::BNetResult)5;
+        eresult = (BSPlatform::BNetResult)::BSPlatform::BNET_NOT_ENABLED;
     }
     return eresult;
 }
@@ -3620,7 +3623,7 @@ void BSBethesdaPlatform::SetCountryCode(const char* apCountryCode)
     }
 
     if (this->name.length == 0) {
-        const char* fallback = bnet_CountryEnumToString(0xe2);
+        const char* fallback = bnet_CountryEnumToString(bnet::UNITED_STATES);
         name->SetUppercase(fallback);
     }
 }

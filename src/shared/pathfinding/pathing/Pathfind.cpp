@@ -75,6 +75,7 @@
 #include "enums/BSContainer.h"
 #include "types/BSPathingAvoidNode.h"
 #include "types/IValidateGoalFunctor.h"
+#include "enums/BSPathing_TELEPORT_DOOR_PATH_RESTRICTION.h"
 
 // @f4 0x140767ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -1258,7 +1259,7 @@ float Pathing_ComputeTeleportDoorPathLength(PathSearch* search, PathActor* actor
 {
     PathResult path;
     TeleportPath_ctor(&path);
-    const bool found = Pathing_BuildTeleportDoorPath(search, actor, destination, &path, 0, range,
+    const bool found = Pathing_BuildTeleportDoorPath(search, actor, destination, &path, BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_NONE, range,
                                      filter, searchFlags);
     const float length = found ? TeleportPath_ComputeLength(&path) : FLT_MAX;
     TeleportPath_dtor(&path);
@@ -4166,7 +4167,7 @@ int FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray(void* visitor, Id
 bool ForEachConnectedNavmesh_BSScrapArray(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
     bool bret = apNavmeshInfo != 0;
-    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray(arFunctor, apNavmeshInfo) == 1)
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSScrapArray(arFunctor, apNavmeshInfo) == BSContainer::Continue)
     {
         for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
@@ -4226,7 +4227,7 @@ int FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(void* visitor, IdList
 bool ForEachConnectedNavmesh_BSTArray(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
     bool bret = apNavmeshInfo != 0;
-    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(arFunctor, apNavmeshInfo) == 1)
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTArray(arFunctor, apNavmeshInfo) == BSContainer::Continue)
     {
         for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
@@ -4286,7 +4287,7 @@ int FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(void* visitor, 
 bool ForEachConnectedNavmesh_BSTObjectArena(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
     bool bret = apNavmeshInfo != 0;
-    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(arFunctor, apNavmeshInfo) == 1)
+    if (bret && FetchConnectedNavmeshPtrFunctor_operator_call_BSTObjectArena(arFunctor, apNavmeshInfo) == BSContainer::Continue)
     {
         for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
@@ -4346,7 +4347,7 @@ int FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(void* v
 bool ForEachConnectedNavmesh_BSScrapArrayAllocator(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
     bool bret = apNavmeshInfo != 0;
-    if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(arFunctor, apNavmeshInfo) == 1)
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSScrapArrayAllocator_operator_call(arFunctor, apNavmeshInfo) == BSContainer::Continue)
     {
         for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
@@ -4406,7 +4407,7 @@ int FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(void* v
 bool ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(IdListOwner* apNavmeshInfo, void* arFunctor)
 {
     bool bret = apNavmeshInfo != 0;
-    if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(arFunctor, apNavmeshInfo) == 1)
+    if (bret && FetchConnectedNavmeshinfoFunctor_BSTArrayHeapAllocator_operator_call(arFunctor, apNavmeshInfo) == BSContainer::Continue)
     {
         for (uint16_t i = 0; bret && i < (uint16_t)(apNavmeshInfo->fixedCount + (uint16_t)apNavmeshInfo->extraCount); ++i)
         {
@@ -4964,7 +4965,7 @@ void NavMeshArray::NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(Fe
         NavMeshPtr* it = NavMeshes.begin();
         NavMeshPtr* last = NavMeshes.end();
         for (; it != last; ++it) {
-            if (NavMeshArray_NonDeletedWrapper_FetchNavmeshPtrIntoScrapMap_operator_call(&wrapper, it) != 1)
+            if (NavMeshArray_NonDeletedWrapper_FetchNavmeshPtrIntoScrapMap_operator_call(&wrapper, it) != BSContainer::Continue)
                 break;
         }
     }
@@ -6689,7 +6690,7 @@ uint32_t FetchNavmeshPtr_operator_call_BSTArray(FetchNavmeshPtr_operator_call_BS
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140773940  shared/pathfinding/pathing/Pathfind.cpp:1574

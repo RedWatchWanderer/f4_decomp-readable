@@ -18,7 +18,7 @@ bool BSFaceGenAnimationData::Update(float afTime, bool abProceduralBlinking)
     bChangedLastUpdate = false;
     if (abProceduralBlinking)
         BSFaceGenAnimationData_UpdateBlinking(this, afTime);
-    if (bDead && (CurrentMorphData[uFGBlinkLeftEyeMorphIndex_uValue_str] < fFGBlinkClosedValue_uValue_str || CurrentMorphData[uFGBlinkRightEyeMorphIndex_uValue_str] < fFGBlinkClosedValue_uValue_str) && eBlinkState != 4) {
+    if (bDead && (CurrentMorphData[uFGBlinkLeftEyeMorphIndex_uValue_str] < fFGBlinkClosedValue_uValue_str || CurrentMorphData[uFGBlinkRightEyeMorphIndex_uValue_str] < fFGBlinkClosedValue_uValue_str) && eBlinkState != BSFaceGenAnimationData::BlinkDead) {
         ResetCurrentMorphs(0.0f);
         float fLimit = fFGBlinkClosedValue_uValue_str;
         float fValue = fLidsFollowingEyes + (fLimit - fLidsFollowingEyes);
@@ -27,7 +27,7 @@ bool BSFaceGenAnimationData::Update(float afTime, bool abProceduralBlinking)
         CurrentMorphData[uFGBlinkLeftEyeMorphIndex_uValue_str] = !(0.0f <= fWeight) ? 0.0f : fWeight;
         CurrentMorphData[uFGBlinkRightEyeMorphIndex_uValue_str] = !(0.0f <= fWeight) ? 0.0f : fWeight;
         bChangedLastUpdate = true;
-        eBlinkState = 4;
+        eBlinkState = BSFaceGenAnimationData::BlinkDead;
         fBlinkTime = 0;
     }
     float fLeft = CurrentMorphData[uFGBlinkLeftEyeMorphIndex_uValue_str];
@@ -56,7 +56,7 @@ bool BSFaceGenAnimationData::Update(float afTime, bool abProceduralBlinking)
             CurrentMorphData[uFGBlinkLeftEyeMorphIndex_uValue_str] = fFGBlinkClosedValue_uValue_str < fLeft ? fFGBlinkClosedValue_uValue_str : fLeft;
             fRight += CurrentEmotionalStateData[uFGBlinkRightEyeMorphIndex_uValue_str];
             CurrentMorphData[uFGBlinkRightEyeMorphIndex_uValue_str] = fFGBlinkClosedValue_uValue_str < fRight ? fFGBlinkClosedValue_uValue_str : fRight;
-            bChangedLastUpdate = bChangedLastUpdate || bchangedSpeech || eBlinkState != 0;
+            bChangedLastUpdate = bChangedLastUpdate || bchangedSpeech || eBlinkState != BSFaceGenAnimationData::PreBlink;
         }
         ReleaseLipHandleIfFinished();
     }

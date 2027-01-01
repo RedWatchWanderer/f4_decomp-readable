@@ -420,7 +420,7 @@ public:
 
 uint32_t BSTreadTransfInterpolator::GetKeyContent(uint16_t usChannel) const
 {
-    return usChannel == 0 ? 0 : 6;
+    return usChannel == 0 ? NiAnimationKey::FLOATKEY : NiAnimationKey::NUMKEYCONTENTS;
 }
 }   // namespace ns_BSTreadTransfInterpolator_GetKeyContent
 

@@ -14,6 +14,8 @@
 #include <new>
 #include "BSNonReentrantSpinLock.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 
 // @f4 0x141c815d0  bsmain/BSStaticTriShapeDB.cpp:126
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
@@ -118,7 +120,7 @@ void BSStaticTriShapeDB::DBTraits::Create(BSTSmartPointer<BSResource::Stream, BS
         unsigned int totalBytes = vertexBytes + indexBytes;
         MemoryManager::AutoScrapBuffer b(totalBytes, 8);
         uint64_t read = 0;
-        if (aStream.pPtr->ReadAt(b.pData, totalBytes, aArgs.Offset, read) == 0) {
+        if (aStream.pPtr->ReadAt(b.pData, totalBytes, aArgs.Offset, read) == ::BSResource::EC_NONE) {
             CpuBuffer* buffer = CreateCpuBuffer(aArgs.VertexDesc, vertexBytes, indexBytes);
             memcpy_s(buffer->pVertexData, vertexBytes, b.pData, vertexBytes);
             memcpy_s(buffer->pIndexData, indexBytes, static_cast<unsigned char*>(b.pData) + vertexBytes, indexBytes);
@@ -496,7 +498,7 @@ BSResource::ErrorCode Demand(const ShapeID &aID, CpuBuffer *&aOutTriShape, bool 
       args.vertexCount = rdr.entry.VertexCount;
       args.indexCount = rdr.entry.IndexCount;
       args.createSRV = abCreateSRV;
-      if (handle.entry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(handle.entry) == 1) {
+      if (handle.entry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(handle.entry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         CpuBuffer *buffer;
         BSStaticTriShapeDB_DBTraits_Create(&rdr.entry.Stream, 0, args, buffer);
         handle.entry->Data = buffer;

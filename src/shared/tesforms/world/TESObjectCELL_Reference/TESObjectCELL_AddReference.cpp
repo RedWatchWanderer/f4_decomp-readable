@@ -22,6 +22,8 @@ public:
 #include "MemoryManager.h"
 #include "NiPointer.h"
 #include <intrin.h>
+#include "ENUM_FORM_ID.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 class NiNode;
@@ -441,7 +443,7 @@ public:
     ObjectRefHandle GetHandle();
     void AddLight();
 
-    Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
     bool IsInteriorSkip() const;
 
     friend class TESObjectCELL;
@@ -612,7 +614,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
     }
 
     if (bUseCombinedObjects_uValue_str && !TESObjectREFR_GetRefPersists(apRef)) {
-        BSExtraDataMap* pMap = reinterpret_cast<BSExtraDataMap*>(pExtraList->GetByType(0xc5));
+        BSExtraDataMap* pMap = reinterpret_cast<BSExtraDataMap*>(pExtraList->GetByType(EXTRA_CELL_COMBINEDREFS));
         if (pMap) {
             unsigned int uiFormID = apRef->uiFormID;
             unsigned int uiHash;
@@ -670,7 +672,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* apRef, bool abOnTop)
         if (apRef->IsActivatingChildren()) {
             AddActivatingRef(href);
         }
-        if (apRef->pExtraList->HasExtra(0xa1)) {
+        if (apRef->pExtraList->HasExtra(EXTRA_REFR_PATH)) {
             QueueMovingRefOperation(apRef, true);
         }
     }

@@ -334,7 +334,7 @@ TESSound* TESSound_ctor(TESSound* apThis)
 {
 	TESBoundAnimObject_ctor(apThis);
 	apThis->pVtable = TESSound_vftable;
-	apThis->cFormType = 0x12;
+	apThis->cFormType = SOUN_ID;
 	apThis->pDescriptor = 0;
 	apThis->u70 = 0;
 	apThis->RepeatData_Stackable = 0;
@@ -538,7 +538,7 @@ public:
 // src: symbol map (TESSound::Load)
 bool TESSound::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x12)
+    if (apFile->GetTESForm() != SOUN_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();

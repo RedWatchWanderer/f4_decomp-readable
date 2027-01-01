@@ -4,6 +4,7 @@
 #include "BSSoundHandle.h"
 #include "types/BGSKeyword.h"
 #include "types/BGSPerk.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140c50190  game/magic/ActiveEffect.cpp:403
 
@@ -449,7 +450,7 @@ void ActiveEffect::UpdateEffect(float afSecondsElapsed)
             {
                 EffectSetting* effectSetting = effect->pEffect->pEffectSetting;
                 bool expired;
-                if (effectSetting->eCastingType == 2 && !effect->GetFlag(13) && effect->fDuration == 0.0f)
+                if (effectSetting->eCastingType == MagicSystem::CONCENTRATION && !effect->GetFlag(13) && effect->fDuration == 0.0f)
                     expired = effect->fElapsedSeconds >= fMagicConcentrationNotCasterMaintainedTimer_uValue_str;
                 else if (effect->GetFlag(14) || effect->GetFlag(8))
                     expired = false;

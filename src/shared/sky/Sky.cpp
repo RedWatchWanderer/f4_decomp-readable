@@ -45,6 +45,7 @@
 #include "types/ReferenceEffect.h"
 #include "types/ScrapHeap.h"
 #include "types/Sky.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x14064c340  shared/sky/Sky.cpp:230
 namespace ns_Sky_ctor {
@@ -4637,11 +4638,11 @@ uint32_t SkyStaticFindFunctor_operator_call(uint64_t arg1, uint64_t apSkyStaticB
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSkyStaticBase + 0x14);
         if (!(value3 != value2)) {
             *reinterpret_cast<uint8_t*>(arg1 + 0x10) = 1;
-            return 0;
+            return BSContainer::Stop;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140657220  gamebryo/corelibs/nimain/NiColor.inl:102

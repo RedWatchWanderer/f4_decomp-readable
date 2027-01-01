@@ -10,6 +10,9 @@
 #include "types/PACKAGE_DATA.h"
 #include "types/PACK_SCHED_DATA.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
 
 class BSPathingAvoidNodeArray;
 class PlayerCharacter;
@@ -302,7 +305,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget);
                         }
                         if (sptarget) {
-                            if (pRunning->PackData.cPackType == 1) {
+                            if (pRunning->PackData.cPackType == PTYPE_FOLLOW) {
                                 int iMaxFollowers = iNumberActorsAllowedToFollowPlayer_uValue_str;
                                 if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2) < iMaxFollowers)
                                     AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
@@ -354,7 +357,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         if (pRunning->IsActorAtLocation(apActor, false, -1.0f, false)) {
                             AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                             if ((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) ||
-                                (pRunning->pPackLoc && PackageLocation_GetLocType(pRunning->pPackLoc) == 3 &&
+                                (pRunning->pPackLoc && PackageLocation_GetLocType(pRunning->pPackLoc) == PLT_EDITORLOC &&
                                  !Actor_DidPathingFail(apActor))) {
                                 SetHeadingFromRef(apActor, spgeneric);
                             }
@@ -371,11 +374,11 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                                 AIProcess_ProcessGetUpOneHour(self, apActor);
                             Actor_SetPathfindingGoal_NiPoint3(apActor, pRunning->GetLocationCoord(apActor), TESPackage_GetLocationCell(pRunning, apActor),
                                           TESPackage_GetLocationWorld(pRunning, apActor), TESPackage_GetPackageRadiusActorToLocation(pRunning, apActor, false), 0);
-                            if (Actor_GetProcessLevel(apActor) == 0 &&
+                            if (Actor_GetProcessLevel(apActor) == PROCESS_TYPE_HIGH &&
                                 pRunning->IsActorAtLocation(apActor, false, -1.0f, false)) {
                                 AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                                 if (((pLocRef && pLocRef->data.pObjectReference->IsHeadingMarker()) ||
-                                     (pRunning->pPackLoc && PackageLocation_GetLocType(pRunning->pPackLoc) == 3)) &&
+                                     (pRunning->pPackLoc && PackageLocation_GetLocType(pRunning->pPackLoc) == PLT_EDITORLOC)) &&
                                     !Actor_DidPathingFail(apActor)) {
                                     SetHeadingFromRef(apActor, pLocRef);
                                 }
@@ -475,7 +478,7 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
             }
         }
     }
-    if (Actor_GetCurrentProcessType(apActor) == 0) {
+    if (Actor_GetCurrentProcessType(apActor) == PROCESS_TYPE_HIGH) {
         TESPackage* pDone = AIProcess_GetPackageThatIsRunning_2(self);
         if (pDone && AIProcess_CanProcessPackage(self, apActor, pDone)) {
             int eDoneType = pDone->ePROCEDURE_TYPE;
@@ -487,8 +490,8 @@ void AIProcess_UpdateHigh_float(AIProcess* self, Actor* apActor, float afTimeDel
                         AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                         return;
                     }
-                } else if (pDone->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE || pDone->PackData.cPackType == 3 ||
-                           pDone->PackData.cPackType == 4) {
+                } else if (pDone->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE || pDone->PackData.cPackType == PTYPE_EAT ||
+                           pDone->PackData.cPackType == PTYPE_SLEEP) {
                     AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                     return;
                 }

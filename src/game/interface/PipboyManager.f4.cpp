@@ -16,6 +16,7 @@
 #include "NiAVObject.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/WEAPON_CULL_TYPE.h"
 
 // @f4 0x140c1fd20  game/interface/PipboyManager.cpp:639
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -334,7 +335,7 @@ void PipboyManager::ClosedownPipboy() {
         BSSoundHandle_FadeOutAndRelease(&hPipboyHumSound_iSoundID, ms);
         Actor* player = pPlayer_2;
         if (player->pCurrentProcess) {
-            AIProcess_SetWeaponBonesCulled(player->pCurrentProcess, *player, false, 0);
+            AIProcess_SetWeaponBonesCulled(player->pCurrentProcess, *player, false, WEAPON_CULL_GENERAL);
         }
         if (PowerArmor_QActorInPowerArmor(*pPlayer_2)) {
             UIUtils_PlayPipboySound("UIPipBoyAccessPowerArmorDown");

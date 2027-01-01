@@ -23,6 +23,7 @@
 #include "types/NiNode.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/UserEvents.h"
+#include "enums/WARNING_TYPES.h"
 
 // @f4 0x140bb8780  game/interface/menus/SPECIALMenu.cpp:127
 namespace ns_SPECIALMenu_ctor {
@@ -936,7 +937,7 @@ void SPECIALMenu::ConfirmReset()
     if (ret.GetBool())
     {
         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", "$SpecialConfirmResetPoints",
-            new nsSPECIALMenu::ConfirmResetPointsCallback(&menuObj), static_cast<WARNING_TYPES>(0x1a), "$OK",
+            new nsSPECIALMenu::ConfirmResetPointsCallback(&menuObj), static_cast<WARNING_TYPES>(WARN_INGAME_MESSAGE), "$OK",
             "$Cancel", 0, 0, false);
     }
 }

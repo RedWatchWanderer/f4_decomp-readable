@@ -16,6 +16,7 @@
 #include "types/BGSInventoryItem.h"
 #include "types/BSInputDeviceManager.h"
 #include "types/BGSMessage.h"
+#include "enums/Scaleform_GFx_Event_EventType.h"
 
 class BGSNote;
 class HolotapeMenuItemHandler;
@@ -531,7 +532,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
             break;
         {
             Scaleform::GFx::Event* pEvent = static_cast<BSUIScaleformData*>(arMessage.QData())->pEvent;
-            if (pEvent->Type == 5 && eMode == 1 && (HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
+            if (pEvent->Type == Scaleform::GFx::Event_EventType::KeyDown && eMode == 1 && (HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
                 int iKey = reinterpret_cast<Scaleform::GFx::KeyEvent*>(pEvent)->KeyCode;
                 int eDirection;
                 if (iKey == 0x26)
@@ -549,10 +550,10 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
             }
             if (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
                 switch (pEvent->Type) {
-                case 1:
-                case 2:
-                case 3:
-                case 4: {
+                case Scaleform::GFx::Event_EventType::MouseMove:
+                case Scaleform::GFx::Event_EventType::MouseDown:
+                case Scaleform::GFx::Event_EventType::MouseUp:
+                case Scaleform::GFx::Event_EventType::MouseWheel: {
                     float fScreenThickness = 0.0f;
                     bool bFirstPerson = false;
                     NiCamera* pCamera = 0;
@@ -589,7 +590,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                             uiMovie->GetViewport(&viewport);
                             pEvent->x = (refractOffsetX + newX) * static_cast<float>(viewport.BufferWidth);
                             pEvent->y = (refractOffsetY + newY) * static_cast<float>(viewport.BufferHeight);
-                        } else if (pEvent->Type == 3) {
+                        } else if (pEvent->Type == Scaleform::GFx::Event_EventType::MouseUp) {
                             pEvent->x = 1.17549435e-38f;
                             pEvent->y = 1.17549435e-38f;
                         }

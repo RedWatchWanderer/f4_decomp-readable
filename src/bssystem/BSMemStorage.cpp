@@ -10,6 +10,7 @@
 #include "types/inflate_state.h"
 #include "types/BSStorage.h"
 #include "enums/BSStorageDefs.h"
+#include "enums/inflate_mode.h"
 
 // @f4 0x141b58420
 #pragma push_macro("Assert")
@@ -7987,7 +7988,7 @@ int inflateSyncPoint(z_stream_s* strm)
     if (strm == 0 || strm->state == 0)
         return -2;
     state = (inflate_state*)strm->state;
-    return state->mode == 13 && state->bits == 0;
+    return state->mode == STORED && state->bits == 0;
 }
 }   // namespace ns_inflateSyncPoint
 
@@ -10873,7 +10874,7 @@ class BSCounterStorage;
 
 unsigned int BSCounterStorage_Read(const BSCounterStorage*)
 {
-    return 0x2u;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 
 // @f4 0x141b59190  bssystem/BSMemStorage.cpp:174

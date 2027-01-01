@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include "shared/TwoPointers.h"
 #include "types/BSBitWriter.h"
+#include "enums/BSScript_ByteCode_Argument_Type.h"
 
 // @f4 0x142788cb0  bsscript/BSScriptByteCode.cpp:79
 namespace ns_BSScript_ByteCode_Argument_operator_assign_BSScriptByteCode {
@@ -452,16 +453,16 @@ void Argument::WriteBitStream(BSBitWriter& arDest, Argument const& arArgument, u
 
     switch (arArgument.kType)
     {
-    case 1:
-    case 2:
-    case 8:
+    case ::BSScript::ByteCode::Argument_Type::Var:
+    case ::BSScript::ByteCode::Argument_Type::StringLit:
+    case ::BSScript::ByteCode::Argument_Type::TypeName:
     {
         BSFixedString uitempFixedStringStorage;
         BSFixedString_ctor_2(&uitempFixedStringStorage, (const BSFixedString*)arArgument.cValBuffer);
         BSBitWriter_Write(&arDest, uitempFixedStringStorage.pData >> 2, 0x3e);
         break;
     }
-    case 3:
+    case ::BSScript::ByteCode::Argument_Type::IntLit:
     {
         int32_t ival = *(int32_t const*)arArgument.cValBuffer;
         uint32_t zipped;
@@ -493,13 +494,13 @@ void Argument::WriteBitStream(BSBitWriter& arDest, Argument const& arArgument, u
     case 4:
         BSBitWriter_Write(&arDest, *(uint32_t const*)arArgument.cValBuffer, 0x20);
         break;
-    case 5:
+    case ::BSScript::ByteCode::Argument_Type::BoolLit:
         BSBitWriter_Write(&arDest, *(int32_t const*)arArgument.cValBuffer != 0, 1);
         break;
-    case 6:
+    case ::BSScript::ByteCode::Argument_Type::LocalVar:
         BSBitWriter_Write(&arDest, *(int32_t const*)arArgument.cValBuffer, auiLocalVarBits);
         break;
-    case 7:
+    case ::BSScript::ByteCode::Argument_Type::MemberVar:
         BSBitWriter_Write(&arDest, *(int32_t const*)arArgument.cValBuffer, auiMemberVarBits);
         break;
     default:

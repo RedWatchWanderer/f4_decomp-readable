@@ -8,6 +8,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "types/BSIReverbType.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404bc6f0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -287,7 +289,7 @@ public:
 bool BGSReverbParameters::Load(TESFile* apFile)
 {
     bool result = false;
-    if (apFile->GetTESForm() == 0x8a) {
+    if (apFile->GetTESForm() == REVB_ID) {
         LoadForm(apFile);
         ChunkID chunk = apFile->GetTESChunk();
         while (chunk) {
@@ -955,7 +957,7 @@ enum class ENUM_FORM_ID;
 // src: BGSReverbParameters factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSReverbParametersFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x8a);
+    return static_cast<ENUM_FORM_ID>(REVB_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSReverbParameters_138_GetFormID
 
@@ -979,7 +981,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSReverbParameters factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSReverbParametersFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_AUDIO);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSReverbParameters
 
@@ -1003,7 +1005,7 @@ enum class OBJECT_TYPE;
 // src: BGSReverbParameters factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSReverbParametersFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x66);
+    return static_cast<OBJECT_TYPE>(OBJECT_REVERB_PARAMETERS);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReverbParameters_138_102_8_GetObjectType
 

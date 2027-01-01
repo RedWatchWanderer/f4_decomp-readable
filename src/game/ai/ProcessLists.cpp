@@ -79,6 +79,8 @@
 #include "enums/FALLOUT_BEHAVIORS.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/PackageNS.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/QUICK_FURN_INIT.h"
 
 // @f4 0x140f02ca0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -848,7 +850,7 @@ int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t*
 {
     if (*arEvent == 4)
         ProcessLists_RemoveStaleHandles(arEvent);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140f04900  game/ai/ProcessLists.cpp:925
@@ -6879,7 +6881,7 @@ __forceinline void ActorCollector::Collect(Actor* actor)
 {
     if (!TESObjectREFR_GetEditorDead(actor)) {
         bool handled = false;
-        if (Actor_GetProcessLevel(actor) == 0) {
+        if (Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH) {
             if (Actor_IsOnMount(actor)) {
                 return;
             }
@@ -6892,7 +6894,7 @@ __forceinline void ActorCollector::Collect(Actor* actor)
                 TESObjectREFR* refr = ref.ptr;
                 if (refr) {
                     Actor* other = refr->formType == 0x41 ? static_cast<Actor*>(refr) : 0;
-                    if (other && Actor_GetProcessLevel(other) == 0) {
+                    if (other && Actor_GetProcessLevel(other) == PROCESS_TYPE_HIGH) {
                         handled = true;
                         uint32_t actorHandle;
                         BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main(this->handleList, Actor_GetActorHandle(actor, &actorHandle));
@@ -7158,7 +7160,7 @@ extern "C" uint32_t BSTArrayBase_AddUninitialized(void* apBase, void* apFunctor,
 int ProcessLists_lambda_918b3694_operator_call(ActorRangeContext* apContext, TESObjectREFR* arRef)
 {
 	Actor* pActor = nullptr;
-	if (arRef->cFormType == 0x41)
+	if (arRef->cFormType == ACHR_ID)
 		pActor = static_cast<Actor*>(arRef);
 
 	TESObjectCELL* pParentCell = pActor->pParentCell;
@@ -7243,7 +7245,7 @@ uint32_t AliveCheckFunctor::ProcessLists_lambda_2cd66446_operator_call(const uin
     TESObjectREFR* out = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(ahActor, out);
     TESObjectREFR* ref = out;
-    if (!ref || Actor_InitializeChairBedQuickPosition(ref) != 2) {
+    if (!ref || Actor_InitializeChairBedQuickPosition(ref) != QFI_WAITING_FOR_3D) {
         value = 1;
     }
     *alive = static_cast<uint8_t>(value);
@@ -12395,7 +12397,7 @@ extern "C" int FinishLoadTempEffectVisitor_operator_call(Cls_rdi* a, Cls_rbx* b)
         void* arg = a->ptr;
         reinterpret_cast<BSTempEffect*>(obj2)->FinishLoadGame(reinterpret_cast<BGSLoadGameBuffer*>(arg));
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140f193e0  game/ai/ProcessLists.cpp:6432
@@ -12435,7 +12437,7 @@ extern "C" int PopMatchingEffectsFunctor_operator_call(Cls* self, Cls* other)
             }
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140f19540  game/ai/ProcessLists.cpp:242

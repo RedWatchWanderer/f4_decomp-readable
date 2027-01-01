@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "types/hclBufferUsage.h"
 
 // @f4 0x141eb7d30  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:15
 extern "C" {
@@ -141,8 +142,8 @@ void hclObjectSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigne
 void hclObjectSpaceMeshMeshDeformPOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
 	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
-	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, 0);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, hclBufferUsage::COMPONENT_POSITION);
+	hclObjectSpaceDeformer_flagVerticesWritten(&apThis->k50, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_POSITION);
 }
 
 // @f4 0x141eb7ee0  Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPOperatorCpu.cpp:45

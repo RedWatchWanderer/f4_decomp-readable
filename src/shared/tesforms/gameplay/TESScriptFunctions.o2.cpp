@@ -1545,7 +1545,7 @@ bool Cmd_AddPerk_Execute(const SCRIPT_PARAMETER* apParameters, const char* apCom
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pperk)) {
         return false;
     }
-    if (apRefObject && apRefObject->cFormType == 0x41) {
+    if (apRefObject && apRefObject->cFormType == ACHR_ID) {
         actor = static_cast<Actor*>(apRefObject);
     }
     if (pperk && actor) {
@@ -1588,7 +1588,7 @@ bool Cmd_RemovePerk_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pperk)) {
         return false;
     }
-    if (apRefObject && apRefObject->cFormType == 0x41) {
+    if (apRefObject && apRefObject->cFormType == ACHR_ID) {
         pactor = static_cast<Actor*>(apRefObject);
     }
     if (pperk && pactor) {
@@ -1795,7 +1795,7 @@ bool Cmd_AddToFaction_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfac, &irank)) {
         return false;
     }
-    if (apRefObject && apRefObject->cFormType == 0x41) {
+    if (apRefObject && apRefObject->cFormType == ACHR_ID) {
         pactor = static_cast<Actor*>(apRefObject);
     }
     if (pfac && pactor) {
@@ -1831,7 +1831,7 @@ bool Cmd_RemoveFromFaction_Execute(const SCRIPT_PARAMETER* apParameters, const c
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pfac)) {
         return false;
     }
-    if (apRefObject && apRefObject->cFormType == 0x41) {
+    if (apRefObject && apRefObject->cFormType == ACHR_ID) {
         pactor = static_cast<Actor*>(apRefObject);
     }
     if (pfac && pactor) {
@@ -3361,9 +3361,9 @@ bool Cmd_SetObjectiveCompleted_Execute(const SCRIPT_PARAMETER* apParameters, con
             const uint8_t state = pobjective->m_state;
             if (ival) {
                 if (!BGSQuestObjective::IsCompletedState(state))
-                    pobjective->SetState(BGSQuestObjective::IsDisplayedState(state) ? 3 : 2);
+                    pobjective->SetState(BGSQuestObjective::IsDisplayedState(state) ? QOS_COMPLETED_DISPLAYED : QOS_COMPLETED);
             } else if (BGSQuestObjective::IsCompletedState(state)) {
-                pobjective->SetState(BGSQuestObjective::IsDisplayedState(state) ? 1 : 0);
+                pobjective->SetState(BGSQuestObjective::IsDisplayedState(state) ? QOS_DISPLAYED : QOS_DORMANT);
             }
         }
     }
@@ -4302,7 +4302,7 @@ bool Script_SetPlayerTeammateFunction(const ScriptParameter* apParameters, const
 
     if (!apRefObject)
         return true;
-    Actor* pactor = apRefObject->cFormType == 0x41 ? reinterpret_cast<Actor*>(apRefObject) : 0;
+    Actor* pactor = apRefObject->cFormType == ACHR_ID ? reinterpret_cast<Actor*>(apRefObject) : 0;
     if (pactor)
         Actor_SetPlayerTeammate(pactor, ivalue != 0, true, 0);
     return true;
@@ -5064,7 +5064,7 @@ bool Script_MatchRaceFunction(void* apParameters, void* apCompiledParams, TESObj
         return false;
     if (!pactor || !apRefObject)
         return true;
-    TESObjectREFR* checked = (apRefObject->cFormType == 0x41) ? apRefObject : nullptr;
+    TESObjectREFR* checked = (apRefObject->cFormType == ACHR_ID) ? apRefObject : nullptr;
     if (!checked)
         return true;
     void* pnewrace = pactor->data_pObjectReference->location;
@@ -5612,7 +5612,7 @@ struct TESObjectREFR {
 bool Script_ResetInventoryFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer) {
     if (!apRefObject) return true;
     apRefObject->vtbl->invoke(apRefObject, 0);
-    void* matched = (apRefObject->cFormType == 0x41) ? apRefObject : nullptr;
+    void* matched = (apRefObject->cFormType == ACHR_ID) ? apRefObject : nullptr;
     if (!matched) return true;
     if (!TES_IsCellLoaded(tes_2, apRefObject->pParentCell, 0)) return true;
     ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRefObject, IO_TASK_PRIORITY_HIGH, nullptr);
@@ -6648,7 +6648,7 @@ bool Cmd_SetCriticalStage_Execute(const SCRIPT_PARAMETER* apParameters, const ch
         return false;
     }
     if (apRefObject) {
-        pactor = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : NULL;
+        pactor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor*>(apRefObject) : NULL;
     }
     if (pactor) {
         Actor_SetCriticalStage(pactor, estage);
@@ -7168,7 +7168,7 @@ class Actor;
 class TESObjectREFR
 {
 public:
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
     char pad00[0x1a];
     unsigned char cFormType;
 };
@@ -9833,7 +9833,7 @@ bool Cmd_SetCrimeFaction_Execute(const SCRIPT_PARAMETER* apParameters, const cha
                                  TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                                  uint32_t& auiOffset)
 {
-    Actor* pactor = refObject->cFormType == 0x41 ? static_cast<Actor*>(refObject) : NULL;
+    Actor* pactor = refObject->cFormType == ACHR_ID ? static_cast<Actor*>(refObject) : NULL;
     if (pactor) {
         TESFaction* pfaction = NULL;
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &pfaction)) {
@@ -9918,7 +9918,7 @@ bool Cmd_SetCommandState_Execute(const SCRIPT_PARAMETER* apParameters, const cha
                                  TESObjectREFR* refObject, TESObjectREFR* apContainer, Script* apScript,
                                  ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
-    Actor* pactor = refObject->cFormType == 0x41 ? static_cast<Actor*>(refObject) : NULL;
+    Actor* pactor = refObject->cFormType == ACHR_ID ? static_cast<Actor*>(refObject) : NULL;
     if (pactor) {
         uint32_t ifavorstate = 0;
         if (Script_ParseParameters(apParameters, apCompiledParams, auiOffset, refObject, apContainer, apScript, apScriptLocals, &ifavorstate)) {
@@ -10927,7 +10927,7 @@ bool Script_GetActivationHeightFunction(void* apParameters, uint32_t apCompiledP
 {
     bool bresult = false;
     if (apRefObject) {
-        TESObjectREFR* reference = apRefObject->cFormType == 0x41 ? apRefObject : 0;
+        TESObjectREFR* reference = apRefObject->cFormType == ACHR_ID ? apRefObject : 0;
         if (reference) {
             ConditionCheckParams kdata;
             ConditionCheckParams_ctor_TESObjectREFR(&kdata, apRefObject);
@@ -11396,7 +11396,7 @@ bool Cmd_DismountActor_Execute(const SCRIPT_PARAMETER* apParameters, const char*
     bool bresult = true;
     Script_ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript, apScriptLocals);
     if (apRefObject) {
-        Actor* actor = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : NULL;
+        Actor* actor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor*>(apRefObject) : NULL;
         if (actor) {
             if (Actor_IsOnMount(actor)) {
                 bresult = Actor_InitiateDismountPackage(actor);
@@ -14242,7 +14242,7 @@ int Lambda::TESScriptFunctions_lambda_be15c2ae_operator_call(TESQuestStage* apSt
     {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(line, "", 0);
 
-        if ((apStage->m_Data.ucFlags & 1) != 0)
+        if ((apStage->m_Data.ucFlags & QUEST_STAGE_DATA::DONE) != 0)
         {
             BSStringT_char_1_DynamicMemoryManagementPol_Set(line, "(done)\t", 0);
         }

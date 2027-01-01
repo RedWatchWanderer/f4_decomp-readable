@@ -118,6 +118,8 @@
 #include "shared/QueuedFile.h"
 #include "enums/BSContainer.h"
 #include "enums/ENUM_LOD_MULT.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1403ac3c0  shared/tesforms/world/TESObjectCELL.cpp:571
 namespace ns_CELLJobs_BuildParticleUpdateJobList {
@@ -861,7 +863,7 @@ public:
 
 // src: PC_PDB_2019 0x1403af060
 void TESObjectCELL::RunAnimations(const RunAnimationsParams &arParams) const {
-  if (cCellState == 8 && pLoadedData) {
+  if (cCellState == ::TESObjectCELL::CS_ATTACHED && pLoadedData) {
     BSScrapArray<AttachedRef> attachedRefA;
     attachedRefA.Reserve(32);
     {
@@ -1330,7 +1332,7 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
         AttachCombinedObjectArt();
     }
     NiNode* node = Load3D();
-    cCellState = 7;
+    cCellState = ::TESObjectCELL::CS_ATTACHING;
     apRoot->AttachChild(node, true);
     bhkWorld* world = IsInterior() ? spExtraList->GetbhkWorld() : BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pWorld;
     if (world) {
@@ -1499,7 +1501,7 @@ bool TESObjectCELL::IsLastLockListActorLeaving(Actor& arActor)
                 TESObjectREFR* pRef = ReferencesA[i];
                 if (pRef) {
                     NiPointer<TESObjectREFR> spRef(pRef);
-                    Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+                    Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                     if (pActor && pActor != &arActor && GetActorInLockList(*pActor)) {
                         BSPathingLocation goal;
                         if (!Actor_GetCurrentPathfindingGoal_BSPathingLocation(pActor, goal) || spthisPathingCell->IsInSameSpace(goal.GetCell())) {
@@ -2119,7 +2121,7 @@ public:
 
     Actor* AsActor()
     {
-        return (cFormType == 0x41) ? reinterpret_cast<Actor*>(this) : 0;
+        return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0;
     }
 
     unsigned char pad20[8];
@@ -3630,7 +3632,7 @@ public:
 
     Actor* AsActor()
     {
-        return (cFormType == 0x41) ? reinterpret_cast<Actor*>(this) : 0;
+        return (cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(this) : 0;
     }
 };
 
@@ -4354,7 +4356,7 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
         NavMeshArray_ArrayAccessLock.UnlockRead();
     }
 
-    cCellState = 8;
+    cCellState = ::TESObjectCELL::CS_ATTACHED;
     if (pCellLand && pCellLand->IsLoaded())
         pCellLand->UpdateCullState();
     SetWaterObjectsDisabled(false);
@@ -5371,9 +5373,9 @@ static inline bool HasChange(TESObjectREFR *apRef, unsigned aiFlag) {
 }
 static inline bool IsLeveledBase(const TESForm *apBase) {
   switch (apBase->GetFormType()) {
-  case 0x1f:
-  case 0x2a:
-  case 0x2d:
+  case CONT_ID:
+  case FURN_ID:
+  case NPC__ID:
     return true;
   }
   return false;
@@ -5421,11 +5423,11 @@ void TESObjectCELL::HandleExpiredReferences() {
             pRef->SetDelete(true);
         } else if (!HasChange(pRef, 0x20) && !HasChange(pRef, 0x80) &&
                    (IsLeveledBase(pRef->pBaseObject) ||
-                    ExtraDataList_HasExtra(pRef->spExtraList, 0x90))) {
+                    ExtraDataList_HasExtra(pRef->spExtraList, EXTRA_LEVELED_ITEM_BASE))) {
           dorefinit(pRef);
         } else {
           bool bSendReset = false;
-          Actor *pActor = pRef->cFormType == 0x41
+          Actor *pActor = pRef->cFormType == ACHR_ID
                               ? static_cast<Actor *>(pRef)
                               : 0;
           Hazard *phazard = TESObjectREFR_IsHazard(pRef);
@@ -5482,20 +5484,20 @@ void TESObjectCELL::HandleExpiredReferences() {
               if (pprojectile)
                 Projectile_Reset(pprojectile);
               switch (pRef->pBaseObject->GetFormType()) {
-              case 0x1f:
+              case CONT_ID:
                 pRef->ClearActorCause();
                 if (pRef->pLoadedData)
                   TESObjectREFR_Lock(pRef);
                 break;
-              case 0x20:
+              case DOOR_ID:
                 if (!TESObjectREFR_GetTeleport(pRef))
                   TESObjectREFR_Lock(pRef);
                 break;
-              case 0x28:
-              case 0x29:
+              case TREE_ID:
+              case FLOR_ID:
                 TESForm_SetEmpty(pRef, false);
                 break;
-              case 0x37:
+              case TERM_ID:
                 TESObjectREFR_Lock(pRef);
                 break;
               default:
@@ -5646,7 +5648,7 @@ void TESObjectCELL::ClearPreCalcedData()
         ExtraDataList* pExtraList = spExtraList;
         {
             BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(pExtraList->lock);
-            pExtraList->extraList.RemoveExtra(0xC5);
+            pExtraList->extraList.RemoveExtra(EXTRA_CELL_COMBINEDREFS);
         }
 
         usVisCalcDate = 0;
@@ -5900,7 +5902,7 @@ bool TESObjectCELL::LoadAllTempData() {
     {
       ExtraDataList *extra = spExtraList;
       WriteGuard guard(&extra->lock);
-      BaseExtraList_RemoveExtra_uchar(&extra->list, 0xc5);
+      BaseExtraList_RemoveExtra_uchar(&extra->list, EXTRA_CELL_COMBINEDREFS);
     }
     usVisCalcDate = usPreCombineDate = 0;
   }
@@ -6111,7 +6113,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
   bool allowChanges = !(BGSSaveLoadGame_iThreadSpecificFlags & 1);
   BGSSaveLoadGame_iThreadSpecificFlags |= 1;
   *loading = true;
-  cCellState = 2;
+  cCellState = ::TESObjectCELL::CS_LOADINGDATA;
 
   while (record) {
     unsigned char type = static_cast<unsigned char>(TESForm_GetFormTypeFromFormString(record->type));
@@ -6142,7 +6144,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile *apFile) {
       if (!form) {
         if (!moved && !BSTSingletonSDMBase_pinstanceS_TESDataHandler->ConstructObject(apFile, false, 0, false))
           ok = false;
-      } else if (form->cFormType == 76 && !HasFormFlag(form, 5)) {
+      } else if (form->cFormType == NAVM_ID && !HasFormFlag(form, 5)) {
         NavMeshArray *meshes = pNavMeshes;
         if (!meshes) {
           meshes = new NavMeshArray;
@@ -7386,7 +7388,7 @@ void TESObjectCELL::AttachObjectToMultibounds(TESObjectREFR *apRef,
         AttachToStaticOrActorNode(this, apRef, p3D);
     }
   }
-  if (apRef->spExtraList->GetOcclusionShape() && object->cFormType != 34)
+  if (apRef->spExtraList->GetOcclusionShape() && object->cFormType != LIGH_ID)
     GetPortalGraph()->AddOccluder(apRef->spExtraList->GetOcclusionShape());
 }
 }   // namespace ns_TESObjectCELL_AttachObjectToMultibounds
@@ -8650,7 +8652,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
                     else
                     {
                         TESBoundObject* pBase = arspRef->pObjectReference;
-                        if (!pBase || pBase->cFormType != 0x22)
+                        if (!pBase || pBase->cFormType != LIGH_ID)
                         {
                             pFade->CheckFadeRadius(Main_spWorldRoot->pCamera);
                             if (!arspRef->GetVisibleDistant())
@@ -8685,7 +8687,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
             arspRef->AttachSound(true);
 
         TESObjectREFR* pActor = arspRef;
-        if (pActor->cFormType == 0x41 ? pActor : 0)
+        if (pActor->cFormType == ACHR_ID ? pActor : 0)
         {
             BGSOnActorAttachEvent attachEvent(pActor->parentCell->GetLocation(), pActor);
             BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(attachEvent);
@@ -8722,7 +8724,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
     ExtraChildList* pList;
     {
         BSReadLockGuard kGuard(&pExtra->kExtraRWLock);
-        pList = (ExtraChildList*)pExtra->kExtraList.GetExtraData(0xb3);
+        pList = (ExtraChildList*)pExtra->kExtraList.GetExtraData(EXTRA_MISSING_REF_IDS);
     }
     if (pList)
     {
@@ -9385,7 +9387,7 @@ bhkWorld *TESObjectCELL::CreateWorld(NiPoint3 &arCenter,
     hkVector4f borderSize(border, border, border);
     world = new bhkWorldM(hkwInfo, worldSize, borderSize);
   }
-  hkSignal2_subscribe_FOCollisionListener(&hknpWorld_getEventSignal(world->spWorldNP.val(), 3), BSTSingletonSDMBase_pinstanceS_FOCollisionListener,
+  hkSignal2_subscribe_FOCollisionListener(&hknpWorld_getEventSignal(world->spWorldNP.val(), hknpEventType::CONTACT_IMPULSE), BSTSingletonSDMBase_pinstanceS_FOCollisionListener,
                 &FOCollisionListener::OnContactImpulseEvent, "FOCollision");
   FOIslandActivationListener_AddToWorld(world);
   world->spWorldNP->m_modifierManager->addModifier(0x20000, BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier,
@@ -10411,7 +10413,7 @@ int AnimationCapture::TESObjectCELL_lambda_1aedf1d0_operator_call(BSPointerHandl
         TESObjectREFR* ref = spref.m_pObject;
         *abRemove = missing;
 
-        if (!missing && ref != nullptr && ref->formType->cFormType != 40)
+        if (!missing && ref != nullptr && ref->formType->cFormType != TREE_ID)
         {
             LOADED_REF_DATA* loadedData = ref->loadedData;
             unsigned char attachRefCtl = loadedData != nullptr ?

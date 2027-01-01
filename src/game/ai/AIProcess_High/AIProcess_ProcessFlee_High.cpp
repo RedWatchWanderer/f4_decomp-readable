@@ -87,6 +87,7 @@ public:
 };
 
 #include "NiPointer.h"
+#include "enums/PTYPE.h"
 
 class HandleManager
 {
@@ -1617,7 +1618,7 @@ inline bool GetFormFlag(const TESForm* apForm, unsigned int auiBit)
 // Q14: the reference's actor cast (inline in the engine).
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > RefrSmartPointer;
@@ -1627,7 +1628,7 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 void AIProcess::ProcessFlee_High(Actor* apActor)
 {
     FleePackage* pfleePackage = static_cast<FleePackage*>(AIProcess_GetPackageThatIsRunning_2(this, apActor));
-    if (!pfleePackage || pfleePackage->GetPackType() != 0x16)
+    if (!pfleePackage || pfleePackage->GetPackType() != PTYPE_FLEE)
         return;
 
     pfleePackage->UpdateAvoidedRefList(*apActor);

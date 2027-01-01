@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "BSTArray.h"
+#include "enums/Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x1424204e0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 // Scaleform_Render_FileHeaderReader_4_ctor: initialises the object through the shared initialiser, handing it the
@@ -199,7 +200,7 @@ void Scaleform_Render_DDS_DDSDescr_CalcShifts(BitWidths* self)
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_DDS_FileReader_GetFormat()
 {
-    return 0x3;
+    return Scaleform::Render::ImageFile_DDS;
 }
 
 // @f4 0x142420af0  Scaleform/render/imagefiles/DDS_ImageReader.cpp:168

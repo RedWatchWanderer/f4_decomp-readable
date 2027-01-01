@@ -351,7 +351,7 @@ public:
 // src: RTTI (TESShout vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool TESShout::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x7b)
+    if (apFile->GetTESForm() != SHOU_ID)
         return false;
     LoadForm(apFile);
     uint32_t iVarCursor = 0;

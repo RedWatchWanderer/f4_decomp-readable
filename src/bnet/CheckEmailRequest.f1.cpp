@@ -1,6 +1,7 @@
 // Functions of bnet/CheckEmailRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_HttpMethod.h"
 
 // @f4 0x14265e700
 // src: RTTI (??_7CheckEmailRequest@bnet@@6B@; an HttpRequest<...> over BaseHttpRequest). Builds the request URL
@@ -68,7 +69,7 @@ namespace bnet
 
     CheckEmailRequest::CheckEmailRequest(const Session* apSession, const char* apAccount,
         const ResendVerificationCallback& akCallback) :
-        HttpRequestResendVerification_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor(1, apSession, BuildUrl(apAccount).c_str(), 0, akCallback, false)
+        HttpRequestResendVerification_bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor(1, apSession, BuildUrl(apAccount).c_str(), bnet::Get, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     }

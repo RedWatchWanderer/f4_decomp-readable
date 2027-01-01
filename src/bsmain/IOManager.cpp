@@ -888,7 +888,7 @@ bool IOManager::RequeueTask(IOTask* apTask, IO_TASK_PRIORITY aeNewPriority)
     long estate = apTask->eState;
     bool result = false;
 
-    if (estate == 0)
+    if (estate == BS_TASK_STATE_PENDING)
     {
         apTask->iKey = (apTask->iKey & 0x00ffffffffffffffULL) + ((unsigned __int64)(unsigned __int8)aeNewPriority << 56);
         result = true;
@@ -2700,7 +2700,7 @@ IOTask::IOTask(IO_TASK_PRIORITY aePriority, bool abPausable)
     pRight = nullptr;
     ppRoot = nullptr;
     uiParentAndBlack = 0;
-    eState = static_cast<BS_TASK_STATE>(0);
+    eState = static_cast<BS_TASK_STATE>(BS_TASK_STATE_PENDING);
     iRefCount = 0;
     bPausable = abPausable;
     _InterlockedIncrement(&IOTask_iTotalIOTaskCount);

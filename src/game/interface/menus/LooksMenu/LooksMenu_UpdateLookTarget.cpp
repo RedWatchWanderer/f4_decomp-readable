@@ -341,7 +341,7 @@ void LooksMenu::UpdateLookTarget()
         if (!pTarget)
             pTarget = LooksMenuUtils_pTarget1;
 
-        Actor* pActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
+        Actor* pActor = pTarget->cFormType == ACHR_ID ? static_cast<Actor*>(pTarget) : 0;
 
         __declspec(align(16)) NiPoint3A lookAt = pActor->GetLookingAtLocation();
         NiAVObject* p3D = pActor->Get3D();

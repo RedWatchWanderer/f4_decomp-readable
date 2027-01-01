@@ -15,6 +15,7 @@
 #include "NiPointer.h"
 #include "types/BGSAttackData.h"
 #include "MagicTarget.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c62ef0  game/magic/MagicCaster.cpp:306
 namespace ns_MagicCaster_Update {
@@ -419,7 +420,7 @@ public:
     float DifficultyLevelAdjustHealthModifier(float afValue);
 };
 inline Actor *TESObjectREFR::AsActor() {
-    return cFormType == 65 ? static_cast<Actor *>(this) : 0;
+    return cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
 }
 extern Actor *TESObjectREFR_pPlayerRefr;
 inline float ClampDuration(float value, float lo, float hi) {
@@ -810,9 +811,9 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
     }
     if (!state) {
         if (caster->GetIsDualCasting()) {
-            apActiveEffect->uiFlags |= 0x1000;
+            apActiveEffect->uiFlags |= ::ActiveEffect::DUAL_CAST;
         } else {
-            apActiveEffect->uiFlags &= ~0x1000u;
+            apActiveEffect->uiFlags &= ~::ActiveEffect::DUAL_CAST;
         }
         float scale = caster->scale;
         if (scale != 0.0f) {
@@ -832,9 +833,9 @@ void MagicCaster::PostCreationCallback::Run(ActiveEffect* apActiveEffect)
             }
         }
     } else if (state->IsBit28()) {
-        apActiveEffect->uiFlags |= 0x1000;
+        apActiveEffect->uiFlags |= ::ActiveEffect::DUAL_CAST;
     } else {
-        apActiveEffect->uiFlags &= ~0x1000u;
+        apActiveEffect->uiFlags &= ~::ActiveEffect::DUAL_CAST;
     }
     if (option) {
         ActiveEffect_SetLoadCasting(apActiveEffect, true);

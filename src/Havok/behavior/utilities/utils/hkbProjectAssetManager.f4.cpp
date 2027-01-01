@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/hkStringMapOperations.h"
+#include "types/hkbProjectAssetManager.h"
 
 // @f4 0x14198e6e0  Havok/behavior/utilities/utils/hkbProjectAssetManager.cpp:69
 namespace ns_hkbProjectAssetManager_dtor {
@@ -367,7 +368,7 @@ hkbCharacter *hkbProjectAssetManager::createCharacter(
 
   hkbAnimationBindingSet *bindingSet = character->accessAnimationBindingSet();
   hkbCharacterStringData *stringData = characterData->m_stringData;
-  if (m_managementMode == 1) {
+  if (m_managementMode == ::hkbProjectAssetManager::ASSET_MANAGEMENT_MANUAL) {
     hkArray<hkbUtils::NodeBehaviorPair> clipsFailingToBind;
     hkbBehaviorLinkingUtils::linkClipBindings(stringData, behavior, clipsFailingToBind);
   } else {

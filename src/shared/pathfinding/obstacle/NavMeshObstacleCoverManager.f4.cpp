@@ -72,7 +72,7 @@ public:
 // src: PC_PDB_2019 0x1402868e0
 NavMeshObstacleCoverManager::NavMeshObstacleCoverManager()
 {
-	cFormType = 0x9a;
+	cFormType = NOCM_ID;
 	TESForm::SetFormID(0x26, true);
 }
 }   // namespace ns_NavMeshObstacleCoverManager_ctor
@@ -277,7 +277,7 @@ public:
 // src: PC_PDB_2019 0x140286a20
 bool NavMeshObstacleCoverManager::Load(TESFile *apFile) {
   bool loaded = true;
-  if (TESFile_GetTESForm(apFile) != 0x9a) {
+  if (TESFile_GetTESForm(apFile) != NOCM_ID) {
     loaded = false;
   } else {
     TESForm_LoadForm(this, apFile);

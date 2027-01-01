@@ -201,7 +201,7 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
             BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_SHIELD_DEFLECT_ARROW_CHANCE, target, &fbounceChance);
             float roll = BSRandom_Float(0, 100.0f);
             if (roll < (fbounceChance < 100.0f ? fbounceChance : 100.0f)) {
-              eImpactResult = 2;
+              eImpactResult = IR_BOUNCE;
               rimpact.eResultOverride = IR_BOUNCE;
             }
           }
@@ -220,9 +220,9 @@ unsigned ArrowProjectile::AddImpact(const ImpactCreation &arCData) {
     }
     if (!rimpact.eResultOverride && eImpactResult <= 2)
       eImpactResult =
-          rimpact.pMaterialType ? (rimpact.pMaterialType->HasFlag(1) ? 4 : 2) : 1;
+          rimpact.pMaterialType ? (rimpact.pMaterialType->HasFlag(1) ? 4 : 2) : IR_DESTROY;
     if (!target && Main_iSceneIsComplex)
-      eImpactResult = 1;
+      eImpactResult = IR_DESTROY;
   }
   return index;
 }

@@ -42,6 +42,7 @@
 #include "types/BSTempEffect.h"
 #include "types/BGSImpactData.h"
 #include "types/BSTempEffectParticle.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140180860  shared/misc/BGSDecalManager.cpp:811
 namespace ns_BGSDecalManager_AddDecal {
@@ -917,7 +918,7 @@ struct hknpCollisionResult
 
 	void clear()
 	{
-		m_queryType = 0;
+		m_queryType = hknpCollisionQueryType::UNDEFINED;
 		m_position.setZero();
 		m_normal.setZero();
 		m_hitResult = 0;

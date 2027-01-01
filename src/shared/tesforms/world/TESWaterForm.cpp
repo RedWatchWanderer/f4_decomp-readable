@@ -25,6 +25,7 @@
 #include "types/TESFullName.h"
 #include "types/TESImageSpace.h"
 #include "types/TESTexture.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404883f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -823,7 +824,7 @@ struct AllocationContext
 
 bool TESWaterForm::TESWaterForm_Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 87)
+    if (TESFile_GetTESForm(apFile) != WATR_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, false);
@@ -2155,7 +2156,7 @@ enum class ENUM_FORM_ID;
 // src: TESWaterForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESWaterFormFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x57);
+    return static_cast<ENUM_FORM_ID>(WATR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESWaterForm_87_GetFormID
 
@@ -2179,7 +2180,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESWaterForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESWaterFormFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLDDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_GetObjectCategory
 

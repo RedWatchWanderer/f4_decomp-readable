@@ -48,6 +48,7 @@
 #include "types/BSRagdollContactListenerModifierInterface.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140f9bc80  game/ai/animation/BSRagdollContactListenerModifierInterface.cpp:205
 namespace ns_BSRagdollContactListenerModifierInterface_ctor {
@@ -342,7 +343,7 @@ bool ShouldBodiesCollide(const hknpBody& arRagdollBody, const hknpBody& arOtherB
         TESObjectREFR* pragdollRefr = TESObjectREFR_FindReferenceFor3D(pragdollFade);
         TESObjectREFR* potherRefr = TESObjectREFR_FindReferenceFor3D(potherFade);
         if (!pragdollRefr || !potherRefr || potherRefr == pragdollRefr) {
-        } else if (!ExtraDataList_HasExtra(*(ExtraDataList**)((uint8_t*)potherRefr + 0x100), 0x38)) {
+        } else if (!ExtraDataList_HasExtra(*(ExtraDataList**)((uint8_t*)potherRefr + 0x100), EXTRA_ITEMDROPPER)) {
         } else {
             ExtraDataList* extra2 = *(ExtraDataList**)((uint8_t*)potherRefr + 0x100);
             uint32_t h1[2]; uint32_t h2[2];
@@ -1616,7 +1617,7 @@ bool BSRagdollContactListenerModifierInterfac_lambda_fc862017_operator_call(Obje
             cur2 = value5;
             do
             {
-                if (!((!cur->m0 || BSTBTreePolicy_IterateNode_bhkPhysicsSystem((&cur->m0)[0], &tmp2) == 1) && (BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(tmp2, (*(void**)((uint8_t*)cur + value4)))) == 1))
+                if (!((!cur->m0 || BSTBTreePolicy_IterateNode_bhkPhysicsSystem((&cur->m0)[0], &tmp2) == BSContainer::Continue) && (BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(tmp2, (*(void**)((uint8_t*)cur + value4)))) == 1))
                 {
                     goto L_9a;
                 }
@@ -1967,7 +1968,7 @@ void BSTScrapSet_bhkPhysicsSystem_ForEach_lambda_b0481963(SlotOwner* owner, void
             void** leading = &node->leadingSlot;
             do {
                 if (*slot != nullptr) {
-                    if (BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*slot, &value) != 1) {
+                    if (BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*slot, &value) != BSContainer::Continue) {
                         return;
                     }
                 }

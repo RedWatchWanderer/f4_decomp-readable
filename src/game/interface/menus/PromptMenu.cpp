@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/RefObject.h"
 #include "types/UIMessage.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ba8aa0  game/interface/menus/PromptMenu.cpp:29
 extern float fPrompt_DurationSecs_uValue_str;
@@ -157,7 +158,7 @@ extern "C" int PromptMenu_ProcessEvent(void* self, void** other)
     if (*other != value) {
         PromptMenu_UpdateVisibility(reinterpret_cast<uint8_t*>(self) - 0xE0);
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ba9610  bsmain/BSQueuedResourceCollection.h:216

@@ -94,7 +94,7 @@ static __forceinline void GetFirstFreeMarkerIndexImpl(TESObjectREFR* pRef, const
 {
     bool bIsFurniture;
     TESBoundObject* pObjectReference = pRef->data.pObjectReference;
-    if (pObjectReference && (pObjectReference->cFormType == 42 || pObjectReference->cFormType == 55))
+    if (pObjectReference && (pObjectReference->cFormType == FURN_ID || pObjectReference->cFormType == TERM_ID))
     {
         bIsFurniture = true;
         NiMatrix3 arRot;

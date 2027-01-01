@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "ENUM_FORM_ID.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4]; }
 
 // @f4 0x1403f05d0  shared/tesforms/world/TESObjectREFR.cpp:3354
@@ -243,7 +244,7 @@ void TESObjectREFR::SaveHavokData(BGSSaveFormBuffer *apSaveGameBuffer) {
 
   if (havokSaveData.cFlags & 0x10) {
     const bhkCharacterController *controller =
-        (cFormType == 0x41 ? reinterpret_cast<Actor *>(this) : 0)
+        (cFormType == ACHR_ID ? reinterpret_cast<Actor *>(this) : 0)
             ->GetCharController();
     float fpitch = controller->fRoll;
     float froll = controller->fPitch;

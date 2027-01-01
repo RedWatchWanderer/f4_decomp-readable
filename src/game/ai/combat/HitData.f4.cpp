@@ -18,6 +18,7 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "types/BGSEntryPoint.h"
+#include "enums/HitData_Flag.h"
 
 // @f4 0x140fbf390  game/ai/combat/HitData.cpp:171
 namespace ns_HitData_PredictVATSCommandHealthDamage {
@@ -270,10 +271,10 @@ float HitData::PredictVATSCommandHealthDamage(const BSTSmartPointer<VATSCommand,
     HitData hitData;
     // Flag meanings unknown: bit 0x1000 is set for every action but action 4; bit 0x2000 is always set.
     if (aspVATSCommand->eAction != 4)
-        hitData.uiFlags |= 0x1000u;
+        hitData.uiFlags |= HitData_Flag::HD_IGNORE_CRITICAL;
     else
-        hitData.uiFlags &= ~0x1000u;
-    hitData.uiFlags |= 0x2000u;
+        hitData.uiFlags &= ~HitData_Flag::HD_IGNORE_CRITICAL;
+    hitData.uiFlags |= HitData_Flag::HD_PREDICT_DAMAGE;
     hitData.InitializeHitData(aspVATSCommand);
     return hitData.fHealthDamage;
 }
@@ -443,7 +444,7 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
   bool previous = HitData_bPredictingBaseDamage;
   HitData_bPredictingBaseDamage = true;
   HitData hitData;
-  hitData.uiFlags |= 0x4000;
+  hitData.uiFlags |= HitData_Flag::HD_PREDICT_BASE_DAMAGE;
   hitData.pAmmo = apAmmo;
   HitData_InitializeHitData_BGSObjectInstanceT(&hitData, apAggressor, apTarget, arWeapon, BGSEquipIndex_DEFAULT,
                 false);
@@ -463,7 +464,7 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
       projectile && projectile->isExplosive() ? projectile->getExplosion() : 0;
   if (explosion) {
     HitData secondaryHitData;
-    secondaryHitData.uiFlags |= 0x4000;
+    secondaryHitData.uiFlags |= HitData_Flag::HD_PREDICT_BASE_DAMAGE;
     float fexplosionPower =
         CombatFormulas_CalcExplosionPower(explosion->innerRadius, explosion->outerRadius,
                       projectile->hasFlag(2) ? fCombatPredictDamageExplosionAltDistance_uValue_str : fCombatPredictDamageExplosionDistance_uValue_str);
@@ -1128,7 +1129,7 @@ void HitData::AdjustAttackDamage() {
         fHealthDamage *= fSneakAttackBonus;
         fPhysicalDamage *= fSneakAttackBonus;
         if (fSneakAttackBonus > 1.0f)
-          uiFlags |= 0x800;
+          uiFlags |= HitData_Flag::HD_SNEAK_ATTACK;
       }
     }
   }
@@ -1267,7 +1268,7 @@ bool IsInvulnerable(const MagicTarget* target)
 
 Actor* AsActor(TESForm* form)
 {
-    return form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
+    return form->cFormType == ACHR_ID ? static_cast<Actor*>(form) : 0;
 }
 
 bool IsDead(const Actor* actor)

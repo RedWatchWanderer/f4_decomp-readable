@@ -20,6 +20,7 @@
 #include "shared/DeleterPtrStub.h"
 #include "shared/MovePair.h"
 #include "BSTArray_inst.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x1425da080  bsplatform/BSCoreServicesManager.cpp:59
 // src: REASONED initializes selected object fields from the argument and defaults.
@@ -289,12 +290,12 @@ extern "C" int32_t BSPlatform_BSCoreServicesManager_GetMOTDCached(ReportSource* 
 
     ReportRecord* record = source->record;
     if (record == nullptr || record->enabled == 0)
-        return 6;
+        return BSPlatform::BNET_NOT_INITIALIZED;
 
     if (source->name != nullptr)
         label = source->name;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arMessageOut, label, 0);
-    return 0;
+    return BSPlatform::BNET_SUCCESS;
 }
 
 // @f4 0x1425da620  bsplatform/BSCoreServicesManager.cpp:286

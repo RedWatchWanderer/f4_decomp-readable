@@ -191,7 +191,7 @@ public:
 float CombatTacticalUtilities::CalculateAlternateTargetDPS(Actor& arActor, Actor& arTarget, TESObjectREFR& arAlternateTarget, const CombatRange& arRange)
 {
     float fResult = -FLT_MAX;
-    Actor* pAlternateActor = arAlternateTarget.cFormType == 0x41 ? reinterpret_cast<Actor*>(&arAlternateTarget) : 0; // kFormType // Q14: the alternate target viewed as an actor, kept for the bytes (the PDB lists no such local)
+    Actor* pAlternateActor = arAlternateTarget.cFormType == ACHR_ID ? reinterpret_cast<Actor*>(&arAlternateTarget) : 0; // kFormType // Q14: the alternate target viewed as an actor, kept for the bytes (the PDB lists no such local)
     if (pAlternateActor != 0)
         goto Done;
     bool bFormFlag023 = ((arAlternateTarget.iFormFlags >> 23) & 1) != 0; // Q14: form flag bit 23, kept for the bytes (the PDB lists no such local)

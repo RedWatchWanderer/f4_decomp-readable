@@ -1589,7 +1589,7 @@ struct TESFormHelper : public TESForm
     bool GetDisabled() const { return ((iFormFlags >> 11) & 1) != 0; }
     bool GetDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
     bool GetDisabledOrDeleted() const { return GetDisabled() || GetDeleted(); }
-    Actor* IsActor() { return (cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(static_cast<TESForm*>(this))) : 0; }
+    Actor* IsActor() { return (cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(static_cast<TESForm*>(this))) : 0; }
 };
 
 struct TESObjectREFRHelper : public TESObjectREFR
@@ -1828,7 +1828,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                     if (pmaster->FindForm(pForm))
                         ConstructObject(pmaster, false, pForm, false);
                 }
-                else if (pForm->cFormType == 0x4c)
+                else if (pForm->cFormType == NAVM_ID)
                 {
                     pForm->TESForm::SetDelete(true);
                     NavMesh* pNavMesh = static_cast<NavMesh*>(pForm);
@@ -1875,11 +1875,11 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
             unsigned int uiKey;
             TESForm_pAllForms->GetAt(allFormsIter, uiKey, pForm);
             if (pForm && static_cast<TESFormHelper*>(pForm)->IsInFile(pFile) &&
-                (!static_cast<TESFormHelper*>(pForm)->GetInitialized() || pForm->cFormType == 0x4b))
+                (!static_cast<TESFormHelper*>(pForm)->GetInitialized() || pForm->cFormType == LAND_ID))
             {
                 AddUnique(formIDsFromPlugin, pForm->GetFormID());
 
-                if (pForm->cFormType == 0x4c)
+                if (pForm->cFormType == NAVM_ID)
                 {
                     const unsigned int uiNavIdx = Find(pluginNavMeshes, pForm);
                     if (uiNavIdx != uint32_t(-1))
@@ -1930,7 +1930,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
             });
 
             pForm = TESFormHelper::TESForm_GetFormByNumericID(uiPlayerCellID);
-            if (pForm && pForm->cFormType == 0x3f)
+            if (pForm && pForm->cFormType == CELL_ID)
                 static_cast<TESObjectCELL*>(pForm)->AddReference(pPlayer, false);
         }
         else
@@ -2002,13 +2002,13 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
                         }
                     }
                 }
-                else if (pForm->cFormType == 0x50 && IsInArray(runningQuests, pForm))
+                else if (pForm->cFormType == QUST_ID && IsInArray(runningQuests, pForm))
                 {
                     TESQuest* pQuest = static_cast<TESQuest*>(pForm);
                     pQuest->FillAliases(0, 0, 0);
                     BGSStoryTeller::QInstance()->BeginStartUpQuest(pQuest);
                 }
-                else if (pForm->cFormType == 0x4b)
+                else if (pForm->cFormType == LAND_ID)
                 {
                     TESObjectLAND* pLand = static_cast<TESObjectLAND*>(pForm);
                     const bool bloaded = tes->IsCellLoaded(pLand->pParentCell, false);

@@ -11,6 +11,8 @@
 #include "shared/RefCounted.h"
 #include "enums/EffectArchetypes.h"
 #include "Actor.h"
+#include "enums/DETECTION_PRIORITY.h"
+#include "enums/DisguiseEffect_State.h"
 
 // @f4 0x140c5b200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DisguiseEffect_lambda_3917b636_operator_call {
@@ -109,7 +111,7 @@ void DisguiseEffect::EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate)
     ActiveEffect::EvaluateActiveStatus(afTimeDelta, abForceUpdate);
 
     bool bIsActive = !status.bInactive;
-    if (bIsActive && eState == 2)
+    if (bIsActive && eState == DisguiseEffect_State::DES_NORMAL)
         status.bInactive = false;
     else
         status.bInactive = true;
@@ -553,7 +555,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
             if (tmp != 0)
             {
                 Object3* value2 = (Object3*)tmp;
-                void* result2 = MagicTarget_FindEffect(&tmp->m110, 0x2c, 1);
+                void* result2 = MagicTarget_FindEffect(&tmp->m110, EffectArchetypes::DISGUISE, 1);
                 apThis->pDisguiseEffect = (DisguiseEffect*)result2;
                 NiRefObject* sub = (NiRefObject*)&value2->m20;
                 long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
@@ -602,7 +604,7 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Cls*
     if (ptr != nullptr) {
         bool r = reinterpret_cast<Actor*>(ptr)->IsDead(false);
         if (!r) {
-            Actor_AddDetectionListener(ptr, pPlayer_2, self->unk00, 3);
+            Actor_AddDetectionListener(ptr, pPlayer_2, self->unk00, DETECTION_PRIORITY_NORMAL);
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);

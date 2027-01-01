@@ -12,6 +12,15 @@ struct hknpShapeTagPathEntry;
 class hknpShapeTagCodec : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        TYPE_NULL,
+        TYPE_MATERIAL_PALETTE,
+        TYPE_UFM,
+        TYPE_USER,
+    };
+
     virtual ~hknpShapeTagCodec();
     virtual void overrideInitialFilterData(int, const hknpBody *, const hknpShape *, hknpQueryFilterData *) const;
     virtual void decode(unsigned short, int, const hknpBody *, const hknpShape *, const hknpShape *, unsigned int, const hknpShape *, hknpQueryFilterData *) const;

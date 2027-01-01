@@ -11,6 +11,7 @@
 #include "shared/hkBitFieldBase.h"
 #include "types/hknpCollisionQueryDispatcherBase.h"
 #include "types/hknpCompositeShape.h"
+#include "enums/hkcdStaticMeshTreeBase_CompressionMode.h"
 
 // @f4 0x1415bd100  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1072
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -418,14 +419,14 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
 			const hkUint16 dataOffset = getCustomPrimitive(primitiveIndex)[1];
 			switch (getCustomPrimitiveCompressionMode(primitiveIndex))
 			{
-			case 0:
+			case hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL:
 				{
 					const hkUint64* data = &m_sharedVertices[dataOffset];
 					decompressCustomPrimitiveVertices<SharedCodec>(m_sharedParms, count, data, verticesOut);
 				}
 				break;
 
-			case 1:
+			case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_4:
 				{
 					CodecParameters config;
 					PackedCodec::setupParameters(aabb, config);
@@ -434,7 +435,7 @@ struct hkcdStaticMeshTree : hkcdStaticMeshTreeBase
 				}
 				break;
 
-			case 2:
+			case hkcdStaticMeshTreeBase_CompressionMode::CM_LOCAL_2:
 				{
 					CodecParameters config;
 					Custom16Codec::setupParameters(aabb, config);

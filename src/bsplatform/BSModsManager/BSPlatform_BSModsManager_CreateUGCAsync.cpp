@@ -8,6 +8,7 @@
 #include <chrono>
 #include <functional>
 #include <new>
+#include "enums/bnet_LoggerSeverity.h"
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void *);
 
@@ -168,7 +169,7 @@ static __forceinline void assignProduct(bnet::EditString<128> &dest,
   dest.clear();
   if (!currency) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     return;
   }
   bnet_impl_detail_FixedString_Append_128_uint64(&dest, currency, bnet_impl_StringUtil_CodePointLength_char(currency));
@@ -178,7 +179,7 @@ __forceinline bnet::CategoryName::CategoryName(const char *text) {
   clear();
   if (!text) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-      bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+      bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
   } else
     bnet_impl_detail_FixedString_Append_64_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
 }

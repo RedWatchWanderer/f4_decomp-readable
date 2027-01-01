@@ -52,6 +52,7 @@
 #include "IMovementState.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "enums/COMBAT_STANCE.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14118b300  game/ai/combat/CombatBehaviorRangedMovement.cpp:185
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -870,7 +871,7 @@ public:
     CombatApproachTargetPathController(CombatObjectHandle<Actor> ahTarget, float afRange, float afFullSpeedRadius) : hTarget(ahTarget)
     {
         fPathingDistance = FLT_MAX;
-        eSpeed = 5;
+        eSpeed = ::CombatPath::SPEED_RUN;
         fInnerRadius = afRange;
         fOuterRadius = afFullSpeedRadius + afRange;
         UpdateTimer_fStartTime = -FLT_MAX;
@@ -1294,7 +1295,7 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
             float fMinRadius = fCombatMaintainOptimalRangeDistanceMin.uValue.f;
             float fRadius = spattacker->GetRadius() * 2.0f;
             fRadius = NI_MAX(fRadius, fMinRadius);
-            float fspeed = CombatPath::CalculateSpeed(spattacker, (CombatPath::SPEED)2, (CombatPath::DIRECTION)(bBeyondMax ? 0 : 1));
+            float fspeed = CombatPath::CalculateSpeed(spattacker, (CombatPath::SPEED)::CombatPath::SPEED_FAST_WALK, (CombatPath::DIRECTION)(bBeyondMax ? 0 : 1));
             ActorStance stance;
             BSTSmallArray<BSTTuple<NiPoint3, float>, 5> secondaryLocationArray;
             NiPoint3 chosenLocation(NiPoint3_ZERO);

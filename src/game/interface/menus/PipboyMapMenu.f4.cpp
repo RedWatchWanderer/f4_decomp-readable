@@ -16,6 +16,7 @@
 #include "types/BSPathingCell.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
+#include "types/MapMarker.h"
 
 // @f4 0x140b85d60  game/interface/menus/PipboyMapMenu.cpp:383
 namespace ns_PipboyMapMenu_SetMapPageObj {
@@ -238,7 +239,7 @@ void PipboyMapMenu_UpdateData(PipboyMapMenu* menu) {
     MovieValue MarkersArrayObj;
     menu->display->Get(showingLocalMap ? "LocalMapMarkers" : "WorldMapMarkers", MarkersArrayObj);
     if (MarkersArrayObj.GetType() == MovieValue::Array)
-        PipboyMapMenu_UpdateMarkers(menu, &MarkersArrayObj, showingLocalMap ? 1u : 0u);
+        PipboyMapMenu_UpdateMarkers(menu, &MarkersArrayObj, showingLocalMap ? MapMarker::MS_LOCAL : MapMarker::MS_WORLD);
     MapData* rmapData = &BSTSingletonSDMBase_pinstanceS_PipboyDataManager->map;
     PipObject* rmapExtents = showingLocalMap ? rmapData->local : rmapData->world;
     MovieValue mapNWCorner;
@@ -802,7 +803,7 @@ extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 // Q14: the checked keyword cast of the default-object form (form type 4)
 static inline BGSKeyword* AsKeyword(TESForm* apForm)
 {
-    return apForm && apForm->GetFormType() == 4 ? static_cast<BGSKeyword*>(apForm) : 0;
+    return apForm && apForm->GetFormType() == KYWD_ID ? static_cast<BGSKeyword*>(apForm) : 0;
 }
 
 // Q14: the two world-space walks keep their top-tested form through these tests

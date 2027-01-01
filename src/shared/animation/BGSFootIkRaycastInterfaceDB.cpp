@@ -41,6 +41,7 @@
 #include "types/BGSFootIkRaycastInterfaceDB.h"
 #include "enums/BSContainer.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140807640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -1542,7 +1543,7 @@ struct hknpCollisionResult
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0; m_hitResult = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED; m_hitResult = 0;
         m_position.setZero(); m_normal.setZero();
         m_fraction = 3.40282e38f;
         m_queryBodyInfo.reset(); m_hitBodyInfo.reset();

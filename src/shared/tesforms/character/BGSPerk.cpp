@@ -37,6 +37,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/PERK_ENTRY_TYPE.h"
 #include "types/BGSPerkEntry.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x14056f1c0  bsmain/BSModelDB.h:365
 namespace ns_BGSPerk_lambda_3763db3e_ctor {
@@ -1831,7 +1832,7 @@ void    TESForm_LoadSoundTagComponent(BGSPerk* form, TESFile* file);
 
 bool BGSPerk::BGSPerk_Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x5f)
+    if (TESFile_GetTESForm(apFile) != PERK_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
@@ -2566,11 +2567,11 @@ uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t ap
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
         if (!(value2 != value1)) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apPerkRankData;
-            return 0;
+            return BSContainer::Stop;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140571770  shared/tesforms/character/BGSPerk.cpp:139
@@ -3438,7 +3439,7 @@ uint32_t ItemList::BSTArray_BGSPerkEntry_BSTArrayHeapAllocator_ForEach_InitItems
         if (item)
             item->unknown030(target);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140572350  bscore/BSTArray.h:676
@@ -4329,7 +4330,7 @@ int BSContainer_ArrayElementDeleter_BGSPerkEntry_operator_call(void* context, In
     {
         apThing->unknown018(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140572e90  shared/tesforms/character/BGSPerk.cpp:897
@@ -4365,7 +4366,7 @@ uint32_t AttachVisitor::ApplyPerkEntryPointsVisitor_operator_call(Node* apPerkEn
 {
     if (apPerkEntry && apPerkEntry->depth + 1 == depth && apPerkEntry->GetType() == 2)
         apPerkEntry->ApplyPerkEntry(value);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140572ee0  shared/tesforms/character/BGSPerk.cpp:849
@@ -4380,7 +4381,7 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry
 
       reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->RemovePerkEntry(reinterpret_cast<Actor*>(*argument1));
 
-      return 1;
+      return BSContainer::Continue;
 
     }
 
@@ -4392,7 +4393,7 @@ uint64_t ApplyPerkVisitor_operator_call(uint64_t *argument1,int64_t *apPerkEntry
 
   }
 
-  return 1;
+  return BSContainer::Continue;
 
 }
 
@@ -5198,7 +5199,7 @@ unsigned int BGSPerk::GetNumRanks() {
 // @f4 0x1405737b0  shared/formcomponents/TESForm.h:235
 int ConcreteObjectFormFactory_BGSPerk_95_39_0_GetObjectCategory(void* self)
 {
-    return 0;
+    return CATEGORY_ACTOR;
 }
 
 // @f4 0x1405737c0  shared/formcomponents/TESForm.h:233
@@ -5272,7 +5273,7 @@ public:
 // Returns the constant 1 for this class.
 uint32_t BGSAbilityPerkEntry::GetType()
 {
-    return 1;
+    return PERK_ENTRY_TYPE_ABILITY;
 }
 
 // @f4 0x140573810  shared/tesforms/character/BGSPerk.h:294
@@ -5286,7 +5287,7 @@ public:
 // Returns the constant 2 for this class.
 uint32_t BGSEntryPointPerkEntry::GetType()
 {
-    return 2;
+    return PERK_ENTRY_TYPE_ENTRY_POINT;
 }
 
 // @f4 0x140573820  shared/tesforms/character/BGSPerk.h:201

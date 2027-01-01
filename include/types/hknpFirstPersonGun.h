@@ -13,6 +13,22 @@ class hknpWorld;
 class hknpFirstPersonGun : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        WEAPON_TYPE_INVALID,
+        WEAPON_TYPE_BALLGUN,
+        WEAPON_TYPE_GRENADEGUN,
+        WEAPON_TYPE_GRAVITYGUN,
+        WEAPON_TYPE_MOUNTEDBALLGUN,
+        WEAPON_TYPE_TWEAKERGUN,
+        WEAPON_TYPE_MISSILEGUN,
+        WEAPON_TYPE_RAYCASTGUN,
+        WEAPON_TYPE_SPHEREGUN,
+        WEAPON_TYPE_STICKYGUN,
+        WEAPON_TYPE_NUM_TYPES,
+    };
+
     virtual ~hknpFirstPersonGun();
     virtual void initGun(hknpWorld *);
     virtual void fireGun(hknpWorld *, const hkTransformf &);

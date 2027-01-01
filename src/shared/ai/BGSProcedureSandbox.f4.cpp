@@ -33,6 +33,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/PackageTarget.h"
 #include "TESObjectREFR.h"
+#include "enums/BGSSandbox.h"
 
 // @f4 0x1406f3170  shared/ai/BGSProcedureSandbox.cpp:295
 namespace ns_SandBoxTarget_ctor {
@@ -904,7 +905,7 @@ void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVis
         rexecState.PickProcedure(arContext, *arContext.rParams.pActor, true, 0xffffffff, false);
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rexecState.hTarget, sptarget);
     }
-    if (sptarget && sptarget->data.pObjectReference->cFormType == 0x31) {
+    if (sptarget && sptarget->data.pObjectReference->cFormType == IDLM_ID) {
         arVisitor.SetInitialRef(rexecState.hTarget);
     } else {
         arVisitor.SetInitialLocation(rexecState.pLocation);
@@ -1652,13 +1653,13 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
       spPathRequest.Reset();
   }
   switch (eState) {
-    case 0:
-      if (!Actor_IsPathing(&actor)) eState = 1;
+    case BGSSandbox::STATE_MOVING_TO_SANDBOX_AREA:
+      if (!Actor_IsPathing(&actor)) eState = BGSSandbox::STATE_GETTING_UP;
       break;
-    case 1:
-    case 2:
-      eState = 3;
-    case 3:
+    case BGSSandbox::STATE_GETTING_UP:
+    case BGSSandbox::STATE_MOVING:
+      eState = BGSSandbox::STATE_DOINGSTUFF;
+    case BGSSandbox::STATE_DOINGSTUFF:
       if (pLocation && !spPathRequest) {
         float fradius = NiMax(pLocation->GetOuterBoundRadius(), BSPathingRequest_fDefaultActorRadiusC);
         if (!UpdateIsActorAtLocation(actor)) {
@@ -1683,10 +1684,10 @@ void BGSProcedureSandboxExecState::ProcessLow(BGSProcessContext &arContext) {
         }
       }
       break;
-    case 4:
+    case BGSSandbox::STATE_TESTING_FURNITURE_PATHS:
       spPathToFurnitureQueue.Reset();
       iNumPendingPathRequests = 0;
-      eState = 2;
+      eState = BGSSandbox::STATE_MOVING;
       break;
   }
 }
@@ -2800,21 +2801,21 @@ void BGSProcedureSandboxExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuf
     ppackTarget->SetTargReference(hCurrentTargetObject);
     if (!targetLost && spcurrentTargetObject) {
         switch (eProcedure) {
-        case 0:
+        case BGSSandbox::PROCEDURE_SIT:
             static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetExternalTarget(&TargetWrapper);
             break;
-        case 1:
+        case BGSSandbox::PROCEDURE_SLEEP:
             static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetExternalTarget(&TargetWrapper);
             break;
-        case 3:
+        case BGSSandbox::PROCEDURE_EAT_SITTING:
             static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetExternalTarget(&TargetWrapper);
             break;
-        case 6:
+        case BGSSandbox::PROCEDURE_OTHER_FURNITURE:
             static_cast<BGSProcedureSitSleepExecState*>(pProcedureExecState)->SetExternalTarget(&TargetWrapper);
             break;
         }
     } else {
-        eProcedure = -1;
+        eProcedure = BGSSandbox::PROCEDURE_NONE;
         fProcedureDuration = 0.0f;
         hCurrentTargetObject = BSUntypedPointerHandle_21_5_hNull;
         cCurrentTargetMarker = 0xff;
@@ -3353,8 +3354,8 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
   iNumPendingPathRequests = 0;
   bChair = false;
   bBed = false;
-  if (eState == 4)
-    eState = 1;
+  if (eState == BGSSandbox::STATE_TESTING_FURNITURE_PATHS)
+    eState = BGSSandbox::STATE_GETTING_UP;
   TESObjectCELL *cell = pLocation->GetParentCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
   NiPoint3 packageLoc = pLocation->GetLocation();

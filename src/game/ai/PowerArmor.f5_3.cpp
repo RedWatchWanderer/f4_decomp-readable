@@ -11,6 +11,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/ExtraDataList.h"
+#include "enums/REMOVE_TYPE.h"
 
 // @f4 0x1409cfa50  game/ai/PowerArmor.cpp:3791
 namespace ns_PowerArmor_BatteryModifiedCallback {
@@ -294,7 +295,7 @@ void BatteryModifiedCallback(Actor *apActor, const ActorValueInfo &, float afOri
                     apActor->avOwner.ModActorValue(2, modInfo, full * healthPerc - full);
                 }
                 if (apActor == TESObjectREFR_pPlayerRefr) {
-                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(item->object), 0, 0, 2);
+                    PlayerCharacter_AddPlayerRemoveItemEvent(pPlayer_2, reinterpret_cast<TESObject *>(item->object), 0, 0, REMOVE_TYPE_CONSUMED);
                     if (PowerArmor_GetBatteryAutoLoadSound())
                         PowerArmor_PlaySoundAtPlayer(*PowerArmor_GetBatteryAutoLoadSound());
                     if (PowerArmor_GetBatteryMaximumSound())

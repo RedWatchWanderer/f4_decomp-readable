@@ -16,6 +16,7 @@
 #include "shared/HashSlot.h"
 #include "shared/HashTable.h"
 #include "types/hkStreamReader.h"
+#include "types/hkMemoryTrackStreamReader.h"
 
 // @f4 0x1418e2ac0  Havok/common/base/system/io/writer/array/hkArrayStreamWriter.cpp:27
 namespace ns_hkMemoryTrack_dtor {
@@ -415,7 +416,7 @@ extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 void* hkMemoryTrackStreamReader_dtor(hkMemoryTrackStreamReader* apArg1)
 {
     apArg1->m0 = hkMemoryTrackStreamReader_vftable;
-    if (apArg1->m_memType == 1)
+    if (apArg1->m_memType == ::hkMemoryTrackStreamReader::MEMORY_TAKE)
     {
         if (apArg1->m_track != 0)
         {

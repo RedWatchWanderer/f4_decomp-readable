@@ -7,6 +7,7 @@
 #include <cstring>
 #include "BSSpinLock.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x1412b4c50  game/interface/menus/TitleSequenceMenu.cpp:26
 class __declspec(novtable) SWFToCodeFunctionHandler {
@@ -57,7 +58,7 @@ public:
 
 TitleSequenceMenu::TitleSequenceMenu()
 {
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "Titles", "", 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, "Titles", "", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f);
     field64 = 10;
 }
 

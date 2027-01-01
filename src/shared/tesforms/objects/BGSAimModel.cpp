@@ -27,6 +27,8 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/DestructibleObjectData.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402e4940  shared/tesforms/objects/BGSAimModel.cpp:89
 namespace ns_BGSAimModel_ctor {
@@ -155,7 +157,7 @@ BGSAimModel::BGSAimModel(const BGSAimModel* arCopy)
     TESForm_ctor(this);
     __vftable = BGSAimModel_vftable;
     AimModelData = arCopy->AimModelData;
-    cFormType = 0x92;
+    cFormType = ZOOM_ID;
 }
 }   // namespace ns_BGSAimModel_ctor_2
 
@@ -865,7 +867,7 @@ enum class ENUM_FORM_ID;
 // src: BGSAimModel factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSAimModelFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x8d);
+    return static_cast<ENUM_FORM_ID>(AMDL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSAimModel_141_GetFormID
 
@@ -887,7 +889,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSAimModel factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSAimModelFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectCategory
 
@@ -912,7 +914,7 @@ enum class OBJECT_TYPE;
 // src: BGSAimModel factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSAimModelFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x6c);
+    return static_cast<OBJECT_TYPE>(OBJECT_AIMMODEL);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAimModel_141_108_4_GetObjectType
 

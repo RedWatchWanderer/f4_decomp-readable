@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1426ec220  bsscript/BSScriptObject.cpp:84
 namespace ns_BSScript_Object_SaveObject {
@@ -91,7 +92,7 @@ public:
     bool Write(const T& value)
     {
         if (CanBuffer()) {
-            if (BSStorage_PrepareStreamBuffer(this, sizeof(T)) != 0)
+            if (BSStorage_PrepareStreamBuffer(this, sizeof(T)) != BSStorageDefs::NONE)
                 return false;
             Put(value);
             return true;
@@ -207,7 +208,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
     bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(akSaveLoadInterface->GetWritableStringTable(), &stream, &typeRef);
     ok = ok && stream.Write((uint32_t)(flags >> 3));
     if (bound)
-        ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == 0;
+        ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == BSStorageDefs::NONE;
     if (!ok) {
         ContextSlot context(0x12);
         {
@@ -222,7 +223,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
     bool result;
     if (flags & 1) {
         uint32_t count = BSScript_ObjectTypeInfo_GetVariableCount(type);
-        result = ok && BSStorage_Write_unsigned_int(&stream, count) == 0;
+        result = ok && BSStorage_Write_unsigned_int(&stream, count) == BSStorageDefs::NONE;
         for (uint32_t i = 0; result && i < count; ++i) {
             result = result && BSScript_Variable_WriteVariable(&variables[i], &stream, akSaveLoadInterface);
             if (!result) {

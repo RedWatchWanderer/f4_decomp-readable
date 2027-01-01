@@ -18,6 +18,10 @@
 #include "types/BGSProjectileData.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/BGSProjectile_BGSProjectileFlags.h"
+#include "enums/COL_LAYER.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402f9580  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -505,7 +509,7 @@ void    BGSProjectileData_LoadFrom(BGSProjectileData* data, ChunkStream* stream)
 
 bool BGSProjectile::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x33)
+    if (TESFile_GetTESForm(apFile) != PROJ_ID)
         return false;
     InitDefaults();
     TESForm_LoadForm(this, apFile);
@@ -1210,13 +1214,13 @@ uint32_t BGSProjectile_GetCollisionLayer_Object::BGSProjectile_GetCollisionLayer
 {
     if (data)
         return data->value;
-    return 6;
+    return L_PROJECTILE;
 }
 
 // @f4 0x1402fabf0  shared/tesforms/objects/BGSProjectile.cpp:740
 // BGSProjectile_GetDefaultCollisionLayer: returns the constant 6.
 // src: reasoned â€” immediate-return shape.
-int BGSProjectile_GetDefaultCollisionLayer(void* self) { return 6; }
+int BGSProjectile_GetDefaultCollisionLayer(void* self) { return L_PROJECTILE; }
 
 // @f4 0x1402fac00  shared/tesforms/objects/BGSProjectile.cpp:747
 namespace ns_BGSProjectile_CollidesWithSmallTransparentLayer {
@@ -1273,7 +1277,7 @@ struct BGSProjectile
 
 int BGSProjectile::GetProjectileRefFormType()
 {
-    int value = Data_iFlags & 0x7f0000;
+    int value = Data_iFlags & BGSProjectile_BGSProjectileFlags::MOTIONTYPES;
     int result;
 
     switch (value)
@@ -1311,13 +1315,13 @@ int BGSProjectile::GetProjectileRefFormType()
 // @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int aeMotionFlag)
 {
-	if ((unsigned int)aeMotionFlag != 0x10000)
+	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
 	{
-	if ((unsigned int)aeMotionFlag != 0x20000)
+	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
 	{
-	if ((unsigned int)aeMotionFlag != 0x100000)
+	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
 	{
-	if ((unsigned int)aeMotionFlag != 0x400000)
+	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
 	{
 	return 0;
 	}
@@ -2063,7 +2067,7 @@ enum class ENUM_FORM_ID;
 // src: BGSProjectile factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSProjectileFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x33);
+    return static_cast<ENUM_FORM_ID>(PROJ_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSProjectile_51_GetFormID
 
@@ -2366,7 +2370,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSProjectile factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSProjectileFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectCategory
 
@@ -2388,7 +2392,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSProjectile factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(32);
+    return static_cast<OBJECT_TYPE>(OBJECT_PROJECTILE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_GetObjectType
 

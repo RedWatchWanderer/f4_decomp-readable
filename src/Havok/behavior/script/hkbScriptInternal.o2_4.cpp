@@ -10,6 +10,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/Container.h"
 #include "types/hkbInternal_hks_SimpleCompilerState.h"
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a5b430  Havok/script/vm/virtualmachine/profile/InstructionProfiler.cpp:54
 namespace ns_hkbInternal_hks_FrequencyProfiler_opcodeFrequency {
@@ -98,7 +99,7 @@ void StringPinner::pin(InternString* str) {
         *m_nextStringsPlace = str;
         str->m_lengthbits |= 0x4000000000000000ULL;
         if (m_nextStringsPlace == &m_currentNode->m_strings[31]) {
-            Node* n = (Node*)getMemoryNoHeader(m_state, 0x108, (AllocTypes)0x1f);
+            Node* n = (Node*)getMemoryNoHeader(m_state, 0x108, (AllocTypes)::hkbInternal::hks::Alloc_String_Pinner_Node);
             n->m_prev = m_currentNode;
             m_currentNode = n;
             m_nextStringsPlace = n->m_strings;
@@ -4755,7 +4756,7 @@ void hkbInternal_hks_HksDynamicVector_reset(Object* object)
             current->next = 0;
             count = index + 1;
         } else if (index >= 2) {
-            hkbInternal_hks_MemoryManager_release(object->unk00->unk10, current, 0x78, 0x21);
+            hkbInternal_hks_MemoryManager_release(object->unk00->unk10, current, 0x78, hkbInternal::hks::Alloc_Dynamic_Buffer);
         } else {
             ++count;
         }

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "shared/BGSEquipIndex.h"
 #include "ActorValueOwner.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140e24290  game/ai/ActorStateManager.cpp:320
 class ActorValueInfo;
@@ -380,7 +381,7 @@ bool TestInterpretedAction(BGSActionData &arData)
     bool bResult = true;
     TESObjectREFR *pSource = arData.pSource;
     if (pSource) {
-        Actor *pActor = pSource->cFormType == 0x41 ? static_cast<Actor *>(pSource) : 0;
+        Actor *pActor = pSource->cFormType == ACHR_ID ? static_cast<Actor *>(pSource) : 0;
         if (pActor) {
             AIProcess *pProcess = pActor->currentProcess;
             if (!pProcess || pProcess->b18c || pProcess->b18b) {

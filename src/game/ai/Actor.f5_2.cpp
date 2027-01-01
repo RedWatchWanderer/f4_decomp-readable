@@ -73,6 +73,14 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiIntegerExtraData.h"
 #include "enums/BGSBodyPartDefs.h"
+#include "enums/ACTOR_AGGRESSION.h"
+#include "enums/COMMAND_REFUSAL_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
+#include "enums/SUBTITLE_PRIORITY.h"
+#include "types/ActorKnowledge.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140d72380  game/ai/Actor.cpp:4824
 namespace ns_Actor_CanRun {
@@ -325,13 +333,13 @@ void Actor::Jump(float afRequestedJumpHeightC) {
     TESActionData actionData(ActionInput::Normal, spactor.ptr,
                              defaults.objects[44], 0, ActionInput::Data(0));
     bool canJump =
-        actionData.DoIt() || pcon->GetState() == 5 || IsInActiveCombat();
+        actionData.DoIt() || pcon->GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0 || IsInActiveCombat();
     if (!bForceJumpingFromGraph_uValue_str && canJump && spactor.ptr == this) {
       float height = afRequestedJumpHeightC;
       if (height <= 0.0f) {
         float baseHeight = fJumpHeightMin_uValue_str;
         height = GetScale() * baseHeight;
-        if (pcon->GetState() == 5)
+        if (pcon->GetState() == hknpCharacterState::HK_CHARACTER_USER_STATE_0)
           height *= fJumpSwimmingMult_uValue_str;
         ActorValueInfo *pjumpHeightModAV = GetJumpHeightModifier();
         if (pjumpHeightModAV) {
@@ -471,9 +479,9 @@ class ActorKnowledge : public NiRefObject
     void SetAttack(bool value)
     {
         if (value)
-            iFlags |= 4;
+            iFlags |= ::ActorKnowledge::SHOULD_ATTACK_TARGET;
         else
-            iFlags &= ~4;
+            iFlags &= ~::ActorKnowledge::SHOULD_ATTACK_TARGET;
     }
 };
 
@@ -639,7 +647,7 @@ bool GetShouldAttackActor(Actor* self, Actor* apActor, char acAttacked)
         }
         if (bfight)
         {
-            if (Actor_GetActorAggression(apActor) == 3)
+            if (Actor_GetActorAggression(apActor) == ACTOR_AGGRESSION_FRENZIED)
                 goto attack; // The assistance override skips the reaction check.
             if ((unsigned)(eReaction - 2) <= 1)
                 goto entry; // Both reactions keep the existing decision.
@@ -1804,7 +1812,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                             AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, kCommand, DIALOGUE_SUBTYPE(0x14), pPlayer_2, 0, false, false, true,
                                           false);
                             AIProcess_SetDoingCommand(pcommanded->pCurrentProcess, false);
-                        } else if (TESObjectREFR_CalculateWouldDoFavor(target, pcommanded) == 0) {
+                        } else if (TESObjectREFR_CalculateWouldDoFavor(target, pcommanded) == COMMAND_REFUSAL_NONE) {
                             Actor_InitiateFavorPackage(pcommanded, target, ecommand);
                         }
                     }
@@ -1863,7 +1871,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
             }
             NiPointer<TESObjectREFR> spHeadingTarget = Resolve(Actor_GetHeadingTarget());
             if (spHeadingTarget) {
-                Actor* pactor = spHeadingTarget->cFormType == 0x41 ? static_cast<Actor*>(spHeadingTarget.operator->()) : 0;
+                Actor* pactor = spHeadingTarget->cFormType == ACHR_ID ? static_cast<Actor*>(spHeadingTarget.operator->()) : 0;
                 if (pactor && pactor->pCurrentProcess && pactor != pPlayer_2) {
                     AIProcess_SetLastGreeted(pactor->pCurrentProcess, BSUntypedPointerHandle_21_5_hNull);
                     AIProcess_ClearActionHeadTrackTarget(pactor->pCurrentProcess, pactor, true);
@@ -1987,7 +1995,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                     unsigned int usubtype = ptopic ? ptopic->usSubtype : 0x7d;
                     if (pinfo && !(usubtype >= 0x71 && usubtype <= 0x74)) {
                         SubtitleManager* psubtitles = BSTSingletonSDMBase_pinstanceS_SubtitleManager;
-                        psubtitles->ShowSubtitle(this, AIProcess_GetSubtitleItem(pCurrentProcess), pinfo, pinfo->ucSubtitlePriority == 3);
+                        psubtitles->ShowSubtitle(this, AIProcess_GetSubtitleItem(pCurrentProcess), pinfo, pinfo->ucSubtitlePriority == SP_FORCE);
                     }
                     pgreet->bSubtitle = true;
                 }
@@ -2258,7 +2266,7 @@ class AIProcess {
 public:
   AIProcess *ResetProcRetThis() {
     TESPackage *pRunning = AIProcess_GetPackageThatIsRunning_2();
-    if (pRunning && pRunning->cPackType == 6)
+    if (pRunning && pRunning->cPackType == PTYPE_TRAVEL)
       SetProcedureIndexRunning(0);
     return this;
   }
@@ -2298,7 +2306,7 @@ inline void ResetProcedure(AIProcess *apProcess) {
   if (!apProcess)
     return;
   TESPackage *pPackage = apProcess->AIProcess_GetPackageThatIsRunning_2();
-  if (!pPackage || pPackage->cPackType != 6)
+  if (!pPackage || pPackage->cPackType != PTYPE_TRAVEL)
     return;
   apProcess->SetProcedureIndexRunning(0);
 }
@@ -2750,9 +2758,9 @@ bool Actor::MovetoHigh() {
       (!GetEditorDead() || GetThreadFlag(3))) {
     bool bLoading = pSaveLoadGame->GetFlag(1) || GetFormFlag(21);
     SetLastSeenTime(0);
-    if (GetProcessLevel() != 1 && !pSaveLoadGame->GetFlag(1)) {
-      pCurrentProcess->ClearFurniture(*this, (SIT_SLEEP_STATE)9);
-      pCurrentProcess->SetSitSleepState(this, (SIT_SLEEP_STATE)0);
+    if (GetProcessLevel() != PROCESS_TYPE_MIDDLE_HIGH && !pSaveLoadGame->GetFlag(1)) {
+      pCurrentProcess->ClearFurniture(*this, (SIT_SLEEP_STATE)SIT_SLEEP_COUNT);
+      pCurrentProcess->SetSitSleepState(this, (SIT_SLEEP_STATE)SIT_SLEEP_NORMAL);
     }
     if (!IsInCombat() && pCurrentProcess && !bLoading)
       pCurrentProcess->CheckforNewPackage(this, true);
@@ -2796,7 +2804,7 @@ bool Actor::MovetoHigh() {
     UpdatePackageStartLocation();
     pCurrentProcess->MoveToHigh(*this);
     GetProcessLists()->AddReference(ActorManager::GetHandle(this),
-                                (PROCESS_TYPE)0);
+                                (PROCESS_TYPE)PROCESS_TYPE_HIGH);
     if (pParentCell && pParentCell->GetFlag(4)) {
       pCurrentProcess->FadeOut(this, 0, false);
       pCurrentProcess->FadeUpdate(this, fPlayerTeleportFadeSeconds_uValue_str);
@@ -2808,7 +2816,7 @@ bool Actor::MovetoHigh() {
       DrawWeaponMagicHands(true);
     pCurrentProcess->SetLastSeenLocationFromTarget();
     UnlockLockDoorsProcedure();
-    HandleCombatProcessLevelChange((PROCESS_TYPE)eOldLevel, (PROCESS_TYPE)0);
+    HandleCombatProcessLevelChange((PROCESS_TYPE)eOldLevel, (PROCESS_TYPE)PROCESS_TYPE_HIGH);
     NiAVObject *p3D = TESObjectREFR_Get3D(this);
     if (IsDead(true) && !pExtraList->GetRagDollData() &&
         !pExtraList->GetSavedHavokData().pBuffer)
@@ -2825,9 +2833,9 @@ bool Actor::MovetoHigh() {
       if (sptarget) {
         Actor *pLeader =
             sptarget->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(sptarget)) : 0;
-        if (pLeader && pLeader->GetProcessLevel() != 0) {
+        if (pLeader && pLeader->GetProcessLevel() != PROCESS_TYPE_HIGH) {
           pproc->AIProcess_SetFollower(false);
-          GetProcessLists()->RemoveReference(GetActorHandle(), (PROCESS_TYPE)0);
+          GetProcessLists()->RemoveReference(GetActorHandle(), (PROCESS_TYPE)PROCESS_TYPE_HIGH);
           pproc->AIProcess_SetFollower(true);
         }
       }
@@ -2867,7 +2875,7 @@ bool Actor::MovetoHigh() {
       const int iHandleBits = static_cast<int>(ActorManager::GetHandle(this).iBits);
       if (GetProcessLists()->HighActorHandleArray.FindHandleBits(iHandleBits) == 0xffffffff) {
         GetProcessLists()->AddReference(ActorManager::GetHandle(this),
-                                    (PROCESS_TYPE)0);
+                                    (PROCESS_TYPE)PROCESS_TYPE_HIGH);
         pCurrentProcess->AIProcess_CloseEyes(*this);
       }
     }
@@ -3370,7 +3378,7 @@ ACTOR_LOS_LOCATION Actor::CalculateLOS(Actor* apTarget, float afFOV) {
             return ACTOR_LOS_NONE;
     }
     unsigned visiblePoint = 0;
-    if (this->cell && this->cell->cCellState == 8) {
+    if (this->cell && this->cell->cCellState == TESObjectCELL::CS_ATTACHED) {
         RayQuery pickRes;
         bhkPickData_ctor_BGSProcedureRange(&pickRes);
         CollectorGuard collectorGuard;

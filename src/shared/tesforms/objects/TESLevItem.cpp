@@ -23,6 +23,8 @@
 #include "shared/FixedString.h"
 #include "shared/RefPtr.h"
 #include "shared/BGSLocalizedString.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14031c630  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -116,7 +118,7 @@ extern "C" TESLevItem* TESLevItem_ctor(TESLevItem* self)
     TESBoundObject_ctor(self);
     TESLeveledList_ctor(&self->vtable68);
     self->vtable = &TESLevItem_vftable_TESBoundObject;
-    self->cFormType = 0x38;
+    self->cFormType = LVLI_ID;
     self->vtable68 = &TESLevItem_vftable_TESLeveledList;
     TESForm_InitializeData(self);
     return self;
@@ -245,7 +247,7 @@ extern bool TESContainer_ContainerCanHoldType(uint32_t flags);
 // item-specific flag.
 bool AcceptLeveledItemChange(void *item, uint32_t aucType) {
   (void)item;
-  return TESContainer_ContainerCanHoldType(aucType) || aucType == 8;
+  return TESContainer_ContainerCanHoldType(aucType) || aucType == CMPO_ID;
 }
 
 // @f4 0x14031c8e0  shared/tesforms/objects/TESLevItem.cpp:49
@@ -1353,7 +1355,7 @@ enum class ENUM_FORM_ID;
 // src: TESLevItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESLevItemFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x38);
+    return static_cast<ENUM_FORM_ID>(LVLI_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESLevItem_56_GetFormID
 
@@ -1415,7 +1417,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESLevItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESLevItemFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectCategory
 
@@ -1433,7 +1435,7 @@ enum class OBJECT_TYPE;
 // src: TESLevItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESLevItemFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x12);
+    return static_cast<OBJECT_TYPE>(OBJECT_LEVITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLevItem_56_18_1_GetObjectType
 

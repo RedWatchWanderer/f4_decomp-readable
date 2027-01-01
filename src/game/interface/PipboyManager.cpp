@@ -55,6 +55,7 @@
 #include "types/ActionInput.h"
 #include "types/NiNode.h"
 #include "types/PlayerCharacter.h"
+#include "enums/PipboyManager_LOWER_REASON.h"
 
 // @f4 0x140c1ecc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyManager_lambda_3917b636_operator_call {
@@ -1299,12 +1300,12 @@ extern "C" void MenuCursor_ClearConstraints(void*);
 
 void PipboyManager::LowerPipboy(int aeReason)
 {
-    if (eLoweringReason == 0)
+    if (eLoweringReason == PipboyManager_LOWER_REASON::LR_NONE)
     {
         eLoweringReason = aeReason;
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
         bool bResult = true;
-        if (eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2))
+        if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer_2))
         {
             bResult = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY_INSPECT, ActionInput::AP_TRY);
         }
@@ -1338,7 +1339,7 @@ void PipboyManager::LowerPipboy(int aeReason)
             }
             else
             {
-                eLoweringReason = 0;
+                eLoweringReason = PipboyManager_LOWER_REASON::LR_NONE;
                 PipboyManager_UpdateCursorConstraint(this, true);
             }
         }
@@ -1385,7 +1386,7 @@ struct PipboyManager {
 // posts message 0x7b.
 void PipboyManager::PipboyManager_RaisePipboy()
 {
-    if (eLoweringReason == 0)
+    if (eLoweringReason == PipboyManager_LOWER_REASON::LR_NONE)
         return;
     _PipboyRaising = true;
     void* prenderer = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
@@ -1399,11 +1400,11 @@ void PipboyManager::PipboyManager_RaisePipboy()
     } else {
         MenuCursor_ClearConstraints(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
-    if (eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) {
+    if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer_2)) {
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_PIPBOY, ActionInput::AP_TRY);
         return;
     }
-    eLoweringReason = 0;
+    eLoweringReason = PipboyManager_LOWER_REASON::LR_NONE;
     _PipboyRaising = false;
 }
 }   // namespace ns_PipboyManager_RaisePipboy
@@ -2008,7 +2009,7 @@ void PipboyManager::PipboyManager_Revert(LocalBGSLoadGameBuffer* __formal)
     NewInput = BSTPoint2_float_BSTPointDefaultOps_float_ZERO;
     pHolotapeToLoad = 0;
     pTerminalToLoad = 0;
-    eLoweringReason = 0;
+    eLoweringReason = PipboyManager_LOWER_REASON::LR_NONE;
     field1c4 = 0;
     bool active = false;
     pipboyActive.SetValueIfDifferent(active);
@@ -2614,7 +2615,7 @@ struct PipboyManager
 
 void PipboyManager::ProcessLoweringReason()
 {
-    if ((eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) || PowerArmor_QActorInPowerArmor(pPlayer_2))
+    if ((eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID && !PowerArmor_QActorInPowerArmor(pPlayer_2)) || PowerArmor_QActorInPowerArmor(pPlayer_2))
     {
         void* created = InterfaceStrings_QPipboyMenu();
         void* prenderer = Interface3D_Renderer_GetByName(created);
@@ -2624,14 +2625,14 @@ void PipboyManager::ProcessLoweringReason()
 
     switch (eLoweringReason)
     {
-    case 1:
+    case PipboyManager_LOWER_REASON::LR_BOOK:
     {
         void* manager = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         void* data = InterfaceStrings_QBookMenu();
         UIMessageQueue_AddMessage(manager, data, UIMT_SHOW);
         break;
     }
-    case 2:
+    case PipboyManager_LOWER_REASON::LR_PERK_GRID:
         nsLevelUpMenu_ShowMenu(true);
         break;
     default:
@@ -2699,7 +2700,7 @@ unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
 
 unsigned char PipboyManager::ShouldAnimateLowering()
 {
-	if (eLoweringReason != 2)
+	if (eLoweringReason != PipboyManager_LOWER_REASON::LR_PERK_GRID)
 	{
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer_2);
 	unsigned __int64 v0 = actorInPowerArmor;
@@ -2977,7 +2978,7 @@ int PipboyManager_ProcessEvent(PipboyManager* apArg1, BSAnimationGraphEvent* arE
         PipboyManager_OnPipboyClosed(apArg1);
         return Continue;
     }
-    if (apArg1->eLoweringReason != 0 && arEventC->TagC == strLowerPipboy_S)
+    if (apArg1->eLoweringReason != PipboyManager_LOWER_REASON::LR_NONE && arEventC->TagC == strLowerPipboy_S)
     {
         PipboyManager_ProcessLoweringReason(apArg1);
         return Continue;
@@ -2987,7 +2988,7 @@ int PipboyManager_ProcessEvent(PipboyManager* apArg1, BSAnimationGraphEvent* arE
         unsigned char result6 = operator_eq_BSFixedString_char(&arEventC->TagC, "pipboyExamineStop");
         if (result6 != 0)
         {
-            apArg1->eLoweringReason = 0;
+            apArg1->eLoweringReason = PipboyManager_LOWER_REASON::LR_NONE;
             apArg1->_PipboyRaising = 0;
         }
     }
@@ -3711,12 +3712,12 @@ struct Owner { void* store; bool add; bool pending; };
 int PipboyListeningFunctor_operator_call(Owner* self, Update* arspAnimGraph)
 {
     Registration* registration = arspAnimGraph->registration;
-    if (!registration) { self->pending = false; return 1; }
-    if (self->pending) { self->pending = false; return 1; }
-    if (self->add) { BSTEventSource_BSAnimationGraphEvent_RegisterSink(&registration->list, self->store); self->pending = false; return 1; }
+    if (!registration) { self->pending = false; return BSContainer::Continue; }
+    if (self->pending) { self->pending = false; return BSContainer::Continue; }
+    if (self->add) { BSTEventSource_BSAnimationGraphEvent_RegisterSink(&registration->list, self->store); self->pending = false; return BSContainer::Continue; }
     BSTEventSource_BSAnimationGraphEvent_UnregisterSink(&registration->list, self->store);
     self->pending = false;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c22730

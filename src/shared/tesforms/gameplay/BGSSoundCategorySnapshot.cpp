@@ -26,6 +26,7 @@
 #include "MemoryManager.h"
 #include "types/BGSSoundCategory.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1402d8df0  shared/tesforms/gameplay/BGSSoundCategorySnapshot.cpp:29
 namespace ns_BGSSoundCategorySnapshot_ctor {
@@ -1500,7 +1501,7 @@ enum class ENUM_FORM_ID;
 // src: BGSSoundCategorySnapshot factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSSoundCategorySnapshotFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x98);
+    return static_cast<ENUM_FORM_ID>(SCSN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategorySnapshot_152_GetFormID
 
@@ -1556,7 +1557,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSSoundCategorySnapshot factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSSoundCategorySnapshotFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_AUDIO);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSSoundCategorySnapshot
 

@@ -32,6 +32,7 @@
 #include "types/BSFadeNode.h"
 #include "types/ScrapHeap.h"
 #include "types/hkLocalFrame.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1402fce40  shared/tesforms/objects/BGSStaticCollection.cpp:264
 namespace ns_BGSStaticCollection_InitItemImpl {
@@ -467,7 +468,7 @@ void BGSStaticCollection::QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile* ap
 
     ModelHandle hcollection;
 
-    if (!bUsePreCreatedSCOL_uValue_str || TESModelDB_Request(&modelSwap, &hcollection, apParent, &args) == 1)
+    if (!bUsePreCreatedSCOL_uValue_str || TESModelDB_Request(&modelSwap, &hcollection, apParent, &args) == BSResource::EC_NOT_EXIST)
     {
         ID id;
         id.uiDataLow = 0;

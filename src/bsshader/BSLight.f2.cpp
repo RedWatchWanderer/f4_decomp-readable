@@ -37,6 +37,7 @@
 #include "types/NiCamera.h"
 #include "types/BSCompoundFrustum.h"
 #include "shared/NiTNewInterface.h"
+#include "types/BSLight.h"
 
 // @f4 0x14285acb0  bsshader/BSLight.cpp:146
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -380,7 +381,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
         float factor = powf(Clamp(distance / radius), light->falloff);
         fLuminance = 1.0f - Clamp(light->constantAttenuation + light->linearAttenuation * factor);
         if (fLuminance > 0) {
-            if (kShape == 5) {
+            if (kShape == ::BSLight::BSL_SHAPE_BOX) {
                 const NiPoint4 *rows = kShapeRotation.m_pEntry;
                 __m128 axisY = _mm_load_ps(rows[1].m_pt);
                 __m128 axisZ = _mm_load_ps(rows[2].m_pt);
@@ -413,7 +414,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
                       hz = fCenterAndHalfExtents[5];
                 if (x < -hx || x > hx || y < -hy || y > hy || z < -hz || z > hz)
                     fLuminance = 0;
-            } else if (kShape == 6) {
+            } else if (kShape == ::BSLight::BSL_SHAPE_CONE) {
                 __declspec(align(16)) NiPoint3A kvect(apPoint - light->translation);
                 float cosine = _mm_cvtss_f32(Dot3(Normalize3(_mm_load_ps(&kvect.x)),
                                                   _mm_load_ps(light->rotation.m_pEntry[0].m_pt)));
@@ -425,7 +426,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
                 float input = 1.0f < weight ? 1.0f : weight;
                 weight = powf(input < 0.0f ? 0.0f : input, fSpotParam[0]);
                 fLuminance *= weight > 1.0f ? 1.0f : weight;
-            } else if (kShape == 3) {
+            } else if (kShape == ::BSLight::BSL_SHAPE_HEMISPHERE) {
                 __declspec(align(16)) NiPoint3A kvect(apPoint - light->translation);
                 if (_mm_cvtss_f32(Dot3(Normalize3(_mm_load_ps(&kvect.x)),
                                        _mm_load_ps(light->rotation.m_pEntry[0].m_pt))) < 0.0f)
@@ -712,7 +713,7 @@ public:
 };
 // src: PC_PDB_2019 0x14285d000
 void BSLight::UpdateGoboProjection() {
-  bool bspotlight = kShape == 6;
+  bool bspotlight = kShape == ::BSLight::BSL_SHAPE_CONE;
   if (!spCamera.ptr) {
     spCamera = new NiCamera;
     if (bspotlight) {

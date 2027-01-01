@@ -1079,7 +1079,7 @@ int SoundIDReleaseFunc_operator_call_BGSWaterAudio(void* apArg1, void* arHandle)
 {
     BSSoundHandle_Stop(arHandle, arHandle);
     BSSoundHandle_Release(arHandle, 1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1407d54e0  shared/water/BGSWaterAudio.cpp:81

@@ -32,6 +32,8 @@
 #include "types/RagdollFurnitureModifier.h"
 #include "types/HavokFileStreambufReader.h"
 #include "enums/BSContainer.h"
+#include "enums/hkFileSystem_Result.h"
+#include "types/NiFile.h"
 
 // @f4 0x140633160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -583,7 +585,7 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
 	if (r1)
 	{
-	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, 1, 0x2800, 0);
+	unsigned __int64 r2 = BSFile_ctor_char(r1, apName, NiFile::WRITE_ONLY, 0x2800, 0);
 	apThis->pFile = r2;
 	return apThis;
 	}
@@ -944,7 +946,7 @@ int HavokSystem_ApplyEditorDataFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && HavokSystem_ApplyEditorDataFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -2780,7 +2782,7 @@ struct Obj
 
 int Obj::hkFileSystem_remove()
 {
-    return 2;
+    return hkFileSystem_Result::RESULT_NOT_IMPLEMENTED;
 }
 
 // @f4 0x140635c50  Havok/common/base/object/hkSingleton.h:34

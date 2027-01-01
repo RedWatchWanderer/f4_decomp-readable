@@ -8,6 +8,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/NiColorA.h"
 #include "MemoryManager.h"
+#include "types/DebugText.h"
 
 // @f4 0x14211afc0  bsmenu/DebugText.cpp:539
 namespace ns_DebugText_ClearText {
@@ -263,7 +264,7 @@ int DebugText::Print(const char *apText, float afX, float afY, int aiJustify,
       sPrintData *record =
           static_cast<sPrintData *>(allocate(sizeof(sPrintData)));
       record->pTextData = data;
-      record->eType = 1;
+      record->eType = ::DebugText::DTPT_SPECIFIED;
       record->iLineNumber = aiLine_num;
       record->fDie = afDie;
       record->iFont = aiFont;

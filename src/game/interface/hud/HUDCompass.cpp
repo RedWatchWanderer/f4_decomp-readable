@@ -29,6 +29,7 @@
 #include "types/ScrapHeap.h"
 #include "types/HUDMarkerData.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/HUDColorTypes.h"
 
 // @f4 0x140a1b6c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCompass_lambda_3917b636_operator_call {
@@ -256,7 +257,7 @@ void HUDCompassBase_SetColor(HUDCompass* record);  // the follow-up
 // src: reasoned name. Sets the part at +0xf8 (mode 2, real_3f800000), then runs 0x140a1bd20.
 void HUDCompass_SetColor(HUDCompass* record)
 {
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&record->part, 2, 1.0f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&record->part, GAMEPLAY_HUD_COLOR, 1.0f);
     HUDCompassBase_SetColor(record);
 }
 }   // namespace ns_HUDCompass_SetColor

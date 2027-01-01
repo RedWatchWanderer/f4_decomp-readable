@@ -2347,7 +2347,7 @@ extern "C" int32_t VatsEffectControl_lambda_e2eb1bd2_operator_call(Args* args, C
         if (geometry != 0)
         {
             BSShaderProperty_SetFlagRecurse(geometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET, true, false, BSShaderProperty::BSSP_FLAG_COUNT);
-            BSShaderProperty_SetFlagRecurse(geometry, 0x3b, container->fieldA0 == 0, false, 0x40);
+            BSShaderProperty_SetFlagRecurse(geometry, BSShaderProperty::BSSP_FLAG_VATS_TARGET_DRAW_ALL, container->fieldA0 == 0, false, BSShaderProperty::BSSP_FLAG_COUNT);
             BSShaderUtil_ClearRenderPasses(geometry);
             VatsEffectControl_EnableVatsSegments(container, geometry);
         }

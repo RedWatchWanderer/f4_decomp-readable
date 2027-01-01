@@ -468,7 +468,7 @@ void ExamineMenu::BuildPossibleModList(TESBoundObject* apObj)
         BSAutoLock<BSReadWriteLock, BSReadWriteLockReadPolicy> autoLock(pInventoryList->RWLock);  // Q14: the scoped read lock, kept for the bytes; 925 B with it (exact), 920 B with a manual lock and unlock (the PDB lists no such local)
         for (BGSInventoryItem& arItem : pInventoryList->DataA)
         {
-            if (arItem.pObject && arItem.pObject->cFormType == 0x23)
+            if (arItem.pObject && arItem.pObject->cFormType == MISC_ID)
             {
                 ForEachFormClosure forEachForm(&arItem, forEachInvItem.pkeyword, forEachInvItem.apObj, forEachInvItem.pstack, &forEachInvItem.__this);
                 for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA[144])

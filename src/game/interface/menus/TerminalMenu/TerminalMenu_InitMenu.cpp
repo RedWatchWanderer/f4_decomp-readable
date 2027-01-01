@@ -222,7 +222,7 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(prefHandleData->handle, TerminalMenuUtils_spTerminalRef);
   } else if (TESFormUIData *data =
                  dynamic_cast<TESFormUIData *>(apShowMessageData)) {
-    if (data->form && data->form->cFormType == 0x37)
+    if (data->form && data->form->cFormType == TERM_ID)
       TerminalMenuUtils_pDefaultTerminalObj = static_cast<BGSTerminal *>(data->form);
   }
   BGSTerminal *terminal = 0;
@@ -255,7 +255,7 @@ void TerminalMenu::InitMenu(IUIMessageData *apShowMessageData) {
       NiAVObject *pscreen = 0;
       ScreenSearch search = {this, pscreen};
       BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(Get3D(TerminalMenuUtils_spTerminalRef.get()), search);
-      Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer, 1, "Screen:0", 0);
+      Interface3D_Renderer_Offscreen_SetDisplayMode(prenderer, Interface3D::SM_WORLD_ATTACHED, "Screen:0", 0);
       Interface3D_Renderer_MainScreen_SetWorldAttached3D(prenderer, pscreen);
       TerminalMenuUtils_RenderArea.Set(
           Keywords(TerminalMenuUtils_spTerminalRef.get()).HasKeyword(IsCircularTerminal_DO_pForm, 0));

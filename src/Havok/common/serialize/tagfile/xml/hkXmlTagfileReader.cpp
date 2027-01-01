@@ -22,6 +22,7 @@
 #include "types/hkDataArrayImpl.h"
 #include "types/hkDataArray.h"
 #include "types/hkDataArray_Value.h"
+#include "types/hkXmlStreamParser.h"
 
 // @f4 0x1417ecdb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:1289
 namespace ns_hkXmlTagfileReader_load {
@@ -315,7 +316,7 @@ const char* Reader_getString(Reader* apReader, const hkSubString& arString);   /
 // (anonymous namespace)::Reader::_getAttribute(const char* key)
 const char* Reader_getAttribute(Reader* apReader, const char* key) {
     hkSubString value;
-    if (apReader->m_parser.getValue(key, value).m_enum == 0) {
+    if (apReader->m_parser.getValue(key, value).m_enum == HK_SUCCESS) {
         if (value.length() >= 2 && value.m_start[0] == '"' && value.m_end[-1] == '"') {
             value.m_start++;
             value.m_end--;
@@ -651,7 +652,7 @@ int* Reader_parseRealVector(void* object, int* result, int* values, int count)
 
     for (int index = 0; index < count; ++index)
     {
-        if (Reader_skipWhiteSpace(object) != 4)
+        if (Reader_skipWhiteSpace(object) != hkXmlStreamParser::TOKEN_TEXT)
         {
             *result = 1;
             return result;

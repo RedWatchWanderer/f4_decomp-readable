@@ -433,7 +433,7 @@ void hkStringBuf_operator_assign_char(void* task, const char* name);
 
 void hknpBuildConstraintJacobiansTask_getName(hknpBuildConstraintJacobiansTask* self, void* nameOut)
 {
-    const char* name = self->m_inputType == 0 ? "Build Active Constraint Jacobians" : "Build Activated Constraint Jacobians";
+    const char* name = self->m_inputType == hknpBuildConstraintJacobiansTask::ACTIVE_CONSTRAINTS ? "Build Active Constraint Jacobians" : "Build Activated Constraint Jacobians";
     hkStringBuf_operator_assign_char(nameOut, name);
 }
 }   // namespace ns_hknpBuildConstraintJacobiansTask_getName

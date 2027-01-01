@@ -5,6 +5,7 @@
 #include <memory>
 #include <stdexcept>
 #include <intrin.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142633a70
 
@@ -21,7 +22,7 @@ void bnet_BaseHttpRequest_AddFingerprint(ListPlatformsRequest* self);
 struct ListPlatformsRequest : RequestBase
 {
     __forceinline ListPlatformsRequest(void* params, void* context)
-        : RequestBase(6, params, "/ugc-static/list/platforms", 0, context, false)
+        : RequestBase(bnet::Ugc, params, "/ugc-static/list/platforms", 0, context, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);

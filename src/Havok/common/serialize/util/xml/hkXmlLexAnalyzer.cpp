@@ -6,6 +6,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "fields/hkParserBuffer.h"
+#include "enums/hkXmlLexAnalyzer_Token.h"
 
 // @f4 0x1419eb9e0  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:33
 namespace ns_hkXmlLexAnalyzer_ctor {
@@ -569,7 +570,7 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexQuotedString()
 // @f4 0x1419ec040  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:272
 // _handleError reports a lexical error token to the caller.
 int hkXmlLexAnalyzer_handleError(char const* desc) {
-    return 12;
+    return hkXmlLexAnalyzer_Token::TOKEN_ERROR;
 }
 
 // @f4 0x1419ec050  Havok/common/serialize/util/xml/hkXmlLexAnalyzer.cpp:96

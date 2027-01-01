@@ -46,6 +46,8 @@
 #include "types/PackageTarget.h"
 #include "enums/BGSSandbox.h"
 #include "enums/BSContainer.h"
+#include "enums/BGSSandbox_ACTIVITY.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406f2fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -598,12 +600,12 @@ void Handler::BGSProcedureSandboxExecState_Process(Actor** const* actor)
         AIProcess_SetTarget(ractor->process, ractor, value);
         switch (Actor_GetProcessLevel(ractor))
         {
-        case 0:
+        case PROCESS_TYPE_HIGH:
             BGSProcedureSandboxExecState_ProcessHigh(actor);
             break;
-        case 1:
-        case 2:
-        case 3:
+        case PROCESS_TYPE_MIDDLE_HIGH:
+        case PROCESS_TYPE_MIDDLE_LOW:
+        case PROCESS_TYPE_LOW:
             return BGSProcedureSandboxExecState_ProcessLow(actor);
         }
     }
@@ -926,7 +928,7 @@ bool BGSProcedureSandboxExecState::IsActivityFinished(bool* abJustEndedTodayOut)
     float fthisHour = Calendar_GetHour(reinterpret_cast<Calendar*>(BSTSingletonSDMBase_pinstanceS_Calendar));
     bool justEndedToday = false;
 
-    if (eActivity == -1)
+    if (eActivity == BGSSandbox::ACTIVITY_NONE)
         return true;
 
     unsigned int iactivityEndDay = iActivityStartDay;

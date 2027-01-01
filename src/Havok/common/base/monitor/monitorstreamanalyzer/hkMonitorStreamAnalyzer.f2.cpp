@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hkMonitorStreamAnalyzer_Node_NodeType.h"
 
 // @f4 0x141aa3a10  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1688
 namespace ns_hkWriteRec {
@@ -155,7 +156,7 @@ hkMonitorStreamAnalyzer::Node* findChildNode(hkMonitorStreamAnalyzer::Node* curr
     {
         const int mid = (hi + lo) >> 1;
         const hkMonitorStreamAnalyzer::Node* child = currentNode->m_children[mid];
-        if (child->m_type.m_storage == 2)
+        if (child->m_type.m_storage == hkMonitorStreamAnalyzer_Node_NodeType::NODE_TYPE_SINGLE)
             break;
         if (sampleTime < child->m_absoluteStartTime)
             hi = mid;
@@ -166,7 +167,7 @@ hkMonitorStreamAnalyzer::Node* findChildNode(hkMonitorStreamAnalyzer::Node* curr
     for (int i = lo; i < hi; i++)
     {
         hkMonitorStreamAnalyzer::Node* child = currentNode->m_children[i];
-        if (child->m_type.m_storage == 2)
+        if (child->m_type.m_storage == hkMonitorStreamAnalyzer_Node_NodeType::NODE_TYPE_SINGLE)
             continue;
         if (sampleTime <= child->m_absoluteStartTime + child->m_value[absoluteTimeIndex])
             return (sampleTime >= child->m_absoluteStartTime) ? child : 0;

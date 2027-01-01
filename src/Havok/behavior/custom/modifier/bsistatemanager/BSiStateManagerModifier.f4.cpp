@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "types/hkbNodeInfo.h"
 #include "types/hkbStateListener.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141f67dc0  Havok/behavior/custom/modifier/bsistatemanager/BSIStateManagerModifier.cpp:57
 namespace ns_BSIStateManagerModifier_dtor {
@@ -141,7 +142,7 @@ bool BSIStateManagerModifier::isValid(const hkbCharacter* character, hkStringPtr
             hkStringBuf errorString;
             errorString.printf("State machine at array index %d is not set", i);
             arErrorString = errorString.cString();
-        } else if (stateMachine->m_type != 8) {
+        } else if (stateMachine->m_type != HKB_NODE_TYPE_STATE_MACHINE) {
             hkStringBuf errorString;
             errorString.printf("Generator set at array index %d is not actually a state machine", i);
             arErrorString = errorString.cString();

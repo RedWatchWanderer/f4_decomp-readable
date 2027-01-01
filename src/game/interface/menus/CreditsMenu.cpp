@@ -9,6 +9,7 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
 
 // @f4 0x14126a380  game/interface/menus/CreditsMenu.cpp:62
 namespace ns_CreditsMenu_dtor {
@@ -92,12 +93,12 @@ struct EventHandler
 // events of type 5 it is 0, and other events return what IMenu_ProcessMessage returns.
 uint32_t EventHandler::CreditsMenu_ProcessMessage(InputEvent* arMessage)
 {
-	uint32_t eresult = 0;
+	uint32_t eresult = UIMR_HANDLED;
 	if (arMessage->m_type != 5) {
 		return IMenu_ProcessMessage(this, arMessage);
 	}
 	if (arMessage->QData()->m_state->m_code == 3) {
-		eresult = 2;
+		eresult = UIMR_PASS_ON;
 	}
 	IMenu_ProcessMessage(this, arMessage);
 	return eresult;

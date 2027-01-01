@@ -40,6 +40,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "enums/BSVisit.h"
+#include "enums/BIPED_PART.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -245,11 +246,11 @@ float GetTotalBuoyancy(const hknpBody& arBody)
     if (layer == 8 || layer == 32 || layer == 33) {
         if (buoyancy > 0.0f) {
             switch (filter.GetBipedPart()) {
-            case 6: case 7: case 9: case 10: case 12:
-            case 13: case 15: case 16: case 22:
+            case P_LFOREARM: case P_LHAND: case P_LCALF: case P_LFOOT: case P_RFOREARM:
+            case P_RHAND: case P_RCALF: case P_RFOOT: case P_WING:
                 multiplier = fBuoyancyMultExtremity.uValue.f;
                 break;
-            case 17: case 18: case 19: case 20: case 21:
+            case P_TAIL: case P_SHIELD: case P_QUIVER: case P_WEAPON: case P_PONYTAIL:
                 multiplier = 0.0f;
                 break;
             case 1: case 2: case 3: case 4: case 5:

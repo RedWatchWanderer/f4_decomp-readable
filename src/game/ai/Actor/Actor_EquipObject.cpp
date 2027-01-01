@@ -860,7 +860,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
 
         BGSEquipIndex equipIndex = GetEquipIndex(arParams.pEquipSlot);
 
-        if (arObject.pObject->cFormType == 0x2c && pstack && pstack->spExtraData->HasQuestObjectAlias())
+        if (arObject.pObject->cFormType == AMMO_ID && pstack && pstack->spExtraData->HasQuestObjectAlias())
         {
             TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), arObject.pObject->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
             return;
@@ -878,7 +878,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
             return;
         {
             {
-                if (!arParams.uiNumber && arObject.pObject->cFormType == 0x2c)
+                if (!arParams.uiNumber && arObject.pObject->cFormType == AMMO_ID)
                     arParams.uiNumber = uiCount;
 
                 bool buse = false;   // Q14: whether the item is used rather than worn, passed to the pick-up sound (the PDB lists no such local)
@@ -888,7 +888,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                 TESBoundObject* object = static_cast<TESBoundObject*>(arObject.pObject);
                 switch (arObject.pObject->cFormType)
                 {
-                case 0x2b:
+                case WEAP_ID:
                     if (CanCastAllWornEnchantments(static_cast<TESBoundObject*>(arObject.pObject), spextra.pPtr))
                     {
                         AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, equipIndex);
@@ -967,14 +967,14 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     }
                     break;
 
-                case 0x33:
+                case PROJ_ID:
                     AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, BGSEquipIndex_DEFAULT);
                     ActorItemEquipped::NotifyOfEquip(static_cast<TESBoundObject*>(arObject.pObject), this);
                     pPlayer->ResetInsufficientChargeMessage(0xff);
                     ResetArmorRating();
                     break;
 
-                case 0x1d:
+                case ARMO_ID:
                 {
                     ResetArmorRating();
                     bool bcanCast = CanCastAllWornEnchantments(static_cast<TESBoundObject*>(arObject.pObject), spextra.pPtr);   // Q14: the enchantment test kept for the message below (the PDB lists no such local)
@@ -1018,20 +1018,20 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     break;
                 }
 
-                case 0x22:
+                case LIGH_ID:
                     PlaySoundByEditorName("ITMTorchHeldEquip", false, ((this == pPlayerRefr && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->uiMenuCount > 0) ? 2 : 0) | 0x10, true);
                     AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, equipIndex);
                     ActorItemEquipped::NotifyOfEquip(static_cast<TESBoundObject*>(arObject.pObject), this);
                     break;
 
-                case 0x2c:
+                case AMMO_ID:
                     AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, equipIndex);
                     ActorItemEquipped::NotifyOfEquip(static_cast<TESBoundObject*>(arObject.pObject), this);
                     if (pCurrentProcess)
                         pCurrentProcess->SetCurrentAmmo(equipIndex, static_cast<TESAmmo*>(arObject.pObject));
                     break;
 
-                case 0x1a:
+                case SCRL_ID:
                     if (!spextra.pPtr || !spextra->HasQuestObjectAlias())
                     {
                         AddWornItem(static_cast<TESBoundObject*>(arObject.pObject), spextra, arParams.uiNumber, arParams.bForceEquip, equipIndex);
@@ -1043,7 +1043,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     }
                     break;
 
-                case 0x21:
+                case INGR_ID:
                 {
                     TESObjectREFR_Events::SendEquip(BSPointerHandleSmartPointer<ObjectRefManager>(GetHandle()), object->GetFormID(), usuniqueInventoryID, uioriginalRefrID, true);
                     if (spextra.pPtr && spextra->HasQuestObjectAlias())
@@ -1065,7 +1065,7 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                     return;
                 }
 
-                case 0x30:
+                case ALCH_ID:
                 {
                     AlchemyItem* ppotion = static_cast<AlchemyItem*>(object);   // Q14: the object as a potion (the PDB lists no such local)
                     if (ppotion && ppotion->HasKeyword(PowerArmor_GetBatteryKeyword(), 0))
@@ -1118,8 +1118,8 @@ void Actor::EquipObject(const BGSObjectInstance& arObject, ObjectEquipParams& ar
                         SendHUDMessage::ShowHUDMessage(sCantEquipGeneric.uValue.str, 0, true, true);
                     break;
 
-                case 0x1e:
-                case 0x32:
+                case BOOK_ID:
+                case NOTE_ID:
                     break;
                 }
 

@@ -12,6 +12,7 @@
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
 #include "shared/ManagedObject.h"
+#include "enums/BGSMod_Filter.h"
 
 // @f4 0x14004ec50  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -448,11 +449,11 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int aeType, const ch
     bool ok = false;
     switch (aeType)
     {
-    case 2:
+    case BGSMod::Filter::OP_STRING:
         BGSMod_Filter_Compiler_2048_Push_char(target, apValue);
         ok = true;
         break;
-    case 1:
+    case BGSMod::Filter::OP_INT:
     {
         int value;
         if (sscanf_s(apValue, "%d", &value) == 1)
@@ -462,7 +463,7 @@ bool BGSMod_Filter_Compiler_2048_Push_OP_char(void* target, int aeType, const ch
         }
         break;
     }
-    case 0:
+    case BGSMod::Filter::OP_FLOAT:
     {
         float value;
         if (sscanf_s(apValue, "%f", &value) == 1)

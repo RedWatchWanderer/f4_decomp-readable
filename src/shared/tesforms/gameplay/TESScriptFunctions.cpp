@@ -93,6 +93,12 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "enums/CombatTargetSelector_PRIORITY.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
+#include "enums/Setting_SETTING_TYPE.h"
+#include "enums/UserEvents.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x1404ee9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_lambda_3917b636_operator_call {
@@ -1696,19 +1702,19 @@ bool Script_GetGameSettingFunction(void *apParameters, void *apCompiledParams, v
   Setting *setting = found;
   if (setting) {
     switch (Setting_DataType(setting->pKey)) {
-    case 3:
+    case Setting_SETTING_TYPE::ST_INT:
       *result = static_cast<float>(setting->uValue.i);
       if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %i", setting->pKey,
                       setting->uValue.i);
       break;
-    case 5:
+    case Setting_SETTING_TYPE::ST_FLOAT:
       *result = setting->uValue.f;
       if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %.2f", setting->pKey,
                       setting->uValue.f);
       break;
-    case 6:
+    case Setting_SETTING_TYPE::ST_STRING:
       if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> '%s'", setting->pKey,
                       setting->uValue.str);
@@ -3842,7 +3848,7 @@ void Script_SetPosBase(TESObjectREFR* apRefObject, char acAxis, float afValue)
         if (pmob) {
             bhkCharacterController* pcon = Actor_GetCharController(pmob);
             if (pcon) {
-                if (hknpCharacterContext_getState(&pcon->Context) != 4)
+                if (hknpCharacterContext_getState(&pcon->Context) != hknpCharacterState::HK_CHARACTER_FLYING)
                     bhkCharacterController_SetPosition_NiPoint3(pcon, &pos);
             }
         }
@@ -4528,7 +4534,7 @@ bool Cmd_StartCombat_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
                     CombatPackage* package = 0;
                     void* memory = AllocateDefaultAlignedBytes(sizeof(CombatPackage));
                     if (memory)
-                        package = ((CombatPackage*)memory)->CombatTargetSelectorPreferred_ctor(pAttacker->m_combatController, pTarget, 1);
+                        package = ((CombatPackage*)memory)->CombatTargetSelectorPreferred_ctor(pAttacker->m_combatController, pTarget, CombatTargetSelector_PRIORITY::LOW);
                     pAttacker->m_combatController->SetDefaultTargetSelector(package);
                 }
                 if (pAttacker->m_currentProcess->GetCurrentPackageSpell()) {
@@ -10250,7 +10256,7 @@ bool Script_StartConversation(void* apParameters, void* apCompiledParams, TESObj
             } else {
                 actor->InitiateDialogue(other, firstState, secondState);
                 TESPackage* ppack = Actor_GetCurrentPackage(actor);
-                if (ppack && ppack->PackData_cPackType == 0x1c)
+                if (ppack && ppack->PackData_cPackType == PTYPE_IN_GAME_DIALOGUE)
                     pPlayer_2->lastScene = ppack;
             }
         } else {
@@ -10767,7 +10773,7 @@ bool Script::SayFunction(const SCRIPT_PARAMETER *apParameters,
         pactor->voiceTimer = -1.0f;
         AIProcess_ClearLipAnim(pactor->currentProcess, pactor);
         AIProcess_ClearDialogTarget(pactor->currentProcess);
-        if (Actor_GetCurrentProcessType(pactor) == 0) {
+        if (Actor_GetCurrentProcessType(pactor) == PROCESS_TYPE_HIGH) {
           NiPointer<TESObjectREFR> spcurrentScriptTarget(
               pactor->currentProcess->GetCurrentHeadTrackTarget(
                   AIProcess::ScriptTarget));
@@ -12000,9 +12006,9 @@ bool Cmd_EnablePlayerControls_Execute(const SCRIPT_PARAMETER* apParameters, cons
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_AllocateNewLayer(&ScriptUtil_pEnableLayer, "Console/old script system");
     if (ScriptUtil_pEnableLayer) {
         if (userEvents)
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableUserEvent(ScriptUtil_pEnableLayer->m_layerID, userEvents, true, 3);
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableUserEvent(ScriptUtil_pEnableLayer->m_layerID, userEvents, true, UserEvents::SENDER_SCRIPT);
         if (otherEvents)
-            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableOtherEvent(ScriptUtil_pEnableLayer->m_layerID, otherEvents, true, 3);
+            BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->BSInputEnableManager_EnableOtherEvent(ScriptUtil_pEnableLayer->m_layerID, otherEvents, true, UserEvents::SENDER_SCRIPT);
     }
     return true;
 }
@@ -12070,9 +12076,9 @@ bool Script_DisablePlayerControlsFunction(void* apParameters, void* apCompiledPa
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &ScriptUtil_pEnableLayer, "Console/old script system");
     if (ScriptUtil_pEnableLayer) {
         if (first)
-            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, first, 0, 3);
+            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, first, 0, UserEvents::SENDER_SCRIPT);
         if (second)
-            BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, second, 0, 3);
+            BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, ScriptUtil_pEnableLayer->id, second, 0, UserEvents::SENDER_SCRIPT);
     }
     return true;
 }
@@ -16976,7 +16982,7 @@ bool Cmd_EnableFastTravel_Execute(const SCRIPT_PARAMETER* apParameters, const ch
             return true;
         }
     }
-    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(ScriptUtil_pEnableLayer->layerID, 4, ienable != 0, 3);
+    BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->EnableOtherEvent(ScriptUtil_pEnableLayer->layerID, 4, ienable != 0, UserEvents::SENDER_SCRIPT);
     return true;
 }
 }   // namespace ns_Script_SetCanPCFastTravelFunction

@@ -155,7 +155,7 @@ void TESQuestTarget::Load(Reader* apFile)
     if (!apFile)
         return;
 
-    if (TESFile_GetTESChunk(apFile) != 0x41545351)
+    if (TESFile_GetTESChunk(apFile) != QSTA_ID)
         return;
 
     ParsedRecord data = {};

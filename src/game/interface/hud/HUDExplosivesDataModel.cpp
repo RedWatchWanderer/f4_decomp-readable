@@ -22,6 +22,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/HUDExplosiveIndicatorData.h"
 #include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a30900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDExplosivesDataModel_lambda_3917b636_operator_call {
@@ -167,7 +168,7 @@ public:
 uint32_t QueueItemVisitor::HUDExplosivesDataModel_ProcessEvent(QueuedItem* const& item)
 {
     queue.HUDModes_OnHUDModesChanged(item);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a31320  bsmain/BSQueuedResourceCollection.h:216

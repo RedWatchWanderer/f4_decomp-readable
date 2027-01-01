@@ -39,6 +39,7 @@
 #include "types/BGSKeyword.h"
 #include "types/QuestTargetArray.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140577150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSQuestObjective_lambda_3917b636_operator_call {
@@ -493,7 +494,7 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
             TESQuest_OnObjectiveDisplayed(powner);
             SendHUDMessage_DisplayObjectiveStarted();
         }
-        if (cState == 1 && (!powner->IsFlag1() || powner->GetKind() == 6))
+        if (cState == QOS_DISPLAYED && (!powner->IsFlag1() || powner->GetKind() == 6))
         {
             if (aeNewState == QOS_COMPLETED_DISPLAYED)
                 SendHUDMessage_DisplayObjectiveComplete();
@@ -553,7 +554,7 @@ void BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(BGSQuestObj
 
 void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* arTargetArray, bool abPath)
 {
-    if (cState == 1) {
+    if (cState == QOS_DISPLAYED) {
         Scratch_BGSQuestObjective_UpdateCurrentTargetList paramdata;
         uint8_t* buf = (uint8_t*)&paramdata;
         ConditionCheckParams_ctor_TESCondition(buf);
@@ -610,7 +611,7 @@ struct BGSQuestObjective
 // src: PC_PDB_2019 0x1405779c0
 void BGSQuestObjective::UpdateCurrentTargetList(BSScrapArray<TESQuestTarget*>& arTargetArray, bool abPath)
 {
-    if (cState == 1)
+    if (cState == QOS_DISPLAYED)
     {
         ConditionCheckParams paramdata;
         ConditionCheckParams_ctor_TESCondition(&paramdata);
@@ -1822,7 +1823,7 @@ uint32_t TargetListUpdater_TESQuestTarget_BSTArrayHeapAllocator_operator_call(C8
         target->items.MoveItems(target->allocator.data, index, last - moved, moved, sizeof(C8C60Item*));
         --target->items.size;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140578d80

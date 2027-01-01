@@ -704,7 +704,7 @@ void BSPSysArrayEmitter::GetAPoint(float* arPos, void* arVel)
         pobj = nullptr;
     }
 
-    if (eType != 0) {
+    if (eType != ::BSPSysArrayEmitter::PAT_VERTICES) {
         BSPSysArrayEmitter_GetPointFromObject(this, pobj, arPos, arVel);
     } else {
         arPos[0] = NiPoint3_ZERO;

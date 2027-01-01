@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <algorithm>
+#include "enums/bnet_LoggerSeverity.h"
 
 extern int bnet_Logger_s_minSeverity;            // log level
 extern int bnet_Logger_s_maxDetail;            // log level
@@ -42,7 +43,7 @@ public:
     {
         const unsigned __int64 len = N - 1;
         if (m_Length + len > Size - 1 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Source is bigger than available space on buffer");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Source is bigger than available space on buffer");
         const unsigned __int64 avail = Size - 1 - m_Length;
         const unsigned __int64 copy = std::min(avail, len);
         memcpy_2(&m_Data[m_Length], src, copy);

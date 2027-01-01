@@ -11,6 +11,22 @@ class hkTaskQueue : public hkReferencedObject
 {
 public:
     // src: PC_PDB_2019
+    enum LockMode
+    {
+        DONT_LOCK,
+        LOCK,
+    };
+
+    // src: PC_PDB_2019
+    enum GetNextTaskResult
+    {
+        TASK_OBTAINED,
+        NO_TASK_AVAILABLE,
+        GRAPH_FINISHED,
+        QUEUE_CLOSED,
+    };
+
+    // src: PC_PDB_2019
     enum WaitingMode
     {
         WAIT_UNTIL_ALL_TASKS_FINISHED,

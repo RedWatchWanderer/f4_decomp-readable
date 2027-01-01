@@ -7,6 +7,7 @@
 #include "shared/ObjectSlot.h"
 #include "enums/Scaleform_GFx.h"
 #include "types/Scaleform_Render_Font.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x14226af00  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_GFx_Resource_AddRef(void* object);
@@ -3103,7 +3104,7 @@ InteractiveObject* Sprite::GetTopParent(bool ignoreLockRoot) const
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_GFx_Sprite_GetType()
 {
-    return 3;
+    return Scaleform::GFx::CharacterDef::Sprite;
 }
 
 // @f4 0x14226c940  Scaleform/gfx/GFx_Sprite.cpp:1262

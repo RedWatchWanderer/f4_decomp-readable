@@ -219,26 +219,26 @@ struct PathFollowerStateUpdateData {
 int PathFollowerStatePlayIdle_Update(PathFollowerStatePlayIdle* follower, PathFollowerStateUpdateData* context)
 {
     switch (follower->eState) {
-    case 0:
-        return 0;
-    case 1:
-        return 0;
-    case 2:
-        return 1;
-    case 3:
+    case PathFollowerStatePlayIdle::STATE_IDLE:
+        return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
+    case PathFollowerStatePlayIdle::STATE_PLAYING:
+        return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
+    case PathFollowerStatePlayIdle::STATE_DONE:
+        return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_DONE;
+    case PathFollowerStatePlayIdle::STATE_PLAYED:
         if (context->pRegisterInterface) {
             PlayIdleInterface* pselectIdle = context->pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString);
             if (pselectIdle && pselectIdle->IsPlaying()) {
-                return 0;
+                return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
             }
         }
-        follower->eState = 2;
-        return 1;
-    case 5:
-        follower->eState = 3;
-        return 0;
+        follower->eState = PathFollowerStatePlayIdle::STATE_DONE;
+        return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_DONE;
+    case PathFollowerStatePlayIdle::STATE_PLAYED_WAITING_ONE_FRAME:
+        follower->eState = PathFollowerStatePlayIdle::STATE_PLAYED;
+        return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
     }
-    return 0;
+    return IPathFollowerState::PATH_FOLLOWER_STATE_RESULT_CONTINUE;
 }
 
 // @f4 0x142567eb0  bspathfinding/PathFollowerStatePlayIdle.cpp:174

@@ -1040,7 +1040,7 @@ bool BGSSynchronizedAnimationManager_InspectAction(void* self, BGSActionData* ar
     bool ok = true;
     TESObjectREFR* t = arData->akTarget;
     if (t) {
-        TESObjectREFR* ref = t->cFormType == 0x41 ? t : 0;
+        TESObjectREFR* ref = t->cFormType == ACHR_ID ? t : 0;
         if (ref) {
             if (!arData->name30.QLength()) {
                 if (arData->name28.QLength()) {
@@ -3245,7 +3245,7 @@ BSContainer::ForEachResult SceneEventArena::BSTObjectArena_ForEach_BSTObjectAren
         --uinumObj;
         BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>& tuple = *(BSTTuple<BSFixedString, BGSSynchronizedAnimationManager::SceneEventData>*)pos;
         if (!aFunctor(tuple)) {
-            return (BSContainer::ForEachResult)0;
+            return (BSContainer::ForEachResult)::BSContainer::Stop;
         }
 
         pos += 0x60;
@@ -3258,7 +3258,7 @@ BSContainer::ForEachResult SceneEventArena::BSTObjectArena_ForEach_BSTObjectAren
         }
     }
 
-    return (BSContainer::ForEachResult)1;
+    return (BSContainer::ForEachResult)::BSContainer::Continue;
 }
 }   // namespace ns_BSTObjectArena_ForEach_BSTObjectArenaHeapAlignAlloc
 

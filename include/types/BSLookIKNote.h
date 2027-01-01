@@ -13,6 +13,14 @@ class NiTextKey;
 class BSLookIKNote : public BSAnimNote
 {
 public:
+    // src: PC_PDB_2019
+    enum LOOKIK_STATE
+    {
+        BS_LIK_NONE,
+        BS_LIK_START,
+        BS_LIK_STOP,
+    };
+
     virtual ~BSLookIKNote();
     virtual const NiRTTI *GetRTTI() const;
     virtual void LinkObject(NiStream &);

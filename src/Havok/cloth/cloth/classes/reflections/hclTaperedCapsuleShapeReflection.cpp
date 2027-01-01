@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hclShapeType.h"
 
 // @f4 0x141e03870  Havok/cloth/cloth/classes/reflections/hclTaperedCapsuleShapeReflection.cpp:84
 namespace ns_finishLoadedObjecthclTaperedCapsuleShape {
@@ -71,7 +72,7 @@ extern void* hclTaperedCapsuleShape_vftable[];
 
 hclTaperedCapsuleShape* hclTaperedCapsuleShape_ctor(hclTaperedCapsuleShape* apThis)
 {
-	apThis->m_type = 3;
+	apThis->m_type = HCL_SHAPE_TYPE_TAPERED_CAPSULE;
 	apThis->pVtable = hclTaperedCapsuleShape_vftable;
 	return apThis;
 }

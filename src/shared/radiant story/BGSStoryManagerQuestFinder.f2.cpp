@@ -277,11 +277,11 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
         bool done = false;
         uint32_t maxActive = node->maxActive;
         if (maxActive && node->GetQuestsStarted() >= maxActive) {
-            BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 5, pEvent, node, node->owner, false, 0.0f, 0.0f);
+            BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_FAILEDMAXQUESTSUNDERNODE, pEvent, node, node->owner, false, 0.0f, 0.0f);
         } else if (abCanReset && !TESCondition_IsTrue_ConditionCheckParams(node->QConditions(), &paramdata)) {
-            BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 4, pEvent, node, node->owner, false, 0.0f, 0.0f);
+            BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_FAILEDCONDITIONSONNODE, pEvent, node, node->owner, false, 0.0f, 0.0f);
         } else {
-            BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, 3, pEvent, node, node->owner, false, 0.0f, 0.0f);
+            BGSStoryManager_AddLogEntry(BSTSingletonSDMBase_pinstanceS_BGSStoryManager, BGSStoryManager::LOG_ENTRY_ENTEREDNODE, pEvent, node, node->owner, false, 0.0f, 0.0f);
             uint32_t n = node->childCount;
               if (node->nodeFlags & 1) {
                   uint32_t remaining = n;

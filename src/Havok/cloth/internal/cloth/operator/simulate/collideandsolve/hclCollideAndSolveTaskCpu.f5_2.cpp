@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "shared/hclRegularContactHandler.h"
+#include "enums/hclShapeType.h"
 
 // @f4 0x1420216e0  Havok/cloth/internal/cloth/operator/simulate/collideandsolve/hclcollideandsolvetask.cxx:59
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -340,7 +341,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 			// written in place (plain inline versions stay calls); sizes are tested through the arrays, pointers advance in the order written
 			switch (collidable.m_shape->m_type)
 			{
-			case 2:
+			case HCL_SHAPE_TYPE_CAPSULE:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -452,7 +453,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 3:
+			case HCL_SHAPE_TYPE_TAPERED_CAPSULE:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -571,7 +572,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 5:
+			case HCL_SHAPE_TYPE_CONVEX_HEIGHTFIELD:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -689,7 +690,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 9:
+			case HCL_SHAPE_TYPE_CONVEX_GEOMETRY:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -801,7 +802,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 1:
+			case HCL_SHAPE_TYPE_PLANE:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -913,7 +914,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 0:
+			case HCL_SHAPE_TYPE_SPHERE:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -1025,7 +1026,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 10:
+			case HCL_SHAPE_TYPE_POINT_CONTACT_PLANES:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;
@@ -1104,7 +1105,7 @@ void _iterateCollidables(hclSimClothInstance* simClothInstance, bool doPinchEnab
 					}
 				}
 				break;
-			case 11:
+			case HCL_SHAPE_TYPE_CONVEX_PLANES:
 				{
 					const bool collidablePinchDetectionEnabled = collidable.m_pinchDetectionEnabled;
 					const hclSimClothData* simClothData = simClothInstance->m_simClothData;

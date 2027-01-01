@@ -19,6 +19,7 @@
 #include "TESForm.h"
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1403aac00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLandTexture_lambda_3917b636_operator_call {
@@ -471,7 +472,7 @@ public:
 bool TESLandTexture::Load(TESFile* apFile)
 {
     FormTypeScope scope(0x62);
-    if (apFile->GetTESForm() != 0x17) {
+    if (apFile->GetTESForm() != LTEX_ID) {
         scope.Restore();
         return false;
     }
@@ -1306,7 +1307,7 @@ enum class ENUM_FORM_ID;
 // src: TESLandTexture factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESLandTextureFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x17);
+    return static_cast<ENUM_FORM_ID>(LTEX_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESLandTexture_23_GetFormID
 
@@ -1330,7 +1331,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESLandTexture factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESLandTextureFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectCategory
 

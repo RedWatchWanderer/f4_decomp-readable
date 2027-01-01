@@ -42,7 +42,7 @@ enum ForEachResult
 class TESObjectREFR : public TESForm
 {
 public:
-    const Actor* IsActor() const { return cFormType == 0x41 ? reinterpret_cast<const Actor*>(this) : 0; }
+    const Actor* IsActor() const { return cFormType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
 
     uint8_t unknown020[0xf0];
 };

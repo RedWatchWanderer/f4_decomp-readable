@@ -350,7 +350,7 @@ void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {
     uint8_t curFlag = bMenuCanBeVisible;
     if (oldFlag != curFlag) {
         ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, curFlag);
-        eInputContext = bMenuCanBeVisible ? 0x12 : 0x22;
+        eInputContext = bMenuCanBeVisible ? UserEvents::ICI_SITWAIT : UserEvents::ICI_NONE;
     }
 }
 

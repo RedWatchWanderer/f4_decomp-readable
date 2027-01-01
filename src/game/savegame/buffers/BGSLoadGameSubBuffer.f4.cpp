@@ -146,7 +146,7 @@ void BGSLoadGameSubBuffer::LoadCharController(TESForm* apForm)
     CreateLoadFormData(lfb, apForm);
     TESObjectREFR* pref = apForm->IsReference();
     if (pref) {
-        Actor* actor = pref->cFormType == 0x41 ? static_cast<Actor*>(pref) : 0;
+        Actor* actor = pref->cFormType == ACHR_ID ? static_cast<Actor*>(pref) : 0;
         if (actor) {
             if (actor->GetCharController())
                 actor->GetCurrentProcess()->LoadCharController(&lfb);

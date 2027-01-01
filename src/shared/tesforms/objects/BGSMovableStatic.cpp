@@ -21,6 +21,8 @@
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
 #include "types/BGSPropertySheet.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402f0c20  shared/tesforms/objects/BGSMovableStatic.cpp:65
 namespace ns_BGSMovableStatic_ctor {
@@ -460,7 +462,7 @@ enum class ENUM_FORM_ID;
 // src: BGSMovableStatic factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSMovableStaticFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x26);
+    return static_cast<ENUM_FORM_ID>(MSTT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMovableStatic_38_GetFormID
 
@@ -484,7 +486,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSMovableStatic factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSMovableStaticFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectCategory
 
@@ -508,7 +510,7 @@ enum class OBJECT_TYPE;
 // src: BGSMovableStatic factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSMovableStaticFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x2a);
+    return static_cast<OBJECT_TYPE>(OBJECT_MOVABLESTATIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovableStatic_38_42_3_GetObjectType
 

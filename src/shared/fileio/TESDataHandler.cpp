@@ -99,6 +99,7 @@
 #include "enums/COUNT_TYPE.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "shared/BSSystemFile.h"
+#include "types/NiFile.h"
 
 // @f4 0x14010dfe0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESDataHandler_lambda_3917b636_operator_call {
@@ -2470,7 +2471,7 @@ extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, bool fla
     uint8_t* out = &result;
     uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0xfc0;
     void* slot = out;
-    if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(base, &slot) == 1) {
+    if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(base, &slot) == BSContainer::Continue) {
         BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(base + 0x18, &slot);
     }
     return result;
@@ -2887,7 +2888,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
     const char* pEditorID;       // the created form's editor ID  src: PDB 1.10.155
     const char* pKey;            // editor ID used as the map key  src: reasoned
 
-    TESFile_OpenTES(pFile, 0, false);
+    TESFile_OpenTES(pFile, NiFile::READ_ONLY, false);
     LoadInStartsEnabledQuestsForFile(pFile);
     ucOk = 1;
     pLastLoadedCell = nullptr;
@@ -2899,7 +2900,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
     {
         abAdvanceForm = 1;
         abReadForm = true;
-        if ( TESFile_GetTESForm(pFile) == 2 )
+        if ( TESFile_GetTESForm(pFile) == GRUP_ID )
         {
             FORM* pCurrentForm = &pFile->m_currentform;
             if ( pCurrentForm->iFormID == 0 && pCurrentForm->flags == formEnumString_80_iFormString )
@@ -2914,7 +2915,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
                     abReadForm = false;
             }
         }
-        else if ( TESFile_GetTESForm(pFile) == 0x59 )
+        else if ( TESFile_GetTESForm(pFile) == TOFT_ID )
         {
             ioffset = pFile->m_currentform.iFormID;
             if ( ioffset == -1 )
@@ -5001,7 +5002,7 @@ extern "C" int iTotalForms;
 
 extern "C" int TESDataHandler_lambda_ad328526_operator_call(void* self, void* apFile)
 {
-    if (TESFile_OpenTES(apFile, 0, 0)) {
+    if (TESFile_OpenTES(apFile, NiFile::READ_ONLY, 0)) {
         iTotalForms += *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(apFile) + 0x32C);
     }
     return BSContainer::Continue;
@@ -5639,7 +5640,7 @@ void TESDataHandler_lambda_38d013ea_operator_call(TESForm* apChildForm, TESObjec
                         if (refResult != nullptr) {
                             v7 = TESObjectREFR_InvalidatesPreCalcDataForCell(apCell, a3);
                         } else {
-                            v7 = (apCell->cFormType != 0x4c);
+                            v7 = (apCell->cFormType != NAVM_ID);
                         }
                     }
                     if (v7) {
@@ -7012,7 +7013,7 @@ uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apSt
         for (uint32_t y = 0; y < iDimension; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(this, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
             {
                 if (!apStartCell)
                 {
@@ -7059,7 +7060,7 @@ uint32_t GridCellArray::ForEachAttachedCell(void* arFunctor, TESObjectCELL* apSt
         for (uint32_t y = 0; y < iDimension; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(this, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -7466,7 +7467,7 @@ int BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(void* a, void
 // Queries the object, and on a positive result queries its sub-slot.
 void TESFileCollection::ForEachFile(void* arFunc)
 {
-    if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(this, arFunc) == 1)
+    if (BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(this, arFunc) == BSContainer::Continue)
         BSTArray_TESFile_BSTArrayHeapAllocator_ForEach_lambda_cdd53177(&f18, arFunc);
 }
 }   // namespace ns_TESFileCollection_ForEachFile_lambda_cdd53177
@@ -8139,7 +8140,7 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
         result = r;
         if (r == BSContainer::kContinue) {
             TESObjectCELL* pskyCell = GetSkyCell();
-            if (pskyCell && pskyCell->cCellState == 8) {
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 result = arFunc.TESDataHandler_lambda_48af346b_operator_call(pskyCell);
             }
         }
@@ -8164,7 +8165,7 @@ public:
     void TESObjectCELL_ClearWaterObjects();
     void TESObjectCELL_ClearReference3D();
     void TESObjectCELL_Clear3D();
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 
     char pad00[0x44];
     uint8_t cCellState;
@@ -8237,7 +8238,7 @@ public:
     void TESObjectCELL_ClearWaterObjects();
     void TESObjectCELL_ClearReference3D();
     void TESObjectCELL_Clear3D();
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 
     char pad00[0x44];
     uint8_t cCellState;
@@ -8475,7 +8476,7 @@ namespace BSContainer
 class TESObjectCELL
 {
 public:
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 
     BSContainer::ForEachResult TESObjectCELL_ForEachReference_lambda_4760523d(const DoorLambda& aFunc);
 
@@ -12457,7 +12458,7 @@ int BSContainer_ArrayElementDeleter_TESForm_operator_call(void* owner, Interface
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401258d0  VC/functional:516

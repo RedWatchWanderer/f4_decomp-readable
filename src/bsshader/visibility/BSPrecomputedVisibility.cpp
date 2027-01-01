@@ -37,6 +37,8 @@
 #include "types/ScrapHeap.h"
 #include "shared/Vector3.h"
 #include "enums/BSContainer.h"
+#include "enums/Umbra.h"
+#include "enums/Umbra_OcclusionBuffer_VisibilityTestResult.h"
 
 // @f4 0x1427acf10  bsshader/visibility/BSPrecomputedVisibility.cpp:2082
 namespace ns_BSPrecomputedVisibility_InitSDM {
@@ -795,7 +797,7 @@ int32_t Umbra_OcclusionBuffer_testAABBVisibility(void* a, void* b, void* c, void
 // True when Umbra_OcclusionBuffer_testAABBVisibility with two null trailing arguments returns non-zero.
 bool IsAABBVisible_Umbra_OcclusionBuffer(void* apUmbraObject, void* arWorldAABBMin, void* arWorldAABBMax)
 {
-    return Umbra_OcclusionBuffer_testAABBVisibility(apUmbraObject, arWorldAABBMin, arWorldAABBMax, 0, 0) != 0;
+    return Umbra_OcclusionBuffer_testAABBVisibility(apUmbraObject, arWorldAABBMin, arWorldAABBMax, 0, 0) != Umbra::OcclusionBuffer_VisibilityTestResult::OCCLUDED;
 }
 }   // namespace ns_IsAABBVisible_Umbra_OcclusionBuffer
 
@@ -890,7 +892,7 @@ namespace BSPrecomputedVisibility
 
         // The constructor takes the matrix format for column-major storage.
         Umbra_CameraTransform_operator_assign(&arOUTUmbraCameraTransform,
-                     Umbra::CameraTransform(cameraToWorld, frust, static_cast<Umbra::MatrixFormat>(0)));
+                     Umbra::CameraTransform(cameraToWorld, frust, static_cast<Umbra::MatrixFormat>(::Umbra::MF_COLUMN_MAJOR)));
     }
 }
 }   // namespace ns_BSPrecomputedVisibility_SetupUmbraCameraTransform
@@ -5247,7 +5249,7 @@ int32_t Umbra_OcclusionBuffer_testAABBVisibility(void* a, void* b, void* c, void
 // True when Umbra_OcclusionBuffer_testAABBVisibility with two null trailing arguments returns non-zero.
 bool Umbra_OcclusionBuffer_isAABBVisible(void* a, void* mn, void* mx)
 {
-    return Umbra_OcclusionBuffer_testAABBVisibility(a, mn, mx, 0, 0) != 0;
+    return Umbra_OcclusionBuffer_testAABBVisibility(a, mn, mx, 0, 0) != Umbra::OcclusionBuffer_VisibilityTestResult::OCCLUDED;
 }
 }   // namespace ns_Umbra_OcclusionBuffer_isAABBVisible
 

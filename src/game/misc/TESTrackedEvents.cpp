@@ -27,6 +27,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
 #include "types/BGSBaseAlias.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x140d65af0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTrackedEvents_lambda_3917b636_operator_call {
@@ -3750,7 +3751,7 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
 {
     ConsumableItemForm* palchItem = arEvt.pItem;
     if (palchItem && arEvt.pEquipper && arEvt.pEquipper == TESObjectREFR_pPlayerRefr) {
-        if (palchItem->cFormType == 0x30) {
+        if (palchItem->cFormType == ALCH_ID) {
             TESForm* firstKeyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().objects[392];
             if (palchItem->HasKeyword(firstKeyword, 0)) {
                 MiscStatManager::Increment(TESTrackedEvents_strFoodEaten, true);
@@ -3767,7 +3768,7 @@ int ActorItemEquippedToMiscStatHandler::ActorItemEquippedToMiscStatHandler_Proce
             } else if (palchItem == RadXObject_pForm) {
                 MiscStatManager::Increment(TESTrackedEvents_strRadXTaken, true);
             }
-        } else if (palchItem->cFormType == 0x21 && palchItem->IsFood()) {
+        } else if (palchItem->cFormType == INGR_ID && palchItem->IsFood()) {
             MiscStatManager::Increment(TESTrackedEvents_strFoodEaten, true);
         }
     }
@@ -4044,7 +4045,7 @@ extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* 
     if (p != nullptr && p == TESObjectREFR_pPlayerRefr) {
         MiscStatManager_Increment(&TESTrackedEvents_strFatmanDeaths, 1);
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140d68d20  game/misc/TESTrackedEvents.cpp:323
@@ -4423,7 +4424,7 @@ int LevelIncreaseToMiscStatHandler_ProcessEvent()
     if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6) {
         MiscStatManager_Increment(TESTrackedEvents_strSurvivalLevelUps, true);
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140d690a0  game/misc/TESTrackedEvents.cpp:798
@@ -4665,30 +4666,30 @@ int QuestStatusToMiscStatHandler::ProcessEvent(Event* arg)
     BSFixedString_ctor(&name);
 
     switch (arg->pQuest->data_ucQuestType) {
-    case 2:
+    case QTYPE_BROTHERHOOD:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strBoSQuestsCompleted);
         break;
-    case 3:
+    case QTYPE_INSTITUTE:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strInstQuestsCompleted);
         break;
-    case 4:
+    case QTYPE_MINUTEMEN:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strMMQuestsCompleted);
         break;
-    case 5:
+    case QTYPE_RAILROAD:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strRRQuestsCompleted);
         break;
-    case 1:
+    case QTYPE_MAINQUEST:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strMainQuestsCompleted);
         break;
-    case 7:
+    case QTYPE_SIDEQUESTS:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strSideQuestsCompleted);
         break;
-    case 8:
+    case QTYPE_DLC01:
         BSFixedString_operator_assign(&name, TESTrackedEvents_strDLC01QuestsCompleted);
         break;
     }
 
-    if (arg->pQuest->data_ucQuestType != 6 && arg->eStatus == 0) {
+    if (arg->pQuest->data_ucQuestType != QTYPE_MISCELLANEOUS && arg->eStatus == 0) {
         if (BSFixedString_QLength(&name))
             MiscStatManager_Increment(&name, true);
         MiscStatManager_Increment(&TESTrackedEvents_strQuestsCompleted, true);

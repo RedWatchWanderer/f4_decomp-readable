@@ -23,6 +23,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
 #include "types/ScrapHeap.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c4ec30  game/magic/ActiveEffect.cpp:1077
 namespace ns_ActiveEffect_Restart {
@@ -247,9 +248,9 @@ void ActiveEffect::Restart()
 
     bool bcurrentlyDualCast = spcaster->GetIsDualCasting();
     if (bcurrentlyDualCast)
-        uiFlags |= 0x1000;
+        uiFlags |= ::ActiveEffect::DUAL_CAST;
     else
-        uiFlags &= ~0x1000u;
+        uiFlags &= ~::ActiveEffect::DUAL_CAST;
 
     if (bcurrentlyDualCast != bWasDualCast)
     {
@@ -1186,7 +1187,7 @@ void ActiveEffect::DoStandardCustomSkillUsage(float afSecondsElapsed)
             if (spcaster)
                 spcaster->UseSkill(data.pSkill, data.fMagnitude, pSpell);
             // Mark the effect as having given its custom skill use.
-            uiFlags |= 0x80000;
+            uiFlags |= ::ActiveEffect::CUSTOM_SKILL_USE_FLAG;
         }
     }
 }

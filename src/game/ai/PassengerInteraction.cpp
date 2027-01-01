@@ -40,6 +40,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/PassengerInteraction.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409c54e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PassengerInteraction_lambda_3917b636_operator_call {
@@ -115,7 +116,7 @@ class PassengerInteraction;
 
 unsigned int PassengerInteraction_QInteractMethod(const PassengerInteraction*)
 {
-    return 0x1u;
+    return RefrInteraction::PASSENGER_MOUNT;
 }
 }   // namespace ns_PassengerInteraction_QInteractMethod
 
@@ -216,7 +217,7 @@ bool TESObjectREFR::PassengerInteraction_ActorsGettingOnOrOff()
     Found* pinteractionExtra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
-        pinteractionExtra = BaseExtraList_GetExtraData(t->entries, 0xa9);
+        pinteractionExtra = BaseExtraList_GetExtraData(t->entries, EXTRA_ACTOR_INTERACTION);
     }
     bool result = false;
     if (pinteractionExtra)
@@ -320,7 +321,7 @@ ExtraData* PassengerInteraction_GetInteractionExtra(const TESObjectREFR& arMount
     ObjectData* data = arMount.spExtraList;
     ReadScope scope;
     scope.Enter(&data->extras.lock);
-    ExtraData* record = BaseExtraList_GetExtraData(&data->extras, 0xa9);
+    ExtraData* record = BaseExtraList_GetExtraData(&data->extras, EXTRA_ACTOR_INTERACTION);
     scope.Leave();
     return record;
 }
@@ -1570,7 +1571,7 @@ static inline TESForm* CastKeyword(TESForm* form)
 {
     if (!form)
         return 0;
-    return form->cFormType == 4 ? form : 0;
+    return form->cFormType == KYWD_ID ? form : 0;
 }
 
 unsigned int Lambda::PassengerInteraction_lambda_e3bec4de_operator_call(const SmartPtr& arspParent) const
@@ -1638,7 +1639,7 @@ unsigned int Lambda::PassengerInteraction_lambda_6e953b57_operator_call(const Sm
 {
     unsigned int result = 1;
     TESForm* pattachkeywordform = TESForm_GetFormByEditorID_BSFixedString(&arspParent->editorID);
-    if (pattachkeywordform && pattachkeywordform->cFormType == 4 && owner->keywords.HasKeyword(pattachkeywordform, 0))
+    if (pattachkeywordform && pattachkeywordform->cFormType == KYWD_ID && owner->keywords.HasKeyword(pattachkeywordform, 0))
     {
         *form = pattachkeywordform;
         result = 0;
@@ -2765,7 +2766,7 @@ void PassengerInteraction_ForEachPassengerInteraction_lambda_1b8b37b0(TESObjectR
     ExtraData* extra = reference->GetExtraData();
     ReadAccess access;
     access.Enter(&extra->lock);
-    ExtraArrayRecord* record = BaseExtraList_GetExtraData(&extra->records, 0xa9);
+    ExtraArrayRecord* record = BaseExtraList_GetExtraData(&extra->records, EXTRA_ACTOR_INTERACTION);
     access.Leave();
 
     if (record)

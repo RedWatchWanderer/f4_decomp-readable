@@ -83,6 +83,7 @@
 #include "enums/ACTOR_COMBAT_STATE.h"
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -2145,7 +2146,7 @@ int CombatGroup_ForEachMemberT_lambda_509375cc(void *object, void *value, int mo
 
 bool CombatGroup_IsLoaded(void *object) {
   void *value;
-  return CombatGroup_ForEachMemberT_lambda_509375cc(object, &value, 0) == 0;
+  return CombatGroup_ForEachMemberT_lambda_509375cc(object, &value, 0) == BSContainer::Stop;
 }
 
 // @f4 0x141026d20  game/ai/combat/CombatGroup.cpp:1276
@@ -3243,7 +3244,7 @@ void CombatGroup::NotifyMemberAttacked(Actor* apMember, Actor* apAttacker)
     *pT = fTimer;
 
     if (uiSearchCount > 0) {
-        CombatGroup_AddSearchLocation(this, apAttacker, &pcombatTarget->AttackLoc, 3, fCombatSearchLocationAttackHitRadius_uValue_str, -FLT_MAX);
+        CombatGroup_AddSearchLocation(this, apAttacker, &pcombatTarget->AttackLoc, CombatSearchLocation::ATTACK_LOCATION, fCombatSearchLocationAttackHitRadius_uValue_str, -FLT_MAX);
     }
 }
 }   // namespace ns_CombatGroup_NotifyMemberAttacked
@@ -3445,7 +3446,7 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
       float fSP = apT[0]->fStealthPoints;
       target->fStealthPoints = !(fSP >= fCombatStealthPointKilledMaxValue_uValue_str) ? fSP : fCombatStealthPointKilledMaxValue_uValue_str;
       if (uiSearchCount > 0u)
-        CombatGroup_AddSearchLocation(this, apAttacker, target->LastAttackLocation, 3,
+        CombatGroup_AddSearchLocation(this, apAttacker, target->LastAttackLocation, CombatSearchLocation::ATTACK_LOCATION,
                       fCombatSearchLocationAttackKilledRadius_uValue_str, -FLT_MAX);
     }
   }
@@ -3480,7 +3481,7 @@ void CombatGroup::NotifyMemberKilled(Actor *apMember, Actor *apAttacker) {
           float duration = BSRandom_Float(fCombatGroupMemberKilledGlanceTimeMin_uValue_str, fCombatGroupMemberKilledGlanceTimeMax_uValue_str);
           float delay = BSRandom_Float(fCombatGroupMemberKilledGlanceStartTimeMin_uValue_str, fCombatGroupMemberKilledGlanceStartTimeMax_uValue_str);
           glance = memory->CombatViewControllerGlance_ctor(
-              item.actor->GetCombatController(), 4,
+              item.actor->GetCombatController(), CombatViewController::VERY_HIGH,
               RefHandle(apMember->GetActorHandle().value), delay, duration);
         } else
           glance = 0;
@@ -4045,7 +4046,7 @@ bool CombatGroup_IsPointInMemberAimCone(void* object, void* arPoint, float afFOV
     CallArgs args;
     args.handle = arPoint;
     args.floatPtr = &afFOV;
-    return CombatGroup_ForEachActiveMemberT_lambda_5a3e80a7(object, &args, 0) == 0;
+    return CombatGroup_ForEachActiveMemberT_lambda_5a3e80a7(object, &args, 0) == BSContainer::Stop;
 }
 }   // namespace ns_CombatGroup_IsPointInMemberAimCone
 
@@ -4065,7 +4066,7 @@ bool CombatGroup_IsPointInMemberViewCone(void* object, void* arPoint, float afFO
     CallArgs args;
     args.handle = arPoint;
     args.floatPtr = &afFOV;
-    return CombatGroup_ForEachActiveMemberT_lambda_1bf19838(object, &args, 0) == 0;
+    return CombatGroup_ForEachActiveMemberT_lambda_1bf19838(object, &args, 0) == BSContainer::Stop;
 }
 }   // namespace ns_CombatGroup_IsPointInMemberViewCone
 
@@ -4085,7 +4086,7 @@ bool CombatGroup_IsPointInMemberHeadingCone(void* object, void* arPoint, float a
     CallArgs args;
     args.handle = arPoint;
     args.floatPtr = &afFOV;
-    return CombatGroup_ForEachActiveMemberT_lambda_6fa026e4(object, &args, 0) == 0;
+    return CombatGroup_ForEachActiveMemberT_lambda_6fa026e4(object, &args, 0) == BSContainer::Stop;
 }
 }   // namespace ns_CombatGroup_IsPointInMemberHeadingCone
 
@@ -5296,7 +5297,7 @@ void CombatGroup_AddDetectionListenerForMember(void* a_object, void* a_target);
 // A callback of four arguments: runs CombatGroup_AddDetectionListenerForMember on the first two only when the fourth is zero.
 void CombatGroup_ChangeMemberProcessLevel(void* a_object, void* apMember, void* aeOldLevel, int aeNewLevel)
 {
-	if (aeNewLevel == 0)
+	if (aeNewLevel == PROCESS_TYPE_HIGH)
 		CombatGroup_AddDetectionListenerForMember(a_object, apMember);
 }
 
@@ -5794,7 +5795,7 @@ void CombatGroup::AddDetectionListenerForMember(Actor* apMember) const
     Actor* m_pObject;
     BSHandleRefObject* pHandleRefObject;
 
-    if (Actor_GetProcessLevel(apMember) == 0)
+    if (Actor_GetProcessLevel(apMember) == PROCESS_TYPE_HIGH)
     {
         for (i = 0; i < TargetArray.base.size; ++i)
         {
@@ -5867,7 +5868,7 @@ void CombatGroup::AddDetectionListenerForTarget(Actor* apTarget) const
         spmember.pObject = member;
         if (member)
         {
-            if (Actor_GetProcessLevel(member) == 0)
+            if (Actor_GetProcessLevel(member) == PROCESS_TYPE_HIGH)
                 Actor_AddDetectionListener(member, apTarget, listener, DETECTION_PRIORITY_NORMAL);
             HandleRefObject* ref = &member->handleRef;
             long newRefCount = _InterlockedDecrement(&ref->refCount);

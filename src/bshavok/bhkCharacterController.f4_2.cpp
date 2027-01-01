@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141d9ab20  bshavok/bhkCharacterController.cpp:2572
 #pragma push_macro("g_vectorfConstants")
@@ -129,7 +130,7 @@ public:
     reset();
   }
   void reset() {
-    m_hit.m_queryType = 0;
+    m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hit.m_hitResult = 0;
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
     m_hit.m_position.setZero();

@@ -25,6 +25,7 @@
 #include "types/PACK_TARG_FILE_ALT.h"
 #include "types/PACK_TARG_FILE.h"
 #include "enums/BSContainer.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x1406b1110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
@@ -495,7 +496,7 @@ void BGSPackageDataRef_RemapInterruptData(Object* apThis, unsigned int aeTargetD
 	unsigned int u103 = PackageTarget_GetTargInterruptData(apThis->u10);
 	if ((unsigned int)u103 == (unsigned int)aeTargetData)
 	{
-	PackageTarget_SetTargType(apThis->u10, 0);
+	PackageTarget_SetTargType(apThis->u10, PTT_REFERENCE);
 	unsigned __int64 u104 = apThis->u10;
 	kLocal8.u0 = ahRef->u0;
 	PackageTarget_SetTargReference_BSPointerHandle(u104, &kLocal8);

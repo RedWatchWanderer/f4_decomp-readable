@@ -321,7 +321,7 @@ void SleepEventHandler::DumpEventInformationToLog(void* apLinePrefix, uint64_t a
     BSFixedString* str = reinterpret_cast<BSFixedString*>(&cached.strSlot);
     BSFixedString_ctor(str);
 
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &cached, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &cached, BSScript::ErrorLogger::ERR_INFO);
     str->~BSFixedString();
     BSScript_ICachedErrorMessage_dtor(&cached);
 

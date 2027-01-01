@@ -34,6 +34,7 @@ enum PACK_LOC_TYPE { PACK_LOC_TYPE_3 = 3 };
 enum PROCESS_TYPE { PROCESS_TYPE_3 = 3 };
 
 #include "NiPointer.h"
+#include "enums/PTYPE.h"
 
 
 template<class Handle> class BSPointerHandleManager;
@@ -899,7 +900,7 @@ void AIProcess::UpdateLow(Actor* apActor)
             case 16:
                 if (pTarget && pTarget != pPlayer)
                 {
-                    TESObjectREFR* pReference = (pTarget->cFormType == 0x41) ? pTarget : 0;
+                    TESObjectREFR* pReference = (pTarget->cFormType == ACHR_ID) ? pTarget : 0;
                     if (pReference)
                         CreateFollowforEscort(apActor, CurrentPackage.pPackage);
                 }
@@ -917,7 +918,7 @@ void AIProcess::UpdateLow(Actor* apActor)
             case 48:
                 if (pTarget)
                 {
-                    TESObjectREFR* pReference = (pTarget->cFormType == 0x41) ? pTarget : 0;
+                    TESObjectREFR* pReference = (pTarget->cFormType == ACHR_ID) ? pTarget : 0;
                     if (pReference)
                     {
                         NiPointer<TESObjectREFR> spReference(pReference);
@@ -969,9 +970,9 @@ void AIProcess::UpdateLow(Actor* apActor)
                     }
                     break;
                 }
-                if (pPackage->PackData_cPackType == 0x1c)
+                if (pPackage->PackData_cPackType == PTYPE_IN_GAME_DIALOGUE)
                     break;
-                if (pPackage->PackData_cPackType == 1)
+                if (pPackage->PackData_cPackType == PTYPE_FOLLOW)
                 {
                     int iValue = pPackage->pPackTarg->GetTargValue();
                     if (!(apActor->GetDistanceSqFromReference(pTarget, false, false, true) > (float)iValue * (float)iValue))

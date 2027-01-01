@@ -58,6 +58,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatBehaviorTree.h"
+#include "types/CombatAnimation.h"
 
 // @f4 0x1411649e0  game/ai/combat/CombatBehaviorMelee.cpp:176
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2591,7 +2592,7 @@ void CombatBehaviorAttack::Exit()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController::GetCurrentCombatController()->GetAttacker());
     if (spattacker && pAttackData && pAttackData->spAttackData->QFlag20() && spattacker->GetFlags1Bits25()) {
-        CombatAnimation::Execute(spattacker, static_cast<CombatAnimation::ANIM>(4), ActionInput::Data());
+        CombatAnimation::Execute(spattacker, static_cast<CombatAnimation::ANIM>(::CombatAnimation::STOP_ATTACK), ActionInput::Data());
     }
 }
 }   // namespace ns_CombatBehaviorAttack_Exit

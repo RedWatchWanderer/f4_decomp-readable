@@ -864,7 +864,7 @@ public:
   void AtReference() {
     BGSProcedurePatrolExecState *current = pExecState;
     current->pPatrolData->fCurrentTimeAtReference = 0;
-    current->pPatrolData->eState = 3;
+    current->pPatrolData->eState = ::PatrolActorPackageData::PATROL_STATE_AT_REF;
   }
 };
 class BGSProcedurePatrol {
@@ -1236,7 +1236,7 @@ float BGSProcedurePatrol::AtRefLow(BGSProcessContext &arContext,
     if (href == hnewRef) {
       PatrolExecState &exec = arContext.rExecState;
       exec.data->fCurrentTimeAtReference = 0;
-      exec.data->eState = 3;
+      exec.data->eState = ::PatrolActorPackageData::PATROL_STATE_AT_REF;
       if (wait <= 0)
         remaining = 0;
     } else
@@ -1333,7 +1333,7 @@ float BGSProcedurePatrolExecState::GetPatrolPointRadius()
     if (refr)
     {
         TESBoundObject* base = refr->baseObject;
-        if (base->cFormType == 0x31)
+        if (base->cFormType == IDLM_ID)
             fradius = BSPathingRequest_fDefaultActorRadiusC;
         else if (fradius == 0.0f || base->IsHeadingMarker())
         {

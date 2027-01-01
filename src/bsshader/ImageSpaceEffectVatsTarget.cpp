@@ -10,6 +10,7 @@
 #include "types/ImageSpaceEffectVatsTarget.h"
 #include "types/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x142833a40  bsshader/ImageSpaceEffectVatsTarget.cpp:32
 struct Object
@@ -166,7 +167,7 @@ struct ImageSpaceEffectVatsTarget {
 };
 
 bool ImageSpaceEffectVatsTarget::ImageSpaceEffectVatsTarget_UpdateParams() {
-    ImageSpaceTexture_SetFilterMode(holder->source, 1);
+    ImageSpaceTexture_SetFilterMode(holder->source, BSGraphics::TEXTURE_FILTER_MODE_BILERP);
     void* stage = *pEffectParamList_m_pBase;
     int uidest = ImageSpaceTexture_GetRenderTarget(holder->mode);
     float one = 1.0f;

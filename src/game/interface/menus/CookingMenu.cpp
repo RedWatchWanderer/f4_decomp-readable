@@ -1718,7 +1718,7 @@ struct lambda_c5bc5cb9f6b409596c335538c40e21a3 {
 void BGSTypedKeywordValueArray9::ForEachKeyword(const lambda_c5bc5cb9f6b409596c335538c40e21a3& aFunc) const {
     const BGSTypedKeywordValueArray9* self = this;
     for (uint32_t i = 0; i < self->uiSize; ++i) {
-        BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(9), self->pArray[i]);
+        BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter), self->pArray[i]);
 
         KeywordArray* array = &(*aFunc.target)->SlotObjects;
         void* baseVtable = BSTArrayBase_IAllocatorFunctor_vftable;

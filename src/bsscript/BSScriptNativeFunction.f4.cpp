@@ -3,6 +3,7 @@
 #include <new>
 #include "shared/Scratch.h"
 #include "BSFixedString.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x14270d440  bsscript/BSScriptNativeFunction.cpp:124
 namespace ns_BSScript_NF_util_NativeFunctionBase_GetVarNameForStackIndex {
@@ -220,7 +221,7 @@ public:
     }
 
     // True when the value is a boolean that is set.
-    bool IsTrue() const { return BSScript_TypeInfo_GetRawType(&VarType) == 5 ? uiValue != 0 : false; }
+    bool IsTrue() const { return BSScript_TypeInfo_GetRawType(&VarType) == ::BSScript::TypeInfo_RawType::BOOL ? uiValue != 0 : false; }
 
     TypeInfo VarType;
     uint64_t uiValue;

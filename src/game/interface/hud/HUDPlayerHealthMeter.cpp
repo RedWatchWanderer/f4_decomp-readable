@@ -22,6 +22,7 @@
 #include "shared/BSTValueRequestEvent.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/HUDMeterType.h"
 
 // @f4 0x140a816a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDPlayerHealthMeter_lambda_3917b636_operator_call {
@@ -164,7 +165,7 @@ HUDPlayerHealthMeter::HUDPlayerHealthMeter(const GFxValue* arFlashObject, const 
     BSTValueEventSink_CurrentRadsPercentOfLethal_ctor(radsPercentOfLethal);
     HUDMeterBase_SetLabel(this, "$HP", false);
 
-    eHUDMeterType = 4;
+    eHUDMeterType = HEALTH;
     BSGFxObject_SetMemberFloat(&this->radsBar.object, "Percent", 0.0);
 
     ShaderFXArray* array = &shaderFXObjects;

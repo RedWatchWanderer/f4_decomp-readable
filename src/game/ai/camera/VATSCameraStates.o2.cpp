@@ -51,7 +51,7 @@ bool GetBoundValues(const TESObjectREFR& arRefr, NiPoint3& arCenter, float& arMa
 {
     const float unitsPerMeter = 69.99125f;
     const float margin = 30.0f;
-    const Actor* pactor = arRefr.cFormType == 0x41 ? static_cast<const Actor*>(&arRefr) : 0;
+    const Actor* pactor = arRefr.cFormType == ACHR_ID ? static_cast<const Actor*>(&arRefr) : 0;
     AIProcess* paiProcess = pactor ? getProcess(*pactor) : 0;
     if (paiProcess) {
         bhkNPCollisionObject* pposeBound = AIProcess_GetPoseBound(paiProcess);

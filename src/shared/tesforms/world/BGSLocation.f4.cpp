@@ -41,6 +41,7 @@
 #include "types/Calendar.h"
 #include "types/BGSListForm.h"
 #include "types/OverrideData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14037eb30  shared/tesforms/world/BGSLocation.cpp:730
 namespace ns_BGSLocation_InitItemImpl {
@@ -2183,7 +2184,7 @@ public:
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
-inline Actor* ToActor(TESForm* apForm) { return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0; }
+inline Actor* ToActor(TESForm* apForm) { return apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : 0; }
 
 // src: PC_PDB_2019 0x140382bb0
 bool IsRefMetaDataDead(unsigned int auiRefID, const SpecialRefMetaData& arMetaData)
@@ -2685,7 +2686,7 @@ void TESObjectREFR::ForEachLocRefType(LocRefFunctor* arFunc) {
     BSExtraData* data;
     {
         BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
-        data = extra->list.GetExtraData(0x8b);
+        data = extra->list.GetExtraData(EXTRA_LOCATIONREFTYPE);
     }
     if (data) {
         BSTArray_ForEach_lambda_05377137(data->unk18, arFunc);
@@ -3090,7 +3091,7 @@ public:
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
-inline Actor* ToActor(TESForm* apForm) { return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0; }
+inline Actor* ToActor(TESForm* apForm) { return apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : 0; }
 
 // @f4-second-body 0x140382bb0
 inline bool IsRefMetaDataDead(unsigned int auiRefID, const SpecialRefMetaData& arMetaData)

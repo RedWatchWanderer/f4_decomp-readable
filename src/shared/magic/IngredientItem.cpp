@@ -29,6 +29,8 @@
 #include "types/TESWeightForm.h"
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140074fe0  bsmain/Setting.h:704
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -2453,7 +2455,7 @@ unsigned int IngredientItem_GetDataSize(const IngredientItem*)
 
 // @f4 0x140076f70  shared/magic/IngredientItem.h:95
 // Returns zero.
-int IngredientItem_GetDelivery() { return 0; }
+int IngredientItem_GetDelivery() { return MagicSystem::SELF; }
 
 // @f4 0x140076f80  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormID {
@@ -2463,7 +2465,7 @@ enum class ENUM_FORM_ID;
 // src: IngredientItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetIngredientItemFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x21);
+    return static_cast<ENUM_FORM_ID>(INGR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_IngredientItem_33_GetFormID
 
@@ -2586,7 +2588,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: IngredientItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetIngredientItemFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectCategory
 
@@ -2610,7 +2612,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, IngredientItem factory object-type template argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(5);
+    return static_cast<OBJECT_TYPE>(OBJECT_INGREDIENT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType
 
@@ -2666,7 +2668,7 @@ class IngredientItem;
 
 unsigned int IngredientItem_GetSpellType(const IngredientItem*)
 {
-    return 0x8u;
+    return MagicSystem::WORTCRAFT;
 }
 
 // @f4 0x140077120  bscore/BSTScatterTable.h:1634

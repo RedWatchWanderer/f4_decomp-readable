@@ -5,6 +5,9 @@
 #include "shared/ConstructedObject.h"
 #include "shared/Matrix3x4.h"
 #include "shared/ObjectSlot.h"
+#include "enums/Scaleform_Render_TreeText_VAlignment.h"
+#include "types/Scaleform_Render_ContextImpl_EntryData.h"
+#include "types/Scaleform_Render_Text_DocView.h"
 
 // @f4 0x1423f1750  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_TreeText {
@@ -258,7 +261,7 @@ void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(NodeData*, unsigned int);
 
 NodeData* Scaleform_Render_TreeText_NodeData_ctor_2(NodeData* apThis)
 {
-	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, 5);
+	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, Scaleform::Render::ContextImpl::EntryData::ET_Text);
 	apThis->p0 = Scaleform_Render_TreeText_NodeData_vftable;
 	apThis->u90 = 0;
 	apThis->u98 = 0;
@@ -1129,9 +1132,9 @@ uint32_t TreeText::GetVAlignment() {
     if (s) {
         switch ((s->flags >> 2) & 3) {
         case 2:
-            return 2;
+            return Scaleform::Render::TreeText_VAlignment::VAlign_Bottom;
         case 3:
-            return 1;
+            return Scaleform::Render::TreeText_VAlignment::VAlign_Center;
         }
     }
     return 0;
@@ -1545,7 +1548,7 @@ extern "C" void Scaleform_Render_TreeText_SetBounds(TreeText* self, void* r)
     void* entry = *reinterpret_cast<void**>(table + static_cast<uint64_t>(ecx) * 8 + 0x28);
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(entry) + 0x90);
     if (target != nullptr) {
-        Scaleform_Render_Text_DocView_SetViewRect(target, r, 1);
+        Scaleform_Render_Text_DocView_SetViewRect(target, r, Scaleform::Render::Text::DocView::UseExternally);
     }
     uint8_t* obj = static_cast<uint8_t*>(Scaleform_Render_ContextImpl_Entry_getWritableData(self, 0x400));
     obj[0xa0] |= 1;

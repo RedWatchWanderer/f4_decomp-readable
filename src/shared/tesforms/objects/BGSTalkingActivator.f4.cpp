@@ -114,7 +114,7 @@ bool BGSTalkingActivator::Activate(TESObjectREFR* apItemActivated, TESObjectREFR
         AIProcess_SetTarget(process, player, apItemActivated->GetHandle());
         AIProcess_SetGreetingTimer(pPlayer_2->GetCurrentProcess(), 2.0f);
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->b3rdPersonCameraReady = true;
-        if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_DIALOGUE_TYPE(pPlayer_2->GetCurrentProcess(), pPlayer_2, 7, subtype, apItemActivated, 0, false, false, false, false)) {
+        if (apActionRef && apActionRef == TESObjectREFR_pPlayerRefr && !AIProcess_ProcessGreet_DIALOGUE_TYPE(pPlayer_2->GetCurrentProcess(), pPlayer_2, DT_MISCELLANEOUS, subtype, apItemActivated, 0, false, false, false, false)) {
             apItemActivated->ops->SetDialogueWithPlayer(apItemActivated, true, false, 0);
             activated = true;
         } else {

@@ -71,6 +71,9 @@
 #include "types/MeanderSettingsData.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411d00a0  game/ai/combat/CombatPath.h:276
 namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover {
@@ -7012,7 +7015,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_0d7a2012(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_0d7a2012(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -7273,7 +7276,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_0d7a2012(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_0d7a2012(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -7869,7 +7872,7 @@ void CombatBehaviorTreeNodeEvaluateFunction<TExpression>::Update(CombatBehaviorT
     ContextEntry* pEntries = (pTable->flags & 0x80000000u) ? pTable->inlineEntries : pTable->pHeap;
     CombatBehaviorContextFlee* pContext = reinterpret_cast<CombatBehaviorContextFlee*>(pTable->base + pEntries[uiIndex].offset);
     if (!Expression.Evaluate(pContext))
-        apThread->eStatus = 1;
+        apThread->eStatus = ::CombatBehaviorThread::FAILED;
     if (pCurrentNode == apThread->pCurrentNode)
         apThread->Ascend();
 }
@@ -8230,7 +8233,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatBeh
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -8267,7 +8270,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatBehaviorUs
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -8304,7 +8307,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -8341,7 +8344,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);

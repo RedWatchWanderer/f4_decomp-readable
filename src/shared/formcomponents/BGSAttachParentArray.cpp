@@ -440,7 +440,7 @@ void BGSAttachParentArray::Load(BSStreamer::ScrapStreamer& arStream, TESForm* ap
             TESForm::AddCompileIndex(uiid, pFile);
 
             TESForm* pform = TESForm::GetFormByNumericID(uiid);
-            if (!pform || pform->cFormType != 4)
+            if (!pform || pform->cFormType != KYWD_ID)
                 continue;
 
             SetParentGroupNumber((BGSKeyword*)pform, uinum);
@@ -1897,7 +1897,7 @@ template <> void BGSTypedKeywordValueArray<2>::LoadData(BSStreamer::ScrapStreame
       BGSTypedKeywordValue<2> &rValue = pArray[i];
       BGSKeyword *pKeyword = reinterpret_cast<BGSKeyword *>(static_cast<unsigned __int64>(uiid)); ResolveFormID(pKeyword, apOwner);
       if (pKeyword)
-        rValue.usIndex = BGSKeyword::GetIndexForTypedKeyword(pKeyword, static_cast<BGSKeyword::KeywordType>(2));
+        rValue.usIndex = BGSKeyword::GetIndexForTypedKeyword(pKeyword, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::AttachPoint));
     }
   }
 }

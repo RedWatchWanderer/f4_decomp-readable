@@ -12,6 +12,7 @@
 #include <cmath>
 #include <cstdint>
 #include "NiPoint3.h"
+#include "enums/Umbra_Query_ErrorCode.h"
 
 // @f4 0x1428a79b0
 namespace ns_Umbra_ImpShadowCuller_ctor {
@@ -135,7 +136,7 @@ void Umbra_ImpReceiverMaskBuffer_init(unsigned __int64, void*, Object*);
 unsigned int Umbra_ImpShadowCuller_getBuffer(Object* apThis, unsigned __int64 auiArg1)
 {
 	Umbra_ImpReceiverMaskBuffer_init(auiArg1, &apThis->kf0, apThis);
-	return 0;
+	return Umbra::Query_ErrorCode::ERROR_OK;
 }
 }   // namespace ns_Umbra_ImpShadowCuller_getBuffer
 

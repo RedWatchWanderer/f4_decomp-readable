@@ -11,6 +11,13 @@ namespace Scaleform { namespace Render { namespace D3D1x {
 class MeshBuffer : public Scaleform::Render::MeshBuffer
 {
 public:
+    // src: PC_PDB_2019
+    enum BufferType
+    {
+        Buffer_Vertex,
+        Buffer_Index,
+    };
+
     virtual ~MeshBuffer();
     virtual bool allocBuffer(ID3D11Device *);
     virtual bool DoLock(ID3D11DeviceContext *);

@@ -1635,7 +1635,7 @@ public:
 bool CombatController::CheckValidTarget(TESObjectREFR& arRef) const
 {
     bool bValid = false;
-    Actor* pActor = arRef.cFormType == 0x41 ? static_cast<Actor*>(&arRef) : 0;
+    Actor* pActor = arRef.cFormType == ACHR_ID ? static_cast<Actor*>(&arRef) : 0;
     if (pActor)
     {
         if (pCombatGroup)
@@ -1785,7 +1785,7 @@ void CombatController::FirstUpdate() {
       int topic = bdetected ? 0x42 : (CombatGroup_GetTargetObserved(pCombatGroup, sptarget.actor) ? 0x43 : 0x41);
       CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, this, 5, topic, true, -1.0f);
     }
-    Actor_NotifyCombatStateChanged(spattacker.actor, bdetected ? 1 : 2);
+    Actor_NotifyCombatStateChanged(spattacker.actor, bdetected ? ACTOR_COMBAT_STATE_COMBAT : ACTOR_COMBAT_STATE_SEARCHING);
   }
 }
 }   // namespace ns_CombatController_FirstUpdate

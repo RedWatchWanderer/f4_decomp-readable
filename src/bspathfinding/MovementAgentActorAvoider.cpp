@@ -27,6 +27,7 @@
 #include "types/MovementPathManagerUpdateData.h"
 #include "types/MovementPathManagerAgentReturnData.h"
 #include "types/ScrapHeap.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x142543b50  bspathfinding/MovementAgentActorAvoider.cpp:76
 namespace ns_IMovementQueryActorAvoidance_dtor {
@@ -353,7 +354,7 @@ void BSPathingRequest_RemoveAvoidNodes(RenderResource* resource, uint32_t state)
 void MovementAgentActorAvoider_SetNewPath(ResourceBinding* binding, const ResourcePtr& source)
 {
     binding->current.Assign(source.resource);
-    BSPathingRequest_RemoveAvoidNodes(binding->current.resource, 2);
+    BSPathingRequest_RemoveAvoidNodes(binding->current.resource, BSPathingAvoidNode::AVOID_NODE_SPHERE_ACTOR);
 }
 
 // @f4 0x142544060  bspathfinding/MovementAgentActorAvoider.cpp:346

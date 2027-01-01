@@ -48,6 +48,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141336580  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptMenuEventHandler_lambda_3917b636_operator_call {
@@ -1308,7 +1310,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         bool b1 = *src.f10;
         Variable tmp(TypeInfo(5));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 5) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
         }
         tmp.Swap(arArgs.data[1]);
@@ -1723,7 +1725,7 @@ int Object2::BGSGameScriptMenuEventHandler_lambda_f9f22f9d_operator_call(Object*
             tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_vftable;
             tmp.m8 = &tmp2.m8;
             BSFixedString_ctor(&tmp2.m0);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value2, &tmp, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value2, &tmp, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor(&tmp2.m0);
             BSScript_ICachedErrorMessage_dtor(&tmp);
         }
@@ -2389,7 +2391,7 @@ int BGSGameScriptMenuEventHandler_lambda_ff8660c1_operator_call(RefHolder* apArg
             frame.error.vt = BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_vftable;
             frame.error.context = &frame.context;
             BSFixedString_ctor(&frame.text);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &frame.error, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &frame.error, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor(&frame.text);
             BSScript_ICachedErrorMessage_dtor(&frame.error);
         }
@@ -4788,7 +4790,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_641fe83a(EntryPool* a_pool, Entry* c
 // Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_lambda_641fe83a.
 bool PoolOwner::GameScript_SaveSet_lambda_641fe83a(void* aCompareFunctor, void* aSaveKeyFunctor, BSStorage* arStorage)
 {
-	bool bretVal = arStorage->Write(pool.FreeCount()) == 0;
+	bool bretVal = arStorage->Write(pool.FreeCount()) == BSStorageDefs::NONE;
 	if (bretVal)
 		BSTScatterTableBase_ForEachImpl_lambda_641fe83a(&pool, static_cast<Entry*>(aSaveKeyFunctor));
 	return bretVal;

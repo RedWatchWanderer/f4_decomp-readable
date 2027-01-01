@@ -318,9 +318,9 @@ const char* TESBipedModelForm_GetIcon(TESForm* apObj, TESObjectREFR* apRef)
         if (pownerNPC != 0)
             esex = TESActorBase_GetSex(pownerNPC);
         else
-            esex = 0;
-        if (BSFixedString_QLength(pbipedModel + 16 * ((__int64)esex + 9)) == 0 && esex == 1)
-            esex = 0;
+            esex = SEX_MALE;
+        if (BSFixedString_QLength(pbipedModel + 16 * ((__int64)esex + 9)) == 0 && esex == SEX_FEMALE)
+            esex = SEX_MALE;
         return BSFixedString_QString(pbipedModel + 16 * ((__int64)esex + 9));
     }
     return pbipedModel;
@@ -460,9 +460,9 @@ BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj,
     if (!apRef)
         return &pbipedModel->models[0];
     TESNPC* pownerNPC = apRef->TESObjectREFR_GetOwnerAsNPC();
-    int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : 0;
-    if (pbipedModel->models[esex].cModel.BSFixedString_QLength() == 0 && esex == 1)
-        esex = 0;
+    int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : SEX_MALE;
+    if (pbipedModel->models[esex].cModel.BSFixedString_QLength() == 0 && esex == SEX_FEMALE)
+        esex = SEX_MALE;
     return &pbipedModel->models[esex];
 }
 }   // namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm
@@ -522,8 +522,8 @@ inline const void *PreferredTextSlot(const void *object, int32_t index) {
 // src: reasoned — selects the preferred text slot with a fallback for an empty
 // alternate.
 const char *GetPreferredSlotText(const void *object, int32_t aeSex) {
-  if (!BSFixedString_QLength(PreferredTextSlot(object, aeSex)) && aeSex == 1)
-    aeSex = 0;
+  if (!BSFixedString_QLength(PreferredTextSlot(object, aeSex)) && aeSex == SEX_FEMALE)
+    aeSex = SEX_MALE;
   return BSFixedString_QString(PreferredTextSlot(object, aeSex));
 }
 

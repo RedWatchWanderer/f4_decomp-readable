@@ -30,6 +30,7 @@
 #include "types/BSIOStreamTraits.h"
 #include "types/LipSynchAnim.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1401d5180  shared/misc/LipSynchAnim.cpp:294
 namespace ns_LipSynchUtility_UpdateOldPhoneme {
@@ -3225,7 +3226,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1401d99c0
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         Queue.Push(apEntry);
     }
 }
@@ -4605,7 +4606,7 @@ uint32_t BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(uint
 uint32_t BSResource_EntryDB_LipSynchAnimDB_DBTraits_Request(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
     uint32_t eresult = BSResource_EntryDBBase_Request_LipSynchAnimDB_char_ID_LipSynchAnim(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (eresult == 6)
+    if (eresult == BSResource::EC_BUSY)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }

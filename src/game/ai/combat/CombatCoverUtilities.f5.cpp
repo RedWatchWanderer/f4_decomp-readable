@@ -33,6 +33,7 @@
 #include "types/CombatCoverEdge.h"
 #include "types/CombatBlackboard.h"
 #include "types/CombatCoverSegment.h"
+#include "enums/ACTOR_STANCE.h"
 
 // @f4 0x1410090e0  game/ai/combat/CombatCoverUtilities.cpp:530
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1761,10 +1762,10 @@ struct CombatCoverLocation : CombatObject {
   int eActorStance;
   bool isLow() const {
     switch (eActorStance) {
-    case 2:
-    case 3:
-    case 4:
-    case 5:
+    case STANCE_COVER_VERY_LOW:
+    case STANCE_COVER_LOW:
+    case STANCE_COVER_MID:
+    case STANCE_COVER_HIGH:
       return true;
     default:
       return false;

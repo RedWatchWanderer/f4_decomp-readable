@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "shared/RefBase.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1425ada40
 namespace ns_bnet_AsyncOperationProxy_ctor {
@@ -303,6 +304,6 @@ struct AsyncOperationProxy
 uint64_t AsyncOperationProxy::GetTerminationState()
 {
     if (IsValid())
-        return 0x1000000000006ULL;
+        return bnet::InProgress;
     return *bnet_impl_Observer_GetTerminationState();
 }

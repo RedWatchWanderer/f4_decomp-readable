@@ -8,6 +8,7 @@
 #include "types/Calendar.h"
 #include "types/DoorTeleportData.h"
 #include "types/HighProcessData.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140e80ba0  game/ai/AIProcess_MiddleHigh.cpp:7895
 class AIProcess;
@@ -85,7 +86,7 @@ public:
   TESWorldSpace *GetWorldspace();
   bool ActivateRef(TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount, bool abDefaultProcessingOnly, bool abFromScript,
                    bool abLooping);
-  Actor *AsActor() { return cFormType == 0x41 ? (Actor *)this : 0; }
+  Actor *AsActor() { return cFormType == ACHR_ID ? (Actor *)this : 0; }
   bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
   TESObjectCELL *GetParentCell() const { return pParentCell; }
   TESBoundObject *GetObjectReference() const { return pObjectReference; }
@@ -213,7 +214,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
     SetActionHeadTrackTarget(apActor, pref);
     return true;
   }
-  if (pPack->cPackType == 9 && !pPack->IsInRange(apActor, 300))
+  if (pPack->cPackType == PTYPE_AMBUSH && !pPack->IsInRange(apActor, 300))
     AddToProcedureIndexRunning(apActor, -1);
 
   bool bAtTarget = false;
@@ -291,7 +292,7 @@ bool AIProcess::ProcessActivate_MiddleHigh(Actor *apActor, bool abInterateindex)
   }
 
   Actor_IsPathingComplete(apActor);
-  if (CurrentPackage.pPackage->cPackType == 0x1c && Actor_DidPathingFail(apActor)) {
+  if (CurrentPackage.pPackage->cPackType == PTYPE_IN_GAME_DIALOGUE && Actor_DidPathingFail(apActor)) {
     apActor->PathingFailed();
     return false;
   }

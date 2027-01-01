@@ -63,6 +63,7 @@
 #include "types/TESModel.h"
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1402f1550  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -516,7 +517,7 @@ inline void InitializeModel(Model* model)
 inline void ApplyConfig(Mod* mod, const AttachmentConfig* config)
 {
     mod->data.rank = 0;
-    mod->form.cFormType = 0x90;
+    mod->form.cFormType = OMOD_ID;
     BGSMod_Attachment_Mod_Set(mod, config);
 }
 
@@ -756,7 +757,7 @@ bool BGSMod::Attachment::Mod::CanBeUsedOnForm(TESForm* apForm, const ExtraDataLi
         if (busable) {
             if (BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::kKeywordType_ModAssociation, pAttachPoint.usKeywordIndex) && apForm) {
                 const BGSObjectInstanceExtra* pObjInst =
-                    static_cast<const BGSObjectInstanceExtra*>(arExtra.GetExtraData(0x35));
+                    static_cast<const BGSObjectInstanceExtra*>(arExtra.GetExtraData(EXTRA_OBJECTINSTANCE));
                 BGSAttachParentArray* pAttachParents =
                     static_cast<BGSAttachParentArray*>(TESForm_GetFormComponent_2(apForm, 0x41505041));
                 if (pAttachParents &&
@@ -1573,7 +1574,7 @@ void Mod::ClearData()
     bOptional = false;
     bChildrenExclusive = false;
     pAttachPoint.usIndex = 0xffff;
-    cTargetFormType = 0;
+    cTargetFormType = NO_FORM;
     cMaxRank = 0;
     cLvlsPerTierScaledOffset = 0;
     cPriority = 0;
@@ -2155,10 +2156,10 @@ unsigned char BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(const TESBo
         TESForm** pEnd = pKeywordList->ArrayOfForms.end();
         for (; pIt != pEnd; ++pIt, ++uiIndex) {
             TESForm* pForm = *pIt;
-            if (pForm && pForm->cFormType == 4) {
+            if (pForm && pForm->cFormType == KYWD_ID) {
                 BGSKeyword* pKeyword = static_cast<BGSKeyword*>(pForm);
                 TESForm* pGlobalForm = pGlobalList->GetItemAtIndex(uiIndex);
-                if (pGlobalForm && pGlobalForm->cFormType == 0xB) {
+                if (pGlobalForm && pGlobalForm->cFormType == GLOB_ID) {
                     if (pKeywordForm && pKeywordForm->HasKeyword(pKeyword, NULL)) {
                         uiRank += static_cast<int>(static_cast<TESGlobal*>(pGlobalForm)->fValue);
                     } else if (arMod.FilterKeywords.HasKeyword(pKeyword)) {
@@ -3667,7 +3668,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::BGSMod_Object_lambda_93c84ac3_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -5967,7 +5968,7 @@ void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
 void BGSTypedKeywordValue_4_GetKeyword(Object* apThis)
 {
-	BGSKeyword_GetTypedKeywordByIndex(4, apThis->u0);
+	BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::InstantiationFilter, apThis->u0);
 }
 }   // namespace ns_BGSTypedKeywordValue_4_GetKeyword
 
@@ -5984,7 +5985,7 @@ void BGSKeyword_GetTypedKeywordByIndex(unsigned int, unsigned int);
 
 void BGSTypedKeywordValue_5_GetKeyword(Object* apThis)
 {
-	BGSKeyword_GetTypedKeywordByIndex(5, apThis->u0);
+	BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::ModAssociation, apThis->u0);
 }
 }   // namespace ns_BGSTypedKeywordValue_5_GetKeyword
 

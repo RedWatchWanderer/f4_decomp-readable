@@ -23,6 +23,7 @@
 #include "NiPointer.h"
 #include "types/BGSTerrainVisibilityData.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1407cbca0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:92
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
@@ -2439,7 +2440,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1407ce170
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }

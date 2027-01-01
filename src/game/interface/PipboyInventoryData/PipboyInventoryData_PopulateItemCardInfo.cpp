@@ -559,7 +559,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
 
     switch (pobject->cFormType)
     {
-    case 0x30:
+    case ALCH_ID:
     {
         AlchemyItem* pitem = static_cast<AlchemyItem*>(pobject);
         float totalHPGain = 0.0f;
@@ -574,7 +574,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
             apData->CreateMember<float>(PipboyInventoryData_HPGainKeySC, totalHPGain);
         break;
     }
-    case 0x2c:
+    case AMMO_ID:
     {
         TESAmmo* pammo = static_cast<TESAmmo*>(pobject);
         if (pammo->keywords.HasKeyword(PowerArmor_GetBatteryKeyword(), 0))
@@ -592,7 +592,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         }
         break;
     }
-    case 0x2b:
+    case WEAP_ID:
     {
         TESObjectWEAP* pweapon = static_cast<TESObjectWEAP*>(pobject);
         BGSObjectInstanceT<TESObjectWEAP> weapInstance(itemInstance.pObject, itemInstance.spInstanceData.pPtr);
@@ -647,7 +647,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         FreeArray(itemDamageInfo);
         break;
     }
-    case 0x23:
+    case MISC_ID:
     {
         PipboyArray& componentArray = apData->CreateMember<PipboyArray>(PipboyInventoryData_ComponentsKeySC);
         TESObjectMISC::ComponentArray* pcomponents = static_cast<TESObjectMISC*>(pobject)->pComponents;
@@ -662,7 +662,7 @@ void PipboyInventoryData::PopulateItemCardInfo(const BGSInventoryItem* apInvento
         }
         break;
     }
-    case 0x1d:
+    case ARMO_ID:
     {
         TESObjectARMO* parmor = static_cast<TESObjectARMO*>(pobject);
         BSScrapArray<BSTTuple<unsigned int, float> > itemResistInfo;

@@ -259,7 +259,7 @@ void BGSMusicPaletteTrack_DoPlay(BGSMusicPaletteTrack* sequence)
             item->methods->Start(item);
         }
     }
-    sequence->eTrackStatus = 1;
+    sequence->eTrackStatus = BSIMusicTrack::MS_PLAYING;
 }
 }   // namespace ns_BGSMusicPaletteTrack_DoPlay
 
@@ -457,7 +457,7 @@ int BSTArray_BSIMusicTrack_BSTArrayHeapAllocator_ForEach_InitTrackFunctor(FormRe
             it->form = static_cast<FormWithSecondBase*>(form);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1404b71f0  shared/tesforms/gameplay/BGSMusicPaletteTrack.h:85
@@ -1042,7 +1042,7 @@ struct FinishFunctor_operator_call_Functor
 int32_t FinishFunctor_operator_call_Functor::FinishFunctor_operator_call(FinishFunctor_operator_call_Target** apTrack)
 {
     (*apTrack)->DoFinish(index, value);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1404b7bc0  shared/tesforms/gameplay/BGSMusicPaletteTrack.cpp:35

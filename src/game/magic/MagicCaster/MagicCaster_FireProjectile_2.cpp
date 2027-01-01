@@ -20,6 +20,7 @@ class MagicItem;
 class TESObjectCELL;
 #include <xmmintrin.h>
 #include "NiPoint3.h"
+#include "enums/BGSBodyPartDefs.h"
 
 class RefEx : public TESObjectREFR {
 public:
@@ -308,7 +309,7 @@ bool MagicCaster::FireProjectile(BGSProjectile *apProjectileBase,
   if (spprojectile.ptr && spprojectile.ptr->IsMine() && apPickData &&
       !apPickData->bPickFailed) {
     BGSMaterialType *pmat = Projectile_GetMaterialAtImpact_hknpCollisionResult(spprojectile.ptr, 0, arOrigin,
-                                              apPickData->npResult, 0, -1);
+                                              apPickData->npResult, 0, BGSBodyPartDefs::LIMB_NONE);
     unsigned id = pmat ? pmat->materialID : 0;
     const hkVector4f &normal = apPickData->npResult.normal;
     float nx = normal.getComponent(0).getReal();

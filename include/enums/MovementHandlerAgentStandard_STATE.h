@@ -1,0 +1,20 @@
+// MovementHandlerAgentStandard::STATE
+// src: PC_PDB_2019
+#pragma once
+
+namespace MovementHandlerAgentStandard_STATE
+{
+    enum STATE
+    {
+        SMOOTHING,
+        SMOOTHING_TURN_IN_PLACE_UNUSED,
+        PLAYING_ANIM,
+        WAITING_FOR_ANIM,
+        SMOOTHING_LOOKING_TO_ACTION_OR_GOAL,
+        SMOOTHING_WAITING_FOR_STOP,
+        SMOOTHING_RETURNING_FROM_ANIMATION,
+        SMOOTHING_TURN_IN_PLACE_RETURNING_FROM_ANIMATION_UNUSED,
+        PLAYING_OTHER_ANIM,
+        STATE_COUNT,
+    };
+}

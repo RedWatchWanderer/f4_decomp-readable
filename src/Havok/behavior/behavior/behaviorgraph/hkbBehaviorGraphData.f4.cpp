@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "types/hkbRoleAttribute.h"
 
 // @f4 0x1419af5b0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraphData.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
@@ -158,7 +159,7 @@ int hkbBehaviorGraphData::addCharacterProperty(const char *name, hkbVariableInfo
 {
   hkbVariableInfo info;
   info.m_type = type;
-  info.m_role.m_role = 0;
+  info.m_role.m_role = ::hkbRoleAttribute::ROLE_DEFAULT;
   info.m_role.m_flags = 0;
   m_stringData->m_characterPropertyNames.pushBack(name);
   const int index = m_characterPropertyInfos.getSize();

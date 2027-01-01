@@ -87,6 +87,9 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/ENUM_LOD_MULT.h"
 #include "NiAVObject.h"
+#include "enums/BSResource.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1409cb090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PowerArmor_lambda_3917b636_operator_call {
@@ -558,7 +561,7 @@ extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arA
     {
         void* slot = &arExtra->ExtraRWLock;
         BSReadWriteLock_LockForRead(slot);
-        bool flag = BaseExtraList_HasExtra(&arExtra->ExtraData_pHead, 0x25);
+        bool flag = BaseExtraList_HasExtra(&arExtra->ExtraData_pHead, EXTRA_HEALTH);
         if (slot)
             BSReadWriteLock_UnlockRead(slot);
         float value;
@@ -757,8 +760,8 @@ void HandleLeaveHigh(Actor &arWearer, PROCESS_TYPE aNewProcessType);
 void PowerArmor::HandleLeaveHigh(Actor &arWearer, PROCESS_TYPE aNewProcessType) {
   char armorState = arWearer.pExtraList->GetPowerArmorState();
   if (armorState == 3 || armorState == 4) {
-    arWearer.pExtraList->RemoveExtra(0xcd);
-    arWearer.pExtraList->RemoveExtra(0xce);
+    arWearer.pExtraList->RemoveExtra(EXTRA_POWER_ARMOR_PRELOAD);
+    arWearer.pExtraList->RemoveExtra(EXTRA_ANIM_GRAPH_PRELOAD);
     BSPointerHandle<TESObjectREFR> harmorFurniture;
     arWearer.pExtraList->GetPowerArmorHandle(harmorFurniture);
     NiPointer<TESObjectREFR> sparmorFurniture;
@@ -780,7 +783,7 @@ void PowerArmor::HandleLeaveHigh(Actor &arWearer, PROCESS_TYPE aNewProcessType) 
     }
   }
   if (armorState != 2)
-    arWearer.pExtraList->RemoveExtra(0xbb);
+    arWearer.pExtraList->RemoveExtra(EXTRA_POWER_ARMOR);
 }
 }   // namespace ns_PowerArmor_HandleLeaveHigh
 
@@ -1004,7 +1007,7 @@ extern LoadedReferenceOwner* pLoadedReferenceCollection;
 bool PowerArmor::IsExitLocationClear(const Actor& arActor, TESObjectREFR** appHitRefrOut)
 {
     bool bblocked = !arActor.spExtraList->GetCanExitPowerArmor();
-    if (arActor.Actor_GetProcessLevel() == 0)
+    if (arActor.Actor_GetProcessLevel() == PROCESS_TYPE_HIGH)
     {
         if (bblocked == false)
         {
@@ -3552,7 +3555,7 @@ Result* GetEquippedObjectInstanceExtra()
         Result* result;
         {
             BSAutoWriteLock guard(&d->lock);
-            result = d->inner.BaseExtraList_GetExtraData(0x35);
+            result = d->inner.BaseExtraList_GetExtraData(EXTRA_OBJECTINSTANCE);
         }
         return result;
     }
@@ -4474,12 +4477,12 @@ void UnloadPowerArmorPreloadData(Obj* arWearer) {
     {
         LockTarget* t = arWearer->ptr100;
         AutoWriteLock guard(&t->lock20);
-        BaseExtraList_RemoveExtra_uchar(t->data08, 0xcd);
+        BaseExtraList_RemoveExtra_uchar(t->data08, EXTRA_POWER_ARMOR_PRELOAD);
     }
     {
         LockTarget* t = arWearer->ptr100;
         AutoWriteLock guard(&t->lock20);
-        BaseExtraList_RemoveExtra_uchar(t->data08, 0xce);
+        BaseExtraList_RemoveExtra_uchar(t->data08, EXTRA_ANIM_GRAPH_PRELOAD);
     }
 }
 }   // namespace ns_UnloadPowerArmorPreloadData
@@ -4658,7 +4661,7 @@ struct AttachPointMatchFunctor
 // <lambda_c7ee205f72f55a45f6252b95a8f0b404>::operator(), src: PDB 1.10.155
 bool PowerArmor_lambda_c7ee205f_operator_call(AttachPointMatchFunctor* apFunctor, BGSKeyword* apKeyword)
 {
-	if (apKeyword == BGSKeyword_GetTypedKeywordByIndex(2, (*apFunctor->ppMod)->AttachPoint.KeywordIndex))
+	if (apKeyword == BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, (*apFunctor->ppMod)->AttachPoint.KeywordIndex))
 		*apFunctor->pbAttachesToArmor = true;
 	return !*apFunctor->pbAttachesToArmor;
 }
@@ -4987,7 +4990,7 @@ int MatchObject(VisitState* self, VisitData* arItem)
         void* found;
         {
             LockGuard guard(owner->lock);
-            found = BaseExtraList_GetExtraData(owner->bits, 0x35);
+            found = BaseExtraList_GetExtraData(owner->bits, EXTRA_OBJECTINSTANCE);
         }
         if (found != NULL)
             BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection(found, self->first, self->second, self->third == TESObjectREFR_pPlayerRefr);
@@ -5087,7 +5090,7 @@ namespace
             ModelHandle handle;
             const char* modelName = arModel.GetModel();
             handle.pEntry = nullptr;
-            if (BSModelDB_Demand_BSResource(modelName, &handle, &argstype) == 0)
+            if (BSModelDB_Demand_BSResource(modelName, &handle, &argstype) == BSResource::EC_NONE)
             {
                 bResult = true;
                 ModelEntry* pEntry = handle.pEntry;
@@ -5741,7 +5744,7 @@ uint32_t PowerArmor_lambda_9b45627d_operator_call(InventoryVisitor* visitor, con
         StackData* stack = arItem.reference->stack;
         ExtraDataGuard guard;
         guard.Enter(&stack->lock);
-        const bool hasLeveledExtra = BaseExtraList_HasExtra(&stack->extras, 0x2e);
+        const bool hasLeveledExtra = BaseExtraList_HasExtra(&stack->extras, EXTRA_LEVELITEM);
         guard.Leave();
 
         if (hasLeveledExtra)
@@ -7022,7 +7025,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::PowerArmor_lambda_ae2713e4_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -9362,7 +9365,7 @@ public:
         ArrayIterator<T> it(begin());
         ArrayIterator<T> last(end());
         for (; it != last; ++it) {
-            if (functor.QueueAddonsFunctor_operator_call(*it) != 1)
+            if (functor.QueueAddonsFunctor_operator_call(*it) != BSContainer::Continue)
                 break;
         }
     }
@@ -10632,7 +10635,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_4115239c(TESContainer* list,
                         itemIndex = static_cast<int32_t>(next);
                     stack->count = static_cast<uint32_t>(itemIndex);
                 }
-                if (arFunc->ritem->pObject->cFormType == 0x1d)
+                if (arFunc->ritem->pObject->cFormType == ARMO_ID)
                     BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_Add(*arFunc->output, arFunc->ritem);
             }
             ++i;
@@ -11921,7 +11924,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (FindPowerArmorUnwearablesConditionFunctor_operator_call(arFunctor, it.p) != 1)
+            if (FindPowerArmorUnwearablesConditionFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
     }
@@ -12801,7 +12804,7 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_c7ee205f(Cls* 
         uint16_t v = data[i];
         uint64_t rdi = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, v);
         Cls_c* p = *reinterpret_cast<Cls_c**>(aFunc->unk00);
-        uint64_t rax = BGSKeyword_GetTypedKeywordByIndex(2, p->unk_c0);
+        uint64_t rax = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, p->unk_c0);
         if (rdi == rax) {
             *aFunc->flag = 1;
         }

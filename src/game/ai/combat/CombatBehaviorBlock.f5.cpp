@@ -19,6 +19,7 @@
 #include "NiPointer.h"
 #include "types/BGSAttackData.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/CombatAnimation.h"
 
 // @f4 0x1410f2020  game/ai/combat/CombatBehaviorBlock.cpp:190
 namespace ns_CombatBehaviorBlockAttack_Exit {
@@ -187,7 +188,7 @@ void CombatBehaviorBlockAttack::Exit()
     if (BlockTimer.fTargetTime > -FLT_MAX) {
         ActionInput::Data aData;
         Actor* pAttacker = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker();
-        CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)7, aData);
+        CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)::CombatAnimation::STOP_BLOCK, aData);
     }
 }
 }   // namespace ns_CombatBehaviorBlockAttack_Exit
@@ -359,7 +360,7 @@ void CombatBehaviorBlockThreat::Exit()
     if (BlockTimer.fTargetTime > -FLT_MAX) {
         ActionInput::Data aData;
         Actor* pAttacker = CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker();
-        CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)7, aData);
+        CombatAnimation::Execute(pAttacker, (CombatAnimation::ANIM)::CombatAnimation::STOP_BLOCK, aData);
     }
 }
 }   // namespace ns_CombatBehaviorBlockThreat_Exit

@@ -6,6 +6,7 @@
 #include <new>
 #include <utility>
 #include <vector>
+#include "enums/bnet_Language.h"
 
 // @f4 0x142622920
 namespace ns_bnet_UgcContent_dtor {
@@ -325,7 +326,7 @@ struct BNetPayload {
 // src: reasoned name
 BNetPayload::BNetPayload()
     : s0(), s30(), sd0(), s2f0(), s390(), s3d8(), v420(), v1340(), v1660(),
-      s2080(bnet_LanguageEnumToString(2)), v20d8(), s2128(), s2170(), sub21d0(),
+      s2080(bnet_LanguageEnumToString(bnet::ENGLISH)), v20d8(), s2128(), s2170(), sub21d0(),
       v2308(), s2328(), b2370(0), dw2374(0), dw2378(0), b237c(1),
       v2380(), v5500(), v66a0(), v86a0(), v86e8(),
       b8730(0), dw8734(-1), v8738(), bbfd8(0)

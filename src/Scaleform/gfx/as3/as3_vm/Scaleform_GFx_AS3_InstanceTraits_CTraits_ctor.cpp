@@ -294,8 +294,8 @@ public:
                 if (value.VObj)
                     value.VObj->AddRef();
                 break;
-            case 16:
-            case 17:
+            case Scaleform::GFx::AS3::Value::kThunkClosure:
+            case Scaleform::GFx::AS3::Value::kVTableIndClosure:
                 if (value.VObj2)
                     value.VObj2->AddRef();
                 break;
@@ -406,13 +406,13 @@ void Value::ReleaseInternal()
         else if (value.VObj)
             value.VObj->Release();
         break;
-    case 16:
+    case Scaleform::GFx::AS3::Value::kThunkClosure:
         if (reinterpret_cast<uintptr_t>(value.VObj2) & 1)
             value.VObj2 = reinterpret_cast<GASRefCountBase*>(reinterpret_cast<uintptr_t>(value.VObj2) - 1);
         else if (value.VObj2)
             value.VObj2->Release();
         break;
-    case 17:
+    case Scaleform::GFx::AS3::Value::kVTableIndClosure:
         if (reinterpret_cast<uintptr_t>(value.VObj2) & 1)
             value.VObj2 = reinterpret_cast<GASRefCountBase*>(reinterpret_cast<uintptr_t>(value.VObj2) - 1);
         else if (value.VObj2)

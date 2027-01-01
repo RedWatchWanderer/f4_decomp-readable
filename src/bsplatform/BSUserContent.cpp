@@ -19,6 +19,9 @@
 #include "Setting.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "enums/BSPlatform_BSUserContent_DLC.h"
+#include "enums/bnet_MediaImageFile_Size.h"
+#include "enums/bnet_MediaImage_SizeOption.h"
 
 // @f4 0x14256cc50  bsplatform/BSUserContent.cpp:683
 namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote {
@@ -1482,7 +1485,7 @@ void BSUserContent::SetContent(const bnet::UgcContent& arContent) {
         for (auto image = rimageArray.cbegin(); image != bnet_impl_FixedVector_cend_MediaImage(&rimageArray); ++image) {
             if (strcmp(image->m_name.c_str(), "preview") == 0)
                 continue;
-            const auto* pimageFileSmall = bnet_MediaImage_FindFile(image, 0, 1);
+            const auto* pimageFileSmall = bnet_MediaImage_FindFile(image, ::bnet::MediaImageFile_Size::Small, ::bnet::MediaImage_SizeOption::BestQualityMatch);
             if (pimageFileSmall) {
                 const uint64_t size = pimageFileSmall->m_fileSize;
                 BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(pimageFileSmall->m_url.c_str(), size));
@@ -1799,21 +1802,21 @@ struct BSUserContent;  // src: PDB 1.10.155
 
 unsigned int __fastcall BSPlatform_BSUserContent_ConvertDLC(BSUserContent *restrict /*this*/, const char *apDLC)  // src: PDB 1.10.155 (BSPlatform::BSUserContent::ConvertDLC)
 {
-    unsigned int eresult = 0;
+    unsigned int eresult = BSPlatform::BSUserContent_DLC::UGC_DLC_NONE;
     if (apDLC != nullptr && *apDLC != 0)
     {
         if (_stricmp(apDLC, "automatron") == 0)
-            return 1;
+            return BSPlatform::BSUserContent_DLC::UGC_AUTOMATRON;
         if (_stricmp(apDLC, "wasteland_workshop") == 0)
-            return 2;
+            return BSPlatform::BSUserContent_DLC::UGC_WASTELAND_WORKSHOP;
         if (_stricmp(apDLC, "far_harbor") == 0)
-            return 3;
+            return BSPlatform::BSUserContent_DLC::UGC_FAR_HARBOR;
         if (_stricmp(apDLC, "contraptions") == 0)
-            return 4;
+            return BSPlatform::BSUserContent_DLC::UGC_CONTRAPTIONS;
         if (_stricmp(apDLC, "vault-tec") == 0)
-            return 5;
+            return BSPlatform::BSUserContent_DLC::UGC_VAULT_TEC;
         if (_stricmp(apDLC, "nuka-world") == 0)
-            eresult = 6;
+            eresult = BSPlatform::BSUserContent_DLC::UGC_NUKA_WORLD;
     }
     return eresult;
 }
@@ -2295,7 +2298,7 @@ void BSCreation::SetCreation(const bnet::UgcContent &arContent) {
     for (auto it = rimageArray.cbegin(); it != bnet_impl_FixedVector_cend_MediaImage(&rimageArray); ++it) {
       if (strcmp(it->m_name.c_str(), "preview") == 0)
         continue;
-      const bnet::MediaImageFile *pimageFileSmall = bnet_MediaImage_FindFile(it, 0, 1);
+      const bnet::MediaImageFile *pimageFileSmall = bnet_MediaImage_FindFile(it, ::bnet::MediaImageFile_Size::Small, ::bnet::MediaImage_SizeOption::BestQualityMatch);
       if (pimageFileSmall) {
         const uint64_t size = pimageFileSmall->m_fileSize;
         BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_Add_BSUserContent(&DetailedImages, BNetImage(pimageFileSmall->m_url.c_str(), size));

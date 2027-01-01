@@ -339,7 +339,7 @@ struct Record {
 uint32_t HUDActionPointMeter_ProcessEvent(Record* record)
 {
     record->flag = false;
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a03a80  bsmain/BSQueuedResourceCollection.h:216

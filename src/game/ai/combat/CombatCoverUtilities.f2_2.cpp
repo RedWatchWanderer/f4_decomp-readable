@@ -31,6 +31,7 @@
 #include "fields/CombatPath.h"
 #include "types/CombatState.h"
 #include "types/CombatAnimation.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141011200  game/ai/combat/CombatCoverUtilities.cpp:2747
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
@@ -1869,7 +1870,7 @@ extern int BSTArray_ForEach_lambda_e9b7368c(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e9b7368c(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e9b7368c(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -2204,7 +2205,7 @@ extern int BSTArray_ForEach_lambda_e9b7368c(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e9b7368c(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e9b7368c(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

@@ -12,6 +12,14 @@ namespace Scaleform { namespace GFx {
 class DisplayObjectBase
 {
 public:
+    // src: PC_PDB_2019
+    enum TopMostResult
+    {
+        TopMost_Found = 1,
+        TopMost_FoundNothing,
+        TopMost_Continue,
+    };
+
     virtual ~DisplayObjectBase();
     virtual void *CreateRenderNode(void *, Scaleform::Render::ContextImpl::Context &) const;   // returns Scaleform::Ptr<Scaleform::Render::TreeNode>
     virtual void *GetMatrix() const;   // returns const Scaleform::Render::Matrix2x4<float> &

@@ -11,6 +11,7 @@
 #include "enums/bnet_EventLogType.h"
 #include "shared/BGSSaveLoadManager.h"
 #include "types/BSGameStreamUtility.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x1412aa4c0  game/interface/MenuControls.cpp:191
 namespace ns_GFxConvertHandler_GetGFxKeyboardEvent {
@@ -211,7 +212,7 @@ void CameraZoomHandler::HandleEvent(const ButtonEvent* apEvent)
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &spInputLayer, "Camera Zoom Disable Pipboy");
         BSInputEnableLayer* layer = spInputLayer.ptr;
         if (layer != 0)
-            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->value, 0x100, false, 2);
+            BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layer->value, 0x100, false, UserEvents::SENDER_MENU);
     }
 }
 }   // namespace ns_CameraZoomHandler_HandleEvent

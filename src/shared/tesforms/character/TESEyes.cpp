@@ -241,7 +241,7 @@ public:
 // src: RTTI (TESEyes vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool TESEyes::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x10)
+    if (apFile->GetTESForm() != EYES_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();

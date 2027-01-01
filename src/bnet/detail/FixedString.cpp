@@ -37,6 +37,7 @@
 #include "shared/FixedVectorBase.h"
 #include "shared/SmallBufferArray.h"
 #include "shared/TextBuffer.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1425a9020
 namespace ns_bnet_impl_detail_FixedString_ctor_char_40_1 {
@@ -97,7 +98,7 @@ void bnet_impl_detail_FixedString_Append_40_uint64(void* self, const char* src, 
 void bnet_impl_detail_FixedString_Append_char_40(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -118,7 +119,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -461,7 +462,7 @@ void bnet_impl_detail_FixedString_reserve_char_32(ByteBuffer* buffer, size_t req
     if (requested > 32)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
 
         if (buffer->Capacity() < requested)
         {
@@ -729,7 +730,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_uint64(void* self, const cha
 void bnet_impl_detail_FixedString_Append_char_256_0(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -752,7 +753,7 @@ void bnet_impl_detail_FixedString_Append_257_0_uint64(void* self, const char* sr
 void bnet_impl_detail_FixedString_Append_char_257_0(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -947,7 +948,7 @@ void bnet_impl_detail_FixedString_Append_4_uint64(void* self, const char* src, s
 void bnet_impl_detail_FixedString_Append_char_4(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -968,7 +969,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -1038,7 +1039,7 @@ void bnet_impl_detail_FixedString_Append_65_uint64(void* self, const char* src, 
 void bnet_impl_detail_FixedString_Append_char_65(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -1059,7 +1060,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -1413,7 +1414,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -1550,7 +1551,7 @@ void bnet_impl_detail_FixedString_Append_4096_uint64(void* self, const char* src
 void bnet_impl_detail_FixedString_Append_char_4096(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -1571,7 +1572,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -1685,7 +1686,7 @@ void FixedString::Append(const char* str, uint64_t len)
     {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
         {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
     }
 }
@@ -2216,7 +2217,7 @@ void bnet_impl_detail_FixedString_Append_char_512_0_uint64(void* self, const cha
 void bnet_impl_detail_FixedString_Append_char_512(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -2237,7 +2238,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -2305,7 +2306,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -2375,7 +2376,7 @@ void bnet_impl_detail_FixedString_Append_wchar_t_48_uint64(void* self, const cha
 void bnet_impl_detail_FixedString_Append_wchar_t_48_1(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -2398,7 +2399,7 @@ void bnet_impl_detail_FixedString_Append_wchar_t_4048_uint64(void* self, const c
 void bnet_impl_detail_FixedString_Append_wchar_t_4048_1(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -2900,7 +2901,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -3048,7 +3049,7 @@ void bnet_impl_detail_FixedString_reserve_char_65(Bytes* bytes, size_t count)
 {
     if (count > 0x41) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -3545,7 +3546,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -3882,7 +3883,7 @@ void bnet_impl_detail_FixedString_reserve_char_128(Bytes* bytes, size_t count)
 {
     if (count > 0x80) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -4386,7 +4387,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -4493,7 +4494,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -4874,7 +4875,7 @@ void bnet_impl_detail_FixedString_Append_2048_uint64(void* self, const char* src
 void bnet_impl_detail_FixedString_Append_char_2048(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -5146,7 +5147,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -5216,7 +5217,7 @@ void bnet_impl_detail_FixedString_Append_wchar_t_256_uint64(void* self, const ch
 void bnet_impl_detail_FixedString_Append_wchar_t_256_1(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -5360,7 +5361,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -5768,7 +5769,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -6155,7 +6156,7 @@ void bnet_impl_detail_FixedString_Append_1800_0_uint64(void* self, const char* s
 void bnet_impl_detail_FixedString_Append_char_1800_0(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -6176,7 +6177,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -6302,7 +6303,7 @@ struct Buf {
 void ReserveWithLog(Buf* s, uint64_t count) {
     if (count <= 0x708) return;
     if ((s->end - s->first) != 0 && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
     if ((uint64_t)(s->end - s->first) < count) {
         if (count > 0xffffffffffffffffULL) {
@@ -6480,7 +6481,7 @@ void bnet_impl_detail_FixedString_reserve_char_20(Bytes* bytes, size_t count)
 {
     if (count > 0x14) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -6698,7 +6699,7 @@ void bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(void* self, const c
 void bnet_impl_detail_FixedString_Append_wchar_t_2000_1(void* self, const char* src) {
     if (!src) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -6954,10 +6955,10 @@ void LogTarget::bnet_impl_detail_FixedString_reserve_4_0(uint64_t count)
     if (bnet_Logger_s_logFct == 0)
         return;
     if (level <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        return bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "ENABLE_OVERFLOW is not enabled, the string is clamped to original capacity");
+        return bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "ENABLE_OVERFLOW is not enabled, the string is clamped to original capacity");
     }
 }
 }   // namespace ns_bnet_impl_detail_FixedString_reserve_4_0
@@ -6983,7 +6984,7 @@ void bnet_impl_detail_FixedString_reserve_char_64(Bytes* bytes, size_t count)
 {
     if (count > 0x40) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -7396,7 +7397,7 @@ void bnet_impl_detail_FixedString_Append_char_32_0(StringBuilder* builder, const
     if (!text)
     {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, &str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, &str_FixedString_Warning_s_Add_BNET_FIXED_STR, "Appending FixedString with nullptr");
         return;
     }
     bnet_impl_detail_FixedString_Append_32_0_uint64(builder, text, bnet_impl_StringUtil_CodePointLength_char(text));
@@ -7553,7 +7554,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -7794,7 +7795,7 @@ void bnet_impl_detail_FixedString_reserve_char_16(Bytes* bytes, size_t count)
 {
     if (count > 0x10) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -7888,7 +7889,7 @@ void bnet_impl_detail_FixedString_reserve_wchar_t(const ObservedLayout1* typed1,
             if (!(static_cast<int32_t>(value391) > static_cast<int32_t>(4))) {
                 const uint32_t value481 = bnet_Logger_s_maxDetail;
                 if (!(static_cast<int32_t>(value481) < static_cast<int32_t>(0))) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(4, reinterpret_cast<uintptr_t>("FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."), reinterpret_cast<uintptr_t>("FixedString size exceeded original capacity, memory will be allocated"));
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, reinterpret_cast<uintptr_t>("FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert."), reinterpret_cast<uintptr_t>("FixedString size exceeded original capacity, memory will be allocated"));
                 }
             }
         }
@@ -8191,7 +8192,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -8763,7 +8764,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -8831,7 +8832,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -8899,7 +8900,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -8967,7 +8968,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -9206,7 +9207,7 @@ void bnet_impl_detail_FixedString_reserve_char_10(Bytes* bytes, size_t count)
 {
     if (count > 0xa) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -9381,7 +9382,7 @@ struct _1426b92c0_Buf {
 void ReserveWithLog_1426b92c0(_1426b92c0_Buf* s, uint64_t count) {
     if (count <= 0xa0) return;
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
     if ((uint64_t)(s->end - s->first) < count) {
         if (count > 0xffffffffffffffffULL) {
@@ -9509,7 +9510,7 @@ struct _1426b98b0_Buf {
 void ReserveWithLog_1426b98b0(_1426b98b0_Buf* s, uint64_t count) {
     if (count <= 0x28) return;
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
     }
     if ((uint64_t)(s->end - s->first) < count) {
         if (count > 0xffffffffffffffffULL) {
@@ -9674,7 +9675,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -9897,7 +9898,7 @@ void std_vector_char_bnet_impl_StdAllocator_char_resize(void* self, size_t newCa
 
 static inline void LogMsg(const char* msg) {
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", msg);
     }
 }
 
@@ -10116,7 +10117,7 @@ void bnet_impl_detail_FixedString_Append_4096_0(String* str, const char* source,
     }
 
     if (length != 0 && bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_4096_0
 
@@ -10178,7 +10179,7 @@ void bnet_impl_detail_FixedString_reserve_char_2000(Bytes* bytes, size_t count)
 {
     if (count > 0x7d0) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
         }
         if (static_cast<size_t>(bytes->end - bytes->first) < count) {
             if (count > static_cast<size_t>(-1)) {
@@ -10226,7 +10227,7 @@ void ReserveBuffer(GrowableBuffer* self, size_t count)
         return;
 
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "FixedString size exceeded original capacity, memory will be allocated");
 
     if ((size_t)(self->m_capacity - self->m_begin) < count) {
         if (count > (size_t)-1)

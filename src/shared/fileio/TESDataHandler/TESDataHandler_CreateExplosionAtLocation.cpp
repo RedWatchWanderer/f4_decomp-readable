@@ -353,7 +353,7 @@ public:
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESDataHandler::CreateExplosionAtLocation(TESBoundObject* apObject, const NiPoint3& aLocation, const NiPoint3& aDirection, TESObjectCELL* apInterior, TESWorldSpace* apWorld)
 {
     Explosion* pExplosion = 0;  // Q14: spawned explosion, kept for the bytes (the PDB lists no such local)
-    if (apObject && apObject->cFormType == 0x5a)
+    if (apObject && apObject->cFormType == EXPL_ID)
     {
         TESObjectCELL* pnewparent;  // Q14: target cell, kept for the bytes (the PDB lists no such local)
         if (apWorld)

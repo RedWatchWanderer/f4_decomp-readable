@@ -29,6 +29,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a83b30  game/interface/hud/HUDQuestNotifications.cpp:33
 uint64_t nsHUDModes_QQuestUpdateModesA();
@@ -132,7 +133,7 @@ static inline void ResetBlock(BSGFxObject* block)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(block->pObjectInterface, block, block->mValue);
         block->pObjectInterface = 0;
     }
-    block->Type = 0;
+    block->Type = Scaleform::GFx::Value::VT_Undefined;
 }
 
 void HUDObjectiveUpdates_dtor(HUDObjectiveUpdates* hud)
@@ -3777,7 +3778,7 @@ void BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived();
 int BSTValueEventSink_HUDNotificationDisplayEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDNotificationDisplayEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a887b0  bscore/BSTValueEvent.h:210
@@ -3786,7 +3787,7 @@ void BSTValueEventSink_HUDObjectiveDisplayEvent_OnEventReceived();
 int BSTValueEventSink_HUDObjectiveDisplayEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDObjectiveDisplayEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a887c0  bscore/BSTValueEvent.h:210
@@ -3808,7 +3809,7 @@ template <class Event>
 uint32_t BSTValueEventSink<Event>::ProcessEvent(const Event& arEvt, void* source)
 {
     BSTValueEventSink_ShowingExperienceEvent_OnEventReceived(arEvt);
-    return 0;
+    return Continue;
 }
 
 template uint32_t BSTValueEventSink<ShowingExperienceEvent>::ProcessEvent(const ShowingExperienceEvent& event,

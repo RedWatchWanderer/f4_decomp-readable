@@ -296,7 +296,7 @@ public:
   bool GetInterior() const;
   TESWorldSpace* GetWorldSpace() const;
   static TESObjectREFR* FindReferenceFor3D(NiAVObject* ap3D);
-  bool IsActor() const { return cFormType == 0x41; }
+  bool IsActor() const { return cFormType == ACHR_ID; }
   TESObjectCELL* GetParentCell() const { return pParentCell; }
   const NiPoint3& GetLocation() const { return kLocation; }
   uint64_t unk030;
@@ -1357,7 +1357,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
       BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hdesiredTarget, spdesiredTarget);
       if (pcasterActor || spdesiredTarget)
       {
-        Actor* pdesiredActor = spdesiredTarget ? ((spdesiredTarget->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0) : 0;
+        Actor* pdesiredActor = spdesiredTarget ? ((spdesiredTarget->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0) : 0;
         ptarget = pdesiredActor ? pdesiredActor : pcasterActor;
         TESObjectREFR* psourceRef = spdesiredTarget;
         if (pcasterActor)
@@ -1371,7 +1371,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
           explosionLocation.z = psourceRef->kLocation.z;
           Actor* pheightActor = pcasterActor;
           if (!pheightActor)
-            pheightActor = (spdesiredTarget->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0;
+            pheightActor = (spdesiredTarget->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0;
           if (pheightActor)
           {
             float fmult = dc.pExplosionEffect->pEffectSetting->pExplosion->fUnk130;
@@ -1515,11 +1515,11 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
           }
           else if (ptarget)
           {
-            NiPointer<Actor> sptargetActor(ptarget->cFormType == 0x41 ? static_cast<Actor*>(ptarget) : 0);
+            NiPointer<Actor> sptargetActor(ptarget->cFormType == ACHR_ID ? static_cast<Actor*>(ptarget) : 0);
             if (pmagicTarget)
             {
-              if (!bsummon || (pcasterActor == sptargetActor && EffectArchetypes::GetAssociatedFormType(static_cast<EffectArchetypes::ArchetypeID>(peffect->pEffectSetting->eArchetype)) == 0x2d)
-                || (pcasterActor != sptargetActor && EffectArchetypes::GetAssociatedFormType(static_cast<EffectArchetypes::ArchetypeID>(peffect->pEffectSetting->eArchetype)) != 0x2d))
+              if (!bsummon || (pcasterActor == sptargetActor && EffectArchetypes::GetAssociatedFormType(static_cast<EffectArchetypes::ArchetypeID>(peffect->pEffectSetting->eArchetype)) == NPC__ID)
+                || (pcasterActor != sptargetActor && EffectArchetypes::GetAssociatedFormType(static_cast<EffectArchetypes::ArchetypeID>(peffect->pEffectSetting->eArchetype)) != NPC__ID))
               {
                 MagicCaster::PostCreationCallback callback(*this, abLoadCast, peffect, pcontrollingEffect, afEffectivenessMult, abAdjustOnlyHostileEffectiveness, bsummon, explosionLocation, 0);
                 float feffectMagnitude = peffect->GetMagnitude();

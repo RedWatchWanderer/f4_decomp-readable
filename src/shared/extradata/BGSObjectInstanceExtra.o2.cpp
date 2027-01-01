@@ -132,7 +132,7 @@ struct RemoveLambda
 BSContainer::ForEachResult RemoveLambda::BGSObjectInstanceExtra_lambda_77bb5691_operator_call(const BGSObjectInstanceExtra::Data& arData) const
 {
     TESForm* pForm = TESForm_GetFormByNumericID(arData.uiFormID);
-    if (pForm && pForm->cFormType == 0x90 && !(bool)((pForm->iFormFlags >> 7) & 1))
+    if (pForm && pForm->cFormType == OMOD_ID && !(bool)((pForm->iFormFlags >> 7) & 1))
     {
         BGSMod::Attachment::Mod* pMod = (BGSMod::Attachment::Mod*)pForm;
         BGSKeyword* pKeyword = BGSKeyword_GetTypedKeywordByIndex(KT_ATTACH_POINT, pMod->usAttachPoint);

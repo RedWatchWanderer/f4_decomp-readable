@@ -290,7 +290,7 @@ public:
 // The reference as an actor, or null.
 inline TESObjectREFR* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? apRef : 0;
+    return apRef->cFormType == ACHR_ID ? apRef : 0;
 }
 
 // src: PC_PDB_2019 (DisableHeavyItemsFunc, 16 bytes)

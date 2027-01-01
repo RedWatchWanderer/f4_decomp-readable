@@ -52,6 +52,9 @@
 #include "types/CombatCoverEdge.h"
 #include "types/CombatCoverEdgeSegment.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "enums/COVER_TYPE.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14101f4e0  game/ai/combat/CombatPath.h:259
 namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
@@ -1020,7 +1023,7 @@ struct CoverSearchWeights
 
 float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t aeCoverType)
 {
-    if (aeCoverType == 6)
+    if (aeCoverType == COVER_HIGH)
         return weights->fullCoverWeight;
     return weights->partialCoverWeight;
 }
@@ -3047,7 +3050,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_e9b7368c(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_e9b7368c(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -3303,7 +3306,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_e9b7368c(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_e9b7368c(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -3879,7 +3882,7 @@ void CombatPathT_UpdateDestination_CombatCoverUtilities(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -3916,7 +3919,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -3953,7 +3956,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -3990,7 +3993,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);

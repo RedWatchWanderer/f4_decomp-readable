@@ -631,11 +631,11 @@ void PlayerCharacter::SetParentCell(TESObjectCELL* apCell)
             TESForm* pLast = pLastKnownGoodLocation;
             if (pLast) {
                 switch (pLast->GetFormType()) {
-                case 0x3f:
+                case CELL_ID:
                     if (pLast != apCell)
                         goto reset;
                     break;
-                case 0x4a:
+                case WRLD_ID:
                     if (pLast == apCell->GetWorldSpace())
                         break;
                     goto reset;

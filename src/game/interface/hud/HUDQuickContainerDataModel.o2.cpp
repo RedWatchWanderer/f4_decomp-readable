@@ -3467,7 +3467,7 @@ void BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived();
 int BSTValueEventSink_ViewCasterUpdateEvent_ProcessEvent()
 {
     BSTValueEventSink_ViewCasterUpdateEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140aa3d20  bscore/BSTValueEvent.h:437

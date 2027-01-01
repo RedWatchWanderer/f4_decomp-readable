@@ -9,6 +9,15 @@ class hclTransitionConstraintSet;
 class hclTransitionConstraintInstanceData : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum State
+    {
+        STATE_SIMULATED,
+        STATE_ANIMATED,
+        STATE_TO_ANIMATION,
+        STATE_TO_SIMULATION,
+    };
+
     virtual ~hclTransitionConstraintInstanceData();
     void forceAnimate();
 

@@ -15,6 +15,7 @@
 #include "types/BSInputEventReceiver.h"
 #include "types/ControlsRemappedEvent.h"
 #include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141276af0  game/interface/HelpMessageManager.cpp:118
 struct Actor_141276af0;
@@ -429,7 +430,7 @@ struct UnkObject {
 int HelpMessageManager_ProcessEvent(UnkObject* obj)
 {
     obj->unk38 = 1;
-    return 0;
+    return Continue;
 }
 
 // @f4 0x141277480  game/interface/HelpMessageManager.cpp:59

@@ -1,5 +1,6 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_SysAllocStatic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/Scaleform_Heap_MemVisitor_Category.h"
 
 // @f4 0x14203aa40  Scaleform/kernel/sf_sysalloc.h:166
 namespace ns_Scaleform_SysAllocPaged_ctor {
@@ -707,7 +708,7 @@ void Scaleform_HeapPT_AllocLite_VisitMem(void*, void*, int);
 
 void Scaleform_SysAllocStatic_VisitMem(SysAllocStatic* apArg1, void* visitor)
 {
-    Scaleform_HeapPT_AllocLite_VisitMem(apArg1->pAllocator, visitor, 1);
+    Scaleform_HeapPT_AllocLite_VisitMem(apArg1->pAllocator, visitor, Scaleform::Heap::MemVisitor_Category::Cat_SysAllocFree);
 }
 }   // namespace ns_Scaleform_SysAllocStatic_VisitMem
 

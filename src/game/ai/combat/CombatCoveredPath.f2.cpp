@@ -43,6 +43,8 @@
 #include "types/CombatPathManager.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/CombatPathingGoalPolicyCovered.h"
+#include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1408ac420  game/ai/combat/CombatCoveredPath.cpp:208
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -153,7 +155,7 @@ inline float LengthSquared(const NiPoint3 &delta) {
 
 // src: PC_PDB_2019 0x1408ac420
 void CombatCoveredPath::UpdateQueuedPath() {
-  int state = eInternalState == 9 ? 6 : CombatPathManager_UpdatePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this);
+  int state = eInternalState == ::CombatPath::REQUEUING ? 6 : CombatPathManager_UpdatePath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this);
   if (state == 8) {
     PathPointer sppath;
     CombatPathManager_GetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, this, sppath);
@@ -192,8 +194,8 @@ void CombatCoveredPath::UpdateQueuedPath() {
   updateState:
     CombatPath *covered = spCoveredPath;
     RetryTimer[0] = -FLT_MAX;
-    CombatPath_SetState(this, covered ? 2 : eState);
-    eInternalState = covered ? 2 : 8;
+    CombatPath_SetState(this, covered ? ::CombatPath::FOLLOWING : eState);
+    eInternalState = covered ? ::CombatPath::FOLLOWING : ::CombatPath::BUILT;
     if (!sppath || (!spCoveredPath && !CombatCoveredPath_CreateCoveredPath(this, sppath)))
       CombatCoveredPath_BeginPath(this);
     BSPathingSolution *released = sppath;
@@ -3153,7 +3155,7 @@ extern int BSTArray_ForEach_lambda_2ebd2f63(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -3505,7 +3507,7 @@ extern int BSTArray_ForEach_lambda_2ebd2f63(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -3839,7 +3841,7 @@ extern int BSTArray_ForEach_lambda_2ebd2f63(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -4167,7 +4169,7 @@ extern int BSTArray_ForEach_lambda_2ebd2f63(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -4504,7 +4506,7 @@ extern int BSTArray_ForEach_lambda_2ebd2f63(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_2ebd2f63(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

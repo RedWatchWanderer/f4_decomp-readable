@@ -214,7 +214,7 @@ void MovementTweenerAgentNodeFollower_Activate(MovementTweenerAgentNodeFollower*
 {
     binding->MyID = binding->pMovementState->DoGetNumericID();
     TESForm* form = TESForm_GetFormByNumericID(binding->MyID);
-    if (form && form->cFormType == 0x41)
+    if (form && form->cFormType == ACHR_ID)
     {
         Actor* actor = static_cast<Actor*>(form);
         actor->references.AddReference();

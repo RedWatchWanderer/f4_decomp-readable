@@ -22,6 +22,7 @@
 #include "types/Scaleform_Render_Image.h"
 #include "types/Scaleform_Render_MeshCacheConfig.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "enums/Scaleform_Render_RenderQueueItem_QIPrepareResult.h"
 
 // @f4 0x142329510  Scaleform/kernel/sf_hash.h:933
 namespace ns_Scaleform_HashSet_Add_Render {
@@ -3603,9 +3604,9 @@ found:
     const char* s = Scaleform_Render_PrimitiveFill_FormatCheck[(int)fill];
     for (; *s; ++s) {
         switch (*s) {
-        case 'C': if (!format->HasUsage((VertexElementType)0x200)) return false; break;
+        case 'C': if (!format->HasUsage((VertexElementType)::Scaleform::Render::VET_Color)) return false; break;
         case 'E': if (!format->GetElement((unsigned int)0x1211, (unsigned int)0xffff)) return false; break;
-        case 'U': if (!format->HasUsage((VertexElementType)0x300)) return false; break;
+        case 'U': if (!format->HasUsage((VertexElementType)::Scaleform::Render::VET_TexCoord)) return false; break;
         case 'W': if (!format->GetElement((unsigned int)0x2211, (unsigned int)0xffff)) return false; break;
         default: break;
         }
@@ -6149,7 +6150,7 @@ uint32_t StateWatcher::Scaleform_Render_BlendPrimitive_Prepare(void* unused, Eve
     } else if (IsInValueSet2_7_13_14(state)) {
         (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), false);
     }
-    return 0;
+    return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
 }
 
 // @f4 0x14232dd00  Scaleform/render/Render_Primitive.cpp:1024
@@ -6164,13 +6165,13 @@ uint32_t Scaleform_Render_FilterPrimitive_Prepare(uint64_t self, uint64_t arg2, 
         const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x40);
         reinterpret_cast<Scaleform::Render::HAL*>(value411)->PrepareCacheable(reinterpret_cast<Scaleform::Render::CacheablePrimitive*>(self - 0x10), value441 == 0);
     }
-    return 0;
+    return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
 }
 }   // namespace ns_Scaleform_Render_FilterPrimitive_Prepare
 
 // @f4 0x14232dd60  Scaleform/render/Render_Primitive.h:861
 // Returns zero.
-int Scaleform_Render_RenderQueueItem_Interface_Prepare() { return 0; }
+int Scaleform_Render_RenderQueueItem_Interface_Prepare() { return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done; }
 
 // @f4 0x14232dd70  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_Image {

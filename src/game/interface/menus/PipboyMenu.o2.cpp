@@ -15,6 +15,7 @@
 #include "shared/ScatterEntry.h"
 #include "fields/PipboyManager.h"
 #include "types/MapMarkerData.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140b97010  bsmain/BSQueuedResourceCollection.h:251
 namespace ns_PipboyMenu_lambda_11da5daa_helper_func_cdecl {
@@ -167,7 +168,7 @@ int HandleArray::BSTArray_ForEach_lambda_08aa2a5f(const NotifyLambda& arFunctor)
         HandleIterator& rIter = kIter;
         arFunctor(*rIter.pCurrent);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140b97180  bscore/BSTScatterTable.h:342

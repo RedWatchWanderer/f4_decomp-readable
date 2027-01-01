@@ -12,6 +12,8 @@
 #include "shared/BSShader.h"
 #include "types/BSShaderProperty.h"
 #include "types/BSGeometry.h"
+#include "enums/BSGraphics.h"
+#include "types/BSShaderManager.h"
 
 // @f4 0x14282cc00  bsshader/BSShaderAccumulator.cpp:127
 namespace ns_BSShaderAccumulator_ctor {
@@ -117,7 +119,7 @@ BSShaderAccumulator::BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeBatchRend
     pSunTests[0].Reset();
     pSunTests[1].Reset();
     pSunTests[2].Reset();
-    eRenderMode = (BSShaderManager::etRenderMode)0;
+    eRenderMode = (BSShaderManager::etRenderMode)::BSShaderManager::BSSM_RENDER_NORMAL;
     spShadowLight = 0;
     bRenderDecals = true;
     kSilhouetteColor.r = 0.3f;
@@ -283,7 +285,7 @@ public:
 // src: PC_PDB_2019 0x14282f480
 void BSShaderAccumulator::RenderStencilAboveWater()
 {
-    BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(1, (BSGraphics::SetRenderTargetMode)2, 0, false);
+    BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(1, (BSGraphics::SetRenderTargetMode)::BSGraphics::SRTM_CLEAR_STENCIL, 0, false);
     BSRenderPass temppass(BSUtilityShader_pInstance, 0, ImageSpaceManager_pInstance->pGeometry, 0x1202, 0, 0);
     BSBatchRenderer::RenderPassImmediately(&temppass, temppass.uiPassEnum, false);
     BSBatchRenderer::EndPass();

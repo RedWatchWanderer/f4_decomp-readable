@@ -53,6 +53,8 @@
 #include "types/TESHitEvent.h"
 #include "enums/BSContainer.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1412ea370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
@@ -1367,7 +1369,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     third2 = (__int64)&locals.third;
     locals.second = value9;
     BSFixedString_ctor(third2);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value8, (__int64)&locals, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value8, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor((__int64)&locals.third);
     BSScript_ICachedErrorMessage_dtor((__int64)&locals);
     ptr2 = obj + 40;
@@ -1513,7 +1515,7 @@ bool GameScript_SimpleFormPassesFilter(TESForm* aFormToCheck, TESForm* apFormToC
                 break;
             }
             case 0xe: {
-                TESForm* typed = aFormToCheck->cFormType == 0x41 ? aFormToCheck : 0;
+                TESForm* typed = aFormToCheck->cFormType == ACHR_ID ? aFormToCheck : 0;
                 if (typed)
                     bretVal = typed->vtbl->Contains850(typed, apFormToCheckAgainst);
                 break;
@@ -1758,7 +1760,7 @@ static __forceinline bool TargetMatches(uint32_t formId, void* target)
         return true;
     if (target == 0)
         return false;
-    if (form->cFormType == 0x5e)
+    if (form->cFormType == FLST_ID)
     {
         FilterLambda lambda;
         lambda.matched = &matched;
@@ -2560,7 +2562,7 @@ bool MagicEffectApplyFilter::PassesFilter(const TESObjectREFR& aCaster, const Ef
         TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
         const EffectSetting* pEffect = apEffect;
         bool bFound = pForm == NULL;
-        if (bFound || (pEffect && (pForm->cFormType == 0x5e ? CheckList(pForm, bFound, pEffect) : GameScript_SimpleFormPassesFilter(pEffect, pForm))))
+        if (bFound || (pEffect && (pForm->cFormType == FLST_ID ? CheckList(pForm, bFound, pEffect) : GameScript_SimpleFormPassesFilter(pEffect, pForm))))
             bPasses = true;
         else
             bPasses = false;
@@ -3150,7 +3152,7 @@ void OutputEventRegistrationToLog(char const* apLinePrefix, char const* apEventT
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
     error.capture = &context;
     BSFixedString_ctor(&error.message);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, ::BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor(&error.message);
     BSScript_ICachedErrorMessage_dtor(&error);
 }
@@ -3732,7 +3734,7 @@ bool BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call(const EventAr
   {
     bool value = *event.firstFlag;
     Variable temporary(5);
-    if (BSScript_TypeInfo_GetRawType(&temporary) == 5)
+    if (BSScript_TypeInfo_GetRawType(&temporary) == BSScript::TypeInfo_RawType::BOOL)
       temporary.value = value ? 1 : 0;
     temporary.swap(arArgs.data[4]);
     BSScript_Variable_Cleanup(&temporary);
@@ -3740,7 +3742,7 @@ bool BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call(const EventAr
   {
     bool value = *event.secondFlag;
     Variable temporary(5);
-    if (BSScript_TypeInfo_GetRawType(&temporary) == 5)
+    if (BSScript_TypeInfo_GetRawType(&temporary) == BSScript::TypeInfo_RawType::BOOL)
       temporary.value = value ? 1 : 0;
     temporary.swap(arArgs.data[5]);
     BSScript_Variable_Cleanup(&temporary);
@@ -3748,7 +3750,7 @@ bool BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call(const EventAr
   {
     bool value = *event.thirdFlag;
     Variable temporary(5);
-    if (BSScript_TypeInfo_GetRawType(&temporary) == 5)
+    if (BSScript_TypeInfo_GetRawType(&temporary) == BSScript::TypeInfo_RawType::BOOL)
       temporary.value = value ? 1 : 0;
     temporary.swap(arArgs.data[6]);
     BSScript_Variable_Cleanup(&temporary);
@@ -3756,7 +3758,7 @@ bool BGSGameScriptCombatEventHandler_lambda_c09462a9_operator_call(const EventAr
   {
     bool value = *event.fourthFlag;
     Variable temporary(5);
-    if (BSScript_TypeInfo_GetRawType(&temporary) == 5)
+    if (BSScript_TypeInfo_GetRawType(&temporary) == BSScript::TypeInfo_RawType::BOOL)
       temporary.value = value ? 1 : 0;
     temporary.swap(arArgs.data[7]);
     BSScript_Variable_Cleanup(&temporary);
@@ -9834,7 +9836,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_0468405c(TableLocal const* tbl, Func
                         msg.vtable = (void*)BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
                         msg.captures = &blk.f00;
                         BSFixedString_ctor((BSFixedString*)&blk.strData);
-                        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(reporter, &msg, 0);
+                        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(reporter, &msg, ::BSScript::ErrorLogger::ERR_INFO);
                         BSFixedString_dtor((BSFixedString*)&blk.strData);
                         BSScript_ICachedErrorMessage_dtor(&msg);
                     }
@@ -11335,7 +11337,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_e7abf569(TableLocal const* tbl, Func
                         msg.vtable = (void*)BSScript_Internal_CachedErrorMessageImpl_lambda_466dd68b_vftable;
                         msg.captures = &blk.f00;
                         BSFixedString_ctor((BSFixedString*)&blk.strData);
-                        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(reporter, &msg, 0);
+                        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(reporter, &msg, ::BSScript::ErrorLogger::ERR_INFO);
                         BSFixedString_dtor((BSFixedString*)&blk.strData);
                         BSScript_ICachedErrorMessage_dtor(&msg);
                     }
@@ -11453,7 +11455,7 @@ namespace BSScript {
                 }
             } message(&aFunctor);
 
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(this, &message, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(this, &message, ::BSScript::ErrorLogger::ERR_INFO);
         }
     };
 }
@@ -14737,7 +14739,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_60f920ac(EntryPool* a_pool, Entry* c
 // Saves the number of free entries of the pool and, when that went through, hands the entry on to BSTScatterTableBase_ForEachImpl_lambda_60f920ac.
 bool PoolOwner::GameScript_SaveSet_lambda_60f920ac(void* aCompareFunctor, void* aSaveKeyFunctor, BSStorage* arStorage)
 {
-	bool bretVal = arStorage->Write(pool.FreeCount()) == 0;
+	bool bretVal = arStorage->Write(pool.FreeCount()) == BSStorageDefs::NONE;
 	if (bretVal)
 		BSTScatterTableBase_ForEachImpl_lambda_60f920ac(&pool, static_cast<Entry*>(aSaveKeyFunctor));
 	return bretVal;

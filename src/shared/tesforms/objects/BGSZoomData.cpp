@@ -8,6 +8,8 @@
 #include <string.h>
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140309ab0  shared/tesforms/objects/BGSZoomData.cpp:66
 namespace ns_BGSZoomData_ctor {
@@ -35,7 +37,7 @@ extern "C" BGSZoomData* BGSZoomData_ctor(BGSZoomData* self)
     self->unk28 = 0;
     self->unk30 = 0;
     self->pISMod = 0;
-    self->cFormType = 0x92;
+    self->cFormType = ZOOM_ID;
     return self;
 }
 }   // namespace ns_BGSZoomData_ctor
@@ -86,7 +88,7 @@ BGSZoomData* BGSZoomData_ctor_2(BGSZoomData* apThis, Arg1* arCopy)
 	apThis->ZoomData_CameraOffset_y = arCopy->u30;
 	apThis->ZoomData_CameraOffset_z = arCopy->u34;
 	apThis->pISMod = arCopy->u38;
-	apThis->cFormType = 0x92;
+	apThis->cFormType = ZOOM_ID;
 	return apThis;
 }
 }   // namespace ns_BGSZoomData_ctor_2
@@ -728,7 +730,7 @@ enum class ENUM_FORM_ID;
 // src: BGSZoomData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSZoomDataFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x92);
+    return static_cast<ENUM_FORM_ID>(ZOOM_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSZoomData_146_GetFormID
 
@@ -752,7 +754,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSZoomData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSZoomDataFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectCategory
 
@@ -782,7 +784,7 @@ public:
 
 unsigned ConcreteObjectFormFactory<BGSZoomData, 146, 113, 4>::ConcreteObjectFormFactory_BGSZoomData_146_113_4_GetObjectType() const
 {
-    return 113;
+    return OBJECT_ZOOMDATA;
 }
 
 // @f4 0x1429c2ee0  shared/tesforms/objects/BGSZoomData.cpp:20

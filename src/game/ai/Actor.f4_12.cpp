@@ -14,6 +14,8 @@
 #include "enums/BGSBodyPartDefs.h"
 #include "enums/COL_LAYER.h"
 #include "hknpCollisionTypes.h"
+#include "enums/WEAPON_CULL_TYPE.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x140da0660  game/ai/Actor.cpp:18764
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -432,14 +434,14 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             bool bdrawn = (int)((a->actorState.uiState2 >> 1) & 7) >= 3;
             LifeFn fn; fn.a = a; fn.pb = &bdrawn;
             AIProcess_ForEachEquippedWeapon_lambda_8c509d59(a->pCurrentProcess, &fn);
-            AIProcess_SetWeaponBonesCulled(a->pCurrentProcess, a, bdrawn == 0, 2);
+            AIProcess_SetWeaponBonesCulled(a->pCurrentProcess, a, bdrawn == 0, WEAPON_CULL_WEAPON_SWITCH);
         }
     }
     if (!(bool)((a->m_uFlags.v >> 8) & 1)) {
         if (!GetSayToTopicInfoExtraData(a->spExtraList)) {
             Actor* f = TESForm_GetFormByNumericID(a->iFormID);
             if (f) {
-                Actor* x = f->cFormType == 0x41 ? f : 0;
+                Actor* x = f->cFormType == ACHR_ID ? f : 0;
                 if (x) {
                     x->cSoundCallBackSet = 1;
                     x->m_uFlags.Set(0x10000000);
@@ -564,7 +566,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 fn.b41 = hasX;
                 fn.arr = &ragdollBodyForAddA; fn.w = world; fn.b40 = moving;
                 BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(obj, &fn);
-                hknpWorld_addBodies(world->spWorldNP, ragdollBodyForAddA.data, ragdollBodyForAddA.size, 2);
+                hknpWorld_addBodies(world->spWorldNP, ragdollBodyForAddA.data, ragdollBodyForAddA.size, hknpWorld::ADD_BODY_IN_NEXT_STEP);
                 if (pc) {
                     if (!IsDead(a, true)) {
                         EvInt changeMotionFunc; changeMotionFunc.b = 0; changeMotionFunc.a = 2;
@@ -645,7 +647,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     TESForm* amm = a->pSelectedPower;
     if (amm) {
-        if (obj) { if (amm->cFormType == 0x19) MagicItem_Preload(amm); }
+        if (obj) { if (amm->cFormType == SPEL_ID) MagicItem_Preload(amm); }
         else Actor_SetSelectedPower(a, 0);
     }
     if (a->bRaceSwitchPending & 1) TaskQueueInterface_QueueSendRaceSwitchComplete(TaskQueueInterface_pInstance, a);

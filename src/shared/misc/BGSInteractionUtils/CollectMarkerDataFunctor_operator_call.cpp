@@ -142,6 +142,7 @@ inline XMMATRIX XMMatrixRotationZ(float Angle)
 #include "IAnimationGraphManagerHolder.h"
 #include "ActorValueOwner.h"
 #include "OBJ_REFR.h"
+#include "types/hknpCollisionQueryType.h"
 
 class TESRace;
 class TESIdleForm;
@@ -707,7 +708,7 @@ struct hknpCollisionResult
     }
     void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -897,7 +898,7 @@ static inline bool HasPipboyLightOverrideKeyword(const IKeywordFormBase& keyword
 
 static inline TESObjectREFR* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? ref : 0;
+    return ref->cFormType == ACHR_ID ? ref : 0;
 }
 
 struct bhkWorldHolder

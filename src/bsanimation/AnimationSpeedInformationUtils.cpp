@@ -11,6 +11,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141883f70  bsanimation/AnimationSpeedInformationUtils.cpp:57
 struct StackObj30
@@ -118,7 +119,7 @@ void CleanUpSubgraphFromSpeedInformation(hkbBehaviorGraph& arSubGraphRoot)
     BShkbUtils_GraphTraverser_ctor(&traverser, 4, (hkbNode*)&arSubGraphRoot);
     for (hkbNode* pcurr = BShkbUtils_GraphTraverser_Next(&traverser); pcurr; pcurr = BShkbUtils_GraphTraverser_Next(&traverser))
     {
-        if (pcurr->m_type == 8)
+        if (pcurr->m_type == HKB_NODE_TYPE_STATE_MACHINE)
             pcurr->m_flags &= ~4ULL;
     }
     BSTBTreePolicy_dtor_hkbNode(&traverser.visited);

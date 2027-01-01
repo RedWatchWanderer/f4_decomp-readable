@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/AllocInfo.h"
+#include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
 
 // @f4 0x1421f9400  Scaleform/gfx/GFx_MovieDef.cpp:2428
 namespace ns_Scaleform_GFx_MovieDefImpl_GetASSupport {
@@ -6041,7 +6042,7 @@ public:
     uint32_t unk04;
     Resource* pResource;
     __forceinline ~ResourceHandle() {
-        if (HType == 0 && pResource) {
+        if (HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer && pResource) {
             pResource->Release();
         }
     }

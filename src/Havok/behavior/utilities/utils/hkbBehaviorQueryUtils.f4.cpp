@@ -851,7 +851,7 @@ public:
     TrackHeader m_trackHeaders[1];
   };
   Tracks *m_tracks;
-  bool isValid(int i) const { return m_tracks->m_numTracks > i && !(m_tracks->m_trackHeaders[i].m_flags & 16); }
+  bool isValid(int i) const { return m_tracks->m_numTracks > i && !(m_tracks->m_trackHeaders[i].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED); }
   int getNumData(int i) const { return m_tracks->m_trackHeaders[i].m_numData; }
   int getNumPoseLocal() const {
     int n = isValid(2) ? getNumData(2) : 0;
@@ -921,7 +921,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
           const hkQsTransformf *local = output->track(2);
           hkaSkeletonUtils::transformLocalPoseToModelPose(
               (output->m_tracks->m_numTracks > 2 &&
-                       !(output->m_tracks->m_trackHeaders[2].m_flags & 16)
+                       !(output->m_tracks->m_trackHeaders[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)
                    ? output->m_tracks->m_trackHeaders[2].m_numData
                    : 0),
               skeleton->m_parentIndices.begin(), local, converted.begin());
@@ -933,7 +933,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
           const hkQsTransformf &world = *output->track(0);
           hkaSkeletonUtils::transformLocalPoseToWorldPose(
               (output->m_tracks->m_numTracks > 2 &&
-                       !(output->m_tracks->m_trackHeaders[2].m_flags & 16)
+                       !(output->m_tracks->m_trackHeaders[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)
                    ? output->m_tracks->m_trackHeaders[2].m_numData
                    : 0),
               skeleton->m_parentIndices.begin(), world, local,
@@ -949,7 +949,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
           if (leg.m_hipIndex >= 0 &&
               leg.m_hipIndex <
                   (output->m_tracks->m_numTracks > 2 &&
-                           !(output->m_tracks->m_trackHeaders[2].m_flags & 16)
+                           !(output->m_tracks->m_trackHeaders[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)
                        ? output->m_tracks->m_trackHeaders[2].m_numData
                        : 0))
             transforms.m_hipTransform = pose[leg.m_hipIndex];
@@ -958,7 +958,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
           if (leg.m_kneeIndex >= 0 &&
               leg.m_kneeIndex <
                   (output->m_tracks->m_numTracks > 2 &&
-                           !(output->m_tracks->m_trackHeaders[2].m_flags & 16)
+                           !(output->m_tracks->m_trackHeaders[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)
                        ? output->m_tracks->m_trackHeaders[2].m_numData
                        : 0))
             transforms.m_kneeTransform = pose[leg.m_kneeIndex];
@@ -967,7 +967,7 @@ int hkbBehaviorQueryUtils::getFootIkTransforms(
           if (leg.m_ankleIndex >= 0 &&
               leg.m_ankleIndex <
                   (output->m_tracks->m_numTracks > 2 &&
-                           !(output->m_tracks->m_trackHeaders[2].m_flags & 16)
+                           !(output->m_tracks->m_trackHeaders[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)
                        ? output->m_tracks->m_trackHeaders[2].m_numData
                        : 0))
             transforms.m_ankleTransform = pose[leg.m_ankleIndex];

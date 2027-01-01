@@ -63,6 +63,7 @@
 #include "types/NiRTTI.h"
 #include "types/BSShaderData.h"
 #include "types/ScrapHeap.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x141289f80  game/interface/Inventory3DManager.cpp:221
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1530,7 +1531,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
         ModIndexFunctor functor;
         ModIndexFunctor* pFunctor;
         TESBoundObject* pOrigBound = pBound; // Q14: the replaced bound object
-        if (pOrigBound->cFormType == 0x2b)
+        if (pOrigBound->cFormType == WEAP_ID)
         {
             void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectSTAT), 0, false);
             TESObjectSTAT* pStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
@@ -1617,7 +1618,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
                 ItemHash += 0xad2aca77eab29d13ULL;
             if (pTempRef)
             {
-                BSExtraData* pExtra = pTempRef->pExtraList->GetByType(0x35);
+                BSExtraData* pExtra = pTempRef->pExtraList->GetByType(EXTRA_OBJECTINSTANCE);
                 if (pExtra)
                 {
                     captures.pThis = this;

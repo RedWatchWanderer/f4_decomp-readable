@@ -10,6 +10,7 @@
 #include "shared/Dispatcher.h"
 #include "shared/ManagedObject.h"
 #include "types/ExpressionOperand.h"
+#include "enums/EXPRESSION_OPERATORS.h"
 
 // @f4 0x1404c4980  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -424,7 +425,7 @@ int CExpression_GetOperator(void* unused, const char* apOperator)
         if (imp_strncmp(scriptOperators_0_pOperator_0[i], apOperator, iLen) == 0)
             return i;
     }
-    return 16;
+    return EXP_COUNT;
 }
 
 // @f4 0x1404c5cc0  shared/tesforms/gameplay/expression.cpp:73

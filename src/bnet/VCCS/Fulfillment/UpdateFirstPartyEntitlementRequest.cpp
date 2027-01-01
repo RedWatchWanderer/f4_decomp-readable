@@ -6,6 +6,7 @@
 #include <memory>
 #include <stdint.h>
 #include <cstdint>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14268a6c0
 namespace ns_bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_ctor {
@@ -71,7 +72,7 @@ struct UpdateFirstPartyEntitlementRequest : bnet_HttpRequest_ctor_bnet_std::Base
 
 UpdateFirstPartyEntitlementRequest::UpdateFirstPartyEntitlementRequest(
     void* p1, void* p2, unsigned int p3, void* p4, void* p5, void* p6)
-    : Base(10, p2, "/fulfillment/update_first_party_entitlements", 1, p6, 0)
+    : Base(bnet::VCCS, p2, "/fulfillment/update_first_party_entitlements", 1, p6, 0)
 {
     *(void**)this = bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_vftable;
     bnet_VCCS_Fulfillment_UpdateFirstPartyEntitlementRequest_Init(this, p2, p1, p3, p4, p5);

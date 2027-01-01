@@ -594,7 +594,7 @@ hkResult hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(float iner
     float value = ClampFloat(inertiaStabilizationFactorIn, 0.0f, 1.0f);
     *((float*)((uint8_t*)this + 0x124)) = value;
     hkResult result;
-    result.m_enum = (hkResultEnum)0;
+    result.m_enum = HK_SUCCESS;
     return result;
 }
 }   // namespace ns_hkpLimitedHingeConstraintData_setInertiaStabilizationFactor

@@ -3,6 +3,8 @@
 #include <errno.h>
 #include <string.h>
 #include "shared/BSStaticStringT.h"
+#include "CHUNK_ID.h"
+#include "enums/TES_RETURN_CODE.h"
 
 // @f4 0x14012e4a0  shared/fileio/TESFile.cpp:556
 extern __declspec(thread) unsigned etMemContextS;
@@ -143,14 +145,14 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
           FilePathUtilities_NormPath(szFilename.c_str(), &szFilename, false);
         }
       } else {
-        m_lastError = error == 1 ? 2 : 11;
+        m_lastError = error == 1 ? TES_ERROR_NO_FILE : TES_ERROR_INVALID_FILE;
         return false;
       }
     } else {
       BSSystemFile infofile(szFilename.c_str(), BSSystemFile::Read,
                             BSSystemFile::OpenExisting, false, 0, false);
       if ((infofile.uiFlags & 0x3fffffff) || !infofile.GetInfo(m_FileInfo)) {
-        m_lastError = (infofile.uiFlags & 0x3fffffff) == 2 ? 2 : 11;
+        m_lastError = (infofile.uiFlags & 0x3fffffff) == 2 ? TES_ERROR_NO_FILE : TES_ERROR_INVALID_FILE;
         return false;
       }
     }
@@ -163,10 +165,10 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
     if (!m_pFile->m_bGood) {
       switch (errno) {
       case 2:
-        m_lastError = 2;
+        m_lastError = TES_ERROR_NO_FILE;
         break;
       case 13:
-        m_lastError = 9;
+        m_lastError = TES_ERROR_FILE_OPEN;
         break;
       }
       return false;
@@ -180,7 +182,7 @@ bool TESFile::OpenTES(char const *apPath, char const *apFilename,
                  (aeAccessmode == NiFile::READ_ONLY);
   TESFile_TESRewind(this, getform);
   bool result = true;
-  if (getform && m_currentchunkID != 0x52444548 &&
+  if (getform && m_currentchunkID != HEDR_ID &&
       0.85f != fileHeaderInfo.version) {
     fileHeaderInfo.version = 0.85f;
     result = OpenTES(apPath, apFilename, aeAccessmode, false);

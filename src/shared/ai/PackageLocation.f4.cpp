@@ -18,6 +18,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSPrimitive.h"
 #include "types/TESObjectCELL.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 // @f4 0x140727110  shared/ai/PackageLocation.cpp:207
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -108,9 +109,9 @@ public:
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& arContext) const;
     unsigned GetRadius() const {
         switch (eLocType) {
-        case -1:
-        case 1:
-        case 13:
+        case PLT_NONE:
+        case PLT_CELL:
+        case PLT_EDITOR_CELL:
             return 0;
         default:
             return iRad;
@@ -154,22 +155,22 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
     MemoryContext scope(0x70);
     const IAIWorldLocation* result = 0;
     switch (eLocType) {
-    case 0: {
+    case PLT_REFERENCE: {
         Handle handle;
         handle.iBits = iRefHandle;
         AllocateFromHandle(result, handle);
         break;
     }
-    case 6: {
-        BGSKeyword* keyword = eLocType == 6 ? (BGSKeyword*)pLocForm : 0;
+    case PLT_LINKEDREF: {
+        BGSKeyword* keyword = eLocType == PLT_LINKEDREF ? (BGSKeyword*)pLocForm : 0;
         NiPointer<TESObjectREFR> spref(TESObjectREFR_GetLinkedRef(arContext.ref, keyword));
         if (spref)
             result = AllocateRef(spref);
         break;
     }
-    case 2: {
+    case PLT_CURRLOC: {
         TESObjectREFR* ref = arContext.ref;
-        Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+        Actor* actor = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
         if (actor)
             Actor_RememberPackageStartLocation(actor);
         float rad = (float)GetRadius();
@@ -179,7 +180,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         result = BGSAIWorldLocationPointRadius_Allocate_2(TESObjectREFR_GetPackageStartLocationCoord(ref), cell, ws, radius);
         break;
     }
-    case 3: {
+    case PLT_EDITORLOC: {
         NiPoint3 point = NiPoint3_ZERO;
         NiPoint3 angle = NiPoint3_ZERO;
         TESForm* pform = 0;
@@ -196,22 +197,22 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         }
         break;
     }
-    case 1:
-        if (eLocType == 1 && pCell)
+    case PLT_CELL:
+        if (eLocType == PLT_CELL && pCell)
             result = BGSAIWorldLocationInteriorCell_Allocate(pCell);
         break;
-    case 8:
-    case 9:
-    case 14: {
+    case PLT_REF_ALIAS:
+    case PLT_LOC_ALIAS:
+    case PLT_REF_COLLECTION: {
         TESQuest* quest = arContext.quest;
         if (quest) {
-            if (eLocType == 9) {
+            if (eLocType == PLT_LOC_ALIAS) {
                 BGSLocation* ploc = quest->GetAliasedLoc(uiAliasID);
                 if (ploc)
                     AllocateFromHandle(result, Handle(ploc->worldMarkerHandle));
-            } else if (eLocType == 8) {
+            } else if (eLocType == PLT_REF_ALIAS) {
                 AllocateFromHandle(result, quest->GetAliasedRef(uiAliasID));
-            } else if (eLocType == 14) {
+            } else if (eLocType == PLT_REF_COLLECTION) {
                 AllocateFromHandle(result, quest->GetAliasCollectionRef(uiAliasID, uiRefCollectionIndex));
             }
             if (result)
@@ -224,7 +225,7 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         }
         break;
     }
-    case 11: {
+    case PLT_PACK_DATA_TARGET: {
         // The package lookup returns the secondary interface, one pointer past the holder.
         IPackageData* pdata = BGSPackageDataList_GetByUID(arContext.packageData, uiPackDataUID);
         BGSPackageDataLocation* pform = pdata ? static_cast<BGSPackageDataLocation*>(pdata) : 0;
@@ -234,12 +235,12 @@ const IAIWorldLocation* PackageLocation::AllocateLocation(AIWorldLocationContext
         AllocateFromHandleNoPrimitive(result, pform->GetRefHandle(&targContext));
         break;
     }
-    case 12: {
+    case PLT_SELF: {
         NiPointer<TESObjectREFR> sprefSelf(arContext.ref);
         result = BGSAIWorldLocationRefRadius_Allocate(sprefSelf, (float)GetRadius());
         break;
     }
-    case 13: {
+    case PLT_EDITOR_CELL: {
         NiPoint3 point = NiPoint3_ZERO;
         NiPoint3 angle = NiPoint3_ZERO;
         TESForm* pform = 0;
@@ -459,9 +460,9 @@ private:
     {
         switch (eLocType)
         {
-        case -1:
-        case 1:
-        case 13:
+        case PLT_NONE:
+        case PLT_CELL:
+        case PLT_EDITOR_CELL:
             return 0;
         default:
             return iRad;
@@ -492,32 +493,32 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
     {
         switch (eLocType)
         {
-        case 0:
-        case 6:
-        case 8:
-        case 9:
-        case 11:
-        case 12:
-        case 14:
+        case PLT_REFERENCE:
+        case PLT_LINKEDREF:
+        case PLT_REF_ALIAS:
+        case PLT_LOC_ALIAS:
+        case PLT_PACK_DATA_TARGET:
+        case PLT_SELF:
+        case PLT_REF_COLLECTION:
             {
                 NiPointer<TESObjectREFR> spref;
                 switch (eLocType)
                 {
-                case 0:
+                case PLT_REFERENCE:
                     // Q14: the union keeps the raw handle bits (PDB: unsigned int iRefHandle); the game copies them into a handle
                     // temporary before the lookup, as its kept PackageLocation::GetLocReference (0x140726700) also does.
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(reinterpret_cast<const BSPointerHandle<TESObjectREFR>&>(iRefHandle)), spref);
                     break;
-                case 6:
+                case PLT_LINKEDREF:
                     // Q14: the game tests the type again before it reads the keyword (cmp 6 inside this case)
-                    spref = arContext.rUser.GetLinkedRef(eLocType == 6 ? static_cast<BGSKeyword*>(pLocForm) : 0);
+                    spref = arContext.rUser.GetLinkedRef(eLocType == PLT_LINKEDREF ? static_cast<BGSKeyword*>(pLocForm) : 0);
                     break;
-                case 8:
-                case 9:
-                case 14:
+                case PLT_REF_ALIAS:
+                case PLT_LOC_ALIAS:
+                case PLT_REF_COLLECTION:
                     if (arContext.pQuest)
                     {
-                        if (eLocType == 9)
+                        if (eLocType == PLT_LOC_ALIAS)
                         {
                             BGSLocation* pLoc = arContext.pQuest->GetAliasedLoc(uiAliasID);
                             if (pLoc)
@@ -526,11 +527,11 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(pLoc->hWorldLocMarker), spref);
                             }
                         }
-                        else if (eLocType == 8)
+                        else if (eLocType == PLT_REF_ALIAS)
                         {
                             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arContext.pQuest->GetAliasedRef(uiAliasID), spref);
                         }
-                        else if (eLocType == 14)
+                        else if (eLocType == PLT_REF_COLLECTION)
                         {
                             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arContext.pQuest->GetAliasCollectionRef(uiAliasID, uiRefCollectionIndex), spref);
                         }
@@ -538,14 +539,14 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                     if (!spref)
                         spref = &arContext.rUser;
                     break;
-                case 11:
+                case PLT_PACK_DATA_TARGET:
                     {
                         IAITarget* pTarget = static_cast<IAITarget*>(arContext.rPackageData.GetByUID(uiPackDataUID));
                         AITargetContext targContext(arContext.rUser, arContext.pQuest);
                         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pTarget->GetTargetRef(targContext), spref);
                     }
                     break;
-                case 12:
+                case PLT_SELF:
                     spref = &arContext.rUser;
                     break;
                 }
@@ -553,19 +554,19 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                     bresult = BGSAIWorldLocationUtils::IsRefAtLocationRef(*spref, *apThatRef, static_cast<float>(GetRadius()));
             }
             break;
-        case 2:
-        case 3:
-        case 13:
+        case PLT_CURRLOC:
+        case PLT_EDITORLOC:
+        case PLT_EDITOR_CELL:
             {
                 NiPoint3 point;
                 TESObjectCELL* pCell = 0;
                 TESWorldSpace* pWorld = 0;
                 switch (eLocType)
                 {
-                case 2:
+                case PLT_CURRLOC:
                     {
                         TESObjectREFR& rUser = arContext.rUser;
-                        Actor* pActor = rUser.cFormType == 0x41 ? static_cast<Actor*>(&rUser) : 0;
+                        Actor* pActor = rUser.cFormType == ACHR_ID ? static_cast<Actor*>(&rUser) : 0;
                         if (pActor)
                             pActor->RememberPackageStartLocation();
                         point = rUser.GetPackageStartLocationCoord();
@@ -573,8 +574,8 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                         pWorld = rUser.GetPackageStartLocationWorld();
                     }
                     break;
-                case 3:
-                case 13:
+                case PLT_EDITORLOC:
+                case PLT_EDITOR_CELL:
                     {
                         NiPoint3 angle(NiPoint3::ZERO);
                         TESForm* pform = 0;
@@ -588,15 +589,15 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                     }
                     break;
                 }
-                if (eLocType == 13 && pCell && pCell->IsInterior())
+                if (eLocType == PLT_EDITOR_CELL && pCell && pCell->IsInterior())
                     bresult = apThatRef->pParentCell == pCell;
                 else if (pCell || pWorld)
                     bresult = BGSAIWorldLocationUtils::IsRefAtLocationPoint(*apThatRef, point, pCell, pWorld, static_cast<float>(GetRadius()));
             }
             break;
-        case 1:
+        case PLT_CELL:
             // Q14: the game tests the type again inside this case (cmp 1)
-            if (eLocType == 1 && pCell)
+            if (eLocType == PLT_CELL && pCell)
                 bresult = pCell->IsInterior() && apThatRef->pParentCell == pCell;
             break;
         }
@@ -774,9 +775,9 @@ public:
     void GetDescription(BSString& aString, TESForm* pparentForm) const;
     unsigned GetRadius() const {
         switch (eLocType) {
-        case -1:
-        case 1:
-        case 13:
+        case PLT_NONE:
+        case PLT_CELL:
+        case PLT_EDITOR_CELL:
             return 0;
         default:
             return iRad;
@@ -798,9 +799,9 @@ public:
 // src: PC_PDB_2019 0x140727d70
 void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) const {
     switch (eLocType) {
-    case 0: {
+    case PLT_REFERENCE: {
         unsigned hRef = BSUntypedPointerHandle_21_5_hNull;
-        if (eLocType == 0)
+        if (eLocType == PLT_REFERENCE)
             hRef = iRefHandle;
         SmartPtr spref(&hRef);
         TESObjectCELL* cell = spref.p ? spref.p->parentCell : 0;
@@ -811,38 +812,38 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         FormatBSString(&aString, "'%s' in '%s' radius %u", refName, cellName, GetRadius());
         break;
     }
-    case 1: {
-        const char* cellName = (eLocType == 1 && pCell) ? pCell->GetFormEditorID() : "(none)";
+    case PLT_CELL: {
+        const char* cellName = (eLocType == PLT_CELL && pCell) ? pCell->GetFormEditorID() : "(none)";
         FormatBSString(&aString, "In cell '%s'", cellName);
         break;
     }
-    case 2:
+    case PLT_CURRLOC:
         FormatBSString(&aString, "Near package start location, radius %u", GetRadius());
         break;
-    case 3:
+    case PLT_EDITORLOC:
         FormatBSString(&aString, "Near editor location, radius %u", GetRadius());
         break;
-    case 13:
+    case PLT_EDITOR_CELL:
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&aString, "Entire editor-location cell.", 0);
         break;
-    case 4:
-    case 5:
+    case PLT_OBJECT:
+    case PLT_TYPE:
         break;
-    case 6: {
+    case PLT_LINKEDREF: {
         const char* none = "";
-        const char* keywordName = (eLocType == 6 && pLocForm) ? pLocForm->GetFormEditorID() : none;
-        TESForm* keyword = eLocType == 6 ? pLocForm : 0;
+        const char* keywordName = (eLocType == PLT_LINKEDREF && pLocForm) ? pLocForm->GetFormEditorID() : none;
+        TESForm* keyword = eLocType == PLT_LINKEDREF ? pLocForm : 0;
         unsigned radius = GetRadius();
         const char* sep = keyword ? ", keyword " : none;
         FormatBSString(&aString, "Near linked reference, radius %u%s%s", radius, sep, keywordName);
         break;
     }
-    case 7:
+    case PLT_FIRSTLOC:
         FormatBSString(&aString, "At package location, radius %u", GetRadius());
         break;
-    case 8:
-    case 9:
-    case 14: {
+    case PLT_REF_ALIAS:
+    case PLT_LOC_ALIAS:
+    case PLT_REF_COLLECTION: {
         const char* aliasName = "<error! non-quest pkg>";
         if (pparentForm && pparentForm->formType == 0x52) {
             TESQuest* quest = static_cast<TESPackage*>(pparentForm)->pQuest;
@@ -851,15 +852,15 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
                 aliasName = palias ? BSFixedString_QString(palias->NamePtr()) : "<NONE>";
             }
         }
-        if (eLocType == 14)
+        if (eLocType == PLT_REF_COLLECTION)
             FormatBSString(&aString, "Alias: %s [item #%u], radius %u", aliasName, uiRefCollectionIndex, iRad);
         else
             FormatBSString(&aString, "Alias: %s, radius %u", aliasName, GetRadius());
         break;
     }
-    case 10:
+    case PLT_INTERRUPT_DATA:
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&aString, PackageInterruptLocation_Names[(int)iRefHandle], 0);
-    case 11: {
+    case PLT_PACK_DATA_TARGET: {
         const char* targetName = "<Target>";
         if (pparentForm && pparentForm->formType == 0x52) {
             TESCustomPackageData* custom = TESPackage_GetCustomPackageData(static_cast<TESPackage*>(pparentForm));
@@ -871,7 +872,7 @@ void PackageLocation::GetDescription(BSString& aString, TESForm* pparentForm) co
         FormatBSString(&aString, "Target: %s, radius %u", targetName, GetRadius());
         break;
     }
-    case 12:
+    case PLT_SELF:
         FormatBSString(&aString, "Near Self, radius %u", GetRadius());
         break;
     }

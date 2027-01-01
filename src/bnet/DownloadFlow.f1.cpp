@@ -7,6 +7,9 @@
 #include <vector>
 #include <stdint.h>
 #include <utility>
+#include "enums/bnet_BNetError.h"
+#include "enums/bnet_HttpMethod.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x14261b160
 namespace ns_bnet_DownloadFlow_ctor {
@@ -285,7 +288,7 @@ DownloadFlow::DownloadFlow(void* globalInfo, void* fixedWorkMemoryValue, void* h
         responseInfo.data18 = 0;
         responseInfo.extra = 0;
         responseInfo.text[0] = 0;
-        bnet_DownloadFlow_CompleteWithError(this, 0x17000000000006LL, &responseInfo);
+        bnet_DownloadFlow_CompleteWithError(this, ::bnet::InvalidChunkSize, &responseInfo);
     }
     else
     {
@@ -378,7 +381,7 @@ uint64_t bnet_DownloadFlow_Decompress(State* state, void* output, void* context)
         uint32_t status = CryptLibrary_Compressor_Decompress(&state->stream, initial, &scratch[0], 0x20000);
         initial = false;
         if (status != 0)
-            return 0x16000000000000ULL;
+            return bnet::DecompressionError;
 
         uint64_t available = state->outputCapacity - state->outputOffset;
         uint64_t incoming = state->streamSize;
@@ -400,7 +403,7 @@ uint64_t bnet_DownloadFlow_Decompress(State* state, void* output, void* context)
             continue;
         if (overflowSize != 0)
             continue;
-        return 0;
+        return bnet::Success;
     }
 }
 }   // namespace ns_bnet_DownloadFlow_Decompress
@@ -1552,7 +1555,7 @@ template <unsigned N> struct FixedString {
     void append(const char *text) {
         if (!text) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(::bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_128_uint64(this, text, bnet_impl_StringUtil_CodePointLength_char(text));
@@ -1801,7 +1804,7 @@ void DownloadFlow::OnFileInfo(void*, OwnedMetadata& metadata, unsigned long long
         return;
     }
     if (cancelled) {
-        bnet_DownloadFlow_CompleteWithError(this, 0x3000000000008ULL, HttpResponseInfo());
+        bnet_DownloadFlow_CompleteWithError(this, ::bnet::Cancelled, HttpResponseInfo());
         return;
     }
     bnet_UniquePtr_bnet_CdpFileInfoResult_operator_assign(&response, &metadata);
@@ -1818,7 +1821,7 @@ void DownloadFlow::OnFileInfo(void*, OwnedMetadata& metadata, unsigned long long
             bnet_impl_Memory_New_CdpKeyRequest(service, session.session, context, &keyIndex, KeyCallback(this, method))),
             JobOptions()));
     } else {
-        bnet_DownloadFlow_CompleteWithError(this, 0x2000000000003ULL, info);
+        bnet_DownloadFlow_CompleteWithError(this, ::bnet::UserExpired, info);
     }
 }
 }
@@ -2308,13 +2311,13 @@ void DownloadFlow::SetFileTransferCompleted()
             new (memory) LocalC(
                 reinterpret_cast<int64_t>(active), reinterpret_cast<int64_t>(&context),
                 reinterpret_cast<int64_t>(host),
-                reinterpret_cast<int64_t>("/ugc-content/increment-downloads"), 2,
+                reinterpret_cast<int64_t>("/ugc-content/increment-downloads"), ::bnet::Put,
                 reinterpret_cast<int64_t>(&callback))), JobOwner())));
     }
     else
     {
         HttpResponseInfo info;
-        CompleteWithError(0x2000000000003ULL, &info);
+        CompleteWithError(::bnet::UserExpired, &info);
     }
 }
 

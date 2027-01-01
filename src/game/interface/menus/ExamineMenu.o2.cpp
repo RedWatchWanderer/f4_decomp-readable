@@ -211,7 +211,7 @@ bool ExamineMenu::GetCurrent3DLoaded() const
         bLoaded = true;
 
         const TESBoundObject* pobj = ModdedInventoryItem.QObject();
-        if (pobj && pobj->cFormType == 29)  // armor: its 3D is the attach-point source model
+        if (pobj && pobj->cFormType == ARMO_ID)  // armor: its 3D is the attach-point source model
             bLoaded = BSResource::QAvailable(hattachPointSource3D) && hattachPointSource3D->QData();
     }
     return bLoaded;
@@ -370,7 +370,7 @@ __declspec(noalias) BSContainer::ForEachResult ExamineMenu_lambda_b6ecc8c1_opera
 
 BSContainer::ForEachResult ExamineMenu_lambda_ddde4887_operator_call(const ModListOuterVisit& arVisit, const BGSInventoryItem& arItem)
 {
-    if (arItem.pObject && arItem.pObject->cFormType == 0x23)
+    if (arItem.pObject && arItem.pObject->cFormType == MISC_ID)
     {
         const ModListInnerVisit innerVisit(arItem, arVisit.pkeyword, arVisit.apObj, arVisit.pstack, arVisit.__this);
         for (TESForm* pForm : BSTSingletonSDMBase_pinstanceS_TESDataHandler->pFormArrayA)

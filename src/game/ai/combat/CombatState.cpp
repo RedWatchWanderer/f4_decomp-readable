@@ -28,6 +28,7 @@
 #include "types/DoorTeleportData.h"
 #include "types/UnreachableLocation.h"
 #include "types/CombatState.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
 
 // @f4 0x14108c3d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatState_lambda_3917b636_operator_call {
@@ -1764,7 +1765,7 @@ void CombatState::UpdateDetection(Actor* apTarget, const DetectionState* apDetec
         bTargetObstructed = !apDetectionState->b360LOS;
         bTargetLOS = false;
         bTarget360LOS = false;
-        eTargetLOSLocation = 0;
+        eTargetLOSLocation = ACTOR_LOS_LOCATION_NONE;
         if (bTargetKnown)
         {
             bTargetLOS = apDetectionState->bLOS;

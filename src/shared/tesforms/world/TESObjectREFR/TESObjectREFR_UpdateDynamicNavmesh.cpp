@@ -155,7 +155,7 @@ public:
 void TESObjectREFR::UpdateDynamicNavmesh(bool aIsActive)
 {
     // Skip actors (form type 0x41): the engine tests the cast pointer, not the type.
-    if (!BSTSingletonSDMBase_pinstanceS_DynamicNavmesh || (cFormType == 0x41 ? this : 0))
+    if (!BSTSingletonSDMBase_pinstanceS_DynamicNavmesh || (cFormType == ACHR_ID ? this : 0))
         return;
     if (data.pObjectReference && data.pObjectReference->IsMarker())
         return;

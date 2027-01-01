@@ -34,6 +34,7 @@
 #include "shared/QueuedFile.h"
 #include "types/IDDQueueCollection.h"
 #include "types/TESBoundObject.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140d24120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DeferredDeleter_lambda_3917b636_operator_call {
@@ -1192,7 +1193,7 @@ uint32_t DDQueueCollection_ProcessEvent(char* self, char* arEvent)
     if (value1 == 3) {
         DDQueueCollection_DeleteAll();
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140d24fb0  bsmain/BSQueuedResourceCollection.h:216

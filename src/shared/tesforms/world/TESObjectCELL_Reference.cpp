@@ -6111,7 +6111,7 @@ int ApplyAllDecalsRefFunctor_operator_call(void* apArg1, void* apRef)
     {
         TESObjectREFR_ApplyDecal(apRef, apRef);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1403e7b30  shared/tesforms/world/TESObjectCELL_Reference.cpp:115
@@ -6123,7 +6123,7 @@ int UpdateAllDecalsRefFunctor_operator_call(void* apArg1, void* apRef)
     {
         TESObjectREFR_UpdateDecal(apRef, apRef);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1403e7b50

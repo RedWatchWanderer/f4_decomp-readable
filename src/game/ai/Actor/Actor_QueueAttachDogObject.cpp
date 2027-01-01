@@ -28,6 +28,7 @@
 #include "shared/BGSObjectInstanceT.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -1566,7 +1567,7 @@ void Actor::QueueAttachDogObject(ENUM_FORM_ID aeType, NiAVObject* apObject, TESB
         ExtraDataList* pExtraList = pStack->spExtra.pPtr;
         {
             BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(pExtraList->ExtraRWLock);
-            pInstanceExtra = static_cast<BGSObjectInstanceExtra*>(pExtraList->ExtraData.GetExtraData(0x35));
+            pInstanceExtra = static_cast<BGSObjectInstanceExtra*>(pExtraList->ExtraData.GetExtraData(EXTRA_OBJECTINSTANCE));
         }
 
         if (pInstanceExtra)

@@ -87,7 +87,7 @@ public:
 uint32_t PathingDoor::GetType()
 {
     uint32_t type;
-    BSCRC32::BSCRC32_GenerateCRC_char_ForceCaseMode(type, "PathingDoor", static_cast<BSCRC32::ForceCaseMode>(0), 0);
+    BSCRC32::BSCRC32_GenerateCRC_char_ForceCaseMode(type, "PathingDoor", static_cast<BSCRC32::ForceCaseMode>(::BSCRC32::FORCE_CASE_NONE), 0);
     return type;
 }
 }   // namespace ns_PathingDoor_GetType

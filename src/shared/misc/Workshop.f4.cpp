@@ -77,6 +77,7 @@
 #include "enums/BSContainer.h"
 #include "enums/ITEM_REMOVE_REASON.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1401ee170  shared/misc/Workshop.cpp:15401
 namespace ns_Workshop_ScrapAll {
@@ -355,14 +356,14 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
             for (uint32_t y = 0; y < pgrid->uiDimension && iresult == 1; ++y)
             {
                 TESObjectCELL* pcell = pgrid->Get(x, y)->pCell;
-                if (pcell && pcell->cCellState == 8)
+                if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
                     iresult = TESObjectCELL_ForEachReference_lambda_0d86108d(pcell, functor);
             }
         }
         if (iresult == 1)
         {
             TESObjectCELL* psky = ptes->GetSkyCell();
-            if (psky && psky->cCellState == 8)
+            if (psky && psky->cCellState == ::TESObjectCELL::CS_ATTACHED)
                 TESObjectCELL_ForEachReference_lambda_0d86108d(psky, functor);
         }
     }
@@ -920,7 +921,7 @@ int Workshop::GetPowerRating(TESObjectREFR const& arWorkshop)
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(pExtraList->Lock);
 
-        pExtra = pExtraList->m_extraList.GetExtraData(0xBF);
+        pExtra = pExtraList->m_extraList.GetExtraData(EXTRA_WORKSHOP);
     }
 
     return pExtra ? pExtra->m_iValue : 0;
@@ -1194,7 +1195,7 @@ void CopyLinkedContainerContents(TESObjectREFR& arRefr);
 void Workshop::CopyLinkedContainerContents(TESObjectREFR& arRefr)
 {
     NiPointer<TESObjectREFR> spcont;
-    if (arRefr.data.pObjectReference->cFormType == 0x1f)
+    if (arRefr.data.pObjectReference->cFormType == CONT_ID)
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(arRefr.GetHandle(), spcont);
     else
         spcont = arRefr.GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
@@ -1246,7 +1247,7 @@ bool LocalFn(TESObjectREFR* arRefr) {
         void* pworkshopExtra;
         {
             ScopedReadLock guard(&inner->lock20);
-            pworkshopExtra = BaseExtraList_GetExtraData(inner->sub8, 0xbf);
+            pworkshopExtra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_WORKSHOP);
         }
         if (pworkshopExtra && Workshop_ExtraData_IsPowered(pworkshopExtra, arRefr)) {
             return true;
@@ -2963,7 +2964,7 @@ bool LocalFn(TESObjectREFR* arRefr) {
         void* pextra;
         {
             ScopedReadLock guard(&inner->lock20);
-            pextra = BaseExtraList_GetExtraData(inner->sub8, 0xbf);
+            pextra = BaseExtraList_GetExtraData(inner->sub8, EXTRA_WORKSHOP);
         }
         if (pextra && Workshop_ExtraData_GetPowerGrid(pextra, arRefr)) {
             return true;
@@ -3614,7 +3615,7 @@ public:
         ExtraPowerLinks* pPowerLinks;
         {
             BSAutoReadLock kLock(&kExtraLock);
-            pPowerLinks = static_cast<ExtraPowerLinks*>(kList.GetExtraData(0xD0));
+            pPowerLinks = static_cast<ExtraPowerLinks*>(kList.GetExtraData(EXTRA_POWER_LINKS));
         }
         if (pPowerLinks)
         {
@@ -3863,7 +3864,7 @@ public:
         ExtraPowerLinks* pPowerLinks;
         {
             BSAutoReadLock kLock(&kExtraLock);
-            pPowerLinks = static_cast<ExtraPowerLinks*>(kList.GetExtraData(0xD0));
+            pPowerLinks = static_cast<ExtraPowerLinks*>(kList.GetExtraData(EXTRA_POWER_LINKS));
         }
         if (pPowerLinks)
         {
@@ -4491,7 +4492,7 @@ namespace Budget {
 
 // src: PC_PDB_2019 0x1402050f0
 void AddObject(TESObjectREFR& arObject) {
-    Actor* actor = (arObject.cFormType == 0x41) ? static_cast<Actor*>(&arObject) : 0;
+    Actor* actor = (arObject.cFormType == ACHR_ID) ? static_cast<Actor*>(&arObject) : 0;
     if (!actor || (actor->IsImmobile() && !IsMannequin(&arObject))) {
         uint32_t triangles = 0;
         NiAVObject* p3D = arObject.Get3D();
@@ -5051,7 +5052,7 @@ void ScrapReference(const ContextData &arContext, RefrPtr &arspScrapRef,
     Workshop_FindAndRemoveHolotapeFromTerminal(*arspScrapRef.p);
   }
   TESObjectREFR *item = arspScrapRef.p;
-  Actor *actor = item->cFormType == 0x41 ? static_cast<Actor *>(item) : 0;
+  Actor *actor = item->cFormType == ACHR_ID ? static_cast<Actor *>(item) : 0;
   bool canUnlink = true;
   if (actor)
     canUnlink = !item->MethodsTable()->IsDead(item, true);
@@ -5350,7 +5351,7 @@ void Workshop::HighlightPowerConnections(TESObjectCELL* apCell)
             for (uint32_t y = 0; y < grid->length; ++y)
             {
                 TESObjectCELL* cell = grid->Get(x, y)->pCell;
-                if (cell && cell->cCellState == 8)
+                if (cell && cell->cCellState == TESObjectCELL::CS_ATTACHED)
                     TESObjectCELL_ForEachReference_lambda_d1f6400f(cell, &highlightConnectionsFunc);
             }
         }
@@ -7401,7 +7402,7 @@ public:
     TESForm* GetOriginalObjectReference() const;
     TESForm* GetObjectReference() const
     {
-        const TESObjectREFR* pActor = cFormType == 0x41 ? this : 0;
+        const TESObjectREFR* pActor = cFormType == ACHR_ID ? this : 0;
         if (pActor)
             return GetOriginalObjectReference();
         return pObjectReference;
@@ -7621,7 +7622,7 @@ void Workshop::RequestScrapRef(TESObjectREFR& arRef, const ContextData& arContex
             if (bFound) {
                 if (uiOriginalID) {
                     TESForm* pOriginal = TESForm::GetFormByNumericID(uiOriginalID);
-                    if (pOriginal && pOriginal->cFormType == 0x8f) {
+                    if (pOriginal && pOriginal->cFormType == COBJ_ID) {
                         TESForm* pNamed = *(TESForm**)((char*)pOriginal + 0x60);
                         const char* pOriginalName =
                             pSplineEndpointMarker != pNamed ? TESFullName::GetFullName(pNamed) : sWireDisplayName_uValue_str;
@@ -9376,13 +9377,13 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
             if (entry->key == apKeyword) {
                 uint32_t value = entry->value;
-                if (Workshop_IsLocationValidPrimitiveVisitor_operator_call(arFunc, &value) != 1) {
+                if (Workshop_IsLocationValidPrimitiveVisitor_operator_call(arFunc, &value) != BSContainer::Continue) {
                     break;
                 }
             }
@@ -9467,7 +9468,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9558,7 +9559,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9649,7 +9650,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9736,7 +9737,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     FoundObject* found;
     {
         Guard guard(&lock);
-        found = BaseExtraList_GetExtraData(unk08, 0x51);
+        found = BaseExtraList_GetExtraData(unk08, EXTRA_LINKED_REF_CHILDREN);
     }
 
     if (!found)
@@ -9827,7 +9828,7 @@ void ExtraDataList_ForEachLinkedRefChild_lambda_6cf27b34(ExtraDataList* containe
     Record* record;
     {
         LockScope scope(&container->lock);
-        record = BaseExtraList_GetExtraData(&container->field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&container->field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -9918,7 +9919,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10009,7 +10010,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10100,7 +10101,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10191,7 +10192,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10282,7 +10283,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10373,7 +10374,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10464,7 +10465,7 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
@@ -10555,13 +10556,13 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
     Record* record;
     {
         LockScope scope(&lock);
-        record = BaseExtraList_GetExtraData(&field_08, 0x51);
+        record = BaseExtraList_GetExtraData(&field_08, EXTRA_LINKED_REF_CHILDREN);
     }
     if (record) {
         for (Entry* entry = record->list.begin(), *last = record->list.end(); entry != last; ++entry) {
             if (entry->key == apKeyword) {
                 uint32_t value = entry->value;
-                if (Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call(arFunc, &value) != 1) {
+                if (Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call(arFunc, &value) != BSContainer::Continue) {
                     break;
                 }
             }
@@ -10738,7 +10739,7 @@ void ExtraDataList::ForEachLinkedRefChild<Workshop::RunBedChecksLinkedRefChildVi
     ExtraLinkedRefChildren* pExtra;
     {
         BSAutoReadLock lock(ExtraRWLock);
-        pExtra = static_cast<ExtraLinkedRefChildren*>(ExtraData.GetExtraData(0x51));
+        pExtra = static_cast<ExtraLinkedRefChildren*>(ExtraData.GetExtraData(EXTRA_LINKED_REF_CHILDREN));
     }
     if (pExtra) {
         ExtraLinkedRefChildren::iterator it = pExtra->begin();
@@ -10832,7 +10833,7 @@ void ExtraDataList_ForEachPowerLink_lambda_086cbaef(ExtraDataList* owner, Visito
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, EXTRA_POWER_LINKS);
     }
     if (item)
     {
@@ -11192,7 +11193,7 @@ void ExtraDataList::ForEachPowerLink(Visitor* arFunc)
     Item* item;
     {
         ReadLock guard(&lock);
-        item = BaseExtraList_GetExtraData(&ExtraData, 0xD0);
+        item = BaseExtraList_GetExtraData(&ExtraData, EXTRA_POWER_LINKS);
     }
     if (item)
     {
@@ -11314,7 +11315,7 @@ void ExtraDataList::ForEachPowerLink(F& arFunc)
     ExtraPowerLinks* pLinks;
     {
         ReadGuard kGuard(ExtraRWLock);
-        pLinks = static_cast<ExtraPowerLinks*>(ExtraData.GetExtraData(0xD0));
+        pLinks = static_cast<ExtraPowerLinks*>(ExtraData.GetExtraData(EXTRA_POWER_LINKS));
     }
     if (pLinks) {
         for (BSTArray<ExtraPowerLinks::Element, BSTArrayHeapAllocator>::iterator kIt = pLinks->PowerLinksA.begin(), kEnd = pLinks->PowerLinksA.end(); kIt != kEnd; ++kIt) {
@@ -11905,7 +11906,7 @@ int Workshop_IsLocationValidPrimitiveVisitor_operator_call(LocalIsLocationValidP
             self->bValid = TESObjectREFR_IsLocationInsidePrimitive(spprimitiveRef.m_pObject, self->kLocation);
         }
     }
-    return self->bValid ? 0 : 1;
+    return self->bValid ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_Workshop_IsLocationValidPrimitiveVisitor_operator_call
 

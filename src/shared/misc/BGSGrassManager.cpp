@@ -4442,7 +4442,7 @@ int BSResource::Location::DoGetName()
 // returns a zeroed 32-bit value and touches nothing else.
 int BSResource_Location_DoMount() // src: RTTI (BSResource::Location, vtable slot 1)
 {
-    return 0;
+    return BSResource::EC_NONE;
 }
 
 // @f4 0x140196e20  bsresource/bsresourcelocation.h:504
@@ -5977,7 +5977,7 @@ struct Owner
 
 int BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = 1;
+    int eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->ref;
     if (pentry)
     {
@@ -5987,7 +5987,7 @@ int BSResource_EntryDB_BSModelDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHan
         }
         uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000)
-            eresult = 0;
+            eresult = BSResource::EC_NONE;
     }
     return eresult;
 }

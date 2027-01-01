@@ -111,6 +111,11 @@ struct PathingRefCounted : public BSIntrusiveRefCounted {
 #include "Actor.h"
 #include "AIProcess.h"
 #include "BSPathingLocation.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
+#include "types/hknpCharacterState.h"
 
 template <class T, template<class> class Policy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -192,7 +197,7 @@ public:
 
 static inline bool IsDeleted(const TESObjectREFR* ref) { return (ref->iFormFlags >> 5) & 1; }
 static inline bool IsDisabled(const TESObjectREFR* ref) { return (ref->iFormFlags >> 11) & 1; }
-static inline Actor* AsActor(TESObjectREFR* ref) { return ref->cFormType == 65 ? static_cast<Actor*>(ref) : nullptr; }
+static inline Actor* AsActor(TESObjectREFR* ref) { return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : nullptr; }
 
 // The reference virtuals follow the shared form slots in the primary table.
 #define DECLARE_SLOT(n) virtual void slot##n();
@@ -635,7 +640,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             if (TESPackage_GetIsCreated(ppackage)) {
                 Actor_EndInterruptPackage(apActor, false);
                 Actor_EvaluatePackage(apActor, false, false);
-            } else if (PackageTarget_GetTargType(ppackage->pPackTarg) != 0 && PackageTarget_GetTargType(ppackage->pPackTarg) != 3) {
+            } else if (PackageTarget_GetTargType(ppackage->pPackTarg) != PTT_REFERENCE && PackageTarget_GetTargType(ppackage->pPackTarg) != PTT_LINKEDREF) {
                 AIProcess_ClearTarget(self);
                 AIProcess_SetProcedureIndexRunning(self, 0);
             } else {
@@ -659,7 +664,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
         } else if (Actor_SwimsOnly(apActor)) {
             return;
         }
-        if (Actor_GetProcessLevel(ptarget) == 3 && !ptarget->IsDead(false) && !IsDisabled(ptarget) && ptarget != apActor
+        if (Actor_GetProcessLevel(ptarget) == PROCESS_TYPE_LOW && !ptarget->IsDead(false) && !IsDisabled(ptarget) && ptarget != apActor
             && ptarget != pPlayer_2 && !(ptarget->Get3D() && (ptarget->nVisFlags & 7) == 7)
             && !(static_cast<FollowActor*>(apActor)->Get3D() && (apActor->nVisFlags & 7) == 7)) {
             TESObjectCELL* pcell = ptarget->pParentCell;
@@ -703,8 +708,8 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     float fnearRadius = fslowRadius * 0.75f;
     bool bcrumb = false;
 
-    if (ppackage->PackData.cPackType == 1 && ppackage->pPackLoc
-        && (PackageLocation_GetLocType(ppackage->pPackLoc) < 2 || PackageLocation_GetLocType(ppackage->pPackLoc) == 6)
+    if (ppackage->PackData.cPackType == PTYPE_FOLLOW && ppackage->pPackLoc
+        && (PackageLocation_GetLocType(ppackage->pPackLoc) < 2 || PackageLocation_GetLocType(ppackage->pPackLoc) == PLT_LINKEDREF)
         && ppackage->IsActorAtLocation(apActor, false, -1.0f, false)) {
         if (abflag) {
             AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
@@ -747,7 +752,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                         estate = 2;
                     } else {
                         bhkCharacterController* pcontroller = Actor_GetCharController(sptarg);
-                        if (pcontroller && hknpCharacterContext_getState(&pcontroller->Context) == 0) {
+                        if (pcontroller && hknpCharacterContext_getState(&pcontroller->Context) == hknpCharacterState::HK_CHARACTER_ON_GROUND) {
                             estate = 1;
                         }
                     }
@@ -756,7 +761,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                     ExtraFollowerSwimBreadcrumbs_UpdateLeaderInfo(pcrumbs, estate, leaderLoc.Location, uileaderNavMesh);
                     if (ExtraFollowerSwimBreadcrumbs_GetFirstCrumb(pcrumbs)) {
                         if (Actor_DoesFly(apActor) || (estate == 2 && ActorState_DoGetMoveModeBits(apActor, 0x400)) || IsUnderwater(apActor)
-                            || (estate == 1 && Actor_GetCharController(apActor) && hknpCharacterContext_getState(&Actor_GetCharController(apActor)->Context) == 0)) {
+                            || (estate == 1 && Actor_GetCharController(apActor) && hknpCharacterContext_getState(&Actor_GetCharController(apActor)->Context) == hknpCharacterState::HK_CHARACTER_ON_GROUND)) {
                             ScopedLocation myLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apActor);
                             FindTriangleForLocationTraversableFilter filter2(Actor_GetTraversalFlags(apActor), 0.0f, 64.0f);
                             if (BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(&myLoc, filter2) || BSPathingLocation_ResolveToClosestNavmeshAndTriangle_FindTriangleForLocationFilter(&myLoc, filter2)) {
@@ -791,7 +796,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
                             if (!Actor_DoesFly(apActor)) {
                                 bhkCharacterController* pcontroller = AIProcess_GetCharController(self);
                                 if (pcontroller) {
-                                    bhkCharacterController_SetTrueState(pcontroller, pcrumb->bSwimming ? 2 : 0);
+                                    bhkCharacterController_SetTrueState(pcontroller, pcrumb->bSwimming ? hknpCharacterState::HK_CHARACTER_IN_AIR : hknpCharacterState::HK_CHARACTER_ON_GROUND);
                                 }
                             }
                             ExtraFollowerSwimBreadcrumbs_RemoveFirstCrumb(pcrumbs);
@@ -875,7 +880,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
             // Q14: each branch makes its own movement update call; the compiler merges them, and the extra use orders the slots.
             if (aemovemode == -1) {
                 bool balarm = false;
-                if (ppackage->PackData.cPackType == 21) {
+                if (ppackage->PackData.cPackType == PTYPE_ALARM) {
                     balarm = true;
                 }
                 if (IsWaitingOnOwnedCell(self, ppackage, apActor)) {
@@ -940,7 +945,7 @@ void ProcessFollow_High(AIProcess* self, Actor* apActor, bool abflag, int aemove
     if (!bcrumb && fdistFromTargetSq < fstopRadius * fstopRadius && (sptarget != pPlayer_2 || Actor_RequestLOS(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL))
         && !Actor_IsPathingComplete(apActor) && !Actor_GetTurning(apActor)) {
         AIProcess* pprocess = nullptr;
-        if (Actor_GetProcessLevel(apActor) == 0) {
+        if (Actor_GetProcessLevel(apActor) == PROCESS_TYPE_HIGH) {
             pprocess = apActor->pCurrentProcess;
         }
         if (Actor_IsContinuingPackageforPC(apActor) && pprocess) {

@@ -40,6 +40,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 #include "types/hknpCollisionQueryType.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -313,7 +314,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_operator_call(void*, unsi
 	{
 	Result1* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal18);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
-	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, 0);
+	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, hknpWorld::REBUILD_COLLISION_CACHES);
 	}
 	return BSContainer::Continue;
 }
@@ -354,7 +355,7 @@ unsigned int bhkRagdollPenetrationUtil_lambda_0feebe27_helper_func_cdecl(unsigne
 	{
 	Result1* bodyId = bhkNPCollisionObject_GetBodyId(arColObj, &kLocal10);
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld(arColObj);
-	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, 0);
+	hknpWorld_disableBodyFlags(accessWorld, bodyId->u0, 0x100, hknpWorld::REBUILD_COLLISION_CACHES);
 	}
 	return BSContainer::Continue;
 }

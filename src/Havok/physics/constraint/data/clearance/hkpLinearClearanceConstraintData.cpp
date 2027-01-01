@@ -137,21 +137,21 @@ hkpLinearClearanceConstraintData* hkpLinearClearanceConstraintData::hkpLinearCle
     __vftable = hkpLinearClearanceConstraintData_vftable;
     m_userData = 0;
 
-    m_atoms.m_transforms.m_type = 2;
-    m_atoms.m_motor.m_type = 11;
+    m_atoms.m_transforms.m_type = ::hkpConstraintAtom::TYPE_SET_LOCAL_TRANSFORMS;
+    m_atoms.m_motor.m_type = ::hkpConstraintAtom::TYPE_LIN_MOTOR;
     m_atoms.m_motor.setDefaults();
 
-    m_atoms.m_friction0.m_type = 10;
+    m_atoms.m_friction0.m_type = ::hkpConstraintAtom::TYPE_LIN_FRICTION;
     m_atoms.m_friction0.m_isEnabled = true;
-    m_atoms.m_friction1.m_type = 10;
+    m_atoms.m_friction1.m_type = ::hkpConstraintAtom::TYPE_LIN_FRICTION;
     m_atoms.m_friction1.m_isEnabled = true;
-    m_atoms.m_friction2.m_type = 10;
+    m_atoms.m_friction2.m_type = ::hkpConstraintAtom::TYPE_LIN_FRICTION;
     m_atoms.m_friction2.m_isEnabled = true;
 
-    m_atoms.m_ang.m_type = 13;
-    m_atoms.m_linLimit0.m_type = 9;
-    m_atoms.m_linLimit1.m_type = 9;
-    m_atoms.m_linLimit2.m_type = 9;
+    m_atoms.m_ang.m_type = ::hkpConstraintAtom::TYPE_ANG;
+    m_atoms.m_linLimit0.m_type = ::hkpConstraintAtom::TYPE_LIN_LIMIT;
+    m_atoms.m_linLimit1.m_type = ::hkpConstraintAtom::TYPE_LIN_LIMIT;
+    m_atoms.m_linLimit2.m_type = ::hkpConstraintAtom::TYPE_LIN_LIMIT;
 
     m_atoms.m_transforms.m_transformA.setIdentity();
     m_atoms.m_transforms.m_transformB.setIdentity();

@@ -928,7 +928,7 @@ struct TESObjectREFR
 
     Actor* AsActor()
     {
-        return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
+        return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0;
     }
 };
 

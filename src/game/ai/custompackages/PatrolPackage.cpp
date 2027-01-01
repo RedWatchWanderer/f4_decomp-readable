@@ -590,7 +590,7 @@ void PatrolActorPackageData_LoadGame(PatrolActorPackageData* self, void** apCust
     void* apLoadGameBuffer = *apCustomLoadGameBuffer;
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->eState, 4, 4);
-    self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : 0;
+    self->eState = (self->eState <= ::PatrolActorPackageData::PATROL_STATE_AT_REF) ? self->eState : ::PatrolActorPackageData::PATROL_STATE_INIT;
 
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fCurrentTimeAtReference, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iCurrentReference, 4, 4);

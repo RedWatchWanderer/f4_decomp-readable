@@ -18,6 +18,7 @@
 #include "shared/TESPackageData.h"
 #include "types/BGSIdleCollection.h"
 #include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACKAGE_PROCEDURE_TYPE.h"
 
 // @f4 0x140f53c40  game/ai/custompackages/FleePackage.cpp:46
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -107,7 +108,7 @@ FleePackage::FleePackage(TESObjectREFR* apActor, TESObjectCELL* pcell, TESObject
         PackageTarget* target = new PackageTarget;
         SetPackageTarget(target);
         delete target;
-        ePROCEDURE_TYPE = 17;
+        ePROCEDURE_TYPE = PACKAGE_PROCEDURE_FLEE;
         pPackTarg->SetTargType(kReference);
         pPackTarg->SetTargReference(apActor);
     }

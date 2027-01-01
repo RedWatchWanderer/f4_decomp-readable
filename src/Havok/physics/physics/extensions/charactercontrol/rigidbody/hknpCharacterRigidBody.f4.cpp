@@ -25,6 +25,7 @@
 #include "types/hkLocalFrame.h"
 #include "types/hknpActivationMode.h"
 #include "types/hknpEventType.h"
+#include "enums/hknpCharacterRigidBody_ContactType.h"
 
 // @f4 0x141a71380  Havok/physics/physics/extensions/charactercontrol/rigidbody/hknpCharacterRigidBody.cpp:98
 namespace ns_hknpCharacterRigidBody_ctor {
@@ -246,11 +247,11 @@ hknpCharacterRigidBody::hknpCharacterRigidBody(const hknpCharacterRigidBodyCinfo
  if(m_world) {
   hknpMaterial material;
   material.m_isExclusive=0;
-  material.m_frictionCombinePolicy.m_storage=1;
+  material.m_frictionCombinePolicy.m_storage=hknpMaterial::COMBINE_MIN;
   material.m_dynamicFriction=info.m_dynamicFriction;
   material.m_staticFriction=info.m_staticFriction;
   material.m_restitution.setReal<false>(0.0f);
-  material.m_massChangerCategory.m_storage=2;
+  material.m_massChangerCategory.m_storage=hknpMaterial::MASS_CHANGER_HEAVY;
   material.m_weldingTolerance=info.m_weldingTolerance;
   material.m_massChangerHeavyObjectFactor.m_value=0x3f80;
   hknpBodyCinfo bodyCinfo;
@@ -1294,13 +1295,13 @@ void hknpCharacterRigidBody::onPostCollideSignal(hknpWorld* world, hknpSolverDat
     for (int i = 0; i < m_manifold.getSize(); ++i)
     {
         ContactPointInfo& point = m_manifold[i];
-        if (point.m_contactType != 1)
+        if (point.m_contactType != hknpCharacterRigidBody_ContactType::BLOCKING)
             continue;
 
         hknpPaddedManifold<0> manifold;
         manifold.init(point.m_separatingNormal, point.m_position, point.m_separatingNormal(3));
         hknpSolverData::ContactMaterial material;
-        material.m_friction = (point.m_contactType == 1) ? 0.0f : 1.0f;
+        material.m_friction = (point.m_contactType == hknpCharacterRigidBody_ContactType::BLOCKING) ? 0.0f : 1.0f;
         collideOut->addImmediateContactConstraint(m_bodyId, point.m_bodyId, &manifold, &blockingMaterial, &blockingMaterial,
             &material, nullptr, nullptr);
     }
@@ -1317,7 +1318,7 @@ void hknpCharacterRigidBody::onPostCollideSignal(hknpWorld* world, hknpSolverDat
             hknpPaddedManifold<0> manifold;
             manifold.init(point.m_separatingNormal, point.m_position, point.m_separatingNormal.getComponent<3>().getReal());
             hknpSolverData::ContactMaterial material;
-            material.m_friction = (point.m_contactType == 1) ? 0.0f : 1.0f;
+            material.m_friction = (point.m_contactType == hknpCharacterRigidBody_ContactType::BLOCKING) ? 0.0f : 1.0f;
             collideOut->addImmediateContactConstraint(m_bodyId, point.m_bodyId, &manifold, nullptr, nullptr, &material, nullptr, nullptr);
         }
     }

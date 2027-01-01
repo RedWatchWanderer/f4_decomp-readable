@@ -151,7 +151,7 @@ public:
 // src: PC_PDB_2019 0x14074db30
 bool NavMeshInfoMap::Load(TESFile* apFile) {
     MemoryContextScope context(73);
-    if (TESFile_GetTESForm(apFile) != 62)
+    if (TESFile_GetTESForm(apFile) != NAVI_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     int ifileVersionNumber = 1;

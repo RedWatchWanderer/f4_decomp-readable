@@ -13,6 +13,8 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x140b65b70  game/interface/menus/MainMenu_ModManager.cpp:1337
 namespace ns_ModManager_PopulateModData {
@@ -736,7 +738,7 @@ public:
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
@@ -1144,7 +1146,7 @@ void ModManager::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, boo
     if (request) {
         request->_Value = astrEmailAddress;
     } else {
-        ReturnToLoginAfterFailure(static_cast<BSPlatform::BNetResult>(0x142), kCreateQuickAccount);
+        ReturnToLoginAfterFailure(static_cast<BSPlatform::BNetResult>(::BSPlatform::BNET_INTERNAL), kCreateQuickAccount);
     }
 }
 }   // namespace ns_ModManager_CreateQuickAccount
@@ -1357,7 +1359,7 @@ void UninstallBlacklistedMods() {
     Value modDataObj, installedVal;
     if (ModManager_BlacklistedMods.GetMember(entry.name ? entry.name : "", &modDataObj)) {
       if (modDataObj.GetMember("installed", &installedVal) &&
-          installedVal.GetType() == 2 && installedVal.GetBool()) {
+          installedVal.GetType() == Scaleform::GFx::Value::VT_Boolean && installedVal.GetBool()) {
         ModManager_UninstallMod_NoUpdate(modDataObj);
         changed = true;
       }
@@ -1372,7 +1374,7 @@ void UninstallBlacklistedMods() {
       }
     }
     Value pluginDataEntry, dataModObj, pluginNameVal, isInstalledVal;
-    unsigned count = ModManager_LibraryPluginArray.GetType() == 9
+    unsigned count = ModManager_LibraryPluginArray.GetType() == ::Scaleform::GFx::Value::VT_Array
                          ? Scaleform_GFx_Value_ObjectInterface_GetArraySize(ModManager_LibraryPluginArray.pObjectInterface,
                                          ModManager_LibraryPluginArray.mValue.pData)
                          : 0;
@@ -1381,7 +1383,7 @@ void UninstallBlacklistedMods() {
                     i, &pluginDataEntry);
       pluginDataEntry.GetMember("filename", &pluginNameVal);
       pluginDataEntry.GetMember("dataObj", &dataModObj);
-      if (dataModObj.GetType() != 0 &&
+      if (dataModObj.GetType() != Scaleform::GFx::Value::VT_Undefined &&
           !ModManager_CanInstallPlugin(
               BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pluginNameVal.GetString())) &&
           dataModObj.GetMember("installed", &isInstalledVal) &&

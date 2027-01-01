@@ -13,6 +13,7 @@
 #include "NiAVObject.h"
 #include "types/BSFlattenedBoneRef.h"
 #include "types/NiSkinInstance.h"
+#include "enums/BSVisit.h"
 
 // @f4 0x141bcdf40  gamebryo/corelibs/nimain/NiSkinInstance.cpp:173
 namespace ns_NiSkinInstance_CreateObject {
@@ -106,7 +107,7 @@ bool NiSkinInstance::GetFlattenedBoneReference(unsigned int auiBone, BSFlattened
             NiAVObject* pkCur = m_pkRootParent;
             while (pkCur && !bfound) {
                 FindFlattenedBoneReferenceFromWorldPointer visitor = { pkWorldTrans, pkPrev, &arOutBoneRef };
-                if (BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pkCur, visitor) == 1) {
+                if (BSVisit_TraverseScenegraphAVObjects_FindFlattenedBoneReferenceFromWorldPointer(pkCur, visitor) == BSVisit::Stop) {
                     bfound = true;
                 } else {
                     pkPrev = pkCur;

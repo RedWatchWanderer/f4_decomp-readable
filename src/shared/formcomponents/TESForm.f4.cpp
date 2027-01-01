@@ -178,7 +178,7 @@ TESForm::TESForm() : SourceFiles(0)
         }
         bEnumStringsChecked = true;
     }
-    cFormType = 0;
+    cFormType = NO_FORM;
     iFormFlags = 8;
     iFormID = 0;
     sInGameFormFlags = 0;
@@ -233,22 +233,22 @@ void TESForm::InitializeDataAllComponents(void)
 {
     switch (cFormType)
     {
-    case 0x16:
-    case 0x40:
-    case 0x41:
-    case 0x42:
-    case 0x43:
-    case 0x44:
-    case 0x45:
-    case 0x46:
-    case 0x47:
-    case 0x48:
-    case 0x49:
-    case 0x4b:
-    case 0x4c:
-    case 0x52:
+    case SCPT_ID:
+    case REFR_ID:
+    case ACHR_ID:
+    case PMIS_ID:
+    case PARW_ID:
+    case PGRE_ID:
+    case PBEA_ID:
+    case PFLA_ID:
+    case PCON_ID:
+    case PBAR_ID:
+    case PHZD_ID:
+    case LAND_ID:
+    case NAVM_ID:
+    case PACK_ID:
         break;
-    case 0x3f:
+    case CELL_ID:
         static_cast<FullNameForm*>(this)->fullName.TESFullName::InitializeDataComponent();
         break;
     default:

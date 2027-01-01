@@ -14,6 +14,7 @@
 #include "shared/Sink.h"
 #include "NiAVObject.h"
 #include "Setting.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x14144d420  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1513,11 +1514,11 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBind
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {

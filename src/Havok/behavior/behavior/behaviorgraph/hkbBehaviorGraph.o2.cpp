@@ -20,6 +20,8 @@
 #include "types/hkbEventPayload.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "types/hkbNodeInfo.h"
+#include "enums/hkbNodeType.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14173c7f0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:327
 typedef uint16_t hkUint16;
@@ -546,7 +548,7 @@ public:
 private:
     bool hasPose() const
     {
-        return m_tracks->m_numTracks > 2 && !(m_tracks->m_tracks[2].m_flags & 0x10);
+        return m_tracks->m_numTracks > 2 && !(m_tracks->m_tracks[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
     }
 };
 
@@ -833,7 +835,7 @@ hkbNode *hkbBehaviorGraph::getOrCreateNodeClone(const hkbContext &context, hkbNo
   hkbNodeInfo *nodeInfo = nodeClone->m_nodeInfo;
   nodeInfo->m_nodeTemplate = nodeTemplate;
   nodeInfo->assignIsGenerator(nodeClone->isGenerator());
-  nodeInfo->m_behavior = nodeClone->m_type == 1 ? (hkbBehaviorGraph *)nodeClone : context.m_behavior;
+  nodeInfo->m_behavior = nodeClone->m_type == HKB_NODE_TYPE_BEHAVIOR_GRAPH ? (hkbBehaviorGraph *)nodeClone : context.m_behavior;
   return nodeClone;
 }
 }   // namespace ns_hkbBehaviorGraph_getOrCreateNodeClone

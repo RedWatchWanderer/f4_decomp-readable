@@ -59,7 +59,7 @@ public:
 
 static inline Actor* FormIsActor(TESForm* apForm)
 {
-    return apForm->cFormType == 0x41 ? reinterpret_cast<Actor*>(apForm) : 0;
+    return apForm->cFormType == ACHR_ID ? reinterpret_cast<Actor*>(apForm) : 0;
 }
 
 class BGSChangeFlags

@@ -38,6 +38,8 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "IKeywordFormBase.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -1510,7 +1512,7 @@ TESForm* LookupKeyword(const char* apKeywordName)
 {
     TESForm* result = NULL;
     TESForm* pkeyword = TESForm_GetFormByEditorID_BSFixedString(BSFixedString(apKeywordName));
-    if (pkeyword != NULL && pkeyword->cFormType == 4)
+    if (pkeyword != NULL && pkeyword->cFormType == KYWD_ID)
         result = pkeyword;
     return result;
 }
@@ -2135,7 +2137,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::TESFurniture_lambda_218a9c1c_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -4319,7 +4321,7 @@ enum class ENUM_FORM_ID;
 // src: TESFurniture factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESFurnitureFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x2a);
+    return static_cast<ENUM_FORM_ID>(FURN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESFurniture_42_GetFormID
 
@@ -4381,7 +4383,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESFurniture factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESFurnitureFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_GetObjectCategory
 
@@ -4405,7 +4407,7 @@ enum class OBJECT_TYPE;
 // src: TESFurniture factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESFurnitureFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x16);
+    return static_cast<OBJECT_TYPE>(OBJECT_FURNITURE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_GetObjectType
 

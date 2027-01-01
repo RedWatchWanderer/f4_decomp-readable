@@ -149,7 +149,7 @@ public:
 // Selector of the "Block/Parry Selector" node: no item, or an item of the form type 0x2b.
 bool CombatBehaviorContextBlock::CheckShouldParry() const
 {
-    return !blockingItem || blockingItem->cFormType == 0x2b;
+    return !blockingItem || blockingItem->cFormType == WEAP_ID;
 }
 }   // namespace ns_CombatBehaviorContextBlock_CheckShouldParry
 

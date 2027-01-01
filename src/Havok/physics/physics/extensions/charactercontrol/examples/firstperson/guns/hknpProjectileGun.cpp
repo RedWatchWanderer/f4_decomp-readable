@@ -89,6 +89,8 @@
 #include "types/hkpConstraintData.h"
 #include "types/hknpActivationMode.h"
 #include "types/hknpEventType.h"
+#include "enums/hknpGunProjectile_Flags.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x141f8c690  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpProjectileGun.cpp:28
 namespace ns_hknpGunProjectile_dtor {
@@ -150,13 +152,13 @@ void hknpGunProjectile::hknpGunProjectile_setHitListening(hknpWorld* npWorld, bo
     {
         if (enable)
         {
-            hknpWorld_enableBodyFlags(npWorld, m_bodyId, 0x80, 0);
-            m_flags |= 4;
+            hknpWorld_enableBodyFlags(npWorld, m_bodyId, 0x80, ::hknpWorld::REBUILD_COLLISION_CACHES);
+            m_flags |= hknpGunProjectile_Flags::HIT_LISTENING;
         }
         else
         {
-            hknpWorld_disableBodyFlags(npWorld, m_bodyId, 0x80, 0);
-            m_flags &= ~4;
+            hknpWorld_disableBodyFlags(npWorld, m_bodyId, 0x80, ::hknpWorld::REBUILD_COLLISION_CACHES);
+            m_flags &= ~hknpGunProjectile_Flags::HIT_LISTENING;
         }
     }
 }
@@ -170,7 +172,7 @@ void* hknpWorld_enableBodyFlags(void* block, uint32_t size, uint32_t alignment, 
 void* hknpGunProjectile_addToWorld(const char* object, void* block)
 {
     if (object[0x10] & 4) {
-        return hknpWorld_enableBodyFlags(block, *reinterpret_cast<const uint32_t*>(object + 0x14), 0x80, 0);
+        return hknpWorld_enableBodyFlags(block, *reinterpret_cast<const uint32_t*>(object + 0x14), 0x80, hknpWorld::REBUILD_COLLISION_CACHES);
     }
     return block;
 }
@@ -604,7 +606,7 @@ void hknpProjectileGun::onContactImpulseEvent(const hknpEventHandlerInput&, cons
 	for (int i = m_projectiles.m_size - 1; i >= 0; i--) {
 		hknpGunProjectile* projectile = m_projectiles.m_data[i];
 		const unsigned int id = projectile->m_bodyId.m_serialAndIndex;
-		if (!(projectile->m_flags & 1) && (id == bodyIdA.m_serialAndIndex || id == bodyIdB.m_serialAndIndex))
+		if (!(projectile->m_flags & hknpGunProjectile_Flags::DESTROYED) && (id == bodyIdA.m_serialAndIndex || id == bodyIdB.m_serialAndIndex))
 			projectile->onHit(m_world, event);
 	}
 }

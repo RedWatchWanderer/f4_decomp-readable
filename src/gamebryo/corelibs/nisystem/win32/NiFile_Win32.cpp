@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "shared/NiBinaryStream.h"
 #include "shared/BSSystemFile.h"
+#include "types/NiFile.h"
 
 // @f4 0x141b3e8f0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:143
 namespace ns_NiFile_dtor {
@@ -73,7 +74,7 @@ void Seek(NiFile* file, int64_t aiOffset, int aiWhence)
             file->m_uiAbsoluteCurrentPos += aiOffset;
             return;
         }
-        if (file->m_eMode == 0) {
+        if (file->m_eMode == ::NiFile::READ_ONLY) {
             aiOffset += file->m_uiPos - file->m_uiBufferReadSize;
         }
     }
@@ -280,7 +281,7 @@ NiFile* NiFile_ctor_NiFile_Win32(NiFile* apThis)
 	apThis->pVtable = NiFile_vftable;
 	apThis->m_pBuffer = 0;
 	BSSystemFile_ctor_BSSystemFile_Win32(&apThis->m_kSystemFile);
-	apThis->m_eMode = 0;
+	apThis->m_eMode = ::NiFile::READ_ONLY;
 	apThis->m_bGood = 0;
 	return apThis;
 }
@@ -313,7 +314,7 @@ bool NiFile::Flush()
     uint32_t value;
     int64_t count;
 
-    if (this->m_eMode == 0)
+    if (this->m_eMode == ::NiFile::READ_ONLY)
     {
         this->m_uiBufferReadSize = 0;
     }
@@ -350,7 +351,7 @@ uint64_t NiFile_DiskWrite(uint64_t self, uint64_t pBuffer, uint64_t auiBytes)
 
 // @f4 0x141b3edc0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:389
 extern "C" int BSSystemDir_MakeDir();
-bool NiFile_DefaultCreateDirectoryFunc() { return BSSystemDir_MakeDir() == 0; }
+bool NiFile_DefaultCreateDirectoryFunc() { return BSSystemDir_MakeDir() == BSSystemFile::EC_NONE; }
 
 // @f4 0x141b3ede0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:422
 void BSSystemDir_ctor(void* info, void* path);

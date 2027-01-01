@@ -67,6 +67,9 @@
 #include "types/ExtraDataList.h"
 #include "types/BGSMusicType.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14037d400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSLocation_lambda_3917b636_operator_call {
@@ -1188,7 +1191,7 @@ bool BGSLocation::CheckLocationCleared(unsigned int auiCurrentTime, bool abForce
         counter.flagTable = BossLocRefTypeList_pForm;
         counter.location = this;
         counter.pSearchType = 0;
-        counter.eSearchFlag = 0;
+        counter.eSearchFlag = SpecialRefMetaData::DEAD;
         counter.flag1c = 1;
         counter.flag1d = 1;
         counter.matched20 = 0;
@@ -6369,7 +6372,7 @@ void LockedExtraDataList::ExtraDataList_ForEachLocRefType_lambda_05377137(Visito
 {
     ReadScope scope;
     scope.Enter(&lock);
-    ArrayExtra* pextra = reinterpret_cast<ArrayExtra*>(BaseExtraList_GetExtraData(&extraData, 0x8b));
+    ArrayExtra* pextra = reinterpret_cast<ArrayExtra*>(BaseExtraList_GetExtraData(&extraData, EXTRA_LOCATIONREFTYPE));
     scope.Leave();
 
     if (pextra)
@@ -10459,7 +10462,7 @@ enum class ENUM_FORM_ID;
 // src: BGSLocation factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSLocationFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x6b);
+    return static_cast<ENUM_FORM_ID>(LCTN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocation_107_GetFormID
 
@@ -10640,7 +10643,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSLocation factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSLocationFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLDDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectCategory
 
@@ -10662,7 +10665,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSLocation factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(71);
+    return static_cast<OBJECT_TYPE>(OBJECT_LOCATION);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocation_107_71_7_GetObjectType
 

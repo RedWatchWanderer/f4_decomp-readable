@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "types/BSStorage.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141357d20  game/script/BGSGameScriptStore.cpp:153
 namespace ns_GameScript_PreloadScriptArchive {
@@ -135,7 +136,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
   char sfilename[260];
   FormatTextBuffer(sfilename, sizeof(sfilename), "%s%s", "Scripts/", "ScriptArchiveOrder.txt");
   BSResource::StreamPtr porderStream;
-  if (BSResource_GetOrCreateStream(sfilename, &porderStream, false, 0) == 0 && porderStream->Open() == 0) {
+  if (BSResource_GetOrCreateStream(sfilename, &porderStream, false, 0) == ::BSResource::EC_NONE && porderStream->Open() == 0) {
     unsigned remaining = porderStream->totalSize;
     MemoryManager::AutoScrapBuffer kbuffer(remaining, 8);
     char *cursor = kbuffer.pPtr;
@@ -143,7 +144,7 @@ void PreloadScriptArchive(BSScript::IVirtualMachine &arkVM) {
     bool more = true;
     while (more && remaining) {
       size_t actual = 0;
-      more = porderStream->Read(cursor + offset, remaining, actual) == 0 && actual != 0;
+      more = porderStream->Read(cursor + offset, remaining, actual) == ::BSResource::EC_NONE && actual != 0;
       remaining -= static_cast<unsigned>(actual);
       offset += static_cast<unsigned>(actual);
     }

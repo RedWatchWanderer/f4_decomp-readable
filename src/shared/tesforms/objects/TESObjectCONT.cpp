@@ -37,6 +37,7 @@
 #include "types/ContainerItemExtra.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x140338c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -382,7 +383,7 @@ extern ContainerObject* plastloaded_TESObjectCONT;
 
 bool TESObjectCONT::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x1f)
+    if (TESFile_GetTESForm(apFile) != CONT_ID)
         return false;
     TESForm_LoadForm(apFile);
     TESForm_SetInitialized(0);
@@ -1454,7 +1455,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectCONT factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectCONTFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x1f);
+    return static_cast<ENUM_FORM_ID>(CONT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormID
 
@@ -1478,7 +1479,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectCONT factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectCONTFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectCategory
 

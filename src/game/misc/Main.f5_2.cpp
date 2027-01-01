@@ -25,6 +25,7 @@
 #include "types/TESObjectLAND.h"
 #include "types/VatsEffectControl.h"
 #include "types/BSImagespaceShaderLensFlare.h"
+#include "types/Sky.h"
 
 // @f4 0x140d3a9c0  game/misc/Main.cpp:6090
 namespace ns_Main_OnIdle_UpdateHighActorsArraySorted {
@@ -822,7 +823,7 @@ void Main::DrawWorld_PreRender(int auiDestination)
 
     bool bSky = (!tes_2->pInteriorCell &&
                  !(tes_2->GetWorldSpace() && tes_2->GetWorldSpace()->GetNoSky()) &&
-                 Sky::GetInstance()->eMode != 0) ||
+                 Sky::GetInstance()->eMode != ::Sky::SM_NONE) ||
                 (tes_2->pInteriorCell && static_cast<bool>((tes_2->pInteriorCell->sCellFlags >> 8) & 1) &&
                  static_cast<bool>((tes_2->pInteriorCell->sCellFlags >> 11) & 1));
 

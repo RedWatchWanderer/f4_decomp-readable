@@ -7,6 +7,7 @@
 #include "havok_base.h"
 #include "types/hkLocalFrame.h"
 #include "types/hkbPhysicsInterface.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x141ed2c10  Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp:48
 namespace ns_hkbEvaluateHandleModifier_dtor {
@@ -145,7 +146,7 @@ void hkbEvaluateHandleModifier::modify(const hkbContext &context, hkbGeneratorOu
       handle->getExtrapolatedWorldFromHandle(context.getPhysicsInterface(), worldFromFrame,
                                              m_extrapolationTimeStep);
     } else if (handle->m_character == context.m_character && inOut.m_tracks->m_numTracks > 2 &&
-               !(inOut.m_tracks->m_trackHeaders[2].m_flags & 0x10)) {
+               !(inOut.m_tracks->m_trackHeaders[2].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED)) {
       hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> characterOutputs;
       characterOutputs.insert(handle->m_character, &inOut);
       m_handle->getWorldFromHandleTransform(context.getPhysicsInterface(), worldFromFrame, &characterOutputs);

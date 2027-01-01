@@ -642,7 +642,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
     __m128 diff = _mm_sub_ps(current, _mm_load_ps((const float*)&referenceFrame));
     diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
     if (_mm_movemask_ps(_mm_cmple_ps(diff, tolerance_vec)) == 0xf)
-        return (hkaLosslessCompressedAnimation::LosslessTrackType)0;
+        return (hkaLosslessCompressedAnimation::LosslessTrackType)::hkaLosslessCompressedAnimation::TRACK_TYPE_CLEAR;
 
     __m128 first_diff = _mm_sub_ps(current, _mm_load_ps((const float*)&firstFrame));
     first_diff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(first_diff), 1), 1));

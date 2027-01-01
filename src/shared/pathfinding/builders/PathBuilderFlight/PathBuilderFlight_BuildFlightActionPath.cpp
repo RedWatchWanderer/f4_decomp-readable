@@ -763,7 +763,7 @@ void PathBuilderFlight::GetMaxSpeeds(const BSTSmartPointer<PathingRequestFly, BS
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspRequest->hRef, spref);
     if (spref)
     {
-        const Actor* pActor = spref->cFormType == 0x41 ? static_cast<const Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+        const Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<const Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         afSpeed = aspRequest->pParameters ? pActor->DenormalizeSpeed(aspRequest->pParameters->GetSpeed()) : pActor->GetMaxSpeed();
         afMaxTurnSpeed = pActor->GetMaxTurnSpeed();
     }
@@ -1010,7 +1010,7 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspRequest->hTarget, sptarget);
 
         unsigned int uiProcessLevel = 3;
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         if (pActor && pActor->pCurrentProcess)
             uiProcessLevel = pActor->GetProcessLevel();
 
@@ -1021,7 +1021,7 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
         if (sptarget)
         {
             destPos = sptarget->data.Location;
-            Actor* pTargetActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
+            Actor* pTargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
             if (pTargetActor)
             {
                 NiNode* pNode = pTargetActor->GetNodeFromBodyPart(BGSBodyPartDefs::LIMB_HEAD);
@@ -1124,7 +1124,7 @@ bool PathBuilderFlight::BuildFlightActionPath(const BSTSmartPointer<PathingReque
                 if (bFound)
                 {
                     NiPoint3 movementAngle;
-                    pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+                    pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
                     if (pActor)
                         pActor->GetDirectionAngles(movementAngle, false);
                     else

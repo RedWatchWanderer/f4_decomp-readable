@@ -7,6 +7,15 @@
 struct hkbRigidBodySetup
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        INVALID = -1,
+        KEYFRAMED,
+        DYNAMIC,
+        FIXED,
+    };
+
     unsigned int m_collisionFilterInfo;   // 0x0
     uint8_t m_type[0x1];   // hkEnum<enum hkbRigidBodySetup::Type,signed char>, 0x4
     hkbShapeSetup m_shapeSetup;   // 0x8

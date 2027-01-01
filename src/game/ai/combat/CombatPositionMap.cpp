@@ -1437,7 +1437,7 @@ void CombatPositionMap_ReservePosition(unsigned __int64, unsigned __int64, void*
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent(void*, Arg1* aArgument1)
 {
 	CombatPtr_GetObjectA();
-	CombatPositionMap_ReservePosition(BSTSingletonSDMBase_pinstanceS_CombatPositionMap, aArgument1->u0, &aArgument1->k8, 0);
+	CombatPositionMap_ReservePosition(BSTSingletonSDMBase_pinstanceS_CombatPositionMap, aArgument1->u0, &aArgument1->k8, CombatPositionMap::PRIMARY);
 }
 }   // namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatMovementEvent
 

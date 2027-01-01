@@ -252,7 +252,7 @@ extern bool Actor_GetIsDualCasting(const Actor *self);
 extern unsigned int AIProcess_GetCurrentAmmoCount(const AIProcess *self, BGSEquipIndex aEquipIndex);
 extern void Projectile_Initialize(Projectile *self);
 static __forceinline Actor *AsActor(TESObjectREFR *apRef) {
-    return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
 }
 static __forceinline RefHandle GetHandle(TESObjectREFR *apRef) {
     if (apRef && !(apRef->BSHandleRefObject::GetRefCount() & 0x3ff)) {

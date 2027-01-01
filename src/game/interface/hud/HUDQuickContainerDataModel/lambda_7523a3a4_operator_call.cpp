@@ -110,7 +110,7 @@ inline bool IsDead(const Actor& actor, bool notEssential)
 
 inline Actor* AsActor(TESObjectREFR* ref)
 {
-	if (ref->cFormType == 0x41)
+	if (ref->cFormType == ACHR_ID)
 		return static_cast<Actor*>(ref);
 	return nullptr;
 }

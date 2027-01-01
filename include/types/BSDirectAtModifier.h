@@ -13,6 +13,13 @@ class hkbGeneratorOutput;
 class BSDirectAtModifier : public hkbModifier
 {
 public:
+    // src: PC_PDB_2019
+    enum TARGET
+    {
+        AppSupplied,
+        Camera,
+    };
+
     virtual ~BSDirectAtModifier();
     virtual void update(const hkbContext &, float);
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

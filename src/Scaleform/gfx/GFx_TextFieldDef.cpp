@@ -7,6 +7,7 @@
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/MemoryHeap.h"
 #include "types/Scaleform_GFx_Clipboard.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x1422f7150  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1502,7 +1503,7 @@ void* Clipboard::Scaleform_GFx_Clipboard_GetText()
 // Fixed result: always reports four.
 int Scaleform_GFx_TextFieldDef_GetType()
 {
-    return 4;
+    return Scaleform::GFx::CharacterDef::TextField;
 }
 
 // @f4 0x1422f7e60  Scaleform/gfx/GFx_Loader.h:985

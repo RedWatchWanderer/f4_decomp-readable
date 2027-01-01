@@ -33,6 +33,7 @@
 #include "BSTArray_inst.h"
 #include "types/ActionInput.h"
 #include "types/TESActionData.h"
+#include "enums/CombatAnimation_STATE.h"
 
 // @f4 0x140ff9560  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatAnimation_lambda_3917b636_operator_call {
@@ -1745,9 +1746,9 @@ void CombatAnimation::SetEvent()
 			} while (remaining != 0);
 		}
 		ClipData_iSize = 0;
-		eState = 0;
+		eState = CombatAnimation_STATE::UNLOADED;
 	} else {
-		eState = 0;
+		eState = CombatAnimation_STATE::UNLOADED;
 	}
 }
 

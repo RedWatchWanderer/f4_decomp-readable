@@ -1103,7 +1103,7 @@ public:
 			pInterface->ObjectRelease(this, pData);
 			pInterface = 0;
 		}
-		Type = 0;
+		Type = Scaleform::GFx::Value::VT_Undefined;
 	}
 
 	bool Invoke(const char* pMethodName, Value* pArgs, unsigned __int64 nArgs,

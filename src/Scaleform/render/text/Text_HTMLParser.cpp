@@ -6,6 +6,7 @@
 #include <math.h>
 #include <new>
 #include "shared/RefCounted.h"
+#include "enums/Scaleform_Render_Text_StyledText_NewLinePolicy.h"
 
 // @f4 0x1423e0d00  Scaleform/kernel/SF_RefCount.h:438
 
@@ -915,7 +916,7 @@ void Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat
 
 void Scaleform_Render_Text_StyledText_AppendString_char_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
+	Scaleform_Render_Text_StyledText_AppendString_char_NewLinePolicy_TextFormat(auiArg0, auiArg1, auiArg2, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF, auiArg3, auiArg4);
 }
 
 // @f4 0x1423e34a0  Scaleform/render/text/Text_StyledText.h:522
@@ -923,7 +924,7 @@ void Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(unsigne
 
 void Scaleform_Render_Text_StyledText_AppendString_wchar_t_TextFormat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(auiArg0, auiArg1, auiArg2, 1, auiArg3, auiArg4);
+	Scaleform_Render_Text_StyledText_AppendString_wchar_t_NewLinePolicy(auiArg0, auiArg1, auiArg2, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF, auiArg3, auiArg4);
 }
 
 // @f4 0x1423e34d0  Scaleform/render/text/text_sgmlparser.h:391

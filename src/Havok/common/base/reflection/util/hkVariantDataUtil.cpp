@@ -1118,7 +1118,7 @@ extern "C" {
 void LocalFn(const int* src, int type, void* dst, int count) {
     switch (type) {
     case 1:
-        hkVariantDataUtil_convertTypeToBoolArray(7, src, dst, count);
+        hkVariantDataUtil_convertTypeToBoolArray(hkClassMember::TYPE_INT32, src, dst, count);
         break;
     case 7:
     case 8:
@@ -1160,7 +1160,7 @@ extern "C" {
 void LocalFn(const unsigned int* src, int type, void* dst, int count) {
     switch (type) {
     case 1:
-        hkVariantDataUtil_convertTypeToBoolArray(8, src, dst, count);
+        hkVariantDataUtil_convertTypeToBoolArray(hkClassMember::TYPE_UINT32, src, dst, count);
         break;
     case 7:
     case 8:
@@ -1202,7 +1202,7 @@ extern "C" {
 void LocalFn(const unsigned long long* src, int type, void* dst, int count) {
     switch (type) {
     case 1:
-        hkVariantDataUtil_convertTypeToBoolArray(9, src, dst, count);
+        hkVariantDataUtil_convertTypeToBoolArray(hkClassMember::TYPE_INT64, src, dst, count);
         break;
     case 9:
     case 10:

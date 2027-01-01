@@ -148,7 +148,7 @@ void DialogueCameraState::UpdateCamera() {
         if (target) {
           TESObjectREFR *pcamREFR = TESObjectREFR::FindReferenceFor3D(target);
           if (pcamREFR) {
-            Actor *actor = pcamREFR->cFormType == 65 ? static_cast<Actor *>(pcamREFR) : 0;
+            Actor *actor = pcamREFR->cFormType == ACHR_ID ? static_cast<Actor *>(pcamREFR) : 0;
             if (actor) {
               CopyPoint(casterOrigin, pcamREFR->location);
               casterOrigin.z += actor->GetEyeLevel();

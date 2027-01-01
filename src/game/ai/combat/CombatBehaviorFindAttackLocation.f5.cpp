@@ -28,6 +28,7 @@
 #include "types/CombatThreatMap.h"
 #include "types/BSNavmesh.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141108670  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:376
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -628,7 +629,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     if (maxRange >= detectionRange)
       maxRange = detectionRange;
     float fattackerRadius = Actor_GetRadius(spattacker.actor);
-    float speed = CombatPath_CalculateSpeed_Actor(spattacker.actor, 5);
+    float speed = CombatPath_CalculateSpeed_Actor(spattacker.actor, ::CombatPath::SPEED_RUN);
     BGSWorldLocation attackerWorldLoc;
     TESObjectREFR_GetWorldLocation(spattacker.actor, &attackerWorldLoc);
     BGSWorldLocation targetWorldLoc;

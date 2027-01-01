@@ -21,6 +21,7 @@
 #include "shared/FixedString.h"
 #include "MemoryManager.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402deb70  shared/tesforms/gameplay/BGSSoundTagSet.cpp:26
 namespace ns_BGSSoundTagSet_ctor {
@@ -1858,7 +1859,7 @@ enum class ENUM_FORM_ID;
 // src: BGSSoundTagSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSSoundTagSetFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x99);
+    return static_cast<ENUM_FORM_ID>(STAG_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_GetFormID
 
@@ -1942,7 +1943,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSSoundTagSet factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(122);
+    return static_cast<OBJECT_TYPE>(OBJECT_SOUND_TAG_SET);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_GetObjectType
 

@@ -3,6 +3,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x140c35e90  game/interface/PipboyQuestData.cpp:356
 class BSFixedString {
@@ -129,7 +130,7 @@ struct QuestKey {
 extern QuestKey PipboyQuestData_MiscQuestKeySC;
 static inline QuestKey GetKey(const BGSInstancedQuestObjective &objective) {
     TESQuest *quest = objective.pObjective->pOwningQuest;
-    return quest && quest->ucQuestType == 6 ? PipboyQuestData_MiscQuestKeySC : QuestKey(quest, objective.uiInstanceID);
+    return quest && quest->ucQuestType == QTYPE_MISCELLANEOUS ? PipboyQuestData_MiscQuestKeySC : QuestKey(quest, objective.uiInstanceID);
 }
 struct PreviousValueHandler {};
 struct ObjectiveMap;

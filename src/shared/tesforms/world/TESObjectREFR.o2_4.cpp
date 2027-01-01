@@ -157,7 +157,7 @@ TESObjectREFR::TESObjectREFR()
     : pParentCell(0), pLoadedData(0), pInventoryList(0), spExtraList(new ExtraDataList), eModelState(0), bPredestroyed(false)
 {
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(this);
-  cFormType = 0x40;
+  cFormType = REFR_ID;
     // The reduced class declaration omits virtual slots before InitializeData.
     TESObjectREFR::InitializeData();
   data.pObjectReference = 0;
@@ -295,7 +295,7 @@ TESObjectREFR::TESObjectREFR(BSTSmartPointer<ExtraDataList, BSTSmartPointerIntru
     : pParentCell(0), pLoadedData(0), pInventoryList(0), spExtraList(aspExtra), eModelState(0), bPredestroyed(false)
 {
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(this);
-  cFormType = 0x40;
+  cFormType = REFR_ID;
     // The reduced class declaration omits virtual slots before InitializeData.
     TESObjectREFR::InitializeData();
   data.pObjectReference = 0;
@@ -410,7 +410,7 @@ void TESObjectREFR::RemoveAllItems(TESObjectREFR* apOtherContainer, ITEM_REMOVE_
         if (!entry) break;
         TESBoundObject* form = entry->object;
         if (!form->methods->canRemove(form, BGSInventoryItem_GetInstanceData(entry, 0)) ||
-            (source == TESObjectREFR_pPlayerRefr && (BGSInventoryItem_IsQuestObject(entry, 0) || entry->object->cFormType == 47))) {
+            (source == TESObjectREFR_pPlayerRefr && (BGSInventoryItem_IsQuestObject(entry, 0) || entry->object->cFormType == KEYM_ID))) {
             ++index;
             continue;
         }

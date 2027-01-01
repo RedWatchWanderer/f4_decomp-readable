@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <utility>
 #include "shared/CbBase.h"
+#include "enums/bnet_HttpMethod.h"
 
 // @f4 0x1425e2a60
 namespace ns_bnet_Ugc_AcknowledgeNotification {
@@ -426,7 +427,7 @@ AsyncOperationProxy bnet_Ugc_Delete(const SessionRef& arSession, const void* apA
 {
     Session* pSession = arSession.pSession;
     return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(Job)))
-        Job(pSession, Tag(), apArg1, "/ugc-content/remove", 3, apArg2)));
+        Job(pSession, Tag(), apArg1, "/ugc-content/remove", ::bnet::Delete, apArg2)));
 }
 }
 }   // namespace ns_bnet_Ugc_Delete
@@ -739,7 +740,7 @@ AsyncOperationProxy bnet_Ugc_Follow(const SessionRef& arSession, const void* apA
 {
     Session* pSession = arSession.pSession;
     return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(Job)))
-        Job(pSession, Tag(), apArg1, "/ugc-content/follow", 1, apArg2)));
+        Job(pSession, Tag(), apArg1, "/ugc-content/follow", ::bnet::Post, apArg2)));
 }
 }
 }   // namespace ns_bnet_Ugc_Follow
@@ -2862,7 +2863,7 @@ AsyncOperationProxy bnet_Ugc_Subscribe(const SessionRef& arSession, const void* 
 {
     Session* pSession = arSession.pSession;
     return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(Job)))
-        Job(pSession, Tag(), apArg1, "/ugc-content/add-subscription", 1, apArg2)));
+        Job(pSession, Tag(), apArg1, "/ugc-content/add-subscription", ::bnet::Post, apArg2)));
 }
 }
 }   // namespace ns_bnet_Ugc_Subscribe
@@ -2937,7 +2938,7 @@ AsyncOperationProxy UgcContentUnfollow(const SessionRef& arSession, const void* 
 {
     Session* pSession = arSession.pSession;
     return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(Job)))
-        Job(pSession, Tag(), apArg1, "/ugc-content/unfollow", 3, apArg2)));
+        Job(pSession, Tag(), apArg1, "/ugc-content/unfollow", ::bnet::Delete, apArg2)));
 }
 }
 }   // namespace ns_bnet_Ugc_Unfollow
@@ -3015,7 +3016,7 @@ AsyncOperationProxy UgcContentUnsubscribe(const SessionRef& arSession, const voi
 {
     Session* pSession = arSession.pSession;
     return bnet_g_bnet->bnet_Network_Push(JobPtr(new (bnet_impl_Memory_s_allocator(sizeof(Job)))
-        Job(pSession, Tag(), apArg1, "/ugc-content/unsubscribe", 3, apArg2)));
+        Job(pSession, Tag(), apArg1, "/ugc-content/unsubscribe", ::bnet::Delete, apArg2)));
 }
 }
 }   // namespace ns_bnet_Ugc_Unsubscribe

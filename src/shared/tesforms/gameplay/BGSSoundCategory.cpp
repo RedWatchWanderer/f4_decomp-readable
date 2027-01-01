@@ -17,6 +17,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/TESFullName.h"
 #include "enums/BSISoundCategoryUtils.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404bd050  shared/tesforms/gameplay/BGSSoundCategory.cpp:98
 namespace ns_BGSSoundCategory_dtor {
@@ -246,7 +247,7 @@ public:
 // src: RTTI (BGSSoundCategory vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool BGSSoundCategory::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x86)
+    if (apFile->GetTESForm() != SNCT_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();
@@ -1524,7 +1525,7 @@ enum class ENUM_FORM_ID;
 // src: BGSSoundCategory factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSSoundCategoryFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x86);
+    return static_cast<ENUM_FORM_ID>(SNCT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormID
 
@@ -1570,7 +1571,7 @@ enum class OBJECT_TYPE;
 // src: BGSSoundCategory factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSSoundCategoryFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x60);
+    return static_cast<OBJECT_TYPE>(OBJECT_SOUND_CATEGORY);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSSoundCategory_134_96_8_GetObjectType
 

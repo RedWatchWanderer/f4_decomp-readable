@@ -1217,7 +1217,7 @@ uint32_t GridCellArray_ForEachAttachedCell_AccumulateSceneFunctor(GridCellArray*
         for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -1265,7 +1265,7 @@ uint32_t GridCellArray_ForEachAttachedCell_BuildOverlayFunctor(GridCellArray* gr
         for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -1300,7 +1300,7 @@ class TESObjectCELL
 public:
     char pad00[0x44];
     uint8_t cCellState;
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 };
 
 class LocalGridCellArray;
@@ -1361,7 +1361,7 @@ class TESObjectCELL
 public:
     char pad00[0x44];
     uint8_t cCellState;
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 };
 
 class LocalGridCellArray;

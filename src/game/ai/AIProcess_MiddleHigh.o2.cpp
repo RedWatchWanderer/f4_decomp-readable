@@ -49,6 +49,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/AIPerkData.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140e8af70  bscore/bstarrayalg.h:315
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
@@ -1645,9 +1646,9 @@ extern "C" int32_t SetAmmoItemInfoFunctor_operator_call(void** self, void** arIt
 {
     if (*arItem == *self) {
         InventoryUserUIUtils_ItemChangeComparator_SetItemInfoHelper(arItem, 0, &InventoryUserUIUtils_ItemChangeComparator_fAmmoDamage, &InventoryUserUIUtils_ItemChangeComparator_iAmmoValue);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140e8c940

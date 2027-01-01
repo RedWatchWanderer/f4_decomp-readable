@@ -4,6 +4,7 @@
 #include <string.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -202,7 +203,7 @@ bool Struct::LoadStruct(Struct* apStructToLoad, const BSStorage& aStorage, const
                         if (uivarIndex != BSScript_Internal_ReadableTypeTable_uiInvalidVariableIndexC && !apStructToLoad->pType.pPtr->GetVariableIsConst(uivarIndex, true)) {
                             if (uivarIndex < varCount) {
                                 Variable& dest = apStructToLoad->Variables()[uivarIndex];
-                                if (BSScript_TypeInfo_GetRawType(&kvariableRead.VarType) == 1 &&
+                                if (BSScript_TypeInfo_GetRawType(&kvariableRead.VarType) == BSScript::TypeInfo_RawType::OBJECT &&
                                     BSScript_TypeInfo_GetObjectTypeInfo(&kvariableRead.VarType)->sName.pData == sBaseObjectNameC_BSScriptStruct.pData)
                                     dest.FromObject(kvariableRead.AsObjectReference());
                                 else

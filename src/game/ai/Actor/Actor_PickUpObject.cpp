@@ -10,6 +10,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/CombatController.h"
 #include "enums/OBJECT_ACTION.h"
+#include "enums/DEFAULT_OBJECT.h"
 
 class TESBoundObject : public TESForm {};
 
@@ -143,7 +144,7 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
     if (IsHighProcess(self->pCurrentProcess) &&
         (!self->pCombatController || self->pCombatController->bInactive || self->pCombatController->bPaused)) {
         AIProcess_SetActivationHeight(self->pCurrentProcess, apObjREFR->data.Location.z - self->data.Location.z);
-        AIProcess_FindSpecialIdletoPlay(self->pCurrentProcess, *self, 43, Object(apObjREFR), apObjREFR);
+        AIProcess_FindSpecialIdletoPlay(self->pCurrentProcess, *self, DO_ACTION_ACTIVATE, Object(apObjREFR), apObjREFR);
     }
     apObjREFR->RemoveChange(0);
     TESBoundObject* base = Object(apObjREFR);

@@ -48,6 +48,7 @@
 #include "types/TESObjectCELL.h"
 #include "types/CheckForHostileCasterFunctor.h"
 #include "enums/BSContainer.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x141059010  game/ai/combat/CombatMagicCaster.cpp:2063
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -400,9 +401,9 @@ int CombatMagicCasterParalyze_GetCategory(const CombatMagicCasterParalyze* apObj
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatParalyzeTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterParalyze_GetCategory
 

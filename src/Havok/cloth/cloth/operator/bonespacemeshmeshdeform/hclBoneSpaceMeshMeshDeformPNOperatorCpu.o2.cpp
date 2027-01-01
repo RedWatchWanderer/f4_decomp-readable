@@ -7,6 +7,7 @@
 #include <windows.h>
 #include "shared/Member40_Object.h"
 #include "types/hclBuffer.h"
+#include "types/hclBufferUsage.h"
 
 // @f4 0x141eb4c50  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNOperatorCpu.cpp:15
 extern "C" {
@@ -140,9 +141,9 @@ void hclBoneSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned 
 void hclBoneSpaceMeshMeshDeformPNOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
 	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 1);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_NORMAL);
 }
 
 // @f4 0x141eb4e20  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNOperatorCpu.cpp:45

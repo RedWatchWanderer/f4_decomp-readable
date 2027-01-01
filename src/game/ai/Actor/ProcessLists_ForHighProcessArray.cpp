@@ -177,7 +177,7 @@ inline ActorHandle GetCommandingActor(const Actor* apActor)
 // Form type 0x41 is an actor. src: reasoned from 0x140dda220.
 inline Actor* AsActor(TESForm* apForm)
 {
-    return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0;
+    return apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : 0;
 }
 
 namespace

@@ -27,6 +27,7 @@
 #include "enums/BSContainer.h"
 #include "enums/WARNING_TYPES.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413b8f60  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -258,7 +259,7 @@ bool GameScript_latentST_Debug_CenterOnCellAndWait(IVirtualMachine* apVM, uint32
     block.unk10 = 0;
     block.unk08 = bits;
 
-    if (BSScript_TypeInfo_GetRawType(&block.unk08) == 4)
+    if (BSScript_TypeInfo_GetRawType(&block.unk08) == BSScript::TypeInfo_RawType::FLOAT)
         block.unk10 = block.first.tag;
 
     apVM->ReturnFromLatent(auiStackID, &block.unk08);
@@ -3355,7 +3356,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
@@ -4127,7 +4128,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSDebugBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, void, bool>::Callback callback, bool arg1,
@@ -4258,7 +4259,7 @@ uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(Context* 
     int32_t value;
     if (arStackFrame->uiSize > 1) {
         Item* item = (Item*)BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(item) == 3) {
+        if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::INT) {
             int32_t raw = item->value;
             value = raw < 0 ? 0 : raw;
         } else {
@@ -4372,7 +4373,7 @@ static inline const BSFixedString* UnpackString(const StackFrame& frame, uint32_
 static inline uint32_t UnpackUInt(const StackFrame& frame, uint32_t idx, uint32_t baseIdx) {
     if (idx < frame.size) {
         const Variable* v = BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, idx, baseIdx);
-        if (BSScript_TypeInfo_GetRawType(v) == 3) {
+        if (BSScript_TypeInfo_GetRawType(v) == BSScript::TypeInfo_RawType::INT) {
             int32_t raw = v->intVal;
             return raw < 0 ? 0 : static_cast<uint32_t>(raw);
         }
@@ -4573,7 +4574,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

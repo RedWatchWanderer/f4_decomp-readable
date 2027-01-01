@@ -14,6 +14,8 @@
 #include "types/BGSListForm.h"
 #include "types/BGSMaterialSwap.h"
 #include "types/EffectSetting.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x140073520  shared/magic/EnchantmentItem.cpp:51
 namespace ns_EnchantmentItem_dtor {
@@ -225,7 +227,7 @@ bool __fastcall EnchantmentItem_CanAddEffect(EnchantmentItem* a_this, EffectSett
 {
     if (a_this->listOfEffects_base.size != 0)
     {
-        if ((unsigned int)EffectArchetypes_GetAssociatedFormType(apEffect->data.eArchetype) != 0)
+        if ((unsigned int)EffectArchetypes_GetAssociatedFormType(apEffect->data.eArchetype) != NO_FORM)
         {
             if (((unsigned char)((unsigned int)apEffect->data.iFlags >> 0x12)) & 1)
             {
@@ -1664,7 +1666,7 @@ enum class ENUM_FORM_ID;
 // src: EnchantmentItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetEnchantmentItemFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x18);
+    return static_cast<ENUM_FORM_ID>(ENCH_ID);
 }
 }   // namespace ns_ConcreteFormFactory_EnchantmentItem_24_GetFormID
 
@@ -1710,7 +1712,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: EnchantmentItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetEnchantmentItemFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MAGIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectCategory
 
@@ -1734,7 +1736,7 @@ enum class OBJECT_TYPE;
 // src: EnchantmentItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetEnchantmentItemFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x10);
+    return static_cast<OBJECT_TYPE>(OBJECT_ENCHANTING);
 }
 }   // namespace ns_ConcreteObjectFormFactory_EnchantmentItem_24_16_2_GetObjectType
 
@@ -1800,7 +1802,7 @@ extern uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t archetype);
 bool HasArchetypeCategory(const EffectSetting* setting)
 {
     uint32_t archetype = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0xd0);
-    return EffectArchetypes_GetAssociatedFormType(archetype) != 0;
+    return EffectArchetypes_GetAssociatedFormType(archetype) != NO_FORM;
 }
 }   // namespace ns_EffectSetting_IsAssociatedFormUsed
 

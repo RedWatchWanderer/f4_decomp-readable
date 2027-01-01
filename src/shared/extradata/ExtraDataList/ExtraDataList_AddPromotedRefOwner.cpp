@@ -2,6 +2,7 @@
 #include "BSExtraData.h"
 #include "TESForm.h"
 #include "types/ExtraPromotedRef.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class ExtraDataList;
 class MemoryManager;
@@ -40,7 +41,7 @@ void ExtraDataList::AddPromotedRefOwner(::TESForm * apOwner)
     uint8_t *this_01;
 
     MemoryContextScope ctx0(0x5e);
-    this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(0x8c)));
+    this_00 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(EXTRA_PROMOTED_REF)));
     if (this_00 == (uint8_t *)0x0) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

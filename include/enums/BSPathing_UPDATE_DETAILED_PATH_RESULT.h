@@ -1,0 +1,15 @@
+// BSPathing::UPDATE_DETAILED_PATH_RESULT
+// src: PC_PDB_2019
+#pragma once
+
+namespace BSPathing_UPDATE_DETAILED_PATH_RESULT
+{
+    enum UPDATE_DETAILED_PATH_RESULT
+    {
+        FAILED = -1,
+        NO_CHANGE,
+        CLEARED_DETAILED_PATH,
+        CREATED_DETAILED_PATH,
+        UPDATED_DETAILED_PATH,
+    };
+}

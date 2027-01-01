@@ -39,6 +39,7 @@
 #include "types/NavMeshArray.h"
 #include "types/TESFullName.h"
 #include "types/TESObjectLAND.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x140cec500  game/savegame/BGSSaveLoadManager.cpp:830
 namespace ns_BGSSaveLoadThread_ExecuteTask {
@@ -1273,7 +1274,7 @@ void BGSSaveLoadManager::BufferSceneScreenShot()
 	tes_2->pSky->Update(Main_fFrameAnimTime);
 	NiPointer<NiTexture> ptextureScreenshot;
 	if (BSGraphics_pCurContext)
-		ScreenShot::BufferScreenShot(ptextureScreenshot, 1, 3, (BSGraphics::Usage)3);
+		ScreenShot::BufferScreenShot(ptextureScreenshot, 1, 3, (BSGraphics::Usage)::BSGraphics::USAGE_STAGING);
 	spScreenshot = ptextureScreenshot;
 }
 }   // namespace ns_BGSSaveLoadManager_BufferSceneScreenShot
@@ -1876,7 +1877,7 @@ BSContainer::ForEachResult TESObjectCELL::ForEachReference<lambda_50a8b7ee28d508
         bool bLoaded = pLoadedData ? (pLoadedData->cFlags & 1) != 0 : false;
         if (bLoaded &&
             pRef->spExtraList.pPtr->GetPrimitive() &&
-            pRef->data.pObjectReference && pRef->data.pObjectReference->cFormType == 0x1B)
+            pRef->data.pObjectReference && pRef->data.pObjectReference->cFormType == ACTI_ID)
         {
             pRef->DetachHavok(nullptr);
             pRef->InitHavok();

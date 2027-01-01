@@ -14,6 +14,7 @@
 #include "shared/CFilter.h"
 #include "hknpCollisionTypes.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/DecalCaster_CUSTOM_PICK.h"
 
 // @f4 0x141da5810  bshavok/DecalCaster.cpp:35
 
@@ -37,10 +38,10 @@ uint64_t DecalCaster_GenerateDecalLayerCollisions(int aeCustomPick, bool abIgnor
     uint64_t mask = 0;
     switch (aeCustomPick)
     {
-    case 0:
+    case DecalCaster::CUSTOM_PICK_ACTORS:
         mask = 0x20026636ULL;
         break;
-    case 1:
+    case DecalCaster::CUSTOM_PICK_BIPED:
         mask = 0x340000100ULL;
         break;
     }

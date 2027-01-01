@@ -16,6 +16,8 @@
 #include "BSExtraData.h"
 #include "types/BGSLightingTemplate.h"
 #include "types/INTERIOR_DATA.h"
+#include "enums/BSResource.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -557,7 +559,7 @@ void TESObjectCELL::AttachCombinedObjectArt()
     MemoryContextScope kContext(0x67);
 
     if (bUseCombinedObjects_uValue_str && pLoadedData
-        && BGSCombinedCellGeometryDB_UpdateRequest(pLoadedData->hCombinedGeometry, pLoadedData->spCombinedGeometryFile, this, 0) == 0
+        && BGSCombinedCellGeometryDB_UpdateRequest(pLoadedData->hCombinedGeometry, pLoadedData->spCombinedGeometryFile, this, 0) == BSResource::EC_NONE
         && _InterlockedCompareExchange(&pLoadedData->iCombinedAttached, 1, 0) == 0)
     {
         pLoadedData->spCombinedCollision = pLoadedData->hCombinedGeometry.pEntry->pData->spCollisionRoot;
@@ -568,7 +570,7 @@ void TESObjectCELL::AttachCombinedObjectArt()
         else
             pWorld = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS->pWorld;
 
-        ExtraCombinedParents* pParents = reinterpret_cast<ExtraCombinedParents*>(spExtraList->ExtraDataList_GetExtraData(0xc5));
+        ExtraCombinedParents* pParents = reinterpret_cast<ExtraCombinedParents*>(spExtraList->ExtraDataList_GetExtraData(EXTRA_CELL_COMBINEDREFS));
         if (pParents)
         {
             for (BSTArrayIterator<unsigned int> it = pParents->ParentsA.begin(), itEnd = pParents->ParentsA.end(); it != itEnd; ++it)

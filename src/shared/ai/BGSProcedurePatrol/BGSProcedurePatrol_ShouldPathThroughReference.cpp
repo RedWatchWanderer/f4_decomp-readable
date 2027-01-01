@@ -223,7 +223,7 @@ bool BGSProcedurePatrol::ShouldPathThroughReference(BGSProcessContext& arContext
     TESBoundObject* pObjectReference = arReferenceC.data.pObjectReference;
 
     bool bPathThrough = pObjectReference != nullptr
-        && (pObjectReference->cFormType == 49
+        && (pObjectReference->cFormType == IDLM_ID
             || pObjectReference->IsHeadingMarker()
             || pObjectReference == pXMarker);
 

@@ -19,6 +19,7 @@
 #include "TESForm.h"
 #include "stddef.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/HitData_Flag.h"
 
 class Actor;
 class ActorValueInfo;
@@ -315,7 +316,7 @@ public:
     virtual void VirtualSlot190();   // slot 190 (+0x5f0)
     virtual void VirtualSlot191();   // slot 191 (+0x5f8)
     virtual bool IsDead(bool abNotEssential) const;   // slot 192 (+0x600)
-    bool IsActor() const { return cFormType == 0x41; }
+    bool IsActor() const { return cFormType == ACHR_ID; }
     Actor* AsActor() { return IsActor() ? reinterpret_cast<Actor*>(this) : 0; }
     bool GetLoadedFlag(unsigned char aucFlag) const { return pLoadedData ? pLoadedData->GetFlag(aucFlag) : false; }
     const NiPoint3& GetLocation() const { return position; }
@@ -821,7 +822,7 @@ void Actor::DoHitMe(const HitData& arData)
                 // the listed explosion is the one that hit
                 const auto isSourceExplosion = [&]() -> bool {
                     const TESForm* pform = *iform;
-                    return pform && pform->cFormType == 0x5a && pexplosion->baseObject && pform->iFormID == pexplosion->baseObject->iFormID;
+                    return pform && pform->cFormType == EXPL_ID && pexplosion->baseObject && pform->iFormID == pexplosion->baseObject->iFormID;
                 };
                 if (isSourceExplosion()) {
                     FatmanDeaths::NotifyOfFatmanDeaths(this);
@@ -992,11 +993,11 @@ void Actor::DoHitMe(const HitData& arData)
                     bexplosion = true;
                 CAUSE_OF_DEATH ecause = OtherDeath;
                 switch (source.object->cFormType) {
-                case 0x2b: ecause = fdecapitate != 0.0f ? DecapitationDeath : MeleeDeath; break;
-                case 0x30: ecause = FireDeath; break;
-                case 0x44: case 0x5a: ecause = ExplosionDeath; break;
-                case 0x5b: ecause = EnergyDeath; break;
-                case 0x33: case 0x42: case 0x45: case 0x46:
+                case WEAP_ID: ecause = fdecapitate != 0.0f ? DecapitationDeath : MeleeDeath; break;
+                case ALCH_ID: ecause = FireDeath; break;
+                case PGRE_ID: case EXPL_ID: ecause = ExplosionDeath; break;
+                case DEBR_ID: ecause = EnergyDeath; break;
+                case PROJ_ID: case PMIS_ID: case PBEA_ID: case PFLA_ID:
                     ecause = BulletDeath;
                     source = arData.Weapon;
                     break;
@@ -1008,7 +1009,7 @@ void Actor::DoHitMe(const HitData& arData)
                     HitData hitData;
                     ModActorValue(DamageModifier, *plimbCondition, GetActorValue(*plimbCondition));
                     hitData.InitializeHitData(0, 0, 0.0f);
-                    hitData.uiFlags |= 0x40;
+                    hitData.uiFlags |= HitData_Flag::HD_DISMEMBER_LIMB;
                     hitData.eDamageLimb = BGSBodyPartDefs::Head;
                     DismemberLimbs(hitData, source, ecause, false, false, false);
                 } else if (bdismember &&
@@ -1018,7 +1019,7 @@ void Actor::DoHitMe(const HitData& arData)
                     if (ptorso && ptorso->GetFlag(BGSBodyPart::Explodable) && ptorso->GetFlag(BGSBodyPart::Absolute)) {
                         HitData hitData;
                         ModActorValue(DamageModifier, *plimbCondition, GetActorValue(*plimbCondition));
-                        hitData.uiFlags |= 0x80;
+                        hitData.uiFlags |= HitData_Flag::HD_EXPLODE_LIMB;
                         hitData.eDamageLimb = BGSBodyPartDefs::Torso;
                         DismemberLimbs(hitData, source, ecause, false, false, false);
                     }

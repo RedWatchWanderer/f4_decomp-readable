@@ -39,6 +39,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableScrapAllocator.h"
+#include "enums/BSContainer.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x142730b50  bsscript/BSScriptInternalVirtualMachine.cpp:1555
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -16921,7 +16923,7 @@ void WriteSingleObjectFunctor::WriteObjectToDisk(const Object *apObj) {
   if (apObj) {
     unsigned __int64 objectHandle =
         rkSaveLoadInterface.GetSaveHandleForObject(apObj);
-    bSuccess = bSuccess && BSStorage_Write_unsigned_int64(&arkStorage, objectHandle) == 0;
+    bSuccess = bSuccess && BSStorage_Write_unsigned_int64(&arkStorage, objectHandle) == BSStorageDefs::NONE;
     bSuccess = bSuccess &&
                BSScript_Object_SaveObject(apObj, arkStorage, rkSaveLoadInterface, &rkVM);
     if (!bSuccess) {
@@ -20222,7 +20224,7 @@ int WriteObjectTableEntryFunctor::BSScript_Internal_WriteObjectTableEntryFunctor
         }
         scope.Leave();
     }
-    return success ? 1 : 0;
+    return success ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSScript_Internal_WriteObjectTableEntryFunctor_operator_call
 

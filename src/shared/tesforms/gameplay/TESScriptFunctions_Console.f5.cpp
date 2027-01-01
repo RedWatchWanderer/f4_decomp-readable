@@ -114,7 +114,7 @@ static inline RefMethods *Methods(TESObjectREFR *ref) {
 // GetHandle writes its result through the second argument and returns that address.
 extern Handle &TESObjectREFR_GetHandle(TESObjectREFR *, Handle &);
 inline Actor *AsActor(TESObjectREFR *ref) {
-  return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
+  return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 class BGSTextureSet;
 class BGSImpactData {

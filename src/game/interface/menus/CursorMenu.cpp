@@ -7,6 +7,7 @@
 #include "types/IUIMessageData.h"
 #include "enums/UserEvents.h"
 #include "types/BSGFxShaderFXTarget.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x14126ab10  game/interface/menus/CursorMenu.cpp:28
 namespace ns_CursorMenu_ctor {
@@ -121,7 +122,7 @@ CursorMenu::CursorMenu()
 {
     const char* name = BSFixedString_QString(InterfaceStrings_QCursorMenu());
     const char* path = "root1.Cursor_mc";
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, name, path, 1, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &movie, name, path, Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f);
     movie->SetMouseCursorCount(1);
     MenuCursor_RegisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     menuFlags |= 0x2800800;

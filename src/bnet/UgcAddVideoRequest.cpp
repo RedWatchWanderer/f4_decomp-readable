@@ -4,6 +4,7 @@
 #include <new>
 #include <memory>
 #include "shared/Input.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142628ef0
 struct Headers { char pad[1]; };
@@ -32,7 +33,7 @@ struct UgcAddVideoRequest : UgcRequestBase_bnet_HttpRequest_ctor_bnet_std {
 };
 
 UgcAddVideoRequest::UgcAddVideoRequest(void* url, void* p, void* contentId, void* videoUrl, void* extra)
-    : UgcRequestBase_bnet_HttpRequest_ctor_bnet_std(6, p, "/ugc-content/media/add-video", 1, extra, true)
+    : UgcRequestBase_bnet_HttpRequest_ctor_bnet_std(bnet::Ugc, p, "/ugc-content/media/add-video", 1, extra, true)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);

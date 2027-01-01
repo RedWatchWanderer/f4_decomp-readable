@@ -377,7 +377,7 @@ hkbEvaluateHandleModifier::hkbEvaluateHandleModifier(hkFinishLoadedObjectFlag fl
     m_oldHandle.m_rigidBody = nullptr;
     if (flag.m_finishing)
     {
-        m_type = 0x5d;
+        m_type = HKB_NODE_TYPE_EVALUATE_HANDLE_MODIFIER;
     }
 }
 }   // namespace ns_hkbEvaluateHandleModifier_ctor_hkFinishLoadedObjectFlag

@@ -305,7 +305,7 @@ class Actor : public TESObjectREFR {
 // Form type 0x41 is an actor.
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // Holds a reference to a TESObjectREFR.  src: PC_PDB_2019 NiPointer<TESObjectREFR>

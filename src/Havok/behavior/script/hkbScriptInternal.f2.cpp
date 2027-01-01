@@ -10,6 +10,7 @@
 #include <ctype.h>
 #include <pshpack1.h>
 #include <poppack.h>
+#include "enums/hkbInternal_hks.h"
 
 // @f4 0x141a0b080  Havok/script/vm/virtualmachine/HksObject.cpp:91
 namespace ns_hkbInternal_hks_obj_lessthan {
@@ -2411,7 +2412,7 @@ namespace hkbInternal { namespace hks {
     slow:
         if (s->m_apistack.top + 3 > s->m_apistack.alloc_top)
             s->m_callStack.growApiStack(s, 3);
-        callBinaryHandler(s, &left, &right, (Metamethod)7, hkbInternal_hks_OpcodeMod_name, PC);
+        callBinaryHandler(s, &left, &right, (Metamethod)::hkbInternal::hks::M_MOD, hkbInternal_hks_OpcodeMod_name, PC);
         {
             HksObject r = s->m_apistack.top[-1];
             s->m_apistack.top = s->m_apistack.top - 1;

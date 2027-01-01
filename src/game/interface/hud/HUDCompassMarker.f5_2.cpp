@@ -8,6 +8,7 @@
 #include <memory>
 #include "shared/ScaleformHeap.h"
 #include "enums/MarkerIconTypes.h"
+#include "enums/MARKER_TYPE.h"
 
 // @f4 0x140a216c0  game/interface/hud/HUDCompassMarker.cpp:109
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -169,7 +170,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
         BSGFxDisplayObject_GotoAndStop(this, MajorFrameLabel.QString());
     if (bupdateMapMarkerType) {
         spLocationIcon_mc = std::unique_ptr<BSGFxDisplayObject>(
-            eMapMarkerType == 90 ? 0
+            eMapMarkerType == MARKER_COUNT_TOTAL ? 0
                                  : new BSGFxDisplayObject(
                                        *this, BSGFxDisplayObject::DisplayObjectInit(
                                                   CompassMarkerData.GetFlashSymbolNameForMapMarker().QString())));

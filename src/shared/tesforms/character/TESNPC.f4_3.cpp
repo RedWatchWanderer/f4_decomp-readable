@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include "enums/ContainerMenuMode.h"
 #include "enums/DIALOGUE_TYPE.h"
+#include "AIProcess.h"
 
 // @f4 0x1405b6050  shared/tesforms/character/TESNPC.cpp:3740
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -438,7 +439,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
     AIProcess* process = At<AIProcess*>(target, 0x300);
     if (!process) return false;
     if (process->GetCommandingActor().iBits != 0 && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) return false;
-    if (At<uint32_t>(target, 0x378) == 0 && AIProcess_GetFadeState(process) != 0) return false;
+    if (At<uint32_t>(target, 0x378) == 0 && AIProcess_GetFadeState(process) != ::AIProcess::FADE_NORMAL) return false;
     TESPackage* activatorPackage = AIProcess_GetPackageThatIsRunning_2(At<void*>(activator, 0x300));
     TESPackage* potherpackage = AIProcess_GetPackageThatIsRunning_2(process);
     if (activator == TESObjectREFR::pPlayerRefr && !VFn<bool (*)(Actor*, int)>(target, 0xc0)(target, 0)) {

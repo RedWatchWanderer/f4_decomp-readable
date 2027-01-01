@@ -19,6 +19,8 @@
 #include "shared/ASStringNode.h"
 #include "shared/RefCounted.h"
 #include "enums/Scaleform_GFx_AS3.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x142156460  Scaleform/gfx/as3/obj/as3_obj_int.cpp:169
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
@@ -63,7 +65,7 @@ public:
     Object* pObj;
     void* pad18;
     unsigned int GetKind() const { return Flags & 0x1f; }
-    bool IsObject() const { switch (GetKind()) { case 12: case 13: case 14: case 15: return true; default: break; } return false; }
+    bool IsObject() const { switch (GetKind()) { case ::Scaleform::GFx::AS3::Value_KindType::kObject: case ::Scaleform::GFx::AS3::Value_KindType::kClass: case ::Scaleform::GFx::AS3::Value_KindType::kFunction: case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction: return true; default: break; } return false; }
     Object* GetObject() const { return pObj; }
     void Assign(const ASString& v);
 };
@@ -167,7 +169,7 @@ public:
 void int_::valueOfProto(const ThunkInfo& ti, VM& vm, const Value& _this, Value& result, unsigned int argc, const Value* argv)
 {
     switch (_this.GetKind()) {
-    case 12: case 13: case 14: case 15:
+    case ::Scaleform::GFx::AS3::Value_KindType::kObject: case ::Scaleform::GFx::AS3::Value_KindType::kClass: case ::Scaleform::GFx::AS3::Value_KindType::kFunction: case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
         break;
     default:
         goto fallback;
@@ -582,7 +584,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_toStringProto(const ThunkInfo& ti, 
         else
         {
             Error err;
-            Error* e = Scaleform_GFx_AS3_VM_Error_ctor(&err, 1004, &vm);
+            Error* e = Scaleform_GFx_AS3_VM_Error_ctor(&err, ::Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, &vm);
             Scaleform_GFx_AS3_VM_ThrowTypeError(&vm, e);
             node = err.message.pNode;
         }
@@ -686,7 +688,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto(void* ti,
         }
     }
     ErrorLocal tmp;
-    void* err = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x3ec, vm);
+    void* err = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
     Scaleform_GFx_AS3_VM_ThrowTypeError(vm, err);
     ReleaseNode(tmp.node);
 }
@@ -1102,7 +1104,7 @@ public:
     Object* pObj;
     void* pad18;
     unsigned int GetKind() const { return Flags & 0x1f; }
-    bool IsObject() const { switch (GetKind()) { case 12: case 13: case 14: case 15: return true; default: break; } return false; }
+    bool IsObject() const { switch (GetKind()) { case ::Scaleform::GFx::AS3::Value_KindType::kObject: case ::Scaleform::GFx::AS3::Value_KindType::kClass: case ::Scaleform::GFx::AS3::Value_KindType::kFunction: case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction: return true; default: break; } return false; }
     Object* GetObject() const { return pObj; }
     void Assign(const ASString& v);
 };
@@ -1672,7 +1674,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto(void* ti, VM* vm,
     else
     {
         Scratch scratch;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&scratch, 0x3ec, vm);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&scratch, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, result);
         object = (Object*)scratch.object;
     }
@@ -1817,7 +1819,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_uriGet(void* ti, void* vm, Va
     if ((_this->flags & 0x1F) != 0x0B)
     {
         Handle handle;
-        void* value = Scaleform_GFx_AS3_VM_Error_ctor(&handle, 0x3EC, vm);
+        void* value = Scaleform_GFx_AS3_VM_Error_ctor(&handle, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, value);
 
         LocalRefCounted* ref = handle.ptr;
@@ -2069,7 +2071,7 @@ void Boolean::AS3toString(
     Value const* argv)
 {
     if (_this.GetKind() != Value::kBoolean) {
-        vm.ThrowUninitializedError(VM::Error((VM::ErrorID)0x3ec, vm));
+        vm.ThrowUninitializedError(VM::Error(Scaleform::GFx::AS3::VM::eInvokeOnIncompatibleObjectError, vm));
         return;
     }
 
@@ -2164,7 +2166,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_valueOfProto(void* t
     if ((_this->flags & 0x1f) != 1)
     {
         Error error;
-        void* err = Scaleform_GFx_AS3_VM_Error_ctor((Handle*)&error, 0x3ec, vm);
+        void* err = Scaleform_GFx_AS3_VM_Error_ctor((Handle*)&error, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, err);
         StringNode* node = error.node;
         if (--node->refCount == 0)
@@ -12646,7 +12648,7 @@ public:
 Array::Array(VM& vm, const ClassInfo& ci)
     : Object(vm, ci) {
     vftable = Scaleform_GFx_AS3_InstanceTraits_fl_Array_vftable;
-    TraitsType = 7;
+    TraitsType = ::Scaleform::GFx::AS3::Traits_Array;
 }
 
 } // namespace fl

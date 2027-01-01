@@ -11,6 +11,8 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "shared/TESLeveledList.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
@@ -142,7 +144,7 @@ void GameScript_mem_LeveledActor_AddForm(IVirtualMachine* apVM, unsigned int aui
         if (apSelf->leveledList.GetCanContainFormsOfType(arg1->formType)) {
             TESLeveledList_AddScriptAddedLeveledObject(&apSelf->leveledList, apSelf, arg2, 1, arg1);
         } else {
-            GameScript_LogFormError_TESForm(arg1, "Cannot add invalid form to leveled actor", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(arg1, "Cannot add invalid form to leveled actor", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         CachedErrorMessageImpl errorMessage;
@@ -457,7 +459,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x2e)
@@ -650,7 +652,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESLevCharacter(BSScript::Var
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -700,7 +702,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

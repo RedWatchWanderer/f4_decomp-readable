@@ -140,7 +140,7 @@ bool ApplyFootIKErrorFeedback(Actor &arActor) {
     bhkCharacterController *pCharCon = Actor_GetCharController(&arActor);
     ManagerPtr spmanager;
     if (pCharCon && arActor.pParentCell && GetAnimationGraphManager(arActor, spmanager)) {
-      bool bOnGround = pCharCon->Context.getState() == 0;
+      bool bOnGround = pCharCon->Context.getState() == hknpCharacterState::HK_CHARACTER_ON_GROUND;
       AlignedPoint charConLoc(NiPoint3_ZERO);
       pCharCon->GetPredictedPosition(charConLoc);
       FootIKUtilFunctor footIKFunc;

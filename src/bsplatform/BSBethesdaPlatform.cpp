@@ -24,6 +24,8 @@
 #include "shared/SettingLifetime.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStaticStringT.h"
+#include "enums/bnet_BNetError.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x142571ec0  bsplatform/BSBethesdaPlatform.cpp:112
 namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM {
@@ -4018,7 +4020,7 @@ void bnet_impl_detail_FixedString_Append_char_256_0_1(FixedString* object, const
             return;
         if (bnet_Logger_s_maxDetail < 0)
             return;
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         return;
     }
 
@@ -4067,7 +4069,7 @@ void LocalFixedString::bnet_impl_detail_FixedString_Append_char_256_0_uint64(con
     }
     else if (count && bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
     {
-        bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+        bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
     }
 }
 }   // namespace ns_bnet_impl_detail_FixedString_Append_char_256_0_uint64
@@ -4086,7 +4088,7 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_33_0(void* self, const 
 {
     if (pSrc == nullptr) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -4109,7 +4111,7 @@ extern "C" void bnet_impl_detail_FixedString_Append_char_129_0(void* self, const
 {
     if (pSrc == nullptr) {
         if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0) {
-            bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+            bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
         }
         return;
     }
@@ -4605,7 +4607,7 @@ class BaseCallback;
 
 int bnet_BaseCallback_GetError(const BaseCallback*)
 {
-    return 0;
+    return ::bnet::Success;
 }
 }
 }   // namespace ns_bnet_BaseCallback_GetError

@@ -6,6 +6,7 @@
 #include "BSExtraData.h"
 #include "BSPointerHandle.h"
 #include "types/BGSObjectInstanceExtra.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409e8be0  game/interface/BuildABot.cpp:1515
 class NiAVObject;
@@ -283,7 +284,7 @@ bool BuildABot::VATSHighlightUtils::UpdateGeometry(const BGSMod::Attachment::Mod
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
       ObjectRefHandle(BuildABot_hBuildRobot), sprobot);
   BGSObjectInstanceExtra *extra =
-      reinterpret_cast<BGSObjectInstanceExtra *>(sprobot->pExtraList->GetExtraData(0x35));
+      reinterpret_cast<BGSObjectInstanceExtra *>(sprobot->pExtraList->GetExtraData(EXTRA_OBJECTINSTANCE));
   ModArena selectionExcludedMods;
   if (!BuildABot_SelectionExcludedMods_at_8.empty()) {
     BSScrapArray<ModAndIndex> currentModsAndIndx(20);

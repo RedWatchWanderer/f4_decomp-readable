@@ -95,6 +95,7 @@
 #include "types/ScrapHeap.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatMeleeAttackEvent.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x1408460d0  game/ai/combat/CombatBehaviorChargingMovement.cpp:328
 namespace ns_CombatProblematicTargets_Update {
@@ -2475,7 +2476,7 @@ public:
 // src: PC_PDB_2019 0x14084bcd0
 void CombatBehaviorAOEAttack::Enter() {
   spAimController.Set(new CombatDisableAimController(
-      CombatBehaviorController_pCurrentThread->pController->GetCombatController(), 6, CommandFlag(0)));
+      CombatBehaviorController_pCurrentThread->pController->GetCombatController(), CombatAimController::CRITICAL, CommandFlag(0)));
   ActorRef spattacker(
       CombatBehaviorController_pCurrentThread->pController->GetCombatController()->Attacker());
   ActorRef sptarget(

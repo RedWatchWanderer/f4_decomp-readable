@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/SavedContext.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1426ef070  bsscript/BSScriptVariable.cpp:114
 namespace ns_BSScript_Variable_FromString {
@@ -33,7 +34,7 @@ struct ScriptVariable
 
 void ScriptVariable::BSScript_Variable_FromString(const BSFixedString& asValue)
 {
-    if (type.BSScript_TypeInfo_GetRawType() == 2)
+    if (type.BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::STRING)
     {
         SavedContext saved = { etMemContextS };
         etMemContextS = 0x12;

@@ -153,7 +153,7 @@ struct PropertyCheck {
     ErrorLogger *logger = linker->rErrorHandler;
     {
       PropertyError<Table> error(context);
-      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, 2);
+      BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, BSScript::ErrorLogger::ERR_ERROR);
     }
     *success = false;
   }

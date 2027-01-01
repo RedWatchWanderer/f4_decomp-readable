@@ -23,6 +23,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSPerk.h"
 #include "types/BGSEntryPointFunction.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140561350  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSEntryPointFunction_lambda_3917b636_operator_call {
@@ -531,7 +532,7 @@ void BGSEntryPointFunction::MultiplyActorValueMultFunction(TESObjectREFR* apPerk
 
     float* pfValue = static_cast<float*>(apFunctionArgument[0]);
     TESObjectREFR* pActor = 0;
-    if (apPerkOwner && apPerkOwner->cFormType == 0x41)
+    if (apPerkOwner && apPerkOwner->cFormType == ACHR_ID)
         pActor = apPerkOwner;
 
     float fMultiplier = pEntry->fMultiplier;
@@ -889,7 +890,7 @@ struct BGSEntryPointFunctionData
 bool BGSEntryPointFunctionData::BGSEntryPointFunctionData_Load(TESFile* apFile)
 {
     bool result = true;
-    if (TESFile_GetTESChunk(apFile) != 0x42465045)
+    if (TESFile_GetTESChunk(apFile) != EPFB_ID)
         result = Load(apFile);
     else
         TESFile_GetChunkData_uint(apFile, &data, 2);
@@ -2201,12 +2202,12 @@ uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(uint64_t arg1, uint64_t a
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aspGraph);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
     BGSEntryPoint_HandleEntryPoint(value3, value2, value1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140563430

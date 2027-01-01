@@ -11,6 +11,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a013e0  game/interface/components/ButtonHintBar.cpp:39
 namespace ns_ButtonHintBar_ctor {
@@ -35,7 +36,7 @@ ButtonHintBar* ButtonHintBar_ctor(ButtonHintBar* apThis)
 	apThis->pVtable = ButtonHintBar_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = ButtonHintBar_vftable_BSTEventSink;
 	apThis->SourceButtons_pObjectInterface = 0;
-	apThis->SourceButtons_Type = 0;
+	apThis->SourceButtons_Type = Scaleform::GFx::Value::VT_Undefined;
 	apThis->ud0 = 0;
 	return apThis;
 }

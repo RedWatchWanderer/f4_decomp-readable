@@ -18,6 +18,7 @@
 #include "types/MoviePlayer.h"
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
+#include "enums/Movie_PLAYING_STATE.h"
 
 // @f4 0x142485000  bsmovie/win32/MoviePlayer_Win32.cpp:851
 namespace ns_Movie_OpenBink {
@@ -362,7 +363,7 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
             BinkNextFrame(bink);
             frameCount += skipped + 1;
         }
-        if (ePlayingState == 2 || frameReady) {
+        if (ePlayingState == Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND || frameReady) {
             if (!abLetterBoxed && BSGraphics_gState_bLetterbox) {
                 NiColorA viewPort(BSShaderManager_kFramebufferViewport, BSShaderManager_kFramebufferViewport_m_right, BSShaderManager_kFramebufferViewport_m_top, BSShaderManager_kFramebufferViewport_m_bottom);
                 BSGraphics_State_SetCameraViewPort(&BSGraphics_gState, &viewPort, 0.0f, 1.0f);
@@ -380,7 +381,7 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
         }
         BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
         result = frameCount < bink->frames || abLoop;
-        if (ePlayingState != 2)
+        if (ePlayingState != Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND)
             Sleep(1);
     }
     return result;
@@ -1171,7 +1172,7 @@ uint32_t Decompress_frame(BINK* bink, BINKTEXTURESET* image, bool aCopyAll)
     uint32_t zero = 0;
     while (image->texture_count < image->total_textures) {
         TextureAccess buffer;
-        if (!BSGraphics_Renderer_MapTexture(&BSGraphics_gRenderer, image->d3d_textures[image->texture_count], 4, &buffer))
+        if (!BSGraphics_Renderer_MapTexture(&BSGraphics_gRenderer, image->d3d_textures[image->texture_count], BSGraphics::MAP_WRITE_DISCARD, &buffer))
             break;
 
         uint32_t frame = image->texture_count;

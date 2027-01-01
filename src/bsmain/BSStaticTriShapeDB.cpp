@@ -37,6 +37,8 @@
 #include "types/internal_state.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141c81450  bsmain/BSStaticTriShapeDB.cpp:49
 namespace ns_BSStaticTriShapeDB_CpuBuffer_ctor_uint64 {
@@ -2748,7 +2750,7 @@ struct Source {
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_3a6af36d(void* self, Target** arHandle, Source* arCreate)
 {
     Target* target = *arHandle;
-    if (target != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(target) == 1) {
+    if (target != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(target) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         uint64_t data;
         BSStaticTriShapeDB_DBTraits_Create((uint8_t*)(*(uint64_t*)arCreate) + 0x50, nullptr, *(void**)((uint8_t*)arCreate + 8), &data);
         (*arHandle)->unk20 = data;
@@ -2872,7 +2874,7 @@ struct Source {
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_d71cde2b(void* self, Target** arHandle, Source* arCreate)
 {
     Target* target = *arHandle;
-    if (target != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(target) == 1) {
+    if (target != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(target) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         uint64_t data;
         BSStaticTriShapeDB_DBTraits_Create((uint8_t*)(*(uint64_t*)arCreate) + 0x50, nullptr, *(void**)((uint8_t*)arCreate + 8), &data);
         (*arHandle)->unk20 = data;
@@ -6665,7 +6667,7 @@ extern "C" void BSResource_EntryQueue_Push_BSStaticTriShapeDB(void* apBucket, vo
 
 void BSResource_EntryDBBase_CancelEntry_BSStaticTriShapeDB(EntryDBBase* thisPtr, void* apEntry) // src: PC_PDB_2019 0x141c89180 (CancelEntry)
 {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1)
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
     {
         ReleaseQueue* pQueue = &thisPtr->ReleaseQueue;
         unsigned __int64 uiIndex = pQueue->uiStep + 511;
@@ -8477,7 +8479,7 @@ int32_t BSStaticTriShapeDB_CsgStream_DoSeek(CsgStream* self, int64_t aOffset, in
 // src: REASONED clears the output field and returns the constant result.
 uint32_t ClearQwordOutputAt0AndReturn8(const void*, const void*, const void*, uint64_t* arWrite) {
     arWrite[0] = 0;
-    return 0x8;
+    return BSResource::EC_UNSUPPORTED;
 }
 
 // @f4 0x141c8a8a0  bsresource/BSResourceEntryDB.h:966

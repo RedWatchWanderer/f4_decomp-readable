@@ -8,6 +8,8 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
+#include "enums/DETECTION_TYPE.h"
 
 // @f4 0x140f5f440  game/ai/detection/DetectionDefs.cpp:30
 class DetectionLevels {
@@ -162,7 +164,7 @@ struct DetectionData
 // Constructor body: clears the record with the lowest score, unit scale, the default position and -1000 levels.
 DetectionData* DetectionData::DetectionData_ctor_DetectionDefs()
 {
-    eLOSLocation = 0;
+    eLOSLocation = ACTOR_LOS_LOCATION_NONE;
     float* slot = &fTimeStamp;
     *slot = -FLT_MAX;
     for (int i = 0; i < 10; ++i)
@@ -176,6 +178,6 @@ DetectionData* DetectionData::DetectionData_ctor_DetectionDefs()
     DetectedLocation = NiPoint3_ZERO;
     DetectionLevel_sVisualLevel = -1000;
     DetectionLevel_sSoundLevel = -1000;
-    eDetectionType = 0;
+    eDetectionType = DETECTION_TYPE_NORMAL;
     return this;
 }

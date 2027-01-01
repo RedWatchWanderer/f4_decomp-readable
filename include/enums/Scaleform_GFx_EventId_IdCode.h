@@ -1,0 +1,86 @@
+// Scaleform::GFx::EventId::IdCode
+// src: PC_PDB_2019
+#pragma once
+
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace EventId_IdCode
+        {
+            enum IdCode
+            {
+                Event_Invalid,
+                Event_Load,
+                Event_EnterFrame,
+                Event_Unload = 4,
+                Event_MouseMove = 8,
+                Event_MouseDown = 16,
+                Event_MouseUp = 32,
+                Event_KeyDown = 64,
+                Event_KeyUp = 128,
+                Event_Data = 256,
+                Event_Initialize = 512,
+                Event_Press = 1024,
+                Event_Release = 2048,
+                Event_ReleaseOutside = 4096,
+                Event_RollOver = 8192,
+                Event_RollOut = 16384,
+                Event_DragOver = 32768,
+                Event_DragOut = 0x10000,
+                Event_KeyPress = 0x20000,
+                Event_Construct = 0x40000,
+                Event_PressAux = 0x80000,
+                Event_ReleaseAux = 0x100000,
+                Event_ReleaseOutsideAux = 0x200000,
+                Event_DragOverAux = 0x400000,
+                Event_DragOutAux = 0x800000,
+                Event_AuxEventMask = 0xf80000,
+                Event_ButtonEventsMask = 0xfbfc00,
+                Event_LastCombined = 0x800000,
+                Event_NextAfterCombined = 0x1000000,
+                Event_LoadStart = 0x1000000,
+                Event_LoadError,
+                Event_LoadProgress,
+                Event_LoadInit,
+                Event_SockClose,
+                Event_SockConnect,
+                Event_SockData,
+                Event_SockXML,
+                Event_XMLLoad,
+                Event_XMLData,
+                Event_MouseOver,
+                Event_MouseOut,
+                Event_Click,
+                Event_DoubleClick,
+                Event_MouseWheel,
+                Event_Added,
+                Event_Removed,
+                Event_Activate,
+                Event_Deactivate,
+                Event_Render,
+                Event_Resize,
+                Event_FrameConstructed,
+                Event_ExitFrame,
+                Event_TouchBegin,
+                Event_TouchEnd,
+                Event_TouchMove,
+                Event_TouchTap,
+                Event_TouchOver,
+                Event_TouchOut,
+                Event_TouchRollOver,
+                Event_TouchRollOut,
+                Event_GestureBegin,
+                Event_GestureEnd,
+                Event_GestureUpdate,
+                Event_GestureAll,
+                Event_GamePadAnalogChange,
+                Event_AccelerometerUpdate,
+                Event_GeolocationUpdate,
+                Event_Status,
+                Event_End,
+                Event_COUNT = 64,
+            };
+        }
+    }
+}

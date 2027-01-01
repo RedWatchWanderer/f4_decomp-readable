@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141e15860  bshavok/bhkCharacterStateOnGround.cpp:21
 struct Object
@@ -32,7 +33,7 @@ class bhkCharacterStateOnGround;
 
 int bhkCharacterStateOnGround_getType(const bhkCharacterStateOnGround*)
 {
-    return 0;
+    return hknpCharacterState::HK_CHARACTER_ON_GROUND;
 }
 
 // @f4 0x141e160c0

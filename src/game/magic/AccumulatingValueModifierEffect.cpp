@@ -15,6 +15,7 @@
 #include "Actor.h"
 #include "BSTSingletonImplicit.h"
 #include "enums/EffectArchetypes.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c4cfc0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1002,17 +1003,17 @@ uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
                     const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
                     if (!(!(value9 > value10))) {
                         *reinterpret_cast<float*>(arg1 + 0x8) = value9;
-                        return 1;
+                        return BSContainer::Continue;
                     }
-                    return 1;
+                    return BSContainer::Continue;
                 }
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c4dfb0  game/magic/AccumulatingValueModifierEffect.cpp:166

@@ -16,6 +16,7 @@
 #include "types/CombatGroup.h"
 #include "types/CombatBlackboard.h"
 #include "types/CombatTargetMap.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410f9cc0  game/ai/combat/CombatBehaviorCloseMovement.cpp:668
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -261,7 +262,7 @@ void CombatBehaviorCircle::Enter() {
         float radius = Actor_GetRadius(attacker);
         if (!(radius > minimum))
           radius = minimum;
-        float fspeed = CombatPath_CalculateSpeed_DIRECTION(attacker, 2, bleft ? 2 : 3);
+        float fspeed = CombatPath_CalculateSpeed_DIRECTION(attacker, ::CombatPath::SPEED_FAST_WALK, bleft ? ::CombatPath::LEFT : ::CombatPath::RIGHT);
         if (!c->CheckStraightPath(newLocation, fspeed, radius,
                                   c->pCombatState->bTarget360LOS ? 9 : 1))
           continue;
@@ -520,8 +521,8 @@ void CombatBehaviorBackoff::Enter() {
       destination.y = pos.y + offset.y;
       destination.z = pos.z + offset.z;
       float fspeed = CombatPath::CalculateSpeed(
-          attacker, static_cast<CombatPath::SPEED>(2),
-          static_cast<CombatPath::DIRECTION>(1));
+          attacker, static_cast<CombatPath::SPEED>(::CombatPath::SPEED_FAST_WALK),
+          static_cast<CombatPath::DIRECTION>(::CombatPath::BACKWARD));
       if (CurrentController()->CheckStraightPath(destination, fspeed, 64.f, 1)) {
         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&spPath, CombatPathUtilities::CreateStraightPath(
                                    attacker, destination, -1.f, 2));

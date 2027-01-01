@@ -23,6 +23,7 @@
 #include "types/Projectile.h"
 #include "types/TESObjectCELL.h"
 #include "types/CombatController.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
 
 // @f4 0x140d20330  game/ai/combat/ChainExplosion.cpp:95
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1091,7 +1092,7 @@ void ChainExplosion::LaunchProjectile() {
   Actor *targetActor = sptarget.ptr;
   NiPoint3 angle = CombatUtilities::GetAngleToProjectedTarget(
       NextProjectileOrigin, targetActor, pOriginalProjectileBase->GetSpeed(),
-      gravity, static_cast<ACTOR_LOS_LOCATION>(3));
+      gravity, static_cast<ACTOR_LOS_LOCATION>(ACTOR_LOS_LOCATION_TORSO));
   data.fXAngle = angle.x;
   data.fZAngle = angle.z;
   TESObjectREFR *owner = spshooter.ptr;

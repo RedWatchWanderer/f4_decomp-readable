@@ -36,6 +36,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiUpdateData.h"
 #include "types/NiTimeController.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141ba13a0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:621
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -1952,7 +1953,7 @@ int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BSFixedString_int_BSTScatterTableHeapAllocator(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141ba3230

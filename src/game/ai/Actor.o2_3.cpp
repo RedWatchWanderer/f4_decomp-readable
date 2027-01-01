@@ -53,6 +53,7 @@
 #include "shared/IMovementPlayIdleResult.h"
 #include "types/MagicCaster.h"
 #include "types/TESBoundObject.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140dde260  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4f954974 {
@@ -5146,7 +5147,7 @@ struct hknpCollisionResult
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0; m_hitResult = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED; m_hitResult = 0;
         m_position.setZero(); m_normal.setZero();
         m_fraction = 3.40282e38f;
         m_queryBodyInfo.reset(); m_hitBodyInfo.reset();
@@ -8058,7 +8059,7 @@ struct Source { char unknown000[0x1c]; uint32_t flags; };
 struct Result { char unknown000[8]; bool enabled; };
 
 // Enabled unless bit 21 is set; returns the result.
-int EnsureAliasCanBePickpocketedFunc_operator_call(Result* out, const Source* arRefAlias) { out->enabled = !((arRefAlias->flags >> 21) & 1); return out->enabled ? 1 : 0; }
+int EnsureAliasCanBePickpocketedFunc_operator_call(Result* out, const Source* arRefAlias) { out->enabled = !((arRefAlias->flags >> 21) & 1); return out->enabled ? BSContainer::Continue : BSContainer::Stop; }
 }   // namespace ns_EnsureAliasCanBePickpocketedFunc_operator_call
 
 // @f4 0x140de5eb0  game/ai/Actor.cpp:10051
@@ -8126,7 +8127,7 @@ __int64 __fastcall EquipActorOutfitItemsFunctor_operator_call_BSTTuple(
 
 	BGSObjectInstance_ctor_TESForm(&arObject, arTuple->First, nullptr);
 	pInventoryOwner = nullptr;
-	if (thisPtr->rInventoryOwner->cFormType == 65)
+	if (thisPtr->rInventoryOwner->cFormType == ACHR_ID)
 		pInventoryOwner = (Actor*)thisPtr->rInventoryOwner;
 
 	ActorEquipManager_EquipObject(
@@ -8402,7 +8403,7 @@ public:
     virtual void VirtualSlot191();
     virtual bool IsDead(bool abCheck);     // slot 192 (reasoned: an exclusion test taking a flag)
 
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
     bool IsDisabled() const { return ((uiFormFlags >> 11) & 1) != 0; }
 
     char unk08[0x10 - 0x08];
@@ -9239,7 +9240,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_float(void*, void*);
 int SetSubGraphFloatVariableFunctor_operator_call(void* apArg1, void* arManager)
 {
     BSAnimationGraphManager_ForEachAnimationGraph_float(arManager, apArg1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140de6b90  game/ai/Actor.cpp:11110

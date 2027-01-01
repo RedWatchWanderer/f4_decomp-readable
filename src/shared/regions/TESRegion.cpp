@@ -310,7 +310,7 @@ inline RegionDataNode* InitNode(RegionDataNode* node, TESRegionData* item)
 bool TESRegion::Load(TESFile* apFile)
 {
     TESRegionData* current = 0;
-    if (TESFile_GetTESForm(apFile) != 0x3d)
+    if (TESFile_GetTESForm(apFile) != REGN_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
@@ -1790,7 +1790,7 @@ enum class ENUM_FORM_ID;
 // src: TESRegion factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESRegionFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x3d);
+    return static_cast<ENUM_FORM_ID>(REGN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESRegion_61_GetFormID
 

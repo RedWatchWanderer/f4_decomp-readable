@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include <memory>
 #include <intrin.h>
+#include "enums/bnet_EventLogType_GameStartReason.h"
+#include "enums/bnet_EventLogType_GameStopReason.h"
 
 // @f4 0x142600110
 namespace ns_bnet_ResumeFlow_LogResume {
@@ -64,8 +66,8 @@ int bnet_ResumeFlow_LogResume(RequestContext* context, Services* services)
 {
     if (!services->bnet_GlobalInfo_GetProduct().flag && services->bnet_GlobalInfo_GetProduct().handle)
         return 0;
-    bnet_EventLog_LogDelayedGameStopEvent(2, services->bnet_GlobalInfo_GetSuspendTimePoint().value, bnet_MakeCallback_lambda_4a6a5efa(RequestCapture(context)));
-    bnet_EventLog_LogGameStartEvent(2, bnet_MakeCallback_lambda_934f5db8(RequestCapture(context)));
+    bnet_EventLog_LogDelayedGameStopEvent(::bnet::EventLogType::GameSuspended, services->bnet_GlobalInfo_GetSuspendTimePoint().value, bnet_MakeCallback_lambda_4a6a5efa(RequestCapture(context)));
+    bnet_EventLog_LogGameStartEvent(::bnet::EventLogType::GameResumed, bnet_MakeCallback_lambda_934f5db8(RequestCapture(context)));
     return 2;
 }
 }   // namespace ns_bnet_ResumeFlow_LogResume

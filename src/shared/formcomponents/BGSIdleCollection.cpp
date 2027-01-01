@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "BSScrapArray.h"
 #include "types/ScrapHeap.h"
+#include "enums/BGSIdleCollection_PICK_TYPE.h"
 
 // @f4 0x14013fdb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSIdleCollection_lambda_3917b636_operator_call {
@@ -165,7 +166,7 @@ void BGSIdleCollection_SetPickType(StateFlags* self, int aeType) {
     self->flags &= 0xFC;
     uint8_t flags = self->flags;
     switch (aeType) {
-    case 1:
+    case BGSIdleCollection_PICK_TYPE::SEQUENCE:
         flags |= 1;
         self->flags = flags;
         break;

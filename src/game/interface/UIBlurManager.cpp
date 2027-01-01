@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1412b82e0  game/interface/UIBlurManager.cpp:28
 namespace ns_UIBlurManager_dtor {
@@ -50,7 +51,7 @@ uint32_t UIBlurManager_ProcessEvent(char* self)
     char* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
     char* v2 = *reinterpret_cast<char**>((instance + 0x6C8));
     *reinterpret_cast<char**>((self + 0x18)) = v2;
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1412b8390  game/interface/UIBlurManager.cpp:44

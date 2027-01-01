@@ -378,7 +378,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
         releaseEvent.eEventType = IET_NONE;
         releaseEvent.pNext = 0;
         releaseEvent.uiTimeCode = -1;
-        releaseEvent.eHandled = 0;
+        releaseEvent.eHandled = InputEvent::HR_UNHANDLED;
 
         if (!(state & 1))
         {
@@ -4721,7 +4721,7 @@ void LookHandler::HandleEvent(MouseMoveEvent* apEvent)
         data->LookInputVec_x = static_cast<float>(apEvent->iMouseInputX);
         data->LookInputVec_y = -static_cast<float>(apEvent->iMouseInputY);
     }
-    apEvent->eHandled = 1;
+    apEvent->eHandled = InputEvent::HR_HANDLED_CONTINUE;
 }
 }   // namespace ns_LookHandler_HandleEvent_MouseMoveEvent
 

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 class Script;
 
@@ -123,7 +124,7 @@ static __forceinline void SwapInto(BSScript::Variable& arVar, BSScript::Variable
 static __forceinline void SetBool(BSScript::Variable& arVar, bool abValue)
 {
     BSScript::Variable var(MakeType(5));
-    if (BSScript_TypeInfo_GetRawType(&var.VarType) == 5)
+    if (BSScript_TypeInfo_GetRawType(&var.VarType) == BSScript::TypeInfo_RawType::BOOL)
         var.uiValue = abValue ? 1 : 0;
     SwapInto(arVar, var);
 }
@@ -131,7 +132,7 @@ static __forceinline void SetBool(BSScript::Variable& arVar, bool abValue)
 static __forceinline void SetFloat(BSScript::Variable& arVar, float afValue)
 {
     BSScript::Variable var(MakeType(4));
-    if (BSScript_TypeInfo_GetRawType(&var.VarType) == 4)
+    if (BSScript_TypeInfo_GetRawType(&var.VarType) == BSScript::TypeInfo_RawType::FLOAT)
         var.uiValue = *reinterpret_cast<unsigned int*>(&afValue);
     SwapInto(arVar, var);
 }
@@ -139,7 +140,7 @@ static __forceinline void SetFloat(BSScript::Variable& arVar, float afValue)
 static __forceinline void SetInt(BSScript::Variable& arVar, int aiValue)
 {
     BSScript::Variable var(MakeType(3));
-    if (BSScript_TypeInfo_GetRawType(&var.VarType) == 3)
+    if (BSScript_TypeInfo_GetRawType(&var.VarType) == BSScript::TypeInfo_RawType::INT)
         var.uiValue = static_cast<unsigned int>(aiValue);
     SwapInto(arVar, var);
 }
@@ -159,16 +160,16 @@ bool PapyrusStringToVar_lambda_cd91c756(const BSFixedString& aString, const Scri
     bool bResult = true;
     switch (BSScript_TypeInfo_GetRawType(&aTargetType))
     {
-    case 1:
+    case BSScript::TypeInfo_RawType::OBJECT:
         {
             BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> spobjType(((reinterpret_cast<unsigned __int64>(apScriptLocals) & 1) && (reinterpret_cast<unsigned __int64>(apScript) & 1)) ? BSScript_TypeInfo_GetObjectTypeInfo(&aTargetType) : BSScript_TypeInfo_GetObjectTypeInfo(&aTargetType));
             bResult = PapyrusObjectStringToVar_lambda_cd91c756(aString, apScript, apScriptLocals, spobjType, arVM, arVar, aErrorFunctor);
         }
         break;
-    case 2:
+    case BSScript::TypeInfo_RawType::STRING:
         SetString(arVar, aString);
         break;
-    case 3:
+    case BSScript::TypeInfo_RawType::INT:
         {
             const char* pName = aString.QString();
             unsigned int uiIndex;
@@ -184,7 +185,7 @@ bool PapyrusStringToVar_lambda_cd91c756(const BSFixedString& aString, const Scri
             }
         }
         break;
-    case 4:
+    case BSScript::TypeInfo_RawType::FLOAT:
         {
             const char* pName = aString.QString();
             unsigned int uiIndex;
@@ -199,7 +200,7 @@ bool PapyrusStringToVar_lambda_cd91c756(const BSFixedString& aString, const Scri
             }
         }
         break;
-    case 5:
+    case BSScript::TypeInfo_RawType::BOOL:
         {
             const char* pName = aString.QString();
             unsigned int uiIndex;

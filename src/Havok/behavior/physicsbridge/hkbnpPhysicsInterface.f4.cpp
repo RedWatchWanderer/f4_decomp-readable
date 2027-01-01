@@ -63,6 +63,9 @@
 #include "types/hknpSimulationContext.h"
 #include "types/hknpActionManager.h"
 #include "types/hkSimplePropertyValue.h"
+#include "enums/hknpShape_MassConfig_Quality.h"
+#include "types/hknpCollisionFilter.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1418d42c0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.cpp:177
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorldCinfo {
@@ -92,7 +95,7 @@ class hknpGroupCollisionFilter
     : public hknpGroupCollisionFilterBase<
           hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>> {
 public:
-  hknpGroupCollisionFilter() { m_type = 2; }
+  hknpGroupCollisionFilter() { m_type = ::hknpCollisionFilter::TYPE_GROUP; }
 };
 struct hknpWorldCinfo {
   char m_worldConfiguration[168];
@@ -700,7 +703,7 @@ static __forceinline hkbCharacterController* buildController(const hkbnpPhysicsI
         hknpShape::MassConfig config;
         config.m_massOrNegativeDensity=-1.0f;
         config.m_inertiaFactor=1.5f;
-        config.m_quality=0;
+        config.m_quality=hknpShape_MassConfig_Quality::QUALITY_LOW;
         capsule->setMassProperties(config);
         shape.setAndDontIncrementRefCount(capsule);
     }
@@ -799,7 +802,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal = m_position;
     m_hitResult = 0;

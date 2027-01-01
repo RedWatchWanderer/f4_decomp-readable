@@ -24,6 +24,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "types/hknpShapeKeyMask.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/hkcdStaticMeshTreeBase_CompressionMode.h"
 
 // @f4 0x14157ca90  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:383
 namespace ns_hknpCompressedMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
@@ -1732,7 +1733,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToHeightfield(
     const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector *collector) {
   const hknpHeightFieldShape *heightfieldQueryShape =
-      query.m_shape->m_flags & 8
+      query.m_shape->m_flags & ::hknpShape::IS_HEIGHT_FIELD_SHAPE
           ? static_cast<const hknpHeightFieldShape *>(query.m_shape)
           : 0;
   const hknpCompressedMeshShapeTree &smt = targetShape->m_data->m_meshTree;
@@ -4952,7 +4953,7 @@ static __forceinline const hknpShape* decodeCustomPrimitive(
 	}
 
 	hkAabb aabb;
-	if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == 0)
+	if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL)
 	{
 		aabb.setEmpty();
 	}
@@ -6435,7 +6436,7 @@ static __forceinline const hknpShape* decodeCustomPrimitive(
 	}
 
 	hkAabb aabb;
-	if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == 0)
+	if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL)
 	{
 		aabb.setEmpty();
 	}

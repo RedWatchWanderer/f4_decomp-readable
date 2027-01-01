@@ -2820,7 +2820,7 @@ namespace Scaleform
             {
                 if (IsManagedValue())
                     ReleaseManagedValue();
-                Type = 0;
+                Type = ::Scaleform::GFx::Value::VT_Undefined;
             }
         };
     }

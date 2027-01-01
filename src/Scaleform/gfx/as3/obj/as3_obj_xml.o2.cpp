@@ -12,6 +12,11 @@
 #include "shared/RefObj.h"
 #include "types/Scaleform_GFx_AS3_Instances_fl_XML.h"
 #include "types/Scaleform_GFx_AS3_XMLSupport.h"
+#include "enums/Scaleform_GFx_AS3_Impl_SparseArray_OP.h"
+#include "enums/Scaleform_GFx_AS3_Instances_fl_Date_DateEntry.h"
+#include "enums/Scaleform_GFx_AS3_Instances_fl_Date_TimeEntry.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x14216ab20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_EvalError_dtor {
@@ -11715,7 +11720,7 @@ void Array::AS3Constructor(unsigned int argc, const Value* argv)
         double num;
         double intp;
         bool bad = false;
-        if (argv[0].GetKind() == 4 && modf(argv[0].number, &intp) != 0.0)
+        if (argv[0].GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kNumber && modf(argv[0].number, &intp) != 0.0)
             bad = true;
         else
         {
@@ -12735,7 +12740,7 @@ Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3addNamespace_AS3_Obj_All(XMLLis
     if (owner->unk60 != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
-        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, arg);
+        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
         RefCounted* ref = *(RefCounted**)(buffer + 8);
         if (--ref->refCount == 0)
@@ -13021,7 +13026,7 @@ void XMLList::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild()
     if ((unsigned __int64)this->m60 != 1)
     {
         void* value = this->m28->m80;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x43eu, value));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, value));
         Object3* node = tmp.m8;
         if (--node->m18 != 0)
         {
@@ -13365,7 +13370,7 @@ void XMLList::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3childIndex(Object5* resu
     if ((unsigned __int64)this->m60 != 1)
     {
         void* value = this->m28->m80;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x43e, value));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, value));
         Object3* node = tmp.m8;
         if (--node->m18 != 0)
         {
@@ -15625,7 +15630,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3inScopeNamespaces_AS3_Obj_All(
     if (owner->unk60 != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
-        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, arg);
+        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
         RefCounted* ref = *(RefCounted**)(buffer + 8);
         if (--ref->refCount == 0)
@@ -16264,7 +16269,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3name_AS3_Obj_All(Owner* owner,
     if (owner->unk60 != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
-        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, arg);
+        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
         LocalRefCounted* ref = *(LocalRefCounted**)(buffer + 8);
         if (--ref->refCount == 0)
@@ -16396,7 +16401,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3namespaceDeclarations_AS3_Obj_
     if (owner->unk60 != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
-        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, arg);
+        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
         LocalRefCounted* ref = *(LocalRefCounted**)(buffer + 8);
         if (--ref->refCount == 0)
@@ -17462,7 +17467,7 @@ void Array::AS3pop(void* result)
         count = list->count;
         if (count != 0)
         {
-            Scaleform_GFx_AS3_Impl_SparseArray_RemoveMultipleAt(list, count - 1, 1, 0);
+            Scaleform_GFx_AS3_Impl_SparseArray_RemoveMultipleAt(list, count - 1, 1, Scaleform::GFx::AS3::Impl::SparseArray_OP::opCut);
         }
     }
 }
@@ -18182,7 +18187,7 @@ Value* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3prependChild_AS3_Obj_All(XMLLis
     if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->pTraits + 0x80);
         uint8_t buffer[0x10];
-        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, arg);
+        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
         LocalRefCounted* ref = *(LocalRefCounted**)(buffer + 8);
         if (--ref->refCount == 0)
@@ -18732,7 +18737,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(XMLList* obj
         void* innerArg = inner->unk80;
 
         uint8_t buffer[16];
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, innerArg);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, innerArg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(innerArg, result);
 
         LocalRefCounted* ref = *(LocalRefCounted**)&buffer[8];
@@ -18791,7 +18796,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Owner* own
     if (owner->unk60 != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
-        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, 0x43e, arg);
+        void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
         Scaleform_GFx_AS3_VM_ThrowTypeError(arg, ret);
         LocalRefCounted* ref = *(LocalRefCounted**)(buffer + 8);
         if (--ref->refCount == 0)
@@ -19075,7 +19080,7 @@ void XMLList::AS3setChildren(void* target, void* value)
     {
         Local local;
         void* inner = unk28->inner;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, 0x43e, inner);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, result);
         LocalRefCounted* refTarget = local.refTarget;
         if (--refTarget->refCount == 0)
@@ -19320,7 +19325,7 @@ void XML::AS3setLocalName(void* result, Value* name)
 
     if (Scaleform_GFx_AS3_IsValidName(&local, &this->counted)->flag == 0) {
         TempResult temp;
-        void* value = Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x45d, inner);
+        void* value = Scaleform_GFx_AS3_VM_Error_ctor(&temp, Scaleform::GFx::AS3::VM_ErrorID::eXMLInvalidName, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, value);
         ASStringNode* counted = temp.counted;
         if (--counted->refCount == 0)
@@ -19425,7 +19430,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(void* context, void* item
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3setMilliseconds(void* context, void* item, uint32_t index, void* data)
 {
     int result = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(context, item, index, data);
-    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(context, item, index, data, 3, (double)result);
+    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(context, item, index, data, Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Ms, (double)result);
 }
 
 // @f4 0x142179a80  Scaleform/gfx/as3/obj/as3_obj_date.cpp:430
@@ -19784,7 +19789,7 @@ private:
 void Scaleform::GFx::AS3::Instances::fl::Date::AS3setUTCHours(
     Scaleform::GFx::AS3::Instances::fl::Value& result, unsigned int argc, Scaleform::GFx::AS3::Instances::fl::Value const* argv)
 {
-    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(result, argc, argv, 0, 0.0);
+    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(result, argc, argv, ::Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Hour, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCHours
 
@@ -19820,7 +19825,7 @@ private:
 void Scaleform::GFx::AS3::Instances::fl::Date::AS3setUTCMilliseconds(
     Scaleform::GFx::AS3::Instances::fl::Value& result, unsigned int argc, Scaleform::GFx::AS3::Instances::fl::Value const* argv)
 {
-    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(result, argc, argv, 3, 0.0);
+    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(result, argc, argv, ::Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Ms, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCMilliseconds
 
@@ -19885,7 +19890,7 @@ private:
 void Scaleform::GFx::AS3::Instances::fl::Date::AS3setUTCMonth(
     Scaleform::GFx::AS3::Instances::fl::Value& result, unsigned int argc, Scaleform::GFx::AS3::Instances::fl::Value const* argv)
 {
-    applyDateArgs(result, argc, argv, 1, 0.0);
+    applyDateArgs(result, argc, argv, ::Scaleform::GFx::AS3::Instances::fl::Date_DateEntry::Date_Month, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCMonth
 
@@ -19914,7 +19919,7 @@ public:
 
 void Date::AS3setUTCSeconds(void* result, unsigned int argc, const void* argv)
 {
-    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(this, result, argc, argv, 2, 0.0);
+    Scaleform_GFx_AS3_Instances_fl_Date_applyTimeArgs(this, result, argc, argv, ::Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Second, 0.0);
 }
 
 } // namespace fl
@@ -21143,7 +21148,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* ti, void* vm, V
     if ((_this->flags & 0x1F) != 0x0A)
     {
         Local local;
-        void* value = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, 0x422, vm);
+        void* value = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, Scaleform::GFx::AS3::VM_ErrorID::eIllegalOperandTypeError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, value);
 
         LocalRefCounted* ref = local.item;
@@ -21237,7 +21242,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf(void* ti, void* vm, Sour
     }
     else
     {
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&scratch, 0x3ec, vm);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&scratch, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, result);
         Object* counted = scratch.object;
         if (--counted->count != 0)
@@ -21308,7 +21313,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf(void* ti, void* vm, Val
         local.value = value;
         variant->data = local;
     } else {
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, 0x3ec, vm);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, result);
         Object* object = local.object;
         if (--object->refCount == 0)
@@ -25582,7 +25587,7 @@ void Scaleform_GFx_AS3_Instances_fl_GlobalObject_Call(GlobalObject* self)
     void* obj = mid->unk80;
 
     Local local;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x3ee, obj);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eCallOfNonFunctionError, obj);
     Scaleform_GFx_AS3_VM_ThrowTypeError(obj, result);
 
     RefObj* refObj = local.object;
@@ -25645,7 +25650,7 @@ void Scaleform_GFx_AS3_Classes_fl_Math_Call(Math* self)
 {
     void* payload = self->pTraits->payload;
     Snapshot snapshot;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&snapshot, 0x433, payload);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&snapshot, Scaleform::GFx::AS3::VM_ErrorID::eMathNotFunctionError, payload);
     Scaleform_GFx_AS3_VM_ThrowTypeError(payload, value);
     Target* target = snapshot.target;
     if (--target->refCount == 0)

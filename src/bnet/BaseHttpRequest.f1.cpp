@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <intrin.h>
 #include <string.h>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x142607f90
 namespace ns_bnet_BaseHttpRequest_AddHeader {
@@ -518,7 +519,7 @@ public:
         heap.clear();
         if (!text) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 4 && bnet_Logger_s_maxDetail >= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(4, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
+                bnet_Logger_Log_bnet_BdkMemoryLogT(::bnet::Warning, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", "Appending FixedString with nullptr");
             return;
         }
         bnet_impl_detail_FixedString_Append_wchar_t_2000_uint64(this, text, bnet_impl_StringUtil_CodePointLength_wchar_t(text));

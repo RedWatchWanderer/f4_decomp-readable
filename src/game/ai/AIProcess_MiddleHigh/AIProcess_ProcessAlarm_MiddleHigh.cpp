@@ -212,7 +212,7 @@ void AIProcess_ProcessAlarm_MiddleHigh(AIProcess* process, Actor* apActor)
             Crime* crime = entry->m_item;
             Actor* crimeActor = nullptr;
             ReferenceSmartPointer spcrimeRef(ReferenceHandle(crime->hCrimetarget));
-            if (spcrimeRef && spcrimeRef.getPtr()->cFormType == 0x41)
+            if (spcrimeRef && spcrimeRef.getPtr()->cFormType == ACHR_ID)
                 crimeActor = static_cast<Actor*>(spcrimeRef.getPtr());
 
             if (!crime->breported)

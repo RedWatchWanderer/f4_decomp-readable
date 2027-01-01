@@ -180,7 +180,7 @@ extern void Actor_StealAlarm(Actor* self, TESObjectREFR* apRef, BGSObjectInstanc
 bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef,
                              TESBoundObject* apObjecttoGet, int aicount) {
     Actor* actor = apActionRef
-        ? (apActionRef->cFormType == 0x41 ? static_cast<Actor*>(apActionRef) : 0)
+        ? (apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0)
         : 0;
     PACKAGE_OBJECT_TYPE eUseItem = kNoObjectType;
     if (actor) {

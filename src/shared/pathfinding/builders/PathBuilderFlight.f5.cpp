@@ -282,7 +282,7 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspRequest->hActor, spref);
     if (spref) {
         PROCESS_TYPE eProcessLevel = PROCESS_TYPE_LOW;
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.pObject) : 0;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.pObject) : 0;
         if (pActor && pActor->pCurrentProcess)
             eProcessLevel = Actor_GetProcessLevel(pActor);
 
@@ -297,7 +297,7 @@ bool BuildFlightPath(const BSTSmartPointer<PathingRequestFly>& aspRequest, const
 
         if (eProcessLevel == PROCESS_TYPE_HIGH || eProcessLevel == PROCESS_TYPE_MIDDLE_HIGH) {
             NiPoint3 movementAngle;
-            pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.pObject) : 0;
+            pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.pObject) : 0;
             if (pActor)
                 pActor->GetDirectionAngles(movementAngle, false);
             else
@@ -652,7 +652,7 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aspRequest->hActor, spref);
     if (spref) {
         RefHandle htarget = BSUntypedPointerHandle_21_5_hNull;
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
         if (pActor && pActor->pCurrentProcess) {
             RefHandle hfurniture;
             htarget = *AIProcess_GetCurrentFurniture(pActor->pCurrentProcess, &hfurniture);
@@ -662,14 +662,14 @@ bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand>& aspReques
 
         PROCESS_TYPE eProcessLevel = PROCESS_TYPE_LOW;
         if (spref) {
-            pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+            pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
             if (pActor && pActor->pCurrentProcess)
                 eProcessLevel = Actor_GetProcessLevel(pActor);
         }
 
         NiPoint3 movementAngle;
         if (spref) {
-            pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+            pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
             if (pActor)
                 IMovementState_GetDirectionAngles(pActor, movementAngle, false);
             else
@@ -1286,7 +1286,7 @@ bool PathBuilderFlight::BuildFlightTakeOffPath(
         float fAngle = spref->data.Angle.z;
         float fRadius = aspRequest->ActorAttributes.fRadius;
         DEFAULT_OBJECT eAction = DEFAULT_OBJECT_ACTION_FLY_START;
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         if (pActor)
         {
             if (pActor->nFlyState == 3)

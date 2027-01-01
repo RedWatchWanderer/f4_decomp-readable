@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include "types/BSIOStreamTraits.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141cc5b30  bsmain/BSIOStream.cpp:64
 namespace ns_BSIStream_ctor_char {
@@ -76,7 +77,7 @@ BSIStream* BSIStream::Ctor(const char* apNameText, void* apOptionalStart, bool a
     {
         InitObj init;
 
-        if (BSResource_GetOrCreateStream(apNameText, &init.sp, 0, apOptionalStart) == 0) {
+        if (BSResource_GetOrCreateStream(apNameText, &init.sp, 0, apOptionalStart) == BSResource::EC_NONE) {
             Stream* s = init.sp.ptr;
             bool b = (abFullReadHint && true);
             long mask = b ? 0xE : 0xA;

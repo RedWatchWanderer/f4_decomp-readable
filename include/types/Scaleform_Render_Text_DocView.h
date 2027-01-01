@@ -9,6 +9,13 @@ namespace Scaleform { namespace Render { namespace Text {
 class DocView
 {
 public:
+    // src: PC_PDB_2019
+    enum UseType
+    {
+        UseInternally,
+        UseExternally,
+    };
+
     virtual ~DocView();
     virtual void OnDocumentChanged(unsigned int);
     virtual void OnDocumentParagraphRemoving(const Scaleform::Render::Text::Paragraph &);

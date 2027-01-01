@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpConstraint.h"
 
 // @f4 0x1419c0c20  Havok/behavior/physicsbridge/ragdollcontroller/powered/hkbnpRagdollPoweredConstraintController.cpp:69
 namespace ns_hkbnpRagdollPoweredConstraintController_updateJointMotors {
@@ -90,7 +91,7 @@ public:
   }
   bool isConstraintEnabled(unsigned id) {
     WorldReadAccess read(m_threadSafetyCheck);
-    return (getConstraint(id).m_flags & 4) == 0;
+    return (getConstraint(id).m_flags & ::hknpConstraint::IS_DISABLED) == 0;
   }
 };
 class hkaBone;

@@ -21,6 +21,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "shared/hknpSimulation.h"
+#include "types/hknpAction.h"
 
 // @f4 0x141f97170  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.cpp:94
 namespace ns_hknpVehicleInstance_dtor {
@@ -1118,9 +1119,9 @@ hknpAction::Result hknpVehicleInstance::applyAction(hknpWorld* world, float delt
             stepVehicleUsingWheelCollideOutput(deltaTime, wheelOutput.begin(), vehicleResults);
             applyForcesFromStep(vehicleResults);
         }
-        return (hknpAction::Result)0;
+        return (hknpAction::Result)::hknpAction::RESULT_OK;
     }
-    return (hknpAction::Result)1;
+    return (hknpAction::Result)::hknpAction::RESULT_REMOVE;
 }
 }   // namespace ns_hknpVehicleInstance_applyAction
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

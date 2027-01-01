@@ -193,7 +193,7 @@ hknpCompositeShape::hknpCompositeShape(hkFinishLoadedObjectFlag flag)
 {
     // A loaded composite shape keeps its composite marker.
     if (flag.m_finishing)
-        m_flags |= 4;
+        m_flags |= ::hknpShape::IS_COMPOSITE_SHAPE;
 }
 }   // namespace ns_hknpCompositeShape_ctor_hkFinishLoadedObjectFlag
 

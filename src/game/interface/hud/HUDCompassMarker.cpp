@@ -20,6 +20,7 @@
 #include "types/HUDCompassMarkerBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDCompassMarker.h"
+#include "enums/MarkerIconTypes.h"
 
 // @f4 0x140a211c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDCompassMarker_lambda_3917b636_operator_call {
@@ -241,7 +242,7 @@ struct HUDCompassMarker {
 
 void HUDCompassMarker::HUDCompassMarker_SetCompassMarkerDataInvalid()
 {
-    CompassMarkerData_eMarkerIconType = 0;
+    CompassMarkerData_eMarkerIconType = MIT_MARKER_INVALID;
 }
 }   // namespace ns_HUDCompassMarker_SetCompassMarkerDataInvalid
 
@@ -750,7 +751,7 @@ struct HUDCompassMarker {
 
 bool HUDCompassMarker::HUDCompassMarker_CanBeVisible()
 {
-    return CompassMarkerData_eMarkerIconType != 0;
+    return CompassMarkerData_eMarkerIconType != MIT_MARKER_INVALID;
 }
 }   // namespace ns_HUDCompassMarker_CanBeVisible
 
@@ -874,7 +875,7 @@ struct HUDMarkerData {
 
 bool HUDMarkerData::HUDMarkerData_IsTargetTypeValid()
 {
-    return eMarkerIconType != 0;
+    return eMarkerIconType != MIT_MARKER_INVALID;
 }
 }   // namespace ns_HUDMarkerData_IsTargetTypeValid
 

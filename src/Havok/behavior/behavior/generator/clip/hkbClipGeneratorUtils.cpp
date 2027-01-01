@@ -10,6 +10,7 @@
 #include "types/hkbClipGeneratorUtils.h"
 #include "types/hkaDefaultAnimationControlMapperData.h"
 #include "types/hkaMirroredSkeleton.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x1419ac9f0  Havok/behavior/behavior/generator/clip/hkbClipGeneratorUtils.cpp:53
 namespace ns_hkbClipGeneratorUtils_convertTrackPoseToBonePose {
@@ -415,7 +416,7 @@ public:
     };
 
     bool isValid(int id) const {
-        return (m_tracks->m_numTracks > id) && ((m_tracks->m_trackHeaders[id].m_flags & 0x10) == 0);
+        return (m_tracks->m_numTracks > id) && ((m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED) == 0);
     }
 
     int getTrackNumData(int id) const {

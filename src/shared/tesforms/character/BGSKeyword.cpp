@@ -383,7 +383,7 @@ void BGSKeyword::InitItemImpl()
                 if (!pattractionRule)
                     break;
             }
-            if (pattractionRule->cFormType == 0x97) {
+            if (pattractionRule->cFormType == AORU_ID) {
                 KeywordToRuleMap_at_8.SetAt(this, pattractionRule);
                 return;
             }

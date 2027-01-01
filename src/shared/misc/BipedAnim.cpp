@@ -594,7 +594,7 @@ struct BipedAnim
 // src: PDB 1.10.155
 void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject& arRoot)
 {
-    const Actor* actor = (apRefr->cFormType == 65) ? apRefr : nullptr;
+    const Actor* actor = (apRefr->cFormType == ACHR_ID) ? apRefr : nullptr;
     if (actor == nullptr)
         return;
 
@@ -969,7 +969,7 @@ BIPOBJECT* BipedAnim::GetShieldObject() {
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetShieldObject(spactorRef.m_pObject) : -1;
     BIPOBJECT* body = index != -1 ? &object[index] : 0;
-    if (index == -1 || (body->parent && body->parent->cFormType == 0x1d)) {
+    if (index == -1 || (body->parent && body->parent->cFormType == ARMO_ID)) {
         result = body;
     } else {
         result = 0;
@@ -1035,7 +1035,7 @@ BIPOBJECT* BipedAnim::GetBodyObject() {
     spactorRef.m_pObject = pRef;
     int index = spactorRef.m_pObject ? TESObjectREFR_GetBodyObject(spactorRef.m_pObject) : -1;
     BIPOBJECT* body = index != -1 ? &object[index] : 0;
-    if (index == -1 || (body->parent && body->parent->cFormType == 0x1d)) {
+    if (index == -1 || (body->parent && body->parent->cFormType == ARMO_ID)) {
         result = body;
     } else {
         result = 0;

@@ -32,6 +32,7 @@
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x141257680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -959,7 +960,7 @@ extern "C" int BookMenu_ProcessEvent(void* self, uint8_t* arEventC)
         void* p = BSFixedString_QString(arEventC + 0x10);
         UIUtils_PlayMenuSound_char(p);
     }
-    return 1;
+    return Stop;
 }
 
 // @f4 0x141259760  game/interface/menus/BookMenu.cpp:820

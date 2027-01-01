@@ -203,7 +203,7 @@ static inline NiAVObject* get3D(TESObjectREFR* ref)
 
 static inline Actor* asActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 static inline AIProcess* getProcess(const Actor* actor)

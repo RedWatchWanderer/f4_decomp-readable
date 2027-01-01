@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_Render_MatrixPoolImpl_MatrixPool_SqueezeType.h"
 
 // @f4 0x14233f150  Scaleform/render/Render_MatrixPool.cpp:401
 namespace ns_Scaleform_Render_MatrixPoolImpl_MatrixPool_ctor {
@@ -606,7 +607,7 @@ extern "C" bool Scaleform_Render_MatrixPoolImpl_MatrixPool_MemorySqueeze(MatrixP
         void* rdx = self->unk78;
         if (rdx != nullptr) {
             void** r8 = static_cast<void**>(self->unk68);
-            if (Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange(self, rdx, *r8, 0)) {
+            if (Scaleform_Render_MatrixPoolImpl_MatrixPool_squeezeMemoryRange(self, rdx, *r8, Scaleform::Render::MatrixPoolImpl::MatrixPool_SqueezeType::Squeeze_Incremental)) {
                 return true;
             }
         }

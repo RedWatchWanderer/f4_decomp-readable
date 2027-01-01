@@ -12,6 +12,7 @@
 #include <math.h>
 #include <stdint.h>
 #include "shared/Part.h"
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x14261b9e0
 namespace ns_bnet_DownloadFlow_dtor {
@@ -447,7 +448,7 @@ int CryptLibrary_Encryptor_CloseDecrypt(Part* part);
 // The flag mask when the part reports set.
 uint64_t Object::bnet_DownloadFlow_EndDecrypt()
 {
-    return CryptLibrary_Encryptor_CloseDecrypt(&part) ? 0x15000000000000ULL : 0;
+    return CryptLibrary_Encryptor_CloseDecrypt(&part) ? bnet::DecryptionError : bnet::Success;
 }
 }   // namespace ns_bnet_DownloadFlow_EndDecrypt
 
@@ -535,13 +536,13 @@ uint64_t DownloadFlow::Slot0(void* dst, size_t size) {
     if (copied != size && m_state != 2) {
         m_state = 1;
         bnet_DownloadFlow_DownloadCdpChunk(self);
-        return 0;
+        return ::bnet::Success;
     }
     if ((self->m_totalSize - self->m_offset) == 0 && m_state == 2) {
         bnet_DownloadFlow_SetFileTransferCompleted(self);
     }
     bnet_DownloadFlow_SendChunk(self);
-    return 0;
+    return ::bnet::Success;
 }
 
 }

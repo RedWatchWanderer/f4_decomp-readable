@@ -7,6 +7,7 @@
 #include "shared/HandleOwner.h"
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140bc10d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_StartMenu_Settings_lambda_3917b636_operator_call {
@@ -160,7 +161,7 @@ int nsStartMenu_Settings_MarkAsShownFunctor_operator_call(void* context, void* i
 void TESDataHandler_ForEachFormOfType_nsStartMenu_Settings_MarkAsShownFunctor(ListOwner* owner, int index, void* context)
 {    PointerArray& list = owner->lists[index];
     for (void* item : list) {
-        if (item != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(context, item) == 0) {
+        if (item != nullptr && nsStartMenu_Settings_MarkAsShownFunctor_operator_call(context, item) == BSContainer::Stop) {
             break;
         }
     }

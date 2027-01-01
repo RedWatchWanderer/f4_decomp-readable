@@ -2,6 +2,7 @@
 #include "BSExtraData.h"
 #include "types/TrespassPackage.h"
 #include "types/TESPackage.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // src: PC_PDB_2019 0x1400880c0
 
@@ -78,7 +79,7 @@ void ExtraDataList::SetTrespassPackageExtra(TrespassPackage* apPack)
 {
     MemoryContext context(0x5e);
 
-    ExtraTresPassPackage* pExtra = (ExtraTresPassPackage*)GetExtraData(0x1a);
+    ExtraTresPassPackage* pExtra = (ExtraTresPassPackage*)GetExtraData(EXTRA_TRESPASS_PACKAGE);
     if (pExtra)
     {
         delete pExtra->pPackage;

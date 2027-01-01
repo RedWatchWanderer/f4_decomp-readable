@@ -36,6 +36,7 @@
 #include "enums/BSVisit.h"
 #include "enums/INPUT_DEVICE.h"
 #include "enums/INPUT_EVENT_TYPE.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140b3bab0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -572,7 +573,7 @@ void TaskQueueInterface_QueueLooksMenuPick(void*);
 int LooksMenu_ProcessEvent()
 {
     TaskQueueInterface_QueueLooksMenuPick(TaskQueueInterface_pInstance);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140b3ef70  game/interface/menus/LooksMenu.cpp:1316
@@ -2212,7 +2213,7 @@ IDEvent* IDEvent_ctor(IDEvent* apArg1)
     apArg1->eEventType = IET_NONE;
     apArg1->_DeviceID = 0;
     apArg1->pNext = 0;
-    apArg1->eHandled = 0;
+    apArg1->eHandled = ::InputEvent::HR_UNHANDLED;
     apArg1->uiTimeCode = 0xffffffff;
     apArg1->m0 = IDEvent_vftable;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)

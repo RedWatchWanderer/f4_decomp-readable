@@ -13,6 +13,7 @@
 #include "types/COORD_DATA.h"
 #include "types/TESObjectLAND.h"
 #include "types/GrassParam.h"
+#include "enums/TESGrass_GRASS_WATER_STATE.h"
 
 // @f4 0x140191e10  shared/misc/BGSGrassManager.cpp:232
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -217,27 +218,27 @@ unsigned int BGSGrassManager::CreateGrass(const CreateGrassParams &arParams)
             float fHeightLimit = arParams.fHeightLimit;
             float fH = fheight;
             switch (arParams.eWaterState) {
-            case 0:
+            case TESGrass_GRASS_WATER_STATE::GWS_ABOVE_ONLY_ATLEAST:
                 if (fH < fCellWaterHeight - fHeightLimit)
                     continue;
                 break;
-            case 1:
+            case TESGrass_GRASS_WATER_STATE::GWS_ABOVE_ONLY_ATMOST:
                 if (fH < fCellWaterHeight || fH > fHeightLimit + fCellWaterHeight)
                     continue;
                 break;
-            case 2:
+            case TESGrass_GRASS_WATER_STATE::GWS_BELOW_ONLY_ATLEAST:
                 if (fH > fCellWaterHeight - fHeightLimit)
                     continue;
                 break;
-            case 3:
+            case TESGrass_GRASS_WATER_STATE::GWS_BELOW_ONLY_ATMOST:
                 if (fH > fCellWaterHeight || fH < fCellWaterHeight - fHeightLimit)
                     continue;
                 break;
-            case 4:
+            case TESGrass_GRASS_WATER_STATE::GWS_BOTH_ATLEAST:
                 if (fH < fHeightLimit + fCellWaterHeight && fH > fCellWaterHeight - fHeightLimit)
                     continue;
                 break;
-            case 5:
+            case TESGrass_GRASS_WATER_STATE::GWS_BOTH_ATMOST:
                 if (fH > fHeightLimit + fCellWaterHeight || fH < fCellWaterHeight - fHeightLimit)
                     continue;
                 break;

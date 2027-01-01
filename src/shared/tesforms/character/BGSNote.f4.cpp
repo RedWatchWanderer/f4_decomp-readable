@@ -17,6 +17,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BGSPropertySheet.h"
+#include "enums/NOTE_TYPE.h"
 
 // @f4 0x14056e330  shared/tesforms/character/BGSNote.cpp:68
 namespace ns_BGSNote_ctor {
@@ -130,7 +131,7 @@ public:
 BGSNote::BGSNote()
 {
     formType = 0x32;
-    cType = 1;
+    cType = NT_VOICE;
     bHasBeenRead = false;
     uiNoteFormID = 0;
 }
@@ -329,7 +330,7 @@ void    TESTexture_LoadTextureChunk(TESTexture* icon, TESFile* file);
 bool BGSNote::Load(TESFile* apFile)
 {
     AutoMemContext context(MEM_CONTEXT_FORMS, false, 0, 0);
-    if (TESFile_GetTESForm(apFile) != 0x32)
+    if (TESFile_GetTESForm(apFile) != NOTE_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     int32_t chunk = TESFile_GetTESChunk(apFile);

@@ -521,7 +521,7 @@ extern "C" void BGSDestructibleObjectForm_InitHealthFromOwner(BGSDestructibleObj
     if (apOwner == nullptr) {
         return;
     }
-    if (apOwner->cFormType != 0x2d) {
+    if (apOwner->cFormType != NPC__ID) {
         return;
     }
     void* rax = BSTSingletonImplicit_ActorValue_QInstance();
@@ -983,7 +983,7 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* contex
 {
     if (apRef != NULL)
     {
-        TESObjectREFR* selected = (apRef->cFormType == 0x41) ? apRef : NULL;
+        TESObjectREFR* selected = (apRef->cFormType == ACHR_ID) ? apRef : NULL;
         if (selected != NULL)
         {
             Manager* manager = BSTSingletonImplicit_ActorValue_QInstance();
@@ -1075,7 +1075,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, const ActorVa
             TESForm* pForm = kPair.First;
             unsigned int uiValue = kPair.Second.i;
             // src: reasoned (form type 12 = the damage type forms whose kData this reads)
-            if (pForm && pForm->cFormType == 12 && uiValue && static_cast<BGSDamageType*>(pForm)->kData.pResistance == apResistance) {
+            if (pForm && pForm->cFormType == DMGT_ID && uiValue && static_cast<BGSDamageType*>(pForm)->kData.pResistance == apResistance) {
                 float fResist = uiValue * 0.01f;
                 afDamage *= 1.0f - (fResist > 1.0f ? 1.0f : fResist);   // Q14: clamp written inside the product, as the game's code
             }
@@ -2189,7 +2189,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3(const ApplyDamageResistan
                 const BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>& pair = *current;
                 TESForm* form = pair.first;
                 int64_t value = pair.second.i;
-                if (form != 0 && form->cFormType == 0x0c && (int)value != 0 &&
+                if (form != 0 && form->cFormType == DMGT_ID && (int)value != 0 &&
                     static_cast<BGSdamageType*>(form)->pResistance == arFunc.pResistance) {
                     float fPercent = (float)value * fScale;
                     if (fPercent > fMax)

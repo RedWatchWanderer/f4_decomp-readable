@@ -4,6 +4,8 @@
 #include <new>
 #include <utility>
 #include <algorithm>
+#include "enums/bnet_LoggerSeverity.h"
+#include "enums/bnet_Product_BILoggingPlatform.h"
 
 // @f4 0x142606f50
 namespace ns_bnet_EventLog_AddGenericHeader {
@@ -127,7 +129,7 @@ void bnet_EventLog_AddGenericHeader(const Context* apContext, JsonBuilder* apBui
     bnet_impl_JsonBuilder_AddKeyValue_unsigned_int64(apBuilder, "product_id", apProductId);
     bnet_impl_JsonBuilder_AddKeyValue_char(apBuilder, "environment", bnet_EventLog_BnetEnvironmentEnumToString(ucEnvironment));
     bnet_impl_JsonBuilder_AddKeyValue_bnet_Product_BILoggingPlatform(apBuilder, "platform_id",
-                  bnet_GlobalInfo_GetProduct(apContext)->uiPlatformId ? bnet_GlobalInfo_GetProduct(apContext)->uiPlatformId : 1);
+                  bnet_GlobalInfo_GetProduct(apContext)->uiPlatformId ? bnet_GlobalInfo_GetProduct(apContext)->uiPlatformId : ::bnet::Product_BILoggingPlatform::Windows);
     bnet_impl_JsonBuilder_AddKeyValue_char(apBuilder, "game_version", pObject->acGameVersion);
 
     apBuilder->AddSeparator();
@@ -285,7 +287,7 @@ extern void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char *message
 
 static inline void logEventError(const char *message) {
   if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-    bnet_Logger_Log_bnet_EventLoggingLogT(5, message);
+    bnet_Logger_Log_bnet_EventLoggingLogT(::bnet::Error, message);
 }
 
 namespace bnet {
@@ -479,7 +481,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
 
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 1 && bnet_Logger_s_maxDetail >= 1)
     {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "Hex digest: %s", hexDigest.data);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(::bnet::Trace, "Hex digest: %s", hexDigest.data);
     }
 
     EncodedDigestString result;
@@ -614,7 +616,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
 
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 1 && bnet_Logger_s_maxDetail >= 1)
     {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_char(1, "Hex digest: %s", hexDigest.data);
+        bnet_Logger_Log_bnet_BdkNetworkLogT_char(::bnet::Trace, "Hex digest: %s", hexDigest.data);
     }
 
     EncodedDigestString result;

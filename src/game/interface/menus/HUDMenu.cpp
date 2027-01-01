@@ -700,7 +700,7 @@ uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* self, char* arEvent)
     char* v2 = *reinterpret_cast<char**>((v1 + 0xE8));
     char* v3 = *reinterpret_cast<char**>(v2);
     (*reinterpret_cast<void (***)(char*, char*, char*)>(v2))[5](v2, (self + 0x118), self);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1412792f0  game/interface/menus/HUDMenu.cpp:458
@@ -1067,7 +1067,7 @@ unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* arEvent)
 	{
 	unsigned __int64 movementDisabled = HUDMode_QMovementDisabled();
 	SendHUDMessage_PushHudMode(movementDisabled);
-	return 0;
+	return Continue;
 	}
 	}
 	if ((arEvent->u0 & 1))
@@ -1076,7 +1076,7 @@ unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* arEvent)
 	SendHUDMessage_PopHudMode(movementDisabled2);
 	}
 	}
-	return 0;
+	return Continue;
 }
 
 // @f4 0x141279c60  game/interface/menus/HUDMenu.cpp:1152
@@ -1137,7 +1137,7 @@ uint32_t PowerArmorHUDMenu_ProcessEvent(char* self, char* arEvent)
     char* v2 = *reinterpret_cast<char**>(arEvent);
     char* v3 = *reinterpret_cast<char**>(v1);
     (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, v2);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x141279d80  game/interface/menus/HUDMenu.cpp:1188
@@ -1974,7 +1974,7 @@ void PowerArmorGeometry_RequestPowerArmorGeometry(char*);
 uint32_t PowerArmorGeometry_ProcessEvent(char* self)
 {
     PowerArmorGeometry_RequestPowerArmorGeometry((self - 0x18));
-    return 0;
+    return Continue;
 }
 
 // @f4 0x14127aca0  game/interface/menus/HUDMenu.cpp:1473
@@ -12795,7 +12795,7 @@ void BSTValueEventSink_CurrentRadiationSourceCount_OnEventReceived();
 int BSTValueEventSink_CurrentRadiationSourceCount_ProcessEvent()
 {
     BSTValueEventSink_CurrentRadiationSourceCount_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x141287590  bscore/BSTValueEvent.h:210
@@ -12807,7 +12807,7 @@ void BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived(Reques
 uint32_t BSTValueEventSink_DirectionalHitIndicatorResultEvent_ProcessEvent(RequestQueue* queue, const Request& arEvt)
 {
     BSTValueEventSink_DirectionalHitIndicatorResultEvent_OnEventReceived(queue, arEvt);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1412875a0  bscore/BSTValueEvent.h:210
@@ -12816,7 +12816,7 @@ void BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived();
 int BSTValueEventSink_ExplosiveIndicatorResultEvent_ProcessEvent()
 {
     BSTValueEventSink_ExplosiveIndicatorResultEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1412875b0  bscore/BSTValueEvent.h:210

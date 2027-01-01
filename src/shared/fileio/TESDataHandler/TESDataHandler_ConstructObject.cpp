@@ -25,6 +25,7 @@
 #include "OBJ_REFR.h"
 #include "BSScript_IVirtualMachine.h"
 #include "BSFixedString.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // Thread-local flags and context (etMemContextS declared in Setting.h)
 extern __declspec(thread) bool TESDataHandler_bHotLoading;     // TESDataHandler::bHotLoading
@@ -1076,8 +1077,8 @@ bool TESDataHandler::ConstructObject(TESFile* pFile, bool abNoExistingForms, TES
             if (pFile->GetOptimizedFile() && pForm->cFormType == CELL_ID)
             {
                 TESObjectCELL* pCell = static_cast<TESObjectCELL*>(pForm);
-                pCell->spExtraList.pPtr->RemoveExtra(0xc5);
-                pCell->spExtraList.pPtr->RemoveExtra(0x15);
+                pCell->spExtraList.pPtr->RemoveExtra(EXTRA_CELL_COMBINEDREFS);
+                pCell->spExtraList.pPtr->RemoveExtra(EXTRA_CELL_PREVISREFS);
             }
             else
             {

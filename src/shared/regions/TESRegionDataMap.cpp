@@ -8,6 +8,7 @@
 #include "shared/Member10_Object.h"
 #include "shared/BGSLocalizedString.h"
 #include "enums/REGION_DATA_ID.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x14028e650  shared/regions/TESRegionDataMap.cpp:25
 namespace ns_TESRegionDataMap_ctor {
@@ -164,7 +165,7 @@ struct Cls {
 extern "C" bool TESRegionDataMap_LoadRegionDataMap(Cls* self, void* apFile)
 {
     if (apFile != nullptr) {
-        if (TESFile_GetTESChunk(apFile) == 0x504D4452U) {
+        if (TESFile_GetTESChunk(apFile) == RDMP_ID) {
             BGSLocalizedString_LoadChunk(&self->unk10, apFile);
             return true;
         }

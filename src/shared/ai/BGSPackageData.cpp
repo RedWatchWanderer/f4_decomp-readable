@@ -5977,7 +5977,7 @@ void TESFile_GetChunkData_uint(void* stream, void* dst, unsigned int size);
 // Loads the float value from a 'CNAM' sub-record when the stream is positioned on one.
 void BGSPackageDataFloatTemplate::BGSPackageDataSaveableTemplate_InternalLoad_float(void* apFile)
 {
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e43) {
+    if (TESFile_GetTESChunk(apFile) == CNAM_ID) {
         float dataStruct;
         memset(&dataStruct, 0, sizeof(dataStruct));
         TESFile_GetChunkData_uint(apFile, &dataStruct, sizeof(dataStruct));
@@ -6029,7 +6029,7 @@ void TESFile_NextChunk(TESFile* file);
 
 // Reads the optional name chunk and the flag chunk from a record.
 void BGSNamedPackageData_IAITarget_Load(NamedPackageRecord* record, TESFile* apFile) {
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e42) {
+    if (TESFile_GetTESChunk(apFile) == BNAM_ID) {
         char pmessage[0x104];
         TESFile_GetChunkData_uint(apFile, pmessage, 0x104);
         TESFile_NextChunk(apFile);
@@ -6038,7 +6038,7 @@ void BGSNamedPackageData_IAITarget_Load(NamedPackageRecord* record, TESFile* apF
         BSFixedString_operator_shl(&name, pmessage);
         record->nameHandle = (record->nameHandle & 3) | name.bits;
     }
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e50) {
+    if (TESFile_GetTESChunk(apFile) == PNAM_ID) {
         uint32_t enabled = 0;
         TESFile_GetChunkData_uint(apFile, &enabled, 4);
         TESFile_NextChunk(apFile);
@@ -6073,7 +6073,7 @@ void TESFile_NextChunk(TESFile* file);
 
 // Reads the optional name chunk and the flag chunk from a record.
 void BGSNamedPackageData_IPackageData_Load(NamedPackageRecord* record, TESFile* apFile) {
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e42) {
+    if (TESFile_GetTESChunk(apFile) == BNAM_ID) {
         char pmessage[0x104];
         TESFile_GetChunkData_uint(apFile, pmessage, 0x104);
         TESFile_NextChunk(apFile);
@@ -6082,7 +6082,7 @@ void BGSNamedPackageData_IPackageData_Load(NamedPackageRecord* record, TESFile* 
         BSFixedString_operator_shl(&name, pmessage);
         record->nameHandle = (record->nameHandle & 3) | name.bits;
     }
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e50) {
+    if (TESFile_GetTESChunk(apFile) == PNAM_ID) {
         uint32_t enabled = 0;
         TESFile_GetChunkData_uint(apFile, &enabled, 4);
         TESFile_NextChunk(apFile);
@@ -6117,7 +6117,7 @@ void TESFile_NextChunk(TESFile* file);
 
 // Reads the optional name chunk and the flag chunk from a record.
 void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(NamedPackageRecord* record, TESFile* apFile) {
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e42) {
+    if (TESFile_GetTESChunk(apFile) == BNAM_ID) {
         char pmessage[0x104];
         TESFile_GetChunkData_uint(apFile, pmessage, 0x104);
         TESFile_NextChunk(apFile);
@@ -6126,7 +6126,7 @@ void BGSNamedPackageData_IPackageDataAIWorldLocationHandle_Load(NamedPackageReco
         BSFixedString_operator_shl(&name, pmessage);
         record->nameHandle = (record->nameHandle & 3) | name.bits;
     }
-    if (TESFile_GetTESChunk(apFile) == 0x4d414e50) {
+    if (TESFile_GetTESChunk(apFile) == PNAM_ID) {
         uint32_t enabled = 0;
         TESFile_GetChunkData_uint(apFile, &enabled, 4);
         TESFile_NextChunk(apFile);

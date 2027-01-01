@@ -16,6 +16,8 @@
 #include "types/TESFullName.h"
 #include "types/BGSHazardData.h"
 #include "types/TESModel.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402ee370  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -528,7 +530,7 @@ void BGSMod_Template_Items_Load(Items* items, TESFile* file);
 
 char BGSHazard_Load(BGSHazard* self, TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x34)
+    if (TESFile_GetTESForm(apFile) != HAZD_ID)
         return 0;
 
     self->ClearData();
@@ -1138,7 +1140,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSHazard factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSHazardFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectCategory
 
@@ -1162,7 +1164,7 @@ enum class OBJECT_TYPE;
 // src: BGSHazard factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSHazardFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x5c);
+    return static_cast<OBJECT_TYPE>(OBJECT_HAZARD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHazard_52_92_6_GetObjectType
 

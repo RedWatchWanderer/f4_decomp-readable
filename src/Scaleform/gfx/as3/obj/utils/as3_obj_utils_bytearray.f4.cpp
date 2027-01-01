@@ -11,6 +11,7 @@
 #include "shared/RefObj.h"
 #include "shared/RefObject.h"
 #include "shared/Resource.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x14229b970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ASString {
@@ -15837,7 +15838,7 @@ void ByteArray::writeFile(void* unused, ContextContent** filename)
     if ((uint8_t*)content == tail + 0x68)
     {
         SimpleGuard guard;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5e3, resource);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, resource);
         Scaleform_GFx_AS3_VM_ThrowTypeError(resource, result);
     }
     else
@@ -15862,7 +15863,7 @@ void ByteArray::writeFile(void* unused, ContextContent** filename)
         if (!ok || file.pFile_pObject->unk00->unk48(file.pFile_pObject, unk50, unk48) != unk48)
         {
             SimpleGuard guard;
-            void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5dd, resource);
+            void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, Scaleform::GFx::AS3::VM_ErrorID::eFileWriteError, resource);
             Scaleform_GFx_AS3_VM_ThrowError(resource, errorResult);
         }
     }

@@ -11,6 +11,7 @@
 #include <assert.h>
 #include <string.h>
 #include <stddef.h>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x142642c50
 namespace ns_bnet_WindowsToSDKError_GetError {
@@ -106,7 +107,7 @@ namespace ns_bnet_WindowsToSDKError_GetWSAError {
 unsigned __int64 bnet_WindowsToSDKError_GetWSAError(int error) {
     const unsigned __int64 socketError = 0x1c000000000000ULL;
     switch (error) {
-    case 0: return 0;
+    case 0: return bnet::Success;
     case 6: // WSA_INVALID_HANDLE
         return socketError;
     case 8: // WSA_NOT_ENOUGH_MEMORY
@@ -179,7 +180,7 @@ unsigned __int64 bnet_WindowsToSDKError_GetWSAError(int error) {
         return socketError + 34;
     case 11004: // WSANO_DATA
         return socketError + 35;
-    default: return 0x1000000000000ULL;
+    default: return bnet::Unknown;
     }
 }
 }   // namespace ns_bnet_WindowsToSDKError_GetWSAError

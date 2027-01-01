@@ -10,6 +10,7 @@
 #include "types/TESActorBaseData.h"
 #include "types/TrespassPackage.h"
 #include "enums/PackageNS.h"
+#include "enums/PTYPE.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
@@ -181,7 +182,7 @@ extern void AIProcess_AddToProcedureIndexRunning(AIProcess *self, Actor *apActor
 // src: PC_PDB_2019 0x140e57da0
 void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
   TESPackage *current = process->CurrentPackage.pPackage;
-  if (current && current->PackData.cPackType == 0x15) {
+  if (current && current->PackData.cPackType == PTYPE_ALARM) {
     AlarmPackage *package = static_cast<AlarmPackage *>(current);
     bool bFactionAlarm = false;
     Actor *speaker = 0;
@@ -238,7 +239,7 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
           if (static_cast<unsigned>(type) <= 1 && spcrimeAct.m_pObject == pPlayer) {
             TESForm *form = crime->pOwnership;
             TESFaction *faction = 0;
-            if (form && form->cFormType == 0xe)
+            if (form && form->cFormType == FACT_ID)
               faction = static_cast<TESFaction *>(form);
             if (type == 1 || apActor->data.pObjectReference == form ||
                 (faction && static_cast<float>(Actor_GetActorBase(apActor)->actorData.GetFactionRank(
@@ -282,7 +283,7 @@ void ProcessAlarm_High(AIProcess *process, Actor *apActor) {
         }
       } else {
         TESPackage *extra = apActor->spExtraList.pPtr->GetPackageExtra();
-        if (speaker != pPlayer && !(extra && extra->PackData.cPackType == 4 &&
+        if (speaker != pPlayer && !(extra && extra->PackData.cPackType == PTYPE_SLEEP &&
                                     extra->IsActorAtLocation(apActor, false, -1.0f, false))) {
           AIProcess_AddToProcedureIndexRunning(process, apActor, 4);
         } else if (speaker == pPlayer && IsTrespassing(speaker)) {

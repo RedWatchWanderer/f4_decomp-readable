@@ -191,7 +191,7 @@ bool BGSStandardSoundDef::DoResolve(BSISoundDescriptor::Resolution& arResolution
     unsigned int uiSoundFlags = uiFlags; // Q14: a copy of the sound flags, kept for the bytes (the PDB lists no such local); 868 B with it, 871 B without
     unsigned int flags = 2;
     if (pOutputModel && (pOutputModel->uiFlags & 1))
-        flags = (pOutputModel->eMode == 0) ? 1 : 4;
+        flags = (pOutputModel->eMode == BGSSoundOutput::USES_HRTF) ? 1 : 4;
     arResolution.uiFlags = flags;
     arResolution.uiFlags |= uiSoundFlags;
 

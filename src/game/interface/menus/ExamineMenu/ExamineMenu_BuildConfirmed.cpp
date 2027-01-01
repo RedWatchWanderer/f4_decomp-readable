@@ -449,7 +449,7 @@ static __forceinline bool VisitLooseMod(LooseModVisitor &visitor, BGSInventoryIt
   unsigned int rank = 0;
   ModRankVisitor rankVisitor = {&rank};
   ForEachStack(item, rankVisitor);
-  if (object->cFormType == 0x23 && IsLooseModForm(object) &&
+  if (object->cFormType == MISC_ID && IsLooseModForm(object) &&
       visitor.pMenu->GetModChoice().pMod == static_cast<TESObjectMISC *>(object)->GetDefaultMod() &&
       visitor.pMenu->GetModChoice().ucRank == rank) {
     visitor.pMenu->RemoveItemFromWorkshopContainers(object, 1);

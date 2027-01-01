@@ -570,9 +570,9 @@ CursorMoveEvent* CursorMoveEvent::CursorMoveEvent_ctor()
 {
     IDEvent_ctor(this);
     vtable = CursorMoveEvent_vftable;
-    eDevice = 1;
+    eDevice = ID_MOUSE;
     unk38 = Handle();
-    eEventType = 2;
+    eEventType = IET_CURSOR_MOVE;
     iIDCode = 0xa00;
     return this;
 }
@@ -637,9 +637,9 @@ MouseMoveEvent* MouseMoveEvent::MouseMoveEvent_ctor()
 {
     IDEvent_ctor(this);
     vtable = MouseMoveEvent_vftable;
-    eDevice = 1;
+    eDevice = ID_MOUSE;
     unk38 = Handle();
-    eEventType = 1;
+    eEventType = IET_MOUSE_MOVE;
     iIDCode = 0xa00;
     return this;
 }

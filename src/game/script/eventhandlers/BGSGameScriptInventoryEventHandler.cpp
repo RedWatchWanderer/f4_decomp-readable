@@ -46,6 +46,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/HolotapePlayEvent.h"
 #include "enums/BSContainer.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x141326980  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:300
 namespace ns_GameScript_InventoryEventHandler_ctor {
@@ -404,7 +405,7 @@ void GameScript::InventoryEventHandler::DumpEventInformationToLog(
     message.dispatch = &BSScript::BSScript_Internal_CachedErrorMessageImpl_lambda_4e0beadb_vftable;
     message.capturedPrefix = &linePrefix;
     BSFixedString_ctor(&message.cachedMessage);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arLogger, message, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&arLogger, message, ::BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor(&message.cachedMessage);
     BSScript_ICachedErrorMessage_dtor(&message);
 
@@ -591,7 +592,7 @@ bool FormPassesFilter(TESForm const* apBaseObjectToCheck, TESObjectREFR const* a
     bool bretVal = apFormToCheckAgainst == 0;
     if (bretVal || !apBaseObjectToCheck)
         return bretVal;
-    if (apFormToCheckAgainst->cFormType == 0x5e)
+    if (apFormToCheckAgainst->cFormType == FLST_ID)
     {
         void* args[3] = { &bretVal, &apBaseObjectToCheck, &apRefrToCheck };
         BGSListForm_ForEachIDAndItemInList_lambda_e8f792d5(apFormToCheckAgainst, args);
@@ -1942,7 +1943,7 @@ int BGSGameScriptInventoryEventHandler_lambda_cfa19c96_operator_call(Context* co
 
     FixedString formatted;
     BSFixedString_ctor(&formatted);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(object, &error, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(object, &error, BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor(&formatted);
     BSScript_ICachedErrorMessage_dtor(&error);
 
@@ -4443,7 +4444,7 @@ struct SaveFunctor {
 extern "C" uint32_t BSTSetBase_SetForEachShimFunctor_lambda_1db04ca2_operator_call(SaveFunctor* self, const uint32_t* akKey) {
     SaveContext* ctx = self->ctx;
     *ctx->ok = *ctx->ok && GameScript::WriteFormIDToSave(*ctx->storage, *akKey);
-    return *ctx->ok ? 1 : 0;
+    return *ctx->ok ? BSContainer::Continue : BSContainer::Stop;
 }
 }   // namespace ns_BSTSetBase_SetForEachShimFunctor_lambda_1db04ca2_operator_call
 

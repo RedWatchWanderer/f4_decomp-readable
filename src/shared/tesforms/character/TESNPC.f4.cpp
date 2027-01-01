@@ -84,6 +84,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/BipedAnim.h"
 #include "enums/BSContainer.h"
+#include "enums/SOUND_LEVEL.h"
 
 // @f4 0x1405ae800  shared/tesforms/character/TESNPC.cpp:566
 namespace ns_TESNPC_ctor {
@@ -559,7 +560,7 @@ void TESNPC::InitializeData()
     ClearHeadParts();
     pOriginalRace = 0;
     pFaceNPC = 0;
-    ucSoundLevel = 1;
+    ucSoundLevel = SOUND_LEVEL_NORMAL;
     pSoundCreature = 0;
     pPowerArmorFurn = 0;
     pDefOutfit = 0;

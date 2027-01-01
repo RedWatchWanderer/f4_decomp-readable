@@ -102,6 +102,7 @@
 #include "enums/LeveledListAllBelowForce.h"
 #include "types/TBO_InstanceData.h"
 #include "types/TESFullName.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -886,7 +887,7 @@ struct ExtraLight {
 // src: RTTI - ExtraLight constructor from the light data.
 ExtraLight* ExtraLight::ExtraLight_ctor(const REFR_LIGHT& arLightData)
 {
-    cEtype = 0x29;
+    cEtype = EXTRA_LIGHT;
     pNext = NULL;
     usFlags = 0;
     vftable = ExtraLight_vftable;
@@ -1066,7 +1067,7 @@ void REFR_LOCK::SetLocked(bool abLocked)
 bool REFR_LOCK_IsInaccessible(unsigned int aeLevel)
 {
     if (((aeLevel - 5u) & ~3u) == 0) {
-        if (aeLevel != 6u)
+        if (aeLevel != LL_TERMINAL)
             return true;
     }
     return false;
@@ -1100,7 +1101,7 @@ int ClassifyLockLevel(int aiVal)
         return LL_CHAINED;
     if (aiVal <= iLockLevelMaxTerminal_uValue_str)
         return LL_TERMINAL;
-    return aiVal <= iLockLevelMaxInaccessible_uValue_str ? 5 : 4;
+    return aiVal <= iLockLevelMaxInaccessible_uValue_str ? LL_INACCESSIBLE : LL_REQUIRES_KEY;
 }
 }   // namespace ns_REFR_LOCK_NumericValueToEnum
 
@@ -2521,7 +2522,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 ExtraPlayerCrimeList* ExtraPlayerCrimeList_ctor_ExtraDataObjects(ExtraPlayerCrimeList* apThis)
 {
-	apThis->cEtype = 0x34;
+	apThis->cEtype = EXTRA_PLAYERCRIMELIST;
 	apThis->pVtable = ExtraPlayerCrimeList_vftable;
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
@@ -3162,7 +3163,7 @@ struct ExtraRunOncePacks : BSExtraData
 // ExtraRunOncePacks::ExtraRunOncePacks  // src: PDB 1.10.155
 ExtraRunOncePacks* ExtraRunOncePacks_ctor(ExtraRunOncePacks* inst)
 {
-    inst->cEtype = 27;
+    inst->cEtype = EXTRA_RUN_ONCE_PACKAGES;
     inst->__vftable = (BSExtraDataVtbl*)ExtraRunOncePacks_vftable;
     inst->pNext = 0;
     inst->usFlags = 0;
@@ -5497,9 +5498,9 @@ struct ExtraLevCreaModifier {
 // src: map the value-type selector to a compact code
 int ExtraLevCreaModifier::GetAllBelowForce() {
     switch (eModifier) {
-    case 0: return ALWAYS;
-    case 3: return SHIFT_UP;
-    case 4: return DEFAULT;
+    case LCM_EASY: return ALWAYS;
+    case LCM_VERYHARD: return SHIFT_UP;
+    case LCM_NONE: return DEFAULT;
     default: return NEVER;
     }
 }
@@ -5661,7 +5662,7 @@ extern unsigned char ExtraLastFinishedSequence_vftable[];
 
 uint64_t ExtraLastFinishedSequence_ctor(ExtraLastFinishedSequence* self)
 {
-    self->cEtype = 0x40;
+    self->cEtype = EXTRA_LASTFINISHEDSEQUENCE;
     self->pNext = 0;
     self->usFlags = static_cast<uint16_t>(0);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = reinterpret_cast<uintptr_t>(ExtraLastFinishedSequence_vftable);
@@ -6950,7 +6951,7 @@ void BSTArray_FACTION_RANK_BSTArrayHeapAllocator_ctor_ExtraDataObjects(void*, vo
 
 ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionChanges* apThis, Arg1* arOther)
 {
-	apThis->cEtype = 0x5b;
+	apThis->cEtype = EXTRA_FACTION_CHANGES;
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
 	apThis->pVtable = ExtraFactionChanges_vftable;
@@ -7772,7 +7773,7 @@ static inline bool IsFormDeleted(const TESForm* apForm)
 
 static inline Actor* CastToActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 class ExtraPatrolRefInUseData : public BSExtraData
@@ -8322,7 +8323,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay_ctor(ExtraSayTopicInfoOnceADay* apThis)
 {
-	apThis->cEtype = 0x6f;
+	apThis->cEtype = EXTRA_SAY_ONCE_A_DAY_TOPIC_INFO;
 	apThis->pVtable = ExtraSayTopicInfoOnceADay_vftable;
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
@@ -9943,7 +9944,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 ExtraAnimationSequencer* ExtraAnimationSequencer_ctor(ExtraAnimationSequencer* apThis)
 {
-	apThis->cEtype = 0x8d;
+	apThis->cEtype = EXTRA_ANIM_SEQUENCER;
 	apThis->pVtable = ExtraAnimationSequencer_vftable;
 	apThis->pNext = 0;
 	apThis->usFlags = 0;
@@ -12605,7 +12606,7 @@ ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, in
                                          uint32_t auiOriginalCollisionGroupB, float afDynamicMassScaleB)
 {
     object->iConstraintType = aiConstraintType;
-    object->cEtype = 0xae;
+    object->cEtype = EXTRA_GROUP_CONSTRAINT;
     object->pNext = 0;
     object->usFlags = 0;
     object->vtable = &ExtraGroupConstraint_vftable;

@@ -1,5 +1,6 @@
 // Functions of Scaleform/render/Render_TextureUtil in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142322060  Scaleform/render/Render_TextureUtil.cpp:399
 namespace ns_Scaleform_Render_Image_CopyScanline_BGRA_BGR {
@@ -809,13 +810,13 @@ int Scaleform_Render_GetImageFormatRescaleType(int value)
                 if (value == 9)
                     return value - 5;
             } else {
-                return 1;
+                return Scaleform::Render::ResizeRgbToRgb;
             }
         } else {
-            return 2;
+            return Scaleform::Render::ResizeRgbaToRgba;
         }
     }
-    return 0;
+    return Scaleform::Render::ResizeNone;
 }
 
 // @f4 0x142322d40  Scaleform/render/Render_TextureUtil.cpp:345

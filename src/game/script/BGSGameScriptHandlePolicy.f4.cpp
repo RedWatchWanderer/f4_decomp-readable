@@ -650,7 +650,7 @@ TESObjectREFR* GetInventoryObjectRefr(unsigned short ausUniqueID, unsigned int a
 }
 }
 
-inline Actor* AsActor(TESForm* apForm) { return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0; }
+inline Actor* AsActor(TESForm* apForm) { return apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : 0; }
 
 namespace BSScript
 {
@@ -689,7 +689,7 @@ void* GameScript::HandlePolicy::GetObjectForHandle(unsigned int auiType, unsigne
             if ((auiType >= 0xa0 && auiType <= 0xa2) || auiType == 0xa5)
             {
                 TESForm* pform = TESForm_GetFormByNumericID(uiFormID);
-                if (pform && pform->cFormType == 0x50 && usAliasID != 0xffff)
+                if (pform && pform->cFormType == QUST_ID && usAliasID != 0xffff)
                     pobject = static_cast<TESQuest*>(pform)->GetAlias(usAliasID);
             }
             else if (auiType != 0xa3 && auiType != 0xa4)
@@ -707,7 +707,7 @@ void* GameScript::HandlePolicy::GetObjectForHandle(unsigned int auiType, unsigne
             TESForm* pform = TESForm_GetFormByNumericID(static_cast<unsigned int>(auiHandle));
             Actor* pactor = 0;
             if (pform)
-                pactor = pform->cFormType == 0x41 ? static_cast<Actor*>(pform) : 0;
+                pactor = pform->cFormType == ACHR_ID ? static_cast<Actor*>(pform) : 0;
             if (pactor)
             {
                 FindActiveEffectFunctor kfunctor(usUniqueID);

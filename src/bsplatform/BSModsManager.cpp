@@ -29,6 +29,7 @@
 #include "BSTArray_inst.h"
 #include "shared/FixedVectorBase.h"
 #include "enums/BSPlatform.h"
+#include "enums/bnet_Language.h"
 
 // @f4 0x14257cbc0  bsplatform/BSModsManager.cpp:54
 namespace ns_BSPlatform_BSModsManager_ctor {
@@ -2943,7 +2944,7 @@ UgcCreationInfo::UgcCreationInfo(const char* title, const char* description, Pla
       m_notesSet(false),
       m_categories(),
       m_langSet(false),
-      m_lang(bnet_LanguageEnumToString(2)),
+      m_lang(bnet_LanguageEnumToString(::bnet::ENGLISH)),
       m_productNameSet(false),
       m_platforms(GetPlatformRange(platforms)),
       m_requiredMods(),
@@ -13413,7 +13414,7 @@ bnet::UgcEditInfo::UgcEditInfo()
       b2C8(0),
       m2D0(),
       b11F0(0),
-      m11F8(bnet_LanguageEnumToString(2)),
+      m11F8(bnet_LanguageEnumToString(::bnet::ENGLISH)),
       dw1250(0),
       b1254(0),
       m1258(),

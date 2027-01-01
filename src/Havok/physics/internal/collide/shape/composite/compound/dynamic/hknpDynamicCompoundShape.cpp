@@ -33,6 +33,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "fields/hknpCollisionQueryContext.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141522210  Havok/physics/internal/collide/shape/composite/compound/dynamic/hknpDynamicCompoundShape.cpp:117
 namespace ns_hknpDynamicCompoundShape_optimize {
@@ -18853,7 +18854,7 @@ struct hknpCollisionResult {
     m_fraction = 3.40282e+38f;
     m_queryBodyInfo.reset();
     m_hitBodyInfo.reset();
-    m_queryType = 0;
+    m_queryType = ::hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
   }
 };

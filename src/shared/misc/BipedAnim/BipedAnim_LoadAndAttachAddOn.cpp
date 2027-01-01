@@ -292,7 +292,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
     BIPOBJECT* part =
         apBiped.pPtr ? (aeAttachmentType != -1 ? &apBiped.pPtr->object[aeAttachmentType] : 0) : 0;
     BGSObjectInstance instance(part ? BGSObjectInstance(part->Parent) : BGSObjectInstance(0, 0));
-    ModelArgs argstype(3, 0, true, false, true, true, instance.pObject && instance.pObject->cFormType == 0x2b,
+    ModelArgs argstype(3, 0, true, false, true, true, instance.pObject && instance.pObject->cFormType == WEAP_ID,
                        true);
     ModelHandle handle;
     if (!BSModelDB_Demand_BSResource(path, handle, argstype))
@@ -308,9 +308,9 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
         NiPointer<TESObjectREFR> spactorRef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apBiped.pPtr->hActorRef, spactorRef);
         TESObjectREFR* ref = spactorRef;
-        if (ref->cFormType == 0x41 ? ref : 0)
+        if (ref->cFormType == ACHR_ID ? ref : 0)
         {
-            Actor* actor = ref && ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+            Actor* actor = ref && ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
             const BGSObjectInstanceExtra* pmodextra =
                 AttachModsForBipedObject(aeAttachmentType, *actor, clone, argstype,
                               PlayerCharacter_Is1stPersonBiped(pPlayer_2, apBiped), instance, part ? &part->HandleList : 0);

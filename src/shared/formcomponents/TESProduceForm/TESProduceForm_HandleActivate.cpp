@@ -331,7 +331,7 @@ public:
 };
 
 // The reference as an actor, or null.
-inline Actor* TESObjectREFR::AsActor() { return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr; }
+inline Actor* TESObjectREFR::AsActor() { return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr; }
 
 class PlayerCharacter : public Actor {
 public:
@@ -501,7 +501,7 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREF
                 BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_HARVEST_COUNT, actor, &objInstance, &fharvestCount);
                 int wholeCount = static_cast<int>(fharvestCount);
                 unsigned short harvestCount = static_cast<unsigned short>(wholeCount + (fharvestCount - static_cast<float>(wholeCount) >= 0.5f));
-                if (produceItem->cFormType == 0x38) {
+                if (produceItem->cFormType == LVLI_ID) {
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
                     static_cast<TESLevItem*>(produceItem)->CalculateCurrentFormList(PlayerCharacter::GetSingleton()->GetLevel(), harvestCount, calcobjA, LLABF_NONE,
                                                                                      true, nullptr, nullptr);

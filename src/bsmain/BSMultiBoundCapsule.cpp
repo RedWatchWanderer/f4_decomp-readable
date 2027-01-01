@@ -220,7 +220,7 @@ class BSMultiBoundCapsule;
 
 unsigned int BSMultiBoundCapsule_QType(const BSMultiBoundCapsule*)
 {
-    return 0x4u;
+    return BSMultiBoundShape::BS_SHAPE_CAPSULE;
 }
 
 // @f4 0x141cfd3a0  bsmain/BSMultiBoundCapsule.cpp:189
@@ -288,7 +288,7 @@ struct Object {
 int BSMultiBoundCapsule_CheckBound_BSMultiBound(void* unused, const Object* object)
 {
     object->target->QType();
-    return 0;
+    return BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 
 // @f4 0x141cfd3d0  bsmain/BSMultiBoundCapsule.cpp:233

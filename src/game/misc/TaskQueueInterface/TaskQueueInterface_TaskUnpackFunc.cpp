@@ -92,6 +92,7 @@ template<class T, class Manager> bool BSPointerHandleManagerInterface<T, Manager
 	return out != 0;
 }
 #include <intrin.h>
+#include "enums/CombatTargetSelector_PRIORITY.h"
 
 // src: PC_PDB_2019 BSPackedTask (slot 0 holds the task type)
 typedef void* Obj;
@@ -1375,7 +1376,7 @@ void TaskQueueInterface::TaskUnpackFunc(const BSPackedTask& arTask)
 			if (combat) {
 				if (preferred) {
 					Obj memory = operator_new(0x38);
-					Obj selector = memory ? CombatTargetSelectorPreferred_ctor(memory,combat,sptarget,1) : 0;
+					Obj selector = memory ? CombatTargetSelectorPreferred_ctor(memory,combat,sptarget,CombatTargetSelector_PRIORITY::LOW) : 0;
 					CombatController_SetDefaultTargetSelector(combat,selector);
 				}
 				if (AIProcess_GetCurrentPackageSpell(process)) {

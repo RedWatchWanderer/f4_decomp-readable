@@ -76,6 +76,8 @@
 #include "types/CombatBlackboard.h"
 #include "types/TESObjectCELL.h"
 #include "types/CombatGroupDetectionListener.h"
+#include "enums/BSContainer.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x141024020  game/ai/combat/CombatGroup.cpp:230
 namespace ns_CombatActor_SaveGame {
@@ -1679,7 +1681,7 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
 
     if (pSplitActor && uimemberCount > 1) {
         lambda_22b9f7265fb9ea6b6276507ee0e33a30 kCanAttack = { arTarget };
-        if (CombatGroup_ForEachMemberT_lambda_22b9f726(this, kCanAttack, 0) == 0) {
+        if (CombatGroup_ForEachMemberT_lambda_22b9f726(this, kCanAttack, 0) == BSContainer::Stop) {
             SplitMemberArena splitCombatMemberArena;
             splitCombatMemberArena.Add(pSplitActor, &MemberArray[iSplitIndex]);
             for (uint32_t i = iSplitIndex + 1; i < uimemberCount; ++i) {
@@ -3500,7 +3502,7 @@ void CombatGroup::FinishLoadGame(BGSLoadGameBuffer*)
     for (uint32_t i = 0; i < MemberArray.size; ++i)
     {
         CombatHandlePtr<Actor> spmember(MemberArray[i].hActor);
-        if (spmember && Actor_GetProcessLevel(spmember) == 0)
+        if (spmember && Actor_GetProcessLevel(spmember) == PROCESS_TYPE_HIGH)
         {
             for (uint32_t j = 0; j < TargetArray.size; ++j)
             {

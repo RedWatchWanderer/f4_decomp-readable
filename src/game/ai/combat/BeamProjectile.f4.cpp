@@ -12,6 +12,7 @@
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectREFR.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fa4220  game/ai/combat/BeamProjectile.cpp:65
 namespace ns_BeamProjectile_ctor {
@@ -81,7 +82,7 @@ BeamProjectile::BeamProjectile() {
     bTransformSet = false;
     bQueueUncull = false;
     bDealtDamage = false;
-    cFormType = 0x45;
+    cFormType = PBEA_ID;
 }
 }   // namespace ns_BeamProjectile_ctor
 
@@ -155,7 +156,7 @@ BeamProjectile::BeamProjectile(const ProjectileLaunchData& arLaunchData)
     bTransformSet = false;
     bQueueUncull = false;
     bDealtDamage = false;
-    cFormType = 0x45;
+    cFormType = PBEA_ID;
 }
 }   // namespace ns_BeamProjectile_ctor_ProjectileLaunchData
 
@@ -221,7 +222,7 @@ struct hknpCollisionResult
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0; m_hitResult = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED; m_hitResult = 0;
         m_position.setZero(); m_normal.setZero();
         m_fraction = 3.40282e38f;
         m_queryBodyInfo.reset(); m_hitBodyInfo.reset();

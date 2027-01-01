@@ -20,6 +20,7 @@
 #include "types/ExtraRoomRefData.h"
 #include "types/MapMarkerData.h"
 #include "types/PatrolRefData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // src: PC_PDB_2019 0x140084700  ExtraDataList::InitItem (Shared/ExtraData/ExtraDataList.cpp)
 // Turns the form IDs that the list's extra data read from the file into pointers and handles, and removes the
@@ -333,7 +334,7 @@ public:
     void AddLinkedRefChildren(TESObjectREFR*);                 // AddLinkedRefChildren
     MultiBoundShape* GetShape()
     {
-        ExtraPrimitive* primitive = static_cast<ExtraPrimitive*>(GetExtraData(0x6d));
+        ExtraPrimitive* primitive = static_cast<ExtraPrimitive*>(GetExtraData(EXTRA_OCCLUSION_SHAPE));
         return primitive ? primitive->pShape : nullptr;
     }
 
@@ -378,7 +379,7 @@ template <class T> __forceinline bool InitForm(T*& form, TESFile* file)
 }
 // The virtual that the game calls here is the const overload.
 inline TESObjectREFR* GetReference(const TESForm* form) { return const_cast<TESForm*>(form)->IsReference(); }
-inline TESObjectREFR* AsActor(TESObjectREFR* reference) { return reference->cFormType == 0x41 ? reference : nullptr; }
+inline TESObjectREFR* AsActor(TESObjectREFR* reference) { return reference->cFormType == ACHR_ID ? reference : nullptr; }
 
 void ExtraDataList::InitItem(TESForm* apOwner)
 {
@@ -389,10 +390,10 @@ void ExtraDataList::InitItem(TESForm* apOwner)
     while (extra) {
         BSExtraData* next = extra->pNext;
         switch (extra->cEtype) {
-        case 191:
+        case EXTRA_WORKSHOP:
             static_cast<WorkshopExtraData*>(extra)->Workshop_ExtraData_InitItem(apOwner);
             break;
-        case 42:
+        case EXTRA_LOCK:
         {
             REFR_LOCK* lock = static_cast<ExtraLock*>(extra)->pLock;
             if (lock->pKey) {
@@ -401,36 +402,36 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             }
             break;
         }
-        case 43:
+        case EXTRA_TELEPORT:
             if (!static_cast<ExtraTeleport*>(extra)->pData->InitItem(apOwner))
                 ExtraData.Delete(extra);
             break;
-        case 168:
+        case EXTRA_TELEPORT_NAME:
             if (!InitFormPointer(static_cast<ExtraForm<BGSMessage>*>(extra)->pForm, apOwner))
                 ExtraData.Delete(extra);
             break;
-        case 44:
+        case EXTRA_MAPMARKER:
         {
             MapMarkerData* marker = static_cast<ExtraMapMarker*>(extra)->pMapMarkerData;
             if (marker->GetTravelLoc() && !marker->GetVisible())
                 marker->SetTravelLoc(false);
             break;
         }
-        case 33:
+        case EXTRA_OWNERSHIP:
         {
             ExtraForm<TESForm>* owner = static_cast<ExtraForm<TESForm>*>(extra);
             if (!InitForm(owner->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 34:
+        case EXTRA_GLOBAL:
         {
             ExtraForm<TESGlobal>* global = static_cast<ExtraForm<TESGlobal>*>(extra);
             if (!InitForm(global->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 62:
+        case EXTRA_POISON:
         {
             ExtraPoison* poison = static_cast<ExtraPoison*>(extra);
             unsigned itempID = GetID(poison->QPoison());
@@ -440,12 +441,12 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 8:
+        case EXTRA_SKYREGION:
         {
             ExtraForm<TESForm>* cell = static_cast<ExtraForm<TESForm>*>(extra);
             unsigned itempID = GetID(cell->pForm);
             TESForm* form = FindForm(itempID, file);
-            if (form && form->cFormType == 0x3d)
+            if (form && form->cFormType == REGN_ID)
                 cell->pForm = form;
             else
                 cell->pForm = nullptr;
@@ -453,28 +454,28 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 86:
+        case EXTRA_IMAGESPACE:
         {
             ExtraForm<TESImageSpace>* imageSpace = static_cast<ExtraForm<TESImageSpace>*>(extra);
             if (!InitForm(imageSpace->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 125:
+        case EXTRA_CELL_ACOUSTIC_SPACE:
         {
             ExtraForm<BGSAcousticSpace>* space = static_cast<ExtraForm<BGSAcousticSpace>*>(extra);
             if (!InitForm(space->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 3:
+        case EXTRA_WATERTYPE:
         {
             ExtraForm<TESWaterForm>* water = static_cast<ExtraForm<TESWaterForm>*>(extra);
             if (!InitForm(water->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 139:
+        case EXTRA_LOCATIONREFTYPE:
         {
             ExtraLocationRefType* types = static_cast<ExtraLocationRefType*>(extra);
             unsigned uid = 0;
@@ -491,32 +492,32 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 144:
+        case EXTRA_LEVELED_ITEM_BASE:
         {
             ExtraForm<TESForm>* region = static_cast<ExtraForm<TESForm>*>(extra);
             unsigned itempID = GetID(region->pForm);
             TESForm* form = FindForm(itempID, file);
-            if (form && form->cFormType == 0x38)
+            if (form && form->cFormType == LVLI_ID)
                 region->pForm = form;
             else
                 ExtraData.Delete(extra);
             break;
         }
-        case 7:
+        case EXTRA_CELLMUSICTYPE:
         {
             ExtraForm<BGSMusicType>* music = static_cast<ExtraForm<BGSMusicType>*>(extra);
             if (!InitForm(music->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 24:
+        case EXTRA_PACKAGESTARTLOC:
         {
             ExtraForm<TESForm>* item = static_cast<ExtraForm<TESForm>*>(extra);
             if (!InitForm(item->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 54:
+        case EXTRA_ENABLESTATEPARENT:
         {
             ExtraEnableStateParent* state = static_cast<ExtraEnableStateParent*>(extra);
             unsigned uitempID = state->Parent().iBits;
@@ -539,7 +540,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             }
             break;
         }
-        case 172:
+        case EXTRA_ATTACH_REF:
         {
             ExtraReference* attach = static_cast<ExtraReference*>(extra);
             TESObjectREFR* parent = reinterpret_cast<TESObjectREFR*>(static_cast<uintptr_t>(attach->Handle().iBits));
@@ -560,14 +561,14 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             }
             break;
         }
-        case 58:
+        case EXTRA_TELEPORTMARKER:
         {
             ExtraForm<TESObjectREFR>* bound = static_cast<ExtraForm<TESObjectREFR>*>(extra);
             if (!InitForm(bound->pForm, file))
                 ExtraData.Delete(extra);
             break;
         }
-        case 20:
+        case EXTRA_RAGDOLLDATA:
             if (apOwner) {
                 if (TESObjectREFR* reference = GetReference(apOwner)) {
                     if (AsActor(reference) && !Functions(reference)->TESObjectREFR_GetEditorDead())
@@ -575,17 +576,17 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 }
             }
             break;
-        case 80:
+        case EXTRA_LINKED_REF:
         {
             ExtraLinkedRef* linked = static_cast<ExtraLinkedRef*>(extra);
             linked->InitItem(apOwner);
             if (!linked->uiCount)
-                ExtraData.RemoveExtra(0x50);
+                ExtraData.RemoveExtra(EXTRA_LINKED_REF);
             else
                 AddLinkedRefChildren(static_cast<TESObjectREFR*>(apOwner));
             break;
         }
-        case 114:
+        case EXTRA_OCCLUSION_PLANE_REF_DATA:
         {
             ExtraOcclusionPlaneRefData* plane = static_cast<ExtraOcclusionPlaneRefData*>(extra);
             for (int index = 0; index < 4; ++index) {
@@ -608,7 +609,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             }
             break;
         }
-        case 115:
+        case EXTRA_PORTAL_REF_DATA:
         {
             ExtraPortalRefData* portal = static_cast<ExtraPortalRefData*>(extra);
             bool valid = true;
@@ -638,7 +639,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             }
             break;
         }
-        case 119:
+        case EXTRA_ROOM_REF_DATA:
         {
             ExtraRoomRefData* room = static_cast<ExtraRoomRefData*>(extra);
             unsigned uid = 0;
@@ -661,7 +662,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 uid = GetID(room->pData->pLightingTemplate);
                 if (uid) {
                     TESForm* form = FindForm(uid, file);
-                    if (form && form->cFormType == 0x70)
+                    if (form && form->cFormType == LGTM_ID)
                         room->pData->pLightingTemplate = form;
                     else
                         room->pData->pLightingTemplate = nullptr;
@@ -669,7 +670,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 uid = GetID(room->pData->pImageSpace);
                 if (uid) {
                     TESForm* form = FindForm(uid, file);
-                    if (form && form->cFormType == 0x5c)
+                    if (form && form->cFormType == IMGS_ID)
                         room->pData->pImageSpace = form;
                     else
                         room->pData->pImageSpace = nullptr;
@@ -677,7 +678,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
             }
             break;
         }
-        case 82:
+        case EXTRA_ACTIVATE_REF:
         {
             ExtraActivateRef* activate = static_cast<ExtraActivateRef*>(extra);
             ActivateRefList* previous = nullptr;
@@ -709,7 +710,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 67:
+        case EXTRA_SPAWNCONT:
         {
             ExtraReference* spawn = static_cast<ExtraReference*>(extra);
             unsigned uiid = spawn->Handle().iBits;
@@ -720,7 +721,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 188:
+        case EXTRA_ACOUSTIC_PARENT:
         {
             ExtraReference* acoustic = static_cast<ExtraReference*>(extra);
             unsigned uiid = acoustic->Handle().iBits;
@@ -731,7 +732,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 112:
+        case EXTRA_ENCOUNTERZONE:
         {
             ExtraForm<BGSEncounterZone>* zone = static_cast<ExtraForm<BGSEncounterZone>*>(extra);
             unsigned itempID = GetID(zone->pForm);
@@ -741,18 +742,18 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 137:
+        case EXTRA_LOCATION:
         {
             ExtraForm<TESForm>* location = static_cast<ExtraForm<TESForm>*>(extra);
             unsigned uitempint = GetID(location->pForm);
             TESForm* form = FindForm(uitempint, file);
-            if (form && form->cFormType == 0x6b)
+            if (form && form->cFormType == LCTN_ID)
                 location->pForm = form;
             else
                 RemoveExtra(extra, true);
             break;
         }
-        case 99:
+        case EXTRA_EMITTANCE_SOURCE:
         {
             ExtraForm<TESForm>* source = static_cast<ExtraForm<TESForm>*>(extra);
             unsigned itempID = GetID(source->pForm);
@@ -767,7 +768,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 96:
+        case EXTRA_MULTIBOUND_REF:
         {
             ExtraForm<TESObjectREFR>* bound = static_cast<ExtraForm<TESObjectREFR>*>(extra);
             InitForm(bound->pForm, file);
@@ -777,7 +778,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 98:
+        case EXTRA_REFLECTOR_REFS:
         {
             ExtraReflectorRefs* reflectors = static_cast<ExtraReflectorRefs*>(extra);
             reflectors->InitItem(apOwner);
@@ -785,7 +786,7 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 129:
+        case EXTRA_LIT_WATER_REFS:
         {
             ExtraLitWaterRefs* waters = static_cast<ExtraLitWaterRefs*>(extra);
             waters->InitItem(apOwner);
@@ -793,15 +794,15 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 107:
+        case EXTRA_PATROL_REF_DATA:
         {
-            ExtraPatrolRefData* patrol = static_cast<ExtraPatrolRefData*>(GetExtraData(0x6b));
+            ExtraPatrolRefData* patrol = static_cast<ExtraPatrolRefData*>(GetExtraData(EXTRA_PATROL_REF_DATA));
             PatrolRefData* data = patrol ? patrol->pData : nullptr;
             if (data)
                 data->InitItem(apOwner);
             break;
         }
-        case 123:
+        case EXTRA_HORSE:
         {
             ExtraReference* water = static_cast<ExtraReference*>(extra);
             TESObjectREFR* reference = reinterpret_cast<TESObjectREFR*>(static_cast<uintptr_t>(water->Handle().iBits));
@@ -811,11 +812,11 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 163:
+        case EXTRA_LOCK_LIST:
             if (!InitFormPointer(static_cast<ExtraForm<TESForm>*>(extra)->pForm, apOwner))
                 ExtraData.Delete(extra);
             break;
-        case 185:
+        case EXTRA_MATERIAL_SWAP:
         {
             ExtraForm<BGSMaterialSwap>* swap = static_cast<ExtraForm<BGSMaterialSwap>*>(extra);
             BGSMaterialSwap* form = swap->pForm;
@@ -825,11 +826,11 @@ void ExtraDataList::InitItem(TESForm* apOwner)
                 ExtraData.Delete(extra);
             break;
         }
-        case 202:
+        case EXTRA_INTERIOR_LOD_WORLDSPACE:
             if (!InitFormPointer(static_cast<ExtraForm<TESWorldSpace>*>(extra)->pForm, apOwner))
                 ExtraData.Delete(extra);
             break;
-        case 118:
+        case EXTRA_GOD_RAYS:
             if (!InitFormPointer(static_cast<ExtraForm<BGSGodRays>*>(extra)->pForm, apOwner))
                 ExtraData.Delete(extra);
             break;

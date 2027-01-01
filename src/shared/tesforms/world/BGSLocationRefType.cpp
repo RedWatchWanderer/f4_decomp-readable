@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14038d330  shared/tesforms/world/BGSLocationRefType.cpp:21
 namespace ns_BGSLocationRefType_ctor {
@@ -21,7 +23,7 @@ BGSLocationRefType* BGSLocationRefType_ctor(BGSLocationRefType* apThis)
 {
 	BGSKeyword_ctor(apThis);
 	apThis->pVtable = BGSLocationRefType_vftable;
-	apThis->cFormType = 5;
+	apThis->cFormType = LCRT_ID;
 	return apThis;
 }
 }   // namespace ns_BGSLocationRefType_ctor
@@ -264,7 +266,7 @@ enum class ENUM_FORM_ID;
 // src: BGSLocationRefType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSLocationRefTypeFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x5);
+    return static_cast<ENUM_FORM_ID>(LCRT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSLocationRefType_5_GetFormID
 
@@ -310,7 +312,7 @@ enum class OBJECT_TYPE;
 // src: BGSLocationRefType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSLocationRefTypeFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x48);
+    return static_cast<OBJECT_TYPE>(OBJECT_LOCATIONREFTYPE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_GetObjectType
 

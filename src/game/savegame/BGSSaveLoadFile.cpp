@@ -9,6 +9,7 @@
 #include "enums/UI_SCREENSHOT_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
 #include "types/NiFile.h"
+#include "types/BSSaveDataSystemUtility.h"
 
 // @f4 0x140cda2f0  game/savegame/BGSSaveLoadFile.cpp:18
 namespace ns_BGSSaveLoadFile_ctor {
@@ -920,7 +921,7 @@ void BGSSaveLoadFileEntry::LoadData()
 	else
 	{
 	unsigned int result = instance->u258;
-	if (result == 1)
+	if (result == BSSaveDataSystemUtility::RESULT_CANCEL)
 	{
 	NeedsSync = (unsigned char)result;
 	}

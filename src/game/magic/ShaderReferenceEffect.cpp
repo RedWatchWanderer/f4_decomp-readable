@@ -1751,7 +1751,7 @@ void ShaderReferenceEffect::StartParticleShaders()
     bool bactorRoot = targetObj ? targetObj->GetIsRootActor() : false;
 
     if (target)
-        matched = (target->cFormType == 0x41) ? target : 0;
+        matched = (target->cFormType == ACHR_ID) ? target : 0;
     if (matched && !bactorRoot && !targetObj)
         bactorRoot = true;
 

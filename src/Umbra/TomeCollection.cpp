@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <emmintrin.h>
 #include "shared/Vector3.h"
+#include "enums/Umbra_TomeCollection_ErrorCode.h"
 
 // @f4 0x1428a3030
 namespace ns_Umbra_TomeCollection_ctor {
@@ -219,7 +220,7 @@ int Umbra_TomeCollection_build_Vector3(uint64_t size, void* arg2, void* arg3, co
     values[5] = lower->z;
 
     if (!(lower->x >= upper->x) || !(lower->y >= upper->y) || !(lower->z >= upper->z))
-        return 2;
+        return Umbra::TomeCollection_ErrorCode::ERROR_INVALID_PARAM;
 
     return Umbra_ImpTomeCollection_build(size, arg2, arg3, values, arg6, otherSize);
 }

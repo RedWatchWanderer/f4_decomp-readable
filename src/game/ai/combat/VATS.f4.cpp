@@ -69,6 +69,8 @@
 #include "enums/MagicSystem.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/ActionPoints.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fdffa0  game/ai/combat/VATS.cpp:3558
 namespace ns_VATS_PredictCommandDamage {
@@ -347,7 +349,7 @@ bool VATS::IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ)
 {
     bool result = false;
     if (apTarget) {
-        const Actor* actor = apTarget->cFormType == 0x41 ? static_cast<const Actor*>(apTarget) : 0;
+        const Actor* actor = apTarget->cFormType == ACHR_ID ? static_cast<const Actor*>(apTarget) : 0;
         if (actor && actor->DoesFloat()) {
             BSTSmartPointer<BSNavmesh> spnavmesh;
             BSPathingLocation targetLoc;
@@ -558,7 +560,7 @@ void VATS::SetupSightedCommand(
   VATSCommand *command = aspSightCommand.pPointer;
   const ObjectRefHandle &target = ObjectRefHandle(ahTarget);
   pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
-  command->eAction = 11;
+  command->eAction = ActionPoints::ACTION_SIGHTED_ENTER;
   command->hTarget = target;
   unsigned char &executionFlags = command->executionFlags;
   executionFlags &= ~16;
@@ -1321,7 +1323,7 @@ static inline bool IsDead(const Actor* actor)
 
 static inline Actor* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 class TBO_InstanceData : public BSIntrusiveRefCounted {
@@ -1528,7 +1530,7 @@ public:
 // src: PC_PDB_2019 0x140fe15b0
 void VATS::ProcessSpell(ActorMagicCaster& arCaster)
 {
-    if (eMode != 0 || bVATSDisable.uValue.b || Actor_IsOnMount(pPlayer_2))
+    if (eMode != ::VATS::VATS_MODE_NONE || bVATSDisable.uValue.b || Actor_IsOnMount(pPlayer_2))
         return;
     bhkCharacterController* pController = Actor_GetCharController(pPlayer_2);
     if (!pController || !pController->HasFlag(8) || spPredictionProjectile || !arCaster.pCurrentSpell)
@@ -2249,7 +2251,7 @@ float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
 {
     float updateMult = 1.0f;
     bool busePlayerMult = false;
-    if (eMode == 1) {
+    if (eMode == ::VATS::VATS_PLAYBACK) {
         BSAutoLock<BSSpinLock> guard(kSpinLock);
         if (apUpdatingRef) {
             CommandPtr spcommand;
@@ -3871,7 +3873,7 @@ void VATS::SetNextAttackAsCritical()
         for (unsigned int i = 0; i < CommandsA.size && !bFound; ++i) {
             VATSCommand* pCommand = CommandsA.data[i].ptr;
             if (IsValidForCritical(*pCommand)) {
-                if (i == 0 || (i == 1 && CommandsA.data[0].ptr->eAction == 0xb))
+                if (i == 0 || (i == 1 && CommandsA.data[0].ptr->eAction == ActionPoints::ACTION_SIGHTED_ENTER))
                     ClearCurrentCamera();
                 pCommand->ucFlags |= 2;
                 pCommand->bCriticalFlags = 7;
@@ -4715,7 +4717,7 @@ struct lambda_bea43af5cffa8f74d423a1e8cbae9f91
 // src: reasoned name (the reference as an actor, or null when it is not an actor reference)
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 // src: PC_PDB_2019 0x140fe8750
@@ -5964,7 +5966,7 @@ void VATSCameraContext::InitializeCamera(const VATSCommand& arCommand, const NiP
     }
     TESObjectREFR* pTarget = aspVATSTarget.m_pObject;
     if (pTarget) {
-        Actor* pTargetActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
+        Actor* pTargetActor = pTarget->cFormType == ACHR_ID ? static_cast<Actor*>(pTarget) : 0;
         pTarget3D = Slots(pTarget)->Get3D(pTarget);
         if (pTargetActor && pTargetActor->pCurrentProcess) {
             AIProcess* pProc = pTargetActor->pCurrentProcess;
@@ -6077,7 +6079,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;
@@ -6152,7 +6154,7 @@ public:
   bhkPickData(CFilter, const NiPoint3 &, const NiPoint3 &, float);
   void SetCollector(hknpCollisionQueryCollector *collector) {
     pnpCollector = collector;
-    eCollectorType = 0;
+    eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
   }
 };
 

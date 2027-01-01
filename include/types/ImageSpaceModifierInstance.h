@@ -12,6 +12,16 @@ class NiAVObject;
 class ImageSpaceModifierInstance : public NiObject
 {
 public:
+    // src: PC_PDB_2019
+    enum FLAGS
+    {
+        PERMANENT = 1,
+        CROSSFADE,
+        PREVIOUS_CROSSFADE = 4,
+        MENU_IMOD = 8,
+        STOPPED = 16,
+    };
+
     virtual ~ImageSpaceModifierInstance();
     virtual bool IsExpired();
     virtual void Apply();

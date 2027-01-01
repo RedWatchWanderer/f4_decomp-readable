@@ -52,6 +52,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSPathingCell.h"
 #include "types/CombatPathingGoalPolicyCovered.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411081f0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:308
 namespace ns_CombatPathingGoalPolicyFindAttackLocation_GetHeuristic {
@@ -1856,7 +1857,7 @@ extern int BSTArray_ForEach_lambda_03c43929(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_03c43929(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_03c43929(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -2239,7 +2240,7 @@ extern int BSTArray_ForEach_lambda_03c43929(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_03c43929(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_03c43929(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

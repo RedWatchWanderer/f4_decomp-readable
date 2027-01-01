@@ -9,6 +9,7 @@
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSMaterialSwap.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402f3360  shared/tesforms/objects/BGSMod_Object.cpp:600
 class NiObject;
@@ -361,7 +362,7 @@ void BGSTypedKeywordValueArray<4>::LoadData(TESFile* apFile, TESForm* apOwner) {
             TypedKeywordValue* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(4));
+                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::InstantiationFilter));
             }
         }
     }
@@ -449,7 +450,7 @@ void BGSTypedKeywordValueArray<5>::LoadData(TESFile* apFile, TESForm* apOwner) {
             TypedKeywordValue* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(5));
+                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::ModAssociation));
             }
         }
     }

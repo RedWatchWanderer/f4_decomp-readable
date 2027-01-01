@@ -5429,7 +5429,7 @@ void hkbInternal_hks_MemoryManager_release(void*, void*, void*, int);
 
 void hkbInternal_hks_MemoryBuffer_dtor(MemoryBuffer* apArg1)
 {
-    hkbInternal_hks_MemoryManager_release(apArg1->m18->m10, apArg1->m0, apArg1->m8, 0x15);
+    hkbInternal_hks_MemoryManager_release(apArg1->m18->m10, apArg1->m0, apArg1->m8, hkbInternal::hks::Alloc_Serialize_MemBuffer);
 }
 }   // namespace ns_hkbInternal_hks_MemoryBuffer_dtor
 
@@ -5692,7 +5692,7 @@ int serialize_unpersist(lua_State* L)
     top->t = 2;
     L->m_top = top + 1;
     status = hkbInternal_lua_pcall(L, 2, 1, 0);
-    hkbInternal_hks_MemoryManager_release(reader.m_L->m_memory, reader.m_data, reader.m_size, 0x16);
+    hkbInternal_hks_MemoryManager_release(reader.m_L->m_memory, reader.m_data, reader.m_size, ::hkbInternal::hks::Alloc_Serialize_StringReader);
   }
   if (status)
     return lua_error(L);
@@ -20737,7 +20737,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_ConstructorState(Outer* p)
     while (q != 0) {
         lua_State* mgr = p->m0;
         void* next = q->m448;
-        hkbInternal_hks_MemoryManager_release(mgr->m10, q, 0x458, 0x21);
+        hkbInternal_hks_MemoryManager_release(mgr->m10, q, 0x458, hkbInternal::hks::Alloc_Dynamic_Buffer);
         q = (Node*)next;
     }
 }
@@ -21080,7 +21080,7 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(Roo
     Node* node = root->unk7860->unk7848;
     while (node) {
         Node* next = node->unk7848;
-        hkbInternal_hks_MemoryManager_release(root->unk00->unk10, (LocalNode*)node, 0x7858, 0x21);
+        hkbInternal_hks_MemoryManager_release(root->unk00->unk10, (LocalNode*)node, 0x7858, hkbInternal::hks::Alloc_Dynamic_Buffer);
         node = next;
     }
 }
@@ -21327,7 +21327,7 @@ void hkbInternal_hks_HksDynamicVector_hkbInternal_hks_Method_8_2_dtor(Root* root
     do
     {
         Node* next = node->next;
-        hkbInternal_hks_MemoryManager_release(root->unk00->unk10, node, 0x58, 0x21);
+        hkbInternal_hks_MemoryManager_release(root->unk00->unk10, node, 0x58, hkbInternal::hks::Alloc_Dynamic_Buffer);
         node = next;
     } while (node != 0);
 }
@@ -21420,7 +21420,7 @@ void hkbInternal_hks_HksDynamicVector_dtor_NamePart(Root* root)
     do
     {
         LocalNode* next = node->next;
-        hkbInternal_hks_MemoryManager_release(root->unk00->unk10, (Node*)node, 0x58, 0x21);
+        hkbInternal_hks_MemoryManager_release(root->unk00->unk10, (Node*)node, 0x58, hkbInternal::hks::Alloc_Dynamic_Buffer);
         node = next;
     } while (node != 0);
 }
@@ -21668,7 +21668,7 @@ void hkbInternal_hks_HksDynamicVector_dtor_FunctionGenerationState_TypeInfo_4(Ve
   Node* n = self->m_firstNode->next;
   while (n) {
     Node* next = n->next;
-    self->m_state->m_global->release(n, 0x78, (AllocTypes)0x21);
+    self->m_state->m_global->release(n, 0x78, (AllocTypes)::hkbInternal::hks::Alloc_Dynamic_Buffer);
     n = next;
   }
 }
@@ -21837,7 +21837,7 @@ ExpListEntry::~ExpListEntry()
         do
         {
             value4 = cur->m68;
-            hkbInternal_hks_MemoryManager_release(this->m_typeConstraints_m_state->m10, cur, 0x21 + 0x57, 0x21);
+            hkbInternal_hks_MemoryManager_release(this->m_typeConstraints_m_state->m10, cur, 0x21 + 0x57, hkbInternal::hks::Alloc_Dynamic_Buffer);
             cur = (Object3*)value4;
         } while (cur != 0);
     }
@@ -21849,7 +21849,7 @@ ExpListEntry::~ExpListEntry()
         do
         {
             value8 = cur2->m68;
-            hkbInternal_hks_MemoryManager_release(this->m_listTyping_m_state->m10, cur2, 0x21 + 0x57, 0x21);
+            hkbInternal_hks_MemoryManager_release(this->m_listTyping_m_state->m10, cur2, 0x21 + 0x57, hkbInternal::hks::Alloc_Dynamic_Buffer);
             cur2 = (Object6*)value8;
         } while (cur2 != 0);
     }

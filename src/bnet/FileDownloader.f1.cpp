@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <type_traits>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x14261fce0
 // src: reasoned names for the WinHTTP request arguments.
@@ -192,7 +193,7 @@ void FileDownloader::DoStart() {
         requestFlags = 0x800000;
     }
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1) {
-        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, L"Start downloading file: %ls", url.GetText());
+        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(bnet::Debug, L"Start downloading file: %ls", url.GetText());
     }
 
     http.request = WinHttpOpenRequest(http.connection, L"GET", url.GetText() + objectOffset,

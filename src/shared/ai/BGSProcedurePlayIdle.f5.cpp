@@ -28,6 +28,7 @@
 #include "NiPointer.h"
 #include "types/BGSListForm.h"
 #include "shared/BSTArrayConstIterator.h"
+#include "AIProcess.h"
 
 // @f4 0x140012c70  shared/ai/BGSProcedurePlayIdle.cpp:139
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -356,7 +357,7 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
     }
 
     bool bCanPlayIdle = true; // Q14: whether the head-track check allows playing an idle, kept for the bytes (the PDB lists no such local)
-    if (pproc->GetCurrentHeadTrackType() == 4 && rActor.GetFlag(static_cast<Actor::BOOL_FLAGS>(22)))
+    if (pproc->GetCurrentHeadTrackType() == ::AIProcess::HEAD_TRACK_TYPE_SCRIPT && rActor.GetFlag(static_cast<Actor::BOOL_FLAGS>(22)))
     {
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spheadtrackTarget(pproc->GetCurrentHeadTrackTarget());
         if (spheadtrackTarget)
@@ -424,7 +425,7 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
     case 1:
         {
             TESForm* pListForm = PackageTarget_GetTargObject(ptargetActionList);
-            if (pListForm && pListForm->cFormType == 0x5e)
+            if (pListForm && pListForm->cFormType == FLST_ID)
             {
                 BGSListForm* pIdleList = static_cast<BGSListForm*>(pListForm);
                 unsigned int uiCount = pIdleList->QSizeOfArray();
@@ -450,7 +451,7 @@ void BGSProcedurePlayIdle::ProcessHigh(BGSProcessContext& arContext) const
                 for (i = 0; i < uiCount; ++i)
                 {
                     TESForm* pitemForm = pIdleList->GetItemAtFormListIndex(permutation[i]);
-                    if (!pitemForm || pitemForm->cFormType != 6)
+                    if (!pitemForm || pitemForm->cFormType != AACT_ID)
                     {
                         continue;
                     }

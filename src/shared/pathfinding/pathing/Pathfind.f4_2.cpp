@@ -10,6 +10,7 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "shared/BSPathingLockData.h"
+#include "enums/BSPathing_TELEPORT_DOOR_PATH_RESTRICTION.h"
 
 // @f4 0x140768f60  shared/pathfinding/pathing/Pathfind.cpp:141
 namespace ns_Pathing_FindClosePointViaNavMesh {
@@ -526,7 +527,7 @@ bool Pathing::BuildLowPath(BSPathingLocation& aOrigin, BSPathingLocation& aDesti
     }
     if (!bpathFound && abRunTeleportSearchIfNoNavmeshPath) {
         TeleportDoorSearch teleSearch;
-        bpathFound = TeleportDoorSearch_BuildNodePath(&teleSearch, aOrigin, aDestination, apRetPath, 0, 0.0f, apActorLockData, aeDoorLockDisp);
+        bpathFound = TeleportDoorSearch_BuildNodePath(&teleSearch, aOrigin, aDestination, apRetPath, BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_NONE, 0.0f, apActorLockData, aeDoorLockDisp);
     }
     return bpathFound;
 }

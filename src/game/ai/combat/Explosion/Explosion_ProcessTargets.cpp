@@ -15,6 +15,8 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include <DirectXMath.h>
+#include "ENUM_FORM_ID.h"
+#include "enums/Explosion_Flags.h"
 
 class TESObjectREFR;
 class Actor;
@@ -658,7 +660,7 @@ public:
 
 void Explosion::ProcessTargets()
 {
-    uiFlags |= 4;
+    uiFlags |= Explosion_Flags::TARGETS_PROCESSED;
     BSSimpleList<ExplosionTarget*>* pNode = &TargetList;
     if ((int)uiFlags < 0) Collector.getNumHits(); else Collector.getNumHits();
 
@@ -687,7 +689,7 @@ void Explosion::ProcessTargets()
 
             float fPower = CombatFormulas::CalcExplosionPower(fInnerRadius, fOuterRadius, fDistance);
             TESObjectREFR* pRef = sptargetRef;
-            Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+            Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
             bool bIsPlayer = pActor && pActor == TESObjectREFR::pPlayerRefr;
             if (bIsPlayer)
             {

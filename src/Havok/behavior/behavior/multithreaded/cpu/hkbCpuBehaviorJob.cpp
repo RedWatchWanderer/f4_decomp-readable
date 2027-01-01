@@ -5,6 +5,9 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <new>
+#include "enums/hkJobQueue_JobStatus.h"
+#include "enums/hkJobQueue_WaitStatus.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141fae400  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:46
 namespace ns_hkbCpuBehaviorJob_processGenerateBehaviorGraphJob {
@@ -62,7 +65,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
         tls2->cursor = rcx + 0x10;
     }
 
-    int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, 0);
+    int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, hkJobQueue_WaitStatus::WAIT_FOR_NEXT_JOB);
 
     TlsSlot* tls3 = static_cast<TlsSlot*>(TlsGetValue(hkMonitorStream_m_instance));
     uint8_t* rcx2 = tls3->cursor;
@@ -79,7 +82,7 @@ extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue,
 
 // @f4 0x141fae520  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:367
 // Same code as 0x142302720 (matched). Original name unknown.
-int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return 1; }
+int hkbCpuBehaviorJob_processGenerateNodesJob(void* self) { return hkJobQueue_JobStatus::NO_JOBS_AVAILABLE; }
 
 // @f4 0x141fae530  Havok/behavior/behavior/multithreaded/cpu/hkbCpuBehaviorJob.cpp:1082
 namespace ns_hkbCpuBehaviorJob_processUpdateCharacterJob {
@@ -154,7 +157,7 @@ int hkbCpuBehaviorJob_processUpdateCharacterJob(CharacterJobQueue* jobQueue, Job
     BeginTimerList("LtprocessUpdateCharacterJob", "StupdateCharacter");
     hkbWorld_updateCharacter(nextJobOut.timestep, nextJobOut.character, nextJobOut.world, nextJobOut.world->m_world);
     WriteTimer("StfinishJobAndGetNextJob");
-    int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, 0);
+    int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, hkJobQueue_WaitStatus::WAIT_FOR_NEXT_JOB);
     WriteTimer("lt");
     return result;
 }
@@ -297,13 +300,13 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
   nodeSetup.m_data = 0;
   nodeSetup.m_dataSizeBytes = 0;
   switch (nodeSetup.m_nodeType) {
-  case 4: {
+  case HKB_NODE_TYPE_CLIP_GENERATOR: {
     TIMER_INTERN("TthkbClipGenerator")
     initAttributes(job, data.m_behaviorGraph);
     TIMER_INTERN("Et")
     break;
   }
-  case 6: {
+  case HKB_NODE_TYPE_MODIFIER_GENERATOR: {
     TIMER_LIST("LthkbModifierGenerator", "StflattenModifiers")
     hkLocalArray<hkbModifier *> modifiers(16);
     hkbBehaviorGraph &graph = data.m_behaviorGraph;
@@ -325,7 +328,7 @@ void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, h
     TIMER_INTERN("lt")
     break;
   }
-  case 7: {
+  case HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR: {
     TIMER_INTERN("TthkbReferencePoseGenerator")
     initAttributes(job, data.m_behaviorGraph);
     TIMER_INTERN("Et")

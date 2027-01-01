@@ -20,6 +20,13 @@ class NiUpdateData;
 class NiPathController : public NiTimeController
 {
 public:
+    // src: PC_PDB_2019
+    enum BankDir
+    {
+        NEGATIVE = -1,
+        POSITIVE = 1,
+    };
+
     virtual ~NiPathController();
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &);

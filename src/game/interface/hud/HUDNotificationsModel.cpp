@@ -404,7 +404,7 @@ uint32_t Obj::target(const float* v) {
     if (p) {
         ExperienceModelData_ctor(p, &tmp);
     }
-    return 0;
+    return Continue;
 }
 }   // namespace ns_HUDNotificationsModel_ProcessEvent_HUDExperienceUpdateEvent
 

@@ -24,6 +24,7 @@
 #include "types/TESFullName.h"
 #include "types/TESDescription.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x141403320  game/script/bindings/BGSTESObjectREFRBindings.cpp:3806
 namespace ns_GameScript_latentMem_ObjectReference_ApplyHavokImpulse {
@@ -311,7 +312,7 @@ bool IVirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(uns
     bool result = true;
     if (self->Get3D()) {
         if (arg1 == NiPoint3_ZERO.x && arg2 == NiPoint3_ZERO.y && arg3 == NiPoint3_ZERO.z) {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, "Cannot apply a zero-length force vector to object", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_50_uint(this, "Cannot apply a zero-length force vector to object", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         } else {
             float length = sqrtf(arg1*arg1 + arg2*arg2 + arg3*arg3);
             float nx;

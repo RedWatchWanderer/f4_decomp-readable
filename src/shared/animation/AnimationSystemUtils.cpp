@@ -1057,7 +1057,7 @@ uint32_t AnimationSystemUtils_SyncFromTargetFunctor_operator_call(VisitedAny6B0*
         BShkbAnimationGraph_SyncFromTargetImpl(*aspGraph);
         functor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1408026e0  shared/animation/AnimationSystemUtils.cpp:1566
@@ -3797,7 +3797,7 @@ struct AnyPartVisitor {
 uint32_t GraphInTransitionFunctor_operator_call(AnyPartVisitor* visitor, TestedPartOwner* arAnimationGraph)
 {
     visitor->any = visitor->any || BShkbUtils_IsGraphInTransition(arAnimationGraph->part);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140805d10  shared/animation/AnimationSystemUtils.cpp:1755

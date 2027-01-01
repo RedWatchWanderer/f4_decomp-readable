@@ -48,6 +48,8 @@
 #include "ActorValueOwner.h"
 #include "IKeywordFormBase.h"
 #include "types/TESBoundObject.h"
+#include "enums/ActorValue_AVType.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -1537,7 +1539,7 @@ unsigned char ActorUtils_IsConditionDismembered(void*, void*);
 
 bool ActorUtils_CanAlterActorValue(Actor& arActor, ActorValueInfo* arInfo)
 {
-    if (arInfo->eAVType == 5)
+    if (arInfo->eAVType == ActorValue_AVType::CONDITION)
     {
         if (arActor.IsDead(1) == 0)
         {
@@ -1750,7 +1752,7 @@ bool ActorUtils_ShouldRedressForObject(Actor* arActor, TESBoundObject* arObject)
 {
     if (Actor_IsInActiveCombat(arActor))
     {
-        if (arObject->cFormType == 0x1d && !TESObjectARMO_GetShield(arObject, arActor->pRace->Data_eShieldObject))
+        if (arObject->cFormType == ARMO_ID && !TESObjectARMO_GetShield(arObject, arActor->pRace->Data_eShieldObject))
             return true;
     }
     else
@@ -1856,7 +1858,7 @@ bool Actor::ActorUtils_FixupCollisionForLandedFlyingActor()
 {
     if (Actor_DoesFly()) {
         Actor* actor = Actor_GetCharController();
-        if (actor && actor->controller.hknpCharacterContext_getState() == 0) {
+        if (actor && actor->controller.hknpCharacterContext_getState() == hknpCharacterState::HK_CHARACTER_ON_GROUND) {
             MoveFlags checkParam;
             checkParam.a = 0;
             checkParam.b = 0;

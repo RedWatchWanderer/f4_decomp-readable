@@ -65,6 +65,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/HUDMeterType.h"
+#include "enums/VATSMenuPrivate.h"
 
 // @f4 0x140bd3a50  game/interface/menus/VATSMenu.cpp:3731
 namespace ns_VATSMenu_ctor {
@@ -947,10 +949,10 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(false);
     TaskQueueInterface_pInstance->QueueShow1stPerson(true);
     TaskQueueInterface_pInstance->QueueCullPlayerGeometry(true, true);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(4), true);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(0), true);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(2), true);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(1), true);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(HEALTH), true);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ACTION_POINTS), true);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ENEMY_HEALTH), true);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(CRIT), true);
     pPlayer_2->flags &= ~1;
     pPlayer_2->flags &= ~2;
     {
@@ -986,10 +988,10 @@ void VATSMenuPrivate::GameState::ChangeState(MenuStateIndex aeNewState) {
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(true);
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->bAdjustFOV = true;
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->fWorldFOV = fWorldFOV;
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(4), false);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(0), false);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(2), false);
-    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(1), false);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(HEALTH), false);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ACTION_POINTS), false);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(ENEMY_HEALTH), false);
+    SendHUDMessage::SetForceShowMeter(static_cast<HUDMeterType>(CRIT), false);
     pPlayer_2->flags |= 1;
     pPlayer_2->flags |= 2;
     pPlayer_2->state.methods->SetInIronSightsImpl(&pPlayer_2->state,
@@ -1685,7 +1687,7 @@ void VatsMenuObj::RefreshActionPointMeter() {
   player = pPlayer_2;
   float ap = player->values.GetActorValue(Actor_GetActionCostActorValue(player));
   if (maxAP > 0) {
-    if (eStateIndex != 5) {
+    if (eStateIndex != ::VATSMenuPrivate::STATE_PLAYBACK) {
       for (unsigned i = 0; i < QueuedActions.count.size; ++i) {
         SmallArray<ActionInfo, 3> &actions = QueuedActions.data()[i];
         for (unsigned j = 0; j < actions.count.size; ++j) {
@@ -3915,7 +3917,7 @@ namespace VATSMenuPrivate
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
         if (spactor && !spactor->IsChild() && !spactor->IsFlag26Set() && !spactor->GetGhost() &&
-            spactor->pCurrentProcess && spactor->pCurrentProcess->GetFadeState() == 0 &&
+            spactor->pCurrentProcess && spactor->pCurrentProcess->GetFadeState() == AIProcess::FADE_NORMAL &&
             ((spactor->uiUnknown130 & 0x1E0000) == 0xE0000 || !spactor->IsDead(false)))
         {
             NiAVObject* p3D = spactor->Get3D();

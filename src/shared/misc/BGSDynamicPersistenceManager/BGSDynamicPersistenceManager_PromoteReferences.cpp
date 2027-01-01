@@ -66,7 +66,7 @@ extern ActorHandle &Actor_GetActorHandle(Actor *self, ActorHandle &result);
 extern void ProcessLists_RemoveReference(ProcessLists *self, const ActorHandle &ahActor, int aWhichList);
 extern void AIProcess_dtor(AIProcess *self);
 static inline Actor *asActor(TESObjectREFR *ref) {
-  return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
+  return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 static inline bool isInitiallyDisabled(const TESForm *form) {
   return ((form->iFormFlags >> 11) & 1) != 0;

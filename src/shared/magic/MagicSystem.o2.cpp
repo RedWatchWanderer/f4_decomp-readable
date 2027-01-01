@@ -14,6 +14,9 @@
 #include "fields/BGSEquipSlot.h"
 #include "enums/BSContainer.h"
 #include "enums/MagicSystem.h"
+#include "enums/MagicSystem_FlareType.h"
+#include "enums/MagicSystem_ProjectileType.h"
+#include "enums/MagicSystem_School.h"
 
 // @f4 0x14007b8a0  shared/magic/MagicSystem.cpp:239
 namespace ns_MagicSystem_SetShowMagicStats {
@@ -46,7 +49,7 @@ TESForm* SelectDefaultMagicForm(uint32_t category)
     SharedMagicDefaults* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     TESForm* const* choices = reinterpret_cast<TESForm* const*>(reinterpret_cast<const uint8_t*>(defaults) + 0x590);
     TESForm* psoundform = choices[category == 11];
-    if (psoundform && psoundform->cFormType == 0x84)
+    if (psoundform && psoundform->cFormType == SNDR_ID)
         return psoundform;
     return 0;
 }
@@ -76,9 +79,9 @@ void MagicSystem_GetProjectileDistance(int aeProjectileType, float* a, float* af
     *a = 1000.0f;
     *afMaximumDistance = 2000.0f;
     switch (aeProjectileType) {
-    case 1: *a = fMagicBoltOptimalDistance_uValue_str; *afMaximumDistance = fMagicBoltMaximumDistance_uValue_str; break;
-    case 2: *a = fMagicSprayOptimalDistance_uValue_str; *afMaximumDistance = fMagicSprayMaximumDistance_uValue_str; break;
-    case 3: *a = fMagicFogOptimalDistance_uValue_str; *afMaximumDistance = fMagicFogMaximumDistance_uValue_str; break;
+    case MagicSystem::BOLT: *a = fMagicBoltOptimalDistance_uValue_str; *afMaximumDistance = fMagicBoltMaximumDistance_uValue_str; break;
+    case MagicSystem::SPRAY: *a = fMagicSprayOptimalDistance_uValue_str; *afMaximumDistance = fMagicSprayMaximumDistance_uValue_str; break;
+    case MagicSystem::FOG: *a = fMagicFogOptimalDistance_uValue_str; *afMaximumDistance = fMagicFogMaximumDistance_uValue_str; break;
     default: *a = fMagicBallOptimalDistance_uValue_str; *afMaximumDistance = fMagicBallMaximumDistance_uValue_str; break;
     }
 }
@@ -273,7 +276,7 @@ int MagicSystem_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
 
 int MagicSystem_MagicSkillToSchool(void)
 {
-    return 5;
+    return MagicSystem::SCHOOL_COUNT;
 }
 
 // @f4 0x14007bd50  shared/magic/MagicSystem.cpp:495
@@ -319,13 +322,13 @@ extern "C" void MagicSystem_GetMagicItemDescription(DescriptionBuffer* arBuffer,
 // Returns zero.
 int MagicSystem_CheckEffectFlares()
 {
-    return 0;
+    return MagicSystem::FLARE_NONE;
 }
 
 // @f4 0x14007bdc0  shared/magic/MagicSystem.cpp:395
 uint32_t MagicSystem_CheckEffectTriggersFlare()
 {
-    return 0;
+    return MagicSystem::FLARE_NONE;
 }
 
 // @f4 0x14007bdd0  shared/tesforms/character/BGSEquipSlot.h:67
@@ -681,7 +684,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
     } else {
         v4 = (uint64_t)0;
     }
-    return (int32_t)1;
+    return (int32_t)BSContainer::Continue;
 }
 }   // namespace ns_GetMagicItemDescriptionFunctor_operator_call
 

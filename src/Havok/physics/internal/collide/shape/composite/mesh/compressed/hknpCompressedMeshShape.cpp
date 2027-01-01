@@ -42,6 +42,7 @@
 #include "shared/hknpQueryFilterData.h"
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x14157aee0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hknpCompressedMeshShape {
@@ -12988,7 +12989,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 
@@ -13584,7 +13585,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 
@@ -14457,7 +14458,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 
@@ -15330,7 +15331,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 
@@ -16275,7 +16276,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 
@@ -17159,7 +17160,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 

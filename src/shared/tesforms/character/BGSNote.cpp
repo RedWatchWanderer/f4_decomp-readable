@@ -14,6 +14,7 @@
 #include "shared/OwnerStandIn.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "enums/NOTE_TYPE.h"
 
 // @f4 0x14056e290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_3917b636_operator_call {
@@ -263,7 +264,7 @@ struct BGSNote
 
 void* BGSNote::BGSNote_GetNoteScene() const
 {
-    if (cType == 1)
+    if (cType == NT_VOICE)
         return TESForm_GetFormByNumericID(id);
     return NULL;
 }
@@ -290,7 +291,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void* BGSNote::GetNoteProgram()
 {
-    if (cType == 2)
+    if (cType == NT_PROGRAM)
     {
         return &mf0;
     }
@@ -322,7 +323,7 @@ struct BGSNote
 
 void* BGSNote::BGSNote_GetNoteTerminal() const
 {
-    if (cType == 3)
+    if (cType == NT_TERMINAL)
         return TESForm_GetFormByNumericID(id);
     return NULL;
 }

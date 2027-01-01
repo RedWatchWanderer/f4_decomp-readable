@@ -159,7 +159,7 @@ struct AIProcessCalls {
 
 // The reference seen as an actor when its form type is a character (0x41).
 static inline Actor *AsActor(TESObjectREFR *apRef) {
-  return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+  return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
 }
 // The state the worn-item pass carries while it walks the reference's slots.
 struct InitWornFunctor {

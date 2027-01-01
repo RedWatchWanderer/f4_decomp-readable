@@ -788,7 +788,7 @@ bool HasNullMods(TESObjectREFR* apWorkbenchRef, TESObjectREFR* apInventoryRef, c
     }
     if (apArray) {
         for (uint32_t i = 0; i < apArray->uiSize; ++i) {
-            if (!kFunctor(BGSKeyword::GetTypedKeywordByIndex((BGSKeyword::KeywordType)2, apArray->pArray[i].usIndex))) break;
+            if (!kFunctor(BGSKeyword::GetTypedKeywordByIndex((BGSKeyword::KeywordType)::BGSKeyword::AttachPoint, apArray->pArray[i].usIndex))) break;
         }
     }
     return shouldShowASlot;

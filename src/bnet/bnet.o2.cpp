@@ -38,6 +38,9 @@
 #include <random>
 #include <xmemory0>
 #include "shared/JsonBuilder.h"
+#include "enums/bnet_BNetError.h"
+#include "enums/bnet_Gateway_Environment.h"
+#include "enums/bnet_Language.h"
 
 // @f4 0x14259b490
 namespace ns_bnet_DefaultAssertHandler {
@@ -434,9 +437,9 @@ int RemapCodes8And11(int code)
 {
     switch (code) {
     case 8:
-        return 13;
+        return bnet::SPANISH;
     case 11:
-        return 10;
+        return bnet::PORTUGUESE;
     default:
         return code;
     }
@@ -599,7 +602,7 @@ uint8_t Cls::bnet_NameToCode()
             return i;
         }
     }
-    return 8;
+    return bnet::Gateway_Environment::Count;
 }
 }   // namespace ns_bnet_NameToCode
 
@@ -9311,22 +9314,22 @@ unsigned __int64 HttpStatusToResult(int aHttpStatus, int aContext, int aRequestK
         case 0:
         case 2:
         case 3:
-            return 0x2000000000000ULL;
+            return bnet::ClientError;
         case 1:
-            return 0xC000000000007ULL;
+            return bnet::CdpNonEmptyAccountStatus;
         }
         break;
     case 400:
         switch (aRequestKind)
         {
         case 0:
-            return 0xC000000000000ULL;
+            return bnet::CdpBadRequest;
         case 1:
-            return 0xC000000000004ULL;
+            return bnet::CdpInsecureRequestOrMissingAuth;
         case 2:
-            return 0xC000000000008ULL;
+            return bnet::CdpBranchNotAvailableOrNoBuildAssignedToBranch;
         case 3:
-            return 0xC000000000009ULL;
+            return bnet::CdpFailedToRetrieveGamecodeFromOAuthNoClientIdSet;
         }
         break;
     case 401:
@@ -9335,9 +9338,9 @@ unsigned __int64 HttpStatusToResult(int aHttpStatus, int aContext, int aRequestK
         case 0:
         case 2:
         case 3:
-            return 0xC000000000001ULL;
+            return bnet::CdpUnauthorized;
         case 1:
-            return 0xC000000000005ULL;
+            return bnet::CdpAuthFailedOrMissingAuth;
         }
         break;
     case 403:
@@ -9346,13 +9349,13 @@ unsigned __int64 HttpStatusToResult(int aHttpStatus, int aContext, int aRequestK
         case 0:
         case 2:
         case 3:
-            return 0xC000000000002ULL;
+            return bnet::CdpForbidden;
         case 1:
-            return 0xC000000000006ULL;
+            return bnet::CdpNotAuthorizedForThisEnvironment;
         }
         break;
     case 404:
-        return 0xC000000000003ULL;
+        return bnet::CdpNotFound;
     }
     return bnet_CodeToHttpErrorCategory(aHttpStatus, aContext);
 }
@@ -9708,20 +9711,20 @@ uint64_t bnet_StatusCodeToGlobalPresenceError(int unused, int32_t code) {
     if (code) {
         switch (code) {
         case 0x4a3c:
-            return 0xd000000000000ULL;
+            return bnet::PresenceUnauthorized;
         case 0x4aa5:
-            return 0xd000000000001ULL;
+            return bnet::PresenceGameStatusNotFound;
         case 0x4aa7:
-            return 0xd000000000002ULL;
+            return bnet::PresenceInvalidJSONBody;
         case 0x4aa8:
-            return 0xd000000000003ULL;
+            return bnet::PresenceNoGameStatusFoundForProduct;
         case 0x4aaa:
-            return 0xd000000000004ULL;
+            return bnet::PresenceCustomDataError;
         case 0x4e21:
-            return 0ULL;
+            return bnet::Success;
         }
     }
-    return 0x1000000000000ULL;
+    return bnet::Unknown;
 }
 }   // namespace ns_bnet_StatusCodeToGlobalPresenceError
 
@@ -10116,14 +10119,14 @@ extern "C" uint64_t bnet_StatusCodeToUslError(uint32_t a, uint32_t b)
         return r;
     }
     if (b == 0x4650U) {
-        return 0;
+        return bnet::Success;
     }
     r = bnet_StatusCodeToGlobalPresenceError(a, b);
     if (r != sentinel) {
         return r;
     }
     if (b == 0x186a8U || b == 0x186b2U) {
-        return 0x13000000000008ULL;
+        return bnet::TitleStorageNotFound;
     }
     return bnet_CodeToHttpErrorCategory(a, b);
 }

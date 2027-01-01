@@ -111,6 +111,8 @@
 #include "enums/INTERACTION_EXIT.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BGSHeadPart.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -251,7 +253,7 @@ void AIProcess::ProcessMountHorse_High(Actor* apActor, Actor* apTarget)
     if (apActor == nullptr)
         return;
 
-    Actor* pHorse = apTarget->cFormType == 65 ? apTarget : nullptr;
+    Actor* pHorse = apTarget->cFormType == ACHR_ID ? apTarget : nullptr;
     if (pHorse == nullptr)
         return;
 
@@ -647,9 +649,9 @@ __forceinline bool CanPlayWarningIdle(AIProcess *process, Actor *actor) {
   if (manager->IsReferenceInSynchronizedScene(actor->GetHandle()))
     return false;
   switch (actor->state.GetSitSleepState()) {
-  case 0:
+  case SIT_SLEEP_NORMAL:
   case 3:
-  case 7:
+  case SIT_SLEEP_IS_SLEEPING:
     break;
   default:
     return false;
@@ -921,7 +923,7 @@ void AIProcess_ProcessKill_High(AIProcess* this_, Actor* apActor)
         }
         else
         {
-            Actor* target = m_pObject->cFormType == 0x41 ? reinterpret_cast<Actor*>(m_pObject) : nullptr;
+            Actor* target = m_pObject->cFormType == ACHR_ID ? reinterpret_cast<Actor*>(m_pObject) : nullptr;
             AIProcess_EnterCombat(this_, apActor, target, nullptr);
         }
         m_pObject->BSHandleRefObject.DecRefHandle();
@@ -1006,7 +1008,7 @@ unsigned char AIProcessPriv_FindDoorsToSendYellAlarm(TESObjectREFR* apRef, __int
 	{
 	if (!((unsigned char)(u102 >> 0xe) & 1))
 	{
-	if (apRef->data_pObjectReference->cFormType == 0x20)
+	if (apRef->data_pObjectReference->cFormType == DOOR_ID)
 	{
 	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apRef, aiFilterData, u102 >> 0xe);
 	if (teleport)
@@ -10958,10 +10960,10 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arEvt + 0x4);
     localState1.value2 = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     if (value2 == 0) {
-        return 0;
+        return Continue;
     }
     ProcessLists_ForHighProcessArray_RandomDialogueStoryEventProcessor(value2, reinterpret_cast<uintptr_t>(&localState1));
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140e6d370  shared/ai/ActorValue.h:221

@@ -442,7 +442,7 @@ void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds
 uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(CollectionAt128* object, ForwardedItem** item)
 {
     HUDModes_OnHUDModesChanged(object->collection, *item);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a49680  bsmain/BSQueuedResourceCollection.h:216

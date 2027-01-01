@@ -33,6 +33,9 @@
 #include "types/TESPackage.h"
 #include "types/TESCustomPackageData.h"
 #include "enums/BSContainer.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x14071fe20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -472,7 +475,7 @@ void TESCustomPackageData::InitItem(TESForm* apOwner)
         uint32_t uid = (uint32_t)(uintptr_t)pparentFormID;
         TESForm::AddCompileIndex(uid, apOwner->GetFile(-1));
         TESForm* pForm = TESForm::GetFormByNumericID(uid);
-        if (pForm && pForm->cFormType == 0x52 && ((TESPackage*)pForm)->PackData.cPackType == 0x13) {
+        if (pForm && pForm->cFormType == PACK_ID && ((TESPackage*)pForm)->PackData.cPackType == PTYPE_TEMPLATE) {
             TESCustomPackageData* pParentData = ((TESPackage*)pForm)->GetCustomPackageData();
             if (pParentData) {
                 pTemplateParent = (TESPackage*)pForm;
@@ -1654,7 +1657,7 @@ void TESCustomPackageData::InitWaitForDialoguePackageData()
     BGSPackageDataLocation* pLocationData = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
     void* pMemory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
     PackageLocation* pLocation = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
-    pLocation->SetLocType((PACK_LOC_TYPE)2);
+    pLocation->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
     pLocationData->pLocation = pLocation;
     Data.DeleteData();
     Data.Add(pValue, 0);
@@ -2042,7 +2045,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
 
     PackageDataTarget* pTargetData = static_cast<PackageDataTarget*>(CreatePackageData(kPackageDataRef2TypeName_2));
     PackageTarget* pTarget = pTargetData->pTarget;
-    pTarget->SetTargType((PACK_TARG_TYPE)0);
+    pTarget->SetTargType((PACK_TARG_TYPE)PTT_REFERENCE);
     pTarget->SetTargReference(arLeader.GetHandle());
     Data.Add(pTargetData, 0xFF);
 
@@ -2051,7 +2054,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(Actor& arLeader, const IP
         AIProcess* pproc = arLeader.pCurrentProcess;
         if (pproc) {
             TESPackage* pPackage = pproc->GetPackageThatIsRunning();
-            if (pPackage && pPackage->PackData.cPackType == 0x12) {
+            if (pPackage && pPackage->PackData.cPackType == PTYPE_CUSTOM) {
                 ActorPackageData* pInstance = pproc->GetInstanceDataThatIsRunning();
                 AIWorldLocationContext locContext;
                 locContext.pActor = &arLeader;

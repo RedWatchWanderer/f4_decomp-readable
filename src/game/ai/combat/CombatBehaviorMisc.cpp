@@ -267,7 +267,7 @@ uint8_t * CombatBehaviorTrackTarget_ctor(uint8_t *self,float afMaxDistance,bool 
     }
     w_this_00.v = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x48, 0, false)));
     if (w_this_00.v != (uint8_t *)0x0) {
-        v2 = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),2, afMaxDistance,abTrackLastSeen);
+        v2 = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),CombatAimController::LOW, afMaxDistance,abTrackLastSeen);
     }
     v1 = *(int64_t **)self;
     if (v1 != v2) {
@@ -392,7 +392,7 @@ uint8_t * CombatBehaviorWatchTarget_ctor(uint8_t *self,float afTime,float afMaxD
     }
     w_this_00.v = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x48, 0, false)));
     if (w_this_00.v != (uint8_t *)0x0) {
-        v2 = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),2, afMaxDistance,abWatchLastSeen);
+        v2 = (int64_t *) CombatTrackTargetAimController_ctor (w_this_00.v,acc_0x68_0((uint8_t *)(*(int64_t *)(CombatBehaviorController_pCurrentThread + 0x158))),CombatAimController::LOW, afMaxDistance,abWatchLastSeen);
     }
     spAimController_m_pObject2 = *(int64_t * *)&((fields::CombatBehaviorWatchTarget *)self)->spAimController_m_pObject;
     if (spAimController_m_pObject2 != v2) {
@@ -1652,7 +1652,7 @@ public:
     char unknown008[0xc];
     int32_t eState;
 
-    bool IsDone() const { return eState == 6; }
+    bool IsDone() const { return eState == ::CombatPath::FAILED; }
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
@@ -1909,7 +1909,7 @@ public:
     char unknown008[0xc];
     int32_t eState;
 
-    bool IsDone() const { return eState == 6; }
+    bool IsDone() const { return eState == ::CombatPath::FAILED; }
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 

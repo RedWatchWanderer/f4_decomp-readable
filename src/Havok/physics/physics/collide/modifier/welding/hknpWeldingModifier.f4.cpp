@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpWeldingUtil.h"
 
 // @f4 0x141780250  Havok/physics/physics/collide/modifier/welding/hknpWeldingModifier.cpp:312
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -463,7 +464,7 @@ inline bool setupBodyA(const void* solverInfo, const hknpCdBody& cdBodyA, const 
                               const hkSimdFloat32& accuracy, hkcdVertex* vertices, MotionWeldConfig& config)
 {
     VertexBuffer vertexBufferA = { vertices, 256 };
-    return setupMotionWeldConfigBodyA(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, config).m_enum == 0;
+    return setupMotionWeldConfigBodyA(solverInfo, cdBodyA, cdBodyB, accuracy, &vertexBufferA, config).m_enum == HK_SUCCESS;
 }
 
 class hknpMotionWeldingModifier
@@ -501,11 +502,11 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
                 hknpManifold& manifold = manifolds[i];
                 hkSimdFloat32 distance; distance.setFromFloat(manifold.m_distance);
 
-                if (hknpWeldingUtil_setupMotionWeldConfigBodyB(cdBodyA, cdBodyB, manifold, accuracy, &config, vertexBufferB.m_data, &leafShapeCollector) == 0)
+                if (hknpWeldingUtil_setupMotionWeldConfigBodyB(cdBodyA, cdBodyB, manifold, accuracy, &config, vertexBufferB.m_data, &leafShapeCollector) == hknpWeldingUtil::SUCCESS)
                 {
                     hkVector4f weldedNormal = manifold.m_normal;
                     hkResult result = hkcdWeldingUtil_motionWeldCvxVsCvx(config, manifold.m_collisionCache->m_gskCache, &weldedNormal);
-                    if (result.m_enum == 0)
+                    if (result.m_enum == HK_SUCCESS)
                     {
                         hkVector4f minDistance = g_vectorfConstants_33_m128_f32_0;
                         hkVector4f radius; radius.setAll(cdBodyA.m_shape->m_convexRadius);
@@ -538,7 +539,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
 
                 if (distance.isGreater(accuracy * g_vectorfConstants_18_m128_f32_0))
                 {
-                    manifold.m_manifoldType = 2;
+                    manifold.m_manifoldType = hknpManifoldBase::TYPE_TOI;
                 }
             }
         }

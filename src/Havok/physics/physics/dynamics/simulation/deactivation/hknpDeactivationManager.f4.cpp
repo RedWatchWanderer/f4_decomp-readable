@@ -14,6 +14,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "types/hknpBodyIdPair.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141754ff0  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:96
 namespace ns_hknpDeactivationManager_dtor {
@@ -142,7 +143,7 @@ struct hknpEventDispatcher {
       unsigned short index = m_bodyToEntryMap[id.value()];
       while (index != 0xffff) {
         const Entry &entry = m_entryPool[index];
-        if (entry.m_eventType == 11)
+        if (entry.m_eventType == hknpEventType::BODY_ACTIVATION)
           return (entry.m_signal & ~size_t(3)) != 0;
         index = entry.m_nextEntry;
       }

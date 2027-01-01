@@ -309,7 +309,7 @@ bool Workshop::RequestRepairItem(const ContextData& arContext) {
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hPlacementItem, spref);
     if (ItemNeedsRepair(spref.m_pObject)) {
         TESObjectREFR* pRef = spref.m_pObject;
-        Actor* pActor = (pRef->cFormType == 0x41) ? reinterpret_cast<Actor*>(pRef) : 0;
+        Actor* pActor = (pRef->cFormType == ACHR_ID) ? reinterpret_cast<Actor*>(pRef) : 0;
         TESForm* pBase;
         if (pActor)
             pBase = static_cast<TESForm*>(ResolveExtraOrBaseReferenceData(pRef));

@@ -39,6 +39,7 @@
 #include "types/ImageSpaceEffectScalableAmbientObscuranceCS.h"
 #include "enums/BSContainer.h"
 #include "shared/BSSystemFile.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x140549c10
 namespace ns_BSScrapArray_BSScript_Variable_dtor {
@@ -2096,7 +2097,7 @@ extern "C" {
 int32_t ClearDetectionStateFunctor_operator_call(void* param_rdi, void* param_rsi, void** arspKnowledge)
 {
     ActorKnowledge_ClearDetectionState(*arspKnowledge);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14054bbd0  shared/formcomponents/TESForm.h:323
@@ -5135,7 +5136,7 @@ TaggedValue BSScript_TypeTraits_bool_CreateVarFromValue(bool akValue) {
     TaggedValue result;
     result.tag = tag;
     result.data = 0;
-    if (BSScript_TypeInfo_GetRawType() == 5) {
+    if (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::BOOL) {
         result.data = akValue != false;
     }
     return result;
@@ -5747,7 +5748,7 @@ struct Variable
 
 void Variable::BSScript_Variable_FromFloat(float afValue)
 {
-    if (BSScript_TypeInfo_GetRawType(this) == 4)
+    if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::FLOAT)
         VarType = *(uint32_t*)&afValue;
 }
 }   // namespace ns_BSScript_Variable_FromFloat
@@ -5758,7 +5759,7 @@ int BSScript_TypeInfo_GetRawType(void*);
 
 void BSScript_Variable_FromInt(void* apArg1, uint32_t aiValue)
 {
-    if (BSScript_TypeInfo_GetRawType(apArg1) == 3) {
+    if (BSScript_TypeInfo_GetRawType(apArg1) == BSScript::TypeInfo_RawType::INT) {
         *(uint64_t*)((uint8_t*)apArg1 + 8) = aiValue;
     }
 }

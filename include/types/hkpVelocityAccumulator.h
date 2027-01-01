@@ -11,6 +11,22 @@ class hkVector4f;
 class hkpVelocityAccumulator
 {
 public:
+    // src: PC_PDB_2019
+    enum hkpAccumulatorType
+    {
+        HK_RIGID_BODY,
+        HK_KEYFRAMED_RIGID_BODY,
+        HK_NO_GRAVITY_RIGID_BODY,
+        HK_END,
+    };
+
+    // src: PC_PDB_2019
+    enum hkpAccumulatorContext
+    {
+        ACCUMULATOR_CONTEXT_BUILD_JACOBIANS,
+        ACCUMULATOR_CONTEXT_SOLVER,
+    };
+
     void setCenterOfMassInWorld(const hkVector4f &);
     const hkVector4f &getCenterOfMassInWorld() const;
     void setCoreFromWorldMatrix(const hkMatrix3f &);

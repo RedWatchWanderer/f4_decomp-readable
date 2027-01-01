@@ -5,6 +5,8 @@
 #include <windows.h>
 #include <string.h>
 #include "shared/Matrix3x4.h"
+#include "enums/Scaleform_Render_ImageFormat.h"
+#include "types/Scaleform_Render_ImageBase.h"
 
 // @f4 0x142366790  Scaleform/kernel/SF_RefCount.h:397
 namespace ns_Scaleform_Ptr_Scaleform_Render_GradientData_ctor_Render_Gradients {
@@ -699,7 +701,7 @@ float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->m_va
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetFormat()
 {
-    return 0x1;
+    return Scaleform::Render::Image_R8G8B8A8;
 }
 
 // @f4 0x142367d20  Scaleform/render/Render_Gradients.h:94
@@ -808,7 +810,7 @@ unsigned int ByteAndValueKey::Scaleform_Render_GradientRecord_GetHashValue() con
 // Returns the fixed value 0x3; what the value means is not known yet.
 int Scaleform_Render_GradientImage_GetImageType()
 {
-    return 0x3;
+    return Scaleform::Render::ImageBase::Type_GradientImage;
 }
 
 // @f4 0x142367db0  Scaleform/render/Render_Gradients.h:163

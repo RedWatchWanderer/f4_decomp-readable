@@ -47,6 +47,7 @@
 #include "enums/BSContainer.h"
 #include "enums/TESQuestEvent.h"
 #include "enums/bnet_EventLogType.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x140c35120  game/interface/PipboyQuestData.cpp:161
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -245,7 +246,7 @@ void PipboyQuestData::Populate(bool)
         TESQuest* pQuest = objInst.pObjective->pOwnerQuest;  // Q14: the objective's owner quest, kept for the bytes (the PDB lists no such local); 472 B with it, 476 B reading it through the objective at each use
         if (QuestMenuUtils::IsValidForJournal(objInst))
         {
-            if (pQuest && pQuest->data_ucQuestType == 6)
+            if (pQuest && pQuest->data_ucQuestType == QTYPE_MISCELLANEOUS)
             {
                 bHasMisc = true;
             }
@@ -750,7 +751,7 @@ PipboyObject* PipboyQuestData::GenerateMiscQuest()
         if (QuestMenuUtils::IsValidForJournal(objective))
         {
             TESQuest* quest = objective.QOwner();
-            if ((!quest && objective.QInstanceID() == 0) || quest->data.ucQuestType == 6)
+            if ((!quest && objective.QInstanceID() == 0) || quest->data.ucQuestType == QTYPE_MISCELLANEOUS)
                 AddObjectiveToQuest(objective, objectivesArray);
         }
     }
@@ -1304,7 +1305,7 @@ class PipboyQuestData {
                              PipboyObject *apQuestStructure);
   static QuestKey Key(const BGSInstancedQuestObjective *objective) {
     return objective && objective->pObjective->pOwnerQuest &&
-                   objective->pObjective->pOwnerQuest->ucQuestType == 6
+                   objective->pObjective->pOwnerQuest->ucQuestType == QTYPE_MISCELLANEOUS
                ? PipboyQuestData_MiscQuestKeySC
                : QuestKey(objective->pObjective->pOwnerQuest,
                           objective->uiInstanceID);
@@ -1553,7 +1554,7 @@ extern "C" {
 static inline bool IsMiscObjective(const BGSInstancedQuestObjective* apObjective) {
     return apObjective &&
            apObjective->pObjective->pOwnerQuest &&
-           apObjective->pObjective->pOwnerQuest->data.ucQuestType == 6;
+           apObjective->pObjective->pOwnerQuest->data.ucQuestType == QTYPE_MISCELLANEOUS;
 }
 
 // src: PC_PDB_2019 0x140c37790

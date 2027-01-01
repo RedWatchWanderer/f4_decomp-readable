@@ -224,7 +224,7 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 BSSimpleList<Crime*>* ProcessLists::RemoveCrimesForYieldCheck(float afTime)

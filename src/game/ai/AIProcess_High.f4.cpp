@@ -112,6 +112,9 @@
 #include "enums/PackageNS.h"
 #include "types/BGSHeadPart.h"
 #include "types/PlayerCharacter.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/SIT_SLEEP_STATE.h"
+#include "types/CombatSearchLocation.h"
 
 // @f4 0x140e34e60  game/ai/AIProcess_High.cpp:11206
 namespace ns_AIProcess_MoveToMiddleHigh {
@@ -1404,9 +1407,9 @@ __forceinline bool CanPlayIdle(AIProcess *process, Actor *actor) {
   if (manager->IsReferenceInSynchronizedScene(actor->GetHandle()))
     return false;
   switch (actor->state.GetSitSleepState()) {
-  case 0:
+  case SIT_SLEEP_NORMAL:
   case 3:
-  case 7:
+  case SIT_SLEEP_IS_SLEEPING:
     break;
   default:
     return false;
@@ -1468,7 +1471,7 @@ void AIProcess::RandomlyPlaySpecialIdles(Actor* apActor) {
       !apActor->Get3D() || (apActor->nVisFlags & 7) != 7) return;
   unsigned furniture;
   if ((!apActor->state.GetSitSleepState() && *AIProcess_GetCurrentFurniture(this, &furniture) != BSUntypedPointerHandle_21_5_hNull) ||
-      apActor->state.GetSitSleepState() == 7 ||
+      apActor->state.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING ||
       (apActor == pPlayer_2 && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1))) return;
   if (!(S35_AIProcess_High & 1)) {
     S35_AIProcess_High |= 1;
@@ -2619,7 +2622,7 @@ bool AIProcess::ProcessGreet(Actor *apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBT
       Actor *pTargetActor = 0;
       if (apTarget) {
         apActor->hDialogueTarget = GetHandle(apTarget);
-        if (apTarget->cFormType == 0x41)
+        if (apTarget->cFormType == ACHR_ID)
           pTargetActor = static_cast<Actor *>(apTarget);
       }
       bResult = ProcessGreet_High(apActor, pinfo->pParentTopic, pinfo, abForceSub, abStop, abQue,
@@ -3207,7 +3210,7 @@ void AIProcess::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
         if (!spoccupiedFurniture && pactor && pactor->nInteractingState)
         {
-            SetSitSleepState(pactor, static_cast<SIT_SLEEP_STATE>(0));
+            SetSitSleepState(pactor, static_cast<SIT_SLEEP_STATE>(SIT_SLEEP_NORMAL));
             pMiddleHigh->bUnknown4b9 = true;
             if (pactor == pPlayer_2)
                 pPlayer_2->fUnknownBC0 = 0.0f;
@@ -5184,7 +5187,7 @@ void AIProcess::SetFaceGenLoadPending(void* apData)
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);
     if (spref) {
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : nullptr;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : nullptr;
         if (pActor && pActor->pCurrentProcess && pActor->pCurrentProcess->pHigh) {
             pActor->pCurrentProcess->pHigh->bFaceGenLoadPending = true;
         }
@@ -6083,7 +6086,7 @@ public:
   virtual void Ref247(); virtual void Ref248(); virtual void Ref249(); virtual void Ref250(); virtual void Ref251(); virtual void Ref252();
   virtual void Ref253();
   virtual bool IsInCombat() const;
-  Actor *AsActor() { return cFormType == 0x41 ? (Actor *)this : 0; }
+  Actor *AsActor() { return cFormType == ACHR_ID ? (Actor *)this : 0; }
 };
 class Actor : public TESObjectREFR {};
 class ProcessLists {
@@ -6257,7 +6260,7 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
     TESForm *pObject = rItem.pObject;
     if (spref) {
       bool badd = true;
-      if (pObject->cFormType != 0x2d) {
+      if (pObject->cFormType != NPC__ID) {
         if (TESObjectREFR_IsAnOwner(spref, arResults.pRef, true, false) && !spref->AsActor()) {
           rItem.iDistance = (int)TESObjectREFR_GetDistanceFromReference(arResults.pRef, spref, false, false);
         } else {
@@ -6269,12 +6272,12 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
             spbuyactor = spref->AsActor();
           } else {
             TESForm *pOwner = TESObjectREFR_GetOwner(spref);
-            if (pOwner && pOwner->cFormType == 0x2d)
+            if (pOwner && pOwner->cFormType == NPC__ID)
               spbuyactor = BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh((TESNPC *)pOwner, false).get();
           }
           if (spbuyactor && !spbuyactor->IsDead(false)) {
             if (bBuy && Actor_CalculateSellsBuysObject(spbuyactor, (TESBoundObject *)pObject, false, false, false, false) &&
-                (TESPackage_GetObjectTypeFromForm(pObject) == 15 ||
+                (TESPackage_GetObjectTypeFromForm(pObject) == POTYPE_FOOD ||
                  (int)TESObjectREFR_GetGoldAmount(arResults.pRef) >=
                      TESValueForm_GetFormValue(rItem.pObject, rItem.pExtra ? ExtraDataList_GetInstanceData(rItem.pExtra) : 0))) {
               if (!arResults.pRef->IsInCombat()) {
@@ -6564,7 +6567,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
       pHigh->pCrimeToReactTo->GetCrimeTarget(), sptarget);
   Actor *pTargetActor = 0;
-  if (sptarget && sptarget->cFormType == 0x41)
+  if (sptarget && sptarget->cFormType == ACHR_ID)
     pTargetActor = static_cast<Actor *>(sptarget.m_pObject);
   bool bDone = false;
   if (spcriminal && Actor_RequestDetectionLevel(apActor, spcriminal, DETECTION_PRIORITY_NORMAL) > 0 && pFaction &&
@@ -6647,7 +6650,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
       AIProcess_EnterCombat(apActor->pCurrentProcess, apActor, spcriminal, 0);
       if (apActor->pCombatController) {
         CombatGroup *pGroup = apActor->pCombatController->pCombatGroup;
-        CombatGroup_AddSearchLocation(pGroup, spcriminal, spcriminal->GetWorldLocation(), 2,
+        CombatGroup_AddSearchLocation(pGroup, spcriminal, spcriminal->GetWorldLocation(), CombatSearchLocation::DETECTION_EVENT,
                       0.0f, -3.402823466e+38f);
       }
       if (pHigh->pCrimeToReactTo->ecrime == PackageNS::CRIME_TYPE_MURDER)
@@ -6659,7 +6662,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
                pHigh->pCrimeToReactTo->iNumberComments <
                    iCrimeCommentNumber.uValue.i) {
       Actor_SayCrimeDialogue(apActor, pHigh->pCrimeToReactTo->ecrime, spcriminal,
-                    sptarget, 0x33);
+                    sptarget, DST_COMBAT_MURDER);
       ++pHigh->pCrimeToReactTo->iNumberComments;
     }
   }
@@ -9735,7 +9738,7 @@ namespace
         bool bSubgraphsRequested = bWeaponSubGraphRequested || bDefaultSubGraphRequested; // Q14: whether either subgraph was requested, kept for the bytes (the PDB lists no such local); with the flag removed and the return written directly it is 352 B against 351 B
 
         const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& rhOccupiedFurniture =
-            ((arActorC.eModelState != 1 || (pSaveLoadGame && (((pSaveLoadGame->iGlobalFlags >> 1) & 1) ? true : false))) && arActorC.nInteractingState != 0)
+            ((arActorC.eModelState != MODEL_STATE_QUEUED || (pSaveLoadGame && (((pSaveLoadGame->iGlobalFlags >> 1) & 1) ? true : false))) && arActorC.nInteractingState != 0)
                 ? arMiddleHigh.hOccupiedFurniture
                 : BSUntypedPointerHandle_21_5_hNull;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOccupiedFurniture = rhOccupiedFurniture; // Q14: copy of the chosen furniture handle, kept for the bytes (the PDB lists no such local); without the reference and copy, the wrapper construction is 333 B and the direct lookup call 332 B, neither matches

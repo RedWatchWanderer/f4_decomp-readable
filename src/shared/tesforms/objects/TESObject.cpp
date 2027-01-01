@@ -44,6 +44,8 @@
 #include "types/BGSSoundTagComponent.h"
 #include "enums/BSContainer.h"
 #include "enums/COMMAND_REFUSAL_TYPE.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x1403234d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1851,7 +1853,7 @@ uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* ap
     {
         if (afMoralityMult > 2.0f)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(apActor->pCurrentProcess, apActor, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, nullptr, 0, 0, 1, 0);
             return COMMAND_REFUSAL_MORAL;
         }
     }

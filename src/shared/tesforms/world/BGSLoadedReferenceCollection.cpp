@@ -671,7 +671,7 @@ void BGSLoadedReferenceCollection::AddReference(TESObjectREFR* apRef)
         LoadedReferenceMap_AddReference(&MovableStaticsMap, apRef);
     }
 
-    TESObjectREFR* pActor = apRef->cFormType == 0x41 ? apRef : nullptr; // kACHR
+    TESObjectREFR* pActor = apRef->cFormType == ACHR_ID ? apRef : nullptr; // kACHR
     unsigned char inGameFlags = (unsigned char)(apRef->sInGameFormFlags.flags >> 5);
     if (pActor == nullptr && (inGameFlags & 1) != 0)
         LoadedReferenceMap_AddReference(&AttractionMap, apRef);

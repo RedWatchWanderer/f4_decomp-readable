@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiTransform.h"
 #include <xmmintrin.h>
+#include "enums/EXTRA_DATA_TYPE.h"
 
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
@@ -104,7 +105,7 @@ public:
   void SetSavedHavokData(const BGSLoadGameSubBuffer &arBuffer);
   ExtraSavedHavokData *GetSavedHavokData() {
     BSAutoReadLock lock(&ExtraRWLock);
-    return static_cast<ExtraSavedHavokData *>(ExtraData.GetExtraData(0x3c));
+    return static_cast<ExtraSavedHavokData *>(ExtraData.GetExtraData(EXTRA_SAVED_HAVOK_DATA));
   }
   void *refCount;
   BaseExtraList ExtraData;

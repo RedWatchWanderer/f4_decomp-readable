@@ -310,7 +310,7 @@ hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_hkFinishLoadedObjectFlag(hkb
     hkbNode_ctor_hkFinishLoadedObjectFlag(self, flag);
     self->vtable = hkbEventDrivenModifier_vftable;
     if (flag.flag != 0)
-        self->m_type = 0x4b;
+        self->m_type = HKB_NODE_TYPE_EVENT_DRIVEN_MODIFIER;
     self->m_userData |= 1;
     return self;
 }

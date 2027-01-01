@@ -37,6 +37,7 @@
 #include "types/BGSKeywordForm.h"
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x14031f9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -1494,7 +1495,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectLIGH factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectLIGHFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x22);
+    return static_cast<ENUM_FORM_ID>(LIGH_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_GetFormID
 
@@ -1610,7 +1611,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectLIGH factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectLIGHFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_GetObjectCategory
 

@@ -68,7 +68,7 @@ public:
 };
 
 void TESFile::StartAndEndGroupsForForm(TESForm* apForm) {
-    if (!apForm || apForm->cFormType == 1) {
+    if (!apForm || apForm->cFormType == TES4_ID) {
         return;
     }
 

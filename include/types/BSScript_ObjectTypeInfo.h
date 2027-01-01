@@ -8,6 +8,14 @@ namespace BSScript {
 class ObjectTypeInfo : public BSScript::IComplexType
 {
 public:
+    // src: PC_PDB_2019
+    enum ParentTraversalOrder
+    {
+        PARENTS_FIRST,
+        THIS_TYPE_ONLY,
+        PARENTS_LAST,
+    };
+
     virtual ~ObjectTypeInfo();
 };
 }   // namespace BSScript

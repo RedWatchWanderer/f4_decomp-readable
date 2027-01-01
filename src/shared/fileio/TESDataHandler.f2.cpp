@@ -117,7 +117,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceInLoadedArea(TESBoundObject* apOb
             if (distance > 0.0f) {
                 if (distance > 2048.0f) distance = 2048.0f;
                 if (!apAddPrimitive) {
-                    if (apObject->cFormType != 0x22) {
+                    if (apObject->cFormType != LIGH_ID) {
                         NiPoint3_Unitize(&dir);
                         loc += dir * distance;
                     }

@@ -4,6 +4,8 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "hkbContext.h"
+#include "enums/hkbNodeType.h"
+#include "types/hkaAnimatedReferenceFrame.h"
 
 // @f4 0x1419b11b0  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:66
 namespace ns_hkbParametricMotionGenerator_dtor {
@@ -214,7 +216,7 @@ void hkbParametricMotionGenerator::precompute(const hkbContext &context) {
   hkVector4f motionParam;
   for (int i = 0; i < numGenerators; i++) {
     hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(m_generators[i].val());
-    if (clip->m_type == 4) {
+    if (clip->m_type == HKB_NODE_TYPE_CLIP_GENERATOR) {
       bool activated = false;
       if (clip->m_binding == 0) {
         clip->activateNT(context);
@@ -223,7 +225,7 @@ void hkbParametricMotionGenerator::precompute(const hkbContext &context) {
       hkaAnimation *animation = clip->m_animationControl->m_binding->m_animation;
       m_clipDurations[i].setFromFloat(animation->m_duration);
       hkaAnimatedReferenceFrame *frame = animation->m_extractedMotion;
-      if (frame && frame->m_frameType == 2) {
+      if (frame && frame->m_frameType == ::hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC) {
         frame->getMotionNT(motionParam);
         hkVector4f &point = samplePoints.expandOne();
         point.setZero();

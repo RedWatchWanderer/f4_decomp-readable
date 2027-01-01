@@ -45,6 +45,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140709450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureUseIdleMarker_lambda_3917b636_operator_call {
@@ -621,12 +622,12 @@ void BGSProcedureUseIdleMarkerExecState::Process(BGSProcessContext& arContext)
     {
         switch (Actor_GetProcessLevel(ractor))
         {
-        case 0:
-        case 1:
+        case PROCESS_TYPE_HIGH:
+        case PROCESS_TYPE_MIDDLE_HIGH:
             BGSProcedureUseIdleMarkerExecState_ProcessHigh(this, arContext);
             break;
-        case 2:
-        case 3:
+        case PROCESS_TYPE_MIDDLE_LOW:
+        case PROCESS_TYPE_LOW:
             BGSProcedureUseIdleMarkerExecState_ProcessLow(this, arContext);
             break;
         }
@@ -754,7 +755,7 @@ int BGSProcedureUseIdleMarkerExecState::ProcessEvent(TESPickNewIdleEvent* arEvt,
             float gameTime;
                     if (sptarget.ptr && nextTime > -FLT_MAX && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
             {
-                TESObjectREFR* furniture = markerRef->cFormType == 0x41 ? markerRef : 0;
+                TESObjectREFR* furniture = markerRef->cFormType == ACHR_ID ? markerRef : 0;
                 if (furniture)
                 {
                     float idleMarkTimer = sptarget.ptr->data_pObjectReference ? sptarget.ptr->data_pObjectReference->delay : 0.0f;

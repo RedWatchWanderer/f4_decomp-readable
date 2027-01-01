@@ -24,6 +24,9 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141474910  game/script/eventhandlers/BGSGameScriptTrackedStatsEventHandler.cpp:228
 namespace ns_GameScript_TrackedStatsEventHandler_ctor {
@@ -644,7 +647,7 @@ void __fastcall TrackedStatsEventHandler::DumpEventInformationToLog(void* apLine
         fn.vft = &BSScript_Internal_CachedErrorMessageImpl_lambda_1a42f860_vftable;
         fn.pArg = &argCopy;
         BSFixedString_ctor(&fn.f10);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &fn, 0);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &fn, BSScript::ErrorLogger::ERR_INFO);
         BSFixedString_dtor(&fn.f10);
         BSScript_ICachedErrorMessage_dtor(&fn);
     }
@@ -718,7 +721,7 @@ bool PackStruct(const Src& src, VarArray& outArr) {
     {
         uint32_t v1 = src.f1;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v1;
         }
         tmp.Swap(outArr.data[1]);
@@ -989,7 +992,7 @@ void StatsEventList::DumpEventInformationToLog(void* apLinePrefix, void* apEvent
                     msg.capture = &msg.linePrefix;
                     msg.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_cfe91902_vftable;
                     BSFixedString_ctor(&msg.fixedString);
-                    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &msg, 0);
+                    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(arLogger, &msg, BSScript::ErrorLogger::ERR_INFO);
                     BSFixedString_dtor(&msg.fixedString);
                     BSScript_ICachedErrorMessage_dtor(&msg);
                 }
@@ -1304,7 +1307,7 @@ int BSStorage_ReadString_BSFixedString(void* object, void* value, void* extra);
 bool BGSGameScriptTrackedStatsEventHandler_lambda_fc3b54f9_operator_call(Holder* holder, void* aString, bool* arDataValid)
 {
     *arDataValid = true;
-    return BSStorage_ReadString_BSFixedString(holder->object, aString, 0) == 0;
+    return BSStorage_ReadString_BSFixedString(holder->object, aString, 0) == BSStorageDefs::NONE;
 }
 }   // namespace ns_BGSGameScriptTrackedStatsEventHandler_lambda_fc3b54f9_operator_call
 

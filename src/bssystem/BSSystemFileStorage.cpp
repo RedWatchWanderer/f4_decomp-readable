@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include "types/BSStorage.h"
 #include "shared/BSSystemFile.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141b62a60  bssystem/BSSystemFileStorage.cpp:31
 namespace ns_BSSystemFileStorage_ctor {
@@ -279,10 +280,10 @@ uint32_t FileStorage::Write(uint64_t size, const void* buf)
             size -= done;
         }
         if (!ok || hitEOF)
-            return 1;
-        return 0;
+            return BSStorageDefs::FAILED;
+        return BSStorageDefs::NONE;
     }
-    return 2;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 
 // @f4 0x141b62df0

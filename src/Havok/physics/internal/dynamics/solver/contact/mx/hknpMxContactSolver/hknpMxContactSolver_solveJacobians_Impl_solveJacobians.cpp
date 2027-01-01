@@ -506,7 +506,7 @@ struct hknpContactSolverEvent : hknpBinaryBodyEvent {
         : hknpBinaryBodyEvent(hknpEventType::CONTACT_IMPULSE_CLIPPED, a, b, sizeof(*this)) {
         m_contactJacobian = jac;
         m_manifoldIndex = lane;
-        m_contactSolverType = 1;
+        m_contactSolverType = hknpContactSolverType::MX;
     }
 };
 
@@ -578,7 +578,7 @@ static __forceinline void exportLane(const hknpSimulationThreadContext &tl, cons
                     event.m_primaryType = 2;
                     event.m_contactJacobian = callbackInput.m_contactJacobian;
                     event.m_manifoldIndex = static_cast<hkUint8>(callbackInput.m_manifoldIndex);
-                    event.m_contactSolverType = 1;
+                    event.m_contactSolverType = hknpContactSolverType::MX;
                     tl.m_commandWriter.val()->exec(event);
                 }
             }

@@ -20,6 +20,7 @@
 #include "types/hkbAnimationBindingSet.h"
 #include "types/hkbRagdollInterface.h"
 #include "types/hkbDockingTarget.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14187e160  Havok/behavior/behavior/character/hkbCharacter.cpp:141
 struct Owner
@@ -1405,7 +1406,7 @@ public:
     }
   }
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   int numPoseLocal() const {
     return hasTrack(2) ? m_tracks->m_trackHeaders[2].m_numData : 0;

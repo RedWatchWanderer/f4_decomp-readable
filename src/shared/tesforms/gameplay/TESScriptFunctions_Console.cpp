@@ -89,6 +89,12 @@
 #include "types/ActionInput.h"
 #include "types/BSTreeManager.h"
 #include "types/ConsoleData.h"
+#include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/RESET_3D_FLAGS.h"
+#include "enums/SHAPE_TYPES.h"
+#include "types/BSShaderProperty.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1405179d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -409,8 +415,8 @@ bool ToggleActorMode(void* apParameters, void* apCompiledParams, TESObjectREFR* 
             if (target) {
                 uint32_t etype = target->mode;
                 if (etype == 0)
-                    etype = 1;
-                else if (etype == 1)
+                    etype = ST_CONVEX;
+                else if (etype == ST_CONVEX)
                     etype = 0;
                 bhkCharacterController_SetShapeType(target, etype);
             }
@@ -1187,7 +1193,7 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character lighting is now OFF.");
     } else if (strcmp(input, "apply") == 0) {
         if (apRefObject && apRefObject->methods->get3D(apRefObject)) {
-            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), 28, true, false, 54);
+            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Added character lighting to %s (%s).",
                     apRefObject->methods->getEditorID(apRefObject), apRefObject->data_pObjectReference->methods->getEditorID(apRefObject->data_pObjectReference));
@@ -1196,7 +1202,7 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
         }
     } else if (strcmp(input, "remove") == 0) {
         if (apRefObject && apRefObject->methods->get3D(apRefObject)) {
-            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), 28, false, false, 54);
+            BSShaderProperty_SetFlagRecurse(apRefObject->methods->get3D(apRefObject), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
             LightingConsole* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("Removed character lighting from %s (%s).",
                     apRefObject->methods->getEditorID(apRefObject), apRefObject->data_pObjectReference->methods->getEditorID(apRefObject->data_pObjectReference));
@@ -1212,10 +1218,10 @@ bool Script_CharacterLight(void* apParameters, void* apCompiledParams, TESObject
         BSShaderManager_St_CharacterLightParams_g = static_cast<float>(atof(param0));
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Changed character light FILL strength from %f to %f", previous, BSShaderManager_St_CharacterLightParams_g);
     } else if (strcmp(input, "fpon") == 0) {
-        BSShaderProperty_SetFlagRecurse(pPlayer_2->methods->get3DForView(pPlayer_2, true), 28, true, false, 54);
+        BSShaderProperty_SetFlagRecurse(pPlayer_2->methods->get3DForView(pPlayer_2, true), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character light ENABLED on player first person.");
     } else if (strcmp(input, "fpoff") == 0) {
-        BSShaderProperty_SetFlagRecurse(pPlayer_2->methods->get3DForView(pPlayer_2, true), 28, false, false, 54);
+        BSShaderProperty_SetFlagRecurse(pPlayer_2->methods->get3DForView(pPlayer_2, true), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, false, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Character light DISABLED on player first person.");
     }
     return true;
@@ -3048,7 +3054,7 @@ bool Cmd_PathToRef_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pref)) {
         return false;
     }
-    Actor* actor = apRefObject->cFormType == 0x41 ? static_cast<Actor*>(apRefObject) : NULL;
+    Actor* actor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor*>(apRefObject) : NULL;
     if (actor) {
         if (pref) {
             Actor_SetPathfindingGoal_TESObjectREFR(static_cast<Actor*>(apRefObject), pref, -1.0f, false);
@@ -3320,7 +3326,7 @@ bool Script::PickRefByIDFunction(const SCRIPT_PARAMETER* apParameters, const cha
         Script_PutNumericIDInFloat(refID, afReturnValue);
         TESObjectCELL* pparentcell = ppickref->pParentCell;
         if (pparentcell && pparentcell->IsCombinedObjectRef(*ppickref)) {
-            ExtraCombinedRefs* extra = static_cast<ExtraCombinedRefs*>(pparentcell->spExtraList->GetByType(197));
+            ExtraCombinedRefs* extra = static_cast<ExtraCombinedRefs*>(pparentcell->spExtraList->GetByType(EXTRA_CELL_COMBINEDREFS));
             const CombinedEntry* match = 0;
             if (extra) {
                 unsigned key = ppickref->iFormID;
@@ -4749,7 +4755,7 @@ bool Script::SpeakSoundFunction(const SCRIPT_PARAMETER* apParameters, const char
     if (actor == nullptr || actor->pCurrentProcess == nullptr)
         return false;
 
-    if (Actor_GetCurrentProcessType(actor) != 0)
+    if (Actor_GetCurrentProcessType(actor) != PROCESS_TYPE_HIGH)
         return false;
 
     BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&filename, "%s", input);
@@ -10904,7 +10910,7 @@ bool Script_ResetDialogueFlags(const SCRIPT_PARAMETER* apParameters, const char*
     TESObjectREFR** it = RefArrayBegin(allocator, count);
     TESObjectREFR** last = RefArrayEnd(allocator, count);
     for (; it != last; ++it) {
-        if (*it && ClearSayOnceFlagFunctor(*it) == 0)
+        if (*it && ClearSayOnceFlagFunctor(*it) == BSContainer::Stop)
             break;
     }
     return true;
@@ -12570,7 +12576,7 @@ bool Script::GetDistanceFromActorsPath(const SCRIPT_PARAMETER* apParameters, con
         TESObjectREFR* pTarget = ptargetRef;
         Actor* pActor = 0;
         if (pTarget)
-            pActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
+            pActor = pTarget->cFormType == ACHR_ID ? static_cast<Actor*>(pTarget) : 0;
         if (!pActor)
         {
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("GetDistanceFromActorsPath must have an actor as the target");
@@ -12937,7 +12943,7 @@ bool Script::SetNPCWeight(const SCRIPT_PARAMETER *apParameters, const char *apCo
   float fweight = 0.0f;
   if (ParseParameters(apParameters, apCompiledParams, aruiOffset, apRefObject, apContainer, apScript,
                        apScriptLocals, &fweight)) {
-    Actor *pActor = apRefObject->cFormType == 0x41 ? static_cast<Actor *>(apRefObject) : 0;
+    Actor *pActor = apRefObject->cFormType == ACHR_ID ? static_cast<Actor *>(apRefObject) : 0;
     if (pActor) {
       TESNPC *pNPC = pActor->GetNPC();
       if (pNPC) {
@@ -14075,7 +14081,7 @@ public:
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // The console's text log.  src: f4decomp_symbols.json (ConsoleLog::PrintLine)
@@ -14366,7 +14372,7 @@ class Actor : public TESObjectREFR {
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // src: f4decomp_symbols.json (ActorMediator::SetEventTraceActorID)
@@ -14541,7 +14547,7 @@ bool Cmd_AttachMod_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     }
     if (ref && *reinterpret_cast<void**>(reinterpret_cast<char*>(ref) + 0xE0) && pform) {
         ExtraDataList* extraList = *reinterpret_cast<ExtraDataList**>(reinterpret_cast<char*>(ref) + 0x100);
-        BSExtraData* instanceData = ExtraDataList_GetExtraData(extraList, 0x35);
+        BSExtraData* instanceData = ExtraDataList_GetExtraData(extraList, EXTRA_OBJECTINSTANCE);
         TESForm* objectMod = pform;
         if (reinterpret_cast<const uint8_t*>(objectMod)[0x1A] == 0x90) {
             if (uiattachIndex > 0xFF) {
@@ -15040,10 +15046,10 @@ bool Cmd_RemoveMod_Execute(const SCRIPT_PARAMETER* apParameters, const char* apC
     {
         void* pobj = *reinterpret_cast<void**>(reinterpret_cast<char*>(apRefObject) + 0xE0);
         if (pobj && pform) {
-            BSExtraData* instanceData = ExtraDataList_GetExtraData(ExtraListOf(apRefObject), 0x35);
+            BSExtraData* instanceData = ExtraDataList_GetExtraData(ExtraListOf(apRefObject), EXTRA_OBJECTINSTANCE);
             if (instanceData && reinterpret_cast<const uint8_t*>(pform)[0x1A] == 0x90) {
                 BGSObjectInstanceExtra_RemoveMod(instanceData, pform, 0xFF);
-                ExtraDataList_RemoveExtra_uchar(ExtraListOf(apRefObject), 0xBA);
+                ExtraDataList_RemoveExtra_uchar(ExtraListOf(apRefObject), EXTRA_INSTANCE_DATA);
                 ExtraDataList_CreateInstanceData(ExtraListOf(apRefObject), pobj, true);
                 if (AsActor(apRefObject)) {
                     reinterpret_cast<TESObjectREFRVirtuals119*>(apRefObject)->Set3DUpdateFlag(0x37);
@@ -15122,14 +15128,14 @@ bool SetOutfit_Execute(void* apParameters, void* apCompiledParams, ScriptOutfitA
         return false;
     BGSOutfit* newOutfit = pform;
     ScriptOutfitActor* actor = apRefObject->formType == 0x41 ? apRefObject : 0;
-    if (newOutfit && newOutfit->cFormType == 0x80 && actor) {
+    if (newOutfit && newOutfit->cFormType == OTFT_ID && actor) {
         TESNPC* npc = actor->baseNPC;
         TESObjectREFR_RemoveOutfitItems(actor, npc->pDefOutfit);
         TESNPC_SetDefaultOutfit(npc, newOutfit);
         TESObjectREFR_InitInventoryIfRequired(actor, 0);
         if (!actor->IsDisabled()) {
             TESObjectREFR_AddWornOutfit(actor, newOutfit, true);
-            AIProcess_Set3DUpdateFlag(actor->inventoryList, 0x20);
+            AIProcess_Set3DUpdateFlag(actor->inventoryList, RESET_SKELETON);
             Actor_Reset3D(actor, 0, 0, true, 0);
         }
     }
@@ -15420,7 +15426,7 @@ class TESObjectCELL {
 public:
   char cellData[0x44];
   unsigned char cCellState;
-  bool IsAttached() const { return cCellState == 8; }
+  bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
   int ForEachReference(ResetContainerFunctor &arFunctor);
 };
 

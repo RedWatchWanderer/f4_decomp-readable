@@ -487,7 +487,7 @@ uint32_t NiFloatInterpolator::NiFloatInterpolator_GetKeyType(uint16_t usChannel)
 // Virtual function slot 63 of the NiFloatInterpolator vtable (RTTI): returns zero.
 int NiFloatInterpolator_GetKeyContent()
 {
-    return 0;
+    return NiAnimationKey::FLOATKEY;
 }
 
 // @f4 0x141c1e0f0  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:75

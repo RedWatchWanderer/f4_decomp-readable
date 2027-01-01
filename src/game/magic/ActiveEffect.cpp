@@ -1082,7 +1082,7 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
     apSaveGameBuffer->SaveData(&fElapsedSeconds, sizeof(float));
     apSaveGameBuffer->SaveData(&fMagnitude, sizeof(float));
     apSaveGameBuffer->SaveData(&fDuration, sizeof(float));
-    unsigned uisaveFlags = uiFlags & ~0xc00u;
+    unsigned uisaveFlags = uiFlags & ~(::ActiveEffect::IS_PEAK_LIST_HEAD | ::ActiveEffect::IS_PEAK_OVERRIDE);
     apSaveGameBuffer->SaveData(&uisaveFlags, sizeof(uisaveFlags));
     unsigned handle = hCaster;
     Actor *resolved = 0;
@@ -1846,7 +1846,7 @@ public:
 
 bool ActiveEffect::CanFinish() const
 {
-    if (!(uiFlags & 0x60) || !IsBitClear(15) || pSpell->MagicItem_IsPermanent())
+    if (!(uiFlags & (::ActiveEffect::DEFERRED_SOUND | ::ActiveEffect::DEFERRED_HITEFFECT)) || !IsBitClear(15) || pSpell->MagicItem_IsPermanent())
         return true;
     return false;
 }
@@ -3156,7 +3156,7 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** ars
     apMatcher->bMatched = pEffect && pEffect->IsActive() &&
         (pEffect->pRef == apMatcher->pTarget ||
          (pEffect->pRef->GetSpellType() == 7 && (*arspEffect)->pRef->pOwner == apMatcher->pOwner));
-    return apMatcher->bMatched ? 0 : 1;
+    return apMatcher->bMatched ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_FindAppropriateDisplaceEffect_operator_call
 
@@ -3166,7 +3166,7 @@ uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arHitEffect)
 {
     *((arHitEffect + 0x40)) = 0x1;
     *reinterpret_cast<char**>((arHitEffect + 0x30)) = 0;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c51e10

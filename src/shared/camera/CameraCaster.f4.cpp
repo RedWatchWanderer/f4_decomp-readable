@@ -14,6 +14,7 @@
 #include "hkcdRay.h"
 #include "shared/hknpCollisionQueryContext.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140823860  shared/camera/CameraCaster.cpp:356
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -105,7 +106,7 @@ public:
         m_properties = 0;
         m_flags = 0x111;
         m_numShapeKeyBits = 0;
-        m_dispatchType = 1;
+        m_dispatchType = hknpCollisionDispatchType::CONVEX;
         m_userData = 0;
         m_convexRadius = radius;
     }
@@ -298,7 +299,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e+38f;

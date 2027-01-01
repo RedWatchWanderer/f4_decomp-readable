@@ -1393,7 +1393,7 @@ void BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived();
 int BSTValueEventSink_SaveLoadMessageStringEvent_ProcessEvent()
 {
     BSTValueEventSink_SaveLoadMessageStringEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140b08af0  bscore/BSTGlobalEvent.h:123

@@ -15,6 +15,15 @@ class UIMessage;
 class MainMenu : public StartMenuBase, public BSTEventSink<MenuOpenCloseEvent>
 {
 public:
+    // src: PC_PDB_2019
+    enum MAIN_MENU_EXIT_CONDITION
+    {
+        MMEC_NO_EXIT,
+        MMEC_NEW_GAME,
+        MMEC_CONTINUE,
+        MMEC_LOAD_GAME,
+    };
+
     virtual ~MainMenu();
     virtual void MapCodeObjectFunctions();
     virtual int ProcessMessage(UIMessage &);

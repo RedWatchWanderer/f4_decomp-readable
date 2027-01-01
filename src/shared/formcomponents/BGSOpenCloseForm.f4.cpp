@@ -836,7 +836,7 @@ void BGSOpenCloseForm::DoSetOpenState(TESObjectREFR* apRef, bool abOpen, bool ab
             }
         }
         apRef->spExtraList->SetOpenCloseActivateRef(BSUntypedPointerHandle_21_5_hNull);
-        if (bCutDoors_uValue_str && apRef->data.objectReference->cFormType == 0x20 && apRef->Get3D() && !apRef->GetTeleport()
+        if (bCutDoors_uValue_str && apRef->data.objectReference->cFormType == DOOR_ID && apRef->Get3D() && !apRef->GetTeleport()
             && !apRef->IsFlag14() && apRef->Is3DLoaded()) {
             if (abOpen) {
                 BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->OnDoorOpen(apRef);

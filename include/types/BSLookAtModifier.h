@@ -17,6 +17,14 @@ class hkbGeneratorOutput;
 class BSLookAtModifier : public hkbModifier
 {
 public:
+    // src: PC_PDB_2019
+    enum TARGET
+    {
+        Default,
+        AppSupplied,
+        Camera,
+    };
+
     virtual ~BSLookAtModifier();
     virtual void activate(const hkbContext &);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

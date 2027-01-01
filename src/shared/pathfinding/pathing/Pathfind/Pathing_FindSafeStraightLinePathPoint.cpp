@@ -347,7 +347,7 @@ bool Pathing::FindSafeStraightLinePathPoint(TESObjectREFR *apStart, TESObjectREF
     float startRadius = Max(dx, dy);
     startRadius *= TESObjectREFR_GetScale(apStart);
     startRadius = Max(startRadius, 32.0f) * 0.5f;
-    Actor *pActor = apStart->cFormType == 0x41 ? static_cast<Actor *>(apStart) : 0;
+    Actor *pActor = apStart->cFormType == ACHR_ID ? static_cast<Actor *>(apStart) : 0;
     straightLineRequest.ActorAttributes.fRadius = startRadius;
     if (pActor)
       straightLineRequest.ActorAttributes.ucTraversalFlags =

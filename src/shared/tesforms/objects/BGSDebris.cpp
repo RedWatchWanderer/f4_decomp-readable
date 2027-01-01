@@ -21,6 +21,7 @@
 #include "shared/QueuedFile.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSDebris.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402eaba0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDebris_lambda_3917b636_operator_call {
@@ -521,7 +522,7 @@ private:
 // src: symbol map (BGSDebris::Load)
 bool BGSDebris::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x5b)
+    if (apFile->GetTESForm() != DEBR_ID)
         return false;
     ClearData();
     LoadForm(apFile);
@@ -1531,7 +1532,7 @@ enum class ENUM_FORM_ID;
 // src: BGSDebris factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSDebrisFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x5b);
+    return static_cast<ENUM_FORM_ID>(DEBR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSDebris_91_GetFormID
 
@@ -1616,7 +1617,7 @@ enum class OBJECT_TYPE;
 // src: BGSDebris factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSDebrisFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x24);
+    return static_cast<OBJECT_TYPE>(OBJECT_DEBRIS);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDebris_91_36_6_GetObjectType
 

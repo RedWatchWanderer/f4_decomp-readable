@@ -25,6 +25,7 @@
 #include "types/hkbEventPayload.h"
 #include "types/hkbBehaviorGraphData.h"
 #include "shared/hkPseudoRandomGenerator.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x1418b1cc0  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:49
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
@@ -596,7 +597,7 @@ void hkbBehaviorLinkingUtils_removeAnnotationTriggers(hkbBehaviorGraph& behavior
         do
         {
             hkbClipGenerator* object = nodeInfo.entries[index].object;
-            if (object->m_type == 4)
+            if (object->m_type == HKB_NODE_TYPE_CLIP_GENERATOR)
                 hkbClipGenerator_removeAnnotationTriggers(object);
             ++index;
         } while (--remaining != 0);

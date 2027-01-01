@@ -7,6 +7,15 @@ class hkClass;
 class hkbBlendCurveUtils
 {
 public:
+    // src: PC_PDB_2019
+    enum BlendCurve
+    {
+        BLEND_CURVE_SMOOTH,
+        BLEND_CURVE_LINEAR,
+        BLEND_CURVE_LINEAR_TO_SMOOTH,
+        BLEND_CURVE_SMOOTH_TO_LINEAR,
+    };
+
     static float evaluateBlendCurve(int, float);
     static float computeFractionOfRemaining(int, float, float);
 

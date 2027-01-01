@@ -411,7 +411,7 @@ struct Result0
 unsigned char CombatPath::QBuildingFailed()
 {
 	Result0* prequest = V17();
-	if (eState == 6)
+	if (eState == ::CombatPath::FAILED)
 	{
 	unsigned int v0 = prequest->u144 >> 1;
 	if (!prequest || !((unsigned char)(v0) & 1))
@@ -634,7 +634,7 @@ void CombatPath_Build(uint64_t self)
         return;
     }
     const uint64_t callResult1 = reinterpret_cast<CombatPath*>(self)->BuildPath();
-    CombatPath_SetState(self, (static_cast<uint8_t>(callResult1) != 0) ? 8 : 6);
+    CombatPath_SetState(self, (static_cast<uint8_t>(callResult1) != 0) ? ::CombatPath::BUILT : ::CombatPath::FAILED);
     return;
 }
 }   // namespace ns_CombatPath_Build
@@ -708,7 +708,7 @@ void CombatPath::Stop()
     if (eLastState != 5)
     {
         CombatPathController* controller = this->spPathController;
-        this->eState = 5;
+        this->eState = ::CombatPath::COMPLETED;
         while (controller != 0)
         {
             CombatPathController* next = controller->next;
@@ -862,7 +862,7 @@ void CombatPath::StopImmediate()
     }
     int eOld = eState;
     if (eOld != 5) {
-        eState = 5;
+        eState = ::CombatPath::COMPLETED;
         CombatPathController* controller = spPathController;
         while (controller)
         {
@@ -994,7 +994,7 @@ void CombatPath::Pause()
     }
     int eOld = eState;
     if (eOld != 4) {
-        eState = 4;
+        eState = ::CombatPath::PAUSED;
         NiPointer<Actor> pActor;
         BSPointerHandle<Actor, BSUntypedPointerHandle<21,5> > hTemp = hActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hTemp, pActor);
@@ -1157,7 +1157,7 @@ void CombatPath::Resume()
         return;
 
     int handle = hActor;
-    eState = 2;
+    eState = ::CombatPath::FOLLOWING;
     *(int*)((char*)this + 0x20) = 0xff7fffff;
 
     Locals loc;
@@ -1255,7 +1255,7 @@ void CombatPath::CombatPath_Fail() {
     CombatPath_StopMoving(this, -1.0f);
   uint32_t oldState = eState;
   if (oldState != 6) {
-    eState = 6;
+    eState = ::CombatPath::FAILED;
     for (CombatPathController *node = spPathController; node;) {
       CombatPathController *next = node->spNextController;
       node->Fail(this);
@@ -1332,10 +1332,10 @@ void CombatPath::Restart()
     }
     else
     {
-        CombatPath_SetState(this, 0);
+        CombatPath_SetState(this, ::CombatPath::NONE);
     }
     ((void (*)(CombatPath*))((void**)m0)[0xb8 / 8])(this);
-    if (eState == 9)
+    if (eState == ::CombatPath::REQUEUING)
     {
         ((void (*)(CombatPath*))((void**)m0)[0x30 / 8])(this);
     }
@@ -1365,7 +1365,7 @@ extern "C" void CombatPath_Repath(CombatPath* self)
         mode = 0;
     }
     CombatPath_SetState(self, mode);
-    if (self->eState == 9) {
+    if (self->eState == ::CombatPath::REQUEUING) {
         void** vt = self->vtable;
         reinterpret_cast<void(*)(CombatPath*)>(vt[6])(self);
     } else {
@@ -5048,12 +5048,12 @@ void CombatPathDestinationActor_CalculateActorLocation(void*, TESObjectREFR*, vo
 void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& arActor, TESObjectREFR& apArg3, void* arRefWorldLoc)
 {
     __int64 tmp;
-    TESObjectREFR* value3 = (TESObjectREFR*)(apArg3.cFormType == 0x41 ? &apArg3 : 0);
-    if ((apArg3.cFormType == 0x41 ? &apArg3 : 0) != 0)
+    TESObjectREFR* value3 = (TESObjectREFR*)(apArg3.cFormType == ACHR_ID ? &apArg3 : 0);
+    if ((apArg3.cFormType == ACHR_ID ? &apArg3 : 0) != 0)
     {
-        TESObjectREFR* value = (TESObjectREFR*)(apArg3.cFormType == 0x41 ? &apArg3 : 0);
+        TESObjectREFR* value = (TESObjectREFR*)(apArg3.cFormType == ACHR_ID ? &apArg3 : 0);
         int value2 = arActor.hCurrentCombatTarget;
-        if (((Actor_GetActorHandle((apArg3.cFormType == 0x41 ? &apArg3 : 0), &tmp, &apArg3))->m0) == value2 && arActor.pCombatController->pCombatState->bTargetKnown == 0)
+        if (((Actor_GetActorHandle((apArg3.cFormType == ACHR_ID ? &apArg3 : 0), &tmp, &apArg3))->m0) == value2 && arActor.pCombatController->pCombatState->bTargetKnown == 0)
         {
             if ((CombatGroup_GetTargetLastKnownLocation(arActor.pCombatController->pCombatGroup, value, arRefWorldLoc, 3.402823466e+38f)) != 0)
             {
@@ -5238,7 +5238,7 @@ public:
 
 void CombatPathDestinationFollowActor_CalculateRefLocation(CombatPathDestinationFollowActor* context, void* owner, TESObjectREFR& arRef, void* arRefWorldLoc)
 {
-    TESObjectREFR* target = (arRef.cFormType == 0x41) ? &arRef : nullptr;
+    TESObjectREFR* target = (arRef.cFormType == ACHR_ID) ? &arRef : nullptr;
     if (target) {
         CombatPathDestinationActor_CalculateActorLocation(context, target, arRefWorldLoc);
     }
@@ -5275,7 +5275,7 @@ bool CombatPathDestinationFollowActor::CombatPathDestinationFollowActor_UpdateRe
 {
     float fpreviousAimHeading = value;
     bool bupdated = CombatPathDestinationRef_UpdateRef();
-    TESObjectREFR* actor = arRef.cFormType == 0x41 ? &arRef : 0;
+    TESObjectREFR* actor = arRef.cFormType == ACHR_ID ? &arRef : 0;
     value = actor ? Actor_GetAimHeading(actor) : 0.0f;
     if (!bupdated)
     {
@@ -8986,7 +8986,7 @@ public:
 
 // True when the object's state field equals 3.
 bool CombatPath::CombatPath_QRetrying() {
-    return eState == 3;
+    return eState == ::CombatPath::RETRYING;
 }
 }   // namespace ns_CombatPath_QRetrying
 
@@ -9003,7 +9003,7 @@ struct CombatPath {
 // src: reasoned - true when the dword field at 0x14 is non-zero
 bool CombatPath::QStarted()
 {
-    return eState != 0;
+    return eState != ::CombatPath::NONE;
 }
 }   // namespace ns_CombatPath_QStarted
 

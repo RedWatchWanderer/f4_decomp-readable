@@ -120,6 +120,9 @@
 #include "types/CombatController.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatAimController.h"
+#include "types/CombatNavmeshSearch.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410f71a0  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorCloseMovement_lambda_3763db3e_ctor {
@@ -373,7 +376,7 @@ void CombatBehaviorContextCloseMovement::Enter()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatTrackTargetAimController), 0, false);
     CombatTrackTargetAimController* task = memory ? CombatTrackTargetAimController_ctor(memory, CombatBehaviorController_pCurrentThread->manager->GetSource(),
-                                           2, FLT_MAX, true) : 0;
+                                           CombatAimController::LOW, FLT_MAX, true) : 0;
     Reset(task);
 
     CombatTrackTargetAimController* active = spAimController;
@@ -811,7 +814,7 @@ bool CombatBehavior_CheckTargetChanged(CombatBehaviorSurround* holder);
 void CombatBehaviorSurround::Update()
 {
     spPath->Update();
-    if (spPath->eState == 6)
+    if (spPath->eState == ::CombatPath::FAILED)
     {
         ScrapStack* stack = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(stack, true);
@@ -4328,7 +4331,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_C
     CombatPathingRequest* pRequest = this_->spRequest;
     this_->vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyRetreat;
     if (!pRequest->vtable->SetupSearch(pRequest, this_))
-        this_->eState = 2;
+        this_->eState = ::CombatNavmeshSearch::FAILED;
 
     this_->GoalPolicy.pSearch = this_;
 
@@ -11823,7 +11826,7 @@ void CombatPathT_UpdateDestination_CombatBehaviorCloseMovement(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -11862,7 +11865,7 @@ void CombatPathRetreat::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPa
 {
     switch (GetResult()) {
     case 1:
-        CombatPath_SetState(6);
+        CombatPath_SetState(CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart();
@@ -11899,7 +11902,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -11936,7 +11939,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);

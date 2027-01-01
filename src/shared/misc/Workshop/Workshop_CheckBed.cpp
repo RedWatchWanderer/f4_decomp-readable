@@ -321,7 +321,7 @@ typedef BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> bhk
 extern void bhkUtilFunctions_GatherNPCollisionObjects(NiAVObject *apObject, bhkNPCollisionObjectArena &arColObjA);   // bhkUtilFunctions::GatherNPCollisionObjects
 
 static inline TESBoundObject *GetObjectReference(const TESObjectREFR &arRef) {
-  const TESObjectREFR *pActor = arRef.cFormType == 0x41 ? &arRef : 0;
+  const TESObjectREFR *pActor = arRef.cFormType == ACHR_ID ? &arRef : 0;
   return pActor ? TESObjectREFR_GetOriginalObjectReference(&arRef) : arRef.data.pObjectReference;
 }
 

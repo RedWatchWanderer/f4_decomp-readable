@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "havok_base.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "enums/BSPlatform_BSLegalDocument_DocumentType.h"
 
 // @f4 0x14256c220  bsplatform/BSLegalDocument.cpp:36
 namespace ns_BSPlatform_BSLegalDocument_ctor {
@@ -565,22 +566,22 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char*
 
 extern "C" int BSPlatform_BSLegalDocument_GetDocumentType(const char* self, const char* apTypeString)
 {
-    int edocumentType = 5;
+    int edocumentType = BSPlatform::BSLegalDocument_DocumentType::LEGAL_OTHER;
     if (apTypeString != nullptr && apTypeString[0] != '\0') {
         if (_stricmp(apTypeString, "ToS") == 0) {
-            return 0;
+            return BSPlatform::BSLegalDocument_DocumentType::LEGAL_TERMS_OF_SERVICE;
         }
         if (_stricmp(apTypeString, "CoC") == 0) {
-            return 1;
+            return BSPlatform::BSLegalDocument_DocumentType::LEGAL_CODE_OF_CONDUCT;
         }
         if (_stricmp(apTypeString, "PP") == 0) {
-            return 2;
+            return BSPlatform::BSLegalDocument_DocumentType::LEGAL_PRIVACY_POLICY;
         }
         if (_stricmp(apTypeString, "EULA") == 0) {
-            return 3;
+            return BSPlatform::BSLegalDocument_DocumentType::LEGAL_EULA;
         }
         if (_stricmp(apTypeString, "BETA") == 0) {
-            edocumentType = 4;
+            edocumentType = BSPlatform::BSLegalDocument_DocumentType::LEGAL_BETA;
         }
     }
     return edocumentType;

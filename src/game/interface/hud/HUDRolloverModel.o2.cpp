@@ -10062,7 +10062,7 @@ void BSTValueEventSink_AutoLoadDoorRolloverEvent_OnEventReceived();
 int BSTValueEventSink_AutoLoadDoorRolloverEvent_ProcessEvent()
 {
     BSTValueEventSink_AutoLoadDoorRolloverEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ad0290  bscore/BSTValueEvent.h:210

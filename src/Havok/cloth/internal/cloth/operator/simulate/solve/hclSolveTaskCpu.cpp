@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "types/hclClothInstance.h"
 #include "types/hclAntiPinchConstraintInstanceData.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141fb73c0  Havok/cloth/internal/cloth/operator/simulate/solve/hclSolveTaskCpu.cpp:21
 namespace ns_hclSimulateOperator_solveTaskCpu {
@@ -253,7 +254,7 @@ void hclSimulateOperator::_solveTaskOrderedCpu(
     for (int i = 0; i < simClothInstance->m_simClothData->m_numAntiPinchSets;
          ++i)
       if (simClothInstance->m_simClothData->m_antiPinchConstraintSets[i]
-              ->m_type == 19)
+              ->m_type == HCL_CONSTRAINTSET_ANTI_PINCH)
         simClothInstance->antiPinchData(i)->step(timeStep);
   hkMonitorStream::getInstance().timer("Et");
 }

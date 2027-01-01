@@ -24,6 +24,7 @@
 #include "NiAVObject.h"
 #include "types/MovementAvoidBoxOperation.h"
 #include "types/hkRefCountedProperties.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x142530f70  bspathfinding/MovementAvoidBoxManager.cpp:237
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -243,7 +244,7 @@ public:
     {
         m_flags = 1;
         m_numShapeKeyBits = 0;
-        m_dispatchType = 1;
+        m_dispatchType = hknpCollisionDispatchType::CONVEX;
         m_convexRadius = 0.0f;
         m_userData = 0;
     }

@@ -12,6 +12,16 @@ class hknpWorld;
 class hknpCollisionFilter
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        TYPE_UNKNOWN,
+        TYPE_CONSTRAINT,
+        TYPE_GROUP,
+        TYPE_PAIR,
+        TYPE_USER,
+    };
+
     virtual ~hknpCollisionFilter();
     virtual void __first_virtual_table_function__();
     virtual const hkClass *getClassType() const;

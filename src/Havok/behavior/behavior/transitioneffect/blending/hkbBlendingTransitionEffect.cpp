@@ -11,6 +11,7 @@
 #include "shared/hkObj.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "havok_base.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141ecc500  Havok/behavior/behavior/transitioneffect/blending/hkbBlendingTransitionEffect.cpp:34
 namespace ns_hkbBlendingTransitionEffect_ctor {
@@ -649,7 +650,7 @@ hkbBlendingTransitionEffect* hkbBlendingTransitionEffect_ctor_hkFinishLoadedObje
     self->m_characterPoseAtBeginningOfTransition_m_capacityAndFlags = 0x80000000;
 
     if (flag.m_finishing != 0)
-        self->m_type = 0x30;
+        self->m_type = HKB_NODE_TYPE_BLENDING_TRANSITION_EFFECT;
 
     return self;
 }

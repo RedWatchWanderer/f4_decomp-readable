@@ -39,6 +39,7 @@
 #include "types/TESTriggerLeaveEvent.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x141457220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -2324,7 +2325,7 @@ bool EventCallback::BGSGameScriptBasicEventHandler_lambda_2f5dbdab_operator_call
     Actor* actor = 0;
     if (form != 0)
     {
-        actor = (form->cFormType == 0x41) ? static_cast<Actor*>(form) : 0;
+        actor = (form->cFormType == ACHR_ID) ? static_cast<Actor*>(form) : 0;
     }
     if (actor != 0)
     {
@@ -2617,7 +2618,7 @@ bool BGSGameScriptBasicEventHandler_lambda_1e19f6a5_operator_call(Context* conte
     uint32_t extra = context->source->unk10;
     variable.type = TypeInfo(3);
     variable.value = 0;
-    if (BSScript_TypeInfo_GetRawType(&variable.type) == 3)
+    if (BSScript_TypeInfo_GetRawType(&variable.type) == BSScript::TypeInfo_RawType::INT)
         variable.value = extra;
     AssignVariable(arArgs->data, 1, variable);
 
@@ -2691,7 +2692,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t f102 = src.p0->f10;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f102;
         }
         tmp.Swap(arArgs.data[0]);
@@ -2770,7 +2771,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t f102 = src.p0->f10;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f102;
         }
         tmp.Swap(arArgs.data[0]);
@@ -3071,7 +3072,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         bool b1 = src.p0->f10;
         Variable tmp(TypeInfo(5));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 5) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
         }
         tmp.Swap(arArgs.data[1]);
@@ -3442,7 +3443,7 @@ inline void MakeFloat(Variable& v, float input) {
     v.type = TypeInfo(4);
     v.payload = 0;
     float number = input;
-    if (BSScript_TypeInfo_GetRawType(&v.type) == 4) {
+    if (BSScript_TypeInfo_GetRawType(&v.type) == BSScript::TypeInfo_RawType::FLOAT) {
         unsigned bits;
         memcpy(&bits, &number, sizeof(bits));
         v.payload = bits;
@@ -3451,12 +3452,12 @@ inline void MakeFloat(Variable& v, float input) {
 inline void MakeUnsigned(Variable& v, unsigned number) {
     v.type = TypeInfo(3);
     v.payload = 0;
-    if (BSScript_TypeInfo_GetRawType(&v.type) == 3) v.payload = number;
+    if (BSScript_TypeInfo_GetRawType(&v.type) == BSScript::TypeInfo_RawType::INT) v.payload = number;
 }
 inline void MakeBool(Variable& v, bool enabled) {
     v.type = TypeInfo(5);
     v.payload = 0;
-    if (BSScript_TypeInfo_GetRawType(&v.type) == 5) v.payload = enabled?1u:0u;
+    if (BSScript_TypeInfo_GetRawType(&v.type) == BSScript::TypeInfo_RawType::BOOL) v.payload = enabled?1u:0u;
 }
 
 // Pack the event reference, position, normal and three scalar fields as script arguments.
@@ -3577,7 +3578,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t v0 = src.p0->f0;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v0;
         }
         tmp.Swap(arArgs.data[0]);
@@ -3585,7 +3586,7 @@ bool PackStruct(const Src& src, VarArray& arArgs) {
     {
         uint32_t v1 = src.p0->f4;
         Variable tmp(TypeInfo(3));
-        if (BSScript_TypeInfo_GetRawType(&tmp) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v1;
         }
         tmp.Swap(arArgs.data[1]);

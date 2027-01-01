@@ -549,7 +549,7 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
         NiPointer<Actor> sptarget;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ThreatInfoList[0].GetTarget(), sptarget);
         if (sptarget) {
-            Actor* ptarget = sptarget->cFormType == 0x41 ? sptarget.pObject : 0;
+            Actor* ptarget = sptarget->cFormType == ACHR_ID ? sptarget.pObject : 0;
             if (ptarget) {
                 if (apActor->currentProcess && !apActor->currentProcess->GetGreetingFlag()
                     && !((float)rnone >= fAISocialchanceForConversation_uValue_str) && fConversationTimer <= 0.0f) {

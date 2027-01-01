@@ -26,6 +26,9 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSKeyword.h"
 #include "types/EffectSetting.h"
+#include "enums/EffectArchetypes.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14006e5e0  shared/magic/EffectSetting.cpp:198
 namespace ns_EffectSetting_ctor {
@@ -374,7 +377,7 @@ static inline uint32_t ValueFormID(uint32_t index)
 
 bool EffectSetting::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x15)
+    if (TESFile_GetTESForm(apFile) != MGEF_ID)
         return false;
     LoadForm(apFile);
     int32_t chunk = TESFile_GetTESChunk(apFile);
@@ -1141,7 +1144,7 @@ struct EffectSetting {
 
 void* EffectSetting::GetResistanceVariable()
 {
-    if (data_eArchetype == 0x2d) {
+    if (data_eArchetype == EffectArchetypes::DAMAGE) {
         Other* pdamageType = data_pAssociatedForm;
         if (pdamageType)
             return pdamageType->field20;
@@ -1368,7 +1371,7 @@ struct EffectSetting {
 void* EffectSetting::GetAssociatedKeyword()
 {
     TESForm* pform = data_pAssociatedForm;
-    if (pform && pform->cFormType == 4)
+    if (pform && pform->cFormType == KYWD_ID)
         return pform;
     return 0;
 }
@@ -1403,10 +1406,10 @@ uint32_t EffectArchetypes_GetAssociatedFormType(int32_t archetype);
 bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const KeywordQueryContext* apData) const
 {
     bool bresult = BGSKeywordForm_HasKeyword(this, apKeyword, apData);
-    if (!bresult && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == 4 && apKeyword)
+    if (!bresult && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == KYWD_ID && apKeyword)
     {
         const BGSKeyword* associated = GetAssociatedForm();
-        if (!associated || associated->cFormType != 4)
+        if (!associated || associated->cFormType != KYWD_ID)
             associated = 0;
         bresult = apKeyword == associated;
     }
@@ -3400,7 +3403,7 @@ enum class ENUM_FORM_ID;
 // src: EffectSetting factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetEffectSettingFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x15);
+    return static_cast<ENUM_FORM_ID>(MGEF_ID);
 }
 }   // namespace ns_ConcreteFormFactory_EffectSetting_21_GetFormID
 
@@ -3477,7 +3480,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: EffectSetting factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetEffectSettingFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MAGIC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectCategory
 
@@ -3505,7 +3508,7 @@ enum class OBJECT_TYPE;
 // src: EffectSetting factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetEffectSettingFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x43);
+    return static_cast<OBJECT_TYPE>(OBJECT_MAGICEFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_GetObjectType
 
@@ -3649,7 +3652,7 @@ extern uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t archetype);
 bool EffectSetting::IsKeywordUsed() const
 {
     uint32_t archetype = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0xd0);
-    return EffectArchetypes_GetAssociatedFormType(archetype) == 4;
+    return EffectArchetypes_GetAssociatedFormType(archetype) == KYWD_ID;
 }
 
 

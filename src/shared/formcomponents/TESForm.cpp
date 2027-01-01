@@ -35,6 +35,7 @@
 #include "types/IFormFactory.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x140151af0  shared/formcomponents/TESForm.cpp:386
 namespace ns_IFormFactory_dtor {
@@ -73,14 +74,14 @@ int IFormFactory::GetObjectName()
 // Number of bytes in this record's serialised form.
 uint32_t IFormFactory_GetObjectType()
 {
-    return 0x7e;
+    return OBJECT_TYPE_INVALID;
 }
 
 // @f4 0x140151b30  shared/formcomponents/TESForm.cpp:459
 // Returns the constant slot count 9.
 int IFormFactory_GetObjectCategory()
 {
-    return 9;
+    return CATEGORY_INVALID;
 }
 
 // @f4 0x140151b40  shared/formcomponents/TESForm.cpp:464
@@ -2374,12 +2375,12 @@ void AlchemyItem::TESForm_SetOnLocalMap(bool abVal)
 bool TESForm_CanBeOnLocalMap(int32_t aeID)
 {
     switch (aeID) {
-    case 27:
-    case 28:
-    case 36:
-    case 37:
-    case 38:
-    case 40:
+    case ACTI_ID:
+    case TACT_ID:
+    case STAT_ID:
+    case SCOL_ID:
+    case MSTT_ID:
+    case TREE_ID:
         return true;
     default:
         return false;
@@ -3879,7 +3880,7 @@ extern "C" TESForm* GetAsActor_TESForm(TESForm* apForm)
 {
     if (apForm != nullptr)
     {
-        if (apForm->cFormType == 0x41)
+        if (apForm->cFormType == ACHR_ID)
         {
             return apForm;
         }
@@ -3895,7 +3896,7 @@ extern "C" TESForm* GetAsActor_TESForm_2(TESForm* apForm)
 {
     if (apForm != nullptr)
     {
-        if (apForm->cFormType == 0x41)
+        if (apForm->cFormType == ACHR_ID)
         {
             return apForm;
         }
@@ -7985,7 +7986,7 @@ int SkipTypeVisitor::Visit(VisitedObject* arFactory)
     if (arFactory->GetObjectType() != 0x7e) {
         return inner->Visit(arFactory);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140159600  shared/formcomponents/TESForm.cpp:354
@@ -8005,9 +8006,9 @@ uint32_t ObjectTypeFinder_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if (!(static_cast<uint32_t>(callResult1) != value3)) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = arFactory;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140159640  VC/Memory:1442

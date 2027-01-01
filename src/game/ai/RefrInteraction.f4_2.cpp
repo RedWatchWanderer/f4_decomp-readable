@@ -7,6 +7,7 @@
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140f1d0d0  game/ai/RefrInteraction.cpp:330
 // src: PC_PDB_2019 0x140f1d0d0
@@ -104,7 +105,7 @@ void RefrInteraction::BeginInteractionFinalize(TESObjectREFR& arRef)
     bool bHasInteraction;
     {
         BSAutoReadLock lock(&pExtra->ExtraRWLock);
-        bHasInteraction = pExtra->BaseList.HasExtra(0xa9);
+        bHasInteraction = pExtra->BaseList.HasExtra(EXTRA_ACTOR_INTERACTION);
     }
     if (bHasInteraction)
     {

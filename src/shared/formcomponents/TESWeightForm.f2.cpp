@@ -1,6 +1,7 @@
 // Functions of shared/formcomponents/TESWeightForm in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/TESWeightForm.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14016a290  shared/formcomponents/TESWeightForm.cpp:103
 extern "C" {
@@ -56,13 +57,13 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
 
     switch (apForm->cFormType)
     {
-    case 0x32:
+    case NOTE_ID:
         fweight = ((const FloatField*)((const char*)apForm + 0x70))->value;
         break;
-    case 0x21:
+    case INGR_ID:
         sub = (const TESForm*)((const char*)apForm + 0x120);
         break;
-    case 0x30:
+    case ALCH_ID:
         if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6 &&
             (MenuGameSettings_IsStimpak((__int64)apForm) || MenuGameSettings_IsRepairKit((__int64)apForm)))
         {
@@ -71,26 +72,26 @@ float TESWeightForm::GetFormWeight(const TESForm* apForm, const TBO_InstanceData
         }
         sub = (const TESForm*)((const char*)apForm + 0x138);
         break;
-    case 0x2B:
+    case WEAP_ID:
         fweight = ((const FloatField*)((const char*)apForm + 0x284))->value;
         break;
-    case 0x1D:
+    case ARMO_ID:
         fweight = ((const FloatField*)((const char*)apForm + 0x290))->value;
         break;
-    case 0x1A:
+    case SCRL_ID:
         sub = (const TESForm*)((const char*)apForm + 0x198);
         break;
-    case 0x1E:
-    case 0x23:
-    case 0x2F:
-    case 0x36:
+    case BOOK_ID:
+    case MISC_ID:
+    case KEYM_ID:
+    case SLGM_ID:
         sub = (const TESForm*)((const char*)apForm + 0xd8);
         break;
-    case 0x1F:
-    case 0x22:
+    case CONT_ID:
+    case LIGH_ID:
         sub = (const TESForm*)((const char*)apForm + 0xd0);
         break;
-    case 0x2C:
+    case AMMO_ID:
         if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) != 6)
         {
             fweight = 0.0f;

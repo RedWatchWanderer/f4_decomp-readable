@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include <string.h>
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x142250a80  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:323
 extern uint64_t security_cookie;
@@ -202,19 +203,19 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
     bool transparent;
     transparentGet(transparent);
     switch (f->Type) {
-    case 0:
-    case 8:
+    case ::Scaleform::Render::Filter_Blur:
+    case ::Scaleform::Render::Filter_ColorMatrix:
       break;
-    case 1:
-    case 2:
-    case 3:
+    case ::Scaleform::Render::Filter_Shadow:
+    case ::Scaleform::Render::Filter_Glow:
+    case ::Scaleform::Render::Filter_Bevel:
       if (!transparent) {
         VM &vm = GetVM();
         vm.ThrowArgumentError(VM::Error(VM::UnsupportedTransparency, vm));
         return;
       }
       break;
-    case 10: {
+    case ::Scaleform::Render::Filter_DisplacementMap: {
       bool sourceTransparent;
       sourceBitmapData->transparentGet(sourceTransparent);
       if (sourceTransparent != transparent) {

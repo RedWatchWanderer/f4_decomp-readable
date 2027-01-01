@@ -11,6 +11,7 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 #include "havok_base.h"
+#include "types/hknpAction.h"
 
 // @f4 0x141dc1f50  bshavok/hknpBSMouseSpringAction.cpp:37
 namespace ns_hknpBSMouseSpringAction_ctor {
@@ -100,7 +101,7 @@ void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, unsigned char
 int hknpBSMouseSpringAction_applyAction(void* apArg1, void* apArg2, void* apArg3)
 {
     hknpBSMouseSpringAction_applyAction_bool(apArg1, apArg2, apArg3, 1);
-    return 0;
+    return hknpAction::RESULT_OK;
 }
 
 // @f4 0x141dc2040  bshavok/hknpBSMouseSpringAction.cpp:148
@@ -109,7 +110,7 @@ void hknpBSMouseSpringAction_applyAction_bool(void*, void*, void*, int);
 int hknpBSMouseSpringAction_applyActionForPhysicsUpdate(void* apArg1, void* apArg2, void* apArg3)
 {
     hknpBSMouseSpringAction_applyAction_bool(apArg1, apArg2, apArg3, 0);
-    return 0;
+    return hknpAction::RESULT_OK;
 }
 
 // @f4 0x141dc2060  bshavok/hknpBSMouseSpringAction.cpp:170

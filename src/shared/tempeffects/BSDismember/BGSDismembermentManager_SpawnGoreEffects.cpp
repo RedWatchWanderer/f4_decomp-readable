@@ -544,7 +544,7 @@ void BGSDismembermentManager::SpawnGoreEffects(const DISMEMBERMENT_CREATION_DATA
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
     hRef.iBits = arInput.hActor.iBits;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spactorhandle);
-    Actor* pActor = spactorhandle->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorhandle)) : 0;
+    Actor* pActor = spactorhandle->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorhandle)) : 0;
     // Q14: the reference's own 3D, called directly
     NiAVObject* p3D = pActor->TESObjectREFR::Get3D();
     BGSBodyPartData* pbodyPartData = pActor->GetBodyPartData();

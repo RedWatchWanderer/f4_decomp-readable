@@ -16,6 +16,7 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/NiNode.h"
 #include "types/BGSTerrainNode.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407c4e50  shared/distantterrain/BGSTerrainNode.cpp:87
 namespace ns_BGSTerrainNode_ctor {
@@ -843,7 +844,7 @@ bool BGSTerrainNode::UpdateTrees(const NiPoint3 &aViewPosition,
     if (!flag(initialState, 11) && inRange) {
       if (!TreeHandle) {
         if (BGSBttDB_Request(&TreeHandle, this, level, sBaseCellX, sBaseCellY) !=
-            6) {
+            BSResource::EC_BUSY) {
           uiNodeState &= ~0x600;
           uiNodeState |= 0x800;
         } else {
@@ -1107,7 +1108,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
         TESObjectCELL *cell = cellCache[j];
         bool enabled = segments->GetSegmentEnabled(j, 255);
         if (cell && !segments->GetSegmentEmpty(j, 255) &&
-            (force || cell->QReadyToHideLOD()) && cell->cCellState == 8) {
+            (force || cell->QReadyToHideLOD()) && cell->cCellState == TESObjectCELL::CS_ATTACHED) {
           if (enabled)
             segments->DisableSegment(j, 255, false);
         } else if (!enabled) {

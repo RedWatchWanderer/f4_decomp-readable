@@ -834,7 +834,7 @@ uint32_t CollectSoundDescriptor(Ctx* pCtx, uint64_t apDescriptor) {
     void* pFile = TESForm_GetFile(pCtx->pOwner, -1);
     TESForm_AddCompileIndex(&uiResolvedID, pFile);
     TESForm* pForm = TESForm_GetFormByNumericID(uiResolvedID);
-    if (pForm && pForm->cFormType == 0x84) {
+    if (pForm && pForm->cFormType == SNDR_ID) {
         if (!((uint8_t)(pForm->iFormFlags >> 3) & 1)) {
             TESForm_InitItem(pForm);
         }
@@ -2579,7 +2579,7 @@ extern "C" int BSTSetBase_SetForEachShimFunctor_MaxAudibleDistanceFunctor_operat
         }
         *out = current;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1402cff40  shared/tesforms/gameplay/BGSCompoundSoundDef.cpp:100
@@ -2590,7 +2590,7 @@ struct State { float value; bool result; };
 int AudibilityTestFunctor_operator_call(State* state, Object* apDescriptor)
 {
     state->result = apDescriptor && apDescriptor->handler.DoAudibilityTest(state->value);
-    return state->result ? 0 : 1;
+    return state->result ? BSContainer::Stop : BSContainer::Continue;
 }
 }   // namespace ns_AudibilityTestFunctor_operator_call
 

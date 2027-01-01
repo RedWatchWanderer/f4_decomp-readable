@@ -287,9 +287,9 @@ bool ImageSpaceEffectAmbientOcclusion_UpdateParams(ImageSpaceEffectAmbientOcclus
     const float ffar = BSShaderManager_spCamera->farPlane;
     const float ffar_near = ffar - nearPlane;
     const float ffarnear = ffar * nearPlane;
-    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[3], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
-    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[4], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
-    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[5], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? 1 : 0);
+    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[3], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? BSGraphics::TEXTURE_FILTER_MODE_BILERP : BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[4], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? BSGraphics::TEXTURE_FILTER_MODE_BILERP : BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceTexture_SetFilterMode(effect->pTextures_m_pBase[5], ImageSpaceEffectAmbientOcclusion_bBlurEnabled ? BSGraphics::TEXTURE_FILTER_MODE_BILERP : BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceShaderParam_SetPixelConstant_2(effect->pEffectParamList_m_pBase[0], 1, -100000000.0f, nearPlane, ffar_near, ffarnear);
 
     ConstantBuffer* pparam = effect->pEffectParamList_m_pBase[0];

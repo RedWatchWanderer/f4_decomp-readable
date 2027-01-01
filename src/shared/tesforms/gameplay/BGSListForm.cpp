@@ -13,6 +13,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404b0210  shared/tesforms/gameplay/BGSListForm.cpp:38
 namespace ns_BGSListForm_ctor {
@@ -1292,7 +1293,7 @@ enum class ENUM_FORM_ID;
 // src: BGSListForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSListFormFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x5e);
+    return static_cast<ENUM_FORM_ID>(FLST_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSListForm_94_GetFormID
 
@@ -1316,7 +1317,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSListForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSListFormFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_GetObjectCategory
 

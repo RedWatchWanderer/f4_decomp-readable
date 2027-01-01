@@ -22,6 +22,7 @@
 #include "types/NiNode.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141c8d6b0  bsmain/BSModelDB.cpp:41
 namespace ns_BSModelDB_NameContext_ctor {
@@ -2917,7 +2918,7 @@ struct EntryDBBase
 
 void EntryDBBase::CancelEntry(Entry *apEntry)
 {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) != 1)
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) != BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
         return;
 
     EntryBucketQueue &queue = ReleaseQueue;

@@ -69,6 +69,8 @@
 #include "types/hknpMaterialIdBaseDiscriminant.h"
 #include "types/TESOpenCloseEvent.h"
 #include "enums/BSContainer.h"
+#include "types/BGSKeyword.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -2194,7 +2196,7 @@ struct hknpCollisionResult {
   BodyInfo m_queryBodyInfo, m_hitBodyInfo;
   unsigned m_queryType, m_hitResult;
   __forceinline void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_position.setZero();
     m_normal.setZero();
@@ -6756,7 +6758,7 @@ unsigned int FormIDCollector::BSTScrapSet_SetForEachConstShimFunctor_lambda_e509
         unsigned int formID = form->formID;
         (*ownerRef)->ids.AddUnique_unsigned_int_BSTArrayHeapAllocator(&formID);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14023c880  VC/functional:515
@@ -12521,7 +12523,7 @@ uint32_t BGSTypedKeywordValueArray_9_FindKeyword(IdList* list, void* apKeyword)
 {
     uint32_t uiindex = (uint32_t)-1;
     for (uint32_t i = 0; i < list->count; ++i) {
-        if (BGSKeyword_GetTypedKeywordByIndex(9, list->ids[i]) == apKeyword) {
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::RecipeFilter, list->ids[i]) == apKeyword) {
             uiindex = i;
             i = list->count;
         }
@@ -13770,7 +13772,7 @@ struct IdList {
 bool BGSTypedKeywordValueArray_9_HasKeyword(IdList* list, TESForm* apKeyword) {
     int32_t found = -1;
     for (uint32_t i = 0; i < list->count; ++i) {
-        if (BGSKeyword_GetTypedKeywordByIndex(9, list->ids[i]) == apKeyword) {
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::RecipeFilter, list->ids[i]) == apKeyword) {
             found = i;
             i = list->count;
         }

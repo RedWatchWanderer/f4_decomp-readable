@@ -5,6 +5,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "enums/OBJECT_ACTION.h"
 #include "enums/QUEUED_SUB_BUFFER_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class TESBoundObject : public TESForm {};
 class TESObjectREFR;
@@ -44,7 +45,7 @@ public:
   float GetObjectHealth();
   ExtraReferenceHandles *GetReferenceHandles() {
     ReadGuard guard(ExtraRWLock);
-    ExtraReferenceHandles *handles = static_cast<ExtraReferenceHandles *>(ExtraData.GetExtraData(0x1c));
+    ExtraReferenceHandles *handles = static_cast<ExtraReferenceHandles *>(ExtraData.GetExtraData(EXTRA_REFERENCE_HANDLE));
     return handles;
   }
 };
@@ -102,7 +103,7 @@ class TESObjectREFR : public TESForm {
   const ReferenceDispatch *Dispatch() const { return *reinterpret_cast<ReferenceDispatch *const *>(this); }
   bool HasFormFlag(unsigned bit) const { return ((iFormFlags >> bit) & 1) != 0; }
   bool IsDisabledOrDeleted() const { return HasFormFlag(11) || HasFormFlag(5); }
-  TESObjectREFR *AsActor() { return cFormType == 0x41 ? this : 0; }
+  TESObjectREFR *AsActor() { return cFormType == ACHR_ID ? this : 0; }
 
 public:
   virtual void LoadGame(BGSLoadFormBuffer *);

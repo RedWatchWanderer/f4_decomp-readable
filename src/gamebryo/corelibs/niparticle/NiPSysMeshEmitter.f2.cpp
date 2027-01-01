@@ -14,6 +14,7 @@
 #include "types/NiPSysEmitter.h"
 #include "types/BSGeometry.h"
 #include "types/BSTriShape.h"
+#include "enums/NiPSysMeshEmitter_InitialVelocityType.h"
 
 // @f4 0x141c58cc0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:702
 namespace ns_NiPSysMeshEmitter_IsEqual {
@@ -275,7 +276,7 @@ bool NiPSysMeshEmitter::EmitFromSkinnedVertex(BSTriShape* pkGeomEmitter, NiPoint
 
     kPosition = kVertex;
 
-    if (m_eInitVelocityType == 0)
+    if (m_eInitVelocityType == NiPSysMeshEmitter_InitialVelocityType::NI_VELOCITY_USE_NORMALS)
     {
         const float fLen = sqrtf(kVelocity.x * kVelocity.x + kVelocity.y * kVelocity.y + kVelocity.z * kVelocity.z);
         const __m128 scaled = _mm_mul_ps(_mm_set1_ps(fLen), kNormal.v);

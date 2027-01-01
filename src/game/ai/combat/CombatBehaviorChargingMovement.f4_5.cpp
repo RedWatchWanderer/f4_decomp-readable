@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x14084aec0  game/ai/combat/CombatBehaviorChargingMovement.cpp:2338
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -240,7 +241,7 @@ void CombatBehaviorSprintAway::Enter() {
       CombatPath *currentPath = spPath.ptr;
       parameters->fNormalizedSpeed = speed;
       currentPath->Begin();
-      spAimController.Set(new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, 6, CommandFlag(0)));
+      spAimController.Set(new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, CombatAimController::CRITICAL, CommandFlag(0)));
       CombatBehaviorContextChargingMovement *ctx = CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement(this);
       ctx->hMoveTarget = GetHandle(sptarget.actor);
       return;

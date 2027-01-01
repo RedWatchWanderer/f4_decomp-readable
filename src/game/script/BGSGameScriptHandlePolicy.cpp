@@ -46,6 +46,7 @@
 #include "types/BSScript_IObjectHandlePolicy.h"
 #include "types/GameScript_BaseHandleReaderWriter.h"
 #include "types/GameScript_HandlePolicy.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1412e1cc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptHandlePolicy_lambda_3917b636_operator_call {
@@ -421,7 +422,7 @@ bool GameScript::HandlePolicy::IsHandleLoaded(unsigned __int64 auiHandle) const
             {
                 TESForm* pForm = TESForm_GetFormByNumericID(uiFormID);
                 BGSBaseAlias* pAlias = 0;
-                if (pForm && pForm->cFormType == 0x50)
+                if (pForm && pForm->cFormType == QUST_ID)
                 {
                     pAlias = static_cast<TESQuest*>(pForm)->GetAlias(usAliasID);
                 }
@@ -1265,7 +1266,7 @@ static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
 {
     if (stream->direct != 0 && stream->buffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(stream, 2) != 0)
+        if (BSStorage_PrepareStreamBuffer(stream, 2) != BSStorageDefs::NONE)
             return false;
         WriteBuffer* buffer = stream->buffer;
         uint16_t value = word;
@@ -1314,7 +1315,7 @@ bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, Recor
             return true;
         return false;
     }
-    if (bretVal && BSStorage_Write_unsigned_int(arkStorage, uiprimaryID) == 0)
+    if (bretVal && BSStorage_Write_unsigned_int(arkStorage, uiprimaryID) == BSStorageDefs::NONE)
         return true;
     return false;
 }

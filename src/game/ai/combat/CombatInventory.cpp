@@ -2732,7 +2732,7 @@ protected:
 bool CombatInventory::AddCompositeItem(const BGSObjectInstance& arPrimaryItem, TESForm* apSecondaryItem)
 {
     bool bResult = false;
-    if (arPrimaryItem.pObject->cFormType == 0x2b)
+    if (arPrimaryItem.pObject->cFormType == WEAP_ID)
     {
         BGSObjectInstanceT<TESObjectWEAP> weapon(arPrimaryItem.pObject, arPrimaryItem.spInstanceData.pObject);
         unsigned char eType = weapon.GetObject()->eType;
@@ -3316,7 +3316,7 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 	unsigned char checkSlot = CombatInventory_CheckSlot(auiArg0, ua82);
 	if ((unsigned char)checkSlot)
 	{
-	unsigned __int64 createMagicInventoryItem = CombatInventory_CreateMagicInventoryItem(auiArg0, 7, apPotion, apPotion);
+	unsigned __int64 createMagicInventoryItem = CombatInventory_CreateMagicInventoryItem(auiArg0, CombatInventoryItem::POTION, apPotion, apPotion);
 	return CombatInventory_AddItem_CombatInventoryItem(auiArg0, createMagicInventoryItem, ua82);
 
 	}
@@ -3342,7 +3342,7 @@ bool CombatInventory_AddScroll(EvaluationContext* context, SourceRecord* apScrol
     ConditionList* pslot = BGSEquipType_GetEquipSlotForForm(apScroll, 0);
     if (CombatInventory_CheckSlot(context, pslot))
     {
-        EvaluationEntry* pitem = CombatInventory_CreateMagicInventoryItem(context, 8, apScroll, apScroll);
+        EvaluationEntry* pitem = CombatInventory_CreateMagicInventoryItem(context, CombatInventoryItem::SCROLL, apScroll, apScroll);
         return CombatInventory_AddItem_CombatInventoryItem(context, pitem, pslot);
     }
     return false;

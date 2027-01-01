@@ -30,6 +30,11 @@
 #include "enums/PACK_LOC_TYPE.h"
 #include "enums/PACK_TARG_TYPE.h"
 #include "enums/PTYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACK_EVENT_ACTION_TYPE.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140717500  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Package_lambda_3917b636_operator_call {
@@ -329,7 +334,7 @@ TESPackage* TESPackage_ctor(TESPackage* apThis)
 	PackageEventAction_ctor(&apThis->OnEnd);
 	PackageEventAction_ctor(&apThis->OnChange);
 	apThis->uiRefCount = 0;
-	apThis->cFormType = 0x52;
+	apThis->cFormType = PACK_ID;
 	TESPackage_InitializeData(apThis);
 	return apThis;
 }
@@ -415,7 +420,7 @@ void TESPackage_dtor(TESPackage* apThis)
 	if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->u100d)
 	{
 	++apThis->uiRefCount;
-	if (((unsigned char)(pSaveLoadGame->u360 >> 1) & 1) || apThis->PackData_cPackType != 0x1a)
+	if (((unsigned char)(pSaveLoadGame->u360 >> 1) & 1) || apThis->PackData_cPackType != PTYPE_GET_UP)
 	{
 	ProcessLists_NullOutActorsPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis);
 	}
@@ -859,19 +864,19 @@ public:
 // src: PC_PDB_2019 0x140717ee0
 PackageLocation* TESPackage::GetPackageSecondLocation()
 {
-    if (pPackData && (PackData.cPackType == 15 || PackData.cPackType == 28))
+    if (pPackData && (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE))
         return static_cast<TESPackageDataTwoLocations*>(pPackData)->pLocation2;
-    if (pPackData && PackData.cPackType == 3)
+    if (pPackData && PackData.cPackType == PTYPE_EAT)
         return static_cast<TESPackageDataLocation*>(pPackData)->pLocation;
-    if (pPackData && PackData.cPackType == 2)
+    if (pPackData && PackData.cPackType == PTYPE_ESCORT)
         return static_cast<TESPackageDataLocation*>(pPackData)->pLocation;
-    if (pPackData && PackData.cPackType == 9)
+    if (pPackData && PackData.cPackType == PTYPE_AMBUSH)
         return static_cast<TESPackageDataLocation*>(pPackData)->pLocation;
-    if (pPackData && PackData.cPackType == 8)
+    if (pPackData && PackData.cPackType == PTYPE_USEITEMAT)
         return static_cast<TESPackageDataLocation*>(pPackData)->pLocation;
-    if (pPackData && PackData.cPackType == 1)
+    if (pPackData && PackData.cPackType == PTYPE_FOLLOW)
         return static_cast<TESPackageDataLocation*>(pPackData)->pLocation;
-    if (pPackData && PackData.cPackType == 16)
+    if (pPackData && PackData.cPackType == PTYPE_USEWEAPON)
         return static_cast<TESPackageDataSecondLocation*>(pPackData)->pLocation;
     return 0;
 }
@@ -921,18 +926,18 @@ public:
 PackageLocation* TESPackage::GetPackageSearchLocation()
 {
     switch (PackData.cPackType) {
-    case 0:
-    case 12:
-    case 17:
-    case 28:
+    case PTYPE_EXPLORE:
+    case PTYPE_SANDBOX:
+    case PTYPE_FIND:
+    case PTYPE_IN_GAME_DIALOGUE:
         return pPackLoc;
-    case 2:
-    case 3:
-    case 8:
-    case 16:
+    case PTYPE_ESCORT:
+    case PTYPE_EAT:
+    case PTYPE_USEITEMAT:
+    case PTYPE_USEWEAPON:
         {
             PackageLocation* psecLoc = GetPackageSecondLocation();
-            if (psecLoc && psecLoc->GetLocType() == 7)
+            if (psecLoc && psecLoc->GetLocType() == PLT_FIRSTLOC)
                 return pPackLoc;
         }
         return GetPackageSecondLocation();
@@ -1002,7 +1007,7 @@ struct TESPackageData { uint8_t pad[0x20]; bool bNoHeadtrack; };
 class TESPackage { public: uint8_t pad0[0x20]; PACKAGE_DATA PackData; TESPackageData* pPackData; bool GetDialogueNoHeadtrack(); };
 // src: PC_PDB_2019 0x140718030
 bool TESPackage::GetDialogueNoHeadtrack() {
-bool ret = false; if ((PackData.cPackType == 15 || PackData.cPackType == 28) && pPackData) ret = pPackData->bNoHeadtrack; return ret;
+bool ret = false; if ((PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) && pPackData) ret = pPackData->bNoHeadtrack; return ret;
 }
 }   // namespace ns_TESPackage_GetDialogueNoHeadtrack
 
@@ -1115,7 +1120,7 @@ public:
 bool TESPackage::GetDialogueSpeakerWalkTalk()
 {
     bool ret = false;
-    if ((PackData.cPackType == 15 || PackData.cPackType == 28) && pPackData)
+    if ((PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) && pPackData)
     {
         ret = pPackData->bSpeakerWalkTalk;
     }
@@ -1159,7 +1164,7 @@ uint32_t TESPackage_GetLocationRadius(TESPackage* source);
 bool TESPackage::GetAcquireRadius(int apActor, float* afResult)
 {
     *afResult = 0.0f;
-    if (PackData_cPackType == 0xc) {
+    if (PackData_cPackType == PTYPE_SANDBOX) {
         uint32_t value = TESPackage_GetLocationRadius(this);
         *afResult = (float)value;
         return true;
@@ -1807,7 +1812,7 @@ public:
 // src: PC_PDB_2019 0x140718c80
 void TESPackage::SetDialogueTopic(TESTopic* apTopic)
 {
-    if (PackData.cPackType == 0xf || PackData.cPackType == 0x1c) {
+    if (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
@@ -1870,7 +1875,7 @@ public:
 // src: PC_PDB_2019 0x140718d10
 void TESPackage::SetDialogueNoHeadTrack(bool abHead)
 {
-    if (PackData.cPackType == 0xf || PackData.cPackType == 0x1c) {
+    if (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
@@ -1948,7 +1953,7 @@ public:
 // src: PC_PDB_2019 0x140718da0
 void TESPackage::SetDialogueFOV(float afFov)
 {
-    if (PackData.cPackType == 0xf || PackData.cPackType == 0x1c) {
+    if (PackData.cPackType == PTYPE_DIALOGUE || PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
         TESDialoguePackageData* data = static_cast<TESDialoguePackageData*>(pPackData);
         if (!data) {
             void* memory = GetMemoryManager().Allocate(sizeof(TESDialoguePackageData), 0, false);
@@ -1986,7 +1991,7 @@ Extra* TESDialoguePackageData_ctor_PackageDataDialogue(void* memory) throw();
 
 void TESPackage::SetDialogueDoNotControlTarget(bool abControl)
 {
-    if (PackData_cPackType == 0xf || PackData_cPackType == 0x1c)
+    if (PackData_cPackType == PTYPE_DIALOGUE || PackData_cPackType == PTYPE_IN_GAME_DIALOGUE)
     {
         Extra* e = pPackData;
         if (!e)
@@ -2043,7 +2048,7 @@ Extra* TESDialoguePackageData_ctor_PackageDataDialogue(void* memory);
 
 void TESPackage::SetDialogueSayToFlag(bool abSayto)
 {
-    if (PackData_cPackType == 0xf || PackData_cPackType == 0x1c) {
+    if (PackData_cPackType == PTYPE_DIALOGUE || PackData_cPackType == PTYPE_IN_GAME_DIALOGUE) {
         Extra* extra = pPackData;
         if (!extra) {
             void* memory = HeapAllocate(0x30);
@@ -2313,21 +2318,21 @@ void TESPackage::InitializeData()
     pCombatStyle = 0;
     pOwnerQuest = 0;
     pPackData = 0;
-    PackData.cInterruptOverrideType = 0;
+    PackData.cInterruptOverrideType = PIO_NONE;
     PackData.cMaxSpeed = 2;
     PackageSchedule schedule;
     schedule.PackageSchedule_ctor();
     packSched.Copy(&schedule);
     schedule.PackageSchedule_dtor();
-    ePROCEDURE_TYPE = (uint32_t)-1;
-    PackData.cPackType = -1;
+    ePROCEDURE_TYPE = (uint32_t)PACKAGE_PROCEDURE_NONE;
+    PackData.cPackType = PTYPE_NONE;
     if (!TESDataHandler_bSaveLoad) {
         delete pPackData;
         pPackData = 0;
         void* memory = AllocateDefaultAlignedBytes(sizeof(TESCustomPackageData));
         pPackData = memory ? static_cast<TESCustomPackageData*>(memory)->TESCustomPackageData_ctor() : 0;
         PackData.wPackageSpecificFlags = 0;
-        PackData.cPackType = 0x12;
+        PackData.cPackType = PTYPE_CUSTOM;
     }
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(iFormID))
         PackData.iPackFlags &= ~0x800;
@@ -2612,22 +2617,22 @@ void TESPackage::InitItemImpl()
         AddCompileIndex(uitempInt, GetFile(-1));
         pCombatStyle = dynamic_cast<TESCombatStyle*>(GetFormByNumericID(uitempInt));
     }
-    OnBegin.eType = 0;
-    OnEnd.eType = 1;
-    OnChange.eType = 2;
+    OnBegin.eType = PEAT_BEGIN;
+    OnEnd.eType = PEAT_END;
+    OnChange.eType = PEAT_CHANGE;
     OnBegin.InitItem(this);
     OnEnd.InitItem(this);
     OnChange.InitItem(this);
     switch (PackData.cPackType) {
-    case 9:
+    case PTYPE_AMBUSH:
         if (PackData.GetPackageSpecificFlag(1))
             pPackLoc->SetLocType(PLT_LINKEDREF);
         break;
-    case 12:
+    case PTYPE_SANDBOX:
         if (PackData.GetPackageSpecificFlag(6))
             pPackLoc->SetLocType(PLT_LINKEDREF);
         break;
-    case 13:
+    case PTYPE_PATROL:
         if (!pPackLoc) {
             void* memory = operator_new(sizeof(PackageLocation));
             PackageLocation* location = memory ? static_cast<PackageLocation*>(memory)->PackageLocation_ctor() : 0;
@@ -2636,7 +2641,7 @@ void TESPackage::InitItemImpl()
             delete location;
         }
         break;
-    case 14:
+    case PTYPE_GUARD:
         if (PackData.GetPackageSpecificFlag(1)) {
             if (!pPackTarg) {
                 void* memory = operator_new(sizeof(PackageTarget));
@@ -2689,11 +2694,11 @@ bool TESPackage::IsReadyToRun(Reference* apActor)
 {
     switch (PackData_cPackType)
     {
-    case 6:
-    case 13:
-        return PackageLocation_GetLocType(pPackLoc) != 6 || TESObjectREFR_GetLinkedRef(apActor, false) != 0;
-    case 12:
-        return (!UsesReference() && (!pPackLoc || PackageLocation_GetLocType(pPackLoc) != 6)) ||
+    case PTYPE_TRAVEL:
+    case PTYPE_PATROL:
+        return PackageLocation_GetLocType(pPackLoc) != PLT_LINKEDREF || TESObjectREFR_GetLinkedRef(apActor, false) != 0;
+    case PTYPE_SANDBOX:
+        return (!UsesReference() && (!pPackLoc || PackageLocation_GetLocType(pPackLoc) != PLT_LINKEDREF)) ||
                TESObjectREFR_GetLinkedRef(apActor, false) != 0;
     default:
         return true;
@@ -2994,17 +2999,17 @@ TESObjectREFR* TESPackage::ComputeInitialTarget(Actor* apMob)
     TESObjectREFR* ref = 0;
     if (pPackTarg) {
         switch (pPackTarg->GetTargType()) {
-        case 0: {
+        case PTT_REFERENCE: {
             NiPointer<TESObjectREFR> spref = GetRefFromHandle(pPackTarg->GetTargReference());
             ref = spref.m_pObject;
             if (ref)
                 ref->DecRefHandle();
             break;
         }
-        case 3:
+        case PTT_LINKEDREF:
             ref = apMob->GetLinkedRef(0);
             break;
-        case 6:
+        case PTT_SELF:
             ref = apMob;
             break;
         }
@@ -3146,27 +3151,27 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor)
 {
     TESObjectCELL* pCell = 0;
     PackageLocation* pLoc = pPackLoc;
-    if (pLoc && pLoc->GetLocType() != 2) {
+    if (pLoc && pLoc->GetLocType() != PLT_CURRLOC) {
         TESObjectREFR* ref = 0;
         switch (pLoc->GetLocType()) {
-            case 1:
+            case PLT_CELL:
                 pCell = (TESObjectCELL*)pLoc->GetLocCell();
                 break;
-            case 0:
+            case PLT_REFERENCE:
                 if (pLoc->GetLocReference())
                     pCell = pLoc->GetLocReference()->parentCell;
                 break;
-            case 6:
+            case PLT_LINKEDREF:
                 if (apActor && apActor->GetLinkedRef(0))
                     pCell = apActor->GetLinkedRef(0)->parentCell;
                 break;
-            case 3:
-            case 13:
+            case PLT_EDITORLOC:
+            case PLT_EDITOR_CELL:
                 if (apActor)
                     pCell = apActor->GetEditorLocationInteriorCell();
                 break;
-            case 4:
-            case 5:
+            case PLT_OBJECT:
+            case PLT_TYPE:
                 if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->GetPackageThatIsRunning() == this) {
                     NiPointer<TESObjectREFR> spref = GetRefFromHandle(apActor->pCurrentProcess->GetGenericLocation());
                     TESObjectREFR* pGeneric = spref.m_pObject;
@@ -3178,8 +3183,8 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor)
                     }
                 }
                 break;
-            case 8:
-            case 9: {
+            case PLT_REF_ALIAS:
+            case PLT_LOC_ALIAS: {
                 NiPointer<TESObjectREFR> spref = GetLocationReference(apActor);
                 if (spref.m_pObject)
                     pCell = spref.m_pObject->parentCell;
@@ -3188,7 +3193,7 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor)
                 ref = spref.m_pObject;
                 break;
             }
-            case 14: {
+            case PLT_REF_COLLECTION: {
                 NiPointer<TESObjectREFR> spref = GetLocationReference(apActor);
                 if (spref.m_pObject)
                     pCell = spref.m_pObject->parentCell;
@@ -4261,23 +4266,23 @@ TESObjectREFR* TESPackage::GetSecondLocationReference(Actor* apActor)
 {
     PackageLocation* pLoc = GetPackageSecondLocation();
     TESObjectREFR* pRef = 0;
-    if (pLoc && pLoc->GetLocType() != 2) {
+    if (pLoc && pLoc->GetLocType() != PLT_CURRLOC) {
         switch (pLoc->GetLocType()) {
-            case 0:
+            case PLT_REFERENCE:
                 if (pLoc->GetLocReference())
                     pRef = pLoc->GetLocReference();
                 break;
-            case 6:
+            case PLT_LINKEDREF:
                 if (apActor && apActor->GetLinkedRef(0))
                     pRef = apActor->GetLinkedRef(0);
                 break;
-            case 3:
-            case 13:
+            case PLT_EDITORLOC:
+            case PLT_EDITOR_CELL:
                 if (apActor)
                     pRef = apActor;
                 break;
-            case 4:
-            case 5:
+            case PLT_OBJECT:
+            case PLT_TYPE:
                 if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->GetPackageThatIsRunning() == this) {
                     NiPointer<TESObjectREFR> spref = GetRefFromHandle(apActor->pCurrentProcess->GetSecondGenericLocation());
                     TESObjectREFR* pGeneric = spref.m_pObject;
@@ -4434,7 +4439,7 @@ struct TESPackage {
     void* GetUseWeaponPackageData();
 };
 
-void* TESPackage::GetUseWeaponPackageData() { return PackData_cPackType == 16 ? pPackData : 0; }
+void* TESPackage::GetUseWeaponPackageData() { return PackData_cPackType == PTYPE_USEWEAPON ? pPackData : 0; }
 }   // namespace ns_TESPackage_GetUseWeaponPackageData
 
 // @f4 0x14071b670  shared/ai/Package.cpp:6079
@@ -4449,7 +4454,7 @@ struct TESPackage {
     void* GetPatrolPackageData();
 };
 
-void* TESPackage::GetPatrolPackageData() { return PackData_cPackType == 13 ? pPackData : 0; }
+void* TESPackage::GetPatrolPackageData() { return PackData_cPackType == PTYPE_PATROL ? pPackData : 0; }
 }   // namespace ns_TESPackage_GetPatrolPackageData
 
 // @f4 0x14071b690  shared/ai/Package.cpp:6088
@@ -4461,7 +4466,7 @@ struct TESPackage {
     void* GetFollowPackageData();
 };
 
-void* TESPackage::GetFollowPackageData() { return PackData_cPackType == 1 ? pPackData : 0; }
+void* TESPackage::GetFollowPackageData() { return PackData_cPackType == PTYPE_FOLLOW ? pPackData : 0; }
 
 // @f4 0x14071b6b0  shared/ai/Package.cpp:6097
 namespace ns_TESPackage_GetGuardPackageData {
@@ -4475,7 +4480,7 @@ struct TESPackage {
     void* GetGuardPackageData();
 };
 
-void* TESPackage::GetGuardPackageData() { return PackData_cPackType == 14 ? pPackData : 0; }
+void* TESPackage::GetGuardPackageData() { return PackData_cPackType == PTYPE_GUARD ? pPackData : 0; }
 }   // namespace ns_TESPackage_GetGuardPackageData
 
 // @f4 0x14071b6d0  shared/ai/Package.cpp:6106
@@ -4490,7 +4495,7 @@ struct TESPackage {
     void* GetEscortPackageData();
 };
 
-void* TESPackage::GetEscortPackageData() { return PackData_cPackType == 2 ? pPackData : 0; }
+void* TESPackage::GetEscortPackageData() { return PackData_cPackType == PTYPE_ESCORT ? pPackData : 0; }
 }   // namespace ns_TESPackage_GetEscortPackageData
 
 // @f4 0x14071c730  shared/ai/Package.cpp:1393
@@ -4505,7 +4510,7 @@ struct Pkg {
 int Pkg::TESPackage_GetInitialTargetCount() {
     Info* ptarget = info;
     if (!ptarget) return 0;
-    if (ptarget->PackageTarget_GetTargType() == 0 || ptarget->PackageTarget_GetTargType() == 3 || ptarget->PackageTarget_GetTargType() == 6) return 1;
+    if (ptarget->PackageTarget_GetTargType() == PTT_REFERENCE || ptarget->PackageTarget_GetTargType() == PTT_LINKEDREF || ptarget->PackageTarget_GetTargType() == PTT_SELF) return 1;
     int count = ptarget->PackageTarget_GetTargValue();
     if (count > 0) return count;
     if (type == 0x1a) return 1;
@@ -4740,7 +4745,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
                 break;
             switch (location->PackageTarget_GetTargType())
             {
-            case 0:
+            case PTT_REFERENCE:
                 {
                     RefPointer sptarg = LookupRef(location->PackageTarget_GetTargReference());
                     if (sptarg.ptr)
@@ -4760,7 +4765,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
                     }
                 }
                 break;
-            case 3:
+            case PTT_LINKEDREF:
                 if (apLinkedRef)
                 {
                     switch (apLinkedRef->baseForm->cFormType)
@@ -4775,7 +4780,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
                     }
                 }
                 break;
-            case 1:
+            case PTT_OBJECT:
                 switch (location->PackageTarget_GetTargObject()->cFormType)
                 {
                 default:
@@ -4790,13 +4795,13 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
                     break;
                 }
                 break;
-            case 2:
+            case PTT_TYPE:
                 switch (location->PackageTarget_GetTargObjectType())
                 {
-                case 25:
+                case POTYPE_ACTOR:
                     procedureType = 0x14;
                     return;
-                case 1: case 5: case 9: case 10: case 26: case 27:
+                case POTYPE_ACTI: case POTYPE_DOOR: case POTYPE_FLOR: case POTYPE_FURN: case POTYPE_FURN_BED: case POTYPE_FURN_CHAIR:
                     isObject = true;
                     break;
                 default:
@@ -4821,7 +4826,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
         if (location)
         {
             PackageProcedure* ploc = GetPackageSecondLocation();
-            if (ploc && (PackageLocation_GetLocType(ploc) == 6 || PackageLocation_GetLocReference(ploc) || PackageLocation_GetLocObject(ploc) || PackageLocation_GetLocObjectType(ploc)))
+            if (ploc && (PackageLocation_GetLocType(ploc) == PLT_LINKEDREF || PackageLocation_GetLocReference(ploc) || PackageLocation_GetLocObject(ploc) || PackageLocation_GetLocObjectType(ploc)))
                 procedureType = 7;
             else
                 procedureType = 0x2B;
@@ -4840,7 +4845,7 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
             {
                 switch (location->PackageTarget_GetTargType())
                 {
-                case 0:
+                case PTT_REFERENCE:
                     {
                         RefPointer sptarg = LookupRef(location->PackageTarget_GetTargReference());
                         if (sptarg.ptr)
@@ -4852,15 +4857,15 @@ void TESPackage::CalculateProcedureType(TESObjectREFR* apLinkedRef)
                         }
                     }
                     break;
-                case 1:
+                case PTT_OBJECT:
                     if (location->PackageTarget_GetTargObject() && location->PackageTarget_GetTargObject()->cFormType == kNPC_)
                         isNPC = true;
                     break;
-                case 2:
-                    if (location->PackageTarget_GetTargObjectType() == 25)
+                case PTT_TYPE:
+                    if (location->PackageTarget_GetTargObjectType() == POTYPE_ACTOR)
                         isNPC = true;
                     break;
-                case 3:
+                case PTT_LINKEDREF:
                     if (apLinkedRef && apLinkedRef->baseForm && apLinkedRef->baseForm->cFormType == kNPC_)
                         isNPC = true;
                     break;
@@ -5257,13 +5262,13 @@ bool TESPackage::EvaluateEscortReference(TESObjectREFR* apRef, __int64 aiEnumDat
     const bool bSkipExistingFollowers = search->bCheckFollowers;
     Actor* pRequester = search->pEscorter;
     if (object->IsBoundObject() && apRef->GetIsOfType(object) && !apRef->IsDeleted()) {
-        Actor* actor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+        Actor* actor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
         if (actor) {
             if (actor == pRequester || actor->IsDead(true))
                 return false;
             if (bSkipExistingFollowers) {
                 TESPackage* ppack = actor->GetCurrentPackage();
-                if (ppack && ppack->PackData.cPackType == 1)
+                if (ppack && ppack->PackData.cPackType == PTYPE_FOLLOW)
                     return false;
                 if (pRequester->HasFollower(actor))
                     return false;
@@ -5474,26 +5479,26 @@ bool TESPackage::IsTargetAnActor(Actor* apActor)
     if (!pTarget)
         return false;
     switch (pTarget->GetTargType()) {
-        case 3:
+        case PTT_LINKEDREF:
             if (apActor->GetLinkedRef(0)) {
                 TESObjectREFR* linked = apActor->GetLinkedRef(0);
-                result = (linked->GetFormType() == 0x41 ? linked : 0) != 0;
+                result = (linked->GetFormType() == ACHR_ID ? linked : 0) != 0;
             }
             break;
-        case 2:
+        case PTT_TYPE:
             pTarget->GetTargObjectType();
-        case 6:
+        case PTT_SELF:
             result = true;
             break;
-        case 1:
-            if (pTarget->GetTargObject()->GetFormType() == 0x2d)
+        case PTT_OBJECT:
+            if (pTarget->GetTargObject()->GetFormType() == NPC__ID)
                 result = true;
             break;
-        case 0: {
+        case PTT_REFERENCE: {
             NiPointer<TESObjectREFR> sptarg = GetRefFromHandle(pTarget->GetTargReference());
             TESObjectREFR* ref = sptarg.m_pObject;
             if (ref) {
-                if ((ref->GetFormType() == 0x41 ? ref : 0) != 0)
+                if ((ref->GetFormType() == ACHR_ID ? ref : 0) != 0)
                     result = true;
                 ref->DecRefHandle();
             }
@@ -6087,11 +6092,11 @@ void TESPackage::InitializeChosenPackage(Actor* apActor)
     if (apActor) {
         pcurrentPack = apActor->GetCurrentPackage();
         if (pcurrentPack && pcurrentPack != this) {
-            if (pcurrentPack->PackData.cPackType == 1) {
+            if (pcurrentPack->PackData.cPackType == PTYPE_FOLLOW) {
                 spref = GetRefFromHandle(apActor->pCurrentProcess->GetTarget());
                 ref = spref.m_pObject;
                 if (ref) {
-                    pLeader = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+                    pLeader = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
                     if (pLeader) {
                         pList = pLeader->pExtraList;
                         pList->RemoveFollower(apActor->GetActorHandle());
@@ -6409,11 +6414,11 @@ float TESPackage::GetPackageRadiusActorToLocation(Actor* apMobileObject, bool ab
         if (!iRadius) {
             TESObjectREFR* pRef = pLoc->GetRunningPackageLocReference(apMobileObject);
             if (pRef) {
-                Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+                Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                 if (pRef->IsFurniture())
                     iRadius = 10;
                 else if (pActor) {
-                    if (pActor->actorState.GetSitSleepState() == 7)
+                    if (pActor->actorState.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING)
                         iRadius = 90;
                     else
                         iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
@@ -6423,7 +6428,7 @@ float TESPackage::GetPackageRadiusActorToLocation(Actor* apMobileObject, bool ab
                     iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
                 if (iRadius < 0)
                     iRadius = 0;
-            } else if (pLoc->GetLocType() == 3) {
+            } else if (pLoc->GetLocType() == PLT_EDITORLOC) {
                 iRadius = 10;
             }
         }
@@ -6699,7 +6704,7 @@ public:
 // src: PC_PDB_2019 0x14071e7e0
 float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
 {
-    Actor* pActor = apMobileObject->cFormType == 0x41 ? apMobileObject : 0;
+    Actor* pActor = apMobileObject->cFormType == ACHR_ID ? apMobileObject : 0;
     NiPointer<TESObjectREFR> sptargref = GetRefFromHandle(apMobileObject->GetCurrentTarget());
     NiPointer<TESObjectREFR> spref = sptargref;
     int iRadius = 0;
@@ -6710,9 +6715,9 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
             iRadius = 20;
         } else {
             TESPackage* pedipack = pActor->pExtraList->GetPackageExtra();
-            if (PackData.cPackType == 0x1c && pedipack && pedipack->pPackTarg)
+            if (PackData.cPackType == PTYPE_IN_GAME_DIALOGUE && pedipack && pedipack->pPackTarg)
                 iRadius = pedipack->pPackTarg->GetTargValue();
-            else if (pPackTarg && ePROCEDURE_TYPE != 0x18)
+            else if (pPackTarg && ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                 iRadius = pPackTarg->GetTargValue();
             if (!iRadius) {
                 Actor* pTargActor = spref.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
@@ -6847,9 +6852,9 @@ uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arI
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
         const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
         *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(callResult2);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14071eb80  game/ai/AIProcess.h:1380
@@ -7412,7 +7417,7 @@ public:
 // Returns the constant 5 for this class.
 uint32_t PackageCreator::GetObjectCategory()
 {
-    return 5;
+    return CATEGORY_CHARACTER;
 }
 
 // @f4 0x14071f500  shared/ai/Package.cpp:129

@@ -170,7 +170,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape *apTri, BIPED_OBJECT aeBipedObject,
 
           Actor *pactor = 0;
           if (ref)
-            pactor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+            pactor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
           ExtraDismemberedLimbs *limbs =
               pactor ? ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr) : 0;
           bool dismembered = false;

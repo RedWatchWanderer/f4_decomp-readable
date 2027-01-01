@@ -29,6 +29,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/ActorCause.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "enums/HitData_Flag.h"
 
 extern const __m128 DirectX_g_XMInfinity;   // infinity in every lane
 
@@ -1657,7 +1658,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
                     {
                         predictionCommand.bAttackChanceHit = true;
                         HitData& hitData = predictionCommand.hitData;
-                        hitData.uiFlags |= 0x3000;
+                        hitData.uiFlags |= HitData_Flag::HD_IGNORE_CRITICAL | HitData_Flag::HD_PREDICT_DAMAGE;
                         hitData.InitializeHitData(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>(&predictionCommand));
                     }
                     ftotalPredictionDamage += VATS::PredictCommandDamage(spPredictionCommand);
@@ -1692,7 +1693,7 @@ void VATSMenuPrivate::VatsMenuObj::RefreshActions(bool abAddAttack)
             {
                 predictionCommand.bAttackChanceHit = true;
                 HitData& hitData = predictionCommand.hitData;
-                hitData.uiFlags |= 0x3000;
+                hitData.uiFlags |= HitData_Flag::HD_IGNORE_CRITICAL | HitData_Flag::HD_PREDICT_DAMAGE;
                 hitData.InitializeHitData(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>(&predictionCommand));
             }
             ftotalPredictionDamage += VATS::PredictCommandDamage(spPredictionCommand);

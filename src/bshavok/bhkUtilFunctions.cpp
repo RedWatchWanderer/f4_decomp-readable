@@ -41,6 +41,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x141d8bbc0  Havok/common/base/config/hkProductFeatures.cxx:50
 namespace ns_hkProductFeatures_initialize {
@@ -256,7 +257,7 @@ unsigned int bhkUtilFunctions::GetMaterialForShape(const hknpShape* apShape, uns
     unsigned int uiMat = 0;
     if (aKey == 0xffffffffu) {
         uiMat = static_cast<unsigned int>(apShape->m_userData);
-    } else if (apShape->m_flags & 4) {
+    } else if (apShape->m_flags & ::hknpShape::IS_COMPOSITE_SHAPE) {
         hknpShapeCollector leafShapeCollector;
         for (int i = 0; i < 10; ++i)
             leafShapeCollector.m_shapeTags[i] = 0xffff;
@@ -1615,7 +1616,7 @@ void hknpBSWorld_setBodyMass(hknpBSWorld* w, int index, float v);
 void hknpBSWorld::bhkUtilFunctions_AttachBodies(hknpBodyId aParentBodyId, Items* arAttachBodiesA) {
     if (arAttachBodiesA->size == 0)
         return;
-    hknpBSWorld_attachBodies(this, aParentBodyId.m_value, arAttachBodiesA->data, arAttachBodiesA->size, 2);
+    hknpBSWorld_attachBodies(this, aParentBodyId.m_value, arAttachBodiesA->data, arAttachBodiesA->size, hknpWorld::KEEP_MASS_PROPERTIES);
     hknpBody* e;
     {
         Guard g(&m_threadSafetyCheck);
@@ -1629,7 +1630,7 @@ void hknpBSWorld::bhkUtilFunctions_AttachBodies(hknpBodyId aParentBodyId, Items*
         Guard g(&m_threadSafetyCheck);
         e2 = &m_bodyManager_m_bodies_m_data[aParentBodyId.m_value];
     }
-    hknpWorld_rebuildMotionMassProperties(this, e2->m_motionId, 0);
+    hknpWorld_rebuildMotionMassProperties(this, e2->m_motionId, hknpWorld::REBUILD_NOW);
     hknpBSWorld_setBodyMass(this, aParentBodyId.m_value, systemMassTotal);
 }
 }   // namespace ns_bhkUtilFunctions_AttachBodies
@@ -3647,7 +3648,7 @@ struct Node {
 int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
 {
     uint32_t uientry = *(uint32_t*)((uint8_t*)apNode + 0x68);
-    int eresult = 1;
+    int eresult = BSContainer::Continue;
     if (uientry != 0)
     {
         Node** kid = (Node**)((uint8_t*)apNode + 0x20);
@@ -3657,11 +3658,11 @@ int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
             if (*kid)
             {
                 eresult = BSTBTreePolicy_IterateNode_lambda_352b0f28(*kid, arFunctor);
-                if (eresult != 1)
+                if (eresult != BSContainer::Continue)
                     return eresult;
             }
             eresult = bhkUtilFunctions_lambda_352b0f28_operator_call(*arFunctor, *pentry);
-            if (eresult != 1)
+            if (eresult != BSContainer::Continue)
                 return eresult;
             pentry++;
             kid++;
@@ -5883,7 +5884,7 @@ extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* apObject
         value = value * *self;
         bhkNPCollisionObject_SetMass(pco, value);
     }
-    return 0;
+    return BSVisit::Continue;
 }
 
 // @f4 0x141d93d10

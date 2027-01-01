@@ -24,6 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "TESObjectREFR.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14131bee0  game/script/BGSGameScriptObjectBindPolicy.cpp:639
 namespace ns_GameScript_ObjectBindPolicy_InitScripts {
@@ -3724,12 +3725,12 @@ namespace GameScript
             ExtraDataList* pExtra = arStack.pExtra;
             {
                 BSAutoWriteLock kLock(&pExtra->kExtraRWLock);
-                pExtra->kExtraData.RemoveExtra(0x9f);   // the unique ID
+                pExtra->kExtraData.RemoveExtra(EXTRA_UNIQUE_ID);   // the unique ID
             }
             bool bHasOriginal;
             {
                 BSAutoReadLock kLock(&pExtra->kExtraRWLock);
-                bHasOriginal = pExtra->kExtraData.HasExtra(0x1c);   // the original reference
+                bHasOriginal = pExtra->kExtraData.HasExtra(EXTRA_REFERENCE_HANDLE);   // the original reference
             }
             if (bHasOriginal)
             {
@@ -3737,7 +3738,7 @@ namespace GameScript
                 if (ShouldRemoveOriginal(sprefr))
                 {
                     BSAutoWriteLock kLock(&pExtra->kExtraRWLock);
-                    pExtra->kExtraData.RemoveExtra(0x1c);
+                    pExtra->kExtraData.RemoveExtra(EXTRA_REFERENCE_HANDLE);
                 }
             }
         }

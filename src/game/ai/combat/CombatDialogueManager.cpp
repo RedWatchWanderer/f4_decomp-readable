@@ -49,6 +49,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/CombatGroupDetectionListener.h"
 #include "enums/BSContainer.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x141022c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatDialogueManager_lambda_3917b636_operator_call {
@@ -453,7 +454,7 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
     TESTopicInfo* result = nullptr;
 
     if (!bDisableCombatDialogue.uValue.b && speaker && ActorHasCombatFlag(speaker) &&
-        Actor_GetProcessLevel(speaker) == 0 && (abInterrupt || !static_cast<ActorVTableSlots*>(speaker)->IsTalking()))
+        Actor_GetProcessLevel(speaker) == PROCESS_TYPE_HIGH && (abInterrupt || !static_cast<ActorVTableSlots*>(speaker)->IsTalking()))
     {
         const CombatDialogueTopicData* topicData = nullptr;
 
@@ -734,7 +735,7 @@ bool CombatDialogueManager_CheckCanSpeak(const CombatDialogueManager* self, Acto
     return bDisableCombatDialogue_uValue_str == 0
         && apSpeaker != 0
         && (((uint8_t)(apSpeaker->uiFlags >> 13) & 1) != 0)
-        && Actor_GetProcessLevel(apSpeaker) == 0
+        && Actor_GetProcessLevel(apSpeaker) == PROCESS_TYPE_HIGH
         && (abInterrupt || !apSpeaker->IsTalking());
 }
 }   // namespace ns_CombatDialogueManager_CheckCanSpeak

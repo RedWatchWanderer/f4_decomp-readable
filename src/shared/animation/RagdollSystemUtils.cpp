@@ -56,7 +56,7 @@ int Visitor::RagdollSystemUtils_RemoveRagdollFromWorldFunctor_operator_call(Obje
     Object* object = *aspGraph;
     if (object)
         found = found || object->RemoveRagdollFromPhysicsWorldImpl();
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140821110  shared/animation/RagdollSystemUtils.cpp:35
@@ -81,7 +81,7 @@ uint32_t RagdollSystemUtils_AddRagdollToWorldFunctor_operator_call(AnyPassedVisi
     if (*aspGraph) {
         visitor->any = visitor->any || (*aspGraph)->AddRagdollToPhysicsWorldImpl();
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140821160  shared/animation/RagdollSystemUtils.cpp:44
@@ -141,7 +141,7 @@ uint32_t RagdollSystemUtils_ResetRagdollFunctor_operator_call(FlaggedRunVisitor*
         (*aspGraph)->ResetRagdollImpl();
         visitor->visited = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1408211c0  shared/animation/RagdollSystemUtils.cpp:68
@@ -244,7 +244,7 @@ uint32_t ApplyModeVisitor::RagdollSystemUtils_SetRagdollGraphSyncFunctor_operato
         object->SetMode(mode);
         applied = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140821250  shared/animation/RagdollSystemUtils.cpp:92
@@ -605,7 +605,7 @@ uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(O
         object->Offer(value);
         offered = true;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140821430  shared/animation/RagdollSystemUtils.cpp:214

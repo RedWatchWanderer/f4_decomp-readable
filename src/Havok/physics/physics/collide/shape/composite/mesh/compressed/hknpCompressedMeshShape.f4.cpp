@@ -73,7 +73,7 @@ public:
 // src: PC_PDB_2019 0x141e13cf0
 hknpCompressedMeshShape::hknpCompressedMeshShape(const hknpCompressedMeshShapeCinfo& cInfo) : m_data(0), m_int78(0), m_int90(0)
 {
-	m_flags |= 0x200;
+	m_flags |= hknpShape::NO_GET_SHAPE_KEYS_ON_SPU;
 	m_userData = cInfo.m_userData;
 	buildInternalData(cInfo);
 	if (cInfo.m_mergeCoplanarTriangles)
@@ -104,7 +104,7 @@ public:
     hknpCompositeShape(hkFinishLoadedObjectFlag f) : hknpShape(f)
     {
         if (f.m_finishing)
-            m_flags |= 4;
+            m_flags |= ::hknpShape::IS_COMPOSITE_SHAPE;
     }
     virtual ~hknpCompositeShape();
 };

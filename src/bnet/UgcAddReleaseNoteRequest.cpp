@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14263e490
 // bnet::UgcAddReleaseNoteRequest constructor: sets up the "add release note" UGC
@@ -55,7 +56,7 @@ namespace bnet
 bnet::UgcAddReleaseNoteRequest::UgcAddReleaseNoteRequest(const void* session, void* callback,
                                                          const char* contentId, const char* note,
                                                          Platform platform, void* platformInterface)
-    : _bnet_HttpRequest_ctor_UgcReleaseNote(6, callback, str_ugc_content_add_release_note, 2, platformInterface, false)
+    : _bnet_HttpRequest_ctor_UgcReleaseNote(bnet::Ugc, callback, str_ugc_content_add_release_note, 2, platformInterface, false)
 {
     m_vftable = bnet_UgcAddReleaseNoteRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);

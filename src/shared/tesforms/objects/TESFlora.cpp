@@ -14,6 +14,11 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/TESProduceForm.h"
 #include "enums/BSContainer.h"
+#include "enums/COMMAND_REFUSAL_TYPE.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1403134f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -439,11 +444,11 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
     {
         if (value > 2.0f)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->unknown300, source, 4, 0x16, pPlayer_2, nullptr, 0, 0, 1, 0);
-            return 3;
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->unknown300, source, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, nullptr, 0, 0, 1, 0);
+            return COMMAND_REFUSAL_MORAL;
         }
     }
-    return 0;
+    return COMMAND_REFUSAL_NONE;
 }
 
 // @f4 0x140313a60  game/ai/AIProcess.h:1380
@@ -840,7 +845,7 @@ enum class ENUM_FORM_ID;
 // src: TESFlora factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESFloraFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x29);
+    return static_cast<ENUM_FORM_ID>(FLOR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESFlora_41_GetFormID
 
@@ -864,7 +869,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESFlora factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESFloraFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectCategory
 
@@ -888,7 +893,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, TESFlora factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(21);
+    return static_cast<OBJECT_TYPE>(OBJECT_FLORA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType
 

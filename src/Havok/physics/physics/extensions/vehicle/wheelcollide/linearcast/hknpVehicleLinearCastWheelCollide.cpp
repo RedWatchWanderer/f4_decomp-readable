@@ -13,6 +13,7 @@
 #include "hknpCollisionTypes.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "fields/hknpVehicleLinearCastWheelCollide.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141f9be40  Havok/physics/physics/extensions/vehicle/wheelcollide/linearcast/hknpVehicleLinearCastWheelCollide.cpp:120
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -742,7 +743,7 @@ struct hknpCollisionResult
 
 	hknpCollisionResult()
 	{
-		m_queryType = 0;
+		m_queryType = hknpCollisionQueryType::UNDEFINED;
 		m_hitResult = 0;
 		m_fraction = 3.40282e38f;
 		m_position.setZero();
@@ -796,7 +797,7 @@ struct hknpClosestHitCollector
 	void reset()
 	{
 		m_earlyOutThreshold.m_real = g_vectorfConstants[HK_QUADREAL_HIGH];
-		m_hit.m_queryType = 0;
+		m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
 		m_hit.m_hitResult = 0;
 		m_hit.m_fraction = 3.40282e38f;
 		m_hit.m_position.setZero();

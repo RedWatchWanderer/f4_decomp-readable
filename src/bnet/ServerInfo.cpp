@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <windows.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x1425ad310
 namespace ns_bnet_ServerInfo_ctor_char {
@@ -103,7 +104,7 @@ namespace bnet {
         const unsigned short port = 443;
         bnet_ServerInfo_SetAllServers(this, bnet_Gateway_Url(&gateway), port);
         const char* url = bnet_Gateway_NotificationUrl(&gateway);
-        SetServer(8, url, "", port, Optional<Protocol, 0>(), true);
+        SetServer(::bnet::Notification, url, "", port, Optional<Protocol, 0>(), true);
         bnet_ServerInfo_SetAllRootPaths(this, true);
     }
 }

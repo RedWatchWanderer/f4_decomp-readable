@@ -15,6 +15,9 @@
 #include "BSPathingLocation.h"
 #include <float.h>
 #include "shared/CombatBehaviorStack.h"
+#include "shared/CombatViewController.h"
+#include "types/CombatAimController.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410e1810  game/ai/combat/CombatBehaviorAvoidThreat.cpp:494
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -689,7 +692,7 @@ struct CombatPath : NiRefObject {
     virtual void GetObjectType();
     virtual void SaveGame();
     virtual void LoadGame();
-    bool CanResumePath() const { return eState != 1 && eState != 3 && eState != 7 && eState != 9; }
+    bool CanResumePath() const { return eState != ::CombatPath::BUILDING && eState != ::CombatPath::RETRYING && eState != ::CombatPath::QUEUED && eState != ::CombatPath::REQUEUING; }
     virtual void Update();
     virtual void Start();
     virtual void Resume();
@@ -817,10 +820,10 @@ void CombatBehaviorAvoidThreat::Update() {
         return;
     }
     spPath->Update();
-    if (spPath->eState == 6) {
+    if (spPath->eState == ::CombatPath::FAILED) {
         bool failed = CombatPath_QBuildingFailed(spPath);
         Finish(failed);
-    } else if (spPath->eLastState == 7 && spPath->CanResumePath()) {
+    } else if (spPath->eLastState == ::CombatPath::QUEUED && spPath->CanResumePath()) {
         CombatDialogueManager_StartDialogue_CombatController(BSTSingletonSDMBase_pinstanceS_CombatDialogueManager, Controller(), 3, 31, false, -1.0f);
         CombatController_ClearStance(Controller());
         CombatController *controller = Controller();
@@ -836,7 +839,7 @@ void CombatBehaviorAvoidThreat::Update() {
                 float minDistance = fCombatAvoidThreatSprintMinDistance_uValue_str;
                 if (CombatPath_GetPathDistance_CombatBehaviorChargingMovement(spPath) > minDistance) {
                     NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(&spAimController,
-                                  new CombatDisableAimController(Controller(), 6, 0x80000000u));
+                                  new CombatDisableAimController(Controller(), ::CombatAimController::CRITICAL, 0x80000000u));
                     CombatAimController_Start(spAimController);
                     spPath->SetSpeed(7);
                 }
@@ -846,7 +849,7 @@ void CombatBehaviorAvoidThreat::Update() {
         void *memory = CombatViewControllerGlance::Allocate();
         CombatController_AddCombatObject(Controller(),
                       memory
-                          ? CombatViewControllerGlance_ctor(memory, Controller(), 4,
+                          ? CombatViewControllerGlance_ctor(memory, Controller(), CombatViewController::VERY_HIGH,
                                           context->spThreat
                                               ? HandleArgument<ReferenceHandle>(context->spThreat->hThreatRef)
                                               : HandleArgument<ReferenceHandle>(BSUntypedPointerHandle_21_5_hNull),
@@ -854,10 +857,10 @@ void CombatBehaviorAvoidThreat::Update() {
                           : 0);
         spPath->Resume();
         CheckThreatTimer.Start(fCombatAvoidThreatCheckThreatInitialTime_uValue_str);
-    } else if (spPath->eState == 5) {
+    } else if (spPath->eState == ::CombatPath::COMPLETED) {
         ClearAim();
         WaitTimer.Start(fCombatAvoidThreatWaitTime_uValue_str);
-    } else if (spPath->eState == 2 && CheckThreatTimer.Elapsed()) {
+    } else if (spPath->eState == ::CombatPath::FOLLOWING && CheckThreatTimer.Elapsed()) {
         EndLocation endLocation;
         CombatController *controller = Controller();
         ActorRef spattacker(ActorSource(controller->spCachedAttacker, controller->hAttacker));

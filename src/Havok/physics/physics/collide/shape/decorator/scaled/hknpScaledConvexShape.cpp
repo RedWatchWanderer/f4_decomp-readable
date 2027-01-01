@@ -1753,7 +1753,7 @@ void hknpScaledConvexShapeBase::init(hknpConvexShape const* childShape, hkVector
     this->m_coreShape = const_cast<hknpConvexShape*>(childShape);
     this->m_coreShapeSize = 0;
 
-    this->m_flags = static_cast<unsigned short>(this->m_flags | (childShape->m_flags & 0x110));
+    this->m_flags = static_cast<unsigned short>(this->m_flags | (childShape->m_flags & (::hknpShape::USE_SINGLE_POINT_MANIFOLD | ::hknpShape::USE_SMALL_FACE_INDICES)));
 
     float* radiusInOut = &this->m_convexRadius;
     hkVector4f* scaleInOut = &this->m_scale;

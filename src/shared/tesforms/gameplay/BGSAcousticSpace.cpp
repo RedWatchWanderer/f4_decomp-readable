@@ -14,6 +14,7 @@
 #include "types/BGSTransform.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSPreviewTransform.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14049e970  shared/tesforms/gameplay/BGSAcousticSpace.cpp:35
 namespace ns_BGSAcousticSpace_ctor {
@@ -882,7 +883,7 @@ enum class ENUM_FORM_ID;
 // src: BGSAcousticSpace factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSAcousticSpaceFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x13);
+    return static_cast<ENUM_FORM_ID>(ASPC_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSAcousticSpace_19_GetFormID
 
@@ -930,7 +931,7 @@ public:
 // The factory's registered object type for BGSAcousticSpace.
 unsigned int AcousticSpaceFormFactory::ConcreteObjectFormFactory_BGSAcousticSpace_19_64_8_GetObjectType() const
 {
-    return 64;
+    return OBJECT_ACOUSTICSPACE;
 }
 
 // @f4 0x14049f2e0  shared/tesforms/gameplay/BGSAcousticSpace.h:45

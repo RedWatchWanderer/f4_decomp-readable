@@ -244,7 +244,7 @@ class BGSListForm : public TESForm {
 public:
     BGSListForm() {
         TESForm_InitializeData(this);
-        cFormType = 94;
+        cFormType = FLST_ID;
         iScriptAddedFormCount = 0;
         pScriptAddedTempFormA = nullptr;
     }

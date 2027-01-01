@@ -51,6 +51,7 @@
 #include "types/CombatBehaviorMovementIdle.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14118b020  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -8464,10 +8465,10 @@ struct CombatBehaviorAdjustRange {
     {
         target->Update();
         switch (target->eState) {
-        case 1:
-        case 2:
-        case 3:
-        case 4:
+        case ::CombatPath::BUILDING:
+        case ::CombatPath::FOLLOWING:
+        case ::CombatPath::RETRYING:
+        case ::CombatPath::PAUSED:
             if (!CombatBehavior_CheckTargetChanged()) {
                 return;
             }

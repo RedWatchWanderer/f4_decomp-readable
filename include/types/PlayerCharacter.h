@@ -9,6 +9,14 @@ class TESFaction;
 class PlayerCharacter : public Actor
 {
 public:
+    // src: PC_PDB_2019
+    enum GrabbingType
+    {
+        GRAB_NONE,
+        GRAB_NORMAL,
+        GRAB_TELEKINESIS,
+    };
+
     virtual ~PlayerCharacter();
     virtual void InitiateSpectator(Actor *);
     virtual unsigned int GetViolentCrimeGoldValue(const TESFaction *) const;

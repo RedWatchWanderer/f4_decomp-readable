@@ -1,6 +1,7 @@
 // Functions of bnet/AccountQuickCreateFlow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426523d0
 namespace ns_bnet_AccountQuickCreateFlow_ctor {
@@ -523,7 +524,7 @@ void bnet_AccountQuickCreateFlow_OnUserCreated(AccountQuickCreateFlow *self, voi
       bnet_AuthenticationFlow_OnBeamAuthenticated(self, self->GetObserver(), job, mode, &self->info);
     } else {
       self->progress = 0.5f;
-      bnet_AuthenticationFlow_OnBeamAuthenticated(self, self->GetObserver(), job, 0, &self->info);
+      bnet_AuthenticationFlow_OnBeamAuthenticated(self, self->GetObserver(), job, ::bnet::Success, &self->info);
     }
   }
 }

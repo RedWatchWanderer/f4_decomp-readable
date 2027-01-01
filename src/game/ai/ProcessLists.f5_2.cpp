@@ -42,6 +42,9 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/FALLOUT_BEHAVIORS.h"
 #include "enums/PLAYER_ACTION.h"
+#include "AIProcess.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140f058c0  game/ai/ProcessLists.cpp:5582
 #pragma push_macro("BSSIMPLELIST_SPECIAL_MEMBERS")
@@ -232,10 +235,10 @@ void ProcessLists::DisableExcessDeadActors(float afDeltaTime) {
             ++numActors;
             if (actor->nLifeState == 2) {
                 AIProcess *process = actor->pCurrentProcess;
-                if (process && Actor_GetProcessLevel(actor) == 0 && AIProcess_GetFadeState(process) == 0 &&
+                if (process && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH && AIProcess_GetFadeState(process) == AIProcess::FADE_NORMAL &&
                     !TESObjectREFR_GetQuestObject(actor) && !TESObjectREFR_HasQuestObject(actor) &&
                     !HasFlag(Actor_GetNPC(actor)->actorFlags, 5) &&
-                    !ExtraDataList_HasExtra(actor->spExtraList.pPtr, 0x88) && !TESObjectREFR_GetEditorDead(actor) &&
+                    !ExtraDataList_HasExtra(actor->spExtraList.pPtr, EXTRA_ALIAS_INSTANCE_ARRAY) && !TESObjectREFR_GetEditorDead(actor) &&
                     AIProcess_GetGreetingTimer(process) < 0 && !Actor_GetNPC(actor)->pTerminal && !HasChildren(actor)) {
                     ++numDead;
                     deadActors.Append(actor);
@@ -872,7 +875,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
     subtype = 109;
     if (sppickref.m_pObject) {
       speaker =
-          sppickref.m_pObject->cFormType == 65 ? static_cast<Actor *>(sppickref.m_pObject) : 0;
+          sppickref.m_pObject->cFormType == ACHR_ID ? static_cast<Actor *>(sppickref.m_pObject) : 0;
       if (!speaker || SitSleep(speaker) == 7 || !GetFlag(speaker, 13) ||
           (Methods(speaker).IsTalking(speaker) && AIProcess_GetGreetingFlag(speaker->pCurrentProcess) &&
            Actor_RequestDetectionLevel(speaker, pPlayer_2, DETECTION_PRIORITY_NORMAL) <= 0) ||

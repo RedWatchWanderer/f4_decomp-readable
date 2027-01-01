@@ -1,6 +1,7 @@
 // Functions of Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
+#include "enums/hkbLayerGenerator_LayerInternalState_FadingState.h"
 
 // @f4 0x141eea3d0  Havok/behavior/behavior/generator/blender/layer/hkbLayerGenerator.cpp:90
 namespace ns_hkbLayerGenerator_activate {
@@ -132,11 +133,11 @@ void hkbLayerGenerator::update(const hkbContext& context,float timestep)
         bool wasActive = state.m_isActive;
         if (state.m_fadingState) {
             state.m_timeElapsed += timestep;
-            if (state.m_fadingState == 1) {
+            if (state.m_fadingState == hkbLayerGenerator_LayerInternalState_FadingState::FADING_STATE_IN) {
                 if (state.m_timeElapsed >= m_layers[i]->m_fadeInDuration) {
                     state.m_weight = m_layers[i]->m_weight;
                     state.m_onFraction = 1;
-                    state.m_fadingState = 0;
+                    state.m_fadingState = hkbLayerGenerator_LayerInternalState_FadingState::FADING_STATE_NONE;
                     state.m_timeElapsed = 0;
                 } else {
                     state.m_onFraction = state.m_timeElapsed / m_layers[i]->m_fadeInDuration;
@@ -146,7 +147,7 @@ void hkbLayerGenerator::update(const hkbContext& context,float timestep)
                 state.m_weight = 0;
                 state.m_timeElapsed = 0;
                 state.m_onFraction = 0;
-                state.m_fadingState = 0;
+                state.m_fadingState = hkbLayerGenerator_LayerInternalState_FadingState::FADING_STATE_NONE;
             } else {
                 state.m_onFraction = 1 - state.m_timeElapsed / m_layers[i]->m_fadeOutDuration;
                 state.m_weight = state.m_onFraction * m_layers[i]->m_weight;

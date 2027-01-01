@@ -32,6 +32,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/bhkNPCollisionObject.h"
 #include "types/hknpEventSignal.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1407d7ee0  shared/water/BGSWaterCollisionManager.cpp:961
 namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_ResetAllWaterRefData {
@@ -648,7 +649,7 @@ BGSWaterCollisionManager::bhkWaterfall::~bhkWaterfall()  // src: RTTI
     if (collisionObject && collisionObject->GetWorld())
     {
         bhkNPCollisionObject* object = collisionObject;
-        object->AccessWorld()->hknpWorld_getEventSignal_hknpBodyId(0, object->GetBodyId())
+        object->AccessWorld()->hknpWorld_getEventSignal_hknpBodyId(hknpEventType::TRIGGER, object->GetBodyId())
             ->unsubscribe(this, static_cast<void (BGSWaterUpdateI::*)(const hknpEventHandlerInput&, const hknpEvent&)>(&bhkWaterfall::BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent));
     }
 }
@@ -840,7 +841,7 @@ BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& a
     bodyCinfo.m_flags.orWith(HKNP_BODY_FLAG_BOUND);
     bodyCinfo.m_materialId = hknpMaterialId(psystemData->m_materials.getSize());
     hknpMaterial& material = psystemData->m_materials.expandOne();
-    material.m_triggerType = 2;
+    material.m_triggerType = ::hknpMaterial::TRIGGER_TYPE_NARROW_PHASE;
     material.synchronizeFlags();
     psystemData->m_referencedObjects.pushBack(bodyCinfo.m_shape);
     bodyCinfo.m_shape->removeReference();
@@ -859,7 +860,7 @@ BGSWaterCollisionManager::AutoWater::AutoWater(const hkAabb& arAabb, bhkWorld& a
     spColObj->vtable->SetWorld(spColObj, &arPhysicsWorld);
     WorldLock lock(&arPhysicsWorld);
     hknpBSWorld* world = arPhysicsWorld.world;
-    hkSignal2_subscribe_AutoWater(&hknpWorld_getEventSignal_hknpBodyId(world,0,spColObj->GetBodyId()),this,&BGSWaterUpdateI::onTriggerEvent,"AutoWater");
+    hkSignal2_subscribe_AutoWater(&hknpWorld_getEventSignal_hknpBodyId(world,hknpEventType::TRIGGER,spColObj->GetBodyId()),this,&BGSWaterUpdateI::onTriggerEvent,"AutoWater");
 }
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_ctor
 #pragma pop_macro("g_vectorfConstants")

@@ -24,6 +24,8 @@
 #include "shared/StreamBuffer.h"
 #include "shared/BSBitReader.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x14276e230  bsscript/BSScriptInternalCodeTasklet.cpp:76
 namespace ns_BSScript_Internal_CodeTasklet_ctor {
@@ -633,7 +635,7 @@ void BSScript_Internal_CodeTasklet_Process(CodeTasklet* tasklet)
                 error.dispatch = BSScript_Internal_CachedErrorMessageImpl_lambda_1f3d803f_vftable;
                 error.source = &source;
                 BSFixedString_ctor(&error.cachedText);
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, 2);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, BSScript::ErrorLogger::ERR_ERROR);
                 BSFixedString_dtor(&error.cachedText);
                 BSScript_ICachedErrorMessage_dtor(&error);
                 break;
@@ -1244,7 +1246,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayLength(BSBitReader& arArgStream
             kMsg.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_vftable;
             kMsg.captured = &pCapture;
             BSFixedString_ctor(kMsg.textBuf);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &kMsg, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &kMsg, ::BSScript::ErrorLogger::ERR_ERROR);
             BSFixedString_dtor(kMsg.textBuf);
             BSScript_ICachedErrorMessage_dtor(&kMsg);
         }
@@ -1476,7 +1478,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayRemoveLastElement(BSBitReader& 
                 kMsg.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_vftable;
                 kMsg.captured = &pCapture;
                 BSFixedString_ctor(kMsg.textBuf);
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &kMsg, 2);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &kMsg, ::BSScript::ErrorLogger::ERR_ERROR);
                 BSFixedString_dtor(kMsg.textBuf);
                 BSScript_ICachedErrorMessage_dtor(&kMsg);
             }
@@ -1518,7 +1520,7 @@ void BSScript::Internal::CodeTasklet::HandleArrayRemoveLastElement(BSBitReader& 
                     kMsg.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
                     kMsg.captured = serrorText;
                     BSFixedString_ctor(kMsg.textBuf);
-                    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &kMsg, 2);
+                    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &kMsg, ::BSScript::ErrorLogger::ERR_ERROR);
                     BSFixedString_dtor(kMsg.textBuf);
                     BSScript_ICachedErrorMessage_dtor(&kMsg);
                 }
@@ -1832,7 +1834,7 @@ public:
 };
 }}
 static inline void report(CodeTasklet* resolver,const char* detail,char* trace) {
-    BSScript_FormatError_Stack(resolver->trace,detail,2,trace,1024);
+    BSScript_FormatError_Stack(resolver->trace,detail,::BSScript::ErrorLogger::ERR_ERROR,trace,1024);
     void* logger=resolver->logger;
     typedef BSScript::Internal::CachedErrorMessageImpl<char*> Error;
     union { void* alignment; char bytes[sizeof(Error)]; } storage;
@@ -1840,7 +1842,7 @@ static inline void report(CodeTasklet* resolver,const char* detail,char* trace) 
     Error* error=new(storage.bytes) Error;
     error->text=trace;
     BSFixedString_ctor(&error->cache);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger,error,2);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger,error,::BSScript::ErrorLogger::ERR_ERROR);
     BSFixedString_dtor(&error->cache);
     BSScript_ICachedErrorMessage_dtor(error);
 }
@@ -1853,7 +1855,7 @@ static inline Variable asValue(FixedString* text) {
 static inline Variable asValue(int number) {
     TypeInfo kind(3);
     Variable result(kind);
-    if(BSScript_TypeInfo_GetRawType(&result)==3) result.data=static_cast<unsigned>(number);
+    if(BSScript_TypeInfo_GetRawType(&result)==::BSScript::TypeInfo_RawType::INT) result.data=static_cast<unsigned>(number);
     return result;
 }
 static inline Variable asValue(float number) {
@@ -1861,13 +1863,13 @@ static inline Variable asValue(float number) {
     Variable result(kind);
     union { unsigned bits; float number; } payload;
     payload.number=number;
-    if(BSScript_TypeInfo_GetRawType(&result)==4) result.data=payload.bits;
+    if(BSScript_TypeInfo_GetRawType(&result)==::BSScript::TypeInfo_RawType::FLOAT) result.data=payload.bits;
     return result;
 }
 static inline Variable asValue(bool flag) {
     TypeInfo kind(5);
     Variable result(kind);
-    if(BSScript_TypeInfo_GetRawType(&result)==5) result.data=flag?1:0;
+    if(BSScript_TypeInfo_GetRawType(&result)==::BSScript::TypeInfo_RawType::BOOL) result.data=flag?1:0;
     return result;
 }
 static inline void assign(Variable* destination,Variable&& source) {
@@ -2000,7 +2002,7 @@ void BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call(OpcodeError* a_ca
 
     const char* pString = serrorBuffer.pString;
     const char* errorText = (pString != nullptr) ? pString : "";
-    BSScript_FormatError_Stack(a_captures->context->stack, errorText, 2 /* ERR_ERROR */, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(a_captures->context->stack, errorText, BSScript::ErrorLogger::ERR_ERROR /* ERR_ERROR */, serrorWithStack, 0x400);
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_1f3d803f_operator_call
@@ -2033,7 +2035,7 @@ void BSScript_FormatError_Stack(void* context, const char* message, int severity
 void BSScriptInternalCodeTasklet_lambda_7b19da4d_operator_call(VMCallbackContext* callback, BSFixedString* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(callback->owner->typeInfo, "Cannot compare non-identical types", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(callback->owner->typeInfo, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     *arsError = serrorText;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_7b19da4d_operator_call
@@ -2049,7 +2051,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Arrays cannot be less than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Arrays cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_0bf7f2a0_operator_call
@@ -2065,7 +2067,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Boolean values cannot be less than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_732bf4c6_operator_call
@@ -2081,7 +2083,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_0036e789_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Object values cannot be less than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Object values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_0036e789_operator_call
@@ -2097,7 +2099,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be less than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3d8bdbfe_operator_call
@@ -2113,7 +2115,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot compare non-identical types", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_f2db2796_operator_call
@@ -2144,7 +2146,7 @@ struct ArrayCompareErrorMessage
 void ArrayCompareErrorMessage::BSScriptInternalCodeTasklet_lambda_8862c08c_operator_call(FixedString* arsError) const
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(source->logger, "Arrays cannot be less than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(source->logger, "Arrays cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_8862c08c_operator_call
@@ -2173,7 +2175,7 @@ void BSScript_FormatError_Stack(void* context, const char* fmt, int count, char*
 void Owner::BSScriptInternalCodeTasklet_lambda_5752f5e0_operator_call(BSFixedString_operator_shl_* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(inner->context, "Boolean values cannot be less than another", 2, serrorText, 0x400);
+    BSScript_FormatError_Stack(inner->context, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, 0x400);
     *arsError = serrorText;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_5752f5e0_operator_call
@@ -2205,7 +2207,7 @@ void ObjectComparison::BSScriptInternalCodeTasklet_lambda_d81cd7ed_operator_call
 {
     char serrorText[1024];
     BSScript_FormatError_Stack(environment->localization, "Object values cannot be less than another",
-                  2, serrorText, sizeof(serrorText));
+                  BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(&arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_d81cd7ed_operator_call
@@ -2221,7 +2223,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be less than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_ea75c84e_operator_call
@@ -2237,7 +2239,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_1f696009_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot compare non-identical types", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_1f696009_operator_call
@@ -2253,7 +2255,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Arrays cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_7aeb830e_operator_call
@@ -2269,7 +2271,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Boolean values cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_37c06a68_operator_call
@@ -2285,7 +2287,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Object values cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Object values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_03f40d5b_operator_call
@@ -2301,7 +2303,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b33dd30f_operator_call
@@ -2317,7 +2319,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot compare non-identical types", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_99f4dfdd_operator_call
@@ -2333,7 +2335,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Arrays cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_65e3ac93_operator_call
@@ -2349,7 +2351,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Boolean values cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_a13136b0_operator_call
@@ -2365,7 +2367,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_e13128af_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Object values cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Object values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e13128af_operator_call
@@ -2381,7 +2383,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_05e45791_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be greater than another", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Struct values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_05e45791_operator_call
@@ -2397,7 +2399,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_8faa52d4_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array size must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array size must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_8faa52d4_operator_call
@@ -2433,7 +2435,7 @@ void BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call(ArraySizeError* a
     char serrorWithStack[1024];
 
     BSsprintf_char_uint64(serror, 0x400, "Array size of %d must be greater then or equal to 0", a_args->arraySize);
-    BSScript_FormatError_Stack(a_args->context->stack, serror, 2 /* ERR_ERROR */, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(a_args->context->stack, serror, BSScript::ErrorLogger::ERR_ERROR /* ERR_ERROR */, serrorWithStack, 0x400);
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3b3fc679_operator_call
@@ -2455,7 +2457,7 @@ void BSScriptInternalCodeTasklet_lambda_38168a79_operator_call(void* self, BSFix
     char serrorWithStack[1024];
 
     FormatTextBuffer(serror, 0x400, "Array size of %d is too large, must be %u or smaller", *(int*)((char*)self + 8), 128);
-    BSScript_FormatError_Stack(*(void**)((char*)*(void**)self + 16), serror, 2, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(*(void**)((char*)*(void**)self + 16), serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
     *arsError = serrorWithStack;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_38168a79_operator_call
@@ -2471,7 +2473,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_6cc2429a_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot create an array into a non-array variable", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot create an array into a non-array variable", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_6cc2429a_operator_call
@@ -2494,7 +2496,7 @@ void BSFixedString_operator_shl(void* str, const char* text);
 void GetNonArrayLengthError(ScriptErrorContext* context, void* arsError)
 {
     char serrorText[1024];
-    BSScript_FormatError_Stack(context->source->translator, "Cannot get the length of of a non-array variable", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(context->source->translator, "Cannot get the length of of a non-array variable", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_0d75bd85_operator_call
@@ -2510,7 +2512,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_e6f311dd_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array element index must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e6f311dd_operator_call
@@ -2542,7 +2544,7 @@ struct Context
 void Context::BSScriptInternalCodeTasklet_lambda_f264e7f2_operator_call(BSFixedString* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(state->logger, "Variable isn't an array and cannot be indexed", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(state->logger, "Variable isn't an array and cannot be indexed", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_f264e7f2_operator_call
@@ -2565,7 +2567,7 @@ void BSFixedString_operator_shl(void* result, const char* text);
 // Formats the "index must be an integer" error and hands the text to result.
 void BSScriptInternalCodeTasklet_lambda_e24d17b2_operator_call(ErrorReporter* reporter, void* arError) {
     char errorText[1024];
-    BSScript_FormatError_Stack(reporter->context->messages, "Array element index must be an integer", 2, errorText, sizeof(errorText));
+    BSScript_FormatError_Stack(reporter->context->messages, "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, errorText, sizeof(errorText));
     BSFixedString_operator_shl(arError, errorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e24d17b2_operator_call
@@ -2577,7 +2579,7 @@ struct ScriptVariable {
     uint32_t BSScript_TypeInfo_GetRawType() const;
 
     // The value as an integer, or 0 when the variable holds another type (3 is the integer type).
-    int32_t GetInt() const { return BSScript_TypeInfo_GetRawType() == 3 ? intValue : 0; }
+    int32_t GetInt() const { return BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::INT ? intValue : 0; }
 
     uint64_t type;
     int32_t intValue;
@@ -2794,7 +2796,7 @@ struct ArrayStartIndexError
 void ArrayStartIndexError::BSScriptInternalCodeTasklet_lambda_b32fc1ec_operator_call(BSFixedString& arsError) const
 {
     char serrorText[1024];
-    BSScript_FormatError_Stack(source->stack, "Array start index must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(source->stack, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b32fc1ec_operator_call
@@ -2810,7 +2812,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_71627b81_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be searched", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_71627b81_operator_call
@@ -2826,7 +2828,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Type of element to find doesn't match array element type", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Type of element to find doesn't match array element type", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c27e0645_operator_call
@@ -2842,7 +2844,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Struct variable name must be a string", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Struct variable name must be a string", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_5442fb5b_operator_call
@@ -2858,7 +2860,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_ab282576_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array start index must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_ab282576_operator_call
@@ -2874,7 +2876,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_c940b58b_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array of structs and cannot be searched", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array of structs and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c940b58b_operator_call
@@ -2916,7 +2918,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_231cc2d7_operator_call(BSScri
 
     void* obj = *reinterpret_cast<void**>(self);
     void* vtableObj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10);
-    BSScript_FormatError_Stack(vtableObj, serror, 2, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(vtableObj, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
 
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
@@ -2933,7 +2935,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_135c095b_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Type of variable to find doesn't match struct variable type", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Type of variable to find doesn't match struct variable type", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_135c095b_operator_call
@@ -3034,7 +3036,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array add count must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array add count must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_bd382ebe_operator_call
@@ -3050,7 +3052,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be added to", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be added to", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_eaaf9a1e_operator_call
@@ -3080,7 +3082,7 @@ void BSScriptInternalCodeTasklet_lambda_2a657124_operator_call(ScriptInvocation*
     char serrorText[1024];
     BSScript_FormatError_Stack(invocation->runtime->errors,
                   "Cannot add values to an array with a negative or zero count",
-                  2, serrorText, sizeof(serrorText));
+                  BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_2a657124_operator_call
@@ -3124,7 +3126,7 @@ void Context::BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call(BSFixedS
     FormatTextBuffer(serror, sizeof(serror), "Array has %u elements out of a maximum of %u and cannot be expanded to add %u more items",
                      (*array)->size, 0x80, *count);
     char serrorWithStack[0x400];
-    BSScript_FormatError_Stack(state->logger, serror, 2, serrorWithStack, sizeof(serrorWithStack));
+    BSScript_FormatError_Stack(state->logger, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, sizeof(serrorWithStack));
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_7ee7fcb4_operator_call
@@ -3140,7 +3142,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array insert position must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array insert position must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_b223b0b0_operator_call
@@ -3156,7 +3158,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be inserted into", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be inserted into", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_8f75d074_operator_call
@@ -3172,7 +3174,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_de09c78a_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot insert a value into an array with a negative index", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot insert a value into an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_de09c78a_operator_call
@@ -3208,7 +3210,7 @@ void ArrayFullError::BSScriptInternalCodeTasklet_lambda_f096702f_operator_call(B
     char serror[1024];
     FormatTextBuffer(serror, sizeof(serror), "Array is full with %u elements and cannot be expanded to add more items", 128);
     char serrorWithStack[1024];
-    BSScript_FormatError_Stack(source->stack, serror, 2, serrorWithStack, sizeof(serrorWithStack));
+    BSScript_FormatError_Stack(source->stack, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, sizeof(serrorWithStack));
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_f096702f_operator_call
@@ -3245,7 +3247,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_9685fa74_operator_call(BSScri
     void* obj = reinterpret_cast<void*>(p10[2]);
 
     char serrorWithStack[0x400];
-    BSScript_FormatError_Stack(obj, serror, 2, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(obj, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
 
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
@@ -3262,7 +3264,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be removed from", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_fffb0ebd_operator_call
@@ -3278,7 +3280,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_713d9943_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array remove position must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array remove position must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_713d9943_operator_call
@@ -3294,7 +3296,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Array remove count must be an integer", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Array remove count must be an integer", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3961a85e_operator_call
@@ -3310,7 +3312,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be removed from", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_e70861b1_operator_call
@@ -3326,7 +3328,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot remove values from an array with a negative index", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot remove values from an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_2694ca28_operator_call
@@ -3342,7 +3344,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_20df7b2a_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot remove values from an array with a negative or zero count", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot remove values from an array with a negative or zero count", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_20df7b2a_operator_call
@@ -3379,7 +3381,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_aa90b4a2_operator_call(BSScri
     void* obj = reinterpret_cast<void*>(p10[2]);
 
     char serrorWithStack[0x400];
-    BSScript_FormatError_Stack(obj, serror, 2, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(obj, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
 
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
@@ -3411,7 +3413,7 @@ struct ClearArrayErrorCapture
 void ClearArrayErrorCapture::BSScriptInternalCodeTasklet_lambda_cb6ba699_operator_call(BSFixedString* arsError) const
 {
     char serrorText[1024];
-    BSScript_FormatError_Stack(source->stack, "Variable isn't an array and cannot cleared", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(source->stack, "Variable isn't an array and cannot cleared", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_cb6ba699_operator_call
@@ -3427,7 +3429,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_31d42345_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot create a struct into a non-struct variable", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot create a struct into a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_31d42345_operator_call
@@ -3443,7 +3445,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_3ec8a23c_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't a struct and therefore has no member variables", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Variable isn't a struct and therefore has no member variables", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_3ec8a23c_operator_call
@@ -3669,7 +3671,7 @@ void BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call(const AssignmentE
     BSsprintf_char_uint64(swarning, sizeof(swarning),
                   "Assigning None to a non-object variable named \"%s\"",
                   BSFixedString_QString(&error->variableName));
-    BSScript_FormatError_Stack(error->owner->localization, swarning, 1, swarningWithStack, sizeof(swarningWithStack));
+    BSScript_FormatError_Stack(error->owner->localization, swarning, BSScript::ErrorLogger::ERR_WARNING, swarningWithStack, sizeof(swarningWithStack));
     BSFixedString_operator_shl(&arsWarning, swarningWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_c78f3e46_operator_call
@@ -3711,7 +3713,7 @@ extern "C" void BSScriptInternalCodeTasklet_lambda_b27aa35e_operator_call(BSScri
 
     void* obj = *reinterpret_cast<void**>(self);
     void* vtableObj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10);
-    BSScript_FormatError_Stack(vtableObj, serror, 2, serrorWithStack, 0x400);
+    BSScript_FormatError_Stack(vtableObj, serror, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, 0x400);
 
     BSFixedString_operator_shl(arsError, serrorWithStack);
 }
@@ -3751,7 +3753,7 @@ extern "C" void* BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call(Cls* 
     void* vtable = self->vtable;
     void* fn = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x10);
     char swarningWithStack[0x400];
-    BSScript_FormatError_Stack(fn, swarning, 1, swarningWithStack, 0x400);
+    BSScript_FormatError_Stack(fn, swarning, BSScript::ErrorLogger::ERR_WARNING, swarningWithStack, 0x400);
     return BSFixedString_operator_shl(arsWarning, swarningWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_be5583c8_operator_call
@@ -3767,7 +3769,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call(Caller* caller, Output* arError)
 {
     char errorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Self variable is read-only, cannot assign a value to it", 2, errorText, sizeof(errorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Self variable is read-only, cannot assign a value to it", BSScript::ErrorLogger::ERR_ERROR, errorText, sizeof(errorText));
     BSFixedString_operator_shl(arError, errorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_87f131a2_operator_call
@@ -3783,7 +3785,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_82350808_operator_call(Caller* caller, Output* arError)
 {
     char errorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot set an object to a non-string state", 2, errorText, sizeof(errorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot set an object to a non-string state", BSScript::ErrorLogger::ERR_ERROR, errorText, sizeof(errorText));
     BSFixedString_operator_shl(arError, errorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_82350808_operator_call
@@ -3875,7 +3877,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_db105bbc_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot access a variable of a None struct", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot access a variable of a None struct", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_db105bbc_operator_call
@@ -3918,7 +3920,7 @@ void BSScriptInternalCodeTasklet_lambda_df72233b_operator_call_Owner::BSScriptIn
     const char* objectName = BSFixedString_QString(object);
     const char* ownerName = BSFixedString_QString((char*)*name + 0x10);
     FormatTextBuffer(serrorText, sizeof(serrorText), "Struct type %s does not contain a variable named %s", ownerName, objectName);
-    BSScript_FormatError_Stack(sink->handler, serrorText, 2, serrorWithStack, sizeof(serrorWithStack));
+    BSScript_FormatError_Stack(sink->handler, serrorText, BSScript::ErrorLogger::ERR_ERROR, serrorWithStack, sizeof(serrorWithStack));
     *arsError = serrorWithStack;
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_df72233b_operator_call
@@ -3934,7 +3936,7 @@ void BSFixedString_operator_shl(Output* out, const char* text);
 void BSScriptInternalCodeTasklet_lambda_55b0c554_operator_call(Caller* caller, Output* arsError)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(caller->machine->log, "Cannot access a member variable of a non-struct variable", 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(caller->machine->log, "Cannot access a member variable of a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsError, serrorText);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_55b0c554_operator_call
@@ -4006,7 +4008,7 @@ void BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call(FindArrayElementE
         *a_captures->aStartIndex,
         *a_captures->aReverseFind ? -1 : 0,
         a_captures->aspArray->pPtr->elements.size - 1);
-    BSScript_FormatError_Stack(a_captures->__this->pStack, error, 2 /* ERR_ERROR */, errorWithStack, 0x400);
+    BSScript_FormatError_Stack(a_captures->__this->pStack, error, BSScript::ErrorLogger::ERR_ERROR /* ERR_ERROR */, errorWithStack, 0x400);
     BSFixedString_operator_shl(arError, errorWithStack);
 }
 }   // namespace ns_BSScriptInternalCodeTasklet_lambda_59e0bd90_operator_call
@@ -5984,7 +5986,7 @@ extern "C" void* std_Callable_obj_ApplyX_lambda_4651b87c(Cls* self, void* _V0)
 {
     void* rbx = self->unk00;
     uint32_t r8d;
-    if (BSScript_TypeInfo_GetRawType(rbx) == 3) {
+    if (BSScript_TypeInfo_GetRawType(rbx) == BSScript::TypeInfo_RawType::INT) {
         r8d = *reinterpret_cast<uint32_t*>(static_cast<uint8_t*>(rbx) + 8);
     } else {
         r8d = 0;
@@ -12855,7 +12857,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Object values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Object values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -12907,7 +12909,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Object values cannot be greater than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Object values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -12961,7 +12963,7 @@ BSFixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_GetError
     {
         char diagnostic[1024];
         BSScript_FormatError_Stack(cache->source->owner->pStack,
-            "Struct values cannot be greater than another", 2, diagnostic, sizeof(diagnostic));
+            "Struct values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, diagnostic, sizeof(diagnostic));
         BSFixedString_operator_shl(&cache->message, diagnostic);
     }
 
@@ -13014,7 +13016,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Arrays cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Arrays cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -13058,7 +13060,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_0d75bd85_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot get the length of of a non-array variable", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot get the length of of a non-array variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -13102,7 +13104,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_135c095b_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Type of variable to find doesn't match struct variable type", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Type of variable to find doesn't match struct variable type", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -13180,7 +13182,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -13224,7 +13226,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_20df7b2a_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot remove values from an array with a negative or zero count", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot remove values from an array with a negative or zero count", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);

@@ -1,5 +1,6 @@
 // Functions of bnet/CdpKeyRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/bnet_CdpRequestType.h"
 
 // @f4 0x14269d010
 namespace ns_bnet_CdpKeyRequest_ctor {
@@ -383,7 +384,7 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpKeyRequest_ApplyResponse
 {
     OnHttpError(apResp);
     int iStatus = apResp->iStatus;
-    uint64_t uiResult = HttpStatusToResult(iStatus, apResp->bnet_HttpResponse_GetCode(), 2);
+    uint64_t uiResult = HttpStatusToResult(iStatus, apResp->bnet_HttpResponse_GetCode(), ::bnet::Depots);
     if (apResp->bnet_HttpResponse_HasError()) {
         return MakeResult(uiResult);
     }

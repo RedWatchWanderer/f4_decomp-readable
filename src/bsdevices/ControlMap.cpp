@@ -20,6 +20,7 @@
 #include "types/ControlMap.h"
 #include "enums/INPUT_DEVICE.h"
 #include "enums/UserEvents.h"
+#include "types/NiFile.h"
 
 // @f4 0x141b27830  bsdevices/ControlMap.cpp:51
 namespace ns_ControlMap_ctor {
@@ -270,7 +271,7 @@ void __fastcall ControlMap_LoadRemappingsFromFile(ControlMap* controlMap)
     strcpy_s(customMappingFile, 0x104, BSUtilities_pPersonalPath);
     strcat_s(customMappingFile, 0x104, sControlsRemapFile_uValue_str);
 
-    BSFile_ctor_char(&remapFile, customMappingFile, 0, 0x2800, false);
+    BSFile_ctor_char(&remapFile, customMappingFile, NiFile::READ_ONLY, 0x2800, false);
     if (BSFile_GetFileSize(&remapFile) != 0)
     {
         pbufferA[0] = 0;

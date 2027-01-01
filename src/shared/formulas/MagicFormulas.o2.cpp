@@ -422,7 +422,7 @@ int32_t MagicFormulas_GetActorSoulLevel(uint32_t auiActorLevel, bool abActorIsNP
         return SOUL_GREATER;
     if (auiActorLevel >= iCommonSoulActorLevel.GetUInt())
         return SOUL_COMMON;
-    return auiActorLevel < iLesserSoulActorLevel.GetUInt() ? 1 : 2;
+    return auiActorLevel < iLesserSoulActorLevel.GetUInt() ? SOUL_PETTY : SOUL_LESSER;
 }
 }   // namespace ns_MagicFormulas_GetActorSoulLevel
 

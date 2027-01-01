@@ -13,6 +13,7 @@
 #include "types/hkResource.h"
 #include "types/hkPackfileSectionHeader.h"
 #include "types/hkPackfileHeader.h"
+#include "enums/hkSerializeUtil_FormatType.h"
 
 // @f4 0x141500810  Havok/common/serialize/util/hkSerializeUtil.cpp:415
 namespace ns_hkSerializeUtil_load_hkStreamReader {
@@ -109,10 +110,10 @@ hkResource *load(hkStreamReader *streamIn, ErrorDetails *errorOut, LoadOptions o
     FormatDetails details;
     detectFormat(streamIn, details, errorOut);
     switch (details.m_formatType) {
-    case 2:
-    case 3:
+    case ::hkSerializeUtil::FORMAT_PACKFILE_BINARY:
+    case ::hkSerializeUtil::FORMAT_PACKFILE_XML:
         return loadPackfile_hkSerializeUtil(streamIn, details, errorOut, types, options);
-    case 4: {
+    case ::hkSerializeUtil::FORMAT_TAGFILE_BINARY: {
         hkLocalBuffer<char> buffer(16384);
         hkMemoryAllocator &heap = hkMemoryRouter::getInstance().heap();
         hkResource *resource = 0;
@@ -121,7 +122,7 @@ hkResource *load(hkStreamReader *streamIn, ErrorDetails *errorOut, LoadOptions o
             resource = hkDataObjectUtil::toResourceWithRegistry(world.getContents(), classes, 1);
         return resource;
     }
-    case 5: {
+    case ::hkSerializeUtil::FORMAT_TAGFILE_XML: {
         hkLocalBuffer<char> buffer(16384);
         hkMemoryAllocator &heap = hkMemoryRouter::getInstance().heap();
         hkResource *resource = 0;

@@ -285,9 +285,9 @@ int GuardUtils_CheckSuspicionsVsFormList_operator_call(NodeMatcher* self, void* 
 {
     if (GuardUtils_CheckSuspicionsVsForm(apForm, self->target)) {
         self->matched = 1;
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1406a2310  shared/ai/BGSAIGuardUtils.cpp:188

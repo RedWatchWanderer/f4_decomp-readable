@@ -3,13 +3,14 @@
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141e14a70  bshavok/bhkCharacterStateClimbing.cpp:15
 class bhkCharacterStateClimbing;
 
 unsigned int bhkCharacterStateClimbing_getType(const bhkCharacterStateClimbing*)
 {
-    return 0x3u;
+    return hknpCharacterState::HK_CHARACTER_CLIMBING;
 }
 
 // @f4 0x141e14a80  bshavok/bhkCharacterStateClimbing.cpp:24

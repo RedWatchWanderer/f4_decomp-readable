@@ -35,7 +35,7 @@ BGSDialogueBranch* BGSDialogueBranch_ctor(BGSDialogueBranch* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSDialogueBranch_vftable;
-	apThis->cFormType = 0x77;
+	apThis->cFormType = DLBR_ID;
 	apThis->eType = DT_PLAYERDIALOGUE;
 	apThis->pQuest = 0;
 	apThis->pStartingTopic = 0;

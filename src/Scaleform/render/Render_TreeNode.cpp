@@ -1675,7 +1675,7 @@ bool Scaleform_Render_TreeNode_NodeData_CloneInit(NodeData* states, void* node, 
         } while (i < count);
         if (found)
         {
-            uint64_t* st = Scaleform_Render_StateBag_GetState(&states->m40, 4);
+            uint64_t* st = Scaleform_Render_StateBag_GetState(&states->m40, Scaleform::Render::State_MaskNode);
             uint64_t v = st[1];
             uint64_t base = v & 0xfffffffffffff000ULL;
             int64_t diff = (int64_t)(v - base) - 0x38;
@@ -2070,7 +2070,7 @@ uint32_t Scaleform_Render_TreeNode_GetBlendMode(void* block)
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
     HeapSlotOwner* owner = (HeapSlotOwner*)region->lookup->slots[(uint32_t)index];
-    HandleResult* result = Scaleform_Render_StateBag_GetState(&owner->handle, 1);
+    HandleResult* result = Scaleform_Render_StateBag_GetState(&owner->handle, Scaleform::Render::State_BlendMode);
     if (result != 0)
         return result->value;
     return Scaleform::Render::Blend_None;
@@ -2428,28 +2428,28 @@ uint32_t Scaleform_Render_State_GetType(const uint64_t* holder)
     TaggedPtr* ptr = (TaggedPtr*)(tagged & ~(uint64_t)1);
     if (ptr != 0)
         return ptr->unk08;
-    return 0;
+    return Scaleform::Render::State_None;
 }
 
 // @f4 0x1421ce170  Scaleform/render/Render_States.h:80
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_BlendState_GetType_Static()
 {
-    return 1;
+    return Scaleform::Render::State_BlendMode;
 }
 
 // @f4 0x1421ce180  Scaleform/render/Render_States.h:240
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_Render_FilterState_GetType_Static()
 {
-    return 3;
+    return Scaleform::Render::State_Filter;
 }
 
 // @f4 0x1421ce190  Scaleform/render/Render_States.h:127
 // Fixed result: always reports four.
 int Scaleform_Render_MaskNodeState_GetType_Static()
 {
-    return 4;
+    return Scaleform::Render::State_MaskNode;
 }
 
 // @f4 0x1421ce1a0  Scaleform/render/Render_States.h:258
@@ -2457,14 +2457,14 @@ int Scaleform_Render_MaskNodeState_GetType_Static()
 // src: PC_PDB_2019 0x1421ce1a0
 int Scaleform_Render_OrigNodeBoundsState_GetType_Static()
 {
-    return 10;
+    return Scaleform::Render::State_OrigNodeBounds;
 }
 
 // @f4 0x1421ce1b0  Scaleform/render/Render_States.h:159
 // Returns the static StateType for ProjectionMatrix3DState.
 int Scaleform_Render_ProjectionMatrix3DState_GetType_Static()
 {
-    return 6;
+    return Scaleform::Render::State_ProjectionMatrix3D;
 }
 
 // @f4 0x1421ce1c0  Scaleform/render/Render_States.h:99
@@ -2490,7 +2490,7 @@ enum StateType {
 
 Scaleform::Render::StateType Scaleform_Render_UserDataState_GetType_Static()
 {
-    return (Scaleform::Render::StateType)7;
+    return (Scaleform::Render::StateType)::Scaleform::Render::State_UserData;
 }
 }   // namespace ns_Scaleform_Render_UserDataState_GetType_Static
 
@@ -2893,7 +2893,7 @@ uint8_t Scaleform_Render_TreeNode_IsBatchingDisabled(void* block)
     int64_t offset = (int64_t)(address - (uintptr_t)region - 0x38);
     int64_t index = offset / 56;
     SlotOwner* owner = (SlotOwner*)region->lookup->slots[(uint32_t)index];
-    LookupResult* result = (LookupResult*)Scaleform_Render_StateBag_GetState(owner->container, 7);
+    LookupResult* result = (LookupResult*)Scaleform_Render_StateBag_GetState(owner->container, Scaleform::Render::State_UserData);
     if (result != 0)
         return result->inner->value;
     return 0;
@@ -3021,14 +3021,14 @@ void Scaleform_Render_TreeNode_NodeData_ReleaseNodes(NodeData *node)
     uint8_t bits = (uint8_t)(node->flags >> 4);
     if (bits & 1)
     {
-        NodeData *child = (NodeData *)Scaleform_Render_StateBag_GetState(node->payload, 4);
+        NodeData *child = (NodeData *)Scaleform_Render_StateBag_GetState(node->payload, Scaleform::Render::State_MaskNode);
         if (child)
         {
             void *owner = *(void **)((uint8_t *)child + 8);
             NodeData *result = (NodeData *)Scaleform_Render_ContextImpl_Entry_getWritableData((Context*)owner, 0x80);
             *(uint64_t *)(*(uint8_t **)((uint8_t *)child + 8) + 0x20) = 0;
             result->flags &= 0xffdf;
-            Scaleform_Render_StateBag_RemoveState(result->payload, 9);
+            Scaleform_Render_StateBag_RemoveState(result->payload, Scaleform::Render::State_Internal_MaskOwner);
         }
     }
     Scaleform_Render_StateBag_ReleaseNodes(node->payload);
@@ -3765,14 +3765,14 @@ void Scaleform_Render_TreeNode_SetMaskNode(Object5* apArg1, TreeNode* node)
     }
     else
     {
-        Object3* result5 = (Object3*)(Scaleform_Render_StateBag_GetState(&result->m40, 4));
+        Object3* result5 = (Object3*)(Scaleform_Render_StateBag_GetState(&result->m40, Scaleform::Render::State_MaskNode));
         if (result5 != 0)
         {
             Object2* result6 = (Object2*)(Scaleform_Render_ContextImpl_Entry_getWritableData(result5->m8, 0x80));
             result5->m8->m20 = 0;
             result6->ma &= 0xffdf;
-            Scaleform_Render_StateBag_RemoveState(&result6->m40, 9);
-            Scaleform_Render_StateBag_RemoveState(&result->m40, 4);
+            Scaleform_Render_StateBag_RemoveState(&result6->m40, Scaleform::Render::State_Internal_MaskOwner);
+            Scaleform_Render_StateBag_RemoveState(&result->m40, Scaleform::Render::State_MaskNode);
             result->ma &= 0xffef;
         }
     }
@@ -4097,7 +4097,7 @@ void TreeNode::SetOrigScale9Parent(void* origParent)
     }
     else
     {
-        Scaleform_Render_StateBag_RemoveState(&result->m40, 8);
+        Scaleform_Render_StateBag_RemoveState(&result->m40, Scaleform::Render::State_OrigScale9Parent);
         result->ma &= 0xdfff;
     }
     if (this->m28 == 0)
@@ -4337,7 +4337,7 @@ void TreeNodeStub::Scaleform_Render_TreeNode_SetScale9Grid(const RectStub& rect)
     }
     else
     {
-        Scaleform_Render_StateBag_RemoveState(&data->bag, 2);
+        Scaleform_Render_StateBag_RemoveState(&data->bag, ::Scaleform::Render::State_Scale9);
     }
 }
 }   // namespace ns_Scaleform_Render_TreeNode_SetScale9Grid
@@ -4970,7 +4970,7 @@ void Scaleform_Render_StateBag_RemoveState(uint64_t* flags, uint32_t mode);
 
 bool Scaleform_Render_TreeNode_removeThisAsMaskOwner(NodeData* thisData)
 {
-    TableEntry* entry = (TableEntry*)Scaleform_Render_StateBag_GetState(&thisData->allocator, 4);
+    TableEntry* entry = (TableEntry*)Scaleform_Render_StateBag_GetState(&thisData->allocator, Scaleform::Render::State_MaskNode);
     bool result = false;
 
     if (entry != 0)

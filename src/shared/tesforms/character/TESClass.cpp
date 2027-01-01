@@ -440,7 +440,7 @@ public:
 // src: RTTI (TESClass vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool TESClass::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0xd)
+    if (apFile->GetTESForm() != CLAS_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();

@@ -20,6 +20,8 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/SetEntry.h"
 #include "enums/BSContainer.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x142795360  bsscript/BSScriptInternalEventRelay.cpp:221
 namespace ns_BSScript_Internal_EventRelay_RemoveAllRelays {
@@ -1265,7 +1267,7 @@ int BSScriptInternalEventRelay_lambda_42d55911_operator_call(Worker* worker, Par
     frame.error.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_3a5d9d4f_vftable;
     frame.error.captured = &frame.captured;
     BSFixedString_ctor(&frame.str);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(target, &frame.error, 0);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(target, &frame.error, BSScript::ErrorLogger::ERR_INFO);
     BSFixedString_dtor(&frame.str);
     BSScript_ICachedErrorMessage_dtor(&frame.error);
 
@@ -2456,7 +2458,7 @@ unsigned int Object::BSScript_Internal_SaveTargetFunctor_operator_call(Object2* 
         value = this->m0;
         if (value->m18 != 0 && value->m10 != 0)
         {
-            if ((BSStorage_PrepareStreamBuffer(value, 8 + 0)) != 0)
+            if ((BSStorage_PrepareStreamBuffer(value, 8 + 0)) != BSStorageDefs::NONE)
             {
                 goto L_82;
             }

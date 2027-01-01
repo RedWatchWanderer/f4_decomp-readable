@@ -10523,7 +10523,7 @@ int BSContainer_HashMapDeleter_operator_call_BONE_MODIFIER_MIN_MAX(void* apArg1,
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apItem);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14060d780  bscore/bsthashmaputils.h:36

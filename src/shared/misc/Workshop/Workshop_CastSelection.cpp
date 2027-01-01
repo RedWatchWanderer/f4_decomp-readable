@@ -1446,7 +1446,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                         if (pref)
                         {
                             const TESForm* base = reinterpret_cast<const TESForm*>(pref->data.pObjectReference);
-                            if (base->cFormType == 0x20)
+                            if (base->cFormType == DOOR_ID)
                             {
                                 const bhkNPCollisionObject* pCollision = bhkNPCollisionObject::Getbhk(world.physicsWorld, hknpBodyId(body));
                                 NiAVObject* scene = pCollision ? pCollision->GetSceneObject() : 0;

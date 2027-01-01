@@ -607,7 +607,7 @@ void TESObjectREFR::InitDefaultWornImpl(bool abWeapon, bool abAllowChanges)
     RemoveAllObjectsWorn();
 
     TESBoundObject* pObject = data.pObjectReference;
-    TESNPC* pNPC = pObject->cFormType == 0x2d ? static_cast<TESNPC*>(pObject) : 0;
+    TESNPC* pNPC = pObject->cFormType == NPC__ID ? static_cast<TESNPC*>(pObject) : 0;
     if (pNPC)
     {
         if (pNPC->pDefOutfit)
@@ -693,7 +693,7 @@ for (const BGSInventoryItem::Stack* pStack = item.spStackData.pPtr; iEquipped ==
 
                     if (iEquipped == -1)
                     {
-                        if (pWeapon->WeaponData.eType == 7)
+                        if (pWeapon->WeaponData.eType == WEAPON_BOW)
                         {
                             TESAmmo* pAmmo = GetBestAmmo(&uicount);
                             if (pAmmo)

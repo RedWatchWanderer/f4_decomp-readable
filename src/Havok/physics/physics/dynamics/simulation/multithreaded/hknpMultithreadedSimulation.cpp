@@ -26,6 +26,7 @@
 #include "types/hknpSimulationContext.h"
 #include "types/hknpCollisionCacheManager.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "enums/hknpMultithreadedSimulation_Stage.h"
 
 // @f4 0x141778ef0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpMultithreadedSimulation.cpp:29
 namespace ns_hknpMultithreadedSimulation_ctor {
@@ -278,7 +279,7 @@ hknpSolverData *hknpMultithreadedSimulation::collideStage2(
     const hknpSimulationThreadContext &threadContext,
     hknpSimulationContext &simulationContext) {
   if (!m_2ndRoundNarrowPhaseTask->m_waitForCacheDeactivation) {
-    m_nextStage = 2;
+    m_nextStage = hknpMultithreadedSimulation_Stage::STAGE_COLLIDE_3;
     return collideStage3(threadContext, simulationContext);
   }
   processNarrowPhaseResults(simulationContext,
@@ -296,7 +297,7 @@ hknpSolverData *hknpMultithreadedSimulation::collideStage2(
       simulationContext.m_taskGraph->addTask(
           m_2ndRoundBuildConstraintsTask.val(), count);
   }
-  m_nextStage = 2;
+  m_nextStage = hknpMultithreadedSimulation_Stage::STAGE_COLLIDE_3;
   return m_solverData;
 }
 }   // namespace ns_hknpMultithreadedSimulation_collideStage2
@@ -438,7 +439,7 @@ hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationT
     }
     m_reactivatedConstraintGroups_m_data = 0;
     m_reactivatedConstraintGroups_m_capacityAndFlags = 0x80000000;
-    m_nextStage = 3;
+    m_nextStage = hknpMultithreadedSimulation_Stage::STAGE_SOLVE_1;
     if (result->m8 < result->m18)
     {
         Object2* value18 = result->m8;
@@ -544,7 +545,7 @@ void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* threa
         HkRemoveReference(m_solverTask);
     }
     m_solverTask = value7;
-    m_nextStage = 4;
+    m_nextStage = hknpMultithreadedSimulation_Stage::STAGE_SOLVE_2;
     if (result->m8 < result->m18)
     {
         Object2* value8 = result->m8;

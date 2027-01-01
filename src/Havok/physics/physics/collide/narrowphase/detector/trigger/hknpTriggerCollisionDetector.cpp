@@ -5,6 +5,7 @@
 #include <type_traits>
 #include <stdint.h>
 #include "hknpCollisionTypes.h"
+#include "types/hkCommand.h"
 
 // @f4 0x141788f30  Havok/physics/physics/collide/narrowphase/detector/trigger/hknpTriggerCollisionDetector.cpp:21
 namespace ns_hknpTriggerCollisionDetector_collide {
@@ -330,7 +331,7 @@ struct hknpTriggerEvent : hknpBinaryBodyEvent
 hknpTriggerEvent* hknpTriggerEvent_ctor(hknpTriggerEvent* s, hknpBodyId idA, hknpBodyId idB, uint8_t source, uint8_t status)
 {
     s->m_filterBits = 0;
-    s->m_primaryType = 3;
+    s->m_primaryType = ::hkCommand::TYPE_PHYSICS_EVENTS;
     s->m_secondaryType = 0;
     (&s->m_sizePaddedTo16)[0] = 0x20;
     (&s->m_bodyIds[0])[0] = idA;

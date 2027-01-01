@@ -11,6 +11,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "types/BGSRefCollectionAlias.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413b2ef0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -80,7 +81,7 @@ void GameScript_mem_RefCollectionAlias_AddRef(void* apVM, uint32_t auiStackID, B
     }
     else
     {
-        GameScript_LogAliasError(apSelf, "Cannot add a None reference to the alias", apVM, auiStackID, 2);
+        GameScript_LogAliasError(apSelf, "Cannot add a None reference to the alias", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_RefCollectionAlias_AddRef
@@ -147,7 +148,7 @@ ObjectRef* GameScript_mem_RefCollectionAlias_GetAt(VirtualMachine* apVM, uint32_
         else {
             char ptemp[0x104];
             FormatTextBuffer(ptemp, sizeof(ptemp), "Index %u for GetAt is outside max range (%u)", arg1, uicount);
-            GameScript_LogAliasError(alias, ptemp, apVM, auiStackID, 2);
+            GameScript_LogAliasError(alias, ptemp, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     return result;
@@ -223,7 +224,7 @@ void GameScript_mem_RefCollectionAlias_RemoveAll(void* apVM, uint32_t auiStackID
         return;
     }
 
-    GameScript_LogAliasError(apSelf, "Cannot clear a non-optional alias", apVM, auiStackID, 2);
+    GameScript_LogAliasError(apSelf, "Cannot clear a non-optional alias", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_RefCollectionAlias_RemoveAll
 
@@ -242,7 +243,7 @@ void GameScript_mem_RefCollectionAlias_RemoveRef(char* apVM, uint32_t auiStackID
         }
         return;
     }
-    GameScript_LogAliasError(apSelf, "Cannot remove a None reference from the alias", apVM, auiStackID, 0x2);
+    GameScript_LogAliasError(apSelf, "Cannot remove a None reference from the alias", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_RefCollectionAlias_RemoveRef
 
@@ -959,7 +960,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
@@ -1318,7 +1319,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_BGSRefCollectionAlias(NativeFu
     int p1;
     if (arStackFrame->uiSize > 0
         && (pArg = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint),
-            BSScript_TypeInfo_GetRawType(&pArg->VarType) == 3))
+            BSScript_TypeInfo_GetRawType(&pArg->VarType) == BSScript::TypeInfo_RawType::INT))
     {
         p1 = pArg->uiValue;
         p1 = p1 < 0 ? 0 : p1;
@@ -1418,7 +1419,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

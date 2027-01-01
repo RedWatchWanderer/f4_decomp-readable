@@ -69,6 +69,7 @@
 #include "types/hknpCollisionQueryType.h"
 #include "types/EnchantmentItem.h"
 #include "types/TBO_InstanceData.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140fc80e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Projectile_lambda_3917b636_operator_call {
@@ -907,7 +908,7 @@ unsigned char Projectile_Manager_IsProjectileCellAttached(Object* aspProjectile)
 	TESObjectCELL* pb82 = v0->pParentCell;
 	if (pb82)
 	{
-	if (pb82->cCellState == 8)
+	if (pb82->cCellState == ::TESObjectCELL::CS_ATTACHED)
 	{
 	return 1;
 	}

@@ -9,6 +9,7 @@
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
 #include "types/BGSImpactDataSet.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404a9f80  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -92,7 +93,7 @@ BGSFootstep* BGSFootstep_ctor(BGSFootstep* apThis)
 	apThis->pVtable = BGSFootstep_vftable;
 	BSFixedString_ctor(&apThis->TagString);
 	apThis->pImpactSet = 0;
-	apThis->cFormType = 0x72;
+	apThis->cFormType = FSTP_ID;
 	return apThis;
 }
 }   // namespace ns_BGSFootstep_ctor
@@ -425,7 +426,7 @@ enum class ENUM_FORM_ID;
 // src: BGSFootstep factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSFootstepFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x72);
+    return static_cast<ENUM_FORM_ID>(FSTP_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_GetFormID
 
@@ -449,7 +450,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSFootstep factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSFootstepFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_GetObjectCategory
 

@@ -15,6 +15,7 @@
 #include "types/ActorMover.h"
 #include "types/IMovementParameters.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PTYPE.h"
 
 class BSPathingAvoidNodeArray;
 class TESBoundObject : public TESForm {};
@@ -307,14 +308,14 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
     if (pPack->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER) {
         bWandering = false;
         switch (pPack->PackData.cPackType) {
-        case 0:
-        case 17:
+        case PTYPE_EXPLORE:
+        case PTYPE_FIND:
             if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
                 return;
             }
             break;
-        case 3: {
+        case PTYPE_EAT: {
             TESBoundObject *pFood = Actor_GetBestFoodItem(apActor);
             if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
@@ -334,7 +335,7 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 return;
             break;
         }
-        case 4:
+        case PTYPE_SLEEP:
             if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                 AIProcess_AddToProcedureIndexRunning(self, apActor, -2);
                 return;
@@ -344,8 +345,8 @@ void ProcessWander_High(AIProcess *self, Actor *apActor, const NiPoint3 *apCente
                 return;
             }
             break;
-        case 12:
-        case 14:
+        case PTYPE_SANDBOX:
+        case PTYPE_GUARD:
             bWandering = true;
             bCheckLocation = false;
             break;

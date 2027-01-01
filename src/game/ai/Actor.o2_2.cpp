@@ -102,6 +102,7 @@
 #include "types/VATS.h"
 #include "MagicTarget.h"
 #include "types/BGSKeywordForm.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140dc9270  game/ai/Actor.cpp:19032
 namespace ns_Actor_lambda_0b9c2137_operator_call {
@@ -7353,7 +7354,7 @@ int BSTObjectArena_ForEach_Actor(Container* self)
 
         component = object ? TESObjectREFR_GetWorldSpace(object) : 0;
         scanned = component ? TESWorldSpace_GetCellFromWorldCoord(component, &object->field0d0) : 0;
-        if (scanned != 0 && scanned->cCellState == 8)
+        if (scanned != 0 && scanned->cCellState == TESObjectCELL::CS_ATTACHED)
         {
             retry = *current;
             AIProcess_KnockExplosion(retry->pCurrentProcess, retry, &retry->field0d0, 0.0f);
@@ -11700,7 +11701,7 @@ void Actor_ForEachCastingSource_LoadGameMagicCasterVisitor(void* pUnused, LoadGa
     (void)pUnused;
 
     bool bContinue = true;
-    for (int esource = 0; esource < 4 && bContinue; esource++)
+    for (int esource = MagicSystem::LEFT_HAND; esource < 4 && bContinue; esource++)
         bContinue = visitor->m_pVTable->slot1(visitor, esource);
 }
 }   // namespace ns_Actor_ForEachCastingSource_LoadGameMagicCasterVisitor
@@ -11716,7 +11717,7 @@ struct RevertSelectedSpellFunctor
 void Actor_ForEachCastingSource_RevertSelectedSpellFunctor(void* self, RevertSelectedSpellFunctor* visitor)
 {
     bool ok = true;
-    for (int esource = 0; esource < 4; ++esource)
+    for (int esource = MagicSystem::LEFT_HAND; esource < 4; ++esource)
     {
         if (!ok)
             break;
@@ -11735,7 +11736,7 @@ struct SaveGameMagicCasterVisitor
 void Actor_ForEachCastingSource_SaveGameMagicCasterVisitor(void* self, SaveGameMagicCasterVisitor* visitor)
 {
     bool ok = true;
-    for (int esource = 0; esource < 4; ++esource)
+    for (int esource = MagicSystem::LEFT_HAND; esource < 4; ++esource)
     {
         if (!ok)
             break;
@@ -14246,7 +14247,7 @@ template <class F> void TESObjectREFR::ForEachEquippedItem(F& arFunctor) const
     Entry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (ActorUtils_ArmorRatingVisitorBase_operator_call((EntryVisitor*)&arFunctor, it.p, (uint32_t)-1) != 1)
+            if (ActorUtils_ArmorRatingVisitorBase_operator_call((EntryVisitor*)&arFunctor, it.p, (uint32_t)-1) != ::BSContainer::Continue)
                 break;
         }
     }
@@ -14317,7 +14318,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (CalcEquippedWeightFunctor_operator_call(arFunctor, it.p) != 1)
+            if (CalcEquippedWeightFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
     }
@@ -14386,7 +14387,7 @@ void EntryOwner_VisitEntries(EntryOwner* owner, EntryVisitor* arFunctor)
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
         if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
-            if (GetClothingValueVisitor_operator_call(arFunctor, it.p) != 1)
+            if (GetClothingValueVisitor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
     }
@@ -14990,7 +14991,7 @@ void TESDataHandler::ForEachFormOfType(int32_t aeType, ReferenceVisitor* arFunc)
     while (current != end)
     {
         Form* entry = *current;
-        if (entry && FindNPCActorInFactionFunctor_operator_call(arFunc, entry) == 0)
+        if (entry && FindNPCActorInFactionFunctor_operator_call(arFunc, entry) == BSContainer::Stop)
         {
             break;
         }

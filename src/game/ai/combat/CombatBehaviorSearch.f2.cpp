@@ -43,6 +43,8 @@
 #include "shared/CombatPathingSearchPolicyTunnel.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/CombatPathingGoalPolicyInvestigateLocation.h"
+#include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141196970  game/ai/combat/CombatBehaviorSearch.cpp:417
 namespace ns_CombatBehaviorSearch_Update {
@@ -252,7 +254,7 @@ public:
   virtual void GetPathRequest();
   virtual BSPathingRequest *GetRequest();
   unsigned hActor, eState;
-  bool Failed() const { return eState == 6; }
+  bool Failed() const { return eState == ::CombatPath::FAILED; }
   bool Active() const { return eState >= 1 && eState <= 4; }
 };
 class CombatUtilities {
@@ -4716,7 +4718,7 @@ extern int BSTArray_ForEach_lambda_e3f70b05(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -5062,7 +5064,7 @@ extern int BSTArray_ForEach_lambda_e3f70b05(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -5399,7 +5401,7 @@ extern int BSTArray_ForEach_lambda_e3f70b05(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -5769,7 +5771,7 @@ extern int BSTArray_ForEach_lambda_e3f70b05(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -6098,7 +6100,7 @@ extern int BSTArray_ForEach_lambda_e3f70b05(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -6448,7 +6450,7 @@ extern int BSTArray_ForEach_lambda_e3f70b05(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_e3f70b05(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

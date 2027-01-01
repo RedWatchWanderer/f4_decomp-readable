@@ -341,7 +341,7 @@ void CombatBehaviorResource::ReleaseResource(CombatBehaviorThread* apThread)
     {
         if (pOwner->pParentThread == apThread)
             ClearOwner(pOwner);
-        else if (pOwner->eStatus != 2 && (pOwner == apThread || apThread->CheckParent(pOwner)))
+        else if (pOwner->eStatus != ::CombatBehaviorThread::ABORTED && (pOwner == apThread || apThread->CheckParent(pOwner)))
         {
             if (!ThreadArray.Last().second->CheckRelated(pOwner))
                 pOwner->Abort();

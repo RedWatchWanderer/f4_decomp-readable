@@ -1,6 +1,8 @@
 // Functions of Scaleform/gfx/GFx_Button in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "types/Scaleform_GFx_CharacterDef.h"
+#include "types/Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x142273400  Scaleform/gfx/GFx_InteractiveObject.h:340
 namespace ns_Scaleform_GFx_InteractiveObject_ModifyOptimizedPlayListLocal_Button {
@@ -1289,7 +1291,7 @@ Scaleform::Ptr<Scaleform::Render::TreeContainer> Scaleform::GFx::Button::CreateS
     Scaleform::Render::ContextImpl::Context* renderContext = Scaleform_GFx_DisplayObjectBase_GetRenderContext(this);
     Scaleform::Render::TreeContainer::NodeData* nodeData = (Scaleform::Render::TreeContainer::NodeData*)renderContext->pHeap->Alloc(160, nullptr);
     if (nodeData) {
-        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(nodeData, 2);
+        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(nodeData, ::Scaleform::Render::ContextImpl::EntryData::ET_Container);
         nodeData->virtualTable = reinterpret_cast<const unsigned char*>(&Scaleform_Render_TreeContainer_NodeData_vftable);
         nodeData->Children.pData[1] = 0;
         nodeData->Children.pData[0] = 0;
@@ -2250,7 +2252,7 @@ namespace Scaleform
 // Scaleform::GFx::Button::GetType returns the CharacterDefType enum value 6.
 int Scaleform_GFx_Button_GetType()
 {
-    return 6;
+    return Scaleform::GFx::CharacterDef::Button;
 }
 
 // @f4 0x1422745b0  Scaleform/gfx/GFx_Button.cpp:277

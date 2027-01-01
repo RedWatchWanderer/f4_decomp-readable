@@ -37,6 +37,7 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSWorldLocation.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140001060  shared/ai/BGSAIWorldLocation.cpp:31
 namespace ns_BGSAIWorldLocation_dtor {
@@ -2811,7 +2812,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BShkbHkxDB(void* arena, HandleStateWo
 uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = 0;
+    uint32_t eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -2820,7 +2821,7 @@ uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Force(uint8_t* arena, HandleStat
 
         state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            eresult = 1;
+            eresult = BSResource::EC_NOT_EXIST;
     }
 
     return eresult;

@@ -11,6 +11,7 @@
 #include "hknpSolverInfo.h"
 #include "hknpCollisionTypes.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "types/hknpTriggerEvent.h"
 
 // @f4 0x14177e8e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:691
 namespace ns_hkMath_quadFabs_hknpTriggerModifier {
@@ -260,8 +261,8 @@ void hknpTriggerModifier::manifoldCreatedCallback(
     hknpManifoldCollisionCache* __restrict cache = info->m_collisionCache;
     cache->m_bodyAndMaterialFlags |= 4;
     if ((cdBodyA.m_body->m_flags | cdBodyB.m_body->m_flags) & 0x10) {
-        if (((cdBodyA.m_body->m_flags & 0x10) && cdBodyA.m_material->m_triggerType == 3) ||
-            ((cdBodyB.m_body->m_flags & 0x10) && cdBodyB.m_material->m_triggerType == 3)) {
+        if (((cdBodyA.m_body->m_flags & 0x10) && cdBodyA.m_material->m_triggerType == ::hknpMaterial::TRIGGER_TYPE_CONTACT_SOLVER) ||
+            ((cdBodyB.m_body->m_flags & 0x10) && cdBodyB.m_material->m_triggerType == ::hknpMaterial::TRIGGER_TYPE_CONTACT_SOLVER)) {
             cache->m_maxNumContacts = 0;
             cache->m_numContacts = 0;
             return;
@@ -777,7 +778,7 @@ struct hknpTriggerEvent : public hkCommand
         m_primaryType = static_cast<hkCommand::PrimaryType>(3);
         m_secondaryType = 0;
         m_eventType = 2;
-        m_status = 1;
+        m_status = ::hknpTriggerEvent::STATUS_EXITED;
     }
 
     hknpBodyId m_bodyIdA;

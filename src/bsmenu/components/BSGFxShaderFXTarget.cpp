@@ -184,7 +184,7 @@ struct NiColor
 
 int BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& arBackgroundColor, float aBackgroundRectScale)
 {
-    eBackgroundColorType = 4;
+    eBackgroundColorType = CUSTOM_COLOR;
     ShaderFX_BackgroundColor_r = arBackgroundColor.r;
     ShaderFX_BackgroundColor_g = arBackgroundColor.g;
     int value = arBackgroundColor.b;

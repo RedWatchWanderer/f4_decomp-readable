@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
+#include "enums/BSResource.h"
 
 // @f4 0x141b93740  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:62
 namespace ns_BSResourceNiBinaryStream_ctor_char {
@@ -753,7 +754,7 @@ int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTra
     if (flags & 2)
     {
         if (lo >= cur || cur > hi)
-            return 0;
+            return BSResource::EC_NONE;
         void* buf = buffer;
         Stream_141b940d0* s = stream;
         uint64_t uiwrite = 0;
@@ -761,7 +762,7 @@ int Obj_141b940d0::BSResource_StreamBuffer_BSResourceNiBinaryStreamPrivate_SBTra
         if (s->caps & 1)
             return s->DoWrite(buf, size, &uiwrite);
     }
-    return 8;
+    return BSResource::EC_UNSUPPORTED;
 }
 
 // @f4 0x141b94170  bsresource/bsresourcestream.h:287

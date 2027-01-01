@@ -17,6 +17,7 @@
 #include "types/CombatInventory.h"
 #include "types/BGSLoadedReferenceCollection.h"
 #include "TESForm.h"
+#include "enums/ACQUIRE_RESULT.h"
 
 // @f4 0x1410cc7f0  game/ai/combat/CombatBehaviorAcquire.cpp:187
 namespace ns_CombatBehaviorContextAcquireObject_Enter {
@@ -895,8 +896,8 @@ void CombatBehaviorContextAcquireObject::Exit() {
   }
   if (Object.pObject) {
     switch (Object.pObject->GetFormType()) {
-    case 0x2a:
-    case 0x37: {
+    case FURN_ID:
+    case TERM_ID: {
     CombatController *pCombatController = GetCombatController();
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, ActorHandle(pCombatController->hAttacker)));
     if (spattacker && spattacker->pCurrentProcess && spattacker->pCurrentProcess->GetCurrentFurniture().iBits &&
@@ -1231,7 +1232,7 @@ void CombatBehaviorFindObject::EvaluateWeapon(
       !CombatInventory_CheckCanEquip_BGSObjectInstance(arSearchData.pCombatController->GetInventory(), arWeapon))
     return;
   if (arSearchData.CheckLocation(apWeaponRef->GetWorldLocation(),
-                                 afDistanceSquared) != 13)
+                                 afDistanceSquared) != ACQUIRE_RESULT_VALID)
     return;
   TESAmmo *pammo =
       arWeapon.get()->GetAmmo(static_cast<const TESObjectWEAP::InstanceData *>(
@@ -1253,7 +1254,7 @@ void CombatBehaviorFindObject::EvaluateWeapon(
       if (spammoRef.ptr) {
         if (arSearchData.CheckLocation(
                 spammoRef.ptr->GetWorldLocation(),
-                ammoIterator.ObjectArray[i].fDistanceSquared) != 0) {
+                ammoIterator.ObjectArray[i].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED) {
           ammoItem = CombatAcquireObject(spammoRef.ptr->GetHandle(),
                                          spammoRef.ptr->GetModelBoundXYSize(),
                                          BGSObjectInstanceT<TESAmmo>(pammo));

@@ -1296,17 +1296,17 @@ struct NiNode {
 
 extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, void** aFunctor)
 {
-    uint32_t econtinue = 1;
+    uint32_t econtinue = BSContainer::Continue;
     uint32_t uicurChild = 0;
     while (uicurChild < self->m_kChildren_m_usSize) {
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor[1], pchild);
             *(int32_t*)aFunctor[0] = val;
-            econtinue = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
+            econtinue = (*(int32_t*)aFunctor[0] == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
-        if (econtinue == 1) {
+        if (econtinue == BSContainer::Continue) {
             continue;
         }
         break;
@@ -1363,17 +1363,17 @@ struct NiNode {
 
 extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, void** aFunctor)
 {
-    uint32_t econtinue = 1;
+    uint32_t econtinue = BSContainer::Continue;
     uint32_t uicurChild = 0;
     while (uicurChild < self->m_kChildren_m_usSize) {
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor[1], pchild);
             *(int32_t*)aFunctor[0] = val;
-            econtinue = (*(int32_t*)aFunctor[0] == 0) ? 1 : 0;
+            econtinue = (*(int32_t*)aFunctor[0] == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
-        if (econtinue == 1) {
+        if (econtinue == BSContainer::Continue) {
             continue;
         }
         break;

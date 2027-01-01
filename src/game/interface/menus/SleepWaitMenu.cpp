@@ -19,6 +19,7 @@
 #include "types/SleepWaitMenu.h"
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1412b0aa0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SleepWaitMenu_lambda_3917b636_operator_call {
@@ -202,7 +203,7 @@ struct Record
 int CopyRecordByte(Record* record, const unsigned char* arEvent)
 {
     record->value = *arEvent;
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1412b1660  game/interface/menus/SleepWaitMenu.cpp:328

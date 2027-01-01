@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <math.h>
 #include "types/Scaleform_LongFormatter.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x14215b210  Scaleform/gfx/as3/obj/as3_obj_function.cpp:141
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_toStringProto {
@@ -1112,7 +1113,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3toString(const void* 
     bool validKind = kind >= 2 && kind <= 3;
     if (!validKind)
     {
-        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, 1004, vm);
+        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, error);
         Scaleform::ASStringNode* node = errorOrString.message;
         if (--node->RefCount == 0)
@@ -1128,7 +1129,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3toString(const void* 
             return;
         if ((radix - 2) > 0xE)
         {
-            Scaleform_GFx_AS3_VM_ThrowRangeError(vm, (Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, 1003, vm)));
+            Scaleform_GFx_AS3_VM_ThrowRangeError(vm, (Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvalidRadixError, vm)));
             Scaleform::ASStringNode* node = errorOrString.message;
             if (--node->RefCount == 0)
                 Scaleform_GFx_ASStringNode_ReleaseNode(node);
@@ -1290,7 +1291,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3toString(const void*
     bool validKind = kind >= 2 && kind <= 3;
     if (!validKind)
     {
-        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, 1004, vm);
+        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, error);
         Scaleform::ASStringNode* node = errorOrString.message;
         if (--node->RefCount == 0)
@@ -1306,7 +1307,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3toString(const void*
             return;
         if ((radix - 2) > 0xE)
         {
-            void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, 1003, vm);
+            void* error = Scaleform_GFx_AS3_VM_Error_ctor(&errorOrString, ::Scaleform::GFx::AS3::VM_ErrorID::eInvalidRadixError, vm);
             Scaleform_GFx_AS3_VM_ThrowRangeError(vm, error);
             Scaleform::ASStringNode* node = errorOrString.message;
             if (--node->RefCount == 0)

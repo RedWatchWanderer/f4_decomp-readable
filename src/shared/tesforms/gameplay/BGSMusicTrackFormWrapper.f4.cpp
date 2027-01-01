@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "shared/FormFactoryBase.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1404bacb0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_ctor {
@@ -121,7 +122,7 @@ public:
 class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack
 {
 public:
-    BGSMusicTrackFormWrapper() : pTrack(0) { cFormType = 0x78; }
+    BGSMusicTrackFormWrapper() : pTrack(0) { cFormType = MUST_ID; }
     virtual ~BGSMusicTrackFormWrapper();
     BSIMusicTrack* pTrack;
 };

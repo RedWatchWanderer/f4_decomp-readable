@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include <cstdint>
 #include <algorithm>
+#include "enums/Umbra_Query_ErrorCode.h"
 
 // @f4 0x1428a85b0
 void Umbra_ImpShadowCuller_operator_assign(char* a, char* b);
@@ -91,7 +92,7 @@ int Umbra_ShadowCullerExt_getReceiverMaskBuffer(char* first, char* second)
     }
     char* b = first ? reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(first) + 0xF) & ~static_cast<uintptr_t>(0xF)) : 0;
     Umbra_ImpReceiverMaskBuffer_init(a, b + 0xf0, b);
-    return 0;
+    return Umbra::Query_ErrorCode::ERROR_OK;
 }
 
 // @f4 0x1428b11d0

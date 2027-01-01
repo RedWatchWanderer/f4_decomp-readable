@@ -237,7 +237,7 @@ bool BGSProjectile::Activate(TESObjectREFR *apItemActivated,
                              TESObjectREFR *apActionRef,
                              TESBoundObject *apObjecttoGet, int aiCount) {
   Actor *actor =
-      apActionRef->cFormType == 0x41 ? static_cast<Actor *>(apActionRef) : 0;
+      apActionRef->cFormType == ACHR_ID ? static_cast<Actor *>(apActionRef) : 0;
   Projectile *pactivatedProjectile =
       apItemActivated->Methods().IsProjectile(apItemActivated);
   bool handled = false;

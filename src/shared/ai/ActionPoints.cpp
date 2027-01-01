@@ -11,6 +11,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
 #include "types/ActionPoints.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x1406990c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActionPoints_lambda_3917b636_operator_call {
@@ -113,19 +114,19 @@ int MapCategoryToGroup(int aeWeaponType)
 {
     if ((unsigned int)aeWeaponType <= 11) {
         switch (aeWeaponType) {
-        case 0:
-            return 0;
-        case 5:
-        case 6:
-            return 2;
-        case 7:
-        case 9:
-            return 4;
+        case WEAPON_HAND_TO_HAND:
+            return ActionPoints::ACTION_ATTACK_UNARMED;
+        case WEAPON_TWO_HAND_SWORD:
+        case WEAPON_TWO_HAND_AXE:
+            return ActionPoints::ACTION_ATTACK_TWO_HAND_MELEE;
+        case WEAPON_BOW:
+        case WEAPON_GUN:
+            return ActionPoints::ACTION_ATTACK_RANGED;
         default:
-            return 1;
+            return ActionPoints::ACTION_ATTACK_ONE_HAND_MELEE;
         }
     }
-    return 12;
+    return ActionPoints::ACTION_COUNT;
 }
 
 // @f4 0x140699260  shared/ai/ActionPoints.cpp:112

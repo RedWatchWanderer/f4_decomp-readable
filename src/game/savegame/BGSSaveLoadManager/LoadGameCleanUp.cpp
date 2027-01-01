@@ -18,6 +18,8 @@
 #include "types/TESContainer.h"
 #include "types/ExtraLinkedRef.h"
 #include "types/BaseExtraList.h"
+#include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 
 namespace BSScript {
@@ -316,7 +318,7 @@ static inline bool IsFormDeleted(const TESForm* apForm) {
 
 // Q14: the form-type check as a small inline helper returning the reference or null
 static inline TESObjectREFR* AsReference(TESForm* apForm) {
-    return apForm->cFormType == 0x41 ? static_cast<TESObjectREFR*>(apForm) : 0;
+    return apForm->cFormType == ACHR_ID ? static_cast<TESObjectREFR*>(apForm) : 0;
 }
 
 static inline bool IsFormFlagB(const TESForm* apForm) {
@@ -366,7 +368,7 @@ void LoadGameCleanUp()
                             BSExtraData* linked = 0;
                             {
                                 BSAutoReadLock lock(extra->lock);
-                                linked = extra->baseExtra.GetExtraData(0x50);
+                                linked = extra->baseExtra.GetExtraData(EXTRA_LINKED_REF);
                             }
                             if (linked && ExtraLinkedRef_HasLinkedRef(linked, keyword)) {
                                 demoteRefsA.push_back(ref);
@@ -387,7 +389,7 @@ void LoadGameCleanUp()
                             if (invList) {
                                 BSAutoReadLock lock(invList->lock);
                                 for (InventoryEntry& item : *invList) {
-                                    if (TESObjectREFR_FindRefFunctor_operator_call(&functor, &item) != 1)
+                                    if (TESObjectREFR_FindRefFunctor_operator_call(&functor, &item) != BSContainer::Continue)
                                         break;
                                 }
                             } else {

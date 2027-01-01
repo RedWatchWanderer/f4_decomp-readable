@@ -94,6 +94,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "enums/hknpConstraintSolverType.h"
 #include "types/hknpCollisionFilter.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x1414bc8c0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:902
 extern "C" void hknpThreadSafetyCheck_acquireWriteAccess(void* self);
@@ -1109,8 +1110,8 @@ void hknpWorld::hknpWorld_disableConstraint(Handle constraintId)
 	hknpThreadSafetyCheck_releaseReadAccess(l);
 	hknpConstraint* entry = &m_constraintManager_m_constraintBuffer[constraintId.id];
 	Guard guard(l);
-	if (!(entry->m_flags & 4)) {
-		entry->m_flags |= 4;
+	if (!(entry->m_flags & ::hknpConstraint::IS_DISABLED)) {
+		entry->m_flags |= ::hknpConstraint::IS_DISABLED;
 		hkSignal2_fire_hknpWorld_2(queue, this, constraintId.id);
 	}
 }
@@ -2544,7 +2545,7 @@ void hknpWorld::addBodyToMotion(hknpBodyId bodyId, hknpMotionId motionId, const 
     checkSlot.p->releaseReadAccess();
 
     hknpBodyQuality& quality = qualitySlot.p->m_qualities[(unsigned __int64)body.m_qualityId + 2];
-    if ((quality.m_requestedFlags & 0x10000) != 0)
+    if ((quality.m_requestedFlags & ::hknpBodyQuality::CLIP_ANGULAR_VELOCITY) != 0)
     {
         const hknpShape* shape = body.m_shape;
         if ((shape->m_flags & 1) != 0)
@@ -4425,7 +4426,7 @@ public:
 
 void hknpWorldEx::postCollide(hknpSolverData* solverData)
 {
-    if (m_simulationStage != 8)
+    if (m_simulationStage != ::hknpWorld::SIMULATION_POST_COLLIDE)
     {
         return;
     }
@@ -5701,7 +5702,7 @@ public:
 
 void hknpWorldEx::postSolve(hknpSolverData* solverData)
 {
-    if (m_simulationStage != 0x40)
+    if (m_simulationStage != ::hknpWorld::SIMULATION_POST_SOLVE)
     {
         return;
     }
@@ -21918,7 +21919,7 @@ hknpConstraintManager::Iterator hknpWorld::getConstraintIterator() const
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hknpMxContactSolver_getContactSolverType()
 {
-    return 1;
+    return hknpContactSolverType::MX;
 }
 
 // @f4 0x1414d4100  Havok/physics/internal/dynamics/solver/contact/stream/hknpStreamContactSolver.h:95

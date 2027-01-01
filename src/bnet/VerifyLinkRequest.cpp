@@ -3,6 +3,7 @@
 #include <memory>
 #include <new>
 #include <stdint.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14265d340
 extern "C" {
@@ -31,7 +32,7 @@ public:
 
 // src: RTTI 0x14265d340
 VerifyLinkRequest::VerifyLinkRequest(const void* arg2, const void* arg3, const uint32_t& arg4, const void* arg5)
-    : _bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor(1, arg2, bnet_ENDPOINT_6, 0, arg5, false)
+    : _bnet_HttpRequest_bnet_Callback_bool_bnet_HttpResponseInfo_ctor(bnet::Beam, arg2, bnet_ENDPOINT_6, 0, arg5, false)
     , field22668(arg4)
 {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);

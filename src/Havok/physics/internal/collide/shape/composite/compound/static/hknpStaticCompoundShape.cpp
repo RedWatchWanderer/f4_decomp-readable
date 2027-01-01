@@ -46,6 +46,7 @@
 #include "types/hknpShapeKeyMask.h"
 #include "types/hknpShapeTagCodec.h"
 #include "types/hknpCompoundShapeKeyMask.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1415425d0  Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShape.cpp:93
 namespace ns_hknpStaticCompoundShape_getInstanceAabb {
@@ -42135,7 +42136,7 @@ struct hknpCollisionResult {
     m_fraction = 3.40282e+38f;
     m_queryBodyInfo.reset();
     m_hitBodyInfo.reset();
-    m_queryType = 0;
+    m_queryType = ::hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
   }
 };

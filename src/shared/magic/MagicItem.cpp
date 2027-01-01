@@ -1943,7 +1943,7 @@ bool HasEntryOfType2D(const void* owner)
         const uint8_t* entry = static_cast<const uint8_t* const*>(allocator->data)[i];
         if (entry) {
             const uint8_t* object = *reinterpret_cast<const uint8_t* const*>(entry + 0x10);
-            if (object && EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(object + 0xD0)) == 0x2D)
+            if (object && EffectArchetypes_GetAssociatedFormType(*reinterpret_cast<const uint32_t*>(object + 0xD0)) == NPC__ID)
                 return true;
         }
     }
@@ -4371,7 +4371,7 @@ extern "C" uint32_t EffectArchetypes_GetAssociatedFormType(uint32_t id);
     struct EffectSetting { char pad[0xd0]; uint32_t f0d0;
     bool IsSummonCreatureEffect();
 };
-bool EffectSetting::IsSummonCreatureEffect() { return EffectArchetypes_GetAssociatedFormType(f0d0) == 0x2d; }
+bool EffectSetting::IsSummonCreatureEffect() { return EffectArchetypes_GetAssociatedFormType(f0d0) == NPC__ID; }
 }   // namespace ns_EffectSetting_IsSummonCreatureEffect
 
 // @f4 0x14007b400  shared/magic/MagicItem.cpp:610

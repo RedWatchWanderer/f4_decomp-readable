@@ -4201,7 +4201,7 @@ bool ArrayEqualFunctor_operator_call_BSTSmartPointer(void* apThis, void** arOne,
 // src: reasoned - constant getter
 int BSTBTreePolicy_NoOpFunctor_operator_call_hkbNode()
 {
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14163aa50  bsanimation/BShkbAnimationGraph.cpp:3342
@@ -4218,7 +4218,7 @@ int NonTransControllerSyncFunctor_operator_call(void* const* value, Visitor* apC
     if (apController) {
         apController->Sync(*value);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14163aa80  bsanimation/BShkbAnimationGraph.cpp:3407

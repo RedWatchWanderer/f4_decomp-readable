@@ -16,6 +16,9 @@
 #include "shared/hclOperator.h"
 #include "types/hclClothInstance.h"
 #include "enums/hkJobType.h"
+#include "enums/hkJobQueue_JobCreationStatus.h"
+#include "enums/hkJobQueue_JobPopFuncResult.h"
+#include "enums/hkJobQueue_JobPriority.h"
 
 // @f4 0x141dced60  Havok/cloth/cloth/world/hclWorld.cpp:54
 // A small object whose first byte is a flag.
@@ -1463,7 +1466,7 @@ void hclWorld::_fullClothInitStep(hkJobQueue* jobQueue, hkReal timestep, bool on
         }
         else if (jobQueue != HK_NULL)
         {
-            hkJobQueue_addJob_JobQueueEntry(jobQueue, &fullClothJob, 1);
+            hkJobQueue_addJob_JobQueueEntry(jobQueue, &fullClothJob, hkJobQueue_JobPriority::JOB_LOW_PRIORITY);
         }
     }
 }
@@ -1608,12 +1611,12 @@ void hclWorldListener::hclWorldListener_dtor()
 int popClothJob(void* unused1, void* unused2, const void* source, void* destination)
 {
     memcpy(destination, source, 0x100);
-    return 0;
+    return hkJobQueue_JobPopFuncResult::POP_QUEUE_ENTRY;
 }
 
 // @f4 0x141dd0be0  Havok/cloth/cloth/world/hclWorld.cpp:44
 // Same code as 0x142302720 (matched). Original name unknown.
-int finishClothJob(void* self) { return 1; }
+int finishClothJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }
 
 // @f4 0x141dd0d70  Havok/common/base/algorithm/sort/hkSort.inl:92
 // src: PDB 1.10.155

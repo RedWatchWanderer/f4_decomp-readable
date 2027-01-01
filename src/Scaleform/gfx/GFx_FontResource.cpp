@@ -14,6 +14,7 @@
 #include "shared/TableEntry.h"
 #include "shared/RefCounted.h"
 #include "shared/Resource.h"
+#include "enums/Scaleform_GFx_ResourceKey_KeyType.h"
 
 // @f4 0x142303650  Scaleform/kernel/SF_RefCount.h:438
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -10264,7 +10265,7 @@ unsigned __int64 Scaleform_GFx_FontResource_GetKey(Object* apThis, unsigned __in
 
 // @f4 0x14230bc70  Scaleform/gfx/GFx_FontResource.cpp:1760
 // Returns zero.
-int Scaleform_GFx_GFxSystemFontResourceKeyInterface_GetKeyType() { return 0; }
+int Scaleform_GFx_GFxSystemFontResourceKeyInterface_GetKeyType() { return Scaleform::GFx::ResourceKey_KeyType::Key_None; }
 
 // @f4 0x14230bc80  Scaleform/gfx/GFx_FontCompactor.h:264
 namespace ns_Scaleform_GFx_CompactedFont_GetLeading {

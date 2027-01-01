@@ -187,7 +187,7 @@ void Inventory3DManager::HandleEvent(const ThumbstickEvent* apEvent)
         const float fRotateX = bX ? -(apEvent->fX * fSpeed) : 0.0f;
         const float fRotateY = bX ? 0.0f : -(apEvent->fY * fSpeed);
         RotateModel(NiPoint2(fRotateX, fRotateY));
-        const_cast<ThumbstickEvent*>(apEvent)->eHandled = 2;
+        const_cast<ThumbstickEvent*>(apEvent)->eHandled = ::InputEvent::HR_HANDLED_STOP;
     }
 }
 }   // namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent

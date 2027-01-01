@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "Setting.h"
+#include "enums/BSGraphics_RenderTargetManager_TARGET_PERSISTENCY.h"
 
 // @f4 0x142896670  bsshader/BSShaderRenderTargets.cpp:767
 // mov eax, dword ptr [rip -> BSShaderRenderTargets_saoZMipCount]. // src: reasoned name
@@ -312,7 +313,7 @@ void BSShaderRenderTargets_Create() {
     }
     {
         CubeTarget c(512, 512, 26);
-        BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(&BSGraphics_gRenderTargetManager, 0, &c, 1);
+        BSGraphics_RenderTargetManager_CreateCubeMapRenderTarget(&BSGraphics_gRenderTargetManager, 0, &c, BSGraphics::RenderTargetManager_TARGET_PERSISTENCY::TARGET_PERSISTENCY_ALWAYS);
     }
     {
         DepthTarget dsprop(512, 512, 0, 1, 0, 1, 0);

@@ -423,7 +423,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
             casterOrigin = pcamLocationObj->m_kWorld.m_Translate;
             TESObjectREFR* pcamRef = TESObjectREFR::FindReferenceFor3D(pcamLocationObj);
             if (pcamRef) {
-                Actor* ptargetActor = pcamRef->cFormType == 0x41 ? static_cast<Actor*>(pcamRef) : 0;
+                Actor* ptargetActor = pcamRef->cFormType == ACHR_ID ? static_cast<Actor*>(pcamRef) : 0;
                 if (ptargetActor && ptargetActor->IsImmobile()) {
                     NiMatrix3 actorRot;
                     ptargetActor->GetOrientation(actorRot);

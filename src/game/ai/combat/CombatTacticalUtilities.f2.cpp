@@ -20,6 +20,7 @@
 #include "types/CombatController.h"
 #include "types/CombatBehaviorController.h"
 #include "types/CombatBlackboard.h"
+#include "enums/CombatSuppressiveFireBehavior_TYPE.h"
 
 // @f4 0x1409b5550  game/ai/combat/CombatTacticalUtilities.cpp:200
 namespace ns_CombatSuppressiveFireRequest_ctor {
@@ -190,7 +191,7 @@ CombatSuppressiveFireRequest::CombatSuppressiveFireRequest(
     const NiPoint3 &arDestination, CombatFlagsT<int> aFlags)
     : pActor(&arActor), ActorLocation(arActor.location),
       ThreatLocation(arThreatLocation), spBehavior(0), Flags(aFlags.value) {
-  eType = 0;
+  eType = CombatSuppressiveFireBehavior_TYPE::NONE;
   NiPoint3 threatVec;
   threatVec.x = ActorLocation.x - ThreatLocation.x;
   threatVec.y = ActorLocation.y - ThreatLocation.y;
@@ -217,7 +218,7 @@ CombatSuppressiveFireRequest::CombatSuppressiveFireRequest(
                       DEG_1_CombatTacticalUtilities * fCombatCoverFlankTargetAimCone_uValue_str) &&
         !Actor_IsPointInAimCone(sptarget.actor, arDestination,
                        fCombatCoverFlankTargetAimAngle_uValue_str * DEG_1_CombatTacticalUtilities * 2.0f)) {
-      eType = 2;
+      eType = CombatSuppressiveFireBehavior_TYPE::FLANK;
     } else {
       float frelativeDistance =
           CombatUtilities_CalculateRelativeDistance(ActorLocation, arDestination, targetLocation);
@@ -231,7 +232,7 @@ CombatSuppressiveFireRequest::CombatSuppressiveFireRequest(
       eType = selected;
     }
   } else
-    eType = CombatCoverActorUtilities_IsActorUsingCover(arActor) ? 1 : 4;
+    eType = CombatCoverActorUtilities_IsActorUsingCover(arActor) ? CombatSuppressiveFireBehavior_TYPE::ADVANCE : CombatSuppressiveFireBehavior_TYPE::TAKE_COVER;
 }
 }   // namespace ns_CombatSuppressiveFireRequest_ctor
 

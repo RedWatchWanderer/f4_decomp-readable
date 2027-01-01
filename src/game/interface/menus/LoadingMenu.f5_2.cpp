@@ -213,7 +213,7 @@ void LoadingMenu::HandleEvent(const ButtonEvent* apEvent)
         if ((apEvent->device == 0 && apEvent->id == 9) || (apEvent->device == 2 && apEvent->id == 0x2000))
             LoadingMenu_bTestingLoadingMenu_S = false;
     }
-    const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
+    const_cast<ButtonEvent*>(apEvent)->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_LoadingMenu_HandleEvent_ButtonEvent
 

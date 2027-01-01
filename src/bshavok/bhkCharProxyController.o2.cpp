@@ -20,6 +20,7 @@
 #include "types/hkStepInfo.h"
 #include "types/BSBound.h"
 #include "types/hknpCharacterProxyListener.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x141dc4350  bshavok/bhkCharProxyController.cpp:1188
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -475,7 +476,7 @@ void bhkCharProxyController::BeforeWholePhysicsUpdate(BSTArray<NiPointer<bhkNPCo
         state->Update(*this);
         ProfileMarkerEnd();
         IntegrateStep(apDeferredReleaseColObjs);
-        eWantState = (hknpCharacterState::hknpCharacterStateType)11;
+        eWantState = (hknpCharacterState::hknpCharacterStateType)::hknpCharacterState::HK_CHARACTER_MAX_STATE_ID;
     }
 }
 }   // namespace ns_bhkCharProxyController_BeforeWholePhysicsUpdate

@@ -11,6 +11,7 @@
 #include "types/ExtraLightData.h"
 #include "NiPoint3.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140086ec0  shared/extradata/ExtraDataList.cpp:6790
 namespace ns_ExtraDataList_SetHealthPerc {
@@ -176,7 +177,7 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoun
     scope.Enter(0x5e);
     if (apNewData && (apNewData->hSound_iSoundID != -1 || 1.0f != apNewData->fVolume || apNewData->eState != 0))
     {
-        ExtraCreatureAwakeSound* extra = ExtraDataList_GetExtraData(list, 0x79);
+        ExtraCreatureAwakeSound* extra = ExtraDataList_GetExtraData(list, EXTRA_CREATURE_AWAKE_SOUND);
         if (extra)
         {
             extra->sound = *apNewData;
@@ -189,7 +190,7 @@ void ExtraDataList_SetCreatureAwakeSound(ExtraDataList* list, const BGSAwakeSoun
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(list, 0x79);
+        ExtraDataList_RemoveExtra_uchar(list, EXTRA_CREATURE_AWAKE_SOUND);
     }
     scope.Leave();
 }
@@ -302,7 +303,7 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightFOV(float afFOV)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(EXTRA_LIGHT_DATA);
     if (pextra)
     {
         pextra->fFOV = afFOV;
@@ -463,7 +464,7 @@ void ExtraDataList::SetLightFade(float afFade)
     AllocationContextScope kContext;
     kContext.Enter(0x5e);
 
-    ExtraLightData* pLightData = static_cast<ExtraLightData*>(ExtraDataList_GetExtraData(0x91));
+    ExtraLightData* pLightData = static_cast<ExtraLightData*>(ExtraDataList_GetExtraData(EXTRA_LIGHT_DATA));
     if (pLightData)
     {
         pLightData->Data_fFade = afFade;
@@ -595,7 +596,7 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightShadowDepthBias(float afShadowDepthBias)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(EXTRA_LIGHT_DATA);
     if (pextra)
     {
         pextra->fShadowDepthBias = afShadowDepthBias;
@@ -713,7 +714,7 @@ void ExtraDataList::SetLightSpotNearClip(float afSpotNearClip) {
     ThreadMemoryContextScope memScope;
     memScope.Enter(0x5e);
 
-    ExtraLightData* pExtra = static_cast<ExtraLightData*>(ExtraDataList_GetExtraData(this, 0x91));
+    ExtraLightData* pExtra = static_cast<ExtraLightData*>(ExtraDataList_GetExtraData(this, EXTRA_LIGHT_DATA));
     if (pExtra) {
         pExtra->fSpotNearClip = afSpotNearClip;
         if (ExtraLightDataStruct_fDefaultFOV == pExtra->fField18 &&
@@ -812,7 +813,7 @@ void ExtraDataList::SetFavorCost(float afCost)
     ScopedMemoryContext scope(0x5e);
     if (afCost != 0.0f)
     {
-        ExtraFavorCost* extra = (ExtraFavorCost*)GetExtraData(0x97);
+        ExtraFavorCost* extra = (ExtraFavorCost*)GetExtraData(EXTRA_FAVOR_COST);
         if (!extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -825,7 +826,7 @@ void ExtraDataList::SetFavorCost(float afCost)
     }
     else
     {
-        RemoveExtra(0x97);
+        RemoveExtra(EXTRA_FAVOR_COST);
     }
 }
 }   // namespace ns_ExtraDataList_SetFavorCost
@@ -952,7 +953,7 @@ public:
 
 void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& arVelocity)
 {
-    Node_ExtraWaterCurrentZoneData_ctor* pextra = ExtraDataList_GetExtraData(0xab);
+    Node_ExtraWaterCurrentZoneData_ctor* pextra = ExtraDataList_GetExtraData(EXTRA_WATER_CURRENT_ZONE_DATA);
     if (!pextra)
     {
         if (arVelocity.x == NiPoint3_ZERO && arVelocity.y == NiPoint3_ZERO_y && arVelocity.z == NiPoint3_ZERO_z)
@@ -1005,7 +1006,7 @@ struct VectorObject
 // src: reasoned name
 void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const float* arVelocity)
 {
-    VectorObject* pextra = (VectorObject*)ExtraDataList_GetExtraData(self, 0xAB);
+    VectorObject* pextra = (VectorObject*)ExtraDataList_GetExtraData(self, EXTRA_WATER_CURRENT_ZONE_DATA);
 
     if (!pextra)
     {
@@ -1160,7 +1161,7 @@ void MemoryManager_UpdateInitState(void* allocator, unsigned int* state);
 
 void ExtraDataList::SetProjectedDecalHeightScale(float afScale)
 {
-    BSExtraData* existing = GetByType(0xbe);
+    BSExtraData* existing = GetByType(EXTRA_PROJECTED_DECAL_DATA);
     if (existing) {
         ExtraProjectedDecalData* decal = static_cast<ExtraProjectedDecalData*>(existing);
         float defaultScale = real_3f800000;

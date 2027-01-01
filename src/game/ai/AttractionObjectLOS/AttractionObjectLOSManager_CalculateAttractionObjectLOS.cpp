@@ -140,7 +140,7 @@ bool AttractionObjectLOSManager::CalculateAttractionObjectLOS(Actor *apActor, TE
     NiPoint3 targetLoc = apTarget->data.Location;
     if ((!(afFOV >= 0.0f && afFOV < DEG_360_AttractionObjectLOS) ||
          Actor_IsPointInViewCone(apActor, targetLoc, afFOV)) &&
-        apActor->pParentCell && apActor->pParentCell->cCellState == 8) {
+        apActor->pParentCell && apActor->pParentCell->cCellState == TESObjectCELL::CS_ATTACHED) {
       ActorHandle hthis;
       Actor_GetActorHandle(apActor, &hthis);
       RefHandle htarget;

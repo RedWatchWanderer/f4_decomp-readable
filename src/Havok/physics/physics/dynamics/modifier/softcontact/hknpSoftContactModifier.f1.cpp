@@ -1036,7 +1036,7 @@ void hknpSoftContactModifier::manifoldCreatedCallback(const hknpSimulationThread
     hkSimdFloat32 damp; damp.setFromFloat((float)mat->m_softContactDampFactor);
 
     hknpManifoldCollisionCache* cache = info->m_collisionCache;
-    float* out = (float*)cache->allocateProperty((hknpManifoldCollisionCache::PropertyKey)2, 16, 16);
+    float* out = (float*)cache->allocateProperty((hknpManifoldCollisionCache::PropertyKey)::hknpManifoldCollisionCache::SOFT_CONTACT_PROPERTY, 16, 16);
     hkSimdFloat32 f; f.setDiv<HK_ACC_23_BIT, HK_DIV_IGNORE>(force, damp);
     hkSimdFloat32 s; s.setFromFloat((float)mat->m_softContactSeperationVelocity);
     s.store<1>(&out[0]);

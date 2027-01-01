@@ -18,6 +18,8 @@
 #include "types/BSPathingSpline.h"
 #include "types/BGSDeferredPathHelper.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406c4630  shared/ai/BGSProcedureActivate.cpp:599
 namespace ns_BGSProcedureActivateExecState_ProcessHigh {
@@ -964,7 +966,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
       BGSDeferredPathHelper_CheckAndSetDeferredPath(&DeferredPathHelper, *pactor);
       uint32_t uiSitSleep = pactor->actorState.GetSitSleepState();
       RefrSmartPointer spcurrentFurniture(pprocess->GetOccupiedFurniture());
-      if (Actor_GetProcessLevel(pactor) == 1 && uiSitSleep != 0 && spcurrentFurniture &&
+      if (Actor_GetProcessLevel(pactor) == PROCESS_TYPE_MIDDLE_HIGH && uiSitSleep != 0 && spcurrentFurniture &&
         (sptarget != spcurrentFurniture || !pActivateItem->IsValidTarget(targContext, spcurrentFurniture)))
       {
         pactor->InitiateGetUpPackage();
@@ -995,7 +997,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         bool bFailedPath = Actor_DidPathingFail(pactor);
         bool bRecalcLoc = false;
         bool bTargetLoaded = (sptarget->pLoadedData != 0);
-        if (!bLocationIsExactForFurniture && Actor_GetCurrentProcessType(pactor) == 0 && pLocation->IsInSameSpaceAs(pactor) && bTargetLoaded) {
+        if (!bLocationIsExactForFurniture && Actor_GetCurrentProcessType(pactor) == PROCESS_TYPE_HIGH && pLocation->IsInSameSpaceAs(pactor) && bTargetLoaded) {
           spRequest = 0;
           bRecalcLoc = true;
         }
@@ -1009,7 +1011,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
           }
           AIProcess_SetFurniture(pprocess, *pactor, sptarget->GetHandle());
           if (bTargetLoaded) {
-            bLocationIsExactForFurniture = (pprocess->ucProcessLevel == 0 && AIProcess_CalculateFurnitureEntryPointandAnimation(pprocess, *pactor, bWalkingEnterFailed));
+            bLocationIsExactForFurniture = (pprocess->ucProcessLevel == PROCESS_TYPE_HIGH && AIProcess_CalculateFurnitureEntryPointandAnimation(pprocess, *pactor, bWalkingEnterFailed));
           }
           if (bLocationIsExactForFurniture) {
             AutoMemContext ctx(0x70);
@@ -1115,8 +1117,8 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
         if (bNeedNewPath || fDist > ((fAIMoveDistanceToRecalcFollowPath_uValue_str < fRadius * 0.75f) ? fAIMoveDistanceToRecalcFollowPath_uValue_str : (fRadius * 0.75f))) {
           if (TESObjectREFR_IsFurniture(sptarget)) {
             AIProcess_SetFurniture(pprocess, *pactor, GetRefHandle(sptarget));
-            bool bInLoc = (!bLocationIsExactForFurniture && pprocess->ucProcessLevel == 0 && pLocation->IsInSameSpaceAs(pactor));
-            if (pprocess->ucProcessLevel == 0 && (AIProcess_GetFurnitureIndex(pprocess) == ~0u || bInLoc)) {
+            bool bInLoc = (!bLocationIsExactForFurniture && pprocess->ucProcessLevel == PROCESS_TYPE_HIGH && pLocation->IsInSameSpaceAs(pactor));
+            if (pprocess->ucProcessLevel == PROCESS_TYPE_HIGH && (AIProcess_GetFurnitureIndex(pprocess) == ~0u || bInLoc)) {
               bLocationIsExactForFurniture = AIProcess_CalculateFurnitureEntryPointandAnimation(pprocess, *pactor, bWalkingEnterFailed);
               if (bLocationIsExactForFurniture) {
                 AutoMemContext ctx(0x70);
@@ -1268,7 +1270,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 if (!bPathFailed) {
                   if (!bActivateAnim) {
                     bActivateAnim = true;
-                    AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, 0x2b, sptarget->GetObjectReference(), sptarget);
+                    AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, DO_ACTION_ACTIVATE, sptarget->GetObjectReference(), sptarget);
                     AIProcess_SetActionHeadTrackTarget(pprocess, pactor, sptarget);
                   } else if (pActivateObject) {
                     if (sptarget) {
@@ -1332,7 +1334,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               if (IsDogmeatFetching(pactor, sptarget, pActivateObject, iNumToActivate)) {
                 if (!pCompletionInfo) {
                   AIProcess_SetActivationHeight(pprocess, sptarget->position.z - pactor->position.z);
-                  if (AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, 0x2b, sptarget->GetObjectReference(), sptarget)) {
+                  if (AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, DO_ACTION_ACTIVATE, sptarget->GetObjectReference(), sptarget)) {
                     AutoMemContext ctx(0x70);
                     pCompletionInfo = new ActivationCompletionInfo(pactor->GetHandle(), htarget, 0);
                     AttachReference_RegisterSink(&vtable8);
@@ -1343,7 +1345,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 if (!bActivateAnim) {
                   bActivateAnim = true;
                   AIProcess_SetActionHeadTrackTarget(pprocess, pactor, sptarget);
-                  bPlayedAnim = AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, 0x2b, sptarget->GetObjectReference(), sptarget);
+                  bPlayedAnim = AIProcess_FindSpecialIdletoPlay(pprocess, *pactor, DO_ACTION_ACTIVATE, sptarget->GetObjectReference(), sptarget);
                   fActivateAnimTimer = 1.0f;
                 }
                 if (!bPlayedAnim) {

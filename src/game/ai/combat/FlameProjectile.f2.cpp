@@ -8,6 +8,8 @@
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
 #include "types/NiRTTI.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fb6f60  game/ai/combat/FlameProjectile.cpp:335
 namespace ns_FlameProjectile_FindFlameConeAngle {
@@ -198,7 +200,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -311,7 +313,7 @@ public:
     void SetFilter(CFilter aFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.value; }
     void SetCollector(hknpAllHitsCollector* apCollector) {
         pnpCollector = apCollector;
-        eCollectorType = 0;
+        eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
     }
     float GetHitFraction() const throw();
 };

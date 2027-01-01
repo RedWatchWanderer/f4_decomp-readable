@@ -67,6 +67,7 @@
 #include "types/CombatBehaviorPerchAttack.h"
 #include "enums/BSContainer.h"
 #include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14114e930  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -186,7 +187,7 @@ public:
     char unknown008[0xc];
     int32_t eState;
 
-    bool IsDone() const { return eState == 6; }
+    bool IsDone() const { return eState == ::CombatPath::FAILED; }
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 

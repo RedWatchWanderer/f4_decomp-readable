@@ -89,7 +89,7 @@ extern "C" TESLoadScreen* TESLoadScreen_ctor(TESLoadScreen* self)
     TESCondition_ctor(&self->Conditions_pHead);
     self->pLoadNIFData = 0;
     BGSLocalizedString_ctor(&self->LoadingText_StringData_pData);
-    self->cFormType = 0x54;
+    self->cFormType = LSCR_ID;
     TESForm_SetInitialized(self, true);
     return self;
 }
@@ -992,7 +992,7 @@ enum class ENUM_FORM_ID;
 // src: TESLoadScreen factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESLoadScreenFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x54);
+    return static_cast<ENUM_FORM_ID>(LSCR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESLoadScreen_84_GetFormID
 

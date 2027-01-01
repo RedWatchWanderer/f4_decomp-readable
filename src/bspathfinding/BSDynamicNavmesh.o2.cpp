@@ -455,7 +455,7 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_0ac9e295(GridCellArray* grid, 
         for (uint32_t row = 0; row < grid->iDimension && result == 1; ++row)
         {
             TESObjectCELL* occupant = *GridCellArray_Get(grid, column, row);
-            if (occupant && occupant->cCellState == 8)
+            if (occupant && occupant->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -490,7 +490,7 @@ class TESObjectCELL
 public:
     char pad00[0x44];
     uint8_t cCellState;
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 };
 
 class LocalGridCellArray;

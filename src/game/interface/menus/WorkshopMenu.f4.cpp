@@ -57,6 +57,9 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSListForm.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/UserEvents.h"
+#include "shared/BGSSaveLoadManager.h"
 
 // @f4 0x140bede90  game/interface/menus/WorkshopMenu.cpp:384
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -595,7 +598,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
     SetMenuCanBeVisible(bInitialized);
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, spMovie, "Workshop", "root1.WorkshopBase_mc", Scaleform::GFx::Movie::SM_ExactFit, 0.0f);
     _3DModelManager.Begin3D();
-    eInputContext = 16;
+    eInputContext = UserEvents::ICI_WORKSHOP;
 
     Item3DPositions[0].Emplace(115.0f, 990.0f, 250.0f);
     Item3DPositions[0].Emplace(285.0f, 990.0f, 250.0f);
@@ -1044,13 +1047,13 @@ WorkshopMenu::~WorkshopMenu() {
     Workshop_UnregisterForPickRefChangeEvent(static_cast<BSTEventSink<PickRefUpdateEvent> *>(this));
     Workshop_UnregisterForPlacementStatusEvent(static_cast<BSTEventSink<Workshop::PlacementStatusEvent> *>(this));
     if (bWorkshopAutoSaveOnExit_uValue_str && pPlayer_2->GetDifficultyLevel() != 6)
-        pSaveLoadManager->QueueSaveLoadTask(static_cast<BGSSaveLoadManager::QUEUED_TASK>(1));
+        pSaveLoadManager->QueueSaveLoadTask(static_cast<BGSSaveLoadManager::QUEUED_TASK>(::BGSSaveLoadManager::QUEUED_AUTO_SAVE));
     UIUtils::PlayMenuSound("UIWorkshopModeExit");
     Actor *pcommandedWNPC = pPlayer_2->GetActorDoingPlayerCommand();
     if (pcommandedWNPC)
         pcommandedWNPC->SetCommandState(false, false);
     ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = bMotionBlurActive;
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(0x14));
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(static_cast<UserEvents::INPUT_CONTEXT_ID>(::UserEvents::ICI_WORKSHOP_ADDENDUM));
     spDisplayGeometry.Reset();
     BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UnregisterForUserEventEnabled(static_cast<BSTEventSink<UserEventEnabledEvent> *>(this));
     ExamineConfirmMenu::SetConfirmCallback(0);
@@ -3796,7 +3799,7 @@ extern Workshop::WorkshopMenuNode Workshop_WireNode;
 extern const Keyword* WorkShopObject_DO_pForm;
 extern const ValueInfo* WorkshopBonusHappiness_DO_pForm;
 
-inline TESObjectREFR* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? apRef : 0; }
+inline TESObjectREFR* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == ACHR_ID ? apRef : 0; }
 inline const char* QCardText(ItemCardType aeType) { return aeType < ICT_COUNT ? ItemCardTextSettings[static_cast<unsigned int>(aeType)]->pText : ""; }
 
 inline const ValueInfo& QInfo(const ValueInfo* ActorValue::* apInfo)
@@ -5056,7 +5059,7 @@ void ExtraDataList_ForEachPowerLink_lambda_94233652(ExtraDataList* owner, Visito
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, EXTRA_POWER_LINKS);
     }
     if (item)
     {
@@ -5147,7 +5150,7 @@ void ExtraDataList_ForEachPowerLink_lambda_9946887a(ExtraDataList* owner, Visito
     Item* item;
     {
         ReadLock guard(&owner->lock);
-        item = BaseExtraList_GetExtraData(&owner->ExtraData, 0xD0);
+        item = BaseExtraList_GetExtraData(&owner->ExtraData, EXTRA_POWER_LINKS);
     }
     if (item)
     {

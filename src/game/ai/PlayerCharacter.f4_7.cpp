@@ -447,7 +447,7 @@ bool PlayerCharacter::HasLOSToTarget(TESObjectREFR* apTargetRef, bool& arbPickPe
         }
 
         if (arbPickPerformed) {
-            Actor* pTargetActor = apTargetRef->cFormType == 0x41 ? static_cast<Actor*>(apTargetRef) : 0;
+            Actor* pTargetActor = apTargetRef->cFormType == ACHR_ID ? static_cast<Actor*>(apTargetRef) : 0;
             NiPoint3 kCameraPos = pCameraNode->m_kLocal.m_Translate;
             bhkPickData kpickRes;
             kpickRes.npResult.m_fraction = 3.40282e+38f;

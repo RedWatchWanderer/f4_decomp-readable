@@ -63,6 +63,11 @@
 #include "TESForm.h"
 #include "types/IMovementMotionDrivenControl.h"
 #include "types/SceneGraph.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/Scaleform_GFx_Event_EventType.h"
+#include "enums/Scaleform_Key.h"
+#include "enums/TESWorldSpace_PARENT_USE_FLAG.h"
+#include "types/BSMsgDialogSystemUtility.h"
 
 // @f4 0x140d35930  game/misc/Main.cpp:3162
 namespace ns_WinMain {
@@ -716,7 +721,7 @@ extern "C" void Main_OnIdle_ScaleLOD()
     void* p = TES_GetWorldSpace(tes_2);
     if (p != nullptr) {
         void* q = TES_GetWorldSpace(tes_2);
-        void* r = TESWorldSpace_GetParentWorld(q, 1);
+        void* r = TESWorldSpace_GetParentWorld(q, TESWorldSpace_PARENT_USE_FLAG::PU_LOD);
         if (r != nullptr) {
             BSFadeNode_fLODFadeOutObjectMult = fLODFadeOutObjectMultCity_uValue_str;
             BSFadeNode_fLODFadeOutItemMult = fLODFadeOutItemMultCity_uValue_str;
@@ -2593,7 +2598,7 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
 int SystemUtilityDialogIdleCallback()
 {
-    return 0;
+    return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
 }
 
 // @f4 0x140d40780  game/misc/Main.cpp:2675
@@ -2967,10 +2972,10 @@ extern uint32_t Main_iSceneIsComplex;
 // Counts the actor when it has an owner or is in mode 1 and carries a kind-8 marker; otherwise raises the fallback flag.
 int Main_lambda_5101354c_helper_func_cdecl_Holder::Main_lambda_5101354c_helper_func_cdecl(uint8_t* abRemove)
 {
-    if (actor && (actor->Get3D() || actor->eModelState == 1)) {
+    if (actor && (actor->Get3D() || actor->eModelState == MODEL_STATE_QUEUED)) {
         TESObjectCELL* current = actor->pParentCell;
         if (current) {
-            if (current->cCellState == 8) {
+            if (current->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                 Main_iSceneIsComplex++;
                 return BSContainer::Continue;
             }
@@ -6017,8 +6022,8 @@ public:
     void Clear()
     {
         IsEnabled = false;
-        Type = 0;
-        KeyCode = 0;
+        Type = ::Scaleform::GFx::Event_EventType::Unknown;
+        KeyCode = ::Scaleform::Key::None;
         AsciiCode = 0;
         KeyModifiers = 0;
         IsRepeat = 0;
@@ -6036,7 +6041,7 @@ public:
     void Clear()
     {
         AsciiCode = 0;
-        Type = 29;
+        Type = ::Scaleform::GFx::Event_EventType::Char;
         KeyCode = 0;
         IsRepeat = 0;
     }
@@ -6056,7 +6061,7 @@ public:
     void Clear()
     {
         Button = 0;
-        Type = 0;
+        Type = ::Scaleform::GFx::Event_EventType::Unknown;
         WheelDelta = 0;
         Z = 0.0f;
         X = 0.0f;
@@ -6078,7 +6083,7 @@ public:
     void Clear()
     {
         PadIndex = 0;
-        Type = 18;
+        Type = ::Scaleform::GFx::Event_EventType::GamePadAnalog;
         PadKeyCode = 0;
         IsRepeat = 0;
         X = 0.0f;
@@ -6140,26 +6145,26 @@ BSGFxEventBuffer::BSGFxEventBuffer()
     }
 
     GamePadAnalogEventsA[0].PadIndex = 0;
-    GamePadAnalogEventsA[0].Type = 18;
+    GamePadAnalogEventsA[0].Type = ::Scaleform::GFx::Event_EventType::GamePadAnalog;
     GamePadAnalogEventsA[0].PadKeyCode = 0;
     GamePadAnalogEventsA[0].IsRepeat = 0;
     GamePadAnalogEventsA[0].X = 0.0f;
     GamePadAnalogEventsA[0].Y = 0.0f;
     GamePadAnalogEventsA[1].PadIndex = 0;
-    GamePadAnalogEventsA[1].Type = 18;
+    GamePadAnalogEventsA[1].Type = ::Scaleform::GFx::Event_EventType::GamePadAnalog;
     GamePadAnalogEventsA[1].PadKeyCode = 0;
     GamePadAnalogEventsA[1].IsRepeat = 0;
     GamePadAnalogEventsA[1].X = 0.0f;
     GamePadAnalogEventsA[1].Y = 0.0f;
     BSGFxEventBuffer* self = this;
     self->GamePadAnalogEventsA[2].PadIndex = 0;
-    GamePadAnalogEventsA[2].Type = 18;
+    GamePadAnalogEventsA[2].Type = ::Scaleform::GFx::Event_EventType::GamePadAnalog;
     GamePadAnalogEventsA[2].PadKeyCode = 0;
     GamePadAnalogEventsA[2].IsRepeat = 0;
     GamePadAnalogEventsA[2].X = 0.0f;
     GamePadAnalogEventsA[2].Y = 0.0f;
     self->GamePadAnalogEventsA[3].PadIndex = 0;
-    GamePadAnalogEventsA[3].Type = 18;
+    GamePadAnalogEventsA[3].Type = ::Scaleform::GFx::Event_EventType::GamePadAnalog;
     GamePadAnalogEventsA[3].PadKeyCode = 0;
     GamePadAnalogEventsA[3].IsRepeat = 0;
     GamePadAnalogEventsA[3].X = 0.0f;
@@ -9708,7 +9713,7 @@ uint32_t PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerF
     MovementControllerNPC_OnMoveToNotHigh(arController);
     char* value2 = *reinterpret_cast<char**>((arController + 0x128));
     reinterpret_cast<IMovementMotionDrivenControl*>(arController + 0x128)->SetMotionDriven();
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140d48ef0

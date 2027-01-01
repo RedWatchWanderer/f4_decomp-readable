@@ -23,6 +23,8 @@
 #include "types/BGSMaterialType.h"
 #include "types/NiNode.h"
 #include "types/BGSProjectileData.h"
+#include "enums/BGSProjectile_BGSProjectileFlags.h"
+#include "enums/ImpactResult.h"
 
 // @f4 0x140fc3220  game/ai/combat/MissileProjectile.cpp:85
 namespace ns_MissileProjectile_ctor_ProjectileLaunchData {
@@ -106,14 +108,14 @@ MissileProjectile::MissileProjectile(const ProjectileLaunchData &arLaunchData)
     : Projectile(arLaunchData), DismemberedLimbOffset(NiPoint3_ZERO),
       spModelCollision(), bWaitingToInitialize3D(false),
       bDeferProcessImpale(false) {
-  cFormType = 0x42;
+  cFormType = PMIS_ID;
   eImpactResult =
       arLaunchData.pProjectileBase && arLaunchData.pProjectileBase->GetFlag(6)
-          ? 2
-          : 0;
+          ? IR_BOUNCE
+          : IR_NONE;
   if (!arLaunchData.pDesiredTarget && arLaunchData.pShooter &&
       Projectile_GetProjectileBase(this)->GetFlag(13)) {
-    Actor *actor = arLaunchData.pShooter->cFormType == 0x41
+    Actor *actor = arLaunchData.pShooter->cFormType == ACHR_ID
                        ? static_cast<Actor *>(arLaunchData.pShooter)
                        : 0;
     ObjectRefHandle target;
@@ -255,7 +257,7 @@ public:
 // src: reasoned (the game inlines a form-type cast helper here; its real name is unknown)
 inline TESObjectREFR* AsActor(TESObjectREFR* apRefr)
 {
-    return apRefr->cFormType == 0x41 ? apRefr : 0;
+    return apRefr->cFormType == ACHR_ID ? apRefr : 0;
 }
 
 // src: PC_PDB_2019 0x140fc4410
@@ -296,14 +298,14 @@ unsigned int MissileProjectile::AddImpact(const ImpactCreation& arCData)
                 eImpactResult = IMPACT_STICK;
             } else if (!(eresultOverride = static_cast<ImpactData*>(ImpactsA.data)[uiIndex].eResultOverride)) {
                 eImpactResult = IMPACT_DESTROY;
-                const bool bcanBePickedUp = (GetProjectileBase()->Data.iFlags & 0x100) != 0;
+                const bool bcanBePickedUp = (GetProjectileBase()->Data.iFlags & BGSProjectile_BGSProjectileFlags::PINS_LIMBS) != 0;
                 if (bcanBePickedUp) {
                     NiPointer<TESObjectREFR> spinitialHitRefr;
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                         static_cast<ImpactData*>(ImpactsA.data)[0].hCollidee, spinitialHitRefr);
                     eImpactResult = (spinitialHitRefr && AsActor(spinitialHitRefr)) ? IMPACT_IMPALE : IMPACT_STICK;
                 } else {
-                    const bool bdisableAimCorrection = (GetProjectileBase()->Data.iFlags & 0x40) != 0;
+                    const bool bdisableAimCorrection = (GetProjectileBase()->Data.iFlags & BGSProjectile_BGSProjectileFlags::CAN_PICKUP) != 0;
                     if (bdisableAimCorrection)
                         eImpactResult = IMPACT_BOUNCE;
                 }

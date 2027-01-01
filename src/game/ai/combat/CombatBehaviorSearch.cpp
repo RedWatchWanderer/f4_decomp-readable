@@ -126,6 +126,8 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatNavmeshSearch.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141195f20  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorSearch_lambda_3763db3e_ctor {
@@ -442,7 +444,7 @@ public:
     char unknown008[0xc];
     int32_t eState;
 
-    bool IsDone() const { return eState == 6; }
+    bool IsDone() const { return eState == ::CombatPath::FAILED; }
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
@@ -571,7 +573,7 @@ public:
     char unknown008[0xc];
     int32_t eState;
 
-    bool IsDone() const { return eState == 6; }
+    bool IsDone() const { return eState == ::CombatPath::FAILED; }
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 
@@ -10036,7 +10038,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::CombatNavmeshSearchT_ctor_CombatPath
   CombatPathingRequest* pPtr = this->spRequest;
   this->__vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicySearchWander;
   if (!pPtr->SetupSearch(this))
-    this->eState = 2;
+    this->eState = ::CombatNavmeshSearch::FAILED;
 
   CombatPathingGoalPolicySearchWander_Setup(&this->GoalPolicy, this);
   CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(pPolicy, this);

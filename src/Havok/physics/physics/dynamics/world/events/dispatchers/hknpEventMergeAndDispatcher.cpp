@@ -12,6 +12,7 @@
 #include "types/hkCommand.h"
 #include "types/hknpEvent.h"
 #include "hknpCollisionTypes.h"
+#include "types/hknpTriggerEvent.h"
 
 // @f4 0x1417745b0  Havok/physics/physics/dynamics/world/events/dispatchers/hknpEventMergeAndDispatcher.cpp:16
 void hknpEventDispatcher_ctor(void* object);
@@ -124,7 +125,7 @@ void hknpEventMergeAndDispatcher::exec(const hkCommand &command) {
   } else {
     const hknpTriggerEvent &trigger =
         static_cast<const hknpTriggerEvent &>(event);
-    int delta = trigger.m_status == 0 ? 1 : -1;
+    int delta = trigger.m_status == ::hknpTriggerEvent::STATUS_ENTERED ? 1 : -1;
     for (int i = 0; i < m_triggerEvents.getSize(); ++i) {
       const hknpTriggerEvent &previous = m_triggerEvents[i].m_event;
       if (previous.m_bodyIds[0] == trigger.m_bodyIds[0] &&

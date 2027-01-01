@@ -6,6 +6,7 @@
 #include <wchar.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141b56b40  bssystem/win32/BSSystemDir_Win32.cpp:45
 namespace ns_BSSystemDir_NextEntry {
@@ -53,7 +54,7 @@ int BSSystemDir_MakeDir(const char* apcPath)
     if (!CreateDirectoryA(apcPath, 0)) {
         return BSTranslateFileError_ulong(GetLastError());
     }
-    return 0;
+    return BSSystemFile::EC_NONE;
 }
 
 // @f4 0x141b56c00  bssystem/win32/BSSystemDir_Win32.cpp:20

@@ -14,6 +14,8 @@
 #include "shared/HandleManager.h"
 #include "types/RACE_DATA.h"
 #include "types/BGSProjectileData.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 class hknpCollisionFilter;
 struct hknpCollisionQuery {
@@ -42,7 +44,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
 
         m_position.setZero();
         m_normal.setZero();
@@ -122,7 +124,7 @@ public:
     ~bhkPickData() {}
     void SetCollector(hknpAllHitsCollector* apCollector) {
         pnpCollector = apCollector;
-        eCollectorType = 0;
+        eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
     }
     hknpRayCastQuery npCastQuery;
     hknpRayCastQueryResult npResult;

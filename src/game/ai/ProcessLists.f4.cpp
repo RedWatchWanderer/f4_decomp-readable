@@ -139,6 +139,8 @@
 #include "enums/BSContainer.h"
 #include "enums/PTYPE.h"
 #include "enums/PackageNS.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140f03a20  game/ai/ProcessLists.cpp:2606
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -1238,7 +1240,7 @@ void ProcessLists::UpdateProcessLists() {
                     if (info.hActor.value == hPlayer_2) continue;
                     NiPointer<Actor> sptarget;
                     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(info.hActor, sptarget);
-                    if (sptarget.ptr && sptarget.ptr->currentProcess && Actor_GetCurrentProcessType(sptarget.ptr) != 0) {
+                    if (sptarget.ptr && sptarget.ptr->currentProcess && Actor_GetCurrentProcessType(sptarget.ptr) != PROCESS_TYPE_HIGH) {
                         AIProcess *process = sptarget.ptr->currentProcess;
                         AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, true);
                     }
@@ -3301,7 +3303,7 @@ void ProcessLists::NullOutActorInCrimeList(TESObjectREFR* apRef)
                     delete pcrime;
                 } else {
                     if (apRef) {
-                        Actor* pactor = apRef->GetFormType() == 0x41 ? static_cast<Actor*>(apRef) : 0;
+                        Actor* pactor = apRef->GetFormType() == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
                         if (pactor) {
                             if (pactor->currentProcess && pactor->currentProcess->GetCrimeReaction() == pcrime)
                                 pactor->currentProcess->SetCrimeReaction(0);
@@ -4829,7 +4831,7 @@ void ProcessLists::ReferDestructorNullOut(TESObjectREFR* apActor)
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hApActorHandle;
     hApActorHandle.iBits = BSUntypedPointerHandle_21_5_hNull;
-    pApActor = (apActor->cFormType == 0x41) ? static_cast<Actor*>(apActor) : nullptr;
+    pApActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : nullptr;
     if (pApActor)
     {
         hApActorHandle = pApActor->GetActorHandle();
@@ -8518,7 +8520,7 @@ void ProcessLists::RunActorPrePhysicsUpdates(BSJobs::JobList &arJobList) {
     NiPointer<Actor> spactor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ActorHandle(hactor), spactor);
     BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
-    if (spactor && !spactor->IsDeleted() && spactor->eModelState == 2) {
+    if (spactor && !spactor->IsDeleted() && spactor->eModelState == MODEL_STATE_LOADED) {
       if (Actor_GetRagdollPenetrationUtil(spactor, spragdollPenUtil)) {
         if (spragdollPenUtil->bNeedsInit)
         {
@@ -13556,7 +13558,7 @@ BSContainer::ForEachResult ProcessLists_lambda_af77669a_operator_call(const Clea
         pActor = spitem->ucFormType == 0x41 ? static_cast<Actor *>(spitem.pObject) : 0;
     if (!pActor) {
         abRemove = true;
-    } else if (!pActor->IsIgnored() && pActor->eModelState != 4 &&
+    } else if (!pActor->IsIgnored() && pActor->eModelState != MODEL_STATE_QUEUED_UNLOAD &&
                !(pActor->pParentCell && pActor->pParentCell->cellState == 2)) {
         if (pActor->IsDead(false) && !pActor->GetEssential(true) && pActor->GetRefRespawns() &&
             !tes_2->IsCellLoaded(pActor->pParentCell, false) &&

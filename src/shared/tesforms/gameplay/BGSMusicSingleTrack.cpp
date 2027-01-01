@@ -480,7 +480,7 @@ void BGSMusicSingleTrack_DoPlay(BGSMusicSingleTrack* track)
         track->uiLoopsRemaining = fade->uiLoopCount;
 
     BSSoundHandle_Play(&track->hTrackHandle);
-    track->eTrackStatus = 1;
+    track->eTrackStatus = BSIMusicTrack::MS_PLAYING;
 }
 }   // namespace ns_BGSMusicSingleTrack_DoPlay
 

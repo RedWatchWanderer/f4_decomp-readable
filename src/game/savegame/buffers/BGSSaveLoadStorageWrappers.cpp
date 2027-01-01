@@ -138,7 +138,7 @@ class SaveStorageWrapper;
 
 unsigned int SaveStorageWrapper_Read(const SaveStorageWrapper*)
 {
-    return 0x2u;
+    return BSStorageDefs::NOTSUPPORTED;
 }
 
 // @f4 0x140d0a580  game/savegame/buffers/BGSSaveLoadStorageWrappers.cpp:87

@@ -287,7 +287,7 @@ void TES::FinishLoadGame(BGSLoadGameBuffer*) {
                 }
                 TESObjectCELL* const parentCell = ref->pParentCell;
                 loadedCellArray.AddUnique(parentCell);
-                Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+                Actor* actor = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
                 // Q14: Leave through the smart pointer destructor when no pose needs initialization.
                 if (!actor || !actor->pCurrentProcess) {
                     continue;

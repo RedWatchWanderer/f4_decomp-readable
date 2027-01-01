@@ -15,6 +15,7 @@
 #include "shared/CallbackBase.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BSStorage.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x14257e010  bsplatform/BSModsManager.cpp:430
 #pragma push_macro("_VARIADIC_MAX")
@@ -1982,9 +1983,9 @@ void BSModsManager::OnCreateUGC(uint64_t aOperationId, bnet::UniquePtr<bnet::Ugc
     if (prequest) {
       BNetResult eresult;
       if (arHttpResponseInfo.m_status == 409 && arHttpResponseInfo.m_code == 13002)
-        eresult = static_cast<BNetResult>(0x111);
+        eresult = static_cast<BNetResult>(::BSPlatform::BNET_UGC_TITLE_UNAVAILABLE);
       else if (arHttpResponseInfo.m_status == 400 && arHttpResponseInfo.m_code == 5001)
-        eresult = static_cast<BNetResult>(0x112);
+        eresult = static_cast<BNetResult>(::BSPlatform::BNET_UGC_FORBIDDEN_CONTENT);
       else
         eresult = GetBNetResult(aeErrorCode);
       if (prequest->callback) {
@@ -2857,7 +2858,7 @@ void BSPlatform_BSModsManager_OnSubscribe(BSModsManager* a_self, unsigned long l
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
     LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
     if (prequestBase) {
-        int eresult = 0;
+        int eresult = ::BSPlatform::BNET_SUCCESS;
         ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (prequest) {
@@ -2928,7 +2929,7 @@ void BSPlatform_BSModsManager_OnUnsubscribe(BSModsManager* a_self, unsigned long
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
     LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
     if (prequestBase) {
-        int eresult = 0;
+        int eresult = ::BSPlatform::BNET_SUCCESS;
         ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (prequest) {
@@ -2999,7 +3000,7 @@ void BSPlatform_BSModsManager_OnFollow(BSModsManager* a_self, unsigned long long
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(aOperationId, aeErrorCode, arHttpResponseInfo);
     LocalBSAsyncRequestBase* prequestBase = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, aOperationId);
     if (prequestBase) {
-        int eresult = 0;
+        int eresult = ::BSPlatform::BNET_SUCCESS;
         ResultRequest* prequest = (ResultRequest*)RTDynamicCast(prequestBase, 0, BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
         if (prequest) {

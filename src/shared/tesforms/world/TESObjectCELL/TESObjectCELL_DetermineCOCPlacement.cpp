@@ -166,7 +166,7 @@ void TESObjectCELL::DetermineCOCPlacement(NiPoint3& aOutPos, NiPoint3& aOutRot) 
                 }
             }
 
-            if (!furniture && ref->data.pObjectReference->cFormType == 0x24 &&
+            if (!furniture && ref->data.pObjectReference->cFormType == STAT_ID &&
                 (IsInterior() || IsPointInCellExterior(ref->data.Location)))
                 furniture = ref;
             if (IsInterior() || IsPointInCellExterior(ref->data.Location))

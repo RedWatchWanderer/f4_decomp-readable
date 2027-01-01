@@ -7,6 +7,7 @@
 #include "shared/hkFixedArray.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
 #include "types/hkLocalFrame.h"
+#include "hkbGeneratorOutput.h"
 
 // @f4 0x14188a3b0  Havok/behavior/behavior/generator/hkbGeneratorOutputUtils.cpp:802
 namespace ns_hkbGeneratorOutputUtils_zeroTracks {
@@ -28,13 +29,13 @@ public:
   bool m_deleteTracks;
 
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   struct Track {
     TrackHeader *m_header;
     char *m_data;
-    bool isSparse() const { return (m_header->m_flags & 4) != 0; }
-    bool isPalette() const { return (m_header->m_flags & 8) != 0; }
+    bool isSparse() const { return (m_header->m_flags & ::hkbGeneratorOutput::TRACK_FLAG_PALETTE) != 0; }
+    bool isPalette() const { return (m_header->m_flags & ::hkbGeneratorOutput::TRACK_FLAG_SPARSE) != 0; }
   };
   Track accessTrack(int id) {
     TrackHeader *header = &(m_tracks->m_trackHeaders[id]);
@@ -340,7 +341,7 @@ int hkbGeneratorOutputUtils::computeTrackBufferSizeBytes(int numTracks, TrackInf
     for (int i = 0; i < numTracks; ++i) {
         const TrackInfo& info = trackInfos[i];
         sizeBytes += (info.m_elementSizeBytes * info.m_capacity + 15) & ~15;
-        if (info.m_flags & 0xC) {
+        if (info.m_flags & (hkbGeneratorOutput::TRACK_FLAG_PALETTE | hkbGeneratorOutput::TRACK_FLAG_SPARSE)) {
             sizeBytes += (info.m_capacity + 15) & ~15;
         }
     }
@@ -490,7 +491,7 @@ void hkbGeneratorOutputUtils::initOffsets(hkbGeneratorOutput::Tracks* tracks)
         hkbGeneratorOutput::TrackHeader& header = tracks->m_trackHeaders[i];
         header.m_dataOffset = (short)offset;
         offset += HK_NEXT_MULTIPLE_OF(16, header.m_capacity * header.m_elementSizeBytes);
-        if (header.m_flags & 0xc)
+        if (header.m_flags & (::hkbGeneratorOutput::TRACK_FLAG_PALETTE | ::hkbGeneratorOutput::TRACK_FLAG_SPARSE))
             offset += HK_NEXT_MULTIPLE_OF(16, header.m_capacity);
         if (i == hkbGeneratorOutput::TRACK_POSE)
         {
@@ -1101,7 +1102,7 @@ public:
   bool m_deleteTracks;
 
   bool hasTrack(int id) const {
-    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
   }
   struct Track {
     TrackHeader* m_header;

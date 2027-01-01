@@ -7,6 +7,7 @@
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "enums/MagicSystem.h"
+#include "enums/EffectArchetypes.h"
 
 class BSFixedStringCS {
 public:
@@ -286,7 +287,7 @@ void PipboyStatsData::AddEffect(const ActiveEffectPointer &arspEffect) {
         abbrev.Init();
         effectDescription.Init();
         PipboyInventoryData::GetAbbrev(arspEffect.pPtr->pEffect, abbrev);
-        if (arspEffect.pPtr->QEffectSetting()->data.eArchetype == 0x1f) {
+        if (arspEffect.pPtr->QEffectSetting()->data.eArchetype == EffectArchetypes::STIMPAK) {
             showDuration = false;
             isPercent = true;
         } else if (IsExperienceEffect(arspEffect.pPtr)) {

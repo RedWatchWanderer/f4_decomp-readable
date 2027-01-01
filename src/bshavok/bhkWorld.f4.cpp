@@ -39,6 +39,8 @@
 #include "types/hknpBSShapeCodec.h"
 #include "enums/BSClothUtils.h"
 #include "enums/BSVisit.h"
+#include "types/hknpCollisionFilter.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141d6c590  bshavok/bhkWorld.cpp:3405
 namespace ns_hclBSWorld_AddClothInstances {
@@ -1510,7 +1512,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
     m_fraction = 3.40282e38f;
     m_position.setZero();
@@ -1554,7 +1556,7 @@ public:
   unsigned CustomFilter;
   bool IgnoreNoCollisionFlag;
   hknpBSCustomCollisionFilter() {
-    m_type = 4;
+    m_type = ::hknpCollisionFilter::TYPE_USER;
     CollideAgainstLayers = 0;
     CustomFilter = 0;
     IgnoreNoCollisionFlag = false;

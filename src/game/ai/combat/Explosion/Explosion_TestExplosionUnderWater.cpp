@@ -9,6 +9,8 @@
 #include "NiPointer.h"
 #include "hknpCollisionTypes.h"
 #include "NiAVObject.h"
+#include "enums/Explosion_Flags.h"
+#include "types/hknpCollisionQueryType.h"
 
 class hknpCollisionFilter;
 struct hknpQueryFilterData {
@@ -48,7 +50,7 @@ struct hknpCollisionResult {
     hknpCollisionResult() { reset(); }
     void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -234,9 +236,9 @@ bool Explosion::TestExplosionUnderWater() {
         }
     }
     if (static_cast<bool>((uiFlags >> 5) & 1) | underWater)
-        uiFlags |= 32;
+        uiFlags |= Explosion_Flags::UNDERWATER;
     else
-        uiFlags &= ~32u;
-    uiFlags |= 0x100;
+        uiFlags &= ~Explosion_Flags::UNDERWATER;
+    uiFlags |= Explosion_Flags::WATER_TEST_DONE;
     return underWater;
 }

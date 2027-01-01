@@ -107,7 +107,7 @@ inline bool TestFormFlag(const TESForm* form, unsigned int bit)
 // TESForm::IsActor's test (src: PDB 1.10.155), written over the reference
 inline Actor* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 65 ? static_cast<Actor*>(ref) : NULL;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : NULL;
 }
 
 template<class T>

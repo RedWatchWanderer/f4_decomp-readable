@@ -21,6 +21,7 @@
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1413496c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -1448,7 +1449,7 @@ struct BSStorage {
 
     bool WriteU32(uint32_t v) {
         if (UseStreamBuffer && upStreamBuffer) {
-            if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
+            if (BSStorage_PrepareStreamBuffer(this, 4) != BSStorageDefs::NONE) {
                 return false;
             }
             StreamBuffer* b = upStreamBuffer;
@@ -1546,7 +1547,7 @@ struct BSStorage {
 
     bool WriteU32(uint32_t v) {
         if (UseStreamBuffer && upStreamBuffer) {
-            if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
+            if (BSStorage_PrepareStreamBuffer(this, 4) != BSStorageDefs::NONE) {
                 return false;
             }
             StreamBuffer* b = upStreamBuffer;
@@ -1644,7 +1645,7 @@ struct BSStorage {
 
     bool WriteU32(uint32_t v) {
         if (UseStreamBuffer && upStreamBuffer) {
-            if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
+            if (BSStorage_PrepareStreamBuffer(this, 4) != BSStorageDefs::NONE) {
                 return false;
             }
             StreamBuffer* b = upStreamBuffer;
@@ -1742,7 +1743,7 @@ struct BSStorage {
 
     bool WriteU32(uint32_t v) {
         if (UseStreamBuffer && upStreamBuffer) {
-            if (BSStorage_PrepareStreamBuffer(this, 4) != 0) {
+            if (BSStorage_PrepareStreamBuffer(this, 4) != BSStorageDefs::NONE) {
                 return false;
             }
             StreamBuffer* b = upStreamBuffer;

@@ -29,6 +29,8 @@
 #include "shared/FixedString.h"
 #include "enums/BSContainer.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14147a360  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -682,7 +684,7 @@ bool GameScript_Internal_DistanceEventData_Save(
 	BSScript::IVMSaveLoadInterface* aSaveLoadInterface,
 	const BSScript::IHandleReaderWriter* aHandleReaderWriter)
 {
-	if (arStorage.Write(aSaveLoadInterface->GetSaveHandleForObject(apEvent->pObject.pPtr)) != 0) {
+	if (arStorage.Write(aSaveLoadInterface->GetSaveHandleForObject(apEvent->pObject.pPtr)) != ::BSStorageDefs::NONE) {
 		return false;
 	}
 
@@ -693,11 +695,11 @@ bool GameScript_Internal_DistanceEventData_Save(
 		return false;
 	}
 
-	if (arStorage.Write(static_cast<unsigned char>(apEvent->eEventType)) != 0) {
+	if (arStorage.Write(static_cast<unsigned char>(apEvent->eEventType)) != ::BSStorageDefs::NONE) {
 		return false;
 	}
 
-	if (arStorage.Write(apEvent->fDistanceSq) == 0) {
+	if (arStorage.Write(apEvent->fDistanceSq) == ::BSStorageDefs::NONE) {
 		return true;
 	}
 
@@ -807,7 +809,7 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
             third2 = (__int64)&locals.third;
             locals.second = fourth2;
             BSFixedString_ctor(third2);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value7, (__int64)&locals, 0);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value7, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor((__int64)&locals.third);
             BSScript_ICachedErrorMessage_dtor((__int64)&locals);
         }
@@ -964,7 +966,7 @@ struct ScriptVariable {
     // Stores the float's bits when the variable holds a float.
     void SetFloat(float f)
     {
-        if (BSScript_TypeInfo_GetRawType(this) == 4)
+        if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::FLOAT)
             value.raw = *reinterpret_cast<const uint32_t*>(&f);
     }
 

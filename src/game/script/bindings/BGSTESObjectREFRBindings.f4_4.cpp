@@ -9,6 +9,8 @@
 #include "BSScript_IVirtualMachine.h"
 #include "NiTransform.h"
 #include "NiPointer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/TESObjectREFRTranslationEvent_REFR_TRANSLATION_EVENT_TYPE.h"
 
 // @f4 0x1414101d0  game/script/bindings/BGSTESObjectREFRBindings.cpp:8956
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -96,15 +98,15 @@ void mem_ObjectReference_SplineTranslateToRefNode(BSScript::IVirtualMachine *apV
     }
     if (!found) {
       BSScript_IVirtualMachine_PostErrorToLogger_char_33_uint(apVM, "Failed to setup moving reference", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
-      TESObjectREFR_Events_SendTranslationEvent(spself, 0);
-      ExtraDataList_RemoveExtra_uchar(apSelf->spExtraList.pPtr, 0xa1);
+      TESObjectREFR_Events_SendTranslationEvent(spself, TESObjectREFRTranslationEvent_REFR_TRANSLATION_EVENT_TYPE::REFR_TRANSLATION_FAIL);
+      ExtraDataList_RemoveExtra_uchar(apSelf->spExtraList.pPtr, EXTRA_REFR_PATH);
     }
   } else {
     {
       BSScript::Internal::CachedErrorMessageImpl<const char *> error("Failed to setup moving reference because it has no parent cell or no 3D");
       apVM->PostCachedErrorToLogger(error, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
-    TESObjectREFR_Events_SendTranslationEvent(spself, 0);
+    TESObjectREFR_Events_SendTranslationEvent(spself, TESObjectREFRTranslationEvent_REFR_TRANSLATION_EVENT_TYPE::REFR_TRANSLATION_FAIL);
   }
 }
 }

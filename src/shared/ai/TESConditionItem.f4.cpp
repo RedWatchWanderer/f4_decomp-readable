@@ -175,7 +175,7 @@ struct AITargetContext
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : nullptr;
 }
 
 

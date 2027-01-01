@@ -25,6 +25,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14003bae0  shared/extradata/BGSObjectInstanceExtra.cpp:299
 namespace ns_BGSObjectInstanceExtra_Attach3D {
@@ -272,7 +273,7 @@ void BGSObjectInstanceExtra::AddMod(const Mod &arNewMod,
       const ObjectIndexData &entry = mods[i];
       TESForm *form = TESForm_GetFormByNumericID(entry.uiObjectID);
       const Mod *mod =
-          form && form->cFormType == 0x90 ? static_cast<const Mod *>(form) : 0;
+          form && form->cFormType == OMOD_ID ? static_cast<const Mod *>(form) : 0;
       if (mod && mod->GetAttachPoint() == attachPoint &&
           ucAttachIndex == entry.ucIndex && !mod->HasFlag(7)) {
         RemoveMod(mod, entry.ucIndex);
@@ -869,9 +870,9 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
     functor.pMod = &arNewMod;
     AttachModFunctor* pfunctor = &functor;
     pinstanceExtra->BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(&pfunctor);
-    arRef.spExtraList->RemoveExtra(0xba);
+    arRef.spExtraList->RemoveExtra(EXTRA_INSTANCE_DATA);
     arRef.spExtraList->CreateInstanceData(pobj, true);
-    Actor* pactor = arRef.cFormType == 0x41 ? (Actor*)&arRef : 0;
+    Actor* pactor = arRef.cFormType == ACHR_ID ? (Actor*)&arRef : 0;
     if (pactor)
     {
         arRef.Set3DUpdateFlag(0x37);

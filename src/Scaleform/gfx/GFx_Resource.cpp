@@ -7,6 +7,7 @@
 #include "shared/AllocInfo.h"
 #include "shared/Resource.h"
 #include "shared/RefCounted.h"
+#include "enums/Scaleform_GFx_ResourceLib_ResolveState.h"
 
 // @f4 0x142126560  Scaleform/kernel/sf_hash.h:933
 uint64_t Scaleform_GFx_ResourceWeakLib_ResourceNode_HashOp_operator_call(void*, void*);
@@ -3829,12 +3830,12 @@ private:
 
 Resource* BindHandle::WaitForResolve()
 {
-    if (State == 1)
+    if (State == ::Scaleform::GFx::ResourceLib_ResolveState::RS_Available)
     {
         pResource->AddRef();
         return pResource;
     }
-    if (State == 4)
+    if (State == ::Scaleform::GFx::ResourceLib_ResolveState::RS_Error)
         return 0;
 
     ResourceSlot* slot = pSlot;
@@ -3846,14 +3847,14 @@ Resource* BindHandle::WaitForResolve()
     Resource* resolved = slot->pResource;
     if (resolved)
     {
-        State = 1;
+        State = ::Scaleform::GFx::ResourceLib_ResolveState::RS_Available;
         pResource = resolved;
         resolved->AddRef();
         Scaleform_RefCountImpl_Release(slot);
         return resolved;
     }
 
-    State = 4;
+    State = ::Scaleform::GFx::ResourceLib_ResolveState::RS_Error;
     return 0;
 }
 }

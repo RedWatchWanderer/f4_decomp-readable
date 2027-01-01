@@ -64,6 +64,9 @@
 #include "enums/BSContainer.h"
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/IO_TASK_PRIORITY.h"
+#include "enums/BSResource.h"
+#include "enums/BS_TASK_STATE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400e0d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
@@ -890,7 +893,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
     int tmp3;
     if (apThis->spAttachDistant3DTask_m_pObject != 0)
     {
-        apThis->spAttachDistant3DTask_m_pObject->eState = 6;
+        apThis->spAttachDistant3DTask_m_pObject->eState = BS_TASK_STATE_CANCELED;
     }
     tmp2 = apThis->hRef_iBits;
     spref = 0;
@@ -1169,7 +1172,7 @@ void QueuedReference::DoOnCollectionFinished() {
             QueueAnimationData(spref, true);
           if (!bQueuedSwapTextures) {
             TBO_InstanceData *instance;
-            if (held->pExtraList->HasExtra(0xb9) ||
+            if (held->pExtraList->HasExtra(EXTRA_MATERIAL_SWAP) ||
                 ((instance = held->pExtraList->GetInstanceData()) &&
                  instance->GetMaterialSwaps() &&
                  instance->GetMaterialSwaps()->size)) {
@@ -1664,7 +1667,7 @@ extern "C" BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(BoundObjectInfo* ou
 
     if (apQueuedForRef != 0 &&
         (TESObjectREFR_GetVisibleDistant(apQueuedForRef) || TESObjectREFR_IsMarker(apQueuedForRef) ||
-         (apQueuedForRef->data_pObjectReference != 0 && apQueuedForRef->data_pObjectReference->cFormType == 0x1b && TestFlag(apQueuedForRef->data_pObjectReference))))
+         (apQueuedForRef->data_pObjectReference != 0 && apQueuedForRef->data_pObjectReference->cFormType == ACTI_ID && TestFlag(apQueuedForRef->data_pObjectReference))))
     {
         out->eLODFadeMult = LOD_MULT_DISTANTLOD;
     }
@@ -11341,7 +11344,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* arena
 uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = 0;
+    uint32_t eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -11350,7 +11353,7 @@ uint32_t BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Force(uin
 
         state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            eresult = 1;
+            eresult = BSResource::EC_NOT_EXIST;
     }
 
     return eresult;
@@ -11374,7 +11377,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(void* arena, HandleStateW
 uint32_t BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force(uint8_t* arena, HandleStateWord** arHandle)
 {
     HandleStateWord* pentry = *arHandle;
-    uint32_t eresult = 0;
+    uint32_t eresult = BSResource::EC_NONE;
 
     uint32_t state = pentry->state0c & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
@@ -11383,7 +11386,7 @@ uint32_t BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_Force(uint8_t* arena, Handl
 
         state = pentry->state0c & 0x70000000;
         if (state != 0x30000000 && state != 0x40000000)
-            eresult = 1;
+            eresult = BSResource::EC_NOT_EXIST;
     }
 
     return eresult;

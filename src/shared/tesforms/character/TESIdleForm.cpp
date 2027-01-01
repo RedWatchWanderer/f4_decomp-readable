@@ -657,7 +657,7 @@ public:
 // src: symbol map (TESIdleForm::Load)
 bool TESIdleForm::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x51)
+    if (apFile->GetTESForm() != IDLE_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();

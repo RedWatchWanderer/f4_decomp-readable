@@ -16,6 +16,8 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/TBO_InstanceData.h"
 #include "enums/WEAPON_RUMBLE_PATTERN.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x140348370  shared/tesforms/objects/TESObjectWEAP.cpp:2915
 namespace ns_TESObjectWEAP_RangedData_operator_eq {
@@ -488,20 +490,20 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       if (arWeapon->test<chargingAttack>(apInstanceData))
         action = 114;
       arfFireSeconds =
-          (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) ||
+          (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) ||
                   (static_cast<unsigned char>(arWeapon->WeaponData_eType - 10) <= 1)
               ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, action,
                               "length of fire animation",
                               action == 114 ? BSFixedString_QEmptyString() : &FixedStrings_strWeaponFire)
               : -1.0f;
-      reload = (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) &&
+      reload = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
                        (apInstanceData ? apInstanceData->capacity : arWeapon->capacity)
-                   ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, 108,
+                   ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, DO_ACTION_RELOAD,
                                    "length of reload animation", &FixedStrings_strReloadEnd)
                    : -1.0f;
-      bolt = (arWeapon->WeaponData_eType == 7 || arWeapon->WeaponData_eType == 9) &&
+      bolt = (arWeapon->WeaponData_eType == WEAPON_BOW || arWeapon->WeaponData_eType == WEAPON_GUN) &&
                      (arWeapon->test<boltAction>(apInstanceData))
-                 ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, 109,
+                 ? WeaponUtils_CalculateWeaponAnimationTime(base, pactorRef, arWeapon, data, DO_ACTION_BOLT_CHARGE,
                                  "length of bolt charge animation",
                                  BSFixedString_QEmptyString())
                  : -1.0f;

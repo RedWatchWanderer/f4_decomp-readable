@@ -3890,7 +3890,7 @@ void BGSCreatedObjectManager_DecrementRef(FormRegistry* registry, TESForm* form)
 // Hands a form of type 0x30 that passes the check to the registry.
 void BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_AlchemyItem(TESForm* apPtr)
 {
-    if (apPtr && TESForm_IsCreated(apPtr) && apPtr->cFormType == 0x30)
+    if (apPtr && TESForm_IsCreated(apPtr) && apPtr->cFormType == ALCH_ID)
         BGSCreatedObjectManager_DecrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, apPtr);
 }
 }   // namespace ns_BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Release_AlchemyItem

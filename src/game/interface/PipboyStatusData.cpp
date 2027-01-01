@@ -1668,7 +1668,7 @@ BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent:
     } else if (arEvent.ChangeType == BGSInventoryListEvent::Type_2 || arEvent.ChangeType == BGSInventoryListEvent::Type_3) {
         TESBoundObject* pObject = arEvent.pObjAffected;
         BIPED_OBJECT eSlot = pPlayer_2->TESObjectREFR_GetPipboyObject();
-        if (pObject->cFormType == 0x1d && pObject->bipedObjectForm.FillsBipedSlot(eSlot) && pObject->iFormID != PipboyDusty_pForm->iFormID) {
+        if (pObject->cFormType == ARMO_ID && pObject->bipedObjectForm.FillsBipedSlot(eSlot) && pObject->iFormID != PipboyDusty_pForm->iFormID) {
             UpdatePipboyNotEquipped();
         }
     }
@@ -1870,7 +1870,7 @@ void PipboyStatusData_UpdateInVatsPlayback(void* p);
 int PipboyStatusData_ProcessEvent_VATSEvents(char* thisPtr)
 {
     PipboyStatusData_UpdateInVatsPlayback(thisPtr - 0xc0);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140c45a20  game/interface/PipboyStatusData.cpp:241

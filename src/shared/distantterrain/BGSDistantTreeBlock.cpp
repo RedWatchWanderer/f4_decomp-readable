@@ -40,6 +40,8 @@
 #include "types/ScrapHeap.h"
 #include "types/NiStream.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x1407af6e0  shared/distantterrain/BGSDistantTreeBlock.cpp:712
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -926,7 +928,7 @@ void BGSDistantTreeBlock::UpdateTreeVisibility()
             bool flag = false;
             if (base) {
                 if (base->GetPart() && !B09C0Bit(base->GetPart()->flags, 0)) {
-                    if (base->pParentCell->cCellState == 8) {
+                    if (base->pParentCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                         flag = true;
                     }
                 }
@@ -4660,7 +4662,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1407b4d70
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }

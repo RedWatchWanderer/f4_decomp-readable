@@ -1444,7 +1444,7 @@ struct OuterLambda {
 BSContainer::ForEachResult OuterLambda::RobotModMenu_lambda_1b9e4786_operator_call(TESForm* const& arItem) const
 {
 	TESForm* pobj = arItem;
-	if (pobj && pobj->cFormType == 0x23 && (bool)((pobj->iFormFlags >> 7) & 1)) {
+	if (pobj && pobj->cFormType == MISC_ID && (bool)((pobj->iFormFlags >> 7) & 1)) {
 		InnerLambda kInner = { pCapture0, pCapture1, pbResult, &pobj, pCapture3, pCapture4 };
 		TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 		BGSMod::Attachment::Mod* const* it = pDataHandler->ModsA.begin();
@@ -2233,7 +2233,7 @@ int RobotModMenu_lambda_dc889d73_operator_call(Ctx* ctx, Obj* apModTreeNode)
     for (; it != last; ++it)
     {
         Item* item = *it;
-        if (item && BGSKeyword_GetTypedKeywordByIndex(2, item->id) == *key && Find_BuildABot(array, &apModTreeNode, &scratch) == -1)
+        if (item && BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, item->id) == *key && Find_BuildABot(array, &apModTreeNode, &scratch) == -1)
         {
             Obj** slot = BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Reserve(array);
             if (slot)
@@ -3441,7 +3441,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::RobotModMenu_lambda_42dfe06b_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -4648,7 +4648,7 @@ int BSTArray_ForEach_lambda_e93a25ee(const ModArray* mods, const Functor* functo
         Keyword* keyword = (Keyword*)mod;
         if (keyword == 0)
             continue;
-        void* typed = BGSKeyword_GetTypedKeywordByIndex(2, keyword->index);
+        void* typed = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, keyword->index);
         if (typed != *functor->match)
             continue;
         SegmentedArray* list = functor->list;

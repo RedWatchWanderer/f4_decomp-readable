@@ -6,6 +6,7 @@
 #include <emmintrin.h>
 #include "shared/hclOperator.h"
 #include "types/hclVectorBuffer.h"
+#include "enums/hclOperatorType.h"
 
 // @f4 0x141ec07a0  Havok/cloth/cloth/operator/convert/hclInputConvertOperatorCpu.cpp:17
 namespace ns_hclInputConvertOperator_ctor_hclInputConvertOperatorCpu {
@@ -33,7 +34,7 @@ hclOperator* hclInputConvertOperator_ctor(hclOperator* self)
     self->vtable = &hclOperator_vftable;
     hkStringPtr_ctor_char(&self->m_name, 0);
 
-    self->m_type = 14;
+    self->m_type = HCL_OPERATOR_CONVERT_INPUT;
     self->vtable = &hclInputConvertOperator_vftable;
     memset(&self->m_userBufferIndex, 0, sizeof(uint64_t));
     hkStringPtr_operator_assign_char(&self->m_name, "Convert Input Operator");

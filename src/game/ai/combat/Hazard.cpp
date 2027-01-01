@@ -31,6 +31,7 @@
 #include "types/ActorCause.h"
 #include "enums/BSContainer.h"
 #include "types/hknpBSWorld.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140fba9c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Hazard_lambda_3917b636_operator_call {
@@ -1461,7 +1462,7 @@ int32_t Hazard_ProcessEvent_Sink::Hazard_ProcessEvent(const Hazard_ProcessEvent_
 {
     if (event->source == FixedStrings_strEndAnim)
         flags |= 2;
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140fbbec0  game/ai/combat/Hazard.cpp:358
@@ -1938,7 +1939,7 @@ static inline void ReleaseRef(hkReferencedObject* obj)
 
 void Hazard::HandleInitializeHazard3D()
 {
-    uiFlags |= 4;
+    uiFlags |= ::Hazard::INITIALIZED;
     Hazard* cell = pParentCell;
     Object3* p3D = (Object3 *)((::Hazard *)this)->Get3D();
     if (cell == 0 || p3D == 0)
@@ -2268,7 +2269,7 @@ struct Hazard {
 	char pad3[0x148 - 0x141];
 	uint32_t uiFlags;
 
-	bool IsFirst() const { return (uiFlags & 1) != 0; }
+	bool IsFirst() const { return (uiFlags & ::Hazard::WAITING) != 0; }
 	bool IsSecond() const { return (uiFlags >> 1) & 1; }
 	void Hazard_KillNow();
 };
@@ -2278,12 +2279,12 @@ void Hazard::Hazard_KillNow()
 	if (!IsFirst() && !IsSecond()) {
 		sub.BSSoundHandle_Stop();
 		if (provider.NotifyAnimationGraphImpl(&FixedStrings_strStopEffect)) {
-			uiFlags |= 1;
+			uiFlags |= ::Hazard::WAITING;
 			float value = fHazardMaxWaitTime_uValue_str;
 			fAge = 0.0f;
 			fLifetime = value;
 		} else {
-			uiFlags |= 2;
+			uiFlags |= ::Hazard::DONE;
 		}
 	}
 }
@@ -2504,7 +2505,7 @@ bool Hazard::CheckInit3D()
     if (!bInited && pav && !IsFlagSet(4))
     {
         TaskQueueInterface_pInstance->QueueInitializeHazard3D(this);
-        uiFlags |= 0x10;
+        uiFlags |= ::Hazard::QUEUED_3D;
     }
     return bInited;
 }

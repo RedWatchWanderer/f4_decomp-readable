@@ -1,6 +1,7 @@
 // Functions of Havok/cloth/cloth/operator/hclOperatorDispatcherCpu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "enums/hclOperatorType.h"
 
 // @f4 0x141dd9500  Havok/cloth/cloth/operator/hclOperatorDispatcherCpu.cpp:51
 struct ClothBuffer { char bufferData[0x100]; int activeIndex; };
@@ -77,77 +78,77 @@ void hclOperatorDispatcher_dispatchCpu(hclOperator* op, const hclOperatorExecuti
 {
     ClothInstance* instance = executionData->instance;
     switch (op->m_type) {
-    case 1: {
+    case HCL_OPERATOR_SIMULATE: {
         op->hclSimulateOperator_executeCpu(instance, executionData->timeStep);
         return;
     }
-    case 3: {
+    case HCL_OPERATOR_GATHER_SOME_VERTICES: {
         const BufferPair& indices = static_cast<IndexedOperator*>(op)->buffers;
         hclGatherSomeVerticesOperator_executeCpu(op, instance->Active(indices.first), instance->Active(indices.second));
         return;
     }
-    case 2: {
+    case HCL_OPERATOR_GATHER_ALL_VERTICES: {
         const BufferPair& indices = static_cast<IndexedOperator*>(op)->buffers;
         hclGatherAllVerticesOperator_executeCpu(op, instance->Active(indices.first), instance->Active(indices.second));
         return;
     }
-    case 4: {
+    case HCL_OPERATOR_COPY_VERTICES: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         op->hclCopyVerticesOperator_executeCpu(instance->Active(indices.first), instance->Active(indices.second));
         return;
     }
-    case 5: {
+    case HCL_OPERATOR_MESH_MESH_DEFORM: {
         const BufferPair& indices = static_cast<BlendOperator*>(op)->buffers;
         hclMeshMeshDeformOperator_executeCpu(op, instance->Active(indices.first), instance->Active(indices.second));
         return;
     }
-    case 26:
-    case 27:
-    case 28:
-    case 29: {
+    case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_P:
+    case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PN:
+    case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PNT:
+    case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PNTB: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         ClothBuffer* first = instance->Active(indices.first);
         ClothBuffer* second = instance->Active(indices.second);
         switch (op->m_type) {
-        case 26:
+        case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_P:
             hclBoneSpaceMeshMeshDeformPOperator_executeCpu(op, first, second);
             break;
-        case 27:
+        case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PN:
             hclBoneSpaceMeshMeshDeformPNOperator_executeCpu(op, first, second);
             break;
-        case 28:
+        case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PNT:
             hclBoneSpaceMeshMeshDeformPNTOperator_executeCpu(op, first, second);
             break;
-        case 29:
+        case HCL_OPERATOR_BONESPACE_MESH_MESH_DEFORM_PNTB:
             hclBoneSpaceMeshMeshDeformPNTBOperator_executeCpu(op, first, second);
             break;
         }
         return;
     }
-    case 30:
-    case 31:
-    case 32:
-    case 33: {
+    case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_P:
+    case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PN:
+    case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNT:
+    case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNTB: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         ClothBuffer* first = instance->Active(indices.first);
         ClothBuffer* second = instance->Active(indices.second);
         switch (op->m_type) {
-        case 30:
+        case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_P:
             hclObjectSpaceMeshMeshDeformPOperator_executeCpu(op, first, second);
             break;
-        case 31:
+        case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PN:
             hclObjectSpaceMeshMeshDeformPNOperator_executeCpu(op, first, second);
             break;
-        case 32:
+        case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNT:
             hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(op, first, second);
             break;
-        case 33:
+        case HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNTB:
             hclObjectSpaceMeshMeshDeformPNTBOperator_executeCpu(op, first, second);
             break;
         }
         return;
     }
-    case 8: {
+    case HCL_OPERATOR_SKIN: {
         SkinOperator* skin = static_cast<SkinOperator*>(op);
         ClothBuffer* first = instance->Active(skin->source);
         ClothBuffer* second = instance->Active(skin->destination);
@@ -158,86 +159,86 @@ void hclOperatorDispatcher_dispatchCpu(hclOperator* op, const hclOperatorExecuti
             hclSkinOperator_executeCpu_linear(op, first, transforms, second, executionData->scratch);
         return;
     }
-    case 18:
-    case 19:
-    case 20:
-    case 21: {
+    case HCL_OPERATOR_BONESPACE_SKIN_P:
+    case HCL_OPERATOR_BONESPACE_SKIN_PN:
+    case HCL_OPERATOR_BONESPACE_SKIN_PNT:
+    case HCL_OPERATOR_BONESPACE_SKIN_PNTB: {
         const BufferPair& indices = static_cast<IndexedOperator*>(op)->buffers;
         ClothBuffer* second = instance->Active(indices.first);
         TransformSet* transforms = instance->transforms[indices.second];
         switch (op->m_type) {
-        case 18:
+        case HCL_OPERATOR_BONESPACE_SKIN_P:
             hclBoneSpaceSkinPOperator_executeCpu(op, transforms, second);
             break;
-        case 19:
+        case HCL_OPERATOR_BONESPACE_SKIN_PN:
             hclBoneSpaceSkinPNOperator_executeCpu(op, transforms, second);
             break;
-        case 20:
+        case HCL_OPERATOR_BONESPACE_SKIN_PNT:
             hclBoneSpaceSkinPNTOperator_executeCpu(op, transforms, second);
             break;
-        case 21:
+        case HCL_OPERATOR_BONESPACE_SKIN_PNTB:
             hclBoneSpaceSkinPNTBOperator_executeCpu(op, transforms, second);
             break;
         }
         return;
     }
-    case 22:
-    case 23:
-    case 24:
-    case 25: {
+    case HCL_OPERATOR_OBJECTSPACE_SKIN_P:
+    case HCL_OPERATOR_OBJECTSPACE_SKIN_PN:
+    case HCL_OPERATOR_OBJECTSPACE_SKIN_PNT:
+    case HCL_OPERATOR_OBJECTSPACE_SKIN_PNTB: {
         const BufferPair& indices = static_cast<DeformOperator*>(op)->buffers;
         ClothBuffer* second = instance->Active(indices.first);
         TransformSet* transforms = instance->transforms[indices.second];
         switch (op->m_type) {
-        case 22:
+        case HCL_OPERATOR_OBJECTSPACE_SKIN_P:
             hclObjectSpaceSkinPOperator_executeCpu(op, transforms, second);
             break;
-        case 23:
+        case HCL_OPERATOR_OBJECTSPACE_SKIN_PN:
             hclObjectSpaceSkinPNOperator_executeCpu(op, transforms, second);
             break;
-        case 24:
+        case HCL_OPERATOR_OBJECTSPACE_SKIN_PNT:
             hclObjectSpaceSkinPNTOperator_executeCpu(op, transforms, second);
             break;
-        case 25:
+        case HCL_OPERATOR_OBJECTSPACE_SKIN_PNTB:
             hclObjectSpaceSkinPNTBOperator_executeCpu(op, transforms, second);
             break;
         }
         return;
     }
-    case 10: {
+    case HCL_OPERATOR_BLEND_SOME_VERTICES: {
         const BufferPair& indices = static_cast<IndexedOperator*>(op)->buffers;
         hclBlendSomeVerticesOperator_executeCpu(op, instance->Active(indices.first), instance->Active(indices.second), instance->Active(static_cast<IndexedOperator*>(op)->third));
         return;
     }
-    case 11: {
+    case HCL_OPERATOR_MOVE_SOME_PARTICLES: {
         const BufferPair& indices = static_cast<IndexedOperator*>(op)->buffers;
         hclMoveParticlesOperator_executeCpu(op, instance->simulations[indices.first], instance->Active(indices.second));
         return;
     }
-    case 14: {
+    case HCL_OPERATOR_CONVERT_INPUT: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         hclInputConvertOperator_executeCpu(op, instance->buffers[indices.first], instance->buffers[indices.second]);
         return;
     }
-    case 15: {
+    case HCL_OPERATOR_CONVERT_OUTPUT: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         hclOutputConvertOperator_executeCpu(op, instance->buffers[indices.second], instance->buffers[indices.first]);
         return;
     }
-    case 12: {
+    case HCL_OPERATOR_UPDATE_ALL_VERTEX_FRAMES: {
         hclUpdateAllVertexFramesOperator_executeCpu(op, instance->Active(static_cast<GatherOperator*>(op)->buffer));
         return;
     }
-    case 13: {
+    case HCL_OPERATOR_UPDATE_SOME_VERTEX_FRAMES: {
         hclUpdateSomeVertexFramesOperator_executeCpu(op, instance->Active(static_cast<ScatterOperator*>(op)->buffer));
         return;
     }
-    case 16: {
+    case HCL_OPERATOR_MESH_BONE_DEFORM: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         hclMeshBoneDeformOperator_executeCpu(op, instance->Active(indices.first), instance->transforms[indices.second]);
         return;
     }
-    case 17: {
+    case HCL_OPERATOR_SIMPLE_MESH_BONE_DEFORM: {
         const BufferPair& indices = static_cast<BasicOperator*>(op)->buffers;
         hclSimpleMeshBoneDeformOperator_executeCpu(op, instance->Active(indices.first), instance->transforms[indices.second]);
         return;

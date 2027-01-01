@@ -26,6 +26,7 @@
 #include "hkAabb16.h"
 #include "types/hknpShapeKeyMask.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1415df270  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:916
 namespace ns_hkcdSimdTree_clear {
@@ -5409,7 +5410,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 
@@ -5922,7 +5923,7 @@ struct hknpCollisionResult
         m_hitBodyInfo.m_shapeMaterialId.m_value = 0xffff;
         m_hitBodyInfo.m_shapeCollisionFilterInfo = 0;
         m_hitBodyInfo.m_shapeUserData = 0;
-        m_queryType = 0;
+        m_queryType = ::hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
     }
 

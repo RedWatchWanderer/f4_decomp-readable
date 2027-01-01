@@ -20,6 +20,7 @@
 #include "BSScrapArray.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/CombatPathingGoalPolicyMultiGoal.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1411f0ab0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSFastNavmeshTriLocation {
@@ -1530,7 +1531,7 @@ extern int BSTArray_ForEach_lambda_3763d2dd(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_3763d2dd(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_3763d2dd(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -1867,7 +1868,7 @@ extern int BSTArray_ForEach_lambda_3763d2dd(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_3763d2dd(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_3763d2dd(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

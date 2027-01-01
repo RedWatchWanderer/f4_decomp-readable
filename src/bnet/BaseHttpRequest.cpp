@@ -15,6 +15,8 @@
 #include <stdlib.h>
 #include <windows.h>
 #include <stdio.h>
+#include "enums/bnet_BNetError.h"
+#include "enums/bnet_Platform.h"
 
 // @f4 0x14260c030
 namespace ns_bnet_BaseHttpRequest_dtor {
@@ -248,7 +250,7 @@ class BaseHttpRequest;
 
 int bnet_BaseHttpRequest_GetSetupError(const BaseHttpRequest*)
 {
-    return 0;
+    return ::bnet::Success;
 }
 }
 }   // namespace ns_bnet_BaseHttpRequest_GetSetupError
@@ -1071,7 +1073,7 @@ void Platform::bnet_BaseHttpRequest_AddStandardPlatform()
     case 4:
         name = "APPLEGAMECENTER";
         break;
-    case 7:
+    case bnet::NINTENDONETWORK:
         name = "NINTENDONETWORK";
         break;
     default:
@@ -1632,7 +1634,7 @@ extern "C" uint64_t bnet_BaseHttpRequest_OnConnectionFailure(Cls* self, int a)
         if (bnet_Logger_s_logFct != nullptr && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0) {
             bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "No connection provider or Url provided");
         }
-        return 0x1000000000003ULL;
+        return bnet::Internal;
     }
     bnet_HttpConnection_Close(self->unk_178);
     self->unk_190 = 0;

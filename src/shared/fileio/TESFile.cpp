@@ -45,6 +45,7 @@
 #include "enums/BSContainer.h"
 #include "enums/TES_RETURN_CODE.h"
 #include "types/NiFile.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x14012d650  shared/fileio/TESFile.cpp:4365
 namespace ns_TESPageCache_ctor {
@@ -225,23 +226,23 @@ bool TESFile::TESFile_CreateTES(const char* ppath, char* pfilename, uint32_t acc
     char szFilename[0x104];
     while (!TESFile_OpenTES_char(ppath, pfilename, accessmode, true))
     {
-        if (m_lastError == 2)
+        if (m_lastError == TES_ERROR_NO_FILE)
         {
             strcpy_s(szFilename, 0x104, ppath);
             strcat_s(szFilename, 0x104, pfilename);
             void* mem = AllocateFileStream(0x1b0);
-            stream = mem ? BSFile_ctor_char(mem, szFilename, 1, 0x2800, false) : 0;
+            stream = mem ? BSFile_ctor_char(mem, szFilename, NiFile::WRITE_ONLY, 0x2800, false) : 0;
             if (stream)
                 stream->Open(false, 0);
             if (stream && stream->isOpen)
             {
-                m_lastError = 0;
+                m_lastError = TES_ERROR_NONE;
                 break;
             }
             char* lpMsgBuf;
             FormatMessageA(0x1300, 0, GetLastError(), 0x400, (char*)&lpMsgBuf, 0, 0);
             LocalFree(lpMsgBuf);
-            m_lastError = 0xd;
+            m_lastError = TES_ERROR_CREATE_FAILURE;
         }
     }
 
@@ -252,29 +253,29 @@ bool TESFile::TESFile_CreateTES(const char* ppath, char* pfilename, uint32_t acc
     {
         bool removed = true;
         if (FileFinder_pFinder && FileFinder_Exist(FileFinder_pFinder, szFilename, 0, 0, -1))
-            removed = BSSystemFile_DeleteFileA(szFilename) == 0;
+            removed = BSSystemFile_DeleteFileA(szFilename) == BSSystemFile::EC_NONE;
         if (!removed)
         {
-            m_lastError = 0xd;
+            m_lastError = TES_ERROR_CREATE_FAILURE;
         }
         else
         {
             void* mem = AllocateFileStream(0x1b0);
-            stream = mem ? BSFile_ctor_char(mem, szFilename, 1, 0x2800, false) : 0;
+            stream = mem ? BSFile_ctor_char(mem, szFilename, NiFile::WRITE_ONLY, 0x2800, false) : 0;
             stream->Open(true, 0);
             if (!stream->isOpen)
             {
-                m_lastError = 0xd;
+                m_lastError = TES_ERROR_CREATE_FAILURE;
                 if (stream)
                     delete stream;
                 stream = 0;
             }
             else
-                m_lastError = 0;
+                m_lastError = TES_ERROR_NONE;
         }
     }
 
-    if (m_lastError == 0xd)
+    if (m_lastError == TES_ERROR_CREATE_FAILURE)
     {
         if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler || BSTSingletonSDMBase_pinstanceS_TESDataHandler->ready)
         {
@@ -319,9 +320,9 @@ bool TESFile::TESFile_CreateTES(const char* ppath, char* pfilename, uint32_t acc
                 if (original)
                     delete original;
                 original = 0;
-                if (BSSystemFile_DeleteFileA(oldPath) != 0 || rename(tempPath, oldPath) != 0)
+                if (BSSystemFile_DeleteFileA(oldPath) != BSSystemFile::EC_NONE || rename(tempPath, oldPath) != 0)
                 {
-                    m_lastError = 9;
+                    m_lastError = TES_ERROR_FILE_OPEN;
                     BSCoreMessage_Command("ShowNext", 0, 0, 0);
                 }
             }
@@ -332,7 +333,7 @@ bool TESFile::TESFile_CreateTES(const char* ppath, char* pfilename, uint32_t acc
     }
 
     fileHeaderInfo_fVersion = 1.0f;
-    m_lastError = 0;
+    m_lastError = TES_ERROR_NONE;
     context.Restore();
     return true;
 }
@@ -1766,7 +1767,7 @@ void TESFile::TESRewind(bool getform)
             if (!TESFile_ReadFormHeader(this))
                 return;
 
-            m_currentchunkID = 0;
+            m_currentchunkID = NO_CHUNK;
             m_actualChunkSize = 0;
             TESFile_ReadChunkHeader(this);
         }
@@ -2272,7 +2273,7 @@ bool TESFile::TESFile_SetOffsetChunk(unsigned int newoffset)
 
     m_formoffset = newoffset - m_fileoffset - 0x18;
     if (m_formoffset >= m_currentform.length) {
-        m_currentchunkID = 0;
+        m_currentchunkID = NO_CHUNK;
         m_actualChunkSize = 0;
         memset(&m_currentform, 0, sizeof(FORM));
         return false;
@@ -2288,7 +2289,7 @@ bool TESFile::TESFile_SetOffsetChunk(unsigned int newoffset)
     }
 
     m_chunkoffset = 0;
-    m_currentchunkID = 0;
+    m_currentchunkID = NO_CHUNK;
     m_actualChunkSize = 0;
     TESFile_ReadChunkHeader(this);
     return true;
@@ -3079,7 +3080,7 @@ struct TESFile {  // src: reasoned
             if (!TESFile_ReadFormHeader(this)) {
                 return 0;
             }
-            m_currentchunkID = 0;
+            m_currentchunkID = NO_CHUNK;
             m_actualChunkSize = 0;
             TESFile_ReadChunkHeader(this);
         }
@@ -3807,7 +3808,7 @@ TESFile* TESFile_GetThreadSafeFileForThread(TESFile* apFile, unsigned int auiThr
 TESFile*TESFile::GetThreadSafeFile(unsigned int auiBufferSize)
 {
     if (!m_pFile)
-        TESFile_OpenTES_char(this, m_Path, m_Filename, 0, false);
+        TESFile_OpenTES_char(this, m_Path, m_Filename, NiFile::READ_ONLY, false);
 
     TESFile* pFile = this;
     for (;;)
@@ -4302,7 +4303,7 @@ bool TESFile::ReadChunkHeader()
     }
 
     if (!bRead) {
-        m_currentchunkID = 0;
+        m_currentchunkID = NO_CHUNK;
         m_actualChunkSize = 0;
         return false;
     }
@@ -4433,11 +4434,11 @@ int TESFile::TESFile_EasyWrite(void* ptr, uint32_t count)
         s->m_uiAbsoluteCurrentPos += written;
         if (written < count) {
             _errno();
-            m_lastError = 10;
+            m_lastError = TES_ERROR_WRITE_FAILURE;
             return TES_ERROR_WRITE_FAILURE;
         }
     }
-    m_lastError = 0;
+    m_lastError = TES_ERROR_NONE;
     return TES_ERROR_NONE;
 }
 }   // namespace ns_TESFile_EasyWrite

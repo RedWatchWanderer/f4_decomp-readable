@@ -12,6 +12,8 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "types/hkJob.h"
+#include "enums/hkJobQueue_JobCreationStatus.h"
+#include "enums/hkJobQueue_JobPopFuncResult.h"
 
 // @f4 0x1418f0010  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:718
 void hkJobQueue_finishJobAndGetNextJob(void*, int, void*, int);
@@ -623,14 +625,14 @@ int defaultFinishDispatchFunc(hkJobQueue& queue, DynamicData* data,
 // @f4 0x1418f0730  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:98
 int hkDefaultPopJobFunc()
 {
-    return 0;
+    return hkJobQueue_JobPopFuncResult::POP_QUEUE_ENTRY;
 }
 
 // @f4 0x1418f0740  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:107
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int hkDefaultFinishJobFunc()
 {
-    return 1;
+    return hkJobQueue_JobCreationStatus::NO_JOB_CREATED;
 }
 
 // @f4 0x1418f0750  Havok/common/base/container/array/hkArrayUtil.inl:15

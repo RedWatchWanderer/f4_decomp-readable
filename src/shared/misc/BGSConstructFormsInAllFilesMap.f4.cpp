@@ -2451,8 +2451,8 @@ public:
   __forceinline void AddForm(const ConstructFormData &arFormData) {
     if (arFormData.pForm->IsReference())
       Add(References, arFormData);
-    else if (arFormData.pForm->cFormType == 0x3f ||
-             arFormData.pForm->cFormType == 0x4a)
+    else if (arFormData.pForm->cFormType == CELL_ID ||
+             arFormData.pForm->cFormType == WRLD_ID)
       Add(Cells, arFormData);
     else
       Add(Forms, arFormData);

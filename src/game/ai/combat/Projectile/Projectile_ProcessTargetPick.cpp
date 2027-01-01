@@ -575,7 +575,7 @@ static __forceinline void playFlybySound(Projectile& projectile, BGSSoundDescrip
 // src: ProcessTargetPick +0x6fa and +0x849. Both tests use the actor reference form type.
 static inline Actor* asActor(TESObjectREFR* object)
 {
-    return object->cFormType == 0x41 ? static_cast<Actor*>(object) : nullptr;
+    return object->cFormType == ACHR_ID ? static_cast<Actor*>(object) : nullptr;
 }
 
 // src: PC_PDB_2019 0x140fcfaf0

@@ -65,6 +65,8 @@
 #include "enums/BSVisit.h"
 #include "types/hknpEventType.h"
 #include "types/hkMemorySystem.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x141d6c650  bshavok/bhkWorld.cpp:3419
 namespace ns_hclBSWorld_RemoveClothInstances {
@@ -463,7 +465,7 @@ void hknpBSWorld::setBodyVelocity(hknpBodyId bodyId, hkVector4f const& linearVel
         hknpApiCommand command;
         command.m_sizePaddedTo16 = 48;
         command.m_filterBits = 0;
-        command.m_primaryType = 1;
+        command.m_primaryType = hkCommand::TYPE_PHYSICS_API;
         command.m_secondaryType = 9;
         command.m_bodyId = bodyId;
         command.m_linearVelocity = linearVelocity.m_quad;
@@ -3540,7 +3542,7 @@ hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemD
     scope.Enter(world);
     ThreadData* thread = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* storage = thread->allocator->blockAlloc(sizeof(hknpPhysicsSystem));
-    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, arPhysicsSystem, world, arInitialTransf, 0, false, ::hknpPhysicsSystem::DEFAULT_FLAGS) : 0;
+    hknpPhysicsSystem* system = storage ? hknpPhysicsSystem_ctor(storage, arPhysicsSystem, world, arInitialTransf, hknpWorld::DO_NOT_ADD_BODY, false, ::hknpPhysicsSystem::DEFAULT_FLAGS) : 0;
     scope.Leave();
     return system;
 }
@@ -4013,7 +4015,7 @@ struct bhkPickData {
 // src: reasoned; slot 5 of the target unless disabled (then null). Name unknown.
 void* bhkPickData::GetAllCollectorRayHitSize() const
 {
-    if (eCollectorType == 0) {
+    if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
         return pnpCollector->getNumHits();
     }
     return 0;
@@ -4100,7 +4102,7 @@ struct bhkPickData {
 // src: reasoned; hknpAllHitsCollector_sortHits on the target unless disabled. Name unknown.
 void bhkPickData::SortAllCollectorHits() const
 {
-    if (eCollectorType == 0) {
+    if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
         hknpAllHitsCollector_sortHits(pnpCollector);
     }
 }
@@ -4126,7 +4128,7 @@ struct bhkPickData {
 // src: reasoned; slot 3 of the target unless disabled or missing. Name unknown.
 void bhkPickData::AddAllCollectorRayHit() const
 {
-    if (eCollectorType == 0) {
+    if (eCollectorType == bhkPickData_COLLECTOR_TYPE::ALL_HIT) {
         hknpCollisionQueryCollector* target = pnpCollector;
         if (target) {
             target->addHit();

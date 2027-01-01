@@ -60,6 +60,8 @@
 #include "types/ActionPoints.h"
 #include "types/BGSCameraShot.h"
 #include "types/BGSEntryPoint.h"
+#include "enums/ATTACK_STATE_ENUM.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x140fe0090  game/ai/combat/VATS.cpp:4407
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -949,7 +951,7 @@ void VATS::Update() {
                         WeaponInstance unarmed;
                         BGSObjectInstance_operator_assign(&weap, Actor_GetUnarmedWeapon(stranger, &unarmed));
                     }
-                    command->action = ActionPoints_GetAttackAction(weap.object ? weap.object->weaponType : 12);
+                    command->action = ActionPoints_GetAttackAction(weap.object ? weap.object->weaponType : WEAPON_TYPE_COUNT);
                     command->bAllowWarp = true;
                     vats->commands.Add(command);
                     if (VATSMysteriousStrangerSoundCategorySnapshot_pForm)
@@ -1042,7 +1044,7 @@ void VATS::Update() {
         if (!VATSUtils_bWaitingForPath) {
             CommandPtr spnextCommand(vats->commands.size > 1 ? CommandPtr(vats->commands.Entries()[1]) : CommandPtr());
             bool chain = spnextCommand && spnextCommand->bAttemptChain &&
-                Actor_GetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT) == 4 &&
+                Actor_GetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT) == ATTACK_STATE_NEXT_ATTACK &&
                 target && !target->methods->isDead(target, false) &&
                 ActionPoints_IsMeleeAttackAction(spcurrentCommand->action) && spnextCommand->bExecuteAction &&
                 ActionPoints_IsMeleeAttackAction(spnextCommand->action) && !spcurrentCommand->bCriticalAttack &&
@@ -2059,7 +2061,7 @@ void VATS::SetProjectileLaunchData(ProjectileLaunchData& arLaunchData, NiAVObjec
             arLaunchData.bIntentionalMiss = true;
             Actor* ptargetActor = 0;
             if (sptarget)
-                ptargetActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
+                ptargetActor = sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
             bhkNPCollisionObject* pposeBound;
             hkAabb aabbHK;
             if (ptargetActor && ptargetActor->pCurrentProcess &&
@@ -3178,7 +3180,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
   if (spCameraCommand.pPtr != aspCurrentCommand.pPtr) {
     spPreviousCommand = spCameraCommand;
     spCameraCommand = aspCurrentCommand;
-    if (spPreviousCommand.pPtr && (spPreviousCommand.pPtr->eAction == 0xb || spPreviousCommand.pPtr->eAction == 5))
+    if (spPreviousCommand.pPtr && (spPreviousCommand.pPtr->eAction == ActionPoints::ACTION_SIGHTED_ENTER || spPreviousCommand.pPtr->eAction == ActionPoints::ACTION_RELOAD))
       VATSCameraContext_SetCameraTimes(this, aspVATSAttacker, aspVATSTarget, aspFirstProjectile, aspCurrentCommand);
     else
       VATSCameraContext_ClearContext(this);
@@ -3330,7 +3332,7 @@ void VATSCameraContext::UpdateCamera(const VATSCommandPtr &aspCurrentCommand,
       BGSCameraShot_Update(pCamera, afPlaybackTime, NiPoint3_INFINITY_POINT3);
       if (bDollyToNewPos && fDollyTime > 0.0f) {
         NiPoint3 diff = cameraPos - DollyStartingPos;
-        if (diff.Length() > fVATSCameraDollyMin.Float() && eCameraAction != 0) {
+        if (diff.Length() > fVATSCameraDollyMin.Float() && eCameraAction != ::BGSCameraShot::CA_SHOOT) {
           if (fDollyPercentage == 0.0f && !bPlayCameraZoomSounds)
             UIUtils_PlayMenuSound_char("UIVATSCameraIn");
           fDollyPercentage = (afPlaybackTime - fDollyStartTime) / fDollyTime;

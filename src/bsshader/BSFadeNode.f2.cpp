@@ -11,6 +11,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiCamera.h"
 #include "types/NiUpdateData.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // @f4 0x1427d0ba0  bsshader/BSFadeNode.cpp:584
 namespace ns_BSFadeNode_OnVisible_NiCullingProcess {
@@ -158,7 +159,7 @@ void BSFadeNode::OnVisible(NiCullingProcess &arCuller) {
   if (!arCuller.m_bCameraRelatedUpdates) {
     if (m_uFlags.Has(37) && fmaxA > 0 && fmaxA != 1)
       updated = true;
-  } else if (eMultType == 6 && BSFadeNode_fFadeDistanceOverride == -1.0f) {
+  } else if (eMultType == LOD_MULT_DISTANTLOD && BSFadeNode_fFadeDistanceOverride == -1.0f) {
     const NiCamera &cam = *arCuller.m_pkCamera;
     float fadjusteddist;
     ComputeFadeAmount(

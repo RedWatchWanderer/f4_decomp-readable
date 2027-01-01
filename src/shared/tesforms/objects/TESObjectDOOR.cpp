@@ -57,6 +57,8 @@
 #include "types/BSGeometry.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14033ac40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -530,7 +532,7 @@ bool TESObjectDOOR::TESObjectDOOR_Load(TESFile* apFile)
 {
     AllocationContext allocation;
     allocation.Enter(98);
-    if (TESFile_GetTESForm(apFile) != 32) {
+    if (TESFile_GetTESForm(apFile) != DOOR_ID) {
         allocation.Leave();
         return false;
     }
@@ -5458,7 +5460,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectDOOR factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectDOORFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x20);
+    return static_cast<ENUM_FORM_ID>(DOOR_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectDOOR_32_GetFormID
 
@@ -5522,7 +5524,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESObjectDOOR factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESObjectDOORFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_WORLD);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectCategory
 
@@ -5546,7 +5548,7 @@ enum class OBJECT_TYPE;
 // src: TESObjectDOOR factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESObjectDOORFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x4);
+    return static_cast<OBJECT_TYPE>(OBJECT_DOOR);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_GetObjectType
 

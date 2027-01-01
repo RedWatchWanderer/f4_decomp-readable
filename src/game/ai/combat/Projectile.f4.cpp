@@ -91,6 +91,10 @@
 #include "types/NiTimeController.h"
 #include "types/BGSSaveLoadFormHeader.h"
 #include "enums/COL_LAYER.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BGSProjectile_BGSProjectileFlags.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fc8380  game/ai/combat/Projectile.cpp:4972
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -685,7 +689,7 @@ void Projectile::ImpactData::FindClosestBone()
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hCollidee, spcollidee);
     if (spcollidee)
     {
-        Actor* actor = spcollidee->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcollidee)) : 0;
+        Actor* actor = spcollidee->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcollidee)) : 0;
         if (actor && actor->TESObjectREFR::Get3D())
             spClosestBone = actor->GetClosestBone(kLocation, -kNormal);
     }
@@ -1945,7 +1949,7 @@ Projectile *Projectile::SpawnProjectileInInventory(
   MemoryContext context(0x6a);
   Projectile *projectile = 0;
   if (apProjectileBase &&
-      (apProjectileBase->Data.iFlags & 0x7f0000) == 0x20000) {
+      (apProjectileBase->Data.iFlags & BGSProjectile_BGSProjectileFlags::MOTIONTYPES) == 0x20000) {
     {
       ProjectileLaunchData data;
       data.projectileBase = apProjectileBase;
@@ -1961,7 +1965,7 @@ Projectile *Projectile::SpawnProjectileInInventory(
     if (projectile) {
       if (apShooter) {
         Actor *actor =
-            apShooter->cFormType == 0x41 ? static_cast<Actor *>(apShooter) : 0;
+            apShooter->cFormType == ACHR_ID ? static_cast<Actor *>(apShooter) : 0;
         if (actor) {
           void *memory = AllocateObject<ActorCause>(0);
           projectile->SetActorCause(memory ? ::new (memory) ActorCause(actor)
@@ -3520,7 +3524,7 @@ struct hknpCollisionResult {
   BodyInfo m_hitBodyInfo;
   unsigned m_queryType;
   hkPadSpu<unsigned> m_hitResult;
-  hknpCollisionResult() { m_queryType = 0; m_position.setZero(); m_normal.setZero(); m_hitResult = 0; m_fraction = 3.40282e38f; m_queryBodyInfo.m_bodyId = hknpBodyId::invalid(); m_queryBodyInfo.m_shapeKey = ~0u; m_queryBodyInfo.m_shapeMaterialId = hknpMaterialId::invalid(); m_queryBodyInfo.m_shapeCollisionFilterInfo = 0; m_queryBodyInfo.m_shapeUserData = 0; m_hitBodyInfo.m_bodyId = hknpBodyId::invalid(); m_hitBodyInfo.m_shapeKey = ~0u; m_hitBodyInfo.m_shapeMaterialId = hknpMaterialId::invalid(); m_hitBodyInfo.m_shapeCollisionFilterInfo = 0; m_hitBodyInfo.m_shapeUserData = 0;  }
+  hknpCollisionResult() { m_queryType = hknpCollisionQueryType::UNDEFINED; m_position.setZero(); m_normal.setZero(); m_hitResult = 0; m_fraction = 3.40282e38f; m_queryBodyInfo.m_bodyId = hknpBodyId::invalid(); m_queryBodyInfo.m_shapeKey = ~0u; m_queryBodyInfo.m_shapeMaterialId = hknpMaterialId::invalid(); m_queryBodyInfo.m_shapeCollisionFilterInfo = 0; m_queryBodyInfo.m_shapeUserData = 0; m_hitBodyInfo.m_bodyId = hknpBodyId::invalid(); m_hitBodyInfo.m_shapeKey = ~0u; m_hitBodyInfo.m_shapeMaterialId = hknpMaterialId::invalid(); m_hitBodyInfo.m_shapeCollisionFilterInfo = 0; m_hitBodyInfo.m_shapeUserData = 0;  }
 };
 
 class hknpCollisionQueryCollector : public hkBaseObject {
@@ -3596,7 +3600,7 @@ NiAVObject *Projectile::PickSceneGraph(NiAVObject *apObject,
   hknpAllHitsCollector collector;
   collector.reset();
   pickData.pnpCollector = &collector;
-  pickData.eCollectorType = 0;
+  pickData.eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
   {
     bool ignoreHead = abIgnoreHead;
     bool finished = false;
@@ -3931,7 +3935,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;
@@ -4049,7 +4053,7 @@ bool Projectile::RunTargetPick() {
       bhkPickData pd(filter, origin, direction, klength);
       hknpAllHitsCollector collector;
       pd.pnpCollector = &collector;
-      pd.eCollectorType = 0;
+      pd.eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
       bhit = bhkWorld_PickObject(TESObjectCELL_GetbhkWorld(pPlayer_2->GetParentCell()), pd);
       if (bhit)
         bhit = Projectile_ProcessTargetPick(pd, this);
@@ -5315,7 +5319,7 @@ unsigned int Projectile::GetCollisionGroup() const {
     TESObjectREFR* pShooter = spshooter.pObject;
     if (pShooter) {
         NiAVObject* p3D = pShooter->Get3D();
-        Actor* pActor = (pShooter->cFormType == 0x41) ? static_cast<Actor*>(pShooter) : nullptr;
+        Actor* pActor = (pShooter->cFormType == ACHR_ID) ? static_cast<Actor*>(pShooter) : nullptr;
         if (pActor && !pActor->IsOnMount()) {
             uiGroup = static_cast<Actor*>(pShooter)->GetCollisionFilter().GetSystemGroup();
         } else if (p3D) {
@@ -6428,7 +6432,7 @@ extern bool Actor_IsBeingRiddenBy(const Actor*, Actor*);
 static inline Actor* AsActor(TESObjectREFR* ref)
 {
     if (!ref) return 0;
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 // src: PC_PDB_2019 0x140fd3be0
@@ -6508,7 +6512,7 @@ struct hknpCollisionResult {
   hkPadSpu<unsigned> m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;
@@ -6726,7 +6730,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
       bhkPickData actorPick(pickFilter, arFrom, arTo);
       hknpAllHitsCollector rayCollector;
       actorPick.pnpCollector = &rayCollector;
-      actorPick.eCollectorType = 0;
+      actorPick.eCollectorType = bhkPickData_COLLECTOR_TYPE::ALL_HIT;
       TESObjectREFR *actor = TESHavokUtilities_FindBodyIdRef(*world->spWorldNP, hit->m_hitBodyInfo.m_bodyId);
       if (actor) {
         if (PickActor(actor, actorPick, false)) {
@@ -6767,7 +6771,7 @@ bool Projectile::HandleHits(const hknpAllHitsCollector &arCollector, const NiPoi
     CFilter impactFilter = {hit->m_hitBodyInfo.m_shapeCollisionFilterInfo};
     BGSMaterialType *material =
         Projectile_GetMaterialAtImpact_CFilter(this, pimpactCollideeRef, impactHitLocation, impactFilter, hit->m_hitBodyInfo.m_bodyId,
-                      hit->m_hitBodyInfo.m_shapeKey, bone, -1);
+                      hit->m_hitBodyInfo.m_shapeKey, bone, BGSBodyPartDefs::LIMB_NONE);
     unsigned materialID = material ? material->materialID : 0;
     unsigned layer = impactFilter.value & 127;
     bool spell = Projectile_HandleSpellCollision(this, pimpactCollideeRef, impactHitLocation, impactHitNormal, layer, materialID);
@@ -6851,7 +6855,7 @@ inline MagicCaster *GetMagicCaster(Actor *actor, int source) {
   return (*reinterpret_cast<RefMethods **>(actor))->GetMagicCaster(actor, source);
 }
 inline Actor *AsActor(TESObjectREFR *obj) {
-  return obj ? (obj->cFormType == 65 ? static_cast<Actor *>(obj) : 0) : 0;
+  return obj ? (obj->cFormType == ACHR_ID ? static_cast<Actor *>(obj) : 0) : 0;
 }
 
 struct ApplyEnchantment {

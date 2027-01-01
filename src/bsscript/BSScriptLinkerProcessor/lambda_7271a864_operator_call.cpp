@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "enums/BSContainer.h"
+#include "enums/BSScript_PropertyTypeInfo_Permissions.h"
 
 extern unsigned BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -227,9 +228,9 @@ class PropertyTypeInfo
         : sParentObjName(owner), sPropertyName(name), kType(type), ePermissions(access),
           uiAutoVarIndex(index), uiUserFlags(flags), sDocString(doc)
     {
-        if ((ePermissions == 1 || ePermissions == 3) && uiAutoVarIndex == ~0u)
+        if ((ePermissions == BSScript::PropertyTypeInfo_Permissions::READ_ONLY || ePermissions == BSScript::PropertyTypeInfo_Permissions::READ_WRITE) && uiAutoVarIndex == ~0u)
             kGetFunction.Assign(getter.ptr);
-        if ((ePermissions == 2 || ePermissions == 3) && uiAutoVarIndex == ~0u)
+        if ((ePermissions == BSScript::PropertyTypeInfo_Permissions::WRITE_ONLY || ePermissions == BSScript::PropertyTypeInfo_Permissions::READ_WRITE) && uiAutoVarIndex == ~0u)
             kSetFunction.Assign(setter.ptr);
     }
 };

@@ -9,6 +9,7 @@
 #include "types/MagicCaster.h"
 #include "types/BGSCollisionLayer.h"
 #include "types/TESObjectCELL.h"
+#include "hknpCollisionTypes.h"
 
 // @f4 0x140fb9010  game/ai/combat/GrenadeProjectile.cpp:236
 namespace ns_GrenadeProjectile_UpdateImpl {
@@ -409,7 +410,7 @@ void Projectile_Kill(GrenadeProjectile* grenade);                               
 void GrenadeProjectile_ReportHavokDeactivation(GrenadeProjectile* grenade)
 {
     if (Projectile_GetProjectileBase(grenade)->TestFlag(2) && 0.0f < Projectile_GetProjectileBase(grenade)->unkE0) {
-        bhkWorld_SetMotion(grenade->Get3D(), 0, true, 0, true);
+        bhkWorld_SetMotion(grenade->Get3D(), hknpMotionPropertiesId::PRESET_STATIC, true, 0, true);
     }
     if (grenade->spDroppedRefr) {
         Projectile_DropRef(grenade);

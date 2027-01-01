@@ -24,6 +24,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "shared/BSPathingLockData.h"
 #include "types/PathingRequestClosePoint.h"
+#include "enums/EDGE_EXTRA_INFO_TYPE.h"
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -3366,7 +3367,7 @@ bool NavmeshSearchLedgeFilter_CanCrossEdge(void* notConsulted, EntryHolder* arTr
 {
     int edgeType = BSNavmesh_GetEdgeType((EntryLookup*)((char*)arTraversalData + 0x18));
 
-    return edgeType == -1 || edgeType == 0 || edgeType == 2;
+    return edgeType == EIT_INVALID || edgeType == EIT_PORTAL || edgeType == EIT_LEDGE_DOWN;
 }
 
 // @f4 0x1407847b0  bspathfinding/BSNavmeshFlagFilters.h:139

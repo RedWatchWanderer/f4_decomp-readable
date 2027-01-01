@@ -1304,7 +1304,7 @@ int BSContainer_ArrayElementDeleter_MessageBoxData_operator_call(void* owner, In
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1412af674

@@ -15,6 +15,9 @@
 #include "fields/PackageTarget.h"
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACK_INTERRUPT_TARGET.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x140729090  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -211,19 +214,19 @@ PackageTarget::PackageTarget(PACK_TARG_FILE* apPTFile)
     SetTargType((PACK_TARG_TYPE)apPTFile->eTargType);
     SetTargValue(apPTFile->iValue);
     switch (eTargType) {
-    case 0:
-    case 1:
-    case 3:
-    case 7:
+    case PTT_REFERENCE:
+    case PTT_OBJECT:
+    case PTT_LINKEDREF:
+    case PTT_KEYWORD:
         pObject = (TESForm*)(uintptr_t)apPTFile->iFormID;
         break;
-    case 2:
-    case 4:
-    case 5:
-    case 8:
+    case PTT_TYPE:
+    case PTT_REF_ALIAS:
+    case PTT_INTERRUPT_DATA:
+    case PTT_REF_COLLECTION:
         uiAliasID = apPTFile->iFormID;
         break;
-    case 6:
+    case PTT_SELF:
         pObject = 0;
         break;
     }
@@ -311,19 +314,19 @@ PackageTarget::PackageTarget(PACK_TARG_FILE_ALT* apPTFile)
     SetTargType((PACK_TARG_TYPE)apPTFile->eTargType);
     SetTargValue(apPTFile->iValue);
     switch (eTargType) {
-    case 0:
-    case 1:
-    case 3:
-    case 7:
+    case PTT_REFERENCE:
+    case PTT_OBJECT:
+    case PTT_LINKEDREF:
+    case PTT_KEYWORD:
         pObject = (TESForm*)(uintptr_t)apPTFile->iFormID;
         break;
-    case 2:
-    case 4:
-    case 5:
-    case 8:
+    case PTT_TYPE:
+    case PTT_REF_ALIAS:
+    case PTT_INTERRUPT_DATA:
+    case PTT_REF_COLLECTION:
         uiAliasID = apPTFile->iFormID;
         break;
-    case 6:
+    case PTT_SELF:
         pObject = 0;
         break;
     }
@@ -454,7 +457,7 @@ struct PackageTarget {
     void* GetTargObject();
 };
 
-void* PackageTarget::GetTargObject() { return eTargType == 1 ? pObject : 0; }
+void* PackageTarget::GetTargObject() { return eTargType == PTT_OBJECT ? pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargObject
 
 // @f4 0x140729550  shared/ai/PackageTarget.cpp:370
@@ -470,7 +473,7 @@ struct PackageTarget_GetTargObjectType_Value
 
 uint32_t PackageTarget_GetTargObjectType_Value::PackageTarget_GetTargObjectType() const
 {
-    return type == 2 ? value : 0;
+    return type == 2 ? value : POTYPE_NONE;
 }
 
 // @f4 0x140729570  shared/ai/PackageTarget.cpp:383
@@ -518,7 +521,7 @@ struct PackageTarget_GetTargInterruptData_Value
 
 int32_t PackageTarget_GetTargInterruptData_Value::PackageTarget_GetTargInterruptData() const
 {
-    return type == 5 ? value : -1;
+    return type == 5 ? value : PIT_NONE;
 }
 
 // @f4 0x1407295d0  shared/ai/PackageTarget.cpp:411
@@ -546,7 +549,7 @@ struct PackageTarget {
     void* GetTargLinkedRefKeyword();
 };
 
-void* PackageTarget::GetTargLinkedRefKeyword() { return eTargType == 3 ? pObject : 0; }
+void* PackageTarget::GetTargLinkedRefKeyword() { return eTargType == PTT_LINKEDREF ? pObject : 0; }
 }   // namespace ns_PackageTarget_GetTargLinkedRefKeyword
 
 // @f4 0x140729600  shared/ai/PackageTarget.cpp:423
@@ -557,7 +560,7 @@ struct PackageTarget {
     void* GetTargKeyword();
 };
 
-void* PackageTarget::GetTargKeyword() { return eTargType == 7 ? pObject : 0; }
+void* PackageTarget::GetTargKeyword() { return eTargType == PTT_KEYWORD ? pObject : 0; }
 
 // @f4 0x140729620  shared/ai/PackageTarget.cpp:432
 namespace ns_PackageTarget_SetTargType {
@@ -604,25 +607,25 @@ void PackageTarget::SetTargType(PACK_TARG_TYPE aeType)
         return;
     eTargType = (uint8_t)aeType;
     switch (eTargType) {
-    case 0:
+    case PTT_REFERENCE:
         iRefHandle = 0;
         break;
-    case 1:
+    case PTT_OBJECT:
         pObject = 0;
         break;
-    case 2:
+    case PTT_TYPE:
         eObjType = (PACKAGE_OBJECT_TYPE)0;
         break;
-    case 4:
+    case PTT_REF_ALIAS:
         uiAliasID = (uint32_t)-1;
         break;
-    case 5:
+    case PTT_INTERRUPT_DATA:
         eInterruptTarg = (PACK_INTERRUPT_TARGET)-1;
         break;
-    case 6:
+    case PTT_SELF:
         iRefHandle = 0;
         break;
-    case 8:
+    case PTT_REF_COLLECTION:
         uiAliasID = 0;
         break;
     }
@@ -701,7 +704,7 @@ struct PackageTarget
 // Stores the value only when the kind is 2.
 void PackageTarget::PackageTarget_SetTargObjectType(int aeType)
 {
-	if (eTargType == 2)
+	if (eTargType == PTT_TYPE)
 		iRefHandle = aeType;
 }
 }   // namespace ns_PackageTarget_SetTargObjectType
@@ -721,7 +724,7 @@ struct PackageTarget
 // Stores the value only when the kind is 4.
 void PackageTarget::PackageTarget_SetTargRefAlias(unsigned int auiAliasID)
 {
-	if (eTargType == 4)
+	if (eTargType == PTT_REF_ALIAS)
 		iRefHandle = auiAliasID;
 }
 }   // namespace ns_PackageTarget_SetTargRefAlias
@@ -763,7 +766,7 @@ struct PackageTarget
 // Stores the value only when the kind is 5.
 void PackageTarget::PackageTarget_SetTargInterruptData(int aeTarg)
 {
-	if (eTargType == 5)
+	if (eTargType == PTT_INTERRUPT_DATA)
 		iRefHandle = aeTarg;
 }
 }   // namespace ns_PackageTarget_SetTargInterruptData
@@ -868,67 +871,67 @@ public:
     void SetTargType(PACK_TARG_TYPE aeType);
     void SetTargReference(BSPointerHandle<TESObjectREFR> ahRef)
     {
-        if (eTargType == 0)
+        if (eTargType == PTT_REFERENCE)
             iRefHandle = ahRef.m_handle.m_handle;
     }
     void SetTargObject(TESForm* apObject)
     {
-        if (eTargType == 1)
+        if (eTargType == PTT_OBJECT)
             pObject = apObject;
     }
     void SetTargObjectType(PACKAGE_OBJECT_TYPE aeType)
     {
-        if (eTargType == 2)
+        if (eTargType == PTT_TYPE)
             eObjType = aeType;
     }
     void SetTargValue(int32_t aiValue) { iValue = aiValue; }
     int32_t GetTargValue() const { return iValue; }
 
     // src: reasoned name (alias target accessors, types 4 and 8)
-    uint32_t GetTargAlias() const { return eTargType == 4 ? uiAliasID : (uint32_t)-1; }
+    uint32_t GetTargAlias() const { return eTargType == PTT_REF_ALIAS ? uiAliasID : (uint32_t)-1; }
     void SetTargAlias(uint32_t auiAliasID)
     {
-        if (eTargType == 4)
+        if (eTargType == PTT_REF_ALIAS)
             uiAliasID = auiAliasID;
     }
     // src: reasoned name (alias collection target with a count, type 8)
-    uint32_t GetTargAliasCollection() const { return eTargType == 8 ? uiAliasID : (uint32_t)-1; }
+    uint32_t GetTargAliasCollection() const { return eTargType == PTT_REF_COLLECTION ? uiAliasID : (uint32_t)-1; }
     void SetTargAliasCollection(uint32_t auiAliasID, int32_t aiCount)
     {
-        if (eTargType == 8) {
+        if (eTargType == PTT_REF_COLLECTION) {
             uiAliasID = auiAliasID;
             iValue = aiCount;
         }
     }
     // src: reasoned name (interrupt target accessors, type 5)
-    PACK_INTERRUPT_TARGET GetTargInterrupt() const { return eTargType == 5 ? eInterruptTarg : (PACK_INTERRUPT_TARGET)-1; }
+    PACK_INTERRUPT_TARGET GetTargInterrupt() const { return eTargType == PTT_INTERRUPT_DATA ? eInterruptTarg : (PACK_INTERRUPT_TARGET)-1; }
     void SetTargInterrupt(PACK_INTERRUPT_TARGET aeTarget)
     {
-        if (eTargType == 5)
+        if (eTargType == PTT_INTERRUPT_DATA)
             eInterruptTarg = aeTarget;
     }
     // src: reasoned name (reference-or-object target accessors, type 3)
-    TESForm* GetTargRefOrObj() const { return eTargType == 3 ? pRefOrObj : 0; }
+    TESForm* GetTargRefOrObj() const { return eTargType == PTT_LINKEDREF ? pRefOrObj : 0; }
     void SetTargRefOrObj(TESForm* apForm)
     {
-        if (eTargType == 3)
+        if (eTargType == PTT_LINKEDREF)
             pRefOrObj = apForm;
     }
     // src: reasoned name (keyword-style object target accessors, type 7)
-    TESForm* GetTargKeywordObject() const { return eTargType == 7 ? pObject : 0; }
+    TESForm* GetTargKeywordObject() const { return eTargType == PTT_KEYWORD ? pObject : 0; }
     void SetTargKeywordObject(TESForm* apForm)
     {
-        if (eTargType == 7)
+        if (eTargType == PTT_KEYWORD)
             pObject = apForm;
     }
     // src: reasoned name (object target accessor, type 1)
-    TESForm* GetTargObject() const { return eTargType == 1 ? pObject : 0; }
-    PACKAGE_OBJECT_TYPE GetTargObjectType() const { return eTargType == 2 ? eObjType : (PACKAGE_OBJECT_TYPE)0; }
+    TESForm* GetTargObject() const { return eTargType == PTT_OBJECT ? pObject : 0; }
+    PACKAGE_OBJECT_TYPE GetTargObjectType() const { return eTargType == PTT_TYPE ? eObjType : (PACKAGE_OBJECT_TYPE)0; }
 
 private:
     BSPointerHandle<TESObjectREFR> GetTargReference() const
     {
-        if (eTargType == 0) {
+        if (eTargType == PTT_REFERENCE) {
             BSPointerHandle<TESObjectREFR> handle;
             handle.m_handle.m_handle = iRefHandle;
             return handle;
@@ -1011,12 +1014,12 @@ class PackageTarget
 public:
     bool Compare(PackageTarget* apCompare);
 
-    PACKAGE_OBJECT_TYPE GetTargObjectType() const { return eTargType == 2 ? eObjType : (PACKAGE_OBJECT_TYPE)0; }
+    PACKAGE_OBJECT_TYPE GetTargObjectType() const { return eTargType == PTT_TYPE ? eObjType : (PACKAGE_OBJECT_TYPE)0; }
 
 private:
     BSPointerHandle<TESObjectREFR> GetTargReference() const
     {
-        if (eTargType == 0) {
+        if (eTargType == PTT_REFERENCE) {
             BSPointerHandle<TESObjectREFR> handle;
             handle.m_handle.m_handle = iRefHandle;
             return handle;
@@ -1047,19 +1050,19 @@ bool PackageTarget::Compare(PackageTarget* apCompare)
         return true;
     if (GetTargReference() != apCompare->GetTargReference())
         return true;
-    if ((eTargType == 1 ? pObject : 0) != (apCompare->eTargType == 1 ? apCompare->pObject : 0))
+    if ((eTargType == PTT_OBJECT ? pObject : 0) != (apCompare->eTargType == PTT_OBJECT ? apCompare->pObject : 0))
         return true;
     if (GetTargObjectType() != apCompare->GetTargObjectType())
         return true;
-    if ((eTargType == 4 ? uiAliasID : (uint32_t)-1) != (apCompare->eTargType == 4 ? apCompare->uiAliasID : (uint32_t)-1))
+    if ((eTargType == PTT_REF_ALIAS ? uiAliasID : (uint32_t)-1) != (apCompare->eTargType == PTT_REF_ALIAS ? apCompare->uiAliasID : (uint32_t)-1))
         return true;
-    if ((eTargType == 8 ? uiAliasID : (uint32_t)-1) != (apCompare->eTargType == 8 ? apCompare->uiAliasID : (uint32_t)-1))
+    if ((eTargType == PTT_REF_COLLECTION ? uiAliasID : (uint32_t)-1) != (apCompare->eTargType == PTT_REF_COLLECTION ? apCompare->uiAliasID : (uint32_t)-1))
         return true;
     if (iValue != apCompare->iValue)
         return true;
-    if ((eTargType == 3 ? pRefOrObj : 0) != (apCompare->eTargType == 3 ? apCompare->pRefOrObj : 0))
+    if ((eTargType == PTT_LINKEDREF ? pRefOrObj : 0) != (apCompare->eTargType == PTT_LINKEDREF ? apCompare->pRefOrObj : 0))
         return true;
-    if ((eTargType == 7 ? pObject : 0) != (apCompare->eTargType == 7 ? apCompare->pObject : 0))
+    if ((eTargType == PTT_KEYWORD ? pObject : 0) != (apCompare->eTargType == PTT_KEYWORD ? apCompare->pObject : 0))
         return true;
     return false;
 }
@@ -1242,7 +1245,7 @@ public:
 void PackageTarget::InitItem(TESForm* apOwner)
 {
     switch (eTargType) {
-    case 0:
+    case PTT_REFERENCE:
         {
             uint32_t uitempint = iRefHandle;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
@@ -1258,7 +1261,7 @@ void PackageTarget::InitItem(TESForm* apOwner)
             iRefHandle = handle.m_handle.m_handle;
         }
         break;
-    case 1:
+    case PTT_OBJECT:
         {
             uint32_t uitempint = iRefHandle;
             TESForm::AddCompileIndex(uitempint, apOwner->GetFile(-1));
@@ -1267,8 +1270,8 @@ void PackageTarget::InitItem(TESForm* apOwner)
                 apOwner->GetFormEditorIDLength();
         }
         break;
-    case 3:
-    case 7:
+    case PTT_LINKEDREF:
+    case PTT_KEYWORD:
         if (iRefHandle) {
             uint32_t uitempint = iRefHandle;
             if (apOwner) {
@@ -1277,7 +1280,7 @@ void PackageTarget::InitItem(TESForm* apOwner)
             }
         }
         break;
-    case 5:
+    case PTT_INTERRUPT_DATA:
         if (apOwner->formType == 0x52)
             static_cast<TESPackage*>(apOwner)->QInterruptOverrideType();
         break;
@@ -1395,24 +1398,24 @@ void PackageTarget::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
     apSaveGameBuffer->Write(eTargType);
     apSaveGameBuffer->Write(iValue);
     switch (eTargType) {
-    case 0:
+    case PTT_REFERENCE:
         {
             BSPointerHandle<TESObjectREFR> handle;
             handle.m_handle.m_handle = iRefHandle;
             apSaveGameBuffer->SaveFormID(handle, 0);
         }
         break;
-    case 1:
-    case 3:
-    case 7:
+    case PTT_OBJECT:
+    case PTT_LINKEDREF:
+    case PTT_KEYWORD:
         apSaveGameBuffer->SaveFormID(pObject, 0);
         break;
-    case 4:
-    case 8:
+    case PTT_REF_ALIAS:
+    case PTT_REF_COLLECTION:
         apSaveGameBuffer->Write(uiAliasID);
         break;
-    case 2:
-    case 5:
+    case PTT_TYPE:
+    case PTT_INTERRUPT_DATA:
         apSaveGameBuffer->SaveDataEndian(&eObjType, 4, 4, 0);
         break;
     }

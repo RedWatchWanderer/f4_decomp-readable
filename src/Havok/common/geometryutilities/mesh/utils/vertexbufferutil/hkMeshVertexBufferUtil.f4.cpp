@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include <windows.h>
 #include <xmmintrin.h>
+#include "enums/hkVertexFormat_ComponentType.h"
 
 // @f4 0x142001d10  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1597
 namespace ns_hkMeshVertexBufferUtil_convert_Buffer {
@@ -269,7 +270,7 @@ public:
     struct Element {
         unsigned char m_dataType, m_numValues, m_usage, m_subUsage, m_flags, m_pad[3];
         int alignedSize() const {
-            int size = m_dataType == 8 ? 4 : hkVertexFormat_s_dataTypeToSize[m_dataType]*m_numValues;
+            int size = m_dataType == hkVertexFormat_ComponentType::TYPE_ARGB32 ? 4 : hkVertexFormat_s_dataTypeToSize[m_dataType]*m_numValues;
             return (size+3)&~3;
         }
     };

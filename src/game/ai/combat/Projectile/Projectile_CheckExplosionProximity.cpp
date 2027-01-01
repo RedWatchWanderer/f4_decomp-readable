@@ -89,7 +89,7 @@ static inline void AssignTarget(Actor*& target, const T& next)
 
 static inline Actor* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 static inline bool TestActorFlag(const Actor& actor, unsigned int bit)

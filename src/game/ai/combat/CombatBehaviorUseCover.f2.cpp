@@ -80,6 +80,10 @@
 #include "types/CombatBlackboard.h"
 #include "types/CombatBehaviorContextCover.h"
 #include "types/BSFastNavmeshTriLocation.h"
+#include "enums/ACTOR_STANCE.h"
+#include "enums/BSContainer.h"
+#include "types/CombatBehaviorThread.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411b9eb0  game/ai/combat/CombatBehaviorUseCover.cpp:263
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -1363,7 +1367,7 @@ public:
     // 1, 3, 7 and 9.
     __forceinline bool IsBusy() const
     {
-        return eState == 1 || eState == 3 || eState == 7 || eState == 9;
+        return eState == ::CombatPath::BUILDING || eState == ::CombatPath::RETRYING || eState == ::CombatPath::QUEUED || eState == ::CombatPath::REQUEUING;
     }
 
     // The path has been abandoned: whoever started it is free to start another one.
@@ -1403,10 +1407,10 @@ public:
     {
         switch (eActorStance)
         {
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case STANCE_COVER_VERY_LOW:
+        case STANCE_COVER_LOW:
+        case STANCE_COVER_MID:
+        case STANCE_COVER_HIGH:
             return AttackLocation;
         default:
             return CoverLocation;
@@ -1792,7 +1796,7 @@ void CombatBehaviorFindCover::Update()
 
     spPath->Update();
 
-    if (spCoverSearch.m_pObject && (spPath->eLastState == 1 || spPath->eLastState == 7) &&
+    if (spCoverSearch.m_pObject && (spPath->eLastState == ::CombatPath::BUILDING || spPath->eLastState == ::CombatPath::QUEUED) &&
         !spPath->IsBusy())
     {
         CombatBehaviorContextCover& pcontext = QContext();
@@ -4487,7 +4491,7 @@ void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBi
         apThread->Descend(0);
     } else {
         if (bFailOnFalse)
-            apThread->eStatus = 1;
+            apThread->eStatus = ::CombatBehaviorThread::FAILED;
         apThread->Ascend();
     }
 }
@@ -4774,7 +4778,7 @@ extern int BSTArray_ForEach_lambda_0d7a2012(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_0d7a2012(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_0d7a2012(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -5109,7 +5113,7 @@ extern int BSTArray_ForEach_lambda_0d7a2012(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_0d7a2012(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_0d7a2012(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

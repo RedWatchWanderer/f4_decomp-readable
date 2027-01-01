@@ -5,6 +5,7 @@
 #include "BSSimpleList.h"
 #include "Setting.h"
 #include <string.h>
+#include "enums/Scaleform_Render.h"
 
 // @f4 0x1421dfbd0  Scaleform/render/Render_Context.h:755
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg {
@@ -1473,7 +1474,7 @@ extern "C" int Scaleform_Render_SortKey_GetType(void* pThis)
 // a constant accessor returning 8.
 int Scaleform_Render_OrigScale9ParentState_GetType_Static()
 {
-    return 8;
+    return Scaleform::Render::State_OrigScale9Parent;
 }
 
 // @f4 0x1421e1400  Scaleform/render/Render_TreeShape.cpp:330

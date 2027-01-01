@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "shared/ASStringNode.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 struct CheckResult {
     bool Result;
@@ -127,7 +128,7 @@ void AS3toPrecision_Number(const void* ti, VM* vm, const Value* _this, Value* re
         Scaleform_GFx_AS3_Value_Assign_ASString(result, &str);
     } else {
         Error err;
-        Scaleform_GFx_AS3_VM_ThrowRangeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&err, 0x3ea, vm));
+        Scaleform_GFx_AS3_VM_ThrowRangeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&err, Scaleform::GFx::AS3::VM_ErrorID::eInvalidPrecisionError, vm));
     }
 }
 

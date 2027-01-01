@@ -23,6 +23,7 @@
 #include "BSFixedString.h"
 #include "shared/MovementAgent.h"
 #include "shared/BSTDerivedCreator.h"
+#include "enums/MovementHandlerAgentGraphDrivenAnimationDriven_StateData_TRANSITION_STATE.h"
 
 // @f4 0x140282b10  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:32
 namespace ns_MovementHandlerAgentGraphDrivenAnimationDriven_ctor {
@@ -373,7 +374,7 @@ public:
 void MovementHandlerAgentGraphDrivenAnimationDriven::LoadGame(BSPathingStreamRead& arStream)
 {
     State.Read(arStream);
-    if (State.eTransitionState != 1 && pRegisterInterface) {
+    if (State.eTransitionState != MovementHandlerAgentGraphDrivenAnimationDriven_StateData_TRANSITION_STATE::TS_IN_FIRST_TRANSITION && pRegisterInterface) {
         IMovementMotionDrivenControl* pmotionControl = pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString);
         if (pmotionControl) {
             pmotionControl->SetEnabled(true);
@@ -815,7 +816,7 @@ MovementHandlerAgentGraphDrivenAnimationDriven* CreateMovementHandlerAgentGraphD
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_MovementAgent;
         object->vtableIMovementHandlerAgent = MovementHandlerAgentGraphDrivenAnimationDriven_vftable_IMovementHandlerAgent;
-        object->State_eTransitionState = 0;
+        object->State_eTransitionState = MovementHandlerAgentGraphDrivenAnimationDriven_StateData_TRANSITION_STATE::TS_IDLE;
         object->pRegisterInterface = 0;
         object->hRefr_iBits = 0;
         return object;

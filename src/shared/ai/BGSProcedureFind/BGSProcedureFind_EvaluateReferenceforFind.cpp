@@ -492,7 +492,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
     if (pActor->IsChild() && !pActor->CanChildUseObject(apCandidateRef)) return false;
 
     bool bMatched = false;
-    TESObjectREFR* pCandidateActor = (apCandidateRef->cFormType == 0x41) ? apCandidateRef : 0;
+    TESObjectREFR* pCandidateActor = (apCandidateRef->cFormType == ACHR_ID) ? apCandidateRef : 0;
     TESBoundObject* pcandidateRefBound = apCandidateRef->data.pObjectReference;
     unsigned int uiBaseType = pcandidateRefBound->cFormType; // Q14: the base form type, kept for the bytes (the PDB lists no such local)
     switch (pPackTarget->GetTargType())
@@ -506,7 +506,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
     case 1:
         {
             TESForm* pTargObject = PackageTarget_GetTargObject(pPackTarget);
-            if (pTargObject->cFormType == 0xe)
+            if (pTargObject->cFormType == FACT_ID)
             {
                 if (pCandidateActor && static_cast<Actor*>(pCandidateActor)->IsInFaction(static_cast<TESFaction*>(pTargObject)))
                     bMatched = true;

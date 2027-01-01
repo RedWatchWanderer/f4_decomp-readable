@@ -75,6 +75,8 @@
 #include "types/BGSAttackData.h"
 #include "types/TESObjectCELL.h"
 #include "enums/RESET_3D_FLAGS.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409cb1f0  game/ai/PowerArmor.cpp:1132
 namespace ns_PowerArmor_OccupiedFurnitureIsPowerArmor {
@@ -363,7 +365,7 @@ TESObjectARMO* GetPowerArmorArmorObject(Actor& arForActor, bool abIgnoreInArmor)
         if (framesA.size > 0)
         {
             TESForm* pframe = framesA[0];
-            preturnArmor = pframe && pframe->cFormType == 0x1d ? reinterpret_cast<TESObjectARMO*>(pframe) : 0;
+            preturnArmor = pframe && pframe->cFormType == ARMO_ID ? reinterpret_cast<TESObjectARMO*>(pframe) : 0;
         }
     }
     else
@@ -933,7 +935,7 @@ void PowerArmor::ReEquipArmor(Actor& arWearer)
     }
     else
     {
-        arWearer.spExtraList->RemoveExtra(0xbb);
+        arWearer.spExtraList->RemoveExtra(EXTRA_POWER_ARMOR);
     }
 }
 }   // namespace ns_PowerArmor_ReEquipArmor
@@ -2163,7 +2165,7 @@ bool Actor::PowerArmor_QActorInPowerArmor()
     {
         ExtraDataList* d = data;
         BSAutoWriteLock guard(&d->ExtraRWLock);
-        has = BaseExtraList_HasExtra(d->list, 0xbb);
+        has = BaseExtraList_HasExtra(d->list, EXTRA_POWER_ARMOR);
     }
     if (has && GetRace() == PowerArmor::GetPowerArmorRace())
         return true;
@@ -3519,9 +3521,9 @@ namespace PowerArmor
                     TESBoundObject* pObject = arItem.pObject;
                     if (pObject)
                     {
-                        if (pObject->cFormType == 0x1d)   // ARMO_ID
+                        if (pObject->cFormType == ARMO_ID)   // ARMO_ID
                         {
-                            BSExtraData* pExtraData = arItem.spStackData->spExtra->GetExtraData(0x35);   // EXTRA_OBJECTINSTANCE
+                            BSExtraData* pExtraData = arItem.spStackData->spExtra->GetExtraData(EXTRA_OBJECTINSTANCE);   // EXTRA_OBJECTINSTANCE
                             if (pExtraData)
                                 static_cast<BGSObjectInstanceExtra*>(pExtraData)->Queue(arQueueData);
                         }
@@ -4439,7 +4441,7 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
     {
         ExtraDataList* pExtraList = arWearer.spExtraList.pPtr;
         BSAutoReadLock lock(&pExtraList->ExtraRWLock);
-        pPreload = static_cast<ExtraAnimGraphPreload*>(pExtraList->ExtraData.GetExtraData(0xCE));
+        pPreload = static_cast<ExtraAnimGraphPreload*>(pExtraList->ExtraData.GetExtraData(EXTRA_ANIM_GRAPH_PRELOAD));
     }
 
     char cState = arWearer.spExtraList.pPtr->GetPowerArmorState();
@@ -4491,10 +4493,10 @@ void PowerArmor::Update(Actor& arWearer, float afDelta)
 
     if (PowerArmor_bPreloadPAExit.uValue.b && &arWearer == TESObjectREFR_pPlayerRefr && arWearer.spExtraList.pPtr->GetPowerArmorState() == 2)
     {
-        if (arWearer.spExtraList.pPtr->HasExtra(0xCE))
+        if (arWearer.spExtraList.pPtr->HasExtra(EXTRA_ANIM_GRAPH_PRELOAD))
         {
             ExtraPowerArmorPreload* pArmorPreload =
-                static_cast<ExtraPowerArmorPreload*>(arWearer.spExtraList.pPtr->GetExtraData(0xCD));
+                static_cast<ExtraPowerArmorPreload*>(arWearer.spExtraList.pPtr->GetExtraData(EXTRA_POWER_ARMOR_PRELOAD));
             if (pArmorPreload && pArmorPreload->pQueuedFile && !pArmorPreload->bQueuedAddons
                 && pArmorPreload->pQueuedFile->GetAllChildrenFinished())
             {
@@ -5091,7 +5093,7 @@ void DoActorToFurnitureSwap(Actor &arWearer, TESObjectREFR &arFurniture,
   ExtraDataList_SetPowerArmorRace(arWearer.extraList, 0);
   Actor_ReEquipAll(&arWearer);
   if (process < 2) {
-    AIProcess_Set3DUpdateFlag(arWearer.pCurrentProcess, 0x520);
+    AIProcess_Set3DUpdateFlag(arWearer.pCurrentProcess, RESET_SKELETON | RESET_HAVOK | RESET_KEEP_HEAD);
   }
   PowerArmor_RepositionFurnitureOnExit(arWearer, arFurniture);
   ExtraDataList_SetPowerArmorState(arWearer.extraList, 5);
@@ -5570,7 +5572,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
     if (!phitref || !ExtraDataList_GetPowerArmorRace(phitref->spExtraList.pPtr) || !arEvent.bUsesHitData)
         return BSEventNotifyControl_Continue;
 
-    PowerArmorActor* pActor = phitref->cFormType == 0x41 ? static_cast<PowerArmorActor*>(phitref) : nullptr;
+    PowerArmorActor* pActor = phitref->cFormType == ACHR_ID ? static_cast<PowerArmorActor*>(phitref) : nullptr;
     if (pActor)
     {
         NiPointer<TESObjectREFR> spsourceRef;
@@ -5595,7 +5597,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                     if (pInternalPart)
                     {
                         ActorValueInfo* pActorValue = pInternalPart->Data.pActorValue;
-                        if (pActorValue && pActorValue->eAVType == 5)
+                        if (pActorValue && pActorValue->eAVType == ActorValue_AVType::CONDITION)
                         {
                             float fDamage = arEvent.kHitData.fHealthDamage;
                             if (fDamage > 0.0f)
@@ -5608,7 +5610,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                                 TESObjectREFR* pcauseref = arEvent.GetCause();
                                 Actor* pSourceActor = nullptr;
                                 if (pcauseref)
-                                    pSourceActor = pcauseref->cFormType == 0x41 ? static_cast<Actor*>(pcauseref) : nullptr;
+                                    pSourceActor = pcauseref->cFormType == ACHR_ID ? static_cast<Actor*>(pcauseref) : nullptr;
                                 BGSObjectInstance causeInstance(pcauseref, nullptr);
                                 BGSObjectInstance unarmedInstance(pSourceActor ? static_cast<PowerArmorActor*>(pSourceActor)->Actor_GetUnarmedWeapon() : BGSObjectInstanceT<TESObjectWEAP>(pDefaultUnarmedWeapon, nullptr));
                                 const BGSObjectInstance* pWeapon = arEvent.kHitData.Weapon.pObject ? &arEvent.kHitData.Weapon : &unarmedInstance;
@@ -5640,7 +5642,7 @@ BSEventNotifyControl PowerArmor::EventHandler::ProcessEvent(const TESHitEvent& a
                 if (pInternalPart)
                 {
                     ActorValueInfo* pActorValue = pInternalPart->Data.pActorValue;
-                    if (pActorValue && pActorValue->eAVType == 5)
+                    if (pActorValue && pActorValue->eAVType == ActorValue_AVType::CONDITION)
                     {
                         float flimbDamage = arEvent.kHitData.fLimbDamage;
                         const BGSObjectInstance& rHitWeapon = arEvent.kHitData.Weapon;
@@ -6039,7 +6041,7 @@ void HandleBatteryAddedToEnteringActor(
 
         ExtraDataList* pExtra = arspNewArmorExtra.pPtr;
         BGSObjectInstanceExtra* pObjInst =
-            static_cast<BGSObjectInstanceExtra*>(pExtra->GetExtraData(0x35));
+            static_cast<BGSObjectInstanceExtra*>(pExtra->GetExtraData(EXTRA_OBJECTINSTANCE));
         if (!pObjInst) {
             pObjInst = new BGSObjectInstanceExtra();
             arspNewArmorExtra.pPtr->AddExtra(pObjInst);

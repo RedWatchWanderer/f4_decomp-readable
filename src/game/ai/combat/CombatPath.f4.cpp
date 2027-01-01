@@ -60,6 +60,7 @@
 #include "types/BGSWorldLocation.h"
 #include "OBJ_REFR.h"
 #include "types/BSPathingRestrictions.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411d8ee0  game/ai/combat/CombatPath.cpp:128
 namespace ns_CombatPath_dtor {
@@ -3677,7 +3678,7 @@ bool CombatPath::StartQueuedPath()
         {
             pSetGoal->SetPath(sppath, sprequest);
             StartPath();
-            bResult = eState != 6;
+            bResult = eState != ::CombatPath::FAILED;
         }
     }
     return bResult;
@@ -4667,7 +4668,7 @@ void CombatPathDestinationRef::SetupRequest(CombatPath* apPath)
         {
             UpdateLocation(spactor, spref, Location);
             TESObjectREFR* pRef = spref;
-            Actor* pRefActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+            Actor* pRefActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
             if (pRefActor)
                 pRequest->SetActorAvoidanceParametersIgnoreOneActor(pRef->uiFormID);
         }

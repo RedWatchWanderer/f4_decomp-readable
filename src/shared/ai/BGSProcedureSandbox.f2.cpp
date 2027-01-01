@@ -18,6 +18,8 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSWorldLocation.h"
 #include "ActorPackage.h"
+#include "enums/BGSSandbox.h"
+#include "enums/BGSSandbox_ACTIVITY.h"
 
 // @f4 0x1406f3d40  shared/ai/BGSProcedureSandbox.cpp:2690
 namespace ns_BGSProcedureSandbox_Process {
@@ -385,11 +387,11 @@ public:
       bMightHaveNextLocation, bReservationWasStolen;
   bool hasFurnitureForActivity() const {
     switch (eActivity) {
-    case 0:
+    case BGSSandbox::ACTIVITY_SLEEP:
       return bBed;
-    case 1:
-    case 2:
-    case 3:
+    case BGSSandbox::ACTIVITY_BREAKFAST:
+    case BGSSandbox::ACTIVITY_LUNCH:
+    case BGSSandbox::ACTIVITY_DINNER:
       return bChair;
     default:
       return false;
@@ -398,7 +400,7 @@ public:
 
   bool flag(unsigned n) const { return ((uiBitFlag >> n) & 1) != 0; }
   bool MatchesActivity(int desired) const {
-    if (eProcedure != desired && (eProcedure != 2 || desired != 3))
+    if (eProcedure != desired && (eProcedure != BGSSandbox::PROCEDURE_EAT || desired != 3))
       return false;
     return true;
   }

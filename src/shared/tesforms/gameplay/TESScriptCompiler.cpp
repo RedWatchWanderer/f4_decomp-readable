@@ -950,7 +950,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
                 case 53:
                     if (!currentWord.variableID &&
-                        (!currentWord.form || (!TESContainer_ContainerCanHoldType(currentWord.form->GetFormType()) && currentWord.form->GetFormType() != 0x5e)))
+                        (!currentWord.form || (!TESContainer_ContainerCanHoldType(currentWord.form->GetFormType()) && currentWord.form->GetFormType() != FLST_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -962,7 +962,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 56:
-                    if (!currentWord.variableID && (!currentWord.form || (!currentWord.form->IsObject() && currentWord.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID && (!currentWord.form || (!currentWord.form->IsObject() && currentWord.form->GetFormType() != FLST_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1169,7 +1169,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
                 case 27:
                     if (!currentWord.variableID &&
-                        (!currentWord.form || (currentWord.form->GetFormType() != 0x4a && currentWord.form->GetFormType() != 0x5e)))
+                        (!currentWord.form || (currentWord.form->GetFormType() != WRLD_ID && currentWord.form->GetFormType() != FLST_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1205,7 +1205,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 12:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x84))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != SNDR_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1216,7 +1216,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 57:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x71))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != MUSC_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1230,7 +1230,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 case 13: {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.text);
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x4e))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != DIAL_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!",
                                       cleanedLine, apParameters[index].pParamName);
@@ -1242,7 +1242,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 case 14: {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.text);
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x50))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != QUST_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!",
                                       cleanedLine, apParameters[index].pParamName);
@@ -1254,7 +1254,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 case 15: {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.text);
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x11))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != RACE_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!",
                                       cleanedLine, apParameters[index].pParamName);
@@ -1266,7 +1266,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 case 16: {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.text);
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != CLAS_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!",
                                       cleanedLine, apParameters[index].pParamName);
@@ -1276,7 +1276,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 break;
 
                 case 17:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0e))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != FACT_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1287,7 +1287,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 19:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0b))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != GLOB_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1298,9 +1298,9 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 20:
-                    if (!currentWord.variableID && (!currentWord.form || (currentWord.form->GetFormType() != 0x2a &&
-                                                            currentWord.form->GetFormType() != 0x37 &&
-                                                            currentWord.form->GetFormType() != 0x5e)))
+                    if (!currentWord.variableID && (!currentWord.form || (currentWord.form->GetFormType() != FURN_ID &&
+                                                            currentWord.form->GetFormType() != TERM_ID &&
+                                                            currentWord.form->GetFormType() != FLST_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1358,7 +1358,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 33:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x39))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != WTHR_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1369,7 +1369,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 42:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x5d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != IMAD_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1381,7 +1381,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 43:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x5c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != IMGS_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1393,7 +1393,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 34:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x2d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != NPC__ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1405,7 +1405,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
                 case 35:
                     if (!currentWord.variableID &&
-                        (!currentWord.form || (currentWord.form->GetFormType() != 0x2d && currentWord.form->GetFormType() != 0x0e)))
+                        (!currentWord.form || (currentWord.form->GetFormType() != NPC__ID && currentWord.form->GetFormType() != FACT_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1416,7 +1416,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 36:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x58))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != EFSH_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1428,7 +1428,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 52:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x6c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != MESG_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1439,7 +1439,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 61:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x6b))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != LCTN_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1476,7 +1476,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 79:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x3d))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != REGN_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1487,7 +1487,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 84:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x0c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != DMGT_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1499,7 +1499,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 55:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x7c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != EQUP_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1511,7 +1511,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 67:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x7e))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != SCEN_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1523,7 +1523,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 69:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x7f))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != ASTP_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1536,7 +1536,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
                 case 49:
                     if (!currentWord.variableID &&
-                        (!currentWord.form || (currentWord.form->GetFormType() != 0x65 && currentWord.form->GetFormType() != 0x5e)))
+                        (!currentWord.form || (currentWord.form->GetFormType() != VTYP_ID && currentWord.form->GetFormType() != FLST_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1548,7 +1548,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 75:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x3c))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != RFCT_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1560,7 +1560,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 77:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x86))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != SNCT_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1572,7 +1572,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 80:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x06))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != AACT_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1584,7 +1584,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     break;
 
                 case 5:
-                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != 0x62))
+                    if (!currentWord.variableID && (!currentWord.form || currentWord.form->GetFormType() != AVIF_ID))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -1597,7 +1597,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
                 case 86:
                     if (!currentWord.variableID &&
-                        (!currentWord.form || (currentWord.form->GetFormType() != 0x04 && currentWord.form->GetFormType() != 0x5e)))
+                        (!currentWord.form || (currentWord.form->GetFormType() != KYWD_ID && currentWord.form->GetFormType() != FLST_ID)))
                     {
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.text);
@@ -2257,7 +2257,7 @@ bool ScriptCompiler_Compile(Context* context, Script* apScript, ScriptCompileDat
     apCompileData->header_bIsMagicEffectScript = apScript->m_header_bIsMagicEffectScript;
     apCompileData->header_m_uiLastID = apScript->m_header_m_uiLastID;
     if (apCompileData->input) {
-        while (ScriptCompiler_GetNextExpression(context, apCompileData) != 0xffff) {
+        while (ScriptCompiler_GetNextExpression(context, apCompileData) != SCRIPT_DONE) {
         }
         if (apCompileData->eLastError > ERROR_SCRIPT_NOERROR)
             return false;
@@ -4151,9 +4151,9 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);
-        return 0;
+        return BSContainer::Stop;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1429d17e0  bsmain/bspointerhandlemanager.h:615

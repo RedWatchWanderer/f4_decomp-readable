@@ -9,6 +9,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "enums/WARNING_TYPES.h"
+#include "enums/SIZE_TYPE.h"
 
 // @f4 0x140cd9da0  game/savegame/BGSSaveLoadDefines.cpp:25
 struct Log;
@@ -54,9 +55,9 @@ void LoadGameDataFromFileFunction(void)
 int GetUnsignedWidthClass(unsigned int aiSize)
 {
     if (aiSize <= 0xFF) {
-        return 0;
+        return SIZE_CHAR;
     }
-    return aiSize > 0xFFFF ? 2 : 1;
+    return aiSize > 0xFFFF ? SIZE_INT : SIZE_SHORT;
 }
 
 // @f4 0x140cd9e40  game/savegame/BGSSaveLoadDefines.cpp:97

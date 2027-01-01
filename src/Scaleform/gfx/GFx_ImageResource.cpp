@@ -4,6 +4,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include "shared/RefCounted.h"
+#include "enums/Scaleform_GFx_ResourceKey_KeyType.h"
 
 // @f4 0x1423a1a40  Scaleform/gfx/GFx_ImageResource.cpp:43
 namespace ns_Scaleform_GFx_ImageFileInfoKeyData_ctor {
@@ -390,7 +391,7 @@ unsigned __int64 Scaleform_GFx_ImageFileKeyInterface_GetHashCode(void*, Arg1* hd
 // Returns the fixed type code 2.
 int Scaleform_GFx_ImageFileKeyInterface_GetKeyType()
 {
-    return 2;
+    return Scaleform::GFx::ResourceKey_KeyType::Key_File;
 }
 
 // @f4 0x1423a1eb0  Scaleform/kernel/SF_RefCount.h:530

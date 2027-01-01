@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "shared/Member40_Object.h"
 #include "types/hclBuffer.h"
+#include "types/hclBufferUsage.h"
 
 // @f4 0x141eb6980  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:15
 extern "C" {
@@ -160,11 +161,11 @@ void hclBoneSpaceDeformer_flagVerticesWritten(void*, unsigned __int64, unsigned 
 void hclBoneSpaceMeshMeshDeformPNTBOperator_getBufferUsage(Object* apThis, unsigned __int64 auiArg1)
 {
 	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->u20);
-	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 0);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 1);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 2);
-	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, 3);
+	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->u20, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_POSITION);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_NORMAL);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_TANGENT);
+	hclBoneSpaceDeformer_flagVerticesWritten(&apThis->k40, auiArg1, apThis->u24, hclBufferUsage::COMPONENT_BITANGENT);
 }
 
 // @f4 0x141eb6b80  Havok/cloth/cloth/operator/bonespacemeshmeshdeform/hclBoneSpaceMeshMeshDeformPNTBOperatorCpu.cpp:46

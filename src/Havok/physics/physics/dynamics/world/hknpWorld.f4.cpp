@@ -13,6 +13,7 @@
 #include "shared/hknpConstraintIdDiscriminant.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hknpThreadSafetyCheck.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x1414ba770  Havok/physics/physics/dynamics/world/hknpWorld.cpp:392
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2808,10 +2809,10 @@ hknpWorld::~hknpWorld()
     m_threadSafetyCheck.acquireReadAccess();
     m_threadSafetyCheck.releaseReadAccess();
     getEventDispatcher()
-        ->getSignal(static_cast<hknpEventType::Enum>(12))
+        ->getSignal(static_cast<hknpEventType::Enum>(::hknpEventType::BODY_EXITED_BROAD_PHASE))
         .hkSignal2_unsubscribe_hknpWorldEx(reinterpret_cast<hknpWorldEx *>(this), &hknpWorldEx::hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase);
     getEventDispatcher()
-        ->getSignal(static_cast<hknpEventType::Enum>(12))
+        ->getSignal(static_cast<hknpEventType::Enum>(::hknpEventType::BODY_EXITED_BROAD_PHASE))
         .hkSignal2_unsubscribe_hknpWorldEx(reinterpret_cast<hknpWorldEx *>(this), &hknpWorldEx::hknpWorldEx_removeBodiesWhichLeftTheBroadPhase);
     m_materialLibrary->m_materialModified.unsubscribe(this,
                                                       &hknpWorldEx::onMaterialModifiedSignal);

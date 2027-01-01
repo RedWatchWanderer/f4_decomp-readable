@@ -14,6 +14,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
 #include "types/BGSEntryPoint.h"
+#include "types/ExtraRefrPath.h"
 
 // @f4 0x1400b7e30  shared/extradata/ExtraDataObjects.cpp:523
 struct ObjectReference;
@@ -592,7 +593,7 @@ void ExtraRefrPath::SetupSpline(const NiPoint3& arStartPos,
     this->duration = afSpeed;
     this->limit = afMaxRotSpeed == 0.0f ? FLT_MAX : afMaxRotSpeed;
     elapsed = 0.0f;
-    eType = 1;
+    eType = ::ExtraRefrPath::SPLINE;
 }
 }   // namespace ns_ExtraRefrPath_SetupSpline
 

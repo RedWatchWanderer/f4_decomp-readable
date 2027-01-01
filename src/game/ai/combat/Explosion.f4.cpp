@@ -46,6 +46,9 @@
 #include "types/BGSExplosionData.h"
 #include "types/TESLeveledList.h"
 #include "enums/LeveledListAllBelowForce.h"
+#include "enums/ENUM_LOD_MULT.h"
+#include "enums/Explosion_Flags.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140fa9d90  game/ai/combat/Explosion.cpp:205
 namespace ns_Explosion_Manager_Add {
@@ -467,7 +470,7 @@ void Explosion::Manager::Update(float afSecondsElapsed) {
         } else {
           record.time -= afSecondsElapsed;
           if (TransientRefA[i].time < 0)
-            root->eMultType = 9;
+            root->eMultType = LOD_MULT_INVISIBLE;
           remove = false;
         }
       } else if (spref.ptr->eModelState == 1)
@@ -862,7 +865,7 @@ Explosion* Explosion::SpawnExplosion(SpawnExplosionData& arData) {
             NiPointer<TESObjectREFR> spowner;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pExplosion->GetOwner(), spowner);
             if (spowner) {
-                Actor* pActor = (spowner->cFormType == 0x41) ? static_cast<Actor*>(spowner.m_pObject) : NULL;
+                Actor* pActor = (spowner->cFormType == ACHR_ID) ? static_cast<Actor*>(spowner.m_pObject) : NULL;
                 ActorCause* pActorCause = NULL;
                 if (pActor) {
                     pActorCause = CreateActorCause(pActor);
@@ -1528,7 +1531,7 @@ void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fOuterRadius, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fImageSpaceRadius, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->uiFlags, 4, 4);
-    self->uiFlags &= ~0x40u;
+    self->uiFlags &= ~Explosion_Flags::INITIALIZED;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->iFrameCount, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fBuildTime, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &self->fDamageMult, 4, 4);
@@ -1555,7 +1558,7 @@ void Explosion_LoadGame(Explosion* self, BGSLoadGameBuffer* apLoadGameBuffer)
     }
 
     if (self->iFrameCount > 0) {
-        self->uiFlags |= 0xE;
+        self->uiFlags |= Explosion_Flags::TARGETS_FOUND | Explosion_Flags::TARGETS_PROCESSED | Explosion_Flags::FORCES_APPLIED;
     }
 }
 }   // namespace ns_Explosion_LoadGame
@@ -2217,7 +2220,7 @@ void Explosion::ApplyForces()
                     continue;
                 if (spRef)
                 {
-                    TESForm* pActorForm = spRef->cFormType == 0x41 ? spRef.m_pObject : 0;
+                    TESForm* pActorForm = spRef->cFormType == ACHR_ID ? spRef.m_pObject : 0;
                     Actor* pActor = pActorForm ? static_cast<Actor*>(spRef.m_pObject) : 0;
                     if (pActor && pActor->eCriticalStage == CS_GOO_START)
                         continue;
@@ -2227,7 +2230,7 @@ void Explosion::ApplyForces()
                 PushBody(pcolObj);
         }
     }
-    uiFlags |= 8;
+    uiFlags |= Explosion_Flags::FORCES_APPLIED;
 }
 }   // namespace ns_Explosion_ApplyForces
 #pragma pop_macro("VSLOT")
@@ -2617,7 +2620,7 @@ void Explosion::PushBody(bhkNPCollisionObject* apColObj) {
                 TESObjectREFR* prefr =
                     TESHavokUtilities::FindBodyIdRef(*bhkNPCollisionObject_GetWorld(apColObj), apColObj->GetBodyId());
                 if (prefr) {
-                    Actor* actor = prefr->cFormType == 65 ? static_cast<Actor*>(prefr) : 0;
+                    Actor* actor = prefr->cFormType == ACHR_ID ? static_cast<Actor*>(prefr) : 0;
                     BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount>
                         spragdollPenUtil;
                     if (actor && Actor_GetRagdollPenetrationUtil(actor, spragdollPenUtil))
@@ -2993,7 +2996,7 @@ bool Explosion::CheckInit3D() {
     {
         NiAVObject *pav = Get3D();
         if (!bInit && pav) {
-            uiFlags |= 0x40;
+            uiFlags |= Explosion_Flags::INITIALIZED;
             bInit = true;
             float fDistance;
             if (BSTSingletonSDMBase_pinstanceS_VATS->eMode != 0) {
@@ -3226,7 +3229,7 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector
     hknpClosestHitCollector()
     {
         m_hints = 0;
-        m_hit.m_queryType = 0;
+        m_hit.m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hit.m_hitResult = 0;
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
         m_hit.m_position.setZero();

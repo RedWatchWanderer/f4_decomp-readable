@@ -21,6 +21,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDSubtitleDisplayEvent.h"
 #include "types/HUDComponentBase.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140ad5170  game/interface/hud/HUDSubtitleText.cpp:53
 namespace ns_HUDSubtitleText_ctor {
@@ -42,7 +43,7 @@ public:
       pObjectInterface->ObjectRelease(this, mValue);
       pObjectInterface = 0;
     }
-    Type = 0;
+    Type = ::Scaleform::GFx::Value::VT_Undefined;
   }
 };
 } // namespace GFx

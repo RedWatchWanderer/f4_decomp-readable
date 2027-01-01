@@ -7,6 +7,7 @@
 #include <new>
 #include "types/ScrapHeap.h"
 #include "types/TESScenePhaseEvent.h"
+#include "enums/TESPackageEvent_PackageEventType.h"
 extern void BSFixedString_ctor(BSFixedString *) throw();
 extern void BSFixedString_dtor(BSFixedString *) throw();
 class BSHandleRefObject : public NiRefObject {
@@ -227,10 +228,10 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
   BSFixedString_ctor(&objName);
   BSFixedString_ctor(&funcName);
   BSFixedString_ctor(&eventName);
-  if (aEvt.eType == 0) {
+  if (aEvt.eType == TESPackageEvent_PackageEventType::PACKAGE_BEGIN) {
     BSFixedString_operator_assign(&eventName, OnStartEventC);
     rFragmentSystem.GetPackageBeginFragment(aEvt.uiPackageFormID, objName, funcName);
-  } else if (aEvt.eType == 1) {
+  } else if (aEvt.eType == TESPackageEvent_PackageEventType::PACKAGE_END) {
     BSFixedString_operator_assign(&eventName, OnEndEventC);
     rFragmentSystem.GetPackageEndFragment(aEvt.uiPackageFormID, objName, funcName);
   } else {
@@ -238,7 +239,7 @@ BSEventNotifyControl FragmentEventHandler::ProcessEvent(
     rFragmentSystem.GetPackageChangeFragment(aEvt.uiPackageFormID, objName, funcName);
   }
   TESForm *form = TESForm_GetFormByNumericID(aEvt.uiPackageFormID);
-  TESForm *ppackage = form && form->cFormType == 0x52 ? form : 0;
+  TESForm *ppackage = form && form->cFormType == PACK_ID ? form : 0;
   {
     SetterFunction setter;
     SingleActorArgument eventActor;

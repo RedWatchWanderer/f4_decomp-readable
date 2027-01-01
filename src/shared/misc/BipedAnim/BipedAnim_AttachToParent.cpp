@@ -441,7 +441,7 @@ void BipedAnim::AttachToParent(NiNode *apSkeleton, NiNode *apNode, NiNode *apClo
     pExtra = FindParentExtraData(apNode);
     if (!pExtra && bWeapon && apBiped.pPtr) {
       TESForm *pForm = apBiped.pPtr->object[aeBipedObject].pParent;
-      if (pForm && pForm->cFormType == 0x2b)
+      if (pForm && pForm->cFormType == WEAP_ID)
         parentFixedString = WeaponUtils_GetWeaponBoneName(static_cast<WEAPON_TYPE>(static_cast<TESObjectWEAP *>(pForm)->cAnimationType));
     }
   }

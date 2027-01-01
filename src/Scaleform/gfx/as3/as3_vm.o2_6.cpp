@@ -16,6 +16,7 @@
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_File.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x1420bc880  Scaleform/gfx/as3/as3_movieroot.cpp:422
 // BGSAIWorldLocation virtual slot 20: the base location always reports false.
@@ -3393,7 +3394,7 @@ protected:
     void ReleaseManagedValue();
 public:
     bool IsManaged() const { return (Type >> 6) & 1; }
-    void CleanUp() { if (IsManaged()) ReleaseManagedValue(); Type = 0; }
+    void CleanUp() { if (IsManaged()) ReleaseManagedValue(); Type = ::Scaleform::GFx::Value::VT_Undefined; }
 };
 
 namespace AS3 {

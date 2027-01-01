@@ -11,6 +11,8 @@
 #include "enums/Scaleform_Render.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "enums/Scaleform_Render_MeshCacheListType.h"
+#include "enums/Scaleform_Render_MeshCache_QueueMode.h"
 
 // @f4 0x14243bc70  Scaleform/kernel/sf_hash.h:291
 namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem {
@@ -2659,7 +2661,7 @@ int MeshCacheItem::GetListType() const
 // Reports that no special handling is requested.
 int Scaleform_Render_MeshCache_GetQueueMode()
 {
-    return 0;
+    return Scaleform::Render::MeshCache_QueueMode::QM_WaitForFences;
 }
 
 // @f4 0x14243d7f0  Scaleform/render/Render_MeshCache.cpp:821
@@ -2948,7 +2950,7 @@ bool MeshCache::PrepareComplexMesh(ComplexMesh* mesh, bool waitForCache)
                 return true;
         }
         if (mesh->cacheItem)
-            MoveToCacheListFront(1, mesh->cacheItem);
+            MoveToCacheListFront(Scaleform::Render::MCL_InFlight, mesh->cacheItem);
     }
     return true;
 }

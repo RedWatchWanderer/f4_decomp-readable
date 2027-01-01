@@ -19,6 +19,7 @@
 #include "AIProcess.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "types/TESObjectCELL.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1406d8ba0  shared/ai/BGSProcedureFlightGrab.cpp:84
 namespace ns_BGSProcedureFlightGrab_UpdateExecState {
@@ -803,7 +804,7 @@ void BGSProcedureFlightGrab::ProcessHigh(BGSProcessContext& arContext) const
 
     if (state.bStartFlight && actor->GetCombatGroup()) {
         state.bStartFlight = false;
-        actor->StartFlight((FLY_STATE)2);
+        actor->StartFlight((FLY_STATE)FLY_STATE_CRUISING);
         state.spRequest.reset();
     }
     if (state.bGrabbing) {
@@ -1184,7 +1185,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
         if (ractor->DoesFly()) {
             FLY_STATE eFlyState = ractor->GetFlyState();
             if (eFlyState == 0 || eFlyState == 5)
-                ractor->SetFlyState((FLY_STATE)2);
+                ractor->SetFlyState((FLY_STATE)FLY_STATE_CRUISING);
             bool bNewRequest = true;
             if (rExec.spRequest && rExec.spRequest->GetType() == PathingRequestFly_GetClassType()) {
                 BSTSmartPointer<MovementControllerNPC> spController;
@@ -1198,7 +1199,7 @@ void BGSProcedureFlightGrab::ProcessLow(BGSProcessContext& arContext) const
                         if (sprequest && rExec.spRequest == sprequest) {
                             if (pAgent->GetRequestState(sprequest) == 1) {
                                 bNewRequest = false;
-                                Actor* pTarget = pTargetRef->cFormType == 0x41 ? static_cast<Actor*>(pTargetRef) : 0;
+                                Actor* pTarget = pTargetRef->cFormType == ACHR_ID ? static_cast<Actor*>(pTargetRef) : 0;
                                 if (pTarget)
                                     pTarget->Kill(0, 0.0f, true, false);
                                 arContext.SetNodeSucceeded();

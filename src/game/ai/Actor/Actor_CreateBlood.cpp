@@ -219,6 +219,8 @@ class TESBoundObject;
 #include <intrin.h>
 #include <xmmintrin.h>
 #include <math.h>
+#include "ACTOR_CRITICAL_STAGE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // Q14: private handle type with a user copy constructor: the game copies the handle to memory before the look-up.
 template <class THandleObject, class THandleType>
@@ -874,7 +876,7 @@ struct hknpCollisionResult
 
     inline void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_hitResult = 0;
@@ -1177,7 +1179,7 @@ void Actor::CreateBlood(float, const HitData& arHitData)
     AlignedPoint3A damageLocation = arHitData.ImpactData.kLocation;
     NiPointer<Actor> spattacker = GetHandleSmartPtr(arHitData.hAggressor);
 
-    if (bDisableAllGore.uValue.b || UnnamedSlot126() || eCriticalStage != 0)
+    if (bDisableAllGore.uValue.b || UnnamedSlot126() || eCriticalStage != ACS_NONE)
         return;
     if ((TestBit(pRace->uiRaceFlags, 14) && TestBit(pRace->uiRaceFlags, 13)) || (data.pObjectReference->cBoundFlags & 1))
         return;

@@ -17,6 +17,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "BSTSingletonSDM.h"
 #include "BSTArray_inst.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14133fc10  game/script/eventhandlers/BGSGameScriptPathingCallbackMgr.cpp:85
 namespace ns_GameScript_Internal_LatentPathingCallback_Save {
@@ -82,7 +83,7 @@ bool __fastcall GameScript_Internal_LatentPathingCallback_Save(LatentPathingCall
         unsigned int stackID = thisptr->uiStackID;
         if (useBuffer && arkStorage.pStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(&arkStorage, 4) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arkStorage, 4) != BSStorageDefs::NONE)
                 goto fail;
             StreamBuffer* buf = arkStorage.pStreamBuffer;
             success = true;

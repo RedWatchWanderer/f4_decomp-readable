@@ -451,7 +451,7 @@ class NiBoolInterpolator;
 
 unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
 {
-    return 5u;
+    return NiAnimationKey::BOOLKEY;
 }
 
 // @f4 0x141c343a0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:75

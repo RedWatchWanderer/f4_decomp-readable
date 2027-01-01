@@ -391,7 +391,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
         const float notCompared = FLT_MAX;
         const float unitScale = 1.0f;
         switch (form->cFormType) {
-        case 0x1d: {
+        case ARMO_ID: {
             BSScrapArray<Stat> itemResistInfo;
             const Stack* stack=arItem.GetStackAt(aItemStackID);
             PipboyInventoryUtils_FillResistTypeInfo(&arItem, stack, &itemResistInfo, unitScale);
@@ -479,7 +479,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             }
             break;
         }
-        case 0x23: {
+        case MISC_ID: {
             MovieValue componentArray;
             if (arMenuObj.Read("components",componentArray)) componentArray.ClearElements();
             else pmovie->CreateArray(&componentArray);
@@ -496,7 +496,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             }
             break;
         }
-        case 0x2b: {
+        case WEAP_ID: {
             BGSObjectInstance weapInstance(itemInstance.form, itemInstance.data);
             InstanceData* weaponData=weapInstance.data ? weapInstance.data : (weapInstance.form ? DefaultData(weapInstance.form) : 0);
             void* ammo=weaponData ? Field<void*>(weaponData,0x68) : Field<void*>(form,0x200);
@@ -601,7 +601,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             if (compareWeapInstance.ready) {Drop(compareWeapInstance.value);compareWeapInstance.ready=false;}
             break;
         }
-        case 0x2c:
+        case AMMO_ID:
             if (Field<MagicItem>(form,0x138).Has(PowerArmor_GetBatteryKeyword(),0)) {
                 char text[260]="\0";
                 const Stack* stack=arItem.GetStackAt(aItemStackID);
@@ -618,7 +618,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
                 newEntryParam.Set(BSFixedString_QString(&PipboyInventoryData_DamageTypeKeySC), MovieValue(10u));
             }
             break;
-        case 0x30: {
+        case ALCH_ID: {
             BSScrapArray<BSString> keywordElementsA;
             TESForm* palchItem=form;
             bool isSyringerAmmo=Field<MagicItem>(palchItem,0x80).Has(ObjectTypeSyringerAmmo_DO_pForm,0);
@@ -662,7 +662,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
         } else {
             const BGSInventoryItem* pcompareItem=0;
             unsigned compareStackID=0;
-            if (hasComparison && (form->cFormType!=0x1d || aForceArmorCompare)) {
+            if (hasComparison && (form->cFormType!=ARMO_ID || aForceArmorCompare)) {
                 pcompareItem=static_cast<ComparedItem*>(aComparisonItems.data)[0].item;
                 compareStackID=static_cast<ComparedItem*>(aComparisonItems.data)[0].index;
             }
@@ -683,7 +683,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arMenuObj, const BGSInve
             float weightDiff=old-weight; // Q14: difference computed before the value is set
             Number(entryVal,weight);
             IUUIIUtils_AddItemCardInfoEntry(&itemCardArray,&newEntryParam,&PipboyInventoryData_ItemCardWeightKeySC,&entryVal,weightDiff,old,weight);
-            newEntryParam.Set("precision", MovieValue(form->cFormType == 0x2c ? uAmmoWeightPrecision_uValue_str : 1u));
+            newEntryParam.Set("precision", MovieValue(form->cFormType == AMMO_ID ? uAmmoWeightPrecision_uValue_str : 1u));
             int price=arItem.GetInventoryValue(aItemStackID, false);
             float difference=pcompareItem ? static_cast<float>(price-pcompareItem->GetInventoryValue(compareStackID, false)) : 0;
             entryVal.Release(); entryVal.type=MovieValue::Int; entryVal.data.integer=price;
@@ -850,7 +850,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
       unsigned int stackID = arStoredInfo->GetStackID();
       TESBoundObject *object = item->object;
       switch ((int)object->cFormType) {
-      case 0x1d: {
+      case ARMO_ID: {
         BGSObjectInstance instance(object, 0);
         object->GetFilledSlots();
         BGSInventoryItem_IsEquipped_uint(item, stackID);
@@ -860,11 +860,11 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
         storedValue = BGSInventoryItem_GetInventoryValue_uint(item, stackID, false);
         break;
       }
-      case 0x2b:
+      case WEAP_ID:
         storedDamage = nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(*item, stackID);
         storedValue = BGSInventoryItem_GetInventoryValue_uint(item, stackID, false);
         break;
-      case 0x2c:
+      case AMMO_ID:
         storedDamage = nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(*item, stackID);
         storedValue = BGSInventoryItem_GetInventoryValue_uint(item, stackID, false);
         break;
@@ -877,7 +877,7 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
       unsigned int stackID = arNewEntry.GetStackID();
       TESBoundObject *object = item->object;
       switch ((int)object->cFormType) {
-      case 0x1d: {
+      case ARMO_ID: {
         BGSObjectInstance instance(object, 0);
         object->GetFilledSlots();
         BGSInventoryItem_IsEquipped_uint(item, stackID);
@@ -887,11 +887,11 @@ void InventoryUserUIUtils::TheBestFunctor::StoreBest(const InventoryUserUIInterf
         newValue = BGSInventoryItem_GetInventoryValue_uint(item, stackID, false);
         break;
       }
-      case 0x2b:
+      case WEAP_ID:
         newDamage = nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(*item, stackID);
         newValue = BGSInventoryItem_GetInventoryValue_uint(item, stackID, false);
         break;
-      case 0x2c:
+      case AMMO_ID:
         newDamage = nsInventoryUserUIInterface_GetInventoryDisplayDamageHelper(*item, stackID);
         newValue = BGSInventoryItem_GetInventoryValue_uint(item, stackID, false);
         break;

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <cstring>
+#include "enums/Scaleform_Heap_MemVisitor_Category.h"
 
 // @f4 0x14241d520  Scaleform/kernel/heappt/HeapPT_Starter.cpp:28
 void Scaleform_HeapPT_Granulator_ctor(unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
@@ -38,7 +39,7 @@ uint64_t Scaleform_HeapPT_Granulator_VisitMem(uint64_t, uint64_t, uint32_t, uint
 
 uint64_t Scaleform_HeapPT_Starter_VisitMem(uint64_t self, uint64_t visitor)
 {
-    return Scaleform_HeapPT_Granulator_VisitMem(self, visitor, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), 3);
+    return Scaleform_HeapPT_Granulator_VisitMem(self, visitor, static_cast<uint32_t>(static_cast<uint64_t>(3) - 0x1), Scaleform::Heap::MemVisitor_Category::Cat_StarterFree);
 }
 
 // @f4 0x14241d580  Scaleform/kernel/heappt/HeapPT_Starter.cpp:51

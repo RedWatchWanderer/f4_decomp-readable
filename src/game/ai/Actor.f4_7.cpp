@@ -11,6 +11,7 @@
 #include "shared/BGSEquipIndex.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BipedAnim.h"
+#include "ACTOR_CRITICAL_STAGE.h"
 
 // @f4 0x140dba280  game/ai/Actor.cpp:1557
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -295,12 +296,12 @@ void Actor::ConstructorInitialize(bool abAddToProcessList) {
     pActorMover = 0;
     pCurrentProcess = 0;
     pCastPowerItems = 0;
-    cFormType = 0x41;
+    cFormType = ACHR_ID;
     pRace = 0;
     fEquippedWeight = -1.0f;
     fLastUpdate = -1.0f;
     iLastSeenTime = 0;
-    eCriticalStage = 0;
+    eCriticalStage = ACS_NONE;
     m_uFlags.ClearAll();
     actorFlags.Clear();
     SetProcessMe(true, false);

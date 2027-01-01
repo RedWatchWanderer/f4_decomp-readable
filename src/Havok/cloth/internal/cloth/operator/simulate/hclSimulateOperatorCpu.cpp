@@ -8,6 +8,8 @@
 #include <emmintrin.h>
 #include "types/hclStandardLinkConstraintSet.h"
 #include "types/hclStandardLinkConstraintSetMx.h"
+#include "enums/hclConstraintSetType.h"
+#include "types/hclTransformSetUsage.h"
 
 // @f4 0x141ebcdc0  Havok/cloth/internal/cloth/operator/simulate/hclSimulateOperatorCpu.cpp:40
 struct Object;
@@ -396,11 +398,11 @@ void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, v
     if (entry->m_collidableTransformMap_m_transformSetIndex > -1)
     {
         for (i = 0; i < entry->m_collidableTransformMap_m_transformIndices_m_size; ++i)
-            hclTransformSetUsageTracker_flagTransformRead(tracker, entry->m_collidableTransformMap_m_transformSetIndex, entry->m_collidableTransformMap_m_transformIndices_m_data[i], 0);
+            hclTransformSetUsageTracker_flagTransformRead(tracker, entry->m_collidableTransformMap_m_transformSetIndex, entry->m_collidableTransformMap_m_transformIndices_m_data[i], hclTransformSetUsage::COMPONENT_TRANSFORM);
     }
 
     if (entry->m_simulationInfo_m_transferMotionEnabled)
-        hclTransformSetUsageTracker_flagTransformRead(tracker, entry->m_transferMotionData_m_transformSetIndex, entry->m_transferMotionData_m_transformIndex, 0);
+        hclTransformSetUsageTracker_flagTransformRead(tracker, entry->m_transferMotionData_m_transformSetIndex, entry->m_transferMotionData_m_transformIndex, hclTransformSetUsage::COMPONENT_TRANSFORM);
 }
 }   // namespace ns_hclSimulateOperator_getTransformSetUsage
 
@@ -858,10 +860,10 @@ void hclSimulateOperator::_releaseStuckParticlesCpu(hclSimClothInstance* simClot
             const hclConstraintSet* constraintSet = simClothInstance->m_simClothData->m_constraintSets[i];
             switch (constraintSet->m_type)
             {
-            case 1:
+            case HCL_CONSTRAINTSET_STANDARD_LINK:
                 hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSet(simClothInstance, (const hclStandardLinkConstraintSet*)constraintSet, stretchFactorSquared, contactPlanes);
                 break;
-            case 13:
+            case HCL_CONSTRAINTSET_STANDARD_LINK_MX:
                 hclLandscapeUtil_releaseStuckParticles_hclStandardLinkConstraintSetMx(simClothInstance, (const hclStandardLinkConstraintSetMx*)constraintSet, stretchFactorSquared, contactPlanes);
                 break;
             }

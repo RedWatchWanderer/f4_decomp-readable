@@ -14,6 +14,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
 #include "types/BGSIdleCollection.h"
+#include "enums/PACK_LOC_TYPE.h"
 
 // @f4 0x140717de0  shared/ai/Package.cpp:2878
 namespace ns_TESPackage_SetNeverRun {
@@ -1687,7 +1688,7 @@ TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* actor);
 TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
     TESObjectCELL* result = 0;
     PackageLocation* pLoc = TESPackage_GetPackageSecondLocation(this);
-    if (!pLoc || PackageLocation_GetLocType(pLoc) == 2) {
+    if (!pLoc || PackageLocation_GetLocType(pLoc) == PLT_CURRLOC) {
         if (apActor) {
             result = TESObjectREFR_GetPackageStartLocationInteriorCell(apActor);
         }
@@ -1695,27 +1696,27 @@ TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
     }
 
     switch (PackageLocation_GetLocType(pLoc)) {
-    case 1:
+    case PLT_CELL:
         result = PackageLocation_GetLocCell(pLoc);
         break;
-    case 0:
+    case PLT_REFERENCE:
         if (PackageLocation_GetLocReference(pLoc)) {
             result = PackageLocation_GetLocReference(pLoc)->parentCell;
         }
         break;
-    case 3:
-    case 13:
+    case PLT_EDITORLOC:
+    case PLT_EDITOR_CELL:
         if (apActor) {
             result = Actor_GetEditorLocationInteriorCell(apActor);
         }
         break;
-    case 6:
+    case PLT_LINKEDREF:
         if (apActor && apActor->GetLinkedRef(0)) {
             result = apActor->GetLinkedRef(0)->parentCell;
         }
         break;
-    case 4:
-    case 5:
+    case PLT_OBJECT:
+    case PLT_TYPE:
         if (apActor && apActor->currentProcess && AIProcess_GetPackageThatIsRunning_2(apActor->currentProcess) == this) {
             ObjectRefHandle handle;
             ObjectRefHandle* handlePtr = AIProcess_GetGenericLocation(apActor->currentProcess, &handle);

@@ -26,6 +26,7 @@
 #include "types/NiNode.h"
 #include "types/TaskQueueInterface.h"
 #include "types/bhkNPCollisionObject.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409c5600  game/ai/PassengerInteraction.cpp:629
 namespace ns_PassengerInteraction_InitHavok {
@@ -1553,7 +1554,7 @@ void TESObjectREFR::PassengerInteraction_ForEachPassengerInteraction_lambda_e11a
     Entry* entry;
     {
         BSAutoReadLock lock(&container->unknown020);
-        entry = container->ExtraData.BaseExtraList_GetExtraData(0xa9);
+        entry = container->ExtraData.BaseExtraList_GetExtraData(EXTRA_ACTOR_INTERACTION);
     }
     if (entry)
     {

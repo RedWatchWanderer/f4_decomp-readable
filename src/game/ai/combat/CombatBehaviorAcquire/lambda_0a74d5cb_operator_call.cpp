@@ -267,7 +267,7 @@ public:
 static BGSObjectInstanceT<TESObjectWEAP> GetTurretWeapon(const TESObjectREFR* apTurret)
 {
     TESForm* pAssociatedForm = static_cast<TESFurniture*>(apTurret->data.pObjectReference)->QAssociatedForm();
-    return BGSObjectInstanceT<TESObjectWEAP>(pAssociatedForm && pAssociatedForm->cFormType == 0x2b ? static_cast<TESObjectWEAP*>(pAssociatedForm) : (TESObjectWEAP*)0, 0);
+    return BGSObjectInstanceT<TESObjectWEAP>(pAssociatedForm && pAssociatedForm->cFormType == WEAP_ID ? static_cast<TESObjectWEAP*>(pAssociatedForm) : (TESObjectWEAP*)0, 0);
 }
 
 // src: PDB 1.10.155 0x1410d2310 (the lambda's call operator)

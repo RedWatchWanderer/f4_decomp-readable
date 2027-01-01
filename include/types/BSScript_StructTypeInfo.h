@@ -8,6 +8,15 @@ namespace BSScript {
 class StructTypeInfo : public BSScript::IComplexType
 {
 public:
+    // src: PC_PDB_2019
+    enum LinkValidState
+    {
+        NOT_LINKED,
+        CURRENTLY_LINKING,
+        LINKED_INVALID,
+        LINKED_VALID,
+    };
+
     virtual ~StructTypeInfo();
 };
 }   // namespace BSScript

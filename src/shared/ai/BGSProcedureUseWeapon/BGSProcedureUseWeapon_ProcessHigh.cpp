@@ -1081,7 +1081,7 @@ protected:
 // Q14: IsBow5 is our name. Widen the signed type before comparing the range.
 static inline bool IsBow5(int e) { return e >= 5 && e <= 7; }
 static inline Actor *ToActor(TESObjectREFR *apRef) {
-  return apRef ? (apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0) : 0;
+  return apRef ? (apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0) : 0;
 }
 #define AFLAG(p, n) static_cast<bool>((p->Data.uiFlags >> n) & 1)
 // src: PC_PDB_2019 0x14070f300

@@ -6,6 +6,9 @@
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402f8e10  shared/tesforms/objects/BGSPackIn.cpp:28
 namespace ns_BGSPackIn_ctor {
@@ -22,7 +25,7 @@ BGSPackIn* BGSPackIn_ctor(BGSPackIn* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSPackIn_vftable;
-	apThis->cFormType = 0x8b;
+	apThis->cFormType = PKIN_ID;
 	return apThis;
 }
 }   // namespace ns_BGSPackIn_ctor
@@ -329,7 +332,7 @@ TESForm* ConcreteFormFactory_BGSPackIn_139_Create()
 	if (r1)
 	{
 	TESForm_ctor(r1);
-	r1->cFormType = 0x8b;
+	r1->cFormType = PKIN_ID;
 	r1->pVtable = BGSPackIn_vftable;
 	return r1;
 	}
@@ -345,7 +348,7 @@ enum class ENUM_FORM_ID;
 // src: BGSPackIn factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetPackInFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x8b);
+    return static_cast<ENUM_FORM_ID>(PKIN_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSPackIn_139_GetFormID
 
@@ -369,7 +372,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSPackIn factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetPackInFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectCategory
 
@@ -393,7 +396,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSPackIn factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(103);
+    return static_cast<OBJECT_TYPE>(OBJECT_PACKIN);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSPackIn_139_103_4_GetObjectType
 

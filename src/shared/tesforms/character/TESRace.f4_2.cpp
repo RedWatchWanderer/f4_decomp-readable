@@ -389,12 +389,12 @@ void TESRace_InitItemImpl(TESRace* race) {
     Link(race,race->textures[0],uiTmpID);
     Link(race,race->textures[1],uiTmpID);
     if (race->faceData[0]) {
-        TESRace_FaceRelatedData_InitItem(race->faceData[0],race,0);
-        TESRace_FaceRelatedData_ValidateData(race->faceData[0],race,0);
+        TESRace_FaceRelatedData_InitItem(race->faceData[0],race,SEX_MALE);
+        TESRace_FaceRelatedData_ValidateData(race->faceData[0],race,SEX_MALE);
     }
     if (race->faceData[1]) {
-        TESRace_FaceRelatedData_InitItem(race->faceData[1],race,1);
-        TESRace_FaceRelatedData_ValidateData(race->faceData[1],race,1);
+        TESRace_FaceRelatedData_InitItem(race->faceData[1],race,SEX_FEMALE);
+        TESRace_FaceRelatedData_ValidateData(race->faceData[1],race,SEX_FEMALE);
     }
     for (unsigned i=0;i<4;++i) {
         Link(race,race->movementTypes[i],movementID);

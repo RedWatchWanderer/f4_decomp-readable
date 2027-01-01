@@ -18,6 +18,7 @@
 #include "MemoryManager.h"
 #include "enums/UserEvents.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413cfd80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSInputEnableLayerBindings_lambda_3917b636_operator_call {
@@ -142,10 +143,10 @@ void GameScript_mem_InputEnableLayer_DisablePlayerControls(VirtualMachine* apVM,
         otherMask |= 0x100;
     }
     if (userMask != 0) {
-        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->handle, userMask, 0, 3);
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->handle, userMask, 0, UserEvents::SENDER_SCRIPT);
     }
     if (otherMask != 0) {
-        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->handle, otherMask, 0, 3);
+        BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->handle, otherMask, 0, UserEvents::SENDER_SCRIPT);
         Actor_ForceUpdateCachedMovementType(pPlayer_2);
     }
 }
@@ -2189,7 +2190,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
@@ -2571,7 +2572,7 @@ static inline bool unpack(const StackFrame &frame, unsigned index, unsigned page
     if (index >= frame.size)
         return false;
     Variable *argument = BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, index, page);
-    if (BSScript_TypeInfo_GetRawType(argument) == 5)
+    if (BSScript_TypeInfo_GetRawType(argument) == ::BSScript::TypeInfo_RawType::BOOL)
         return argument->value != 0;
     return false;
 }
@@ -2630,7 +2631,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_BSInputEnableLayer(NativeFunct
     bool p1;
     if (arStackFrame->uiSize > 0) {
         ScriptValueRef* ref = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, nullptr, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(ref) == 5) {
+        if (BSScript_TypeInfo_GetRawType(ref) == BSScript::TypeInfo_RawType::BOOL) {
             p1 = ref->value != nullptr;
         } else {
             p1 = false;
@@ -2669,7 +2670,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

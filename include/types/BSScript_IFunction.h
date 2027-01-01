@@ -11,6 +11,16 @@ namespace BSScript {
 class IFunction
 {
 public:
+    // src: PC_PDB_2019
+    enum CallResult
+    {
+        CR_COMPLETED,
+        CR_SETUPFORVM,
+        CR_INPROGRESS,
+        CR_FAILED_RETRY,
+        CR_FAILED_ABORT,
+    };
+
     virtual ~IFunction();
     virtual const BSFixedString &GetName() const;
     virtual const BSFixedString &GetObjectTypeName() const;

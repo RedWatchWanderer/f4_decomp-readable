@@ -13,6 +13,7 @@
 #include "types/ScrapHeap.h"
 #include "types/ExtraDataList.h"
 #include "types/TBO_InstanceData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1409cf570  game/ai/PowerArmor.cpp:2921
 namespace ns_PowerArmor_SyncFurnitureVisualsToInventory {
@@ -624,7 +625,7 @@ int PowerArmor_lambda_14c69e20_operator_call(Closure* self, TESForm* apForm)
                 if (first && first->formID == self->pconstructObject->formID) {
                     if (pconstructObject->createdItem && pconstructObject->createdItem->formType == 0x90) {
                         ExtraDataList* extraList = self->ref->extraList;
-                        BGSObjectInstanceExtra* extra = static_cast<BGSObjectInstanceExtra*>(ExtraDataList_GetExtraData(extraList, 0x35));
+                        BGSObjectInstanceExtra* extra = static_cast<BGSObjectInstanceExtra*>(ExtraDataList_GetExtraData(extraList, EXTRA_OBJECTINSTANCE));
                         *self->bFound = true;
                         if (*self->bRemove) {
                             if (extra) {

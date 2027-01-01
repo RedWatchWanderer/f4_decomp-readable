@@ -62,6 +62,7 @@
 #include "enums/BSContainer.h"
 #include "enums/CHARISMA_CHALLENGE_DIFFICULTY.h"
 #include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x14061ef80  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopicInfo_lambda_3917b636_operator_call {
@@ -986,7 +987,7 @@ struct TESTopicInfo {
 extern "C" void TESTopicInfo_InitializeData(TESTopicInfo* self)
 {
     self->unk40 = 0x1ffffULL;
-    self->cFormType = 0x4f;
+    self->cFormType = INFO_ID;
     self->pParentTopic = 0;
     self->pResetGlobal = 0;
     self->pDataInfo = 0;
@@ -1318,7 +1319,7 @@ uint32_t TESTopicInfo_GetTopicType_Object::TESTopicInfo_GetTopicType() const
 {
     if (data)
         return pTopicSubtypeData_0_eType[data->type].value;
-    return 8;
+    return DIALOGUE_TYPE_COUNT;
 }
 
 // @f4 0x140620db0  shared/tesforms/character/TESTopicInfo.cpp:2009
@@ -2890,9 +2891,9 @@ void TESTopicInfo::SetSuccessLevel(CHARISMA_CHALLENGE_SUCCESS aueLevel)
         AllSuccessChallengeMap_at_8.Remove(this);
     } else {
         switch (GetChallengeLevel()) {
-        case 5:
-        case 6:
-        case 7:
+        case CC_CHALLENGE_EASY_REPEATABLE:
+        case CC_CHALLENGE_MEDIUM_REPEATABLE:
+        case CC_CHALLENGE_HARD_REPEATABLE:
             pPlayer_2->AddRepeatableSpeechChallengeTopicInfo(this);
             break;
         }
@@ -4893,7 +4894,7 @@ bool TESTopicInfo::CheckCondition(bool& abDispositionFailure, TESObjectREFR* apA
     TOPIC_INFO_DATA& data = m_Data;
     if (data.SayOnce() && bSaidOnce)
         return false;
-    Actor* pActor = apActionRef->cFormType == 0x41 ? static_cast<Actor*>(apActionRef) : 0;
+    Actor* pActor = apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0;
     if (pActor && data.PlayerActivated() && !pActor->GetPlayerActivated())
         return false;
 

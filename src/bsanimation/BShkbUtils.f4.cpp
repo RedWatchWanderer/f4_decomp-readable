@@ -35,6 +35,7 @@
 #include "types/hkRootLevelContainer.h"
 #include "types/hkLoader.h"
 #include "types/hkbAssetLoader.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x141703050  bsanimation/BShkbUtils.cpp:309
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -1842,7 +1843,7 @@ namespace BShkbUtils
 		GraphTraverser traverser(4, &arRootToTraverse);
 		for (hkbNode* pNode = traverser.Next(); pNode; pNode = traverser.Next())
 		{
-			if (pNode->m_type == 8)
+			if (pNode->m_type == HKB_NODE_TYPE_STATE_MACHINE)
 			{
 				hkbStateMachine& rstateMachine = static_cast<hkbStateMachine&>(*pNode);
 				arIdToStateMachineTemplateMap.Insert(pNode->m_id, &rstateMachine);
@@ -2375,7 +2376,7 @@ LoadBehaviorHelper(const char *apRootDir, const char *apFilename,
       hkbNode *node = traverser.Next();
       if (!node)
         break;
-      if (node->m_type != 2)
+      if (node->m_type != HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR)
         continue;
       const char *filename = static_cast<hkbBehaviorReferenceGenerator *>(node)
                                  ->m_behaviorName.cString();

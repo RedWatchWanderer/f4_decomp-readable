@@ -7,6 +7,7 @@
 #include "shared/RefCounted.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_Text_DocView.h"
+#include "enums/Scaleform_Render_Text_StyledText_NewLinePolicy.h"
 
 // @f4 0x1422815d0  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_TextFormat {
@@ -10266,7 +10267,7 @@ void* Scaleform_Render_Text_DocView_ReplaceTextA(BufferOwner* owner, const char*
 {
     size_t length = end >= begin ? (size_t)(end - begin) : 0;
     Scaleform_Render_Text_StyledText_Remove(owner->buffer, begin, length);
-    return Scaleform_Render_Text_StyledText_InsertString(owner->buffer, pstr, begin, strLen, 1);
+    return Scaleform_Render_Text_StyledText_InsertString(owner->buffer, pstr, begin, strLen, Scaleform::Render::Text::StyledText_NewLinePolicy::NLP_ReplaceCRLF);
 }
 
 // @f4 0x14228cc20  Scaleform/kernel/sf_array.h:114

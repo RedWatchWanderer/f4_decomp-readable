@@ -11,6 +11,7 @@
 #include "types/BGSDualCastDataDEF.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14006b480  shared/magic/BGSDualCastData.cpp:48
 namespace ns_BGSDualCastDataDEF_LoadFrom {
@@ -973,7 +974,7 @@ enum class ENUM_FORM_ID;
 // src: BGSDualCastData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSDualCastDataFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x85);
+    return static_cast<ENUM_FORM_ID>(DUAL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_GetFormID
 
@@ -1025,7 +1026,7 @@ enum class OBJECT_TYPE;
 // src: BGSDualCastData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSDualCastDataFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x5f);
+    return static_cast<OBJECT_TYPE>(OBJECT_DUALCASTDATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDualCastData_133_95_2_GetObjectType
 

@@ -52,6 +52,8 @@
 #include "types/BSScript_IVMSaveLoadInterface.h"
 #include "types/BSScript_ObjectTypeInfo.h"
 #include "types/BSScript_StructTypeInfo.h"
+#include "enums/BSStorageDefs.h"
+#include "types/BSScript_IFunction.h"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -493,12 +495,12 @@ namespace BSScript
             case kIndexSize16:
             {
                 uint16_t shortVal = 0;
-                retVal = (aInput.Read(shortVal) == 0);
+                retVal = (aInput.Read(shortVal) == BSStorageDefs::NONE);
                 arValue = shortVal;
                 break;
             }
             case kIndexSize32:
-                retVal = (aInput.Read(arValue) == 0);
+                retVal = (aInput.Read(arValue) == BSStorageDefs::NONE);
                 break;
             }
             return retVal;
@@ -835,7 +837,7 @@ bool BSScript::Internal::WritableStringTable::Write(BSStorage& arOutput) const
 
     BSTObjectArena& arena = *spStringTable;
     for (BSTObjectArena::Iterator it = arena.Begin(), itEnd = arena.End(); it != itEnd && result; ++it) {
-        result = BSStorage_WriteString(arOutput, BSFixedString_QString(it.pCurrPos), true) == 0;
+        result = BSStorage_WriteString(arOutput, BSFixedString_QString(it.pCurrPos), true) == BSStorageDefs::NONE;
     }
     return result;
 }
@@ -1864,7 +1866,7 @@ bool ReadableTypeTable::ReadStructTable(const BSStorage &aInput,
     StructPointer ploadedStructType;
     bool linked =
         arVM.methods->GetStruct(&arVM, sstructTypeName, ploadedStructType) &&
-        ploadedStructType.ptr && ploadedStructType.ptr->eLinkedValid == 3;
+        ploadedStructType.ptr && ploadedStructType.ptr->eLinkedValid == ::BSScript::StructTypeInfo::LINKED_VALID;
     VariableTable varLookup;
     if (!linked) {
       const BSFixedString *name = &sstructTypeName;
@@ -3527,7 +3529,7 @@ int BSScript_Internal_NativeFunctionStub_Call(NativeFunctionStub* aThis, Stack*&
     }
 
     BSScript::VariableAccess::assign(apStack->result, BSScript_Variable_QNoneValue_noneVar);
-    return 0;
+    return ::BSScript::IFunction::CR_COMPLETED;
 }
 }   // namespace ns_BSScript_Internal_NativeFunctionStub_Call
 

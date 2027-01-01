@@ -398,7 +398,7 @@ bool BGSProcedureAcquireExecState::SetTargetIfValid(IAITarget &arAcquireItem, AI
         if (bAllow) {
             ballowAcquire = true;
             TESObjectREFR &rUser = arTargContext.rUser;
-            Actor *pActor = rUser.cFormType == 0x41 ? static_cast<Actor *>(&rUser) : 0;   // kFormType ACHR
+            Actor *pActor = rUser.cFormType == ACHR_ID ? static_cast<Actor *>(&rUser) : 0;   // kFormType ACHR
             if (pActor) {
                 Actor *pTarget = spref->cFormType == 0x41 ? static_cast<Actor *>(static_cast<TESObjectREFR *>(spref)) : 0;
                 if (pTarget && !pTarget->IsDead(false)) {

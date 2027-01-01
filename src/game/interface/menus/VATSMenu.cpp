@@ -79,6 +79,8 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
 #include "enums/VATSMenuPrivate.h"
+#include "enums/VATSMenuPrivate_VatsMenuObj_ArrayIterDirection.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x140bd38f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
@@ -1871,7 +1873,7 @@ extern "C" void VATSMenuPrivate_ASFunctionHandler_Call(ASFunctionHandler* self, 
         break;
     case 4: {
         void* p = self->refVatsMenuObj;
-        int r = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(p, 0);
+        int r = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(p, VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_NEXT_ITEM);
         if (r != -1) {
             VATSMenuPrivate_VatsMenuObj_SelectPart(p, static_cast<uint32_t>(r));
             VATSMenuPrivate_VatsMenuObj_SetMenuState(p, VATSMenuPrivate::STATE_TARGET_SELECT);
@@ -2099,7 +2101,7 @@ extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
 extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, bool aDirection)
 {
-    int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? 1 : 0);
+    int uinewIndex = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, aDirection == 0 ? VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_PREV_ITEM : VATSMenuPrivate::VatsMenuObj_ArrayIterDirection::ITER_NEXT_ITEM);
     if (uinewIndex == -1) {
         return;
     }
@@ -2206,7 +2208,7 @@ extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr
         SendHUDMessage_ShowVATSCritAppliedAnimation();
         ImageSpaceModifierInstanceForm* pInstance = ImageSpaceModifierInstanceForm_Trigger(VATSCriticalButtonImageSpaceModifier_pForm, 1.0f, nullptr);
         if (pInstance != nullptr) {
-            pInstance->uiFlags |= 8u;
+            pInstance->uiFlags |= ImageSpaceModifierInstance::MENU_IMOD;
         }
         if (fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge &&
             pPlayer_2->uiVATSCriticalCount == 0)
@@ -2530,7 +2532,7 @@ BSEventNotifyControl VatsMenuObj::ProcessEvent(const WeaponFiredEvent& arEvent, 
     Actor* pPlayer = pPlayer_2;
     if (arEvent.spShooter.get() == pPlayer) {
         TESObjectWEAP* pWeapon = arEvent.rWeapon.pObject;
-        if (pWeapon && (pWeapon->WeaponData.eType == 10 || pWeapon->WeaponData.eType == 11)) {
+        if (pWeapon && (pWeapon->WeaponData.eType == WEAPON_GRENADE || pWeapon->WeaponData.eType == WEAPON_MINE)) {
             pPlayer->ModActorValue(2, pPlayer->GetActionCostActorValue(), -fVATSAPCostWeaponThrown.uValue.f);
         }
     }
@@ -3071,7 +3073,7 @@ class Actor : public TESObjectREFR {
 public:
     BGSBodyPartData *GetBodyPartData() const;
 };
-inline Actor *TESObjectREFR::AsActor() { return cFormType == 0x41 ? static_cast<Actor*>(this) : 0; }
+inline Actor *TESObjectREFR::AsActor() { return cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0; }
 class VATSCommand;
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {

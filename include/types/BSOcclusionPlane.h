@@ -16,6 +16,24 @@ class NiRTTI;
 class BSOcclusionPlane : public BSOcclusionShape
 {
 public:
+    // src: PC_PDB_2019
+    enum BSOP_LINKTYPE
+    {
+        BSOP_LINKTYPE_NONE,
+        BSOP_LINKTYPE_PARENT,
+        BSOP_LINKTYPE_CHILD,
+    };
+
+    // src: PC_PDB_2019
+    enum BSOP_LINK
+    {
+        BSOP_LINK_XNEG,
+        BSOP_LINK_XPOS,
+        BSOP_LINK_ZNEG,
+        BSOP_LINK_ZPOS,
+        BSOP_LINK_COUNT,
+    };
+
     virtual ~BSOcclusionPlane();
     virtual const NiRTTI *GetRTTI() const;
     void SetHalfExtents(const NiPoint2 &);

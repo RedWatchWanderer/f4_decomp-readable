@@ -10,6 +10,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/BGSPackageFlagOverrides.h"
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406fdd00  shared/ai/BGSProcedureSay.cpp:74
 namespace ns_BGSProcedureSay_Process {
@@ -239,7 +240,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
     if (!actor->ops->IsDead(actor, true)) {
       AIProcess_ClearLipAnim(pproc, actor);
       AIProcess_ClearGreetingInfoData(pproc);
-      if (Actor_GetCurrentProcessType(actor) == 0) {
+      if (Actor_GetCurrentProcessType(actor) == PROCESS_TYPE_HIGH) {
         if (targetActor && bheadTrackTarget) {
           AIProcess *targetProcess = targetActor->pCurrentProcess;
           AIProcess_ClearScriptHeadTrackTarget(targetProcess, targetActor);
@@ -250,7 +251,7 @@ void BGSProcedureSay::Process(BGSProcessContext &arContext) const {
         if (sptarget.ptr)
           AIProcess_SetActionHeadTrackTarget(pproc, actor, sptarget.ptr);
       }
-      if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(actor) == 0 &&
+      if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && Actor_GetProcessLevel(actor) == PROCESS_TYPE_HIGH &&
           !(Actor_GetEssential(actor, true) &&
             (actor->movementFlags & 0x1e0000) == 0xe0000)) {
         if (targetActor)

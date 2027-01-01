@@ -14,6 +14,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/BSIAudioEffectParameters.h"
 #include "BSTSingletonImplicit.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402c9b20  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:27
 namespace ns_BGSAudioEffectChain_ctor {
@@ -1323,7 +1324,7 @@ enum class ENUM_FORM_ID;
 // src: BGSAudioEffectChain factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSAudioEffectChainFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x95);
+    return static_cast<ENUM_FORM_ID>(AECH_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormID
 
@@ -1369,7 +1370,7 @@ enum class OBJECT_TYPE;
 // src: BGSAudioEffectChain factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSAudioEffectChainFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x75);
+    return static_cast<OBJECT_TYPE>(OBJECT_AUDIO_EFFECT_CHAIN);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAudioEffectChain_149_117_8_GetObjectType
 

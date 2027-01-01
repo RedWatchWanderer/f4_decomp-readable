@@ -40,6 +40,7 @@
 #include "types/hknpSolverIdDiscriminant.h"
 #include "types/hknpIdxRange.h"
 #include "types/hkUnionFind.h"
+#include "types/hknpEventType.h"
 
 // @f4 0x141754e40  Havok/physics/physics/dynamics/simulation/deactivation/hknpDeactivationManager.cpp:115
 // src: PC_PDB_2019 0x141754e40 (declaration types; members are read and written at byte offsets)
@@ -5617,7 +5618,7 @@ struct hknpEventDispatcher {
       unsigned short index = m_bodyToEntryMap[id.m_value];
       while (index != 0xffff) {
         const Entry &entry = m_entryPool[index];
-        if (entry.m_eventType == 11)
+        if (entry.m_eventType == hknpEventType::BODY_ACTIVATION)
           return (entry.m_signal & ~size_t(3)) != 0;
         index = entry.m_nextEntry;
       }
@@ -9410,14 +9411,14 @@ void activateCollisionCacheRange(const hknpSimulationThreadContext &tl,
     cdBodyB.m_motion = b.m_motionId != 0x7fffffff ? &motions[b.m_motionId] : 0;
     cdBodyB.m_material = &tl.m_materials[b.m_materialId];
     cdBodyB.m_shapeKey = ~0u;
-    if (cache->m_type == 1)
+    if (cache->m_type == hknpCollisionCacheType::GSK)
       cdBodyB.m_shapeKey = cache->m_bodyA;
-    else if (cache->m_type == 2)
+    else if (cache->m_type == hknpCollisionCacheType::SET_SHAPE_KEY_A)
       cdBodyA.m_shapeKey = cache->m_bodyA;
     if (deleteCache) {
       hknpCollisionCache *mutableCache =
           const_cast<hknpCollisionCache *>(cache);
-      if (cache->m_type == 1)
+      if (cache->m_type == hknpCollisionCacheType::GSK)
         mutableCache->m_qualityFlags.orWith(hknpCollisionCache::DEACTIVATED);
       tl.m_modifierManager->m_collisionDetectors[cache->m_type]->destruct(
           tl, sharedData, cache, *inactiveChildCacheStream,
@@ -9441,7 +9442,7 @@ void activateCollisionCacheRange(const hknpSimulationThreadContext &tl,
       } while (--numQuads > 0);
       hknpCollisionDetector *detector =
           tl.m_modifierManager->m_collisionDetectors[dest->m_type];
-      if (dest->m_type == 1 && dest->m_sizeDiv16 > 2) {
+      if (dest->m_type == hknpCollisionCacheType::GSK && dest->m_sizeDiv16 > 2) {
         hknpManifoldCollisionCache *manifold =
             static_cast<hknpManifoldCollisionCache *>(dest);
         manifold->m_contactJacobianBlock = 0;

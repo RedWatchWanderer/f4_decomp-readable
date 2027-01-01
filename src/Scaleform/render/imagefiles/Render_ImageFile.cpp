@@ -3,6 +3,7 @@
 #include <stdarg.h>
 #include <new>
 #include "shared/ArrData.h"
+#include "enums/Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x1422fc2b0  Scaleform/render/imagefiles/Render_ImageFile.cpp:94
 namespace ns_Scaleform_Render_ImageFileHandlerRegistry_ctor {
@@ -321,7 +322,7 @@ uint32_t Scaleform_Render_ImageFileHandlerRegistry_DetectFormat(Container* conta
     }
 
     *out = 0;
-    return 1;
+    return Scaleform::Render::ImageFile_Unknown;
 }
 
 // @f4 0x1422fc670  Scaleform/render/imagefiles/Render_ImageFile.cpp:127

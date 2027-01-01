@@ -1,6 +1,7 @@
 // Functions of bnet/EventLog/CollectErrorRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14260b1f0
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);        // deallocator
@@ -148,7 +149,7 @@ public:
 CollectErrorRequest::CollectErrorRequest(GlobalInfo& globalInfo, unsigned __int64 productId,
                                          char* platform, char* error,
                                          Callback<bnet_std::void_t, HttpResponseInfo>& callback)
-    : HttpRequest(14, &globalInfo, "", 1, &callback, false)
+    : HttpRequest(bnet::EventLogging, &globalInfo, "", 1, &callback, false)
 {
 
 

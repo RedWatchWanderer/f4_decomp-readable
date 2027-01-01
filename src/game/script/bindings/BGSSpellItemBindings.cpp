@@ -15,6 +15,8 @@
 #include "shared/TwoPointers.h"
 #include "shared/BSStorage.h"
 #include "TESObjectREFR.h"
+#include "BSScript_ErrorLogger.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x1413e70b0  bsmain/BSModelDB.h:365
 TwoPointers* BGSSpellItemBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -166,7 +168,7 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
         uint32_t type = apSpell->vt->GetCastingType(apSpell);
         if (type == 1 || type == 4 || type == 10)
         {
-            GameScript_LogFormError_TESForm(apSpell, "Spell is permanent (e.g. an ability/addiction/disease) and cannot be Cast.", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apSpell, "Spell is permanent (e.g. an ability/addiction/disease) and cannot be Cast.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             return;
         }
         MagicCaster* pcaster = apCaster->vt->GetMagicCaster(apCaster, 3);
@@ -180,12 +182,12 @@ void GameScript_CastHelper(CastSpell* apSpell, CastRef* apCaster, CastRef* apTar
             }
             else
             {
-                GameScript_LogFormError_TESForm(apCaster, "Ref is in an unloaded cell, so it cannot cast spells.", apVM, auiStackID, 1);
+                GameScript_LogFormError_TESForm(apCaster, "Ref is in an unloaded cell, so it cannot cast spells.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
             }
         }
         else
         {
-            GameScript_LogFormError_TESForm(apCaster, "Ref does not have capacity to cast spells.", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apCaster, "Ref does not have capacity to cast spells.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     }
     else
@@ -710,7 +712,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, CastFu
 CastFunctorFactory* GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_ctor(CastFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_vftable;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x15, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_ctor
@@ -896,7 +898,7 @@ void GameScript_DelayFunctorFactory_dtor(CastFunctorFactory* factory);  // Delay
 void CastFunctorFactory_Destruct(CastFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_vftable;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x15);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_dtor
@@ -946,7 +948,7 @@ void GameScript_DelayFunctorFactory_dtor(CastFunctorFactory* factory);  // Delay
 CastFunctorFactory* CastFunctorFactory_ScalarDeletingDestructor(CastFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_vftable;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x15);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1462,7 +1464,7 @@ class CastFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const CastFunctor*)
 {
-    return 21;
+    return ::GameScript::DelayFunctor::FUNCTOR_CAST;
 }
 }
 }   // namespace ns_GameScript_CastFunctor_GetType
@@ -1853,7 +1855,7 @@ void atexit_GameScript_sCastFunctorFactory();                                   
 
 __int64 init_GameScript_sCastFunctorFactory()
 {
-    GameScript_DelayFunctorFactory_RegisterFactory(0x15, (__int64)sCastFunctorFactory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST, (__int64)sCastFunctorFactory);
     return atexit_atonexit((__int64)&atexit_GameScript_sCastFunctorFactory);
 }
 
@@ -2007,7 +2009,7 @@ void GameScript_DelayFunctorFactory_dtor(CastFunctorFactory* factory);  // Delay
 void CastFunctorFactory_DestroyGlobal()
 {
     sCastFunctorFactory.vtable = GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_vftable;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x15);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST);
     GameScript_DelayFunctorFactory_dtor(&sCastFunctorFactory);
 }
 }   // namespace ns_atexit_GameScript_sCastFunctorFactory

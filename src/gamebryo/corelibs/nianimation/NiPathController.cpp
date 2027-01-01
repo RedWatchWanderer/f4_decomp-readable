@@ -47,6 +47,7 @@
 #include "types/NiCamera.h"
 #include "types/NiCollisionObject.h"
 #include "types/NiTimeController.h"
+#include "types/NiPathController.h"
 
 // @f4 0x141c402a0  gamebryo/corelibs/nianimation/NiPathController.cpp:580
 namespace ns_NiPathController_CreateClone {
@@ -151,7 +152,7 @@ public:
         *pFlags &= 0xffcb;
         m_fMaxBankAngle = 0.0f;
         m_fSmoothing = 0.0f;
-        m_eBankDir = static_cast<BankDir>(1);
+        m_eBankDir = static_cast<BankDir>(::NiPathController::POSITIVE);
         m_sFollowAxis = 0;
         *pFlags &= 0xffbf;
         *pFlags |= 2;

@@ -97,10 +97,10 @@ uint32_t TESHealthForm_GetFormHealth(TESForm* apForm, TBO_InstanceData* apData) 
     uint32_t uiretval = apData ? apData->GetHealth() : 0;
     if (!uiretval && apForm) {
         switch (apForm->GetFormType()) {
-        case 0x1d:  // ARMO
+        case ARMO_ID:  // ARMO
             uiretval = static_cast<TESObjectARMO*>(apForm)->health;
             break;
-        case 0x2c:  // AMMO
+        case AMMO_ID:  // AMMO
             uiretval = static_cast<TESAmmo*>(apForm)->health;
             break;
         default: {

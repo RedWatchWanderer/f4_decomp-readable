@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include <new>
 #include <utility>
+#include "enums/bnet_BNetError.h"
+#include "enums/bnet_BNetServer.h"
+#include "enums/bnet_CdpRequestType.h"
 
 // @f4 0x14269a770
 namespace ns_bnet_CdpFileInfoRequest_ctor {
@@ -146,7 +149,7 @@ CdpFileInfoRequest::CdpFileInfoRequest(const void* apContext, const void* apSess
                              arCallback, false)
 {
     bnet_CdpUtil_AddCommonHeaders(this, apContext, auiOption);
-    bnet_BaseHttpRequest_AddServiceToken(this, 5);
+    bnet_BaseHttpRequest_AddServiceToken(this, ::bnet::Cdp);
     FixedWString kValue("Token ");
     kValue.Append(FixedWString(bnet_User_GetCdpAccessToken(apSession).c_str()));
     AppendKV(reinterpret_cast<Container*>(this), L"Authorization", &kValue);
@@ -404,7 +407,7 @@ bnet::UniquePtr<bnet::BaseCallback> ReqHandler::bnet_CdpFileInfoRequest_ApplyRes
 {
     OnHttpError(apResp);
     int iStatus = apResp->iStatus;
-    uint64_t uiResult = HttpStatusToResult(iStatus, apResp->bnet_HttpResponse_GetCode(), 0);
+    uint64_t uiResult = HttpStatusToResult(iStatus, apResp->bnet_HttpResponse_GetCode(), ::bnet::General);
     if (apResp->bnet_HttpResponse_HasError()) {
         return MakeResult(uiResult);
     }
@@ -647,14 +650,14 @@ uint64_t ParseFileList(FileListParser* parser, const bnet::ElementNode* json, Fi
     bnet::ElementNodeVector nodes;
     if (json->GetElementNodeArray("file_list", nodes) != bnet::ElementNode::kOk) {
         parser->ReportError("\"file_list\" not found in Json");
-        return 0x2000000000005ULL;
+        return ::bnet::DataNotFound;
     }
     if (bnet_ElementNode_GetInteger(json, "properties_id", &file->propertiesId) != bnet::ElementNode::kOk) {
         parser->ReportError("\"properties_id\" not found in Json");
-        return 0x2000000000005ULL;
+        return ::bnet::DataNotFound;
     }
     if (nodes.uiSize != 1)
-        return 0x17000000000004ULL;
+        return ::bnet::InvalidBranchStructure;
     return bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode(parser, *nodes.begin(), file);
 }
 }   // namespace ns_bnet_CdpFileInfoRequest_ExtractFileInfoFromDepotNode
@@ -943,34 +946,34 @@ uint64_t bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode(FileListParser* apP
 {
     if (apNode->bnet_ElementNode_GetInteger("file_id", &apInfo->iFileId) != bnet::ElementNode::kOK) {
         apParser->SetError("\"file_id\" not found in Json");
-        return 0x0002000000000005ull;
+        return ::bnet::DataNotFound;
     }
     bnet::StringRef kName;
     if (apNode->GetString("name", &kName) != bnet::ElementNode::kOK) {
         apParser->SetError("\"name\" not found in Json");
-        return 0x0002000000000005ull;
+        return ::bnet::DataNotFound;
     }
     kName.bnet_JsonSubString_CopyTo_96_1(&apInfo->kName);
     bnet::StringRef kSha;
     if (apNode->GetString("sha", &kSha) != bnet::ElementNode::kOK) {
         apParser->SetError("\"sha\" not found in Json");
-        return 0x0002000000000005ull;
+        return ::bnet::DataNotFound;
     }
     kSha.bnet_JsonSubString_CopyTo_64_1(&apInfo->kSha);
     uint64_t uiFileSize = 0;
     if (apNode->GetUnsignedLongLong("file_size", &uiFileSize) != bnet::ElementNode::kOK) {
         apParser->SetError("\"file_size\" not found in Json");
-        return 0x0002000000000005ull;
+        return ::bnet::DataNotFound;
     }
     apInfo->uiFileSize = uiFileSize;
     int iChunkCount = 0;
     if (apNode->bnet_ElementNode_GetInteger("chunk_count", &iChunkCount) != bnet::ElementNode::kOK) {
         apParser->SetError("\"chunk_count\" not found in Json");
-        return 0x0002000000000005ull;
+        return ::bnet::DataNotFound;
     }
     if (iChunkCount < 0) {
         apParser->SetError("Negative \"chunk_count\" found in Json");
-        return 0x0002000000000006ull;
+        return ::bnet::DataInconsistency;
     }
     const size_t uiChunkCount = iChunkCount;
     FileChunkArray& rChunks = apInfo->kChunks;
@@ -978,10 +981,10 @@ uint64_t bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode(FileListParser* apP
     ElementNodeArray kNodes;
     if (apNode->GetElementNodeArray("chunk_list", kNodes) != bnet::ElementNode::kOK) {
         apParser->SetError("\"chunk_list\" not found in Json");
-        return 0x0002000000000005ull;
+        return ::bnet::DataNotFound;
     }
     if (kNodes.size() != uiChunkCount) {
-        return 0x0002000000000006ull;
+        return ::bnet::DataInconsistency;
     }
     for (size_t i = 0; i < uiChunkCount; ++i) {
         uint64_t uiError = bnet_CdpFileInfoRequest_ExtractChunkInfoFromChunkNode(apParser, kNodes[i], &rChunks[i]);
@@ -989,6 +992,6 @@ uint64_t bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode(FileListParser* apP
             return uiError;
         }
     }
-    return 0;
+    return ::bnet::Success;
 }
 }   // namespace ns_bnet_CdpFileInfoRequest_ExtractFileInfoFromFileNode

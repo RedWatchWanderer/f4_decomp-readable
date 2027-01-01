@@ -1,6 +1,7 @@
 // Functions of Scaleform/kernel/heappt/HeapPT_Root in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/Scaleform_SysAllocPaged.h"
+#include "enums/Scaleform_Heap_MemVisitor_Category.h"
 
 // @f4 0x1422f36e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:291
 namespace ns_Scaleform_HeapPT_HeapRoot_ctor {
@@ -973,7 +974,7 @@ void Scaleform_HeapPT_Granulator_VisitMem(void*, void*, int, int);
 
 void Scaleform_HeapPT_SysAllocGranulator_VisitMem(SysAllocGranulator* apArg1, void* visitor)
 {
-    Scaleform_HeapPT_Granulator_VisitMem(apArg1->pGranulator, visitor, 0, 1);
+    Scaleform_HeapPT_Granulator_VisitMem(apArg1->pGranulator, visitor, Scaleform::Heap::MemVisitor_Category::Cat_SysAlloc, Scaleform::Heap::MemVisitor_Category::Cat_SysAllocFree);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_VisitMem
 

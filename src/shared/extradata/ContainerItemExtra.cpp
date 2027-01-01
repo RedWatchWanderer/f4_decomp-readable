@@ -7,6 +7,8 @@
 #include "Setting.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "CHUNK_ID.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14007e920  shared/extradata/ContainerItemExtra.cpp:38
 struct SE920 { uint64_t z0, z8; float f10; };
@@ -32,7 +34,7 @@ struct Parsed { uint32_t a; uint32_t b; float c; };
 struct Out { uint64_t a; uint32_t b; char pad[4]; float c; };
 bool ContainerItemExtra_Load(Out* out, void* apFile)
 {
-    if (!apFile || TESFile_GetTESChunk(apFile) != 0x44454f43)
+    if (!apFile || TESFile_GetTESChunk(apFile) != COED_ID)
         return false;
     Parsed p;
     TESFile_GetChunkData_uint(apFile, &p, 12);
@@ -143,7 +145,7 @@ struct ObjInt {
 TESNPC* ContainerItemExtra::GetOwnerNPC()
 {
     TESNPC* p = pOwnerForm;
-    if (p && p->cFormType == 0x2d)
+    if (p && p->cFormType == NPC__ID)
         return p;
     return nullptr;
 }
@@ -262,7 +264,7 @@ struct ObjInt {
 TESFaction* ContainerItemExtra::GetOwnerFaction()
 {
     TESFaction* p = pOwnerForm;
-    if (p && p->cFormType == 0xe)
+    if (p && p->cFormType == FACT_ID)
         return p;
     return nullptr;
 }

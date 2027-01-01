@@ -349,7 +349,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers()
     BSTObjectArena<const TESObjectREFR*, BSTObjectArenaScrapAlloc, 32> roadMarkers;
     FindRoadMarkersFunctor findRoadMarkers(roadMarkers);
     TESForm* pForm = BGSDefaultObjectManager::QInstance().GetDefaultObject(272);
-    findRoadMarkers.pKeyword = (pForm && pForm->cFormType == 0x24) ? reinterpret_cast<BGSKeyword*>(pForm) : nullptr;
+    findRoadMarkers.pKeyword = (pForm && pForm->cFormType == STAT_ID) ? reinterpret_cast<BGSKeyword*>(pForm) : nullptr;
     {
         TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         BSContainer::ForEachResult eResult = BSContainer::Continue;

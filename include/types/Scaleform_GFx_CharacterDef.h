@@ -10,6 +10,21 @@ namespace Scaleform { namespace GFx {
 class CharacterDef : public Scaleform::GFx::Resource
 {
 public:
+    // src: PC_PDB_2019
+    enum CharacterDefType
+    {
+        Unknown,
+        Shape,
+        MovieData,
+        Sprite,
+        TextField,
+        StaticText,
+        Button,
+        Video,
+        Bitmap,
+        EmptySprite,
+    };
+
     virtual ~CharacterDef();
     virtual int GetType() const;
     virtual void Display(void *, Scaleform::GFx::DisplayObjectBase *);   // Scaleform::GFx::DisplayContext &

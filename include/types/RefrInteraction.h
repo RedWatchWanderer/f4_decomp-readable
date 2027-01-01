@@ -12,6 +12,14 @@ class TESActionData;
 class RefrInteraction : public SyncQueueObj
 {
 public:
+    // src: PC_PDB_2019
+    enum INTERACT_METHOD
+    {
+        MOUNT,
+        PASSENGER_MOUNT,
+        COUNT,
+    };
+
     virtual ~RefrInteraction();
     virtual void *GetTargetActorHandle(void *) const;   // returns BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >
     virtual int QInteractMethod() const;

@@ -18,6 +18,14 @@ class DetectionState;
 class ActorKnowledge : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum FLAGS
+    {
+        INVALID = 1,
+        STANDARD_LISTENER,
+        SHOULD_ATTACK_TARGET = 4,
+    };
+
     virtual ~ActorKnowledge();
     float GetDamagePerSecond();
     void AddDetectionListener(DetectionListener *, int);

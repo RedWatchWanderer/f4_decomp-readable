@@ -5,6 +5,7 @@
 #include <string.h>
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_D3D1x_MeshBuffer.h"
+#include "enums/Scaleform_Render_MeshCache_QueueMode.h"
 
 // @f4 0x142336960  Scaleform/render/Render_MeshCache.h:697
 namespace ns_Scaleform_Render_MeshCache_fillMaskEraseVertexBuffer {
@@ -2285,12 +2286,12 @@ uint64_t Scaleform_Render_D3D1x_MeshBufferSet_Free(void* self, uint64_t size, Me
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_D3D1x_IndexBuffer_GetBufferType()
 {
-    return 0x1;
+    return Scaleform::Render::D3D1x::MeshBuffer::Buffer_Index;
 }
 
 // @f4 0x142338660  Scaleform/render/d3d1x/D3D1x_MeshCache.h:342
 // Returns zero.
-int Scaleform_Render_D3D1x_VertexBuffer_GetBufferType() { return 0; }
+int Scaleform_Render_D3D1x_VertexBuffer_GetBufferType() { return Scaleform::Render::D3D1x::MeshBuffer::Buffer_Vertex; }
 
 // @f4 0x142338670  Scaleform/kernel/sf_array.h:100
 // A node of a linked structure; only the leading links are modelled here.
@@ -2440,7 +2441,7 @@ void* PrimitiveBatch::GetPrimitive() {
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_D3D1x_MeshCache_GetQueueMode()
 {
-    return 0x1;
+    return Scaleform::Render::MeshCache_QueueMode::QM_ExtendLocks;
 }
 
 // @f4 0x142338720  Scaleform/kernel/SF_RefCount.h:527

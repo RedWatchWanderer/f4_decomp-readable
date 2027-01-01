@@ -22,6 +22,8 @@
 #include "types/internal_state.h"
 #include "types/z_stream_s.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x14229bb50  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ByteArray_4 {
@@ -6612,7 +6614,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict
     if ((unsigned int)apArg2 < 0x1)
     {
         void* value = apArg1->m28->m80;
-        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x427, value);
+        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eWrongArgumentCountError, value);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value, error);
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -7748,7 +7750,7 @@ uint8_t ByteArray::Get(unsigned long ind)
     StackObject stack;
     Traits* outer = this->outer;
     void* obj = outer->unk80;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&stack, 0x5e4, obj);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&stack, Scaleform::GFx::AS3::VM_ErrorID::eInvalidArgumentError, obj);
     Scaleform_GFx_AS3_VM_ThrowArgumentError(obj, value);
     RefCounted* ref = stack.obj;
     if (--ref->refCount == 0)
@@ -7866,7 +7868,7 @@ void Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::GetDynamicProperty(Sca
     else
     {
         pVM = this->pTraits.pObject->pVM;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(pVM, Scaleform_GFx_AS3_VM_Error_ctor(&v9, 1508, pVM));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(pVM, Scaleform_GFx_AS3_VM_Error_ctor(&v9, ::Scaleform::GFx::AS3::VM_ErrorID::eInvalidArgumentError, pVM));
         Scaleform::GFx::ASStringNode* pNode = v9.Message.pNode;
         if (--pNode->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(pNode);
@@ -9586,8 +9588,8 @@ public:
 
     bool IsWeakRef() const { return (Flags >> 9) & 1; }
     int GetKind() const { return Flags & 0x1f; }
-    bool IsUndefined() const { return GetKind() == 0; }
-    bool IsObjectKind() const { return (unsigned)(GetKind() - 12) <= 3 || GetKind() == 10; }
+    bool IsUndefined() const { return GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kUndefined; }
+    bool IsObjectKind() const { return (unsigned)(GetKind() - 12) <= 3 || GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString; }
     bool IsNullObject() const { return IsObjectKind() && pObject == 0; }
 
     uint32_t Flags;     // 0x00
@@ -10524,7 +10526,7 @@ void ByteArray::defaultObjectEncodingSet(void* unused, unsigned long value)
 
     Local local;
     void* item = inner->item;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x422, item);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eIllegalOperandTypeError, item);
     Scaleform_GFx_AS3_VM_ThrowRangeError(item, result);
     RefCounted* refObj = local.object;
     if (--refObj->refCount == 0)
@@ -10738,7 +10740,7 @@ void ByteArray::endianSet(void* context, ASString* value)
 
     void* source = unk28->pVM;
     LocalState state;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor(reinterpret_cast<FindResult*>(&state), 0x5e4, source);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor(reinterpret_cast<FindResult*>(&state), Scaleform::GFx::AS3::VM_ErrorID::eInvalidArgumentError, source);
     Scaleform_GFx_AS3_VM_ThrowArgumentError(source, result);
 
     RefCounter* counter = state.unk08;
@@ -10802,7 +10804,7 @@ void Proxy::flash_proxycallProperty()
 {
     void* target = pTraits->pVM;
     Handle handle;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&handle, 0x82a, target);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&handle, Scaleform::GFx::AS3::VM_ErrorID::eProxyCallPropertyError, target);
     Scaleform_GFx_AS3_VM_ThrowError(target, result);
     RefCounted* object = handle.object;
     if (--object->refCount == 0)
@@ -10867,7 +10869,7 @@ void Proxy::flash_proxydeleteProperty()
     Traits* inner = this->inner;
     Local local;
     void* obj = inner->obj;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x82c, obj);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyDeletePropertyError, obj);
     Scaleform_GFx_AS3_VM_ThrowError(obj, result);
     Counted* counted = local.refObject;
     if (--counted->refCount == 0)
@@ -10928,7 +10930,7 @@ void Proxy::flash_proxygetDescendants()
 {
     Local local;
     void* resource = pTraits->unk80;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x82d, resource);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyGetDescendantsError, resource);
     Scaleform_GFx_AS3_VM_ThrowError(resource, value);
     RefCounted* object = local.object;
     if (--object->refCount == 0)
@@ -10989,7 +10991,7 @@ void Proxy::flash_proxygetProperty()
 {
     void* node = unk28->pVM;
     Local local;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x828, node);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyGetPropertyError, node);
     Scaleform_GFx_AS3_VM_ThrowError(node, result);
     RefObj* target = local.target;
     if (--target->refCount == 0)
@@ -11055,7 +11057,7 @@ void Proxy::flash_proxyhasProperty()
     Traits* mid = this->mid;
     VM* target = mid->target;
     LocalStruct local;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x82b, target);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyHasPropertyError, target);
     Scaleform_GFx_AS3_VM_ThrowError(target, value);
     RefCounted* object = local.object;
     if (--object->refCount == 0)
@@ -11182,7 +11184,7 @@ void Proxy::flash_proxynextName()
     VM* obj = holder->unk80;
 
     Local local;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x83a, obj);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyNextNameError, obj);
     Scaleform_GFx_AS3_VM_ThrowError(obj, value);
 
     VM* released = local.unk08;
@@ -11245,7 +11247,7 @@ void Proxy::flash_proxynextNameIndex()
     Traits* inner = pTraits;
     Local local;
     void* object = inner->unk80;
-    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x839, object);
+    void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, Scaleform::GFx::AS3::VM_ErrorID::eProxyNextNameIndexError, object);
     Scaleform_GFx_AS3_VM_ThrowError(object, result);
     RefCounted* refObj = local.refObj;
     if (--refObj->refCount == 0)
@@ -11308,7 +11310,7 @@ void Proxy::flash_proxynextValue()
     void* entry = table->entry;
 
     LocalResult result;
-    void* found = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&result, 0x83b, entry);
+    void* found = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&result, Scaleform::GFx::AS3::VM_ErrorID::eProxyNextValueError, entry);
 
     Scaleform_GFx_AS3_VM_ThrowError(entry, found);
 
@@ -11374,7 +11376,7 @@ void Proxy::flash_proxysetProperty()
 {
     VM* target = pTraits->target;
     FindResult result;
-    void* found = Scaleform_GFx_AS3_VM_Error_ctor(&result, 0x829, target);
+    void* found = Scaleform_GFx_AS3_VM_Error_ctor(&result, Scaleform::GFx::AS3::VM_ErrorID::eProxySetPropertyError, target);
     Scaleform_GFx_AS3_VM_ThrowError(target, found);
     VM* obj = result.second;
     if (--obj->refCount == 0)
@@ -11530,7 +11532,7 @@ void ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingSet
     if (apArg3 != 0 && apArg3 != 3)
     {
         void* value = this->m28->m80;
-        Scaleform_GFx_AS3_VM_ThrowRangeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x422, value));
+        Scaleform_GFx_AS3_VM_ThrowRangeError(value, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eIllegalOperandTypeError, value));
         Object3* node = tmp.m8;
         if (--node->m18 != 0)
         {
@@ -12082,7 +12084,7 @@ void ByteArray::readObject(void* result)
     AS3VM* vmHolder = (AS3VM*)m28;
     void* vm = vmHolder->m80;
     ErrorObject error;
-    void* err = Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x3e9, vm);
+    void* err = Scaleform_GFx_AS3_VM_Error_ctor(&error, ::Scaleform::GFx::AS3::VM_ErrorID::eNotImplementedError, vm);
     Scaleform_GFx_AS3_VM_ThrowError(vm, err);
     ASStringNode* node = error.First.pNode;
     if (--node->RefCount == 0)

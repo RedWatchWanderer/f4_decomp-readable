@@ -18,6 +18,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141aeb9b0  bsaudio/BSIAudioEffect.cpp:15
 // src: RTTI
@@ -763,7 +764,7 @@ template <class T>
 __forceinline bool BSStorage::Put(T value)
 {
     if (UseStreamBuffer && upStreamBuffer) {
-        if (BSStorage_PrepareStreamBuffer(this, sizeof(T)) != 0) {
+        if (BSStorage_PrepareStreamBuffer(this, sizeof(T)) != ::BSStorageDefs::NONE) {
             return false;
         }
         BSStorageDefs::StreamBuffer* buf = upStreamBuffer;

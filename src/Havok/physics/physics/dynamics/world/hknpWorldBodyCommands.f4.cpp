@@ -15,6 +15,7 @@
 #include "shared/hknpDeactivationState.h"
 #include "shared/hknpStepInput.h"
 #include "shared/hkpSolverResults.h"
+#include "types/hknpActivationBehavior.h"
 
 // @f4 0x1414b2f90  Havok/physics/physics/dynamics/world/hknpWorldBodyCommands.cpp:683
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -2894,7 +2895,7 @@ void hknpWorld::setBodyShape(hknpBodyId bodyId, const hknpShape* shape)
     }
     else
     {
-        updateMotionAndAttachedBodiesAfterModifyingTransform(bodyId, 0, (PivotLocation)1, (hknpActivationBehavior::Enum)1);
+        updateMotionAndAttachedBodiesAfterModifyingTransform(bodyId, 0, (PivotLocation)1, (hknpActivationBehavior::Enum)::hknpActivationBehavior::ACTIVATE);
     }
     m_signals.m_bodyShapeChanged.fire(this, bodyId, originalShape);
     m_signals.m_bodyChanged.fire(this, bodyId);

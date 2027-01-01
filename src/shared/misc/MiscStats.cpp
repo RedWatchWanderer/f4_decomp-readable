@@ -9,6 +9,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/Member8_Object.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1401e10c0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -370,9 +371,9 @@ unsigned int MiscStatManager_FindStatByCRC_Visit(FindStatByCRC* apThis, unsigned
 	if (kLocal8.u0 == apThis->uiTargetCRC)
 	{
 	BSFixedString_operator_assign(&apThis->k8, arStatID);
-	return 0;
+	return BSContainer::Stop;
 	}
-	return 1;
+	return BSContainer::Continue;
 }
 
 // @f4 0x1401e1600  shared/misc/MiscStats.cpp:191

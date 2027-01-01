@@ -626,6 +626,9 @@ struct BaseExtraList
 };
 
 #include "BSReadWriteLock.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/PROCESS_TYPE.h"
 
 struct ExtraDataList
 {
@@ -799,7 +802,7 @@ class Actor : public TESObjectREFR
     // Q14: check the actor cast, then read the flags from the input reference.
     static bool HasActorFlag(TESObjectREFR *apRef, unsigned int bit)
     {
-        Actor *pActor = apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : nullptr;
+        Actor *pActor = apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : nullptr;
         return pActor ? apRef->TestFormFlag(bit) : false;
     }
 
@@ -1020,7 +1023,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
             else
             {
                 TESBoundObject *pBoundObj = data.pObjectReference;
-                if (pBoundObj != nullptr && pBoundObj->cFormType == 0x35)
+                if (pBoundObj != nullptr && pBoundObj->cFormType == BNDS_ID)
                 {
                     sp3D = new BSFadeNode;
                     if (!Workshop_IsWorkshopItem(this))
@@ -1113,7 +1116,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
             if (pCurrent3D != nullptr)
             {
                 {
-                    Actor *pActor = (cFormType == 0x41) ? (Actor *)this : nullptr;
+                    Actor *pActor = (cFormType == ACHR_ID) ? (Actor *)this : nullptr;
                     if (pActor != nullptr)
                     {
                         BSBoneMap_Create(pCurrent3D);
@@ -1129,7 +1132,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                         TESObjectREFR_RemoveAddonNodes(pCurrent3D);
                 }
 
-                if (data.pObjectReference->cFormType == 0x22)
+                if (data.pObjectReference->cFormType == LIGH_ID)
                 {
                     BSFixedString *pTextureName =
                         &static_cast<TESObjectLIGH *>(data.pObjectReference)->kGoboTexture.TextureName;
@@ -1162,10 +1165,10 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                     TESObjectREFR_RandomizeAddons(sp3D->IsNode(), fAmount);
                 }
 
-                if (pObjectReference->cFormType == 0x2B)
+                if (pObjectReference->cFormType == WEAP_ID)
                     RemoveScabbard(sp3D);
 
-                if (sp3D != nullptr && pObjectReference->cFormType == 0x33)
+                if (sp3D != nullptr && pObjectReference->cFormType == PROJ_ID)
                 {
                     NiNode *pquiver = (NiNode *)BSUtilities_GetObjectByName(sp3D, (BSFixedString *)FixedStrings_strArrowQuiver, true, true);
                     if (pquiver != nullptr)
@@ -1186,7 +1189,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                 TESObjectREFR_StoreRefAttachNodeInitialPosition(this);
 
                 {
-                    Actor *pActor = (cFormType == 0x41) ? (Actor *)this : nullptr;
+                    Actor *pActor = (cFormType == ACHR_ID) ? (Actor *)this : nullptr;
                     if (pActor == nullptr && (iFormFlags.value & 0x100000) != 0)
                     {
                         bhkWorld_Enable(sp3D, false, true, true);
@@ -1199,7 +1202,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                             data.Location += NiPoint3(data.Location - sp3D->m_kWorldBound.m_kCenter);
                             sp3D->m_kLocal.m_Translate = data.Location;
                         }
-                        pActor = (cFormType == 0x41) ? (Actor *)this : nullptr;
+                        pActor = (cFormType == ACHR_ID) ? (Actor *)this : nullptr;
                         if (pActor == nullptr)
                             iFormFlags.value &= ~0x100000u;
                     }
@@ -1235,7 +1238,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                     {
                         bool bForceHiResLOD = data.pObjectReference->iFormID == 0x5C;
                         BSAutoReadLock autoLock(&spExtraList->ExtraRWLock);
-                        void *pInstanceExtra = ExtraDataList_GetExtraData(spExtraList, 0x35);
+                        void *pInstanceExtra = ExtraDataList_GetExtraData(spExtraList, EXTRA_OBJECTINSTANCE);
                         if (pInstanceExtra != nullptr)
                         {
                             ArgsType args;
@@ -1260,7 +1263,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                 TESObjectREFR_InitAnimation(this);
 
                 {
-                    Actor *pActor = (cFormType == 0x41) ? (Actor *)this : nullptr;
+                    Actor *pActor = (cFormType == ACHR_ID) ? (Actor *)this : nullptr;
                     if (pActor != nullptr)
                     {
                         Actor_InitLightingPropertyPtr(pActor, sp3D);
@@ -1269,9 +1272,9 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
                             BSShaderProperty_SetFlagRecurse(sp3D, BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
                         if (pActor->pCurrentProcess != nullptr)
                         {
-                            if (Actor_GetProcessLevel(pActor) == 0)
+                            if (Actor_GetProcessLevel(pActor) == PROCESS_TYPE_HIGH)
                                 AIProcess_ClearFaceAnimationData(pActor->pCurrentProcess);
-                            if (AIProcess_GetFadeState(pActor->pCurrentProcess) == 3)
+                            if (AIProcess_GetFadeState(pActor->pCurrentProcess) == AIProcess::FADE_TELEPORT_IN)
                             {
                                 sp3D->m_uiFlags.value &= ~0x2000000000ULL;
 
@@ -1300,7 +1303,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         }
     }
 
-    if (data.pObjectReference != nullptr && data.pObjectReference->cFormType != 0x2D)
+    if (data.pObjectReference != nullptr && data.pObjectReference->cFormType != NPC__ID)
     {
         if (keywordForm.HasKeyword((BGSKeyword *)PlayerChildKeyword_pForm, false))
             BSFaceGenUtils_ApplyBlendedSkinTintToObject(sp3D);
@@ -1323,7 +1326,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         {
             ExtraDataList *pExtraList = spExtraList;
             BSAutoReadLock autoLock(&pExtraList->ExtraRWLock);
-            pExtra = (BSExtraDataByte *)BaseExtraList_GetExtraData(&pExtraList->ExtraData, 0x9A);
+            pExtra = (BSExtraDataByte *)BaseExtraList_GetExtraData(&pExtraList->ExtraData, EXTRA_ALPHA_CUTOFF);
         }
         if (pExtra != nullptr)
             BSShaderUtil_SetEditorAlphaTestRef(sp3D, pExtra->ucValue);
@@ -1359,7 +1362,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
     if (TESObjectREFR_IsFurniture(this))
     {
         TESBoundObject *pObject = data.pObjectReference;
-        if (pObject != nullptr && pObject->cFormType == 0x2A && TESFurniture_ShouldIgnoreNavmeshObstacleCutting(pObject))
+        if (pObject != nullptr && pObject->cFormType == FURN_ID && TESFurniture_ShouldIgnoreNavmeshObstacleCutting(pObject))
         {
             NiPoint3 kDiff(GetBoundMax() - GetBoundMin());
             float fExtent = kDiff.x;
@@ -1373,8 +1376,8 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         }
     }
 
-    if (eModelState == 0)
-        eModelState = 2;
+    if (eModelState == MODEL_STATE_UNLOADED)
+        eModelState = MODEL_STATE_LOADED;
 
     return sp3D;
 }

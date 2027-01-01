@@ -13,6 +13,7 @@
 #include <cstdint>
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/BSSystemFile.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141b616d0  bssystem/BSBTar.cpp:225
 namespace ns_BTar_SourceFile_ctor_BSBTar {
@@ -222,7 +223,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
 
     BSSystemFileStorage_ctor(&fileToTar, BSFixedString_QString(&aFile.FileOnDisk), BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE);
     fileSize = BSSystemFileStorage_IsGood(&fileToTar) ? BSSystemFileStorage_GetSize(&fileToTar) : 0;
-    error = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != 0 ? 6 : 0;
+    error = BSStorage_WriteString(&aBTarFile, BSFixedString_QString(&aFile.TarName), true) != BSStorageDefs::NONE ? 6 : 0;
 
     if (error == 0)
     {
@@ -256,7 +257,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
             chunk = 0xa00000;
             if (fileSize < chunk)
                 chunk = fileSize;
-            error = BSSystemFileStorage_Read(&fileToTar, chunk, buffer.p) != 0 ? 3 : 0;
+            error = BSSystemFileStorage_Read(&fileToTar, chunk, buffer.p) != BSStorageDefs::NONE ? 3 : 0;
             if (error == 0)
             {
                 if (aBTarFile.vtable[5](&aBTarFile, chunk, buffer.p) != 0)

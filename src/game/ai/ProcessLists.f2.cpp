@@ -14,6 +14,7 @@
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "types/Calendar.h"
 #include "types/VATS.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140f04b50  game/ai/ProcessLists.cpp:993
 namespace ns_ProcessLists_UpdateMiddleLowList {
@@ -104,7 +105,7 @@ void ProcessLists::UpdateMiddleLowList(bool abCheckTime)  // src: PC_PDB_2019 0x
                 if (((unsigned char)(Flags >> 9) & 1) == 0) {
                     unsigned int iFormFlags = m_pObject->iFormFlags;
                     if (((unsigned char)(iFormFlags >> 21) & 1) == 0 && ((unsigned char)(Flags >> 1) & 1) != 0 && m_pObject->pCurrentProcess != nullptr) {
-                        if (((unsigned char)(iFormFlags >> 11) & 1) != 0 || ((unsigned char)(iFormFlags >> 5) & 1) != 0 || Actor_GetCurrentProcessType(m_pObject) != 2) {
+                        if (((unsigned char)(iFormFlags >> 11) & 1) != 0 || ((unsigned char)(iFormFlags >> 5) & 1) != 0 || Actor_GetCurrentProcessType(m_pObject) != PROCESS_TYPE_MIDDLE_LOW) {
                             m_pObject->actorStateFlags |= 0x400;
                             ProcessLists_AddActorToTempChangeList(this, m_pObject);
                         } else {
@@ -299,7 +300,7 @@ void ProcessLists::UpdateMiddleHighList(bool abCheckTime) {
         !Actor::flagged(actor->iFormFlags, 21) &&
         Actor::flagged(actor->stateFlags, 1) && actor->process) {
       if (!Actor::flagged(actor->iFormFlags, 11) &&
-          !Actor::flagged(actor->iFormFlags, 5) && Actor_GetCurrentProcessType(actor) == 1) {
+          !Actor::flagged(actor->iFormFlags, 5) && Actor_GetCurrentProcessType(actor) == PROCESS_TYPE_MIDDLE_HIGH) {
         float last = actor->process->fLastUpdate;
         if (last == -1.0f)
           Actor_InitLastTimeProcessed(actor);
@@ -592,7 +593,7 @@ void ProcessLists::DoUpdateLowList(bool abCheckTime)
                         if (process != nullptr) {
                             if (((static_cast<uint8_t>(formFlags >> 11) & 1) != 0)
                                 || ((static_cast<uint8_t>(formFlags >> 5) & 1) != 0)
-                                || Actor_GetProcessLevel(actor) != 3) {
+                                || Actor_GetProcessLevel(actor) != PROCESS_TYPE_LOW) {
                                 actor->actorState.inWrongProcessLevel = true;
                                 AddActorToTempChangeList(actor);
                             } else {

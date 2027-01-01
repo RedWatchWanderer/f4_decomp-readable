@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "AIProcess.h"
+#include "enums/MODEL_STATE.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 #define VPAD10(t) VPAD(t##0) VPAD(t##1) VPAD(t##2) VPAD(t##3) VPAD(t##4) VPAD(t##5) VPAD(t##6) VPAD(t##7) VPAD(t##8) VPAD(t##9)
@@ -403,7 +404,7 @@ public:
     }
     bool QFormFlag(unsigned int auiBit) const { return (iFormFlags >> auiBit) & 1; }
     bool QInGameFormFlag(unsigned int auiBit) const { return (sInGameFormFlags >> auiBit) & 1; }
-    Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 
     DoorTeleportData* GetTeleport() const;
     bool GeneratePhysicsSaveExtra();
@@ -446,7 +447,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 {
     unsigned char eoldmodelstate = eModelState;
     if (!apObject)
-        eModelState = 0;
+        eModelState = MODEL_STATE_UNLOADED;
     if (Loaded3D() == apObject) {
         if (!apObject && BSTSingletonSDMBase_pinstanceS_ModelLoader && eoldmodelstate)
             BSTSingletonSDMBase_pinstanceS_ModelLoader->CancelReference(this);
@@ -463,7 +464,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
             pprocess->ClearNodes();
         }
     }
-    if (data.pObjectReference->cFormType == 0x20) {
+    if (data.pObjectReference->cFormType == DOOR_ID) {
         DoorTeleportData* ptel = GetTeleport();
         if (ptel && ptel->pTransitionCell)
             TESObjectDOOR::ReleaseTransitionCell(*ptel->pTransitionCell);
@@ -477,7 +478,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
         Release3DRelatedData();
     }
     Actor* pActor = AsActor();
-    if (Loaded3D() && apObject && data.pObjectReference && data.pObjectReference->cFormType == 0x28)
+    if (Loaded3D() && apObject && data.pObjectReference && data.pObjectReference->cFormType == TREE_ID)
         return;
 
     if ((iFormFlags >> 24) & 1 && spExtraList->GetObjectHealth() != 0.0f) {
@@ -498,7 +499,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
     if (sp3D) {
         bool bQueueTasks = abQueue3DTasks && (pParent || (pParentCell && pParentCell->cCellState == 8));
         if (pParent) {
-            if (!QFormFlag(14) ||!data.pObjectReference || data.pObjectReference->cFormType != 0x28) {
+            if (!QFormFlag(14) ||!data.pObjectReference || data.pObjectReference->cFormType != TREE_ID) {
                 if (bQueueTasks)
                     TaskQueueInterface_pInstance->QueueNodeDetach(sp3D);
                 else
@@ -638,7 +639,7 @@ void TESObjectREFR::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
         apObject->Update(UpdateData);
     }
     if (apObject) {
-        if (data.pObjectReference && data.pObjectReference->cFormType != 0x28)
+        if (data.pObjectReference && data.pObjectReference->cFormType != TREE_ID)
             apObject->GetFadeNode()->uiUserData = reinterpret_cast<unsigned __int64>(this);
     } else if (GetTeleport() && GetTeleport()->GetTeleportCell()) {
         GetTeleport()->GetTeleportCell()->SetLowestProcessToMiddleLow(false);

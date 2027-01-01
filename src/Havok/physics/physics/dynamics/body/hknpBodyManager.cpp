@@ -3194,11 +3194,11 @@ unsigned int hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hkMapOp
     if ((int)((m_numElems & 0x7fffffff) * 2) > (int)m_hashMod)
     {
         res = resizeTable(alloc, m_hashMod * 2 + 2);
-        if (res.m_enum != 0)
+        if (res.m_enum != HK_SUCCESS)
             return 0;
     }
     else
-        res.m_enum = 0;
+        res.m_enum = HK_SUCCESS;
     return insert(alloc, key, val);
 }
 }   // namespace ns_hkMapBase_tryInsert_ushort

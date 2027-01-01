@@ -24,6 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
 #include "enums/BSScript_ByteCode.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -1778,15 +1779,15 @@ uint32_t BSScript_UnlinkedTypes_CountInstructionInfo_operator_call(uint64_t arg1
         if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) <= static_cast<int32_t>(0x16))) {
             if (!(static_cast<int32_t>(static_cast<uint32_t>(aeOpcode)) > static_cast<int32_t>(0x19))) {
                 *reinterpret_cast<uint32_t*>(arg1 + 0x8) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x8) + 9);
-                return 1;
+                return BSContainer::Continue;
             }
-            return 1;
+            return BSContainer::Continue;
         }
         *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (*reinterpret_cast<const uint32_t*>(arg1 + 0xc) + 1);
         *reinterpret_cast<uint32_t*>(arg1 + 0x10) = static_cast<uint32_t>(auiNumArguments - 0x1);
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14278f2d0  bsscript/BSScriptUnlinkedTypes.cpp:106
@@ -2127,7 +2128,7 @@ int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Opcode
 
 // @f4 0x14278f5e0  bsscript/BSScriptUnlinkedTypes.cpp:259
 // Returns zero.
-int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Argument() { return 0; }
+int BSScript_UnlinkedTypes_BuildInstructionOffsetMapFunctor_operator_call_Argument() { return BSContainer::Stop; }
 
 // @f4 0x14278f5f0  bsscript/BSScriptUnlinkedTypes.cpp:299
 namespace ns_BSScript_UnlinkedTypes_UnpackInstructionsFunctor_dtor {
@@ -2331,7 +2332,7 @@ namespace UnlinkedTypes
 // Returns the fixed value 0x1; what the value means is not known yet.
 int BSScript_UnlinkedTypes_CollectStringsFunctor_operator_call_Opcode()
 {
-    return 0x1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14278f8f0  bsscript/BSScriptUnlinkedTypes.cpp:407
@@ -2425,7 +2426,7 @@ extern "C" void BSScriptUnlinkedTypes_lambda_101df2fa_operator_call(Cls* self, v
     void* b = BSFixedString_QString(self->unk08);
     uint32_t id = *static_cast<uint32_t*>(self->unk00);
     BSsprintf_char_uint64(serrorText, 0x400, "Failed to find member variable %u used in %s.%s()", id, b, a);
-    BSScript_FormatError_BSScriptErrorLogger(serrorText, 2, serrorString, 0x400);
+    BSScript_FormatError_BSScriptErrorLogger(serrorText, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_101df2fa_operator_call
@@ -2451,7 +2452,7 @@ extern "C" void BSScriptUnlinkedTypes_lambda_2941130b_operator_call(Cls* self, v
     void* b = BSFixedString_QString(self->unk08);
     uint32_t id = *static_cast<uint32_t*>(self->unk00);
     BSsprintf_char_uint64(serrorText, 0x400, "Failed to find local variable %u used in %s.%s()", id, b, a);
-    BSScript_FormatError_BSScriptErrorLogger(serrorText, 2, serrorString, 0x400);
+    BSScript_FormatError_BSScriptErrorLogger(serrorText, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsError, serrorString);
 }
 }   // namespace ns_BSScriptUnlinkedTypes_lambda_2941130b_operator_call

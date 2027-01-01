@@ -9,6 +9,7 @@
 #include "types/ExtraDataList.h"
 #include "types/ContainerItemExtra.h"
 #include "enums/BSContainer.h"
+#include "enums/LeveledListAllBelowForce.h"
 
 // The two vtables a scrap array's allocator functor switches between.  // src: RTTI
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];   // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable'
@@ -267,7 +268,7 @@ unsigned int TESContainer::ForEachContainerObject(const ContainerWalkFunc& arFun
                 sizeof(CALCED_OBJECT));
             arFunctor.pVftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
-            TESLeveledList_CalculateCurrentFormList(&pLevItem->leveledList, usLevel, 1, &arOutCont, 0, true,
+            TESLeveledList_CalculateCurrentFormList(&pLevItem->leveledList, usLevel, 1, &arOutCont, DEFAULT, true,
                 nullptr, nullptr);
             TESObjectREFR_AddCalcedObjectsToInventory(arFunc.arWearer, &arOutCont, true, nullptr);
 

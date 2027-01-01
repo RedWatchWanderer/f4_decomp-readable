@@ -21,6 +21,14 @@ class hkbWorld;
 class hkbProjectAssetManager : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum AssetManagementMode
+    {
+        ASSET_MANAGEMENT_AUTO,
+        ASSET_MANAGEMENT_MANUAL,
+        ASSET_MANAGEMENT_DEFAULT = 0,
+    };
+
     virtual ~hkbProjectAssetManager();
     hkBool loadProject(const char *);
     void linkAll(hkbWorld *);

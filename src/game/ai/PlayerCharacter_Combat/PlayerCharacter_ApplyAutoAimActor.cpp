@@ -616,7 +616,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
             fLookingAngle = 0.0f;
         } else {
             if (spvatsTargetRef && apProjectile && apProjectile->GetProjectileBase()->GetGravity() > 0.0f) {
-                if (apProjectile->cFormType == 0x44) {
+                if (apProjectile->cFormType == PGRE_ID) {
                     float fMinSpeed = sqrtf(fDist * CombatUtilities_fWorldGravity);
                     float fMaxSpeed = apProjectile->GetSpeed() * 1.25f;
                     float fSpeedMult = 0.0f;

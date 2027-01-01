@@ -20,6 +20,10 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
+#include "ACTOR_CRITICAL_STAGE.h"
+#include "enums/KNOCK_STATE_ENUM.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140d76000  game/ai/Actor.cpp:27408
 namespace ns_Actor_InitHavok {
@@ -715,8 +719,8 @@ void Actor::InitHavok() {
     }
 
     switch (eCriticalStage) {
-    case 2:
-    case 4:
+    case ACS_GOO_END:
+    case ACS_DISINTEGRATE_END:
         return;
     default:
         break;
@@ -2344,13 +2348,13 @@ public:
 // src: PC_PDB_2019 0x140d7ddf0
 void Actor::UpdateAnimationMovement(float afDelta)
 {
-    const bool bCanMove = !IsDead(true) && kActorState.GetSitSleepState() != 1 &&
-                          (kActorState.GetKnockState() == 0 || kActorState.GetKnockState() == 7) && kActorState.DoGetSitSleepState() != 7;
+    const bool bCanMove = !IsDead(true) && kActorState.GetSitSleepState() != SIT_SLEEP_WANT_TO_SIT &&
+                          (kActorState.GetKnockState() == KNOCK_STATE_NORMAL || kActorState.GetKnockState() == KNOCK_STATE_DOWN) && kActorState.DoGetSitSleepState() != 7;
     float fDelta = appTimer_fDelta;
     VATS* pVATS = BSTSingletonSDMBase_pinstanceS_VATS;
     if (pVATS->eMode == 1 && this == pVATS->pTarget)
         fDelta *= pVATS->GetUpdateMult(this);
-    if (bCanMove && GetProcessLevel() == 0)
+    if (bCanMove && GetProcessLevel() == PROCESS_TYPE_HIGH)
     {
         bhkCharacterController* pcon = currentProcess->AIProcess_GetCharController();
         if (pcon && pcon->fFallDistance >= 0.0f &&

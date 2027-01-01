@@ -35,6 +35,8 @@
 #include "AIProcess.h"
 #include "shared/IAIWorldLocation.h"
 #include "enums/BSContainer.h"
+#include "enums/PROCESS_TYPE.h"
+#include "shared/BSPathingSearchParameters.h"
 
 // @f4 0x1406cd2f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -387,12 +389,12 @@ void BGSProcedureEscort::Process(BGSProcessContext& arContext)
         return;
     }
     switch (Actor_GetProcessLevel(arContext.rParams->GetActor())) {
-    case 0:
+    case PROCESS_TYPE_HIGH:
         ProcessHigh(&arContext);
         break;
-    case 1:
-    case 2:
-    case 3:
+    case PROCESS_TYPE_MIDDLE_HIGH:
+    case PROCESS_TYPE_MIDDLE_LOW:
+    case PROCESS_TYPE_LOW:
         ProcessLow(&arContext);
         break;
     }
@@ -2722,9 +2724,9 @@ struct BSPathingRequest {
 void BSPathingRequest::BSPathingRequest_SetIgnoreSmoothingIfFails(bool abIgnoreSmoothingIfFails)
 {
     if (abIgnoreSmoothingIfFails)
-        SearchParameters_uiFlags |= 0x4;
+        SearchParameters_uiFlags |= BSPathingSearchParameters::IGNORE_SMOOTHING_IF_FAILS;
     else
-        SearchParameters_uiFlags &= ~0x4;
+        SearchParameters_uiFlags &= ~BSPathingSearchParameters::IGNORE_SMOOTHING_IF_FAILS;
 }
 }   // namespace ns_BSPathingRequest_SetIgnoreSmoothingIfFails
 
@@ -2785,9 +2787,9 @@ struct BSPathingRequest {
 void BSPathingRequest::BSPathingRequest_SetUsePreferredPath(bool abUsePreferredPath)
 {
     if (abUsePreferredPath)
-        SearchParameters_uiFlags |= 0x8;
+        SearchParameters_uiFlags |= BSPathingSearchParameters::USE_PREFERRED_PATH;
     else
-        SearchParameters_uiFlags &= ~0x8;
+        SearchParameters_uiFlags &= ~BSPathingSearchParameters::USE_PREFERRED_PATH;
 }
 }   // namespace ns_BSPathingRequest_SetUsePreferredPath
 

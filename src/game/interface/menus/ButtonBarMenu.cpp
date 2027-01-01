@@ -18,6 +18,9 @@
 #include "enums/HUDColorTypes.h"
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/ButtonBarMenuUpdateEvent_EventType.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x140b04c70  game/interface/menus/ButtonBarMenu.cpp:33
 namespace ns_nsButtonBarMenu_ShowMenu {
@@ -407,7 +410,7 @@ ButtonHintDataVector* ButtonHintDataVector_ctor(ButtonHintDataVector* apThis, un
 	BSGFxObject_ctor_BSGFxObjectInit(apThis, arParentMovie, r0);
 	BSFixedStringCS_dtor(&kLocalm28);
 	apThis->SourceButtons_pObjectInterface = 0;
-	apThis->SourceButtons_Type = 0;
+	apThis->SourceButtons_Type = Scaleform::GFx::Value::VT_Undefined;
 	BSTArrayHeapAllocator_ctor(&apThis->LocalButtonA);
 	BSTArrayBase_ctor(&apThis->k68);
 	return apThis;
@@ -705,7 +708,7 @@ ButtonBarMenu::ButtonBarMenu()
     menuFlags |= 0x80c900;
     showingMessage = false;
     depthPriority = 0x10;
-    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "ButtonBarMenu", "root1", 2, 0.0f);
+    BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "ButtonBarMenu", "root1", Scaleform::GFx::Movie_ScaleModeType::SM_ExactFit, 0.0f);
     BSGFxObject_make_unique_ptr_ButtonHintDataVector_Scaleform_GFx_Movie(&codeObject, uiMovie);
     BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(&filterHolder, menuObj);
     BSGFxShaderFXTarget* rfilterHolder = filterHolder;
@@ -831,7 +834,7 @@ public:
             pObjectInterface->ObjectRelease(this, mValue);
             pObjectInterface = 0;
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
     bool operator==(const Value& other) const throw();
 };
@@ -982,10 +985,10 @@ int ButtonBarMenu::ButtonBarMenu_ProcessEvent(const ButtonBarMenuUpdateEvent* ar
 {
     switch (arEvent->eEventType)
     {
-    case 0:
+    case ButtonBarMenuUpdateEvent_EventType::Set:
         ButtonBarMenu_SetButtonHintData(Owner(), arEvent->pSourceButtonBar);
         break;
-    case 1:
+    case ButtonBarMenuUpdateEvent_EventType::Hide:
         ButtonBarMenu_HideButtons(Owner(), arEvent->pSourceButtonBar);
         break;
     }

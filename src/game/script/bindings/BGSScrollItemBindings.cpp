@@ -14,6 +14,8 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "MemoryManager.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x1413e58b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScrollItemBindings_lambda_3917b636_operator_call {
@@ -474,7 +476,7 @@ void GameScript_DelayFunctorFactory_RegisterFactory(uint32_t functorType, Scroll
 ScrollCastFunctorFactory* ScrollCastFunctorFactory_Construct(ScrollCastFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
-    GameScript_DelayFunctorFactory_RegisterFactory(0x16, factory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST, factory);
     return factory;
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_ctor_ScrollCastFunctor
@@ -554,7 +556,7 @@ void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  //
 void ScrollCastFunctorFactory_Destruct(ScrollCastFunctorFactory* factory)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
 }
 }   // namespace ns_GameScript_ConcreteDelayFunctorFactory_dtor_ScrollCastFunctor
@@ -604,7 +606,7 @@ void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  //
 ScrollCastFunctorFactory* ScrollCastFunctorFactory_ScalarDeletingDestructor(ScrollCastFunctorFactory* factory, uint32_t flags)
 {
     factory->vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -955,7 +957,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x1a)
@@ -1013,7 +1015,7 @@ class ScrollCastFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const ScrollCastFunctor*)
 {
-    return 22;
+    return ::GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST;
 }
 }
 }   // namespace ns_GameScript_ScrollCastFunctor_GetType
@@ -1147,7 +1149,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);
@@ -1343,7 +1345,7 @@ void atexit_GameScript_sScrollCastFunctorFactory();
 
 void init_GameScript_sScrollCastFunctorFactory()
 {
-    GameScript_DelayFunctorFactory_RegisterFactory(0x16, sScrollCastFunctorFactory);
+    GameScript_DelayFunctorFactory_RegisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST, sScrollCastFunctorFactory);
     atexit_atonexit(atexit_GameScript_sScrollCastFunctorFactory);
 }
 }   // namespace ns_init_GameScript_sScrollCastFunctorFactory
@@ -1521,7 +1523,7 @@ void GameScript_DelayFunctorFactory_dtor(ScrollCastFunctorFactory* factory);  //
 void ScrollCastFunctorFactory_DestroyGlobal()
 {
     sScrollCastFunctorFactory.vtable = GameScript_ConcreteDelayFunctorFactory_vftable_ScrollCastFunctor;
-    GameScript_DelayFunctorFactory_UnregisterFactory(0x16);
+    GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_SCROLL_CAST);
     GameScript_DelayFunctorFactory_dtor(&sScrollCastFunctorFactory);
 }
 }   // namespace ns_atexit_GameScript_sScrollCastFunctorFactory

@@ -17,6 +17,7 @@
 #include "types/CombatInventory.h"
 #include "types/EffectItem.h"
 #include "enums/BSContainer.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x141055760  game/ai/combat/CombatMagicCaster.cpp:952
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -387,7 +388,7 @@ protected:
 };
 inline bool IsStartingRangedAttack(Actor *actor) {
   RangedAttackVisitor visitor = {};
-  return Actor_ForEachAttackState_lambda_86de5762(actor, visitor) == 0;
+  return Actor_ForEachAttackState_lambda_86de5762(actor, visitor) == BSContainer::Stop;
 }
 inline float Square(float range) { return range * range; }
 // src: PC_PDB_2019 0x1410559c0
@@ -778,12 +779,12 @@ uint32_t CombatMagicCasterTargetEffect_GetCategory(uint64_t self)
     const float value41 = *reinterpret_cast<const float*>(value1 + 0x40);
     const float value91 = fCombatMagicTacticalDuration_uValue_str;
     if (value41 >= value91) {
-        return 4;
+        return CombatInventoryItem::TACTICAL;
     } else {
         if (value41 != _mm_cvtss_f32(_mm_setzero_ps())) {
-            return 5;
+            return CombatInventoryItem::SUPPORT;
         } else {
-            return 4;
+            return CombatInventoryItem::TACTICAL;
         }
     }
 }
@@ -877,7 +878,7 @@ extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
 uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript(CombatMagicItemView* item)
 {
-    return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
+    return fCombatMagicTacticalDuration_uValue_str <= item->value ? CombatInventoryItem::TACTICAL : CombatInventoryItem::OFFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterScript
 
@@ -907,11 +908,11 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     {
         if (val != 0.0f)
         {
-            return 5;
+            return CombatInventoryItem::SUPPORT;
         }
     }
 
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterTargetEffect
 
@@ -929,7 +930,7 @@ extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
 uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript(CombatMagicItemView* item)
 {
-    return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
+    return fCombatMagicTacticalDuration_uValue_str <= item->value ? CombatInventoryItem::TACTICAL : CombatInventoryItem::OFFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterScript
 
@@ -959,11 +960,11 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     {
         if (val != 0.0f)
         {
-            return 5;
+            return CombatInventoryItem::SUPPORT;
         }
     }
 
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterTargetEffect
 
@@ -981,7 +982,7 @@ extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
 uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript(CombatMagicItemView* item)
 {
-    return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
+    return fCombatMagicTacticalDuration_uValue_str <= item->value ? CombatInventoryItem::TACTICAL : CombatInventoryItem::OFFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterScript
 
@@ -1011,11 +1012,11 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     {
         if (val != 0.0f)
         {
-            return 5;
+            return CombatInventoryItem::SUPPORT;
         }
     }
 
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterTargetEffect
 
@@ -1033,7 +1034,7 @@ extern float fCombatMagicTacticalDuration_uValue_str;   // the threshold
 // src: RTTI (slot 20 of .?AV?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterScript@@@@'s vtable); the function's name is not known. It returns 0 when the threshold fCombatMagicTacticalDuration_uValue_str is above the item's +0x40 value, else 4.
 uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript(CombatMagicItemView* item)
 {
-    return fCombatMagicTacticalDuration_uValue_str <= item->value ? 4 : 0;
+    return fCombatMagicTacticalDuration_uValue_str <= item->value ? CombatInventoryItem::TACTICAL : CombatInventoryItem::OFFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterScript
 
@@ -1063,10 +1064,10 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     {
         if (val != 0.0f)
         {
-            return 5;
+            return CombatInventoryItem::SUPPORT;
         }
     }
 
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterTargetEffect

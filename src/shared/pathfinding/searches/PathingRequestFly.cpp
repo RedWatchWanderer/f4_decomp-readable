@@ -10,6 +10,7 @@
 #include "shared/PolymorphicObject.h"
 #include "shared/BSPathingRequest.h"
 #include "enums/BSCRC32.h"
+#include "shared/BSPathingSearchParameters.h"
 
 // @f4 0x1407924b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -80,7 +81,7 @@ PathingRequestFly* PathingRequestFly_ctor(PathingRequestFly* apThis)
 	apThis->u150 = 0;
 	apThis->fHeightOffsetMax = 0;
 	apThis->bUseHeightOffset = 0;
-	apThis->SearchParameters_uiFlags = apThis->SearchParameters_uiFlags | 0x240;
+	apThis->SearchParameters_uiFlags = apThis->SearchParameters_uiFlags | (BSPathingSearchParameters::MUST_QUEUE | BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY);
 	return apThis;
 }
 }   // namespace ns_PathingRequestFly_ctor
@@ -805,9 +806,9 @@ struct BSPathingRequest {
 void BSPathingRequest::BSPathingRequest_SetProcessSynchronously(bool aRH)
 {
     if (aRH) {
-        SearchParameters_uiFlags |= 0x200;
+        SearchParameters_uiFlags |= BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY;
     } else {
-        SearchParameters_uiFlags &= ~0x200;
+        SearchParameters_uiFlags &= ~BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY;
     }
 }
 }   // namespace ns_BSPathingRequest_SetProcessSynchronously

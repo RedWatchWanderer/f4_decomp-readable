@@ -77,6 +77,7 @@
 #include "types/CombatController.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14113a520  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorFlee_lambda_3763db3e_ctor {
@@ -216,7 +217,7 @@ public:
     char unknown008[0xc];
     int32_t eState;
 
-    bool IsDone() const { return eState == 6; }
+    bool IsDone() const { return eState == ::CombatPath::FAILED; }
     bool IsRunning() const { return eState >= 1 && eState <= 4; }
 };
 

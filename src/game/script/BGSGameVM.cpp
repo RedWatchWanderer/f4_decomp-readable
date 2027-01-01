@@ -60,6 +60,8 @@
 #include "types/BSScript_IStore.h"
 #include "types/GameScript_DelayFunctor.h"
 #include "types/GameScript_HandlePolicy.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141370c60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameVM_lambda_3917b636_operator_call {
@@ -416,7 +418,7 @@ void __fastcall LocalTarget(Obj_1371c50* self) {
             s.vtbl = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
             s.lit = "Warning: Aborting shutdown freeze - timer expired";
             BSFixedString_ctor(&s.bsStr);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(self->sub130, &s, 1);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(self->sub130, &s, BSScript::ErrorLogger::ERR_WARNING);
             BSFixedString_dtor(&s.bsStr);
             BSScript_ICachedErrorMessage_dtor(&s);
             logged = 1;
@@ -1228,11 +1230,11 @@ uint32_t GameVM_ProcessEvent_TESFormDeleteEvent(uint64_t self, uint64_t arEvt)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvt);
     if (value1 == 0) {
-        return 0;
+        return Continue;
     }
     const uint64_t callResult1 = GameScript_HandlePolicy_GetHandleForFormID(value1);
     GameVM_ForceReleaseObject(self - 0x28, callResult1);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x141373700  game/script/BGSGameVM.cpp:1501
@@ -1741,7 +1743,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
                 errorOrCapture.message.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
                 errorOrCapture.message.data = "error: VM timed out while waiting to freeze! Persistence information will not be dumped.";
                 BSFixedString_ctor(&str);
-                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &errorOrCapture.message, 2);
+                BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &errorOrCapture.message, BSScript::ErrorLogger::ERR_ERROR);
                 BSFixedString_dtor(&str);
                 BSScript_ICachedErrorMessage_dtor(&errorOrCapture.message);
                 timedOut = true;
@@ -1759,7 +1761,7 @@ void GameVM::DumpPersistenceInformationToLog(uint64_t aObject)
         mos.first.message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_381c7b3e_vftable;
         mos.first.message.data = &errorOrCapture.capture;
         BSFixedString_ctor((BSFixedString*)&mos.words[3]);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &mos.first.message, 0);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&logger, &mos.first.message, BSScript::ErrorLogger::ERR_INFO);
         BSFixedString_dtor((BSFixedString*)&mos.words[3]);
         BSScript_ICachedErrorMessage_dtor(&mos.first.message);
     }
@@ -4424,9 +4426,9 @@ bool BaseCallbackAdapter::Save(BSStorage& arStorage) const
 {
     int ecallbackType = HasCallback() ? GetType() : 0;
     uint8_t code = (uint8_t)ecallbackType;
-    bool result = arStorage.Write(code) == 0;
+    bool result = arStorage.Write(code) == ::BSStorageDefs::NONE;
     if (result && ecallbackType) {
-        result = SaveCallback(arStorage) && BSStorage_Write_unsigned_int(&arStorage, data) == 0;
+        result = SaveCallback(arStorage) && BSStorage_Write_unsigned_int(&arStorage, data) == ::BSStorageDefs::NONE;
     }
     return result;
 }
@@ -4660,7 +4662,7 @@ public:
     template <class T>
     int WriteValue(T value) {
         if (UseStreamBuffer && buffer) {
-            if (BSStorage_PrepareStreamBuffer(sizeof(T)) != 0) return 1;
+            if (BSStorage_PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::NONE) return 1;
             StreamBuffer* target = buffer;
             *reinterpret_cast<T*>(target->cursor) = value;
             target->cursor += sizeof(T);
@@ -6483,7 +6485,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(GridC
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* entry = *GridCellArray_Get(grid, x, y);
-            if (entry && entry->cCellState == 8)
+            if (entry && entry->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -6592,7 +6594,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pSky = TES_GetSkyCell(this);
-            if (pSky && pSky->cCellState == 8)
+            if (pSky && pSky->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_d9281a0a(pSky, arFunc);
         }
     }
@@ -6663,7 +6665,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_d9281a0a(arFunc);
     }
     goto done;
@@ -8560,7 +8562,7 @@ uint32_t std_Callable_obj_ApplyX_Object(char* self, char* _V0)
             BSScript_Object_IncRef(value2);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14137c3f0  bssystem/BSMemStorage.h:73

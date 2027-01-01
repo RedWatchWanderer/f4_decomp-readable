@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <emmintrin.h>
+#include "enums/hkJobQueue_JobCreationStatus.h"
 
 // @f4 0x141e1a810  Havok/behavior/behavior/multithreaded/hkbBehaviorJobQueueUtils.cpp:67
 namespace ns_hkbBehaviorJobQueueUtils_registerWithJobQueue {
@@ -118,4 +119,4 @@ hkJobQueue::JobPopFuncResult hkbBehaviorJobQueueUtils::popBehaviorJob(hkJobQueue
 
 // @f4 0x141e1a940  Havok/behavior/behavior/multithreaded/hkbBehaviorJobQueueUtils.cpp:33
 // Same code as 0x142302720 (matched). Original name unknown.
-int hkbBehaviorJobQueueUtils_finishBehaviorJob(void* self) { return 1; }
+int hkbBehaviorJobQueueUtils_finishBehaviorJob(void* self) { return hkJobQueue_JobCreationStatus::NO_JOB_CREATED; }

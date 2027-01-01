@@ -3,6 +3,7 @@
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "types/ExtraDataList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140092690  shared/extradata/ExtraDataList.cpp:15586
 namespace ns_ExtraDataList_SetLightEndDistanceCap {
@@ -94,7 +95,7 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightEndDistanceCap(float afEndDistanceCap)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(EXTRA_LIGHT_DATA);
     if (pextra)
     {
         pextra->fEndDistanceCap = afEndDistanceCap;
@@ -210,7 +211,7 @@ extern BSExtraData* ExtraDataList_AddExtra(ExtraDataList* self, BSExtraData* apE
 void ExtraDataList::SetLightVolumetricIntensity(float afVolumetricIntensity)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLightData* pextra = (ExtraLightData*)GetByType(0x91);
+    ExtraLightData* pextra = (ExtraLightData*)GetByType(EXTRA_LIGHT_DATA);
     if (pextra)
     {
         pextra->fVolumetricIntensity = afVolumetricIntensity;
@@ -383,11 +384,11 @@ void ExtraDataList::SetHeadTrackingWeight(float afWeight)
 
     if (afWeight == 1.0f)
     {
-        RemoveExtra(0x94);
+        RemoveExtra(EXTRA_HEADTRACKING_WEIGHT);
     }
     else
     {
-        ExtraHeadTrackingWeight* pextra = static_cast<ExtraHeadTrackingWeight*>(ExtraDataList_GetExtraData(this, 0x94));
+        ExtraHeadTrackingWeight* pextra = static_cast<ExtraHeadTrackingWeight*>(ExtraDataList_GetExtraData(this, EXTRA_HEADTRACKING_WEIGHT));
         if (!pextra)
         {
             pextra = new ExtraHeadTrackingWeight();

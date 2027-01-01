@@ -13,6 +13,7 @@
 #include "types/hkDataClassImpl.h"
 #include "types/hkDataWorld.h"
 #include "types/hkFloatParseUtil.h"
+#include "types/hkTypeManager.h"
 
 // @f4 0x1417f0bb0  Havok/common/serialize/tagfile/xml/hkXmlTagfileWriter.cpp:732
 namespace ns_hkXmlTagfileWriter_save {
@@ -304,7 +305,7 @@ void TagfileCollector::collectClass(const hkDataClass& k) {
 
     for (int i = 0; i < minfos.getSize(); ++i) {
         hkTypeManager::Type* term = minfos[i].m_type->findTerminal();
-        if (term->m_subType == 6) {
+        if (term->m_subType == ::hkTypeManager::SUB_TYPE_CLASS) {
             hkDataClass c(k.m_impl->getWorld()->findClass(hkTypeManager_Type_getTypeName(term)));
             collectClass(c);
         }
@@ -592,19 +593,19 @@ void XmlCollector::collect(const hkDataObject& obj) {
         hkDataObject_Value value;
         obj.m_impl->getMemberValue(value, it);
         hkTypeManager::Type* t = value.getType();
-        if (t->findTerminal()->m_subType == 6) {
+        if (t->findTerminal()->m_subType == ::hkTypeManager::SUB_TYPE_CLASS) {
             switch (t->m_subType) {
-                case 8:
-                case 9: {
+                case ::hkTypeManager::SUB_TYPE_ARRAY:
+                case ::hkTypeManager::SUB_TYPE_TUPLE: {
                     hkTypeManager::Type* elem = t->m_parent;
-                    if (elem->m_subType == 7 && elem->m_parent->m_subType == 6) {
+                    if (elem->m_subType == ::hkTypeManager::SUB_TYPE_POINTER && elem->m_parent->m_subType == ::hkTypeManager::SUB_TYPE_CLASS) {
                         hkDataArray arr(value.m_impl->asArray(value.m_handle));
                         int n = arr.m_impl->getSize();
                         for (int i = 0; i < n; ++i) {
                             hkDataObject elemObj(arr.m_impl->asObject(i));
                             SeenObjects_scanObject(this, elemObj);
                         }
-                    } else if (elem->m_subType == 6) {
+                    } else if (elem->m_subType == ::hkTypeManager::SUB_TYPE_CLASS) {
                         hkDataArray arr(value.m_impl->asArray(value.m_handle));
                         int n = arr.m_impl->getSize();
                         for (int i = 0; i < n; ++i) {
@@ -614,12 +615,12 @@ void XmlCollector::collect(const hkDataObject& obj) {
                     }
                     break;
                 }
-                case 7: {
+                case ::hkTypeManager::SUB_TYPE_POINTER: {
                     hkDataObject subObj(value.m_impl->asObject(value.m_handle));
                     SeenObjects_scanObject(this, subObj);
                     break;
                 }
-                case 6: {
+                case ::hkTypeManager::SUB_TYPE_CLASS: {
                     hkDataObject subObj(value.m_impl->asObject(value.m_handle));
                     collect(subObj);
                     break;
@@ -1045,7 +1046,7 @@ void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
         hkTypeManager::Type* type = value.getType();
         if (worthPrinting_hkDataObject_Value(&value)) {
             int subType = type->m_subType;
-            bool isArrayOrTuple = (subType == 8) || (subType == 9 && (type->m_parent->m_subType != 3 || ((type->m_extra - 4) & 0xfffffff3) != 0));
+            bool isArrayOrTuple = (subType == 8) || (subType == 9 && (type->m_parent->m_subType != ::hkTypeManager::SUB_TYPE_REAL || ((type->m_extra - 4) & 0xfffffff3) != 0));
             if (isArrayOrTuple) {
                 const char* tagName = (subType == 9) ? "tuple" : "array";
                 int size = (subType == 9) ? hkTypeManager_Type_getTupleSize(type) : value.asArray().getSize();
@@ -1055,7 +1056,7 @@ void XmlWriter::writeObjectFields(const hkDataObject& obj, hkOstream& os) {
                 os.printf("</%s>", tagName);
             } else {
                 const char* tagName = nameFromType(type);
-                if (type->m_subType == 5 && value.asObject() == 0) {
+                if (type->m_subType == ::hkTypeManager::SUB_TYPE_CSTRING && value.asObject() == 0) {
                     const char* fieldName = obj.m_impl->getMemberName(it);
                     os.printf("\n%s<null name=\"%s\"/>", m_indent.begin(), fieldName);
                 } else {

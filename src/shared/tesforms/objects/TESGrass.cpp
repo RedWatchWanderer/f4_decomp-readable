@@ -7,6 +7,7 @@
 #include "shared/ScrapBuffer.h"
 #include "Setting.h"
 #include "fields/TESGrass.h"
+#include "enums/TESGrass_GRASS_WATER_STATE.h"
 
 // @f4 0x14031a7b0  shared/tesforms/objects/TESGrass.cpp:37
 namespace ns_TESGrass_ctor {
@@ -51,7 +52,7 @@ TESGrass* TESGrass_ctor(TESGrass* self)
     self->Data_cMinSlopeDegrees = 0;
     self->Data_cMaxSlopeDegrees = 90;
     self->Data_sDistanceFromWaterLevel = 0;
-    self->Data_eUnderwater = 0;
+    self->Data_eUnderwater = TESGrass_GRASS_WATER_STATE::GWS_ABOVE_ONLY_ATLEAST;
     self->Data_fPositionRange = 32.0f;
     self->Data_fHeightRange = 0.2f;
     self->Data_fColorRange = 0.5f;

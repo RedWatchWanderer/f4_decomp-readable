@@ -1658,21 +1658,21 @@ public:
 void BSCullingProcess::Process(NiAVObject *apObject) {
   if (!apObject->m_kWorldBound.radiusBits && !apObject->flag(11))
     return;
-  if (kCullMode == 1 || kCullMode == 2) {
-    if (kCullMode == 1) {
+  if (kCullMode == ::BSCullingProcess::BSCP_CULL_ALLPASS || kCullMode == ::BSCullingProcess::BSCP_CULL_ALLFAIL) {
+    if (kCullMode == ::BSCullingProcess::BSCP_CULL_ALLPASS) {
       apObject->methods->OnVisible(apObject, this);
       if (bUpdateAccumulateFlag)
         apObject->accumulated(true);
     } else if (bUpdateAccumulateFlag)
       apObject->accumulated(false);
-  } else if (apObject->flag(26) && !bIgnorePreprocess && kCullMode != 4) {
+  } else if (apObject->flag(26) && !bIgnorePreprocess && kCullMode != ::BSCullingProcess::BSCP_CULL_FORCEMULTIBOUNDSNOUPDATE) {
     if (!apObject->flag(39)) {
       apObject->methods->OnVisible(apObject, this);
       if (bUpdateAccumulateFlag)
         apObject->accumulated(true);
     } else if (bUpdateAccumulateFlag)
       apObject->accumulated(false);
-  } else if (pCompoundFrustum && pCompoundFrustum->iFreeOp && kCullMode != 3) {
+  } else if (pCompoundFrustum && pCompoundFrustum->iFreeOp && kCullMode != ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS) {
     if (!apObject->flag(11)) {
       int puisaveActive[256];
       BSCompoundFrustum_GetActivePlaneState(pCompoundFrustum, puisaveActive, 256);

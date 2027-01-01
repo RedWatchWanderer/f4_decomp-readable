@@ -352,10 +352,10 @@ private:
 void BGSMusicType::DoPlay()
 {
     BSScrapArray<unsigned int> candidateIndexA;
-    if (eTypeStatus == 2) {
+    if (eTypeStatus == BSIMusicTrack::MS_PAUSED) {
         if (uiCurrTrackIndex < Tracks.size)
             Tracks[uiCurrTrackIndex]->DoPlay();
-        eTypeStatus = 1;
+        eTypeStatus = BSIMusicTrack::MS_PLAYING;
         return;
     }
     if (GetCycleTracks()) {
@@ -375,20 +375,20 @@ void BGSMusicType::DoPlay()
             if (bFound) {
                 if (uiCurrTrackIndex < Tracks.size)
                     Tracks[uiCurrTrackIndex]->DoPlay();
-                eTypeStatus = 1;
+                eTypeStatus = BSIMusicTrack::MS_PLAYING;
                 return;
             }
         }
-        eTypeStatus = 4;
+        eTypeStatus = BSIMusicTrack::MS_FINISHED;
         return;
     }
     if (BGSMusicUtil::PickRandomTrack(uiCurrTrackIndex, Tracks, Tracks.size > 1, uiCurrTrackIndex)
         || (uiCurrTrackIndex < Tracks.size && Tracks[uiCurrTrackIndex]->TestCanPlay())) {
         if (uiCurrTrackIndex < Tracks.size)
             Tracks[uiCurrTrackIndex]->DoPlay();
-        eTypeStatus = 1;
+        eTypeStatus = BSIMusicTrack::MS_PLAYING;
     } else {
-        eTypeStatus = 4;
+        eTypeStatus = BSIMusicTrack::MS_FINISHED;
     }
 }
 }   // namespace ns_BGSMusicType_DoPlay

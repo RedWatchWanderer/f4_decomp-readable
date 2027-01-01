@@ -132,7 +132,7 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
   static_assert(offsetof(BSOcclusionBox, kCullResult) == 0x50, "culling");
   static_assert(offsetof(BSOcclusionBox, kCachedVertices) == 0x150, "vertices");
   bool bret = true;
-  if (kCullResult == 0) {
+  if (kCullResult == BSMultiBoundShape::BS_CULL_UNTESTED) {
     const NiPoint3 &kviewpos = aCamera.m_kWorld.m_Translate;
     UpdateVertices();
     ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
@@ -206,7 +206,7 @@ bool BSOcclusionBox::UpdateFrustumPlanes(const NiCamera &aCamera) {
     }
     pHeap->Deallocate(pPoints);
     bret = UpdateForViewPlanes(kviewpos);
-  } else if (kCullResult != 1) {
+  } else if (kCullResult != BSMultiBoundShape::BS_CULL_VISIBLE) {
     bret = false;
   }
   return bret;

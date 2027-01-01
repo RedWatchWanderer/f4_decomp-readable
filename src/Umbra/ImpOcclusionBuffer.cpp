@@ -15,6 +15,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "shared/Point3.h"
+#include "enums/Umbra_OcclusionBuffer_ErrorCode.h"
 
 // @f4 0x1428a78d0
 void UmbraMatrix4x4SetIdentity(float* matrix);
@@ -144,15 +145,15 @@ int32_t Umbra_ImpOcclusionBuffer_dumpFloat(void* context, void* data);
 // Validates a 64x64 block image and decodes it by format.
 int32_t Umbra_ImpOcclusionBuffer_dumpDebugBuffer(void* context, void* data, const ImageHeader* header) {
     if (!data) {
-        return 4;
+        return Umbra::OcclusionBuffer_ErrorCode::ERROR_INVALID_POINTER;
     }
     if (header->width != 64 || header->height != 64) {
-        return 1;
+        return Umbra::OcclusionBuffer_ErrorCode::ERROR_INVALID_DIMENSIONS;
     }
     uint32_t format = header->format;
     int32_t bits = static_cast<uint8_t>(format) * 64;
     if (header->size < (bits + 7) / 8) {
-        return 2;
+        return Umbra::OcclusionBuffer_ErrorCode::ERROR_INVALID_STRIDE;
     }
     switch (format) {
     case 8:
@@ -160,7 +161,7 @@ int32_t Umbra_ImpOcclusionBuffer_dumpDebugBuffer(void* context, void* data, cons
     case 0x120:
         return Umbra_ImpOcclusionBuffer_dumpFloat(context, data);
     default:
-        return 3;
+        return Umbra::OcclusionBuffer_ErrorCode::ERROR_INVALID_FORMAT;
     }
 }
 

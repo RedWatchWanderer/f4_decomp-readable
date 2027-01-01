@@ -11,6 +11,7 @@
 #include "types/BGSGodRays.h"
 #include "types/CellHfCollision.h"
 #include "types/SeenData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14007f070  shared/extradata/ExtraDataCell.cpp:23
 namespace ns_ExtraCell3D_ctor {
@@ -343,7 +344,7 @@ struct ExtraCellWaterType {
 ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
     self->pNext = 0;
     self->vfptr = (void*)ExtraCellWaterType_vftable;
-    self->cEtype = 3;
+    self->cEtype = EXTRA_WATERTYPE;
     self->usFlags = 0;
     self->pWater = 0;
     return self;
@@ -473,7 +474,7 @@ struct ExtraCellGodRays : BSExtraData {
 
 ExtraCellGodRays* ExtraCellGodRays_ctor(ExtraCellGodRays* self, uint64_t apGodRays)
 {
-    self->cEtype = 0x76;
+    self->cEtype = EXTRA_GOD_RAYS;
     self->pGodRays = apGodRays;
     self->pNext = nullptr;
     self->usFlags = 0;

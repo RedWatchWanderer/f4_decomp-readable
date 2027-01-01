@@ -17,6 +17,14 @@ struct hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
+    // src: PC_PDB_2019
+    enum CloneState
+    {
+        CLONE_STATE_DEFAULT,
+        CLONE_STATE_TEMPLATE,
+        CLONE_STATE_CLONE,
+    };
+
     virtual ~hkbNode();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

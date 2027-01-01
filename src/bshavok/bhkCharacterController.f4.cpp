@@ -23,6 +23,8 @@
 #include "shared/CFilter.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/SetEntry.h"
+#include "types/hknpCharacterState.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141d96170  bshavok/bhkCharacterController.cpp:587
 #pragma push_macro("g_vectorfConstants")
@@ -249,19 +251,19 @@ bhkCharacterControllerCinfo::bhkCharacterControllerCinfo(bool abDefaultStates, b
             // Registration retains each state; this pointer owns the initial reference.
             hkRefPtr<bhkCharacterState> state;
             state.setAndDontIncrementRefCount(new bhkCharacterStateOnGround);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(0));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_ON_GROUND));
             state.setAndDontIncrementRefCount(new bhkCharacterStateSwimming);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(5));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_USER_STATE_0));
             state.setAndDontIncrementRefCount(new bhkCharacterStateJumping);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(1));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_JUMPING));
             state.setAndDontIncrementRefCount(new bhkCharacterStateInAir);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(2));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_IN_AIR));
             state.setAndDontIncrementRefCount(new bhkCharacterStateClimbing);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(3));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_CLIMBING));
             state.setAndDontIncrementRefCount(new bhkCharacterStateFlying);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(4));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_FLYING));
             state.setAndDontIncrementRefCount(new bhkCharacterStateFloating);
-            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(6));
+            bhkCharacterControllerCinfo_pDefaultManager->registerState(state.val(), static_cast<hknpCharacterState::hknpCharacterStateType>(::hknpCharacterState::HK_CHARACTER_USER_STATE_1));
         }
         SetManager(bhkCharacterControllerCinfo_pDefaultManager);
     }
@@ -677,7 +679,7 @@ struct hknpCollisionResult
 
     void reset()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();

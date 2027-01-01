@@ -356,7 +356,7 @@ void BGSSceneActionPlayerDialogue::EndAction(BGSScene *apParentScene) {
     bActionComplete = true;
   bActive = false;
   iFlags &= ~0x6004000u;
-  ePlayerInput = 4;
+  ePlayerInput = SAPR_NONE;
   MenuTopicManager_StopCamera(BSTSingletonSDMBase_pinstanceS_MenuTopicManager);
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_EndAction
@@ -434,7 +434,7 @@ inline bool TestBit(unsigned int auiFlags, unsigned int auiBit) {
     return (auiFlags >> auiBit) & 1;
 }
 inline Actor *AsActor(TESObjectREFR *apRef) {
-    return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
 }
 
 inline ObjectRefHandle AsRefHandle(const ActorHandle &handle) {
@@ -684,7 +684,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
             }
             Actor *pspeakerActor = AsActor(spspeaker);
             if (!TestFlag(25)) {
-                if (ePlayerInput == 4) {
+                if (ePlayerInput == SAPR_NONE) {
                     if (!V(spspeaker)->IsTalking()) {
                         AIProcess_ModAwarePlayerTimer(pPlayer_2->pCurrentProcess, -1.0f * appTimer_fDelta);
                         if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bCanSkip)
@@ -726,7 +726,7 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                         pinfo = BGSSceneActionPlayerDialogue_GetCurrentTopicInfo(this, apParentScene, spref, SAPR_NONE);
                     if (pinfo) {
                         if (TESTopicInfo_GetChallengeLevel(pinfo)) {
-                            if (TESTopicInfo_GetSuccessLevel(pinfo) == -1) {
+                            if (TESTopicInfo_GetSuccessLevel(pinfo) == CC_SUCCESS_NONE) {
                                 if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSpeechChallengeAlwaysSucceed)
                                     TESTopicInfo_SetSuccessLevel(pinfo, CC_SUCCESS_SUCCEED);
                                 else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSpeechChallengeAlwaysFail)
@@ -848,16 +848,16 @@ void BGSSceneActionPlayerDialogue::UpdateAction(BGSScene *apParentScene) {
                 } else if (pTopic && pspeakerActor && !TestFlag(26) &&
                            VoicePercentAbove(pPlayer_2, fAIPercentVoicePlayListenIdle_uValue_str)) {
                     switch (ePlayerInput) {
-                    case 0:
+                    case SAPR_POSITIVE:
                         PlayResponseIdle(pspeakerActor, 0x55);
                         break;
-                    case 1:
+                    case SAPR_NEGATIVE:
                         PlayResponseIdle(pspeakerActor, 0x56);
                         break;
-                    case 2:
+                    case SAPR_NEUTRAL:
                         PlayResponseIdle(pspeakerActor, 0x58);
                         break;
-                    case 3:
+                    case SAPR_QUESTION:
                         PlayResponseIdle(pspeakerActor, 0x57);
                         break;
                     }

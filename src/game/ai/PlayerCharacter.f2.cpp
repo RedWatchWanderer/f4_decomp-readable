@@ -226,7 +226,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
     if (!bPlayDialogueRotationsS_uValue_str || pSpeaker == nullptr || pSpeaker == TESObjectREFR_pPlayerRefr)
         return;
 
-    TESObjectREFR* pDialogueActor = pSpeaker->cFormType == 0x41 ? pSpeaker : nullptr;
+    TESObjectREFR* pDialogueActor = pSpeaker->cFormType == ACHR_ID ? pSpeaker : nullptr;
 
     if (pDialogueActor == nullptr && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         return;
@@ -289,7 +289,7 @@ void PlayerCharacter::StartDialogueRotation(TESObjectREFR* apRef, bool abForce)
             targetRotation.x = fZAngle;
         }
 
-        TESObjectREFR* pFurniture = pSpeaker->cFormType == 0x41 ? pSpeaker : nullptr;
+        TESObjectREFR* pFurniture = pSpeaker->cFormType == ACHR_ID ? pSpeaker : nullptr;
         if (pFurniture != nullptr && GetSitSleepState(&((PlayerCharacter*)pFurniture)->kActorState) != 0)
             fPitch += fDialogueRotationPitchOffsetFurniture_uValue_str;
         else

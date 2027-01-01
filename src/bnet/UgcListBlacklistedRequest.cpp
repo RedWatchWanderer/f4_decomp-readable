@@ -1,6 +1,7 @@
 // Functions of bnet/UgcListBlacklistedRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14263b390
 namespace ns_bnet_UgcListBlacklistedRequest_ctor {
@@ -70,7 +71,7 @@ namespace bnet
     };
 
     UgcListBlacklistedRequest::UgcListBlacklistedRequest(const Session* apSession, const BlacklistCallback& akCallback) :
-        HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16(6, apSession, BuildUrl(apSession, GetCurrentPlatform()).c_str(), 0, akCallback, false)
+        HttpRequestBlacklist_bnet_HttpRequest_ctor_10_16(::bnet::Ugc, apSession, BuildUrl(apSession, GetCurrentPlatform()).c_str(), 0, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETKey(this);
         bnet_BaseHttpRequest_AddFingerprint(this);

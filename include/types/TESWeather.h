@@ -22,6 +22,16 @@ class TESObjectSTAT;
 class TESWeather : public TESForm
 {
 public:
+    // src: PC_PDB_2019
+    enum SoundType
+    {
+        WST_DEFAULT,
+        WST_PRECIP,
+        WST_WIND,
+        WST_THUNDER,
+        WST_COUNT,
+    };
+
     virtual ~TESWeather();
     MagicItem *CheckApplySpell(int, float) const;
     TESImageSpace *GetImageSpace(unsigned int) const;

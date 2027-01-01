@@ -25,6 +25,7 @@
 #include "types/BGSScene.h"
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
 
 // @f4 0x14059b9a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionPackage_lambda_3917b636_operator_call {
@@ -246,7 +247,7 @@ void BGSSceneActionPackage::InitItem(BGSScene* apParentScene)
         TESForm::AddCompileIndex(iid, apParentScene->GetFile(-1));
         if (iid) {
             TESForm* form = TESForm_GetFormByNumericID(iid);
-            if (form && form->m_formType == 0x52 && ((TESPackage*)form)->TESPackage_QInterruptOverrideType() != 4)
+            if (form && form->m_formType == 0x52 && ((TESPackage*)form)->TESPackage_QInterruptOverrideType() != PIO_COMBAT)
                 m_packages.data_()[i] = (TESPackage*)form;
             else
                 iid = 0;

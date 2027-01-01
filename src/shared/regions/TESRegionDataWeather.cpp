@@ -9,6 +9,7 @@
 #include "types/TESWeatherList.h"
 #include "types/WeatherEntry.h"
 #include "types/TESRegionData.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x140290900  shared/regions/TESRegionDataWeather.cpp:24
 namespace ns_TESRegionDataWeather_ctor {
@@ -129,7 +130,7 @@ class TESRegionDataWeather;
 
 unsigned int TESRegionDataWeather_GetID(const TESRegionDataWeather*)
 {
-    return 0x3u;
+    return REGION_DATA_WEATHER_ID;
 }
 
 // @f4 0x140290a30  shared/regions/TESRegionDataWeather.cpp:84

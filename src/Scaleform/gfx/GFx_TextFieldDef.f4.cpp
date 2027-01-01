@@ -1,5 +1,6 @@
 // Functions of Scaleform/gfx/GFx_TextFieldDef in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
 
 // @f4 0x1422f7a60  Scaleform/gfx/GFx_TextFieldDef.cpp:288
 namespace ns_Scaleform_GFx_GFx_CSMTextSettings {
@@ -83,10 +84,10 @@ public:
   Resource *pResource;
   ResourceHandle() : HType(0), pResource(0) {}
   ~ResourceHandle() {
-    if (HType == 0 && pResource)
+    if (HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer && pResource)
       pResource->Release();
   }
-  Resource *GetResourcePtr() const { return HType == 0 ? pResource : 0; }
+  Resource *GetResourcePtr() const { return HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer ? pResource : 0; }
 };
 class MovieDataDef {
 public:

@@ -57,7 +57,7 @@ public:
         RefCountBaseGC* o;
         switch (GetKind())
         {
-        case 10: ((ASStringNode*)V1)->AddRef(); return;
+        case Scaleform::GFx::AS3::Value::kString: ((ASStringNode*)V1)->AddRef(); return;
         case 11: case 12: case 13: case 14: case 15: o = (RefCountBaseGC*)V1; break;
         case 16: case 17: o = (RefCountBaseGC*)V2; break;
         default: return;

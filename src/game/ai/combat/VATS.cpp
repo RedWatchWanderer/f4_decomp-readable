@@ -69,6 +69,9 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BSPathingRequest.h"
 #include "types/TESActionData.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x140fdf760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -810,7 +813,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
         form = lookup.form;
     }
     if (aeAction == ActionPoints::ACTION_COUNT)
-        aeAction = MapCategoryToGroup(form ? form->category : 12);
+        aeAction = MapCategoryToGroup(form ? form->category : WEAPON_TYPE_COUNT);
     eAction = aeAction;
     hTarget = *ahTarget;
     uint8_t* f = &flags121;
@@ -1535,7 +1538,7 @@ uint32_t RequestQueue::GetFrontRequestId()
             front = requests[0];
         found = front.ptr != 0;
     }
-    return found ? front.ptr->id : 0xffffffff;
+    return found ? front.ptr->id : BGSBodyPartDefs::LIMB_NONE;
 }
 }   // namespace ns_VATS_GetTargetLimb
 
@@ -2784,7 +2787,7 @@ uint32_t VATS_ProcessEvent(SceneObserver* observer, Reference* const& loadedRefe
             VATSCameraContext_StartCameraImagespaceMod(observer->controller);
         }
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140fe5c40  game/ai/combat/VATS.cpp:3066
@@ -7030,7 +7033,7 @@ void VATSCameraContext::ClearContext()
     bHasHitCamera = false;
     bDynamicCameraTimes = false;
     bCameraPathFinished = true;
-    eCameraAction = (BGSCameraShot::CAM_ACTION)0;
+    eCameraAction = (BGSCameraShot::CAM_ACTION)::BGSCameraShot::CA_SHOOT;
     if (pImagespaceMod)
         ImageSpaceModifierInstance::Stop(pImagespaceMod);
     pImagespaceMod = 0;

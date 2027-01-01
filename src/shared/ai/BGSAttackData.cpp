@@ -683,7 +683,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
     case CHUNK_ATKR: {
         uint32_t uidefaultDataRaceID = 0;
         apFile->TESFile_GetChunkData_uint(&uidefaultDataRaceID, sizeof(uidefaultDataRaceID));
-        if (apOwner && apOwner->cFormType != 0x11)
+        if (apOwner && apOwner->cFormType != RACE_ID)
             pDefaultDataRace = (TESRace*)(uintptr_t)uidefaultDataRaceID;
         break;
     }
@@ -715,7 +715,7 @@ extern "C" int BGSAttackDataMap_CheckAttackEvent(const char* apEvent)
     if (_strnicmp(apEvent, "melee", 5) == 0) {
         return BGSAttackDataMap::ATTACK;
     }
-    return _strnicmp(apEvent, "syncAttack", 10) == 0 ? 5 : 0;
+    return _strnicmp(apEvent, "syncAttack", 10) == 0 ? BGSAttackDataMap::SYNC_ATTACK : BGSAttackDataMap::NONE;
 }
 }   // namespace ns_BGSAttackDataMap_CheckAttackEvent
 

@@ -11,6 +11,7 @@
 #include "types/BSPathingGoal.h"
 #include "types/BSPathingStart.h"
 #include "types/BSPathingNode.h"
+#include "shared/CombatPathBuilder.h"
 
 // @f4 0x1411e4540  game/ai/combat/CombatPathBuilder.cpp:472
 namespace ns_CombatPathBuilder_FinishPath {
@@ -427,9 +428,9 @@ void CombatPathBuilderOpen::ConstructDetailedPath() {
         }
     }
     if (success)
-        eState = 4;
+        eState = ::CombatPathBuilder::SUCCESS;
     else
-        eState = uiStage == 1 ? 2 : 5;
+        eState = uiStage == 1 ? ::CombatPathBuilder::RETRYING : ::CombatPathBuilder::FAILURE;
 }
 }   // namespace ns_CombatPathBuilderOpen_ConstructDetailedPath
 

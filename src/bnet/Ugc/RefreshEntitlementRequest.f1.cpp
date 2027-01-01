@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "shared/Params.h"
+#include "enums/bnet_HttpMethod.h"
 
 // @f4 0x14263fab0
 // src: PC_PDB_2019 0x14260aed0
@@ -70,7 +71,7 @@ extern unsigned char bnet_Ugc_RefreshEntitlementRequest_vftable[];
 bnet::Ugc::RefreshEntitlementRequest::RefreshEntitlementRequest(
     const void* user, const void* global, ArrayView products, const void* callback)
     : UnwindBase(),
-      _bnet_HttpRequest_ctor_bnet_std(6, global, "/ugc-content/refresh-entitlement", 2, callback, false)
+      _bnet_HttpRequest_ctor_bnet_std(6, global, "/ugc-content/refresh-entitlement", bnet::Put, callback, false)
 {
     *(void**)this = bnet_Ugc_RefreshEntitlementRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);

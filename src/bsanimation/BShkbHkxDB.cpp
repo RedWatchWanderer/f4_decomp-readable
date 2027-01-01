@@ -6096,7 +6096,7 @@ uint32_t BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(uin
 uint32_t BSResource_EntryDB_BShkbHkxDB_DBTraits_Request_ID(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
     uint32_t eresult = BSResource_EntryDBBase_Request_BShkbHkxDB_char_ID_BSAnimationDBData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (eresult == 6)
+    if (eresult == BSResource::EC_BUSY)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }

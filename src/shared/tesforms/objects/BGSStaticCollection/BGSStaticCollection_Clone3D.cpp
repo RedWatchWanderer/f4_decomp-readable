@@ -6,6 +6,7 @@
 #include <math.h>
 #include <new>
 #include "types/BGSMaterialSwap.h"
+#include "enums/BSResource.h"
 
 class NiCloningProcess;
 class NiObject : public NiRefObject {
@@ -191,7 +192,7 @@ void BGSStaticCollection::Clone3D(TESObjectREFR *apRequester,
   float scale = TESObjectREFR_GetScale(apRequester);
   if ((!bUsePreCreatedSCOL_uValue_str ||
        BSModelDB_Demand_BSResource(BGSModelMaterialSwap::GetModel(), hmodel,
-                     ModelArgs(TES_GetLODMult(this))) == 1) &&
+                     ModelArgs(TES_GetLODMult(this))) == BSResource::EC_NOT_EXIST) &&
       BGSStaticCollection_GetOrCreateBaseModel(this, hmodel, bCombineStaticCollectionArtOnClone_uValue_str, false) && scale == 1.0f &&
       !pSwapForm && !ExtraDataList_GetMaterialSwap(apRequester->spExtraList.pPtr)) {
     arsp3d = hmodel.entry->model;

@@ -40,6 +40,7 @@
 #include "types/TESModel.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404ac700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -469,7 +470,7 @@ struct ImpactDataPair
 bool BGSImpactDataSet::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    if (apFile->GetTESForm() != 0x68) {
+    if (apFile->GetTESForm() != IPDS_ID) {
         outer.Restore();
         return false;
     }
@@ -1056,7 +1057,7 @@ int ImpactDataSetUtilFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && ImpactDataSetUtilFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && ImpactDataSetUtilFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -2652,7 +2653,7 @@ enum class ENUM_FORM_ID;
 // src: BGSImpactDataSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSImpactDataSetFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x68);
+    return static_cast<ENUM_FORM_ID>(IPDS_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_GetFormID
 
@@ -2714,7 +2715,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSImpactDataSet factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSImpactDataSetFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_GetObjectCategory
 

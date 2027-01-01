@@ -8,6 +8,7 @@
 #include <new>
 #include "types/ScrapHeap.h"
 #include "types/BSNavmeshInfo.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x142514040  bspathfinding/BSNavmeshInfoMap.cpp:29
 namespace ns_BSNavmeshInfoMap_ctor {
@@ -531,7 +532,7 @@ extern "C" void BSTList_BSNavmeshInfo_BSTListScrapAllocator_RemoveFirst(List* se
 // Returns a null value for this interface slot.
 int FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_TraverseDoor()
 {
-    return 0;
+    return BSContainer::Stop;
 }
 
 // @f4 0x142514f90  bspathfinding/BSNavmeshInfoMap.cpp:173

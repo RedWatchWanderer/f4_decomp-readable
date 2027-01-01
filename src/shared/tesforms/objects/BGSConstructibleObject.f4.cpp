@@ -5,6 +5,8 @@
 #include "shared/FormFactoryBase.h"
 #include "BSReadWriteLock.h"
 #include "types/BGSInventoryItem.h"
+#include "enums/BSContainer.h"
+#include "types/BGSKeyword.h"
 
 // @f4 0x1402e8810  shared/tesforms/objects/BGSConstructibleObject.cpp:503
 namespace ns_ListHasItem {
@@ -139,7 +141,7 @@ static __forceinline void Scan(BGSInventoryList &list, ComponentFinder &invfunc,
   BGSInventoryItem *end = l->end();
   if (it != end) {
     for (; it != end; ++it) {
-      if (ComponentFinder_operator_call(&invfunc, *it) != 1)
+      if (ComponentFinder_operator_call(&invfunc, *it) != BSContainer::Continue)
         break;
     }
     needed = invfunc.needed;
@@ -354,7 +356,7 @@ void BGSTypedKeywordValueArray<9>::LoadData(TESFile* apFile, TESForm* apOwner) {
             TypedKeywordValue* pDst = &pArray[i];
             BGSKeyword* pKw = ResolveKeyword(pIDs[i], apOwner);
             if (pKw) {
-                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(9));
+                pDst->usKeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pKw, static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter));
             }
         }
     }

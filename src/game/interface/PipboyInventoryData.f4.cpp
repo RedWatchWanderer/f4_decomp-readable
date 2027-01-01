@@ -879,8 +879,8 @@ int PipboyInventoryData_GetItemIconID(TESForm* apForm, Stack* apStack)
     int result = 0x3b;
     if (apForm) {
         switch (apForm->cFormType) {
-        case 0x2b: {
-            WeaponForm* weapon = apForm->cFormType == 0x2b ? static_cast<WeaponForm*>(apForm) : 0;
+        case WEAP_ID: {
+            WeaponForm* weapon = apForm->cFormType == WEAP_ID ? static_cast<WeaponForm*>(apForm) : 0;
             ObjectInstance itemInstance = BGSObjectInstance_ctor_TESForm(weapon, apStack ? ExtraDataList_GetInstanceData(apStack->spExtra) : 0);
             ObjectInstance weapInstance = BGSObjectInstance_ctor_TESForm(itemInstance.object, itemInstance.data.ptr);
             TBO_InstanceData* data = weapInstance.data.ptr;
@@ -962,8 +962,8 @@ int PipboyInventoryData_GetItemIconID(TESForm* apForm, Stack* apStack)
                 result = weapon->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC28, data) ? 0x1e : 2;
             break;
         }
-        case 0x1d: {
-            ArmorForm* armor = apForm->cFormType == 0x1d ? static_cast<ArmorForm*>(apForm) : 0;
+        case ARMO_ID: {
+            ArmorForm* armor = apForm->cFormType == ARMO_ID ? static_cast<ArmorForm*>(apForm) : 0;
             if (armor->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC58))
                 result = 0x2c;
             else if (armor->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC60))
@@ -972,11 +972,11 @@ int PipboyInventoryData_GetItemIconID(TESForm* apForm, Stack* apStack)
                 result = armor->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC68) ? 0x2f : 0x2b;
             break;
         }
-        case 0x44:
+        case PGRE_ID:
             result = 0x1e;
             break;
-        case 0x30: {
-            AlchemyForm* alch = apForm->cFormType == 0x30 ? static_cast<AlchemyForm*>(apForm) : 0;
+        case ALCH_ID: {
+            AlchemyForm* alch = apForm->cFormType == ALCH_ID ? static_cast<AlchemyForm*>(apForm) : 0;
             if (apForm == SuperStimpakObject_pForm || apForm == StimpakObject_pForm)
                 result = 0x37;
             else if (apForm == StealthBoyObject_pForm)
@@ -1001,14 +1001,14 @@ int PipboyInventoryData_GetItemIconID(TESForm* apForm, Stack* apStack)
                 result = alch->HasKeyword(HardcoreAdrenalineEffectKeyword_DO_pForm) ? 0x31 : 0x36;
             break;
         }
-        case 0x1e:
+        case BOOK_ID:
             result = 0x2e;
             break;
-        case 0x2c:
+        case AMMO_ID:
             result = 0x30;
             break;
-        case 0x23: {
-            MiscForm* misc = apForm->cFormType == 0x23 ? static_cast<MiscForm*>(apForm) : 0;
+        case MISC_ID: {
+            MiscForm* misc = apForm->cFormType == MISC_ID ? static_cast<MiscForm*>(apForm) : 0;
             if (misc->HasKeyword(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->kwC48))
                 result = 0x29;
             break;

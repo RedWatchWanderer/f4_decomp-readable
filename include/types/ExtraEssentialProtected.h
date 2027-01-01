@@ -10,6 +10,14 @@ class BGSSaveFormBuffer;
 class ExtraEssentialProtected : public BSExtraData
 {
 public:
+    // src: PC_PDB_2019
+    enum Status : char
+    {
+        OVERRIDE_NONE,
+        OVERRIDE_TRUE,
+        OVERRIDE_FALSE,
+    };
+
     virtual ~ExtraEssentialProtected();
     void SaveGame(BGSSaveFormBuffer *) const;
     void LoadGame(BGSLoadFormBuffer *);

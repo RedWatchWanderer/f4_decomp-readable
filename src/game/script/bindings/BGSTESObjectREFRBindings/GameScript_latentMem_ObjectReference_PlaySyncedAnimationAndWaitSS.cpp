@@ -10,6 +10,7 @@
 #include "BSScript_ErrorLogger.h"
 #include <new>
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 class IAnimationGraphManagerHolder {
 public:
@@ -130,9 +131,9 @@ bool latentMem_ObjectReference_PlaySyncedAnimationAndWaitSS(BSScript::IVirtualMa
     bool breturnNow = true;
     if (arg3) {
         // Form type 0x41 identifies an Actor.
-        TESObjectREFR* pSelfActor = pSelf->cFormType == 0x41 ? pSelf : 0;
+        TESObjectREFR* pSelfActor = pSelf->cFormType == ACHR_ID ? pSelf : 0;
         if (!pSelfActor) {
-            TESObjectREFR* pOtherActor = arg3->cFormType == 0x41 ? arg3 : 0;
+            TESObjectREFR* pOtherActor = arg3->cFormType == ACHR_ID ? arg3 : 0;
             if (!pOtherActor) {
                 bool bplaying1 = pSelf->NotifyAnimationGraphImpl(sanim1);
                 bool bplaying2 = arg3->NotifyAnimationGraphImpl(sanim2);
@@ -180,7 +181,7 @@ bool latentMem_ObjectReference_PlaySyncedAnimationAndWaitSS(BSScript::IVirtualMa
         // Raw type 5 is the Papyrus Boolean type.
         kType.uiUnknown00 = static_cast<BSScript::TypeInfo::RawType>(5);
         BSScript::Variable kresult = { kType, 0 };
-        if (kresult.VarType.GetRawType() == static_cast<BSScript::TypeInfo::RawType>(5))
+        if (kresult.VarType.GetRawType() == BSScript::TypeInfo_RawType::BOOL)
             kresult.uiValue = bresult ? 1 : 0;
         apVM->ReturnFromLatent(auiStackID, kresult);
     }

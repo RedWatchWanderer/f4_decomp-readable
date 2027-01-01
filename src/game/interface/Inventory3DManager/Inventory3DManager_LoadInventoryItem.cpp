@@ -12,6 +12,7 @@
 #include "NiTransform.h"
 #include "OBJ_REFR.h"
 #include "shared/NiQuaternion.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 class TESBoundObject;
 extern __declspec(thread) uint32_t etMemContextS;
 class MemoryContextScope
@@ -404,14 +405,14 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
             std::hash<std::string> hashCharFn;
             if (pTempRef)
             {
-                BSExtraData* pExtra = pTempRef->spExtraList->GetExtraData(0x35);
+                BSExtraData* pExtra = pTempRef->spExtraList->GetExtraData(EXTRA_OBJECTINSTANCE);
                 if (pExtra)
                 {
                     ModNameHasher hashMod = {itemHash, hashCharFn};
                     ForEachMod(pExtra, hashMod);
                 }
             }
-            if (bound->cFormType == 0x2c && aCount > 1)
+            if (bound->cFormType == AMMO_ID && aCount > 1)
                 itemHash -= 0x52d53588154d62edui64;
             BSTArray<LoadedInventoryModel, BSTArrayHeapAllocator>& models = LoadedModelsA;
             const int iFound = Find(models, [=](const LoadedInventoryModel& rEntry) {

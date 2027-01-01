@@ -9,6 +9,7 @@
 #include "BSHandleRefObject.h"
 #include "types/ActorPackageData.h"
 #include "types/CachedValues.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140e2bcb0  game/ai/AIProcess.cpp:2388
 class TESPackage;
@@ -190,7 +191,7 @@ public:
 
 inline Actor* AsActor(TESForm* apForm)
 {
-    return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : 0;
+    return apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : 0;
 }
 
 class ActorPackage

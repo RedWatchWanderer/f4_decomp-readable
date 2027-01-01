@@ -9,6 +9,13 @@ class hkClass;
 class hkRefCountedProperties
 {
 public:
+    // src: PC_PDB_2019
+    enum ReferenceCountHandling
+    {
+        REFERENCE_COUNT_INCREMENT,
+        REFERENCE_COUNT_IGNORE,
+    };
+
     void addProperty(unsigned short, hkReferencedObject *);
     void removeProperty(unsigned short);
     hkReferencedObject *accessProperty(unsigned short) const;

@@ -10,6 +10,7 @@
 #include "shared/SettingLifetime.h"
 #include "types/BSLog.h"
 #include "enums/BSPlatform.h"
+#include "enums/bnet_EventLogType_Environment.h"
 
 // @f4 0x1425c3190  bsplatform/BSBNetLogger.cpp:153
 namespace ns_BSPlatform_BSBNetLogger_GetCurrentTimestamp {
@@ -560,7 +561,7 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
           "null, \"server_source\": null, \"server_version\": null, "
           "\"game_version\": \"%s\", \"timestamp\": %I64i, \"timestamp_ms\": "
           "%I64i, \"session_id\": %s }",
-          eventType, productId, bnet_EventLogType_EnvironmentEnumToString(production ? 1 : 0),
+          eventType, productId, bnet_EventLogType_EnvironmentEnumToString(production ? bnet::EventLogType::LIVE : bnet::EventLogType::DEV),
           BSPlatform_QBizIntPlatformId(), "1.10.163.0", (iTimestamp / 1000), milliseconds, szSessionId);
       const char * data;
       auto t1 = aEventInfo.payload;

@@ -109,6 +109,8 @@
 #include "types/CombatController.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatNavmeshSearch.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141107520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorFindAttackLocation_lambda_3917b636_operator_call {
@@ -521,7 +523,7 @@ void CombatPathingGoalPolicyFindAttackLocation::Setup(CombatNavmeshSearch *apSea
     opponent.assign(resolved.actor);
   }
   if (!owner.actor) {
-    apSearch->eState = 2;
+    apSearch->eState = ::CombatNavmeshSearch::FAILED;
   } else {
     AimQuery query = {0, 0};
     if (!owner.actor->Actor_GetStanceLocationOffset(0, query, LOSLocationOffset)) {
@@ -781,7 +783,7 @@ bool CombatBehaviorContextFindAttackLocation_CheckTargetVisible();
 void CombatBehaviorFindAllyAttackLocation::Update()
 {
     spPath->Update();
-    if (spPath->eState == 6)
+    if (spPath->eState == ::CombatPath::FAILED)
     {
         CombatController* controller = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(controller, true);
@@ -895,7 +897,7 @@ bool CombatBehaviorContextFindAttackLocation_CheckTargetVisible();
 void CombatBehaviorFindHoldPositionAttackLocation::Update()
 {
     spPath->Update();
-    if (spPath->eState == 6)
+    if (spPath->eState == ::CombatPath::FAILED)
     {
         CombatController* controller = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(controller, true);
@@ -14676,7 +14678,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_03c43929(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_03c43929(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -14924,7 +14926,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_03c43929(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_03c43929(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -15589,7 +15591,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatBeh
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -15626,7 +15628,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatBehaviorFi
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -15663,7 +15665,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -15700,7 +15702,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);

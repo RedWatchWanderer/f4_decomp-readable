@@ -473,7 +473,7 @@ void hkbAttachmentModifier::attach(const hkbContext &context) {
       return;
     }
     lockPhysics(physics);
-    if (m_attachmentSetup->m_attachmentType == 0) {
+    if (m_attachmentSetup->m_attachmentType == ::hkbAttachmentSetup::ATTACHMENT_TYPE_KEYFRAME_RIGID_BODY) {
       hkbRigidBodySetup::Type oldType = getType(physics, m_attacheeRB);
       if (oldType) {
         m_oldMotionType = (unsigned char)oldType;

@@ -12,6 +12,7 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Act
 
 #include "NiPoint3A.h"
 #include "Actor.h"
+#include "enums/RACE_SIZE.h"
 
 // The movement interface returns a float through its sixth virtual slot.
 struct MovementQueries {
@@ -52,7 +53,7 @@ extern "C" const float fHk2BSScaleSC_Actor;
 // src: PC_PDB_2019 0x140d9c5e0
 bool ApplyCurrent(Actor &actor, float afDeltaTime, const hkVector4f &arLinVel,
                   const hkVector4f &) {
-  float multiplier = AiFormulas_GetWaterKnockdownMult(actor.pRace ? actor.pRace->size : 1);
+  float multiplier = AiFormulas_GetWaterKnockdownMult(actor.pRace ? actor.pRace->size : RACE_SIZE_MEDIUM);
   float threshold = fWaterKnockdownVelocity.uValue.f;
   threshold *= multiplier;
   if (ActorState_DoGetMoveModeBits(&actor, 0x400) || Actor_IsJumping(&actor) ||

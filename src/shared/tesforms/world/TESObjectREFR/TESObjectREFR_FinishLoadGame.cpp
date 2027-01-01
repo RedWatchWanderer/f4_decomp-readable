@@ -12,6 +12,7 @@
 #include "types/NiCamera.h"
 #include "types/NavMeshObstacleManager.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BGSLoadFormBuffer
 {
@@ -197,7 +198,7 @@ static inline const ReferenceMethods& Methods(TESObjectREFR* ref)
 }
 static inline TESObjectREFR* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? ref : 0;
+    return ref->cFormType == ACHR_ID ? ref : 0;
 }
 static inline bool TestFlag(const TESForm* form, unsigned bit)
 {
@@ -335,7 +336,7 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
     {
         if (TestFlag(self, 11) || TestFlag(self, 5))
             Methods(self).Set3D(self, 0, true);
-        else if (!Methods(self).Get3D(self) && self->pParentCell && self->pParentCell->cCellState == 8)
+        else if (!Methods(self).Get3D(self) && self->pParentCell && self->pParentCell->cCellState == TESObjectCELL::CS_ATTACHED)
         {
             ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
             loader->QueueReference(self, TES_GetCellPriority(tes_2, self->pParentCell, 0), true);
@@ -348,10 +349,10 @@ void FinishLoadGame(TESObjectREFR* self, BGSLoadFormBuffer* apLoadGameBuffer)
             IAnimationGraphManagerHolder_RevertAnimationGraphManager(self, true);
     }
 
-    if (self->spExtraList.pPtr->HasExtra(0xc1))
+    if (self->spExtraList.pPtr->HasExtra(EXTRA_CULLED_BONE))
     {
         if (ExtraCulledBones* bones =
-                static_cast<ExtraCulledBones*>(self->spExtraList.pPtr->GetExtraData(0xc1)))
+                static_cast<ExtraCulledBones*>(self->spExtraList.pPtr->GetExtraData(EXTRA_CULLED_BONE)))
         {
             for (auto& bone : *bones)
             {

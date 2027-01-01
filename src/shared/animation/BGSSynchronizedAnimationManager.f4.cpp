@@ -61,6 +61,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSBehaviorGraphModel.h"
 #include "types/BGSAction.h"
+#include "hknpCollisionTypes.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x14080bf60  shared/animation/BGSSynchronizedAnimationManager.cpp:744
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -487,7 +489,7 @@ BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance()
         RefrHandleManager::GetSmartPointer(rhRef, sprefr);
         if (sprefr)
         {
-            Actor* pActor = sprefr->cFormType == 0x41 ? static_cast<Actor*>(sprefr.m_pObject) : 0;   // ACHR
+            Actor* pActor = sprefr->cFormType == ACHR_ID ? static_cast<Actor*>(sprefr.m_pObject) : 0;   // ACHR
             if (pActor)
                 pActor->uiFlags &= ~0x800000;
         }
@@ -500,7 +502,7 @@ BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance()
         RefrHandleManager::GetSmartPointer(CurSceneCharactersA[i].hRef, sprefr);
         if (sprefr)
         {
-            Actor* pActor = sprefr->cFormType == 0x41 ? static_cast<Actor*>(sprefr.m_pObject) : 0;
+            Actor* pActor = sprefr->cFormType == ACHR_ID ? static_cast<Actor*>(sprefr.m_pObject) : 0;
             if (pActor && pActor->IsDead(false))
             {
                 for (uint32_t j = 0; j < CurSceneCharactersA.size && !bFound; ++j)
@@ -515,7 +517,7 @@ BGSSynchronizedAnimationInstance::~BGSSynchronizedAnimationInstance()
         RefrHandleManager::GetSmartPointer(CurSceneCharactersA[i].hRef, sprefr);
         if (sprefr)
         {
-            Actor* pActor = sprefr->cFormType == 0x41 ? static_cast<Actor*>(sprefr.m_pObject) : 0;
+            Actor* pActor = sprefr->cFormType == ACHR_ID ? static_cast<Actor*>(sprefr.m_pObject) : 0;
             if (pActor)
             {
                 if (pActor->nLifeState == 7)
@@ -761,7 +763,7 @@ bool BGSSynchronizedAnimationInstance::AddCharactersToScene() {
     BSPointerHandleManagerInterface<
         TESObjectREFR, HandleManager>::GetSmartPointer(character.hRefr, spref);
     Actor *actor =
-        spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
+        spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
     if (actor) {
       actor->uiFlags |= 1u << 23;
       {
@@ -998,7 +1000,7 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(ObjectRefHandle ahR
                 {
                     NiPointer<TESObjectREFR> sprefr;
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->hRefr, sprefr);
-                    if (sprefr && sprefr->cFormType == 0x41)
+                    if (sprefr && sprefr->cFormType == ACHR_ID)
                         pActorToRevert = reinterpret_cast<Actor*>(sprefr.m_pObject);
                     it->bRemoved = true;
                     it->bNeedsRevert = true;
@@ -2044,7 +2046,7 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
         float ftime;
         if (!((GetAnimTransformForCharacter(pLeadCharacter, animTransform, ftime) || fTotalSyncTime <= 0.1f)
             && ftime + 1.0f >= fTotalSyncTime)) {
-            Actor* pActor = spleadRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spleadRef)) : 0;
+            Actor* pActor = spleadRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spleadRef)) : 0;
             if (pActor)
                 RevertActorForSyncAnim(*pActor);
             pLeadCharacter->bDone = true;
@@ -2062,7 +2064,7 @@ void BGSSynchronizedAnimationInstance::UpdateModelSpace()
                     NiPointer<TESObjectREFR> spRef;
                     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(it->hRefr, spRef);
                     if (spRef) {
-                        Actor* pActor = spRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spRef)) : 0;
+                        Actor* pActor = spRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spRef)) : 0;
                         if (pActor)
                             RevertActorForSyncAnim(*pActor);
                     }
@@ -2341,7 +2343,7 @@ class hknpShape : public hkReferencedObject {
         m_convexRadius = radius;
         m_properties = 0;
         m_numShapeKeyBits = 0;
-        m_dispatchType = 1;
+        m_dispatchType = hknpCollisionDispatchType::CONVEX;
         m_userData = 0;
     }
 };
@@ -2442,7 +2444,7 @@ struct hknpCollisionResult {
     hkPadSpu<unsigned> m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_fraction = 3.40282e38f;
         m_position.setZero();
@@ -2534,7 +2536,7 @@ class BGSSynchronizedAnimationManager {
 };
 
 static __forceinline Actor *AsActor(TESObjectREFR *ref) {
-    return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 
 // src: PC_PDB_2019 0x140810a10
@@ -2894,10 +2896,10 @@ bool BGSSynchronizedAnimationManager::EvaluateAction(BGSActionData &arData,
   arStartedSyncSync = false;
   const BSFixedString &targetEvent = arData.TargetAnimEvent;
   if (targetEvent.QLength()) {
-    Actor *actor = sourceRef->cFormType == 0x41
+    Actor *actor = sourceRef->cFormType == ACHR_ID
                        ? static_cast<Actor *>(sourceRef.m_pObject)
                        : 0;
-    Actor *target = arData.spTargetRef->cFormType == 0x41
+    Actor *target = arData.spTargetRef->cFormType == ACHR_ID
                         ? static_cast<Actor *>(arData.spTargetRef.m_pObject)
                         : 0;
     if (_InterlockedIncrement(&AtomicSyncLock) == 1 && actor && target &&
@@ -3826,7 +3828,7 @@ void BGSSynchronizedAnimationManager::RemoveScenesContainingReference(
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahRef, sprefr);
     if (sprefr)
     {
-        Actor* pactor = (sprefr->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sprefr)) : 0;
+        Actor* pactor = (sprefr->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sprefr)) : 0;
         RemoveAnimationPredicate kPred(ahRef, pactor);
         CurrentSynchAnimA.ConditionalRemove(kPred, false);
     }

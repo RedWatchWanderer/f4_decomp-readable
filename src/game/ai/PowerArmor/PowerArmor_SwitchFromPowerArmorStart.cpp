@@ -11,6 +11,7 @@
 #include "shared/HandleManager.h"
 #include "enums/INPUT_DEVICE_LIGHT_STATE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class Actor;
 class BGSKeyword;
@@ -360,7 +361,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
         TESObjectREFR_SetFirstFreeMarkerReserved(furniture, &arWearer, true);
         TESObjectARMO* armor = PowerArmor_GetPowerArmorArmorObject(arWearer, false);
         ExtraDataList* pframeExtra = PowerArmor_GetInventoryObjectFirstStackExtra(arWearer, armor);
-        BGSObjectInstanceExtra* pframeModExtra = pframeExtra ? ExtraDataList_GetExtraData(pframeExtra, 0x35) : nullptr;
+        BGSObjectInstanceExtra* pframeModExtra = pframeExtra ? ExtraDataList_GetExtraData(pframeExtra, EXTRA_OBJECTINSTANCE) : nullptr;
         if (!pframeModExtra || !BGSObjectInstanceExtra_GetNumMods(pframeModExtra, 0)) {
             TESBoundObject* battery = PowerArmor_GetBatteryObject(*furniture);
             if (battery) {
@@ -373,7 +374,7 @@ void SwitchFromPowerArmorStart(Actor& arWearer)
         }
 
         if (Actor_GetProcessLevel(&arWearer) <= 0 && PowerArmor_bPreloadPAExit_uValue_str && TESObjectREFR_IsCellAttached(&arWearer)
-            && !ExtraDataList_HasExtra(arWearer.spExtraList, 0xce))
+            && !ExtraDataList_HasExtra(arWearer.spExtraList, EXTRA_ANIM_GRAPH_PRELOAD))
             PowerArmor_PreloadSwitchFromPowerArmor(arWearer, *furniture);
 
         if (!createdFurniture) {

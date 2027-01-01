@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "types/NiCamera.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140430ae0  shared/tesforms/world/TESObjectREFR_Animation.cpp:95
 namespace ns_TESObjectREFR_InitAnimation {
@@ -154,7 +155,7 @@ void TESObjectREFR::InitAnimation()
             }
             else
             {
-                TESObjectREFR* actor = (self->cFormType == 0x41) ? self : nullptr;
+                TESObjectREFR* actor = (self->cFormType == ACHR_ID) ? self : nullptr;
                 if (actor == nullptr)
                 {
                     updateData.pCamera = nullptr;

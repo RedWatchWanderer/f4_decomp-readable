@@ -399,13 +399,13 @@ void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handle
         *reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotatePick) {
         float value = apEvent->fXValue;
         LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), value * value * value * fPickRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
-        apEvent->eHandled = 2;
+        apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
         return;
     }
     if (*reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotateLock) {
         LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), apEvent->fXValue);
     }
-    apEvent->eHandled = 2;
+    apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
 }
 }   // namespace ns_LockpickingMenu_HandleEvent_ThumbstickEvent
 
@@ -489,7 +489,7 @@ void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, B
 {
     if (*reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotateLock) {
         LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), apEvent->fValue);
-        apEvent->eHandled = 2;
+        apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
         return;
     }
     if (IMenu_ShouldHandleEvent(handler, apEvent)) {

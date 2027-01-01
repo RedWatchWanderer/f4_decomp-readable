@@ -26,6 +26,7 @@
 #include "BSTEventSink.h"
 #include "types/HUDSubtitleDisplayData.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/HUDColorTypes.h"
 
 // @f4 0x140ad5aa0  game/interface/hud/HUDSubtitleText.cpp:144
 extern "C" void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(void* self, int a, float b);
@@ -44,7 +45,7 @@ struct Cls {
 extern "C" void HUDSubtitleText_SetColor(Cls* self)
 {
     float f = 1.0f;
-    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&self->unk_f8, 2, f);
+    BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(&self->unk_f8, GAMEPLAY_HUD_COLOR, f);
     BSGFxShaderFXTarget_SetUseAlphaForDropshadow(&self->unk_f8, true);
     BSGFxShaderFXTarget_CreateAndSetFiltersToColor_uint(&self->unk_1a8, uSubtitleR_uValue_str, uSubtitleG_uValue_str, uSubtitleB_uValue_str, f);
     BSGFxShaderFXTarget_SetUseAlphaForDropshadow(&self->unk_1a8, true);

@@ -21,6 +21,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSScene.h"
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 // @f4 0x140ca2d00  game/dialogue/MenuTopic.cpp:670
 namespace ns_MenuTopicManager_SetCanSkip {
@@ -311,7 +312,7 @@ void MenuTopicManager::TryToInterruptDialogueLine(DIALOGUE_SUBTYPE esubtype) {
             if (pPlayer_2->IsTalking()) {
                 pPlayer_2->FadeCurrentDialogue();
             } else {
-                Actor* actor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.ptr) : 0;
+                Actor* actor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.ptr) : 0;
                 if (actor && (!actor->pCurrentProcess || AIProcess_GetDonotInterruptAnimation(actor->pCurrentProcess))) {
                     if (actor->pCurrentProcess)
                         AIProcess_QueueDialogueInterrupt(actor->pCurrentProcess, true);
@@ -716,7 +717,7 @@ void MenuTopicManager::OnMenuButtonPress(SCENE_ACTION_PLAYER_RESPONSE_TYPE aType
         }
         bAllowInput = false;
     } else {
-        pPlayer_2->currentProcess->ProcessGreet(pPlayer_2, (DIALOGUE_TYPE)7, eSubtype, spref, nullptr, false, false, false, false);
+        pPlayer_2->currentProcess->ProcessGreet(pPlayer_2, (DIALOGUE_TYPE)DT_MISCELLANEOUS, eSubtype, spref, nullptr, false, false, false, false);
     }
 }
 }   // namespace ns_MenuTopicManager_OnMenuButtonPress
@@ -1238,9 +1239,9 @@ void MenuTopicManager::SpeakerShutMenu(TESObjectREFR* apRef, BGSScene* apCurrent
 
     Actor* pActor = 0;
     if (apRef)
-        pActor = (apRef->cFormType == 0x41) ? static_cast<Actor*>(apRef) : 0;
+        pActor = (apRef->cFormType == ACHR_ID) ? static_cast<Actor*>(apRef) : 0;
     if (!pActor)
-        pActor = (spspeaker->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spspeaker)) : 0;
+        pActor = (spspeaker->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spspeaker)) : 0;
 
     if (!static_cast<bool>((pSaveLoadGame->iGlobalFlags >> 1) & 1) && pActor && pActor->pCurrentProcess && !static_cast<bool>((pActor->iFormFlags >> 11) & 1)
         && !static_cast<bool>((pActor->iFormFlags >> 5) & 1))

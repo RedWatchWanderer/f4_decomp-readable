@@ -90,7 +90,7 @@ BGSRelationship* BGSRelationship_ctor(BGSRelationship* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSRelationship_vftable;
-	apThis->cFormType = 0x7d;
+	apThis->cFormType = RELA_ID;
 	apThis->pNPC1 = 0;
 	apThis->pNPC2 = 0;
 	apThis->pAssocType = 0;
@@ -432,7 +432,7 @@ public:
 bool BGSRelationship::Load(TESFile* apFile)
 {
     FormTypeScope outer(0x62);
-    if (apFile->GetTESForm() != 0x7d) {
+    if (apFile->GetTESForm() != RELA_ID) {
         outer.Restore();
         return false;
     }
@@ -778,7 +778,7 @@ extern "C" int BGSRelationship_GetChildAssociationLabel(const BGSRelationship* s
         return 0;
     }
     int sex = TESActorBase_GetSex(self->pNPC2);
-    return BGSAssociationType_GetAssociationLabel(self->pAssocType, 1, sex);
+    return BGSAssociationType_GetAssociationLabel(self->pAssocType, ::BGSAssociationType::CHILD, sex);
 }
 }   // namespace ns_BGSRelationship_GetChildAssociationLabel
 

@@ -38,7 +38,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
 public:
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObject);
     // Q14: the reference as an actor, or null (actors are form type 0x41)
-    TESObjectREFR* AsActor() { return cFormType == 0x41 ? this : 0; }
+    TESObjectREFR* AsActor() { return cFormType == ACHR_ID ? this : 0; }
     bool IsSpline() const;
 
     uint64_t unk58;

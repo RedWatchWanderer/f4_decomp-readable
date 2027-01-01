@@ -203,7 +203,7 @@ bool BGSScenePhase::Load(TESFile* apFile)
         case kPhaseEndChunk:
             done = true;
             break;
-        case 0:
+        case NO_CHUNK:
             bsuccess = false;
             break;
         case kConditionChunk:

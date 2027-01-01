@@ -12,6 +12,12 @@
 #include "shared/ASStringNode.h"
 #include "enums/Scaleform_GFx_AS3.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
+#include "Scaleform_GFx_Value.h"
+#include "enums/Scaleform_GFx.h"
+#include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
+#include "types/Scaleform_GFx_DisplayObjectBase.h"
+#include "types/Scaleform_Render_ImageBase.h"
 
 // @f4 0x1420a6ed0  Scaleform/kernel/sf_hash.h:1141
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
@@ -1092,7 +1098,7 @@ void* Scaleform_GFx_StateBag_GetImageCreator(Object* apArg1, Object2* apArg2)
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_Render_Image_GetImageType()
 {
-    return 1;
+    return Scaleform::Render::ImageBase::Type_Image;
 }
 
 // @f4 0x1420a7290  Scaleform/render/Render_Image.h:1240
@@ -1104,7 +1110,7 @@ public:
 };
 
 int BGSActionData::Scaleform_Render_ImageBase_GetImageType() {
-    return 0;
+    return Scaleform::Render::ImageBase::Type_ImageBase;
 }
 }   // namespace ns_Scaleform_Render_ImageBase_GetImageType
 
@@ -5307,8 +5313,8 @@ Abc::Code::OpCode Tracer::GetOrigValueConsumer(unsigned __int64 bcp) const {
     if (info.pop_mn) {
       int index = Scaleform_GFx_AS3_Abc_ReadU30_unsigned_char_uint64(pCode, bcp);
       switch (CF->pFile->File->const_multiname[index].Kind) {
-      case 5: case 13: depth -= 2; break;
-      case 1: case 6: case 9: case 14: --depth; break;
+      case ::Scaleform::GFx::AS3::Abc::MN_RTQNameL: case ::Scaleform::GFx::AS3::Abc::MN_RTQNameLA: depth -= 2; break;
+      case ::Scaleform::GFx::AS3::Abc::MN_RTQName: case ::Scaleform::GFx::AS3::Abc::MN_MultinameL: case ::Scaleform::GFx::AS3::Abc::MN_RTQNameA: case ::Scaleform::GFx::AS3::Abc::MN_MultinameLA: --depth; break;
       }
     }
     if (info.pop_args) {
@@ -5396,7 +5402,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = 1;
+        Type = ::Scaleform::GFx::Value::VT_Null;
     }
 protected:
     void ReleaseManagedValue();
@@ -5540,7 +5546,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm)
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_GFx_InteractiveObject_GetPlayState()
 {
-    return 1;
+    return Scaleform::GFx::State_Stopped;
 }
 
 // @f4 0x1420aa370  Scaleform/gfx/GFx_Input.h:404
@@ -9746,7 +9752,7 @@ struct Object
 int Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntity(void* apArg1, void* pt, Object* pdescr)
 {
     pdescr->m0 = 0;
-    return 2;
+    return Scaleform::GFx::DisplayObjectBase::TopMost_FoundNothing;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntity
 
@@ -10160,7 +10166,7 @@ Scaleform::GFx::InteractiveObject* Scaleform::GFx::AS3::Stage::GetTopParent(bool
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_GFx_DisplayObjectBase_GetType()
 {
-    return 1;
+    return Scaleform::GFx::CharacterDef::Shape;
 }
 
 // @f4 0x1420ae0f0  Scaleform/render/Render_Context.h:398
@@ -11953,9 +11959,9 @@ bool Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_char(ObjectInterface* objec
                     ((GotoFrameFn)display->vtbl[0x370 / 8])(display, frameNum);
                     ((SetPlayStateFn)display->vtbl[0x390 / 8])(display, stop != 0);
                     Scaleform_GFx_AS3_FrameCounter_QueueFrameActions(root->holder->frameCounter);
-                    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(root, 0);
-                    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(root, 1);
-                    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(root, 3);
+                    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(root, Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Highest);
+                    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(root, Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_High);
+                    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(root, Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Frame);
                     return true;
                 }
             }
@@ -13038,7 +13044,7 @@ struct NamespaceInfo {
     char pad04[0x14]; // total 0x18
 
     bool IsPublic() const {
-        return Kind == 0 || Kind == 4;
+        return Kind == ::Scaleform::GFx::AS3::Abc::NS_Public || Kind == ::Scaleform::GFx::AS3::Abc::NS_Explicit;
     }
 };
 

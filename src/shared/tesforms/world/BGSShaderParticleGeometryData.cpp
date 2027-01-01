@@ -16,6 +16,8 @@
 #include "NiPoint3.h"
 #include "types/BSEffectShaderProperty.h"
 #include "types/BSParticleShaderEmitter.h"
+#include "enums/OBJECT_TYPE.h"
+#include "types/BGSShaderParticleGeometryData.h"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -1498,7 +1500,7 @@ enum class ENUM_FORM_ID;
 // src: BGSShaderParticleGeometryData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSShaderParticleGeometryDataFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x3b);
+    return static_cast<ENUM_FORM_ID>(SPGD_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_GetFormID
 
@@ -1544,7 +1546,7 @@ enum class OBJECT_TYPE;
 // src: BGSShaderParticleGeometryData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSShaderParticleGeometryDataFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x58);
+    return static_cast<OBJECT_TYPE>(OBJECT_SHADER_PARTICLE_DATA);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSShaderParticleGeometryData
 
@@ -1559,7 +1561,7 @@ void BGSShaderParticleGeometryData_InitItemImpl(void* context)
 // True for kinds 0 to 6 and for kind 11.
 bool BGSShaderParticleGeometryData_IsFloatData(uint32_t aeID)
 {
-    return aeID <= 6 || aeID == 11;
+    return aeID <= 6 || aeID == BGSShaderParticleGeometryData::DATA_PARTICLE_DENSITY;
 }
 
 // @f4 0x140390940  shared/tesforms/world/BGSShaderParticleGeometryData.h:176

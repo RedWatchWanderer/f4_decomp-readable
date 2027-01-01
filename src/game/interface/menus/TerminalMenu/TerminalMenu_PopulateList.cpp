@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "shared/BSTArrayIterator.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BSFixedString {
 public:
@@ -172,7 +173,7 @@ static __forceinline void ForEachLinkedRef(TESObjectREFR *apRef, Visitor &arFunc
     ExtraLinkedRef *pextra;
     {
         BSAutoReadLock lock(plist->ExtraRWLock);
-        pextra = static_cast<ExtraLinkedRef *>(plist->ExtraData.GetExtraData(0x50));
+        pextra = static_cast<ExtraLinkedRef *>(plist->ExtraData.GetExtraData(EXTRA_LINKED_REF));
     }
     if (pextra) {
         bool bcontinue = true;

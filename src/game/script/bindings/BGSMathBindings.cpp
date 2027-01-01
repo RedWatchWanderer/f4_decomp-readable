@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "shared/InstancePool.h"
 #include "shared/PoolState.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413d4f40  game/script/bindings/BGSMathBindings.cpp:54
 namespace ns_GameScript_st_Math_atan {
@@ -598,7 +599,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(
     (&local.value)[0] = 0;
 
     uint64_t packed;
-    if (BSScript_TypeInfo_GetRawType(&local.type) == 3)
+    if (BSScript_TypeInfo_GetRawType(&local.type) == BSScript::TypeInfo_RawType::INT)
         packed = (uint32_t)result;
     else
         packed = local.value;
@@ -725,7 +726,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_int_float(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, int, float>::Callback callback, float arg1,
@@ -814,7 +815,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSMathBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BSScript::StaticFunctionTag, float, float>::Callback callback, float arg1,

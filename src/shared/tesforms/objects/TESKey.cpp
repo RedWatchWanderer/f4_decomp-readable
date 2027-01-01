@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/IFormFactory.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x14031b1a0  shared/tesforms/objects/TESKey.cpp:22
 namespace ns_TESKey_ctor {
@@ -589,7 +590,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESKey factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESKeyFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_ITEM);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESKey_47_19_1_GetObjectCategory
 

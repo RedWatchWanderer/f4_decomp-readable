@@ -12,6 +12,16 @@ class TESWorldSpace;
 class TESRegionGrassObject : public TESRegionObjectBase
 {
 public:
+    // src: PC_PDB_2019
+    enum REGION_GRASS_OBJECT_VALID
+    {
+        RGOV_VALID,
+        RGOV_INVALID_GENERAL,
+        RGOV_INVALID_DELETED,
+        RGOV_INVALID_NOT_GRASS,
+        RGOV_INVALID_MODEL_LENGTH,
+    };
+
     virtual ~TESRegionGrassObject();
     virtual TESLandTexture *GetParentTexture() const;
     virtual void SetParentTexture(TESLandTexture *);

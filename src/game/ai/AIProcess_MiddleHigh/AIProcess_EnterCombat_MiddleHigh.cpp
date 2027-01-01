@@ -12,6 +12,7 @@
 #include "NiPointer.h"
 #include <intrin.h>
 #include "enums/DETECTION_PRIORITY.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class RefrInteraction
 {
@@ -246,7 +247,7 @@ bool AIProcess::EnterCombat_MiddleHigh(Actor* apActor, Actor* apTarget, Actor* a
             if (!bWasInCombat && !GetIgnoringCombat()) {
                 AIProcess_SetDetectAlert(this, false);
                 if ((bool)((apActor->uiFlags >> 1) & 1)) {
-                    ExtraInteraction* pExtra = static_cast<ExtraInteraction*>(ExtraDataList_GetExtraData(apActor->spExtraList.pPtr, 0xa9));
+                    ExtraInteraction* pExtra = static_cast<ExtraInteraction*>(ExtraDataList_GetExtraData(apActor->spExtraList.pPtr, EXTRA_ACTOR_INTERACTION));
                     if (pExtra) {
                         BSTArrayT<NiPointer<Actor>, BSScrapArrayAllocator> riderArray(pExtra->InteractionsA.size);
                         CollectRidersFunctor kFunctor;

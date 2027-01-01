@@ -15,6 +15,7 @@
 #include "types/hkbNodeInfo.h"
 #include "types/hkbStateListener.h"
 #include "types/hkbBehaviorGraphData.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x14173a0c0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:88
 #pragma push_macro("HK_FORCE_INLINE")
@@ -1414,7 +1415,7 @@ struct hkbNodeInfo
 {
     char m_pad[0x3c];
     unsigned char m_flags;
-    __forceinline void clearTouched() { m_flags &= 0xdf; }
+    __forceinline void clearTouched() { m_flags &= ~::hkbNodeInfo::FLAG_TOUCHED; }
 };
 
 template <class T>
@@ -3391,7 +3392,7 @@ hkbNode *hkbBehaviorGraph::addNodeReference(const hkbContext &context, hkbNode *
         nodeClone->copyVariablesToMembers(*context.m_syncVariableSetup, *context.getRootBehavior(), true);
       }
       hkbBehaviorGraph *prevBehavior = context.m_behavior;
-      if (nodeClone->m_type == 1) {
+      if (nodeClone->m_type == HKB_NODE_TYPE_BEHAVIOR_GRAPH) {
         context.m_behavior = (hkbBehaviorGraph *)nodeClone;
         hkbSyncVariableSetup_setCurrentBehavior(context.m_syncVariableSetup, *(hkbBehaviorGraph *)nodeClone);
       }

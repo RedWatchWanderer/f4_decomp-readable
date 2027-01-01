@@ -25,6 +25,7 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 #include "types/MovementArbiter.h"
+#include "types/MovementPathManagerUpdateData.h"
 
 // @f4 0x1424ec510  bspathfinding/MovementControllerAI.cpp:185
 namespace ns_MovementControllerAI_dtor {
@@ -2250,7 +2251,7 @@ void MovementHandlerUpdateDataSmallDelta_ctor(void*);
 
 MovementUpdateDataSmallDelta* MovementUpdateDataSmallDelta_ctor(MovementUpdateDataSmallDelta* apArg1, float afTimeDelta)
 {
-    apArg1->PathManagerUpdateData_eUpdateType = 0;
+    apArg1->PathManagerUpdateData_eUpdateType = MovementPathManagerUpdateData::SMALL_DELTA_UPDATE;
     (&apArg1->PathManagerUpdateData_fTimeDelta)[0] = afTimeDelta;
     apArg1->PlannerUpdateData = afTimeDelta;
     MovementHandlerUpdateDataSmallDelta_ctor(&apArg1->m10);
@@ -2810,7 +2811,7 @@ struct StageContextVisitor
 uint32_t StageContextVisitor::RegisterWithController_MovementAgent_operator_call(MovementStage* apItem)
 {
     apItem->dispatch->setContext(apItem, context);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1424f16f0  bspathfinding/MovementControllerAI.cpp:638
@@ -4461,7 +4462,7 @@ uint32_t MovementControllerAI_KillArbiter(uint64_t arArbiter)
     reinterpret_cast<DispatchInterface_34*>((value8 & 0xfffffffffffffffeULL))->Invoke();
     const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arArbiter);
     reinterpret_cast<DispatchInterface_41*>((value11 & 0xfffffffffffffffeULL))->Invoke();
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1424f2a20  bscore/BSTArray.inl:1478

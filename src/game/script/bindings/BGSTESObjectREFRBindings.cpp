@@ -87,6 +87,10 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/EXTRA_FLAGS_ENUM.h"
 #include "enums/OBJECT_ACTION.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSStorageDefs.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1413fb5d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTESObjectREFRBindings_lambda_3917b636_operator_call {
@@ -163,9 +167,9 @@ int32_t GameScript_GetItemCount(ObjectReference* apContainer, Form* apItem, bool
 {
     int32_t uiretVal = 0;
     if (!TESObjectREFR_HasContainer(apContainer))
-        GameScript_LogFormError_TESForm(apContainer, "is not a container", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apContainer, "is not a container", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     else if (!TESObjectREFR_GetItemCount(apContainer, &uiretVal, apItem, abCountComponents))
-        GameScript_LogFormError_TESForm(apItem, "is not a valid inventory item", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apItem, "is not a valid inventory item", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return uiretVal;
 }
 }   // namespace ns_GameScript_GetItemCount
@@ -1045,7 +1049,7 @@ bool GameScript_RemoveComponentFunctor_SaveImpl(RemoveComponentFunctor* source, 
 
         if (arStorage.UseStreamBuffer && arStorage.upStreamBuffer != 0)
         {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, 4) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 4) != BSStorageDefs::NONE)
                 return false;
 
             StreamBuffer* buffer = arStorage.upStreamBuffer;
@@ -1062,7 +1066,7 @@ bool GameScript_RemoveComponentFunctor_SaveImpl(RemoveComponentFunctor* source, 
 
         if (arStorage.UseStreamBuffer && arStorage.upStreamBuffer != 0)
         {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != BSStorageDefs::NONE)
                 return false;
 
             StreamBuffer* buffer = arStorage.upStreamBuffer;
@@ -1727,7 +1731,7 @@ void GameScript_MoveToBaseFunctor_LogObjMoveError(char* self, char* aErrMsg)
     uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x18));
     char* result4 = TESForm_GetFormByNumericID(value3);
     uint16_t value5 = *reinterpret_cast<uint16_t*>((self + 0x1C));
-    GameScript_LogFormError_ushort(result4, value5, aErrMsg, value2, value1, 0x2);
+    GameScript_LogFormError_ushort(result4, value5, aErrMsg, value2, value1, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_MoveToBaseFunctor_LogObjMoveError
 
@@ -2332,7 +2336,7 @@ bool EnableFunctor::SaveImpl(BSStorage& arStorage) const
         const uint8_t fadeValue = ucFlags;
         if (arStorage.UseStreamBuffer && arStorage.upStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, sizeof(fadeValue)) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arStorage, sizeof(fadeValue)) != BSStorageDefs::NONE)
                 return false;
             StreamBuffer* buffer = arStorage.upStreamBuffer;
             *buffer->pHead++ = fadeValue;
@@ -3377,7 +3381,7 @@ bool ForceAddRemoveRagdollFunctor::SaveImpl(BSStorage& arStorage)
     if (GameScript_SaveObjectReferenceHandle(&arStorage, &field_10)) {
         bool flag = bAdd != 0;
         if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != nullptr) {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) == 0) {
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) == BSStorageDefs::NONE) {
                 StreamBuffer* sink = arStorage.upStreamBuffer;
                 *sink->pHead = flag;
                 sink->pHead++;
@@ -4018,7 +4022,7 @@ bool WaitFor3DFunctor::GameScript_WaitFor3DFunctor_SaveImpl(BSStorage& arStorage
     if (GameScript_SaveObjectReferenceHandle(&arStorage, &field_10)) {
         bool flag = bDone != 0;
         if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != nullptr) {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) == 0) {
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) == BSStorageDefs::NONE) {
                 StreamBuffer* sink = arStorage.upStreamBuffer;
                 *sink->cursor = flag;
                 sink->cursor++;
@@ -4144,7 +4148,7 @@ bool WaitForResourceRecalcFunctor::GameScript_WaitForResourceRecalcFunctor_SaveI
     if (GameScript_SaveObjectReferenceHandle(&arStorage, &field_10)) {
         bool flag = Done != 0;
         if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != nullptr) {
-            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) == 0) {
+            if (BSStorage_PrepareStreamBuffer(&arStorage, 1) == BSStorageDefs::NONE) {
                 StreamBuffer* sink = arStorage.upStreamBuffer;
                 *sink->cursor = flag;
                 sink->cursor++;
@@ -4504,7 +4508,7 @@ void GameScript_mem_ObjectReference_AddTextReplacementData(Actor* apVM, int auiS
             BSFixedString_dtor(&f.d.scope);
             return;
         }
-        GameScript_LogFormError_TESForm(arg2, "cannot be set as text replacement data", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(arg2, "cannot be set as text replacement data", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return;
     }
     BSScript_ICachedErrorMessage_ctor(&f.a.event);
@@ -5203,10 +5207,10 @@ extern "C" void GameScript_mem_ObjectReference_AttachTo(void* apVM, uint32_t aui
         if (TESForm_IsCreated(apSelf)) {
             GameScript_AttachRefHelper(arg1, apSelf);
         } else {
-            GameScript_LogFormError_TESForm(apSelf, "is not a created ref and so cannot be attached to another ref", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apSelf, "is not a created ref and so cannot be attached to another ref", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
-        GameScript_LogFormError_TESForm(apSelf, "cannot be attached to a None reference", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "cannot be attached to a None reference", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_AttachTo
@@ -5224,7 +5228,7 @@ bool GameScript_mem_ObjectReference_CanFastTravelToMarker(char* apVM, uint32_t a
     if (pmarkerData != 0) {
         return MapMarkerData_GetTravelLoc(pmarkerData);
     }
-    GameScript_LogFormError_TESForm(apSelf, "is not a marker", apVM, auiStackID, 0x2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a marker", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_CanFastTravelToMarker
@@ -5364,7 +5368,7 @@ void GameScript_mem_ObjectReference_ClearFromOldLocations(void* apVM, uint32_t a
     if (TESForm_IsCreated(apSelf)) {
         BGSLocation_RemoveNewRefFromInvalidLocations(apSelf);
     } else {
-        GameScript_LogFormError_TESForm(apSelf, "was not created in-game and thus cannot have changed locations", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "was not created in-game and thus cannot have changed locations", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 
@@ -5991,7 +5995,7 @@ void GameScript_mem_ObjectReference_EnableFastTravel(void* apVM, uint32_t auiSta
     }
     else
     {
-        GameScript_LogFormError_TESForm(apSelf, "is not a map marker", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "is not a map marker", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_EnableFastTravel
@@ -6719,7 +6723,7 @@ bool Owner::GameScript_mem_ObjectReference_GetAnimationVariableBool(int auiStack
     if (!ctx->source.GetGraphVariableImpl(arg1, &bret))
     {
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "cannot fetch variable named %s of type bool, returning false", BSFixedString_QString(arg1));
-        GameScript_LogFormError_TESForm(ctx, smessageBuffer, this, auiStackID, 2);
+        GameScript_LogFormError_TESForm(ctx, smessageBuffer, this, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return bret;
 }
@@ -6861,7 +6865,7 @@ float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM
     {
         char smessageBuffer[1024];
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "cannot fetch variable named %s of type float, returning 0.0", BSFixedString_QString(arg1));
-        GameScript_LogFormError_TESForm(owner, smessageBuffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(owner, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return fret;
 }
@@ -7531,7 +7535,7 @@ float GameScript_mem_ObjectReference_GetRadioFrequency(ScriptVM* apVM, uint32_t 
     if (TESObjectREFR_GetCurrentReceiverData(apSelf, &receiverData))
         return receiverData.frequency;
 
-    GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return fretVal;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetRadioFrequency
@@ -7673,7 +7677,7 @@ float GameScript_mem_ObjectReference_GetResourceDamage(BSScript::IVirtualMachine
         for (; it != last; ++it)
         {
             ActorValueInfo* pInfo = *it;
-            if (pInfo && pInfo->eAVType == 9 && !pInfo->GetIsDeleted())
+            if (pInfo && pInfo->eAVType == ActorValue_AVType::RESOURCE && !pInfo->GetIsDeleted())
             {
                 if (!kLambda.BGSTESObjectREFRBindings_lambda_e7061bee_operator_call(pInfo))
                     break;
@@ -7861,7 +7865,7 @@ float GameScript_mem_ObjectReference_GetValue(IVirtualMachine* apVM, uint32_t au
     {
         if (!apSelf->IsBit11())
             return apSelf->source.GetActorValue(arg1);
-        Actor* form = apSelf->cFormType == 0x41 ? apSelf : 0;
+        Actor* form = apSelf->cFormType == ACHR_ID ? apSelf : 0;
         if (form)
             return Actor_GetActorBase(form)->target.GetActorValue(arg1);
     }
@@ -7896,11 +7900,11 @@ float GameScript_mem_ObjectReference_GetWorkshopResourceDamage(void* apVM, uint3
             fresult = Workshop_GetWorkshopResourceDamage(apSelf, arg1);
             return fresult;
         }
-        BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(apVM, "No Resource Actor Value passed to GetWorkshopResourceDamage", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_60_uint(apVM, "No Resource Actor Value passed to GetWorkshopResourceDamage", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     else
     {
-        GameScript_LogFormError_TESForm(apSelf, "is not Workshop activator", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "is not Workshop activator", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return 0.0f;
 }
@@ -7999,7 +8003,7 @@ WrappedVar* GameScript_mem_ObjectReference_GetWorkshopOwnedObjects(WrappedVar* r
             }
             BSTArrayBase_dtor(&holder.arr.base);
         } else {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot find owned Workshop references for a NONE owner", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(apVM, "Cannot find owned Workshop references for a NONE owner", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
         BSScript_ICachedErrorMessage_ctor(&visitor);
@@ -8029,7 +8033,7 @@ uint32_t GameScript_mem_ObjectReference_GetTeleportCell(char* apVM, uint32_t aui
         char* result3 = TESObjectREFR_GetTeleport(apSelf);
         return DoorTeleportData_GetTeleportCell(result3);
     }
-    GameScript_LogFormError_TESForm(apSelf, "is not a teleport door", apVM, auiStackID, 0x2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a teleport door", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return 0;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetTeleportCell
@@ -8047,7 +8051,7 @@ void* GameScript_mem_ObjectReference_GetTransitionCell(void* apVM, uint32_t auiS
     if (TESObjectREFR_GetTeleport(apSelf)) {
         return *TESObjectREFR_GetTeleport(apSelf);
     }
-    GameScript_LogFormError_TESForm(apSelf, "is not a teleport door", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a teleport door", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return 0;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_GetTransitionCell
@@ -8633,7 +8637,7 @@ bool GameScript_mem_ObjectReference_IsFurnitureInUse(void* apVM, void* auiStackI
         {
             ExtraDataList* extra = apSelf->extra;
             ReadLocker entryLocker(&extra->lock);
-            entry = BaseExtraList_GetExtraData(extra->entries, 0x7e);
+            entry = BaseExtraList_GetExtraData(extra->entries, EXTRA_RESERVEDMARKERS);
         }
         ProcessVisitor kfunctor = { apSelf, entry, false };
         TESFurniture_ForEachEnabledMarkerIndex_GameScript_IsAnyMarkerUsedFunctor(process, &kfunctor);
@@ -8765,7 +8769,7 @@ bool GameScript_mem_ObjectReference_IsMapMarkerVisible(void* apVM, uint32_t auiS
     void* pmarkerData = TESObjectREFR_GetMapMarkerData(apSelf);
     if (pmarkerData)
         return MapMarkerData_GetVisible(pmarkerData);
-    GameScript_LogFormError_TESForm(apSelf, "is not a marker", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a marker", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_IsMapMarkerVisible
@@ -8849,7 +8853,7 @@ bool GameScript_mem_ObjectReference_IsRadioOn(VirtualMachine* apVM, unsigned int
     if (TESObjectREFR_GetCurrentReceiverData(apSelf, &receiverData)) {
         return receiverData.isRadioOn;
     }
-    GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_IsRadioOn
@@ -8883,13 +8887,13 @@ bool GameScript_mem_ObjectReference_IsRefInTransitionCell(VirtualMachine* apVM, 
             if (arg1 != nullptr) {
                 return TESObjectDOOR_IsRefInTransitionCell(arg1, apSelf);
             }
-            BSScript_IVirtualMachine_PostErrorToLogger_char_51(apVM, "Cannot check if a None ref is in a transition cell", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_51(apVM, "Cannot check if a None ref is in a transition cell", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             return false;
         }
-        GameScript_LogFormError_TESForm(apSelf, "does not have its transition cell loaded. Attempts to calculate what's inside it will fail.", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "does not have its transition cell loaded. Attempts to calculate what's inside it will fail.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return false;
     }
-    GameScript_LogFormError_TESForm(apSelf, "is not a teleport door with a transition cell", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "is not a teleport door with a transition cell", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_IsRefInTransitionCell
@@ -9035,7 +9039,7 @@ bool GameScript_mem_ObjectReference_IsWithinBuildableArea(IVirtualMachine* apVM,
         if (Workshop_IsWorkshopActi(arg1)) {
             return Workshop_IsReferenceWithinBuildableArea(arg1, apSelf);
         }
-        GameScript_LogFormError_TESForm(arg1, "is not a Workshop activator.", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(arg1, "is not a Workshop activator.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return false;
     }
     CachedErrorMessageImpl errorMessage;
@@ -9542,15 +9546,15 @@ bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* 
             BSFixedString_dtor(&event.name);
             if (!failed)
                 return true;
-            GameScript_LogFormError_TESForm(self, "failed to register for animation callbacks, but the animation was started. Returning immediately.", apVM, auiStackID, 1);
+            GameScript_LogFormError_TESForm(self, "failed to register for animation callbacks, but the animation was started. Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
         } else if (self->loadedState != 2) {
             bool fl = ((self->flags >> 11) & 1) != 0;
             if (fl)
-                GameScript_LogFormError_TESForm(self, "model was not loaded when we tried to play an animation on it (but it was disabled)", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(self, "model was not loaded when we tried to play an animation on it (but it was disabled)", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             else
-                GameScript_LogFormError_TESForm(self, "model was not loaded when we tried to play an animation on it (most likely you're calling for animations in OnInit.)", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(self, "model was not loaded when we tried to play an animation on it (most likely you're calling for animations in OnInit.)", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         } else if (!IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->animGraph)) {
-            GameScript_LogFormError_TESForm(self, "is considered loaded, but does not have an animation graph manager", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(self, "is considered loaded, but does not have an animation graph manager", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         } else {
             BSFixedString projectName;
             BSFixedString_ctor(&projectName);
@@ -9561,17 +9565,17 @@ bool GameScript_latentMem_ObjectReference_PlayAnimationAndWait(IVirtualMachine* 
             const char* a = BSFixedString_QString(&arg1);
             const char* b = BSFixedString_QString(&projectName);
             BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&warningString, "the animation graph (%s) cannot currently process event \"%s\"", b, a);
-            GameScript_LogFormError_TESForm(self, warningString.ptr ? warningString.ptr : "", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(self, warningString.ptr ? warningString.ptr : "", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             warningString.ptr = 0;
             BSFixedString_dtor(&projectName);
         }
     } else {
-        GameScript_LogFormError_TESForm(self, "is available only for non-actors.  Returning immediately.", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(self, "is available only for non-actors.  Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     {
         TypeInfo info(5);
         Variable value(info);
-        if (BSScript_TypeInfo_GetRawType(&value.type) == 5)
+        if (BSScript_TypeInfo_GetRawType(&value.type) == BSScript::TypeInfo_RawType::BOOL)
             value.data = result != 0;
         apVM->ReturnFromLatent(auiStackID, value);
         BSScript_Variable_Cleanup(&value);
@@ -9822,13 +9826,13 @@ bool GameScript_mem_ObjectReference_PlayGamebryoAnimation(VirtualMachine* apVM, 
             } else {
                 char serror[1024];
                 BSsprintf_char_uint64(serror, 0x400, "does not have an animation named \"%s\"", BSFixedString_QString(&arg1));
-                GameScript_LogFormError_TESForm(apSelf, serror, apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(apSelf, serror, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         } else {
-            GameScript_LogFormError_TESForm(apSelf, "has no animation controller manager and cannot have an animation played on it", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apSelf, "has no animation controller manager and cannot have an animation played on it", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
-        GameScript_LogFormError_TESForm(apSelf, "has no 3d and cannot have an animation played on it", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "has no 3d and cannot have an animation played on it", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     return ret;
 }
@@ -9857,10 +9861,10 @@ bool GameScript_mem_ObjectReference_PlayImpactEffect(VirtualMachine* apVM, unsig
             pickDirection.z = arg5;
             return BGSImpactManager_PlayImpactEffect(BSTSingletonSDMBase_pinstanceS_BGSImpactManager, apSelf, arg1, arg2, &pickDirection, arg6, arg7, arg8);
         }
-        GameScript_LogFormError_TESForm(apSelf, "cannot play a None impact effect", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "cannot play a None impact effect", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         return false;
     }
-    GameScript_LogFormError_TESForm(apSelf, "has no parent cell or world space", apVM, auiStackID, 2);
+    GameScript_LogFormError_TESForm(apSelf, "has no parent cell or world space", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     return false;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_PlayImpactEffect
@@ -10148,7 +10152,7 @@ void GameScript_mem_ObjectReference_PreloadExteriorCell(void* apVM, uint32_t aui
         float fx = FloorF(apSelf->posX);
         TES_PreloadWorld(tes_2, cell, (int)fx >> 12, (int)fy >> 12, true);
     } else {
-        GameScript_LogFormError_TESForm(apSelf, "PreloadExteriorCell called on non-exterior ref.", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "PreloadExteriorCell called on non-exterior ref.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_PreloadExteriorCell
@@ -10200,7 +10204,7 @@ void GameScript_mem_ObjectReference_RemoveAllItems(BSScript::IVirtualMachine* ap
         pPlayer_2->CheckForQuestTargetUpdate(apSelf);
         return;
     }
-    GameScript::LogFormError(apSelf, "Cannot remove all items from a ref and give the items to the same ref. No items will be removed.", apVM, auiStackID, (BSScript::ErrorLogger::Severity)2);
+    GameScript::LogFormError(apSelf, "Cannot remove all items from a ref and give the items to the same ref. No items will be removed.", apVM, auiStackID, (BSScript::ErrorLogger::Severity)::BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_ObjectReference_RemoveAllItems
 
@@ -10548,7 +10552,7 @@ struct TESObjectREFR
 
 void GameScript_A0x4e78afc4_Reload3DHelper(TESObjectREFR* arRef)
 {
-    TESObjectREFR* match = (arRef->cFormType == 0x41) ? arRef : nullptr;
+    TESObjectREFR* match = (arRef->cFormType == ACHR_ID) ? arRef : nullptr;
     if (match)
         return arRef->Set3DUpdateFlag(0x37);
 
@@ -10619,7 +10623,7 @@ void LocalFn(void*, void*, Arg3* apSelf) {
         bool res;
         {
             AutoWriteLock guard(&s->lock);
-            res = BaseExtraList_RemoveExtra_uchar(s->unk08, 0x35);
+            res = BaseExtraList_RemoveExtra_uchar(s->unk08, EXTRA_OBJECTINSTANCE);
         }
         if (res) {
             GameScript_A0x4e78afc4_Reload3DHelper(pselfRef);
@@ -10738,7 +10742,7 @@ void GameScript_mem_ObjectReference_SayCustom(ScriptLog* apVM, uint32_t auiStack
         }
         return GameScript_SayTopic(apSelf, package, pinfo, arg2, arg4, arg3);
     }
-    return GameScript_LogFormError_TESForm(apSelf, "no keyword supplied", apVM, auiStackID, 2);
+    return GameScript_LogFormError_TESForm(apSelf, "no keyword supplied", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SayCustom
 
@@ -10777,7 +10781,7 @@ void GameScript_mem_ObjectReference_SendStealAlarm(void* apVM, unsigned int auiS
     }
     else
     {
-        GameScript_LogFormError_TESForm(apSelf, "cannot be stolen by a None actor", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "cannot be stolen by a None actor", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 
     TBO_InstanceData* object = objInstance.object;
@@ -10986,7 +10990,7 @@ void FindScriptVariableOrReport(const ScriptSource* apVM, unsigned int auiStackI
     if (!IAnimationGraphManagerHolder_SetGraphVariable_bool(&apSelf->variables, arg1, arg2)) {
         char smessageBuffer[1024];
         FormatTextBuffer(smessageBuffer, sizeof(smessageBuffer), "cannot find variable named %s", BSFixedString_QString(arg1));
-        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableBool
@@ -11004,7 +11008,7 @@ void GameScript_mem_ObjectReference_SetAnimationVariableFloat(void* apVM, uint32
     if (!IAnimationGraphManagerHolder_SetGraphVariable_float((uint8_t*)apSelf + 0x48, arg1, arg2))
     {
         BSsprintf_char_uint64(smessageBuffer, 0x400, "cannot find variable named %s", BSFixedString_QString(arg1));
-        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableFloat
@@ -11039,7 +11043,7 @@ void GameScript_mem_ObjectReference_SetAnimationVariableInt(ScriptVM* apVM, uint
     {
         char smessageBuffer[1024];
         BSsprintf_char_uint64(smessageBuffer, sizeof(smessageBuffer), "cannot find variable named %s", BSFixedString_QString(&arg1));
-        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, smessageBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetAnimationVariableInt
@@ -11321,7 +11325,7 @@ void GameScript_mem_ObjectReference_SetHarvested(char* apVM, uint32_t auiStackID
 {
     uint8_t result1 = TESProduceForm_SetHarvested(apSelf, arg1);
     if (result1 == 0) {
-        GameScript_LogFormError_TESForm(apSelf, "is not a Produce form", apVM, auiStackID, 0x2);
+        GameScript_LogFormError_TESForm(apSelf, "is not a Produce form", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetHarvested
@@ -11375,13 +11379,13 @@ void GameScript_mem_ObjectReference_SetLocRefType(VirtualMachine* apVM, unsigned
             if (arg1 != 0) {
                 BGSLocation_AddNewSpecialRef(arg1, apSelf, arg2);
             } else {
-                BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, "Cannot set loc ref type on a ref for a None location", auiStackID, 2);
+                BSScript_IVirtualMachine_PostErrorToLogger_char_53(apVM, "Cannot set loc ref type on a ref for a None location", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             }
         } else {
-            GameScript_LogFormError_TESForm(apSelf, "has a loc ref type forced from the base object and thus cannot set another one", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apSelf, "has a loc ref type forced from the base object and thus cannot set another one", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
         }
     } else {
-        GameScript_LogFormError_TESForm(apSelf, "was not created in-game and thus cannot set loc ref type", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "was not created in-game and thus cannot set loc ref type", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetLocRefType
@@ -11667,11 +11671,11 @@ bool SetMotionType(BSScript::IVirtualMachine *apVM, unsigned auiStackID,
       result = GameVM_QueuePostRenderCall(BSTSingletonSDMBase_pinstanceS_GameVM, functor);
       if (!result) {
         returnNone = true;
-        BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint(apVM, "Internal error - could not queue SetMotion Type operation", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_58_uint(apVM, "Internal error - could not queue SetMotion Type operation", auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
       }
       root->Release();
     } else {
-      GameScript_LogFormError_TESForm(apSelf, "has no 3d, and so cannot have its motion type changed", apVM, auiStackID, 2);
+      GameScript_LogFormError_TESForm(apSelf, "has no 3d, and so cannot have its motion type changed", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
       returnNone = true;
     }
     break;
@@ -11790,11 +11794,11 @@ void GameScript_mem_ObjectReference_SetPersistLoc(Script* apVM, uint32_t auiStac
         if (arg1)
             BGSLocation_AddNewUnloadedRef(arg1, apSelf);
         else
-            BSScript_IVirtualMachine_PostErrorToLogger_char_37_uint(apVM, "Cannot set None persist loc on a ref", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_37_uint(apVM, "Cannot set None persist loc on a ref", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     else
     {
-        GameScript_LogFormError_TESForm(apSelf, "was not created in-game and thus cannot change persist location", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "was not created in-game and thus cannot change persist location", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetPersistLoc
@@ -11853,7 +11857,7 @@ void GameScript_mem_ObjectReference_SetRadioOn(char* apVM, uint32_t auiStackID, 
 {
     uint8_t result1 = TESObjectREFR_SetReceiverActive(apSelf, arg1);
     if (result1 == 0) {
-        GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, 0x2);
+        GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     } else {
         BGSOpenCloseForm_SetOpenState(apSelf, arg1, 0);
     }
@@ -11870,7 +11874,7 @@ void GameScript_mem_ObjectReference_SetRadioFrequency(char* apVM, uint32_t auiSt
 {
     uint8_t result1 = TESObjectREFR_SetReceiverFrequency(apSelf, arg1);
     if (result1 == 0) {
-        GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, 0x2);
+        GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetRadioFrequency
@@ -11887,7 +11891,7 @@ void GameScript_LogFormError_TESForm(ObjectReference* reference, const char* mes
 void GameScript_mem_ObjectReference_SetRadioVolume(VirtualMachine* apVM, uint32_t auiStackID, ObjectReference* apSelf, float arg1)
 {
     if (!TESObjectREFR_SetReceiverVolume(apSelf, arg1))
-        GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, 2);
+        GameScript_LogFormError_TESForm(apSelf, "is not a radio receiver", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
 }
 }   // namespace ns_GameScript_mem_ObjectReference_SetRadioVolume
 
@@ -11922,7 +11926,7 @@ void GameScript_mem_ObjectReference_StartWorkshop(unsigned __int64 apVM, unsigne
 	}
 	else
 	{
-	GameScript_LogFormError_TESForm(apSelf, "StartWorkshop called on non-workshop reference.", apVM, (unsigned int)auiStackID, 1);
+	GameScript_LogFormError_TESForm(apSelf, "StartWorkshop called on non-workshop reference.", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_WARNING);
 	}
 }
 }   // namespace ns_GameScript_mem_ObjectReference_StartWorkshop
@@ -11954,21 +11958,21 @@ void GameScript_mem_ObjectReference_StoreInWorkshop(uint64_t apVM, uint32_t auiS
                 t1 = *(uint32_t*)((uint8_t*)(uint8_t*)arg1 + 0x14);
                 uint = Workshop_GetRecipe_uint(t1);
                 if (((uint64_t)uint == (uint64_t)0)) {
-                    GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_a_form_that, (uint8_t*)apVM, auiStackID, 1);
+                    GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_a_form_that, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
                 } else {
                     Workshop_AddStoredItem((uint8_t*)apSelf, (uint8_t*)arg1, arg2);
                 }
             } else {
-                GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_an_invalid_c, (uint8_t*)apVM, auiStackID, 1);
+                GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_an_invalid_c, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
             }
             v0 = arg1;
         } else {
-            GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_a_none_Base, (uint8_t*)apVM, auiStackID, 1);
+            GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_with_a_none_Base, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
             v0 = (uint64_t)0;
         }
         v1 = v0;
     } else {
-        GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_on_non_workshop_r, (uint8_t*)apVM, auiStackID, 1);
+        GameScript_LogFormError_TESForm((uint8_t*)apSelf, str_StoreInWorkshop_called_on_non_workshop_r, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
         v1 = arg1;
     }
 }
@@ -12070,9 +12074,9 @@ bool GameScript_latentMem_ObjectReference_WaitForAnimationEvent(IVirtualMachine*
     bool added = GameScript_AnimCallbackMgr_AddLatent(BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr, AnimEvent(apSelf->formID, arg1), apVM, auiStackID);
     if (!added) {
         if (!(!apSelf->Get3D())) {
-            GameScript_LogFormError_TESForm(apSelf, "failed to register for animation callbacks. Returning immediately.", apVM, auiStackID, 1);
+            GameScript_LogFormError_TESForm(apSelf, "failed to register for animation callbacks. Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
         } else {
-            GameScript_LogFormError_TESForm(apSelf, "currently does not have 3d and cannot register for animation callbacks. Returning immediately.", apVM, auiStackID, 1);
+            GameScript_LogFormError_TESForm(apSelf, "currently does not have 3d and cannot register for animation callbacks. Returning immediately.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
         }
 
         Variable result(TypeInfo(5));
@@ -12398,7 +12402,7 @@ assignment:
     (&var.value)[0] = 0ull;
     (&var.type)[0] = info;
 
-    if (BSScript_TypeInfo_GetRawType(&var.type) == 5)
+    if (BSScript_TypeInfo_GetRawType(&var.type) == BSScript::TypeInfo_RawType::BOOL)
         (&var.value)[0] = isOther ? 1 : 0ull;
 
     apVM->ReturnFromLatent(auiStackID, &var);
@@ -15592,7 +15596,7 @@ BSContainer::ForEachResult FindStackFactionOwnerFunctor::BGSTESObjectREFRBinding
     {
         TESForm*** pppOwner = *ppppOwner;
         TESForm* pOwner = aStack.pExtra->GetOwner();
-        if (pOwner && pOwner->cFormType == 0xe)
+        if (pOwner && pOwner->cFormType == FACT_ID)
             **pppOwner = pOwner;
         eResult = BSContainer::Stop;
     }
@@ -18569,7 +18573,7 @@ void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
         TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == 4) {
+        if (pListForm && pListForm->cFormType == KYWD_ID) {
             Unknown_FormArray& rFormsA = *arFunc.pFormsA;
             if (rFormsA.GetItemIndex(pListForm) == 0xffffffff) {
                 rFormsA.Add(pListForm);
@@ -18911,7 +18915,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRefChild_GetWorkshopOwnedObjectsL
     Extra* data;
     {
         ReadLocker locker(&ExtraRWLock);
-        data = extra.BaseExtraList_GetExtraData(0x51);
+        data = extra.BaseExtraList_GetExtraData(EXTRA_LINKED_REF_CHILDREN);
     }
     if (data)
     {
@@ -18920,7 +18924,7 @@ void ExtraDataList::ExtraDataList_ForEachLinkedRefChild_GetWorkshopOwnedObjectsL
             if (it->key == apKeyword)
             {
                 uint32_t value = it->value;
-                if (arFunc->GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_call(&value) != 1)
+                if (arFunc->GameScript_GetWorkshopOwnedObjectsLinkedRefChildVisitor_operator_call(&value) != BSContainer::Continue)
                 {
                     return;
                 }
@@ -19863,7 +19867,7 @@ void BSStorage_Read_float(char* self, char* arkValue)
     float out1;
     char* value1 = *reinterpret_cast<char**>(self);
     uint32_t eresult = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, float*)>(self))[4](self, 4, &out1);
-    if (eresult == 0) {
+    if (eresult == BSStorageDefs::NONE) {
         float value3 = out1;
         *reinterpret_cast<float*>(arkValue) = value3;
     }
@@ -20086,7 +20090,7 @@ void GameScript_ReadExtraData_lambda_6569a06e(const RefrOrInventoryObj* aObj, co
     if (aObj->pRef != nullptr)
     {
         TESFaction* owner = ExtraDataList_GetOwner(aObj->pRef->spExtraList);
-        if (owner != nullptr && owner->cFormType == 14)
+        if (owner != nullptr && owner->cFormType == FACT_ID)
             aFunctor->pRef->__vftable = owner;
     }
     else

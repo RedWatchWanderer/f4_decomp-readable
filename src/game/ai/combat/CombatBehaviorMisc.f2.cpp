@@ -17,6 +17,7 @@
 #include "shared/CombatPathingSearchPolicyTunnel.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141178730  game/ai/combat/CombatPathBuilder.inl:266
 namespace ns_CombatNavmeshSearchT_AddGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyTunnel {
@@ -2056,7 +2057,7 @@ extern int BSTArray_ForEach_lambda_40b3a849(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -2390,7 +2391,7 @@ extern int BSTArray_ForEach_lambda_40b3a849(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -2715,7 +2716,7 @@ extern int BSTArray_ForEach_lambda_40b3a849(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -3072,7 +3073,7 @@ extern int BSTArray_ForEach_lambda_40b3a849(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_40b3a849(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

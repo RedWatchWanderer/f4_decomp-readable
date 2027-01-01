@@ -373,7 +373,7 @@ float CombatAIFormulas::CalcRangedGunAccurateRange(Actor& arActor, TESObjectREFR
 
         float fTargetSize;   // src: reasoned
         if (apTarget) {
-            Actor* ptarget = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;   // src: reasoned (0x41: the actor form type)
+            Actor* ptarget = apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0;   // src: reasoned (0x41: the actor form type)
             if (ptarget) {
                 const float fHeight = ptarget->GetHeight();
                 fTargetSize = ptarget->GetWidth();

@@ -9,6 +9,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray_inst.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/Movie_PLAYING_STATE.h"
 
 // @f4 0x1424835a0
 // Forward declarations of callees
@@ -252,7 +253,7 @@ extern "C" bool Movie_PlayBackground(Movie* self, PlaybackSettings* aSettings)
         return false;
     }
     uint8_t v = aSettings->field18;
-    self->ePlayingState = 2;
+    self->ePlayingState = Movie_PLAYING_STATE::MOVIE_PLAYING_BACKGROUND;
     self->Loop = (v >> 1) & 1;
     return true;
 }
@@ -297,7 +298,7 @@ extern "C" void Movie_Stop(Movie* self)
     self->fScale = 0x3f800000U;
     self->fXCoordOffset = 0;
     self->fYCoordOffset = 0;
-    self->ePlayingState = 0;
+    self->ePlayingState = Movie_PLAYING_STATE::MOVIE_NOT_PLAYING;
     self->unk34 = 0;
 }
 }   // namespace ns_Movie_Stop
@@ -591,7 +592,7 @@ bool MoviePlayer::Update()
     bool result = false;
 
     Movie* movie = this->pCurrentMovie;
-    if (movie != 0 && movie->ePlayingState != 0)
+    if (movie != 0 && movie->ePlayingState != Movie_PLAYING_STATE::MOVIE_NOT_PLAYING)
     {
         result = Movie_Update(movie, this->Loop, this->bLetterBoxedSequence);
         if (!result)
@@ -900,7 +901,7 @@ __forceinline Movie::Movie()
     fScale = 1.0f;
     fXCoordOffset = 0.0f;
     fYCoordOffset = 0.0f;
-    ePlayingState = 0;
+    ePlayingState = Movie_PLAYING_STATE::MOVIE_NOT_PLAYING;
     bLoading = false;
     Loop = false;
 }

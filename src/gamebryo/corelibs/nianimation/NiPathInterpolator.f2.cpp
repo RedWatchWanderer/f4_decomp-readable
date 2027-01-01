@@ -13,6 +13,7 @@
 #include "shared/NiQuaternion.h"
 #include "types/NiFloatData.h"
 #include "types/NiKeyBasedInterpolator.h"
+#include "shared/NiAnimationKey.h"
 
 // @f4 0x141c216e0  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:903
 namespace ns_NiPathInterpolator_IsEqual {
@@ -513,7 +514,7 @@ float NiPathInterpolator::PathSpeed(uint32_t iI0, uint32_t iI1, float fTime) con
     }
     else
     {
-        ePathType = 0;
+        ePathType = NiAnimationKey::NOINTERP;
         stride = 0;
     }
 

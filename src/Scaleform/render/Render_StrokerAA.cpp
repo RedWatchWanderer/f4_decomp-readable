@@ -49,9 +49,9 @@ public:
 StrokerAA::StrokerAA(LinearHeap* heap)
 {
     pVTable = Scaleform_Render_StrokerAA_vftable;
-    LineJoin = 2;
-    StartLineCap = 2;
-    EndLineCap = 2;
+    LineJoin = ::Scaleform::Render::StrokerTypes::RoundJoin;
+    StartLineCap = ::Scaleform::Render::StrokerTypes::RoundCap;
+    EndLineCap = ::Scaleform::Render::StrokerTypes::RoundCap;
     MiterLimit = 3.0f;
     StyleLeft = 1;
     StyleRight = 1;

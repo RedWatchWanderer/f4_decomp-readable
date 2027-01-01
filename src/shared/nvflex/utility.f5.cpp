@@ -520,7 +520,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
                     triangleShape->m_flags = shapeFlags;
                     triangleShape->m_convexRadius = collector.radius;
                     triangleShape->m_userData = collector.parent->m_userData;
-                    if (!(triangleShape->m_flags & 0x1000))
+                    if (!(triangleShape->m_flags & ::hknpShape::IS_QUAD_SHAPE))
                         triangleShape->vertices.Data()[3] = triangleShape->vertices.Data()[0];
                     leafShape = triangleShape;
                     collector.shape = leafShape;

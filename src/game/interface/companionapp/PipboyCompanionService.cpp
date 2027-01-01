@@ -20,6 +20,7 @@
 #include "enums/Json.h"
 #include "types/BSCompanionConnection.h"
 #include "types/IRendererResourceManager.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1409fd020  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyCompanionService_lambda_3917b636_operator_call {
@@ -1450,7 +1451,7 @@ uint32_t BSCompanionService<T>::ProcessEvent()
     BSCompanionConnection_End(object);
     flag = true;
     Notify();
-    return 0;
+    return Continue;
 }
 
 template class BSCompanionService<PipboyCompanionService>;

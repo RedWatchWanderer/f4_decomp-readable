@@ -98,6 +98,8 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/WEAPON_TYPE.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140e99540  game/ai/PlayerCharacter.cpp:4944
 namespace ns_PlayerCharacter_Sleep {
@@ -4058,10 +4060,10 @@ bool PlayerCharacter::TryUnlockObject(TESObjectREFR *apLockedRef,
         float chance = fchance;
         if (!(BSRandom_Float0To1() > chance)) {
           switch (apLockedRef->pObjectReference->cFormType) {
-          case 31:
+          case CONT_ID:
             SendHUDMessage_ShowHUDMessage(sAutoLockPickContainer_uValue_str, 0, true, true);
             break;
-          case 32:
+          case DOOR_ID:
             SendHUDMessage_ShowHUDMessage(sAutoLockPickDoor_uValue_str, 0, true, true);
             break;
           }
@@ -5229,7 +5231,7 @@ unsigned int PlayerCharacter::AttemptYield(bool abArrestYield)
                         NiPointer<Actor> spcriminal;
                         if (ActorHandleManager::LookupSmartPointer(pCrime->hCriminal, spcriminal))
                         {
-                            Actor* pCriminal = spcriminal->cFormType == 0x41 ? static_cast<Actor*>(spcriminal) : 0;
+                            Actor* pCriminal = spcriminal->cFormType == ACHR_ID ? static_cast<Actor*>(spcriminal) : 0;
                             if (pCriminal)
                                 pCriminal->AddBackCrime(pCrime);
                             else
@@ -6496,7 +6498,7 @@ void PlayerCharacter::GoToInteriorPrison() {
       kQueuedTargetLoc.world = pteleportData->GetTeleportWorldSpace();
       TESObjectCELL *pcell = pteleportData->GetTeleportCell();
       if (pcell && pcell->IsInterior()) {
-        if (TESObjectCELL_GetDetachTime(pcell) || pcell->cCellState == 8) {
+        if (TESObjectCELL_GetDetachTime(pcell) || pcell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
           pcell->SetDetachTime(0xffffffff, false);
           if (tes_2->IsCellLoaded(pcell, false))
             pcell->HandleExpiredReferences();
@@ -9397,7 +9399,7 @@ inline void Send(PlayerCharacter* attacker, TESForm* weapon, bool sneak) {
 BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*) {
     TESObjectREFR* ptargetref = arEvent.GetTarget();
     if (ptargetref && this == arEvent.GetCause() && this != ptargetref &&
-        (ptargetref->cFormType == 65 ? ptargetref : 0) && !ptargetref->MethodsTable()->IsDead(ptargetref, false) && arEvent.bUsesHitData) {
+        (ptargetref->cFormType == ACHR_ID ? ptargetref : 0) && !ptargetref->MethodsTable()->IsDead(ptargetref, false) && arEvent.bUsesHitData) {
         if (arEvent.hitData.HasFlag(HitData::CriticalHit)) {
             char pstring[500] = "";
             const char* message = sCriticalStrike.uValue.str;
@@ -9409,7 +9411,7 @@ BSEventNotifyControl PlayerCharacter::ProcessEvent(const TESHitEvent& arEvent, B
             char pstring[500] = "";
             BGSObjectInstance weapon(arEvent.hitData.Weapon);
             TESObjectWEAP* pweap = static_cast<TESObjectWEAP*>(weapon.pObject);
-            float usage = pweap && pweap->WeaponData.eType == 7 ? fSneakAttackSkillUsageRanged.uValue.f : fSneakAttackSkillUsageMelee.uValue.f;
+            float usage = pweap && pweap->WeaponData.eType == WEAPON_BOW ? fSneakAttackSkillUsageRanged.uValue.f : fSneakAttackSkillUsageMelee.uValue.f;
             ActorValueInfo* skill = BSTSingletonImplicit<ActorValue>::QInstance().pSNEAK;
             MethodsTable()->UseSkill(this, skill, usage, pweap);
             FormatTextBuffer(pstring, sizeof(pstring), "%s %.1f%s", sSuccessfulSneakAttackMain.uValue.str,
@@ -10665,7 +10667,7 @@ void PlayerCharacter::UpdatePlayerActions()
             if(previous!=endAction) PlayerActionObjectsA[previous].eNext=current.eNext;
             else eMostRecentAction=current.eNext;
             action=current.eNext;
-            current.eNext=static_cast<PLAYER_ACTION>(16);
+            current.eNext=static_cast<PLAYER_ACTION>(PLAYER_ACTION_INVALID_MARKER);
         }
         else
         {
@@ -10682,7 +10684,7 @@ void PlayerCharacter::UpdatePlayerActions()
         {
             bSayingHello=false;
             pCurrentProcess->ClearDefaultHeadTrackTarget(pPlayer_2);
-            Actor* actorTarget=target->cFormType==65 ? static_cast<Actor*>(target) : 0;
+            Actor* actorTarget=target->cFormType==ACHR_ID ? static_cast<Actor*>(target) : 0;
             TESTopicInfo* pgreetInfo=0;
             if(actorTarget)
             {

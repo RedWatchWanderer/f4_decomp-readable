@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSPathing_DOOR_LOCK_DISPOSITION.h"
 
 // @f4 0x142515140  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:47
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -199,7 +200,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(
         BSNavmeshInfoSearch search;
         BSScrapNavmeshInfoPath tempPath;
         if (BSNavmeshInfoSearch_Pathfind(&search, 0, startLocation, start,
-                          goal->ApproxLocation, goal, tempPath, 0, false)) {
+                          goal->ApproxLocation, goal, tempPath, BSPathing_DOOR_LOCK_DISPOSITION::DOOR_LOCK_DISPOSITION_NORMAL, false)) {
           Path *path = new Path();
           BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(&tempPath.meshes, path);
           AllPaths[i * InfoToIndexMap.Count() + j] = path;

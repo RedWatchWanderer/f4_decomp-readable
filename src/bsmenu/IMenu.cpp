@@ -13,6 +13,7 @@
 #include "fields/IMenu.h"
 #include "fields/IDEvent.h"
 #include "types/IUIMessageData.h"
+#include "enums/UI_MESSAGE_RESULTS.h"
 
 // @f4 0x14210ed80  bsmenu/IMenu.cpp:51
 // src: PC_PDB_2019 0x14210ed80 (declaration types; members are read and written at byte offsets)
@@ -94,19 +95,19 @@ int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
     switch (message->type) {
     case 1:
     case 3:
-        return 0;
+        return UIMR_HANDLED;
     case 5: {
         ContainerMovie* view = movie;
         ContainerMessageData* data = message->QData();
         return IMenu_ProcessScaleformEvent(this, view, data);
     }
     case 7:
-        return 2;
+        return UIMR_PASS_ON;
     case 11:
         IMenu_RefreshPlatform(this, message);
-        return 2;
+        return UIMR_PASS_ON;
     default:
-        return 2;
+        return UIMR_PASS_ON;
     }
 }
 

@@ -2100,7 +2100,7 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
         TESObjectREFR* pHitRef = TESHavokUtilities::FindBodyIdRef(*pWorld->pWorld, collector.m_hit.m_hitBodyInfo.m_bodyId);
         if (pHitRef) {
           const TESForm* pBase = reinterpret_cast<const TESForm*>(pHitRef->data.pObjectReference);
-          if (pBase && pBase->cFormType == 0x20) {
+          if (pBase && pBase->cFormType == DOOR_ID) {
             bhkNPCollisionObject* pHitCol = bhkNPCollisionObject::Getbhk(pWorld->pWorld, collector.m_hit.m_hitBodyInfo.m_bodyId);
             NiAVObject* pHitObj = pHitCol ? pHitCol->pSceneObj : nullptr;
             if (pHitObj) {

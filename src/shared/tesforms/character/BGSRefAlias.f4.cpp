@@ -25,6 +25,7 @@
 #include "types/Calendar.h"
 #include "types/BaseExtraList.h"
 #include "types/TESContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14057a030  shared/tesforms/character/BGSRefAlias.cpp:165
 namespace ns_BGSRefAlias_dtor {
@@ -1028,7 +1029,7 @@ void BGSRefAlias::RemoveFromRef(ObjectRefHandle ahRef) const {
   if (spref) {
     if (spref->extraList->IsInAlias(this)) {
       Actor *actor =
-          spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
+          spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
       if (actor) {
         actor->EvaluatePackage(false, false);
         Factions *factions = 0;
@@ -1047,7 +1048,7 @@ void BGSRefAlias::RemoveFromRef(ObjectRefHandle ahRef) const {
       if (TestFlag(17))
         spref->extraList->ClearMatchingTextData(message, pOwningQuest,
                                                 spref->pObjectReference);
-      if (pOwningQuest && spref->extraList->HasExtra(100))
+      if (pOwningQuest && spref->extraList->HasExtra(EXTRA_RADIO_DATA))
         RadioManager::UnregisterRadioTransmitter(*spref, pOwningQuest->iFormID);
       spref->RemoveQuestAlias(this);
       spref->UpdateCachedAttractFormFlag();

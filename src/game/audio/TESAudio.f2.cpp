@@ -263,7 +263,7 @@ namespace TESAudio {
 // src: PC_PDB_2019 0x140c8e510
 void RegisterRepeaterRef(TESObjectREFR &arMarkerRef) {
   TESSound *sound = static_cast<TESSound *>(arMarkerRef.data.pObjectReference);
-  if (!sound || sound->cFormType != 0x12 ||
+  if (!sound || sound->cFormType != SOUN_ID ||
       (sound->RepeatData.MinDelay == 0 && sound->RepeatData.MaxDelay == 0) ||
       !sound->pDescriptor)
     return;

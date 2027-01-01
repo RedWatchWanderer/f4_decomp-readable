@@ -11,6 +11,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402d0eb0  shared/tesforms/gameplay/BGSDamageType.cpp:54
 namespace ns_BGSDamageType_ctor {
@@ -30,7 +31,7 @@ BGSDamageType* BGSDamageType_ctor(BGSDamageType* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSDamageType_vftable;
-	apThis->cFormType = 0xc;
+	apThis->cFormType = DMGT_ID;
 	apThis->kData_pResistance = 0;
 	apThis->kData_pSpell = 0;
 	return apThis;
@@ -725,7 +726,7 @@ enum class ENUM_FORM_ID;
 // src: BGSDamageType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSDamageTypeFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0xc);
+    return static_cast<ENUM_FORM_ID>(DMGT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSDamageType_12_GetFormID
 
@@ -771,7 +772,7 @@ enum class OBJECT_TYPE;
 // src: RTTI, BGSDamageType factory object-type argument. IFormFactory slot 5.
 extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(118);
+    return static_cast<OBJECT_TYPE>(OBJECT_DAMAGE_TYPE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_GetObjectType
 

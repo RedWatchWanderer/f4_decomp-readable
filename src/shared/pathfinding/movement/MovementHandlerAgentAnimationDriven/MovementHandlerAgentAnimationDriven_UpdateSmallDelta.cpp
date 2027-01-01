@@ -15,6 +15,7 @@
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE.h"
 
 namespace ActorValueEvents {
     struct ActorValueChangedEvent;
@@ -276,7 +277,7 @@ void MovementHandlerAgentAnimationDriven::UpdateSmallDelta(MovementHandlerAgentU
             State.vThisRotationDelta = deltaRotation;
         }
 
-        if (State.eTransitionState == 1 && !binTransition)
+        if (State.eTransitionState == MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IN_FIRST_TRANSITION && !binTransition)
         {
             MovementAgent* pagent = 0;  // Q14: the agent found through the register interface, kept for the bytes (the PDB lists no such local); 1012 B with it, 1029 B with the agent looked up twice
             if (pRegisterInterface)
@@ -284,11 +285,11 @@ void MovementHandlerAgentAnimationDriven::UpdateSmallDelta(MovementHandlerAgentU
             if (pagent)
             {
                 pagent->unresolved_vfunc_8(true);
-                State.eTransitionState = 2;
+                State.eTransitionState = MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_FIRST_TRANSITION_DONE;
             }
             else
             {
-                State.eTransitionState = 0;
+                State.eTransitionState = MovementHandlerAgentAnimationDriven_StateData_TRANSITION_STATE::TS_IDLE;
             }
         }
 

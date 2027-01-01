@@ -623,7 +623,7 @@ public:
 unsigned int hkPackfileWriter::sectionTagToIndex(const char* sectionTag)
 {
     uint64_t index;
-    if (m_sectionTagToIndex.get((uint64_t)sectionTag, &index).m_enum == 0)
+    if (m_sectionTagToIndex.get((uint64_t)sectionTag, &index).m_enum == HK_SUCCESS)
         return (unsigned int)index;
     char* dup = hkString_strDup(sectionTag);
     int newIndex = m_knownSections.getSize();

@@ -31,6 +31,8 @@
 #include "types/BSNavmesh.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BGSWorldLocation.h"
+#include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14122e790  game/ai/combat/CombatPath.inl:73
 namespace ns_CombatPathT_LoadGame_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack {
@@ -8811,7 +8813,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_32c8a2a2(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_32c8a2a2(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -9062,7 +9064,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_32c8a2a2(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_32c8a2a2(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -11803,10 +11805,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -11830,10 +11832,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestFlight_Com
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -11868,7 +11870,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -11894,10 +11896,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestFlight_Com
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -11932,7 +11934,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -11969,7 +11971,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestHover_Comb
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12006,7 +12008,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12043,7 +12045,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12069,10 +12071,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestMultiGoal_
     int eresult = CombatPathDestinationRefs_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -12107,7 +12109,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestOrbit_Comb
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12144,7 +12146,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12170,10 +12172,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestStandard_C
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -12208,7 +12210,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12234,10 +12236,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathRequestStandard_C
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -12272,7 +12274,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12309,7 +12311,7 @@ void CombatPathT_UpdateDestination_CombatPathUtilities(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12335,10 +12337,10 @@ void CombatPathT_UpdateDestination_CombatPathUtilities_2(Object* object)
     int eresult = CombatPathDestinationRefs_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -12389,10 +12391,10 @@ struct Object {
 void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow()
 {
     switch (part.CombatPathDestinationRef_Update(this)) {
-    case 1:
-        CombatPath_SetState(6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart();
         break;
     }
@@ -12443,10 +12445,10 @@ struct Object {
 void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor()
 {
     switch (part.CombatPathDestinationRef_Update(this)) {
-    case 1:
-        CombatPath_SetState(6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart();
         break;
     }
@@ -12481,7 +12483,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12534,10 +12536,10 @@ struct Object {
 void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef()
 {
     switch (part.CombatPathDestinationRef_Update(this)) {
-    case 1:
-        CombatPath_SetState(6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart();
         break;
     }
@@ -12572,7 +12574,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12609,7 +12611,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12646,7 +12648,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12683,7 +12685,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12736,10 +12738,10 @@ struct Object {
 void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs()
 {
     switch (part.CombatPathDestinationRefs_Update(this)) {
-    case 1:
-        CombatPath_SetState(6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart();
         break;
     }
@@ -12774,7 +12776,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12811,7 +12813,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12831,10 +12833,10 @@ void CombatPath_SetState(StateMachineOwner* owner, int state);
 void StateMachineOwner_UpdateState(StateMachineOwner* owner)
 {
     switch (CombatPathDestinationRef_Update(reinterpret_cast<char*>(owner) + 0x98, owner)) {
-    case 1:
-        CombatPath_SetState(owner, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(owner, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(owner);
         break;
     }
@@ -12868,7 +12870,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -12887,10 +12889,10 @@ void CombatPath_SetState(void* self, int state);
 void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef(char* self)
 {
     switch (CombatPathDestinationRef_Update(self + 0x98, self)) {
-    case 1:
-        CombatPath_SetState(self, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(self, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(self);
         break;
     }

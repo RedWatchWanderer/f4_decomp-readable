@@ -110,6 +110,9 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/CombatBehaviorFlipDynamicObject_FLIP_STATE.h"
+#include "types/CombatAimController.h"
+#include "types/CombatPath.h"
 
 // @f4 0x140845f20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorChargingMovement_lambda_3917b636_operator_call {
@@ -2831,7 +2834,7 @@ bool CombatBehaviorChargePast::BuildPath()
             if (storage)
             {
                 CombatController* controller = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-                aim = new (storage) CombatDisableAimController(controller, 6, CommandOptions());
+                aim = new (storage) CombatDisableAimController(controller, ::CombatAimController::CRITICAL, CommandOptions());
             }
             spAimController = aim;
         }
@@ -3866,7 +3869,7 @@ public:
 void CombatBehaviorSprintAway::Update()
 {
     spPath->Update();
-    if (spPath->eState == 6)  // failed (QBuildingFailed tests the same state)
+    if (spPath->eState == ::CombatPath::FAILED)  // failed (QBuildingFailed tests the same state)
     {
         CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
         pThread->SetFailed(true);
@@ -4627,7 +4630,7 @@ public:
 // src: PC_PDB_2019 0x14084df20
 void CombatBehaviorFlipDynamicObject::FailAndWaitBeforeRetry(bool abQuick)
 {
-    ePhase = 0;
+    ePhase = CombatBehaviorFlipDynamicObject_FLIP_STATE::FLIP_POP_UP;
     float fDelay = abQuick ? fCombatChargingFlipThrowQuickRechargeTime_uValue_str : BSRandom::Float(fCombatChargingFlipThrowRechargeMinTime_uValue_str, fCombatChargingFlipThrowRechargeMaxTime_uValue_str);
     GetContext()->fRetryTime = AITimer_fTimer + fDelay;
     GetContext()->bFlag = false;
@@ -4875,7 +4878,7 @@ extern "C" void CombatPathingGoalPolicyCharge_Setup(void* self)
     uint8_t* sub = *reinterpret_cast<uint8_t**>(obj + 0x170);
     sub[0x83] &= 0xF3;
     uint8_t* target = *reinterpret_cast<uint8_t**>(*reinterpret_cast<uint8_t**>(self) + 0x170);
-    float result = CombatPath_GetNormalizedSpeed(5);
+    float result = CombatPath_GetNormalizedSpeed(CombatPath::SPEED_RUN);
     *reinterpret_cast<float*>(target + 0x90) = result;
 }
 

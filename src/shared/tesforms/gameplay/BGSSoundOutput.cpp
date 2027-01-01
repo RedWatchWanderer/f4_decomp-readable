@@ -21,6 +21,8 @@
 #include "fields/BGSSoundOutput.h"
 #include "types/BGSAudioEffectChain.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/BGSSoundOutput_SpeakerArrays_SOURCE.h"
+#include "types/BGSSoundOutput.h"
 
 // @f4 0x1404bfb90  shared/tesforms/gameplay/BGSSoundOutput.cpp:74
 namespace ns_BGSSoundOutput_ctor {
@@ -361,7 +363,7 @@ public:
 // src: symbol map (BGSSoundOutput::Load)
 bool BGSSoundOutput::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x87)
+    if (apFile->GetTESForm() != SOPM_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();
@@ -1762,7 +1764,7 @@ BGSSoundOutput* CreateBGSSoundOutput()
     BGSSoundOutput* object = static_cast<BGSSoundOutput*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BGSSoundOutput), 0, false));
     if (object) {
         TESForm_ctor(object);
-        object->cFormType = 0x87;
+        object->cFormType = SOPM_ID;
         object->vtable = BGSSoundOutput_vftable_TESForm;
         object->vtableBSISoundOutputModel = BGSSoundOutput_vftable_BSISoundOutputModel;
         object->pAttenuation = 0;
@@ -1784,7 +1786,7 @@ enum class ENUM_FORM_ID;
 // src: BGSSoundOutput factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSSoundOutputFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x87);
+    return static_cast<ENUM_FORM_ID>(SOPM_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormID
 
@@ -1868,7 +1870,7 @@ unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigne
 {
     if (selector == 2)
         return value + 1;
-    return 0;
+    return BGSSoundOutput_SpeakerArrays_SOURCE::MONO;
 }
 
 // @f4 0x1404c1760  shared/tesforms/gameplay/BGSSoundOutput.h:211
@@ -1919,7 +1921,7 @@ struct BGSSoundOutput
 };
 bool BGSSoundOutput::QHasSpeakerBias() const
 {
-    return eMode == 0x1u;
+    return eMode == ::BGSSoundOutput::USES_SPEAKER_BIAS;
 }
 }   // namespace ns_BGSSoundOutput_QHasSpeakerBias
 
@@ -2028,7 +2030,7 @@ struct BGSSoundOutput {
 
 bool BGSSoundOutput::BGSSoundOutput_QUsesHRTF()
 {
-    return eMode == 0;
+    return eMode == ::BGSSoundOutput::USES_HRTF;
 }
 }   // namespace ns_BGSSoundOutput_QUsesHRTF
 

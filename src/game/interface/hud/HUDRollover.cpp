@@ -3553,7 +3553,7 @@ void BSTValueEventSink_HUDRolloverStateEvent_OnEventReceived();
 int BSTValueEventSink_HUDRolloverStateEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDRolloverStateEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ab53b0  bscore/BSTValueEvent.h:210
@@ -3564,7 +3564,7 @@ extern "C" void BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived(
 int BSTValueEventSink_MultiActivateUseRolloverEvent_ProcessEvent(void)
 {
     BSTValueEventSink_MultiActivateUseRolloverEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ab53c0  bscore/BSTGlobalEvent.h:123

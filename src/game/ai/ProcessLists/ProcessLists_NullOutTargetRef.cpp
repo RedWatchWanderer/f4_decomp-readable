@@ -136,7 +136,7 @@ class RefTarget : public NiPointer<TESObjectREFR> {
     RefTarget(const ObjectRefHandle &aHandle) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aHandle, *this); }
 };
 
-inline Actor *AsActor(TESObjectREFR *ref) { return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0; }
+inline Actor *AsActor(TESObjectREFR *ref) { return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0; }
 inline bool IsDeleted(const TESObjectREFR *ref) { return ((ref->iFormFlags >> 21) & 1) != 0; }
 inline void StopInteractingQuick(Actor *actor) {
     typedef void (*Fn)(Actor *);

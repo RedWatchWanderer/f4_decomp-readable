@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <memory>
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1425e03b0
 struct Mutex
@@ -110,6 +111,6 @@ uint64_t Obj::bnet_UgcChunkUploadResult_UploadNextChunk(uint64_t a, uint64_t b)
     Guard guard(owner);
     if (target)
         return target->Invoke(a, b);
-    return 0x17000000000002ull;
+    return bnet::IllegalFileOperation;
 }
 }   // namespace ns_bnet_UgcChunkUploadResult_UploadNextChunk

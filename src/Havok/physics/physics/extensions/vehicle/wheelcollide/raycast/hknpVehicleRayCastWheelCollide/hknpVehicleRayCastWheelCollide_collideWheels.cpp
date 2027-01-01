@@ -9,6 +9,7 @@
 #include "shared/hkBitFieldBase.h"
 #include "hkAabb16.h"
 #include "shared/hkSignal.h"
+#include "types/hknpCollisionQueryType.h"
 template<class T0> class hkBlockStream;
 template<class T0> struct hkSignal1;
 template<class T0, class T1, int V2> class hkPtrAndInt;
@@ -1677,7 +1678,7 @@ struct hknpCollisionResult
 	BodyInfo m_hitBodyInfo;
 	int m_queryType;
 	unsigned int m_hitResult;
-	hknpCollisionResult() { m_queryType = 0; m_hitResult = 0; m_position.setZero(); m_normal.setZero(); m_fraction = 3.40282e+038f; m_queryBodyInfo.setInvalid(); m_hitBodyInfo.setInvalid(); }
+	hknpCollisionResult() { m_queryType = hknpCollisionQueryType::UNDEFINED; m_hitResult = 0; m_position.setZero(); m_normal.setZero(); m_fraction = 3.40282e+038f; m_queryBodyInfo.setInvalid(); m_hitBodyInfo.setInvalid(); }
 };
 class hknpClosestHitCollector : public hknpCollisionQueryCollector
 {

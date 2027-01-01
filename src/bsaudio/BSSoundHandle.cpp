@@ -201,14 +201,14 @@ int BSSoundHandle::GetLoopType() const
     if (id != -1) {
         switch (BSAudioManager_GetSoundType(BSAudioManager_QInstance(), id) & 0x3800) {
         case 0x800:
-            return 1;
+            return BSSoundHandle::LT_WHOLE_FILE;
         case 0x1000:
-            return 2;
+            return BSSoundHandle::LT_ENV_FAST;
         case 0x2000:
-            return 3;
+            return BSSoundHandle::LT_ENV_SLOW;
         }
     }
-    return 0;
+    return BSSoundHandle::LT_NONE;
 }
 
 // @f4 0x141ac82c0  bsaudio/BSSoundHandle.cpp:491

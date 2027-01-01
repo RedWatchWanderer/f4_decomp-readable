@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <xmmintrin.h>
+#include "types/Scaleform_Render_Text_DocView.h"
 
 // @f4 0x1422931a0  Scaleform/gfx/GFx_TextField.cpp:1347
 namespace ns_Scaleform_GFx_TextField_GetBounds {
@@ -2099,7 +2100,7 @@ void TextField::SetHeight(Double height)
     viewRect.y1 = y1;
     viewRect.x2 = x2;
     viewRect.y2 = newHeight + y1;
-    pDocument->SetViewRect(viewRect, 1);
+    pDocument->SetViewRect(viewRect, ::Scaleform::Render::Text::DocView::UseExternally);
     Flags |= 0x2000;
     Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
 }

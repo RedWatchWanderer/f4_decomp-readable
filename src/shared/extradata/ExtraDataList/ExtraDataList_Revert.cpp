@@ -254,7 +254,7 @@ void ExtraDataList::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
                 RemoveExtra(kPromotedRef);
             }
 
-            TESObjectREFR *actor = ref->cFormType == 0x41 ? ref : nullptr;
+            TESObjectREFR *actor = ref->cFormType == ACHR_ID ? ref : nullptr;
             ExtraActorInteraction *interaction =
                 static_cast<ExtraActorInteraction *>(GetExtraData(kActorInteraction));
             if (actor && interaction) {

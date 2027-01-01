@@ -152,7 +152,7 @@ bool Actor::CanBeActivated() const
         allowed = false;
     }
     else if (pscene && (pscene->ComputeSceneActorFlagValue(
-        cFormType == 0x41 ? this : 0, SAF_NOPLAYERACTIVATION)
+        cFormType == ACHR_ID ? this : 0, SAF_NOPLAYERACTIVATION)
         || pscene->QPlayerDialogueScene()))
     {
         if (!pscene->QPlayerDialogueScene())

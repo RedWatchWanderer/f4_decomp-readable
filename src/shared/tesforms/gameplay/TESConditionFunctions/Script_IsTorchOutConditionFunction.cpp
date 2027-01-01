@@ -95,7 +95,7 @@ bool Script::IsTorchOutConditionFunction(ConditionCheckParams& arData, void* apP
     afReturnValue = 0.0f;
     if (arData.pActionRef) {
         TESObjectREFR* pRef = arData.pActionRef;
-        Actor* pActor = pRef->cFormType == 0x41 ? static_cast<Actor*>(pRef) : 0;
+        Actor* pActor = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
         if (pActor && pActor->pCurrentProcess) {
             BSScrapArray<EquippedTorchEntry> torchArray;
             pActor->pCurrentProcess->ForEachEquippedItem(0x22, TorchCollector(&torchArray));

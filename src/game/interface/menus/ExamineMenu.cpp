@@ -57,6 +57,7 @@
 #include "types/InputEvent.h"
 #include "IKeywordFormBase.h"
 #include "types/ExamineMenu.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140b17620  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExamineMenu_lambda_3917b636_operator_call {
@@ -601,7 +602,7 @@ void* CookingMenu::ExamineMenu_GetInitialObjectInstanceExtra()
             void* found;
             {
                 BSAutoWriteLock guard(&node->lock);
-                found = BaseExtraList_GetExtraData(node->entries, 0x35);
+                found = BaseExtraList_GetExtraData(node->entries, EXTRA_OBJECTINSTANCE);
             }
             return found;
         }
@@ -700,7 +701,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
     if (pobj != nullptr) {
         uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
-            ExamineMenu_SetInspectModeState(self, 1);
+            ExamineMenu_SetInspectModeState(self, ::ExamineMenu::IMS_SELECT_NEW_MOD);
         }
     }
     UIUtils_PlayMenuSound_char("UIMenuOKSDC");
@@ -2932,7 +2933,7 @@ struct ModChoiceCaptures {
 BSContainer::ForEachResult ExamineMenu_lambda_86f9aa59_operator_call(ModChoiceCaptures *apCaptures, TESForm *apForm) {
   BGSConstructibleObject *precipe = !apForm->GetDelete() ? static_cast<BGSConstructibleObject *>(apForm) : nullptr;
   TESForm *pcreated = precipe ? precipe->GetCreatedItem() : nullptr;
-  if (pcreated && pcreated->cFormType == 0x90) {
+  if (pcreated && pcreated->cFormType == OMOD_ID) {
     BGSMod::Attachment::Mod *pmod = static_cast<BGSMod::Attachment::Mod *>(precipe->GetCreatedItem());
     if (pmod && BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::KT_ATTACH_POINT, pmod->pAttachPoint.usKeywordIndex) ==
                     apCaptures->rpAttachKeyword) {
@@ -3643,7 +3644,7 @@ bool ExamineMenu_lambda_18a51ba4_operator_call(UnkOwnerRef* ref, ModSlot* arModC
         stack = stack->nextStack;
     } while (uirank == 0);
     TESForm* object = arItem->object;
-    return object->cFormType == 0x23 && (static_cast<uint8_t>(object->iFormFlags >> 7) & 1)
+    return object->cFormType == MISC_ID && (static_cast<uint8_t>(object->iFormFlags >> 7) & 1)
         && arModChoiceData->mod == static_cast<TESObjectMISC*>(object)->GetDefaultMod()
         && ((*ref->owner)->QIgnoreRank() || arModChoiceData->rank == uirank);
 }
@@ -5875,7 +5876,7 @@ struct EntryVisitor
 
 int EntryVisitor::ExamineMenu_lambda_a687f2d4_operator_call(const Entry* arData)
 {
-    int eres = 1;
+    int eres = BSContainer::Continue;
     TESForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -5933,7 +5934,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::ExamineMenu_lambda_ad144527_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -6160,7 +6161,7 @@ struct EntryVisitor
 
 int EntryVisitor::ExamineMenu_lambda_e785bbf9_operator_call(const Entry* arData)
 {
-    int eres = 1;
+    int eres = BSContainer::Continue;
     TESForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -6447,7 +6448,7 @@ struct EntryVisitor
 
 int32_t EntryVisitor::ExamineMenu_lambda_2100c132_operator_call(const Entry* arData)
 {
-    int32_t eres = 1;
+    int32_t eres = BSContainer::Continue;
     LookupForm* pmod = BGSObjectInstanceExtra_GetModFromID(arData->formID);
     if (pmod)
         eres = context->Visit(pmod, arData);
@@ -7364,7 +7365,7 @@ public:
 // The keyword as a form of that type, or null.  src: reasoned
 inline const BGSKeyword* AsKeyword(TESForm* apForm)
 {
-    return apForm && apForm->cFormType == 4 ? static_cast<const BGSKeyword*>(apForm) : 0;
+    return apForm && apForm->cFormType == KYWD_ID ? static_cast<const BGSKeyword*>(apForm) : 0;
 }
 
 // The list of keywords that gives the display order (its forms at 0x20).  src: offsets this function reads
@@ -9694,7 +9695,7 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(Cls* 
     uint32_t i = 0;
     if (self->count > 0) {
         do {
-            void* rbp = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
+            void* rbp = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->data[i]);
             Inner* inner = reinterpret_cast<Inner*>(aFunc->unk10);
             uint8_t* p;
             if (inner->flags & 0x80000000U) {
@@ -11562,7 +11563,7 @@ void BGSTypedFormValuePair_ForEachPair_ExamineMenu_ComponentBuilderFunctor(const
     if (apPairs) {
         for (auto& pair : *apPairs) {
             TESForm* form = pair.form;
-            if (form->cFormType == 8) {
+            if (form->cFormType == CMPO_ID) {
                 BGSComponent* component = reinterpret_cast<BGSComponent*>(form);
                 uint8_t displayIndex = arFunc.item->GetDisplayIndex(component);
                 Unknown_Functor functor;

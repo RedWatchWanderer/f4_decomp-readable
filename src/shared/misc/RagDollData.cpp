@@ -21,6 +21,7 @@
 #include "types/NiExtraDataContainer.h"
 #include "NiTransform.h"
 #include "enums/BSVisit.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1401e3110  shared/misc/RagDollData.cpp:50
 namespace ns_RagDollData_ctor {
@@ -115,7 +116,7 @@ public:
 };
 class Actor : public TESObjectREFR {};
 inline Actor *TESObjectREFR::AsActor() {
-    return cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
+    return cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
 }
 class RagDollData {
     unsigned char iBoneCount;

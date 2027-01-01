@@ -82,6 +82,10 @@
 #include "enums/GUN_STATE.h"
 #include "enums/MagicSystem.h"
 #include "BSHandleRefObject.h"
+#include "enums/ATTACK_STATE_ENUM.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140dfc920  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Combat_lambda_3917b636_operator_call {
@@ -3637,7 +3641,7 @@ public:
             return CheckState(GetAttackState(index));
         bool found;
         memset(&found, 0, sizeof(found));
-        return Actor_ForEachAttackState_lambda_3ce878d4(this, &found) == 0;
+        return Actor_ForEachAttackState_lambda_3ce878d4(this, &found) == BSContainer::Stop;
     }
 
     bool IsStartingAction();
@@ -3646,7 +3650,7 @@ public:
 bool Actor::IsStartingAction() {
     bool bresult = false;
     if (IsStartingAttack(BGSEquipIndex_INVALID) ||
-        GetSitSleepState() == 4 ||
+        GetSitSleepState() == SIT_SLEEP_WANT_TO_STAND ||
         IsCasting(0) ||
         IsBit9())
     {
@@ -4672,7 +4676,7 @@ public:
 // src: PC_PDB_2019 0x140e03ce0
 void Actor::StartKillMove(Actor* apAttacker)
 {
-    if (Actor_GetProcessLevel(this) == 0 || Actor_GetProcessLevel(this) == 1) {
+    if (Actor_GetProcessLevel(this) == PROCESS_TYPE_HIGH || Actor_GetProcessLevel(this) == PROCESS_TYPE_MIDDLE_HIGH) {
         AIProcess_StartKillMoveTimer(pCurrentProcess);
         if (pCurrentProcess)
             pCurrentProcess->StartDeferredKill(false);
@@ -7033,7 +7037,7 @@ int32_t Actor_Combat_lambda_f6564e63_operator_call_FindBest::Actor_Combat_lambda
     Actor_Combat_lambda_f6564e63_operator_call_Extra* pextraHealth;
     {
         ReadLocker locker(&data->lock);
-        pextraHealth = data->list.BaseExtraList_GetExtraData(0x25);
+        pextraHealth = data->list.BaseExtraList_GetExtraData(EXTRA_HEALTH);
     }
     float fstackhealth = pextraHealth ? pextraHealth->value : 1.0f;
     if (fstackhealth > *best)
@@ -7468,7 +7472,7 @@ uint32_t Closure::Actor_Combat_lambda_eebc0212_operator_call(const EquippedWeapo
 {
     uint32_t eattackState = arEquippedWeapon.data->attackState;
     *isAttacking = *isAttacking || (eattackState >= 1 && eattackState <= 6);
-    return eattackState != 0 ? !IsMidAttackState(eattackState) : 1;
+    return eattackState != ATTACK_STATE_NONE ? !IsMidAttackState(eattackState) : 1;
 }
 }   // namespace ns_Actor_Combat_lambda_eebc0212_operator_call
 
@@ -7500,7 +7504,7 @@ extern "C" uint32_t Actor_Combat_lambda_9b50db13_operator_call(const Functor* se
     uint32_t eattackState = arEquippedWeapon->sub->kind;
     bool* flag = self->flagPtr;
     *flag = *flag || (eattackState >= 1 && eattackState <= 6);
-    if (eattackState != 0) {
+    if (eattackState != ATTACK_STATE_NONE) {
         bool stop = false;
         if (eattackState >= 1 && eattackState <= 2) {
             stop = true;
@@ -7684,7 +7688,7 @@ uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* arEqui
     uint32_t eattackState = record->value;
     int enabled = (holder->flag != 0 || eattackState - 1 <= 5) ? 1 : 0;
     holder->flag = (uint8_t)enabled;
-    if (eattackState != 0)
+    if (eattackState != ATTACK_STATE_NONE)
         StopActorAttack_Actor_Combat(*outer->target, arEquippedWeapon->index, eattackState);
     return BSContainer::Continue;
 }
@@ -12966,7 +12970,7 @@ void hknpBSIgnorePoseBoundForActorsInFurnitureCollector::addHit(const hknpCollis
         TESObjectREFR* prefr = TESHavokUtilities::FindBodyIdRef(*m_world, body.m_id);
         if (prefr)
         {
-            Actor* pactor = prefr->cFormType == 0x41 ? static_cast<Actor*>(prefr) : 0;
+            Actor* pactor = prefr->cFormType == ACHR_ID ? static_cast<Actor*>(prefr) : 0;
             if (pactor)
             {
                 bhkNPCollisionObject* pposeBoundColObj = pactor->pCurrentProcess ? pactor->pCurrentProcess->GetPoseBound() : 0;

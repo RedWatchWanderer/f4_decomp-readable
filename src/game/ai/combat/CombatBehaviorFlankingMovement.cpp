@@ -108,6 +108,7 @@
 #include "Actor.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141117070  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -540,7 +541,7 @@ bool CombatBehavior_CheckTargetChanged(CombatBehaviorFlankDistant* holder);
 void CombatBehaviorFlankDistant::Update()
 {
     spPath->Update();
-    if (spPath->eState == 6)
+    if (spPath->eState == ::CombatPath::FAILED)
     {
         ScrapStack* stack = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(stack, true);

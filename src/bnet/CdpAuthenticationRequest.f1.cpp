@@ -5,6 +5,7 @@
 #include <type_traits>
 #include <emmintrin.h>
 #include "shared/HttpResp.h"
+#include "enums/bnet_CdpRequestType.h"
 
 // @f4 0x1426dc7d0
 
@@ -170,7 +171,7 @@ bnet::CdpAuthenticationOutput_bnet_impl_UniquePtrFactory_StaticCast_BaseCallback
     bnet_HttpRequest_SetResponseInfo_CdpAuthenticationResult(response);
 
     const int statusCode = response->statusCode;
-    const uint64_t status = HttpStatusToResult(statusCode, bnet_HttpResponse_GetCode(response), 1);
+    const uint64_t status = HttpStatusToResult(statusCode, bnet_HttpResponse_GetCode(response), bnet::Auth);
 
     if (bnet_HttpResponse_HasError(response))
     {

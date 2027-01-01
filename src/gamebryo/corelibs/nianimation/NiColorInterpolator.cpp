@@ -547,7 +547,7 @@ uint32_t NiColorInterpolator::NiColorInterpolator_GetKeyType(uint16_t usChannel)
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int NiColorInterpolator_GetKeyContent()
 {
-    return 3;
+    return NiAnimationKey::COLORKEY;
 }
 
 // @f4 0x141c1f320  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:77

@@ -10,6 +10,8 @@
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScrapBuffer.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14038e040  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -65,7 +67,7 @@ BGSReferenceGroup* BGSReferenceGroup_ctor(BGSReferenceGroup* apThis)
 {
 	TESForm_ctor(apThis);
 	apThis->pVtable = BGSReferenceGroup_vftable;
-	apThis->cFormType = 0x8c;
+	apThis->cFormType = RFGP_ID;
 	return apThis;
 }
 }   // namespace ns_BGSReferenceGroup_ctor
@@ -605,7 +607,7 @@ enum class ENUM_FORM_ID;
 // src: BGSReferenceGroup factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSReferenceGroupFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x8c);
+    return static_cast<ENUM_FORM_ID>(RFGP_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormID
 
@@ -651,7 +653,7 @@ enum class OBJECT_TYPE;
 // src: BGSReferenceGroup factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSReferenceGroupFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x68);
+    return static_cast<OBJECT_TYPE>(OBJECT_REFERENCEGROUP);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSReferenceGroup_140_104_9_GetObjectType
 

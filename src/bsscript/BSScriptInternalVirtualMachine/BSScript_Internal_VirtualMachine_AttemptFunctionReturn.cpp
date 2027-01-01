@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
+#include "enums/BSScript_Internal_CodeTasklet_ResumeReason.h"
 
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSScript_Variable_QNoneValue_local_static_guard;
@@ -330,7 +331,7 @@ bool VirtualMachine::AttemptFunctionReturn(Stack *apStack, bool abPopFrame, bool
             return true;
         else {
             CodeTasklet *ptasklet = apStack->pOwningTasklet;
-            ptasklet->eResumeReason = 3;
+            ptasklet->eResumeReason = BSScript::Internal::CodeTasklet_ResumeReason::FUNCTION_RETURN;
             PushTask(ptasklet);
         }
     } else {

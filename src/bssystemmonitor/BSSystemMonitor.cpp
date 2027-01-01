@@ -19,6 +19,7 @@
 #include "shared/ManagedObject.h"
 #include "NiPointer.h"
 #include "types/BSSystemMonitorMessage.h"
+#include "enums/BSSystemMonitor_TIMER.h"
 
 // @f4 0x142924b50
 struct Bounds {
@@ -292,7 +293,7 @@ void BSSystemMonitor_StopTimer(int aeTimerC)
     float delta = (float)elapsed * BSPrecisionTimer_fFrequencyMSRecip;
     float accumulated = delta + slot->unk10;
     slot->unk10 = accumulated;
-    if (aeTimerC == 0) {
+    if (aeTimerC == BSSystemMonitor_TIMER::TIMER_FRAME_DURATION) {
         float local = accumulated;
         BSTEventSource_BSSysMonFrameCaptured_Notify(&FrameCapturedEventSource, &local);
     }

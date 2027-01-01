@@ -37,6 +37,8 @@
 #include "types/BSShaderManager.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "enums/BSCRC32.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1427d4dd0  bsshader/BSShaderManager.cpp:808
 namespace ns_BSShaderManager_GetShader {
@@ -631,7 +633,7 @@ int32_t BSTextureDB_Reload(const char* text);
 bool BSShaderManager::ReloadTexture(const char* text)
 {
     if (text && *text) {
-        return BSTextureDB_Reload(text) != 3;
+        return BSTextureDB_Reload(text) != BSResource::EC_FILE_ERROR;
     }
     return true;
 }
@@ -1984,14 +1986,14 @@ int SetExternalEmittanceFunctor_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(NiAVObject* apAVObject, void* visitor)
 {
-    int econtrol = 0;
+    int econtrol = BSVisit::Continue;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = SetExternalEmittanceFunctor_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (econtrol == 1)
+                if (econtrol == BSVisit::Stop)
                     break;
                 NiAVObject* child = pnode->children[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(child, visitor);
@@ -2605,12 +2607,12 @@ int DoAddToInstanceMap_operator_call(Batcher* self, Object* object)
                     MaterialKey db;
                     db.type = pmat->GetType();
                     if (textureSet) {
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[2], textureSet->GetTexturePath(2), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[3], textureSet->GetTexturePath(7), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[4], textureSet->GetTexturePath(4), 2, 0);
-                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[5], textureSet->GetTexturePath(2), 2, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[0], textureSet->GetTexturePath(0), BSCRC32::FORCE_CASE_UPPER, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[1], textureSet->GetTexturePath(1), BSCRC32::FORCE_CASE_UPPER, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[2], textureSet->GetTexturePath(2), BSCRC32::FORCE_CASE_UPPER, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[3], textureSet->GetTexturePath(7), BSCRC32::FORCE_CASE_UPPER, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[4], textureSet->GetTexturePath(4), BSCRC32::FORCE_CASE_UPPER, 0);
+                        BSCRC32_GenerateCRC_char_ForceCaseMode(&db.textures[5], textureSet->GetTexturePath(2), BSCRC32::FORCE_CASE_UPPER, 0);
                     } else {
                         db.textures[0] = 0;
                         db.textures[1] = 0;

@@ -6,6 +6,15 @@
 struct QUEST_STAGE_DATA
 {
 public:
+    // src: PC_PDB_2019
+    enum FLAGS
+    {
+        DONE = 1,
+        START_UP,
+        SHUT_DOWN = 4,
+        KEEP_INSTANCE = 8,
+    };
+
     unsigned short usIndex;   // 0x0
     unsigned char ucFlags;   // 0x2
 

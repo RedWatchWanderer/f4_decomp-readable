@@ -88,7 +88,7 @@ void PipboyCompanionService::SendDataUpdate()
         if (!bFullSyncDone || rdataManager->bHasChanges) {
             BSBinarySerializer serializer(SerializationBuffer);
             rdataManager->SerializeChanges(serializer, !bFullSyncDone);
-            pConnection->QueueMessage(SerializationBuffer.pBuffer, SerializationBuffer.uiSize, static_cast<BSCompanionConnection::MESSAGE_TYPE>(3));
+            pConnection->QueueMessage(SerializationBuffer.pBuffer, SerializationBuffer.uiSize, static_cast<BSCompanionConnection::MESSAGE_TYPE>(::BSCompanionConnection::DATA_UPDATE));
             SerializationBuffer.Clear();
             bFullSyncDone = true;
         }
@@ -459,7 +459,7 @@ char BSCompanionService_PipboyCompanionService_ProcessConnection(CompanionServic
 
         const GameString* pSettings = &thisPtr->Settings;
         thisPtr->pConnection = apConnection;
-        BSCompanionConnection_SyncSendMessage(apConnection, (const unsigned char*)pSettings->c_str(), thisPtr->Settings.length, 1);
+        BSCompanionConnection_SyncSendMessage(apConnection, (const unsigned char*)pSettings->c_str(), thisPtr->Settings.length, ::BSCompanionConnection::CONNECTION_ACCEPTED);
     }
 
     ((void (**)(CompanionService*))thisPtr->vtable)[2](thisPtr);

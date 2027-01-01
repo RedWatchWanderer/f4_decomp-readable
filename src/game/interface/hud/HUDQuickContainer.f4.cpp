@@ -13,6 +13,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/BSGFxFunctionBase.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a8a090  game/interface/hud/HUDQuickContainer.cpp:40
 #pragma push_macro("SF_INLINE")
@@ -697,7 +698,7 @@ public:
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
@@ -1297,7 +1298,7 @@ public:
     {
         if (IsManagedValue())
             ReleaseManagedValue();
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }

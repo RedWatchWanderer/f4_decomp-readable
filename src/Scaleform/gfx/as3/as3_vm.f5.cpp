@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <new.h>
 #include <xmmintrin.h>
+#include "enums/Scaleform_GFx_AS3_Abc.h"
 
 // @f4 0x14208fc00  Scaleform/gfx/as3/as3_movieroot.cpp:3005
 namespace ns_Scaleform_GFx_AS3_EventChains_Dispatch {
@@ -2244,7 +2245,7 @@ namespace Scaleform
                 class Multiname
                 {
                 public:
-                    bool IsAnyType() const { return Kind == 0 && NameIndex == 0 && Ind == 0; }
+                    bool IsAnyType() const { return Kind == ::Scaleform::GFx::AS3::Abc::MN_QName && NameIndex == 0 && Ind == 0; }
                     SInt32 GetNamespaceInd() const { return Ind; }
                     SInt32 GetNextMultinameIndex() const { return NextIndex; }
                     SInt32 GetNameInd() const { return NameIndex; }

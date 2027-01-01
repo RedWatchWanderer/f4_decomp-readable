@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include "types/BSScript_LinkerProcessor.h"
 #include "types/BSScript_ObjectTypeInfo.h"
+#include "enums/BSScript_Internal_CodeTasklet_ResumeReason.h"
+#include "enums/BSScript_Stack_FreezeState.h"
 
 // @f4 0x142741600  bsscript/BSScriptInternalVirtualMachine.cpp:5148
 namespace ns_BSScript_Internal_VirtualMachine_ForceFullGarbageCollection {
@@ -453,9 +455,9 @@ bool VirtualMachine::AttemptStackThaw(Stack* apStack)
         if (!spObj.pPtr || spObj.pPtr->TryLock(apStack)) {
             CodeTasklet* pTask = apStack->spOwningTasklet;
             if (pTask) {
-                pTask->eResumeReason = 4;
+                pTask->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::RETRY_INSTRUCTION;
                 PushTask(pTask);
-                apStack->eFreezeState = 0;
+                apStack->eFreezeState = ::BSScript::Stack_FreezeState::FREEZE_UNFROZEN;
             } else {
                 char serrorString[1024];
                 FormatError(apStack, "Unable to thaw stack (missing tasklet information)", ErrorLogger::kError, serrorString, 1024);

@@ -791,7 +791,7 @@ public:
   struct SpellDispelData;
   SpellDispelData *pPostUpdateDispelList;
   unsigned char ucFlags;
-  bool IsUpdating() const { return (ucFlags & 1) != 0; }
+  bool IsUpdating() const { return (ucFlags & ::MagicTarget::MTF_UPDATING) != 0; }
   void Dispel(const MagicItem *, ActorHandle, const TESBoundObject *,
               const EffectItem *, MagicSystem::CastingSource);
 };
@@ -1527,7 +1527,7 @@ void MagicTarget::Dispel(bool abDeleting)
 			continue;
 		}
 		if (abDeleting) {
-			pEffect->uiFlags |= 0x80000000u;
+			pEffect->uiFlags |= ::ActiveEffect::EFFECT_DEAD;
 		}
 		pEffect->Dispel(true);
 	}
@@ -4385,7 +4385,7 @@ void MagicTarget_RemoveEffect(MagicTarget* target, ActiveEffect* apEffect, bool 
     }
     else
     {
-        apEffect->uiFlags |= 0x80000000;
+        apEffect->uiFlags |= ::ActiveEffect::EFFECT_DEAD;
     }
 }
 }   // namespace ns_MagicTarget_RemoveEffect
@@ -5341,7 +5341,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
         {
             AlchemyItem* pDrug = (AlchemyItem*)peffect->pSpell;
             MagicTarget* ptarget = peffect->pTarget;
-            peffect->uiFlags |= 0x80000000;
+            peffect->uiFlags |= ::ActiveEffect::EFFECT_DEAD;
             if (ptarget == pPlayer_2 && pDrug->GetSpellType() == 7 && ptarget->IsLastEffect(pDrug, peffect))
             {
                 if (!(pDrug->GetSpellType() == 7 && ptarget->IsAddicted(pDrug)))
@@ -6192,11 +6192,11 @@ uint32_t FindActiveEffectByIDFunctor_operator_call(char* arg0, char* arg1)
                     }
                 }
             }
-            return 0;
+            return BSContainer::Stop;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c6f030  game/magic/MagicTarget.cpp:1733
@@ -8004,7 +8004,7 @@ uint32_t ElementArray::BSTArray_ForEach_lambda_7d23c849()
         if (item)
             item->unknown038(0.0f, true);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c704e0  game/magic/MagicTarget.h:69
@@ -11774,11 +11774,11 @@ uint32_t HasSameUsageEffect_operator_call(char* arg0, char* arg1)
                     }
                 }
             }
-            return 0;
+            return BSContainer::Stop;
         }
-        return 1;
+        return BSContainer::Continue;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140c726c0  game/magic/MagicTarget.cpp:279

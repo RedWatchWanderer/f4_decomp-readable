@@ -44,6 +44,7 @@
 #include "types/PathingTaskData.h"
 #include "enums/PATHING_MESSAGE_TYPE.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
+#include "enums/PathManagerImpl_PATH_MANAGER_STATE.h"
 
 // @f4 0x1424a4660  bspathfinding/BSPathManager.cpp:138
 namespace ns_BSActorPathingMessageQueue_Pop {
@@ -1369,7 +1370,7 @@ PathingTaskData::GetRayCastPathToNavmesh(
   }
   req->GoalLocation = aGoalLocation;
   BSTArray_CopyTo_BSNavmeshEdgeLocation(&aEdges, &req->Edges);
-  req->eType = abStart ? 0 : 1;
+  req->eType = abStart ? RCRT_START : RCRT_GOAL;
   BSRayCastPath *path = allocatePathObject<BSRayCastPath>();
   path->eType = req->eType;
   path->eResult = Pending;
@@ -2546,7 +2547,7 @@ struct LockGuard {
 
 void PathManagerImpl::CompleteAllBackgroundPaths() {
     LockGuard guard(&m_ob0);
-    if (eState == 0) {
+    if (eState == PathManagerImpl_PATH_MANAGER_STATE::PATH_MANAGER_STATE_IDLE) {
         Server_bOpen = 0;
         SetEvent(Server_HaveWork);
         PathManagerServer_WaitForCompletion(this, 1);

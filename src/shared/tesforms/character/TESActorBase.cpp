@@ -549,7 +549,7 @@ public:
 
 bool TESActorBase::ShouldRunInitDefaultWorn(TESObjectREFR* apRef) {
     bool brunInitDefaultWorn = true;
-    Actor* pactor = apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
+    Actor* pactor = apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : nullptr;
     if (pactor && ((unsigned char)(pactor->uiMoreFlags >> 12) & 1)) {
         brunInitDefaultWorn = false;
     } else if ((unsigned char)(pSaveLoadGame->iGlobalFlags >> 1) & 1) {

@@ -28,6 +28,7 @@
 #include "enums/BSContainer.h"
 #include "types/MapMarker.h"
 #include "types/BGSBaseAlias.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b85990  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMapMenu_lambda_3917b636_operator_call {
@@ -554,7 +555,7 @@ public:
 
     void SetBoolean(bool val)
     {
-        Type = 2;
+        Type = ::Scaleform::GFx::Value::VT_Boolean;
         mValue.BValue = val;
     }
 

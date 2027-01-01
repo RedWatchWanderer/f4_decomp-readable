@@ -17,6 +17,8 @@
 #include "types/DecalData.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSTransform.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404ab820  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -339,7 +341,7 @@ bool BGSImpactData::BGSImpactData_Load(TESFile* apFile) {
     AllocationContext allocation;
     uint32_t uitempID = 0;
     allocation.Enter(98);
-    if (TESFile_GetTESForm(apFile) != 103) {
+    if (TESFile_GetTESForm(apFile) != IPCT_ID) {
         allocation.Leave();
         return false;
     }
@@ -1074,7 +1076,7 @@ enum class ENUM_FORM_ID;
 // src: BGSImpactData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSImpactDataFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x67);
+    return static_cast<ENUM_FORM_ID>(IPCT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSImpactData_103_GetFormID
 
@@ -1098,7 +1100,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSImpactData factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSImpactDataFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectCategory
 
@@ -1124,7 +1126,7 @@ public:
 // The factory's registered object type for BGSImpactData.
 unsigned int ImpactDataFormFactory::ConcreteObjectFormFactory_BGSImpactData_103_44_6_GetObjectType() const
 {
-    return 44;
+    return OBJECT_IMPACTDATA;
 }
 
 // @f4 0x1404ac690  shared/tesforms/gameplay/BGSImpactData.h:133

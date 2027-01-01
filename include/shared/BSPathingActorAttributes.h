@@ -5,6 +5,17 @@ class BSPathingStreamWrite;
 class BSPathingStreamRead;
 class BSPathingActorAttributes {
 public:
+    // src: PC_PDB_2019
+    enum TRAVERSAL_TYPE
+    {
+        CAN_WALK = 1,
+        CAN_SWIM,
+        CAN_FLY = 4,
+        CAN_FLOAT = 8,
+        IS_LARGE = 16,
+        CAN_JUMP = 32,
+    };
+
     float fRadius;
     float fHeight;
     float fFloatHeight;

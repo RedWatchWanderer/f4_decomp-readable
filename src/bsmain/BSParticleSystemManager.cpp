@@ -2049,7 +2049,7 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141cd71a0  bsmain/BSParticleSystemManager.cpp:146

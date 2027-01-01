@@ -1,5 +1,6 @@
 // Functions of Scaleform/gfx/GFx_Sprite in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "enums/Scaleform_GFx.h"
 
 // @f4 0x14226c690  Scaleform/gfx/GFx_Sprite.cpp:1125
 namespace ns_Scaleform_GFx_Sprite_GotoFrame {
@@ -136,7 +137,7 @@ void Sprite::GotoFrame(unsigned targetFrameNumber) {
     }
     ExecuteFrameTags(target);
   }
-  PlayStatePriv = 1;
+  PlayStatePriv = ::Scaleform::GFx::State_Stopped;
 }
 } // namespace GFx
 } // namespace Scaleform

@@ -11,6 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <stdlib.h>
+#include "enums/hkbInternal_hks_netTransport_Status.h"
 
 // @f4 0x141a130a0  Havok/script/vm/debugger/Debugger.cpp:201
 struct vc0 {
@@ -1451,15 +1452,15 @@ void netTransportTCPIP::Shutdown()
 {
     if (m_status > 1)
     {
-        if (m_status == 4)
+        if (m_status == ::hkbInternal::hks::netTransport_Status::HAVE_CLIENT)
         {
             shutdown(m_sock, 2);
         }
         hkbInternal_hks_netTransportTCPIP_resetSocket(this);
-        m_status = 0;
+        m_status = ::hkbInternal::hks::netTransport_Status::NOT_SETUP;
         return;
     }
-    m_status = 0;
+    m_status = ::hkbInternal::hks::netTransport_Status::NOT_SETUP;
 }
 }
 }

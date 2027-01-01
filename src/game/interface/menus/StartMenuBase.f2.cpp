@@ -4,6 +4,7 @@
 #include <math.h>
 #include <new>
 #include "enums/HUDColorTypes.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x140bbd520  game/interface/menus/StartMenuBase.cpp:103
 // Main menu set-up: loads the "MainMenu" movie, reads its data version, sizes the black loading
@@ -186,7 +187,7 @@ public:
 
 void MainMenu::StartMenuBase_InitializeMovie()
 {
-    if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "MainMenu", "root1.Menu_mc", 1, 0.0f))
+    if (!BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, this, &uiMovie, "MainMenu", "root1.Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
         return;
 
     Value dataVersionVal;

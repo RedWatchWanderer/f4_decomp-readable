@@ -71,6 +71,29 @@ class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
     // src: PC_PDB_2019
+    enum QUAD_HIDE_STATE
+    {
+        QUAD_NORMAL,
+        QUAD_CULLED,
+        QUAD_MISSING,
+        QH_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum CELL_STATE
+    {
+        CS_NOTLOADED,
+        CS_UNLOADING,
+        CS_LOADINGDATA,
+        CS_LOADING,
+        CS_LOADED,
+        CS_DETACHING,
+        CS_ATTACHQUEUED,
+        CS_ATTACHING,
+        CS_ATTACHED,
+    };
+
+    // src: PC_PDB_2019
     enum CELLNODE
     {
         CN_ACTOR,

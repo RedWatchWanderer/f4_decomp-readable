@@ -18,6 +18,7 @@
 #include "shared/BSStorage.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "types/BSScript_StructTypeInfo.h"
 
 // @f4 0x14270e450  bsscript/BSScriptUtilities.cpp:242
 namespace ns_BSScript_Internal_ReadableStringTable_StringTableScrapPage_ReadStringIntoBuffer {
@@ -1207,7 +1208,7 @@ struct WriteTypeClosure {
 BSContainer::ForEachResult BSScriptUtilities_lambda_0a851708_operator_call(WriteTypeClosure *apClosure, const BSFixedString &asTypeName,
                                          const BSTSmartPointer<BSScript::StructTypeInfo> &apStructTypeInfo) {
   apClosure->bSuccess = apClosure->bSuccess && apClosure->rStringTable.WriteString(apClosure->rStorage, asTypeName);
-  if (apStructTypeInfo->eLinkedValid == 3) {
+  if (apStructTypeInfo->eLinkedValid == ::BSScript::StructTypeInfo::LINKED_VALID) {
     apClosure->bSuccess = apClosure->bSuccess &&
                           apClosure->rStorage.Write<unsigned int>(apStructTypeInfo->Variables.size) == BSStorageDefs::kNone;
     if (apClosure->bSuccess) {

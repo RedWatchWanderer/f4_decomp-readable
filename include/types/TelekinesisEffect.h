@@ -13,6 +13,13 @@ class MagicCaster;
 class TelekinesisEffect : public ActiveEffect
 {
 public:
+    // src: PC_PDB_2019
+    enum State
+    {
+        DRAW,
+        HOLD,
+    };
+
     virtual ~TelekinesisEffect();
     static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
     virtual void Update(float);

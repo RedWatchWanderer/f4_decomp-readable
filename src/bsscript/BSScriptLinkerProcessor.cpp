@@ -36,6 +36,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_IFunction.h"
+#include "BSScript_ErrorLogger.h"
+#include "types/BSScript_ObjectTypeInfo.h"
 
 // @f4 0x142799190  bsscript/BSScriptLinkerProcessor.cpp:1379
 namespace ns_BSScript_Internal_LinkedType_dtor {
@@ -879,7 +881,7 @@ uint8_t BSScript_LinkerProcessor_TypeCheckStates(void* pFirst, void* aObjectType
     context.m_pFlag = &ucFlag;
 
     VisitContext* pContext = &context;
-    BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(aObjectType, &pContext, 2);
+    BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(aObjectType, &pContext, BSScript::ObjectTypeInfo::PARENTS_LAST);
 
     return ucFlag;
 }
@@ -1545,7 +1547,7 @@ __int64 BSScriptLinkerProcessor_lambda_0ab67797_operator_call(LambdaCapture* pCa
             ctx.error.pMessages = ctx.messageArgs;
 
             BSFixedString_ctor(&ctx.emptyName);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &ctx.error, 2);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pLogger, &ctx.error, BSScript::ErrorLogger::ERR_ERROR);
             BSFixedString_dtor(&ctx.emptyName);
             BSScript_ICachedErrorMessage_dtor(&ctx.error);
 
@@ -1656,7 +1658,7 @@ int BSScriptLinkerProcessor_lambda_3798780a_operator_call(ScriptCallContext* con
     frame.message.capture = &frame.capture;
     BSFixedString_ctor(&frame.guard);
 
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(receiver, &frame.message, 1);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(receiver, &frame.message, BSScript::ErrorLogger::ERR_WARNING);
     BSFixedString_dtor(&frame.guard);
     BSScript_ICachedErrorMessage_dtor(&frame.message);
     return BSContainer::Continue;
@@ -2014,7 +2016,7 @@ int BSScriptLinkerProcessor_lambda_1ce07dc8_operator_call(Context* context, Key*
         message.vtable = &BSScript_Internal_CachedErrorMessageImpl_lambda_a2400bae_vftable;
         message.args = args;
         BSFixedString_ctor((String*)&message.text);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, (Error*)&message, 1);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, (Error*)&message, BSScript::ErrorLogger::ERR_WARNING);
         BSFixedString_dtor((RefSlot*)&message.text);
         BSScript_ICachedErrorMessage_dtor((Error*)&message);
     }
@@ -2361,7 +2363,7 @@ int BSScriptLinkerProcessor_lambda_16150e0f_operator_call(Context* ctx, void* ap
     message.vtbl = BSScript_Internal_CachedErrorMessageImpl_lambda_75b59144_vftable;
     message.capture = &message.lambda;
     BSFixedString_ctor(&message.text);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(dispatcher, &message, 2);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(dispatcher, &message, BSScript::ErrorLogger::ERR_ERROR);
     BSFixedString_dtor(&message.text);
     BSScript_ICachedErrorMessage_dtor(&message);
     *ctx->status = 0;
@@ -2490,7 +2492,7 @@ int BSScriptLinkerProcessor_lambda_38be3886_operator_call(Capture* self, const I
         error.vptr = BSScript_Internal_CachedErrorMessageImpl_lambda_dbe18e55_vftable;
         error.lambda = &lambda;
         BSFixedString_ctor(&error.string);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, 2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &error, BSScript::ErrorLogger::ERR_ERROR);
         BSFixedString_dtor(&error.string);
         BSScript_ICachedErrorMessage_dtor(&error);
         *self->result = false;
@@ -2912,7 +2914,7 @@ extern "C" void BSTScrapSet_BSFixedString_ForEach_lambda_3798780a(Cls* self, voi
     do {
         void* rcx = *reinterpret_cast<void**>(rbx);
         if (rcx != nullptr) {
-            if (BSTBTreePolicy_IterateNode_lambda_3798780a(rcx, &local) != 1) {
+            if (BSTBTreePolicy_IterateNode_lambda_3798780a(rcx, &local) != BSContainer::Continue) {
                 return;
             }
         }
@@ -3957,7 +3959,7 @@ int BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(Node* apThis, Source* a
         if (aeTraverseParents == 0 && apThis->pParentTypeInfo != 0)
             BSScript_ObjectTypeInfo_ForEachState_lambda_dfe4efeb(apThis->pParentTypeInfo, arFunctor, aeTraverseParents);
 
-        int result = BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_38be3886_BSFixedString(apThis, &sEmptyStateNameC_BSScriptLinkerProcessor, arFunctor->value, 1);
+        int result = BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_38be3886_BSFixedString(apThis, &sEmptyStateNameC_BSScriptLinkerProcessor, arFunctor->value, BSScript::ObjectTypeInfo::THIS_TYPE_ONLY);
 
         uint64_t f44 = apThis->unk44;
         uint64_t f40 = apThis->unk40;
@@ -4087,7 +4089,7 @@ int ObjectTypeInfo::BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_16150e0f
 			}
 		}
 		if (aeTraverseParents == 2 && m_parent && result == 1) {
-			result = m_parent->BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_16150e0f(asName, arFunctor, 2);
+			result = m_parent->BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_16150e0f(asName, arFunctor, BSScript::ObjectTypeInfo::PARENTS_LAST);
 		}
 	}
 	return result;
@@ -4213,7 +4215,7 @@ int ObjectTypeInfo::BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_38be3886
 			}
 		}
 		if (aeTraverseParents == 2 && m_parent && result == 1) {
-			result = m_parent->BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_38be3886_BSFixedString(asName, arFunctor, 2);
+			result = m_parent->BSScript_ObjectTypeInfo_ForEachStateFunction_lambda_38be3886_BSFixedString(asName, arFunctor, BSScript::ObjectTypeInfo::PARENTS_LAST);
 		}
 	}
 	return result;
@@ -9810,7 +9812,7 @@ int BSTHashMapBase_CopyKV_operator_call_uchar_BSTDefaultScrapScatterTable(void* 
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_uchar_BSScriptCompiledScriptLoader_2(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1427a7320  bscore/bsthashmaputils.h:36

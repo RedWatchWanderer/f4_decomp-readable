@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "types/Scaleform_GFx_Button.h"
+#include "enums/Scaleform_GFx_ButtonRecord_MouseState.h"
 
 // @f4 0x1422734e0  Scaleform/gfx/GFx_Button.cpp:120
 namespace ns_Scaleform_GFx_Button_ctor {
@@ -143,7 +144,7 @@ namespace Scaleform
         {
             LastMouseFlags = 0;
             mMouseFlags = 0;
-            MouseState = 0;
+            MouseState = ::Scaleform::GFx::ButtonRecord_MouseState::MouseUp;
             Render::Rect<float> r = def->GetScale9Grid() ? *def->GetScale9Grid() : Render::Rect<float>();
             Button::SetScale9Grid(r);
             SetTrackAsMenuFlag(pDef->Menu);

@@ -16,6 +16,7 @@
 #include "types/BSInputEnableManager.h"
 #include "types/BSTimer.h"
 #include "enums/ACTOR_SOUND_HANDLE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 #define VPAD(n) virtual void VirtualPad##n();
 
@@ -569,7 +570,7 @@ void PlayerCharacter::Update(float afDelta) {
             {
                 NiPointer<TESObjectREFR> spBumpedRef(TESObjectREFR_FindReferenceFor3D(pBumped->p3D));
                 if (spBumpedRef)
-                    pBumpedActor = spBumpedRef->cFormType == 0x41 ? static_cast<Actor*>(spBumpedRef.m_pObject) : 0;
+                    pBumpedActor = spBumpedRef->cFormType == ACHR_ID ? static_cast<Actor*>(spBumpedRef.m_pObject) : 0;
             }
             if (pBumpedActor && !(bool)((ActorFlags(pBumpedActor) >> 26) & 1) && fTimeronAction <= 0.0f)
                 Actor_SetActionSoundValue(this, iSoundLevelLoud.uValue.i);
@@ -587,7 +588,7 @@ void PlayerCharacter::Update(float afDelta) {
         NiPointer<TESObjectREFR> spcurrFurniture = ResolveReference(Calls(pCurrentProcess)->AIProcess_GetOccupiedFurniture());
         if (spcurrFurniture) {
             if ((NiPoint2_ZERO.x != BSTSingletonSDMBase_pinstanceS_PlayerControls->MoveInput.x || NiPoint2_ZERO.y != BSTSingletonSDMBase_pinstanceS_PlayerControls->MoveInput.y) &&
-                spcurrFurniture->data.pObjectReference->cFormType != 0x37 && !TESObjectREFR_IsActivationBlocked(this) &&
+                spcurrFurniture->data.pObjectReference->cFormType != TERM_ID && !TESObjectREFR_IsActivationBlocked(this) &&
                 BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 4)) {
                 spcurrFurniture->AddChange(0x80000000);
                 TESObjectREFR_ActivateRef(spcurrFurniture, this, 0, 1, false, false, false);
@@ -763,7 +764,7 @@ void PlayerCharacter::Update(float afDelta) {
     UpdateLastKnownGoodNavmeshPosition();
     if (!UI_GetMenuOpen_BSFixedString(GetUI(), InterfaceStrings_QPauseMenu()) && (BuildABot_QEnabled() || UI_GetMenuOpen_BSFixedString(GetUI(), InterfaceStrings_QRobotModMenu())))
         BuildABot_Update();
-    if (ExtraDataList_HasExtra(spExtraList.pPtr, 0xbb))
+    if (ExtraDataList_HasExtra(spExtraList.pPtr, EXTRA_POWER_ARMOR))
         PowerArmor_Update(*this, afDelta);
     PerkUtilities_UpdateHighlightedObjects();
     if (fAutoReloadTimer >= 0.0f) {

@@ -17,6 +17,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpShapeKeyMask.h"
+#include "enums/hkcdStaticMeshTreeBase_CompressionMode.h"
 
 // @f4 0x1415807a0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpCompressedMeshShape.cpp:900
 #pragma push_macro("g_vectorfConstants")
@@ -217,7 +218,7 @@ void hknpCompressedMeshShapeUtil::getClosestPointsToConvex(
     const hkTransformf &queryToTarget, bool queryAndTargetSwapped,
     hknpCollisionQueryCollector *collector) {
   const hknpConvexShape *convexQueryShape =
-      query.m_shape->m_flags & 1
+      query.m_shape->m_flags & ::hknpShape::IS_CONVEX_SHAPE
           ? static_cast<const hknpConvexShape *>(query.m_shape)
           : 0;
   const hknpCompressedMeshShapeTree &smt = targetShape->m_data->m_meshTree;
@@ -9312,7 +9313,7 @@ static __forceinline int decodePrimitiveVertices(
 	else
 	{
 		hkAabb aabb;
-		if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == 0)
+		if (decoder.getCustomPrimitiveCompressionMode(primitiveIndex) == hkcdStaticMeshTreeBase_CompressionMode::CM_GLOBAL)
 		{
 			aabb.setEmpty();
 		}

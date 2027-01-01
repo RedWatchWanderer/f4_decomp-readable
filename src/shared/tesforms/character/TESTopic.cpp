@@ -512,13 +512,13 @@ struct Rec { int key; char rest[0x24]; };
 int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int ui4CC)
 {
     const Rec* table = (const Rec*)pTopicSubtypeData_0_uiUniqueID;
-    int esubtype = 0x7d;
+    int esubtype = DST_COUNT;
     unsigned int i = 0;
 loop:
     if (i >= 0x7d) goto done;
     if (table[i].key == ui4CC) esubtype = (int)i;
     ++i;
-    if (esubtype == 0x7d) goto loop;
+    if (esubtype == DST_COUNT) goto loop;
 done:
     return esubtype;
 }
@@ -1219,7 +1219,7 @@ unsigned int TESTopic::GetTopicChallangeSuccess() {
     for (unsigned int i = 0; i < uiNumTopicInfos; i++) {
         if (r == 0) break;
         void* pinfo = pTopicInfosA[i];
-        if (pinfo && (r == -1 || (int)TESTopicInfo_GetSuccessLevel(pinfo) != -1))
+        if (pinfo && (r == -1 || (int)TESTopicInfo_GetSuccessLevel(pinfo) != CC_SUCCESS_NONE))
             r = TESTopicInfo_GetSuccessLevel(pinfo);
     }
     return r;

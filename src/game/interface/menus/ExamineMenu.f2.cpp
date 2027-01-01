@@ -402,7 +402,7 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
         if (InspectModeRepeatHandler_ShouldHandleEvent(&InputRepeatHandler, apEvent))
         {
             InputRepeatHandler.InspectModeRepeatHandler::HandleEvent(apEvent);
-            if (apEvent->eHandled == 2 && InputRepeatHandler.unk020 && InputRepeatHandler.unk018)
+            if (apEvent->eHandled == ::InputEvent::HR_HANDLED_STOP && InputRepeatHandler.unk020 && InputRepeatHandler.unk018)
             {
                 if (*apEvent->QUserEvent() == UserEvents::QLTrigger())
                 {

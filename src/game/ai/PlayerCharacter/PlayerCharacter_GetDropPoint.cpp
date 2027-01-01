@@ -21,6 +21,8 @@
 #include "Setting.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkRefCountedProperties.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 extern "C" float asinf(float);
 
@@ -359,7 +361,7 @@ public:
 
     hknpAnyHitCollector()
     {
-        m_hit_m_queryType = 0;
+        m_hit_m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hit_m_hitResult_m_storage = 0;
         earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
         unknown020.setZero();
@@ -830,7 +832,7 @@ bhkPickData::bhkPickData(CFilter filter, const NiPoint3& origin, const NiPoint3&
     spCastWorld = 0;
     customCollideLayers = 0;
     pnpCollector = 0;
-    eCollectorType = 3;
+    eCollectorType = bhkPickData_COLLECTOR_TYPE::INVALID;
     incrementPickTime = true;
     allowFailedPicks = true;
     pickFailed = false;

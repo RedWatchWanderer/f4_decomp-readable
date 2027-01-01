@@ -172,7 +172,7 @@ void BGSInventoryItem_ForEachStack_lambda_50067714(BGSInventoryItem* apItem, Cou
 static float GetEnchantmentCost(const BGSObjectInstance& arObjInstance)
 {
     TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(arObjInstance.pObject);
-    if (pWeapon->cFormType == 0x2b && pWeapon->cWeaponType == 8)
+    if (pWeapon->cFormType == WEAP_ID && pWeapon->cWeaponType == 8)
         return pWeapon->pEnchantment->GetCost(nullptr);
     return 0.0f;
 }
@@ -410,7 +410,7 @@ protected:
     {
         unsigned int uiCount = 0;
         TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(arObjInstance.pObject);
-        float fCost = (pWeapon->cFormType == 0x2b && pWeapon->cWeaponType == 8) ? pWeapon->pEnchantment->GetCost(nullptr) : 0.0f;
+        float fCost = (pWeapon->cFormType == WEAP_ID && pWeapon->cWeaponType == 8) ? pWeapon->pEnchantment->GetCost(nullptr) : 0.0f;
         lambda_50067714015d3baec1dc0fb693f381d2 kCountStacks = { &arObjInstance, &fCost, &uiCount, this };
         BGSInventoryItem_ForEachStack_lambda_50067714(&arItem, kCountStacks);
         kItemData.SetCount(arObjInstance, uiCount);
@@ -621,7 +621,7 @@ void BGSInventoryItem_ForEachStack_lambda_50067714(BGSInventoryItem* apItem, Cou
 static float GetEnchantmentCost(const BGSObjectInstance& arObjInstance)
 {
     TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(arObjInstance.pObject);
-    if (pWeapon->cFormType == 0x2b && pWeapon->cWeaponType == 8)
+    if (pWeapon->cFormType == WEAP_ID && pWeapon->cWeaponType == 8)
         return pWeapon->pEnchantment->GetCost(nullptr);
     return 0.0f;
 }
@@ -849,7 +849,7 @@ void BGSInventoryItem_ForEachStack_lambda_50067714(BGSInventoryItem* apItem, Cou
 static float GetEnchantmentCost(const BGSObjectInstance& arObjInstance)
 {
     TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(arObjInstance.pObject);
-    if (pWeapon->cFormType == 0x2b && pWeapon->cWeaponType == 8)
+    if (pWeapon->cFormType == WEAP_ID && pWeapon->cWeaponType == 8)
         return pWeapon->pEnchantment->GetCost(nullptr);
     return 0.0f;
 }
@@ -881,7 +881,7 @@ struct AddItemFunctor
         unsigned int uiCount = 0;
         float fCost;
         TESObjectWEAP* pWeapon = static_cast<TESObjectWEAP*>(arObjInstance.pObject);
-        if (pWeapon->cFormType == 0x2b && pWeapon->cWeaponType == 8)
+        if (pWeapon->cFormType == WEAP_ID && pWeapon->cWeaponType == 8)
             fCost = pWeapon->pEnchantment->GetCost(nullptr);
         else
             fCost = 0.0f;

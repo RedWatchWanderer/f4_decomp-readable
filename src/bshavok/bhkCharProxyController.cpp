@@ -24,6 +24,7 @@
 #include "fields/hknpBSCharacterProxy.h"
 #include "shared/CFilter.h"
 #include "types/hknpEventType.h"
+#include "types/hkCommand.h"
 
 // @f4 0x141dc27e0  bshavok/bhkCharProxyController.cpp:72
 namespace ns_bhkCharProxyControllerCinfo_ctor {
@@ -971,7 +972,7 @@ public:
     {
         m_sizePaddedTo16 = 32;
         m_filterBits = 0;
-        m_primaryType = 3;
+        m_primaryType = hkCommand::TYPE_PHYSICS_EVENTS;
         m_secondaryType = 0;
         m_bodyIds[0] = body0;
         m_bodyIds[1] = body1;

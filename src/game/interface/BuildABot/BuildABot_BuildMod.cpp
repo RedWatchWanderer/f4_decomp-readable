@@ -167,7 +167,7 @@ void BuildMod(bool aGiveLooseModsToPlayer)
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrobot, sprobot);
     if (sprobot)
     {
-        Actor* probotAct = sprobot->cFormType == 0x41 ? static_cast<Actor*>(sprobot.m_pObject) : 0;
+        Actor* probotAct = sprobot->cFormType == ACHR_ID ? static_cast<Actor*>(sprobot.m_pObject) : 0;
         if (probotAct)
         {
             const ActorValueInfo& rCarryWeight = *BSTSingletonImplicit<ActorValue>::QInstance().pCarryWeight;

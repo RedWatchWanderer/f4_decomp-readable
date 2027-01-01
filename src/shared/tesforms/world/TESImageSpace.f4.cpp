@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "NiPointer.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140399720  shared/tesforms/world/TESImageSpace.cpp:58
 namespace ns_TESImageSpace_Load {
@@ -16,7 +17,7 @@ extern __declspec(thread) int etMemContextS;class AllocationContext{public:int p
 class MemoryManager{public:class AutoScrapBuffer{public:void*data;AutoScrapBuffer(size_t,size_t);~AutoScrapBuffer();};};
 class ImageSpaceBaseData{public:float hdr[9];float cinematic[3];float tint[4];float depth[6];ImageSpaceBaseData();};class TESTexture{public:virtual ~TESTexture();const char*texture;void LoadTextureChunk(TESFile*);};class BSFixedString{public:const char*value;~BSFixedString();};class NiTexture;namespace BSResource{enum ErrorCode{None};}class ImageSpaceManager{public:static BSResource::ErrorCode GetOrCreateLUTDataTexture(NiPointer<NiTexture>&,const BSFixedString&);};
 class TESImageSpace:public TESForm{public:ImageSpaceBaseData Data;TESTexture LutTexture;NiPointer<NiTexture>spLutTexture;virtual bool Load(TESFile*);BSFixedString GetImagespaceLUTTexture()const;};
-bool TESImageSpace::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=0x5c)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);ImageSpaceBaseData data;int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
+bool TESImageSpace::Load(TESFile*apFile){if(TESFile_GetTESForm(apFile)!=IMGS_ID)return false;TESForm_LoadForm(this,apFile);TESForm_SetInitialized(this,false);ImageSpaceBaseData data;int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.data;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}
 case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x30305854:LutTexture.LoadTextureChunk(apFile);break;

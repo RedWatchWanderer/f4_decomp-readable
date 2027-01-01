@@ -266,7 +266,7 @@ bool InteractionUtils_CollectCombatData_IKeywordFormBase(TESRace* arRace, uint32
     BSScrapArray<void*> subGraphIDA(0x10);
     BSScrapArray<Entry> rootDataA(0x10);
 
-    CollectQualifyingSubgraphsForRaceHelper(arRace->iFormID, 1, 0, apActor, arWeaponA, &subGraphIDA);
+    CollectQualifyingSubgraphsForRaceHelper(arRace->iFormID, BGSAnimationSubGraphDataSingleton::SGR_WEAPON, 0, apActor, arWeaponA, &subGraphIDA);
     if (CreateIdleRootArray(arRace, aeSex, &subGraphIDA, &rootDataA)) {
         arCombatData->Reserve(arCombatData->size + 0x20);
         for (uint32_t i = 0; i < rootDataA.size; ++i) {

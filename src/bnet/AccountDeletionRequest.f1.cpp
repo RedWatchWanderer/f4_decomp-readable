@@ -1,6 +1,7 @@
 // Functions of bnet/AccountDeletionRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142655b60
 extern void* bnet_AccountDeletionRequest_vftable[];
@@ -49,7 +50,7 @@ struct AccountDeletionRequest : bnet_HttpRequest_ctor_bnet_std::Request {
 
 // src: RTTI
 AccountDeletionRequest::AccountDeletionRequest(const void* host, const void* account, const void* extra)
-    : Request(1, host, bnet_AccountUtil_GenerateDeletionUrl(bnet_ENDPOINT_2, bnet_User_GetId(account)).c_str(), 3, extra, false)
+    : Request(bnet::Beam, host, bnet_AccountUtil_GenerateDeletionUrl(bnet_ENDPOINT_2, bnet_User_GetId(account)).c_str(), 3, extra, false)
 {
     *reinterpret_cast<void***>(this) = bnet_AccountDeletionRequest_vftable;
     bnet_BaseHttpRequest_AddBNETorBEAMKey();

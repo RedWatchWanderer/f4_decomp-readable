@@ -46,6 +46,8 @@
 #include "enums/BSContainer.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
 #include "types/BGSProcedureActivate.h"
+#include "enums/BGSProcedureActivateExecState_ActivationCompletionInfo_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406c38a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -702,12 +704,12 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
     {
         switch (arContext.rParams.GetActor()->GetProcessLevel())
         {
-        case 0:
-        case 1:
+        case PROCESS_TYPE_HIGH:
+        case PROCESS_TYPE_MIDDLE_HIGH:
             ProcessHigh(arContext);
             break;
-        case 2:
-        case 3:
+        case PROCESS_TYPE_MIDDLE_LOW:
+        case PROCESS_TYPE_LOW:
             ProcessLow(arContext);
             break;
         }
@@ -1366,10 +1368,10 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
         pCompletionInfo = new ActivationCompletionInfo;
         pCompletionInfo->LoadGame(apLoadGameBuffer);
         switch (pCompletionInfo->eType) {
-        case 0:
+        case BGSProcedureActivateExecState_ActivationCompletionInfo_TYPE::COMPLETION_ATTACH:
             AttachReference_RegisterSink(this);
             break;
-        case 1:
+        case BGSProcedureActivateExecState_ActivationCompletionInfo_TYPE::COMPLETION_FURNITURE:
             TESObjectREFR_Events_RegisterForFurniture(this);
             break;
         }

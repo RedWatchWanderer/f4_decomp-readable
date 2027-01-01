@@ -25,6 +25,7 @@
 #include "Setting.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/FlashHitIndicator.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140b346f0  game/interface/menus/HUDFlashObjects.cpp:39
 namespace ns_FlashHitIndicator_ProcessHUDMessage {
@@ -2247,7 +2248,7 @@ void BSTValueEventSink_ConditionBoyEvent_OnEventReceived();
 int BSTValueEventSink_ConditionBoyEvent_ProcessEvent()
 {
     BSTValueEventSink_ConditionBoyEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140b37720  bscore/bstevent.h:131

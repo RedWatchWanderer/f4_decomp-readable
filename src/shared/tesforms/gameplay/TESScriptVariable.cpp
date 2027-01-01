@@ -1,6 +1,7 @@
 // Functions of shared/tesforms/gameplay/TESScriptVariable in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "CHUNK_ID.h"
 
 class TESFile;
 // @f4 0x140558150  shared/tesforms/gameplay/TESScriptVariable.cpp:27
@@ -76,7 +77,7 @@ void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 void ScriptVariable::Load(TESFile* apFile)
 {
     if (apFile != 0) {
-        if (TESFile_GetTESChunk(apFile) == 0x44534c53) {
+        if (TESFile_GetTESChunk(apFile) == SLSD_ID) {
             TESFile_GetChunkData_uint(apFile, this, 12);
         }
     }

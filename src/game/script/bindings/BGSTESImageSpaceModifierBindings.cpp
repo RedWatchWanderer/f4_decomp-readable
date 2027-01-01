@@ -13,6 +13,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
 #include "types/ImageSpaceModifierInstanceForm.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413f1320  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:26
 namespace ns_GameScript_mem_ImageSpaceModifier_Apply {
@@ -694,7 +695,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x5d)
@@ -934,7 +935,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESImageSpaceModifier(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESImageSpaceModifier, void, float>::Callback callback, float arg1,
@@ -1004,7 +1005,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESImageSpaceModifier(BSScrip
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -1080,7 +1081,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

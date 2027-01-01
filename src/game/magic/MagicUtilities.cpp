@@ -28,6 +28,8 @@
 #include "enums/MagicSystem.h"
 #include "TESObjectREFR.h"
 #include "types/MagicItem.h"
+#include "enums/EffectArchetypes.h"
+#include "enums/MagicItemDataCollector_Flag.h"
 
 // @f4 0x140c735b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicUtilities_lambda_3917b636_operator_call {
@@ -886,7 +888,7 @@ public:
 // src: PC_PDB_2019 0x140c73c90
 MagicItemDataCollector::MagicItemDataCollector(MagicItem& arSpell)
     :pCostliestEffect(0),iHighestCost(-1),pLargestAreaEffect(0),fHighestArea(0),uiFlags(0),bSummonsExtraLargeCreature(false) {
-    uiFlags=arSpell.cFormType==0x21?8:0;
+    uiFlags=arSpell.cFormType==INGR_ID?8:0;
 }
 }   // namespace ns_MagicItemDataCollector_ctor
 
@@ -1083,13 +1085,13 @@ int EffectItem_GetArea(EffectItem* item);
 bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* apItem)
 {
     if (apItem) {
-        if (!(uiFlags & 1))
+        if (!(uiFlags & MagicItemDataCollector_Flag::DC_SKIP_COST_CHECK))
             MagicItem_CheckItemCost(apItem, MagicSystem::DELIVERY_COUNT, false, &pCostliestEffect, &iHighestCost);
 
         uint8_t flag1 = (uint8_t)(uiFlags >> 1);
         if (!(flag1 & 1)) {
             EffectSetting* data = apItem->data10;
-            if (data->data_eDelivery == 4 && data->data_pProjectileBase != 0) {
+            if (data->data_eDelivery == MagicSystem::TARGET_LOCATION && data->data_pProjectileBase != 0) {
                 ArrayBlock* block = &block10;
                 BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&block->allocator);
                 uint32_t index = block->array.AddUninitialized(functor, block->allocator.capacity, 8);
@@ -1103,7 +1105,7 @@ bool MagicItemDataCollector::MagicItemDataCollector_operator_call(EffectItem* ap
 
         EffectSetting* data2 = apItem->data10;
         if (data2) {
-            if (data2->data_eArchetype == 0x12) {
+            if (data2->data_eArchetype == EffectArchetypes::SUMMON_CREATURE) {
                 SubObject* sub = data2->data_pAssociatedForm;
                 if (sub && sub->marker1A == 0x2d) {
                     ThirdObject* third = sub->linked1B8;

@@ -3603,7 +3603,7 @@ ImageBase::ImageType SubImage::GetImageType() const
 // Fixed result: always reports four.
 int Scaleform_Render_TextureImage_GetImageType()
 {
-    return 4;
+    return Scaleform::Render::ImageBase::Type_TextureImage;
 }
 
 // @f4 0x14213a5c0  Scaleform/render/Render_Image.cpp:966

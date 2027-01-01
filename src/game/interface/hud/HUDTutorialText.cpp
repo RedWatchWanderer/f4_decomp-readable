@@ -15,6 +15,7 @@
 #include "shared/SinkLock.h"
 #include "shared/BSTOptional.h"
 #include "MemoryManager.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ae0090  game/interface/hud/HUDTutorialText.cpp:24
 struct Object;
@@ -689,7 +690,7 @@ void BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived();
 int BSTValueEventSink_HUDTutorialTextEvent_ProcessEvent()
 {
     BSTValueEventSink_HUDTutorialTextEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ae0dc0  bscore/bstevent.h:131

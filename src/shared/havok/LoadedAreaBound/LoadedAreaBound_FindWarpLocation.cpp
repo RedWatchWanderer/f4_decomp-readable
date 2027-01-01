@@ -50,7 +50,7 @@ extern void BSPathingLocation_dtor(BSPathingLocation*);
 
 static __forceinline Actor* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 class LoadedAreaBound {
@@ -94,7 +94,7 @@ void LoadedAreaBound::FindWarpLocation(TESObjectREFR* apRef, const NiPoint3& arC
         } else if ((*reinterpret_cast<ReferenceLocationTable**>(apRef))->GetEditorLocation(
                        apRef, tmpLoc, rot, plocForm, 0)) {
             TESObjectCELL* editorCell = TES_GetCellForPoint(tes_2, tmpLoc);
-            if (editorCell && editorCell->cCellState == 8) {
+            if (editorCell && editorCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 arWarpLoc = tmpLoc;
                 found = true;
             }

@@ -641,12 +641,12 @@ bool PathBuilderFlight::BuildFlightOrbitPath(const BSTSmartPointer<PathingReques
     GetMaxSpeeds(aspRequest, fSpeed, fMaxTurnSpeed);
 
     unsigned int uiProcessLevel = 3;
-    Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+    Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
     if (pActor && pActor->pCurrentProcess)
         uiProcessLevel = pActor->GetProcessLevel();
 
     NiPoint3 movementAngle;
-    pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+    pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
     if (pActor)
         pActor->GetDirectionAngles(movementAngle, false);
     else
@@ -1063,7 +1063,7 @@ void PathBuilderFlight::GetMaxSpeeds(const BSTSmartPointer<PathingRequestFly, BS
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspRequest->hTarget, spref);
     if (spref)
     {
-        Actor* pActor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+        Actor* pActor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
         float fSpeed;
         if (aspRequest->pParameters)
             fSpeed = pActor->DenormalizeSpeed(aspRequest->pParameters->GetSpeed());

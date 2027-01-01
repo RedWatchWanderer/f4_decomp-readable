@@ -1427,7 +1427,7 @@ extern int BSTArray_ForEach_lambda_0a22a504(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_0a22a504(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_0a22a504(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -1761,7 +1761,7 @@ extern int BSTArray_ForEach_lambda_0a22a504(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_0a22a504(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_0a22a504(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

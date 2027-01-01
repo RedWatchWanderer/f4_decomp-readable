@@ -21,6 +21,8 @@
 #include "enums/hkbInternal.h"
 #include "enums/hkbInternal_hks.h"
 #include "types/hkbInternal_hks_Debugger.h"
+#include "enums/hkbInternal_hks_MemoryManager_ChunkColor.h"
+#include "enums/hkbInternal_lua_State_Status.h"
 
 // @f4 0x141a02b20  Havok/behavior/script/hkbscriptinit.cxx:38
 namespace ns_hkbLuaBase_openLua {
@@ -896,7 +898,7 @@ void hkbInternal_lua_close(lua_State* s)
 
     hkbInternal_hks_GarbageCollector_shutdown(&s->inner->unk58);
 
-    hkbInternal_hks_MemoryManager_release(s->inner, s->inner->unk1d8, (uint64_t)s->inner->unk1e2 << 3, 0x13);
+    hkbInternal_hks_MemoryManager_release(s->inner, s->inner->unk1d8, (uint64_t)s->inner->unk1e2 << 3, hkbInternal::hks::Alloc_Struct_Proto_List);
 
     HksGlobal* inner = s->inner;
     hkbInternal_hks_StringTable_shutdown(&inner->unk1a8, s);
@@ -2327,10 +2329,10 @@ int hksi_lua_gc(lua_State* s, int what, int data)
         res = s->m_global->m_collector.setStepMul(data);
         break;
     case 2:
-        s->m_global->m_collector.stepNonIncremental(s, (hks::GC_Call_Type)1);
+        s->m_global->m_collector.stepNonIncremental(s, (hks::GC_Call_Type)::hkbInternal::hks::GC_CALL_USER);
         break;
     case 5:
-        res = s->m_global->m_collector.stepIncremental(s, (hks::GC_Call_Type)1, data);
+        res = s->m_global->m_collector.stepIncremental(s, (hks::GC_Call_Type)::hkbInternal::hks::GC_CALL_USER, data);
         break;
     default:
         res = -1;
@@ -2434,7 +2436,7 @@ lua_State* hksi_lua_newthread(lua_State* s) {
     thread->m_debugHook.m_hook = s->m_debugHook.m_hook;
     thread->m_debugHook.m_flags = s->m_debugHook.m_flags;
     thread->m_debugHook.m_value = s->m_debugHook.m_value;
-    thread->m_status = 1;
+    thread->m_status = ::hkbInternal::lua_State_Status::NEW;
 
     thread->m_next = s->m_global->m_state->m_state;
     s->m_global->m_state->m_state = thread;
@@ -3119,9 +3121,9 @@ namespace hkbInternal
 int hkbInternal::hksi_lua_yield(hkbInternal::lua_State* s, int nresults)
 {
     using namespace hkbInternal;
-    if (s->m_status != 2)
+    if (s->m_status != ::hkbInternal::lua_State_Status::RUNNING)
     {
-        if (s->m_status == 3)
+        if (s->m_status == ::hkbInternal::lua_State_Status::YIELDED)
             return hksi_luaL_error(s, "attempt to yield a yielded coroutine");
         return hksi_luaL_error(s, "attempt to yield a paused coroutine");
     }
@@ -3132,7 +3134,7 @@ int hkbInternal::hksi_lua_yield(hkbInternal::lua_State* s, int nresults)
     for (int i = 0; i < nresults; i++)
         s->m_apistack.m_base[i] = s->m_apistack.m_top[i - nresults];
     s->m_apistack.m_top = s->m_apistack.m_base + nresults;
-    s->m_status = 3;
+    s->m_status = ::hkbInternal::lua_State_Status::YIELDED;
     return -0x39355;
 }
 }   // namespace ns_hkbInternal_hksi_lua_yield
@@ -6793,7 +6795,7 @@ void hkbInternal_hks_getMemoryNoSweep(void*, void*, int);
 
 void hkbInternal_hks_InternString_getStringMemory(void* s, Object* lengthnz)
 {
-    hkbInternal_hks_getMemoryNoSweep(s, &lengthnz->m1b, 0x1c);
+    hkbInternal_hks_getMemoryNoSweep(s, &lengthnz->m1b, hkbInternal::hks::Alloc_String);
 }
 }   // namespace ns_hkbInternal_hks_InternString_getStringMemory
 
@@ -7273,7 +7275,7 @@ void StringTable::popPinnedStack(lua_State* s)
 {
     void* value = m10->m_prev;
     hkbInternal_hks_StringPinner_dtor(m10, s);
-    hkbInternal_hks_MemoryManager_release(s->m10, m10, 0x128, 0x1e);
+    hkbInternal_hks_MemoryManager_release(s->m10, m10, 0x128, hkbInternal::hks::Alloc_String_Pinner);
     m10 = (StringPinner*)value;
 }
 }   // namespace ns_hkbInternal_hks_StringTable_popPinnedStack
@@ -7306,7 +7308,7 @@ void hkbInternal_hks_StringTable_shutdown(__int64 obj, __int64 s)
             --count;
         } while (count != 0);
     }
-    hkbInternal_hks_MemoryManager_release(*(__int64*)(s + 0x10), *(__int64*)obj, (__int64)((unsigned int)*(int*)(obj + 0xc) + 1) << 3, 29);
+    hkbInternal_hks_MemoryManager_release(*(__int64*)(s + 0x10), *(__int64*)obj, (__int64)((unsigned int)*(int*)(obj + 0xc) + 1) << 3, hkbInternal::hks::Alloc_String_Table);
 }
 }   // namespace ns_hkbInternal_hks_StringTable_shutdown
 
@@ -8594,13 +8596,13 @@ void hkbInternal::hks::CallStack::grow(hkbInternal::lua_State * s)
     unsigned __int64 oldBytes = m_records == 0 ? 0 : (unsigned __int64)(m_lastrecord - m_records) * sizeof(ActivationRecord);
     int newCount = used * 2;
     m_lastrecord = m_records;
-    ActivationRecord* recs = (ActivationRecord*)hkbInternal::hks::getMemoryNoHeader(s, (unsigned __int64)newCount * sizeof(ActivationRecord), (hkbInternal::hks::AllocTypes)16);
+    ActivationRecord* recs = (ActivationRecord*)hkbInternal::hks::getMemoryNoHeader(s, (unsigned __int64)newCount * sizeof(ActivationRecord), (hkbInternal::hks::AllocTypes)::hkbInternal::hks::Alloc_State_CallStack);
     ActivationRecord* old = m_records;
     memcpy(recs, old, (__int64)used * sizeof(ActivationRecord));
     m_records = recs;
     m_lastrecord = recs + newCount;
     m_current = recs + (used - 1);
-    s->m_global->m_memory.release(old, oldBytes, (hkbInternal::hks::AllocTypes)16);
+    s->m_global->m_memory.release(old, oldBytes, (hkbInternal::hks::AllocTypes)::hkbInternal::hks::Alloc_State_CallStack);
 }
 }   // namespace ns_hkbInternal_hks_CallStack_grow
 
@@ -10493,7 +10495,7 @@ void GarbageCollector::markTable_extend(HashTable* t, VisitData_Header* prev, un
 
     VisitData_Table visitData;
     visitData.h2.m_prev = prev;
-    visitData.m_data.m_type = 5;
+    visitData.m_data.m_type = ::hkbInternal::TTABLE;
     visitData.m_data.m_table = t;
     visitData.m_data.m_arrayIndex = 0;
     visitData.m_data.m_hashIndex = 0;
@@ -11096,7 +11098,7 @@ void GarbageCollector::markClosure_extend(HksClosure* c, VisitData_Header* prev,
         c->mark();
         VisitData_Closure visitData;
         visitData.m_prev = prev;
-        visitData.m_type = 9;
+        visitData.m_type = ::hkbInternal::TIFUNCTION;
         visitData.m_closure = c;
         visitData.m_state = -2;
         int stepsLeft = m_stepsLeft - m_costs.w5;
@@ -11155,18 +11157,18 @@ void GarbageCollector::pushGreyStack(const HksObject* obj)
         if (m_greyCap) newCap = m_greyCap * 2;
         HksObject* old = m_grey;
         size_t bytes = newCap << 4;
-        void* p = m_memory->allocateNoHeader(bytes, (AllocTypes)0x19);
+        void* p = m_memory->allocateNoHeader(bytes, (AllocTypes)::hkbInternal::hks::Alloc_GC_GreyStack);
         m_grey = (HksObject*)p;
         if (!m_grey) {
             do {
                 OutOfMemoryError(m_mainState, bytes);
-                p = m_memory->allocateNoHeader(bytes, (AllocTypes)0x19);
+                p = m_memory->allocateNoHeader(bytes, (AllocTypes)::hkbInternal::hks::Alloc_GC_GreyStack);
                 m_grey = (HksObject*)p;
             } while (!m_grey);
         }
         if (old) {
             memcpy(m_grey, old, m_greyCount << 4);
-            m_mainState->m_mem->release(old, m_greyCap << 4, (AllocTypes)0x19);
+            m_mainState->m_mem->release(old, m_greyCap << 4, (AllocTypes)::hkbInternal::hks::Alloc_GC_GreyStack);
         }
         m_greyCap = newCap;
     }
@@ -11799,13 +11801,13 @@ int GarbageCollector::increment(lua_State *callingState, GC_Call_Type callType, 
                 while (m_resumeStack.m_numEntries > 0) {
                     ResumeData_Entry &entry = m_resumeStack.m_storage[--m_resumeStack.m_numEntries];
                     switch (entry.State.h.m_type) {
-                    case 8: {
+                    case ::hkbInternal::TTHREAD: {
                         lua_State *state = entry.State.m_state;
                         VisitData_State visit = {0, entry.State};
                         markState_common(state, &visit, 300);
                         break;
                     }
-                    case 5: {
+                    case ::hkbInternal::TTABLE: {
                         VisitData_Table visit = {0, entry.Table};
                         if (entry.Table.m_weakness)
                             markWeakTable(entry.Table.m_table, &visit, 299);
@@ -11813,22 +11815,22 @@ int GarbageCollector::increment(lua_State *callingState, GC_Call_Type callType, 
                             markTable_common(entry.Table.m_table, &visit, 300);
                         break;
                     }
-                    case 7: {
+                    case ::hkbInternal::TUSERDATA: {
                         VisitData_Userdata visit = {0, entry.Userdata};
                         markUserdata_common(visit.m_data.m_data, &visit, 300);
                         break;
                     }
-                    case 9: {
+                    case ::hkbInternal::TIFUNCTION: {
                         VisitData_Closure visit = {0, entry.Closure};
                         markClosure_common(entry.Closure.m_closure, &visit, 300);
                         break;
                     }
-                    case 10: {
+                    case ::hkbInternal::TCFUNCTION: {
                         VisitData_CClosure visit = {0, entry.CClosure};
                         markCClosure_common(entry.CClosure.m_cclosure, &visit, 300);
                         break;
                     }
-                    case 12: {
+                    case ::hkbInternal::TSTRUCT: {
                         VisitData_StructInst visit = {0, entry.Struct};
                         markStruct_common(entry.Struct.m_struct, &visit, 300);
                         break;
@@ -11852,7 +11854,7 @@ int GarbageCollector::increment(lua_State *callingState, GC_Call_Type callType, 
                     markTable_extend(hkbInternal_hks_BytecodeWriter_getGcTable(w), 0, 300);
                 for (size_t i = 0; i < m_mainState->m_global->m_protoSize; ++i)
                     markStructProto(m_mainState->m_global->m_protoList[i]);
-                m_memory->m_chunkColor = 1;
+                m_memory->m_chunkColor = ::hkbInternal::hks::MemoryManager_ChunkColor::BLACK;
                 m_phase = 2;
             case 2:
                 processAllCoroutines();
@@ -11865,7 +11867,7 @@ int GarbageCollector::increment(lua_State *callingState, GC_Call_Type callType, 
                 m_phase = 4;
             case 4:
                 processInternList();
-                m_memory->m_chunkColor = 0;
+                m_memory->m_chunkColor = ::hkbInternal::hks::MemoryManager_ChunkColor::WHITE;
                 m_memory->initializeSweep();
                 m_phase = 5;
             case 5:
@@ -12178,7 +12180,7 @@ void hkbInternal::hks::GarbageCollector::finalizeUserdataWorker(lua_State* calli
             GlobalHolder* holder = (GlobalHolder*)m_holder;
             next = ud->m_payload;
             unsigned __int64 size = ud->m_header >> 10;
-            hkbInternal_hks_MemoryManager_release(holder->releaseTarget, ud, size, 0x1b);
+            hkbInternal_hks_MemoryManager_release(holder->releaseTarget, ud, size, ::hkbInternal::hks::Alloc_UserData);
             stepsLeft = m_stepsLeft - steps;
         }
         else
@@ -12342,13 +12344,13 @@ void hkbInternal_hks_GarbageCollector_initWeakStack(uint8_t* self, int32_t initN
     uint64_t t2;
     uint8_t* allocateNoHeader2;
     t0 = *(uint64_t*)(self + 0x58);
-    allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader((uint8_t*)t0, ((uint64_t)(int64_t)initNumAllocated << (uint8_t)0x4), 0x18);
+    allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader((uint8_t*)t0, ((uint64_t)(int64_t)initNumAllocated << (uint8_t)0x4), hkbInternal::hks::Alloc_GC_WeakStack);
     *(uint64_t*)(self + 0xa8) = (uint64_t)allocateNoHeader;
     if (((uint64_t)allocateNoHeader == (uint64_t)0)) {
         do {
             hkbInternal_hks_OutOfMemoryError((uint8_t*)*(uint64_t*)(self + 0x48), ((uint64_t)(int64_t)initNumAllocated << (uint8_t)0x4));
             t2 = *(uint64_t*)(self + 0x58);
-            allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader((uint8_t*)t2, ((uint64_t)(int64_t)initNumAllocated << (uint8_t)0x4), 0x18);
+            allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader((uint8_t*)t2, ((uint64_t)(int64_t)initNumAllocated << (uint8_t)0x4), hkbInternal::hks::Alloc_GC_WeakStack);
             *(uint64_t*)(self + 0xa8) = (uint64_t)allocateNoHeader2;
         } while (((uint64_t)allocateNoHeader2 == (uint64_t)0));
         v0 = allocateNoHeader2;
@@ -15351,7 +15353,7 @@ void hks_obj_rawsetslot_outofline(lua_State* s, hks::StructInst* st, hks::Intern
     unsigned int type = top[-1].t & 15;
     if (type && slot->m_type &&
         (type != slot->m_type ||
-         (slot->m_type == 12 && value->v.structure->proto()->m_protoIndex != slot->m_protoIndex))) {
+         (slot->m_type == ::hkbInternal::TSTRUCT && value->v.structure->proto()->m_protoIndex != slot->m_protoIndex))) {
         hks::StructUtil::throwTypeError(s, slot, value, "Assignment check in hks_rawsetslot failed:");
     }
     st->set(slot, value);
@@ -15739,7 +15741,7 @@ void hkbInternal_hks_StructProto_addSlotImpl(void*, void*, int, int);
 
 void hkbInternal_hks_StructProto_addSlot_hkbScriptInternal_2(void* apArg1, void* name, StructProto* proto)
 {
-    hkbInternal_hks_StructProto_addSlotImpl(apArg1, name, 0xc, proto->m14);
+    hkbInternal_hks_StructProto_addSlotImpl(apArg1, name, hkbInternal::TSTRUCT, proto->m14);
 }
 }   // namespace ns_hkbInternal_hks_StructProto_addSlot_hkbScriptInternal_2
 
@@ -15984,7 +15986,7 @@ int StructProto::isEqualForLoading(lua_State *s, int storagePlace, const StructP
                 vmType = hkbInternal_hks_s_compilerTypeName[0];
             }
             if (vm.m_type)
-                vmType = vm.m_type != 12
+                vmType = vm.m_type != ::hkbInternal::TSTRUCT
                              ? hkbInternal_hks_s_compilerTypeName[vm.m_type + 2]
                              : StructUtil::findProto(s, vm.m_protoIndex)->m_name->m_data;
             hksi_lua_pushfstring(
@@ -16010,7 +16012,7 @@ int StructProto::isEqualForLoading(lua_State *s, int storagePlace, const StructP
                 vmProto->m_name->m_data, vm.getUserFriendlyName());
             return 0;
         }
-        if (vm.m_type == 12) {
+        if (vm.m_type == ::hkbInternal::TSTRUCT) {
             InternString *vmName = StructUtil::findProto(s, vm.m_protoIndex)->m_name;
             InternString *loadedName = getLoadedSlotName(s, storagePlace, &loaded);
             if (vmName != loadedName) {
@@ -16273,7 +16275,7 @@ void hkbInternal_hks_StructProto_dumpPrototype(lua_State* s, HashTable* dumpedSe
     }
     for (unsigned long long i = 0; i < proto->m_numSlots; i++) {
       const StructSlot& slot = proto->m_slots[i];
-      if (slot.m_type == 0xc)
+      if (slot.m_type == ::hkbInternal::TSTRUCT)
         hkbInternal_hks_StructProto_dumpPrototype(s, dumpedSet, writer, hkbInternal_hks_StructUtil_findProto_uint(s, slot.m_structId));
     }
   }
@@ -16876,9 +16878,9 @@ StructProto* hkbInternal_hks_StructUtil_newStructProto(lua_State* s, const Struc
   *ptop -= 3;
   GlobalState* g = s->m_global;
   if (g->m_structCapacity == g->m_numStructs) {
-    StructProto** arr = (StructProto**)getMemoryNoHeader(s, sizeof(StructProto*) * (g->m_structCapacity * 2), 0x13);
+    StructProto** arr = (StructProto**)getMemoryNoHeader(s, sizeof(StructProto*) * (g->m_structCapacity * 2), ::hkbInternal::hks::Alloc_Struct_Proto_List);
     memcpy(arr, s->m_global->m_structs, s->m_global->m_structCapacity * sizeof(StructProto*));
-    hkbInternal_hks_MemoryManager_release(s->m_global, s->m_global->m_structs, s->m_global->m_structCapacity * sizeof(StructProto*), 0x13);
+    hkbInternal_hks_MemoryManager_release(s->m_global, s->m_global->m_structs, s->m_global->m_structCapacity * sizeof(StructProto*), ::hkbInternal::hks::Alloc_Struct_Proto_List);
     s->m_global->m_structCapacity = s->m_global->m_structCapacity * 2;
     s->m_global->m_structs = arr;
   }
@@ -17085,7 +17087,7 @@ HksObjectType resolveType(InternString* name)
         if (strcmp(hkbInternal_hks_s_compilerTypeName[index], text) == 0)
             return static_cast<HksObjectType>(index - 2);
     }
-    return static_cast<HksObjectType>(-1);
+    return static_cast<HksObjectType>(::hkbInternal::TNONE);
 }
 }
 }

@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "shared/hkbGeneratorPartitionInfo.h"
+#include "types/hkbWorldFromModelModeData.h"
 
 // @f4 0x141ef1920  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.cpp:16
 #pragma push_macro("HK_FORCE_INLINE")
@@ -307,7 +308,7 @@ unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollC
     unsigned char value9;
     void* value;
     unsigned char value11;
-    if (apArg1->m_worldFromModelModeData_m_mode == 2)
+    if (apArg1->m_worldFromModelModeData_m_mode == hkbWorldFromModelModeData::WORLD_FROM_MODEL_MODE_COMPUTE)
     {
         unsigned char value3;
         void* value4;

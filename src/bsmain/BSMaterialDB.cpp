@@ -26,6 +26,7 @@
 #include "shared/RefPtr.h"
 #include "shared/RefObject.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
@@ -3365,7 +3366,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x141c9fe00
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }
@@ -4761,7 +4762,7 @@ uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(uint8_
 uint32_t BSResource_EntryDB_BSMaterialDB_DBTraits_Request(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
     uint32_t eresult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (eresult == 6)
+    if (eresult == BSResource::EC_BUSY)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }

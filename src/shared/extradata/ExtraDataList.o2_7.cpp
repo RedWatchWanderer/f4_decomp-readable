@@ -4,6 +4,8 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/ActiveEffectList.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400a1300  shared/extradata/ExtraDataList.cpp:13993
 // src: PC_PDB_2019
@@ -199,7 +201,7 @@ public:
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef ? (apRef->cFormType == 0x41 ? (Actor*)apRef : 0) : 0;
+    return apRef ? (apRef->cFormType == ACHR_ID ? (Actor*)apRef : 0) : 0;
 }
 
 // src: PC_PDB_2019
@@ -357,7 +359,7 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESObjectREFR* pref = apLoadGameBuffer->LoadFormData.GetReference();
     if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x71]) {
-        ExtraSayToTopicInfo* pSay = (ExtraSayToTopicInfo*)GetExtraData(0x71);
+        ExtraSayToTopicInfo* pSay = (ExtraSayToTopicInfo*)GetExtraData(EXTRA_SAY_TO_TOPIC_INFO);
         if (pSay) {
             Actor* pActor = AsActor(pref);
             if (pActor)
@@ -366,27 +368,27 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
     if (pref) {
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x32]) {
-            ExtraActorMagicEffects* pextraNonActorMagicTarget = (ExtraActorMagicEffects*)GetExtraData(0x32);
+            ExtraActorMagicEffects* pextraNonActorMagicTarget = (ExtraActorMagicEffects*)GetExtraData(EXTRA_MAGICTARGET);
             if (pextraNonActorMagicTarget)
                 pextraNonActorMagicTarget->Effects.FinishLoad(apLoadGameBuffer);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xa9]) {
-            ExtraInteraction* pInteraction = (ExtraInteraction*)GetExtraData(0xa9);
+            ExtraInteraction* pInteraction = (ExtraInteraction*)GetExtraData(EXTRA_ACTOR_INTERACTION);
             if (pInteraction)
                 pInteraction->FinishLoadGame(AsActor(pref));
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xae]) {
-            ExtraGroupConstraint* pextraGroupConstraint = (ExtraGroupConstraint*)GetExtraData(0xae);
+            ExtraGroupConstraint* pextraGroupConstraint = (ExtraGroupConstraint*)GetExtraData(EXTRA_GROUP_CONSTRAINT);
             if (pextraGroupConstraint)
                 pextraGroupConstraint->FinishLoadGame(pref);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xaf]) {
-            ExtraScriptedAnimDependence* pscriptedAnimDependExtra = (ExtraScriptedAnimDependence*)GetExtraData(0xaf);
+            ExtraScriptedAnimDependence* pscriptedAnimDependExtra = (ExtraScriptedAnimDependence*)GetExtraData(EXTRA_SCRIPTED_ANIM_DEPENDENCE);
             if (pscriptedAnimDependExtra)
                 pscriptedAnimDependExtra->FinishLoadGame(*pref);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x88]) {
-            ExtraAliasInstanceArray* pAliases = (ExtraAliasInstanceArray*)GetExtraData(0x88);
+            ExtraAliasInstanceArray* pAliases = (ExtraAliasInstanceArray*)GetExtraData(EXTRA_ALIAS_INSTANCE_ARRAY);
             if (pAliases) {
                 pAliases->FinishLoadGame(pref);
                 if (pAliases->uiSize == 0)
@@ -394,18 +396,18 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             }
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xbb]) {
-            ExtraPowerArmor* pinterExtra = (ExtraPowerArmor*)GetExtraData(0xbb);
+            ExtraPowerArmor* pinterExtra = (ExtraPowerArmor*)GetExtraData(EXTRA_POWER_ARMOR);
             Actor* pActor = AsActor(pref);
             if (pinterExtra && pActor)
                 pinterExtra->FinishLoadGame(*pActor);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xbf]) {
-            Workshop::ExtraData* pworkshopExtra = (Workshop::ExtraData*)GetExtraData(0xbf);
+            Workshop::ExtraData* pworkshopExtra = (Workshop::ExtraData*)GetExtraData(EXTRA_WORKSHOP);
             if (pworkshopExtra)
                 pworkshopExtra->FinishLoadGame(*pref);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x50]) {
-            ExtraLinkedRef* pLinkedRef = (ExtraLinkedRef*)GetExtraData(0x50);
+            ExtraLinkedRef* pLinkedRef = (ExtraLinkedRef*)GetExtraData(EXTRA_LINKED_REF);
             if (pLinkedRef) {
                 TESObjectREFR* pOwner = pref;
                 bool bChanged = true;
@@ -413,18 +415,18 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 pLinkedRef->LinkedRefs.BSTArray_ForEach_lambda_ca04d696(fixup);
             }
         }
-        ExtraLinkedRefChildren* pChildren = (ExtraLinkedRefChildren*)GetExtraData(0x51);
+        ExtraLinkedRefChildren* pChildren = (ExtraLinkedRefChildren*)GetExtraData(EXTRA_LINKED_REF_CHILDREN);
         if (pChildren) {
             LinkedRefChildFilter filter;
             pChildren->Children.BSTArray_ConditionalRemove_ExtraLinkedRefChildren(filter, true);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0xc6]) {
-            ExtraObjectBreakable* pextraBreakable = (ExtraObjectBreakable*)GetExtraData(0xc6);
+            ExtraObjectBreakable* pextraBreakable = (ExtraObjectBreakable*)GetExtraData(EXTRA_OBJECT_BREAKABLE);
             if (pextraBreakable)
                 pextraBreakable->FinishLoadGame(*pref);
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x82]) {
-            ExtraRadioRepeater* pRepeater = (ExtraRadioRepeater*)GetExtraData(0x82);
+            ExtraRadioRepeater* pRepeater = (ExtraRadioRepeater*)GetExtraData(EXTRA_RADIO_REPEATER);
             if (pRepeater)
                 pRepeater->FinishLoadGame(*pref);
         }
@@ -433,7 +435,7 @@ void ExtraDataList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             pref->AttachAllChildRef3D();
         }
         if (apLoadGameBuffer->LoadFormData.iChangeFlags & iExtraChangeFlags[0x16]) {
-            ExtraDependentList* pList = (ExtraDependentList*)GetExtraData(0x16);
+            ExtraDependentList* pList = (ExtraDependentList*)GetExtraData(EXTRA_INITACTIONS);
             if (pList) {
                 for (BSExtraData* pExtra = pList->pHead; pExtra; pExtra = pExtra->pNext)
                     pExtra->vx05(pref);

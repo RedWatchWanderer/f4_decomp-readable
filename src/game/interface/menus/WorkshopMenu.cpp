@@ -54,6 +54,7 @@
 #include "types/BSGeometry.h"
 #include "types/BSShaderProperty.h"
 #include "types/nsInventory3DManager_NewInventoryMenuItemLoadTask.h"
+#include "enums/BackgroundColorTypes.h"
 
 // @f4 0x140beddf0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkshopMenu_lambda_3917b636_operator_call {
@@ -985,21 +986,21 @@ FXWorkshopMenu* WorkshopMenu_FXWorkshopMenu_ctor(FXWorkshopMenu* menu) {
     BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_14(view, &menu->perkPanel1, "PerkPanel1_mc");
     BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_19(view, &menu->descriptionBase, "DescriptionBase_mc");
     BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_18(view, &menu->iconBackground, "IconBackground_mc");
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground1, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground2, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground3, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground4, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground5, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground6, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground7, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground8, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->buttonBackground, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->iconBackgroundClip, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->requirementsListBackground, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->perkPanel0, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->perkPanel1, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->descriptionBase, 1, 1.0f);
-    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->iconBackground, 1, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground1, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground2, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground3, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground4, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground5, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground6, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground7, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->happyBarBackground8, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->buttonBackground, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->iconBackgroundClip, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->requirementsListBackground, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->perkPanel0, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->perkPanel1, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->descriptionBase, GAMEPLAY_HUD_COLOR, 1.0f);
+    BSGFxShaderFXTarget_EnableShadedBackground_BackgroundColorTypes(menu->iconBackground, GAMEPLAY_HUD_COLOR, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(menu->requirementsBase, 2, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(menu->itemNameBase, 2, 1.0f);
     BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(menu->selectionBracket, 2, 1.0f);
@@ -1309,7 +1310,7 @@ bool nsWorkshopMenu_ItemCanBeRepaired(TESObjectREFR* apItem)
 {
     if (apItem)
     {
-        TESObjectREFR* checked = (apItem->cFormType == 0x41) ? apItem : nullptr;
+        TESObjectREFR* checked = (apItem->cFormType == ACHR_ID) ? apItem : nullptr;
         if (checked && !Workshop_IsTurret(apItem))
             return false;
         uint64_t value = WorkshopNoRepairKeyword_DO_pForm;
@@ -5392,7 +5393,7 @@ extern void WorkshopMenu_lambda_f900566a_operator_call(void* self, void* owner, 
 
 void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_3161e915(KeywordArray const* self, KeywordCallback const& aFunc) {
     for (unsigned int i = 0; i < self->uiSize; ++i) {
-        BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(9),
+        BGSKeyword* keyword = BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(::BGSKeyword::RecipeFilter),
             self->pArray[i]);
         if (aFunc.m_root->m_target->m_visitor.Visit(keyword, 0)) {
             *aFunc.m_flag = true;
@@ -5461,7 +5462,7 @@ void BGSTypedKeywordValueArray_9_ForEachKeyword_lambda_9ec0138a(Array* array, Co
 {
     for (uint32_t i = 0; i < array->size; ++i)
     {
-        void* key = BGSKeyword_GetTypedKeywordByIndex(9, array->data[i]);
+        void* key = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::RecipeFilter, array->data[i]);
         if ((*aFunc->owner)->matcher.Matches(key, 0))
         {
             *aFunc->found = true;

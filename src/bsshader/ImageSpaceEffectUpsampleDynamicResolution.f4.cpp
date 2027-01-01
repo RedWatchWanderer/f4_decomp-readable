@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "enums/BSGraphics.h"
 
 // @f4 0x1428d8e50  bsshader/ImageSpaceEffectUpsampleDynamicResolution.cpp:30
 namespace ns_ImageSpaceEffectUpsampleDynamicResolution_Setup {
@@ -106,7 +107,7 @@ void ImageSpaceEffectUpsampleDynamicResolution::Setup(ImageSpaceManager* apManag
     pshader->bEnabled = true;
     pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
     kEffectParams.SetAt(0, pparam);
-    SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(1));
+    SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(::BSGraphics::TEXTURE_FILTER_MODE_BILERP));
     SetEffect(0, pshader->AsEffect(), reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
     pshader->bUpdated = false;
 }

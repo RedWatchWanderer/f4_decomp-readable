@@ -14,6 +14,7 @@
 #include "shared/HandleTarget.h"
 #include "types/IUIMessageData.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140ba13b0  game/interface/menus/PlayBinkMenu.cpp:118
 namespace ns_PlayBinkMenu_dtor {
@@ -150,13 +151,13 @@ uint32_t PlayBinkMenu_ProcessEvent(uint64_t self)
         const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         const uint64_t callResult1 = InterfaceStrings_QPlayBinkMenu();
         const uint64_t callResult2 = UIMessageQueue_AddMessage(value2, callResult1, UIMT_HIDE);
-        return 0;
+        return Continue;
     }
     const uint64_t callResult1 = SendUIMessage_SetImmediateWhiteFullFade();
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
     const uint64_t callResult2 = InterfaceStrings_QPlayBinkMenu();
     UIMessageQueue_AddMessage(value3, callResult2, UIMT_HIDE);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ba1920  game/interface/menus/PlayBinkMenu.cpp:50

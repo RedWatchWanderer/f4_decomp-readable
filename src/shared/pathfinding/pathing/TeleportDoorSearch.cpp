@@ -23,6 +23,7 @@
 #include "types/ParentSpaceNode.h"
 #include "types/TeleportLink.h"
 #include "BSPathingLocation.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -2032,13 +2033,13 @@ Slot* Table::AStarSearch_ParentSpaceNode_TeleportLink_1_AddNode(void* aiKey, voi
 	k.table = entries;
 	k.key = aNodeData;
 	switch (AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(aiKey, afCost, &k, &pastarNode)) {
-	case 0:
+	case ASTAR_CREATED_NEW_NODE:
 		pastarNode->value = afHeuristic;
 		index.AStarQueue_ParentSpaceNode_TeleportLink_AddNode(pastarNode);
 		return pastarNode;
-	case 1:
+	case ASTAR_MUST_SET_LINKDATA:
 		return pastarNode;
-	case 2:
+	case ASTAR_OLD_COST_IS_BETTER:
 		return 0;
 	}
 	return 0;

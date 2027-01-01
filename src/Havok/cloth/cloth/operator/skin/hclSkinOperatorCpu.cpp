@@ -11,6 +11,7 @@
 #include "fields/hclSkinOperator.h"
 #include "types/hclBufferUsageTracker.h"
 #include "types/hclVectorBuffer.h"
+#include "types/hclTransformSetUsage.h"
 
 // @f4 0x141e36a60  Havok/cloth/cloth/operator/skin/hclSkinOperatorCpu.cpp:24
 // src: PC_PDB_2019 0x141e36a60 (declaration types; members are read and written at byte offsets)
@@ -153,7 +154,7 @@ void hclSkinOperator_getTransformSetUsage(const hclSkinOperator* owner, void* tr
     for (int index = 0; index < owner->m_boneInfluences_m_size; ++index)
     {
         uint8_t code = owner->m_boneInfluences_m_data[index * 2];
-        hclTransformSetUsageTracker_flagTransformRead(tracker, owner->m_transformSetIndex, code, 0);
+        hclTransformSetUsageTracker_flagTransformRead(tracker, owner->m_transformSetIndex, code, hclTransformSetUsage::COMPONENT_TRANSFORM);
     }
 }
 }   // namespace ns_hclSkinOperator_getTransformSetUsage

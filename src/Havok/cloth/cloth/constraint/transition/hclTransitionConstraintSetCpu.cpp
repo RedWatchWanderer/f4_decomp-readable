@@ -10,6 +10,7 @@
 #include "shared/hclFloatVectorAccessor.h"
 #include "types/hclSimdVectorAccessor.h"
 #include "enums/hclConstraintSetType.h"
+#include "types/hclTransitionConstraintInstanceData.h"
 
 // @f4 0x141f8f340  Havok/cloth/cloth/constraint/transition/hclTransitionConstraintSetCpu.cpp:29
 namespace ns_hclTransitionConstraintInstanceData_ctor {
@@ -80,7 +81,7 @@ hclTransitionConstraintInstanceData* hclTransitionConstraintInstanceData::hclTra
     m_maxDistance.init();
     m_owner = owner;
     m_maxDistance.setSize(simClothInstance->m_numParticles, 3.40282e38f);
-    m_state = 0;
+    m_state = ::hclTransitionConstraintInstanceData::STATE_SIMULATED;
     m_time = 0.0f;
     return this;
 }

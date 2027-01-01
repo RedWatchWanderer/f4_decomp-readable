@@ -675,7 +675,7 @@ Manager::Manager() : pThreadShadowBuffer(0), HasWork(false), AnyTextureComplete(
         BSResource_RegisterNameFoundEventSink(static_cast<NameSink*>(this));
         BSResource_RegisterArchive2RegisteredEvent(static_cast<RegisteredSink*>(this));
         BSResource_RegisterClearArchiveRegistryEventSink(static_cast<ClearSink*>(this));
-        BSThread_Initialize(this, 0x10000, "BSTextureStreamer");
+        BSThread_Initialize(this, ::BSThread::SS_64K, "BSTextureStreamer");
         BSThread_SetThreadPriority(this, 0);
     }
 }

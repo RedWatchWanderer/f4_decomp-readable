@@ -33,6 +33,8 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/MagicSystem.h"
 #include "enums/PlayerActiveEffectChanged.h"
+#include "enums/PipboyInventoryData_ITEM_ICON_ID.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140c40510  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatsData_lambda_3917b636_operator_call {
@@ -1726,7 +1728,7 @@ int nsPipboyStatsData_GetEffectIconID(Object* arspEffect)
         }
         return PipboyInventoryData_GetItemIconID(value2, 0);
     }
-    return 1;
+    return PipboyInventoryData_ITEM_ICON_ID::II_NONE;
 }
 }   // namespace ns_nsPipboyStatsData_GetEffectIconID
 
@@ -1829,7 +1831,7 @@ struct Self
 bool nsPipboyStatsData_ShouldDisplayEffect(Self* arspEffect, float aDuration)
 {
     ActiveEffect* p = arspEffect->m_p0;
-    bool b = (p->uiFlags & 0x8000) == 0;
+    bool b = (p->uiFlags & ::ActiveEffect::INACTIVE) == 0;
     if (b)
     {
         if (p->eCastingSource != MagicSystem::INSTANT || aDuration > 0.0f)

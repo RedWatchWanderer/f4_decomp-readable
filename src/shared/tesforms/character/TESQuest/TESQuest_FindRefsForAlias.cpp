@@ -1315,7 +1315,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         bool bclear = IsFormReserved(spref->iFormID);
                         if (!bclear && spref->GetDeleted())
                         {
-                            Actor* pactor = spref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
+                            Actor* pactor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spref)) : 0;
                             bclear = !pactor || !pactor->GetRefRespawns() || !pactor->ShouldReset(BSTSingletonSDMBase_pinstanceS_Calendar->GetHoursPassed(), false);
                         }
                         if (bclear)
@@ -1528,7 +1528,7 @@ ObjectRefHandle TESQuest::FindRefsForAlias(BGSRefAlias* apAlias, ObjectRefHandle
                         TESBoundObject* pobject = apAlias->QCreateObject();
                         const char* pname = 0;
                         INSTANCE_FILTER instancefilter;
-                        if (pobject->cFormType == 0x38 || pobject->cFormType == 0x2e)
+                        if (pobject->cFormType == LVLI_ID || pobject->cFormType == LVLN_ID)
                         {
                             BSScrapArray<CALCED_OBJECT> calcobjA(16);
                             static_cast<TESLevItem*>(pobject)->CalculateCurrentFormList(pPlayer->GetLevel(), 1, calcobjA, LEVELED_LIST_ALL_BELOW_DEFAULT, true, 0, 0);

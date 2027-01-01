@@ -4497,7 +4497,7 @@ public:
 
     bool isValid(int track) const {
         // a track counts as valid only while its header's flag bit 0x10 is clear
-        return m_tracks->m_masterHeader.m_numTracks > track && !(m_tracks->m_trackHeaders[track].m_flags & 0x10);
+        return m_tracks->m_masterHeader.m_numTracks > track && !(m_tracks->m_trackHeaders[track].m_flags & ::hkbGeneratorOutput::TRACK_FLAG_DISABLED);
     }
     void* getTrackData(int track) const {
         return reinterpret_cast<char*>(m_tracks) + m_tracks->m_trackHeaders[track].m_dataOffset;

@@ -437,7 +437,7 @@ void hkbEventsFromRangeModifier::update(const hkbContext &context, float timeste
     for (int i = 0; i < m_eventRanges->m_eventData.getSize(); ++i) {
       const hkbEventRangeData &range = m_eventRanges->m_eventData[i];
       if (range.m_upperBound >= m_inputValue && lowerOk && !found) {
-        if (range.m_eventMode == 1 || (!m_wasActiveInPreviousFrame[i] && range.m_eventMode == 0)) {
+        if (range.m_eventMode == ::hkbEventRangeData::EVENT_MODE_SEND_WHEN_IN_RANGE || (!m_wasActiveInPreviousFrame[i] && range.m_eventMode == ::hkbEventRangeData::EVENT_MODE_SEND_ON_ENTER_RANGE)) {
           if (range.m_event.m_id != -1) {
             hkbEventQueue *queue = context.events();
             sendEventProperty(context, queue, this, range.m_event);

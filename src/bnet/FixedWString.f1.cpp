@@ -1,6 +1,7 @@
 // Functions of bnet/FixedWString in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <algorithm>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x1425a75e0
 namespace ns_bnet_impl_FixedWString_40_0_0_bnet_impl_StdAllocator_wchar_t_Set_uint64 {
@@ -155,7 +156,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
             if (bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
             } else {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() count failed");
             }
@@ -165,7 +166,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
         if (bnet_impl_StringUtil_CharToWChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
                 } else {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed");
                 }
@@ -241,7 +242,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
             if (bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
             } else {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() count failed");
             }
@@ -251,7 +252,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
         if (bnet_impl_StringUtil_CharToWChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
                 } else {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed");
                 }
@@ -327,7 +328,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
             if (bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
             } else {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() count failed");
             }
@@ -337,7 +338,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
         if (bnet_impl_StringUtil_CharToWChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
                 } else {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed");
                 }
@@ -413,7 +414,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
             if (bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
             } else {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() count failed");
             }
@@ -423,7 +424,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
         if (bnet_impl_StringUtil_CharToWChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
                 } else {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed");
                 }
@@ -499,7 +500,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
             if (bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
             } else {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() count failed");
             }
@@ -509,7 +510,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
         if (bnet_impl_StringUtil_CharToWChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
                 } else {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed");
                 }
@@ -585,7 +586,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
     if (req == static_cast<size_t>(-1)) {
         if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
             if (bnet_Logger_s_maxDetail >= 1) {
-                bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
             } else {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() count failed");
             }
@@ -595,7 +596,7 @@ void FixedWString::AssignChar(const char* src, size_t srcLen) {
         if (bnet_impl_StringUtil_CharToWChar(Data(), req + 1, tmp.CStr(), srcLen) == static_cast<size_t>(-1)) {
             if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5) {
                 if (bnet_Logger_s_maxDetail >= 1) {
-                    bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
+                    bnet_Logger_Log_bnet_BdkMemoryLogT(bnet::Error, "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.CStr());
                 } else {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(5, "FixedString Error: StringUtil::CharToWChar() failed");
                 }

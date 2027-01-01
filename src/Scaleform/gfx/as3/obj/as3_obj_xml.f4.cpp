@@ -14,6 +14,9 @@
 #include "shared/RefObj.h"
 #include "enums/Scaleform_GFx_AS3_Abc.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x142155c10  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Math_0 {
@@ -16183,7 +16186,7 @@ class CheckResult { public: bool Result; };
 class Value {
 public:
     unsigned GetKind() const { return Flags & 0x1f; }
-    bool IsObjectKind() const { return (GetKind() - 12) <= 3 || GetKind() == 10; }
+    bool IsObjectKind() const { return (GetKind() - 12) <= 3 || GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString; }
     bool IsNull() const { return IsObjectKind() && value.p1 == 0; }
     CheckResult Convert2String(ASString& result) const;
     uint32_t Flags;   // 00
@@ -16575,7 +16578,7 @@ class CheckResult { public: bool Result; };
 class Value {
 public:
     unsigned GetKind() const { return Flags & 0x1f; }
-    bool IsObjectKind() const { return (GetKind() - 12) <= 3 || GetKind() == 10; }
+    bool IsObjectKind() const { return (GetKind() - 12) <= 3 || GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString; }
     bool IsNull() const { return IsObjectKind() && value.p1 == 0; }
     CheckResult Convert2String(ASString& result) const;
     uint32_t Flags;   // 00
@@ -17207,7 +17210,7 @@ Activation::Activation(VMAbcFile& file, VM& vm, const Abc::MethodBodyInfo& mbi)
     : RTraits(vm, vm.GetStringManager().CreateConstString("activation@", 11), Pickable<Instances::fl::Namespace>(vm.GetPublicNamespace()), 0, true, true)
 {
     *reinterpret_cast<const void**>(this) = Scaleform_GFx_AS3_InstanceTraits_Activation_vftable;
-    TraitsType = 15;
+    TraitsType = ::Scaleform::GFx::AS3::Traits_Activation;
     AddSlots(reinterpret_cast<const Abc::HasTraits&>(mbi), file, 0x40);
 }
 
@@ -45476,7 +45479,7 @@ class Traits {
     VM *pVM;
     bool IsClassTraits() const { return (Flags & 32) != 0; }
     bool IsInstanceTraits() const { return !IsClassTraits(); }
-    bool IsArray() const { return TraitsType == 7 && IsInstanceTraits(); }
+    bool IsArray() const { return TraitsType == ::Scaleform::GFx::AS3::Traits_Array && IsInstanceTraits(); }
 };
 struct StringManager {
     ASStringNode *Builtins[65];
@@ -60564,7 +60567,7 @@ struct XML {
               uri = &vm->DefaultXMLNamespace->URI;
             else
               uri = &vm->PublicNamespace->URI;
-            if (ns->GetKind() == 0 &&
+            if (ns->GetKind() == ::Scaleform::GFx::AS3::Abc::NS_Public &&
                 (prop_name.IsAttr() || ns->URI.pNode->Size))
               uri = &ns->URI;
             if (uri->pNode == dispatch->GetNamespace(this).URI.pNode)
@@ -60583,7 +60586,7 @@ struct XML {
                 prop_name.GetNamespaceSet().GetNamespaces();
             for (size_t j = 0, n = namespaces.GetSize(); j < n; ++j) {
               Namespace *entry = (namespaces[j]).GetPtr();
-              if (entry->GetKind() == 0) {
+              if (entry->GetKind() == ::Scaleform::GFx::AS3::Abc::NS_Public) {
                 if (entry->URI.pNode->Size == 0) {
                   if (def->URI.pNode == ns.URI.pNode) {
                     found = true;
@@ -86608,8 +86611,8 @@ namespace Scaleform
             {
             public:
                 unsigned GetKind() const { return Flags & 0x1F; }
-                bool IsUndefined() const { return GetKind() == 0; }
-                bool IsString() const { return GetKind() == 10; }
+                bool IsUndefined() const { return GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kUndefined; }
+                bool IsString() const { return GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString; }
                 const ASString& AsString() const { return reinterpret_cast<const ASString&>(p1); }
 
                 unsigned Flags;
@@ -94127,7 +94130,7 @@ class XMLElement : public XML {
     for (XML *ancestor = this; ancestor; ancestor = ancestor->parent) {
       if (ancestor == child) {
         Error error;
-        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, 1118, vm));
+        Scaleform_GFx_AS3_VM_ThrowTypeError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, ::Scaleform::GFx::AS3::VM_ErrorID::eXMLIllegalCyclicalLoop, vm));
         StringNode *message = error.message;
         if (!--message->refs)
           Scaleform_GFx_ASStringNode_ReleaseNode(message);

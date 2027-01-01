@@ -4712,7 +4712,7 @@ int BSTHashMapBase_CopyKV_operator_call_uint_BSFixedString(void* apArg1)
     void* v1 = *(void**)apArg1;
     v1 = (void*)((uintptr_t)v1 + 8);
     BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(v1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141b9ffb0  bscore/BSTScatterTable.h:137

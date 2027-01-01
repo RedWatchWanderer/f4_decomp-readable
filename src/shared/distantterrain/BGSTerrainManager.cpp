@@ -24,6 +24,7 @@
 #include "types/BGSTerrainNode.h"
 #include "enums/BSContainer.h"
 #include "types/BGSTerrainChunk.h"
+#include "enums/TESWorldSpace_PARENT_USE_FLAG.h"
 
 // @f4 0x1407c0e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -1048,8 +1049,8 @@ void* ResolveEffectiveObjectReference(void* apCurrentCell)
     } else {
         return 0;
     }
-    if (pworld && TESWorldSpace_GetParentWorld(pworld, 1))
-        return TESWorldSpace_GetParentWorld(pworld, 1);
+    if (pworld && TESWorldSpace_GetParentWorld(pworld, TESWorldSpace_PARENT_USE_FLAG::PU_LOD))
+        return TESWorldSpace_GetParentWorld(pworld, TESWorldSpace_PARENT_USE_FLAG::PU_LOD);
     return pworld;
 }
 }   // namespace ns_BGSTerrainManager_GetLODWorld

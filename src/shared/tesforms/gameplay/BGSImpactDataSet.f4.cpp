@@ -631,7 +631,7 @@ public:
     virtual ~BGSImpactDataSet();
     virtual void QueueModels();
     BGSImpactDataSet() {
-        cFormType = 104;
+        cFormType = IPDS_ID;
         TESForm_InitializeData(this);
     }
 };

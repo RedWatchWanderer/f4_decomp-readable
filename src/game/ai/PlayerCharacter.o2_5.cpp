@@ -86,6 +86,7 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "types/ActionInput.h"
 #include "types/BGSEntryPoint.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140ebf760  game/ai/PlayerCharacter.cpp:5511
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
@@ -1723,7 +1724,7 @@ bool PlayerCharacter::ShouldPlayLargeDeltas() const
 {
     const Actor* pActor = (const Actor*)((const char*)this - 0x4c0);
     if (pActor->Is3rdPersonVisible() && pActor->GetCharController() &&
-        pActor->GetCharController()->m_context.getState() == 0)
+        pActor->GetCharController()->m_context.getState() == ::hknpCharacterState::HK_CHARACTER_ON_GROUND)
         return true;
     return false;
 }
@@ -11079,7 +11080,7 @@ uint32_t GridCellArray_ForEachAttachedCell_lambda_09d1b657(GridCellArray* grid, 
         for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {

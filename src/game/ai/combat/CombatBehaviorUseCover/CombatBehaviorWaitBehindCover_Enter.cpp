@@ -12,6 +12,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/HandleManager.h"
 #include "shared/CombatBehaviorStackFrame.h"
+#include "enums/BSContainer.h"
 
 class CombatController;
 class CombatCoverLocation;
@@ -300,7 +301,7 @@ void CombatBehaviorWaitBehindCover::Enter()
 		if (pAttacker->nGunState != 4)
 		{
 			capture->spattacker = &spattacker;
-			if (AIProcess_ForEachEquippedWeapon_lambda_64589acd_(pAttacker->pCurrentProcess, aLambda) == 0)
+			if (AIProcess_ForEachEquippedWeapon_lambda_64589acd_(pAttacker->pCurrentProcess, aLambda) == BSContainer::Stop)
 			{
 				if (!(CombatAIFormulas::CalcTimeUntilReload(spattacker) >= fCombatCoverWaitReloadTimeThreshold_uValue_str))
 					CombatAnimation::Execute(spattacker, (CombatAnimation::ANIM)26, ActionInput::Data());

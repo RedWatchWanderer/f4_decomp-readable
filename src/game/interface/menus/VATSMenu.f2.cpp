@@ -29,6 +29,7 @@
 #include "types/CursorMoveEvent.h"
 #include "types/BGSBodyPart.h"
 #include "enums/VATSMenuPrivate.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x140bd3c90  game/interface/menus/VATSMenu.cpp:3834
 namespace ns_VATSMenu_HandleMenuButton {
@@ -79,7 +80,7 @@ void VATSMenu::HandleMenuButton(const ButtonEvent& arButtonEvent)
     {
         if (arButtonEvent.fValue != 0.0f && arButtonEvent.fHeldDownSecs >= fVANSButtonHeldThreshold_uValue_str)
         {
-            BSUIMessageData::SendUIMessage(InterfaceStrings::QVATSMenu(), (UI_MESSAGE_TYPE)1, 4);
+            BSUIMessageData::SendUIMessage(InterfaceStrings::QVATSMenu(), (UI_MESSAGE_TYPE)UIMT_SHOW, 4);
             VANS::SetShowEffect(true);
         }
         else if (arButtonEvent.fValue == 0.0f && arButtonEvent.fHeldDownSecs >= 0.0f)
@@ -1002,7 +1003,7 @@ static inline __m128 cameraPosition(const NiPoint3& point)
 
 static inline Actor* asActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 static inline float viewAngle(float cosine)

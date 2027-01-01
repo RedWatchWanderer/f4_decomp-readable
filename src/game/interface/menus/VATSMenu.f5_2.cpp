@@ -434,7 +434,7 @@ void VatsMenuObj::SelectTarget(unsigned auiTargetIndex) {
         reinterpret_cast<IKeywordFormBaseCalls*>(static_cast<IKeywordFormBase*>(sptarget.m_pObject))
             ->HasKeyword(VATSRestrictedTarget_DO_pForm, 0);
     Actor* ptargetActor =
-        sptarget ? (sptarget->cFormType == 0x41 ? static_cast<Actor*>(sptarget.m_pObject) : 0) : 0;
+        sptarget ? (sptarget->cFormType == ACHR_ID ? static_cast<Actor*>(sptarget.m_pObject) : 0) : 0;
     if (!bHidden) {
       Scaleform::GFx::Value gfxpartInfosA;
       BSGFxObject_GetMember_Scaleform(this, "PartInfos", &gfxpartInfosA);

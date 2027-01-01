@@ -24,6 +24,7 @@
 #include "types/NiRTTI.h"
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x14073a900  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTerrainEffect_lambda_3917b636_operator_call {
@@ -349,10 +350,10 @@ uint32_t BSTerrainEffect_ProcessEvent(uint64_t self, uint64_t arEvent)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
     if (value1 != 0) {
-        return 0;
+        return Continue;
     }
     *reinterpret_cast<uint8_t*>(self - 0xc) = static_cast<uint8_t>(0);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x14073b830  shared/tempeffects/BSTerrainEffect.cpp:423

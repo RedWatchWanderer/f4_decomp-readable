@@ -7,6 +7,13 @@
 struct BSLensFlareSpriteData
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags : unsigned int
+    {
+        ROTATES = 1,
+        SHRINKS,
+    };
+
     NiColor Color;   // 0x0
     float fWidth;   // 0xc
     float fHeight;   // 0x10

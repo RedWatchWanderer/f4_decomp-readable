@@ -10,6 +10,18 @@ struct hkSubString;
 class hkFloatParseUtil
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        TYPE_NEG_INF,
+        TYPE_INF,
+        TYPE_NEG_NAN,
+        TYPE_NAN,
+        TYPE_IND,
+        TYPE_FINITE,
+        TYPE_COUNT_OF,
+    };
+
     static int getFloatType(double);
     static int getFloatType(float);
     static bool equals(double, double);

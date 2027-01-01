@@ -10,6 +10,7 @@
 #include "MemoryManager.h"
 #include <new>
 #include "BSSpinLock.h"
+#include "enums/BSCurrent_Action_TYPE.h"
 
 // @f4 0x141ca8de0  bsmain/win32/bscurrent_win32.cpp:87
 extern const __m128 x0y0z0w1C_BSCurrent;
@@ -1186,13 +1187,13 @@ public:
         __m128 res;
         bool applied;
         switch (GetType()) {
-        case 1:
+        case ::BSCurrent::Action_TYPE::SPHERE:
             applied = SphereVsPoint(arPoint, res);
             break;
-        case 2:
+        case ::BSCurrent::Action_TYPE::CAPSULE:
             applied = CapsuleVsPoint(arPoint, res);
             break;
-        case 3:
+        case ::BSCurrent::Action_TYPE::PLANE:
             applied = PlaneVsPoint(arPoint, res);
             break;
         default:

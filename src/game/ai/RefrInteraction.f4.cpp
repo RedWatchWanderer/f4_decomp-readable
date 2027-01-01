@@ -19,6 +19,7 @@
 #include "types/ExtraDataList.h"
 #include "types/LOADED_REF_DATA.h"
 #include "OBJ_REFR.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140f1c740  game/ai/RefrInteraction.cpp:427
 namespace ns_RefrInteraction_IsInteractionTarget {
@@ -179,7 +180,7 @@ public:
     unsigned char cFormType;            // +0x1a
     char pad1b[0x5];
     BSHandleRefObject handleRefObject;  // +0x20
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 };
 class Actor : public TESObjectREFR {};
 
@@ -311,7 +312,7 @@ void TESObjectREFR::RefrInteraction_EndInteractionFinalize() {
     bool hasKeyword;
     {
         ReadGuard guard(reinterpret_cast<BSReadLock*>(reinterpret_cast<uint8_t*>(current) + 0x20));
-        hasKeyword = current->ExtraData.BaseExtraList_HasExtra(0xa9);
+        hasKeyword = current->ExtraData.BaseExtraList_HasExtra(EXTRA_ACTOR_INTERACTION);
     }
     if (hasKeyword) {
         NiPointer linked;

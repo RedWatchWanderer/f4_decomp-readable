@@ -27,6 +27,7 @@
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/HUDNotificationDisplayEvent.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a83bc0  game/interface/hud/HUDQuestNotifications.cpp:39
 namespace ns_HUDQuestVaultBoy_dtor {
@@ -83,7 +84,7 @@ public:
       pObjectInterface->ObjectRelease(this, (void *)mValue);
       pObjectInterface = 0;
     }
-    Type = 0;
+    Type = ::Scaleform::GFx::Value::VT_Undefined;
   }
 };
 } // namespace GFx
@@ -210,7 +211,7 @@ namespace Scaleform {
                     pObjectInterface->ObjectRelease(this, mValue);
                     pObjectInterface = 0;
                 }
-                Type = 0;
+                Type = ::Scaleform::GFx::Value::VT_Undefined;
             }
 
             ObjectInterface* pObjectInterface;

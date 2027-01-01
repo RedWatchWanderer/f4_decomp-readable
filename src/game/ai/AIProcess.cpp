@@ -59,6 +59,8 @@
 #include "enums/BSContainer.h"
 #include "enums/PACKAGE_OBJECT_TYPE.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140e27ec0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_lambda_3917b636_operator_call {
@@ -160,7 +162,7 @@ bool AIProcessUtils_UnLockDoorsatLocation(TESObjectREFR* apRef, Actor* aiFilterD
     if (aiFilterData != nullptr
         && !aiFilterData->vtable->IsDead(aiFilterData, false)
         && apRef != nullptr
-        && apRef->data->cFormType == 32)
+        && apRef->data->cFormType == DOOR_ID)
     {
         BSExtraData* teleport = TESObjectREFR_GetTeleport(apRef);
         if (TESObjectREFR_IsAnOwner(apRef, aiFilterData, teleport != nullptr, true))
@@ -838,7 +840,7 @@ public:
     ExtraDataList* pExtraList;
 
     const NiPoint3& GetPackageStartLocationCoord() throw();
-    Actor* AsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 };
 
 class Actor : public TESObjectREFR {
@@ -987,7 +989,7 @@ NiPoint3 AIProcess::GetCurrentDestinationCoordinate(Actor* apActor, bool abInter
         }
         break;
     case 55:
-        if (!abInterrupt && pPack->cPackType == 6) {
+        if (!abInterrupt && pPack->cPackType == PTYPE_TRAVEL) {
             if (pPack->pLocation) {
                 result = pPack->GetLocationCoord(apActor);
             } else {
@@ -3819,7 +3821,7 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
             {
                 if (Actor_IsInActiveCombat(apActor))
                 {
-                    if (TESPackage_QInterruptOverrideType(apPackage) != 4)
+                    if (TESPackage_QInterruptOverrideType(apPackage) != PIO_COMBAT)
                     {
                         int kind = (int)((LocalTESPackage*)apPackage)->kind;
                         result = ((kind - 0x1a) == 0) || ((kind - 0x1a) == 0x10);

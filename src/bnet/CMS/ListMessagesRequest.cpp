@@ -3,6 +3,7 @@
 #include <new>
 #include <memory>
 #include <vector>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x142693240
 extern const char str_cms_message[];
@@ -36,7 +37,7 @@ struct CmsListMessagesRequest : _bnet_HttpRequest_ctor_CMS
 CmsListMessagesRequest::CmsListMessagesRequest(void* info, int platform,
                                                int productId, int typeId,
                                                void* callback)
-    : _bnet_HttpRequest_ctor_CMS(15, info, str_cms_message, 1, callback, 0)
+    : _bnet_HttpRequest_ctor_CMS(bnet::CMS, info, str_cms_message, 1, callback, 0)
 {
     vftable = bnet_CMS_ListMessagesRequest_vftable;
     bnet_BaseHttpRequest_AddBNETKey(this);

@@ -424,7 +424,7 @@ extern NiPoint2 NiPoint2_ZERO; // NiPoint2::ZERO
 
 static __forceinline Actor* GetAsActor(TESObjectREFR* apRef)
 {
-    return (apRef->cFormType == 65) ? static_cast<Actor*>(apRef) : 0;
+    return (apRef->cFormType == ACHR_ID) ? static_cast<Actor*>(apRef) : 0;
 }
 
 static __forceinline float LerpFloat(float afStart, float afEnd, float afAlpha)

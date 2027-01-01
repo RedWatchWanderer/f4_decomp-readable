@@ -202,7 +202,7 @@ public:
 
 void CureEffect::Start()
 {
-    if (eArchetypeID == -1)
+    if (eArchetypeID == EffectArchetypes::ARCHETYPE_NONE)
         target->Dispel(eSpellType);
     else
         target->Dispel(eArchetypeID, false);

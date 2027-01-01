@@ -33,6 +33,7 @@
 #include "types/hkSurfaceConstraintInteraction.h"
 #include "types/hknpMaterialLibrary.h"
 #include "types/hkSimplePropertyValue.h"
+#include "types/hknpActivationMode.h"
 
 // @f4 0x141a6c0a0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hknpCharacterProxy {
@@ -1487,7 +1488,7 @@ extern "C" void hknpCharacterProxyInternals_removePhantom(hknpCharacterProxyInte
     if (self->unk30 != 0x7FFFFFFF) {
         void* p = self->unk38;
         if (p != nullptr) {
-            hknpWorld_destroyBodies(p, &self->unk30, 1, 1);
+            hknpWorld_destroyBodies(p, &self->unk30, 1, hknpActivationMode::ACTIVATE);
         }
         self->unk30 = 0x7FFFFFFF;
     }

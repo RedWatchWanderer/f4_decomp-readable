@@ -3,6 +3,7 @@
 #include "NiPoint3.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsuleBV.h"
+#include "types/NiIntersector.h"
 
 // @f4 0x141bed720  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:352
 
@@ -36,7 +37,7 @@ bool NiCapsuleBV::CapsuleCapsuleFindIntersect(float fTime,
     NiIntersector_Find(&kIntersector, kV0, kV1);
     fIntrTime = NiIntersector_GetContactTime(&kIntersector);
     bool found;
-    if (NiIntersector_GetIntersectionType(&kIntersector) == 3 || NiIntersector_GetIntersectionType(&kIntersector) == 2)
+    if (NiIntersector_GetIntersectionType(&kIntersector) == NiIntersector::IT_OVERLAP || NiIntersector_GetIntersectionType(&kIntersector) == NiIntersector::IT_CONTACT)
     {
         const NiPoint3* contactPoint = NiIntersector_GetContactPoint(&kIntersector);
         kIntrPt = *contactPoint;

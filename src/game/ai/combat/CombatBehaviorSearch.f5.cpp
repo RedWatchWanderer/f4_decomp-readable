@@ -27,6 +27,7 @@
 #include "BSTArray_inst.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSNavmeshInfo.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411971c0  game/ai/combat/CombatBehaviorSearch.cpp:752
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -961,7 +962,7 @@ public:
     // Q14: the finished-state test, kept as the inline member the code reads like
     bool QFinished() const
     {
-        return eState == 1 || eState == 3 || eState == 7 || eState == 9;
+        return eState == ::CombatPath::BUILDING || eState == ::CombatPath::RETRYING || eState == ::CombatPath::QUEUED || eState == ::CombatPath::REQUEUING;
     }
 
     void AddPathController(CombatPathController* apController);
@@ -1241,7 +1242,7 @@ void CombatBehaviorSearchLocation::Update()
     }
     else
     {
-        if (spCoverSearchResult && (spPath->eLastState == 1 || spPath->eLastState == 7) && !spPath->QFinished())
+        if (spCoverSearchResult && (spPath->eLastState == ::CombatPath::BUILDING || spPath->eLastState == ::CombatPath::QUEUED) && !spPath->QFinished())
         {
             BSPathingLocation pathDestination;
             if (spCoverSearchResult->GetResult(spCoverLocation))
@@ -1267,7 +1268,7 @@ void CombatBehaviorSearchLocation::Update()
                 spAimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_NORMAL, SearchLocation.WorldLoc.Point);
                 spAimController->Start();
             }
-            if (spPath->eState == 8)
+            if (spPath->eState == ::CombatPath::BUILT)
                 spPath->Start();
             spCoverSearchResult = 0;
         }

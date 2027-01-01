@@ -12,6 +12,7 @@
 #include "shared/RefPtr.h"
 #include "shared/TableEntry.h"
 #include "shared/EffectItemData.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x14107c750  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor {
@@ -3722,7 +3723,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterBoundItem
 
@@ -3748,7 +3749,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterChameleon
 
@@ -3774,7 +3775,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterCloak
 
@@ -3785,7 +3786,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterDisarm(const CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107f4a0  game/ai/combat/CombatInventoryItem.h:453
@@ -3810,7 +3811,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterInvisibility
 
@@ -3822,14 +3823,14 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterLight(const CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterLight
 
 // @f4 0x14107f4d0  game/ai/combat/CombatInventoryItem.h:453
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterOffensive()
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
 
 // @f4 0x14107f4e0  game/ai/combat/CombatInventoryItem.h:453
@@ -3854,7 +3855,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatParalyzeTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterParalyze
 
@@ -3905,7 +3906,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterRestore(const CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>*)
 {
-    return 1;
+    return CombatInventoryItem::RESTORE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterRestore
 
@@ -3931,7 +3932,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterStagger
 
@@ -3957,7 +3958,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagi
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemMagic_CombatMagicCasterSummon
 
@@ -4001,7 +4002,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterArmor
 
@@ -4027,7 +4028,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterBoundItem
 
@@ -4053,7 +4054,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterChameleon
 
@@ -4079,7 +4080,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterCloak
 
@@ -4091,7 +4092,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterDisarm(const CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterDisarm
 
@@ -4117,7 +4118,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterInvisibility
 
@@ -4129,7 +4130,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterLight(const CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterLight
 
@@ -4138,7 +4139,7 @@ unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_Com
 // CombatMagicCasterOffensive> (RTTI): reports zero.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterOffensive()
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
 
 // @f4 0x14107f6d0  game/ai/combat/CombatInventoryItem.h:453
@@ -4163,7 +4164,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatParalyzeTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterParalyze
 
@@ -4214,7 +4215,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterRestore(const CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>*)
 {
-    return 1;
+    return CombatInventoryItem::RESTORE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterRestore
 
@@ -4240,7 +4241,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterStagger
 
@@ -4266,7 +4267,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPoti
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemPotion_CombatMagicCasterSummon
 
@@ -4310,7 +4311,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterArmor
 
@@ -4336,7 +4337,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterBoundItem
 
@@ -4362,7 +4363,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterChameleon
 
@@ -4388,7 +4389,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterCloak
 
@@ -4399,7 +4400,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterDisarm(const CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107f880  game/ai/combat/CombatInventoryItem.h:453
@@ -4424,7 +4425,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterInvisibility
 
@@ -4436,7 +4437,7 @@ template <class Item, class Caster> class CombatInventoryItemMagicT;
 
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterLight(const CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>*)
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterLight
 
@@ -4451,7 +4452,7 @@ public:
 };
 
 int CombatInventoryItemMagicT::GetCategory() {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterOffensive
 
@@ -4477,7 +4478,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatParalyzeTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterParalyze
 
@@ -4525,7 +4526,7 @@ CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemScrol
 unsigned int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterRestore(const void* object)
 {
     (void)object;
-    return 1;
+    return CombatInventoryItem::RESTORE;
 }
 
 // @f4 0x14107f950  game/ai/combat/CombatInventoryItem.h:453
@@ -4550,7 +4551,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScro
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemScroll_CombatMagicCasterStagger
 
@@ -4639,7 +4640,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterBoundItem
 
@@ -4665,7 +4666,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
@@ -4691,7 +4692,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterCloak
 
@@ -4699,7 +4700,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterDisarm()
 {
-    return 0x4;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107fa70  game/ai/combat/CombatInventoryItem.h:453
@@ -4724,7 +4725,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterInvisibility
 
@@ -4732,7 +4733,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
 // Returns the fixed value 0x4; what the value means is not known yet.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterLight()
 {
-    return 0x4;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107faa0  game/ai/combat/CombatInventoryItem.h:453
@@ -4740,7 +4741,7 @@ int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCa
 // (RTTI): reports no value.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterOffensive()
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
 
 // @f4 0x14107fab0  game/ai/combat/CombatInventoryItem.h:453
@@ -4765,7 +4766,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatParalyzeTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterParalyze
 
@@ -4812,7 +4813,7 @@ CombatInventoryItem::CATEGORY CombatInventoryItemMagicT<CombatInventoryItemStaff
 // Returns the fixed value 0x1; what the value means is not known yet.
 int CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterRestore()
 {
-    return 0x1;
+    return CombatInventoryItem::RESTORE;
 }
 
 // @f4 0x14107fb40  game/ai/combat/CombatInventoryItem.h:453
@@ -4837,7 +4838,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterStagger
 
@@ -4863,7 +4864,7 @@ extern "C" int32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaf
     float val = fCombatMagicTacticalDuration_uValue_str;
     bool is_greater = (val > self->unk40);
 
-    return is_greater ? 5 : 4;
+    return is_greater ? CombatInventoryItem::SUPPORT : CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMagicCasterSummon
 
@@ -4889,26 +4890,26 @@ uint32_t CombatInventoryItemMagicT_GetCategory_CombatInventoryItemStaff_CombatMa
 // src: reasoned - constant getter
 int CombatMagicCasterDisarm_GetCategory_CombatInventoryItemMagic()
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107fbe0  game/ai/combat/CombatMagicCaster.h:320
 int CombatMagicCasterLight_GetCategory_CombatInventoryItemMagic()
 {
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x14107fbf0  game/ai/combat/CombatMagicCaster.h:156
 // CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic: returns zero.
 int CombatMagicCasterOffensive_GetCategory_CombatInventoryItemMagic()
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
 
 // @f4 0x14107fc00  game/ai/combat/CombatMagicCaster.h:211
 int CombatMagicCasterRestore_GetCategory_CombatInventoryItemMagic()
 {
-    return 1;
+    return CombatInventoryItem::RESTORE;
 }
 
 // @f4 0x14107fc10  game/ai/combat/CombatInventoryItem.h:451

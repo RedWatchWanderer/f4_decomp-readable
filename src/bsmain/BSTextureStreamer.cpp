@@ -56,6 +56,8 @@
 #include "enums/BSTextureStreamer.h"
 #include "types/BSTextureStreamer_StreamDetailI.h"
 #include "types/BSTextureStreamer_TextureModifyBatch.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141caeb30  bsmain/BSTextureStreamer.cpp:90
 struct TargetStruct
@@ -2457,7 +2459,7 @@ extern void BSTextureStreamer_lambda_629cb2bb_operator_call(const CreateLambdaSt
 bool BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_629cb2bb(void* self, HandleStub* arHandle, const CreateLambdaStub* arCreate)
 {
     bool result = false;
-    if (arHandle->m_pEntry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(arHandle->m_pEntry) == 1) {
+    if (arHandle->m_pEntry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(arHandle->m_pEntry) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         NiPointerNoDtor<NiTextureStub> data = { nullptr };
         BSTextureStreamer_lambda_629cb2bb_operator_call(arCreate, &data);
 
@@ -6076,7 +6078,7 @@ struct EntryDB {
 void EntryDB::Cancel(RHandle& arHandle) {
     EntryNode* pEntry = arHandle.pEntry;
     if (pEntry) {
-        if (BSResource_EntryDBBaseUtil_TryFailEntryAction(pEntry) == 1) {
+        if (BSResource_EntryDBBaseUtil_TryFailEntryAction(pEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             CancelQueue.Push(pEntry);
         }
         BSResource_RHandleType_operator_assign_TESDataHandler(&arHandle, 0);

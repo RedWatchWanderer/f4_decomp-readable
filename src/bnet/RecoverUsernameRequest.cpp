@@ -1,6 +1,7 @@
 // Functions of bnet/RecoverUsernameRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14265eb00
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
@@ -47,7 +48,7 @@ RecoverUsernameRequest::RecoverUsernameRequest(
     const char* apHost,
     const char* apUsername,
     const char* apToken)
-    : HttpRequestBase(1, apHost, "/accounts/recover/username", 1, apToken, false) {
+    : HttpRequestBase(bnet::Beam, apHost, "/accounts/recover/username", 1, apToken, false) {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
     bnet_impl_JsonBuilder_ObjectBegin(&kWriter);

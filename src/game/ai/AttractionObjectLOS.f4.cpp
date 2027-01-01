@@ -15,6 +15,8 @@
 #include "shared/HandleManager.h"
 #include "types/hknpBodyIdBaseDiscriminant.h"
 #include "types/hknpMaterialIdBaseDiscriminant.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x140835460  game/ai/AttractionObjectLOS.cpp:147
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -83,7 +85,7 @@ struct hknpCollisionResult {
     unsigned m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
@@ -153,7 +155,7 @@ public:
     void SetFilter(const CFilter &arFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = arFilter.uiFilter; }
     void SetCollector(SpecificItemCollector *apCollector) {
         pnpCollector = apCollector;
-        eCollectorType = 1;
+        eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
     }
 };
 

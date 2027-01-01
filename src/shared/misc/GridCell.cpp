@@ -708,7 +708,7 @@ void GridCellArray::ShowLandBorders(bool abShow)
         for (unsigned int y = 0; y < uiDimension; ++y)
         {
             TESObjectCELL* pCell = *GetCellPtr(x, y);
-            if (pCell && pCell->cCellState == 8)
+            if (pCell && pCell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 TESObjectLAND* pLand = pCell->GetLand();
                 if (pLand)

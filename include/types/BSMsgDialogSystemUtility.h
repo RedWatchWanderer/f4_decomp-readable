@@ -6,6 +6,16 @@
 class BSMsgDialogSystemUtility
 {
 public:
+    // src: PC_PDB_2019
+    enum USER_RESPONSE
+    {
+        USER_RESPONSE_NONE,
+        USER_RESPONSE_OK,
+        USER_RESPONSE_YES = 1,
+        USER_RESPONSE_NO,
+        USER_RESPONSE_CANCEL,
+    };
+
     virtual ~BSMsgDialogSystemUtility();
     virtual int RunDialog(const char *, int, int, unsigned int);
     virtual void DisplayMessage(const char *, unsigned int);

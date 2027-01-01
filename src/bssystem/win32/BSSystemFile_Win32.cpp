@@ -134,7 +134,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName)
 // src: Windows import (DeleteFileA); 0 when the file was deleted, else error 6. Name unknown.
 int BSSystemFile_DeleteFileA(const char* apcPath)
 {
-    return DeleteFileA(apcPath) ? 0 : 6;
+    return DeleteFileA(apcPath) ? BSSystemFile::EC_NONE : BSSystemFile::EC_FAILED;
 }
 
 // @f4 0x141b474f0  bssystem/win32/BSSystemFile_Win32.cpp:514
@@ -143,7 +143,7 @@ extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char* from, const
 // src: Windows import (CopyFileA); 0 when the file was copied, else error 6. Name unknown.
 int BSSystemFile_CopyFileA(const char* apcOldPath, const char* apcNewPath, bool abFailIfExists)
 {
-    return CopyFileA(apcOldPath, apcNewPath, abFailIfExists) ? 0 : 6;
+    return CopyFileA(apcOldPath, apcNewPath, abFailIfExists) ? BSSystemFile::EC_NONE : BSSystemFile::EC_FAILED;
 }
 
 // @f4 0x141b47520  bssystem/win32/BSSystemFile_Win32.cpp:524
@@ -557,7 +557,7 @@ extern "C" __declspec(dllimport) int __stdcall FlushFileBuffers(void* file);
 // src: Windows import (FlushFileBuffers); 0 when the buffers were flushed, else error 6. Name unknown.
 int BSSystemFile::DoFlush() const
 {
-    return FlushFileBuffers(hFile) ? 0 : 6;
+    return FlushFileBuffers(hFile) ? BSSystemFile::EC_NONE : BSSystemFile::EC_FAILED;
 }
 
 // @f4 0x141b47b80  bssystem/win32/BSSystemFile_Win32.cpp:432

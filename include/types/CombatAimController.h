@@ -12,6 +12,19 @@ class TESObjectREFR;
 class CombatAimController : public CombatAimControllerBase
 {
 public:
+    // src: PC_PDB_2019
+    enum PRIORITY
+    {
+        NONE,
+        VERY_LOW,
+        LOW,
+        MEDIUM,
+        HIGH,
+        VERY_HIGH,
+        CRITICAL,
+        PRIORITY_COUNT,
+    };
+
     virtual ~CombatAimController();
     virtual bool CheckAim(float);
     virtual bool CheckAim(const NiPoint3 &);

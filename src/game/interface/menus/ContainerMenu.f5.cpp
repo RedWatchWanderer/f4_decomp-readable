@@ -40,6 +40,7 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSMessageIcon.h"
 #include "types/BGSRefAlias.h"
+#include "enums/ContainerMenuMode.h"
 
 // @f4 0x1412668d0  game/interface/menus/ContainerMenu.cpp:1303
 namespace ns_ContainerMenu_ShouldPlantExplosiveWeapon {
@@ -213,7 +214,7 @@ protected:
 // src: PC_PDB_2019 0x1412668d0
 bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) const {
   bool bresult = false;
-  if (eMode == 2 && !bPlantedExplosiveWeapon) {
+  if (eMode == PICKPOCKET && !bPlantedExplosiveWeapon) {
     float fhasPerk = 0.0f;
     NiPointer<TESObjectREFR> spcontainer;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hContainerRef, spcontainer);

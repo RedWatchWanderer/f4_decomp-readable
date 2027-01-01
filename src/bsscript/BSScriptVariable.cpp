@@ -16,6 +16,8 @@
 #include "shared/TreeBlock.h"
 #include "BSFixedString.h"
 #include "shared/StringHandle.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1426eee40  bsscript/BSScriptVariable.cpp:47
 namespace ns_BSScript_Variable_SetToNone {
@@ -189,7 +191,7 @@ int32_t BSScript_TypeInfo_GetRawType(void* value);
 // The payload at +8 when the value's type is 2, otherwise null.
 void* BSScript_Variable_AsStringPointer(char* value)
 {
-    if (BSScript_TypeInfo_GetRawType(value) == 2) {
+    if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::STRING) {
         return value + 8;
     }
     return 0;
@@ -204,7 +206,7 @@ int32_t BSScript_TypeInfo_GetRawType(void* value);
 // The payload at +8 when the value has type 2 and a non-null payload, otherwise the shared empty value.
 void* BSScript_Variable_AsStringReference(char* value)
 {
-    if (BSScript_TypeInfo_GetRawType(value) == 2 && *reinterpret_cast<void**>(value + 8)) {
+    if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::STRING && *reinterpret_cast<void**>(value + 8)) {
         return value + 8;
     }
     return sInvalidStringValueC;
@@ -259,7 +261,7 @@ struct Variable
 // Stores the object when the variable holds an object type, taking a reference to it.
 void Variable::BSScript_Variable_FromObject_BSScriptVariable(Object* const& apValue)
 {
-    if (BSScript_TypeInfo_GetRawType() == 1)
+    if (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT)
     {
         MemoryContextScope scope(0x12);
         BSScript_Variable_Cleanup();
@@ -324,7 +326,7 @@ struct GuardHolder { int saved; };
 
 void Variable::FromStruct(const StructPtr* apValue)
 {
-    if (BSScript_TypeInfo_GetRawType(&VarType) == 7) {
+    if (BSScript_TypeInfo_GetRawType(&VarType) == BSScript::TypeInfo_RawType::STRUCT) {
         GuardHolder holder;
         holder.saved = etMemContextS[0];
         etMemContextS[0] = 0x12;
@@ -545,12 +547,12 @@ public:
     Variable& BSScript_Variable_Assign(const Variable& other);
     void BSScript_Variable_Cleanup();
 
-    Object* const& GetObject() const { return BSScript_TypeInfo_GetRawType() == 1 ? value.object : pInvalidObjValueC; }
-    Struct* const& GetStruct() const { return BSScript_TypeInfo_GetRawType() == 7 ? value.structure : pInvalidStructValueC; }
+    Object* const& GetObject() const { return BSScript_TypeInfo_GetRawType() == ::BSScript::TypeInfo_RawType::OBJECT ? value.object : pInvalidObjValueC; }
+    Struct* const& GetStruct() const { return BSScript_TypeInfo_GetRawType() == ::BSScript::TypeInfo_RawType::STRUCT ? value.structure : pInvalidStructValueC; }
     Array* const& GetArray() const { return type.IsArray() ? value.array : pInvalidArrayValueC; }
     const Variable& GetVariable() const
     {
-        return BSScript_TypeInfo_GetRawType() == 6 && value.variable ? *value.variable : InvalidVarValueC;
+        return BSScript_TypeInfo_GetRawType() == ::BSScript::TypeInfo_RawType::VAR && value.variable ? *value.variable : InvalidVarValueC;
     }
 };
 }
@@ -570,7 +572,7 @@ void BSScript_Variable_DumpToLogIfObjIs(const BSScript::Variable* variable, Obje
     if (type == 1) {
         BSScript::Object* const& object = variable->GetObject();
         if (object && aPredicate(*object))
-            BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(arLogger, aNameGenerator, 0);
+            BSScript_ErrorLogger_PostError_std_function_void_cdecl_BSFixedString(arLogger, aNameGenerator, ::BSScript::ErrorLogger::ERR_INFO);
     } else if (type == 7) {
         BSScript::Struct* const& structure = variable->GetStruct();
         if (structure)
@@ -639,7 +641,7 @@ void Variable::ClearRefVariables()
 
     {
         void* selected;
-        if (BSScript_TypeInfo_GetRawType(this) == 6 && uiValue != NULL)
+        if (BSScript_TypeInfo_GetRawType(this) == BSScript::TypeInfo_RawType::VAR && uiValue != NULL)
             selected = uiValue;
         else
             selected = InvalidVarValueC;
@@ -753,7 +755,7 @@ unsigned Variable::CountRefsToRef(const void *auiRef,
     if (!value.type.isArray()) {
       if (raw == 1) {
         ScriptObject *const &entry =
-            value.BSScript_TypeInfo_GetRawType() == 1 ? value.object : pInvalidObjValueC;
+            value.BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT ? value.object : pInvalidObjValueC;
         uintptr_t key = reinterpret_cast<uintptr_t>(entry);
         if (entry == auiRef)
           uirefsToRef = 1;
@@ -763,7 +765,7 @@ unsigned Variable::CountRefsToRef(const void *auiRef,
         }
       } else if (raw == 7) {
         ScriptStruct *const &entry =
-            value.BSScript_TypeInfo_GetRawType() == 7 ? value.record : pInvalidStructValueC;
+            value.BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::STRUCT ? value.record : pInvalidStructValueC;
         uintptr_t key = reinterpret_cast<uintptr_t>(entry);
         if (entry == auiRef)
           uirefsToRef = 1;

@@ -31,6 +31,7 @@
 #include "types/Projectile.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSAttackData.h"
+#include "enums/WEAPON_TYPE.h"
 
 // @f4 0x140fbe300  game/ai/combat/HitData.cpp:293
 #pragma push_macro("NIPOINT3MATH_SPECIAL_MEMBERS")
@@ -456,7 +457,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
         fHealthDamage = CombatFormulas_CalcWeaponDamage_TESAmmo(apAggressor, pInstanceData, pAmmo, fWeaponHealthPct, fRangeMult);
 
         bool bBashEntryPointApplied = false;
-        if (abMeleeAttack && static_cast<TESObjectWEAP*>(Weapon.pObject)->WeaponData.eType == 9)
+        if (abMeleeAttack && static_cast<TESObjectWEAP*>(Weapon.pObject)->WeaponData.eType == WEAPON_GUN)
         {
             bBashEntryPointApplied = true;
             BGSEntryPoint_HandleEntryPoint(26, apAggressor, &targetInstance, &fHealthDamage);
@@ -1349,7 +1350,7 @@ typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorHandleManager
 // Q14: the form-type cast as a small helper with no null test of its own (keeps the conditional move and test)
 inline Actor *AsActor(TESForm *apForm)
 {
-    return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
+    return apForm->cFormType == ACHR_ID ? static_cast<Actor *>(apForm) : 0;
 }
 
 void HitData::SetTargetedLimb(Projectile *apProjectile) // src: PC_PDB_2019 0x140fc0980

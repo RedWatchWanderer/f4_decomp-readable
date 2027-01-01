@@ -1126,7 +1126,7 @@ uint32_t BSLightingShaderMaterialEnvmap::ComputeCRC32(void* auiUnique, void* aCo
 {
     uint32_t CRC = BSLightingShaderMaterialBase_ComputeCRC32();
     if (envTexture)
-        BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, envTexture->GetTextureFilename(4), 2, CRC);
+        BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, envTexture->GetTextureFilename(4), BSCRC32::FORCE_CASE_UPPER, CRC);
     uint32_t result;
     BSCRC32_GenerateCRC_2(&result, envMapScale, CRC);
     return result;
@@ -3221,7 +3221,7 @@ unsigned int BSLightingShaderMaterialGlowmap::BSLightingShaderMaterialGlowmap_Co
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(2), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(2), BSCRC32::FORCE_CASE_UPPER, CRC);
 	}
 	return CRC;
 }
@@ -4066,7 +4066,7 @@ unsigned int BSLightingShaderMaterialParallax::BSLightingShaderMaterialParallax_
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(3), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(3), BSCRC32::FORCE_CASE_UPPER, CRC);
 	}
 	return CRC;
 }
@@ -5005,7 +5005,7 @@ unsigned int BSLightingShaderMaterialParallaxOcc::BSLightingShaderMaterialParall
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(3), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(3), BSCRC32::FORCE_CASE_UPPER, CRC);
 	}
 	return CombinePairHash(MaterialFloatPair(fParallaxOccMaxPasses, fParallaxOccScale), CRC);
 }
@@ -6978,7 +6978,7 @@ unsigned int BSLightingShaderMaterialFace::BSLightingShaderMaterialFace_ComputeC
 {
 	unsigned int CRC = BSLightingShaderMaterialBase_ComputeCRC32();
 	if (m_object78.m_object) {
-		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(5), 2, CRC);
+		BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, static_cast<BSTextureSet*>(m_object78.m_object)->GetTextureFilename(5), BSCRC32::FORCE_CASE_UPPER, CRC);
 	}
 	return CRC;
 }

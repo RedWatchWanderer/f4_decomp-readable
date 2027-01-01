@@ -15,6 +15,7 @@
 #include "shared/HandleManager.h"
 #include "types/BaseExtraList.h"
 #include "types/ExtraDataList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 extern void* WorkshopStackedItemParentObject_pForm;
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Workshop_hCurrentWorkshop;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock);
@@ -241,7 +242,7 @@ namespace Workshop
                 ExtraData* pExtraData = nullptr;
                 {
                     ExtraDataReadLock autoLock(&pExtraList->ExtraRWLock);
-                    pExtraData = static_cast<ExtraData*>(BaseExtraList_GetExtraData(&pExtraList->ExtraData, 0xBF));
+                    pExtraData = static_cast<ExtraData*>(BaseExtraList_GetExtraData(&pExtraList->ExtraData, EXTRA_WORKSHOP));
                 }
                 if (pExtraData != nullptr)
                 {

@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hkbGeneratorOutput_TrackTypes.h"
 
 // @f4 0x141fccd90  Havok/behavior/behavior/modifier/ragdoll/hkbRagdollModifierUtils.cpp:358
 template <class T>
@@ -196,7 +197,7 @@ void hkbRagdollModifierUtils::keyframeBonesModifierModify(const hkbKeyframeBones
                 header.m_elementSizeBytes = 0x30;
                 header.m_onFraction = 1.0f;
                 header.m_flags = 8;
-                header.m_type = 1;
+                header.m_type = hkbGeneratorOutput_TrackTypes::TRACK_TYPE_QSTRANSFORM;
                 hkbGeneratorOutput::ConstTrack trackIn(&header, buffer);
                 hkbGeneratorOutputUtils::overlaySparseTrack(trackIn, trackInOut);
                 trackInOut.m_header->m_onFraction = 1.0f;

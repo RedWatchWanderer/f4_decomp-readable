@@ -27,6 +27,8 @@
 #include "hknpSolverInfo.h"
 #include "shared/hknpStepInput.h"
 #include "havok_base.h"
+#include "types/hknpActivationBehavior.h"
+#include "types/hknpWorld.h"
 
 // @f4 0x14174fb10  Havok/physics/physics/dynamics/world/shapemanager/hknpShapeManager.cpp:63
 namespace ns_hknpShapeManager_ctor {
@@ -1412,7 +1414,7 @@ void hknpShapeManager::processMutatedShapes(hknpWorld* world)
 						}
 						else
 						{
-							world->updateMotionAndAttachedBodiesAfterModifyingTransform(bodyId, 0, (hknpWorld::PivotLocation)1, (hknpActivationBehavior::Enum)2);
+							world->updateMotionAndAttachedBodiesAfterModifyingTransform(bodyId, 0, (hknpWorld::PivotLocation)::hknpWorld::PIVOT_CENTER_OF_MASS, (hknpActivationBehavior::Enum)::hknpActivationBehavior::ACTIVATE_NEW_OVERLAPS);
 						}
 						body->m_flags.orWith(0x1000);
 					}

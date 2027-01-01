@@ -10,6 +10,7 @@
 #include "TESForm.h"
 #include "types/BGSListForm.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413d35c0  game/script/bindings/BGSListFormBindings.cpp:22
 // src: STRING "FormList" (the script object type name it passes); reasoned name. It forwards the type id 0x5E and
@@ -31,7 +32,7 @@ uint32_t GameScript_mem_FormList_Find(char* apVM, uint32_t auiStackID, char* apS
     if (arg1 != 0) {
         return BGSListForm_GetItemIndex(apSelf, arg1);
     }
-    uint32_t result1 = GameScript_LogFormError_TESForm(apSelf, "Cannot find a None form", apVM, auiStackID, 0x2);
+    uint32_t result1 = GameScript_LogFormError_TESForm(apSelf, "Cannot find a None form", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     uint32_t value2 = result1 | 0xffffffff;
     return value2;
 }
@@ -1174,7 +1175,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_BGSListForm(NativeFunction* pT
     int p1;
     if (arStackFrame->uiSize > 0
         && (pArg = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint),
-            BSScript_TypeInfo_GetRawType(&pArg->VarType) == 3))
+            BSScript_TypeInfo_GetRawType(&pArg->VarType) == BSScript::TypeInfo_RawType::INT))
     {
         p1 = pArg->uiValue;
         p1 = p1 < 0 ? 0 : p1;

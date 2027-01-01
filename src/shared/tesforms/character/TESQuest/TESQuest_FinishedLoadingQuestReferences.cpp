@@ -542,8 +542,8 @@ void TESQuest::FinishedLoadingQuestReferences()
                             RefHandle hnewref = BSUntypedPointerHandle_21_5_hNull;
                             if (spcreateat && !IsTemporary(spcreateat)) {
                                 TESBoundObject* pobject = BGSRefAlias_QCreateObject(prefalias);
-                                if (pobject->cFormType == 0x38 ||
-                                    pobject->cFormType == 0x2e)
+                                if (pobject->cFormType == LVLI_ID ||
+                                    pobject->cFormType == LVLN_ID)
                                     pobject = spref->data.pObjectReference;
                                 if (pobject) {
                                     BSExtraData* pmodextra = GetExtraList(spref)->UnlinkExtra(0x35);
@@ -568,7 +568,7 @@ void TESQuest::FinishedLoadingQuestReferences()
                                 if (TESObjectREFR_IsLeveledCreature(spnewref)) {
                                     unsigned int levelMod = BGSRefAlias_QCreateLevelMod(prefalias);
                                     ExtraDataList_SetLevCreaModifier(GetExtraList(spnewref), levelMod);
-                                    Actor_RecalcLeveledActor(spnewref->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spnewref)) : 0,
+                                    Actor_RecalcLeveledActor(spnewref->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spnewref)) : 0,
                                                   0xffffffff);
                                     if (spnewref->pParentCell && TES_IsCellLoaded(tes_2, spnewref->pParentCell, false) &&
                                         TESObjectCELL_CheckRefWants3D(spnewref->pParentCell, spnewref))

@@ -20,6 +20,7 @@
 #include "MemoryManager.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/NiCamera.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140a26c50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDDirectionalHitIndicatorDataModel_lambda_3917b636_operator_call {
@@ -133,7 +134,7 @@ void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds
 uint32_t HUDDirectionalHitIndicatorDataModel_ProcessEvent(CollectionAt58* object, ForwardedItem** item)
 {
     HUDModes_OnHUDModesChanged(object->collection, *item);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a276b0  game/interface/hud/HUDDirectionalHitIndicatorDataModel.cpp:57

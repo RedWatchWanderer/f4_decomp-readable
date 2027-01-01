@@ -613,7 +613,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
     BSFile* stats = 0;
     if (memory)
     {
-        stats = BSFile_ctor_char(memory, pfileName, 1, 0x2800, false);
+        stats = BSFile_ctor_char(memory, pfileName, NiFile::WRITE_ONLY, 0x2800, false);
     }
     else
     {

@@ -12,6 +12,7 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/Member18_Object.h"
 #include "types/ScrapHeap.h"
+#include "enums/VelocityObstacle_ObstaclePolygon_VO_TYPE.h"
 
 // @f4 0x142563220  bspathfinding/VelocityObstacle.cpp:48
 class DispatchInterface142563220_1a {
@@ -520,14 +521,14 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
   bool bResult = true;
   if (!(arVector.x * arVector.x + arVector.y * arVector.y >= 0.010000001f)) {
     switch (eType) {
-    case 0:
+    case ::VelocityObstacle::ObstaclePolygon_VO_TYPE::VO_TYPE_CLOSED:
       if (IsPointInside(arActorPos)) {
         arfRetFirstIntersection = 0.0f;
         arfRetLastIntersection = FLT_MAX;
         bResult = false;
       }
       break;
-    case 1:
+    case ::VelocityObstacle::ObstaclePolygon_VO_TYPE::VO_TYPE_OPEN:
       if (!PolygonData.GetSide(arActorPos)) {
         arfRetFirstIntersection = 0.0f;
         arfRetLastIntersection = FLT_MAX;
@@ -545,7 +546,7 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
     arfRetFirstIntersection = result.fFirstIntersection;
     arfRetLastIntersection = result.fLastIntersection;
     switch (eType) {
-    case 0:
+    case ::VelocityObstacle::ObstaclePolygon_VO_TYPE::VO_TYPE_CLOSED:
       if (uiHit) {
         if (uiHit & 1) {
           arfRetLastIntersection = arfRetFirstIntersection;
@@ -554,7 +555,7 @@ bool ObstaclePolygon::CheckVelocity(const NiPoint3 &arActorPos,
         bResult = false;
       }
       break;
-    case 1:
+    case ::VelocityObstacle::ObstaclePolygon_VO_TYPE::VO_TYPE_OPEN:
       if (uiHit) {
         if (result.bStartInside) {
           arfRetLastIntersection = FLT_MAX;

@@ -25,6 +25,7 @@
 #include "shared/IFormFactory.h"
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402d62f0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:25
 namespace ns_BGSMaterialSwap_ctor {
@@ -2236,7 +2237,7 @@ enum class ENUM_FORM_ID;
 // src: BGSMaterialSwap factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSMaterialSwapFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x91);
+    return static_cast<ENUM_FORM_ID>(MSWP_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialSwap_145_GetFormID
 
@@ -2320,7 +2321,7 @@ public:
 
 uint32_t MaterialSwapFactory::ConcreteObjectFormFactory_BGSMaterialSwap_145_111_4_GetObjectType() const
 {
-    return 111;
+    return OBJECT_MATERIALSWAP;
 }
 
 // @f4 0x1402d8810  bscore/BSTScatterTable.h:171

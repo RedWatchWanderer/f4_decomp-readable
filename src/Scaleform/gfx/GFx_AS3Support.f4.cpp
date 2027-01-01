@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <new>
 #include <windows.h>
+#include "types/Scaleform_GFx_State.h"
 
 // @f4 0x1422ed8f0  Scaleform/gfx/GFx_AS3Support.cpp:200
 namespace ns_Scaleform_GFx_AS3Support_ctor {
@@ -52,7 +53,7 @@ public:
 // src: PC_PDB_2019 0x1422ed8f0
 AS3Support::AS3Support()
 {
-    SType = 0x27;
+    SType = ::Scaleform::GFx::State::State_AS3Support;
     *reinterpret_cast<void**>(this) = &Scaleform_GFx_AS3Support_vftable;
     RegisterTagLoader(76, AS3::SymbolClassLoader);
     RegisterTagLoader(82, AS3::DoAbcLoader);

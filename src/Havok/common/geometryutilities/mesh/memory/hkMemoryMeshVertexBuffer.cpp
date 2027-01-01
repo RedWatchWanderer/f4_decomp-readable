@@ -10,6 +10,7 @@
 #include "shared/hkObj.h"
 #include "fields/hkMemoryMeshVertexBuffer.h"
 #include "types/hkMeshVertexBuffer.h"
+#include "enums/hkVertexFormat_ComponentType.h"
 
 // @f4 0x141f5dab0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshVertexBuffer.cpp:24
 namespace ns_hkMemoryMeshVertexBuffer_ctor {
@@ -687,7 +688,7 @@ int hkMemoryMeshVertexBuffer::calculateElementOffset(const hkVertexFormat& forma
         const hkVertexFormat::Element& e = format.m_elements[i];
         if (e.m_usage == usage && e.m_subUsage == subUsage)
             return offset;
-        if (e.m_dataType == 0xb)
+        if (e.m_dataType == hkVertexFormat_ComponentType::TYPE_VECTOR4)
             offset += e.m_numValues << 4;
     }
     for (int i = 0; i < n; i++)
@@ -696,9 +697,9 @@ int hkMemoryMeshVertexBuffer::calculateElementOffset(const hkVertexFormat& forma
         if (e.m_usage == usage && e.m_subUsage == subUsage)
             return offset;
         int size;
-        if (e.m_dataType == 0xb)
+        if (e.m_dataType == hkVertexFormat_ComponentType::TYPE_VECTOR4)
             continue;
-        if (e.m_dataType == 8)
+        if (e.m_dataType == hkVertexFormat_ComponentType::TYPE_ARGB32)
             size = 4;
         else
             size = hkVertexFormat_s_dataTypeToSize[e.m_dataType] * e.m_numValues;

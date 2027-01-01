@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "Scaleform_GFx_Value.h"
 #include "shared/NiBinaryStream.h"
+#include "enums/Scaleform_Key.h"
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 
@@ -505,9 +506,9 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                 }
             } else if (pevent->Type == Scaleform::GFx::Event::KeyDown) {
                 const Scaleform::GFx::KeyEvent *pKeyEvent = static_cast<const Scaleform::GFx::KeyEvent *>(pevent);
-                if (pKeyEvent->KeyCode == 0x26)
+                if (pKeyEvent->KeyCode == Scaleform::Key::Up)
                     menuObj.Invoke("PreviousCommand");
-                else if (pKeyEvent->KeyCode == 0x28)
+                else if (pKeyEvent->KeyCode == Scaleform::Key::Down)
                     menuObj.Invoke("NextCommand");
                 else
                     uiMovie->HandleEvent(*pevent);

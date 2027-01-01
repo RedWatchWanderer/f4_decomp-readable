@@ -48,6 +48,7 @@
 #include "types/CombatMagicEffectData.h"
 #include "types/CombatUtilities.h"
 #include "enums/MagicSystem.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x141053a70  bsmain/BSQueuedResourceCollection.h:216
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1714,7 +1715,7 @@ class CombatMagicCasterOffensive;
 
 int CombatMagicCasterOffensive_GetCategory(const CombatMagicCasterOffensive*)
 {
-    return 0;
+    return CombatInventoryItem::OFFENSIVE;
 }
 
 // @f4 0x141054f20  game/ai/combat/CombatMagicCaster.cpp:793
@@ -2467,7 +2468,7 @@ class CombatMagicCasterRestore;
 
 unsigned int CombatMagicCasterRestore_GetCategory(const CombatMagicCasterRestore*)
 {
-    return 0x1u;
+    return CombatInventoryItem::RESTORE;
 }
 
 // @f4 0x1410560a0  game/ai/combat/CombatMagicCaster.cpp:1172
@@ -3033,9 +3034,9 @@ int CombatMagicCasterSummon_GetCategory(const CombatMagicCasterSummon* apObject)
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterSummon_GetCategory
 
@@ -3106,9 +3107,9 @@ int CombatMagicCasterStagger_GetCategory(const CombatMagicCasterStagger* apObjec
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterStagger_GetCategory
 
@@ -3370,7 +3371,7 @@ class CombatMagicCasterDisarm;
 
 unsigned int CombatMagicCasterDisarm_GetCategory(const CombatMagicCasterDisarm*)
 {
-    return 0x4u;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x141056f10  game/ai/combat/CombatMagicCaster.cpp:1478
@@ -3627,9 +3628,9 @@ int CombatMagicCasterCloak_GetCategory(const CombatMagicCasterCloak* apObject)
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterCloak_GetCategory
 
@@ -3692,7 +3693,7 @@ class CombatMagicCasterLight;
 
 unsigned int CombatMagicCasterLight_GetCategory(const CombatMagicCasterLight*)
 {
-    return 0x4u;
+    return CombatInventoryItem::TACTICAL;
 }
 
 // @f4 0x1410579d0  game/ai/combat/CombatMagicCaster.cpp:1645
@@ -3980,9 +3981,9 @@ int CombatMagicCasterInvisibility_GetCategory(const CombatMagicCasterInvisibilit
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterInvisibility_GetCategory
 
@@ -4046,9 +4047,9 @@ int CombatMagicCasterChameleon_GetCategory(const CombatMagicCasterChameleon* apO
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterChameleon_GetCategory
 
@@ -4112,9 +4113,9 @@ int CombatMagicCasterBoundItem_GetCategory(const CombatMagicCasterBoundItem* apO
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterBoundItem_GetCategory
 
@@ -4457,9 +4458,9 @@ int CombatMagicCasterArmor_GetCategory(const CombatMagicCasterArmor* apObject)
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
     {
-        return 5;
+        return CombatInventoryItem::SUPPORT;
     }
-    return 4;
+    return CombatInventoryItem::TACTICAL;
 }
 }   // namespace ns_CombatMagicCasterArmor_GetCategory
 

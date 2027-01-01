@@ -25,6 +25,7 @@
 #include "enums/BSGraphics.h"
 #include "types/BSShaderManager.h"
 #include "types/BSShaderProperty.h"
+#include "enums/BATCHRENDERER_CREATION_MODE.h"
 
 // @f4 0x1401e8040  shared/misc/VatsEffectControl.cpp:834
 namespace ns_VatsEffectControl_InitSDM {
@@ -141,7 +142,7 @@ public:
 void VatsEffectControl::InitSDM()
 {
     MemoryContextScope kContext(0x57);
-    BSShaderAccumulator* pNew = new BSShaderAccumulator(static_cast<BATCHRENDERER_CREATION_MODE>(0x63));
+    BSShaderAccumulator* pNew = new BSShaderAccumulator(static_cast<BATCHRENDERER_CREATION_MODE>(BRCM_NORMAL));
     spAccumulator = pNew;
     spAccumulator->bUnknownC4 = false;
     spAccumulator->bUnknown418 = false;

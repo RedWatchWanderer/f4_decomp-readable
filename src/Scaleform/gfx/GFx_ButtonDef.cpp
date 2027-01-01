@@ -6,6 +6,7 @@
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
 #include "shared/RefCounted.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x14231e1d0  Scaleform/kernel/SF_RefCount.h:402
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -684,7 +685,7 @@ void* Scaleform_ArrayDataBase_GetCapacity_ButtonRecord(Unk* obj) {
 int Scaleform_GFx_ButtonDef_GetResourceTypeCode(void* self) { return 33024; }
 
 // @f4 0x14231e9f0  Scaleform/gfx/GFx_ButtonDef.h:138
-int Scaleform_GFx_ButtonDef_GetType(void* self) { return 6; }
+int Scaleform_GFx_ButtonDef_GetType(void* self) { return Scaleform::GFx::CharacterDef::Button; }
 
 // @f4 0x14231eae0  Scaleform/kernel/sf_array.h:503
 namespace ns_Scaleform_ArrayBase_PushBack_ButtonActionBase {

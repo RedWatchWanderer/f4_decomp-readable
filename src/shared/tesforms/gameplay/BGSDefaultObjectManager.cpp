@@ -11,6 +11,7 @@
 #include "shared/DispatchObject.h"
 #include "BSTSingletonImplicit.h"
 #include "types/ScrapHeap.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1404a8e20  shared/tesforms/gameplay/BGSDefaultObjectManager.cpp:36
 namespace ns_DefaultObjectsReadyEvent_RegisterSink {
@@ -58,7 +59,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(BGSDefaultObjec
 {
     TESForm_ctor(self);
     self->vtable = &BGSDefaultObjectManager_vftable;
-    self->cFormType = 0x6e;
+    self->cFormType = DOBJ_ID;
     TESForm_SetFormID(self, 0x31, 1);
     memset_2(self->unk20, 0, 0xc50);
     memset_2(self->unkc70, 0, 0x18a);
@@ -171,7 +172,7 @@ public:
 // src: PC_PDB_2019 (BGSDefaultObjectManager::Load)
 bool BGSDefaultObjectManager::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x6e)
+    if (apFile->GetTESForm() != DOBJ_ID)
         return false;
     LoadForm(apFile);
     TESForm_SetInitialized(false);

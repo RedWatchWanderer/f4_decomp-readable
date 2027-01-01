@@ -385,7 +385,7 @@ void FlameProjectile::UpdateImpl(float afDelta)
         GetRotation(rotate, 0);
         Actor* actor = 0;
         if (spshooter)
-            actor = (spshooter->cFormType == 0x41) ? (Actor*)(TESObjectREFR*)spshooter : actor;
+            actor = (spshooter->cFormType == ACHR_ID) ? (Actor*)(TESObjectREFR*)spshooter : actor;
         if (actor) {
             TESRace* race = actor->pRace;
             if ((race && (race->cFlags & 1)) || ShouldUseDesiredTarget()) {

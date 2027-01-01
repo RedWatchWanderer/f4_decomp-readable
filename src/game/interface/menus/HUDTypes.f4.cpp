@@ -9,6 +9,8 @@
 #include "types/BGSLocation.h"
 #include "types/BGSQuestObjective.h"
 #include "types/MapMarkerData.h"
+#include "enums/MARKER_TYPE.h"
+#include "enums/QUEST_TYPE.h"
 
 // @f4 0x140b37bc0  game/interface/menus/HUDTypes.cpp:69
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -191,19 +193,19 @@ NotificationInfo::NotificationInfo(const HUDNotificationEvent& arEvent)
     } else if (MessageType == HUDCRC32_HDT_QUEST_COMPLETED) {
         Prefix << sHUDCompleted.uValue.str;
         switch (arEvent.pQuest->data.ucQuestType) {
-        case 1:
+        case QTYPE_MAINQUEST:
             strSoundName = strMUSQuestComplete_MQ;
             break;
-        case 2:
+        case QTYPE_BROTHERHOOD:
             strSoundName = strMUSQuestComplete_BoS;
             break;
-        case 3:
+        case QTYPE_INSTITUTE:
             strSoundName = strMUSQuestComplete_Inst;
             break;
-        case 4:
+        case QTYPE_MINUTEMEN:
             strSoundName = strMUSQuestComplete_MM;
             break;
-        case 5:
+        case QTYPE_RAILROAD:
             strSoundName = strMUSQuestComplete_RR;
             break;
         default:
@@ -218,40 +220,40 @@ NotificationInfo::NotificationInfo(const HUDNotificationEvent& arEvent)
     } else {
         Prefix << sDiscoveredText.uValue.str;
         switch (arEvent.pMarkerData->GetMarkerType()) {
-        case 0:
-        case 6:
-        case 14:
+        case MARKER_CAVE:
+        case MARKER_METRO:
+        case MARKER_SEWER:
             strSoundName = strMarkerSoundDungeon;
             break;
-        case 1:
-        case 2:
+        case MARKER_CITY:
+        case MARKER_DIAMOND_CITY:
             strSoundName = strMarkerSoundCity;
             break;
-        case 10:
-        case 13:
-        case 29:
-        case 49:
-        case 66: case 67: case 68: case 69: case 70: case 71: case 72: case 73:
-        case 74: case 75: case 76: case 77: case 78: case 79: case 80:
+        case MARKER_RUINS_TOWN:
+        case MARKER_SETTLEMENT:
+        case MARKER_GOOD_NEIGHBOR:
+        case MARKER_TOWN:
+        case MARKER_RAIDER_SETTLEMENT: case MARKER_VASSAL_SETTLEMENT: case MARKER_POTENTIAL_VASSAL_SETTLEMENT: case MARKER_BOTTLING_PLANT: case MARKER_GALACTIC: case MARKER_HUB: case MARKER_KIDDIE_KINGDOM: case MARKER_MONORAIL:
+        case MARKER_RIDES: case MARKER_SAFARI: case MARKER_WILD_WEST: case MARKER_POI: case MARKER_DISCIPLES: case MARKER_OPERATORS: case MARKER_PACK:
             strSoundName = strMarkerSoundTown;
             break;
-        case 12:
+        case MARKER_SANCTUARY:
             strSoundName = strMarkerSoundSanctuary;
             break;
-        case 16:
-        case 50:
-        case 59:
+        case MARKER_AIRFIELD:
+        case MARKER_BOS:
+        case MARKER_PRYDWEN:
             strSoundName = strMarkerSoundBoS;
             break;
-        case 34:
-        case 48:
+        case MARKER_INSTITUTE:
+        case MARKER_SYNTH_HEAD:
             strSoundName = strMarkerSoundInstitute;
             break;
-        case 53:
-        case 57:
+        case MARKER_CASTLE:
+        case MARKER_MINUTEMEN:
             strSoundName = strMarkerSoundMinutemen;
             break;
-        case 60:
+        case MARKER_RAILROAD_FACTION:
             strSoundName = strMarkerSoundRailroad;
             break;
         default:

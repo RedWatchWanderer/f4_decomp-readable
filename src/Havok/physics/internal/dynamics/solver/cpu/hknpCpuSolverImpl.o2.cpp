@@ -791,7 +791,7 @@ static __forceinline void _updateBodies(const hknpSimulationThreadContext* tl,
                 hkSimdFloat32 maxContactDistance = (anyDirectionExpansion + linearDirectionExpansion) * solverInfo.m_distanceToLinearTim;
                 maxContactDistance.storeSaturateUint16(&body.m_maxContactDistance);
 
-                if (!(quality.m_requestedFlags & 0x80) && (quality.m_requestedFlags & 0x20000) && body.m_timAngle > 18)
+                if (!(quality.m_requestedFlags & ::hknpBodyQuality::ENABLE_NEIGHBOR_WELDING) && (quality.m_requestedFlags & ::hknpBodyQuality::USE_DISCRETE_AABB_EXPANSION) && body.m_timAngle > 18)
                 {
                     hkSimdFloat32 halfTolerance = tolerance;
                     halfTolerance.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_2>());

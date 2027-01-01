@@ -8,6 +8,16 @@ namespace Scaleform { namespace GFx {
 class Button : public Scaleform::GFx::InteractiveObject
 {
 public:
+    // src: PC_PDB_2019
+    enum ButtonState
+    {
+        Up,
+        Over,
+        Down,
+        Hit,
+        StatesCount,
+    };
+
     virtual ~Button();
 };
 }}   // namespace Scaleform::GFx

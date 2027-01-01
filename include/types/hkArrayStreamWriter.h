@@ -10,6 +10,13 @@ struct hkResult;
 class hkArrayStreamWriter : public hkStreamWriter
 {
 public:
+    // src: PC_PDB_2019
+    enum ArrayOwnership
+    {
+        ARRAY_TAKE,
+        ARRAY_BORROW,
+    };
+
     virtual ~hkArrayStreamWriter();
     virtual void clear();
     void nullTerminate();

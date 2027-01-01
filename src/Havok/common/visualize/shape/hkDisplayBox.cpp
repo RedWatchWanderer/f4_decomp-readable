@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
+#include "enums/hkDisplayGeometryType.h"
 
 // @f4 0x141aab250  Havok/common/visualize/shape/hkDisplayBox.cpp:14
 namespace ns_hkDisplayBox_ctor_hkVector4f {
@@ -95,7 +96,7 @@ hkDisplayBox::hkDisplayBox()
 {
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
     m_geometry = 0;
-    m_type = (uint32_t)0x2;
+    m_type = (uint32_t)HK_DISPLAY_BOX;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;
     unk30 = g_vectorfConstants_30_m128_f32_0;

@@ -30,6 +30,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407af600  shared/distantterrain/BGSDistantTreeBlock.cpp:701
 namespace ns_BGSBttDB_DBTraits_Create {
@@ -1261,7 +1262,7 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)  // src: PC
     BGSTerrainUtils_BuildTreeTypeListFileName(ptypesFile, 0x104, apWorld->GetFormEditorID());
 
     BSTSmartPointerStream spstream;
-    if (BSResource_GetOrCreateStream(ptypesFile + 5, &spstream, false, nullptr) == 0)
+    if (BSResource_GetOrCreateStream(ptypesFile + 5, &spstream, false, nullptr) == ::BSResource::EC_NONE)
     {
         char ptextureAtlas[272];
         BGSTerrainUtils_BuildTreeTextureFileName(ptextureAtlas, 0x104, apWorld->GetFormEditorID());

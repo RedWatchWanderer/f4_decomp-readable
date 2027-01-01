@@ -18,6 +18,8 @@
 #include "enums/Scaleform_Render_D3D1x_ShaderDesc.h"
 #include "enums/Scaleform_Render_RBGenericImpl.h"
 #include "types/Scaleform_Render_D3D1x_RenderSync.h"
+#include "enums/Scaleform_Render_DrawModeType.h"
+#include "enums/Scaleform_Render_RenderTargetStatus.h"
 
 // @f4 0x142145990  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_ctor_D3D1x_HAL {
@@ -6210,7 +6212,7 @@ DisplayPass HAL::GetDisplayPass() const { return CurrentPass; }
 // Fixed result: always reports four.
 int Scaleform_Render_ProfileViews_GetDrawMode()
 {
-    return 4;
+    return Scaleform::Render::DrawMode_Count;
 }
 
 // @f4 0x14214c8b0  Scaleform/render/d3d1x/D3D1x_Shader.h:137
@@ -7805,7 +7807,7 @@ Object2* Scaleform_Render_PrimitiveFill_GetSolidColor(Object* apArg1, Object2* a
 // src: RTTI, NiColorInterpolator, virtual function slot 63.
 int Scaleform_Render_RenderTarget_GetStatus()
 {
-    return 3;
+    return Scaleform::Render::RTS_Lost;
 }
 
 // @f4 0x14214d270  Scaleform/render/render_buffer.h:241

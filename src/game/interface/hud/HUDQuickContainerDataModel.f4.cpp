@@ -40,6 +40,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/QuickContainerMode.h"
 
 // @f4 0x140a90fb0  game/interface/hud/HUDQuickContainerDataModel.cpp:1207
 namespace ns_HUDQuickContainerDataModel_ProcessInputEventQueue {
@@ -563,7 +564,7 @@ uint32_t HUDQuickContainerDataModel_ProcessEvent_ClearQuickContainerEvent(LocalS
     LockGuard guard(&self->m_od8);
     HUDQuickContainerDataModel_ResetQuickContainerModelData(reinterpret_cast<char*>(self) - 0x30);
     BSTValueEventSource_QuickContainerStateEvent_ClearValue(&self->m_o10);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a91950  game/interface/hud/HUDQuickContainerDataModel.cpp:944
@@ -1053,7 +1054,7 @@ void HUDQuickContainerDataModel::TakeSelectedItem() {
   NiPointer<TESObjectREFR> spcontainer;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(QuickContainerState.hContainerRef, spcontainer);
   if (spcontainer.ptr && InvInterface.count.size > 0 && SelectedItemIndex >= 0) {
-    bool stealing = QuickContainerState.eMode == 6 || QuickContainerState.eMode == 7;
+    bool stealing = QuickContainerState.eMode == STEALING || QuickContainerState.eMode == STEALING_POWER_ARMOR;
     Actor *actor = spcontainer.ptr->formType == 0x41 ? static_cast<Actor *>(spcontainer.ptr) : 0;
     TESForm *owner = actor ? spcontainer.ptr->GetObjectReference() : spcontainer.ptr->GetOwner();
     const InventoryUserUIInterfaceEntry &entry = InvInterface.GetEntry(SelectedItemIndex);

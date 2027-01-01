@@ -18,6 +18,7 @@
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
 #include "types/IUIMessageData.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140b33280  game/interface/menus/GenericMenu.cpp:64
 #pragma push_macro("SF_INLINE")
@@ -419,7 +420,7 @@ GenericMenu::GenericMenu(const UIMessage&) : bInitGeometry(false)
             uiMenuFlags |= 0x8000;
         }
         GenericMenu_uiOverrideFlags = unsigned(-1);
-        eInputContext = 1;
+        eInputContext = UserEvents::ICI_BASIC_MENU_NAV;
         GenericMenu_uiScaleMode = GenericMenu_uiScaleMode > 3 ? 3 : GenericMenu_uiScaleMode;
         const char* name = GenericMenu_strPath.QString();
         BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, name, "root1", Scaleform::GFx::Movie::ScaleModeType(GenericMenu_uiScaleMode), 0.0f);

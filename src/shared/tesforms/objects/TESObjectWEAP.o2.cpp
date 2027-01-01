@@ -23,6 +23,8 @@
 #include "types/TBO_InstanceData.h"
 #include "enums/BSContainer.h"
 #include "types/BGSAnimationSubGraphDataSingleton.h"
+#include "enums/OBJECT_TYPE.h"
+#include "enums/WEAPON_RUMBLE_PATTERN.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -497,7 +499,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectWEAP factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectWEAPFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x2b);
+    return static_cast<ENUM_FORM_ID>(WEAP_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectWEAP_43_GetFormID
 
@@ -668,7 +670,7 @@ enum class OBJECT_TYPE;
 // src: TESObjectWEAP factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESObjectWEAPFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0xc);
+    return static_cast<OBJECT_TYPE>(OBJECT_WEAPON);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_GetObjectType
 
@@ -1108,7 +1110,7 @@ int TESObjectWEAP_GetRumblePattern(OuterRecord* self)
     InnerRecord* inner = self->inner;
     if (inner)
         return (int)inner->value;
-    return 0;
+    return RUMBLE_CONSTANT;
 }
 
 // @f4 0x140359c40  game/misc/Main.h:293

@@ -4,6 +4,7 @@
 #include <emmintrin.h>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
+#include "enums/hclActionSpuDispatchId.h"
 
 // @f4 0x141e249b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 extern __m128 hkMath_hkSse_signMask;
@@ -176,7 +177,7 @@ class hclBSClothParameterizedWindAction;
 
 unsigned int hclSimpleWindAction_getSpuDispatchId(const hclBSClothParameterizedWindAction*)
 {
-    return 0x1u;
+    return HCL_SPU_ACTION_SIMPLE_WIND;
 }
 
 // @f4 0x141e24ef0  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.cpp:39

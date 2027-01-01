@@ -40,6 +40,7 @@
 #include "types/BGSForcedLocRefType.h"
 #include "types/BGSNativeTerminalForm.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14047d4e0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:885
 namespace ns_TESObjectREFR_MakeReceiver {
@@ -225,7 +226,7 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
     TESObjectACTIDefs::RadioReceiverData baseReceiverData;
     bool bHasBaseData = false;
     TESForm* pBase = pObjectReference;
-    if (pBase && pBase->cFormType == 0x1b && static_cast<TESObjectACTI*>(pBase)->IsRadio())
+    if (pBase && pBase->cFormType == ACTI_ID && static_cast<TESObjectACTI*>(pBase)->IsRadio())
     {
         static_cast<TESObjectACTI*>(pBase)->QReceiverData(baseReceiverData);
         bHasBaseData = true;
@@ -234,7 +235,7 @@ void TESObjectREFR::MakeReceiver(float aFreq, float aVolume, BGSSoundOutput* apO
     if (pextra)
     {
         if (bHasBaseData && newReceiverData == baseReceiverData)
-            spExtraList->RemoveExtra(0xc0);
+            spExtraList->RemoveExtra(EXTRA_RADIO_RECEIVER);
         else
             pextra->kData = newReceiverData;
     }
@@ -506,7 +507,7 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
     TESObjectACTIDefs::RadioReceiverData baseReceiverData;
     bool hasBaseData = false;
     TESBoundObject* base = data.pUnknown20;
-    if (base && base->cFormType == 0x1b) {
+    if (base && base->cFormType == ACTI_ID) {
         const TESObjectACTI* activator = static_cast<const TESObjectACTI*>(base);
         bool isRadio = (activator->uiFlags >> 4) & 1;
         if (isRadio) {
@@ -516,7 +517,7 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
     }
 
     WriteGuard guard(spExtraList.pPtr->lock);
-    ExtraRadioReceiver* receiver = static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(0xc0));
+    ExtraRadioReceiver* receiver = static_cast<ExtraRadioReceiver*>(spExtraList.pPtr->GetExtraData(EXTRA_RADIO_RECEIVER));
     bool result;
     if (!hasBaseData && !receiver) {
         result = false;
@@ -529,7 +530,7 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
                 receiver->data.bActive = abActive;
                 // The extra is dropped once it holds nothing beyond the base object data.
                 if (hasBaseData && receiver->data == baseReceiverData)
-                    spExtraList.pPtr->RemoveExtra(0xc0);
+                    spExtraList.pPtr->RemoveExtra(EXTRA_RADIO_RECEIVER);
             } else {
                 ExtraRadioReceiver* newReceiver = new ExtraRadioReceiver(baseReceiverData);
                 spExtraList.pPtr->AddExtra(newReceiver);
@@ -713,7 +714,7 @@ bool TESObjectREFR::SetReceiverFrequency(float afFreq)
     TESObjectACTIDefs::RadioReceiverData baseReceiverData;
     bool bHasBaseData = false;
     TESForm* pBase = pObjectReference;
-    if (pBase && pBase->cFormType == 0x1b && static_cast<TESObjectACTI*>(pBase)->IsRadio())
+    if (pBase && pBase->cFormType == ACTI_ID && static_cast<TESObjectACTI*>(pBase)->IsRadio())
     {
         static_cast<TESObjectACTI*>(pBase)->QReceiverData(baseReceiverData);
         bHasBaseData = true;
@@ -736,7 +737,7 @@ bool TESObjectREFR::SetReceiverFrequency(float afFreq)
             {
                 pReceiver->kData.fFrequency = afFreq;
                 if (bHasBaseData && pReceiver->kData == baseReceiverData)
-                    spExtraList->RemoveExtra(0xc0);
+                    spExtraList->RemoveExtra(EXTRA_RADIO_RECEIVER);
             }
             else
             {
@@ -922,7 +923,7 @@ bool TESObjectREFR::SetReceiverVolume(float afVolume)
     TESObjectACTIDefs::RadioReceiverData baseReceiverData;
     bool bHasBaseData = false;
     TESForm* pBase = pObjectReference;
-    if (pBase && pBase->cFormType == 0x1b && static_cast<TESObjectACTI*>(pBase)->IsRadio())
+    if (pBase && pBase->cFormType == ACTI_ID && static_cast<TESObjectACTI*>(pBase)->IsRadio())
     {
         static_cast<TESObjectACTI*>(pBase)->QReceiverData(baseReceiverData);
         bHasBaseData = true;
@@ -945,7 +946,7 @@ bool TESObjectREFR::SetReceiverVolume(float afVolume)
             {
                 pReceiver->kData.fVolume = afVolume;
                 if (bHasBaseData && pReceiver->kData == baseReceiverData)
-                    spExtraList->RemoveExtra(0xc0);
+                    spExtraList->RemoveExtra(EXTRA_RADIO_RECEIVER);
             }
             else
             {

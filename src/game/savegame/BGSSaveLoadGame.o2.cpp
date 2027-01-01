@@ -540,7 +540,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                 apLoadFormData->pForm = 0;
                 apLoadFormData->iOldChangeFlags = 0;
             }
-            if (eformType != 0x3f) {
+            if (eformType != CELL_ID) {
                 TESForm* pNewForm = TESDataHandler::CreateFormOfType(eformType);
                 pNewForm->SetFormID(iformID, true);
                 apLoadFormData->pForm = pNewForm;
@@ -740,7 +740,7 @@ bool BGSSaveLoadGame::HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlag
     if (pref && (aiUnrevertibleChanges.iFlags & 0xE) != 0) {
         if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(arpForm->iFormID) || pref->MoveToEditorLocation(NULL, false)) {
             aiUnrevertibleChanges.iFlags &= 0xFFFFFFF1;
-            Actor* pActor = (pref->cFormType == 0x41) ? static_cast<Actor*>(pref) : NULL;
+            Actor* pActor = (pref->cFormType == ACHR_ID) ? static_cast<Actor*>(pref) : NULL;
             if (aiUnrevertibleChanges.iFlags == 0 && pActor) {
                 QueueInitPackageLocations(pActor);
             }

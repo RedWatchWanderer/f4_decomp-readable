@@ -45,6 +45,7 @@
 #include "types/FanFgResidualS.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -7521,7 +7522,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x140672450
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }
@@ -7561,7 +7562,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1406724a0
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }
@@ -8918,7 +8919,7 @@ void BSResource_EntryDBBase_ForceLoadEntry_BSFaceGenDB_TRI_BSTSmartPointer_TriDa
     {
         BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(pDB, apEntry, &cargs, false);
     }
-    else if (BSResource_EntryDBBaseUtil_ForceWaitAction(apEntry, arIEntryDB) == 1)
+    else if (BSResource_EntryDBBaseUtil_ForceWaitAction(apEntry, arIEntryDB) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
     {
         unsigned int bucketIndex = pDB->ReleaseQueue.uiStep + 31;
         bucketIndex &= 0x1F;
@@ -12306,13 +12307,13 @@ void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, O
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
     Rec* rec = *arHandle;
-    int eresult = 1;
+    int eresult = BSResource::EC_NOT_EXIST;
     if (rec != 0) {
         if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
             BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
         unsigned int state = rec->state0c & 0x70000000u;
         if (state == 0x30000000u || state == 0x40000000u)
-            eresult = 0;
+            eresult = BSResource::EC_NONE;
     }
     return eresult;
 }
@@ -12338,7 +12339,7 @@ struct Owner
 
 int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = 1;
+    int eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->ref;
     if (pentry)
     {
@@ -12348,7 +12349,7 @@ int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_WaitFor(Owner* owner, RefHolder*
         }
         uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000)
-            eresult = 0;
+            eresult = BSResource::EC_NONE;
     }
     return eresult;
 }

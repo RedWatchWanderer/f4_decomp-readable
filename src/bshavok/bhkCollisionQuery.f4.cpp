@@ -39,7 +39,7 @@ public:
         m_convexRadius = convexRadius;
         m_properties = 0;
         m_numShapeKeyBits = 0;
-        m_dispatchType = 1;
+        m_dispatchType = hknpCollisionDispatchType::CONVEX;
         m_userData = 0;
     }
 

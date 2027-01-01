@@ -12,6 +12,9 @@
 #include "shared/SecondBase.h"
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_Instances_fl_Date_DateEntry.h"
+#include "enums/Scaleform_GFx_AS3_Instances_fl_Date_TimeEntry.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x14219ae30  Scaleform/gfx/as3/obj/as3_obj_function.cpp:316
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_PushResult {
@@ -2711,7 +2714,7 @@ void* XMLElement::Scaleform_GFx_AS3_Instances_fl_XMLElement_Replace_Multiname(Ob
         return apArg2;
     }
     void* __restrict value3 = (&this->m28->m80)[0];
-    Scaleform_GFx_AS3_VM_ThrowTypeError(value3, (Scaleform_GFx_AS3_VM_Error_ctor(&tmp3, 0x43f, value3)));
+    Scaleform_GFx_AS3_VM_ThrowTypeError(value3, (Scaleform_GFx_AS3_VM_Error_ctor(&tmp3, Scaleform::GFx::AS3::VM_ErrorID::eXMLAssignmentToIndexedXMLNotAllowed, value3)));
     Object4* node = tmp3.m8;
     if (--node->m18 == 0)
     {
@@ -11262,7 +11265,7 @@ void GlobalObjectCPP::getClassByAlias(SPtr<Class>&, const ASString&)
 {
     GetVM().GetUI().Output(FlashUI::Output_Warning, "The method instance::getClassByAlias() is not implemented\n");
     VM& vm = GetVM();
-    vm.ThrowReferenceError(VM::Error((VM::ErrorID)0x3f6, vm));
+    vm.ThrowReferenceError(VM::Error((VM::ErrorID)::Scaleform::GFx::AS3::VM_ErrorID::eClassNotFoundError, vm));
 }
 
 } // namespace fl
@@ -14534,7 +14537,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCSet(Scaleform::GFx::AS3::Instances::fl::Date* self, void*, double value)
 {
-    self->applyTimeArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::TimeEntry>(3), value, 0.0);
+    self->applyTimeArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::TimeEntry>(::Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Ms), value, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_millisecondsUTCSet
 #pragma pop_macro("F4_DATE_DECL")
@@ -14607,7 +14610,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCSet(Scaleform::GFx::AS3::Instances::fl::Date* self, void*, double value)
 {
-    self->applyTimeArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::TimeEntry>(1), value, 0.0);
+    self->applyTimeArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::TimeEntry>(::Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Minute), value, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_minutesUTCSet
 #pragma pop_macro("F4_DATE_DECL")
@@ -14665,7 +14668,7 @@ void Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg(void* obj, int entry, doub
 void Scaleform::GFx::AS3::Instances::fl::Date::monthSet(Scaleform::GFx::AS3::Value const& result, double value)
 {
     int localTZA = Scaleform_GFx_AS3_Instances_fl_Date_GetLocalTZA(this);
-    Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg(this, 1, value, static_cast<double>(localTZA));
+    Scaleform_GFx_AS3_Instances_fl_Date_applyDateArg(this, ::Scaleform::GFx::AS3::Instances::fl::Date_DateEntry::Date_Month, value, static_cast<double>(localTZA));
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_monthSet
 
@@ -14743,7 +14746,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_Date_monthUTCSet(Scaleform::GFx::AS3::Instances::fl::Date* self, void*, double value)
 {
-    self->applyDateArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::DateEntry>(1), value, 0.0);
+    self->applyDateArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::DateEntry>(::Scaleform::GFx::AS3::Instances::fl::Date_DateEntry::Date_Month), value, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_monthUTCSet
 #pragma pop_macro("F4_DATE_DECL")
@@ -15744,7 +15747,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_Date_secondsUTCSet(Scaleform::GFx::AS3::Instances::fl::Date* self, void*, double value)
 {
-    self->applyTimeArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::TimeEntry>(2), value, 0.0);
+    self->applyTimeArg(static_cast<Scaleform::GFx::AS3::Instances::fl::Date::TimeEntry>(::Scaleform::GFx::AS3::Instances::fl::Date_TimeEntry::Time_Second), value, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_secondsUTCSet
 #pragma pop_macro("F4_DATE_DECL")

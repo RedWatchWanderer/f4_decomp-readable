@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <type_traits>
 #include <string.h>
+#include "enums/Scaleform_Render_RenderQueueProcessor_QueueProcessMode.h"
 
 // @f4 0x14232f770  Scaleform/render/Render_Queue.h:96
 namespace ns_Scaleform_Render_RenderQueue_Iterator_ctor {
@@ -335,7 +336,7 @@ void Scaleform_Render_RenderQueueProcessor_ProcessQueue(RenderQueueProcessor*, u
 
 void RenderQueueProcessor::Flush()
 {
-	Scaleform_Render_RenderQueueProcessor_ProcessQueue(this, 2);
+	Scaleform_Render_RenderQueueProcessor_ProcessQueue(this, Scaleform::Render::RenderQueueProcessor_QueueProcessMode::QPM_All);
 	u48 = 0;
 	u108 = 0;
 }

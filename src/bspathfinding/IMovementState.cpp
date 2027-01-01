@@ -9,6 +9,7 @@
 #include "BSPathingLocation.h"
 #include "IMovementInterface.h"
 #include "NiTransform.h"
+#include "IMovementState.h"
 
 // @f4 0x1424cb200  bspathfinding/IMovementState.cpp:78
 namespace ns_IMovementState_GetDirectionVector {
@@ -1148,7 +1149,7 @@ class NullMovementState;
 
 int NullMovementState_DoGetCharacterState(const NullMovementState*)
 {
-    return 0;
+    return IMovementState::CS_ON_GROUND;
 }
 
 // @f4 0x1424cc100  bspathfinding/IMovementState.cpp:556

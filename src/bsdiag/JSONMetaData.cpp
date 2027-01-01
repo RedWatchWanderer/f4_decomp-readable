@@ -15,6 +15,7 @@
 #include "shared/PoolState.h"
 #include "shared/TreeBlock.h"
 #include "enums/Json.h"
+#include "enums/BGSJSONUtil_DataType.h"
 
 // @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -975,20 +976,20 @@ enum DataType
 // src: PC_PDB_2019 0x14296ff60
 DataType BGSJSONUtil_GetTypeFromHelpData(Json::Value& arHelpData)
 {
-	int eret = 0;
+	int eret = BGSJSONUtil::DATATYPE_UNKNOWN;
 	if (arHelpData.isMember(P(BGSJSONUtil_TYPE_JSON_NAME)))
 	{
 		char const* ptype = arHelpData[P(BGSJSONUtil_TYPE_JSON_NAME)].asCString();
 		if (ptype)
 		{
-			if (!_stricmp(ptype, P(TYPE_BOOLEAN_JSON_VALUE))) eret = 1;
-			else if (!_stricmp(ptype, P(TYPE_FLOAT_JSON_VALUE))) eret = 2;
-			else if (!_stricmp(ptype, P(TYPE_STRING_JSON_VALUE))) eret = 3;
-			else if (!_stricmp(ptype, P(TYPE_INT_JSON_VALUE))) eret = 4;
-			else if (!_stricmp(ptype, P(TYPE_UNSIGNED_JSON_VALUE))) eret = 5;
-			else if (!_stricmp(ptype, P(TYPE_COLOR_JSON_VALUE))) eret = 6;
-			else if (!_stricmp(ptype, P(TYPE_FILENAME_JSON_VALUE))) eret = 7;
-			else if (!_stricmp(ptype, P(BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE))) eret = 8;
+			if (!_stricmp(ptype, P(TYPE_BOOLEAN_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_BOOL;
+			else if (!_stricmp(ptype, P(TYPE_FLOAT_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_FLOAT;
+			else if (!_stricmp(ptype, P(TYPE_STRING_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_STRING;
+			else if (!_stricmp(ptype, P(TYPE_INT_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_INT;
+			else if (!_stricmp(ptype, P(TYPE_UNSIGNED_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_UINT;
+			else if (!_stricmp(ptype, P(TYPE_COLOR_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_COLOR;
+			else if (!_stricmp(ptype, P(TYPE_FILENAME_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_FILENAME;
+			else if (!_stricmp(ptype, P(BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE))) eret = BGSJSONUtil::DATATYPE_ENUM;
 		}
 	}
 	return (DataType)eret;

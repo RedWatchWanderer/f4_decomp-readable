@@ -43,6 +43,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatGroup.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x140fef110  game/ai/combat/CombatAimController.cpp:125
 namespace ns_CombatAimController_ctor {
@@ -1573,7 +1574,7 @@ CombatProjectileAimController::CombatProjectileAimController(CombatController* a
         MagicItem* pMagicItem = 0;
         if (arItem.pObject->IsMagicItem())
             pMagicItem = static_cast<MagicItem*>(arItem.pObject);
-        else if (arItem.pObject->cFormType == 0x2b)
+        else if (arItem.pObject->cFormType == WEAP_ID)
             pMagicItem = static_cast<TESObjectWEAP*>(arItem.pObject)->pFormEnchanting;
 
         float& rfRadius = fProjectileRadius;
@@ -1698,7 +1699,7 @@ void CombatProjectileAimController::Update() {
       eCurrentPriority =
           (bLOS || (IsTargetSuspected(0.0f) && !IsTargetObstructed()))
               ? ePriority
-              : 0;
+              : ::CombatAimController::NONE;
     } else
       CalculateSuppressiveFireLocation();
   }

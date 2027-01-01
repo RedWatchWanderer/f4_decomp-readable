@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/ScrapHeap.h"
+#include "enums/BSPlatform.h"
 
 // @f4 0x140b4f1e0  game/interface/menus/CreationClubMenu.cpp:1684
 #pragma push_macro("SF_INLINE")
@@ -314,7 +315,7 @@ void CreationClub::CreateQuickAccount(Scaleform::GFx::Value& astrEmailAddress, b
     if (request) {
         request->_Value = astrEmailAddress;
     } else {
-        ReturnToLoginAfterFailure(static_cast<BSPlatform::BNetResult>(0x142), kCreateQuickAccount);
+        ReturnToLoginAfterFailure(static_cast<BSPlatform::BNetResult>(::BSPlatform::BNET_INTERNAL), kCreateQuickAccount);
     }
 }
 }   // namespace ns_CreationClub_CreateQuickAccount

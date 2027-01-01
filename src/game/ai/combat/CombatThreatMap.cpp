@@ -47,6 +47,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "enums/BSContainer.h"
 #include "types/CombatThreat.h"
+#include "types/BSPathingAvoidNode.h"
 
 // @f4 0x1410a6260  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatThreatMap_lambda_3917b636_operator_call {
@@ -1006,7 +1007,7 @@ public:
 
 void CombatThreatLOF::CalculateLocationData(TESObjectREFR* apThreat)
 {
-    TESObjectREFR* ref = apThreat->cFormType == 0x41 ? apThreat : 0;
+    TESObjectREFR* ref = apThreat->cFormType == ACHR_ID ? apThreat : 0;
     Out tmp;
     float* p = pos;
     if (!Actor_GetCurrentFireLocation(ref, *Actor_GetRangedWeaponEquipIndex(ref, &tmp), p))
@@ -3586,7 +3587,7 @@ struct BSPathingAvoidNode
     float fCost;        // 0x1c
     int eType;          // 0x20
 
-    void SetSphere(const NiPoint3& arCenter, float afRadius) { eType = 4; fRadius = afRadius; kCenter = arCenter; }
+    void SetSphere(const NiPoint3& arCenter, float afRadius) { eType = ::BSPathingAvoidNode::AVOID_NODE_SPHERE_THREAT; fRadius = afRadius; kCenter = arCenter; }
 };
 
 // src: PC_PDB_2019 (CombatPathingRequest: the actor's handle at 0x140)

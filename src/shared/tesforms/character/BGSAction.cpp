@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "shared/IFormFactory.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x14055aca0  shared/tesforms/character/BGSAction.cpp:23
 namespace ns_BGSAction_ctor {
@@ -245,7 +246,7 @@ void* ConcreteFormFactory_BGSAction_6_GetFormName(UnkObject* self) {
 // @f4 0x14055afe0  shared/formcomponents/TESForm.h:235
 int ConcreteObjectFormFactory_BGSAction_6_76_0_GetObjectCategory(void* self)
 {
-    return 0;
+    return CATEGORY_ACTOR;
 }
 
 // @f4 0x14055aff0  shared/formcomponents/TESForm.h:233

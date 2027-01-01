@@ -150,7 +150,7 @@ TESObjectREFR *AIProcess::GetCurrentDestinationReference(Actor *apActor, bool ab
         case 26: {
             TESObjectREFR *targetRef = spdest.m_pObject;
             if (targetRef) {
-                Actor *targetActor = targetRef->cFormType == 0x41 ? static_cast<Actor *>(targetRef) : 0;
+                Actor *targetActor = targetRef->cFormType == ACHR_ID ? static_cast<Actor *>(targetRef) : 0;
                 if (targetActor) {
                     TESPackage *ptargPack = Actor_GetCurrentPackage(targetActor);
                     if (ptargPack) {

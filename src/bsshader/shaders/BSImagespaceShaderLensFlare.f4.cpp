@@ -16,6 +16,7 @@
 #include "NiPointer.h"
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
+#include "types/BSLensFlareSpriteData.h"
 
 // @f4 0x1428185f0  bsshader/shaders/BSImagespaceShaderLensFlare.cpp:149
 namespace ns_BSImagespaceShaderLensFlare_ctor {
@@ -404,7 +405,7 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
   ImageSpaceTexture_SetTexture(&LensFlareSampler, arSpriteTexture.texture);
   ImageSpaceEffect_SetTexture(&inputs, 1, &LensFlareSampler, BSGraphics::TEXTURE_FILTER_MODE_TRILERP);
   Param_pfVertexConstantGroup->bias = 1.0f - arSpriteData.position * 2.0f;
-  float angle = arSpriteData.uiFlags & 1 ? rotation : 0.0f;
+  float angle = arSpriteData.uiFlags & ::BSLensFlareSpriteData::ROTATES ? rotation : 0.0f;
   float sine = sinf(angle), cosine = cosf(angle);
   float w = arSpriteData.width, h = arSpriteData.height;
   float inverse = 1.0f / (float(BSGraphics_gState_uiBackBufferWidth) / float(BSGraphics_gState_uiBackBufferHeight));
@@ -435,7 +436,7 @@ void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteDa
   float blueOut = arSpriteData.brightness * arSpriteData.blue * gain * fAlpha_2 *
                   blue * InfluencedColor_b;
   ImageSpaceShaderParam_SetPixelConstant_2(&Param, 0, redOut, greenOut, blueOut,
-                arSpriteData.uiFlags & 2 ? 1.0f : 0.0f);
+                arSpriteData.uiFlags & ::BSLensFlareSpriteData::SHRINKS ? 1.0f : 0.0f);
   ImageSpaceShaderParam_SetPixelConstant_2(&Param, 1, float(aIndex), 0, 0, 0);
   int level = aFrameCount - 1;
   int upper = level < 3 ? level : 3;

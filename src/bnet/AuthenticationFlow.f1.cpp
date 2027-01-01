@@ -1,6 +1,7 @@
 // Functions of bnet/AuthenticationFlow in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1426c04a0
 namespace ns_bnet_AuthenticationFlow_OnBeamAuthenticated {
@@ -915,7 +916,7 @@ void AuthenticationFlow::OnGameAccountAuthenticated(unsigned __int64 requestId, 
 			AssignShortText(internalUser->m_accountId, result.m_accountId.c_str(), result.m_accountId.size());
 			AssignShortText(internalUser->m_battleTag, result.m_battleTag.c_str(), result.m_battleTag.size());
 			internalUser->m_region.Assign(result.m_region.c_str(), result.m_region.size());
-			bnet_AuthenticationFlow_AssignSystem(&status, 0, &info);
+			bnet_AuthenticationFlow_AssignSystem(&status, ::bnet::Success, &info);
 			status.m_state = 0;
 
 			// Q14: the session type is filled into a temporary inside the condition, which gives the

@@ -19,6 +19,7 @@
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSink.h"
 #include "fields/PipboyLogData.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140c1db40  game/interface/PipboyLogData.cpp:99
 typedef uint64_t code_t(...);
@@ -292,7 +293,7 @@ uint32_t PipboyLogData_ProcessEvent(char* self, char* evt)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((evt + 0x8));
     PipboyLogData_UpdateStat((self - 0x98), evt, value1);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140c1dee0  game/interface/PipboyLogData.cpp:144

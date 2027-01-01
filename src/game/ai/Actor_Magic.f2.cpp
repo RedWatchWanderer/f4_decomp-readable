@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include "shared/ProcessLists.h"
 #include "AIProcess.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140e140f0  game/ai/Actor_Magic.cpp:2850
 namespace ns_Actor_WouldSpellKill {
@@ -429,7 +430,7 @@ void Actor::UpdateMagic(float afDelta) {
         }
     }
     Actor_UpdateBleedout(this, afDelta);
-    if (Actor_GetProcessLevel(this) == 0 || Actor_GetProcessLevel(this) == 1) {
+    if (Actor_GetProcessLevel(this) == PROCESS_TYPE_HIGH || Actor_GetProcessLevel(this) == PROCESS_TYPE_MIDDLE_HIGH) {
         for (int i = 0; i < 4; ++i) {
             if (pMagicCastersA[i])
                 pMagicCastersA[i]->DoUpdate(afDelta);

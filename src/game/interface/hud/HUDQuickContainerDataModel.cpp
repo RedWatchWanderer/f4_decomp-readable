@@ -55,6 +55,9 @@
 #include "enums/SetValueCondition.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/IMultiActivateUser.h"
+#include "enums/REMOVE_TYPE.h"
+#include "shared/BGSOpenCloseForm.h"
+#include "types/WorkbenchData.h"
 
 // @f4 0x140a8f830  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDQuickContainerDataModel_lambda_3917b636_operator_call {
@@ -1151,7 +1154,7 @@ void HUDQuickContainerDataModel::TransferBestPowerArmorBattery(TESObjectREFR& ar
   pPlayer_2->ForEachInventoryItem(collectBatteries, true);
   if (collectBatteries.battery) {
     PlayerCharacter* player = pPlayer_2;
-    player->AddPlayerRemoveItemEvent(collectBatteries.battery, player, &arContainer, static_cast<REMOVE_TYPE>(6));
+    player->AddPlayerRemoveItemEvent(collectBatteries.battery, player, &arContainer, static_cast<REMOVE_TYPE>(REMOVE_TYPE_PUT_IN_CONTAINER));
     unsigned index = collectBatteries.bestIndex;
     RemoveItemData data(collectBatteries.battery, 1, 4, &arContainer);
     if (index != ~0u) data.stackData.push(index);
@@ -1441,14 +1444,14 @@ void CloseContainer(TESObjectREFR* arContainer) // src: PC_PDB_2019 0x140a934b0
     ExtraDataList* pPtr;
     unsigned int handle;
 
-    if (arContainer->pObjectReference->cFormType == 31)
+    if (arContainer->pObjectReference->cFormType == CONT_ID)
     {
         switch (BGSOpenCloseForm_GetOpenState(arContainer))
         {
-        case 1:
+        case BGSOpenCloseForm::OBJECT_OPEN:
             BGSOpenCloseForm_SetOpenState(arContainer, false, false);
             return;
-        case 2:
+        case BGSOpenCloseForm::OBJECT_OPENING:
             pPtr = arContainer->pExtraList;
             ExtraDataList_SetOpenCloseActivateRef(pPtr, TESObjectREFR_GetHandle(arContainer, &handle));
             return;
@@ -1457,7 +1460,7 @@ void CloseContainer(TESObjectREFR* arContainer) // src: PC_PDB_2019 0x140a934b0
     else if (pfurn != nullptr)
     {
         if (pfurn->keywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)
-            || (TESFurniture_IsWorkbench(pfurn, nullptr) && pfurn->cType == 8))
+            || (TESFurniture_IsWorkbench(pfurn, nullptr) && pfurn->cType == WorkbenchData::POWER_ARMOR_MOD))
         {
             TESObjectREFR_ReenableInputForPlayer((void*)pPlayer_2);
         }
@@ -1574,7 +1577,7 @@ BSPointerHandle Getter::HUDQuickContainerDataModel_lambda_4b60d288_operator_call
     Reference* spcontainer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&result, &spcontainer);
     Reference* ref = spcontainer;
-    if (ref->info->cFormType == 0x2a)
+    if (ref->info->cFormType == FURN_ID)
     {
         TESObjectREFR* pworkshop = Workshop_GetWorkshop(ref);
         if (pworkshop && !TESObjectREFR_IsActivationBlocked(pworkshop) && ref->info && TESFurniture_IsWorkbench(ref->info, 0))
@@ -4248,7 +4251,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                                         if (apArg1->m48->m1 == 0)
                                         {
                                             value34 = apArg1->m48;
-                                            result10 = UIMessageQueue_HasMessage_BSTArray(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, &apArg1->m48->m8->m250, 1);
+                                            result10 = UIMessageQueue_HasMessage_BSTArray(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, &apArg1->m48->m8->m250, UIMT_SHOW);
                                             value34->m0 = result10;
                                             if (value34->m1 == 0)
                                             {

@@ -923,7 +923,7 @@ namespace GameScript
                     if (!arg1->IsFlagSet(ActorValue::DAMAGE_IS_POSITIVE))
                         fValue = -fValue;
 
-                    Actor* pActor = apSelf->cFormType == 0x41 ? static_cast<Actor*>(apSelf) : 0;  // 0x41 is ACHR_ID
+                    Actor* pActor = apSelf->cFormType == ACHR_ID ? static_cast<Actor*>(apSelf) : 0;  // 0x41 is ACHR_ID
                     if (pActor && arg1 == BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH && pActor->IsChild())
                     {
                         pActor->HandleHealthDamage(0, fValue);

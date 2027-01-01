@@ -9,16 +9,16 @@ int hkFloatParseUtil_getFloatType(float value)
     uint32_t bits = *(uint32_t*)&value;
 
     if ((bits & 0x7f800000) != 0x7f800000)
-        return 5;
+        return hkFloatParseUtil::TYPE_FINITE;
 
     if (bits == 0x7f800000)
-        return 1;
+        return hkFloatParseUtil::TYPE_INF;
 
     if (bits == 0xff800000)
-        return 0;
+        return hkFloatParseUtil::TYPE_NEG_INF;
 
     if (bits == 0xffc00000)
-        return 4;
+        return hkFloatParseUtil::TYPE_IND;
 
     return ((~(bits >> 31)) & 1) | 2;
 }

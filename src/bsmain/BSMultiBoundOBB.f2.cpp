@@ -81,7 +81,7 @@ int BSMultiBoundOBB::CheckBound(const NiBound& aTargetBound) const
                 return BSMultiBoundShape::BS_INTERSECT_CONTAINSTARGET;
         }
     }
-    return overlaps ? 1 : 0;
+    return overlaps ? BSMultiBoundShape::BS_INTERSECT_PARTIAL : BSMultiBoundShape::BS_INTERSECT_NONE;
 }
 }   // namespace ns_BSMultiBoundOBB_CheckBound_NiBound
 

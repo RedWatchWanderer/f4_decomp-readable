@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkRefCountedProperties.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x141f8bc20  Havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpFirstPersonGun.cpp:52
 #pragma push_macro("HKVOLATILE_SPECIAL_MEMBERS")
@@ -146,7 +147,7 @@ struct hknpCollisionResult {
     float getFraction() const { return m_fraction.val(); }
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();

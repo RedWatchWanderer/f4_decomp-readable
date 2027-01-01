@@ -53,6 +53,8 @@
 #include "types/PositionPlayerEvent.h"
 #include "types/BGSWorldLocation.h"
 #include "types/CombatBehaviorTree.h"
+#include "enums/CombatTargetSelector_PRIORITY.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14114ea40  game/ai/combat/CombatBehaviorFlight.cpp:119
 namespace ns_CombatBehaviorTakeoff_Enter {
@@ -1394,7 +1396,7 @@ void CombatBehaviorLand::Update()
     if (spPath) {
         // Run the path; a failed path fails the behavior, a finished one is dropped.
         spPath->Update();
-        if (spPath->eState == 6) {
+        if (spPath->eState == ::CombatPath::FAILED) {
             CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
             pThread->SetFailed(true);
             pThread->Ascend();
@@ -2747,7 +2749,7 @@ void CombatBehaviorFlyingAttack::Enter()
         spPath = CombatPathUtilities::CreateFlyingAttackPath(spattacker, sptarget, 5);
         spPath->Start();
 
-        spTargetSelector = new CombatTargetSelectorFixed(CombatBehaviorController_pCurrentThread->pController->pCombatController, sptarget, 3);
+        spTargetSelector = new CombatTargetSelectorFixed(CombatBehaviorController_pCurrentThread->pController->pCombatController, sptarget, CombatTargetSelector_PRIORITY::HIGH);
         spTargetSelector->Update();
 
         spDisableActionController = new CombatDisableActionController(spattacker);

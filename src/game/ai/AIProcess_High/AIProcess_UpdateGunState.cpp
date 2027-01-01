@@ -165,6 +165,7 @@ template <class T0> class CombatFlagsT;
 template <class T0, class T1> class BSTArray;
 
 #include "NiPointer.h"
+#include "enums/WEAPON_TYPE.h"
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {
@@ -1158,7 +1159,7 @@ void AIProcess::UpdateGunState(Actor& arActor)
             {
                 BGSEquipIndex weaponEquipIndex = arActor.GetRangedWeaponEquipIndex();
                 TESObjectWEAP* pWeapon = arActor.GetCurrentWeapon(weaponEquipIndex).pObject;
-                if (pWeapon && pWeapon->eType == 9)
+                if (pWeapon && pWeapon->eType == WEAPON_GUN)
                 {
                     hkVector4f hkvertex1;
                     hkVector4f hkvertex2;

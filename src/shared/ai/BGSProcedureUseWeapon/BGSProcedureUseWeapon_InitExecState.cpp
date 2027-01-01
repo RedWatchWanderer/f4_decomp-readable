@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "shared/BGSPackageDataList.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 class Actor;
 class TESPackage;
@@ -238,17 +239,17 @@ void BGSProcedureUseWeapon::InitExecState(BGSProcessContext &arContext) const {
         TESForm *weapon = 0;
         PackageTarget *ptargetWeapon = Parameters.GetParam(1, data)->target;
         switch (ptargetWeapon->GetTargType()) {
-        case 1:
+        case PTT_OBJECT:
         {
             TESForm *form = ptargetWeapon->GetTargObject();
             if (form && form->IsBoundObject()) weapon = form;
             break;
         }
-        case 2:
+        case PTT_TYPE:
             rexecState.pWeaponObject = 0;
             rexecState.uiWeaponType = ptargetWeapon->GetTargObjectType();
             break;
-        case 6: {
+        case PTT_SELF: {
             BSPointerHandleSmartPointer<RefManager> spweaponRef(ptargetWeapon->GetTargReference());
             if (spweaponRef) {
                 BGSEquipIndex weaponEquipIndex = actor->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>());

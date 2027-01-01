@@ -12,6 +12,14 @@ class BGSSaveLoadFileEntry;
 class UISaveLoadManager : public BSTSingletonSDM<UISaveLoadManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
+    // src: PC_PDB_2019
+    enum UI_SAVE_DEVICE_ERROR
+    {
+        UISD_SUCCESS,
+        UISD_CANT_ACCESS,
+        UISD_DEVICE_FULL,
+    };
+
     virtual ~UISaveLoadManager();
     void Shutdown();
     void ResetSaveList();

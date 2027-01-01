@@ -11,6 +11,7 @@
 #include "NiAVObject.h"
 #include "hkbContext.h"
 #include "types/bhkPhysicsSystem.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140f9d3a0  bscore/BSTArray.h:614
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -347,7 +348,7 @@ struct BSTScrapSet
         bhkPhysicsSystem** value = node->values;
         do
         {
-            if (*entry != 0 && BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*entry, pFunctor) != 1)
+            if (*entry != 0 && BSTBTreePolicy_IterateNode_bhkPhysicsSystem(*entry, pFunctor) != BSContainer::Continue)
                 return;
             if (pFunctor->BSRagdollContactListenerModifierInterfac_lambda_b0481963_operator_call(*value) != 1)
                 return;

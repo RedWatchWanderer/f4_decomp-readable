@@ -19,6 +19,7 @@
 #include "types/DoorLock.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "enums/LOCK_LEVEL.h"
 
 // @f4 0x14030a220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -397,7 +398,7 @@ bool DoorLock::CanActorUnlockDoorLock(const ActorLockData &arActorLockData, TESO
         }
     }
 
-    if (REFR_LOCK_GetLockLevel(&LockData, apDoorRef) != 4 && arActorLockData.bHasLockPick)
+    if (REFR_LOCK_GetLockLevel(&LockData, apDoorRef) != LL_REQUIRES_KEY && arActorLockData.bHasLockPick)
     {
         abOutMustPick = true;
         return true;

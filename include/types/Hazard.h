@@ -16,6 +16,16 @@ struct SpawnData;
 class Hazard : public TESObjectREFR
 {
 public:
+    // src: PC_PDB_2019
+    enum Flags
+    {
+        WAITING = 1,
+        DONE,
+        INITIALIZED = 4,
+        KILLED = 8,
+        QUEUED_3D = 16,
+    };
+
     virtual ~Hazard();
     static Hazard *Spawn(const SpawnData &);
     void Kill();

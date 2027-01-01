@@ -8,6 +8,7 @@
 #include <type_traits>
 #include <utility>
 #include <memory>
+#include "enums/bnet_BNetError.h"
 
 // @f4 0x1425ed7e0
 namespace ns_bnet_Thread_dtor {
@@ -73,7 +74,7 @@ int WorkerThread::bnet_Thread_Create()
     if (!id) {
         return bnet_WindowsToSDKError_GetLastError();
     }
-    return 0;
+    return bnet::Success;
 }
 }   // namespace ns_bnet_Thread_Create
 
@@ -127,7 +128,7 @@ uint64_t ThreadObject::bnet_Thread_Create_uint64(size_t affinityMask, int priori
             }
         }
     }
-    return 0;
+    return bnet::Success;
 }
 }   // namespace ns_bnet_Thread_Create_uint64
 

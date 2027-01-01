@@ -308,7 +308,7 @@ protected:
             if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(arpForm->GetFormID()) || pRef->MoveToEditorLocation(0, false))
             {
                 aiUnrevertibleChanges.iFlags &= 0xfffffff1;
-                Actor* pActor = (pRef->cFormType == 0x41) ? (Actor*)pRef : 0;
+                Actor* pActor = (pRef->cFormType == ACHR_ID) ? (Actor*)pRef : 0;
                 if (aiUnrevertibleChanges.iFlags == 0 && pActor)
                     QueueInitPackageLocations(pActor);
             }

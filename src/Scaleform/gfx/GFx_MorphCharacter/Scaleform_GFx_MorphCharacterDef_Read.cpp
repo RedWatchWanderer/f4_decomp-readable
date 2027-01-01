@@ -1576,7 +1576,7 @@ void    MorphCharacterDef::Read(LoadProcess* p, const TagInfo& tagInfo, bool wit
     RectF  rbound1, rbound2;
     in->ReadRect(&bound1);
     in->ReadRect(&bound2);
-    if (tagInfo.TagType == 84)
+    if (tagInfo.TagType == Scaleform::GFx::Tag_DefineShapeMorph2)
     {
         in->ReadRect(&rbound1);
         in->ReadRect(&rbound2);

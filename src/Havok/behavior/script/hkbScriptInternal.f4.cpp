@@ -1186,7 +1186,7 @@ void hkbInternal_hks_CodeGenerator_onConstructorStart(CodeGenerator *self)
 {
   if (self->flag28 != 0 && self->structType != 0) {
     uint32_t pc = hkbInternal_hks_CodeGenerator_appendCodeABC(self, hkbInternal::hks::HKS_OPCODE_NEWSTRUCT, 0, 0, 0);
-    hkbInternal_hks_CodeGenerator_appendCodeABx(self, 0x4c, 0, self->structType->m_protoIndex);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(self, hkbInternal::hks::HKS_OPCODE_DATA, 0, self->structType->m_protoIndex);
     ConstructorState *state = hkbInternal_hks_HksDynamicVector_increment_ConstructorState(self->ctorStates);
     if (state != 0) {
       new (state) ConstructorState(hkbInternal_hks_CodeGenerator_getTopExp(self), pc);

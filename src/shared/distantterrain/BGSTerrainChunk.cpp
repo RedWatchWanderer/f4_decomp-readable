@@ -45,6 +45,7 @@
 #include "shared/EntryBase.h"
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1407b86b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -5730,7 +5731,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1407bd9d0
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }
@@ -8541,7 +8542,7 @@ struct Owner
 
 int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHandle, bool abFlush, uint32_t auiMaxPriority)
 {
-    int eresult = 1;
+    int eresult = BSResource::EC_NOT_EXIST;
     void* pentry = arHandle->ref;
     if (pentry)
     {
@@ -8551,7 +8552,7 @@ int BSResource_EntryDB_BGSBtrDB_DBTraits_WaitFor(Owner* owner, RefHolder* arHand
         }
         uint32_t state = *(uint32_t*)((uint8_t*)pentry + 0xc) & 0x70000000;
         if (state == 0x30000000 || state == 0x40000000)
-            eresult = 0;
+            eresult = BSResource::EC_NONE;
     }
     return eresult;
 }

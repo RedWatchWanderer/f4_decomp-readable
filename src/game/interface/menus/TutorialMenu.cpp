@@ -7,6 +7,7 @@
 #include "BSSpinLock.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/ManagedObject.h"
+#include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 
 // @f4 0x1412b5260  game/interface/menus/TutorialMenu.cpp:35
 namespace ns_TutorialMenu_ctor {
@@ -52,7 +53,7 @@ TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
     menu->vtable = TutorialMenu_vftable_SWFToCodeFunctionHandler;
     menu->inputVtable = TutorialMenu_vftable_BSInputEventUser;
     menu->menuFlags |= 0x400439;
-    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->movie, "TutorialMenu", "Menu_mc", 1, 0.0f))
+    if (BSScaleformManager_LoadMovie(BSTSingletonSDMBase_pinstanceS_BSScaleformManager, menu, &menu->movie, "TutorialMenu", "Menu_mc", Scaleform::GFx::Movie_ScaleModeType::SM_ShowAll, 0.0f))
     {
         menu->depthPriority = 15;
     }

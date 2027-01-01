@@ -14,6 +14,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/Sink.h"
 #include "shared/TwoPointers.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413e8fa0  bsmain/BSModelDB.h:365
 TwoPointers* BGSTESEffectShaderBindings_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -518,7 +519,7 @@ struct IObjectHandlePolicyVtbl
 TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(Variable* akVar, void* arVM)
 {
     TESEffectShader* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == BSScript::TypeInfo_RawType::OBJECT;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
@@ -715,7 +716,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESEffectShader(BSScript::Var
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -765,7 +766,7 @@ extern "C" IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // Checks whether the entry passes slot validation via the manager callback.
 // src: reasoned name
 bool __fastcall CheckSlot(void* akVar) {
-    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == 1);
+    bool bisObj = (BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT);
     const bool& cond = bisObj;
     if (cond) {
         void* sub = *BSScript_Variable_AsObjectReference(akVar);

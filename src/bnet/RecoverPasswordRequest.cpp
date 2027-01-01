@@ -1,6 +1,7 @@
 // Functions of bnet/RecoverPasswordRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14265ea50
 namespace bnet_HttpRequest_ctor_bnet_std {
@@ -45,7 +46,7 @@ RecoverPasswordRequest::RecoverPasswordRequest(
     const char* apHost,
     const char* apUsername,
     const char* apToken)
-    : HttpRequestBase(1, apHost, "/accounts/recover/password", 1, apToken, false) {
+    : HttpRequestBase(bnet::Beam, apHost, "/accounts/recover/password", 1, apToken, false) {
     bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     bnet_BaseHttpRequest_AddContentType(this, "application/json");
     bnet_impl_JsonBuilder_ObjectBegin(&kWriter);

@@ -4,6 +4,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "types/ENCOUNTER_ZONE_GAME_DATA.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140373020  shared/tesforms/world/BGSEncounterZone.cpp:264
 namespace ns_BGSEncounterZone_CreateNoZone {
@@ -40,7 +41,7 @@ public:
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     virtual ~BGSEncounterZone();
     BGSEncounterZone() {
-        cFormType = 0x6a;
+        cFormType = ECZN_ID;
         memset(&Data, 0, sizeof(Data));
         memset(&GameData, 0, sizeof(GameData));
     }

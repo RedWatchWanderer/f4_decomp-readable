@@ -11,6 +11,23 @@ class hkbGenerator;
 class hkbGeneratorTransitionEffect : public hkbTransitionEffect
 {
 public:
+    // src: PC_PDB_2019
+    enum ToGeneratorState
+    {
+        STATE_INACTIVE,
+        STATE_READY_FOR_SET_LOCAL_TIME,
+        STATE_READY_FOR_APPLY_SELF_TRANSITION_MODE,
+        STATE_ACTIVE,
+    };
+
+    // src: PC_PDB_2019
+    enum Stage
+    {
+        STAGE_BLENDING_IN,
+        STAGE_PLAYING_TRANSITION_GENERATOR,
+        STAGE_BLENDING_OUT,
+    };
+
     virtual ~hkbGeneratorTransitionEffect();
     void setTransitionGenerator(hkbGenerator *);
     virtual void activate(const hkbContext &);

@@ -14,6 +14,7 @@
 #include "enums/hkbInternal.h"
 #include "enums/hkbInternal_hks.h"
 #include "types/hkbInternal_hks_CompilerParseAcceptor.h"
+#include "enums/hkbInternal_hks_CompilerLexer_TextModes.h"
 
 // @f4 0x141a12310  Havok/script/vm/debugger/Debugger.cpp:60
 namespace ns_hkbInternal_hks_Debugger_Init {
@@ -6148,7 +6149,7 @@ void hkbInternal_hks_Parser_parse(uint8_t* self)
     t0 = *(uint64_t*)(self + 0x18);
     currentToken = hkbInternal_hks_CompilerLexer_getCurrentToken(t0);
     if ((*(uint32_t*)((uint8_t*)(uint8_t*)currentToken) == 0x400026)) {
-        hkbInternal_hks_CompilerLexer_setTextMode((uint8_t*)*(uint64_t*)(self + 0x18), 1);
+        hkbInternal_hks_CompilerLexer_setTextMode((uint8_t*)*(uint64_t*)(self + 0x18), hkbInternal::hks::CompilerLexer_TextModes::UTF8);
         hkbInternal_hks_CompilerLexer_readToken((uint8_t*)*(uint64_t*)(self + 0x18));
     } else {
         if (((((Vol_0_uint32_t*)((uint8_t*)(uint8_t*)currentToken))->f - 0x400025) <= 5)) {
@@ -10948,7 +10949,7 @@ void* hkbInternal_hks_CodeGenerator_dtor(CodeGenerator* apArg1)
         do
         {
             value5 = cur->m48;
-            hkbInternal_hks_MemoryManager_release(apArg1->m4d8->m10, cur, 0x21 + 0x37, 0x21);
+            hkbInternal_hks_MemoryManager_release(apArg1->m4d8->m10, cur, 0x21 + 0x37, hkbInternal::hks::Alloc_Dynamic_Buffer);
             cur = (Object5*)value5;
         } while (cur != 0);
     }
@@ -12022,7 +12023,7 @@ Object* hkbInternal_hks_CodeGenerator_onForNumericDefaultStep(void* apArg1)
 {
     int result = hkbInternal_hks_CodeGenerator_resolveConstant_float(apArg1, 1.0f);
     Object* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, 0x19, result2->mc44, result);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, hkbInternal::hks::HKS_OPCODE_LOADK, result2->mc44, result);
     hkbInternal_hks_CodeGenerator_growStack(apArg1, 1);
     Object* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     result5->m1798->me = 1;

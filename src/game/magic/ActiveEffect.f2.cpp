@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "types/TESConditionItem.h"
 #include "types/NiNode.h"
+#include "enums/ActiveEffectFactory_CheckTargetArgs_FailReason.h"
 
 // @f4 0x140c4e230  game/magic/ActiveEffect.cpp:1112
 namespace ns_ActiveEffectFactory_CheckTargetLevelMagnitude {
@@ -103,7 +104,7 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int aiTargetLevel, ActiveEff
 
     bool result = (float)aiTargetLevel <= arArgs.fMagnitude;
     if (!result)
-        arArgs.eFailReason = 2; // CTFR_TARGET_LEVEL_TOO_HIGH
+        arArgs.eFailReason = ::ActiveEffectFactory::CheckTargetArgs_FailReason::CTFR_TARGET_LEVEL_TOO_HIGH; // CTFR_TARGET_LEVEL_TOO_HIGH
 
     TBO_InstanceData* spellData = spellInstance.pInstanceData;
     if (spellData != nullptr && _InterlockedDecrement(&spellData->refCount) == 0)

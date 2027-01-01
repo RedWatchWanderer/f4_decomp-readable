@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <new>
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // Scaleform::GFx::AS3::Instances::fl::XMLList vftable (unnamed in the symbol map)
 extern const void* const Scaleform_GFx_AS3_Instances_fl_XMLList_vftable[];
@@ -181,8 +182,8 @@ namespace Scaleform
             {
             public:
                 unsigned GetKind() const { return Flags & 0x1F; }
-                bool IsUndefined() const { return GetKind() == 0; }
-                bool IsString() const { return GetKind() == 10; }
+                bool IsUndefined() const { return GetKind() == Scaleform::GFx::AS3::Value_KindType::kUndefined; }
+                bool IsString() const { return GetKind() == Scaleform::GFx::AS3::Value_KindType::kString; }
                 const ASString& AsString() const { return reinterpret_cast<const ASString&>(p1); }
 
                 unsigned Flags;

@@ -395,7 +395,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
             if (pParent)
             {
                 if (apObj->Parent.pObject
-                    && apObj->Parent.pObject->cFormType == 0x2b
+                    && apObj->Parent.pObject->cFormType == WEAP_ID
                     && !(pParent->IsFadeFlagSet() && pParent->IsFadeNode())
                     && static_cast<TESObjectWEAP*>(apObj->Parent.pObject)->eWeaponType != 8
                     && TESObjectREFR_FindReferenceFor3D(pParent) == spactorRef.m_pObject)

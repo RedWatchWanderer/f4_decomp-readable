@@ -263,7 +263,7 @@ hknpCollisionShapeKeyArrayCache* hknpCollisionShapeKeyArrayCache::construct(unsi
     hknpCollisionShapeKeyArrayCache* cache = static_cast<hknpCollisionShapeKeyArrayCache*>(cacheWriterInOut->reserveBytes(numBytes));
 
     int clampedNumKeys = hkMath::min2(numKeys, 502);
-    cache->m_type = 6;
+    cache->m_type = hknpCollisionCacheType::SHAPE_KEY_ARRAY;
     cache->unk0C = 0;
     cache->unk0A = 0;
     cache->m_sizeDiv16 = static_cast<hkUint8>(static_cast<hkUint32>(numBytes) >> 4);

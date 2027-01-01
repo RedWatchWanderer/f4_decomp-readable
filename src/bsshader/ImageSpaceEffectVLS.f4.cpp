@@ -275,7 +275,7 @@ public:
 void ImageSpaceEffectVLS::Setup(ImageSpaceManager* apManager, ImageSpaceEffectParam* apParam)
 {
     SetEffectCount(1);
-    SetTexture(1, new ImageSpaceTexture(), static_cast<BSGraphics::TextureFilterMode>(0));
+    SetTexture(1, new ImageSpaceTexture(), static_cast<BSGraphics::TextureFilterMode>(::BSGraphics::TEXTURE_FILTER_MODE_NEAREST));
     ImageSpaceTexture* vlsTex = pTextures[1];
     ImageSpaceTexture_SetClampMode(vlsTex, ::BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
     ImageSpaceTexture_SetFilterMode(vlsTex, ::BSGraphics::TEXTURE_FILTER_MODE_BILERP);
@@ -284,7 +284,7 @@ void ImageSpaceEffectVLS::Setup(ImageSpaceManager* apManager, ImageSpaceEffectPa
     pparam->ResizeConstantGroup(pshader->iConstantGroups - 1, pshader->iConstantCount);
     SetEffect(0, pshader, reinterpret_cast<ImageSpaceEffectParam*>(pparam), 0);
     kEffectParams.SetAt(0, pparam);
-    SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(1));
+    SetEffectInputs(0, 1, static_cast<BSGraphics::TextureFilterMode>(::BSGraphics::TEXTURE_FILTER_MODE_BILERP));
 }
 }   // namespace ns_ImageSpaceEffectVLS_Setup
 

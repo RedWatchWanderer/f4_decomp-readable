@@ -13,6 +13,14 @@ class NiPoint3;
 class CombatPositionMap : public BSTSingletonSDM<CombatPositionMap,BSTSingletonSDMOpStaticBuffer>
 {
 public:
+    // src: PC_PDB_2019
+    enum POSITION
+    {
+        PRIMARY,
+        SECONDARY,
+        POSITION_COUNT,
+    };
+
     bool CheckPosition(Actor *, const NiPoint3 &) const;
     bool CheckLOF(Actor *, const NiPoint3 &) const;
     bool CheckAllyLOF(Actor *, const NiPoint3 &) const;

@@ -14,6 +14,7 @@
 #include "types/hknpCollisionQueryDispatcherBase.h"
 #include "types/hkClass.h"
 #include "types/hknpShapeSignals.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1414e4cf0  Havok/physics/internal/collide/shape/composite/heightfield/hknpheightfieldshapequeries.cxx:24
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -2335,7 +2336,7 @@ struct hknpCollisionResult
 
     __forceinline void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e+38f;
@@ -2372,7 +2373,7 @@ public:
 __forceinline void addHit(hknpCollisionQueryCollector* collector, const hknpBody* queryBody, const hknpBody* targetBody, hknpShapeKey targetShapeKey)
 {
     hknpCollisionResult hit;
-    hit.m_queryType = 5;
+    hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
     hit.m_queryBodyInfo.m_bodyId = queryBody ? queryBody->m_id : hknpBodyId::invalid();
     hit.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->m_id : hknpBodyId::invalid();
     hit.m_hitBodyInfo.m_shapeKey = targetShapeKey;
@@ -2384,7 +2385,7 @@ __forceinline void addHit(hknpCollisionQueryCollector* collector, const hknpBody
     const hknpQueryFilterData& queryFilterData, const hknpQueryFilterData& targetFilterData)
 {
     hknpCollisionResult hit;
-    hit.m_queryType = 5;
+    hit.m_queryType = hknpCollisionQueryType::QUERY_AABB;
     hit.m_queryBodyInfo.m_bodyId = queryBody ? queryBody->m_id : hknpBodyId::invalid();
     hit.m_queryBodyInfo.m_shapeMaterialId = queryFilterData.m_materialId;
     hit.m_queryBodyInfo.m_shapeCollisionFilterInfo = queryFilterData.m_collisionFilterInfo;

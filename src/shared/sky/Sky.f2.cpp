@@ -21,6 +21,8 @@
 #include "BSHandleRefObject.h"
 #include "BSSoundHandle.h"
 #include "types/TESClimate.h"
+#include "types/Sky.h"
+#include "types/TESWeather.h"
 
 // @f4 0x14064bf20  shared/sky/Sky.cpp:3199
 namespace ns_SkySound_Play {
@@ -62,7 +64,7 @@ void SkySound::Play(float afVol)
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->muteCount > 0 || TES_bLoadingMenuOpen) {
         return;
     }
-    const bool blooped = eSoundType != 3;
+    const bool blooped = eSoundType != TESWeather::WST_THUNDER;
     if (pSoundForm && !BSSoundHandle_IsValid(this)) {
         void* source = pSoundForm ? reinterpret_cast<char*>(pSoundForm) + 0x20 : NULL;
         const uint32_t flags = blooped ? 0x800 : 0;
@@ -1119,7 +1121,7 @@ public:
 
 // src: PC_PDB_2019 0x14064f950
 void Sky::UpdateFog() {
-  if (pCurrentWeather && eMode == 3) {
+  if (pCurrentWeather && eMode == ::Sky::SM_FULL) {
     if (Sky_GetCurrentRoomLightingTemplate(this) || Sky_GetPreviousRoomLightingTemplate(this) || TestFlag(23)) {
       Sky_UpdateFogFromTemplate(this);
     } else {
@@ -2317,7 +2319,7 @@ struct Sky {
 };
 // src: PC_PDB_2019 0x140655280
 void Sky::UpdateEffects() {
-  if (eMode != 3)
+  if (eMode != ::Sky::SM_FULL)
     return;
   if ((uiFlags & 3) > 0) {
     if (spLastReferenceEffect.p) {

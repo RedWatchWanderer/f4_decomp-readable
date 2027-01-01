@@ -65,6 +65,10 @@
 #include "types/ActionInput.h"
 #include "ActorState.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "enums/ACTOR_SOUND_HANDLE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/VOICE_STATE.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140f673a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationEventHandlers_lambda_3917b636_operator_call {
@@ -1216,7 +1220,7 @@ uint8_t AttackWinStartHandler_executeHandler(AttackWinStartHandler* apThis, void
 {
     int equipIndex;
     GetMeleeEquipIndexFromPayload(&equipIndex, arActor);
-    Actor_SetAttackState(arActor, equipIndex, Actor_GetAttackState(arActor, equipIndex) > 8 ? 0xd : 4);
+    Actor_SetAttackState(arActor, equipIndex, Actor_GetAttackState(arActor, equipIndex) > 8 ? ATTACK_STATE_BOW_NEXT_ATTACK : ATTACK_STATE_NEXT_ATTACK);
     return true;
 }
 }   // namespace ns_AttackWinStartHandler_executeHandler
@@ -1292,7 +1296,7 @@ char __fastcall AttackStopHandler_executeHandler(AttackStopHandler *pHandler, Ac
     }
     BGSEquipIndex meleeEquipIndex;
     BGSEquipIndex *pResult = GetMeleeEquipIndexFromPayload(&meleeEquipIndex, arActor, arPayload);
-    Actor_SetAttackState(arActor, pResult->uiIndex, 0);
+    Actor_SetAttackState(arActor, pResult->uiIndex, ATTACK_STATE_NONE);
     return 1;
 }
 }   // namespace ns_AttackStopHandler_executeHandler
@@ -2243,7 +2247,7 @@ bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* arActor)
     {
         if (breturnVal != 0)
         {
-            AIProcess_SetCurrentVoiceState(arActor->pCurrentProcess, 2);
+            AIProcess_SetCurrentVoiceState(arActor->pCurrentProcess, VOICE_START);
         }
         return breturnVal;
     }
@@ -5734,7 +5738,7 @@ public:
 bool AnimationObjectLoadHandler::executeHandler(void* arActor, void* arPayload)
 {
     TESObjectANIO* entry = TESForm_GetFormByEditorID_BSFixedString(arPayload);
-    if (entry && entry->cFormType == 0x56) {
+    if (entry && entry->cFormType == ANIO_ID) {
         uint32_t id;
         void* database = BSTSingletonSDMBase_pinstanceS_AnimationObjects;
         AnimationObjects_QueueAnimationObject(database, TESObjectREFR_GetHandle(arActor, &id), entry);
@@ -5933,7 +5937,7 @@ bool ExecuteHandler(JumpAnimEventHandler* handler, Actor& arActor, const BSFixed
     if (pcon && pcon->GetWorldImpl() && !Actor_IsOnMount(&arActor)) {
         float scale = fJumpHeightMin_uValue_str;
         float fjumpHeight = TESObjectREFR_GetScale(&arActor) * scale;
-        if (hknpCharacterContext_getState(pcon->unk2A0) == 5 && !reinterpret_cast<JumpActorView*>(&arActor)->TestFlag(1)) {
+        if (hknpCharacterContext_getState(pcon->unk2A0) == hknpCharacterState::HK_CHARACTER_USER_STATE_0 && !reinterpret_cast<JumpActorView*>(&arActor)->TestFlag(1)) {
             fjumpHeight *= fJumpSwimmingMult_uValue_str;
         }
         bhkCharacterController_Jump(pcon, fjumpHeight);
@@ -6361,10 +6365,10 @@ bool ExecuteHandler(ReloadStateChangeHandler* handler, Actor& arActor, const BSF
 {
     ReloadActorView* view = reinterpret_cast<ReloadActorView*>(&arActor);
     if (SameReloadTag(arPayload, *BSAnimationGraphEventUtils_QStateEnterPayload())) {
-        ActorState_SetGunState(&view->state, 4, true);
+        ActorState_SetGunState(&view->state, GUN_STATE_RELOADING, true);
         view->state.SetReloadingImpl(true);
     } else if (SameReloadTag(arPayload, *BSAnimationGraphEventUtils_QStateExitPayload())) {
-        ActorState_SetGunState(&view->state, 4, false);
+        ActorState_SetGunState(&view->state, GUN_STATE_RELOADING, false);
         view->state.SetReloadingImpl(false);
     }
     return true;
@@ -8196,7 +8200,7 @@ bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* sel
             TESObjectREFR* target = spattacker;
             if (!target) continue;
             NiRefObject* refObj = &target->refObj;
-            greeter = (target->cFormType == 0x41) ? target : 0;
+            greeter = (target->cFormType == ACHR_ID) ? target : 0;
             if ((_InterlockedDecrement(&refObj->m_uiRefCount) & 0x3ff) == 0)
                 refObj->DeleteThis();
         }
@@ -8408,7 +8412,7 @@ bool StartPCapVoiceHandler::executeHandler(Actor& arActor, const BSFixedString&)
                     BGSSoundOutput* poutput = 0;
                     if (pGreeting->QInfo()->QFlag13() || (pGreeting->QInfo()->QInfo30() && pGreeting->QInfo()->QInfo30()->QFlag13()))
                         poutput = pGreeting->QInfo()->GetSoundOutputModel();
-                    arActor.QCurrentProcess()->StopSoundHandle(static_cast<ACTOR_SOUND_HANDLE>(0));
+                    arActor.QCurrentProcess()->StopSoundHandle(static_cast<ACTOR_SOUND_HANDLE>(ACTOR_SOUND_HANDLE_VOICE));
                     arActor.QCurrentProcess()->PlayVoiceFile(presponse, &arActor, poutput, true);
                 }
             }
@@ -8633,7 +8637,7 @@ char KnockdownHandler_executeHandler(KnockdownHandler* aThis, Actor& arActor, co
     if (Actor_CanKnockDown(&arActor, false))
     {
         AIProcess* currentProcess = arActor.pCurrentProcess;
-        if (currentProcess != nullptr && Actor_GetProcessLevel(&arActor) == 0)
+        if (currentProcess != nullptr && Actor_GetProcessLevel(&arActor) == PROCESS_TYPE_HIGH)
         {
             AIProcess_KnockExplosion(currentProcess, &arActor, &arActor.data.Location, 0.0f);
             void* syncManager = (void*)BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -8773,7 +8777,7 @@ bool KnockdownTargetHandler::executeHandler(Actor& arActor, const BSFixedString&
         if (target->CanKnockDown(false))
         {
             AIProcess* pprocess = target->pCurrentProcess;
-            if (pprocess && Actor_GetProcessLevel(target) == 0)
+            if (pprocess && Actor_GetProcessLevel(target) == PROCESS_TYPE_HIGH)
             {
                 pprocess->KnockExplosion(target, *(const NiPoint3*)((char*)&arActor + 0xd0), fKnockdownTargetMagnitude_uValue_str);
                 BGSSynchronizedAnimationManager* pManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;

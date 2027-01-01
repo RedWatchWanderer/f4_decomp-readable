@@ -26,6 +26,7 @@
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "types/BGSSoundOutput.h"
 #include "enums/TESAudio.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140b81e90  game/interface/menus/HolotapeMenu.cpp:75
 namespace ns_HolotapeDataManager_SetHolotapeData {
@@ -1148,7 +1149,7 @@ public:
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
@@ -1461,7 +1462,7 @@ void HolotapeMenu::GetTextReplaceValue(const char* apStringKey, Scaleform::GFx::
     const TESForm* pForm = GetTextReplaceForm(apStringKey);
     if (pForm)
     {
-        if (pForm->cFormType == 0x0B)
+        if (pForm->cFormType == GLOB_ID)
         {
             apReturnVal->SetNumber(static_cast<const TESGlobal*>(pForm)->fValue);
         }

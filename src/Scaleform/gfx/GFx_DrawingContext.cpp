@@ -6,6 +6,7 @@
 #include "shared/ArrData.h"
 #include "shared/ObjectSlot.h"
 #include "shared/Scaleform_ArrayDataBase_GetCapacity_ButtonActionBase_Object.h"
+#include "types/Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x1422651d0  Scaleform/kernel/SF_RefCount.h:397
 void Scaleform_RefCountImpl_AddRef(void* object);
@@ -142,7 +143,7 @@ DrawingContext* Scaleform_GFx_DrawingContext_ctor(DrawingContext* target,
 
     AllocatedObject* allocated = (AllocatedObject *)(wrapper->allocator->allocate(0xa0, 0));
     if (allocated) {
-        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(allocated, 2);
+        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(allocated, Scaleform::Render::ContextImpl::EntryData::ET_Container);
         allocated->vtable = Scaleform_Render_TreeContainer_NodeData_vftable;
         (&allocated->unk98)[0] = nullptr;
         allocated->unk90 = nullptr;

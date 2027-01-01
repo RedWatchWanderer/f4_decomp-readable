@@ -868,10 +868,10 @@ public:
     {
         switch (eActorStance)
         {
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case STANCE_COVER_VERY_LOW:
+        case STANCE_COVER_LOW:
+        case STANCE_COVER_MID:
+        case STANCE_COVER_HIGH:
             return AttackLocation;
         default:
             return CoverLocation;

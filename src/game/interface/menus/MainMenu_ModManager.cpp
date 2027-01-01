@@ -44,6 +44,8 @@
 #include "enums/BSPlatform_BizInt.h"
 #include "enums/ModManager.h"
 #include "enums/WARNING_TYPES.h"
+#include "enums/BSPlatform_BSUserContent_AbuseType.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x140b5f400  bsmain/BSModelDB.h:365
 namespace ns_MainMenu_ModManager_lambda_3763db3e_ctor {
@@ -3982,7 +3984,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
         if (finder.status == 0) {
             bool done = false;
             while (result == 1 && !done && finder.status == 0) {
-                if (BSSystemDir_NextEntry(&finder, &done) == 0 && !done && (finder.attributes & 0x2a0)) {
+                if (BSSystemDir_NextEntry(&finder, &done) == BSSystemFile::EC_NONE && !done && (finder.attributes & 0x2a0)) {
                     char entryPath[260];
                     FormatTextBuffer(entryPath, sizeof(entryPath), "%s/%s", directory, finder.name);
                     result = MainMenu_ModManager_lambda_9caea990_operator_call(&context, entryPath);
@@ -6246,7 +6248,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -6307,7 +6309,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -6452,7 +6454,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -6513,7 +6515,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -6574,7 +6576,7 @@ int WalkDirectoryEntries(const char* apPath, void* arFunctor, bool abRecurse) {
     if (systemDir.errorCode == 0) {
         bool bcompleted = false;
         while (result == 1 && !bcompleted && systemDir.errorCode == 0) {
-            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == 0 && !bcompleted) {
+            if (BSSystemDir_NextEntry(&systemDir, &bcompleted) == BSSystemFile::EC_NONE && !bcompleted) {
                 uint32_t attrs = systemDir.fileAttributes;
                 if (TestFileAttrBit(attrs, 4) && abRecurse) {
                     if (_stricmp(systemDir.entryName, ".") != 0 && _stricmp(systemDir.entryName, "..") != 0) {
@@ -8564,7 +8566,7 @@ uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
 void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
     if (!(static_cast<uint8_t>(acButtonPressed) != 7)) {
-        ModManager_DoReportMod((arg1 + 16), 0);
+        ModManager_DoReportMod((arg1 + 16), BSPlatform::BSUserContent_AbuseType::UGC_GENERAL_ABUSE);
         return;
     }
     if (!(static_cast<uint8_t>(acButtonPressed) == 8)) {

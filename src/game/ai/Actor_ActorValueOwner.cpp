@@ -69,6 +69,7 @@
 #include "enums/MagicSystem.h"
 #include "types/ActionInput.h"
 #include "types/MagicItem.h"
+#include "enums/ActorValue_AVType.h"
 
 // @f4 0x140df6010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_ActorValueOwner_lambda_3917b636_operator_call {
@@ -2024,7 +2025,7 @@ void Actor::ClearBaseSkillsAndAttributes() {
         ActorValueArray& values = BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues;
         for (auto it = values.begin(), end = values.end(); it != end; ++it) {
             ActorValueInfo* info = *it;
-            if (info && info->eAVType == 2 && !info->HasFlag(1) && !Actor_ActorValueOwner_lambda_2af2606a_operator_call(&visitor, info))
+            if (info && info->eAVType == ActorValue_AVType::SKILL && !info->HasFlag(1) && !Actor_ActorValueOwner_lambda_2af2606a_operator_call(&visitor, info))
                 break;
         }
     }

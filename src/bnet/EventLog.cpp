@@ -9,6 +9,8 @@
 #include <stdarg.h>
 #include <cstdarg>
 #include "shared/CbBase.h"
+#include "enums/bnet_EventLogType.h"
+#include "enums/bnet_Product_BILoggingPlatform.h"
 
 // @f4 0x142607670
 // Returns the short name of a Bethesda.net environment ("dev", "test", "int", "lt", "lt2", "cert", "stg", "prod");
@@ -298,7 +300,7 @@ int bnet_EventLog_GetBILoggingPlatform(Some* self)
         p = bnet_GlobalInfo_GetProduct(self);
         return p->field630;
     }
-    return 1;
+    return bnet::Product_BILoggingPlatform::Windows;
 }
 }   // namespace ns_bnet_EventLog_GetBILoggingPlatform
 
@@ -536,7 +538,7 @@ extern LogEntry bnet_EventLog_DoLogEvent(
 LogEntry bnet_EventLog_LogUserEvent(void* context, bool flag, void* data)
 {
     return bnet_EventLog_DoLogEvent(
-        flag ? 2ULL : 3ULL,
+        flag ? bnet::EventLogType::UserLogin : bnet::EventLogType::UserLogout,
         0,
         bnet_User_GetId(context),
         "",

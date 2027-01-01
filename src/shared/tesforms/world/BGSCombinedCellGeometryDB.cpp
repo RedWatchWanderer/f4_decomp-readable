@@ -61,6 +61,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSResource.h"
 #include "shared/IOTask.h"
+#include "enums/BGSCombinedCellGeometryDB_CDXInfoKey_ResourceType.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x14035bf00  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3025,7 +3028,7 @@ struct Cls_1403606e0 {
 extern "C" bool BSResource_EntryDB_DemandUserCreate_lambda_58464e6e(void* a, Cls_1403606e0** arHandle, void** arCreate)
 {
     void* p = *arHandle;
-    if (p != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(p) == 1) {
+    if (p != nullptr && BSResource_EntryDBBaseUtil_DemandUserCreateAction(p) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         void* r = BGSCombinedCellGeometryDB_LoadTask_CreateData(*arCreate);
         (*arHandle)->unk20 = r;
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(*arHandle);
@@ -3058,7 +3061,7 @@ struct TargetResolver
 // When the target is in state 1, stores the value resolved from the source in it and finishes it.
 bool TargetResolver::BSResource_EntryDB_DemandUserCreate_lambda_8624987c(CachedTarget** arHandle, SourceObject** arCreate)
 {
-    if (*arHandle && BSResource_EntryDBBaseUtil_DemandUserCreateAction(*arHandle) == 1)
+    if (*arHandle && BSResource_EntryDBBaseUtil_DemandUserCreateAction(*arHandle) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD)
     {
         (*arHandle)->resolved = BGSCombinedCellGeometryDB_LoadTask_CreateData(*arCreate);
         BSResource_EntryDBBaseUtil_PostDemandEntryAction(*arHandle);
@@ -10448,7 +10451,7 @@ struct EntryDB {
 void EntryDB::Cancel(RHandle& arHandle) {
     EntryNode* pEntry = arHandle.pEntry;
     if (pEntry) {
-        if (BSResource_EntryDBBaseUtil_TryFailEntryAction(pEntry) == 1) {
+        if (BSResource_EntryDBBaseUtil_TryFailEntryAction(pEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             CancelQueue.Push(pEntry);
         }
         BSResource_RHandleType_operator_assign_Data(&arHandle, 0);
@@ -10598,7 +10601,7 @@ struct TaskQueueOwner
 // Queues the task on the previous frame's queue once it reports state 1.
 void TaskQueueOwner::BSResource_EntryDBBase_CancelEntry_BGSCombinedCellGeometryDB(QueuedTask* apEntry)
 {
-    if (apEntry->BSResource_EntryDBBaseUtil_TryFailEntryAction() == 1)
+    if (apEntry->BSResource_EntryDBBaseUtil_TryFailEntryAction() == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
     {
         FrameTaskQueues& frames = GetFrameQueues();
         unsigned int previous = frames.frame + 3;
@@ -13810,16 +13813,16 @@ int BGSCombinedCellGeometryDB_CDXInfoKey_ExtToType(int aExt)
         return r - 5;
     }
     if (aExt == (int)BSMaterialDB_MaterialIDBGSM_uiExt) {
-        return 1;
+        return BGSCombinedCellGeometryDB::CDXInfoKey_ResourceType::RT_LIGHTING_MATERIAL;
     }
     if (aExt == (int)BSMaterialDB_MaterialIDBGEM_uiExt) {
-        return 2;
+        return BGSCombinedCellGeometryDB::CDXInfoKey_ResourceType::RT_EFFECT_MATERIAL;
     }
     if (aExt == (int)BSModelDB_NifExt_uiExt) {
-        return 5;
+        return BGSCombinedCellGeometryDB::CDXInfoKey_ResourceType::RT_MODEL;
     }
     if (aExt == (int)BSStaticTriShapeDB_ExtC_uiExt) {
-        return 0;
+        return BGSCombinedCellGeometryDB::CDXInfoKey_ResourceType::RT_STATIC_GEOM;
     }
     if (aExt == (int)BSPrecomputedVisibility_BSVisDB_VisID_uiExt) {
         r = 7;
@@ -18417,7 +18420,7 @@ struct Owner
 int Owner::BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_Request(void* arNameID, void* arResult, bool abCreateIfNotExist, int aPriority, void* aArgs)
 {
     int eresult = BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_char(&inner, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (eresult == 6)
+    if (eresult == BSResource::EC_BUSY)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     return eresult;
 }

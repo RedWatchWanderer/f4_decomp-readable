@@ -7,6 +7,14 @@
 class WorkbenchMenuBase : public GameMenuBase
 {
 public:
+    // src: PC_PDB_2019
+    enum HighlightMode
+    {
+        Highlight_ModMenu,
+        Highlight_All,
+        Highlight_World,
+    };
+
     virtual ~WorkbenchMenuBase();
     virtual void OnHideMenu();
     virtual void UpdateMenu();

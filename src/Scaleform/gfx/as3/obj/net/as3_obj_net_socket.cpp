@@ -16,6 +16,8 @@
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_GFx_SharedObjectVisitor.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x1421ba950  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
@@ -17149,7 +17151,7 @@ public:
 class Value {
 public:
     int GetKind() const { return Flags & 0x1f; }
-    bool IsUndefined() const { return GetKind() == 0; }
+    bool IsUndefined() const { return GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kUndefined; }
     bool IsNull() const {
         int kind = GetKind();
         return ((kind >= 12 && kind <= 15) || kind == 10) && value == 0;
@@ -21629,7 +21631,7 @@ void Socket::endianSet(void* unused, const char*** value)
     } else {
         void* worker = subObject->worker;
         Error local;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x5e4, worker);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eInvalidArgumentError, worker);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(worker, result);
         ASStringNode* ref = local.Message;
         if (--ref->RefCount == 0)

@@ -430,7 +430,7 @@ public:
 
 bool PipboyInventoryUtils_IsUnderwear(TESBoundObject* apObj)
 {
-    if (apObj && apObj->cFormType == 0x1d && (apObj->GetFilledSlots() & 0x7c0) != 0)
+    if (apObj && apObj->cFormType == ARMO_ID && (apObj->GetFilledSlots() & 0x7c0) != 0)
         return true;
     return false;
 }
@@ -3947,8 +3947,8 @@ unsigned int PipboyInventoryData_lambda_e99e71c7_operator_call(InventoryTypeCapt
 {
     TESForm* form = arItem->pObject;
     bool empty = false;
-    if (arItem->pObject->cFormType == 0x1D && form != nullptr &&
-        form->cFormType == 0x1D && (form->GetFilledSlots() & 0x7C0) != 0)
+    if (arItem->pObject->cFormType == ARMO_ID && form != nullptr &&
+        form->cFormType == ARMO_ID && (form->GetFilledSlots() & 0x7C0) != 0)
     {
         const BGSKeywordForm* keywords = BGSKeywordForm_GetFormAsKeywordFormConst(arItem->pObject);
         bool hasKeyword = false;
@@ -10570,21 +10570,21 @@ Entry* BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID(Entry* apStart, Entry* apE
 // @f4 0x140c1a5d0  game/interface/PipboyPrimitiveValue.h:234
 unsigned char PipboyPrimitiveValue_int_GetType(void* self)
 {
-    return 3;
+    return PipboyValue::SDT_INT_32;
 }
 
 // @f4 0x140c1a5e0  game/interface/PipboyPrimitiveValue.h:235
 // Returns the constant byte value.
 uint8_t PipboyPrimitiveValue_unsigned_int_GetType()
 {
-    return 4;
+    return PipboyValue::SDT_UINT_32;
 }
 
 // @f4 0x140c1a5f0  game/interface/PipboyPrimitiveValue.h:236
 // Returns the constant byte value.
 uint8_t PipboyPrimitiveValue_float_GetType()
 {
-    return 5;
+    return PipboyValue::SDT_FLOAT;
 }
 
 // @f4 0x140c1a600  game/interface/PipboyPrimitiveValue.h:238
@@ -10592,7 +10592,7 @@ uint8_t PipboyPrimitiveValue_float_GetType()
 // PipboyPrimitiveValue (virtual slot 4): the string primitive's code is 6.
 unsigned char PipboyPrimitiveValue_BSFixedStringCS_GetType()
 {
-    return 6;
+    return PipboyValue::SDT_STRING;
 }
 
 // @f4 0x140c1a610  game/interface/PipboyPrimitiveValue.h:231

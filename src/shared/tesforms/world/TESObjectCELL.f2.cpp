@@ -38,6 +38,7 @@
 #include "types/NiUpdateData.h"
 #include "types/NiCollisionObject.h"
 #include "enums/BSContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1403ad0e0  shared/tesforms/world/TESObjectCELL.cpp:1234
 namespace ns_TESObjectCELL_Load {
@@ -164,7 +165,7 @@ extern bool bAllowPluginPreCalcDataWipe_uValue_str;
 bool TESObjectCELL::Load(TESFile* apFile)
 {
     ContextSave context(0x67);
-    if (TESFile_GetTESForm(apFile) != 0x3f) {
+    if (TESFile_GetTESForm(apFile) != CELL_ID) {
         context.Restore();
         return false;
     }
@@ -973,13 +974,13 @@ bool TESObjectCELL::TESObjectCELL_IsDefault()
     }
     if (sub.GetFullNameLength())
         goto fail;
-    if (ExtraDataList_GetExtraData(extraList, 8))
+    if (ExtraDataList_GetExtraData(extraList, EXTRA_SKYREGION))
         goto fail;
-    if (ExtraDataList_GetExtraData(extraList, 0x56))
+    if (ExtraDataList_GetExtraData(extraList, EXTRA_IMAGESPACE))
         goto fail;
-    if (ExtraDataList_GetExtraData(extraList, 3))
+    if (ExtraDataList_GetExtraData(extraList, EXTRA_WATERTYPE))
         goto fail;
-    if (ExtraDataList_GetExtraData(extraList, 7))
+    if (ExtraDataList_GetExtraData(extraList, EXTRA_CELLMUSICTYPE))
         goto fail;
     return 2147483648.0f <= fWait;
 fail:

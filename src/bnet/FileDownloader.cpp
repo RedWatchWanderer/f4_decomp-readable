@@ -12,6 +12,8 @@
 #include <windows.h>
 #include <winhttp.h>
 #include <memory>
+#include "enums/bnet_BNetError.h"
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x14261f260
 namespace ns_bnet_FileDownloader_ctor {
@@ -753,7 +755,7 @@ void HttpRequest::bnet_FileDownloader_OnReadComplete(uint32_t count)
     }
     else if (pending > 0)
     {
-        bnet_BaseFileDownloader_OnFailure(this, 0x17000000000005ULL);
+        bnet_BaseFileDownloader_OnFailure(this, bnet::FileError);
     }
     else
     {
@@ -985,7 +987,7 @@ void HttpFileRequest::bnet_FileDownloader_Read()
         return;
     }
     if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 2 && bnet_Logger_s_maxDetail >= 1)
-        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(2, L"Reading file: %ls", GetPath());
+        bnet_Logger_Log_bnet_BdkNetworkLogT_wchar_t(bnet::Debug, L"Reading file: %ls", GetPath());
     if (!WinHttpQueryDataAvailable(request, 0))
         SetError(GetLastError());
 }

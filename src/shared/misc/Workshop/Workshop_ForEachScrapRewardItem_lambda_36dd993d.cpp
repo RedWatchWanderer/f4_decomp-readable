@@ -88,7 +88,7 @@ extern TESForm* TESForm_GetFormByNumericID(unsigned aiSearchID);
 extern TESBoundObject* TESObjectREFR_GetOriginalObjectReference(const TESObjectREFR* self);
 
 static inline TESBoundObject* BaseObject(const TESObjectREFR& ref) {
-    const TESObjectREFR* actor = ref.cFormType == 0x41 ? &ref : 0;
+    const TESObjectREFR* actor = ref.cFormType == ACHR_ID ? &ref : 0;
     return actor ? TESObjectREFR_GetOriginalObjectReference(&ref) : ref.data.pObjectReference;
 }
 static inline FormEntry* Find(unsigned id, FormEntry* const& entries, const unsigned& capacity,
@@ -174,7 +174,7 @@ void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnor
     {
         // The lower bound and recipe hash occupy the same word on separate paths.
         unsigned minimumOrCRC = 0;
-        if (pbase && pbase->cFormType == 0x23) {
+        if (pbase && pbase->cFormType == MISC_ID) {
             Components* items = static_cast<TESObjectMISC*>(pbase)->components;
             if (items) {
                 Component* item = Begin(*items);
@@ -190,7 +190,7 @@ void ForEachScrapRewardItem<ScrapReward>(const TESObjectREFR& arRef, bool aIgnor
             if (!Lookup(id, Workshop_ScrappableItemsMap_pTable, Workshop_ScrappableItemsMap_uiSize, Workshop_ScrappableItemsMap_pTerminator, recipeID, minimumOrCRC))
                 Lookup(id, Workshop_BuildableItemsMap_pTable, Workshop_BuildableItemsMap_uiSize, Workshop_BuildableItemsMap_pTerminator, recipeID, minimumOrCRC);
             TESForm* form = recipeID ? TESForm_GetFormByNumericID(recipeID) : 0;
-            BGSConstructibleObject* recipe = form && form->cFormType == 0x8f ?
+            BGSConstructibleObject* recipe = form && form->cFormType == COBJ_ID ?
                 static_cast<BGSConstructibleObject*>(form) : 0;
             if (!recipe && !aIgnoreMods && IsInventoryItem(arRef)) {
                 recipe = BGSConstructibleObject::FindRecipe(pbase);

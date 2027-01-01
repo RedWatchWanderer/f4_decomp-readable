@@ -17,6 +17,7 @@
 #include "shared/ScatterEntry.h"
 #include "enums/BSCRC32.h"
 #include "enums/OBJECT_TYPE.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1404b2e30  shared/tesforms/gameplay/BGSMaterialType.cpp:35
 namespace ns_BGSMaterialType_ctor {
@@ -60,7 +61,7 @@ extern "C" BGSMaterialType* BGSMaterialType_ctor(BGSMaterialType* self)
     self->MaterialColor_b = NiColor_WHITE_b;
     self->fBuoyancy = 0x3f800000U;
     self->uiFlags = 0;
-    self->cFormType = 0x66;
+    self->cFormType = MATT_ID;
     return self;
 }
 }   // namespace ns_BGSMaterialType_ctor
@@ -593,7 +594,7 @@ void BGSMaterialType::InitItemImpl()
                 uitempint = (uint32_t)(uintptr_t)pParentType;
                 AddCompileIndex(uitempint, GetFile(-1));
                 TESForm* pform = GetFormByNumericID(uitempint);
-                if (pform && pform->cFormType == 0x66)
+                if (pform && pform->cFormType == MATT_ID)
                     pParentType = static_cast<BGSMaterialType*>(pform);
                 else
                     pParentType = 0;
@@ -602,7 +603,7 @@ void BGSMaterialType::InitItemImpl()
                 uitempint = (uint32_t)(uintptr_t)pHavokImpactDataSet;
                 AddCompileIndex(uitempint, GetFile(-1));
                 TESForm* pform = GetFormByNumericID(uitempint);
-                if (pform && pform->cFormType == 0x68)
+                if (pform && pform->cFormType == IPDS_ID)
                     pHavokImpactDataSet = static_cast<BGSImpactDataSet*>(pform);
                 else
                     pHavokImpactDataSet = 0;
@@ -1533,7 +1534,7 @@ enum class ENUM_FORM_ID;
 // src: BGSMaterialType factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSMaterialTypeFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x66);
+    return static_cast<ENUM_FORM_ID>(MATT_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialType_102_GetFormID
 

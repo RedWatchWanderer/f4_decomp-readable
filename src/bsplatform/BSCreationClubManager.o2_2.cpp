@@ -218,12 +218,12 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
                             BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                             return eresult;
                         }
-                        return 2;
+                        return BSPlatform::BNET_INVALID_REQUEST_ID;
                     }
                 }
             }
         }
-        return 7;
+        return BSPlatform::BNET_NOT_LOGGED_IN;
     }
     catch (...)
     {
@@ -2418,12 +2418,12 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
                             BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                             return eresult;
                         }
-                        return 2;
+                        return BSPlatform::BNET_INVALID_REQUEST_ID;
                     }
                 }
             }
         }
-        return 7;
+        return BSPlatform::BNET_NOT_LOGGED_IN;
     }
     catch (...)
     {
@@ -2468,12 +2468,12 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
                             BSPlatform_BSBethesdaPlatform_FlushRequest(*(__int64*)self, uirequestId);
                             return eresult;
                         }
-                        return 2;
+                        return BSPlatform::BNET_INVALID_REQUEST_ID;
                     }
                 }
             }
         }
-        return 7;
+        return BSPlatform::BNET_NOT_LOGGED_IN;
     }
     catch (...)
     {
@@ -3167,7 +3167,7 @@ void BSCreationClubManager::OnGetWalletBalance(uint64_t aOperationId, Pending** 
         if (prequest) {
             int eresult = BSPlatform_GetBNetResult(aeErrorCode);
             int ibalance = 0;
-            if (eresult == 0 && *aupResult)
+            if (eresult == ::BSPlatform::BNET_SUCCESS && *aupResult)
                 ibalance = (*aupResult)->code;
             if (prequest->callback)
                 prequest->callback((BSPlatform::BNetResult)eresult, aOperationId, ibalance);

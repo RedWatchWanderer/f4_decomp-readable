@@ -2448,7 +2448,7 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
         if (pmodelFG) {
             char strgenderMorph[4096];
             TESRace *race = apNPC->race;
-            const char *gender = apNPC->GetSex() == 0 ? "Male" : "Female";
+            const char *gender = apNPC->GetSex() == SEX_MALE ? "Male" : "Female";
             BSsprintf(strgenderMorph, sizeof(strgenderMorph), "%s%s", race->GetFormEditorID(), gender);
             BSFixedString sgenderMorphName(strgenderMorph);
             pmodelFG->ApplyMorphToNewMesh(sgenderMorphName, &apHeadPart->MorphsA[2], spshape, 1.0f);

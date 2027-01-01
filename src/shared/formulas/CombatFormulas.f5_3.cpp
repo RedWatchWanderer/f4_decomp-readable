@@ -6,6 +6,7 @@
 #include "ActorValue.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140660e70  shared/formulas/CombatFormulas.cpp:2183
 extern SettingT<GameSettingCollection> fVATSChanceArmConditionBase;
@@ -283,7 +284,7 @@ float CombatFormulas::GetVATSChanceToHit(TESObjectREFR& arTarget, BGSObjectInsta
     }
     else
     {
-        Actor* pTargetActor = arTarget.cFormType == 65 ? static_cast<Actor*>(&arTarget) : 0;
+        Actor* pTargetActor = arTarget.cFormType == ACHR_ID ? static_cast<Actor*>(&arTarget) : 0;
         float vatsMeleeMaxDistance = fVATSMeleeMaxDistance.uValue.f;
         BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(151), pPlayer_2, &aWeapon, &vatsMeleeMaxDistance);
         if ((pTargetActor && (pTargetActor->kActorState.GetMoveModeBits(0x400) ||

@@ -68,6 +68,8 @@
 #include "types/CombatPathingGoalPolicyDistract.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "enums/BSCRC32.h"
+#include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x14112aff0  game/ai/combat/CombatPathBuilder.inl:229
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel {
@@ -6488,16 +6490,16 @@ struct Cls_58 {
 
 extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyFlank* self)
 {
-    uint32_t eresult = 0;
+    uint32_t eresult = CombatPathingGoalPolicy::NONE;
     void* p = self->spTargetLocationSearch;
     if (p != nullptr) {
         if (static_cast<Cls_aux*>(p)->field68 == 3) {
-            eresult = 1;
+            eresult = CombatPathingGoalPolicy::GOAL;
         }
     } else {
-        eresult = CombatPathingGoalPolicyFindTargetLocation_IsGoal(self) ? 1U : 0U;
+        eresult = CombatPathingGoalPolicyFindTargetLocation_IsGoal(self) ? CombatPathingGoalPolicy::GOAL : CombatPathingGoalPolicy::NONE;
     }
-    if (eresult == 1) {
+    if (eresult == CombatPathingGoalPolicy::GOAL) {
         Cls_vt* vt = static_cast<Cls_vt*>(self->pSearch);
         Cls_58* r = static_cast<Cls_58*>(self->spSearchData);
         Cls_118* q = static_cast<Cls_118*>(vt->ptr118);
@@ -6663,7 +6665,7 @@ public:
         CombatPathingGoalPolicy::RESULT eResult = CombatPathingGoalPolicy::RESULT_NONE;
         if (pFlankTarget)
         {
-            if (pFlankTarget->eState == 3)
+            if (pFlankTarget->eState == ::CombatTargetLocationSearch::SUCCESS)
                 eResult = CombatPathingGoalPolicy::RESULT_GOAL;
         }
         else
@@ -6805,7 +6807,7 @@ public:
         CombatPathingGoalPolicy::RESULT eResult = CombatPathingGoalPolicy::RESULT_NONE;
         if (pFlankTarget)
         {
-            if (pFlankTarget->eState == 3)
+            if (pFlankTarget->eState == ::CombatTargetLocationSearch::SUCCESS)
                 eResult = CombatPathingGoalPolicy::RESULT_GOAL;
         }
         else
@@ -10801,7 +10803,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_65d78d84(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_65d78d84(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -11060,7 +11062,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_65d78d84(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_65d78d84(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -12641,10 +12643,10 @@ void CombatPathT_UpdateDestination_CombatBehaviorFlankingMovement(Object* object
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -12668,10 +12670,10 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPath_CombatPat
     int eresult = CombatPathDestinationRef_Update(&object->unknown0d0, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -12702,7 +12704,7 @@ void Stand::CombatPathT_UpdateDestination_CombatBehaviorFlankingMovement_2()
 {
     switch (GetMode()) {
     case 1:
-        CombatPath_SetState(6);
+        CombatPath_SetState(CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart();

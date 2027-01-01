@@ -131,6 +131,13 @@
 #include "enums/RACE_SIZE.h"
 #include "types/hknpCharacterState.h"
 #include "types/MovementControllerNPC.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/LeveledListAllBelowForce.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PSDAYOFWEEK.h"
+#include "enums/RESET_3D_FLAGS.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140da6680  game/ai/Actor.cpp:34087
 namespace ns_Actor_HasPerkEntries {
@@ -2051,7 +2058,7 @@ void Actor_SoundFileCallBack(Owner_140da99e0* apContext, bool abSucceeded)
     Actor* object = TESForm_GetFormByNumericID(apContext);
     if (object == 0)
         return;
-    Actor* pactor = object->cFormType == 0x41 ? object : 0;
+    Actor* pactor = object->cFormType == ACHR_ID ? object : 0;
     if (pactor == 0)
         return;
     uint8_t flagBit = (uint8_t)(pactor->flags >> 28);
@@ -2166,7 +2173,7 @@ void Actor::RememberPackageStartLocation()
             }
             else
             {
-                if (!package->pLocation || package->pLocation->GetLocType() != 2)
+                if (!package->pLocation || package->pLocation->GetLocType() != PLT_CURRLOC)
                     return;
             }
             TESObjectCELL* cell = pParentCell;
@@ -2413,7 +2420,7 @@ bool Actor::RequestLOS(Actor* apTarget, uint32_t aePriority)
     LookupRecord* record;
     if (!(apTarget != 0
           && (owner = pCurrentProcess) != 0
-          && owner->ucProcessLevel == 0
+          && owner->ucProcessLevel == PROCESS_TYPE_HIGH
           && (record = (LookupRecord*)AIProcess_CreateActorKnowledge(owner, this, apTarget)) != 0
           && (record = ActorKnowledge_RequestDetectionState(record, aePriority)) != 0))
         return false;
@@ -4591,7 +4598,7 @@ bool Actor::RequestRotate(float afTargetAngle, float afAngleTolerance)
 		uint32_t sitSleepState = (actorState >> 14) & 7;
 		if (sitSleepState == 0 || sitSleepState == 3)
 		{
-			if (GetProcessLevel() != 0 || !process->GetPathLookAtTarget())
+			if (GetProcessLevel() != PROCESS_TYPE_HIGH || !process->GetPathLookAtTarget())
 			{
 				result = GetCurrentActorMover()->RequestRotateActor(afTargetAngle, afAngleTolerance);
 			}
@@ -4657,7 +4664,7 @@ bool Actor::RequestRotate(const NiPoint3& aTargetPoint, void* arRequest, float a
         // Only when not flying or hovering.
         uint32_t state = actorState.flyState;
         if (state == 0 || state == 3) {
-            if (GetProcessLevel() != 0 || currentProcess->AIProcess_GetPathLookAtTarget().handle == 0)
+            if (GetProcessLevel() != PROCESS_TYPE_HIGH || currentProcess->AIProcess_GetPathLookAtTarget().handle == 0)
                 result = Actor_GetCurrentActorMover()->ActorMover_RequestRotateActor_BSTSmartPointer(aTargetPoint, arRequest, afAngleTolerance);
         }
     }
@@ -6242,7 +6249,7 @@ uint32_t Actor::Actor_GetCurrentMovementType()
         return BGSMovementType::FLY;
     if (actorState.ActorState_DoGetMoveModeBits(0x400))
         return BGSMovementType::SWIM;
-    if (state.GetSitSleepState() == 1)
+    if (state.GetSitSleepState() == SIT_SLEEP_WANT_TO_SIT)
         result = 3;
     return result;
 }
@@ -7108,7 +7115,7 @@ int Actor::OnMovementBlocked()
     if (state != 0) {
         int f = state->ucProcessLevel;
         if (f == 0) Actor_InitiateMovementBlockedPackage(this);
-        return (f == 0) ? (f | 1) : 1;
+        return (f == 0) ? (f | 1) : BSContainer::Continue;
     }
     return BSContainer::Continue;
 }
@@ -7330,7 +7337,7 @@ void BSTEventSource_MovementMessageUpdateRequestImmediate_Notify(char*);
 uint32_t Actor_OnUpdateRequestImmediate(char* self)
 {
     BSTEventSource_MovementMessageUpdateRequestImmediate_Notify((self + 0x170));
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140db1f10  game/ai/Actor.cpp:32696
@@ -7390,7 +7397,7 @@ uint32_t Actor_OnJump(void* self, char* arJumpMessage, void* arg2, void* arg3)
 {
     float value1 = *reinterpret_cast<float*>((arJumpMessage + 0x18));
     Actor_Jump(self, value1, arg2, arg3);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140db22d0  game/ai/Actor.cpp:32781
@@ -7449,7 +7456,7 @@ int Actor::OnApproachDoor(MovementMessageApproachingDoor* arApproachingDoor)
         {
             if (pCurrentProcess != 0)
             {
-                if (value->GetApproachDistance(arApproachingDoor) > 0.0f && (AIProcess_GetFadeState(pCurrentProcess, 0.0f)) == 0)
+                if (value->GetApproachDistance(arApproachingDoor) > 0.0f && (AIProcess_GetFadeState(pCurrentProcess, 0.0f)) == ::AIProcess::FADE_NORMAL)
                 {
                     AIProcess_FadeOut(pCurrentProcess, this, 0, 0);
                     AIProcess_SetApproachingAutoTeleportDoor(pCurrentProcess, 1);
@@ -8272,7 +8279,7 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
             L_11a: ;
             AIProcess_Set3DUpdateFlag(pCurrentProcess, (auiAdditionalFlags | 0x17) & ~auiExcludeFlags);
             AIProcess_Update3dModel(pCurrentProcess, this, 0);
-            if (pCurrentProcess->ucProcessLevel == 0)
+            if (pCurrentProcess->ucProcessLevel == PROCESS_TYPE_HIGH)
             {
                 AIProcess_SetActorHeight(pCurrentProcess, 0.0f);
             }
@@ -8312,7 +8319,7 @@ struct Actor
 
 bool Actor::Actor_IsInvisible()
 {
-    if (ucFlags & 2)
+    if (ucFlags & MagicTarget::MTF_INVISIBLE)
     {
         Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
         if (evaluator.GetActorValue(data->key) >= 100.0f)
@@ -9388,7 +9395,7 @@ bool Actor::Actor_CanUseMount()
         bool found;
         {
             BSAutoWriteLock guard(&d->ExtraRWLock);
-            found = d->ExtraData.BaseExtraList_HasExtra(0xA9);
+            found = d->ExtraData.BaseExtraList_HasExtra(EXTRA_ACTOR_INTERACTION);
         }
         if (!found)
             return true;
@@ -10276,7 +10283,7 @@ void Actor::SwitchRace(TESRace* apRace, bool abTemporary, bool abCastPermanentMa
                 m488 |= 1;
                 if (pnpc->m1b0.InitializeData(apRace) != 0)
                 {
-                    AIProcess_Set3DUpdateFlag(pCurrentProcess, 0x24);
+                    AIProcess_Set3DUpdateFlag(pCurrentProcess, RESET_HEAD | RESET_SKELETON);
                     ActorState_Revert((uint8_t*)this + 0x128, 0);
                     if (this == (Actor*)TESObjectREFR_pPlayerRefr)
                     {
@@ -10336,7 +10343,7 @@ extern "C" void Actor_SetHasChargenSkeleton(Actor* self, bool abChargen, bool ab
     if (target == nullptr) {
         return;
     }
-    AIProcess_Set3DUpdateFlag(target, 0x37);
+    AIProcess_Set3DUpdateFlag(target, RESET_MODEL | RESET_SKIN | RESET_HEAD | RESET_SCALE | RESET_SKELETON);
 }
 }   // namespace ns_Actor_SetHasChargenSkeleton
 
@@ -13463,7 +13470,7 @@ void Actor::FindMissedPackages(BSScrapArray<TESPackage *> &arInput,
            schedule->PSData.eMonth > aStartDate.iMonth) ||
           (schedule->PSData.cDate &&
            schedule->PSData.cDate > aStartDate.iDay) ||
-          (schedule->PSData.eDayOfWeek != -1 &&
+          (schedule->PSData.eDayOfWeek != PSD_NONE &&
            schedule->PSData.eDayOfWeek > aeDay) ||
           (schedule->PSData.cHour != -1 &&
            schedule->GetPackageStartTime() > aStartDate.iHour))
@@ -14656,7 +14663,7 @@ bool Actor::GetAnimationCanBeInterpolated() const {
   if (!Main_WorldRootCamera())
     return false;
   TESObjectCELL *pCell = pPlayer_2->pParentCell;
-  if (!pCell || pCell->cCellState != 8)
+  if (!pCell || pCell->cCellState != TESObjectCELL::CS_ATTACHED)
     return false;
   NiCamera *pCamera = Main_WorldRootCamera();
   float fDX = pCamera->kWorldTranslate.x - data.Location.x;
@@ -15488,10 +15495,10 @@ uint32_t Actor_ProcessEvent_BSMovementDataChangedEvent(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x1c8);
     if (value1 == 0) {
-        return 0;
+        return Continue;
     }
     AIProcess_QueueUpdateMovmentTypeCache(value1, 1);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140dbd6f0  game/ai/Actor.cpp:8230
@@ -15517,12 +15524,12 @@ uint32_t Actor_ProcessEvent_BSSubGraphActivationUpdate(char* self, char* arEvent
         uint8_t value2 = *((arEventC + 0x8));
         if (value2 != 0) {
             AIProcess_ActivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
-            return 0;
+            return Continue;
         }
         AIProcess_DeactivateSubGraphIdleManagerRoot(value1, (self - 0x148), arEventC);
-        return 0;
+        return Continue;
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140dbe7b0  game/ai/Actor.cpp:33846
@@ -16171,7 +16178,7 @@ float Actor::GetMaxHeadTrackDistance() const
         if (tracker->vtbl->Check(tracker, pkeywordDog, instance))
             return fAIMaxHeadTrackDistanceFar_uValue_str;
     }
-    if (actorData->Data_eRaceSize == 3)
+    if (actorData->Data_eRaceSize == RACE_SIZE_EXTRA_LARGE)
         return fAIMaxLargeCreatureHeadTrackDistance_uValue_str;
     return fAIMaxHeadTrackDistance_uValue_str;
 }
@@ -18224,7 +18231,7 @@ public:
 //@@BODY
 bool Actor::ShouldSaveAnimationOnSaving() const
 {
-    return eModelState == 2 && Value() == 0;
+    return eModelState == MODEL_STATE_LOADED && Value() == 0;
 }
 }   // namespace ns_Actor_ShouldSaveAnimationOnSaving
 
@@ -18336,7 +18343,7 @@ bool Actor_GetBehaviorRootNameReplacement(Actor* actor, void* arRootNameReplacem
     {
         ExtraDataList* extra = actor->spExtraList;
         ActorExtraAutoLock locker(extra->lock);
-        pextraArmor = BaseExtraList_GetExtraData(extra->data, 0xbb);
+        pextraArmor = BaseExtraList_GetExtraData(extra->data, EXTRA_POWER_ARMOR);
     }
     if (pextraArmor && pextraArmor->target) {
         TESNPC_GetRootBehaviorGraphName_TESRace(pextraArmor->target, Actor_GetAnimationSex(actor), arRootNameReplacement, 0);
@@ -18407,7 +18414,7 @@ public:
 // src: PC_PDB_2019 0x140dc55c0
 void Actor::CancelTeleportPathFadeOut()
 {
-    if (GetProcessLevel() == 0 &&
+    if (GetProcessLevel() == PROCESS_TYPE_HIGH &&
         pCurrentProcess->GetFadeState() == AIProcess::FADE_STATE_NORMAL &&
         HasOptionalByteAt10Offset57F((const uint8_t* const*)pCurrentProcess))
     {
@@ -20020,7 +20027,7 @@ bool AddLevItemToActor(TESLevItem* apItem, Actor& arActor) {
     bool added = false;
     if (apItem) {
         CalcedObjectArray calcobjA;
-        TESLeveledList_CalculateCurrentFormList(&apItem->leveledList, TESActorBaseData_GetLevel(&arActor.baseForm->actorData), 1, calcobjA, 0, true, 0, 0);
+        TESLeveledList_CalculateCurrentFormList(&apItem->leveledList, TESActorBaseData_GetLevel(&arActor.baseForm->actorData), 1, calcobjA, DEFAULT, true, 0, 0);
         for (uint32_t index = 0; index < calcobjA.base.size; ++index) {
             TESBoundObject* form = calcobjA[index].pForm;
             if (form && form->vtable->IsBoundObject(form)) {

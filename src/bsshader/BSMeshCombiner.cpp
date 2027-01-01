@@ -1184,14 +1184,14 @@ int BSMeshCombiner_lambda_3b1d1956_operator_call(void* visitor, Leaf* leaf);
 // Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
 int BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(NiAVObject* apAVObject, void* visitor)
 {
-    int econtrol = 0;
+    int econtrol = BSVisit::Continue;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             econtrol = BSMeshCombiner_lambda_3b1d1956_operator_call(visitor, pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (econtrol == 1)
+                if (econtrol == BSVisit::Stop)
                     break;
                 NiAVObject* child = pnode->children[i];
                 econtrol = BSVisit_TraverseScenegraphGeometries_lambda_3b1d1956(child, visitor);

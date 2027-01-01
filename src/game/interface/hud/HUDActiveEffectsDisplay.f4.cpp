@@ -15,6 +15,7 @@
 #include "types/BSGFxShaderFXTarget.h"
 #include "types/ApplyColorUpdateEvent.h"
 #include "types/PlayerActiveEffectIconsEvent.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a06c00  game/interface/hud/HUDActiveEffectsDisplay.cpp:42
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -39,7 +40,7 @@ public:
       pObjectInterface->ObjectRelease(this, mValue);
       pObjectInterface = 0;
     }
-    Type = 0;
+    Type = ::Scaleform::GFx::Value::VT_Undefined;
   }
 };
 } // namespace GFx

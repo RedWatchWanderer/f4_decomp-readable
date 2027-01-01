@@ -835,6 +835,7 @@ public:
 #include "BSFixedString.h"
 #include "Setting.h"
 #include <DirectXMath.h>
+#include "types/hknpCollisionQueryType.h"
 
 // src: PDB 1.10.155 (the collision layers this function names)
 enum COL_LAYER
@@ -871,7 +872,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e+38f;
@@ -1185,7 +1186,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
     __declspec(align(16)) NiPoint3A offset;
     CalcCameraShotDirection(offset, this, apTarget, afAngle);
 
-    Actor* ptargetActor = apTarget->cFormType == 0x41 ? static_cast<Actor*>(apTarget) : 0;
+    Actor* ptargetActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor*>(apTarget) : 0;
     AIProcess* ptargetProcess = ptargetActor ? ptargetActor->GetCurrentProcess() : 0;
     NiAVObject* pheadNode = ptargetProcess ? ptargetProcess->GetHeadNode() : 0;
     const __declspec(align(16)) NiPoint3A targetPos = pheadNode ? pheadNode->m_kWorld.m_Translate : apTarget->Get3D()->m_kWorldBound.m_kCenter;
@@ -1230,7 +1231,7 @@ float Actor::GetVATSTargetVisible(TESObjectREFR* apTarget, float afAngle)
                         float fhitFraction = pd.GetHitFraction(point);
                         if (fhitFraction > 0.85f)
                             bblocked = false;
-                        Actor* phitActor = sphitRef ? (sphitRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sphitRef)) : 0) : 0;
+                        Actor* phitActor = sphitRef ? (sphitRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sphitRef)) : 0) : 0;
                         if (phitActor && LengthA(SubtractPoints(toPos, fromPos)) * fhitFraction > 256.0f)
                             bblocked = false;
                     }

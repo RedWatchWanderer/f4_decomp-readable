@@ -14,6 +14,19 @@ struct hkSubString;
 class hkXmlStreamParser : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum Token
+    {
+        TOKEN_QBLOCK,
+        TOKEN_BLOCK_START,
+        TOKEN_BLOCK_START_END,
+        TOKEN_BLOCK_END,
+        TOKEN_TEXT,
+        TOKEN_WHITESPACE,
+        TOKEN_ERROR,
+        TOKEN_EOF,
+    };
+
     virtual ~hkXmlStreamParser();
     int advance();
     hkSubString getBlockName() const;

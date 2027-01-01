@@ -1,4 +1,5 @@
 #include "BSSpinLock.h"
+#include "enums/BSContainer.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
@@ -192,7 +193,7 @@ void BSAudioManager::ProcessMessages() {
     BSGameSound **entry = node->entries;
     SoundNode **child = node->children;
     do {
-      if (*child && BSTBTreePolicy_IterateNode_BSGameSound(*child, visitor) != 1)
+      if (*child && BSTBTreePolicy_IterateNode_BSGameSound(*child, visitor) != BSContainer::Continue)
         goto finishedRefresh; // A stopped visitor skips the last child but still releases the tree.
       (*entry)->SetVolume((*entry)->fCurrentVolume);
       ++entry;

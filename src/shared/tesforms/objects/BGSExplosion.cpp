@@ -14,6 +14,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1402eca60  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSExplosion_lambda_3917b636_operator_call {
@@ -397,7 +398,7 @@ public:
 // src: RTTI (BGSExplosion vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool BGSExplosion::Load(TESFile* apFile)
 {
-    if (apFile->TESFile_GetTESForm() != 0x5a)
+    if (apFile->TESFile_GetTESForm() != EXPL_ID)
         return false;
     ClearData();
     TESForm_LoadForm(apFile);
@@ -1197,7 +1198,7 @@ enum class ENUM_FORM_ID;
 // src: BGSExplosion factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSExplosionFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x5a);
+    return static_cast<ENUM_FORM_ID>(EXPL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSExplosion_90_GetFormID
 
@@ -1233,7 +1234,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSExplosion factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSExplosionFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSExplosion_90_34_6_GetObjectCategory
 

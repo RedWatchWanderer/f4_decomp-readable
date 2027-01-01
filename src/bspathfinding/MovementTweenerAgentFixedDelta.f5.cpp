@@ -4,6 +4,7 @@
 #include "shared/MovementAgent.h"
 #include "shared/IMovementSetCorrectionData.h"
 #include "shared/IMovementQueryTweenerState.h"
+#include "enums/SPLINE_TYPE.h"
 
 // @f4 0x1424f83e0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:192
 struct NiPoint3 {
@@ -39,7 +40,7 @@ struct BSSpline {
     BSSpline() {
         BSTArrayHeapAllocator_ctor(&ControlPoints);
         BSTArrayBase_ctor(&ControlPoints);
-        eSplineType = 1;
+        eSplineType = SPLINE_TYPE_HERMITE;
         memcpy(fBasisMatrix, MatHermite_MovementTweenerAgentFixedDelta, sizeof(fBasisMatrix));
     }
     ~BSSpline() {

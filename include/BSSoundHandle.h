@@ -15,6 +15,15 @@ class NiPoint3;
 class BSIAudioEffectChain;
 class BSSoundHandle {
 public:
+    // src: PC_PDB_2019
+    enum LOOP_TYPE
+    {
+        LT_NONE,
+        LT_WHOLE_FILE,
+        LT_ENV_FAST,
+        LT_ENV_SLOW,
+    };
+
 #if defined(BSSOUNDHANDLE_SPECIAL_MEMBERS)
     BSSoundHandle() : iSoundID(0xffffffff), bAssumeSuccess(false), eState(0) {}
 #endif

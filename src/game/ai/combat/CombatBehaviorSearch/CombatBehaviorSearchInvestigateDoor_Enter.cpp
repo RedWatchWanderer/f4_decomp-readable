@@ -149,6 +149,7 @@ public:
 };
 
 #include "Modifiers.h"
+#include "enums/PROCESS_TYPE.h"
 
 class AIProcess;
 struct ActorCPMEvent;
@@ -657,7 +658,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter()
     if (!pRace->kData.QFlag(20))
     {
         CombatGroup* pcombatGroup = CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatGroup;
-        bool bhighProcess = Actor_GetProcessLevel(pAttacker) == 0;
+        bool bhighProcess = Actor_GetProcessLevel(pAttacker) == PROCESS_TYPE_HIGH;
         TESObjectREFR* pdoor = pcombatGroup->FindSearchDoor(pAttacker, bhighProcess ? fCombatSearchDoorDistance.uValue.f : fCombatSearchDoorDistanceLow.uValue.f);
         if (pdoor)
         {

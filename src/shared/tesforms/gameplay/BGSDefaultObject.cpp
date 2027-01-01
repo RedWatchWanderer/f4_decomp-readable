@@ -8,6 +8,8 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "types/BGSDefaultObject.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402d1fa0  shared/tesforms/gameplay/BGSDefaultObject.cpp:117
 namespace ns_BGSDefaultObject_InitItemImpl {
@@ -373,7 +375,7 @@ const char* GetDefaultObjectFactoryFormName(const IFormFactory*)
 // Returns the constant 4.
 int DefaultObjectFormFactory_GetObjectCategory()
 {
-    return 4;
+    return CATEGORY_MISC;
 }
 
 // @f4 0x1402d24a0  shared/tesforms/gameplay/BGSDefaultObject.cpp:38
@@ -391,7 +393,7 @@ const char* GetDefaultObjectFactoryObjectName(const IFormFactory*)
 // Returns the fixed state value 107.
 int DefaultObjectFormFactory_GetObjectType()
 {
-    return 107;
+    return OBJECT_DEFAULTOBJECT;
 }
 
 // @f4 0x1402d24c0  bscore/BSTArray.inl:1478

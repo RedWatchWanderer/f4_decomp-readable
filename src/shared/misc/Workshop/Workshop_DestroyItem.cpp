@@ -142,7 +142,7 @@ namespace Workshop
         RefrSmartPointer spworkshopContainer;
         if (spworkshop)
         {
-            if (((const TESForm*)spworkshop->data.pObjectReference)->cFormType == 0x1f)
+            if (((const TESForm*)spworkshop->data.pObjectReference)->cFormType == CONT_ID)
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(static_cast<TESObjectREFRCalls*>((TESObjectREFR*)spworkshop)->TESObjectREFR_GetHandle(), spworkshopContainer);
             else
                 spworkshopContainer = TESObjectREFR_GetLinkedRef(spworkshop, Workshop_WorkshopContainerLinkKeyword_pForm);

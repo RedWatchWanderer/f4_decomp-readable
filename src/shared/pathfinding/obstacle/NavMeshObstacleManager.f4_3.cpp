@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "types/BSNavmeshInfo.h"
 #include "types/BSNavmesh.h"
+#include "enums/OBSTACLE_TASK_TYPE.h"
 
 // @f4 0x14075a7f0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:688
 namespace ns_NavMeshObstacleManager_UpdateObstacle {
@@ -162,7 +163,7 @@ void NavMeshObstacleManager::UpdateObstacle(
   if (spObstacle->bActive) {
     for (unsigned i = 0; i < spObstacle->Navmeshes.size; ++i)
       ObstacleTaskData_AddOperation(NavMeshObstacleManager_GetTaskForNavMesh(this, spObstacle->Navmeshes[i]), spObstacle,
-                    33);
+                    OBSTACLE_TASK_TYPE_REMOVE_OBSTACLE_FOR_UPDATE);
     spObstacle->Navmeshes.clearAndFree();
   }
   NavMeshObstacleManager_UpdateObstacleData(spObstacle.ptr);
@@ -179,7 +180,7 @@ void NavMeshObstacleManager::UpdateObstacle(
     for (MeshArray::Iterator it = navmeshes.begin(), end = navmeshes.end();
          it != end; ++it) {
       BSTSmartPointer<NavMesh> mesh(*it);
-      ObstacleTaskData_AddOperation(NavMeshObstacleManager_GetTaskForNavMesh(this, mesh->info()), spObstacle, 17);
+      ObstacleTaskData_AddOperation(NavMeshObstacleManager_GetTaskForNavMesh(this, mesh->info()), spObstacle, OBSTACLE_TASK_TYPE_ADD_OBSTACLE_FOR_UPDATE);
       spObstacle->Navmeshes.addUnique(mesh->info());
     }
   }

@@ -1875,7 +1875,7 @@ bool HAL::BeginScene()
     }
     f220 = 0x14;
     f226 = 0;
-    applyBlendMode(static_cast<BlendMode>(0), false, false);
+    applyBlendMode(static_cast<BlendMode>(::Scaleform::Render::Blend_None), false, false);
     v_148(true);
     f228 = 0;
     f22c = -1;

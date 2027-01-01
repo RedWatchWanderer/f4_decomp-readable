@@ -1414,7 +1414,7 @@ void hknpPhysicsSystem::createConstraints(hknpWorld* world, hkUint32 flags) {
             constraintCinfo.m_constraintData = data;
             constraintCinfo.m_flags = c.m_flags;
             if (flags & 2) {
-                constraintCinfo.m_flags |= 1;
+                constraintCinfo.m_flags |= hknpConstraint::IS_EXPORTABLE;
             }
             hknpConstraintId constraintId = world->createConstraint(constraintCinfo);
             m_constraintIds.pushBack(constraintId);

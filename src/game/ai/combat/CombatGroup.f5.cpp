@@ -1714,7 +1714,7 @@ void CombatGroup::ComputeSearchArea()
 
         float fRadiusMin;
         float fRadiusMax;
-        if (SearchCenter.pSpace && SearchCenter.pSpace->cFormType == 0x3f) {
+        if (SearchCenter.pSpace && SearchCenter.pSpace->cFormType == CELL_ID) {
              fRadiusMin = fCombatSearchInteriorRadiusMin.uValue.f;
             fRadiusMax = fCombatSearchInteriorRadiusMax.uValue.f;
         } else {

@@ -6,6 +6,17 @@
 struct OBJ_BOOK
 {
 public:
+    // src: PC_PDB_2019
+    enum Flag
+    {
+        BOOKFLAG_ADVANCES_ACTOR_VALUE,
+        BOOKFLAG_CANTTAKE,
+        BOOKFLAG_TEACHES_SPELL,
+        BOOKFLAG_HASBEENREAD,
+        BOOKFLAG_ADDS_PERK,
+        BOOKFLAG_COUNT,
+    };
+
     unsigned char cFlags;   // 0x0
     __declspec(align(8)) uint8_t uTeaches[0x8];   // OBJ_BOOK::Teaches, 0x8
     unsigned int uiTextOffsetX;   // 0x10

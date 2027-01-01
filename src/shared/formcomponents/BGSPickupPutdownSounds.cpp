@@ -386,16 +386,16 @@ void* BGSPickupPutdownSounds_GetPutdownSound(TESForm* apForm, bool abReturnDefau
     GameSettings* settings;
     switch (apForm->cFormType)
     {
-    case 0x1d:
+    case ARMO_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         return settings->unk540;
-    case 0x1e:
+    case BOOK_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         return settings->unk550;
-    case 0x21:
+    case INGR_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         return settings->unk560;
-    case 0x2b:
+    case WEAP_ID:
         settings = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         return settings->unk530;
     default:

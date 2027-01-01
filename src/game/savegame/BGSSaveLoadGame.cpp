@@ -56,6 +56,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BSContainer.h"
+#include "enums/INITIAL_DATA_TYPE.h"
 
 // @f4 0x140cdb8f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -4659,7 +4660,7 @@ extern "C" int BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(voi
             void* global = pSaveLoadGame;
             uint32_t val;
             BGSSaveLoadChangesMap_GetChangeFlags(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x350), &val, obj->unk14);
-            if (BGSSaveLoadInitialData_GetInitialDataType_TESForm(obj, val) == 0) {
+            if (BGSSaveLoadInitialData_GetInitialDataType_TESForm(obj, val) == INITIAL_DATA_NONE) {
                 Actor_InitPackageLocations(obj, true);
             }
         }

@@ -10,6 +10,7 @@
 #include "shared/EventSourceSpinLock.h"
 #include "shared/Scratch.h"
 #include "types/Calendar.h"
+#include "enums/CALENDAR_MONTH.h"
 
 // @f4 0x140d1d6c0  game/misc/Calendar.cpp:35
 namespace ns_DaysPassed_RegisterSink {
@@ -225,7 +226,7 @@ uint32_t Calendar_GetMonth_Owner::Calendar_GetMonth() const
 {
     if (data)
         return (uint16_t)data->value;
-    return 8;
+    return MONTH_AUGUST;
 }
 
 // @f4 0x140d1dac0  game/misc/Calendar.cpp:282

@@ -48,6 +48,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "enums/BIPED_PART.h"
 #include "enums/OBJECT_ACTION.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140142a40  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSOpenCloseForm_lambda_3917b636_operator_call {
@@ -148,16 +149,16 @@ bool BGSOpenCloseForm::IsOpenCloseForm(TESForm* obj)
     {
         switch (obj->cFormType)
         {
-        case 0x1b:
-        case 0x1f:
-        case 0x20:
-        case 0x22:
-        case 0x2a:
-        case 0x37:
+        case ACTI_ID:
+        case CONT_ID:
+        case DOOR_ID:
+        case LIGH_ID:
+        case FURN_ID:
+        case TERM_ID:
             result = true;
             break;
-        case 0x1c:
-        case 0x29:
+        case TACT_ID:
+        case FLOR_ID:
             goto done;
         }
     }
@@ -872,7 +873,7 @@ public:
 bool BGSOpenCloseForm::SetOpenState(TESObjectREFR* apRef, bool abOpen, bool abSnap) {
     bool result = false;
     if (apRef && BGSOpenCloseForm_IsOpenCloseForm(apRef->pObjectReference)) {
-        if (apRef->Get3D() && apRef->TestInGameFlag(2) && ExtraDataList_HasExtra(apRef->pExtra, 0xad)) {
+        if (apRef->Get3D() && apRef->TestInGameFlag(2) && ExtraDataList_HasExtra(apRef->pExtra, EXTRA_ATTACH_REF_CHILDREN)) {
             NiTransform initialtransform;
             if (!ExtraDataList_GetAttachNodeInitialTransform(apRef->pExtra, initialtransform)) {
                 NiAVObject* pattachobj = BSUtilities_GetObjectByName(apRef->Get3D(), FixedStrings_strRefAttachNode, true, true);
@@ -1308,16 +1309,16 @@ bool BGSOpenCloseForm::IsAnimating(const TESObjectREFR& aRef) {
     bool bSupported = false;
     if (pForm) {
         switch (pForm->cFormType) {
-        case 0x1b:
-        case 0x1f:
-        case 0x20:
-        case 0x22:
-        case 0x2a:
-        case 0x37:
+        case ACTI_ID:
+        case CONT_ID:
+        case DOOR_ID:
+        case LIGH_ID:
+        case FURN_ID:
+        case TERM_ID:
             bSupported = true;
             break;
-        case 0x1c:
-        case 0x29:
+        case TACT_ID:
+        case FLOR_ID:
             bSupported = false;
             break;
         }

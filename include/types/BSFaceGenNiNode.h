@@ -21,6 +21,24 @@ class NiMatrix3;
 class BSFaceGenNiNode : public NiNode
 {
 public:
+    // src: PC_PDB_2019
+    enum eFaceNodeFlags
+    {
+        FNF_FORCE_BASE_MORPH = 1,
+        FNF_FIXED_NORMALS,
+        FNF_ANIMATION_UPDATE = 4,
+        FNF_ROTATED_LAST_UPDATE = 8,
+        FNF_APPLY_ROTATION_TO_PARENT = 16,
+        FNF_PLAYER_CHARACTER = 32,
+        FNF_IN_DIALOGUE = 64,
+        FNF_DISABLE_MORPH_UPDATES = 128,
+        FNF_FORCE_MORPH_UPDATES = 256,
+        FNF_HAS_CURR_HEAD_TARGET = 1024,
+        FNF_ACTOR_IS_IN_RANGE = 2048,
+        FNF_IN_DIALOGUE_WITH_PLAYER = 4096,
+        FNF_FEMALE = 8192,
+    };
+
     virtual ~BSFaceGenNiNode();
     virtual void FixSkinInstances(NiNode *, bool);
     virtual const NiRTTI *GetRTTI() const;

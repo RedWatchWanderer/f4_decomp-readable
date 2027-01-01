@@ -521,7 +521,7 @@ bool TESRace::Load(TESFile* apFile)
     bool bminMax = false;
     char stringBuf[0x104];
 
-    if (apFile->GetTESForm() != 0x11)
+    if (apFile->GetTESForm() != RACE_ID)
         return false;
 
     TESForm_LoadForm(this, apFile);

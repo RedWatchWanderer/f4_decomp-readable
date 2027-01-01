@@ -260,7 +260,7 @@ void DeferredBuildPathToTarget(TESQuestTarget::REF_DATA *apRefData, bool abIgnor
   TargetHandle handle(apRefData->GetReference(true));
   NiPointer<TESObjectREFR> sptargetRef;
   ResolveTarget(handle, sptargetRef);
-  Actor *targetActor = sptargetRef->cFormType == 0x41 ? static_cast<Actor *>(&*sptargetRef) : 0;
+  Actor *targetActor = sptargetRef->cFormType == ACHR_ID ? static_cast<Actor *>(&*sptargetRef) : 0;
   OwnedLocation targetLoc = targetActor ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(targetActor)
                                         : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(sptargetRef);
   marker = TESObjectREFR_GetWorldLocationMarkerRef(sptargetRef);

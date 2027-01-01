@@ -49,6 +49,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x14115e800  game/ai/combat/CombatBehaviorMagic.cpp:93
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
@@ -666,7 +667,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
         BGSProjectile* pProjectile = eDelivery == 2 ? pMagic->GetAVEffect()->pProjectileBase : 0;
         spAimController = new CombatProjectileAimController(GetCombatController(), pProjectile,
                                                             pMagic, pMagicCaster->GetMagicNode(),
-                                                            apEquippedItem->GetMaxRange(), (CombatAimController::PRIORITY)4);
+                                                            apEquippedItem->GetMaxRange(), (CombatAimController::PRIORITY)::CombatAimController::HIGH);
         {
             CombatProjectileAimController* pAim = spAimController;
             pAim->SetOwnerID(pMagic, pMagicCaster->GetCastingSource());

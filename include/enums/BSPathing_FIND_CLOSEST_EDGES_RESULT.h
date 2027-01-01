@@ -1,0 +1,13 @@
+// BSPathing::FIND_CLOSEST_EDGES_RESULT
+// src: PC_PDB_2019
+#pragma once
+
+namespace BSPathing_FIND_CLOSEST_EDGES_RESULT
+{
+    enum FIND_CLOSEST_EDGES_RESULT
+    {
+        FIND_CLOSEST_EDGES_NONE,
+        FIND_CLOSEST_EDGES_ONTRI,
+        FIND_CLOSEST_EDGES_OK,
+    };
+}

@@ -9234,7 +9234,7 @@ public:
 
 void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, int valueIn)
 {
-	MemberAccess mem = _writeAccess(handle, (hkTypeManager::SubType)1);
+	MemberAccess mem = _writeAccess(handle, (hkTypeManager::SubType)::hkTypeManager::SUB_TYPE_VOID);
 	int subType = *(int*)(*(uintptr_t*)((char*)mem.m_handle + 0x10));
 	MemberData* data = &m_memberData[mem.m_index];
 	switch (subType)
@@ -9336,7 +9336,7 @@ void hkDataObjectDict::assign(const _hkDataObject_MemberHandle* handle, hkDataAr
     {
         m_memberData[mem.index].value = value;
     }
-    else if (mt->m_subType == 6 && hkTypeManager_Type_getTypeName(mt) == 0 && vt->m_subType == 6)
+    else if (mt->m_subType == ::hkTypeManager::SUB_TYPE_CLASS && hkTypeManager_Type_getTypeName(mt) == 0 && vt->m_subType == ::hkTypeManager::SUB_TYPE_CLASS)
     {
         m_memberData[mem.index].value = value;
     }

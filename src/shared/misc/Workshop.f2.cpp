@@ -1884,7 +1884,7 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
             ref->animGraph.NotifyAnimationGraphImpl(&FixedStrings_strPowered);
         }
 
-        void* navActor = ref->cFormType == 0x41 ? ref : nullptr;
+        void* navActor = ref->cFormType == ACHR_ID ? ref : nullptr;
         if (navActor == nullptr)
         {
             NiTransform parentXF;
@@ -1898,7 +1898,7 @@ void UpdateReferencePower(TESObjectREFR& arReference, bool abDeactivated) // src
 
     TESObjectLIGH_SwitchLight(ref, abDeactivated);
 
-    actor = ref->cFormType == 0x41 ? ref : nullptr;
+    actor = ref->cFormType == ACHR_ID ? ref : nullptr;
     if (actor != nullptr && Actor_IsImmobile(actor) && !Workshop_IsMannequin(ref))
     {
         void* turret = Workshop_IsTurret(ref);
@@ -2451,11 +2451,11 @@ public:
 class TESObjectREFR : public RefBase, public ActorValueOwner {
 public:
     Actor* AsActor() {
-        return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0;
+        return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0;
     }
 
     const Actor* AsActor() const {
-        return cFormType == 0x41 ? reinterpret_cast<const Actor*>(this) : 0;
+        return cFormType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0;
     }
 };
 

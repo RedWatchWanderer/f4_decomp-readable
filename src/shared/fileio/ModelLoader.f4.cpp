@@ -54,6 +54,10 @@
 #include "types/BSFaceGenNiNode.h"
 #include "types/TBO_InstanceData.h"
 #include "types/QueuedReference.h"
+#include "enums/BS_TASK_STATE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/MODEL_STATE.h"
+#include "enums/RESET_3D_FLAGS.h"
 
 // @f4 0x1400e1500  shared/fileio/ModelLoader.cpp:600
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -325,7 +329,7 @@ public:
 // src: PC_PDB_2019 0x1400e15e0
 bool QueuedReference::GetDescription(char* apDescription, unsigned int auiBufferSize) const
 {
-    if (eState != 6)
+    if (eState != BS_TASK_STATE_CANCELED)
     {
         {
             unsigned int uiHandle = hRef;
@@ -1684,8 +1688,8 @@ void QueuedReference::DoTaskFinishedWork(void *apThis) {
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pThis->hRef, spref);
     if (spref && tes_2->IsCellLoaded(spref->GetParentCell(), false)) {
       if (((pThis->uiBaseModelIndex != 0xffffffff && pThis->GetModels()[pThis->uiBaseModelIndex].pModel) ||
-           spref->IsMarker() || spref->GetExtraList()->GetPrimitive() || spref->pObjectReference->cFormType == 0x25 ||
-           spref->pObjectReference->cFormType == 0x35) &&
+           spref->IsMarker() || spref->GetExtraList()->GetPrimitive() || spref->pObjectReference->cFormType == SCOL_ID ||
+           spref->pObjectReference->cFormType == BNDS_ID) &&
           spref != TESObjectREFR_pPlayerRefr && tes_2->CanAttach3D(spref) && !spref->TESObjectREFR::Get3D()) {
         BackgroundProcessThread *pThread = BSTSingletonSDMBase_pinstanceS_ModelLoader->pBackgroundProcessThread;
         pThread->ProcessTaskQueue.Push(pThis);
@@ -2623,7 +2627,7 @@ public:
   bool GetFlag5() const { return (uiMoreFlags >> 5) & 1; }
 };
 inline Actor *TESObjectREFR::AsActor() {
-  return cFormType == 0x41 ? static_cast<Actor *>(this) : 0;
+  return cFormType == ACHR_ID ? static_cast<Actor *>(this) : 0;
 }
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
@@ -3958,7 +3962,7 @@ void ModelLoader_CancelReferenceHelper(ModelLoader* a_this, TESObjectREFR* apRef
     if (moved) {
         IOManager_CancelTask(pIOManager_2, spqueuedReference.ptr, 0);
         if (apRef)
-            apRef->eModelState = 3;
+            apRef->eModelState = MODEL_STATE_CANCELING;
     }
 }
 }   // namespace ns_ModelLoader_CancelReferenceHelper
@@ -4152,7 +4156,7 @@ void QueuedTree::QueueModels()
         bool bDistant = TESObjectREFR_GetVisibleDistant(spref);
         if (!bDistant) {
             TESObjectTREE* pBase = spref->pObject;
-            if (pBase && pBase->cFormType == 0x1B && pBase->HasDistantFlag()) {
+            if (pBase && pBase->cFormType == ACTI_ID && pBase->HasDistantFlag()) {
                 bDistant = true;
             }
         }
@@ -5017,11 +5021,11 @@ void QueuedCharacter::QueueModels()
                 }
             }
             AIProcess* pprocess = *(AIProcess**)((char*)pactor + 0x300);
-            if (pprocess && pprocess->Get3DUpdateFlag((RESET_3D_FLAGS)0x40))
+            if (pprocess && pprocess->Get3DUpdateFlag((RESET_3D_FLAGS)RESET_INIT_DEFAULT))
                 bforceInitDefaultWorn = true;
             pnpc->InitParts(spref, spbipedAnim, bforceInitDefaultWorn);
             spbipedAnim->QueueBipedParts((IO_TASK_PRIORITY)cPriority, this);
-            if (*(AIProcess**)((char*)pactor + 0x300) && !(*(AIProcess**)((char*)pactor + 0x300))->Get3DUpdateFlag((RESET_3D_FLAGS)0x20))
+            if (*(AIProcess**)((char*)pactor + 0x300) && !(*(AIProcess**)((char*)pactor + 0x300))->Get3DUpdateFlag((RESET_3D_FLAGS)RESET_SKELETON))
                 (*(AIProcess**)((char*)pactor + 0x300))->ClearAll3DUpdateFlags();
             if (pnpc->pRace->QHeadFlag() && !(*(void* (**)(TESObjectREFR*))(*(int64_t*)spref.pObject + 0x408))(spref)) {
                 IO_TASK_PRIORITY epriority = (IO_TASK_PRIORITY)cPriority;
@@ -6232,7 +6236,7 @@ struct ExtraDataList {
 void ExtraDataList::ClearFurnitureEntryData()
 {
     LockScope scope(&ExtraRWLock);
-    BaseExtraList_RemoveExtra_uchar(&ExtraData_pHead, 0xd4);
+    BaseExtraList_RemoveExtra_uchar(&ExtraData_pHead, EXTRA_REF_FURNITURE_ENTRY_DATA);
 }
 }   // namespace ns_ExtraDataList_ClearFurnitureEntryData
 
@@ -8040,7 +8044,7 @@ bool QueuedHead::TryCompleteTask()
                 const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pBaseNPC);
                 if (pMale && pFemale && pFaceNPC)
                 {
-                    if (pPlayer_2->GetSex() == 0)
+                    if (pPlayer_2->GetSex() == SEX_MALE)
                         BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
                     else
                         BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);

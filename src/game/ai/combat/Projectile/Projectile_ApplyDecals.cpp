@@ -27,6 +27,7 @@ void XMScalarSinCos(float *pSin, float *pCos, float Value);
 }
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "types/hknpCollisionQueryType.h"
 
 extern const hkSimdFloat32 g_vectorfConstants_34_m128_f32_0;
 extern float fBS2HkScaleSC_Projectile;
@@ -130,7 +131,7 @@ struct hknpCollisionResult {
     hkPadSpu<unsigned int> m_hitResult;
     hknpCollisionResult() { reset(); }
     void reset() {
-        m_queryType = 0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;

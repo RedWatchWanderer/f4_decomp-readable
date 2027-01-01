@@ -9,6 +9,7 @@
 #include "shared/Less.h"
 #include "hknpCollisionTypes.h"
 #include "types/hkThreadLocalBlockStreamAllocator.h"
+#include "enums/hknpNarrowPhaseTask_InputType.h"
 
 // @f4 0x1418f9c70  Havok/physics/physics/dynamics/simulation/multithreaded/hknpNarrowPhaseTask.cpp:339
 namespace ns_hknpNarrowPhaseTask_ThreadOutput_init {
@@ -108,7 +109,7 @@ void hkStringBuf_operator_assign_char(void* target, const char* name);
 
 void hknpNarrowPhaseTask_getName(hknpNarrowPhaseTask* self, void* nameOut)
 {
-    const char* name = self->m_inputType == 1 ? "Collide Existing Pairs" : "Collide New Pairs";
+    const char* name = self->m_inputType == hknpNarrowPhaseTask_InputType::EXISTING_PAIRS ? "Collide Existing Pairs" : "Collide New Pairs";
     hkStringBuf_operator_assign_char(nameOut, name);
 }
 }   // namespace ns_hknpNarrowPhaseTask_getName

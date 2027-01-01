@@ -19,6 +19,7 @@
 #include "types/hkcdPlanarEntityDebugger.h"
 #include "types/hkcdPlanarGeometry.h"
 #include "types/hkcdConvexCellsTree2D.h"
+#include "enums/hkcdConvexCellsCollection_Labels.h"
 
 // @f4 0x141fe97b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:2300
 extern "C" const volatile __m128i xmm_0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
@@ -181,7 +182,7 @@ void hkcdBspBooleanImpl::finalizeInPlaceMerge(void* operandInOut, bool collapse)
     }
     if (m_regions != 0)
     {
-        hkcdConvexCellsTree3D_removeCellsOfType(m_regions, 0);
+        hkcdConvexCellsTree3D_removeCellsOfType(m_regions, hkcdConvexCellsCollection_Labels::CELL_UNKNOWN);
         HkRemoveReference(m_regions);
         m_regions = 0;
     }

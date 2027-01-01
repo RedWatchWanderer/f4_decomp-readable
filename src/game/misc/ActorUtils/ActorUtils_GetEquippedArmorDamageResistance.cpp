@@ -3,6 +3,7 @@
 #include "ActorValue.h"
 #include "BSSpinLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "enums/ActorValue_AVType.h"
 
 // BSReadWriteLock.h declares the layout without its out-of-line lock methods.
 void BSReadWriteLock_LockForRead(BSReadWriteLock* apLock); // BSReadWriteLock::LockForRead
@@ -217,7 +218,7 @@ namespace ActorUtils
     float GetEquippedArmorDamageResistance(Actor& arActor, const ActorValueInfo* apInfo)
     {
         float fTotalResistance = 0.0f;
-        if (apInfo && apInfo->eAVType == static_cast<ActorValue::AVType>(5))
+        if (apInfo && apInfo->eAVType == ActorValue_AVType::CONDITION)
         {
             DamageResistanceCollector collector(arActor, *apInfo);
             fTotalResistance = collector.fTotalResistance;

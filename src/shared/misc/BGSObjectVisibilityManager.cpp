@@ -219,7 +219,7 @@ public:
 bool BGSObjectVisibilityManager::Load(TESFile* apFile)
 {
     bool loaded = true;
-    if (static_cast<unsigned char>(apFile->GetTESForm()) != 0x9e) {
+    if (static_cast<unsigned char>(apFile->GetTESForm()) != OVIS_ID) {
         loaded = false;
     } else {
         TESForm_LoadForm(this, apFile);

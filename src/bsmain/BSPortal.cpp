@@ -9,6 +9,7 @@
 #include "MemoryManager.h"
 #include "types/NiRTTI.h"
 #include "enums/BSGraphics.h"
+#include "types/BSMultiBoundShape.h"
 
 // @f4 0x141ccb040  bsmain/BSPortal.cpp:81
 namespace ns_BSPortalSharedNode_CreateClone {
@@ -492,7 +493,7 @@ struct Obj {
     char* m_value;
 };
 
-int BSMultiBound_QCullResult(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x10) : 0; }
+int BSMultiBound_QCullResult(Obj* self) { return self->m_value ? *(int*)(self->m_value + 0x10) : BSMultiBoundShape::BS_CULL_UNTESTED; }
 
 // @f4 0x141ccb530  bsmain/BSMultiBoundNode.h:77
 struct InnerData
@@ -523,7 +524,7 @@ extern "C" int32_t BSMultiBoundNode_QCullResult(TargetStruct* self)
         }
     }
 
-    return 0;
+    return BSMultiBoundShape::BS_CULL_UNTESTED;
 }
 
 // @f4 0x142af4bd0  bsmain/BSPortal.cpp:29

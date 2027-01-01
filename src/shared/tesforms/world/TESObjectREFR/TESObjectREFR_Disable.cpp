@@ -6,6 +6,7 @@
 #include "shared/ProcessLists.h"
 #include "types/BaseExtraList.h"
 #include "types/TaskQueueInterface.h"
+#include "types/SpecialRefMetaData.h"
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
 
@@ -169,14 +170,14 @@ void Disable(TESObjectREFR *self) {
     return;
   bool hasParent = self->spExtraList.pPtr->HasExtra(0x36);
   if (!hasParent && !(self->sInGameFormFlags & 1))
-    BGSLocation_SetRefMetaDataFlag(self->iFormID, 1, true);
+    BGSLocation_SetRefMetaDataFlag(self->iFormID, SpecialRefMetaData::DISABLED, true);
   if (self->IsWater()) {
     void *pwater = ExtraDataList_GetWater(self->spExtraList.pPtr);
     if (pwater)
       BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(pwater, true);
   }
   if (TESObjectREFR_IsFurniture(self) && self->data.pObjectReference &&
-      reinterpret_cast<TESForm *>(self->data.pObjectReference)->cFormType == 0x2a &&
+      reinterpret_cast<TESForm *>(self->data.pObjectReference)->cFormType == FURN_ID &&
       TESFurniture_ShouldIgnoreNavmeshObstacleCutting(reinterpret_cast<TESFurniture *>(self->data.pObjectReference))) {
     BSPathingLocation location;
     Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, &location, self);
@@ -196,7 +197,7 @@ void Disable(TESObjectREFR *self) {
   self->SetAltered(true);
   TESForm_SetDisabled(self, true);
   TESObjectREFR_SetSceneDialogueActionsComplete(self);
-  Actor *pactor = self->cFormType == 0x41 ? static_cast<Actor *>(self) : 0;
+  Actor *pactor = self->cFormType == ACHR_ID ? static_cast<Actor *>(self) : 0;
   if (pactor && pactor->pCurrentProcess) {
     pactor->uiMoreFlags &= ~0x400;
     if (AIProcess_QPlayerActivationQueued(pactor->pCurrentProcess) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->queued &&

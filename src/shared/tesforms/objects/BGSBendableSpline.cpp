@@ -10,6 +10,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/TESModel.h"
 #include "BSFixedString.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1402e6d00  shared/tesforms/objects/BGSBendableSpline.cpp:45
 namespace ns_BGSBendableSpline_ctor {
@@ -619,7 +620,7 @@ enum class ENUM_FORM_ID;
 // src: BGSBendableSpline factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSBendableSplineFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x35);
+    return static_cast<ENUM_FORM_ID>(BNDS_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSBendableSpline_53_GetFormID
 
@@ -643,7 +644,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSBendableSpline factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSBendableSplineFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSBendableSpline_53_105_4_GetObjectCategory
 

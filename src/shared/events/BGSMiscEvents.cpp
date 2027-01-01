@@ -16,6 +16,7 @@
 #include "types/BGSKeyword.h"
 #include "TESForm.h"
 #include "shared/TESObjectWEAP.h"
+#include "enums/BGSStoryEventMember_DATA_TYPE.h"
 
 // @f4 0x1407e71d0  shared/events/BGSMiscEvents.cpp:24
 namespace ns_BGSChangeLocationEvent_ctor {
@@ -2722,7 +2723,7 @@ void BGSFlatterNPCEvent_CreateMembers() {
     if (idx != 0xFFFFFFFF) {
         char* elem = static_cast<char*>(BGSFlatterNPCEvent_MemberArray) + static_cast<uint64_t>(idx) * 0x18;
         if (elem) {
-            BGSStoryEventMember_ctor(elem, 0, "Actor", "R1");
+            BGSStoryEventMember_ctor(elem, BGSStoryEventMember_DATA_TYPE::REF, "Actor", "R1");
         }
     }
 }
@@ -2970,7 +2971,7 @@ void BGSIntimidateNPCEvent_CreateMembers() {
     if (idx != 0xFFFFFFFF) {
         char* elem = static_cast<char*>(BGSIntimidateNPCEvent_MemberArray) + static_cast<uint64_t>(idx) * 0x18;
         if (elem) {
-            BGSStoryEventMember_ctor(elem, 0, "Actor", "R1");
+            BGSStoryEventMember_ctor(elem, BGSStoryEventMember_DATA_TYPE::REF, "Actor", "R1");
         }
     }
 }
@@ -3327,7 +3328,7 @@ void BGSPlayerGetsFavorEvent_CreateMembers() {
     if (idx != 0xFFFFFFFF) {
         char* elem = static_cast<char*>(BGSPlayerGetsFavorEvent_MemberArray) + static_cast<uint64_t>(idx) * 0x18;
         if (elem) {
-            BGSStoryEventMember_ctor(elem, 0, "Actor", "R1");
+            BGSStoryEventMember_ctor(elem, BGSStoryEventMember_DATA_TYPE::REF, "Actor", "R1");
         }
     }
 }

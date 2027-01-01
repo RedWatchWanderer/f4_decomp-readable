@@ -35,6 +35,7 @@
 #include "types/CombatBehaviorEquipContext.h"
 #include "types/CombatBehaviorSpawnParallel.h"
 #include "types/CombatBehaviorTreeCreateContextNodeBase.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1410d9590  bsmain/BSModelDB.h:365
 namespace ns_CombatBehaviorActionTree_lambda_3763db3e_ctor {
@@ -5437,7 +5438,7 @@ void CombatBehaviorTreeNodeEvaluateFunction<TExpression>::Update(CombatBehaviorT
     ContextEntry* pEntries = (pTable->flags & 0x80000000u) ? pTable->inlineEntries : pTable->pHeap;
     CombatBehaviorContextFlee* pContext = reinterpret_cast<CombatBehaviorContextFlee*>(pTable->base + pEntries[uiIndex].offset);
     if (!Expression.Evaluate(pContext))
-        apThread->eStatus = 1;
+        apThread->eStatus = ::CombatBehaviorThread::FAILED;
     if (pCurrentNode == apThread->pCurrentNode)
         apThread->Ascend();
 }

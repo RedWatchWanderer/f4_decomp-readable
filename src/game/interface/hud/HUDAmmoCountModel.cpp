@@ -23,6 +23,7 @@
 #include "BSReadWriteLock.h"
 #include "types/HUDExplosiveAmmoCounterData.h"
 #include "enums/BSContainer.h"
+#include "enums/SetValueCondition.h"
 
 // @f4 0x140a19b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDAmmoCountModel_lambda_3917b636_operator_call {
@@ -650,7 +651,7 @@ bool BSTValueEventSource_PlayerAmmoCountEvent_SetValueIfDifferent(void* first, v
 // src: reasoned name (one instance of a template). Mode 0 runs 0x140a1b430 and succeeds; other modes go to 0x140a1b500.
 bool ConditionalSetValue_BSTValueEventSource_PlayerAmmoCountEvent(void* arContainer, void* arValue, uint32_t aeCondition)
 {
-    if (aeCondition == 0) {
+    if (aeCondition == SET_VALUE) {
         BSTValueEventSource_PlayerAmmoCountEvent_SetValue(arContainer, arValue, aeCondition);
         return true;
     }

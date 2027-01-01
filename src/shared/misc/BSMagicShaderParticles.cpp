@@ -19,6 +19,8 @@
 #include "shared/TraversalNode.h"
 #include "types/BSMagicShaderParticles.h"
 #include "enums/BSVisit.h"
+#include "enums/BSResource.h"
+#include "enums/NiPSysMeshEmitter_MeshEmissionType.h"
 
 // @f4 0x1401cc590  shared/misc/BSMagicShaderParticles.cpp:124
 struct BlockLinks {
@@ -76,9 +78,9 @@ void BSMagicShaderParticles::Load(const char* apSourceNIF, bool abForce)
 {
     BSModelDB::DBTraits::ArgsType kArgs;
     if (!abForce)
-        bFailed = BSModelDB_Request(apSourceNIF, kModel, kArgs, 1) != 1;
+        bFailed = BSModelDB_Request(apSourceNIF, kModel, kArgs, 1) != BSResource::EC_NOT_EXIST;
     else
-        bFailed = BSModelDB_Demand_BSResource(apSourceNIF, kModel, kArgs) != 1;
+        bFailed = BSModelDB_Demand_BSResource(apSourceNIF, kModel, kArgs) != BSResource::EC_NOT_EXIST;
 }
 }   // namespace ns_BSMagicShaderParticles_Load
 
@@ -1085,7 +1087,7 @@ uint32_t Unknown_Visitor::BSMagicShaderParticles_lambda_dd558914_operator_call(N
                     NiPSysMeshEmitter* meshEmitter = static_cast<NiPSysMeshEmitter*>(modifier);
                     meshEmitter->m_kGeomEmitterArray.RemoveAll();
                     meshEmitter->bGeomListChanged = true;
-                    meshEmitter->m_eEmissionType = 3;
+                    meshEmitter->m_eEmissionType = NiPSysMeshEmitter_MeshEmissionType::NI_EMIT_FROM_FACE_SURFACE;
                     meshEmitter->bUseEmitterSizeAdjustments = settings->unk13;
                     emitters->Add(meshEmitter);
                 } else if (modifier->IsKindOf(BSPSysInheritVelocityModifier_ms_RTTI)) {

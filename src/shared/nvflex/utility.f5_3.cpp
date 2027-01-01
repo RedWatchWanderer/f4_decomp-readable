@@ -9,6 +9,8 @@
 #include "hknpCollisionTypes.h"
 #include "types/bhkPhysicsSystem.h"
 #include "types/hkRefCountedProperties.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/COL_LAYER.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_utility[16 * 4]; }
 
 // @f4 0x14027a760  shared/nvflex/utility.cpp:1523
@@ -475,7 +477,7 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
                     printf("name %s, ", name);
                 }
                 printf("formID: %u, ", prefr->iFormID);
-                Actor* actor = prefr->cFormType == 0x41 ? static_cast<Actor*>(prefr) : 0;
+                Actor* actor = prefr->cFormType == ACHR_ID ? static_cast<Actor*>(prefr) : 0;
                 if (actor) {
                     printf("Actor, ");
                     ExtraDismemberedLimbs* limbs = ExtraDataList_GetDismembermentExtra(actor->spExtraList);
@@ -542,53 +544,53 @@ void NVFlex::printHknpBodyInfo(const hknpBody& b, bool prtBody, bool prtFilter, 
 
     if (prtLayer) {
         printf("collision layer[ ");
-        if (f.GetLayer() == 0) printf("L_UNIDENTIFIED ");
-        if (f.GetLayer() == 1) printf("L_STATIC ");
-        if (f.GetLayer() == 2) printf("L_ANIMSTATIC ");
-        if (f.GetLayer() == 3) printf("L_TRANSPARENT ");
-        if (f.GetLayer() == 4) printf("L_CLUTTER ");
-        if (f.GetLayer() == 5) printf("L_WEAPON ");
-        if (f.GetLayer() == 6) printf("L_PROJECTILE ");
-        if (f.GetLayer() == 7) printf("L_SPELL ");
-        if (f.GetLayer() == 8) printf("L_BIPED ");
-        if (f.GetLayer() == 9) printf("L_TREES ");
-        if (f.GetLayer() == 10) printf("L_PROPS ");
-        if (f.GetLayer() == 11) printf("L_WATER ");
-        if (f.GetLayer() == 12) printf("L_TRIGGER ");
-        if (f.GetLayer() == 13) printf("L_TERRAIN ");
-        if (f.GetLayer() == 14) printf("L_TRAP ");
-        if (f.GetLayer() == 15) printf("L_NONCOLLIDABLE ");
-        if (f.GetLayer() == 16) printf("L_CLOUDTRAP ");
-        if (f.GetLayer() == 17) printf("L_GROUND ");
-        if (f.GetLayer() == 18) printf("L_PORTAL ");
-        if (f.GetLayer() == 19) printf("L_DEBRIS_SMALL ");
-        if (f.GetLayer() == 20) printf("L_DEBRIS_LARGE ");
-        if (f.GetLayer() == 21) printf("L_ACOUSTIC_SPACE ");
-        if (f.GetLayer() == 22) printf("L_UNIDENTIL_ACTORZONEFIED ");
-        if (f.GetLayer() == 23) printf("L_PROJECTILEZONE ");
-        if (f.GetLayer() == 24) printf("L_GASTRAP ");
-        if (f.GetLayer() == 25) printf("L_SHELLCASING ");
-        if (f.GetLayer() == 26) printf("L_TRANSPARENT_SMALL ");
-        if (f.GetLayer() == 27) printf("L_INVISIBLE_WALL ");
-        if (f.GetLayer() == 28) printf("L_TRANSPARENT_SMALL_ANIM ");
-        if (f.GetLayer() == 29) printf("L_CLUTTER_LARGE ");
-        if (f.GetLayer() == 30) printf("L_CHARCONTROLLER ");
-        if (f.GetLayer() == 31) printf("L_STAIRHELPER ");
-        if (f.GetLayer() == 32) printf("L_DEADBIP ");
-        if (f.GetLayer() == 33) printf("L_BIPED_NO_CC ");
-        if (f.GetLayer() == 34) printf("L_AVOIDBOX ");
-        if (f.GetLayer() == 35) printf("L_COLLISIONBOX ");
-        if (f.GetLayer() == 36) printf("L_CAMERASPHERE ");
-        if (f.GetLayer() == 37) printf("L_DOORDETECTION ");
-        if (f.GetLayer() == 38) printf("L_CONEPROJECTILE ");
-        if (f.GetLayer() == 39) printf("L_CAMERA ");
-        if (f.GetLayer() == 40) printf("L_ITEMPICKER ");
-        if (f.GetLayer() == 41) printf("L_LOS ");
-        if (f.GetLayer() == 42) printf("L_PATHINGPICK ");
-        if (f.GetLayer() == 43) printf("L_UNUSED_0 ");
-        if (f.GetLayer() == 44) printf("L_UNUSED_1 ");
-        if (f.GetLayer() == 45) printf("L_SPELLEXPLOSION ");
-        if (f.GetLayer() == 46) printf("L_DROPPINGPICK ");
+        if (f.GetLayer() == L_UNIDENTIFIED) printf("L_UNIDENTIFIED ");
+        if (f.GetLayer() == L_STATIC) printf("L_STATIC ");
+        if (f.GetLayer() == L_ANIMSTATIC) printf("L_ANIMSTATIC ");
+        if (f.GetLayer() == L_TRANSPARENT) printf("L_TRANSPARENT ");
+        if (f.GetLayer() == L_CLUTTER) printf("L_CLUTTER ");
+        if (f.GetLayer() == L_WEAPON) printf("L_WEAPON ");
+        if (f.GetLayer() == L_PROJECTILE) printf("L_PROJECTILE ");
+        if (f.GetLayer() == L_SPELL) printf("L_SPELL ");
+        if (f.GetLayer() == L_BIPED) printf("L_BIPED ");
+        if (f.GetLayer() == L_TREES) printf("L_TREES ");
+        if (f.GetLayer() == L_PROPS) printf("L_PROPS ");
+        if (f.GetLayer() == L_WATER) printf("L_WATER ");
+        if (f.GetLayer() == L_TRIGGER) printf("L_TRIGGER ");
+        if (f.GetLayer() == L_TERRAIN) printf("L_TERRAIN ");
+        if (f.GetLayer() == L_TRAP) printf("L_TRAP ");
+        if (f.GetLayer() == L_NONCOLLIDABLE) printf("L_NONCOLLIDABLE ");
+        if (f.GetLayer() == L_CLOUDTRAP) printf("L_CLOUDTRAP ");
+        if (f.GetLayer() == L_GROUND) printf("L_GROUND ");
+        if (f.GetLayer() == L_PORTAL) printf("L_PORTAL ");
+        if (f.GetLayer() == L_DEBRIS_SMALL) printf("L_DEBRIS_SMALL ");
+        if (f.GetLayer() == L_DEBRIS_LARGE) printf("L_DEBRIS_LARGE ");
+        if (f.GetLayer() == L_ACOUSTIC_SPACE) printf("L_ACOUSTIC_SPACE ");
+        if (f.GetLayer() == L_ACTORZONE) printf("L_UNIDENTIL_ACTORZONEFIED ");
+        if (f.GetLayer() == L_PROJECTILEZONE) printf("L_PROJECTILEZONE ");
+        if (f.GetLayer() == L_GASTRAP) printf("L_GASTRAP ");
+        if (f.GetLayer() == L_SHELLCASING) printf("L_SHELLCASING ");
+        if (f.GetLayer() == L_TRANSPARENT_SMALL) printf("L_TRANSPARENT_SMALL ");
+        if (f.GetLayer() == L_INVISIBLE_WALL) printf("L_INVISIBLE_WALL ");
+        if (f.GetLayer() == L_TRANSPARENT_SMALL_ANIM) printf("L_TRANSPARENT_SMALL_ANIM ");
+        if (f.GetLayer() == L_CLUTTER_LARGE) printf("L_CLUTTER_LARGE ");
+        if (f.GetLayer() == L_CHARCONTROLLER) printf("L_CHARCONTROLLER ");
+        if (f.GetLayer() == L_STAIRHELPER) printf("L_STAIRHELPER ");
+        if (f.GetLayer() == L_DEADBIP) printf("L_DEADBIP ");
+        if (f.GetLayer() == L_BIPED_NO_CC) printf("L_BIPED_NO_CC ");
+        if (f.GetLayer() == L_AVOIDBOX) printf("L_AVOIDBOX ");
+        if (f.GetLayer() == L_COLLISIONBOX) printf("L_COLLISIONBOX ");
+        if (f.GetLayer() == L_CAMERASPHERE) printf("L_CAMERASPHERE ");
+        if (f.GetLayer() == L_DOORDETECTION) printf("L_DOORDETECTION ");
+        if (f.GetLayer() == L_CONEPROJECTILE) printf("L_CONEPROJECTILE ");
+        if (f.GetLayer() == L_CAMERA) printf("L_CAMERA ");
+        if (f.GetLayer() == L_ITEMPICKER) printf("L_ITEMPICKER ");
+        if (f.GetLayer() == L_LOS) printf("L_LOS ");
+        if (f.GetLayer() == L_PATHINGPICK) printf("L_PATHINGPICK ");
+        if (f.GetLayer() == L_UNUSED_0) printf("L_UNUSED_0 ");
+        if (f.GetLayer() == L_UNUSED_1) printf("L_UNUSED_1 ");
+        if (f.GetLayer() == L_SPELLEXPLOSION) printf("L_SPELLEXPLOSION ");
+        if (f.GetLayer() == L_DROPPINGPICK) printf("L_DROPPINGPICK ");
         if (f.GetLayer() == 47) printf("NUMFILTERLAYERS ");
         printf("], ");
     }

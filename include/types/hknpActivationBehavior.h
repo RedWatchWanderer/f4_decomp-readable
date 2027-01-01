@@ -6,4 +6,12 @@
 struct hknpActivationBehavior
 {
 public:
+    // src: PC_PDB_2019
+    enum Enum
+    {
+        KEEP_DEACTIVATED,
+        ACTIVATE,
+        ACTIVATE_NEW_OVERLAPS,
+    };
+
 };   // 0x1

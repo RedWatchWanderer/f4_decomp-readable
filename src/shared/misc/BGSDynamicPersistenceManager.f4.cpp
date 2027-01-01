@@ -12,6 +12,8 @@
 #include "BSTArray_inst.h"
 #include "Actor.h"
 #include "types/ScrapHeap.h"
+#include "enums/MODEL_STATE.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x14018beb0  shared/misc/BGSDynamicPersistenceManager.cpp:321
 namespace ns_BGSDynamicPersistenceManager_DemoteReferences {
@@ -675,12 +677,12 @@ bool BGSDynamicPersistenceManager::DemoteReference(TESObjectREFR* apRef, TESForm
             bool bDelete = false;
             if (!apRef->GetPermanentlyPersistent()) {
                 if (apRef->IsCreated() && !apRef->Get3D()) {
-                    if (apRef->eModelState != 1) {
+                    if (apRef->eModelState != MODEL_STATE_QUEUED) {
                         bDelete = true;
                     }
                 }
                 TESObjectCELL* pCell = apRef->pParentCell;
-                if (!pCell || pCell->cCellState == 0) {
+                if (!pCell || pCell->cCellState == ::TESObjectCELL::CS_NOTLOADED) {
                     pSaveLoadGame->UnloadForm(apRef, false);
                     bDelete = true;
                 }

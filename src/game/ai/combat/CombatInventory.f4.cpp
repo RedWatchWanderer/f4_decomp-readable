@@ -39,6 +39,9 @@
 #include "types/BaseExtraList.h"
 #include "types/TESRace.h"
 #include "enums/BSContainer.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "types/CombatInventoryItem.h"
 
 // @f4 0x14103e0a0  game/ai/combat/CombatInventory.cpp:329
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1284,7 +1287,7 @@ float CombatInventory::CalculateItemScore(const BGSObjectInstance &arItem, TESFo
   float fScore = 0.0f;
   TESForm *pObject = arItem.pObject;
   switch (pObject->cFormType) {
-  case 0x2b: {
+  case WEAP_ID: {
     const BGSObjectInstanceT<TESObjectWEAP> &weapon = reinterpret_cast<const BGSObjectInstanceT<TESObjectWEAP> &>(arItem);
     TESObjectWEAP *pWeapon = static_cast<TESObjectWEAP *>(pObject);
     int eType = pWeapon->eType;
@@ -1295,7 +1298,7 @@ float CombatInventory::CalculateItemScore(const BGSObjectInstance &arItem, TESFo
       fScore = CombatInventoryItemRanged::CalculateScore(pCombatController, weapon, reinterpret_cast<TESAmmo *>(apSecondaryItem));
       break;
     case 8:
-      fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, pWeapon->pEnchanting, static_cast<CombatInventoryItem::TYPE>(6));
+      fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, pWeapon->pEnchanting, static_cast<CombatInventoryItem::TYPE>(::CombatInventoryItem::STAFF));
       break;
     default:
       fScore = CombatInventoryItemMelee::CalculateScore(pCombatController, weapon);
@@ -1303,22 +1306,22 @@ float CombatInventory::CalculateItemScore(const BGSObjectInstance &arItem, TESFo
     }
     break;
   }
-  case 0x1d: {
+  case ARMO_ID: {
     BGSObjectInstance instance(pObject, 0);
     fScore = CombatInventoryItemShield::CalculateScore(pCombatController, reinterpret_cast<const BGSObjectInstanceT<TESObjectARMO> &>(instance));
     break;
   }
-  case 0x22:
+  case LIGH_ID:
     fScore = CombatInventoryItemTorch::CalculateScore(pCombatController, reinterpret_cast<TESObjectLIGH *>(pObject));
     break;
-  case 0x19:
-    fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, reinterpret_cast<MagicItem *>(pObject), static_cast<CombatInventoryItem::TYPE>(4));
+  case SPEL_ID:
+    fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, reinterpret_cast<MagicItem *>(pObject), static_cast<CombatInventoryItem::TYPE>(::CombatInventoryItem::MAGIC));
     break;
-  case 0x30:
-    fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, reinterpret_cast<MagicItem *>(pObject), static_cast<CombatInventoryItem::TYPE>(7));
+  case ALCH_ID:
+    fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, reinterpret_cast<MagicItem *>(pObject), static_cast<CombatInventoryItem::TYPE>(::CombatInventoryItem::POTION));
     break;
-  case 0x1a:
-    fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, reinterpret_cast<MagicItem *>(pObject), static_cast<CombatInventoryItem::TYPE>(8));
+  case SCRL_ID:
+    fScore = CombatInventoryItemMagic::CalculateScore(pCombatController, reinterpret_cast<MagicItem *>(pObject), static_cast<CombatInventoryItem::TYPE>(::CombatInventoryItem::SCROLL));
     break;
   }
   return fScore;
@@ -2118,7 +2121,7 @@ bool CombatInventory::AddSpell(SpellItem* apSpell)
             CombatHandlePtr<Actor> spattacker(pCombatController->GetAttacker());
             CombatMagicItemSkillChecker skillChecker(spattacker, apSpell);
             if (skillChecker.CheckValid()) {
-                bAdded = AddItem(CreateMagicInventoryItem(static_cast<CombatInventoryItem::TYPE>(4), apSpell, apSpell), pSlot);
+                bAdded = AddItem(CreateMagicInventoryItem(static_cast<CombatInventoryItem::TYPE>(::CombatInventoryItem::MAGIC), apSpell, apSpell), pSlot);
             }
         }
     }
@@ -2811,7 +2814,7 @@ CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInvent
         const ActorValueInfo* pResource = MagicUtilities::GetAssociatedResource(apMagic, MagicSystem::CastingSource(0));
         float fCost = itemData.CalculateCost();
         // Resource type 6: meaning unknown.
-        bool bNeedsResource = fCost > 0.0f && pResource && pResource->eAVType != 6;
+        bool bNeedsResource = fCost > 0.0f && pResource && pResource->eAVType != ActorValue_AVType::CHARGE;
         if (!bNeedsResource || spattacker.pPointer->GetPermanentActorValue(*pResource) >= fCost)
         {
             float fScoreMult = itemData.fScoreMult;
@@ -2978,7 +2981,7 @@ void CombatInventory::CalculateAvailableEquipSlots() {
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, pCombatController->hAttacker));
     Actor* actor = spattacker.actor;
     bool checkCrippled = !(actor->pRace->Data.uiFlags2 & (1u << 19));
-    bool hasDismemberment = actor->spExtraList->HasExtra(0x5c);
+    bool hasDismemberment = actor->spExtraList->HasExtra(EXTRA_DISMEMBERED_LIMBS);
     if (checkCrippled || hasDismemberment) {
         for (unsigned i = 0; i < pEquipSlotArray->size; ++i) {
             ActorValueInfo* condition = pEquipSlotArray->entries()[i].pEquipSlot->pConditionActorValue;
@@ -3690,6 +3693,6 @@ struct ReadGuard {
 bool ExtraDataList::HasDismembermentExtra()
 {
     ReadGuard guard(lock);
-    return BaseExtraList_HasExtra(&ExtraData_pHead, 0x5c);
+    return BaseExtraList_HasExtra(&ExtraData_pHead, EXTRA_DISMEMBERED_LIMBS);
 }
 }   // namespace ns_ExtraDataList_HasDismembermentExtra

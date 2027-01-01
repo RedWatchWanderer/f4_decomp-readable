@@ -18,6 +18,7 @@
 #include "shared/NiColor.h"
 #include "types/UIMessage.h"
 #include "types/HUDModeType.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140bc5530  game/interface/menus/StreamingInstallMenu.cpp:75
 namespace ns_StreamingInstallMenu_ctor {
@@ -223,7 +224,7 @@ StreamingInstallMenu::StreamingInstallMenu(const UIMessage&)
 {
     uiMenuFlags |= 0x8281;
     StreamingInstallMenu_MovieIsPreLoading = false;
-    eInputContext = 24;
+    eInputContext = UserEvents::ICI_MAINMENU;
     MovieDelayTimerConfig = static_cast<float>(uPlayVideoDelay_uValue_str);
     MovieDelayTimer = MovieDelayTimerConfig;
     PostIntallationInitialized = false;

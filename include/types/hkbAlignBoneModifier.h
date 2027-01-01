@@ -13,6 +13,22 @@ class hkbGeneratorOutput;
 class hkbAlignBoneModifier : public hkbModifier
 {
 public:
+    // src: PC_PDB_2019
+    enum AlignTargetMode
+    {
+        ALIGN_TARGET_MODE_CHARACTER_WORLD_FROM_MODEL,
+        ALIGN_TARGET_MODE_RAGDOLL_SKELETON_BONE,
+        ALIGN_TARGET_MODE_ANIMATION_SKELETON_BONE,
+        ALIGN_TARGET_MODE_USER_SPECIFIED_FRAME_OF_REFERENCE,
+    };
+
+    // src: PC_PDB_2019
+    enum AlignModeABAM
+    {
+        ALIGN_MODE_CHARACTER_WORLD_FROM_MODEL,
+        ALIGN_MODE_ANIMATION_SKELETON_BONE,
+    };
+
     virtual ~hkbAlignBoneModifier();
     virtual void update(const hkbContext &, float);
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

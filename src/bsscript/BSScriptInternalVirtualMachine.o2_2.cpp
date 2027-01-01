@@ -53,6 +53,9 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSContainer.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_Internal_CodeTasklet_ResumeReason.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x142730650  bsscript/BSScriptInternalVirtualMachine.cpp:1416
 namespace ns_BSScript_Internal_FunctionMessage_PreSave {
@@ -96,7 +99,7 @@ static inline bool writeValue(BSStorage* storage, T value)
 {
     if (storage->UseStreamBuffer != 0 && storage->upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(storage, sizeof(T)) != 0)
+        if (BSStorage_PrepareStreamBuffer(storage, sizeof(T)) != BSStorageDefs::NONE)
             return false;
         StreamBuffer* buf = storage->upStreamBuffer;
         *reinterpret_cast<T*>(buf->current) = value;
@@ -113,7 +116,7 @@ static inline bool writeValue(BSStorage* storage, bool value)
     uint8_t local = value != 0;
     if (storage->UseStreamBuffer != 0 && storage->upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(storage, 1) == 0)
+        if (BSStorage_PrepareStreamBuffer(storage, 1) == BSStorageDefs::NONE)
         {
             StreamBuffer* buf = storage->upStreamBuffer;
             *buf->current = local;
@@ -2280,7 +2283,7 @@ public:
 bool VirtualMachine::SaveGame(BSStorage& stream, void* akHandleReaderWriter, bool abCalculatingSize)
 {
     uint16_t version = 3;
-    bool ok = stream.Write(&version) == 0;
+    bool ok = stream.Write(&version) == BSStorageDefs::NONE;
     if (ok) {
     if (abCalculatingSize || !unkBFEC || !unkBFF0 || !unkBFF4 || !objects.data || !objects.data->count || reloader.BSScript_Internal_WritableTypeTable_QEmpty())
         PreSave();
@@ -2288,10 +2291,10 @@ bool VirtualMachine::SaveGame(BSStorage& stream, void* akHandleReaderWriter, boo
     ok = objects.BSScript_Internal_WritableStringTable_Write(&stream);
     if (!ok) {
         ErrorLogger* log = logger;
-        log->PostCachedError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Failed to write string table for internal VM save data"), 2);
+        log->PostCachedError(BSScript::Internal::CachedErrorMessageImpl<const char*>("Failed to write string table for internal VM save data"), ::BSScript::ErrorLogger::ERR_ERROR);
     } else if (!reloader.BSScript_Internal_WritableTypeTable_Write(&stream, this)) {
         ok = false;
-        logger->PostError("Failed to write type table for internal VM save data", 2);
+        logger->PostError("Failed to write type table for internal VM save data", ::BSScript::ErrorLogger::ERR_ERROR);
     }
 
     {
@@ -2313,18 +2316,18 @@ bool VirtualMachine::SaveGame(BSStorage& stream, void* akHandleReaderWriter, boo
     }
     {
         SpinLockGuard a(&lockBDC4);
-        ok = ok && BSStorage_Write_unsigned_int(&stream, frameCount) == 0
-            && (frameCount <= 0 || BSStorage_Write_unsigned_int(&stream, frame->id) == 0)
+        ok = ok && BSStorage_Write_unsigned_int(&stream, frameCount) == BSStorageDefs::NONE
+            && (frameCount <= 0 || BSStorage_Write_unsigned_int(&stream, frame->id) == BSStorageDefs::NONE)
             && SavePendingLatentReturns(&stream);
     }
     {
         uint32_t i;
         SpinLockHolder a(&lockBEA8);
-        ok = ok && BSStorage_Write_unsigned_int(&stream, handleCount) == 0;
+        ok = ok && BSStorage_Write_unsigned_int(&stream, handleCount) == BSStorageDefs::NONE;
         for (i = 0; i < handleCount && ok; ++i) {
             void* object = handles[i];
             uint64_t handle = GetHandle(object);
-            ok = ok && stream.Write(&handle) == 0;
+            ok = ok && stream.Write(&handle) == BSStorageDefs::NONE;
         }
         a.Release();
     }
@@ -3795,7 +3798,7 @@ bool BSScript::Internal::VirtualMachine::StartScriptExecution(BSScript::Stack* a
     task.ptr = apStack->pOwningTasklet;
     if (task.ptr) {
         _InterlockedIncrement(&task.ptr->uiRefCount);
-        task.ptr->eResumeReason = 5;
+        task.ptr->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::FUNCTION_CALL;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState(reinterpret_cast<char*>(MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
@@ -3808,7 +3811,7 @@ bool BSScript::Internal::VirtualMachine::StartScriptExecution(BSScript::Stack* a
                 task.ptr = pNew;
             }
         }
-        task.ptr->eResumeReason = 2;
+        task.ptr->eResumeReason = ::BSScript::Internal::CodeTasklet_ResumeReason::INITIAL_START;
     }
 
     PushTask(task.ptr);
@@ -4120,7 +4123,7 @@ void VirtualMachine::CleanUpStack(Stack* stack)
             message.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
             message.text = swarningString;
             BSFixedString_ctor(&message.message);
-            logger->PostCachedError(&message, 1);
+            logger->PostCachedError(&message, BSScript::ErrorLogger::ERR_WARNING);
             BSFixedString_dtor(&message.message);
             BSScript_ICachedErrorMessage_dtor(&message);
             etMemContextS = saved.value;
@@ -4476,7 +4479,7 @@ bool VirtualMachine::SaveArrays(void* akStorage) {
     void** end = pending.end();
     if (it != end) {
         do {
-            if (BSScript_Internal_WriteArraysFunctor_operator_call(&kwriteFunctor, it) != 1)
+            if (BSScript_Internal_WriteArraysFunctor_operator_call(&kwriteFunctor, it) != BSContainer::Continue)
                 break;
             ++it;
         } while (it != end);
@@ -5748,7 +5751,7 @@ extern "C" void* BSScriptInternalVirtualMachine_lambda_0333d019_operator_call(vo
     char serrorString[0x400];
     void* inner = *self;
     void* obj = *reinterpret_cast<void**>(inner);
-    BSScript_FormatError_Stack(obj, "Stack too deep (infinite recursion likely) - aborting call and returning None", 2, serrorString, 0x400);
+    BSScript_FormatError_Stack(obj, "Stack too deep (infinite recursion likely) - aborting call and returning None", BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     return BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_0333d019_operator_call
@@ -5773,7 +5776,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_1bea699f_operator_call(Cls
     char serror[0x400];
     BSsprintf_char_uint64(serror, 0x400, "%s.%s() being called on an invalid object, aborting function call", b, a);
     char serrorString[0x400];
-    BSScript_FormatError_Stack(*static_cast<void**>(self->unk10), serror, 2, serrorString, 0x400);
+    BSScript_FormatError_Stack(*static_cast<void**>(self->unk10), serror, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_1bea699f_operator_call
@@ -5796,7 +5799,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_8e322d14_operator_call(Cls
     char serror[0x400];
     BSsprintf_char_uint64(serror, 0x400, "Cannot call %s() on a None object, aborting function call", name);
     char serrorString[0x400];
-    BSScript_FormatError_Stack(*static_cast<void**>(self->unk08), serror, 2, serrorString, 0x400);
+    BSScript_FormatError_Stack(*static_cast<void**>(self->unk08), serror, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_8e322d14_operator_call
@@ -5823,7 +5826,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_42ad8da0_operator_call(Cls
     BSsprintf_char_uint64(serror, 0x400, "Method %s not found on %s. Aborting call and returning None", rax2, rbx);
     void* rcx = self->unk10;
     char serrorText[0x400];
-    BSScript_FormatError_Stack(*static_cast<void**>(rcx), serror, 2, serrorText, 0x400);
+    BSScript_FormatError_Stack(*static_cast<void**>(rcx), serror, BSScript::ErrorLogger::ERR_ERROR, serrorText, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_42ad8da0_operator_call
@@ -5850,7 +5853,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_be3baeb0_operator_call(Cls
     BSsprintf_char_uint64(serror, 0x400, "Static function %s not found on object %s. Aborting call and returning None", rax2, rbx);
     void* rcx = self->unk10;
     char serrorText[0x400];
-    BSScript_FormatError_Stack(*static_cast<void**>(rcx), serror, 2, serrorText, 0x400);
+    BSScript_FormatError_Stack(*static_cast<void**>(rcx), serror, BSScript::ErrorLogger::ERR_ERROR, serrorText, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_be3baeb0_operator_call
@@ -5876,7 +5879,7 @@ void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *self
     v2 = ((char *)(((BSFixedString *)(self[1]))->QString()));
     v3 = "setter";
     BSsprintf(serror, 0x400, (char const *)("Property %s for property %s not found on %s. Aborting call and returning None"), (*(int *)*self == 2 ? "getter" : v3), v2, v1);
-    BSScript_FormatError_Stack(*(uint8_t **)self[3],serror,2,serrorText,0x400);
+    BSScript_FormatError_Stack(*(uint8_t **)self[3],serror,BSScript::ErrorLogger::ERR_ERROR,serrorText,0x400);
     BSFixedString_operator_shl(arsErrorMsgOut,serrorText);
     return;
 }
@@ -5916,7 +5919,7 @@ void Message::BSScriptInternalVirtualMachine_lambda_37f8c676_operator_call(void*
     char serror[0x400];
     FormatTextBuffer(serror, sizeof(serror), "Property %s not found on %s. Aborting call and returning None", text, ownerName);
     char serrorText[0x400];
-    BSScript_FormatError_Stack(*log, serror, 2, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(*log, serror, BSScript::ErrorLogger::ERR_ERROR, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_37f8c676_operator_call
@@ -5944,7 +5947,7 @@ String* BSFixedString_operator_shl(String* output, const char* text);
 void BSScriptInternalVirtualMachine_lambda_616ebea3_operator_call(const FormatRequest* request, String* arsErrorMsgOut)
 {
     char serrorText[1024];
-    BSScript_FormatError_Stack(request->source->context, request->value, 1, serrorText, sizeof(serrorText));
+    BSScript_FormatError_Stack(request->source->context, request->value, BSScript::ErrorLogger::ERR_WARNING, serrorText, sizeof(serrorText));
     BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_616ebea3_operator_call
@@ -5973,7 +5976,7 @@ extern "C" void* BSScriptInternalVirtualMachine_lambda_f8b52b4d_operator_call(Cl
     void* rcx2 = self->unk10;
     void* rcx3 = *reinterpret_cast<void**>(rcx2);
     char serrorText[0x400];
-    BSScript_FormatError_Stack(rcx3, stext, 2, serrorText, 0x400);
+    BSScript_FormatError_Stack(rcx3, stext, BSScript::ErrorLogger::ERR_ERROR, serrorText, 0x400);
     return BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_f8b52b4d_operator_call
@@ -5995,7 +5998,7 @@ struct BSScriptInternalVirtualMachine_lambda_c87d990e_operator_call_Outer {
 extern "C" void* BSScriptInternalVirtualMachine_lambda_c87d990e_operator_call(BSScriptInternalVirtualMachine_lambda_c87d990e_operator_call_Outer* self, void* arsErrorMsgOut)
 {
     char serrorText[0x400];
-    BSScript_FormatError_Stack(self->unk00->unk00, self->unk08, 2, serrorText, 0x400);
+    BSScript_FormatError_Stack(self->unk00->unk00, self->unk08, BSScript::ErrorLogger::ERR_ERROR, serrorText, 0x400);
     return BSFixedString_operator_shl(arsErrorMsgOut, serrorText);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_c87d990e_operator_call
@@ -6020,7 +6023,7 @@ extern "C" void BSScriptInternalVirtualMachine_lambda_48fecc7c_operator_call(Cls
     char stext[0x400];
     BSsprintf_char_uint64(stext, 0x400, "Unable to call %s.%s() and suspend failed - returning None", b, a);
     char serrorString[0x400];
-    BSScript_FormatError_Stack(*static_cast<void**>(self->unk10), stext, 2, serrorString, 0x400);
+    BSScript_FormatError_Stack(*static_cast<void**>(self->unk10), stext, BSScript::ErrorLogger::ERR_ERROR, serrorString, 0x400);
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_48fecc7c_operator_call
@@ -6042,7 +6045,7 @@ struct ScriptHolder {
 void ScriptHolder::BSScriptInternalVirtualMachine_lambda_6c614d21_operator_call(FixedString* arsErrorMsgOut)
 {
     char serrorString[0x400];
-    BSScript_FormatError_Stack(*script, "Unable to obtain function call information - returning None", 2, serrorString, sizeof(serrorString));
+    BSScript_FormatError_Stack(*script, "Unable to obtain function call information - returning None", BSScript::ErrorLogger::ERR_ERROR, serrorString, sizeof(serrorString));
     BSFixedString_operator_shl(arsErrorMsgOut, serrorString);
 }
 }   // namespace ns_BSScriptInternalVirtualMachine_lambda_6c614d21_operator_call
@@ -8289,7 +8292,7 @@ void Tree::BSTScrapSet_unsigned_int64_ForEach_lambda_51394d9e(Holder* arFunctor)
     void** item = node->items;
     do
     {
-        if (*child && BSTBTreePolicy_IterateNode_lambda_51394d9e(*child, &walker) != 1)
+        if (*child && BSTBTreePolicy_IterateNode_lambda_51394d9e(*child, &walker) != BSContainer::Continue)
             return;
         walker.holder->target->visitor->EnsureBaseDataLoaded(*item);
         ++child;

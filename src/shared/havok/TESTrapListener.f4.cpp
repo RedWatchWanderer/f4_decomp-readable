@@ -1608,7 +1608,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                 const uint32_t bodyIndex = ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.Find(arExitBody.m_id);
                 if (bodyIndex != static_cast<uint32_t>(-1))
                 {
-                    Actor* actor = exitRef->cFormType == 0x41 ? static_cast<Actor*>(exitRef) : 0; // ACHR
+                    Actor* actor = exitRef->cFormType == ACHR_ID ? static_cast<Actor*>(exitRef) : 0; // ACHR
                     if (ActiveTriggers_ActiveTriggersA[trapIndex].HitBodiesA.size == 1 && arExitBody.GetCollisionLayer() == 0x1e && actor && actor->ShouldBeRagdolled())
                     {
                         BodyArena bodyA;

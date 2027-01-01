@@ -95,6 +95,7 @@
 #include "shared/CombatPathingSearchPolicyTunnel.h"
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -13952,7 +13953,7 @@ extern int BSTArray_ForEach_lambda_a0ee68b5(const Collection *, const ShapeVisit
 struct Collection {
   bool Check(const SearchSphere &s) const {
     ShapeVisitor visitor = {s};
-    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == BSContainer::Continue;
   }
 };
 struct CombatPathingSearchArea {
@@ -14155,7 +14156,7 @@ extern int BSTArray_ForEach_lambda_a0ee68b5(const Collection *, const ShapeVisit
 struct Collection {
   bool Check(const SearchSphere &s) const {
     ShapeVisitor visitor = {s};
-    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == BSContainer::Continue;
   }
 };
 struct CombatPathingSearchArea {
@@ -14766,10 +14767,10 @@ void CombatPath::CombatPathT_UpdateDestination_CombatSharedPathT_CombatCoveredPa
 {
     switch (CombatPathDestinationRef_Update(state, this))
     {
-    case 1:
-        CombatPath_SetState(this, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(this, ::CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(this);
         break;
     }
@@ -14820,10 +14821,10 @@ struct Object {
 void Object::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatTargetMap()
 {
     switch (part.CombatPathDestinationRef_Update(this)) {
-    case 1:
-        CombatPath_SetState(6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart();
         break;
     }
@@ -14847,10 +14848,10 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestGeneric_Co
     int eresult = CombatPathDestinationRef_Update(&object->unknown078, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }
@@ -14874,10 +14875,10 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestGeneric_CombatPat
     int eresult = CombatPathDestinationRef_Update(&object->unknown040, object);
     switch (eresult)
     {
-    case 1:
-        CombatPath_SetState(object, 6);
+    case CombatPathDestination::FAILED:
+        CombatPath_SetState(object, CombatPath::FAILED);
         break;
-    case 2:
+    case CombatPathDestination::UPDATED:
         CombatPath_Restart(object);
         break;
     }

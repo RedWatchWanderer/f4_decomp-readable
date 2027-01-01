@@ -255,7 +255,7 @@ class BSMultiBoundSphere;
 
 unsigned int BSMultiBoundSphere_QType(const BSMultiBoundSphere*)
 {
-    return 0x3u;
+    return BSMultiBoundShape::BS_SHAPE_SPHERE;
 }
 
 // @f4 0x141cc7560  bsmain/BSMultiBoundSphere.cpp:35

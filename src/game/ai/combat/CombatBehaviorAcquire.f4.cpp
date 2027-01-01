@@ -58,6 +58,8 @@
 #include "types/CombatAcquireObject.h"
 #include "types/CombatBehaviorContextAcquireObject.h"
 #include "enums/BSContainer.h"
+#include "types/CombatInventoryItem.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1410cc580  game/ai/combat/CombatBehaviorAcquire.cpp:144
 namespace ns_CombatAcquireObject_IsValid {
@@ -2911,12 +2913,12 @@ CombatBehaviorFindObject::SearchData::SearchData(
       pAttacker(apCombatController->Attacker().actor) {
   ActorRef sptarget = apCombatController->Target();
   fAttackerRadius = Actor_GetRadius(pAttacker);
-  fAttackerSpeed = CombatPath_CalculateSpeed_Actor(pAttacker, 5);
+  fAttackerSpeed = CombatPath_CalculateSpeed_Actor(pAttacker, CombatPath::SPEED_RUN);
   AttackerWorldLocation = pAttacker->GetWorldLocation();
   TargetWorldLocation = sptarget.actor->GetWorldLocation();
   CombatAIFormulas_CalcAcquireObjectRanges(pAttacker, sptarget.actor, AcquireRange);
   fCurrentOffensiveScore =
-      CombatInventory_GetMaximumScore(apCombatController->pCombatInventory, 0);
+      CombatInventory_GetMaximumScore(apCombatController->pCombatInventory, CombatInventoryItem::OFFENSIVE);
   fCurrentDefensiveScore = Actor_GetArmorRating(pAttacker);
   bTargetUnreachable = CombatState_GetUnreachableTargetDistance(apCombatController->pCombatState, 0) > 0;
 }

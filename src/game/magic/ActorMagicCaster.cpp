@@ -61,6 +61,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/MagicSystem.h"
 #include "types/MagicItem.h"
+#include "enums/ActorMagicCaster_Flags.h"
 
 // @f4 0x140c52310  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -288,7 +289,7 @@ void ActorMagicCaster_RequestCastImpl(ActorMagicCaster* self)
                 SourceActionMap_DoAction(caster, action);
         }
         MagicCaster_SetCurrentSpell(self, nullptr);
-        self->uiFlags &= 0xfffffffcu;
+        self->uiFlags &= ~(ActorMagicCaster_Flags::DUAL_CAST | ActorMagicCaster_Flags::SKIP_CHECK_CAST);
     }
     else
     {
@@ -576,7 +577,7 @@ void ActorMagicCaster::ActorMagicCaster_StartCastImpl()
         if (currentState != 3 && currentState != 4 && gSourceActionMap[currentState].stopId != 0x18a)
             SourceActionMap_DoAction(subject, gSourceActionMap[currentState].stopId);
         MagicCaster_SetCurrentSpell(false);
-        uiFlags &= ~3u;
+        uiFlags &= ~(ActorMagicCaster_Flags::DUAL_CAST | ActorMagicCaster_Flags::SKIP_CHECK_CAST);
     }
 }
 }   // namespace ns_ActorMagicCaster_StartCastImpl
@@ -1724,7 +1725,7 @@ void ActorMagicCaster::AttachEnchantmentVisuals()
         {
             void* equipObject = pCasterActor->GetBiped(pCasterActor == (Actor*)TESObjectREFR_pPlayerRefr && !pCasterActor->Is3rdPersonVisible());
             void* bone;
-            if (eCastingSource == 1)
+            if (eCastingSource == MagicSystem::RIGHT_HAND)
             {
                 void* process = pCasterActor->pCurrentProcess;
                 bone = AIProcess_GetWeaponBone(process, pCasterActor, equipObject, BGSEquipIndex_DEFAULT);
@@ -3736,13 +3737,13 @@ void ActorMagicCaster::CheckAttachCastingArt() {
       BSFixedString name;
       BSFixedString_ctor(&name);
       switch (eCastingSource) {
-      case 0:
+      case ::MagicSystem::LEFT_HAND:
         BSFixedString_operator_assign(&name, FixedStrings_strMagicLeft);
         break;
-      case 1:
+      case ::MagicSystem::RIGHT_HAND:
         BSFixedString_operator_assign(&name, FixedStrings_strMagicRight);
         break;
-      case 2:
+      case ::MagicSystem::OTHER:
         BSFixedString_operator_assign(&name, FixedStrings_strMagicOther);
         break;
       }

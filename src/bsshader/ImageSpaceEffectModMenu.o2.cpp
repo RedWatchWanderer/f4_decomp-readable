@@ -324,7 +324,7 @@ extern float fModMenuEffectHighlightColorR_uValue_str, fModMenuEffectHighlightCo
 
 bool ImageSpaceEffectModMenu_UpdateParams(ImageSpaceEffectModMenu *effect) {
   BSImagespaceShader_kAlphaBlendWriteMode = 2;
-  ImageSpaceTexture_SetFilterMode(effect->textures[1], 1);
+  ImageSpaceTexture_SetFilterMode(effect->textures[1], BSGraphics::TEXTURE_FILTER_MODE_BILERP);
   Shader *first = effect->shaders[0];
   int uidest = ImageSpaceTexture_GetRenderTarget(effect->textures[0]);
   bool alternate = ImageSpaceEffectModMenu_UsePowerArmorColor;

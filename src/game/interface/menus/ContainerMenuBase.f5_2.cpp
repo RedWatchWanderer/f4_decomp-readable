@@ -178,13 +178,13 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
       float damageA[2] = {0.0f, 0.0f};
       for (unsigned i = 0; i < 2; ++i) {
         const BGSInventoryItem *item = pitemA[i];
-        if (item->pObject->cFormType == 43) {
+        if (item->pObject->cFormType == WEAP_ID) {
           DamageValues itemDamageInfo;
           PipboyInventoryUtils_FillDamageTypeInfo(*item, item->GetStackAt(i == 0 ? auiEntry1StackID : auiEntry2StackID),
                         itemDamageInfo);
           for (const DamageValue &value : itemDamageInfo)
             damageA[i] += value.value;
-        } else if (item->pObject->cFormType == 29) {
+        } else if (item->pObject->cFormType == ARMO_ID) {
           DamageValues itemResistInfo;
           PipboyInventoryUtils_FillResistTypeInfo(*item, item->GetStackAt(i == 0 ? auiEntry1StackID : auiEntry2StackID),
                         itemResistInfo, 1.0f);
@@ -202,7 +202,7 @@ int ContainerMenuBase::ItemSorter::Sort(unsigned aEntry1HandleID, unsigned aEntr
       bool itemValueValidA[2] = {false, false};
       for (unsigned i = 0; i < 2; ++i) {
         const BGSInventoryItem *item = pitemA[i];
-        if (item->pObject->cFormType == 43) {
+        if (item->pObject->cFormType == WEAP_ID) {
           TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(item->pObject);
           BGSObjectInstance itemInstance(
               weapon, item->GetInstanceData(i == 0 ? auiEntry1StackID : auiEntry2StackID));

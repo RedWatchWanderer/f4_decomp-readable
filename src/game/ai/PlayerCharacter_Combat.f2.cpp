@@ -14,6 +14,7 @@
 #include "NiPointer.h"
 #include "types/NiCamera.h"
 #include "enums/DETECTION_PRIORITY.h"
+#include "enums/GUN_STATE.h"
 
 // @f4 0x140efc210  game/ai/PlayerCharacter_Combat.cpp:533
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -400,7 +401,7 @@ void PlayerCharacter::UpdateGunBlocked(float afUpdateTime) {
         if (holder.GetGraphVariableImpl(0x18, &bgunDown) && CoverData.gunBlocked != bgunDown) {
             float thresh = CoverData.gunBlocked ? fPlayerCoverGunDownDelayTime_uValue_str : fPlayerCoverGunUpDelayTime_uValue_str;
             if (CoverData.blockedTimer >= thresh || afUpdateTime == 0.0f) {
-                Actor_ChangeGunState(this, CoverData.gunBlocked ? 2 : 0);
+                Actor_ChangeGunState(this, CoverData.gunBlocked ? GUN_STATE_DOWN : GUN_STATE_NONE);
                 PlayCoverSound(!CoverData.gunBlocked);
             }
         }

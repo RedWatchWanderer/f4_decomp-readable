@@ -2477,7 +2477,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
                 BGSAnimationSystemUtils_SwapSubGraphContainers(pMiddleHigh->SubGraphHandleA + 5, pMiddleHigh->SubGraphHandleA + 6);
                 BGSAnimationSystemUtils_ReleaseSubGraph(arActor, pMiddleHigh->SubGraphHandleA + 6, true);
             }
-            AIProcess_SetSitSleepState(this, &arActor, sleep ? 5 : 1);
+            AIProcess_SetSitSleepState(this, &arActor, sleep ? SIT_SLEEP_WANT_TO_SLEEP : SIT_SLEEP_WANT_TO_SIT);
             TESObjectREFR_SetMarkerUsed(furniture, pMiddleHigh->iCurrentFurnitureMarkerId, arActor, true, true);
         }
         switch (arActor.state.sitSleepState()) {
@@ -2488,7 +2488,7 @@ bool AIProcess::SitOrSleep(Actor& arActor) {
             if (BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(arActor, pMiddleHigh->SubGraphHandleA + 5, &epriority) &&
                 PlayFurnitureAnimation(*this, arActor, *furniture, pMiddleHigh->FurniturePathPoint,
                               pMiddleHigh->fFurnitureAngle, pMiddleHigh->pFurnitureIdle, pMiddleHigh->CurrentFurnitureSubgraphID)) {
-                AIProcess_SetSitSleepState(this, &arActor, sleep ? 6 : 2);
+                AIProcess_SetSitSleepState(this, &arActor, sleep ? SIT_SLEEP_WAITING_FOR_SLEEP_ANIM : SIT_SLEEP_WAITING_FOR_SIT_ANIM);
                 if (&arActor == TESObjectREFR_pPlayerRefr && TESObjectREFR_IsFurniture(furniture) &&
                     TESFurniture_IsWorkbench(furniture->objectReference, furniture))
                     UIUtils_ShowCraftingMenu(furniture);
@@ -8915,7 +8915,7 @@ MiddleHighProcessData::MiddleHighProcessData()
     body.m_flags.orWith(0x80100);
     body.m_shape = shape;
     body.m_materialId = static_cast<unsigned short>(system->m_materials.getSize());
-    system->m_materials.expandOne().m_triggerType = 2;
+    system->m_materials.expandOne().m_triggerType = ::hknpMaterial::TRIGGER_TYPE_NARROW_PHASE;
     body.m_motionId = system->m_motionCinfos.getSize();
     hknpMotionCinfo& motion = system->m_motionCinfos.expandOne();
     motion.initializeAsKeyFramed(&body, 1);

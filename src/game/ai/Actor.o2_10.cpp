@@ -1,6 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiPoint3.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140da9970  game/ai/Actor.cpp:24145
 class TESForm
@@ -9,7 +10,7 @@ public:
     uint8_t pad0[0x1a];
     unsigned char cFormType;
     static TESForm* GetFormByNumericID(unsigned int auiID);
-    class Actor* IsActor() { return cFormType == 0x41 ? (class Actor*)this : 0; }
+    class Actor* IsActor() { return cFormType == ACHR_ID ? (class Actor*)this : 0; }
 };
 
 template <class T, class C>

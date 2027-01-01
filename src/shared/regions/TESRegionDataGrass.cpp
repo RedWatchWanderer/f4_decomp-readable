@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "types/TESRegionGrassObjectList.h"
+#include "enums/REGION_DATA_ID.h"
 
 // @f4 0x14028c5a0  shared/regions/TESRegionDataGrass.cpp:31
 namespace ns_TESRegionDataGrass_ctor {
@@ -254,7 +255,7 @@ class TESRegionDataGrass;
 
 unsigned int TESRegionDataGrass_GetID(const TESRegionDataGrass*)
 {
-    return 0x6u;
+    return REGION_DATA_GRASS_ID;
 }
 
 // @f4 0x14028cc40  shared/regions/TESRegionDataGrass.h:59

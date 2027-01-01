@@ -12,6 +12,13 @@ class NiPoint3;
 class ExtraRefrPath : public BSExtraData
 {
 public:
+    // src: PC_PDB_2019
+    enum PATH_TYPE
+    {
+        TRANSLATION,
+        SPLINE,
+    };
+
     virtual ~ExtraRefrPath();
     void SetupSpline(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, float, float, float);
     bool ComputeNextPosition(const NiPoint3 &, float, NiPoint3 &, NiPoint3 &, bool &);

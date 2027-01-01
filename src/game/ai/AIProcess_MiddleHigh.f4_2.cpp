@@ -26,6 +26,8 @@
 #include "types/BSCloneReserver.h"
 #include "enums/ACQUIRE_TYPE.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x140e6eaf0  game/ai/AIProcess_MiddleHigh.cpp:703
 namespace ns_EquippedWeaponData_ctor_Actor {
@@ -461,7 +463,7 @@ void TESObjectREFR_SetTargeted(TESObjectREFR* apRef, bool abFlag);
 
 static inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 static inline bool IsDead(TESObjectREFR* apRef, bool abNotEssential)
@@ -801,7 +803,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> ObjectRefH
 
 inline Actor* AsActor(TESForm* apForm)
 {
-    return apForm->cFormType == 0x41 ? static_cast<Actor*>(apForm) : nullptr;
+    return apForm->cFormType == ACHR_ID ? static_cast<Actor*>(apForm) : nullptr;
 }
 
 void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
@@ -815,7 +817,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
         PackageTarget* pPackTarg = pPack->pPackTarg;
         NiPointer<TESObjectREFR> sptarget;
         ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
-        if (pPack->PackData.cPackType == 0 && pPackTarg != nullptr
+        if (pPack->PackData.cPackType == PTYPE_EXPLORE && pPackTarg != nullptr
             && pPackTarg->GetTargObjectType() == PACKAGE_OBJECT_WORN_ITEMS)
         {
             ProcessActivate_MiddleHigh(apActor, true);
@@ -847,7 +849,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                     AddToProcedureIndexRunning(apActor, 1);
             }
             else if (pPack->IsActorAtLocation(apActor, false, -1.0f, false)
-                || pPack->PackData.cPackType == 2)
+                || pPack->PackData.cPackType == PTYPE_ESCORT)
             {
                 if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                     AddToProcedureIndexRunning(apActor, 2);
@@ -903,7 +905,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                     goto Done;
                 }
             }
-            if (apActor->GetCurrentProcessType() != 1 || apActor->GetDesiredProcessLevel() != 1)
+            if (apActor->GetCurrentProcessType() != PROCESS_TYPE_MIDDLE_HIGH || apActor->GetDesiredProcessLevel() != PROCESS_TYPE_MIDDLE_HIGH)
                 return;
             if (CheckIfHasObject_LowOrMiddleHigh(apActor, ainumb))
             {
@@ -916,7 +918,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
                         AddToProcedureIndexRunning(apActor, 1);
                 }
                 else if (pPack->IsActorAtLocation(apActor, false, -1.0f, false)
-                    || pPack->PackData.cPackType == 2)
+                    || pPack->PackData.cPackType == PTYPE_ESCORT)
                 {
                     if (pPack->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
                         AddToProcedureIndexRunning(apActor, 2);

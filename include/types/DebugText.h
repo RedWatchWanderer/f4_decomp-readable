@@ -14,6 +14,13 @@ class DebugTextExtraData;
 class DebugText : public IDebugText
 {
 public:
+    // src: PC_PDB_2019
+    enum DEBUG_TEXT_PRINT_TYPE
+    {
+        DTPT_BY_INDEX,
+        DTPT_SPECIFIED,
+    };
+
     virtual ~DebugText();
     static DebugText *Instance(bool);
     static void ResetDebugMenu();

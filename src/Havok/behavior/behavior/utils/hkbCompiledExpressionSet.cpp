@@ -12,6 +12,7 @@
 #include "shared/ThreadData.h"
 #include "shared/ValueBuffer.h"
 #include "shared/hkObj.h"
+#include "enums/hkbCompiledExpressionSet_Token_TokenType.h"
 
 // @f4 0x141a62470  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1199
 namespace ns_hkMath_quadSin_hkbCompiledExpressionSet {
@@ -669,7 +670,7 @@ void hkbCompiledExpressionSet::getVariables(hkPointerMap<int, bool, hkContainerH
     const int numTokens = m_rpnSize;
     for (int i = 0; i < numTokens; i++)
     {
-        if (m_rpn[i].m_type == 3)
+        if (m_rpn[i].m_type == hkbCompiledExpressionSet_Token_TokenType::TOKEN_TYPE_VARIABLE_INDEX)
             variables.insert((int)m_rpn[i].m_data, true);
     }
 }

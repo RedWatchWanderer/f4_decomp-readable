@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
+#include "enums/hclOperatorType.h"
 
 // @f4 0x141ddc6e0  Havok/cloth/cloth/cloth/hclClothInstance.cpp:150
 namespace ns_hclClothInstance_setBuffer {
@@ -302,7 +303,7 @@ void hclClothInstance::getActiveSimClothIndices(unsigned stateIndex,hkArray<unsi
  if(state->m_numSimCloths<=0)return;
  for(int i=0;i<state->m_operatorIndices.getSize();++i){
   hclOperator* op=m_clothData->m_operators[state->m_operatorIndices[i]];
-  if(op->m_type==1)simClothIndices.pushBack(static_cast<hclSimulateOperator*>(op)->m_simClothIndex);
+  if(op->m_type==HCL_OPERATOR_SIMULATE)simClothIndices.pushBack(static_cast<hclSimulateOperator*>(op)->m_simClothIndex);
  }
 }
 }   // namespace ns_hclClothInstance_getActiveSimClothIndices

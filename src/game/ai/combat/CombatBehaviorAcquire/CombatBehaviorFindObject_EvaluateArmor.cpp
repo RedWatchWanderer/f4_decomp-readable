@@ -17,6 +17,7 @@
 #include "types/BGSWorldLocation.h"
 #include "types/CombatController.h"
 #include "types/TESContainer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 
 class TBO_InstanceData
@@ -553,7 +554,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
 
     TESObjectARMO* parmor = PowerArmor::GetPowerArmorArmorObject(*arSearchData.pAttacker, false);
     ArmorInstancePtr spinstanceData;
-    BSExtraData* pInstanceExtra = ExtraDataList_GetExtraData(apArmorRef->spExtraList.pPtr, 0x35);
+    BSExtraData* pInstanceExtra = ExtraDataList_GetExtraData(apArmorRef->spExtraList.pPtr, EXTRA_OBJECTINSTANCE);
     if (pInstanceExtra)
         DispatchIfValid(pInstanceExtra, parmor, &spinstanceData);
     const auto* pArmorInstance = static_cast<const TESObjectARMO::InstanceData*>(spinstanceData.pPtr);

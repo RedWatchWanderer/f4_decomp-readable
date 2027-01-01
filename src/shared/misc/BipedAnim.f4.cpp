@@ -76,6 +76,8 @@
 #include "types/BSLight.h"
 #include "enums/BIPED_OBJECT.h"
 #include "enums/BSVisit.h"
+#include "enums/BSContainer.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1401bd700  shared/misc/BipedAnim.cpp:209
 namespace ns_BIPOBJECT_dtor {
@@ -2614,7 +2616,7 @@ void BipedAnim::LoadBipedParts()
     TESNPC* pnpc = spactorRef->pObjectReference;
     BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> spthis(this);
 
-    Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
+    Actor* pActor = spactorRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
     bool bFirstPerson;
     if (spactorRef == pPlayer_2 && pPlayer_2->Is1stPersonBiped(spthis))
     {
@@ -2680,7 +2682,7 @@ void BipedAnim::LoadBipedParts()
             BGSEquipIndex equipIndex;
             equipIndex.uiIndex = i == TESObjectREFR_GetShieldObject(spactorRef);
             TESForm* pForm = object[i].parent.pObject;
-            if (pForm && pForm->cFormType == 0x2b)
+            if (pForm && pForm->cFormType == WEAP_ID)
             {
                 BGSObjectInstanceT<TESObjectWEAP> instance((TESObjectWEAP*)pForm, object[i].parent.spInstanceData);
                 unsigned char cType = static_cast<TESObjectWEAP*>(instance.pObject)->cWeaponType;
@@ -2693,7 +2695,7 @@ void BipedAnim::LoadBipedParts()
                 }
                 continue;
             }
-            if (object[i].parent.pObject && object[i].parent.pObject->cFormType == 0x22)
+            if (object[i].parent.pObject && object[i].parent.pObject->cFormType == LIGH_ID)
             {
                 if (pActor != TESObjectREFR_pBackgroundLoadingRef)
                     TaskQueueInterface_pInstance->QueueAttachTorch(pActor, (TESObjectLIGH*)pForm, equipIndex);
@@ -2701,7 +2703,7 @@ void BipedAnim::LoadBipedParts()
                     spactorRef->AttachTorch((TESObjectLIGH*)pForm, equipIndex);
                 continue;
             }
-            if (i == 40 && pForm && pForm->cFormType == 0x2c)
+            if (i == 40 && pForm && pForm->cFormType == AMMO_ID)
             {
                 if (pActor != TESObjectREFR_pBackgroundLoadingRef)
                     TaskQueueInterface_pInstance->QueueAttachAmmo(pActor, (TESAmmo*)pForm, equipIndex);
@@ -2713,7 +2715,7 @@ void BipedAnim::LoadBipedParts()
             if (!bFirstPerson || !pnpc || pnpc->pFormRace->kBipedObjects.IsBipedObjectVisible(i))
             {
                 TESModel* pModel = object[i].pPartModel;
-                if (pModel && object[i].parent.pObject && (object[i].parent.pObject->cFormType == 0x1d || object[i].parent.pObject->cFormType == 0x22) && pModel != (TESModel*)-1)
+                if (pModel && object[i].parent.pObject && (object[i].parent.pObject->cFormType == ARMO_ID || object[i].parent.pObject->cFormType == LIGH_ID) && pModel != (TESModel*)-1)
                 {
                     if (!pModel->cModel.QLength())
                         continue;
@@ -2732,7 +2734,7 @@ void BipedAnim::LoadBipedParts()
                     argstype.bUseErrorMarker = true;
                     bool bDemand = true;
                     ModelHandle handle;
-                    if (!TES_bLoadingMenuOpen && !appMain->bLoading && BSModelDB_Request(object[i].pPartModel->GetModel(), handle, argstype, 1) != 0)
+                    if (!TES_bLoadingMenuOpen && !appMain->bLoading && BSModelDB_Request(object[i].pPartModel->GetModel(), handle, argstype, 1) != ::BSResource::EC_NONE)
                     {
                         if (bDemand && IsRefDeleted(spactorRef))
                             bDemand = false;
@@ -2817,7 +2819,7 @@ void BipedAnim::LoadBipedParts()
             pActor->pCurrentProcess->RefreshClothExtraDataCache(*pActor);
 
         int iShield = TESObjectREFR_GetShieldObject(spactorRef);
-        if (iShield != -1 && object[iShield].spPartClone.pPtr && object[iShield].parent.pObject && object[iShield].parent.pObject->cFormType == 0x1d && pActor->kState.DoGetSitSleepState())
+        if (iShield != -1 && object[iShield].spPartClone.pPtr && object[iShield].parent.pObject && object[iShield].parent.pObject->cFormType == ARMO_ID && pActor->kState.DoGetSitSleepState())
             pActor->HideShield(true);
         Actor_ScaleSkinBones(pActor, 0, 0);
     }
@@ -4134,7 +4136,7 @@ public:
 // src: PC_PDB_2019 0x1401c0960
 void BipedAnim::SetBipedAmmo(TESAmmo* apAmmo)
 {
-    if (apAmmo && apAmmo->cFormType == 0x2c)
+    if (apAmmo && apAmmo->cFormType == AMMO_ID)
     {
         if (!bSkipRemovePart)
             RemovePart(&object[BIPED_OBJECT_AMMO], true);
@@ -4883,7 +4885,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
     else
         eBipObject = BO_WEAPON_HAND;
 
-    arspTorch = object[eBipObject].Parent.pObject && object[eBipObject].Parent.pObject->cFormType == 0x22   // LIGH_ID
+    arspTorch = object[eBipObject].Parent.pObject && object[eBipObject].Parent.pObject->cFormType == LIGH_ID   // LIGH_ID
         ? NiPointer<NiAVObject>(object[eBipObject].spPartClone)
         : NiPointer<NiAVObject>();
 }
@@ -5829,7 +5831,7 @@ void BipedAnim::InitHavok(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRef
                 {
                     bhkAutoWorldMark mark(pWorld, bhkAutoWorldMark::kWrite);
                     unsigned int uiGroup = 0;
-                    Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
+                    Actor* pActor = spactorRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
                     NiPointer<Actor> spmount;
                     if (pActor)
                     {
@@ -6654,7 +6656,7 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aeBipedObject, NiPointer<NiNode>
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorRef, spactorRef);
         if (spactorRef)
         {
-            Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
+            Actor* pActor = spactorRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
             if (pActor)
             {
                 TESModel* pModel = pAddon->GetFacebonesTESModel(pActor->GetSex());
@@ -6679,7 +6681,7 @@ NiAVObject* BipedAnim::AttachSkinnedObject(NiNode* apNode, NiNode* apParentNode,
     apNode->m_kChildren.Compact();
     apNode->m_kChildren.UpdateSize();
 
-    Actor* pActor = spactorRef->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
+    Actor* pActor = spactorRef->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spactorRef)) : 0;
     if (aeBipedObject != BO_NONE && object[aeBipedObject].pPartModel && (object[aeBipedObject].pPartModel->ucFlags & 1) && pActor)
     {
         NiPointer<NiNode> spfaceBones;
@@ -8025,10 +8027,10 @@ uint32_t LocalFn(Obj01c7db0* self, Arg2* a2) {
             p = BaseExtraList_GetExtraData(o->sub8, k);
         }
         self->ptr0 = p;
-        return 0;
+        return BSContainer::Stop;
     }
     self->cnt8++;
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1401c80e0  bscore/BSTArray.inl:584

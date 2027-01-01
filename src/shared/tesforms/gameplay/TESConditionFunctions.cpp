@@ -82,6 +82,11 @@
 #include "enums/TIMESPAN.h"
 #include "types/BGSRelationship.h"
 #include "types/SpecialRefMetaData.h"
+#include "enums/BUMP_TYPE.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/OBJECT_ACTION.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PackageNS.h"
 
 // @f4 0x1404c6d20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESConditionFunctions_lambda_3917b636_operator_call {
@@ -4644,13 +4649,13 @@ char Script_GetShouldHelpConditionFunction(ConditionCheckParams& arData, TESForm
     *afReturnValue = 0.0f;
 
     TESForm* pParam1Actor = nullptr;
-    if (apParam1 != nullptr && apParam1->cFormType == 65)  // 65 = actor form type
+    if (apParam1 != nullptr && apParam1->cFormType == ACHR_ID)  // 65 = actor form type
         pParam1Actor = apParam1;
 
     TESForm* pActionRefForm = arData.pActionRef;
     if (pActionRefForm != nullptr)
     {
-        pActionRef = (pActionRefForm->cFormType == 65) ? pActionRefForm : nullptr;
+        pActionRef = (pActionRefForm->cFormType == ACHR_ID) ? pActionRefForm : nullptr;
         if (pActionRef != nullptr && pParam1Actor != nullptr)
             *afReturnValue = (float)Actor_GetShouldHelp(pActionRef, pParam1Actor);
     }
@@ -6366,7 +6371,7 @@ public:
     void* unk10;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;   // 0x1a
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 };
 
 struct ConditionCheckParams {
@@ -6857,7 +6862,7 @@ struct Actor : TESObjectREFR {
   TESPackage *GetCurrentPackage() const;
 };
 inline Actor *asActor(TESObjectREFR *ref) {
-  return ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+  return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 struct ConditionContext {
   TESObjectREFR *subject;
@@ -7104,8 +7109,8 @@ bool Script::GetCrimeConditionFunction(ConditionCheckParams& arData, void* apPar
 	if (pParam1)
 		switch (pParam1->GetFormType())
 		{
-		case 0x40: case 0x41: case 0x42: case 0x43: case 0x44:
-		case 0x45: case 0x46: case 0x47: case 0x48: case 0x49:
+		case REFR_ID: case ACHR_ID: case PMIS_ID: case PARW_ID: case PGRE_ID:
+		case PBEA_ID: case PFLA_ID: case PCON_ID: case PBAR_ID: case PHZD_ID:
 			criminal = static_cast<Actor*>(pParam1);
 			break;
 		}
@@ -7119,7 +7124,7 @@ bool Script::GetCrimeConditionFunction(ConditionCheckParams& arData, void* apPar
 			if ((uint32_t)(uintptr_t)apParam2 <= 6)
 				bFound = BSTSingletonSDMBase_pinstanceS_ProcessLists->IsCrimeinGlobalCrimeList(actor, criminal, actor, (PackageNS::CRIME_TYPE)(uint32_t)(uintptr_t)apParam2, 0, 0);
 			else
-				bFound = BSTSingletonSDMBase_pinstanceS_ProcessLists->IsCrimeinGlobalCrimeList(actor, criminal, actor, (PackageNS::CRIME_TYPE)-1, 0, 0);
+				bFound = BSTSingletonSDMBase_pinstanceS_ProcessLists->IsCrimeinGlobalCrimeList(actor, criminal, actor, (PackageNS::CRIME_TYPE)::PackageNS::CRIME_TYPE_NONE, 0, 0);
 			if (bFound)
 				afReturnValue = 1.0f;
 		}
@@ -7390,7 +7395,7 @@ struct Actor : TESObjectREFR {
   TESPackage *GetCurrentPackage() const;
 };
 inline Actor *asActor(TESObjectREFR *ref) {
-  return ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+  return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 struct ConditionContext {
   TESObjectREFR *subject;
@@ -7683,7 +7688,7 @@ bool Script_IsTrespassingConditionFunction(ConditionCheckParams& arData, const v
     Actor* pactor = 0;
     TESObjectREFR* form = arData.pActionRef;
     if (form)
-        pactor = form->cFormType == 0x41 ? static_cast<Actor*>(form) : 0;
+        pactor = form->cFormType == ACHR_ID ? static_cast<Actor*>(form) : 0;
     if (pactor && pactor->IsTrespassing())
     {
         const float trespassing = 1.0f;
@@ -7725,7 +7730,7 @@ char Script_IsInMyOwnedCellConditionFunction(ConditionCheckParams& arData, void*
     if (arData.pActionRef != nullptr)
     {
         TESObjectREFR* pCandidate = arData.pActionRef;
-        pActionRef = (pCandidate->cFormType == 65) ? pCandidate : nullptr;
+        pActionRef = (pCandidate->cFormType == ACHR_ID) ? pCandidate : nullptr;
         if (pActionRef != nullptr)
         {
             TESObjectCELL* pParentCell = pActionRef->pParentCell;
@@ -8864,7 +8869,7 @@ unsigned char Script_GetDefaultOpenConditionFunction(Object* arData, void*, void
 	return 0;
 	}
 	afReturnValue->u0 = 0;
-	unsigned char action = TESObjectREFR_GetAction(arData->u0, 8);
+	unsigned char action = TESObjectREFR_GetAction(arData->u0, OBJECT_ACTION_OPEN_BY_DEFAULT);
 	unsigned __int64 v0 = action;
 	if ((unsigned char)v0)
 	{
@@ -10034,7 +10039,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanSunrise, condition function)
 bool Cmd_IsTimeSpanSunrise_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(0, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_SUNRISE, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanSunrise: %0.f", afReturnValue);
     return true;
@@ -10062,7 +10067,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanMorning, condition function)
 bool Cmd_IsTimeSpanMorning_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(1, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_MORNING, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanMorning: %0.f", afReturnValue);
     return true;
@@ -10090,7 +10095,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanAfternoon, condition function)
 bool Cmd_IsTimeSpanAfternoon_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(2, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_AFTERNOON, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanAfternoon: %0.f", afReturnValue);
     return true;
@@ -10118,7 +10123,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanEvening, condition function)
 bool Cmd_IsTimeSpanEvening_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(3, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_EVENING, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanEvening: %0.f", afReturnValue);
     return true;
@@ -10146,7 +10151,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanSunset, condition function)
 bool Cmd_IsTimeSpanSunset_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(4, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_SUNSET, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanSunset: %0.f", afReturnValue);
     return true;
@@ -10174,7 +10179,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanNight, condition function)
 bool Cmd_IsTimeSpanNight_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(5, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_NIGHT, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanNight: %0.f", afReturnValue);
     return true;
@@ -10224,7 +10229,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 // src: string in the executable (console command table: IsTimeSpanAnyDay, condition function)
 bool Cmd_IsTimeSpanAnyDay_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    afReturnValue = Calendar_CheckTimeSpan(8, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
+    afReturnValue = Calendar_CheckTimeSpan(TIMESPAN_DAY_ANY, BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour()) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsTimeSpanDayAny: %0.f", afReturnValue);
     return true;
@@ -12708,7 +12713,7 @@ public:
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // src: PC_PDB_2019 ConditionCheckParams
@@ -12780,7 +12785,7 @@ char Script_GetVATSLeftAreaFreeConditionFunction(ConditionCheckParams& arData, T
     if (arData.pActionRef != nullptr)
     {
         Actor* pActionRef = reinterpret_cast<Actor*>(arData.pActionRef);
-        v4 = (pActionRef->cFormType == 65) ? pActionRef : nullptr;
+        v4 = (pActionRef->cFormType == ACHR_ID) ? pActionRef : nullptr;
         if (v4 != nullptr)
             *afReturnValue = Actor_GetVATSAreaFree(pActionRef, apParam1, 4.712389f);
     }
@@ -13174,7 +13179,7 @@ bool Script_GetVATSBackRightTargetVisibleConditionFunction(ConditionCheckParams&
     TESObjectREFR* source = arData.pActionRef;
     if (source)
     {
-        TESObjectREFR* match = (source->cFormType == 0x41) ? source : NULL;
+        TESObjectREFR* match = (source->cFormType == ACHR_ID) ? source : NULL;
         if (match)
         {
             float limit = DEG_180_TESConditionFunctions - 20.0f * DEG_TO_RAD_TESConditionFunctions;
@@ -16499,7 +16504,7 @@ bool CanPayCrimeGold(TESObjectREFR** arData, void* apParam1, void* apParam2, Con
     TESObjectREFR* ref = *arData;
     if (!ref)
         return true;
-    Actor* pactor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+    Actor* pactor = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
     TESFaction* pfaction = 0;
     if (apParam1)
         pfaction = static_cast<TESFaction*>(apParam1);
@@ -17095,7 +17100,7 @@ bool Script_GetIsNullPackageDataConditionFunction(const ConditionSubject* arData
     if (!subject)
     {
         TESObjectREFR* candidate = arData->subject;
-        if (candidate && candidate->cFormType == 0x41)
+        if (candidate && candidate->cFormType == ACHR_ID)
         {
             subject = candidate;
         }
@@ -17240,7 +17245,7 @@ char Script_GetWithinPackageLocationConditionFunction(ConditionCheckParams& arDa
     TESObjectREFR* actionRef = Script_pScopeActor;
 
     if (actionRef != nullptr ||
-        ((actionRef = arData.pActionRef) != nullptr && actionRef->cFormType == 0x41))
+        ((actionRef = arData.pActionRef) != nullptr && actionRef->cFormType == ACHR_ID))
     {
         BGSPackageDataList* packageList = Script_pScopePackageDataList;
         if (packageList != nullptr)
@@ -17413,7 +17418,7 @@ bool Cmd_GetPathingTargetOffset_Eval(ConditionCheckParams& arData, void* apParam
         Actor* actor = arData.m_actionRef->AsActor();
         if (actor) {
             AIProcess* process = actor->m_currentProcess;
-            if (actor->GetProcessLevel() == 0) {
+            if (actor->GetProcessLevel() == PROCESS_TYPE_HIGH) {
                 const NiPoint3 offset = process->QPathingDesiredPosition();
                 const int32_t axis = (int32_t)(intptr_t)apParam1;
                 switch (axis) {
@@ -17487,7 +17492,7 @@ bool Cmd_GetPathingTargetAngleOffset_Eval(ConditionCheckParams& arData, void* ap
         Actor* pactor = arData.m_actionRef->AsActor();
         if (pactor) {
             AIProcess* pprocess = pactor->m_currentProcess;
-            if (pactor->GetProcessLevel() == 0) {
+            if (pactor->GetProcessLevel() == PROCESS_TYPE_HIGH) {
                 const NiPoint3& offset = pprocess->QPathingDesiredOrientation();
                 const int32_t axis = (int32_t)(intptr_t)apParam1;
                 float angle;
@@ -18089,7 +18094,7 @@ bool Script_GetNonViolentInfamyConditionFunction(ConditionCheckParams& arData, T
         TESObjectREFR* object = arData.pActionRef;
         TESObjectREFR* candidate = 0;
         if (object)
-            candidate = object->cFormType == 0x41 ? object : 0;
+            candidate = object->cFormType == ACHR_ID ? object : 0;
         if (candidate)
             apParam1 = Actor_GetCrimeTrackingFaction(candidate, &arData);
     }
@@ -18190,7 +18195,7 @@ bool Cmd_IsSmallBump_Eval(ConditionCheckParams& arData, void* apParam1, void* ap
     afReturnValue = 0;
     if (arData.m_actionRef) {
         Actor* pact = arData.m_actionRef->AsActor();
-        if (pact && pact->m_currentProcess && pact->m_currentProcess->GetBumped() == 0)
+        if (pact && pact->m_currentProcess && pact->m_currentProcess->GetBumped() == BUMP_TYPE_SMALL)
             afReturnValue = 1.0f;
     }
     return true;
@@ -19080,7 +19085,7 @@ bool Script_GetIsWarningAboutConditionFunction(ConditionCheckParams& arData, voi
     Actor* object = arData.pActionRef;
     Actor* actor = 0;
     if (object)
-        actor = object->cFormType == 0x41 ? object : 0;
+        actor = object->cFormType == ACHR_ID ? object : 0;
     if (actor && apParam1)
     {
         Result checkWarnTargetVisitor;
@@ -19867,7 +19872,7 @@ void ConsoleLog_PrintLine(void* logger, const char* fmt, ...);
 }
 
 static inline Actor* AsActor(Actor* f) {
-    return (f->cFormType == 0x41) ? f : 0;
+    return (f->cFormType == ACHR_ID) ? f : 0;
 }
 
 // Evaluates condition Is_Ignoring_Combat on target actor and writes 0 or 1 float result.
@@ -20640,7 +20645,7 @@ class Actor;
 class TESObjectREFR
 {
 public:
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
+    Actor* AsActor() { return cFormType == ACHR_ID ? (Actor*)this : 0; }
 
     char pad00[0x1a];
     unsigned char cFormType;
@@ -20708,7 +20713,7 @@ bool Script::GetMovementIdleMatchesConditionFunction(ConditionCheckParams& arDat
     TESObjectREFR* pRef = arData.pSubject;
     Actor* pactor = pRef ? pRef->AsActor() : 0;
     AIProcess* pprocess = pactor ? pactor->GetProcess() : 0;
-    if (pprocess && pprocess->ucProcessLevel == 0)
+    if (pprocess && pprocess->ucProcessLevel == PROCESS_TYPE_HIGH)
     {
         MovementLargeDelta::IdleSelectionData idleEnums;
         MovementLargeDelta_SetFromStateFromUInt32((uint32_t)(uintptr_t)apParam1, idleEnums.kFrom);
@@ -21231,7 +21236,7 @@ bool Cmd_HasValidRumorTopic_Eval(ConditionCheckParams& arData, void* apParam1, v
     afReturnValue = 0;
     Actor* actor = arData.m_actionRef ? arData.m_actionRef->AsActor() : 0;
     if (!actor || !actor->HasNoRumors()) {
-        TESTopicInfo* ptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_GetRunningQuestTopicInfo(0, 2, pPlayer_2, arData.m_actionRef, 0, 0, 0);
+        TESTopicInfo* ptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_GetRunningQuestTopicInfo(0, DST_PLAYERDIALOGUE_PLAYER_RUMOR, pPlayer_2, arData.m_actionRef, 0, 0, 0);
         if (ptopicinfo) {
             TESQuest* quest = (TESQuest*)apParam1;
             if (!quest || (ptopicinfo->m_parentTopic && ptopicinfo->m_parentTopic->m_ownerQuest == quest))
@@ -21305,7 +21310,7 @@ public:
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 // Only the first member is used here.

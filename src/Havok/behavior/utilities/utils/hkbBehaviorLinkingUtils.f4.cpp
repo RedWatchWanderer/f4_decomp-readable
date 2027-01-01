@@ -9,6 +9,7 @@
 #include "types/hkbSymbolLinker.h"
 #include "types/hkClass.h"
 #include "types/hkbBehaviorGraphStringData.h"
+#include "enums/hkbNodeType.h"
 
 // @f4 0x1418b1e20  Havok/behavior/utilities/utils/hkbBehaviorLinkingUtils.cpp:100
 namespace ns_hkbBehaviorLinkingUtils_allocateBehaviorDataAndStringData {
@@ -921,7 +922,7 @@ void hkbBehaviorLinkingUtils::linkClipBindings(const hkbCharacterStringData *str
 
     for (int i = 0; i < nodeInfos.getSize(); i++) {
       hkbNode *node = nodeInfos[i].m_nodeTemplate;
-      if (node->m_type == 4) {
+      if (node->m_type == HKB_NODE_TYPE_CLIP_GENERATOR) {
         hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(node);
         const char *name = clip->m_animationName.cString();
         AnimationNameBuf animationName(name ? hkString_strRchr(name, '\\') : "");
@@ -970,7 +971,7 @@ void hkbBehaviorLinkingUtils::linkClipBindings(const hkbCharacterStringData *str
     clipsFailingToLink.reserve(nodeInfos.getSize());
     for (int i = 0; i < nodeInfos.getSize(); i++) {
       hkbNode *node = nodeInfos[i].m_nodeTemplate;
-      if (node->m_type == 4) {
+      if (node->m_type == HKB_NODE_TYPE_CLIP_GENERATOR) {
         hkbClipGenerator *clip = static_cast<hkbClipGenerator *>(node);
         if (!clip->m_animationControl) {
           clipsFailingToLink.pushBack(nodeInfos[i]);

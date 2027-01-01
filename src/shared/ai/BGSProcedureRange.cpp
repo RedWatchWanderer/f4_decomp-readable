@@ -75,6 +75,8 @@
 #include "enums/BSEventNotifyControl.h"
 #include "types/BGSProcedureRangeExecState.h"
 #include "types/hknpBSWorld.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
 
 // @f4 0x140014a00  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureRange_lambda_3763db3e_ctor {
@@ -622,7 +624,7 @@ void AIProcess_StartRangeWaypointIdleTimer(void* state);
 void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const Arguments* arContext)
 {
     Actor* form = arContext->target->baseForm;
-    Actor* pleader = form->cFormType == 0x41 ? form : 0;
+    Actor* pleader = form->cFormType == ACHR_ID ? form : 0;
     if (pleader) {
         Actor* ractor = *arContext->source;
         if (ractor->pCurrentProcess) {
@@ -3772,7 +3774,7 @@ uint32_t TreeNode::BSTBTreePolicy_IterateNode_lambda_b4f61d57(AllKeysPass& arFun
             ++entry;
             ++ppcurr;
         } while (--uientry != 0);
-        return *ppcurr ? (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor) : 1;
+        return *ppcurr ? (*ppcurr)->BSTBTreePolicy_IterateNode_lambda_b4f61d57(arFunctor) : BSContainer::Continue;
     }
     return BSContainer::Continue;
 }
@@ -5120,7 +5122,7 @@ bhkPickData::bhkPickData()
     (&this->spCastWorld_m_pntr)[0] = 0;
     this->CustomCollideLayers = 0;
     this->pnpCollector = 0;
-    this->eCollectorType = 3;
+    this->eCollectorType = bhkPickData_COLLECTOR_TYPE::INVALID;
     this->IncrementPickTime = 0x1; this->mdc_hi = 0x1;
     this->bPickFailed = 0;
 }
@@ -9765,7 +9767,7 @@ bool Actor::IsOnMount() const
         ExtraDataReadScope scope;
         scope.Enter(reinterpret_cast<BSReadWriteLock*>(
             reinterpret_cast<uintptr_t>(extraData) + offsetof(ExtraDataList, lock)));
-        const bool present = BaseExtraList_HasExtra(&extraData->records, 0xa9);
+        const bool present = BaseExtraList_HasExtra(&extraData->records, EXTRA_ACTOR_INTERACTION);
         scope.Leave();
         if (present)
             return true;

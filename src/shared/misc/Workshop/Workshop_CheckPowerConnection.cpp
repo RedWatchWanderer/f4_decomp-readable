@@ -16,6 +16,7 @@
 #include "Workshop_ExtraData.h"
 #include "types/hkRefCountedProperties.h"
 #include "enums/EXTRA_FLAGS_ENUM.h"
+#include "types/hknpCollisionQueryType.h"
 
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
@@ -124,7 +125,7 @@ struct hknpCollisionResult {
   hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;

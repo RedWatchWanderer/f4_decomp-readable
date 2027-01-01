@@ -20,6 +20,7 @@
 #include "TESObjectREFR.h"
 #include "types/TESObjectCELL.h"
 #include "types/CombatController.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x140fef740  game/ai/combat/CombatAimController.cpp:238
 namespace ns_CombatAimController_HasTargetLOS_float {
@@ -650,7 +651,7 @@ void CombatMeleeAimController::Update() {
         eCurrentPriority =
             (!((unsigned char)(attacker->actorFlags >> 20) & 1) &&
              CombatUtilities_CalculateDistanceSquared_TESObjectREFR(attacker, sptarget.ref) < reach * reach)
-                ? 5
+                ? ::CombatAimController::VERY_HIGH
                 : ePriority;
         if (sptarget.held) {
           sptarget.held->handle.release();
@@ -662,7 +663,7 @@ void CombatMeleeAimController::Update() {
     }
   }
   float duration;
-  if (eCurrentPriority == 5) {
+  if (eCurrentPriority == ::CombatAimController::VERY_HIGH) {
     const ActorHandle target =
         hTarget ? ActorHandle(hTarget)
                 : ActorHandle(pCombatController

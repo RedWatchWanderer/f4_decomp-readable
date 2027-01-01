@@ -72,6 +72,7 @@
 #include "enums/BGSCharacterMorph.h"
 #include "enums/BSContainer.h"
 #include "types/TESNPC.h"
+#include "enums/BGSCharacterTint.h"
 
 // @f4 0x140caaed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -4454,11 +4455,11 @@ uint32_t BGSChargenUtils_GetFacePartCustomizationEntrySlot(uint64_t self, uint64
                 const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6 + 0x18);
                 return value7;
             }
-            return 0x1a;
+            return BGSCharacterTint::Slot_Count;
         }
-        return 0x1a;
+        return BGSCharacterTint::Slot_Count;
     }
-    return 0x1a;
+    return BGSCharacterTint::Slot_Count;
 }
 
 // @f4 0x140cafca0  game/misc/ChargenUtils.cpp:1430
@@ -11625,7 +11626,7 @@ int BSContainer_ArrayElementDeleter_operator_call_BGSCharacterTint(void* owner, 
     {
         apThing->unknown000(1);
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x140cb7a40  bscore/bstarrayalg.h:114

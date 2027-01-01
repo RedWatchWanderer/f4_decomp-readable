@@ -248,8 +248,8 @@ extern void BSParabolicCullingProcess_DoParabolicCulling(BSParabolicCullingProce
 
 // src: PC_PDB_2019 0x1429772b0
 void BSParabolicCullingProcess::Process(NiAVObject *apObject) {
-  if (kCullMode == 1 || kCullMode == 2) {
-    if (kCullMode == 1) {
+  if (kCullMode == ::BSCullingProcess::BSCP_CULL_ALLPASS || kCullMode == ::BSCullingProcess::BSCP_CULL_ALLFAIL) {
+    if (kCullMode == ::BSCullingProcess::BSCP_CULL_ALLPASS) {
       apObject->methods->OnVisible(apObject, this);
       if (bUpdateAccumulateFlag) apObject->accumulated(true);
     } else if (bUpdateAccumulateFlag) apObject->accumulated(false);
@@ -258,7 +258,7 @@ void BSParabolicCullingProcess::Process(NiAVObject *apObject) {
       apObject->methods->OnVisible(apObject, this);
       if (bUpdateAccumulateFlag) apObject->accumulated(true);
     } else if (bUpdateAccumulateFlag) apObject->accumulated(false);
-  } else if (pCompoundFrustum && pCompoundFrustum->iFreeOp && kCullMode != 3) {
+  } else if (pCompoundFrustum && pCompoundFrustum->iFreeOp && kCullMode != ::BSCullingProcess::BSCP_CULL_IGNOREMULTIBOUNDS) {
     if (!apObject->flag(11)) {
       int puisaveActive[256];
       BSCompoundFrustum_GetActivePlaneState(pCompoundFrustum, puisaveActive, 256);

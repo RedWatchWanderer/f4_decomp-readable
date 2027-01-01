@@ -2666,7 +2666,7 @@ void TESReactionForm::TESReactionForm_ForEachReaction_ReactionsFunctor(Reactions
 		return;
 	do
 	{
-		if (arFunc->ReactionsFunctor_operator_call(plist->m_item) != 1)
+		if (arFunc->ReactionsFunctor_operator_call(plist->m_item) != BSContainer::Continue)
 			return;
 		plist = plist->m_next;
 	} while (plist);

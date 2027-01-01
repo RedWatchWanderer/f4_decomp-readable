@@ -57,6 +57,7 @@ public:
 #include "ActorValue.h"
 #include "OBJ_REFR.h"
 #include <intrin.h>
+#include "enums/PTYPE.h"
 
 enum SIT_SLEEP_STATE
 {
@@ -1131,7 +1132,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
     ReferenceSmartPointer spref(GetLookTarget());
     ReferenceSmartPointer spcommand(GetCommandingActorHandle());
 
-    if (GetCurrentPackage() && GetCurrentPackage()->cPackType == 0x16)
+    if (GetCurrentPackage() && GetCurrentPackage()->cPackType == PTYPE_FLEE)
         return;
     if (IsInCombat())
         return;
@@ -1141,7 +1142,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
         return;
 
     TESPackage* pcurrentPackage = GetCurrentPackage();
-    if (pcurrentPackage && pcurrentPackage->cPackType == 0x1c && spref && spref == TESObjectREFR::pPlayerRefr)
+    if (pcurrentPackage && pcurrentPackage->cPackType == PTYPE_IN_GAME_DIALOGUE && spref && spref == TESObjectREFR::pPlayerRefr)
         return;
 
     SIT_SLEEP_STATE esitSleepState = GetSitSleepState();
@@ -1173,7 +1174,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
             EndInterruptPackage(false);
             poverridePackage->InitializeChosenPackage(this);
             pCurrentProcess->SetCurrentPackage(poverridePackage, this);
-            if (poverridePackage->cPackType == 0x12)
+            if (poverridePackage->cPackType == PTYPE_CUSTOM)
             {
                 ActorPackageData* pdata = pCurrentProcess->CurrentPackage.pData;
                 if (pdata)

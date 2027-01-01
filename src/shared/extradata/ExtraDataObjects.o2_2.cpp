@@ -90,6 +90,7 @@
 #include "enums/BSVisit.h"
 #include "shared/IOTask.h"
 #include "types/RefrInteraction.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -435,7 +436,7 @@ void* BSTArrayHeapAllocator_ctor(void*);
 void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
 {
     StackObj20 tmp;
-    apThis->cEtype = 0xce;
+    apThis->cEtype = EXTRA_ANIM_GRAPH_PRELOAD;
     apThis->m0 = &BSExtraData_vftable;
     apThis->pNext = 0;
     apThis->usFlags = 0;
@@ -10672,7 +10673,7 @@ const char* BaseNameString::GetBaseName(const char* apTag) const
 
 // @f4 0x1400d51d0  shared/extradata/ExtraDataObjects.cpp:4257
 extern "C" void ExtraAttachedArrows3D_DataItem_FinishLoadGame(void* a, void* b);
-int DataItemTraversalFunctor_operator_call(void** self, void* arDataItem) { ExtraAttachedArrows3D_DataItem_FinishLoadGame(arDataItem, *self); return 1; }
+int DataItemTraversalFunctor_operator_call(void** self, void* arDataItem) { ExtraAttachedArrows3D_DataItem_FinishLoadGame(arDataItem, *self); return BSContainer::Continue; }
 
 // @f4 0x1400d5370
 namespace ns_BSSimpleList_SayOnceTopicInfos_scalar_deleting_dtor {

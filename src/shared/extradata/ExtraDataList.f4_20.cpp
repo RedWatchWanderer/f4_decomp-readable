@@ -12,6 +12,8 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x14009d540  shared/extradata/ExtraDataList.cpp:12809
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1624,7 +1626,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 base.value = apLoadGameBuffer->GetForm();
             }
             if (base.value && base.value->IsBoundObject()) {
-                RemoveExtra(0xBA);
+                RemoveExtra(EXTRA_INSTANCE_DATA);
                 CreateInstanceData(static_cast<TESBoundObject*>(base.value), false);
             }
             delete poldInstance;
@@ -1716,7 +1718,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             if (pmodelSwap->pModelSwapForm && pmodelSwap->pModelSwap) {
                 if (pref) {
                     pref->SetObjectChanged(0, true);
-                    RemoveExtra(0x3C);
+                    RemoveExtra(EXTRA_SAVED_HAVOK_DATA);
                 }
             } else {
                 RemoveExtra(EXTRA_MODEL_SWAP);
@@ -1904,7 +1906,7 @@ void ExtraDataList::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             unsigned itrespassPackID = 0;
             apLoadGameBuffer->LoadFormID(itrespassPackID);
             if (itrespassPackID) {
-                ptrespass->pPack = TESPackage::CreatePackage(static_cast<PTYPE>(0x17));
+                ptrespass->pPack = TESPackage::CreatePackage(static_cast<PTYPE>(PTYPE_TRESPASS));
                 pSaveLoadGame->AddChangedFormID(itrespassPackID, ptrespass->pPack->iFormID);
                 ptrespass->pPack->LoadGame(apLoadGameBuffer);
             }

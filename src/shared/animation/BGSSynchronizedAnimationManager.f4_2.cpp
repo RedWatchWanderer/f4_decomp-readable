@@ -223,7 +223,7 @@ bool BGSSynchronizedAnimationInstance::GetAnimTransformForCharacter(CharacterDat
   NiPointer<TESObjectREFR> spref;
   BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(apCharData->hRef, spref);
   if (spref) {
-    Actor *pactor = spref->cFormType == 0x41 ? static_cast<Actor *>(spref.m_pObject) : 0;
+    Actor *pactor = spref->cFormType == ACHR_ID ? static_cast<Actor *>(spref.m_pObject) : 0;
     if (pactor) {
       BSScrapArray<AnimationSystemUtils::UtilsClipData> allClipData;
       BSTSmartPointer<BSAnimationGraphManager> spgraphManager;

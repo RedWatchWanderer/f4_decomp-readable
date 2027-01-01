@@ -35,6 +35,7 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
+#include "enums/ENUM_LOD_MULT.h"
 
 // @f4 0x14031fa70  shared/tesforms/objects/TESLight.cpp:531
 namespace ns_TESObjectLIGH_ctor {
@@ -523,7 +524,7 @@ void TESObjectLIGH::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& a
         {
             BSFadeNode* pfn = new BSFadeNode;
             arsp3d = pfn;
-            pfn->SetLODMultType(static_cast<ENUM_LOD_MULT>(10));
+            pfn->SetLODMultType(static_cast<ENUM_LOD_MULT>(LOD_MULT_SKY_CELL));
         }
         bool bGen = true;
         if (apRequester && Workshop::IsWorkshopItem(*apRequester))

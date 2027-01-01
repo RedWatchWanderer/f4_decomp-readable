@@ -12,6 +12,46 @@ class NiPoint3;
 class CombatPath : public CombatObject
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        NONE,
+        BUILDING,
+        FOLLOWING,
+        RETRYING,
+        PAUSED,
+        COMPLETED,
+        FAILED,
+        QUEUED,
+        BUILT,
+        REQUEUING,
+        STATE_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum SPEED
+    {
+        SPEED_NONE,
+        SPEED_WALK,
+        SPEED_FAST_WALK,
+        SPEED_JOG,
+        SPEED_SLOW_RUN,
+        SPEED_RUN,
+        SPEED_FAST_RUN,
+        SPEED_SPRINT,
+        SPEED_COUNT,
+    };
+
+    // src: PC_PDB_2019
+    enum DIRECTION
+    {
+        FORWARD,
+        BACKWARD,
+        LEFT,
+        RIGHT,
+        DIRECTION_COUNT,
+    };
+
     virtual ~CombatPath();
     virtual void Update();
     virtual void Queue();

@@ -13,6 +13,8 @@
 #include "types/NiRTTI.h"
 #include "types/NiColorData.h"
 #include "types/NiColorKey.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x14039a040  shared/tesforms/world/TESImageSpaceModifier.cpp:231
 extern "C" {
@@ -960,7 +962,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: TESImageSpaceModifier factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetTESImageSpaceModifierFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_TESImageSpaceModifier
 
@@ -984,7 +986,7 @@ enum class OBJECT_TYPE;
 // src: TESImageSpaceModifier factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetTESImageSpaceModifierFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x3c);
+    return static_cast<OBJECT_TYPE>(OBJECT_IMAGESPACEMODIFIER);
 }
 }   // namespace ns_ConcreteObjectFormFactory_TESImageSpaceModifier_93_60_6_GetObjectType
 

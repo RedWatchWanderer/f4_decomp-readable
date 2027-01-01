@@ -11,6 +11,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingAvoidNode.h"
+#include "enums/PROCESS_TYPE.h"
 
 extern NiPoint3 DefaultRotationSpeedMultS_ActorMover;
 class BSPathingLocation
@@ -432,7 +433,7 @@ void ActorMover::BuildRequest(Actor* apActor, const BSTSmartPointer<BSPathingReq
     if (pprocess) {
         unsigned int hFurniture;
         if (AIProcess_GetOccupiedFurniture(pprocess, hFurniture) != 0) {
-            if (static_cast<signed char>(apActor->nInteractingState) >= 1 && apActor->nFlyState != 5 && pprocess->ucProcessLevel == 0)
+            if (static_cast<signed char>(apActor->nInteractingState) >= 1 && apActor->nFlyState != 5 && pprocess->ucProcessLevel == PROCESS_TYPE_HIGH)
                 ActorMover_AddFurnitureExitOptionalPathStarts(apActor, aspRequest, abWalkingExitsOnly);
         }
     }

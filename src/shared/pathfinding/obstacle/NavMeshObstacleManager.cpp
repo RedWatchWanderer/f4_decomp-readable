@@ -71,6 +71,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DEBUGTEXT_LOCATION.h"
 #include "types/hknpEventType.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x140756860  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:323
 namespace ns_NavMeshObstacleManager_ctor {
@@ -3746,7 +3747,7 @@ void GetCellListForObstacle(const Unknown_ObstaclePtr& apData, Unknown_CellArray
                 for (int32_t y = iCellY - 1; y <= iCellY + 1; ++y) {
                     TESWorldSpace* pWorld = pCurrentCell->GetWorldSpace();
                     TESObjectCELL* pCell = pWorld->GetCellFromKey(CellKey(static_cast<int16_t>(x), static_cast<int16_t>(y)));
-                    if (pCell && pCell->cCellState == 8) {
+                    if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                         NiPoint3 gridcellMin(static_cast<float>(x << 12), static_cast<float>(y << 12), -FLT_MAX);
                         NiPoint3 gridcellMax(CELL_WIDTH_FLOAT + gridcellMin.x, CELL_WIDTH_FLOAT + gridcellMin.y, FLT_MAX);
                         if (BSTSingletonSDMBase_pinstanceS_Pathing->DoAABBsOverlap(gridcellMin, gridcellMax, apData->aabbMin, apData->aabbMax)) {
@@ -8735,7 +8736,7 @@ void ObstacleTaskData_PrintDebugText(unsigned __int64, unsigned int, unsigned __
 
 unsigned int DebugTextPrinterFunctor_operator_call_ObstacleTaskData(Object* apThis, void*, unsigned __int64 apTaskData)
 {
-	ObstacleTaskData_PrintDebugText(apTaskData, 0, apThis->u0);
+	ObstacleTaskData_PrintDebugText(apTaskData, DTL_LEFT, apThis->u0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_DebugTextPrinterFunctor_operator_call_ObstacleTaskData

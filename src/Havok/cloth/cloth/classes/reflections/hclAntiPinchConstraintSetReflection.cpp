@@ -6,6 +6,7 @@
 #include "shared/ValueBuffer.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
+#include "enums/hclConstraintSetType.h"
 
 // @f4 0x141df3ef0  Havok/cloth/cloth/classes/reflections/hclAntiPinchConstraintSetReflection.cpp:70
 // Does nothing (an empty override or callback).
@@ -114,7 +115,7 @@ hclConstraintSet* hclConstraintSet_ctor_hkFinishLoadedObjectFlag(hclConstraintSe
 {
 	apThis->pVtable = hclConstraintSet_vftable;
 	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->m_name);
-	apThis->m_type = 0;
+	apThis->m_type = HCL_CONSTRAINTSET_INVALID;
 	return apThis;
 }
 }   // namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag

@@ -22,8 +22,8 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     static bool IsAshPile(const TESForm& arForm);
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }   // kFormType
-    const Actor* IsActor() const { return cFormType == 0x41 ? reinterpret_cast<const Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }   // kFormType
+    const Actor* IsActor() const { return cFormType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
     uint8_t unknown030[0xE0];
 };
 

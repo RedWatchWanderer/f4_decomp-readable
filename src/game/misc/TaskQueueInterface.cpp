@@ -49,6 +49,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -4858,7 +4859,7 @@ void TaskQueueInterface::QueueTransferActiveEffect(RefHandle ahFromTarget, RefHa
 {
     if (arEffect.IsQueued())
         return;
-    arEffect.uiFlags |= 0x40000000;
+    arEffect.uiFlags |= ::ActiveEffect::QUEUED_FOR_REMOVAL;
     BSPackedTask task;
     _InterlockedIncrement(&arEffect.refCount);
     memset(&task, 0, sizeof(task));

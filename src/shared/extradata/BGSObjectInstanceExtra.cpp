@@ -54,6 +54,7 @@
 #include "types/BSGeometry.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x14003b520  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSObjectInstanceExtra_lambda_3917b636_operator_call {
@@ -370,7 +371,7 @@ uint32_t BGSObjectInstanceExtra_TryQueue(const QueueData& query)
     ExtraData* pextra;
     {
         ScopedReadLock lock(reinterpret_cast<ReadWriteLock*>(extraList->lock));
-        pextra = BaseExtraList_GetExtraData(extraList->entries, 0x35);
+        pextra = BaseExtraList_GetExtraData(extraList->entries, EXTRA_OBJECTINSTANCE);
     }
     if (pextra)
     {
@@ -435,7 +436,7 @@ int ExtraHolder::ApplyExtraData()
     BSExtraData* extra;
     {
         BSReadLocker locker(&list->lock);
-        extra = BaseExtraList_GetExtraData(&list->data, 0x35);
+        extra = BaseExtraList_GetExtraData(&list->data, EXTRA_OBJECTINSTANCE);
     }
     if (extra) {
         return BGSObjectInstanceExtra_Attach3D(extra, this);
@@ -469,7 +470,7 @@ void* BGSObjectInstanceExtra_MakeCopy(BSExtraData* arCopy)
 {
     AllocationTagScope scope(0x5e);
 
-    if (arCopy->cEtype == 0x35)
+    if (arCopy->cEtype == EXTRA_OBJECTINSTANCE)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -2072,7 +2073,7 @@ void BGSObjectInstanceExtra::ForEachModIndexData(const ModCountFunctor& arFuncto
         {
             TESForm* pForm = TESForm::GetFormByNumericID(pEntry->uiFormID);
             // Q14: the byte cast keeps the shift-and-test of the flag
-            if (pForm && pForm->cFormType == 0x90 && (!*arFunctor.rbFirst || !((unsigned char)(pForm->iFormFlags >> 7) & 1)))
+            if (pForm && pForm->cFormType == OMOD_ID && (!*arFunctor.rbFirst || !((unsigned char)(pForm->iFormFlags >> 7) & 1)))
             {
                 ++*arFunctor.ruiCount;
             }
@@ -5315,7 +5316,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_94790ec9(const BGSObjectI
         ModIndexData* pItem = &pItems[uiIndex];
         BSContainer::ForEachResult eResult = BSContainer::kContinue;
         TESForm* pForm = TESForm::GetFormByNumericID(pItem->iModFormID);
-        if (pForm && pForm->cFormType == 0x90) {
+        if (pForm && pForm->cFormType == OMOD_ID) {
             const ModFilterContext* pContext = arFunctor.pContext;
             if (!pItem->bDisabled && (!*pContext->pbSkipDeleted || !(static_cast<bool>((pForm->iFormFlags >> 7) & 1)))) {
                 const ModMatchFunctor* pMatch = pContext->pMatchFunctor;

@@ -2267,7 +2267,7 @@ bool BSShaderAccumulator::RenderNormals(NiCamera* ap1stPersonCamera, float af1st
                 BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, 0.5f, 0.5f, 0.0f, 0.0f);
                 bSetClearColor = true;
             }
-            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 14, ImageSpaceEffectRefraction_bClearedNormalsTexture ? 3 : 0);
+            BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, 14, ImageSpaceEffectRefraction_bClearedNormalsTexture ? 3 : BSGraphics::SRTM_CLEAR);
             BSGraphics_RenderTargetManager_SetCurrentViewportDefault(&BSGraphics_gRenderTargetManager);
             BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
             ImageSpaceEffectRefraction_bClearedNormalsTexture = true;

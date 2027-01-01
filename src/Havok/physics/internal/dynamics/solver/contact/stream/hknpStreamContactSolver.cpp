@@ -3481,7 +3481,7 @@ static __forceinline void firePostSolveModifiers(const hknpSimulationThreadConte
     hknpMotionWeldTOICommand event(jh->m_bodyA, jh->m_bodyB);
     event.m_contactJacobian = callbackInput.m_contactJacobian;
     event.m_manifoldIndex = hkUint8(callbackInput.m_manifoldIndex);
-    event.m_contactSolverType = 0;
+    event.m_contactSolverType = hknpContactSolverType::STREAM;
     tc.execCommand(event);
   }
   if ((jh->m_modTypes & MODIFIER_FUNC_POSTSOLVE) && tc.m_modifierManager->isFunctionRegistered(
@@ -13685,7 +13685,7 @@ struct hknpContactImpulseClippedEvent : hkCommand
         m_secondaryType = 3;
         m_manifoldIndex = manifoldIndex;
         m_sizePaddedTo16 = sizeof(*this);
-        m_contactSolverType = 0;
+        m_contactSolverType = hknpContactSolverType::STREAM;
     }
 
     hknpBodyId m_bodyIds[2];

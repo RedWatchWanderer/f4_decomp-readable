@@ -14,6 +14,8 @@
 #include "types/NiAlphaProperty.h"
 #include "types/NiShadeProperty.h"
 #include "enums/BSContainer.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1404b16a0  shared/tesforms/gameplay/BGSMaterialObject.cpp:33
 namespace ns_BGSMaterialObject_ctor {
@@ -405,7 +407,7 @@ int BGSMaterialObject_PropertyFreeFunc_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && BGSMaterialObject_PropertyFreeFunc_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && BGSMaterialObject_PropertyFreeFunc_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -1186,7 +1188,7 @@ enum class ENUM_FORM_ID;
 // src: BGSMaterialObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSMaterialObjectFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x82);
+    return static_cast<ENUM_FORM_ID>(MATO_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_GetFormID
 
@@ -1333,7 +1335,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSMaterialObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSMaterialObjectFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectCategory
 
@@ -1357,7 +1359,7 @@ enum class OBJECT_TYPE;
 // src: BGSMaterialObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSMaterialObjectFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x55);
+    return static_cast<OBJECT_TYPE>(OBJECT_MATERIALOBJECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialObject_130_85_4_GetObjectType
 

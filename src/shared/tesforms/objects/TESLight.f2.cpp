@@ -128,7 +128,7 @@ void    BGSDestructibleObjectForm_LoadChunk(void* destructible, TESFile* file);
 
 bool TESObjectLIGH::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x22)
+    if (TESFile_GetTESForm(apFile) != LIGH_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);

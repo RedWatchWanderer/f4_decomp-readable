@@ -34,6 +34,8 @@
 #include "types/LOADED_REF_DATA.h"
 #include "types/bhkAutoWorldMark.h"
 #include "enums/BSVisit.h"
+#include "enums/BGSConveyorBelt.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140056dc0  shared/havok/BGSConveyorBelt.cpp:427
 namespace ns_BGSConveyorBelt_ContainsConveyorBelt {
@@ -78,7 +80,7 @@ Errors Add(TESObjectREFR& arReference, NiAVObject& ar3d)
         if (!ExtraInitActions::GetOrCreate(arReference)->Find(2))
             return Add(arReference, ConveyorBeltsNodeNameSC, linVel, true, false);
     }
-    return (Errors)0;
+    return (Errors)::BGSConveyorBelt::ERR_OK;
 }
 }
 }   // namespace ns_BGSConveyorBelt_Add_NiAVObject
@@ -153,7 +155,7 @@ bool TESObjectREFR::BGSConveyorBelt_GetLinVelLocalSpace(__m128& arLinearVelocity
     LockedExtraData* extras = GetExtraData();
     ReadLockScope scope;
     scope.Enter(&extras->GetLock());
-    ExtraValueList* values = BaseExtraList_GetExtraData(&extras->GetList(), 0x16);
+    ExtraValueList* values = BaseExtraList_GetExtraData(&extras->GetList(), EXTRA_INITACTIONS);
     scope.Leave();
 
     if (values)
@@ -332,7 +334,7 @@ bool TESObjectREFR::BGSConveyorBelt_SetOn(bool aOn)
     ExtraContainer* container = GetContainer();
     ReadLockScope scope = { &container->lock };
     scope.lock->BSReadWriteLock_LockForRead();
-    ExtraData* data = container->list.BaseExtraList_GetExtraData(0x16);
+    ExtraData* data = container->list.BaseExtraList_GetExtraData(EXTRA_INITACTIONS);
     if (scope.lock)
         scope.lock->BSReadWriteLock_UnlockRead();
     if (data)
@@ -441,7 +443,7 @@ bool BGSConveyorBelt_SetReverse(TESObjectREFR& arReference, bool aReverse)
     LockedExtraData* extraData = arReference.spExtraList;
     ReadGuard guard;
     guard.Enter(extraData->lock);
-    ExtraDataRecord* extra = BaseExtraList_GetExtraData(&extraData->list, 0x16);
+    ExtraDataRecord* extra = BaseExtraList_GetExtraData(&extraData->list, EXTRA_INITACTIONS);
     guard.Leave();
 
     if (extra != nullptr)
@@ -1866,7 +1868,7 @@ void bhkAutoWorldMark::MarkWorld() {
     void* p = pWorld;
     if (!p)
         return;
-    if (eMark == 0)
+    if (eMark == ::bhkAutoWorldMark::Read)
         return hknpBSWorld_markForRead(p);
     return hknpBSWorld_markForWrite(p);
 }

@@ -55,7 +55,7 @@ void hknpMaterial::synchronizeFlags()
         mask |= 1u << 21;
     if (3.40282e+38f == m_maxContactImpulse ? false : true)
         mask |= 1u << 22;
-    if (m_massChangerCategory == 2 || (m_flags & 0x800000) != 0)
+    if (m_massChangerCategory == ::hknpMaterial::MASS_CHANGER_HEAVY || (m_flags & 0x800000) != 0)
         mask |= 1u << 23;
     int weldingBits = static_cast<int>(static_cast<int16_t>(m_softContactForceFactor)) << 16;
     float weldingValue;

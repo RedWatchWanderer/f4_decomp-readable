@@ -20,6 +20,7 @@
 #include "BSTSingletonImplicit.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/EffectArchetypes.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x140c89010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TelekinesisEffect_lambda_3917b636_operator_call {
@@ -937,7 +938,7 @@ static __forceinline void Help_1(Spring**& end, Manager*& manager)
 
 inline char Cond_1(int64_t& self, Spring** current)
 {
-    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call((int64_t*)&self, (((int64_t*)current))) != 1;
+    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call((int64_t*)&self, (((int64_t*)current))) != BSContainer::Continue;
 }
 __forceinline bool Cond_2(Spring** current, Spring** end)
 {

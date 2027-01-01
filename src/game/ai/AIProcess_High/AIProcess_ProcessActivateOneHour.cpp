@@ -8,6 +8,8 @@
 #include "types/DoorTeleportData.h"
 #include "types/ObjectstoAcquire.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/PTYPE.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
 template <class T> class NiPointer
 {
@@ -138,7 +140,7 @@ static inline bool HasFlag(unsigned flags, unsigned bit)
 }
 static inline Actor *AsActor(TESObjectREFR *ref)
 {
-    return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 extern class TESPackage *AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool Actor_IsPathingComplete(Actor const *self);
@@ -212,7 +214,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                     AIProcess_AddToProcedureIndexRunning(process, apActor, 1);
                     return false;
                 }
-                if (pPackage->cPackType == 9 && !pPackage->IsTargetAtLocation(apActor, 300))
+                if (pPackage->cPackType == PTYPE_AMBUSH && !pPackage->IsTargetAtLocation(apActor, 300))
                     AIProcess_AddToProcedureIndexRunning(process, apActor, -1);
                 DoorTeleportData *teleport = TESObjectREFR_GetTeleport(target);
                 if (teleport)
@@ -240,7 +242,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                 TESObjectCELL *cell = sptarget.m_pObject->pParentCell;
                 float radius = pPackage->GetPackageRadiusActorToRefTarget(apActor, false);
                 Actor_SetPathfindingGoal_NiPoint3(apActor, dest, cell, TESObjectREFR_GetWorldSpace(target), radius, 0);
-                if (Actor_GetCurrentProcessType(apActor) != 0)
+                if (Actor_GetCurrentProcessType(apActor) != PROCESS_TYPE_HIGH)
                     return false;
                 if (teleport)
                 {
@@ -335,7 +337,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
         TESObjectREFR *target = sptarget.m_pObject;
         if (target && !HasFlag(target->iFormFlags, 5))
         {
-            if (pPackage->cPackType == 9 && !pPackage->IsTargetAtLocation(apActor, 300))
+            if (pPackage->cPackType == PTYPE_AMBUSH && !pPackage->IsTargetAtLocation(apActor, 300))
                 AIProcess_AddToProcedureIndexRunning(process, apActor, -1);
             DoorTeleportData *teleport = TESObjectREFR_GetTeleport(sptarget.m_pObject);
             if (teleport)

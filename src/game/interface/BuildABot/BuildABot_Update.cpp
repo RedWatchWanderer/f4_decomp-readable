@@ -8,6 +8,8 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "types/BSInputEventQueue.h"
 #include "types/BSInputEventReceiver.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/IO_TASK_PRIORITY.h"
 
 // Smart pointer of the engine (not in the kit). The assignment reads the old pointer inside the inequality test:
 // that order is what makes the resolver body below EQUAL at its own address.
@@ -211,7 +213,7 @@ extern bool BuildABot_QueuedPreviewMod;
 
 // Reference conversion: the game takes the holder base (+0x48) without a null test.
 inline IAnimationGraphManagerHolder &AnimHolder(TESObjectREFR &arRef) { return arRef; }
-inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0; }
+inline Actor *AsActor(TESObjectREFR *apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0; }
 
 namespace BuildABot {
 // src: PC_PDB_2019 0x1409e79a0
@@ -239,7 +241,7 @@ void Update() {
       }
       Actor_UpdateMagic(actor, 0.0f);
       if (BuildABot_bQueueAnimInit) {
-        if (AIProcess_AreInitialSubGraphsLoaded(actor->pCurrentProcess, *actor, 7)) {
+        if (AIProcess_AreInitialSubGraphsLoaded(actor->pCurrentProcess, *actor, IO_TASK_PRIORITY_INVALID)) {
           ChangeRegistrationForTransformDelta moveRegisterFunctor;
           moveRegisterFunctor.pRobot = actor;
           moveRegisterFunctor.bRegister = true;
@@ -307,7 +309,7 @@ void Update() {
       Actor *actor = AsActor(robot);
       BSExtraData *extra = BuildABot_pOriginalObjectInstanceExtra;
       if (!extra)
-        extra = ExtraDataList_GetExtraData(robot->spExtraList.pPtr, 0x35);
+        extra = ExtraDataList_GetExtraData(robot->spExtraList.pPtr, EXTRA_OBJECTINSTANCE);
       if (BuildABot_UpdateRobotAndModTreeSelection(*robot, extra) && actor) {
         BuildABot_UpdateSelectionExcludedMods();
         BuildABot_UpdateActorModEffects(*actor);

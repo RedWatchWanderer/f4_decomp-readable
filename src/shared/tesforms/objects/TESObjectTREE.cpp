@@ -10,6 +10,9 @@
 #include "shared/ScrapBuffer.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/OBJ_TREE.h"
+#include "enums/OBJECT_TYPE.h"
+#include "enums/TESObjectTREE_etTreeType.h"
+#include "types/BSTreeManager.h"
 
 // @f4 0x140346fb0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -368,7 +371,7 @@ public:
 // src: RTTI (TESObjectTREE vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
 bool TESObjectTREE::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() != 0x28)
+    if (apFile->GetTESForm() != TREE_ID)
         return false;
     LoadForm(apFile);
     ChunkID chunk = apFile->GetTESChunk();
@@ -493,7 +496,7 @@ void TESObjectTREE_InitializeData(TESObjectTREE* apThis)
 	apThis->Data_fLeafFlexibility = 0x3f800000;
 	apThis->Data_fLeafAmplitude = 0x3f800000;
 	apThis->Data_fLeafFrequency = 0x3f800000;
-	apThis->eType = 2;
+	apThis->eType = TESObjectTREE_etTreeType::TREE_TYPE_TALL_AND_THIN;
 }
 }   // namespace ns_TESObjectTREE_InitializeData
 
@@ -600,8 +603,8 @@ void TESObject_ReplaceModel(TESObjectTREE*);
 
 void TESObjectTREE_ReplaceModel(TESObjectTREE* apThis)
 {
-	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->Data_fTrunkFlexibility, 0);
-	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->Data_fBranchFlexibility, 1);
+	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->Data_fTrunkFlexibility, BSTreeManager::TREE_PART_TRUNK);
+	BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_pinstanceS_BSTreeManager, apThis, apThis->Data_fBranchFlexibility, BSTreeManager::TREE_PART_BRANCH);
 	TESObject_ReplaceModel(apThis);
 }
 }   // namespace ns_TESObjectTREE_ReplaceModel
@@ -1123,7 +1126,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectTREE factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectTREEFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x28);
+    return static_cast<ENUM_FORM_ID>(TREE_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectTREE_40_GetFormID
 
@@ -1171,7 +1174,7 @@ public:
 // The factory's registered object type for TESObjectTREE.
 unsigned int TreeFormFactory::ConcreteObjectFormFactory_TESObjectTREE_40_10_3_GetObjectType() const
 {
-    return 10;
+    return OBJECT_TREE;
 }
 
 // @f4 0x140347f40  shared/tesforms/objects/TESObjectTREE.h:49

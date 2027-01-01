@@ -28,6 +28,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "enums/BSContainer.h"
 #include "types/BSScript_IVMObjectBindInterface.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x1426e2200  bsscript/BSScriptObjectBindPolicy.cpp:480
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoDiff {
@@ -2841,7 +2842,7 @@ void BSScript::ObjectBindPolicy::LoadFromBoundInfoBuffer(
       if (kattached.size > 0)
         BSScript_ObjectBindPolicy_AddBoundInfo(this, auiCObjHandle, &kattached);
     } else {
-      BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(pVM, "Master file version too old. Must be version 4 or newer", 2);
+      BSScript_IVirtualMachine_PostErrorToLogger_char_56_BSScriptObjectBindPolicy(pVM, "Master file version too old. Must be version 4 or newer", ::BSScript::ErrorLogger::ERR_ERROR);
     }
   }
 }

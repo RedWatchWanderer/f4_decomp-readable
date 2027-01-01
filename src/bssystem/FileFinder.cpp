@@ -12,6 +12,7 @@
 #include "shared/ListNode.h"
 #include "BSTArray_inst.h"
 #include "enums/ARCHIVE_TYPE.h"
+#include "enums/FileFinder_FILE_LOCATION.h"
 
 // @f4 0x141b4ec90  bssystem/FileFinder.cpp:54
 namespace ns_FileFinder_ctor {
@@ -232,7 +233,7 @@ int FileFinder_LookForFile(void* context, const char* path, uint32_t flags, uint
 int FileFinder_Exist(void* context, const char* path, char* resolved, uint32_t flags, uint32_t limit)
 {
     if (!path || !*path)
-        return 0;
+        return FileFinder_FILE_LOCATION::NOTFOUND;
 
     if (limit == 0xFFFFFFFF)
         limit = 0xFFFF;

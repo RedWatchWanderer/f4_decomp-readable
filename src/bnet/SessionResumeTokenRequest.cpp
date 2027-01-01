@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x1426dd6a0
 namespace bnet {
@@ -30,7 +31,7 @@ struct SessionResumeTokenRequest : HttpRequestBase_bnet_HttpRequest_ctor_FixedSt
 };
 
 SessionResumeTokenRequest::SessionResumeTokenRequest(void* a, void* b, void* extra)
-    : HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40(2, a, "/get-login-token", 0, extra, false)
+    : HttpRequestBase_bnet_HttpRequest_ctor_FixedString_40(bnet::Session, a, "/get-login-token", 0, extra, false)
 {
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);

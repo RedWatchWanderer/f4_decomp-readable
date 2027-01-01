@@ -7,6 +7,7 @@
 #include "ActorValue.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/BSContainer.h"
 
 template <class T> class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 public:
@@ -185,7 +186,7 @@ static __forceinline void VisitAdditions(Node *node, AddConnection *const &visit
     Node **child = node->children;
     TESObjectREFR **key = node->keys;
     do {
-      if (*child && BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, visitor) != 1)
+      if (*child && BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(*child, visitor) != BSContainer::Continue)
         return;
       PowerUtils_ConnectToRadiator(*visitor->item, **key, *visitor->extra);
       ++key;

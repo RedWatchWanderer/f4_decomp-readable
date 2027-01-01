@@ -42,6 +42,7 @@
 #include "types/BGSProjectileData.h"
 #include "types/EquippedItem.h"
 #include "types/BGSWorldLocation.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
 
 // @f4 0x1410ae1c0  game/ai/combat/CombatUtilities.cpp:140
 namespace ns_CombatUtilities_GetFacingTarget {
@@ -830,7 +831,7 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
             ProjectileLOSCollector collector(pHavokWorld, apProjectile ? apProjectile->Data.fForce : 0.0f);
             pickData.pCollector = &collector;
             pickData.RayCastQuery.m_filterData.m_collisionFilterInfo = kFilter.uiFilter;
-            pickData.eCollectorType = 1;
+            pickData.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
             pickData.uiCustomCollideLayers = uilayerFlags;
 
             unsigned int uiSegmentCount = 1;
@@ -1480,7 +1481,7 @@ bool CombatUtilities::CheckStraightPathObstacles(TESObjectREFR *apRef, const NiP
   using namespace CombatMathUtilities;
 
   bool bresult = true;
-  Actor *pactor = apRef->cFormType == 65 ? static_cast<Actor *>(apRef) : 0;
+  Actor *pactor = apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
   float fwidth = pactor ? Actor_GetWidth(pactor) * 0.5f : TESObjectREFR_GetModelBoundSize(apRef);
 
   __declspec(align(16)) NiPoint3A moveVector;

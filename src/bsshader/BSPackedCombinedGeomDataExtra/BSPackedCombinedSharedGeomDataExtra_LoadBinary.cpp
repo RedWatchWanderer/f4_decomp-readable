@@ -9,6 +9,7 @@
 #include <string.h>
 #include <xmmintrin.h>
 #include "shared/BSStreamHeader.h"
+#include "enums/BSResource.h"
 
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
@@ -294,7 +295,7 @@ void BSPackedCombinedSharedGeomDataExtra::LoadBinary(NiStream& arStream) {
         unsigned __int64 uivertexdesc = 0;
         arStream.read(uivertexdesc);
         BSStaticTriShapeDB::CpuBuffer* pdata = 0;
-        if (BSStaticTriShapeDB_Demand(pGeomDataIDA[shapecount], pdata, uivertexdesc, gd.uiVerts, total, true) == 0)
+        if (BSStaticTriShapeDB_Demand(pGeomDataIDA[shapecount], pdata, uivertexdesc, gd.uiVerts, total, true) == BSResource::EC_NONE)
             DataMap.table.SetAt(pdata, shapecount);
     }
     bOwnShapeData = true;

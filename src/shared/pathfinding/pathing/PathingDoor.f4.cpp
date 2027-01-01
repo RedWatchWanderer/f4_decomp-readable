@@ -279,7 +279,7 @@ inline TESObjectREFR* AsReference(TESForm* apForm)
 {
     if (!apForm)
         return 0;
-    return apForm->cFormType == 0x40 ? static_cast<TESObjectREFR*>(apForm) : 0;
+    return apForm->cFormType == REFR_ID ? static_cast<TESObjectREFR*>(apForm) : 0;
 }
 
 // The handle of a reference: none for a reference nothing holds any more.
@@ -484,7 +484,7 @@ inline TESObjectREFR* AsReference(TESForm* apForm)
 {
     if (!apForm)
         return 0;
-    return apForm->cFormType == 0x40 ? static_cast<TESObjectREFR*>(apForm) : 0;
+    return apForm->cFormType == REFR_ID ? static_cast<TESObjectREFR*>(apForm) : 0;
 }
 
 // The handle of a reference: none for a reference nothing holds any more.
@@ -689,7 +689,7 @@ inline TESObjectREFR* AsReference(TESForm* apForm)
 {
     if (!apForm)
         return 0;
-    return apForm->cFormType == 0x40 ? static_cast<TESObjectREFR*>(apForm) : 0;
+    return apForm->cFormType == REFR_ID ? static_cast<TESObjectREFR*>(apForm) : 0;
 }
 
 // The handle of a reference: none for a reference nothing holds any more.
@@ -894,7 +894,7 @@ inline TESObjectREFR* AsReference(TESForm* apForm)
 {
     if (!apForm)
         return 0;
-    return apForm->cFormType == 0x40 ? static_cast<TESObjectREFR*>(apForm) : 0;
+    return apForm->cFormType == REFR_ID ? static_cast<TESObjectREFR*>(apForm) : 0;
 }
 
 // The handle of a reference: none for a reference nothing holds any more.
@@ -1170,7 +1170,7 @@ bool PathingDoor::GetThisSideDoorLoc(BSPathingLocation& arRetLocation) const
             // Q14: the reference type test is a conditional inside the null test; one combined 'if' merges the two
             // tests and drops the second null test before the handle is made.
             if (pForm)
-                pDoor = pForm->cFormType == 0x40 ? static_cast<TESObjectREFR*>(pForm) : 0;
+                pDoor = pForm->cFormType == REFR_ID ? static_cast<TESObjectREFR*>(pForm) : 0;
             hDoor = GetRefHandle(pDoor);
         }
         // Look the door up by a copy of its handle.
@@ -1361,7 +1361,7 @@ bool PathingDoor::GetOtherSideDoor(BSTSmartPointer<BSPathingDoor>& aspOutMatchin
         TESForm* form = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
         TESObjectREFR* ref = 0;
         if (form)
-            ref = form->cFormType == 0x40 ? static_cast<TESObjectREFR*>(form) : 0;
+            ref = form->cFormType == REFR_ID ? static_cast<TESObjectREFR*>(form) : 0;
         hDoor = ref->GetHandle();
     }
     TESObjectREFRSmartPointer spdoor(hDoor);
@@ -1536,7 +1536,7 @@ const ObjectRefHandle& PathingDoor::GetDoorHandle() const {
         TESForm* pForm = BSTSingletonSDMBase_pinstanceS_Pathing->GetFormByNumericID(DoorID);
         TESObjectREFR* pRef = nullptr;
         if (pForm) {
-            pRef = (pForm->cFormType == 0x40) ? static_cast<TESObjectREFR*>(pForm) : nullptr;
+            pRef = (pForm->cFormType == REFR_ID) ? static_cast<TESObjectREFR*>(pForm) : nullptr;
         }
         hDoor = MakeHandle(pRef);
     }

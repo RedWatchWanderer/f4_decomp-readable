@@ -80,6 +80,7 @@
 #include "types/BSShaderManager.h"
 #include "types/NiCamera.h"
 #include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1403cefd0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
@@ -172,7 +173,7 @@ struct NiNode
 uint32_t NiNode::ForEachChild(void* aFunctor)
 {
     uint32_t uicurChild = 0;
-    uint32_t econtinue = 1;
+    uint32_t econtinue = BSContainer::Continue;
     do
     {
         if (uicurChild >= m_kChildren_m_usSize)
@@ -181,7 +182,7 @@ uint32_t NiNode::ForEachChild(void* aFunctor)
         if (pchild != 0)
             econtinue = CELLJobs_TransUpdateFunctor_operator_call(aFunctor, pchild);
         ++uicurChild;
-    } while (econtinue == 1);
+    } while (econtinue == BSContainer::Continue);
     return econtinue;
 }
 }   // namespace ns_NiNode_ForEachChild_CELLJobs_TransUpdateFunctor
@@ -1085,7 +1086,7 @@ class TESObjectCELL
 public:
     char pad00[0x44];
     uint8_t cCellState;
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 };
 
 class LocalGridCellArray;
@@ -7204,14 +7205,14 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_2f03e60b_operator_call(uin
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(akKey);
     if (value1 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0xb8);
     if (value2 == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     TESObjectCELL_AddReference_TESObjectCELL_Reference(value2, value1, 0);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1403d68a0  bscore/bstset.h:155
@@ -7318,7 +7319,7 @@ int PickRandomTeleportDoorInSpaceFunctor_operator_call(Context* ctx, TESObjectRE
 {
     TESObjectREFR* obj = *item;
     if (obj) {
-        if (obj->data_pObjectReference->cFormType == 0x20 &&
+        if (obj->data_pObjectReference->cFormType == DOOR_ID &&
             !obj->GetFlag5() &&
             !obj->GetFlag11() &&
             !obj->GetFlag23())
@@ -11677,7 +11678,7 @@ enum class ENUM_FORM_ID;
 // src: TESObjectCELL factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetTESObjectCELLFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x3f);
+    return static_cast<ENUM_FORM_ID>(CELL_ID);
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectCELL_63_GetFormID
 
@@ -12727,10 +12728,10 @@ int32_t DecalApplier_ProcessEvent(void* self, void** arEvt)
     if (ptr != nullptr)
     {
         TESObjectCELL_UpdateAllDecals(ptr);
-        return 0;
+        return Continue;
     }
 
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1403dbb40  bscore/bstbtree.h:347

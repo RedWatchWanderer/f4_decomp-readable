@@ -14,6 +14,9 @@
 #include "types/Scaleform_GFx_AS3_Instances_fl_display_Sprite.h"
 #include "types/Scaleform_GFx_DisplayObject.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_Instances_fl_display_Bitmap_PixelSnappingType.h"
+#include "enums/Scaleform_GFx_AS3_MovieRoot_ActionEntry_EntryType.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x142247e70  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:151
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_ctor {
@@ -16331,7 +16334,7 @@ void Loader::QueueCompleteEvent()
         if (pEntry)
         {
             RefCountNTSImpl* pChar = pDispObj;
-            pEntry->Type = 3;
+            pEntry->Type = ::Scaleform::GFx::AS3::MovieRoot_ActionEntry_EntryType::Entry_CFunction;
             pEntry->pCharacter = pChar;
             pEntry->pAS3Obj.SetPtr(this);
             pEntry->pCFunction = &Scaleform_GFx_AS3_Instances_fl_display_ExecuteCompleteEventCFunc;
@@ -17589,7 +17592,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
     if (Fixed && elementIndex >= static_cast<unsigned long>(ValueA.Data.Size))
     {
         VM* vm = VMRef;
-        VM::Error* errorResult = Scaleform_GFx_AS3_VM_Error_ctor(&error, 1125, vm);
+        VM::Error* errorResult = Scaleform_GFx_AS3_VM_Error_ctor(&error, ::Scaleform::GFx::AS3::VM_ErrorID::eOutOfRangeError, vm);
         Scaleform_GFx_AS3_VM_ThrowRangeError(vm, errorResult);
         ASStringNode* messageNode = error.Message.pNode;
         if (--messageNode->RefCount == 0)
@@ -17602,7 +17605,7 @@ Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VectorBase<unsigned long>:
         if (static_cast<unsigned long>(elementIndex) > size)
         {
             VM* vm = VMRef;
-            VM::Error* errorResult = Scaleform_GFx_AS3_VM_Error_ctor(&error, 1125, vm);
+            VM::Error* errorResult = Scaleform_GFx_AS3_VM_Error_ctor(&error, ::Scaleform::GFx::AS3::VM_ErrorID::eOutOfRangeError, vm);
             Scaleform_GFx_AS3_VM_ThrowRangeError(vm, errorResult);
             ASStringNode* messageNode = error.Message.pNode;
             if (--messageNode->RefCount == 0)
@@ -18457,21 +18460,21 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 int Bitmap::String2PixelSnapping(const char* str)
 {
     if (strcmp(str, "never") == 0)
-        return 0;
+        return Scaleform::GFx::AS3::Instances::fl_display::Bitmap_PixelSnappingType::Never;
     if (strcmp(str, "always") == 0)
-        return 1;
+        return Scaleform::GFx::AS3::Instances::fl_display::Bitmap_PixelSnappingType::Always;
     if (strcmp(str, "auto") == 0)
-        return 2;
+        return Scaleform::GFx::AS3::Instances::fl_display::Bitmap_PixelSnappingType::Auto;
 
     LookupResult result;
     Traits* node = pTraits;
     void* table = node->unk80;
-    void* found = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&result, 0x7d8, table);
+    void* found = Scaleform_GFx_AS3_VM_Error_ctor((Local*)&result, Scaleform::GFx::AS3::VM_ErrorID::eInvalidEnumError, table);
     Scaleform_GFx_AS3_VM_ThrowArgumentError(table, found);
     Object* object = result.ptr;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
-    return 0;
+    return Scaleform::GFx::AS3::Instances::fl_display::Bitmap_PixelSnappingType::Never;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_String2PixelSnapping
 

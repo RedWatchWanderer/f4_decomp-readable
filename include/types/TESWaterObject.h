@@ -19,6 +19,15 @@ class NiPoint3;
 class TESWaterObject : public NiRefObject
 {
 public:
+    // src: PC_PDB_2019
+    enum eWaterObjectFlag
+    {
+        WATER_OBJECT_FLAG_VISIBLE = 1,
+        WATER_OBJECT_FLAG_LOD,
+        WATER_OBJECT_FLAG_NO_DISPLACEMENTS = 4,
+        WATER_OBJECT_FLAG_PROCEDURAL_WATER = 8,
+    };
+
     virtual ~TESWaterObject();
 
     NiPlane kWaterPlane;   // 0x10

@@ -36,6 +36,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140b37fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LevelUpMenu_lambda_3917b636_operator_call {
@@ -1676,7 +1677,7 @@ int PerkAccumulatorFunc_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && PerkAccumulatorFunc_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && PerkAccumulatorFunc_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }
@@ -2127,7 +2128,7 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_ctor(LevelUpPromptReque
     BSFixedStringCS_operator_shl(object->value, sLevelUpPromptText_uValue_str);
     object->bUseHeldInput = 1;
     BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &object->spInputLayer, "LevelUp Prompt Input Layer");
-    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, object->spInputLayer->uiLayerID, 0x40, 0, 2);
+    BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, object->spInputLayer->uiLayerID, 0x40, 0, UserEvents::SENDER_MENU);
     return object;
 }
 }   // namespace ns_nsLevelUpMenu_LevelUpPromptRequest_ctor

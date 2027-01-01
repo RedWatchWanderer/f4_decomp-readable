@@ -62,6 +62,8 @@
 #include "types/CombatPathManager.h"
 #include "types/CombatObjectBase.h"
 #include "types/CombatBehaviorContextFlankingMovement.h"
+#include "enums/BSContainer.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141117180  game/ai/combat/CombatBehaviorFlankingMovement.cpp:118
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
@@ -857,7 +859,7 @@ void CombatBehaviorFlank::Update()
 	spPath->Update();
 	NiPointer<CombatTargetLocation> sptargetLocation;
 	if ((spPath->eRequestState == 1 || spPath->eRequestState == 7)
-		&& !(spPath->eState == 1 || spPath->eState == 3 || spPath->eState == 7 || spPath->eState == 9)
+		&& !(spPath->eState == ::CombatPath::BUILDING || spPath->eState == ::CombatPath::RETRYING || spPath->eState == ::CombatPath::QUEUED || spPath->eState == ::CombatPath::REQUEUING)
 		&& spTargetLocationSearchResult->GetResult(sptargetLocation))
 	{
 		SetLocation(sptargetLocation);
@@ -1161,7 +1163,7 @@ void CombatBehaviorChase::Update()
 
     if (pPath->iPathState == 6)
     {
-        if (pData->eState != 2)
+        if (pData->eState != ::CombatTargetLocationSearch::FULL)
         {
             BGSWorldLocation location(pPath->GetRequest()->GetPathingLocation());
             CombatBehaviorController_pCurrentThread->pCombatController->pCombatGroup->pCombatState->ModifyUnreachableTargetDistance(0, location, pData->fDistance, true);
@@ -3451,7 +3453,7 @@ int BSTArray_ForEach_lambda_65d78d84(void* apShapes, const CheckLocationFunctor&
 class CombatPathingSearchArea {
 public:
     __forceinline bool CheckSphere(const CombatSphereQuery& arSphere) const {
-        return BSTArray_ForEach_lambda_65d78d84(const_cast<uint8_t*>(&ucShapes), CheckLocationFunctor(arSphere)) == 1;
+        return BSTArray_ForEach_lambda_65d78d84(const_cast<uint8_t*>(&ucShapes), CheckLocationFunctor(arSphere)) == BSContainer::Continue;
     }
 
     __forceinline bool CheckLocation(float afX, float afY, float afZ, float afRadius) const {

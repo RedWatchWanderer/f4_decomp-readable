@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <new>
 #include "shared/Matrix3x4.h"
+#include "enums/Scaleform_Render_RenderQueueItem_QIPrepareResult.h"
 
 // @f4 0x14243ac40  Scaleform/kernel/sf_hash.h:392
 namespace ns_Scaleform_HashSetBase_GetAlt_MeshCacheItem {
@@ -557,7 +558,7 @@ uint64_t Scaleform_Render_Primitive_Prepare(int64_t self,int64_t item,uint64_t *
   uint64_t processPrimitive;
 
   if (*(int *)((int64_t)qp + 0x2c) != 0) {
-    return 0;
+    return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;
   }
   if (item != qp[9]) {
     Scaleform_Render_PrimitivePrepareBuffer_StartPrimitive((uint64_t)(qp + 9), (uint64_t)(item), (uint64_t)(self + -0x10), (uint64_t)(qp + 0x21), (uint64_t)(*qp), (uint64_t)(qp[1]));

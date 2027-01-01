@@ -74,6 +74,7 @@
 #include "types/BGSEquipSlot.h"
 #include "types/EquippedItemData.h"
 #include "types/BGSLocation.h"
+#include "enums/BIPED_PART.h"
 
 // @f4 0x140f6b1d0  game/ai/animation/AnimationEventHandlers.cpp:1457
 namespace ns_WeaponSwingHandler_executeHandler {
@@ -1427,7 +1428,7 @@ bool AddRagdollHandler::executeHandler(Actor& arActor, const BSFixedString&)
                     spManager.pObject->ForEachAnimationGraph(resetRagdollFunc);
             }
             TaskQueueInterface_pInstance->QueueAddRagdollToWorld(&arActor);
-            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, uiGroup, static_cast<BIPED_PART>(32));
+            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, uiGroup, static_cast<BIPED_PART>(NUMFILTERPARTS));
             RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct;
             {
                 BSTSmartPointer<BSAnimationGraphManager> spManager;

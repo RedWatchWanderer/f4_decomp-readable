@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "shared/CFilter.h"
 #include "types/bhkICharOrientationController.h"
+#include "enums/bhkPickData_COLLECTOR_TYPE.h"
 
 // @f4 0x141e173f0  bshavok/bhkQuadOrientationController.cpp:539
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
@@ -217,7 +218,7 @@ public:
 	void SetClosestCollector(hknpCollisionQueryCollector* apCollector)
 	{
 		pnpCollector = apCollector;
-		eCollectorType = 1;
+		eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
 	}
 
 	hknpRayCastQuery npCastQuery;

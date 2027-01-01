@@ -16,6 +16,8 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSProjectileData.h"
+#include "enums/BGSBodyPartDefs.h"
+#include "enums/ImpactResult.h"
 
 // Unnamed virtual slots: only the slot number matters for the calls below.
 #define VPAD(n) virtual void VirtualPad##n();
@@ -412,7 +414,7 @@ void MissileProjectile::UpdateImpl(float afDelta)
             ProcessStick();
         }
     }
-    if (GetFlag(22) && eImpactResult == 4) {
+    if (GetFlag(22) && eImpactResult == IR_STICK) {
         if (ImpactsA.size != 0) {
             ImpactData* pImpact = GetImpacts();
             NiPointer<TESObjectREFR> spcollidee;
@@ -441,7 +443,7 @@ void MissileProjectile::UpdateImpl(float afDelta)
         ObjectRefHandle hdesiredTarget = GetFlag(34) ? GetNullObjectRefHandle() : GetDesiredTarget();
         ObjectRefSmartPointer spdesiredTarget(hdesiredTarget);
         if (spdesiredTarget) {
-            if (spTargetLimbObj && eTargetLimb != -1 && !TESObjectREFR_GetDismembered(spdesiredTarget, eTargetLimb)) {
+            if (spTargetLimbObj && eTargetLimb != BGSBodyPartDefs::LIMB_NONE && !TESObjectREFR_GetDismembered(spdesiredTarget, eTargetLimb)) {
                 aimAtLocation = spTargetLimbObj->m_kWorld.m_Translate;
             } else {
                 Actor* pTargetActor = spdesiredTarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0;

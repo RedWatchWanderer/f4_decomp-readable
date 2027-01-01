@@ -57,6 +57,7 @@
 #include "enums/VOICE_STATE.h"
 #include "types/IMovementSelectIdle.h"
 #include "types/TESShout.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x140e34a20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_High_lambda_3917b636_operator_call {
@@ -15126,7 +15127,7 @@ void AIProcess::FinishCurrentShout(bool abSuccess)
             ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&pHigh->QueueofGreetingsArray, true);
         pHigh->bStopShoutAudioManually = 0;
     } else {
-        state->eVoiceState = state->pCurrentShout ? 6 : 0;
+        state->eVoiceState = state->pCurrentShout ? VOICE_FAIL : VOICE_NONE;
         BSSoundHandle_Stop(&pHigh->timer3cc);
         if (pHigh)
             ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(&pHigh->QueueofGreetingsArray, true);
@@ -20425,9 +20426,9 @@ __forceinline bool CanPlayIdle(AIProcess *process, Actor *actor) {
   if (manager->IsReferenceInSynchronizedScene(actor->GetHandle()))
     return false;
   switch (actor->state.GetSitSleepState()) {
-  case 0:
+  case SIT_SLEEP_NORMAL:
   case 3:
-  case 7:
+  case SIT_SLEEP_IS_SLEEPING:
     break;
   default:
     return false;

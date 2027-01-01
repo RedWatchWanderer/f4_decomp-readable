@@ -26,6 +26,7 @@
 #include "types/ScrapHeap.h"
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "enums/BSContainer.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x141092190  game/ai/combat/CombatTargetMap.cpp:94
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -1241,8 +1242,8 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
       }
       return;
     }
-    if (spTargetLocationSearch->eState == 2)
-      pSearch->eState = 2;
+    if (spTargetLocationSearch->eState == ::CombatTargetLocationSearch::FULL)
+      pSearch->eState = ::CombatNavmeshSearch::FAILED;
   }
   search = spTargetLocationSearch;
   if (search) {
@@ -2625,7 +2626,7 @@ extern int BSTArray_ForEach_lambda_a0ee68b5(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {
@@ -2981,7 +2982,7 @@ extern int BSTArray_ForEach_lambda_a0ee68b5(const ShapeCollection *, const Shape
 struct ShapeCollection {
   bool Check(const SearchSphere &sphere) const {
     ShapeVisitor visitor = {sphere};
-    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == 1;
+    return BSTArray_ForEach_lambda_a0ee68b5(this, visitor) == BSContainer::Continue;
   }
 };
 class CombatPathingSearchArea {

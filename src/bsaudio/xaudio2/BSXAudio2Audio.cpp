@@ -25,6 +25,7 @@
 #include "shared/BSAudio.h"
 #include "BSFixedString.h"
 #include "types/BSAudioListener.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
@@ -1463,7 +1464,7 @@ int MonitorReleaser_operator_call(void* self, ObjectHolder* arMonitor)
         arMonitor->unknown008->DestroyVoice();
     if (arMonitor->unknown000 != NULL)
         arMonitor->unknown000->unknown070(1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x141af2bb0

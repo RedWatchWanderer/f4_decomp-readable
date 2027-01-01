@@ -10,6 +10,7 @@
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/EffectArchetypes.h"
+#include "enums/PTYPE.h"
 
 class NiAVObject;
 class TESBoundObject : public TESForm {};
@@ -235,7 +236,7 @@ bool SetDialoguewithPlayer(Actor *self, bool abFlag, bool abForceGreet, TESTopic
     Methods(self).StopCurrentDialogue(self, false);
   bool barresting = IsFlagSet(self, 30) && self->pCurrentProcess &&
                 self->pCurrentProcess->CurrentPackage.pPackage &&
-                self->pCurrentProcess->CurrentPackage.pPackage->cPackType == 21;
+                self->pCurrentProcess->CurrentPackage.pPackage->cPackType == PTYPE_ALARM;
   if (abFlag && self->pCurrentProcess)
     AIProcess_ClearQueueofGreetings(self->pCurrentProcess);
   if (!self->pCurrentProcess || (abForceGreet && MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) && !barresting))

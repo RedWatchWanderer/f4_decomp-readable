@@ -17,6 +17,8 @@
 #include "BSNonReentrantSpinLock.h"
 #include "BSTArray.h"
 #include "shared/HandleManager.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1403e0090  shared/tesforms/world/TESObjectCELL_Reference.cpp:1225
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -802,7 +804,7 @@ class PlayerCharacter : public Actor {};
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : nullptr;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : nullptr;
 }
 
 class TES
@@ -1108,7 +1110,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
         if (apRef->IsFlightAvoidanceArea())
             pLoadedData->FlightAvoidanceRefsA.Add(apRef->GetHandle());
 
-        if (!bShowMarkersGame_uValue_str && apRef->IsMarker() && apRef->pObjectReference && apRef->pObjectReference->cFormType != 0x22)
+        if (!bShowMarkersGame_uValue_str && apRef->IsMarker() && apRef->pObjectReference && apRef->pObjectReference->cFormType != LIGH_ID)
         {
             bshow = false;
         }
@@ -1269,7 +1271,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     {
         spattach = GetChildNode(kCellNode_8);
     }
-    else if (apRef->IsMarker() && apRef->pObjectReference->cFormType == 0x22)
+    else if (apRef->IsMarker() && apRef->pObjectReference->cFormType == LIGH_ID)
     {
         spattach = LightMarkerNode();
         if (!static_cast<TESObjectLIGH*>(apRef->pObjectReference)->GetNoFlicker())
@@ -1277,12 +1279,12 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     }
     else if (apRef->IsMarker() || apRef->pExtraList->GetPrimitive())
     {
-        if (apRef->pObjectReference->cFormType != 0x13)
+        if (apRef->pObjectReference->cFormType != ASPC_ID)
             spattach = GetChildNode(kCellNode_1);
         else
             spattach = SoundMarkerNode();
     }
-    else if (apRef->pObjectReference->cFormType == 0x12)
+    else if (apRef->pObjectReference->cFormType == SOUN_ID)
     {
         spattach = SoundMarkerNode();
     }
@@ -1295,7 +1297,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
         else
         {
             TESBoundObject* pBase = apRef->pObjectReference;
-            if (pBase && pBase->cFormType == 0x22 && !static_cast<TESObjectLIGH*>(pBase)->GetNoFlicker())
+            if (pBase && pBase->cFormType == LIGH_ID && !static_cast<TESObjectLIGH*>(pBase)->GetNoFlicker())
             {
                 if (abQueueAttach)
                     QueueAnimatedRefOperation(apRef, true);
@@ -1347,7 +1349,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                             {
                                 if (apRef->pLoadedData)
                                     apRef->pLoadedData->usFlags |= 0x400;
-                                BSExtraData* pExtra = apRef->pExtraList->GetExtraData(0x10);
+                                BSExtraData* pExtra = apRef->pExtraList->GetExtraData(EXTRA_HAVOKANIM);
                                 if (pExtra)
                                     pExtra->fValue = 1.0f;
                             }

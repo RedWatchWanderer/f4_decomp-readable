@@ -8,6 +8,8 @@
 #include "shared/ScrapBuffer.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "enums/OBJECT_TYPE.h"
 
 // @f4 0x1402a25c0  shared/tesforms/character/BGSAttractionRule.cpp:28
 namespace ns_BGSAttractionRule_ctor {
@@ -37,7 +39,7 @@ extern "C" BGSAttractionRule* BGSAttractionRule_ctor(BGSAttractionRule* self)
     self->Data_fMaxDelay = 0;
     self->unk2c = 0;
     BSFixedString_ctor(self->unk30);
-    self->cFormType = 0x97;
+    self->cFormType = AORU_ID;
     TESForm_InitializeData(self);
     TESForm_SetInitialized(self, true);
     return self;
@@ -557,7 +559,7 @@ enum class ENUM_FORM_ID;
 // src: BGSAttractionRule factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSAttractionRuleFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x97);
+    return static_cast<ENUM_FORM_ID>(AORU_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSAttractionRule_151_GetFormID
 
@@ -579,7 +581,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSAttractionRule factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSAttractionRuleFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectCategory
 
@@ -604,7 +606,7 @@ enum class OBJECT_TYPE;
 // src: BGSAttractionRule factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_TYPE GetBGSAttractionRuleFactoryObjectType(const IFormFactory*)
 {
-    return static_cast<OBJECT_TYPE>(0x78);
+    return static_cast<OBJECT_TYPE>(OBJECT_ATTRACTION_RULE);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSAttractionRule_151_120_4_GetObjectType
 

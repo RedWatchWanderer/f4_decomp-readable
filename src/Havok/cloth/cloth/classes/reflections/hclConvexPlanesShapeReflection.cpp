@@ -5,6 +5,7 @@
 #include <new>
 #include <stdint.h>
 #include "havok_base.h"
+#include "enums/hclShapeType.h"
 
 // @f4 0x141dfb220  Havok/cloth/cloth/classes/reflections/hclConvexPlanesShapeReflection.cpp:68
 namespace ns_hclConvexPlanesShape_staticClass {
@@ -89,7 +90,7 @@ struct hclConvexPlanesShape
 hclConvexPlanesShape* hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag(hclConvexPlanesShape* self)
 {
     self->m_pVtable = hclConvexPlanesShape_vftable;
-    self->m_type = 0xb;
+    self->m_type = HCL_SHAPE_TYPE_CONVEX_PLANES;
     return self;
 }
 }   // namespace ns_hclConvexPlanesShape_ctor_hkFinishLoadedObjectFlag

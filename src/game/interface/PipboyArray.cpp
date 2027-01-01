@@ -1063,7 +1063,7 @@ void BSTArray_PipboyValue_BSTArrayHeapAllocator_DestructItems()
 // Returns the constant byte value.
 uint8_t PipboyArray_GetType()
 {
-    return 7;
+    return PipboyValue::SDT_ARRAY;
 }
 
 // @f4 0x140c04ec0  bscore/BSTArray.inl:745

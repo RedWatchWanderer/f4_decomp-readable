@@ -23,6 +23,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
 #include "types/ExtraDataList.h"
+#include "enums/BSContainer.h"
 
 extern uint8_t Workshop_ExpandActiveEditRequested;
 extern uint8_t Workshop_MultiSelect;
@@ -607,7 +608,7 @@ void Workshop::ProcessExpandActiveEdit(const ContextData& arContext)
             uint32_t remaining = node->count;
             TESObjectREFR** item = node->items;
             ScrapSetNode** link = node->links;
-            while ((!*link || BSTBTreePolicy_IterateNode_lambda_e48c2df3(*link, &visitor) == 1) &&
+            while ((!*link || BSTBTreePolicy_IterateNode_lambda_e48c2df3(*link, &visitor) == BSContainer::Continue) &&
                    Workshop_lambda_e48c2df3_operator_call(visitor.functor, *item) == 1) {
                 ++item;
                 ++link;

@@ -29,6 +29,7 @@
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
 #include "shared/HandleManager.h"
 #include "shared/BGSEquipIndex.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 class BGSLoadFormBuffer;
 class BGSPreviewTransform;
@@ -928,7 +929,7 @@ public:
 
 inline Actor* TESObjectREFR::GetAsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
 }
 
 class BGSBodyPart
@@ -1388,7 +1389,7 @@ bool Projectile::ProcessImpacts()
                             {
                                 ExtraDataList* pExtraList = spcollidee->spExtraList.pPtr;
                                 BSAutoReadLock kLock(&pExtraList->kExtraRWLock);
-                                pBreakable = static_cast<ExtraObjectBreakable*>(pExtraList->kExtraList.GetExtraData(0xc6));
+                                pBreakable = static_cast<ExtraObjectBreakable*>(pExtraList->kExtraList.GetExtraData(EXTRA_OBJECT_BREAKABLE));
                             }
                             const hknpBody* pbody = nullptr;
                             if (impact.spColObj)

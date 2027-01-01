@@ -11,12 +11,12 @@ void BSFaceGenAnimationData::SetDead(bool abDead, bool abInstant)
         float fTime = abInstant ? 0.0f : 1.0f;
         ResetCurrentMorphs(fTime);
         fBlinkTime = fTime;
-        eBlinkState = 5;
+        eBlinkState = BSFaceGenAnimationData::PreDead;
         bDead = abDead;
         bChangedLastUpdate = true;
     } else if (!abDead && bDead) {
         bDead = abDead;
-        eBlinkState = 0;
+        eBlinkState = BSFaceGenAnimationData::PreBlink;
         ResetCurrentMorphs(abInstant ? 0.0f : 1.0f);
         bChangedLastUpdate = true;
     }

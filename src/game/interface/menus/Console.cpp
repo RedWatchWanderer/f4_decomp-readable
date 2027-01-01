@@ -42,6 +42,7 @@
 #include "types/Console.h"
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "types/NiFile.h"
 
 // @f4 0x14125a680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Console_lambda_3917b636_operator_call {
@@ -846,7 +847,7 @@ void WriteConsoleFile(const char *apFileName) {
   char pfileName[260];
   FormatTextBuffer(pfileName, sizeof(pfileName), "%s", apFileName);
   BSFile consoleFile;
-  BSFile_ctor_char(&consoleFile, pfileName, 1, 10240, false);
+  BSFile_ctor_char(&consoleFile, pfileName, NiFile::WRITE_ONLY, 10240, false);
   if (consoleFile.methods->good(&consoleFile) && BSFile_Open(&consoleFile, 0, 0)) {
     if (ConsoleMacroArray.size) {
       char pheader[sizeof("[Macros]\r\n")];
@@ -2285,7 +2286,7 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(GridC
         for (unsigned int y = 0; y < grid->iDimension && ok == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {
@@ -2331,7 +2332,7 @@ int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
         iResult = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
         if (iResult == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
-            if (pskyCell && pskyCell->cCellState == 8)
+            if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
                 iResult = TESObjectCELL_ForEachReference_lambda_059ee313(pskyCell, arFunc);
         }
     }
@@ -2400,7 +2401,7 @@ template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc
     }
     if (result == BSContainer::kContinue) {
         TESObjectCELL* sky = GetSkyCell();
-        if (sky && sky->cCellState == 8)
+        if (sky && sky->cCellState == ::TESObjectCELL::CS_ATTACHED)
             result = sky->TESObjectCELL_ForEachReference_lambda_059ee313(arFunc);
     }
     goto done;

@@ -176,7 +176,7 @@ void Context::CreateEntry()
 	Result0* r0 = p0->V10(0xa0, 0);
 	if (r0)
 	{
-	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(r0, 2);
+	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(r0, Scaleform::Render::ContextImpl::EntryData::ET_Container);
 	r0->p0 = Scaleform_Render_TreeContainer_NodeData_vftable;
 	r0->u98 = 0;
 	r0->u90 = 0;
@@ -1157,7 +1157,7 @@ void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(NodeData*, unsigned int);
 
 NodeData* Scaleform_Render_TreeContainer_NodeData_ctor_GFx_PlayerImpl_2(NodeData* apThis)
 {
-	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, 2);
+	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, Scaleform::Render::ContextImpl::EntryData::ET_Container);
 	apThis->p0 = Scaleform_Render_TreeContainer_NodeData_vftable;
 	apThis->u98 = 0;
 	apThis->u90 = 0;
@@ -1228,7 +1228,7 @@ struct NodeData {
 
 extern "C" NodeData* Scaleform_Render_TreeRoot_NodeData_ctor_GFx_PlayerImpl_2(NodeData* self)
 {
-    Scaleform_Render_TreeNode_NodeData_ctor_EntryData(self, 1);
+    Scaleform_Render_TreeNode_NodeData_ctor_EntryData(self, Scaleform::Render::ContextImpl::EntryData::ET_Root);
     void* vt = &Scaleform_Render_TreeRoot_NodeData_vftable;
     self->unk98 = 0;
     self->unk90 = 0;
@@ -9958,7 +9958,7 @@ struct Scaleform_GFx_MovieImpl_GetPlayState_Owner
 int32_t Scaleform_GFx_MovieImpl_GetPlayState_Owner::Scaleform_GFx_MovieImpl_GetPlayState()
 {
     if (!object)
-        return 1;
+        return Scaleform::GFx::State_Stopped;
     return object->GetPlayState();
 }
 

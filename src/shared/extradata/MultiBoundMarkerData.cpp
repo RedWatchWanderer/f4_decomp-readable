@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x1400ded90  shared/extradata/MultiBoundMarkerData.cpp:45
 extern float MultiBoundMarkerData_DefHalfExtents;
@@ -29,7 +30,7 @@ void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 bool MultiBoundMarkerData_Load(void* object, void* apFile)
 {
     if (apFile != 0) {
-        if (TESFile_GetTESChunk(apFile) == 0x4f424d58) {
+        if (TESFile_GetTESChunk(apFile) == XMBO_ID) {
             TESFile_GetChunkData_uint(apFile, object, 12);
             return true;
         }

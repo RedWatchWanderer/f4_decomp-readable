@@ -24,6 +24,7 @@
 #include "types/HolotapeChatterEvent.h"
 #include "types/TESContainerChangedEvent.h"
 #include "types/HolotapePlayEvent.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x141326bb0  game/script/eventhandlers/BGSGameScriptInventoryEventHandler.cpp:330
 namespace ns_GameScript_InventoryEventHandler_DropAllRunningData {
@@ -2027,7 +2028,7 @@ bool BGSGameScriptInventoryEventHandler_lambda_ffd3f523_operator_call(Closure *s
   {
     unsigned count = self->data->count;
     ScriptVariable bound((SCRIPT_LOCAL(3)));
-    if (BSScript_TypeInfo_GetRawType(&bound) == 3)
+    if (BSScript_TypeInfo_GetRawType(&bound) == BSScript::TypeInfo_RawType::INT)
       bound.value = count;
     takeValue(&arArgs.entries[1], bound);
   }

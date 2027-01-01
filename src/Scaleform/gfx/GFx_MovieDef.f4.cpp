@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>
+#include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
 
 // @f4 0x1421ee6a0  Scaleform/kernel/sf_hash.h:741
 namespace ns_Scaleform_HashSetBase_add_ResourceId_StringLH_FixedSizeHash_HashsetCachedNodeEntry {
@@ -1096,7 +1097,7 @@ public:
     uint32_t unk04;
     Resource* pResource;
     __forceinline ResourceHandle(const ResourceHandle& src) : HType(src.HType), pResource(src.pResource) {
-        if (HType == 0 && pResource) {
+        if (HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer && pResource) {
             pResource->AddRef();
         }
     }
@@ -2250,7 +2251,7 @@ public:
     uint32_t unk04;
     Resource* pResource;
     __forceinline ResourceHandle(const ResourceHandle& src) : HType(src.HType), pResource(src.pResource) {
-        if (HType == 0 && pResource) {
+        if (HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer && pResource) {
             pResource->AddRef();
         }
     }

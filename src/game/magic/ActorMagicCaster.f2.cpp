@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "TESObjectREFR.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x140c52a00  game/magic/ActorMagicCaster.cpp:454
 namespace ns_ActorMagicCaster_InterruptCastImpl {
@@ -307,7 +308,7 @@ bool ActorMagicCaster::CheckCast(MagicItem* apSpell, bool abDualCast, float* afE
                     if (entry) {
                         const uint8_t uccastersCasting = Actor_WhoIsCasting(actor);
                         EffectSetting* entryTarget = entry->pEffectSetting;
-                        if (entryTarget->data_eDelivery == 0 && EffectArchetypes_IsFlagSet(entryTarget->data_eArchetype, 0x20))
+                        if (entryTarget->data_eDelivery == MagicSystem::SELF && EffectArchetypes_IsFlagSet(entryTarget->data_eArchetype, 0x20))
                         {
                             const uint8_t bit = static_cast<uint8_t>(1 << slot);
                             blocked = (uccastersCasting & static_cast<uint8_t>(~bit)) != 0;

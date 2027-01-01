@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "enums/Umbra_TomeCollection_ErrorCode.h"
 namespace Umbra { class OutOfMemoryException {}; }
 
 // @f4 0x1428f64d0
@@ -307,7 +308,7 @@ int Umbra_ImpTomeCollection_serialize(TargetObj* obj, Umbra::OutputStream* strea
 {
     DataBlock* block = obj->block;
     if (!block)
-        return 10;
+        return ::Umbra::TomeCollection_ErrorCode::ERROR_UNBUILT;
 
     PatchHeader header;
     header.headerSize = 0;
@@ -324,8 +325,8 @@ int Umbra_ImpTomeCollection_serialize(TargetObj* obj, Umbra::OutputStream* strea
         header.offset2 = 0;
         header.count = 0;
         if (stream->write(&header, sizeof(PatchHeader)) != sizeof(PatchHeader))
-            return 6;
-        return 0;
+            return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
+        return ::Umbra::TomeCollection_ErrorCode::SUCCESS;
     }
 
     header.totalSize = header.dataSize + sizeof(PatchHeader) + static_cast<uint32_t>(Umbra::PatchWriter::computeSize(obj->count + (block->flags >> 5)));
@@ -335,9 +336,9 @@ int Umbra_ImpTomeCollection_serialize(TargetObj* obj, Umbra::OutputStream* strea
     header.offset1 = obj->offset1;
 
     if (stream->write(&header, sizeof(PatchHeader)) != sizeof(PatchHeader))
-        return 6;
+        return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
     if (stream->write(block, header.dataSize) != header.dataSize)
-        return 6;
+        return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
 
     Umbra::PatchWriter writer;
     Umbra_PatchWriter_init(&writer, *stream, reinterpret_cast<unsigned char*>(block));
@@ -347,7 +348,7 @@ int Umbra_ImpTomeCollection_serialize(TargetObj* obj, Umbra::OutputStream* strea
         Entry32* entry = obj->getEntry(i);
         void* entryVal = entry->ptr;
         if (!Umbra_PatchWriter_patch(&writer, entryVal, i, entryVal, entry))
-            return 6;
+            return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
     }
 
     void** ptrTable = (block->ptrOffset == 0) ? 0 : reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(block) + block->ptrOffset);
@@ -361,20 +362,20 @@ int Umbra_ImpTomeCollection_serialize(TargetObj* obj, Umbra::OutputStream* strea
             if (sub->flags & 2)
             {
                 if (!writer.patch(sub, &ptrTable[i]))
-                    return 6;
+                    return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
             }
             else if (*idxPtr != -1)
             {
                 int idx = *idxPtr;
                 void* target = obj->getEntry(idx)->ptr;
                 if (!Umbra_PatchWriter_patch(&writer, target, idx, sub, &ptrTable[i]))
-                    return 6;
+                    return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
             }
         }
     }
 
     if (!Umbra_PatchWriter_finish(&writer))
-        return 6;
-    return 0;
+        return ::Umbra::TomeCollection_ErrorCode::ERROR_IO;
+    return ::Umbra::TomeCollection_ErrorCode::SUCCESS;
 }
 }   // namespace ns_Umbra_ImpTomeCollection_serialize

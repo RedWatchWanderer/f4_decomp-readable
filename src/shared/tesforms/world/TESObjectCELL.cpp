@@ -91,6 +91,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSVisit.h"
 #include "types/BSParticleSystemManager.h"
+#include "enums/BSResource.h"
+#include "enums/COL_LAYER.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1403ac1f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCELL_lambda_3917b636_operator_call {
@@ -1695,7 +1698,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool abFlag)
     {
         ExtraDataList* extraData = this->extraData;
         CellExtraDataReadGuard readLock(&extraData->lock);
-        pExtra = static_cast<CellLoadExtra*>(BaseExtraList_GetExtraData(&extraData->ExtraData_pHead, 9));
+        pExtra = static_cast<CellLoadExtra*>(BaseExtraList_GetExtraData(&extraData->ExtraData_pHead, EXTRA_CELL_MID_LOW_PROCESS));
     }
 
     if (!pExtra) {
@@ -1848,10 +1851,10 @@ bool TESObjectCELL::TESObjectCELL_IsActorCellOwner(TESObjectREFR* apActor)
 {
     bool bResult = false;
 
-    if (apActor && apActor->data.pObject->cFormType == 0x2D)
+    if (apActor && apActor->data.pObject->cFormType == NPC__ID)
     {
         TESBoundObject* pOwner = apActor->TESObjectREFR_GetOwner();
-        if (!pOwner || pOwner->cFormType != 0x2D)
+        if (!pOwner || pOwner->cFormType != NPC__ID)
         {
             if (pOwner && TESObjectCELL_GetOwner() == pOwner)
                 bResult = true;
@@ -1969,7 +1972,7 @@ bool TESObjectCELL_CheckOwnership(TESActorBase* apActorBase, TESForm* apOwner, i
     bool bretval = false;
     if (apOwner && apActorBase)
     {
-        if (apOwner->cFormType == 0x2d)
+        if (apOwner->cFormType == NPC__ID)
         {
             if (apOwner == apActorBase ||
                 (apActorBase == Actor_GetActorBase(pPlayer_2) &&
@@ -1978,7 +1981,7 @@ bool TESObjectCELL_CheckOwnership(TESActorBase* apActorBase, TESForm* apOwner, i
                 bretval = true;
             }
         }
-        else if (apOwner->cFormType == 0x0e)
+        else if (apOwner->cFormType == FACT_ID)
         {
             Faction* faction = reinterpret_cast<Faction*>(apOwner);
             if (TESActorBaseData_GetFactionRank(&apActorBase->ranks, faction, apActorBase->iFormID == 7) >= aiRank)
@@ -5178,7 +5181,7 @@ void TESObjectCELL::TESObjectCELL_Clear3D()
     bhkWorld* pworld = extraList->ExtraDataList_GetbhkWorld();
     if (pworld)
         FOIslandActivationListener_RemoveFromWorld(pworld);
-    cCellState = 1;
+    cCellState = ::TESObjectCELL::CS_UNLOADING;
     TESObjectCELL_FreeLoadedData();
     NiRefObject* pHf = extraList->ExtraDataList_GetCellHfCollision();
     if (pHf) {
@@ -5198,7 +5201,7 @@ void TESObjectCELL::TESObjectCELL_Clear3D()
     if (pLoadedData)
         *(int*)(pLoadedData + 0x208) = 0;
     handle.BSResource_RHandleType_operator_assign_BSPrecomputedVisibility(0);
-    cCellState = 0;
+    cCellState = ::TESObjectCELL::CS_NOTLOADED;
     bCellDetached = 0;
     guard.Leave();
 }
@@ -5639,7 +5642,7 @@ bool TESObjectCELL::IsCombinedObjectRef(const TESObjectREFR& arRef) const
         CombinedObjectTable* pTable;
         {
             ReadLockGuard guard(&pPtr->lock);
-            pTable = BaseExtraList_GetExtraData(&pPtr->extraData, 0xC5);
+            pTable = BaseExtraList_GetExtraData(&pPtr->extraData, EXTRA_CELL_COMBINEDREFS);
         }
 
         if (!pTable)
@@ -5796,7 +5799,7 @@ bool TESObjectCELL::HasLoadedCombinedObjects()
         result = false;
     LOADED_CELL_DATA* q = pLoadedData;
     if (q != NULL)
-        result = BGSCombinedCellGeometryDB_CheckHandleForCell((char*)q + 0x188, this) == 0;
+        result = BGSCombinedCellGeometryDB_CheckHandleForCell((char*)q + 0x188, this) == BSResource::EC_NONE;
     return result;
 }
 }   // namespace ns_TESObjectCELL_HasLoadedCombinedObjects
@@ -5844,7 +5847,7 @@ bool TESObjectCELL::GetHasLockList()
     BGSListForm* r = ExtraDataList_GetLockList(spExtraList);
     if (r != NULL)
     {
-        if (r->cFormType == 0x5e)
+        if (r->cFormType == FLST_ID)
             return BGSListForm_QSizeOfArray(r) != 0;
         return true;
     }
@@ -7072,7 +7075,7 @@ bool TESObjectCELL::GetWaterHeight(
             for (uint32_t x = 0; x < pGrid->uiGridSize && eResult == 1; ++x) {
                 for (uint32_t y = 0; y < pGrid->uiGridSize && eResult == 1; ++y) {
                     TESObjectCELL* pCell = pGrid->Get(x, y)->pCell;
-                    if (pCell && pCell->cCellState == 8) {
+                    if (pCell && pCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                         if (pCell != this && pCell->pLoadedData) {
                             bhitWater = GetWaterHeightForLoadedData(
                                 pCell->pLoadedData,
@@ -7087,7 +7090,7 @@ bool TESObjectCELL::GetWaterHeight(
             }
             if (eResult == 1) {
                 TESObjectCELL* pSkyCell = pTES->GetSkyCell();
-                if (pSkyCell && pSkyCell->cCellState == 8) {
+                if (pSkyCell && pSkyCell->cCellState == ::TESObjectCELL::CS_ATTACHED) {
                     TESObjectCELL_lambda_9d229b4f_operator_call(&kFunctor, pSkyCell);
                 }
             }
@@ -8375,7 +8378,7 @@ bool TESObjectCELL_CheckRefWants3D(const TESObjectCELL* apCell, const TESObjectR
     bool bretval = false;
     if (apRef && !apRef->IsDisabled() && !apRef->IsDeleted()) {
         const Actor* pactor =
-            apRef->cFormType == 0x41 ? (const Actor*)apRef : 0;
+            apRef->cFormType == ACHR_ID ? (const Actor*)apRef : 0;
         if (pactor) {
             bretval = !(apCell && apCell->IsFlag13() && Actor_OutsideSkyCellRange(pactor));
             switch (pactor->eCriticalStage) {
@@ -8886,7 +8889,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR *apRef) {
   TESObjectCELL_CellRefLockEnter(this);
   ReferencesA.Remove(apRef);
   kSpinLock.Unlock();
-  if (cCellState == 7 || cCellState == 8) {
+  if (cCellState == ::TESObjectCELL::CS_ATTACHING || cCellState == ::TESObjectCELL::CS_ATTACHED) {
     BGSLoadedReferenceCollection_RemoveReference(pLoadedReferenceCollection, apRef);
     BGSObjectVisibilityManager_RemoveReference(&BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance(), *apRef);
   }
@@ -11931,7 +11934,7 @@ void TESObjectCELL::TESObjectCELL_QueueVisibilityData()
                 id = formID;
             char pfilename[0x104];
             FormatTextBuffer(pfilename, sizeof(pfilename), "Data\\Vis\\%s\\%08X.uvd", file->filename, id & 0xFFFFFF);
-            if (pfilename[0] && BSPrecomputedVisibility_BSVisDB_Request_char(pfilename, &visibility, 1) != 1)
+            if (pfilename[0] && BSPrecomputedVisibility_BSVisDB_Request_char(pfilename, &visibility, 1) != BSResource::EC_NOT_EXIST)
                 return;
         }
         usVisCalcDate = 0;
@@ -14856,7 +14859,7 @@ bool TESObjectCELL::LoadGrassData()
     ReferenceExtraData* data = spExtraList;
     ExtraDataLockScope scope;
     scope.Enter(&data->lock);
-    bool bfounddata = BaseExtraList_HasExtra(&data->extraData, 0xb2);
+    bool bfounddata = BaseExtraList_HasExtra(&data->extraData, EXTRA_GID_BUFFER);
     scope.Leave();
     return bfounddata;
 }
@@ -17846,7 +17849,7 @@ extern "C" int TESObjectCELL_lambda_5939b18c_operator_call(void** out, void* apC
     {
         void* rax = bhkNPCollisionObject_GetBody(apColObj);
         uint32_t layer = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rax) + 0x44) & 0x7f;
-        if (layer == 0xb) {
+        if (layer == L_WATER) {
             *reinterpret_cast<void**>(*out) = apColObj;
             return static_cast<int>(layer - 0xa);
         }
@@ -18101,7 +18104,7 @@ public:
 extern void TESObjectREFR_SetMultiBoundRef(TESObjectREFR *self, TESObjectREFR *apRef);
 
 static inline Actor *AsActor(TESObjectREFR *apRef) {
-  return apRef->cFormType == 0x41 ? static_cast<Actor *>(apRef) : 0; // ACHR
+  return apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0; // ACHR
 }
 
 // src: PC_PDB_2019 0x1403c86f0
@@ -18382,7 +18385,7 @@ bool AttemptPortalListAttach(TESObjectCELL* const apCell, TESObjectREFR* const a
         else
         {
             // Q14: ternary null-check mirrors inline AsActor() (kFormType_ACHR = 0x41) to produce cmove+test.
-            TESObjectREFR* apActorRef = apRef->cFormType == 0x41 ? apRef : 0;
+            TESObjectREFR* apActorRef = apRef->cFormType == ACHR_ID ? apRef : 0;
             if (!apActorRef)
                 MoveToAlwaysRender(apCell, apRef, apChild, pportalGraph);
             bAttached = true;
@@ -18805,7 +18808,7 @@ int32_t TESObjectCELL_lambda_0a52b60d_operator_call(Owner* owner, Actor** spref,
     if (*abRemove)
     {
         Actor* found = *spref;
-        Actor* form = found->cFormType == 0x41 ? found : 0;
+        Actor* form = found->cFormType == ACHR_ID ? found : 0;
         bool blocked = (pSaveLoadGame->flags >> 1) & 1;
         if (form != 0 && form->pCurrentProcess != 0
             && !blocked
@@ -22490,7 +22493,7 @@ int GridCellArray_ForEachAttachedCell_lambda_9d229b4f(GridCellArray* grid, Entry
         for (uint32_t y = 0; y < grid->iDimension && result == 1; ++y)
         {
             TESObjectCELL* pcell = *GridCellArray_Get(grid, x, y);
-            if (pcell && pcell->cCellState == 8)
+            if (pcell && pcell->cCellState == ::TESObjectCELL::CS_ATTACHED)
             {
                 if (apStartCell)
                 {

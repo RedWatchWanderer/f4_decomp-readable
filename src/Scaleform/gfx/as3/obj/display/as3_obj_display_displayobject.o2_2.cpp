@@ -14,6 +14,9 @@
 #include "enums/Scaleform_GFx_AS3.h"
 #include "types/Scaleform_GFx_AS3_Instances_fl_display_DisplayObject.h"
 #include "types/Scaleform_GFx_DisplayObject.h"
+#include "enums/Scaleform_GFx.h"
+#include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x142256680  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:646
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -2126,7 +2129,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_contains(Disp
     {
         Local local;
         void* context = manager->holder->unk80;
-        void* data = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x7d7, context);
+        void* data = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eNullPointerError, context);
         Scaleform_GFx_AS3_VM_ThrowTypeError(context, data);
         RefCounted* ref = local.refCounted;
         if (--ref->refCount == 0)
@@ -4698,7 +4701,7 @@ void BitmapData::floodFill(void* apArg2, long x, long y, unsigned long color)
     if (result == 0)
     {
         void* value2 = (&m28->m80)[0];
-        void* result2 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x7df, value2);
+        void* result2 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eArgumentError, value2);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value2, result2);
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -5060,7 +5063,7 @@ void Stage::focusSet(const Value& result, InteractiveObject* value)
     }
 
     if (oldObject != newObject)
-        Scaleform_GFx_MovieImpl_SetKeyboardFocusTo(holder->ptr2d0->table, newObject, 0, 3);
+        Scaleform_GFx_MovieImpl_SetKeyboardFocusTo(holder->ptr2d0->table, newObject, 0, ::Scaleform::GFx::GFx_FocusMovedByAS);
 
     if (oldObject != 0)
         Scaleform_RefCountNTSImpl_Release(oldObject);
@@ -5819,7 +5822,7 @@ void Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer::getChil
     if (!incoming) {
         HostObject* host = this->host;
         void* vm = host->vm;
-        void* thrown = Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x7d6, vm);
+        void* thrown = Scaleform_GFx_AS3_VM_Error_ctor(&error, ::Scaleform::GFx::AS3::VM_ErrorID::eParamRangeError, vm);
         Scaleform_GFx_AS3_VM_ThrowRangeError(vm, thrown);
         ASStringNode* n = error.node;
         if (--n->refCount == 0)
@@ -6150,7 +6153,7 @@ void BitmapData::getPixel32(Object5* apArg2, long x, long y)
     if (result == 0)
     {
         void* value2 = (&pTraits->m80)[0];
-        void* result2 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x7df, value2);
+        void* result2 = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eArgumentError, value2);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value2, result2);
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -6299,7 +6302,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,u
       u7 = (uint32_t)((**(code_t **)(*pl3 + 0x358))(pl3));
       Scaleform_GFx_AS3_Instances_fl_display_MovieClip_GetSceneInfo(self,u7);
       u4 = *(uint64_t *)(*(int64_t *)(self + 0x28) + 0x80);
-      u9 = Scaleform_GFx_AS3_VM_Error_ctor((uint64_t)(s20.m0),0x83d,u4);
+      u9 = Scaleform_GFx_AS3_VM_Error_ctor((uint64_t)(s20.m0),Scaleform::GFx::AS3::VM_ErrorID::eFrameLabelNotFoundInScene,u4);
       Scaleform_GFx_AS3_VM_ThrowArgumentError(u4,u9);
       uint8_t* node = (uint8_t*)s20.m8;
       if (--*(int*)(node + 0x18) == 0) {
@@ -6318,7 +6321,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,u
   l5 = *(int64_t *)(*(int64_t *)(self + 0x28) + 0x80);
   i8 = (int)((**(code_t **)(*pl3 + 0x358))(pl3));
   if (targetFrame[0] != i8) {
-    Scaleform_GFx_AS3_MovieRoot_RemoveActionQueueEntriesFor(*(uint64_t *)(l5 + 0x2d0),3,*(uint64_t *)(self + 0x60));
+    Scaleform_GFx_AS3_MovieRoot_RemoveActionQueueEntriesFor(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Frame,*(uint64_t *)(self + 0x60));
     (**(code_t **)(*pl3 + 0x370))(pl3,targetFrame[0]);
   }
   (**(code_t **)(*pl3 + 0x390))(pl3,0);
@@ -6326,9 +6329,9 @@ void Scaleform_GFx_AS3_Instances_fl_display_MovieClip_gotoAndPlay(int64_t self,u
   if ((*(uint8_t *)(*(int64_t *)(l5 + 0x2d0) + 0x470) & 1) == 0) {
     pb2 = (uint8_t *)(*(int64_t *)(l5 + 0x2d0) + 0x470);
     *pb2 = *pb2 | 1;
-    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),0);
-    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),1);
-    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),3);
+    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Highest);
+    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_High);
+    Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueue(*(uint64_t *)(l5 + 0x2d0),Scaleform::GFx::AS3::MovieRoot_ActionLevel::AL_Frame);
     pb2 = (uint8_t *)(*(int64_t *)(l5 + 0x2d0) + 0x470);
     *pb2 = *pb2 & 0xfe;
   }
@@ -8882,7 +8885,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_nameSet(Self* self, vo
         Traits* holder = self->holder;
         LocalResult local;
         void* item = holder->item;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x432, item);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eConstWriteError, item);
         Scaleform_GFx_AS3_VM_ThrowTypeError(item, result);
         RefCounted* refObj = local.refObj;
         if (--refObj->refCount == 0)
@@ -11238,7 +11241,7 @@ void DisplayObjectContainer::removeChildren(void* result, long beginIndex, long 
     } else {
         VM* child = manager->child;
         ErrorHolder holder;
-        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&holder, 0x7d6, child);
+        void* error = Scaleform_GFx_AS3_VM_Error_ctor(&holder, Scaleform::GFx::AS3::VM_ErrorID::eParamRangeError, child);
         Scaleform_GFx_AS3_VM_ThrowRangeError(child, error);
         ErrorRef* ref = holder.ref;
         if (--ref->refCount == 0)
@@ -12766,7 +12769,7 @@ void BitmapData::setPixel32(void* context, long x, long y, unsigned long color)
     if (found == 0) {
         void* creator = pTraits->creator;
         Temp temp;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x7df, creator);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&temp, Scaleform::GFx::AS3::VM_ErrorID::eArgumentError, creator);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(creator, result);
         RefCounted* object = temp.object;
         if (--object->refCount == 0)
@@ -14643,7 +14646,7 @@ static inline void throwUninitialized(DisplayObjectContainer* container)
     Traits* holder = container->vmHolder;
     void* vm = holder->vm;
     Error error;
-    Error* errorPtr = Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x7d7, vm);
+    Error* errorPtr = Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eNullPointerError, vm);
     Scaleform_GFx_AS3_VM_ThrowTypeError(vm, errorPtr);
     ASStringNode* node = error.stringNode;
     if (--node->refCount == 0)
@@ -16509,7 +16512,7 @@ void GraphicsPath::windingSet(void* unused, ASStringNode** objectOut)
 
     LookupResult result;
     void* arg = pTraits->pVM;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor(reinterpret_cast<ErrorHolder*>(&result), 0x7df, reinterpret_cast<ManagerChild*>(arg));
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor(reinterpret_cast<ErrorHolder*>(&result), Scaleform::GFx::AS3::VM_ErrorID::eArgumentError, reinterpret_cast<ManagerChild*>(arg));
     Scaleform_GFx_AS3_VM_ThrowArgumentError(arg, value);
     ASStringNode* released = result.result;
     if (--released->RefCount == 0)

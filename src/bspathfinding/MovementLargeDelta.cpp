@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "enums/MovementLargeDelta.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1424f3260  bspathfinding/MovementLargeDelta.cpp:94
 namespace ns_MovementLargeDelta_CurrentState_SaveGame {
@@ -333,12 +334,12 @@ void MovementLargeDelta_ForEachPossibleFromState(SearchObject* arVisitor)
 {
     SearchState fromState = {0, 0};
     int eres = arVisitor->unk10(&fromState);
-    if (eres == 1)
+    if (eres == BSContainer::Continue)
     {
-        for (uint32_t j = 1; eres == 1 && j < 3; ++j)
+        for (uint32_t j = 1; eres == BSContainer::Continue && j < 3; ++j)
         {
             fromState.first = j;
-            for (uint32_t i = 0; eres == 1 && i < 4; ++i)
+            for (uint32_t i = 0; eres == BSContainer::Continue && i < 4; ++i)
             {
                 fromState.second = i;
                 eres = arVisitor->unk10(&fromState);

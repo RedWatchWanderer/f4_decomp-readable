@@ -1,6 +1,7 @@
 #include "BSFixedString.h"
 #include "NiPointer_NiTexture.h"
 #include "NiRefObject.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 namespace BSGraphics {
 class Texture;
 }
@@ -209,7 +210,7 @@ BSResource::ErrorCode ImageSpaceManager::GetOrCreateLUTDataTexture(TexturePtr &a
     ec = BSResource::ErrorCode(result);
     if (result == 1) {
         CreateTexture create = {ec, arFilename, id};
-        if (handle.entry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(handle.entry) == 1) {
+        if (handle.entry && BSResource_EntryDBBaseUtil_DemandUserCreateAction(handle.entry) == BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
             OwnedTexture texture;
             ImageSpaceManager_lambda_f7114b51_operator_call(&create, texture);
             Assign(handle.entry->texture, texture);

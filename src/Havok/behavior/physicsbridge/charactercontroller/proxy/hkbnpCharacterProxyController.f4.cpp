@@ -4,6 +4,7 @@
 #include "havok_base.h"
 #include "shared/hknpThreadSafetyCheck.h"
 #include "types/hkStepInfo.h"
+#include "types/hknpCollisionQueryType.h"
 
 // @f4 0x1419bfa40  Havok/behavior/physicsbridge/charactercontroller/proxy/hkbnpCharacterProxyController.cpp:64
 #pragma push_macro("g_vectorfConstants")
@@ -27,7 +28,7 @@ struct hknpCollisionResult {
   unsigned m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;
@@ -144,7 +145,7 @@ struct hknpCollisionResult {
   unsigned m_hitResult;
   hknpCollisionResult() { reset(); }
   void reset() {
-    m_queryType = 0;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_position.setZero();
     m_normal.setZero();
     m_fraction = 3.40282e38f;

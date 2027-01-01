@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
 #include "shared/DynamicMemoryManagementPol.h"
+#include "ENUM_FORM_ID.h"
 
 // src: PC_PDB_2019 (the game's global operator delete, 0x140003110)
 inline void operator delete(void* apMemory)
@@ -150,7 +151,7 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
         {
             TESForm* pForm = TESForm_GetFormByEditorID_char(apCurrentWord->pText);
             pRefObj->pForm = pForm;
-            if (pForm && pForm->cFormType == 3)
+            if (pForm && pForm->cFormType == GMST_ID)
             {
                 pRefObj->pForm = nullptr;
                 pForm = nullptr;

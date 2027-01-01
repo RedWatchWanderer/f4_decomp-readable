@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/RESET_3D_FLAGS.h"
+#include "enums/MODEL_STATE.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
@@ -248,7 +249,7 @@ void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
   BSTSingletonSDMBase_pinstanceS_ProcessLists->SuspendReferenceTempEffects(apRef);
   BipedPointer pbiped(ReferenceMethods::For(apRef).GetBiped(apRef));
   NiAVObject *root = TESObjectREFR_Get3D(apRef);
-  Actor *actor = apRef->cFormType == 65 ? static_cast<Actor *>(apRef) : 0;
+  Actor *actor = apRef->cFormType == ACHR_ID ? static_cast<Actor *>(apRef) : 0;
   int remaining = 1;
   if (apRef == pPlayer_2)
     remaining = 2;
@@ -277,7 +278,7 @@ void TESNPC::ReplaceRefModel(TESObjectREFR *apRef) {
     InitParts(apRef, pbiped, force);
     pbiped.pPtr->LoadBipedParts();
     if (root) {
-      if (apRef->eModelState != 1 && actor)
+      if (apRef->eModelState != MODEL_STATE_QUEUED && actor)
         Actor_RestoreDismembermentData(actor);
       root->methods->UpdateWorldBound(root);
       NiUpdateData UpdateData;

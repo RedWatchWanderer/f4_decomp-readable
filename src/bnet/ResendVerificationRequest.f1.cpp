@@ -1,6 +1,7 @@
 // Functions of bnet/ResendVerificationRequest in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "enums/bnet_HttpMethod.h"
 
 // @f4 0x14265eef0
 // src: RTTI (??_7ResendVerificationRequest@bnet@@6B@; an HttpRequest<...> over BaseHttpRequest). Builds the request URL
@@ -68,7 +69,7 @@ namespace bnet
 
     ResendVerificationRequest::ResendVerificationRequest(const Session* apSession, const char* apAccount,
         const ResendVerificationCallback& akCallback) :
-        HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std(1, apSession, BuildUrl(apAccount).c_str(), 0, akCallback, false)
+        HttpRequestResendVerification_bnet_HttpRequest_ctor_bnet_std(1, apSession, BuildUrl(apAccount).c_str(), bnet::Get, akCallback, false)
     {
         bnet_BaseHttpRequest_AddBNETorBEAMKey(this);
     }

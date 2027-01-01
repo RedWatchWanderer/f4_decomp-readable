@@ -10,6 +10,7 @@
 #include <string.h>
 #include <vector>
 #include <atomic>
+#include "enums/bnet_LoggerSeverity.h"
 
 // @f4 0x14260ea40
 // Returns the 32-bit field at offset 4. Name unknown.
@@ -410,9 +411,9 @@ void bnet_HttpResponse_OnHeaderParseError(HttpResponseError* response, const cha
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
     {
         if (bnet_Logger_s_maxDetail >= 1)
-            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Header Parse Error: Dump: %s", text);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(bnet::Error, "HttpResponse: Header Parse Error: Dump: %s", text);
         else
-            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Header Parse Error");
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(bnet::Error, "HttpResponse: Header Parse Error");
     }
 
     HttpResponseHolder* holder = &response->holder;
@@ -453,7 +454,7 @@ void bnet_HttpResponse_OnStatusParseError(HttpResponse* object, void* data)
     if (bnet_Logger_s_logFct != 0 && bnet_Logger_s_minSeverity <= 5)
     {
         if (bnet_Logger_s_maxDetail >= 1)
-            bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error: Dump: %s", data);
+            bnet_Logger_Log_bnet_BdkNetworkLogT_char(bnet::Error, "HttpResponse: Status Parse Error: Dump: %s", data);
         else
             bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error");
     }
@@ -545,11 +546,11 @@ void bnet_HttpResponse_ParseResponseString(uint64_t* self, const char* apRespons
         {
             if (bnet_Logger_s_maxDetail >= 1)
             {
-                bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error: Dump: %s", "(null)");
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(bnet::Error, "HttpResponse: Status Parse Error: Dump: %s", "(null)");
             }
             else
             {
-                bnet_Logger_Log_bnet_BdkNetworkLogT_char(5, "HttpResponse: Status Parse Error");
+                bnet_Logger_Log_bnet_BdkNetworkLogT_char(bnet::Error, "HttpResponse: Status Parse Error");
             }
         }
         *(uint32_t*)(self + 3) = 0xffffff9b;

@@ -692,7 +692,7 @@ bool MovementAvoidanceManager::CanActorDetectActorForAvoidance(unsigned int aiTh
     if (aiOtherActor == pPlayer_2->iFormID)
     {
         TESForm* pactorForm = TESForm::GetFormByNumericID(aiThisActor);
-        if (pactorForm && pactorForm->cFormType == 0x41)
+        if (pactorForm && pactorForm->cFormType == ACHR_ID)
         {
             Actor* pActor = static_cast<Actor*>(pactorForm);
             bResult = pActor->QFlag26() ? true : CanDetectPlayerInWorld(pActor);

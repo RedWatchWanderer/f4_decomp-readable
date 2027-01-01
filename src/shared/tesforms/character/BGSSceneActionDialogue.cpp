@@ -266,7 +266,7 @@ void BGSSceneActionDialogue_InitItem(BGSSceneActionDialogue* action, BGSScene* a
     TESForm_AddCompileIndex(&iid, TESForm_GetFile(apParentScene, -1));
     if (iid) {
         TESTopic* topic = reinterpret_cast<TESTopic*>(TESForm_GetFormByNumericID(iid));
-        if (topic && topic->cFormType == 0x4E) {
+        if (topic && topic->cFormType == DIAL_ID) {
             action->pTopic = topic;
             topic->pOwnerQuest = apParentScene->pParentQuest;
             TESTopic_SetSceneforTopic(action->pTopic, apParentScene);

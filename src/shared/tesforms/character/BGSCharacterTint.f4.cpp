@@ -400,14 +400,14 @@ void BGSCharacterTint::Template::Group::Load(TESFile* apFile, TESForm* apOwner) 
     while (!bDone) {
         uint32_t uislotAndID = 0;
         switch (static_cast<uint32_t>(apFile->GetTESChunk())) {
-        case 0x45475454:
+        case TTGE_ID:
             if (apFile->GetChunkDataSize() > 0) {
                 apFile->GetChunkData(&ChargenIndex, sizeof(ChargenIndex));
             }
             bDone = true;
             break;
 
-        case 0x49544554:
+        case TETI_ID:
             apFile->GetChunkData(&uislotAndID, sizeof(uislotAndID));
             {
                 EntrySlot eSlot = static_cast<EntrySlot>(static_cast<uint16_t>(uislotAndID));

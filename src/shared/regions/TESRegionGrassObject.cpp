@@ -144,14 +144,14 @@ uint64_t BSFixedString_QLength(uint64_t);
 uint32_t TESRegionGrassObject_ValidObject(uint64_t apObject)
 {
     if (!(apObject != 0)) {
-        return 1;
+        return TESRegionGrassObject::RGOV_INVALID_GENERAL;
     }
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apObject + 0x10);
     if (!((static_cast<uint8_t>((value1 >> 5)) & 1) == 0)) {
-        return 2;
+        return TESRegionGrassObject::RGOV_INVALID_DELETED;
     }
     const uint64_t callResult1 = BSFixedString_QLength((apObject + 0x70));
-    return (static_cast<uint32_t>(callResult1) == 0) ? 4 : 0;
+    return (static_cast<uint32_t>(callResult1) == 0) ? TESRegionGrassObject::RGOV_INVALID_MODEL_LENGTH : TESRegionGrassObject::RGOV_VALID;
 }
 
 // @f4 0x140291310  bsmain/BSQueuedResourceCollection.h:216

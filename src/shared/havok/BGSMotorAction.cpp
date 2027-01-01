@@ -27,6 +27,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BGSMotorAction.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x1400599c0  shared/havok/BGSMotorAction.cpp:418
 namespace ns_BGSMotorAction_Add {
@@ -204,7 +205,7 @@ int32_t BGSMotorAction_Remove(TESObjectREFR& arReference)
     ExtraDataList* target = arReference.spExtraList;
     LockScope scope;
     scope.Enter(target->lock);
-    Record* pextra = BaseExtraList_GetExtraData(&target->ExtraData, 0x16);
+    Record* pextra = BaseExtraList_GetExtraData(&target->ExtraData, EXTRA_INITACTIONS);
     scope.Leave();
     if (pextra)
     {
@@ -257,7 +258,7 @@ bool HasMotorAction(TESObjectREFR& arReference)
     LockHolder holder;
     holder.pLock = &pExtraList->lock;
     holder.pLock->LockForRead();
-    BSExtraData* pExtraData = pExtraList->baseExtraList.GetExtraData(0x16);
+    BSExtraData* pExtraData = pExtraList->baseExtraList.GetExtraData(EXTRA_INITACTIONS);
     if (holder.pLock)
         holder.pLock->UnlockRead();
     if (pExtraData)
@@ -321,7 +322,7 @@ bool TESObjectREFR::BGSMotorAction_SetVelForce(const __m128* arVelForce)
     void* pextra;
     {
         ReadLocker locker(d->lock);
-        pextra = BaseExtraList_GetExtraData(d->table, 0x16);
+        pextra = BaseExtraList_GetExtraData(d->table, EXTRA_INITACTIONS);
     }
     if (pextra)
     {
@@ -404,7 +405,7 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
     {
         ExtraDataList* extraList = arReference.extraList;
         BSAutoReadLock guard(&extraList->lock);
-        extra = extraList->list.GetExtraData(0x16);
+        extra = extraList->list.GetExtraData(EXTRA_INITACTIONS);
     }
     if (extra)
     {

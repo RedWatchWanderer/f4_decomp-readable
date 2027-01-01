@@ -122,6 +122,9 @@
 #include "types/BGSEntryPoint.h"
 #include "types/BGSRelationship.h"
 #include "types/MovementControllerNPC.h"
+#include "enums/ActorValue_AVType.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "types/VATS.h"
 
 // @f4 0x140e958a0  VC/time.inl:132
 // The linker folds every out-of-line copy of the VC++ 2012 CRT inline
@@ -3206,7 +3209,7 @@ void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
             PackageTarget_ctor(newtarget);
             TESPackage_SetPackageTarget(ppack, newtarget);
             ppack->mc0 = 0x2d;
-            PackageTarget_SetTargType(ppack->m40, 0);
+            PackageTarget_SetTargType(ppack->m40, PTT_REFERENCE);
             void* value21 = ppack->m40;
             PackageTarget_SetTargReference_BSPointerHandle(value21, (TESObjectREFR_GetHandle(apArg2, &tmp5)));
             auto t1 = ppack->m40;
@@ -4508,7 +4511,7 @@ void BSTEventSource_PerkPointIncreaseEvent_Notify(void* a, uint8_t* b);
 void PlayerCharacter_SelectPerk(PlayerCharacter* self, unsigned int auiPerkID, uint32_t auiRank)
 {
     BGSPerk* node = TESForm_GetFormByNumericID(auiPerkID);
-    if (!node || node->cFormType != 0x5f)
+    if (!node || node->cFormType != PERK_ID)
         return;
 
     for (uint32_t i = 0; node && i < auiRank; ++i)
@@ -4806,7 +4809,7 @@ public:
 void PlayerCharacter::UpdateAlpha()
 {
     Actor_UpdateAlpha(this);
-    if (AIProcess_GetFadeState(state) == 0)
+    if (AIProcess_GetFadeState(state) == ::AIProcess::FADE_NORMAL)
     {
         float fupdatedAlpha = GetValue();
         if (!(fupdatedAlpha >= fMagicPlayerMinimumInvisibility_uValue_str))
@@ -5579,7 +5582,7 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 		{
 			if (sp1stPerson3D->m_pkParent)
 			{
-				if (parentCell && parentCell->cCellState == 8 && abQueue3DTasks)
+				if (parentCell && parentCell->cCellState == ::TESObjectCELL::CS_ATTACHED && abQueue3DTasks)
 					TaskQueueInterface_pInstance->QueueNodeDetach(sp1stPerson3D);
 				else
 					sp1stPerson3D->m_pkParent->DetachChild(sp1stPerson3D);
@@ -6459,7 +6462,7 @@ void PlayerCharacter::RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWe
 {
     if (TESObjectREFR::Get3D()) {
         BipedHolder* holder = GetBiped(true);
-        if (BSTSingletonSDMBase_pinstanceS_VATS && BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == 1)
+        if (BSTSingletonSDMBase_pinstanceS_VATS && BSTSingletonSDMBase_pinstanceS_VATS->GetMode() == ::VATS::VATS_PLAYBACK)
             BSTSingletonSDMBase_pinstanceS_VATS->QuitVATSPlayback(false, true, false);
         BipedAnim* biped = holder->pBiped;
         if (biped) {
@@ -7985,12 +7988,12 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* apActor)
             apActor->EndInterruptPackage(false);
         TESPackage* running = AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess);
         TESPackage* prunpack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(apActor->pCurrentProcess);
-        if ((!prunpack || prunpack->PackData.cPackType != 32) && (!running || running->PackData.cPackType != 1))
+        if ((!prunpack || prunpack->PackData.cPackType != PTYPE_BUMP_REACTION) && (!running || running->PackData.cPackType != PTYPE_FOLLOW))
             apActor->pCurrentProcess->CheckforNewPackage(apActor, true);
         TESPackage* current = apActor->GetPackageSetAsPcurrent();
         if (current) {
             MemoryContext scope(112);
-            if (current->PackData.cPackType == 1 || current->PackData.cPackType == 7) {
+            if (current->PackData.cPackType == PTYPE_FOLLOW || current->PackData.cPackType == PTYPE_ACCOMPANY) {
                 if (current->pPackTarg) {
                     NiPointer<TESObjectREFR> spref;
                     const RefHandle target = apActor->pCurrentProcess->CurrentPackage.hTarget;
@@ -14919,7 +14922,7 @@ struct PlayerCharacter_GetRecentAction_Object
 int32_t PlayerCharacter_GetRecentAction_Object::PlayerCharacter_GetRecentAction() const
 {
     int32_t v = level;
-    return v < 15 ? v : 0;
+    return v < 15 ? v : PLAYER_ACTION_NONE;
 }
 
 // @f4 0x140eb3390  game/ai/PlayerCharacter.cpp:10808
@@ -21554,7 +21557,7 @@ void PlayerCharacter::UpdateTopicInfoSayOnce()
         }
         TESForm* pForm = TESForm::GetFormByNumericID(uiFormID);
         bool bRemove = true;
-        if (pForm && pForm->cFormType == 0x4f)
+        if (pForm && pForm->cFormType == INFO_ID)
         {
             TESTopicInfo* pInfo = static_cast<TESTopicInfo*>(pForm);
             float fHours = pInfo->pData ? pInfo->pData->fValue * 24.0f : (float)pInfo->usResetHours * (1.0f / 65535.0f) * 24.0f;
@@ -21756,7 +21759,7 @@ void PlayerCharacter::PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo()
         TESForm* pform = TESForm_GetFormByNumericID(formID);
         if (pform && pform->formType == 0x4f)
         {
-            if (pform->TESTopicInfo_GetSuccessLevel() != -1)
+            if (pform->TESTopicInfo_GetSuccessLevel() != CC_SUCCESS_NONE)
             {
                 // The record stays until its stamp, pushed one day ahead, is reached by the current date and hour.
                 bool expired = false;
@@ -23131,7 +23134,7 @@ class TESObjectCELL {
 public:
   char pad0[0x44];
   unsigned char cCellState;
-  bool IsAttached() const { return cCellState == 8; }
+  bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 };
 struct GridCell {
   TESObjectCELL *pCell;
@@ -24067,7 +24070,7 @@ extern "C" void PlayerCharacter_SetStimpakTarget(PlayerCharacter* self, ActorVal
 {
     if (apInfo != nullptr)
     {
-        if (apInfo->eAVType == 5)
+        if (apInfo->eAVType == ActorValue_AVType::CONDITION)
         {
             self->pStimpakTarget = apInfo;
             return;
@@ -25963,14 +25966,14 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arEvent);
     if ((static_cast<uint8_t>((value1 >> 8)) & 1) == 0) {
-        return 0;
+        return Continue;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arEvent + 0x4);
     if ((static_cast<uint8_t>((value2 >> 8)) & 1) != 0) {
-        return 0;
+        return Continue;
     }
     Actor_ForceUpdateCachedMovementType((self + 0xfffffffffffffb58ULL));
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140ebc580  game/ai/PlayerCharacter.cpp:15282

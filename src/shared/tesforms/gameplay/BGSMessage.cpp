@@ -21,6 +21,7 @@
 #include "types/TESDescription.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x1404b4d30  bsmain/Setting.h:704
 namespace ns_BGSMessage_lambda_b4f61d57_ctor {
@@ -1274,7 +1275,7 @@ enum class ENUM_FORM_ID;
 // src: BGSMessage factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSMessageFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x6c);
+    return static_cast<ENUM_FORM_ID>(MESG_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSMessage_108_GetFormID
 
@@ -1314,7 +1315,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSMessage factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSMessageFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_MISC);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMessage_108_62_4_GetObjectCategory
 

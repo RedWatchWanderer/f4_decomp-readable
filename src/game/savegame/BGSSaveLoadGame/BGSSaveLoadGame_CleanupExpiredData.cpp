@@ -708,7 +708,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                 }
             } else {
                 TESObjectCELL* pcell = static_cast<TESObjectCELL*>(TESForm_GetFormByNumericID(iformID));
-                if (pcell && pcell->cFormType == 0x3f) {
+                if (pcell && pcell->cFormType == CELL_ID) {
                     idetachTime = pcell->GetDetachTime();
                     if (!pcell->IsInterior()) {
                         uiLocationID = pcell->pWorldSpace->GetFormID();
@@ -783,7 +783,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
 
             __int64 ilocationKey = uiLocationID;
             TESForm* plocation = TESForm_GetFormByNumericID(uiLocationID);
-            if (!plocation || plocation->cFormType == 0x4a)
+            if (!plocation || plocation->cFormType == WRLD_ID)
                 ilocationKey |= ((__int64)((int)(short)icellX << 16) | (unsigned short)icellY) << 32;
             if (!ExpiredCells.Contains(ilocationKey))
                 continue;
@@ -796,7 +796,7 @@ void BGSSaveLoadGame::CleanupExpiredData()
                     BGSSaveLoadInitialData::LoadInitialDataStruct(changes.Buffer, etype, &refData);
                     ReferencesMap.RemoveMovedReference(iformID);
                     TESForm* pcellForm = TESForm_GetFormByNumericID(refData.iCellID);
-                    if (pcellForm && pcellForm->cFormType == 0x4a)
+                    if (pcellForm && pcellForm->cFormType == WRLD_ID)
                         ReferencesMap.RemoveReference(refData.iCellID, iformID, refData.Location);
                     else
                         if (iformID & 1) ReferencesMap.RemoveReference(refData.iCellID, iformID); else ReferencesMap.RemoveReference(refData.iCellID, iformID);

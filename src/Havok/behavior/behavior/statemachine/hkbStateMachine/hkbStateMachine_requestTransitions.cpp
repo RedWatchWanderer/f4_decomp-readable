@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "hkbContext.h"
+#include "enums/hkbStateMachine_TransitionInfo_TransitionFlags.h"
 
 // Private stand-ins (Q5) for the behavior types this function reads.
 
@@ -166,7 +167,7 @@ private:
     {
         return (eventId != -1) && (eventId == m_returnToPreviousStateEventId)
             && (ti.m_toStateId == m_previousStateId) && (m_previousStateId != m_currentStateId)
-            && !(ti.m_flags & 0x40);
+            && !(ti.m_flags & hkbStateMachine_TransitionInfo_TransitionFlags::FLAG_DISALLOW_RETURN_TO_PREVIOUS_STATE);
     }
 };
 
@@ -207,7 +208,7 @@ void hkbStateMachine::requestTransitions(const hkbContext& context, hkArray<Pros
                 for (int i = 0; i < m_delayedTransitions.getSize(); i++)
                 {
                     if (getTransitionInfo(rootBehavior,
-                            m_delayedTransitions[i].m_delayedTransition.m_transitionInfoReference).m_flags & 8)
+                            m_delayedTransitions[i].m_delayedTransition.m_transitionInfoReference).m_flags & hkbStateMachine_TransitionInfo_TransitionFlags::FLAG_UNINTERRUPTIBLE_WHILE_DELAYED)
                     {
                         done = true;
                         break;
@@ -247,7 +248,7 @@ void hkbStateMachine::requestTransitions(const hkbContext& context, hkArray<Pros
         if (ati)
         {
             const TransitionInfo& activeTi = getTransitionInfo(rootBehavior, ati->m_transitionInfoReference);
-            if (activeTi.m_flags & 4)
+            if (activeTi.m_flags & hkbStateMachine_TransitionInfo_TransitionFlags::FLAG_UNINTERRUPTIBLE_WHILE_PLAYING)
             {
                 return;
             }

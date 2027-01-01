@@ -43,6 +43,8 @@
 #include "types/BSNavmeshEdgeHandle.h"
 #include "types/BSPathingCell.h"
 #include "enums/COVER_TYPE.h"
+#include "enums/ACTOR_STANCE.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1411bb7a0  game/ai/combat/CombatBehaviorUseCover.cpp:654
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -1828,7 +1830,7 @@ void CombatBehaviorCoverRush::Update()
         }
         CombatBehaviorThread::GetCurrentThread()->Abort();
     }
-    else if (pPath->eLastState == 7 && eState != 1 && eState != 3 && eState != 7 && eState != 9)
+    else if (pPath->eLastState == ::CombatPath::QUEUED && eState != 1 && eState != 3 && eState != 7 && eState != 9)
     {
         BSPathingLocation rushDestination;
         const CombatPath* const pRushPath = spPath.m_pObject;
@@ -2611,7 +2613,7 @@ void CombatBehaviorCoverPairedRush::Update()
 {
     spPath->Update();
 
-    if (spPath->eState == 6 || CheckTargetChanged())
+    if (spPath->eState == ::CombatPath::FAILED || CheckTargetChanged())
     {
         CombatBehaviorThread* const pThread = CombatBehaviorThread::GetCurrentThread();
         pThread->SetFailed(true);
@@ -2621,7 +2623,7 @@ void CombatBehaviorCoverPairedRush::Update()
     {
     const CombatPath* const pPath = spPath.m_pObject;
 
-    if (spPath->eState == 5)
+    if (spPath->eState == ::CombatPath::COMPLETED)
     {
         {
             AITimer kCoverSearchDelay;
@@ -2660,7 +2662,7 @@ void CombatBehaviorCoverPairedRush::Update()
             partnerLock.spActor.Reset();
         }
     }
-    else if (pPath->eLastState == 7 && CheckStateNotRunning(pPath->eState))
+    else if (pPath->eLastState == ::CombatPath::QUEUED && CheckStateNotRunning(pPath->eState))
     {
         CheckPathTimer.Reset(fCombatCoverPairedRushInitialUpdateTime.uValue.f);
         StartPath();
@@ -3226,10 +3228,10 @@ public:
     {
         switch (eActorStance)
         {
-        case 2:
-        case 3:
-        case 4:
-        case 5:
+        case STANCE_COVER_VERY_LOW:
+        case STANCE_COVER_LOW:
+        case STANCE_COVER_MID:
+        case STANCE_COVER_HIGH:
             return AttackLocation;
         default:
             return CoverLocation;

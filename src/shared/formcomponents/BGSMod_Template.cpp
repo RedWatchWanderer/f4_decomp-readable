@@ -797,7 +797,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
         uiChunk = (unsigned int)TESFile_GetTESChunk(apFile);
     }
 
-    if ((unsigned int)TESFile_GetTESChunk(apFile) == 0x4654424f)
+    if ((unsigned int)TESFile_GetTESChunk(apFile) == OBTF_ID)
     {
         TESFile_NextChunk(apFile);
         data.bFullNameEditorOnly = true;

@@ -107,7 +107,7 @@ uint32_t hknpContactJacobianUtil_getShapeKeyB(int solverType,int64_t jac)
 bool hknpStreamContactJacobianUtil_getCellIndexA(void*, void*);
 
 bool hknpContactJacobianUtil_getCellIndexA(int solverType, void* world, void* jac) {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
         return *(bool*)((char*)jac + 0x18);
     return hknpStreamContactJacobianUtil_getCellIndexA(world, jac);
 }
@@ -329,7 +329,7 @@ void hknpStreamContactJacobianUtil_scaleFriction(ScaleTarget* target, float scal
 
 void hknpContactJacobianUtil_scaleFriction(int solverType, ScaleTarget* jac, float effMassFactor, float rhsFactor)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         jac->unkF0 *= rhsFactor;
         jac->unkF4 *= rhsFactor;
@@ -350,7 +350,7 @@ extern "C" void hknpStreamContactJacobianUtil_scaleEffectiveMass(void* object, f
 
 void hknpContactJacobianUtil_scaleEffectiveMass(int32_t solverType, void* jac, float massScale)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         __declspec(align(16)) float effMassVect[4];
         __m128 v = _mm_set1_ps(massScale);
@@ -369,7 +369,7 @@ extern "C" void hknpStreamContactJacobianUtil_scalePenetrations(void* object, fl
 
 void hknpContactJacobianUtil_scalePenetrations(int32_t solverType, void* jac, float rhsScale)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         __declspec(align(16)) float rhsScaleVect[4];
         __m128 v = _mm_set1_ps(rhsScale);
@@ -429,7 +429,7 @@ void* hknpStreamContactJacobianUtil_getPointEffMass(void* base, int index);
 
 void* hknpContactJacobianUtil_accessPointEffectiveMass(int solverType, void* jac, int point)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
         return (uint8_t*)jac + 0x70 + ((int64_t)point << 5);
 
     return hknpStreamContactJacobianUtil_getPointEffMass(jac, point);
@@ -440,7 +440,7 @@ void* hknpStreamContactJacobianUtil_getPointRhs(void* base, int index);
 
 void* hknpContactJacobianUtil_accessPointRhs(int solverType, void* jac, int point)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
         return (char*)jac + ((int64_t)point << 5) + 0x74;
 
     return hknpStreamContactJacobianUtil_getPointRhs(jac, point);
@@ -482,7 +482,7 @@ void hknpStreamContactJacobianUtil_enableSticky(FlagObject* object, uint8_t valu
 
 void hknpContactJacobianUtil_enableStickiness(int solverType, FlagObject* jac, uint8_t enable)
 {
-    if (solverType == 1)
+    if (solverType == hknpContactSolverType::MX)
     {
         if (enable)
             jac->flags &= 0xFE;
@@ -543,7 +543,7 @@ void hknpStreamContactJacobianUtil_calculateContactPointsPosition(void* first, v
 
 void hknpContactJacobianUtil_calculateContactPointsPosition(int solverType, void* jac, void* solverInfo, void* motionA, void* motionB, void* manifoldOut)
 {
-    if (solverType == 1) {
+    if (solverType == hknpContactSolverType::MX) {
         hknpMxContactJacobianUtil_calculateContactPointsPosition(solverInfo, jac, motionA, motionB, manifoldOut);
         return;
     }

@@ -7,6 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "shared/BSPathingLockData.h"
+#include "enums/BSPathing_TELEPORT_DOOR_PATH_RESTRICTION.h"
 
 // @f4 0x14076b340  shared/pathfinding/pathing/Pathfind.cpp:426
 struct Point {
@@ -108,7 +109,7 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& arSta
         TeleportDoorSearch_ctor(&teleSearch);
         DoorResults telePath;
         TeleportPath_ctor(&telePath);
-        if (TeleportDoorSearch_BuildNodePath(&teleSearch, &arStartLoc, &arGoalLoc, &telePath, 0, 0.0f, arLockData, aeDoorLockDisp)) {
+        if (TeleportDoorSearch_BuildNodePath(&teleSearch, &arStartLoc, &arGoalLoc, &telePath, BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_NONE, 0.0f, arLockData, aeDoorLockDisp)) {
             if (telePath.count) {
                 Door* first = telePath.doors[0].door;
                 ObjectHandle handle;

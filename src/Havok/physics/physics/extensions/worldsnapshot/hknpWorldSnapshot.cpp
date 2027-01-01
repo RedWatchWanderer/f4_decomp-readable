@@ -225,7 +225,7 @@ namespace
             shape->addShapeReference();
             int shapeSize = shape->calcSize();
             destBody.m_shapeSizeDiv16 = (unsigned char)(shapeSize >> 4);
-            if (shapeSize > 0x800 || (shape->m_flags & 0x400))
+            if (shapeSize > 0x800 || (shape->m_flags & ::hknpShape::SHAPE_NOT_SUPPORTED_ON_SPU))
                 destBody.m_spuFlags |= hknpBody::FORCE_NARROW_PHASE_PPU;
         }
         else

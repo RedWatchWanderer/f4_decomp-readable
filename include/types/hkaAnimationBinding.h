@@ -8,6 +8,14 @@
 class hkaAnimationBinding : public hkReferencedObject
 {
 public:
+    // src: PC_PDB_2019
+    enum BlendHint
+    {
+        NORMAL,
+        ADDITIVE_DEPRECATED,
+        ADDITIVE,
+    };
+
     virtual ~hkaAnimationBinding();
     bool isMonotonic() const;
 

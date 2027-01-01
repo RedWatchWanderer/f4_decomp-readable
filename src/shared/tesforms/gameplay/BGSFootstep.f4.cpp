@@ -5,6 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1404aa0c0  shared/tesforms/gameplay/BGSFootstep.cpp:41
 namespace ns_BGSFootstep_Load {
@@ -18,7 +19,7 @@ class MemoryManager{public:class AutoScrapBuffer{public:void*data;AutoScrapBuffe
 class BSFixedString{public:const char*data;BSFixedString(const char*);~BSFixedString();BSFixedString&operator=(const BSFixedString&);};
 bool TESFile_GetChunkData_char(TESFile*,char*);
 class BGSFootstep:public TESForm{public:BSFixedString TagString;void*pImpactSet;virtual bool Load(TESFile*);};
-bool BGSFootstep::Load(TESFile*apFile){unsigned uitempInt=0;if(TESFile_GetTESForm(apFile)==0x72){TESForm_LoadForm(this,apFile);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
+bool BGSFootstep::Load(TESFile*apFile){unsigned uitempInt=0;if(TESFile_GetTESForm(apFile)==FSTP_ID){TESForm_LoadForm(this,apFile);int chunk=TESFile_GetTESChunk(apFile);while(chunk){switch(chunk){
 case 0x44494445:{AllocationContext context;MemoryManager::AutoScrapBuffer buffer(apFile->m_actualChunkSize,8);char*name=(char*)buffer.data;TESFile_GetChunkData_uint(apFile,name,apFile->m_actualChunkSize);SetEditorID(name);break;}
 case 0x44414d56:TESForm_LoadVMData(this,apFile);break;
 case 0x444e424f:ReadBounds(apFile);break;

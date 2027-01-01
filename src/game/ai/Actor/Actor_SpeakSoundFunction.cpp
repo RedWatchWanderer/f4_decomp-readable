@@ -18,6 +18,7 @@
 #include "types/DialogueItem.h"
 #include "types/DialogueResponse.h"
 #include "enums/BGSBodyPartDefs.h"
+#include "enums/ACTOR_SOUND_HANDLE.h"
 
 class PlayerCharacter;
 class TESIdleForm;
@@ -390,13 +391,13 @@ float SpeakSoundFunction(Actor *actor, const char *apSoundFile, BSSoundHandle &a
 
         if (isTalkingToPlayer(*actor))
             reinterpret_cast<void (*)(Actor *, bool)>(virtualTable(actor)[274])(actor, false);
-        AIProcess_SetSoundHandle(actor->pCurrentProcess, 0, aSoundHand);
+        AIProcess_SetSoundHandle(actor->pCurrentProcess, ACTOR_SOUND_HANDLE_VOICE, aSoundHand);
         AIProcess_SetHeadTrackOffsetTimer(actor->pCurrentProcess, fAIHeadTrackResetPositionTimer_uValue_str);
         actor->cSoundCallBackSet = 3;
         if (apArchTypeAnimation)
         {
             bool applied = false;
-            if (TESActorBase_GetSex(actorBase(actor)) == 1)
+            if (TESActorBase_GetSex(actorBase(actor)) == SEX_FEMALE)
             {
                 char buffer[256];
                 BSsprintf_char_uint64(buffer, sizeof(buffer), "Female%s", apArchTypeAnimation->name());

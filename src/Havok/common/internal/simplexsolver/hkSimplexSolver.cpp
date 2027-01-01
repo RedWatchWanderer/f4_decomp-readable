@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include <intrin.h>
+#include "types/hkSurfaceConstraintInteraction.h"
 
 // @f4 0x141a8c440  Havok/common/internal/simplexsolver/hkSimplexSolver.cpp:596
 #pragma push_macro("HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION")
@@ -217,8 +218,8 @@ static void hkSimplexSolverSolve2d(hkSimplexSolverInfo& info, const hkSurfaceCon
     }
 
     {
-        info.m_output->m_planeInteractions[&sci0 - info.m_input->m_constraints].m_status = static_cast<hkSurfaceConstraintInteraction::hkStatus>(2);
-        info.m_output->m_planeInteractions[&sci1 - info.m_input->m_constraints].m_status = static_cast<hkSurfaceConstraintInteraction::hkStatus>(2);
+        info.m_output->m_planeInteractions[&sci0 - info.m_input->m_constraints].m_status = static_cast<hkSurfaceConstraintInteraction::hkStatus>(::hkSurfaceConstraintInteraction::HK_STATUS_2D_FAILURE);
+        info.m_output->m_planeInteractions[&sci1 - info.m_input->m_constraints].m_status = static_cast<hkSurfaceConstraintInteraction::hkStatus>(::hkSurfaceConstraintInteraction::HK_STATUS_2D_FAILURE);
 
         if (sci0.m_priority > sci1.m_priority)
         {
@@ -354,7 +355,7 @@ extern "C" void hkSimplexSolverSolve(const hkSimplexSolverInput& input,
         interaction.m_stopped = 0;
         interaction.m_surfaceTime = 0.0f;
         interaction.m_penaltyDistance = 0.0f;
-        interaction.m_status = static_cast<hkSurfaceConstraintInteraction::hkStatus>(0);
+        interaction.m_status = static_cast<hkSurfaceConstraintInteraction::hkStatus>(::hkSurfaceConstraintInteraction::HK_STATUS_OK);
     }
     if (remainingTime.isLessZero())
         return;
@@ -373,7 +374,7 @@ extern "C" void hkSimplexSolverSolve(const hkSimplexSolverInput& input,
                 continue;
             if (info.m_numSupportPlanes >= 3 && info.m_supportPlanes[2].m_index == i)
                 continue;
-            if (output.m_planeInteractions[i].m_status != 0)
+            if (output.m_planeInteractions[i].m_status != ::hkSurfaceConstraintInteraction::HK_STATUS_OK)
                 continue;
 
             const hkSurfaceConstraintInfo& constraint = input.m_constraints[i];
@@ -705,9 +706,9 @@ void hkSimplexSolverSolve3d(hkSimplexSolverInfo& info, const hkSurfaceConstraint
         p2 = info.m_supportPlanes[2].m_constraint;
     }
 
-    info.m_output->m_planeInteractions[p0 - info.m_input->m_constraints].m_status = 1;
-    info.m_output->m_planeInteractions[p1 - info.m_input->m_constraints].m_status = 1;
-    info.m_output->m_planeInteractions[p2 - info.m_input->m_constraints].m_status = 1;
+    info.m_output->m_planeInteractions[p0 - info.m_input->m_constraints].m_status = ::hkSurfaceConstraintInteraction::HK_STATUS_3D_FAILURE;
+    info.m_output->m_planeInteractions[p1 - info.m_input->m_constraints].m_status = ::hkSurfaceConstraintInteraction::HK_STATUS_3D_FAILURE;
+    info.m_output->m_planeInteractions[p2 - info.m_input->m_constraints].m_status = ::hkSurfaceConstraintInteraction::HK_STATUS_3D_FAILURE;
 
     const int numSupportPlanes = info.m_numSupportPlanes;
     hkSimplexSolverSolve2d(info, *p0, *p1, velocityIn, velocityOut);

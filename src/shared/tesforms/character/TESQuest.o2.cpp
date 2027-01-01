@@ -1602,11 +1602,11 @@ uint64_t BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(uint64_t, uint64_t);
 uint32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFunctor(uint64_t self, uint64_t arg2, uint64_t apArray)
 {
     if (apArray == 0) {
-        return 1;
+        return BSContainer::Continue;
     }
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, value1);
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1405efe60  shared/tesforms/character/TESQuest.h:1047
@@ -2663,7 +2663,7 @@ extern "C" uint32_t SetForcedIntoFunc_operator_call(void** self, Cls* obj)
     } else {
         obj->f1c &= 0xFFFFF7FF;
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x1405f0bd0  shared/tesforms/character/TESQuest.cpp:440

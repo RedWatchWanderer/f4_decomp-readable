@@ -299,7 +299,7 @@ struct hkpRackAndPinionConstraintAtom
 
 hkpRackAndPinionConstraintAtom* hkpRackAndPinionConstraintAtom_ctor(hkpRackAndPinionConstraintAtom* apThis)
 {
-	apThis->m_type = 0x15;
+	apThis->m_type = hkpConstraintAtom::TYPE_RACK_AND_PINION;
 	return apThis;
 }
 }   // namespace ns_hkpRackAndPinionConstraintAtom_ctor

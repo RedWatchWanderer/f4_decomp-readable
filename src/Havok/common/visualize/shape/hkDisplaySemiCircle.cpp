@@ -11,6 +11,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
+#include "enums/hkDisplayGeometryType.h"
 
 // @f4 0x141aa9fa0  Havok/common/visualize/shape/hkDisplaySemiCircle.cpp:26
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -105,7 +106,7 @@ public:
 hkDisplaySemiCircle::hkDisplaySemiCircle()
 {
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
-    m_type = (uint32_t)0x5;
+    m_type = (uint32_t)HK_DISPLAY_SEMICIRCLE;
     m_geometry = 0;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;

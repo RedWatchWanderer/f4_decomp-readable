@@ -403,7 +403,7 @@ void PackageTarget::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPo
 	case PTT_REF_ALIAS:
 		{
 			const char* pAliasName = "<error! non-quest pkg>";
-			if (apParentForm && apParentForm->cFormType == 0x52 && static_cast<TESPackage*>(apParentForm)->pOwnerQuest)
+			if (apParentForm && apParentForm->cFormType == PACK_ID && static_cast<TESPackage*>(apParentForm)->pOwnerQuest)
 			{
 				BGSBaseAlias* palias = static_cast<TESPackage*>(apParentForm)->pOwnerQuest->GetAlias(uiAliasID);
 				pAliasName = palias ? palias->AliasName.QString() : "<NONE>";
@@ -414,7 +414,7 @@ void PackageTarget::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPo
 	case PTT_REF_COLLECTION:
 		{
 			const char* pAliasName = "<error! non-quest pkg>";
-			if (apParentForm && apParentForm->cFormType == 0x52 && static_cast<TESPackage*>(apParentForm)->pOwnerQuest)
+			if (apParentForm && apParentForm->cFormType == PACK_ID && static_cast<TESPackage*>(apParentForm)->pOwnerQuest)
 			{
 				BGSBaseAlias* palias = static_cast<TESPackage*>(apParentForm)->pOwnerQuest->GetAlias(uiAliasID);
 				pAliasName = palias ? palias->AliasName.QString() : "<NONE>";

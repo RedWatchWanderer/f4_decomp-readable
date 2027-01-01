@@ -67,6 +67,7 @@
 #include "enums/OBJECT_ACTION.h"
 #include "types/ExtraDataList.h"
 #include "types/BSAnimationGraphManager.h"
+#include "enums/SOUL_LEVEL.h"
 
 // @f4 0x14007fc10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataList_lambda_3917b636_operator_call {
@@ -970,7 +971,7 @@ BSExtraData* ExtraAnimGraphManager_ctor(void* memory, void* source);
 BSExtraData* ExtraDataList::SetAnimationGraphManager(void* arspAnimationGraphManager)
 {
     ContextSave context(0x5e);
-    BSExtraData* data = GetByType(0x10);
+    BSExtraData* data = GetByType(EXTRA_HAVOKANIM);
     if (data) {
         ExtraAnimGraphManager_SetAnimationGraphManager(data, arspAnimationGraphManager);
     } else {
@@ -1067,7 +1068,7 @@ public:
 void ExtraDataList::AddScriptedAnimDependentRefr(TESObjectREFR& arRefr)
 {
     MemoryContextScope kScope(0x5e);
-    ExtraScriptedAnimDependence* pextra = static_cast<ExtraScriptedAnimDependence*>(ExtraDataList_GetExtraData(this, 0xaf));
+    ExtraScriptedAnimDependence* pextra = static_cast<ExtraScriptedAnimDependence*>(ExtraDataList_GetExtraData(this, EXTRA_SCRIPTED_ANIM_DEPENDENCE));
     if (!pextra)
     {
         pextra = new ExtraScriptedAnimDependence();
@@ -1118,7 +1119,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 void ExtraDataList_AddCulledBone(ExtraDataList* list, void* aCulledBoneC, Param* arParentBoneC)
 {
     ScopedMemoryContext scope(0x5e);
-    BSExtraData* extra = list->GetByType(0xc1);
+    BSExtraData* extra = list->GetByType(EXTRA_CULLED_BONE);
     if (extra)
     {
         ExtraCulledBone_AddCulledBone(extra, aCulledBoneC, arParentBoneC);
@@ -1192,7 +1193,7 @@ void ExtraDataList::ExtraDataList_RemoveCulledBone(void* aCulledBoneC)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x5e;
-    ItemList* list = ExtraDataList_GetExtraData(0xc1);
+    ItemList* list = ExtraDataList_GetExtraData(EXTRA_CULLED_BONE);
     if (list)
     {
         list->ExtraCulledBone_RemoveCulledBone(aCulledBoneC);
@@ -1231,8 +1232,8 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
     bool v1;
     uint8_t *v2;
 
-    v1 = ((ExtraDataList *)(self))->HasExtra(0xc1);
-    if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(0xc1))), v2 != (uint8_t *)0x0)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
+    v1 = ((ExtraDataList *)(self))->HasExtra(EXTRA_CULLED_BONE);
+    if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CULLED_BONE))), v2 != (uint8_t *)0x0)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
         w_this_00.v = (uint8_t *)(self + 0x20);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
         v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
@@ -1291,7 +1292,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, ExtraLight* extra) throw();
 ExtraLight* ExtraDataList::SetLight(const REFR_LIGHT& arLightData)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLight* extra = (ExtraLight*)GetByType(0x29);
+    ExtraLight* extra = (ExtraLight*)GetByType(EXTRA_LIGHT);
     if (extra)
     {
         REFR_LIGHT_operator_assign(extra->LightData, &arLightData);
@@ -1370,7 +1371,7 @@ void ExtraDataList::SetOwnershipFormID(uint32_t auiOwner, bool abNoCrime)
     ScopedMemoryContext scope(0x5e);
     if (auiOwner)
     {
-        ExtraOwnership* extra = (ExtraOwnership*)GetExtraData(0x21);
+        ExtraOwnership* extra = (ExtraOwnership*)GetExtraData(EXTRA_OWNERSHIP);
         if (!extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -1384,7 +1385,7 @@ void ExtraDataList::SetOwnershipFormID(uint32_t auiOwner, bool abNoCrime)
     }
     else
     {
-        RemoveExtra(0x21);
+        RemoveExtra(EXTRA_OWNERSHIP);
     }
 }
 }   // namespace ns_ExtraDataList_SetOwnershipFormID
@@ -1399,7 +1400,7 @@ struct S { char pad[0x24]; uint8_t f24; };
 void ExtraDataList_SetOwnedNoCrime(ExtraDataList* unused, bool abNoCrime)
 {
     uint8_t v = abNoCrime;
-    void* p = ExtraDataList_GetExtraData(unused, 0x21);
+    void* p = ExtraDataList_GetExtraData(unused, EXTRA_OWNERSHIP);
     if (p)
         ((S*)p)->f24 = v;
 }
@@ -1467,7 +1468,7 @@ void ExtraDataList::SetGlobal(TESGlobal* apGlobal)
     scope.Enter(0x5e);
     if (apGlobal)
     {
-        ExtraGlobal* extra = ExtraDataList_GetExtraData(this, 0x22);
+        ExtraGlobal* extra = ExtraDataList_GetExtraData(this, EXTRA_GLOBAL);
         if (extra)
         {
             extra->global = apGlobal;
@@ -1480,7 +1481,7 @@ void ExtraDataList::SetGlobal(TESGlobal* apGlobal)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(this, 0x22);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_GLOBAL);
     }
     scope.Leave();
 }
@@ -1542,7 +1543,7 @@ void ExtraDataList_SetRank(ExtraDataList* list, int32_t aiRank)
     scope.Enter(0x5e);
     if (aiRank != -1)
     {
-        ExtraValue* extra = ExtraDataList_GetExtraData(list, 0x23);
+        ExtraValue* extra = ExtraDataList_GetExtraData(list, EXTRA_RANK);
         if (extra)
         {
             extra->value = aiRank;
@@ -1555,7 +1556,7 @@ void ExtraDataList_SetRank(ExtraDataList* list, int32_t aiRank)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(list, 0x23);
+        ExtraDataList_RemoveExtra_uchar(list, EXTRA_RANK);
     }
     scope.Leave();
 }
@@ -1635,7 +1636,7 @@ void ExtraDataList::SetCurrentCharge(float afCharge)
 {
     AllocationContextScope kScope;
     kScope.Enter(0x5e);
-    ExtraCharge* pExtra = ExtraDataList_GetExtraData(this, 0x28);
+    ExtraCharge* pExtra = ExtraDataList_GetExtraData(this, EXTRA_CHARGE);
     if (pExtra)
     {
         pExtra->fCharge = afCharge;
@@ -1700,7 +1701,7 @@ void ExtraDataList_SetSound(ExtraDataList* owner, const BSSoundHandle* afSound)
     AllocationContext scope;
     scope.Enter(0x5e);
     if (afSound->iSoundID != 0xffffffff) {
-        TagEntry* entry = (TagEntry*)ExtraDataList_GetExtraData(owner, (char)0x4e);
+        TagEntry* entry = (TagEntry*)ExtraDataList_GetExtraData(owner, (char)EXTRA_SOUND);
         if (entry) {
             entry->pair = *afSound;
         } else {
@@ -1711,7 +1712,7 @@ void ExtraDataList_SetSound(ExtraDataList* owner, const BSSoundHandle* afSound)
             ExtraDataList_AddExtra(owner, (LocalTagEntry*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(owner, (char)0x4e);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)EXTRA_SOUND);
     }
     scope.Leave();
 }
@@ -1847,7 +1848,7 @@ void ExtraDataList_SetActivateLoopSound(ExtraDataList* owner, const BSSoundHandl
     AllocationContext scope;
     scope.Enter(0x5e);
     if (afSound->iSoundID != 0xffffffff) {
-        TagEntry* entry = (TagEntry*)ExtraDataList_GetExtraData(owner, (char)0x83);
+        TagEntry* entry = (TagEntry*)ExtraDataList_GetExtraData(owner, (char)EXTRA_ACTIVATE_LOOP_SOUND);
         if (entry) {
             entry->pair = *afSound;
         } else {
@@ -1858,7 +1859,7 @@ void ExtraDataList_SetActivateLoopSound(ExtraDataList* owner, const BSSoundHandl
             ExtraDataList_AddExtra(owner, (LocalTagEntry*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(owner, (char)0x83);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)EXTRA_ACTIVATE_LOOP_SOUND);
     }
     scope.Leave();
 }
@@ -1909,7 +1910,7 @@ void ExtraDataList::SetSeedIndex(uint8_t aiSeed)
     ScopedMemoryContext scope(0x5e);
     if (aiSeed != 0xff)
     {
-        BSExtraData* extra = GetByType(0x30);
+        BSExtraData* extra = GetByType(EXTRA_SEED);
         if (extra)
         {
             extra->value = aiSeed;
@@ -1925,7 +1926,7 @@ void ExtraDataList::SetSeedIndex(uint8_t aiSeed)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(this, 0x30);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_SEED);
     }
 }
 }   // namespace ns_ExtraDataList_SetSeedIndex
@@ -2006,7 +2007,7 @@ void ExtraDataList_SetOriginalReferenceHandle(ExtraDataList* list, const Referen
         AllocationContext context;
         context.Enter(0x5e);
 
-        ExtraReferenceHandles* extra = ExtraDataList_GetExtraData(list, 0x1c);
+        ExtraReferenceHandles* extra = ExtraDataList_GetExtraData(list, EXTRA_REFERENCE_HANDLE);
         if (!extra && handle.value)
         {
             void* memory = AllocateExtra(sizeof(ExtraReferenceHandles));
@@ -2105,7 +2106,7 @@ void ExtraDataList::SetContainerReferenceHandle(BSPointerHandle<TESObjectREFR, B
     AllocationContextScope scope;
     scope.Enter(0x5e);
 
-    ExtraReferenceHandles* extra = static_cast<ExtraReferenceHandles*>(ExtraDataList_GetExtraData(this, 0x1c));
+    ExtraReferenceHandles* extra = static_cast<ExtraReferenceHandles*>(ExtraDataList_GetExtraData(this, EXTRA_REFERENCE_HANDLE));
     if (!extra && ahContRef.handle != 0)
     {
         void* memory = AllocateExtra(sizeof(ExtraReferenceHandles));
@@ -2128,7 +2129,7 @@ class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t x);
 void ExtraDataList_SetPackageExtraTarget(ExtraDataList* a, int* ahRef)
 {
-    void* r = ExtraDataList_GetExtraData(a, 0x19);
+    void* r = ExtraDataList_GetExtraData(a, EXTRA_PACKAGE);
     if (r) *(int*)((char*)r + 0x24) = *ahRef;
 }
 }   // namespace ns_ExtraDataList_SetPackageExtraTarget
@@ -2140,7 +2141,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t x);
 void ExtraDataList_SetPackageExtraIndex(ExtraDataList* a, int aiIndex)
 {
     uint32_t t = aiIndex;
-    void* r = ExtraDataList_GetExtraData(a, 0x19);
+    void* r = ExtraDataList_GetExtraData(a, EXTRA_PACKAGE);
     if (r) *(uint32_t*)((char*)r + 0x20) = t;
 }
 }   // namespace ns_ExtraDataList_SetPackageExtraIndex
@@ -2196,7 +2197,7 @@ public:
 void ExtraDataList::SetLeveledItem(uint32_t aiLevItemFormID)
 {
     MemoryContextScope scope(0x5e);
-    ExtraLeveledItem* extra = (ExtraLeveledItem*)ExtraDataList_GetExtraData(this, 0x2e);
+    ExtraLeveledItem* extra = (ExtraLeveledItem*)ExtraDataList_GetExtraData(this, EXTRA_LEVELITEM);
     if (!extra)
     {
         ExtraLeveledItem* memory = (ExtraLeveledItem*)ExtraLeveledItem::operator new(sizeof(ExtraLeveledItem));
@@ -2255,7 +2256,7 @@ void ExtraDataList::SetPersistentCell(TESObjectCELL* apCell)
 {
     ContextSave context(0x5e);
     if (apCell) {
-        BSExtraData* existing = GetByType(0xb);
+        BSExtraData* existing = GetByType(EXTRA_PERSISTENT_CELL);
         if (!existing) {
             ExtraOwner_ExtraPersistentCell_ctor* created = new ExtraOwner_ExtraPersistentCell_ctor(apCell);
             ExtraDataList_AddExtra(this, created);
@@ -2263,7 +2264,7 @@ void ExtraDataList::SetPersistentCell(TESObjectCELL* apCell)
             existing->owner = apCell;
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(this, 0xb);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_PERSISTENT_CELL);
     }
     context.Restore();
 }
@@ -2316,7 +2317,7 @@ void ExtraDataList_SetRagDollDataFromCopy(ExtraDataList* aList, RagDollData* apR
 
     if (apRagData != nullptr)
     {
-        void* found = ExtraDataList_GetExtraData(aList, 0x14);
+        void* found = ExtraDataList_GetExtraData(aList, EXTRA_RAGDOLLDATA);
         ExtraRagDollData* extra;
         if (found == nullptr)
         {
@@ -2345,7 +2346,7 @@ void ExtraDataList_SetRagDollDataFromCopy(ExtraDataList* aList, RagDollData* apR
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(aList, 0x14);
+        ExtraDataList_RemoveExtra_uchar(aList, EXTRA_RAGDOLLDATA);
         etMemContextS = marker.saved;
     }
 }
@@ -2357,7 +2358,7 @@ uint64_t ExtraDataList_GetExtraData(uint64_t, uint8_t);
 
 uint64_t ExtraDataList_GetPackageExtraDoneOnce(uint64_t self)
 {
-    const uint64_t callResult1 = ExtraDataList_GetExtraData(self, 0x19);
+    const uint64_t callResult1 = ExtraDataList_GetExtraData(self, EXTRA_PACKAGE);
     if (!(callResult1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x2a);
         return static_cast<uint64_t>(static_cast<uint32_t>(value2));
@@ -2374,7 +2375,7 @@ extern void* ExtraDataList_GetExtraData(void*, uint8_t);
 void ExtraDataList_SetPackageExtraActionComplete(ExtraDataList* self, bool abFlag)
 {
     uint8_t v = abFlag;
-    void* p = ExtraDataList_GetExtraData(self, 0x19);
+    void* p = ExtraDataList_GetExtraData(self, EXTRA_PACKAGE);
     if (p)
         *(uint8_t*)((char*)p + 0x28) = v;
 }
@@ -2422,7 +2423,7 @@ public:
 void ExtraDataList::SetDistantDataNormal(const NiPoint3& aNormal)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraDistantData* pextra = (ExtraDistantData*)GetExtraData(0x13);
+    ExtraDistantData* pextra = (ExtraDistantData*)GetExtraData(EXTRA_DISTANTDATA);
     if (!pextra)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2477,7 +2478,7 @@ void ExtraDataList_UpdateDistantData(ExtraDataList* aList, TESObjectLAND* apLand
 
     if (apLand != nullptr)
     {
-        void* pextra = ExtraDataList_GetExtraData(aList, 0x13);
+        void* pextra = ExtraDataList_GetExtraData(aList, EXTRA_DISTANTDATA);
         if (pextra == nullptr)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2493,7 +2494,7 @@ void ExtraDataList_UpdateDistantData(ExtraDataList* aList, TESObjectLAND* apLand
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(aList, 0x13);
+        ExtraDataList_RemoveExtra_uchar(aList, EXTRA_DISTANTDATA);
     }
 
     etMemContextS = marker.saved;
@@ -2546,7 +2547,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 void ExtraDataList_SetOutfitItemExtra(ExtraDataList* list, BGSOutfit* apOutfit)
 {
     ScopedMemoryContext scope(0x5e);
-    BSExtraData* extra = list->GetByType(0x8e);
+    BSExtraData* extra = list->GetByType(EXTRA_OUTFIT_ITEM);
     if (!extra)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2623,7 +2624,7 @@ bool ExtraDataList::HasFollower(BSPointerHandle<Actor, BSUntypedPointerHandle<21
 
 	ReadLockScope scope(&ExtraRWLock);
 
-	ExtraFollower* pFollowers = static_cast<ExtraFollower*>(GetExtraData(0x1D));
+	ExtraFollower* pFollowers = static_cast<ExtraFollower*>(GetExtraData(EXTRA_FOLLOWER));
 	if (pFollowers != nullptr)
 	{
 		uint32_t uiCount = pFollowers->uiCount;
@@ -2888,7 +2889,7 @@ void ExtraDataList::SetOverrideName(const char* apName)
 {
     if (apName && *apName)
     {
-        BSExtraData* extra = GetByType(0x99);
+        BSExtraData* extra = GetByType(EXTRA_TEXTDISPLAY_DATA);
         if (!extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2910,7 +2911,7 @@ extern void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 uint32_t ExtraDataList_GetModRank(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(self, 0xc9);
+    void* p = ExtraDataList_GetExtraData(self, EXTRA_MODRANK);
     uint32_t result = 0xffffffff;
     if (p)
         result = *(uint32_t*)((char*)p + 0x18);
@@ -3132,7 +3133,7 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
     locals.saved = etMemContextS;
     etMemContextS = 0x5e;
     if (apCell) {
-        BSExtraData* data = GetByType(0xa5);
+        BSExtraData* data = GetByType(EXTRA_LARGEREF_OWNERCELLS);
         if (!data) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3222,7 +3223,7 @@ void BGSObjectInstanceExtra_ForEachModIndexData_lambda_1460dde6(void* collection
 void* FindEntryInType35Collection(void* object)
 {
     void* pretmod = 0;
-    void* collection = ExtraDataList_GetExtraData(object, 0x35);
+    void* collection = ExtraDataList_GetExtraData(object, EXTRA_OBJECTINSTANCE);
     if (collection) {
         bool active = true;
         void** output = &pretmod;
@@ -3266,7 +3267,7 @@ uint32_t ExtraDataList::ExtraDataList_DecTransCellCount()
 {
     BSReadWriteLock* outer = &lock;
     BSReadWriteLock_LockForWrite(outer);
-    ExtraDataList_DecTransCellCount_Entry* entry = ExtraDataList_GetExtraData(this, 0x7f);
+    ExtraDataList_DecTransCellCount_Entry* entry = ExtraDataList_GetExtraData(this, EXTRA_CELL_TRANSCOUNT);
     uint32_t uiretval = 0;
     if (entry) {
         uint32_t count = entry->count;
@@ -3333,7 +3334,7 @@ uint32_t ExtraDataList::GetTransCellCount()
 {
     LockGuard guard(lock);
 
-    Record* record = ExtraDataList_GetExtraData(this, 0x7f);
+    Record* record = ExtraDataList_GetExtraData(this, EXTRA_CELL_TRANSCOUNT);
     uint32_t value = record != NULL ? record->field18 : 0;
     return value;
 }
@@ -3377,7 +3378,7 @@ void ExtraDataList_SetLockList(Owner* self, TESForm* apList)
 	MemoryScope scope(0x5e);
 
 	if (apList) {
-		Child* child = ExtraDataList_GetExtraData(self, 0xa3);
+		Child* child = ExtraDataList_GetExtraData(self, EXTRA_LOCK_LIST);
 		if (child) {
 			child->value = apList;
 		} else {
@@ -3388,7 +3389,7 @@ void ExtraDataList_SetLockList(Owner* self, TESForm* apList)
 			ExtraDataList_AddExtra(self, child);
 		}
 	} else {
-		ExtraDataList_RemoveExtra_uchar(self, 0xa3);
+		ExtraDataList_RemoveExtra_uchar(self, EXTRA_LOCK_LIST);
 	}
 
 }
@@ -3479,7 +3480,7 @@ TBO_InstanceData* ExtraDataList::GetInstanceData() const
 {
     BSAutoReadLock kLock(&kExtraRWLock);
     TBO_InstanceData* pData = 0;
-    ExtraInstanceData* pExtra = static_cast<ExtraInstanceData*>(kExtraData.GetExtraData(0xba));
+    ExtraInstanceData* pExtra = static_cast<ExtraInstanceData*>(kExtraData.GetExtraData(EXTRA_INSTANCE_DATA));
     if (pExtra)
         pData = pExtra->pData;
     return pData;
@@ -3559,10 +3560,10 @@ void ExtraDataList::SetFavorite(char acQuickkeyIndex)
     AllocationContextScope scope;
     scope.Enter(0x5e);
 
-    BSExtraData* extra = ExtraDataList_GetExtraData(this, 0x49);
+    BSExtraData* extra = ExtraDataList_GetExtraData(this, EXTRA_FAVORITE);
     if (acQuickkeyIndex == -2)
     {
-        ExtraDataList_RemoveExtra_uchar(this, 0x49);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_FAVORITE);
     }
     else if (!extra)
     {
@@ -3585,7 +3586,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 bool ExtraDataList_IsFavorite(void* a)
 {
     uint8_t v = 0xfe;
-    void* r = ExtraDataList_GetExtraData(a, 0x49);
+    void* r = ExtraDataList_GetExtraData(a, EXTRA_FAVORITE);
     if (r) v = *(uint8_t*)((char*)r + 0x18);
     return v != 0xfe;
 }
@@ -3597,7 +3598,7 @@ class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 uint8_t ExtraDataList_GetQuickkeyIndex(void* a)
 {
-    void* r = ExtraDataList_GetExtraData(a, 0x49);
+    void* r = ExtraDataList_GetExtraData(a, EXTRA_FAVORITE);
     if (r) return *(uint8_t*)((char*)r + 0x18);
     return 0xfe;
 }
@@ -3698,7 +3699,7 @@ void ExtraDataList::SetFromAlias(TESQuest* apQuest, uint32_t auiAliasID)
 {
 	AllocContext context(0x5E);
 	if (apQuest) {
-		ExtraFromAlias* extra = static_cast<ExtraFromAlias*>(GetByType(0x95));
+		ExtraFromAlias* extra = static_cast<ExtraFromAlias*>(GetByType(EXTRA_FROMALIAS));
 		if (!extra) {
 			extra = new ExtraFromAlias();
 			ExtraDataList_AddExtra(extra);
@@ -3706,7 +3707,7 @@ void ExtraDataList::SetFromAlias(TESQuest* apQuest, uint32_t auiAliasID)
 		extra->alias = apQuest;
 		extra->aliasID = auiAliasID;
 	} else {
-		ExtraDataList_RemoveExtra_uchar(0x95);
+		ExtraDataList_RemoveExtra_uchar(EXTRA_FROMALIAS);
 	}
 	context.Restore();
 }
@@ -3756,7 +3757,7 @@ void ExtraFriendHits_GetHitCount(BSExtraData* extra) throw();
 void ExtraDataList::AddFriendHit()
 {
     ScopedMemoryContext scope(0x5e);
-    BSExtraData* extra = GetByType(0x44);
+    BSExtraData* extra = GetByType(EXTRA_FRIEND_HITS);
     if (!extra)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3847,7 +3848,7 @@ public:
 // The head-tracking target, or the null handle.  src: modding community (Buffout 4 PDB)
 BSPointerHandle<TESObjectREFR> ExtraDataList::GetHeadTrackTargetExtra() const
 {
-    ExtraReferenceHandleEntry* extra = static_cast<ExtraReferenceHandleEntry*>(ExtraDataList_GetExtraData(0x45));
+    ExtraReferenceHandleEntry* extra = static_cast<ExtraReferenceHandleEntry*>(ExtraDataList_GetExtraData(EXTRA_HEAD_TRACK_TARGET));
     return extra ? BSPointerHandle<TESObjectREFR>(extra->handle) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_ExtraDataList_GetHeadTrackTargetExtra
@@ -3889,7 +3890,7 @@ void ExtraDataList_SetRefractionPropertyExtra(ExtraDataList* aList, bool abflag,
 
     if (abflag)
     {
-        void* pextra = ExtraDataList_GetExtraData(aList, 0x47);
+        void* pextra = ExtraDataList_GetExtraData(aList, EXTRA_REFRACTION_PROPERTY);
         if (!pextra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -3905,7 +3906,7 @@ void ExtraDataList_SetRefractionPropertyExtra(ExtraDataList* aList, bool abflag,
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(aList, 0x47);
+        ExtraDataList_RemoveExtra_uchar(aList, EXTRA_REFRACTION_PROPERTY);
     }
 
     etMemContextS = marker.saved;
@@ -3973,7 +3974,7 @@ public:
 // The reference this object was made from, or the null handle.  src: modding community (Buffout 4 PDB)
 BSPointerHandle<TESObjectREFR> ExtraDataList::GetOriginalReference() const
 {
-    ExtraOriginalReference* extra = static_cast<ExtraOriginalReference*>(ExtraDataList_GetExtraData(0x20));
+    ExtraOriginalReference* extra = static_cast<ExtraOriginalReference*>(ExtraDataList_GetExtraData(EXTRA_ORIGINAL_REFERENCE));
     return extra ? BSPointerHandle<TESObjectREFR>(extra->originalRef) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_ExtraDataList_GetOriginalReference
@@ -3998,7 +3999,7 @@ static ExtraAnimGraphManager* AddRef(ExtraAnimGraphManager* p)
 
 bool ExtraDataList_GetAnimationGraphManager(void* owner, ExtraAnimGraphManager** out)
 {
-    ExtraAnimGraphManager* pextra = ExtraDataList_GetExtraData(owner, 0x10);
+    ExtraAnimGraphManager* pextra = ExtraDataList_GetExtraData(owner, EXTRA_HAVOKANIM);
     ExtraAnimGraphManager* local = nullptr;
     if (pextra)
         ExtraAnimGraphManager_QAnimationGraphManager(pextra, &local);
@@ -4031,7 +4032,7 @@ class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 void* ExtraDataList_GetStartingPosition(ExtraDataList* a)
 {
-    void* r = ExtraDataList_GetExtraData(a, 0xe);
+    void* r = ExtraDataList_GetExtraData(a, EXTRA_STARTINGPOSITION);
     if (r) return (char*)r + 0x18;
     return nullptr;
 }
@@ -4050,7 +4051,7 @@ extern uint32_t S29_ExtraDataList;
 // src: reasoned name from the type ID and shared fallback slot.
 uint64_t* GetType17ExtraDataSlot(void* owner)
 {
-    uint8_t* extra = ExtraDataList_GetExtraData(owner, 0x11);
+    uint8_t* extra = ExtraDataList_GetExtraData(owner, EXTRA_BIPED);
     uint32_t flags = S29_ExtraDataList;
     if (!(flags & 1)) {
         flags |= 1;
@@ -4073,7 +4074,7 @@ void REFR_LIGHT_operator_assign(void* output, const void* value);
 // src: reasoned name
 bool TryCopyExtraDataValue(void* owner, void* aLightOut)
 {
-    const uint8_t* extraData = ExtraDataList_GetExtraData(owner, 0x29);
+    const uint8_t* extraData = ExtraDataList_GetExtraData(owner, EXTRA_LIGHT);
     if (extraData)
         REFR_LIGHT_operator_assign(aLightOut, extraData + 0x18);
 
@@ -4087,7 +4088,7 @@ struct REFR_LOCK;
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 struct R { char pad[0x18]; void* v; };
-void* ExtraDataList_GetLock(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x2a); return r ? r->v : nullptr; }
+void* ExtraDataList_GetLock(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, EXTRA_LOCK); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetLock
 
 // @f4 0x14008aeb0  shared/extradata/ExtraDataList.cpp:5949
@@ -4095,7 +4096,7 @@ namespace ns_ExtraDataList_GetRadioData {
 struct RADIO_DATA;
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
-void* ExtraDataList_GetRadioData(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x64); return r ? (char*)r + 0x18 : nullptr; }
+void* ExtraDataList_GetRadioData(void* a) { void* r = ExtraDataList_GetExtraData(a, EXTRA_RADIO_DATA); return r ? (char*)r + 0x18 : nullptr; }
 }   // namespace ns_ExtraDataList_GetRadioData
 
 // @f4 0x14008aee0  shared/extradata/ExtraDataList.cpp:5976
@@ -4104,7 +4105,7 @@ class DoorTeleportData;
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 struct R { char pad[0x18]; void* v; };
-void* ExtraDataList_GetTeleport(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x2b); return r ? r->v : nullptr; }
+void* ExtraDataList_GetTeleport(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, EXTRA_TELEPORT); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetTeleport
 
 // @f4 0x14008af10  shared/extradata/ExtraDataList.cpp:6020
@@ -4113,7 +4114,7 @@ class MapMarkerData;
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 struct R { char pad[0x18]; void* v; };
-void* ExtraDataList_GetMapMarkerData(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, 0x2c); return r ? r->v : nullptr; }
+void* ExtraDataList_GetMapMarkerData(void* a) { R* r = (R*)ExtraDataList_GetExtraData(a, EXTRA_MAPMARKER); return r ? r->v : nullptr; }
 }   // namespace ns_ExtraDataList_GetMapMarkerData
 
 // @f4 0x14008af40  shared/extradata/ExtraDataList.cpp:6029
@@ -4121,12 +4122,12 @@ namespace ns_ExtraDataList_GetOwnerNPC {
 class TESNPC;
 class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
-void* ExtraDataList_GetOwnerNPC(ExtraDataList* a) { void* r = ExtraDataList_GetExtraData(a, 0x21); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0x2d) return p; } } return nullptr; }
+void* ExtraDataList_GetOwnerNPC(ExtraDataList* a) { void* r = ExtraDataList_GetExtraData(a, EXTRA_OWNERSHIP); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0x2d) return p; } } return nullptr; }
 }   // namespace ns_ExtraDataList_GetOwnerNPC
 
 // @f4 0x14008af70  shared/extradata/ExtraDataList.cpp:6073
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
-void* ExtraDataList_GetOwnerFaction(void* a) { void* r = ExtraDataList_GetExtraData(a, 0x21); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0xe) return p; } } return nullptr; }
+void* ExtraDataList_GetOwnerFaction(void* a) { void* r = ExtraDataList_GetExtraData(a, EXTRA_OWNERSHIP); if (r) { void* p = *(void**)((char*)r + 0x18); if (p) { if (*(uint8_t*)((char*)p + 0x1a) == 0xe) return p; } } return nullptr; }
 
 // @f4 0x14008afa0  shared/extradata/ExtraDataList.cpp:6085
 namespace ns_ExtraDataList_GetOwner {
@@ -4151,7 +4152,7 @@ public:
         Actor* actor = 0;
         TESForm* reference = TESForm::GetFormByNumericID(ownerReferenceID);
         if (reference)
-            actor = reference->cFormType == 0x41 ? static_cast<Actor*>(reference) : 0;
+            actor = reference->cFormType == ACHR_ID ? static_cast<Actor*>(reference) : 0;
         if (actor)
             return actor->GetNPC();
         return owner;
@@ -4168,7 +4169,7 @@ public:
 TESForm* ExtraDataList::GetOwner() const
 {
     TESForm* owner = 0;
-    ExtraOwnership* ownership = reinterpret_cast<ExtraOwnership*>(GetExtraData(0x21));
+    ExtraOwnership* ownership = reinterpret_cast<ExtraOwnership*>(GetExtraData(EXTRA_OWNERSHIP));
     if (ownership)
         owner = ownership->ResolveOwner();
     return owner;
@@ -4186,7 +4187,7 @@ void* TESForm_GetFormByNumericID(uint32_t formID);
 void* ResolveType41FormFromExtraData(const void* owner)
 {
     void* result = 0;
-    const uint8_t* extra = ExtraDataList_GetExtraData(owner, 0x21);
+    const uint8_t* extra = ExtraDataList_GetExtraData(owner, EXTRA_OWNERSHIP);
     if (extra) {
         const uint32_t formID = *reinterpret_cast<const uint32_t*>(extra + 0x20);
         if (formID) {
@@ -4343,7 +4344,7 @@ extern "C" const uint8_t* ExtraDataList_GetExtraData(const void* extraDataList, 
 // src: reasoned name from the ExtraCount lookup and default stack count.
 int32_t GetExtraDataStackCount(const void* extraDataList)
 {
-    const uint8_t* extraCount = ExtraDataList_GetExtraData(extraDataList, 0x24);
+    const uint8_t* extraCount = ExtraDataList_GetExtraData(extraDataList, EXTRA_COUNT);
     if (extraCount)
         return *reinterpret_cast<const int16_t*>(extraCount + 0x18);
     return 1;
@@ -4379,7 +4380,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 int ExtraDataList_GetSoul(ExtraDataList* unused)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0x9c);
-    return p ? *(int8_t*)((char*)p + 0x18) : 0;
+    return p ? *(int8_t*)((char*)p + 0x18) : SOUL_NONE;
 }
 }   // namespace ns_ExtraDataList_GetSoul
 
@@ -4398,7 +4399,7 @@ float ExtraDataList_GetCached3DScale(ExtraDataList* unused)
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); }
 float ExtraDataList_GetCachedRefScale(void* unused)
 {
-    void* p = ExtraDataList_GetExtraData(unused, 0xb0);
+    void* p = ExtraDataList_GetExtraData(unused, EXTRA_CACHED_SCALE);
     return p ? *(float*)((char*)p + 0x1c) : 1.0f;
 }
 
@@ -4432,7 +4433,7 @@ public:
 
 bool ExtraDataList::GetSound(BSSoundHandle* arResult)
 {
-    BSExtraData* extra = GetByType(0x4e);
+    BSExtraData* extra = GetByType(EXTRA_SOUND);
     if (extra)
         *arResult = static_cast<ExtraHandle_14008b4a0*>(extra)->handle;
     else
@@ -4507,7 +4508,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* arg, char code);
 
 // ResolveRecordHandle: src: reasoned name (looks up a record by code and copies its stored handle).
 void ResolveRecordHandle(void* arg, RecordHandle* result) {
-    void* record = ExtraDataList_GetExtraData(arg, (char)0x86);
+    void* record = ExtraDataList_GetExtraData(arg, (char)EXTRA_CREATURE_MOVEMENT_SOUND);
     if (record) {
         *result = *(const RecordHandle*)((const char*)record + 0x18);
         return;
@@ -4615,7 +4616,7 @@ public:
 // The original reference handle, or the null handle.  src: modding community (Buffout 4 PDB)
 BSPointerHandle<TESObjectREFR> ExtraDataList::GetOriginalReferenceHandle() const
 {
-    ExtraReferenceHandleEntry* extra = static_cast<ExtraReferenceHandleEntry*>(ExtraDataList_GetExtraData(0x1C));
+    ExtraReferenceHandleEntry* extra = static_cast<ExtraReferenceHandleEntry*>(ExtraDataList_GetExtraData(EXTRA_REFERENCE_HANDLE));
     return extra ? BSPointerHandle<TESObjectREFR>(extra->originalRef) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_ExtraDataList_GetOriginalReferenceHandle
@@ -4667,7 +4668,7 @@ public:
 // The container reference, or the null handle.  src: modding community (Buffout 4 PDB)
 BSPointerHandle<TESObjectREFR> ExtraDataList::GetContainerReferenceHandle() const
 {
-    ExtraReferenceHandleEntry* extra = static_cast<ExtraReferenceHandleEntry*>(ExtraDataList_GetExtraData(0x1C));
+    ExtraReferenceHandleEntry* extra = static_cast<ExtraReferenceHandleEntry*>(ExtraDataList_GetExtraData(EXTRA_REFERENCE_HANDLE));
     return extra ? BSPointerHandle<TESObjectREFR>(extra->containerRef) : BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_ExtraDataList_GetContainerReferenceHandle
@@ -4701,7 +4702,7 @@ struct ExtraDataList
 
 uint8_t ExtraDataList::ExtraDataList_GetPackageExtraComplete()
 {
-    ExtraData19* extra = ExtraDataList_GetExtraData(0x19);
+    ExtraData19* extra = ExtraDataList_GetExtraData(EXTRA_PACKAGE);
     if (extra) {
         return extra->value;
     }
@@ -4930,7 +4931,7 @@ void ExtraDataList::SetTeleportNameMessage(BGSMessage* apName)
 {
     if (apName)
     {
-        ExtraTeleportName* extra = (ExtraTeleportName*)GetExtraData(0xa8);
+        ExtraTeleportName* extra = (ExtraTeleportName*)GetExtraData(EXTRA_TELEPORT_NAME);
         if (!extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -4943,7 +4944,7 @@ void ExtraDataList::SetTeleportNameMessage(BGSMessage* apName)
     }
     else
     {
-        RemoveExtra(0xa8);
+        RemoveExtra(EXTRA_TELEPORT_NAME);
     }
 }
 }   // namespace ns_ExtraDataList_SetTeleportNameMessage
@@ -5081,7 +5082,7 @@ public:
 
 void ExtraDataList::CheckRemoveRunOnceDayPackage(char acday)
 {
-    ExtraRunOncePacks* extra = static_cast<ExtraRunOncePacks*>(ExtraDataList_GetExtraData(0x1b));
+    ExtraRunOncePacks* extra = static_cast<ExtraRunOncePacks*>(ExtraDataList_GetExtraData(EXTRA_RUN_ONCE_PACKAGES));
     if (!extra)
     {
         return;
@@ -5236,7 +5237,7 @@ struct ExtraDataList
 
 NiPoint3 ExtraDataList::ExtraDataList_GetDistantDataNormal()
 {
-    ExtraDistantData* pDistantData = reinterpret_cast<ExtraDistantData*>(ExtraDataList_GetExtraData(this, static_cast<uint8_t>(0x13)));
+    ExtraDistantData* pDistantData = reinterpret_cast<ExtraDistantData*>(ExtraDataList_GetExtraData(this, static_cast<uint8_t>(EXTRA_DISTANTDATA)));
     if (pDistantData != 0)
     {
         return pDistantData->normal;
@@ -5297,13 +5298,13 @@ uint32_t* TESObjectREFR_GetHandle(void* reference, uint32_t* out);
 uint32_t* ExtraDataList_GetEnableStateParent(GameForm* form, uint32_t* __restrict out)
 {
     *out = BSUntypedPointerHandle_21_5_hNull;
-    GameForm* primary = ExtraDataList_GetExtraData(form, 0x36);
+    GameForm* primary = ExtraDataList_GetExtraData(form, EXTRA_ENABLESTATEPARENT);
     if (primary) {
         uint32_t id = primary->formId;
         *out = id;
         if (id == BSUntypedPointerHandle_21_5_hNull) {
-            if (ExtraDataList_HasExtra(form, 0xb3)) {
-                GameForm* secondary = ExtraDataList_GetExtraData(form, 0xb3);
+            if (ExtraDataList_HasExtra(form, EXTRA_MISSING_REF_IDS)) {
+                GameForm* secondary = ExtraDataList_GetExtraData(form, EXTRA_MISSING_REF_IDS);
                 ReferenceResolver* resolver = TESForm_GetFormByNumericID(secondary->sourceId);
                 if (resolver) {
                     void* pref = resolver->vtable->resolveReference(resolver);
@@ -5327,7 +5328,7 @@ extern void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 uint8_t ExtraDataList_IsEnableStateInverse(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(self, 0x36);
+    void* p = ExtraDataList_GetExtraData(self, EXTRA_ENABLESTATEPARENT);
     uint8_t result = 0;
     if (p) {
         uint8_t v = *(uint8_t*)((char*)p + 0x18);
@@ -5581,7 +5582,7 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
         Object7* value18 = (Object7*)&result3->m18;
         if (arspOutRef->m0 == 0)
         {
-            unsigned char result5 = ExtraDataList_HasExtra(apThis, 0xb3);
+            unsigned char result5 = ExtraDataList_HasExtra(apThis, EXTRA_MISSING_REF_IDS);
             void* value15 = 0;
             Object7* value16 = (Object7*)&result3->m18;
             if (result5 != 0)
@@ -5687,7 +5688,7 @@ public:
 // src: PC_PDB_2019 0x14008c690
 bool ExtraDataList::GetAttachNodeInitialTransform(NiTransform& arOutTrans) const
 {
-    ExtraAttachNodeTransform* pExtra = static_cast<ExtraAttachNodeTransform*>(GetExtraData(0xad));
+    ExtraAttachNodeTransform* pExtra = static_cast<ExtraAttachNodeTransform*>(GetExtraData(EXTRA_ATTACH_REF_CHILDREN));
     if (pExtra)
     {
         if (pExtra->kTransform.m_fScale <= 0.0f)
@@ -6161,7 +6162,7 @@ void ExtraDataList_SetWaterType(ExtraDataList* owner, TESWaterForm* apWater)
             ExtraDataList_AddExtra(owner, created);
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(owner, 3);
+        ExtraDataList_RemoveExtra_uchar(owner, EXTRA_WATERTYPE);
     }
     scope.Leave();
 }
@@ -6229,7 +6230,7 @@ void ExtraDataList::AddLocationRefType(void* apType)
     void* value = apType;
     ContextSave save;
     save.Enter(0x5e);
-    ExtraPointerList* extra = static_cast<ExtraPointerList*>(GetByType(0x8b));
+    ExtraPointerList* extra = static_cast<ExtraPointerList*>(GetByType(EXTRA_LOCATIONREFTYPE));
     if (extra)
     {
         AddUnique_BGSLocationRefType_BSTArrayHeapAllocator(&extra->array, &apType);
@@ -6331,7 +6332,7 @@ void ExtraDataList::RemoveLocationRefType(BGSLocationRefType const* apType)
     AllocationContextScope scope;
     scope.Enter(0x5e);
 
-    ExtraLocationRefType* extra = static_cast<ExtraLocationRefType*>(GetByType(0x8b));
+    ExtraLocationRefType* extra = static_cast<ExtraLocationRefType*>(GetByType(EXTRA_LOCATIONREFTYPE));
     if (extra)
     {
         uint32_t found = extra->locRefTypes.Find(apType);
@@ -6421,7 +6422,7 @@ void ExtraDataList_SetRandomTeleportMarker(ExtraDataList* owner, TESObjectREFR* 
             ExtraDataList_AddExtra(owner, (TagEntry_14008d350*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(owner, 0x3a);
+        ExtraDataList_RemoveExtra_uchar(owner, EXTRA_TELEPORTMARKER);
     }
     scope.Leave();
 }
@@ -6487,7 +6488,7 @@ void ExtraDataList_SetLeveledItemBase(ExtraDataList* owner, TESLevItem* apItem)
     AllocationContext_14008d950 scope;
     scope.Enter(0x5e);
     if (apItem) {
-        TagEntry_14008d950* entry = (TagEntry_14008d950*)ExtraDataList_GetExtraData(owner, (char)0x90);
+        TagEntry_14008d950* entry = (TagEntry_14008d950*)ExtraDataList_GetExtraData(owner, (char)EXTRA_LEVELED_ITEM_BASE);
         if (entry) {
             entry->payload = apItem;
         } else {
@@ -6499,7 +6500,7 @@ void ExtraDataList_SetLeveledItemBase(ExtraDataList* owner, TESLevItem* apItem)
             ExtraDataList_AddExtra(owner, (TagEntry_14008d350*)created);
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(owner, (char)0x90);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)EXTRA_LEVELED_ITEM_BASE);
     }
     scope.Leave();
 }
@@ -6598,7 +6599,7 @@ ExtraMissingRefIDs* ExtraDataList::GetOrCreateMissingIDExtra()
     AllocationContextScope scope;
     scope.Enter(0x5e);
 
-    ExtraMissingRefIDs* extra = static_cast<ExtraMissingRefIDs*>(ExtraDataList_GetExtraData(this, 0xb3));
+    ExtraMissingRefIDs* extra = static_cast<ExtraMissingRefIDs*>(ExtraDataList_GetExtraData(this, EXTRA_MISSING_REF_IDS));
     if (!extra)
     {
         ExtraMissingRefIDs* memory = static_cast<ExtraMissingRefIDs*>(AllocateExtra(sizeof(ExtraMissingRefIDs)));
@@ -6752,7 +6753,7 @@ struct LinkedRefFinder
 Ref* ExtraDataList_GetLinkedRef(Ref* self, Ref* apKeyword, bool abWarn)
 {
     Ref* result = nullptr;
-    Obj* a = ExtraDataList_GetExtraData(self, 0x88);
+    Obj* a = ExtraDataList_GetExtraData(self, EXTRA_ALIAS_INSTANCE_ARRAY);
     if (a)
     {
         LinkedRefFinder finder;
@@ -6766,7 +6767,7 @@ Ref* ExtraDataList_GetLinkedRef(Ref* self, Ref* apKeyword, bool abWarn)
             return result;
         }
     }
-    Obj* b = ExtraDataList_GetExtraData(self, 0x50);
+    Obj* b = ExtraDataList_GetExtraData(self, EXTRA_LINKED_REF);
     if (b)
     {
         return ExtraLinkedRef_GetLinkedRef(b, apKeyword, abWarn);
@@ -6796,7 +6797,7 @@ uint32_t ExtraDataList_GetIsLinkedTo(uint64_t self, uint64_t apRef, uint64_t app
     LocalHelperState3 localState3;
     uint8_t localState4;
     localState4 = 0;
-    const uint64_t callResult1 = ExtraDataList_GetExtraData(self, 0x50);
+    const uint64_t callResult1 = ExtraDataList_GetExtraData(self, EXTRA_LINKED_REF);
     if (callResult1 == 0) {
         const uint8_t value3 = localState4;
         return static_cast<uint32_t>(value3);
@@ -6931,7 +6932,7 @@ void ExtraDataList::RemoveLinkedRefChild(ObjectRefHandle ahChild, BGSKeyword* ap
     if (!ahChild.uiHandle)
         return;
     ScopedMemoryContext scope(0x5e);
-    ExtraLinkedRefChildren* pExtra = (ExtraLinkedRefChildren*)GetByType(0x51);
+    ExtraLinkedRefChildren* pExtra = (ExtraLinkedRefChildren*)GetByType(EXTRA_LINKED_REF_CHILDREN);
     if (!pExtra)
         return;
     for (uint32_t i = 0; i < pExtra->LinkedChildren.size;)
@@ -7060,7 +7061,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 void ExtraDataList::SetLinkedRefsTransient(bool abVal)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLinkedRef* extra = (ExtraLinkedRef*)GetByType(0x50);
+    ExtraLinkedRef* extra = (ExtraLinkedRef*)GetByType(EXTRA_LINKED_REF);
     if (abVal)
     {
         if (!extra)
@@ -7273,7 +7274,7 @@ public:
 
 // src: PC_PDB_2019 0x14008e780
 bool ExtraDataList::IsPowerLink(uint32_t aFormID) const {
-    ExtraPowerLinks* links = static_cast<ExtraPowerLinks*>(const_cast<ExtraDataList*>(this)->GetByType(0xD0));
+    ExtraPowerLinks* links = static_cast<ExtraPowerLinks*>(const_cast<ExtraDataList*>(this)->GetByType(EXTRA_POWER_LINKS));
     if (!links) return false;
     Element* first = links->connections.begin();
     Element* last = links->connections.end();
@@ -7412,14 +7413,14 @@ REF_ACTIVATE_DATA* ExtraDataList::GetActivateData(TESObjectREFR* apRef)
     REF_ACTIVATE_DATA* pData = 0;
     if (apRef)
     {
-        ExtraActivateRef* pExtra = (ExtraActivateRef*)GetByType(0x52);
+        ExtraActivateRef* pExtra = (ExtraActivateRef*)GetByType(EXTRA_ACTIVATE_REF);
         if (pExtra)
             pData = pExtra->GetData(apRef);
-        if (!pData && HasExtra(0xb3))
+        if (!pData && HasExtra(EXTRA_MISSING_REF_IDS))
         {
             ScopedMemoryContext scope(0x5e);
             float fDelay = 0.0f;
-            ExtraActivateRefChildren* pChildren = (ExtraActivateRefChildren*)GetByType(0xb3);
+            ExtraActivateRefChildren* pChildren = (ExtraActivateRefChildren*)GetByType(EXTRA_MISSING_REF_IDS);
             uint32_t uiFormID = apRef->formID;
             bool bFound = false;
             for (uint32_t i = 0; i < pChildren->uiSize; ++i)
@@ -7486,7 +7487,7 @@ extern "C" const uint8_t* ExtraDataList_GetExtraData(const void* form, uint8_t t
 // src: reasoned name from the type 0x52 lookup and low-bit flag test.
 bool HasType52Flag(const void* form)
 {
-    const uint8_t* data = ExtraDataList_GetExtraData(form, 0x52);
+    const uint8_t* data = ExtraDataList_GetExtraData(form, EXTRA_ACTIVATE_REF);
     if (data && (data[0x18] & 1))
         return true;
     return false;
@@ -7606,7 +7607,7 @@ void ExtraDataList::AddActivateRefChild(TESObjectREFR* apChild)
     if (apChild)
     {
         ScopedMemoryContext scope(0x5e);
-        ExtraActivateRefChildren* pextra = (ExtraActivateRefChildren*)ExtraDataList_GetExtraData(this, 0x53);
+        ExtraActivateRefChildren* pextra = (ExtraActivateRefChildren*)ExtraDataList_GetExtraData(this, EXTRA_ACTIVATE_REF_CHILDREN);
         if (!pextra)
         {
             pextra = new ExtraActivateRefChildren;
@@ -7661,7 +7662,7 @@ const uint8_t* ExtraDataList_GetExtraData(const void* form, uint8_t type);
 // src: reasoned name from the extra-data type and fallback value
 float GetExtraData53Float(const void* form)
 {
-    const uint8_t* extra = ExtraDataList_GetExtraData(form, 0x53);
+    const uint8_t* extra = ExtraDataList_GetExtraData(form, EXTRA_ACTIVATE_REF_CHILDREN);
     if (extra)
         return *reinterpret_cast<const float*>(extra + 0x28);
 
@@ -7931,7 +7932,7 @@ void ExtraDataList_SetLevCreaModifier(ExtraDataList* list, int32_t aiVal)
     scope.Enter(0x5e);
     if (aiVal != LEV_CREA_MODIFIER_NONE)
     {
-        ExtraLevCreaModifier* extra = ExtraDataList_GetExtraData(list, 0x1e);
+        ExtraLevCreaModifier* extra = ExtraDataList_GetExtraData(list, EXTRA_LEVCREA_MOD);
         if (extra)
         {
             extra->iModifier = aiVal;
@@ -7946,7 +7947,7 @@ void ExtraDataList_SetLevCreaModifier(ExtraDataList* list, int32_t aiVal)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(list, 0x1e);
+        ExtraDataList_RemoveExtra_uchar(list, EXTRA_LEVCREA_MOD);
     }
     scope.Leave();
 }
@@ -8004,7 +8005,7 @@ struct ExtraDataList
 void ExtraDataList::ExtraDataList_SetNoRumors(bool abVal)
 {
     MemoryContextScope scope(0x5E);
-    Extra* extra = ExtraDataList_GetExtraData(0x4D);
+    Extra* extra = ExtraDataList_GetExtraData(EXTRA_NO_RUMORS);
     if (extra)
     {
         extra->value = abVal;
@@ -8147,7 +8148,7 @@ void ExtraDataList::ExtraDataList_SetDetachTime(uint32_t aiTime) throw()
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 void* ExtraDataList_GetSceneExtra(void* a)
 {
-    void* r = ExtraDataList_GetExtraData(a, 0x92);
+    void* r = ExtraDataList_GetExtraData(a, EXTRA_SCENE);
     if (r) return *(void**)((char*)r + 0x18);
     return nullptr;
 }
@@ -8358,7 +8359,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 ExtraLight* ExtraDataList::SetSpellEffectLight(const REFR_LIGHT& arLightData)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraLight* extra = (ExtraLight*)GetByType(0x3f);
+    ExtraLight* extra = (ExtraLight*)GetByType(EXTRA_MAGIC_LIGHT);
     if (extra)
     {
         extra->LightData = arLightData;
@@ -8486,7 +8487,7 @@ uint8_t * ExtraDataList_GetAcousticParent(uint8_t *self, uint8_t *a1)
     uint8_t *v2;
 
     w_v1.v = BSUntypedPointerHandle_21_5_hNull;
-    v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(0xbc)));
+    v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_ACOUSTIC_PARENT)));
     if (v2 != (uint8_t *)0x0) {
         *(uint32_t *)a1 = *(uint32_t *)(v2 + 0x18);
         return a1;
@@ -8604,7 +8605,7 @@ void ExtraDataList_SetEmittanceSource(ExtraDataList* owner, TESForm* apSource)
             ExtraDataList_AddExtra(owner, created);
         }
     } else {
-        ExtraDataList_RemoveExtra_uchar(owner, 0x63);
+        ExtraDataList_RemoveExtra_uchar(owner, EXTRA_EMITTANCE_SOURCE);
     }
     scope.Leave();
 }
@@ -8659,7 +8660,7 @@ void ExtraDataList::SetMultiBoundRef(TESObjectREFR* apRef)
     etMemContextS = 0x5e;
     if (apRef)
     {
-        ExtraMultiBoundRef* extra = static_cast<ExtraMultiBoundRef*>(ExtraDataList_GetExtraData(0x60));
+        ExtraMultiBoundRef* extra = static_cast<ExtraMultiBoundRef*>(ExtraDataList_GetExtraData(EXTRA_MULTIBOUND_REF));
         if (extra)
         {
             extra->multiBoundRef = apRef;
@@ -8676,7 +8677,7 @@ void ExtraDataList::SetMultiBoundRef(TESObjectREFR* apRef)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(0x60);
+        ExtraDataList_RemoveExtra_uchar(EXTRA_MULTIBOUND_REF);
     }
     etMemContextS = saved.value;
 }
@@ -8797,7 +8798,7 @@ void* ExtraDataList_GetExtraData(void*, uint8_t);
 
 void* ExtraDataList_GetOcclusionPlaneLinkedRefData(void* arg)
 {
-    void* p = ExtraDataList_GetExtraData(arg, 0x72);
+    void* p = ExtraDataList_GetExtraData(arg, EXTRA_OCCLUSION_PLANE_REF_DATA);
     if (p)
         return *(void**)((char*)p + 0x18);
     return 0;
@@ -8895,7 +8896,7 @@ void BSSimpleList_Remove(void* value, void* target, uint64_t a, uint64_t b) thro
 void ExtraDataList::RemoveRoomLinkedPortalRef(void* ahRef)
 {
     ScopedMemoryContext scope(0x5e);
-    BSExtraData* extra = GetByType(0x77);
+    BSExtraData* extra = GetByType(EXTRA_ROOM_REF_DATA);
     if (extra && extra->value)
         BSSimpleList_Remove(extra->value, ahRef, 0, 0);
 }
@@ -9035,7 +9036,7 @@ extern void BSTBTreePolicy_dtor_BSPointerHandle(ScrapHandleSet* set);
 // src: reasoned name
 ObjectRefHandle ExtraDataList::FindTerminalRefHandle() {
     ObjectRefHandle result;
-    ExtraRefChain* extra = ExtraDataList_GetExtraData(this, 0x77);
+    ExtraRefChain* extra = ExtraDataList_GetExtraData(this, EXTRA_ROOM_REF_DATA);
     if (extra) {
         ExtraRefChainData* data = extra->data;
         if (!data->isTerminal && (data->nextNode != nullptr || data->headHandle != 0)) {
@@ -9211,7 +9212,7 @@ float ExtraDataList_GetLightSpotNearClip(void* self)
 void* ExtraDataList_GetExtraData(void*, uint8_t);
 float ExtraDataList_GetLightVolumetricIntensity(void* self)
 {
-    void* p = ExtraDataList_GetExtraData(self, 0x91);
+    void* p = ExtraDataList_GetExtraData(self, EXTRA_LIGHT_DATA);
     if (p)
         return *(float*)((char*)p + 0x2c);
     return 0.0f;
@@ -9323,7 +9324,7 @@ BSExtraData* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 // Returns the interface of the list's type-0x80 entry, or null.
 ExtraDataInterface* ExtraDataList_GetWaterLightRefs(ExtraDataList* list)
 {
-    return static_cast<TypedExtraData*>(ExtraDataList_GetExtraData(list, 0x80));
+    return static_cast<TypedExtraData*>(ExtraDataList_GetExtraData(list, EXTRA_WATER_LIGHT_REFS));
 }
 }   // namespace ns_ExtraDataList_GetWaterLightRefs
 
@@ -9398,7 +9399,7 @@ void ExtraDataList::SetWaterLightRef(TESObjectREFR *apRef, bool bValue) {
   TESObjectREFR *entry = apRef;
   MemoryContext context(94);
   ExtraWaterLightRefs *extra =
-      static_cast<ExtraWaterLightRefs *>(ExtraDataList_GetExtraData(128));
+      static_cast<ExtraWaterLightRefs *>(ExtraDataList_GetExtraData(EXTRA_WATER_LIGHT_REFS));
   if (extra) {
     WaterLights *preflist = &extra->lights;
     if (bValue) {
@@ -9479,7 +9480,7 @@ void ExtraDataList::RemoveAllLitWaterRefs()
     saved.value = etMemContextS;
     etMemContextS = 0x5e;
 
-    BSExtraData* const extra = GetByType(0x81);
+    BSExtraData* const extra = GetByType(EXTRA_LIT_WATER_REFS);
     if (extra) {
         WaterRefList* const list = &extra->refs;
         if (list) {
@@ -9663,11 +9664,11 @@ void ExtraDataList::SetExtraSayToTopicOnExtra(TESTopic* apTopic)
     ScopedMemoryContext scope(0x5e);
     if (!apTopic)
     {
-        RemoveExtra(0x71);
+        RemoveExtra(EXTRA_SAY_TO_TOPIC_INFO);
     }
     else
     {
-        ExtraSayToTopicInfo* pextra = (ExtraSayToTopicInfo*)GetExtraData(0x71);
+        ExtraSayToTopicInfo* pextra = (ExtraSayToTopicInfo*)GetExtraData(EXTRA_SAY_TO_TOPIC_INFO);
         if (!pextra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -9782,7 +9783,7 @@ void ExtraDataList_SetExtraSayToTopicSoundID(ExtraDataList* list, uint32_t aSoun
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    ExtraSayToTopicInfo* extra = ExtraDataList_GetExtraData(list, 0x71);
+    ExtraSayToTopicInfo* extra = ExtraDataList_GetExtraData(list, EXTRA_SAY_TO_TOPIC_INFO);
     if (!extra) {
         void* memory = AllocateExtra(sizeof(ExtraSayToTopicInfo));
         ExtraSayToTopicInfo* added = memory ? ExtraSayToTopicInfo_ctor_ExtraDataObjects(memory) : nullptr;
@@ -9828,7 +9829,7 @@ ExtraFollowerSwimBreadcrumbs* ExtraDataList::GetOrCreateExtraFollowerSwimBreadcr
 {
     ScopedMemoryContext context(0x5e);
 
-    BSExtraData* result = ExtraDataList_GetExtraData(this, 0x87);
+    BSExtraData* result = ExtraDataList_GetExtraData(this, EXTRA_FOLLOWER_SWIM_BREADCRUMBS);
     if (result == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -10195,7 +10196,7 @@ void ExtraDataList::RemovePoison()
     AllocationContextScope allocationScope;
     allocationScope.Enter(0x5e);
 
-    CountedExtraData* record = ExtraDataList_GetExtraData(this, 0x3e);
+    CountedExtraData* record = ExtraDataList_GetExtraData(this, EXTRA_POISON);
     if (record)
     {
         record->Decrement();
@@ -10279,7 +10280,7 @@ struct ExtraDataList
 
 void ExtraDataList::RemoveTrespassPackage()
 {
-    ExtraTresPassPackage *entry = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, 0x1A);
+    ExtraTresPassPackage *entry = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, EXTRA_TRESPASS_PACKAGE);
     if (entry)
     {
         TESPackage_SetIsCreated(entry->pPack, 1);
@@ -10346,7 +10347,7 @@ static inline void FreeCrimeNode(CrimeNode* node)
 
 void ExtraDataList_RemovePlayerCrimeListExtra(Object* list, Actor* apActor)
 {
-    ExtraPlayerCrimeList* pextra = reinterpret_cast<ExtraPlayerCrimeList*>(ExtraDataList_UnlinkExtra(reinterpret_cast<Owner*>(list), 0x34));
+    ExtraPlayerCrimeList* pextra = reinterpret_cast<ExtraPlayerCrimeList*>(ExtraDataList_UnlinkExtra(reinterpret_cast<Owner*>(list), EXTRA_PLAYERCRIMELIST));
     if (pextra)
     {
         if (pextra->pCrime)
@@ -10557,7 +10558,7 @@ void ExtraDataList::SetMusicType(BGSMusicType* apType)
     ScopedMemoryContext scope(0x5e);
     if (apType)
     {
-        BSExtraData* extra = GetByType(7);
+        BSExtraData* extra = GetByType(EXTRA_CELLMUSICTYPE);
         if (extra)
         {
             extra->musicType = apType;
@@ -10573,7 +10574,7 @@ void ExtraDataList::SetMusicType(BGSMusicType* apType)
     }
     else
     {
-        RemoveExtra(7);
+        RemoveExtra(EXTRA_CELLMUSICTYPE);
     }
 }
 }   // namespace ns_ExtraDataList_SetMusicType
@@ -10649,7 +10650,7 @@ void ExtraDataList_SetAcousticSpace(ExtraDataList* list, BGSAcousticSpace* apSpa
     scope.Enter(0x5e);
     if (apSpace)
     {
-        ExtraCellAcousticSpace* extra = ExtraDataList_GetExtraData(list, 0x7d);
+        ExtraCellAcousticSpace* extra = ExtraDataList_GetExtraData(list, EXTRA_CELL_ACOUSTIC_SPACE);
         if (extra)
         {
             extra->acousticSpace = apSpace;
@@ -10662,7 +10663,7 @@ void ExtraDataList_SetAcousticSpace(ExtraDataList* list, BGSAcousticSpace* apSpa
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(list, 0x7d);
+        ExtraDataList_RemoveExtra_uchar(list, EXTRA_CELL_ACOUSTIC_SPACE);
     }
     scope.Leave();
 }
@@ -10746,7 +10747,7 @@ void ExtraDataList::SetImageSpace(TESImageSpace* apImageSpace)
     ScopedMemoryContext scope(0x5e);
     if (apImageSpace)
     {
-        BSExtraData* extra = GetByType(0x56);
+        BSExtraData* extra = GetByType(EXTRA_IMAGESPACE);
         if (extra)
         {
             extra->imageSpace = apImageSpace;
@@ -10762,7 +10763,7 @@ void ExtraDataList::SetImageSpace(TESImageSpace* apImageSpace)
     }
     else
     {
-        RemoveExtra(0x56);
+        RemoveExtra(EXTRA_IMAGESPACE);
     }
 }
 }   // namespace ns_ExtraDataList_SetImageSpace
@@ -10829,7 +10830,7 @@ void ExtraDataList::SetGodRays(Target* apGodRays)
     ScopedMemoryContext scope(0x5e);
     if (apGodRays)
     {
-        BSExtraData* extra = GetByType(0x76);
+        BSExtraData* extra = GetByType(EXTRA_GOD_RAYS);
         if (extra)
         {
             extra->target = apGodRays;
@@ -10845,7 +10846,7 @@ void ExtraDataList::SetGodRays(Target* apGodRays)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(this, 0x76);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_GOD_RAYS);
     }
 }
 }   // namespace ns_ExtraDataList_SetGodRays
@@ -10933,7 +10934,7 @@ void ExtraDataList_SetModelSwap(ExtraDataList* list, Model* apModelSwap, Materia
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    ExtraModelSwap* extra = ExtraDataList_GetExtraData(list, 0x58);
+    ExtraModelSwap* extra = ExtraDataList_GetExtraData(list, EXTRA_MODEL_SWAP);
     if (!extra)
     {
         ExtraModelSwap* memory = AllocateModelSwap();
@@ -11068,12 +11069,12 @@ bool ExtraDataList::RestoreSavedAnimation(TESObjectREFR* apRef)
 {
     AllocationContextScope scope;
     scope.Enter(0x5e);
-    ExtraAnimGraphPreload* pPreload = static_cast<ExtraAnimGraphPreload*>(ExtraDataList_GetExtraData(this, 0x41));
+    ExtraAnimGraphPreload* pPreload = static_cast<ExtraAnimGraphPreload*>(ExtraDataList_GetExtraData(this, EXTRA_SAVED_ANIMATION));
     const bool bFound = pPreload != 0;
     if (bFound)
     {
         BGSLoadGameSubBuffer_LoadAnimation(&pPreload->kBuffer, apRef);
-        ExtraDataList_RemoveExtra_uchar(this, 0x41);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_SAVED_ANIMATION);
     }
     scope.Leave();
     return bFound;
@@ -11144,11 +11145,11 @@ void ExtraDataList::SetSavedHavokData(const uint64_t* arBuffer)
     ScopedMemoryContext scope(0x5e);
     if (*arBuffer == 0)
     {
-        ExtraDataList_RemoveExtra_uchar(this, 0x3c);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_SAVED_HAVOK_DATA);
     }
     else
     {
-        BSExtraData* extra = GetByType(0x3c);
+        BSExtraData* extra = GetByType(EXTRA_SAVED_HAVOK_DATA);
         if (extra)
         {
             SaveGameWarning_char("SetSavedHavokData() is being called when there is already saved havok data.");
@@ -11272,7 +11273,7 @@ bool ExtraDataList::RestoreSavedHavokData(Form* apRef)
     AllocationContext context;
     context.Enter(0x5e);
 
-    FormBufferRecord* record = ExtraDataList_GetExtraData(this, 0x3c);
+    FormBufferRecord* record = ExtraDataList_GetExtraData(this, EXTRA_SAVED_HAVOK_DATA);
     const bool found = record ? true : false;
     if (found)
     {
@@ -11488,7 +11489,7 @@ void ExtraDataList_SetEditorID(ExtraDataList* list, const char* name)
     scope.Enter(0x5e);
     if (name)
     {
-        ExtraEditorID* extra = ExtraDataList_GetExtraData(list, 6);
+        ExtraEditorID* extra = ExtraDataList_GetExtraData(list, EXTRA_EDITOR_ID);
         if (extra)
         {
             BSFixedString newID;
@@ -11504,7 +11505,7 @@ void ExtraDataList_SetEditorID(ExtraDataList* list, const char* name)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(list, 6);
+        ExtraDataList_RemoveExtra_uchar(list, EXTRA_EDITOR_ID);
     }
     scope.Leave();
 }
@@ -11622,7 +11623,7 @@ void ExtraDataList::SetStartingWorldOrCell(TESForm* apWorldOrCell)
     ScopedMemoryContext context(0x5e);
 
     if (!apWorldOrCell) {
-        ExtraDataList_RemoveExtra_uchar(this, 0x48);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_STARTINGWORLDORCELL);
         return;
     }
 
@@ -11911,7 +11912,7 @@ void ExtraDataList_SetObjectHealth(ExtraDataList* aList, float afHealth)
             extra = created;
             extra->pNext = nullptr;
             extra->usFlags = 0;
-            extra->cEtype = 85;
+            extra->cEtype = EXTRA_OBJECT_HEALTH;
             extra->fHealth = afHealth;
             extra->__vftable = (BSExtraDataVtbl*)ExtraObjectHealth_vftable;
         }
@@ -11992,7 +11993,7 @@ void ExtraDataList::AddFactionChangesExtra(const ExtraFactionChanges& arCopyFrom
     MemoryContext context;
     context.Enter(0x5e);
 
-    ExtraFactionChanges* existing = static_cast<ExtraFactionChanges*>(GetByType(0x5b));
+    ExtraFactionChanges* existing = static_cast<ExtraFactionChanges*>(GetByType(EXTRA_FACTION_CHANGES));
     if (!existing)
     {
         void* memory = AllocateExtra(sizeof(ExtraFactionChanges));
@@ -12279,7 +12280,7 @@ void ExtraDataList_SetCombatStyle(ExtraDataList* aList, TESCombatStyle* apCombat
 
     if (apCombatStyle == nullptr)
     {
-        ExtraDataList_RemoveExtra_uchar(aList, 0x65);
+        ExtraDataList_RemoveExtra_uchar(aList, EXTRA_COMBAT_STYLE);
     }
     else
     {
@@ -12298,7 +12299,7 @@ void ExtraDataList_SetCombatStyle(ExtraDataList* aList, TESCombatStyle* apCombat
                 extra = created;
                 extra->pNext = nullptr;
                 extra->usFlags = 0;
-                extra->cEtype = 101;
+                extra->cEtype = EXTRA_COMBAT_STYLE;
                 extra->pCombatStyle = apCombatStyle;
                 extra->__vftable = (BSExtraDataVtbl*)ExtraCombatStyle_vftable;
             }
@@ -12545,7 +12546,7 @@ public:
 
 void ExtraDataList::GetUniqueID(uint16_t* ausOutUniqueID, uint32_t* auiOutBaseID)
 {
-	ExtraValuePair* extra = static_cast<ExtraValuePair*>(ExtraDataList_GetExtraData(0x9F));
+	ExtraValuePair* extra = static_cast<ExtraValuePair*>(ExtraDataList_GetExtraData(EXTRA_UNIQUE_ID));
 	if (extra) {
 		*ausOutUniqueID = extra->first;
 		*auiOutBaseID = extra->second;
@@ -12663,9 +12664,9 @@ void ExtraDataList_SetForcedTarget(ExtraDataList* owner, const TargetHandle& ahR
     AllocationContext scope;
     scope.Enter(0x5e);
     if (ahRef.value == BSUntypedPointerHandle_21_5_hNull) {
-        ExtraDataList_RemoveExtra_uchar(owner, (char)0x9d);
+        ExtraDataList_RemoveExtra_uchar(owner, (char)EXTRA_FORCED_TARGET);
     } else {
-        ExtraForcedTarget* extra = (ExtraForcedTarget*)ExtraDataList_GetExtraData(owner, (char)0x9d);
+        ExtraForcedTarget* extra = (ExtraForcedTarget*)ExtraDataList_GetExtraData(owner, (char)EXTRA_FORCED_TARGET);
         if (!extra) {
             ExtraForcedTarget* created = new ExtraForcedTarget(ahRef);
             ExtraDataList_AddExtra(owner, (TagEntry*)created);
@@ -12745,7 +12746,7 @@ void ExtraDataList::AddAttachedArrow3D(void** arsp3D, BGSProjectile* apSource)
 {
     ContextSave_ExtraDataList_AddAttachedArrow3D save(0x5e);
     LockGuard_ExtraDataList_AddAttachedArrow3D guard(&ExtraRWLock);
-    void* entry = ExtraDataList_GetExtraData(this, 0x98);
+    void* entry = ExtraDataList_GetExtraData(this, EXTRA_ATTACHED_ARROWS_3D);
     if (!entry)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -12835,7 +12836,7 @@ public:
 void ExtraDataList::SetAlphaCutoff(uint8_t aucCutoff, uint8_t aucOriginalCutoff)
 {
     MemoryContextScope context(0x5E);
-    ExtraAlphaCutoff* extra = static_cast<ExtraAlphaCutoff*>(ExtraDataList_GetExtraData(0x9A));
+    ExtraAlphaCutoff* extra = static_cast<ExtraAlphaCutoff*>(ExtraDataList_GetExtraData(EXTRA_ALPHA_CUTOFF));
     if (!extra)
     {
         extra = new ExtraAlphaCutoff;
@@ -12865,7 +12866,7 @@ extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
 uint8_t ExtraDataList_GetAlphaCutoffOriginal(void* a)
 {
-    void* p = ExtraDataList_GetExtraData(a, 0x9a);
+    void* p = ExtraDataList_GetExtraData(a, EXTRA_ALPHA_CUTOFF);
     if (p)
         return *(uint8_t*)((char*)p + 0x19);
     return 0;
@@ -13104,8 +13105,8 @@ struct OwnedReference
     ExtraReferenceList* FindList(ExtraDataList* fallback) const
     {
         if (reference && reference->UsesReferenceData())
-            return static_cast<ExtraReferenceList*>(ExtraDataList_GetExtraData(reference->GetExtraData(), 0x88));
-        return static_cast<ExtraReferenceList*>(ExtraDataList_GetExtraData(fallback, 0x88));
+            return static_cast<ExtraReferenceList*>(ExtraDataList_GetExtraData(reference->GetExtraData(), EXTRA_ALIAS_INSTANCE_ARRAY));
+        return static_cast<ExtraReferenceList*>(ExtraDataList_GetExtraData(fallback, EXTRA_ALIAS_INSTANCE_ARRAY));
     }
 
     void Release()
@@ -13122,7 +13123,7 @@ bool ExtraAliasInstanceArray_HasKeyWord(ExtraReferenceList* list, const Referenc
 
 bool ExtraDataList_HasKeyWordOnAlias(ExtraDataList* list, const ReferenceSearch* apKeyword)
 {
-    const ExtraReferenceHandle* extra = static_cast<const ExtraReferenceHandle*>(ExtraDataList_GetExtraData(list, 0x1c));
+    const ExtraReferenceHandle* extra = static_cast<const ExtraReferenceHandle*>(ExtraDataList_GetExtraData(list, EXTRA_REFERENCE_HANDLE));
     const ReferenceHandle& selected = extra
         ? ReferenceHandle(extra->reference.value)
         : ReferenceHandle(BSUntypedPointerHandle_21_5_hNull.value);
@@ -13365,11 +13366,11 @@ void ExtraDataList::SetEnchantmentData(EnchantmentItem* apEnchantment, unsigned 
     ScopedMemoryContext scope(0x5e);
     if (!apEnchantment)
     {
-        RemoveExtra(0x9b);
+        RemoveExtra(EXTRA_ENCHANTMENT);
     }
     else
     {
-        ExtraEnchantment* extra = (ExtraEnchantment*)GetByType(0x9b);
+        ExtraEnchantment* extra = (ExtraEnchantment*)GetByType(EXTRA_ENCHANTMENT);
         if (extra)
         {
             extra->enchantment = apEnchantment;
@@ -13494,7 +13495,7 @@ void ExtraDataList::SetWaterEnvMap(const char* apName)
 {
     if (apName && *apName)
     {
-        NameExtra* extra = (NameExtra*)GetByType(0xa6);
+        NameExtra* extra = (NameExtra*)GetByType(EXTRA_CELL_WATER_ENV_MAP);
         if (!extra)
         {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -13508,7 +13509,7 @@ void ExtraDataList::SetWaterEnvMap(const char* apName)
     }
     else
     {
-        ExtraDataList_RemoveExtra_uchar(this, 0xa6);
+        ExtraDataList_RemoveExtra_uchar(this, EXTRA_CELL_WATER_ENV_MAP);
     }
 }
 }   // namespace ns_ExtraDataList_SetWaterEnvMap
@@ -13532,7 +13533,7 @@ ExtraSource* ExtraDataList_GetExtraData(const ExtraDataList* list, uint8_t type)
 
 bool ExtraDataList_GetGIDBuffer(ExtraDataList* list, SourceObject*& arpOutBuffer, uint32_t& arOutBufferSize)
 {
-    const ExtraSource* pdata = ExtraDataList_GetExtraData(list, 0xb2);
+    const ExtraSource* pdata = ExtraDataList_GetExtraData(list, EXTRA_GID_BUFFER);
     if (pdata)
     {
         arpOutBuffer = pdata->source;
@@ -13605,7 +13606,7 @@ ExtraHolder* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 // Copies the current object from the list's 0xa9 extra data into out, under the global lock.
 void ExtraDataList_GetInteraction(ExtraDataList* list, NiObjectPointer* arspOut) {
     BSSpinLock_Lock(&ExtraInteraction_Lock, 0);
-    ExtraHolder* holder = ExtraDataList_GetExtraData(list, 0xa9);
+    ExtraHolder* holder = ExtraDataList_GetExtraData(list, EXTRA_ACTOR_INTERACTION);
     if (holder && holder->count) {
         *arspOut = *holder->current;
     }
@@ -13706,7 +13707,7 @@ void ExtraDataList::AddInteraction(Value* arspInteraction)
     if (arspInteraction->ptr)
     {
         BSAutoLock guard(&ExtraInteraction_Lock);
-        BSExtraData* extra = GetByType(0xa9);
+        BSExtraData* extra = GetByType(EXTRA_ACTOR_INTERACTION);
         if (extra)
         {
             BSTArray_Add_RefrInteraction(extra->value, arspInteraction);
@@ -13780,7 +13781,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 void ExtraDataList::CreatePowerArmorExtraData()
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraPowerArmor* extra = (ExtraPowerArmor*)GetByType(0xbb);
+    ExtraPowerArmor* extra = (ExtraPowerArmor*)GetByType(EXTRA_POWER_ARMOR);
     if (extra)
     {
         extra->handle = BSUntypedPointerHandle_21_5_hNull;
@@ -13874,7 +13875,7 @@ bool ExtraDataList_GetPowerArmorHandle(void* self, int* arPowerArmorFurnitureHan
 extern "C" { void* ExtraDataList_GetExtraData(void* a1, uint8_t type); }
 void ExtraDataList_SetPowerArmorCollisionGroup(void* self, uint32_t v)
 {
-    void* p = ExtraDataList_GetExtraData(self, 0xbb);
+    void* p = ExtraDataList_GetExtraData(self, EXTRA_POWER_ARMOR);
     if (p) *(uint32_t*)((char*)p + 0x1c) = v;
 }
 
@@ -14044,7 +14045,7 @@ void ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra) throw();
 void ExtraDataList::SetWater(BGSWaterUpdateI* apWater)
 {
     ScopedMemoryContext scope(0x5e);
-    ExtraWaterData* extra = (ExtraWaterData*)GetByType(0xaa);
+    ExtraWaterData* extra = (ExtraWaterData*)GetByType(EXTRA_WATER_DATA);
     if (extra)
     {
         extra->ref = apWater;

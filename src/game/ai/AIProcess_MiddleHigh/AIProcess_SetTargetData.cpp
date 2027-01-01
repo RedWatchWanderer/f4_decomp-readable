@@ -14,6 +14,7 @@
 #include "types/PackageLocation.h"
 #include "types/BGSListForm.h"
 #include "enums/ITEM_REMOVE_REASON.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 class TESNPC : public TESForm {};
 class PackageTarget;
@@ -173,7 +174,7 @@ extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern float fAIAcquireObjectDistance_uValue_str;
 
 static inline Actor *AsActor(TESObjectREFR *ref) {
-  return ref->cFormType == 0x41 ? static_cast<Actor *>(ref) : 0;
+  return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
 static __forceinline NiPointer<Actor> GetOwnerActor(const ActorHandle &handle) {
   NiPointer<Actor> owner;
@@ -207,7 +208,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
       plocationRef = PackageLocation_GetLocReference(apPackage->pPackLoc);
     else
       plocationRef = apActor;
-    if (PackageTarget_GetTargType(ptarg) == 0) {
+    if (PackageTarget_GetTargType(ptarg) == PTT_REFERENCE) {
       NiPointer<TESObjectREFR> spref(GetReference(ptarg->GetTargReference()));
       TESObjectREFR *ptargetRef = spref;
       if (ptargetRef && ptargetRef->IsDead(true) &&
@@ -216,7 +217,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
       else
         pref = ptargetRef;
       return pref;
-    } else if (PackageTarget_GetTargType(ptarg) == 3) {
+    } else if (PackageTarget_GetTargType(ptarg) == PTT_LINKEDREF) {
       TESObjectREFR *plinked = TESObjectREFR_GetLinkedRef(apActor, 0);
       if (plinked && plinked->IsDead(true) && !TESPackage_GetIsCreated(apPackage))
         TESPackage_SetNeverRun(apPackage, plinked, true);
@@ -236,7 +237,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
           results.pActor = apActor;
           if (etargType == 1) {
             TESForm *pobject = PackageTarget_GetTargObject(ptarg);
-            if (pobject->cFormType == 0x5e) {
+            if (pobject->cFormType == FLST_ID) {
               if (!self->pTargetFormList) {
                 self->pTargetFormList = static_cast<BGSListForm *>(pobject);
                 self->sFormListNumb = 0;
@@ -246,7 +247,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
               TESForm *pitem = BGSListForm_GetItemAtFormListIndex(self->pTargetFormList, self->sFormListNumb);
               results.eObjectType = 0;
               results.pObject = pitem ? pitem : results.pObject;
-            } else if (pobject->cFormType == 0xe) {
+            } else if (pobject->cFormType == FACT_ID) {
               results.pKeyword = pobject;
               results.eObjectType = 0x19;
             } else if (PackageTarget_GetTargObject(ptarg) && PackageTarget_GetTargObject(ptarg)->IsBoundObject()) {
@@ -332,7 +333,7 @@ TESObjectREFR *SetTargetData(AIProcess *self, Actor *apActor, TESPackage *apPack
             Actor *pactor = AsActor(spacquireReference);
             if (!pactor) {
               TESForm *powner = TESObjectREFR_GetOwner(spacquireReference);
-              if (!powner || powner->cFormType != 0x2d)
+              if (!powner || powner->cFormType != NPC__ID)
                 continue;
               NiPointer<Actor> spowner =
                   GetOwnerActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESNPC *>(powner), false));

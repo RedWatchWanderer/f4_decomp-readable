@@ -39,6 +39,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSScript_Internal.h"
 #include "types/BSScript_IStore.h"
+#include "BSScript_ErrorLogger.h"
 
 // @f4 0x14271d990  bsscript/BSScriptCompiledScriptLoader.cpp:34
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -242,7 +243,7 @@ int CompiledScriptLoader::ReadStringTable()
         tmp.m0 = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         tmp.m8 = "Failed to read string table";
         BSFixedString_ctor(tmp2);
-        BSScript_ErrorLogger_PostCachedError_char(value4, &tmp, result3, 2);
+        BSScript_ErrorLogger_PostCachedError_char(value4, &tmp, result3, BSScript::ErrorLogger::ERR_ERROR);
         BSFixedString_dtor(tmp2);
         BSScript_ICachedErrorMessage_dtor(&tmp);
         value10 = value4;

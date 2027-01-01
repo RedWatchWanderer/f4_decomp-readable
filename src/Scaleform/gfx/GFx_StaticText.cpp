@@ -11,6 +11,8 @@
 #include "shared/RefCounted.h"
 #include "shared/AllocInfo.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
+#include "types/Scaleform_GFx_DisplayObjectBase.h"
 
 // @f4 0x1422fd370  Scaleform/render/render_math2d.h:102
 // Reasoned: 2D distance between two points.
@@ -2499,7 +2501,7 @@ uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(StaticTextChara
 {
     void* found = Scaleform_GFx_DisplayObjectBase_GetTopMostMouseEntityDef(self, self->source, pt, pdescr->TestAll, pdescr->pIgnoreMC);
     pdescr->pResult = found;
-    return found ? 1 : 2;
+    return found ? Scaleform::GFx::DisplayObjectBase::TopMost_Found : Scaleform::GFx::DisplayObjectBase::TopMost_FoundNothing;
 }
 }   // namespace ns_Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity
 
@@ -2507,14 +2509,14 @@ uint32_t Scaleform_GFx_StaticTextCharacter_GetTopMostMouseEntity(StaticTextChara
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_GFx_StaticTextCharacter_GetType()
 {
-    return 0x5;
+    return Scaleform::GFx::CharacterDef::StaticText;
 }
 
 // @f4 0x1422ffd60  Scaleform/gfx/GFx_TextFieldDef.h:225
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_GFx_StaticTextDef_GetType()
 {
-    return 0x5;
+    return Scaleform::GFx::CharacterDef::StaticText;
 }
 
 // @f4 0x1422ffd70  Scaleform/gfx/GFx_TextFieldDef.h:233

@@ -9,6 +9,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESModel.h"
 #include "shared/TESObjectWEAP.h"
+#include "enums/ActorValue_AVType.h"
 
 class BGSExplosion;
 enum RACE_SIZE : int { kMediumRace = 1 };
@@ -206,7 +207,7 @@ void TESRace::InitializeData() {
   pBodyMorphData[0] = 0;
   pBodyMorphData[1] = 0;
   for (ActorValueInfo *value : BSTSingletonSDMBase_pinstanceS_TESDataHandler->actorValues()) {
-    if (value && value->eAVType == 1 && !value->IsFlagSet(1))
+    if (value && value->eAVType == ActorValue_AVType::ATTRIBUTE && !value->IsFlagSet(1))
       BGSPropertySheet::SetPropertyValue(*value, 0);
   }
   const float defaultHealth = fDefaultHealth_uValue_str;

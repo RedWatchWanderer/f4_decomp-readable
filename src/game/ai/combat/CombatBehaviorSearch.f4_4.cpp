@@ -7,6 +7,8 @@
 #include <new>
 #include "shared/CombatPathController.h"
 #include "types/CombatGroup.h"
+#include "types/CombatAimController.h"
+#include "types/CombatPath.h"
 
 // @f4 0x141199a10  game/ai/combat/CombatBehaviorSearch.cpp:1273
 #pragma push_macro("NIREFOBJECTDECREF_SPECIAL_MEMBERS")
@@ -118,7 +120,7 @@ public:
   unsigned eState;
   int eLastState;
   bool moving() const {
-    return eState == 1 || eState == 3 || eState == 7 || eState == 9;
+    return eState == ::CombatPath::BUILDING || eState == ::CombatPath::RETRYING || eState == ::CombatPath::QUEUED || eState == ::CombatPath::REQUEUING;
   }
   virtual void GetObjectType();
   virtual void SaveGame();
@@ -183,14 +185,14 @@ void CombatBehaviorSearchTakeCover::Update() {
   if (spPath.ptr) {
     spPath->Update();
     CombatPath *path = spPath.ptr;
-    if (path->eState == 6) {
+    if (path->eState == ::CombatPath::FAILED) {
       CombatBehaviorThread *thread = CombatBehaviorController_pCurrentThread;
       CombatBehaviorThread_SetFailed(thread, true);
       CombatBehaviorThread_Ascend(thread);
       return;
     }
     if (spCoverSearchResult.ptr &&
-        (path->eLastState == 1 || path->eLastState == 7) && !spPath->moving()) {
+        (path->eLastState == ::CombatPath::BUILDING || path->eLastState == ::CombatPath::QUEUED) && !spPath->moving()) {
       CombatCoverSearchResult_GetResult(spCoverSearchResult.ptr, spCoverLocation);
       spCoverSearchResult = 0;
       CombatEnterCoverPathController *penterCoverController =
@@ -198,11 +200,11 @@ void CombatBehaviorSearchTakeCover::Update() {
                                              -FLT_MAX, -FLT_MAX,
                                              -FLT_MAX);
       CombatDisableAimController *aim = new CombatDisableAimController(
-          CombatBehaviorController_pCurrentThread->GetCombatController(), 6, 0x80000000);
+          CombatBehaviorController_pCurrentThread->GetCombatController(), ::CombatAimController::CRITICAL, 0x80000000);
       CombatEnterCoverPathController_SetDisableAimController(penterCoverController, aim);
       CombatPath_AddPathController(spPath.ptr, penterCoverController);
       spPath->Repath();
-    } else if (path->eState == 5) {
+    } else if (path->eState == ::CombatPath::COMPLETED) {
       float wait = BSRandom_Float(fCombatSearchTakeCoverWaitTimeMin_uValue_str, fCombatSearchTakeCoverWaitTimeMax_uValue_str);
       if (!spCoverLocation->test(10) && !spCoverLocation->test(11))
         wait += BSRandom_Float(fCombatSearchTakeCoverPeekTimeMin_uValue_str, fCombatSearchTakeCoverPeekTimeMax_uValue_str);

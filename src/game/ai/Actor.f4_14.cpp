@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "types/NiRTTI.h"
 #include "types/HighProcessData.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140dc0050  game/ai/Actor.cpp:26199
 namespace ns_Actor_PrecacheData {
@@ -276,7 +277,7 @@ void Actor::PrecacheData()
         currentProcess->AIProcess_ForEachEquippedItem_lambda_0024e561(0x2b, kEquipped);
     }
 
-    if (GetProcessLevel() == 0)
+    if (GetProcessLevel() == PROCESS_TYPE_HIGH)
     {
         float ftoleranceCCW;
         float ftoleranceCW;

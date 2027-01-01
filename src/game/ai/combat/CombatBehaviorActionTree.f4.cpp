@@ -21,6 +21,7 @@
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x1410d9b30  game/ai/combat/CombatBehaviorActionTree.cpp:68
 namespace ns_CombatBehaviorTreeActionEquipmentSelector_Initialize {
@@ -664,7 +665,7 @@ void CombatBehaviorTreeCreateContextNode1<T, A>::Enter(CombatBehaviorThread* apT
     new (apThread->Stack.Allocate<T>()) T((uint32_t)kArg);
     apThread->Stack.Push(apThread->ContextPtr);
     apThread->ContextPtr = CombatBehaviorStack::ObjectPtr(&apThread->Stack, apThread->StackFrameArray.uiSize - 1);
-    if (apThread->eStatus != 1)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         apThread->Descend(0);
 }
 

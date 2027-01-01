@@ -11,6 +11,7 @@
 #include <string.h>
 #include "types/CombatGroup.h"
 #include "TESForm.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x140ffc1a0  game/ai/combat/CombatArea.cpp:389
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -163,7 +164,7 @@ void CombatAreaStandard::Update() {
     ActorRef spattacker(ActorSource(pCombatController->spCachedAttacker, pCombatController->hAttacker));
     ActorRef sptarget(ActorSource(pCombatController->spCachedTarget, pCombatController->hTarget));
     const bool bWasTracking = bTracking;
-    bTracking = Actor_GetProcessLevel(spattacker.actor) == 0 && !pCombatController->IsFleeing();
+    bTracking = Actor_GetProcessLevel(spattacker.actor) == PROCESS_TYPE_HIGH && !pCombatController->IsFleeing();
 
     if (bTracking) {
         bool bRecalculate = false;

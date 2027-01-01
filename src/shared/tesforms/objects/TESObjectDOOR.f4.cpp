@@ -797,7 +797,7 @@ bool TESObjectDOOR::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     REFR_LOCK* plock = apItemActivated->GetLock();
     Actor* pactor = 0;
     if (apActionRef)
-        pactor = apActionRef->cFormType == 0x41 ? static_cast<Actor*>(apActionRef) : 0;
+        pactor = apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0;
     if (!ptelData && uiRandomTeleports > 0)
     {
         TESObjectREFR* pteldoor = FindRandomTeleportTarget(apItemActivated, apActionRef);

@@ -7,6 +7,7 @@
 #include "shared/IFormFactory.h"
 #include "shared/ScrapBuffer.h"
 #include "shared/NiColor.h"
+#include "enums/OBJECT_CATEGORY_TYPE.h"
 
 // @f4 0x140373960  shared/tesforms/world/BGSGodRays.cpp:32
 namespace ns_BGSGodRays_ctor {
@@ -241,7 +242,7 @@ public:
 // src: PC_PDB_2019 (BGSGodRays::Load)
 bool BGSGodRays::Load(TESFile* apFile)
 {
-    if (apFile->GetTESForm() == 0x9d) {
+    if (apFile->GetTESForm() == GDRY_ID) {
         LoadForm(apFile);
         ChunkID chunk = apFile->GetTESChunk();
         while (chunk) {
@@ -596,7 +597,7 @@ enum class ENUM_FORM_ID;
 // src: BGSGodRays factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 ENUM_FORM_ID GetBGSGodRaysFactoryFormID(const IFormFactory*)
 {
-    return static_cast<ENUM_FORM_ID>(0x9d);
+    return static_cast<ENUM_FORM_ID>(GDRY_ID);
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_GetFormID
 
@@ -620,7 +621,7 @@ enum class OBJECT_CATEGORY_TYPE;
 // src: BGSGodRays factory RTTI and the CommonLibF4 IFormFactory virtual interface.
 OBJECT_CATEGORY_TYPE GetBGSGodRaysFactoryObjectCategory(const IFormFactory*)
 {
-    return static_cast<OBJECT_CATEGORY_TYPE>(0x6);
+    return static_cast<OBJECT_CATEGORY_TYPE>(CATEGORY_EFFECT);
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_GetObjectCategory
 

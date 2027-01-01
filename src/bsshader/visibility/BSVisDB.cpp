@@ -23,6 +23,7 @@
 #include "shared/VolInt.h"
 #include "BSFixedString.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1427b64f0  bsshader/visibility/BSVisDB.cpp:67
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
@@ -3108,7 +3109,7 @@ struct EntryDBBase {
 
 // src: PC_PDB_2019 0x1427b8c10
 void EntryDBBase::CancelEntry(EntryNode* apEntry) {
-    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == 1) {
+    if (BSResource_EntryDBBaseUtil_TryFailEntryAction(apEntry) == BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
         CancelQueue.Push(apEntry);
     }
 }
@@ -4535,7 +4536,7 @@ uint32_t BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(uin
 uint32_t BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Request(Object* object, uint64_t arNameID, uint64_t arResult, uint8_t abCreateIfNotExist, uint32_t aPriority, uint64_t aArgs)
 {
     uint32_t eresult = BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(&object->unknown100, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (eresult == 6)
+    if (eresult == BSResource::EC_BUSY)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }

@@ -32,6 +32,18 @@ class BSFixedString;
 class BSFaceGenAnimationData
 {
 public:
+    // src: PC_PDB_2019
+    enum BlinkState
+    {
+        PreBlink,
+        BlinkDown,
+        BlinkUp,
+        NoBlink_LookingDown,
+        BlinkDead,
+        PreDead,
+        BLINK_STATE_COUNT,
+    };
+
     // src: the 1.10.155 PDB, which carries these four enumerators with exactly these names and values.
     enum LIP_SYNC_STATE {
         LIP_SYNC_STATE_NONE = 0,

@@ -7,6 +7,13 @@
 struct hkbShapeSetup
 {
 public:
+    // src: PC_PDB_2019
+    enum Type
+    {
+        CAPSULE,
+        FILE,
+    };
+
     float m_capsuleHeight;   // 0x0
     float m_capsuleRadius;   // 0x4
     hkStringPtr m_fileName;   // 0x8

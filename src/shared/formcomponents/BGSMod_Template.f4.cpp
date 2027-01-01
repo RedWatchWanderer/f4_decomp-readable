@@ -21,6 +21,7 @@
 #include "types/INSTANCE_FILTER.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140050720  shared/formcomponents/BGSMod_Template.cpp:428
 namespace ns_BGSMod_Template_Item_ctor_Data {
@@ -647,7 +648,7 @@ bool BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra(TESBoundObject
     bool hasExtra = false;
     {
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(arExtra.ExtraRWLock);
-        hasExtra = arExtra.ExtraData.HasExtra(0x35);
+        hasExtra = arExtra.ExtraData.HasExtra(EXTRA_OBJECTINSTANCE);
     }
 
     if (!hasExtra)

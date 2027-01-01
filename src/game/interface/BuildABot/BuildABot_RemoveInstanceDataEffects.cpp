@@ -216,7 +216,7 @@ namespace BuildABot
             return;
 
         BSTArray<EnchantmentItem*, BSTArrayHeapAllocator>* pEnchantments = pInstanceData->GetEnchantmentArray();
-        Actor* pActor = (arRobot.cFormType == 0x41) ? static_cast<Actor*>(&arRobot) : 0;   // ACHR_ID
+        Actor* pActor = (arRobot.cFormType == ACHR_ID) ? static_cast<Actor*>(&arRobot) : 0;   // ACHR_ID
         if (pEnchantments && pActor)
         {
             for (EnchantmentItem* pEnchantment : *pEnchantments)

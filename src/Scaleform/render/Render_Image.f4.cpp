@@ -4,6 +4,7 @@
 #include <string.h>
 #include <new>
 #include <windows.h>
+#include "types/Scaleform_Render_Texture.h"
 
 // @f4 0x142137900  Scaleform/render/Render_Image.h:1765
 namespace ns_Scaleform_Render_SubImage_ctor {
@@ -2771,7 +2772,7 @@ namespace Scaleform { namespace Render {
                 this->pLocks->TextureMutex.DoLock();
             }
 
-            while (pdss->State == 0)
+            while (pdss->State == ::Scaleform::Render::Texture::State_InitPending)
                 this->pLocks->InitCondition.Wait(&this->pLocks->TextureMutex, 0xFFFFFFFF);
         }
 

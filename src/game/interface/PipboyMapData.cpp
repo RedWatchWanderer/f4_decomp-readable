@@ -1106,7 +1106,7 @@ uint32_t PipboyMapData_ProcessEvent_CustomMarkerUpdate(char* self)
 {
     PipboyMapData_UpdateCustomMarker((self - 0xC0));
     PipboyMapData_UpdatePowerArmorMarker((self - 0xC0));
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140c24870  game/interface/PipboyMapData.cpp:1057
@@ -1209,7 +1209,7 @@ void PipboyMapData_UpdateLocalMapExtents(char*);
 uint32_t PipboyMapData_ProcessEvent_LocalMapCameraUpdate(char* self)
 {
     PipboyMapData_UpdateLocalMapExtents((self - 0xD0));
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140c24950  game/interface/PipboyMapData.cpp:1079
@@ -2254,7 +2254,7 @@ int PipboyMapData_lambda_ab494eda_operator_call(MapMarkerPipboyClosure* self, Ma
         *self->pTravelLocFound = true;
 
         TESForm* pForm = TESForm::GetFormByNumericID(arData->formID);
-        if (pForm && pForm->cFormType == 0x40)
+        if (pForm && pForm->cFormType == REFR_ID)
         {
             BGSKeyword* pTravelKeyword = MapMarkerAlwaysExclude_DO_pForm;
             BGSKeyword* pCityKeyword = MapMarkerVassal_DO_pForm;
@@ -6992,14 +6992,14 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_PipboyMapData(HashTable* table, Has
 // @f4 0x140c2e800  game/interface/PipboyPrimitiveValue.h:233
 unsigned char PipboyPrimitiveValue_unsigned_char_GetType(void* self)
 {
-    return 2;
+    return PipboyValue::SDT_UINT_8;
 }
 
 // @f4 0x140c2e810  game/interface/PipboyPrimitiveValue.h:239
 // Returns the constant byte value.
 uint8_t PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_GetType()
 {
-    return 6;
+    return PipboyValue::SDT_STRING;
 }
 
 // @f4 0x140c2e820  game/interface/PipboyPrimitiveValue.h:240
@@ -7008,7 +7008,7 @@ uint8_t PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_GetType
 
 unsigned char PipboyPrimitiveValue_BGSLocalizedString_GetType()
 {
-    return 6;
+    return PipboyValue::SDT_STRING;
 }
 
 // @f4 0x140c2e830  bscore/bsthashmap.h:394

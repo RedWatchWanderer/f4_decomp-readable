@@ -13,6 +13,7 @@
 #include "types/TESDescription.h"
 #include "types/TESModel.h"
 #include "types/BGSModelMaterialSwap.h"
+#include "enums/BSResource.h"
 
 
 
@@ -185,7 +186,7 @@ NiNode* BGSMod::Attachment::Mod::Demand3D(class LoadData& arData, bool abHighRes
 
         ModelHandle hres;
 
-        if (BSModelDB_Demand_BSResource(pModel, &hres, arData.pArgs) == 0)
+        if (BSModelDB_Demand_BSResource(pModel, &hres, arData.pArgs) == BSResource::EC_NONE)
         {
             spResult = hres.pEntry->spData;
 

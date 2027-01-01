@@ -26,6 +26,8 @@
 #include "enums/hkbInternal_hks.h"
 #include "types/hkbInternal_hks_CompilerStateInterface.h"
 #include "types/hkbInternal_hks_SimpleCompilerState.h"
+#include "enums/hkbInternal_hks_CodeGenerator_ExpressionKind.h"
+#include "enums/hkbInternal_lua_State_Status.h"
 
 // @f4 0x141a23ec0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1114
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
@@ -2133,7 +2135,7 @@ protected:
 void CodeGenerator::onAssignmentNextEnd()
 {
     ExpDescription& e = getTopExp();
-    if (e.m_kind == 6) {
+    if (e.m_kind == ::hkbInternal::hks::CodeGenerator_ExpressionKind::VLOCAL) {
         fixAssignmentConflicts();
     }
     getTopFun().m_assignTargets.push(e);
@@ -2739,7 +2741,7 @@ void hkbInternal_hks_CodeGenerator_onDefstruct(CodeGenerator* apArg1, void* name
 {
     if (apArg1->m28 != 0)
     {
-        if (hkbInternal_hks_StructUtil_resolveType(name, name) != -1)
+        if (hkbInternal_hks_StructUtil_resolveType(name, name) != hkbInternal::TNONE)
         {
             hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(apArg1, "Cannot use '%s' as a structure name.", name);
         }
@@ -5364,10 +5366,10 @@ void hkbInternal_hks_CodeGenerator_emitTypeCheck(void* apArg1, TypeInfo* typeInf
         {
             return;
         }
-        hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, 0x52, reg, typeInfo->m0);
+        hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, hkbInternal::hks::HKS_OPCODE_CHECKTYPE, reg, typeInfo->m0);
         return;
     }
-    hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, 0x53, reg, typeInfo->m8->m14);
+    hkbInternal_hks_CodeGenerator_appendCodeABx(apArg1, hkbInternal::hks::HKS_OPCODE_CHECKTYPES, reg, typeInfo->m8->m14);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_emitTypeCheck
 
@@ -6092,7 +6094,7 @@ public:
       m_trueExitsJumpList = m_falseExitsJumpList = -1;
       m_structLookupChain.clear();
       m_inferredProto = 0;
-      m_inferredType = -1;
+      m_inferredType = ::hkbInternal::TNONE;
       m_data.info = constant;
     }
   };
@@ -7144,7 +7146,7 @@ void CodeGenerator::closeFunction() {
   memset(method->m_debug, 0, sizeof(Method::DebugInfo));
   method->instructions.size = state.m_instructions.m_size;
   method->instructions.data = static_cast<hksInstruction *>(
-      getMemoryNoHeader(m_state, method->instructions.size * sizeof(hksInstruction), 10));
+      getMemoryNoHeader(m_state, method->instructions.size * sizeof(hksInstruction), ::hkbInternal::hks::Alloc_IFunction_Instructions));
   hkbInternal_hks_HksDynamicVector_copyOut_hksInstruction(&state.m_instructions, method->instructions.data, method->instructions.size);
   method->m_debug->lineInfo.size = state.m_debugLineNumbers.m_size;
   if (method->m_debug->lineInfo.size > 0) {
@@ -7154,7 +7156,7 @@ void CodeGenerator::closeFunction() {
   method->constants.size = state.m_constants.m_size;
   if (method->constants.size) {
     method->constants.data =
-        static_cast<HksObject *>(getMemoryNoHeader(m_state, method->constants.size * sizeof(HksObject), 6));
+        static_cast<HksObject *>(getMemoryNoHeader(m_state, method->constants.size * sizeof(HksObject), ::hkbInternal::hks::Alloc_IFunction_Constants));
     hkbInternal_hks_HksDynamicVector_hkbInternal_HksObject_32_2_copyOut(&state.m_constants, method->constants.data, method->constants.size);
   }
   unsigned children = state.m_childMethods.m_size;
@@ -8576,7 +8578,7 @@ void CodeGenerator::applySelf(ExpDescription &exp, ExpDescription &key) {
     appendCodeABC(SELF, base, exp.m_data.info, index);
   freeExpressionTemporary(key);
   exp.m_data.info = base;
-  exp.m_kind = 13;
+  exp.m_kind = ::hkbInternal::hks::CodeGenerator_ExpressionKind::VNONRELOC;
 }
 } // namespace hks
 } // namespace hkbInternal
@@ -9834,7 +9836,7 @@ protected:
 // src: PC_PDB_2019 0x141a2b330
 int CodeGenerator::emitJumpOnCondition(ExpDescription& exp, int cond)
 {
-    if (exp.m_kind == 12)
+    if (exp.m_kind == ::hkbInternal::hks::CodeGenerator_ExpressionKind::VRELOCABLE)
     {
         unsigned int inst = getTopFunInst(exp.m_index);
         unsigned char opcode = (unsigned char)((inst >> 25) & 0x7f);
@@ -11210,7 +11212,7 @@ void hkbInternal_hks_Preprocessor_dtor(Preprocessor* self)
     if (buffer != 0)
     {
         void* allocator = *(void**)(self->unk08 + 0x10);
-        hkbInternal_hks_MemoryManager_release(allocator, buffer, self->bufferCount << 3, 0x23);
+        hkbInternal_hks_MemoryManager_release(allocator, buffer, self->bufferCount << 3, hkbInternal::hks::Alloc_Compiler_Preprocessor);
         self->buffer = 0;
     }
     hkbInternal_hks_HksDynamicDestructVector_dtor_Preprocessor((uint8_t*)self + 0x60);
@@ -13489,7 +13491,7 @@ static const int HKS_YIELD = -234325;
 void vm_resume(lua_State* s, void* nargs, int, const hksInstruction*)
 {
     int status = s->m_status;
-    s->m_status = 2;
+    s->m_status = ::hkbInternal::lua_State_Status::RUNNING;
     const hksInstruction* pc;
     CallStack* callStack;
     if (status == 1) {
@@ -13532,11 +13534,11 @@ void vm_resume(lua_State* s, void* nargs, int, const hksInstruction*)
             int nresults = function(s);
             --s->m_numberOfCCalls;
             if (nresults == HKS_YIELD) {
-                s->m_status = 3;
+                s->m_status = ::hkbInternal::lua_State_Status::YIELDED;
                 return;
             }
             s->m_callStack.cFunctionReturn<0>(s, nresults);
-            s->m_status = 1;
+            s->m_status = ::hkbInternal::lua_State_Status::NEW;
             return;
         }
     luaCall:
@@ -13559,7 +13561,7 @@ void vm_resume(lua_State* s, void* nargs, int, const hksInstruction*)
     else if (vmMode == 2)
         nresults = hkbInternal_hks_execute_2(s, pc, level);
     if (nresults == HKS_YIELD) {
-        s->m_status = 3;
+        s->m_status = ::hkbInternal::lua_State_Status::YIELDED;
         return;
     }
 
@@ -13591,7 +13593,7 @@ void vm_resume(lua_State* s, void* nargs, int, const hksInstruction*)
         s->m_apistack.top = newTop;
         callStack->m_current = record - 1;
     }
-    s->m_status = 1;
+    s->m_status = ::hkbInternal::lua_State_Status::NEW;
 }
 
 }  // namespace hks
@@ -19769,7 +19771,7 @@ UpValue *Serializer::unpersistUpValue(HksClosure *cl, int upvalueIndex,
   switch (tag) {
   case 18: {
     up = static_cast<UpValue *>(
-        getMemoryNoSweep(m_state, sizeof(UpValue), static_cast<AllocTypes>(18)));
+        getMemoryNoSweep(m_state, sizeof(UpValue), static_cast<AllocTypes>(::hkbInternal::hks::Alloc_Upvalue)));
     up->m_storage.t = 0;
     up->loc = &up->m_storage;
     up->m_next = 0;
@@ -26160,7 +26162,7 @@ namespace hkbInternal { namespace hks {
                     else
                         hkss_stringPrint(p, end - p, ", but got '%s')", hkbInternal_hks_s_compilerTypeName.m_names[actualType]);
                     hksi_prepareLError(s, fmt, extra, argp);
-                    hksi_hks_error(s, (HksError)-100);
+                    hksi_hks_error(s, (HksError)::hkbInternal::LUA_ERRRUN);
                 }
             }
         }
@@ -28666,11 +28668,11 @@ int coroutine_resume_helper(lua_State* s, lua_State* co, int narg)
     if (narg > 0 && co->m_top + (long long)narg > co->m_max)
         co->m_callStack.growApiStack(co, narg);
 
-    if (co->m_status == 2) {
+    if (co->m_status == ::hkbInternal::lua_State_Status::RUNNING) {
         hksi_lua_pushlstring(s, "cannot resume running coroutine", 31);
         return -1;
     }
-    if (co->m_status == 4 || (co->m_status == 1 && (int)(co->m_top - co->m_bottom) == 0)) {
+    if (co->m_status == ::hkbInternal::lua_State_Status::DEAD_ERROR || (co->m_status == ::hkbInternal::lua_State_Status::NEW && (int)(co->m_top - co->m_bottom) == 0)) {
         hksi_lua_pushlstring(s, "cannot resume a dead coroutine", 30);
         return -1;
     }

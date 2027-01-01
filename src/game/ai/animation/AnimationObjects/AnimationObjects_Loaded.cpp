@@ -495,7 +495,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             if (!pObject->bAttachVisible && pObject->spLoaded3D)
                 pObject->spLoaded3D->SetAppCulled(true);
             BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(Entry(uiIndex)->spLoaded3D, SceneVisitor());
-            TESObjectREFR* pActor = spref->cFormType == 0x41 ? static_cast<TESObjectREFR*>(spref) : 0;
+            TESObjectREFR* pActor = spref->cFormType == ACHR_ID ? static_cast<TESObjectREFR*>(spref) : 0;
             if (pActor)
                 pActor->UpdateAnimation();
             if (spref == TESObjectREFR::pPlayerRefr) {

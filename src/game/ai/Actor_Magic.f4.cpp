@@ -37,6 +37,8 @@
 #include "types/EquippedItemData.h"
 #include "types/ExtraDataList.h"
 #include "types/BGSAnimationSequencer.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "types/ActiveEffect.h"
 
 // @f4 0x140e10e50  game/ai/Actor_Magic.cpp:2188
 #pragma push_macro("ENGINE_LOCKS_H")
@@ -122,7 +124,7 @@ public:
 // src: PC_PDB_2019 0x140e10e50
 bool Actor::IsRefractive()
 {
-    return extraList->HasExtra(0x47);
+    return extraList->HasExtra(EXTRA_REFRACTION_PROPERTY);
 }
 }   // namespace ns_Actor_IsRefractive
 #pragma pop_macro("ENGINE_LOCKS_H")
@@ -1638,7 +1640,7 @@ void Actor::UpdateCommandedActor(Actor* apCommander, ActiveEffect* apActiveEffec
                 spcaster->AddSkillUsage(data.pSkill, data.fMagnitude, apActiveEffect->pSpell);
         }
 
-        apActiveEffect->uiFlags |= 0x80000;
+        apActiveEffect->uiFlags |= ::ActiveEffect::CUSTOM_SKILL_USE_FLAG;
     }
 }
 }   // namespace ns_Actor_UpdateCommandedActor
@@ -2208,7 +2210,7 @@ void DrinkPotionSuccessCallback(MagicItem& arSpell, TESObjectREFR* apTarget, uns
 {
     MagicItem* pSpell = &arSpell;
     if (!apTarget) return;
-    TESObjectREFR* pTarget = apTarget->cFormType == 0x41 ? apTarget : 0;
+    TESObjectREFR* pTarget = apTarget->cFormType == ACHR_ID ? apTarget : 0;
     if (pTarget)
     {
         PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(pTarget == TESObjectREFR_pPlayerRefr, false);

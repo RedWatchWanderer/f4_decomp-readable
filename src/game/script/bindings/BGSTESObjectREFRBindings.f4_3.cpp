@@ -4,6 +4,7 @@
 #include <new>
 #include "BSReadWriteLock.h"
 #include "BSExtraData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x141403c20  game/script/bindings/BGSTESObjectREFRBindings.cpp:4079
 #pragma push_macro("VF_PAD")
@@ -107,7 +108,7 @@ void AttachRefHelper(TESObjectREFR* arAttachParent, TESObjectREFR* arAttachChild
             {
                 ExtraDataList* extra = arAttachParent->extraList;
                 BSAutoLock<BSReadWriteLock, BSAutoReadLockPolicy> lock(extra->lock);
-                has = extra->list.HasExtra(0xad);
+                has = extra->list.HasExtra(EXTRA_ATTACH_REF_CHILDREN);
             }
             if (!has) {
                 arAttachParent->extraList->AddAttachRefChild(hchildRef);

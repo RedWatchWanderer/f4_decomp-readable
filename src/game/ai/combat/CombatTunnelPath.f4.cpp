@@ -50,6 +50,10 @@
 #include "types/BSPathingRestrictions.h"
 #include "types/BSVirtualPathingNode.h"
 #include "types/BSPathingStart.h"
+#include "enums/COL_LAYER.h"
+#include "enums/CombatTargetSelector_PRIORITY.h"
+#include "types/CombatAnimation.h"
+#include "types/CombatPath.h"
 
 // @f4 0x1409b97a0  game/ai/combat/CombatTunnelPath.cpp:66
 namespace ns_CombatTunnelPathController_dtor {
@@ -1047,7 +1051,7 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
   if (TunnelTimer.Running()) {
     if (TunnelTimer.Expired()) {
       CombatHandlePtr<Actor> spactor(hActor);
-      if (spactor && apPath->eState != 1) {
+      if (spactor && apPath->eState != ::CombatPath::BUILDING) {
         ExitTunnel(spactor, apPath);
         apPath->Restart();
       }
@@ -1061,7 +1065,7 @@ void CombatTunnelPathController::Update(CombatPath *apPath) {
         unsigned material =
             controller && controller->QSupportMaterial()
                 ? controller->QSupportMaterial()
-                : (controller && controller->QSupportLayer() == 17
+                : (controller && controller->QSupportLayer() == L_GROUND
                        ? tes_2->GetLandMaterialType(spactor->Location)
                        : 0);
         BGSMaterialType *pmaterial =
@@ -1522,7 +1526,7 @@ protected:
 // src: PC_PDB_2019 0x1409ba250
 void CombatTunnelPathController::EnterTunnel(Actor* apActor, CombatPath* apPath)
 {
-    if (CombatAnimation::Execute(apActor, static_cast<CombatAnimation::ANIM>(0x24), true))
+    if (CombatAnimation::Execute(apActor, static_cast<CombatAnimation::ANIM>(::CombatAnimation::TUNNEL), true))
     {
         const BSPathingSolution* pPath = spPath.pPtr;
         unsigned int uiNode = -1;
@@ -1567,7 +1571,7 @@ void CombatTunnelPathController::EnterTunnel(Actor* apActor, CombatPath* apPath)
             void* pMemory = MemoryManager::Instance().Allocate(0x38, 0, false);
             spTargetSelector = pMemory
                 ? new (pMemory) CombatTargetSelectorPreferred(apActor->pCombatController, pTarget,
-                                                             static_cast<CombatTargetSelector::PRIORITY>(3))
+                                                             static_cast<CombatTargetSelector::PRIORITY>(CombatTargetSelector_PRIORITY::HIGH))
                 : 0;
         }
     }

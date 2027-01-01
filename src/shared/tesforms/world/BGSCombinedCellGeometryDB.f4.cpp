@@ -29,6 +29,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiSwitchNode.h"
 #include "types/NiTriStrips.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x14035c4d0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:790
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
@@ -2655,7 +2656,7 @@ namespace BSResource {
         CArgs cargs;
         EntryType* pentry;
         while ((pentry = EStreamer.PopBestRequest(cargs)) != 0) {
-            if (EntryDBBaseUtil::TryFailEntryAction(pentry) == 1)
+            if (EntryDBBaseUtil::TryFailEntryAction(pentry) == ::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)
                 ReleaseQueue.Push(pentry, 3);
         }
     }

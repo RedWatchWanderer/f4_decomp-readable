@@ -249,7 +249,7 @@ void ActorQuery::PathBuilderFlight_GetMaxSpeeds(float& arfMaxSpeed, float& arfMa
     if (reference.object) {
         ObjectPtr retained = reference;
         IMovementParameters* settings = state->spDefaultParameters;
-        if (retained.object->cFormType == 0x41)
+        if (retained.object->cFormType == ACHR_ID)
             actor = static_cast<Actor*>(retained.object);
         ShapeQuery* shape = &actor->shape;
         const float actorHeight = settings ? IMovementState_DenormalizeSpeed(shape, settings->GetMaxSpeed())

@@ -15,6 +15,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "Actor.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
+#include "enums/BGSCharacterTint_EntryType.h"
 
 // @f4 0x140cacea0  game/misc/ChargenUtils.cpp:258
 struct TrianglePoint {
@@ -933,7 +934,7 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
             if (afIntensity <= zero)
                 goto applyTint;
 
-            if (BGSCharacterTint_GetEntryType(ptemplate->eSlot) == 1)
+            if (BGSCharacterTint_GetEntryType(ptemplate->eSlot) == BGSCharacterTint::Type_Palette)
             {
                 uint32_t colorIndex = BGSChargenUtils_GetFaceExtraColorIndex(this, aGroupIndex, aEntryIndex);
                 float defaultIntensity;

@@ -38,6 +38,8 @@
 #include "types/hkbEventQueue.h"
 #include "types/hkbGeneratorOutputListener.h"
 #include "types/hkbSymbolIdMap.h"
+#include "enums/hkbStateMachine_StateMachineSelfTransitionMode.h"
+#include "enums/hkbStateMachine_TransitionInfo_TransitionFlags.h"
 
 // @f4 0x141898ab0  Havok/behavior/behavior/statemachine/hkbStateMachine.cpp:203
 namespace ns_hkbStateMachine_collectBindables {
@@ -3621,7 +3623,7 @@ bool hkbStateMachine::canTransition(const hkbBehaviorGraph& rootBehavior) const 
         } else {
             info = &m_states[ref.m_fromStateIndex]->m_transitions->m_transitions[ref.m_transitionIndex];
         }
-        canTrans &= ((info->m_flags & 8) == 0);
+        canTrans &= ((info->m_flags & hkbStateMachine_TransitionInfo_TransitionFlags::FLAG_UNINTERRUPTIBLE_WHILE_DELAYED) == 0);
     }
 
     return canTrans;
@@ -4407,8 +4409,8 @@ private:
 void hkbStateMachine::updateTransitions(const hkbContext &context, int eventId, bool startDelayedAbuttedTransition) {
   if (m_pendingStartState && eventId == -1) {
     int startStateId = getStartStateId(context);
-    if (startStateId != m_currentStateId && m_selfTransitionMode != 0) {
-      setState(startStateId, context, false, m_selfTransitionMode == 2, false);
+    if (startStateId != m_currentStateId && m_selfTransitionMode != hkbStateMachine_StateMachineSelfTransitionMode::SELF_TRANSITION_MODE_NO_TRANSITION) {
+      setState(startStateId, context, false, m_selfTransitionMode == hkbStateMachine_StateMachineSelfTransitionMode::SELF_TRANSITION_MODE_FORCE_TRANSITION_TO_START_STATE, false);
     }
     m_pendingStartState = false;
   }

@@ -29,6 +29,7 @@
 #include "types/z_stream_s.h"
 #include "types/BSFileEntry.h"
 #include "types/BSDirectoryEntry.h"
+#include "enums/ARCHIVE_TYPE.h"
 
 // @f4 0x141b59f10  bssystem/Archive.cpp:78
 namespace ns_FindTexturePathOffset {
@@ -705,7 +706,7 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
     if (icompare == 0) {
         return ArchiveManager_ArchiveTypeExtensionsMap[icurrent].eType;
     }
-    return static_cast<ARCHIVE_TYPE>(0x100);
+    return static_cast<ARCHIVE_TYPE>(ARCHIVE_TYPE_MISC);
 }
 }   // namespace ns_ArchiveManager_GetArchiveTypeFromFileExtension
 

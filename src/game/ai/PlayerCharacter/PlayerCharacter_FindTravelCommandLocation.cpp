@@ -25,6 +25,8 @@ extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_Pla
 #include "MemoryManager.h"
 #include "BSPathingLocation.h"
 #include "BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCoun_02fcbc.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
 
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 
@@ -488,7 +490,7 @@ ObjectRefHandle PlayerCharacter::FindTravelCommandLocation() {
         }
       }
       if (hCommandWaitMarker == BSUntypedPointerHandle_21_5_hNull && pActor->pCurrentProcess) {
-        AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, 4, 0x14, this, 0, false, false, true, false);
+        AIProcess_ProcessGreet_DIALOGUE_TYPE(pActor->pCurrentProcess, pActor, DT_FAVORS, DST_FAVOR_REFUSE, this, 0, false, false, true, false);
         AIProcess_SetDoingCommand(pActor->pCurrentProcess, false);
       }
     }

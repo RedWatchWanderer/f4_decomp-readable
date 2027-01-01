@@ -20,6 +20,7 @@
 #include "shared/RefPtr.h"
 #include "types/Scaleform_GFx_AS3_InstanceTraits_Traits.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "types/Scaleform_Render_ContextImpl_EntryData.h"
 
 // @f4 0x142050370  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
@@ -750,7 +751,7 @@ NodeData* Scaleform_Construct_Scaleform_Render_TreeShape_NodeData(NodeData* p)
 {
     NodeData* result = NULL;
     if (p != NULL) {
-        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(p, 3);
+        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(p, Scaleform::Render::ContextImpl::EntryData::ET_Shape);
         void*& vtable = p->vtable;
         vtable = Scaleform_Render_TreeShape_NodeData_vftable;
         p->field90 = NULL;
@@ -919,7 +920,7 @@ void* Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape(Owner* owner) {
     MemoryHeap* storage = owner->storage;
     Item* item = static_cast<Item*>(storage->allocate(0xa0, 0));
     if (item) {
-        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(item, 3);
+        Scaleform_Render_TreeNode_NodeData_ctor_EntryData(item, Scaleform::Render::ContextImpl::EntryData::ET_Shape);
         item->vtable = &Scaleform_Render_TreeShape_NodeData_vftable;
         item->trailingLink = nullptr;
         item->trailingCount = 0;
@@ -17479,7 +17480,7 @@ void Scaleform_Render_TreeNode_NodeData_ctor_EntryData(NodeData*, unsigned int);
 
 NodeData* Scaleform_Render_TreeShape_NodeData_ctor_AS3_All_2(NodeData* apThis)
 {
-	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, 3);
+	Scaleform_Render_TreeNode_NodeData_ctor_EntryData(apThis, Scaleform::Render::ContextImpl::EntryData::ET_Shape);
 	apThis->p0 = Scaleform_Render_TreeShape_NodeData_vftable;
 	apThis->pMeshProvider = 0;
 	apThis->MorphRatio = 0;

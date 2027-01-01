@@ -16,6 +16,8 @@
 #include "enums/MagicSystem.h"
 #include "hknpCollisionTypes.h"
 #include "types/SpecialRefMetaData.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
 
 class Actor;
 class TESObjectREFR;
@@ -778,7 +780,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             bool hasPair;
             {
                 BSAutoReadLock locker(&Member<BSReadWriteLock>(extras, 0x20));
-                hasPair = BaseExtraList_HasExtra(&Member<void*>(extras, 8), 0xa9);
+                hasPair = BaseExtraList_HasExtra(&Member<void*>(extras, 8), EXTRA_ACTOR_INTERACTION);
             }
             if (hasPair && TESObjectREFR_GetInteraction(this, &spinteraction2)) {
                 unsigned partner = Member<unsigned>(spinteraction2, 0x14);
@@ -814,7 +816,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         }
         if (CurrentProcess()) {
             AIProcess_ClearAllHeadTrackTargets(CurrentProcess(), this);
-            if (GetProcessLevel() == 0) {
+            if (GetProcessLevel() == PROCESS_TYPE_HIGH) {
                 bool bQueue = true;
                 if (!playerVictim && Main_iSceneIsComplex) {
                     float fDist = fDeathSoundMaxDistance_uValue_str;
@@ -870,7 +872,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
         if (CurrentProcess() && Actor_CanBeDisarmed(this)) {
             unsigned spcommanding;
             if (!hasRagdollFunct || (character &&
-                GetProcessLevel() == 0 && !*AIProcess_GetCommandingActor(CurrentProcess(), &spcommanding) &&
+                GetProcessLevel() == PROCESS_TYPE_HIGH && !*AIProcess_GetCommandingActor(CurrentProcess(), &spcommanding) &&
                 BSRandom_UnsignedInt_uint(~0u) % 100 < iDeathDropWeaponChance_uValue_str)) Actor_DropAddOnObjects(this);
         }
         ActorState* state = GetActorState();
@@ -907,7 +909,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
             bhkCharacterController* body = CurrentProcess()->GetCharController();
             if (body) Member<unsigned>(body, 0x300) |= 0x800;
         }
-        if ((GetProcessLevel() == 1 || GetProcessLevel() == 0) && character) {
+        if ((GetProcessLevel() == PROCESS_TYPE_MIDDLE_HIGH || GetProcessLevel() == PROCESS_TYPE_HIGH) && character) {
             float delay;
             if (abRagdollInstant) {
                 delay = 0;
@@ -981,7 +983,7 @@ void Actor::KillImpl(Actor* apAttacker, float, bool abSendEvent, bool abRagdollI
                         bhkWorld_SetMotion(character, hknpMotionPropertiesId::PRESET_DYNAMIC, true, true, true);
                     }
                     bool ballowDeathForce = CurrentProcess() ? AIProcess_GetAllowDeathForce(CurrentProcess()) : true;
-                    if (GetProcessLevel() == 0 && ballowDeathForce) {
+                    if (GetProcessLevel() == PROCESS_TYPE_HIGH && ballowDeathForce) {
                         if (abRagdollInstant) {
                             AIProcess_ClearDeathForce(CurrentProcess());
                             hkSimdFloat32 minSq;

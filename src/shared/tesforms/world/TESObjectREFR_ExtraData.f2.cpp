@@ -310,7 +310,7 @@ struct TESObjectREFR
 float TESObjectREFR::GetEndDistanceCap() const
 {
     float result = 0.0f;
-    if (data.pObjectReference->cFormType == 34)
+    if (data.pObjectReference->cFormType == LIGH_ID)
     {
         result = spExtraList->GetLightEndDistanceCap();
         if (result == 0.0f)

@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "shared/Point3.h"
+#include "enums/MovementCorrection_CORRECTION_TYPE.h"
 
 // @f4 0x142536d20  bspathfinding/MovementCorrection.cpp:45
 // Clears the first 32-bit field and the 20 bytes at +0x7C (two 64-bit values and a 32-bit value); returns the object.
@@ -122,7 +123,7 @@ void MovementCorrection::SetupCorrectionTargetPosVelAndIdle(const IdleResultMove
     fCorrectionStartRotateTime = arAnimData.fStartRotTime;
     fCorrectionEndRotateTime = arAnimData.fEndRotTime;
     uint32_t t = arAnimData.fTotalTime;
-    eCorrectionType = 1;
+    eCorrectionType = MovementCorrection_CORRECTION_TYPE::CORRECTION_TYPE_TARGET_POS_VEL_AND_IDLE;
     fTotalTime = t;
 }
 }   // namespace ns_MovementCorrection_SetupCorrectionTargetPosVelAndIdle
@@ -217,7 +218,7 @@ void MovementCorrection::SetupCorrectionUpdateToFaceTarget(const IdleResultMovem
     fCorrectionStartRotateTime = arAnimData.fStartRotTime;
     fCorrectionEndRotateTime = arAnimData.fEndRotTime;
     uint32_t t = arAnimData.fTotalTime;
-    eCorrectionType = 3;
+    eCorrectionType = MovementCorrection_CORRECTION_TYPE::CORRECTION_TYPE_UPDATE_TO_FACE_TARGET;
     fTotalTime = t;
 }
 

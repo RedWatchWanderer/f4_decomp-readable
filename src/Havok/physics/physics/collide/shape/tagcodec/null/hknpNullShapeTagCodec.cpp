@@ -10,6 +10,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "havok_base.h"
+#include "types/hknpShapeTagCodec.h"
 
 // @f4 0x14176a6d0  Havok/physics/physics/collide/shape/tagcodec/null/hknpNullShapeTagCodec.cpp:14
 namespace ns_hknpNullShapeTagCodec_ctor {
@@ -28,7 +29,7 @@ extern unsigned char hknpNullShapeTagCodec_vftable[];
 hknpNullShapeTagCodec* hknpNullShapeTagCodec_ctor(hknpNullShapeTagCodec* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
-    apArg1->m_type = 0;
+    apArg1->m_type = hknpShapeTagCodec::TYPE_NULL;
     apArg1->m0 = hknpNullShapeTagCodec_vftable;
     return apArg1;
 }

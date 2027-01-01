@@ -13,6 +13,7 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/ShadowSceneNode.h"
 #include "types/TESWaterSystem.h"
+#include "types/Sky.h"
 
 // @f4 0x140649480  shared/sky/Precipitation.cpp:411
 namespace ns_Precipitation_Update {
@@ -84,7 +85,7 @@ public:
   char pad370[0x24];
   unsigned uiFlags;
   bool HasFlag(unsigned flag) const { return (uiFlags & flag) > 0u; }
-  bool HidePrecipitation() const { return eMode != 3 || HasFlag(4); }
+  bool HidePrecipitation() const { return eMode != ::Sky::SM_FULL || HasFlag(4); }
   static Sky *GetInstance();
 };
 extern BGSSaveLoadGame *pSaveLoadGame;

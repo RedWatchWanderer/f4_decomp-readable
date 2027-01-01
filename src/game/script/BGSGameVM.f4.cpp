@@ -34,6 +34,9 @@
 #include "types/BSMemStorageHeapAllocator.h"
 #include "types/ScrapHeap.h"
 #include "types/BSScript_IVMSaveLoadInterface.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSContainer.h"
+#include "types/TESObjectCELL.h"
 
 // @f4 0x141370d60  game/script/BGSGameVM.cpp:846
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -2293,7 +2296,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
             v4 = *(bool *)(pSaveLoadManager + 0x3c);
             v5 = ((GameVM *)(self))->SaveGameImpl(*(BSStorage *)(arStorage), v4);
             if (!v5) {
-                BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",2);
+                BSScript_ErrorLogger_PostError_char_56_BGSGameVM ((uint8_t *)(self + 0x130), "Errors occurred while saving the Papyrus save game data",BSScript::ErrorLogger::ERR_ERROR);
             }
             if (v4 == false) {
                 (*(void (**)(int64_t *))(**(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface + 0x28))(*(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface);
@@ -2306,7 +2309,7 @@ void GameVM_SaveGame(uint8_t *self,uint8_t *arStorage)
         m_s38.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s38.f1 = "Someone tried to save without freezing the Papyrus VM first. Script save will be flagged as invalid!" ;
         BSFixedString_ctor(s28);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t *)(self + 0x130),(uint8_t *)&m_s38.f0,2);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((uint8_t *)(self + 0x130),(uint8_t *)&m_s38.f0,BSScript::ErrorLogger::ERR_ERROR);
         BSFixedString_dtor(s28);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s38.f0);
         v2 = *(int64_t * *)&((fields::GameVM *)self)->pSaveLoadInterface;
@@ -2429,7 +2432,7 @@ struct InitScriptsFunctor {
 
 class TESObjectCELL {
 public:
-    bool IsAttached() const { return cCellState == 8; }
+    bool IsAttached() const { return cCellState == ::TESObjectCELL::CS_ATTACHED; }
 
     BSContainer::ForEachResult ForEachReference(InitScriptsFunctor& arFunctor);
 
@@ -2690,7 +2693,7 @@ void GameVM::GameVM_Revert()
 {
     {
         ErrorText error("Reverting game...");
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((ErrorLog*)&errorLog, error, 0);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((ErrorLog*)&errorLog, error, ::BSScript::ErrorLogger::ERR_INFO);
     }
     GameVM_DropAllRunningData();
     GameScript_ObjectBindPolicy_ResetAllScripts(&subsystem);
@@ -3947,7 +3950,7 @@ int TESObjectCELL_ForEachReference_lambda_d9281a0a(Self* self, uint8_t** aFunc) 
             GameScript_ObjectBindPolicy_InitScripts(*aFunc + 0x288, r);
         }
     }
-    return 1;
+    return BSContainer::Continue;
 }
 
 // @f4 0x14137bd30  bsscript/BSScriptIVirtualMachine.h:548

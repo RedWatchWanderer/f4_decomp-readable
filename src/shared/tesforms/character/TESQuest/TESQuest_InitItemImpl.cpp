@@ -10,6 +10,8 @@
 #include "BSTSingletonImplicit.h"
 #include "types/TESFullName.h"
 #include "types/QUEST_STAGE_DATA.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/QUEST_TYPE.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -445,7 +447,7 @@ void TESQuest::InitItemImpl()
             TESFile* pFile = GetFile(-1);
             AddCompileIndex(uiglobid, pFile);
             TESForm* pForm = GetFormByNumericID(uiglobid);
-            if (pForm && pForm->cFormType == 0xb)
+            if (pForm && pForm->cFormType == GLOB_ID)
             {
                 (*pTextGlobalA)[uiGlobal] = static_cast<TESGlobal*>(pForm);
             }
@@ -500,7 +502,7 @@ SkipDormant:
         pQuestCompleteXPGlobal = dynamic_cast<TESGlobal*>(GetFormByNumericID(uitempint));
     }
 
-    if (m_listObjectives.QSize() != 0 && data.ucQuestType != 6 && data.ucQuestType != 0)
+    if (m_listObjectives.QSize() != 0 && data.ucQuestType != QTYPE_MISCELLANEOUS && data.ucQuestType != QTYPE_NONE)
     {
         bool questCompletes;
         for (TESQuestStage* pStage : m_listStages)

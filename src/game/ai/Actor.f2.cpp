@@ -103,6 +103,12 @@
 #include "enums/FLY_STATE.h"
 #include "enums/Rumble.h"
 #include "types/BGSEntryPoint.h"
+#include "enums/CHARISMA_CHALLENGE_SUCCESS.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
+#include "types/ActionInput.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140d6e4c0  game/ai/Actor.cpp:35810
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -1598,7 +1604,7 @@ void Actor::Process(float afDelta)
             ExtraDataList* runOnceData = extraList;
             runOnceData->CheckRemoveRunOnceDayPackage(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
             currentProcess->MoveRider(this);
-            if (this != TESObjectREFR_pPlayerRefr && extraList->HasExtra(0xbb) &&
+            if (this != TESObjectREFR_pPlayerRefr && extraList->HasExtra(EXTRA_POWER_ARMOR) &&
                 GetCurrentProcessType() <= kMiddleHighProcess) {
                 PowerArmor::Update(*this, afDelta);
             }
@@ -1741,7 +1747,7 @@ void Actor::UpdateMovement(float afTimeDelta) {
         if (currentProcess)
             AIProcess_UpdatePassByCameraEffects(currentProcess, this);
     }
-    if (AIProcess_GetBumped(currentProcess) == -1)
+    if (AIProcess_GetBumped(currentProcess) == BUMP_TYPE_NONE)
         AIProcess_EndBumpTimer(currentProcess);
 }
 }   // namespace ns_Actor_UpdateMovement
@@ -2164,7 +2170,7 @@ public:
 
     int GetSitSleepState() const { return (int)((m_stateFlags >> 14) & 0xf); }
     int GetKnockState() const { return (int)((m_stateFlags >> 11) & 7); }
-    bool IsSitSleep() const { return GetSitSleepState() == 6 || GetSitSleepState() == 8; }
+    bool IsSitSleep() const { return GetSitSleepState() == SIT_SLEEP_WAITING_FOR_SLEEP_ANIM || GetSitSleepState() == SIT_SLEEP_WANT_TO_WAKE; }
 };
 
 class Actor : public ActorBase, public ActorState
@@ -3843,7 +3849,7 @@ void Actor::UpdateVoiceTimer(bool abForce)
             SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_SubtitleManager,this);
             dialogueFlags &= ~128u;
             TESTopicInfo* challenge = pPlayer_2->GetChallengeTestInfo();
-            if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == 1) {
+            if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == CC_SUCCESS_SUCCEED) {
                 SmartPtr spspeaker = {0};
                 unsigned handle = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->speaker;
                 ResolveHandle(&handle,spspeaker);
@@ -5492,7 +5498,7 @@ void Actor::DoTriggerPain(bool abVoice, bool abBlur)
     {
         if ((((unsigned int)m130 >> 0x15) & 0xf) == 0 || (((unsigned int)m130 >> 0x15) & 0xf) == 7)
         {
-            if (((m130 & 0x1e0000) != 0x80000 && m300 != 0) && m300->ucProcessLevel == 0)
+            if (((m130 & 0x1e0000) != 0x80000 && m300 != 0) && m300->ucProcessLevel == PROCESS_TYPE_HIGH)
             {
                 float result2 = AIProcess_GetVoiceTimer(m300);
                 if (m474 < result2)
@@ -6520,7 +6526,7 @@ BSEventNotifyControl Actor::ProcessEvent(const bhkCharacterMoveFinishEvent& arEv
   if (Get3D() && pParentCell) {
     bhkCharacterController* pcon = GetCharController();
     if (pcon && pcon->bInAirPreMove &&
-        (hknpCharacterContext_getState(&pcon->Context) == 2 || hknpCharacterContext_getState(&pcon->Context) == 1) &&
+        (hknpCharacterContext_getState(&pcon->Context) == hknpCharacterState::HK_CHARACTER_IN_AIR || hknpCharacterContext_getState(&pcon->Context) == hknpCharacterState::HK_CHARACTER_JUMPING) &&
         VerticalVelocity(*pcon) < 0) {
       BGSDefaultObjectManager& defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
       TESActionData actionData(ActionInput::Normal, this, defaults.objects[45], 0, ActionInput::Data());
@@ -7837,7 +7843,7 @@ extern "C" void Actor_StartFlightActionEntry(Actor* apActor)
             BGSDefaultObjectManager* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
             TESActionData actionData;
-            ActionInput_ctor(&actionData, 0, apActor,
+            ActionInput_ctor(&actionData, ::ActionInput::AP_IMPERATIVE, apActor,
                           (BGSAction*)defaults->pObjectArray[actionType],
                           nullptr, 0.0f);
             BSFixedString_ctor(&actionData.AnimEvent);
@@ -8710,7 +8716,7 @@ float GamePlayFormulas_CalculateItemValue(float, float);
 
 int GetClothingValueVisitor_operator_call(GetClothingValueVisitor* self, const BGSInventoryItem* arItem)
 {
-    if (arItem->pObject && arItem->pObject->cFormType == 0x1d)
+    if (arItem->pObject && arItem->pObject->cFormType == ARMO_ID)
     {
         void* pInstanceData = arItem->pInstanceData;
         ExtraDataList* pExtraData = *(ExtraDataList**)((uint8_t*)pInstanceData + 0x18);

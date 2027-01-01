@@ -6,6 +6,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/RefCountedBlock.h"
 #include "types/Scaleform_File.h"
+#include "enums/Scaleform_Render_ImageFileFormat.h"
 
 // @f4 0x14241fad0  Scaleform/render/imagefiles/Render_ImageFileUtil.h:142
 struct Object;
@@ -305,14 +306,14 @@ TgaVTableFn g_pTgaVTable = &ForceTgaVTable;
 // Returns the fixed value 0x5; what the value means is not known yet.
 int Scaleform_Render_TGA_FileReader_GetFormat()
 {
-    return 0x5;
+    return Scaleform::Render::ImageFile_TGA;
 }
 
 // @f4 0x14241ff70  Scaleform/render/imagefiles/Render_ImageFile.h:81
 // Returns the fixed value 0x1; what the value means is not known yet.
 int Scaleform_Render_ImageFileHandler_GetFormat()
 {
-    return 0x1;
+    return Scaleform::Render::ImageFile_Unknown;
 }
 
 // @f4 0x14241ff80  Scaleform/render/imagefiles/TGA_ImageReader.cpp:43

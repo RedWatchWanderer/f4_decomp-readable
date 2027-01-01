@@ -430,7 +430,7 @@ void MissileProjectile::ProcessImpale()
 
     Actor* pactor = 0;
     if (spcollidee)
-        pactor = (spcollidee->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcollidee)) : pactor;
+        pactor = (spcollidee->cFormType == ACHR_ID) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spcollidee)) : pactor;
 
     DismemberedLimbsExtraData* pextra;
     if (pactor && pprojNode && (pextra = static_cast<DismemberedLimbsExtraData*>(ExtraDataList_GetDismembermentExtra(pactor->spExtraList.pPtr))) != 0

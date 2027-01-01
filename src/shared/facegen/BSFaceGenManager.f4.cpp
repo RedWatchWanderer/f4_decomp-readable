@@ -1300,7 +1300,7 @@ template<class T,class Manager> inline bool BSPointerHandleManagerInterface<T,Ma
 void BSFaceGenPendingHeadData::Attach(TESObjectREFR *apRef)
 {
     if (!pNPC || !spFaceNode) return;
-    Actor *actor=apRef->cFormType==65 ? static_cast<Actor *>(apRef) : 0;
+    Actor *actor=apRef->cFormType==ACHR_ID ? static_cast<Actor *>(apRef) : 0;
     if (!actor->TestMoreFlag(5) && (bForceBake || !BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str) &&
         pNPC->pFormRace && pNPC->pFormRace->Data.TestFlag2(18))
     {

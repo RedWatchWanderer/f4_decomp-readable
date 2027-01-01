@@ -25,6 +25,16 @@ class hkbGeneratorOutput;
 class hkbClipGenerator : public hkbGenerator
 {
 public:
+    // src: PC_PDB_2019
+    enum PlaybackMode
+    {
+        MODE_SINGLE_PLAY,
+        MODE_LOOPING,
+        MODE_USER_CONTROLLED,
+        MODE_PING_PONG,
+        MODE_COUNT,
+    };
+
     virtual ~hkbClipGenerator();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

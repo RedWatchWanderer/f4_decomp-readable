@@ -41,6 +41,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/BSPathingNumericIDVisitor.h"
 #include "types/BSVirtualPathingNode.h"
+#include "enums/ANGLE_DIRECTION.h"
 
 // @f4 0x14248d0a0  bspathfinding/BSPathfind.cpp:512
 namespace ns_BSPathing_ComputeApproxPathLengthFromInfoSearchResults {
@@ -1090,8 +1091,8 @@ static __forceinline int Quadrant(float cross, float dot)
 // true while angle c has not yet passed the arc end
 static __forceinline bool InArc(const AngleSinCosArc& arc, const AngleSinCos& c)
 {
-    const AngleSinCos& a = arc.Dir == 0 ? arc.Start : arc.End;
-    const AngleSinCos& b = arc.Dir == 0 ? arc.End : arc.Start;
+    const AngleSinCos& a = arc.Dir == AD_CCW ? arc.Start : arc.End;
+    const AngleSinCos& b = arc.Dir == AD_CCW ? arc.End : arc.Start;
     float dotAB = a.fCos * b.fCos + a.fSin * b.fSin;
     float crossAB = a.fCos * b.fSin - b.fCos * a.fSin;
     float dotAC = a.fCos * c.fCos + a.fSin * c.fSin;

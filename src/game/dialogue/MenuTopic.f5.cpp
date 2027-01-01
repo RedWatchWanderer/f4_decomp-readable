@@ -24,6 +24,8 @@
 #include "types/UI.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "enums/SCENE_ACTION_PLAYER_RESPONSE_TYPE.h"
+#include "enums/DEFAULT_OBJECT.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140ca32e0  game/dialogue/MenuTopic.cpp:409
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
@@ -311,7 +313,7 @@ void MenuTopicManager::UpdateSpeaker() {
             AIProcess_GetPickNewIdle(pactor->pCurrentProcess)) {
           if (!AIProcess_GetSkipVoiceEndIdleStop(pactor->pCurrentProcess))
             AIProcess_SetPickNewIdle(pactor->pCurrentProcess, true);
-          AIProcess_SetupSpecialIdle(pactor->pCurrentProcess, *pactor, 0x59, 0, true, 0);
+          AIProcess_SetupSpecialIdle(pactor->pCurrentProcess, *pactor, DO_ACTION_IDLE_DIALOGUE_ENTER, 0, true, 0);
         }
         bNeedEnterDialogueAction = false;
       }
@@ -418,7 +420,7 @@ public:
     AIProcess* pCurrentProcess;
 };
 inline Actor* TESObjectREFR::AsActor() {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : 0;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
 }
 class PlayerCharacter : public Actor {};
 template <class T> class NiPointer {
@@ -501,7 +503,7 @@ void MenuTopicManager::SetSpeaker(TESObjectREFR* apRef) {
             SpeakerDebugNameFunctor functor(name);
             BSInputEnableManager_AllocateNewLayerImpl(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer, &functor);
         }
-        if (pInputLayer) BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer->uiLayerID, 3, false, 2);
+        if (pInputLayer) BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer->uiLayerID, 3, false, UserEvents::SENDER_MENU);
         if (pPlayer_2->methods()->Is3rdPersonVisible(pPlayer_2) && !PlayerCamera_GetDialogueCameraEnteredFrom1stP(BSTSingletonSDMBase_pinstanceS_PlayerCamera))
             PlayerCharacter_StartDialogueRotation(pPlayer_2, 0, false);
         ComputeCenterPoint();

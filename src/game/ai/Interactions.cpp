@@ -28,6 +28,7 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
+#include "types/RefrInteraction.h"
 
 // @f4 0x140e93870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Interactions_lambda_3917b636_operator_call {
@@ -164,7 +165,7 @@ class MountInteraction;
 
 int MountInteraction_QInteractMethod(const MountInteraction*)
 {
-    return 0;
+    return RefrInteraction::MOUNT;
 }
 }   // namespace ns_MountInteraction_QInteractMethod
 

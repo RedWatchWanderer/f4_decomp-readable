@@ -12,6 +12,7 @@
 #include "shared/MemoryHeap.h"
 #include "shared/ASStringNode.h"
 #include "shared/RefObj.h"
+#include "enums/Scaleform_Render_Text_StyleManagerBase_KeyType.h"
 
 // @f4 0x1423b3bb0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:492
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet {
@@ -2411,9 +2412,9 @@ void StyleSheet::Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_setStyle(const v
         if (name.GetSize() > 0)
         {
             if (name.ToCStr()[0] == '.')
-                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(1, name.ToCStr(), -1);
+                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(Scaleform::Render::Text::StyleManagerBase_KeyType::CSS_Class, name.ToCStr(), -1);
             else
-                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(0, name.ToCStr(), -1);
+                writer.Scaleform_GFx_Text_StyleManager_ClearStyle_char(Scaleform::Render::Text::StyleManagerBase_KeyType::CSS_Tag, name.ToCStr(), -1);
         }
         return;
     }

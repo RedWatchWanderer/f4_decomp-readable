@@ -18,6 +18,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiNode.h"
+#include "types/DebugText.h"
 
 // @f4 0x14211a5d0  bsmenu/DebugText.cpp:121
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -528,7 +529,7 @@ int DebugText::Print(const char *apText, int aiIndex) {
           static_cast<sPrintData *>(allocate(sizeof(sPrintData)));
       record->iIndex = aiIndex;
       record->pTextData = data;
-      record->eType = 0;
+      record->eType = ::DebugText::DTPT_BY_INDEX;
       xPrintData.push_back(record);
     }
   }

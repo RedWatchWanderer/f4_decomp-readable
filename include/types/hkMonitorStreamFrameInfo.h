@@ -7,6 +7,14 @@
 struct hkMonitorStreamFrameInfo
 {
 public:
+    // src: PC_PDB_2019
+    enum AbsoluteTimeCounter
+    {
+        ABSOLUTE_TIME_TIMER_0,
+        ABSOLUTE_TIME_TIMER_1,
+        ABSOLUTE_TIME_NOT_TIMED = -1,
+    };
+
     hkStringPtr m_heading;   // 0x0
     int m_indexOfTimer0;   // 0x8
     int m_indexOfTimer1;   // 0xc

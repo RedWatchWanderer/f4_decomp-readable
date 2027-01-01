@@ -12,6 +12,7 @@
 #include "shared/Member8_Object.h"
 #include "shared/BSTAtomicValue.h"
 #include "shared/ListNode.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141b6cfb0  bsresource/BSResourceEntryDB.cpp:39
 namespace ns_BSResource_EntryBase_ctor_BSResourceEntryDB {
@@ -1887,7 +1888,7 @@ int BSResource_Location_CreateStream(BSResourceEntryDB* db, void* apPath, unsign
     long long found = 0;
     if (apPath)
         return db->Query(apPath, arpResult, &found, abWritable, apTraverser);
-    return 2;
+    return BSResource::EC_INVALID_PATH;
 }
 
 // @f4 0x141b6eb10  bsresource/bsresourceentryqueue.h:59

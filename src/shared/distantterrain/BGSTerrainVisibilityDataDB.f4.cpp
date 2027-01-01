@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "types/BGSTerrainVisibilityData.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407cbac0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:49
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create {
@@ -118,7 +119,7 @@ void BGSTerrainVisibilityDataDB::DBTraits::Create(
     arspStream->Read(&uisize, 4, ui64read);
     unsigned int uiBits = uisize * 8;
     BSBitField<BSBitFieldHeapAllocator> *pBits = new BSBitField<BSBitFieldHeapAllocator>(uiBits);
-    if (arspStream->Read(pBits->GetData(), uisize, ui64read) != 0 || ui64read != uisize) {
+    if (arspStream->Read(pBits->GetData(), uisize, ui64read) != ::BSResource::EC_NONE || ui64read != uisize) {
       pBits->Delete();
       pBits = 0;
     }

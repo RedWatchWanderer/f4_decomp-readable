@@ -1330,7 +1330,7 @@ void CreationClub::HandleAsyncCallbackResults() {
                         CreationClub_ShowDetailsPageError("$DetailsPageError_ModDownloadFail", ::CreationClub::ART_NONE, ::BSPlatform::BNET_NONE);
                         break;
                     default:
-                        CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", 0x12, request->eResult);
+                        CreationClub_ShowDetailsPageError("$DetailsPageError_Generic", ::CreationClub::ART_DOWNLOAD_CREATION, request->eResult);
                         break;
                     }
                     BSSystemFile_DeleteFileA(request->strFilePath.c_str());

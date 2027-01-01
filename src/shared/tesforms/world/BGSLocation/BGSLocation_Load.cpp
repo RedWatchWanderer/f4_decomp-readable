@@ -254,7 +254,7 @@ bool BGSLocation::Load(TESFile* apFile)
 {
     MemoryContext loadContext(0x68);
     unsigned uitempint = 0;
-    if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != 0x6b)
+    if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != LCTN_ID)
         return false;
     if (IsInitialized() && TESForm_GetFile(this, -1)) {
         unsigned uiCount = UniqueNPCsA.size;
@@ -432,7 +432,7 @@ bool BGSLocation::Load(TESFile* apFile)
                 TESFile_GetChunkData_uint(apFile, buffer, uiCount * 4);
                 TESForm_AddCompileIndex(buffer[0], apFile);
                 TESForm* pWorld = TESForm_GetFormByNumericID(buffer[0]);
-                if (pWorld && pWorld->cFormType == 0x4a) {
+                if (pWorld && pWorld->cFormType == WRLD_ID) {
                     for (unsigned i = 1; i < uiCount; ++i)
                         TESWorldSpace_SetLocationForCellKey(reinterpret_cast<TESWorldSpace*>(pWorld), buffer[i], this);
                 }
@@ -448,7 +448,7 @@ bool BGSLocation::Load(TESFile* apFile)
                 TESFile_GetChunkData_uint(apFile, buffer, uiCount * 4);
                 TESForm_AddCompileIndex(buffer[0], apFile);
                 TESForm* pWorld = TESForm_GetFormByNumericID(buffer[0]);
-                if (pWorld && pWorld->cFormType == 0x4a) {
+                if (pWorld && pWorld->cFormType == WRLD_ID) {
                     for (unsigned i = 1; i < uiCount; ++i)
                         TESWorldSpace_SetLocationForCellKey(reinterpret_cast<TESWorldSpace*>(pWorld), buffer[i], 0);
                 }

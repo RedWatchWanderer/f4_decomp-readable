@@ -8,6 +8,7 @@
 #include "NiPoint3.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
+#include "types/NiPick.h"
 
 // @f4 0x141bdb810  gamebryo/corelibs/nicollision/NiPick.cpp:26
 namespace ns_NiPick_ctor {
@@ -103,10 +104,10 @@ public:
 NiPick::NiPick(unsigned int uiResultsInitialSize, unsigned int uiResultsGrowBy)
     : m_pickResults(uiResultsInitialSize, uiResultsGrowBy)
 {
-    m_ePickType = 0;
-    m_eSortType = 0;
-    m_eIntersectType = 1;
-    m_eCoordinateType = 1;
+    m_ePickType = ::NiPick::FIND_ALL;
+    m_eSortType = ::NiPick::SORT;
+    m_eIntersectType = ::NiPick::TRIANGLE_INTERSECT;
+    m_eCoordinateType = ::NiPick::WORLD_COORDINATES;
     m_bFrontOnly = true;
     m_bObserveAppCullFlag = false;
 

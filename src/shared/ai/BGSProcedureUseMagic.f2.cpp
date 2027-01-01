@@ -1,6 +1,7 @@
 // Functions of shared/ai/BGSProcedureUseMagic in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <math.h>
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14070d8a0  shared/ai/BGSProcedureUseMagic.cpp:617
 // A point (NiPoint3).
@@ -260,7 +261,7 @@ inline bool D8A0Bit(uint32_t value, int bit)
 // The reference as an actor (form type 0x41), or NULL.
 inline Actor* D8A0AsActor(Actor* ref)
 {
-    return ref->cFormType == 0x41 ? ref : NULL;
+    return ref->cFormType == ACHR_ID ? ref : NULL;
 }
 
 // Wraps an angle difference into [-pi, pi].

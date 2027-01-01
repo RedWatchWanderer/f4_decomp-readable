@@ -9,6 +9,7 @@
 #include "shared/ThreadData.h"
 #include "shared/hkObj.h"
 #include "types/hkGeometry.h"
+#include "enums/hkDisplayGeometryType.h"
 
 // @f4 0x141aa9820  Havok/common/visualize/shape/hkDisplayCone.cpp:21
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -106,7 +107,7 @@ public:
 hkDisplayCone::hkDisplayCone()
 {
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
-    m_type = (uint32_t)0x4;
+    m_type = (uint32_t)HK_DISPLAY_CONE;
     m_geometry = 0;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;

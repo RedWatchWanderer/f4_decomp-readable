@@ -12,6 +12,9 @@
 #include "types/BGSLocation.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/ExtraDataList.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PROCESS_TYPE.h"
+#include "enums/SIT_SLEEP_STATE.h"
 
 // @f4 0x14071bb70  shared/ai/Package.cpp:6568
 namespace ns_TESPackage_IsActorAtSecondLocation {
@@ -125,7 +128,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
     Actor *actor = apMobileObject->formType == 65 ? apMobileObject : 0;
     PackageLocation *loc = TESPackage_GetPackageSecondLocation(this);
     if (!loc) return true;
-    if (PackageLocation_GetLocType(loc)==3 && !Actor_HasEditorLocation(apPackageowner)) return true;
+    if (PackageLocation_GetLocType(loc)==PLT_EDITORLOC && !Actor_HasEditorLocation(apPackageowner)) return true;
     TESWorldSpace *world = TESPackage_GetSecondLocationWorld(this,apPackageowner);
     TESObjectCELL *cell = TESPackage_GetSecondLocationCell(this,apPackageowner);
     if (cell && !(cell->flags & 1)) cell=0;
@@ -156,7 +159,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
                 radius=20;
                 fixedRadius=true;
             } else if (Actor *target=ref->formType==65 ? static_cast<Actor *>(ref) : 0) {
-                if (target->state.GetSitSleepState()==7) {
+                if (target->state.GetSitSleepState()==SIT_SLEEP_IS_SLEEPING) {
                     radius=90;
                     fixedRadius=true;
                 } else radius=static_cast<int>(TESObjectREFR_GetModelBoundSize(ref))+20;
@@ -169,7 +172,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor *apMobileObject, Actor *apPackage
                 }
                 if (radius<0) radius=0;
             }
-        } else if (PackageLocation_GetLocType(loc)==3) { radius=10; fixedRadius=true; }
+        } else if (PackageLocation_GetLocType(loc)==PLT_EDITORLOC) { radius=10; fixedRadius=true; }
     }
     float distance=radius ? static_cast<float>(radius) : fAIDistanceRadiusMinLocation_uValue_str;
     bool result=false;
@@ -555,7 +558,7 @@ bool TESPackage::IsActorAtRefTarget(Actor* apMobileObject, int aiExtraRadius)
     SIT_SLEEP_STATE esitSleepState = pActor->GetSitSleepState();
     if (sptargref->IsFurniture() && apMobileObject->pCurrentProcess) {
         // Furniture is reached within 10 units; at process level 0 the point is the furniture's entry position.
-        if (apMobileObject->Actor_GetProcessLevel() == 0)
+        if (apMobileObject->Actor_GetProcessLevel() == PROCESS_TYPE_HIGH)
             targloc = apMobileObject->pCurrentProcess->AIProcess_GetFurnitureEntryPosition();
         iRadius = 10;
         bExactRadius = true;

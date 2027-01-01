@@ -26,6 +26,7 @@
 #include "types/HUDCompassDirectionMarker.h"
 #include "types/HUDModeInitParams.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x140a1be10  game/interface/hud/HUDCompass.cpp:123
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -221,7 +222,7 @@ public:
       pObjectInterface->ObjectRelease(this, mValue);
       pObjectInterface = 0;
     }
-    Type = 0;
+    Type = ::Scaleform::GFx::Value::VT_Undefined;
   }
 };
 } // namespace GFx

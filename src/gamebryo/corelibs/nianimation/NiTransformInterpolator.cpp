@@ -684,7 +684,7 @@ uint32_t NiTransformInterpolator::GetKeyContent(uint16_t usChannel) const
         return NiAnimationKey::POSKEY;
     if (usChannel == 1)
         return NiAnimationKey::ROTKEY;
-    return usChannel == 2 ? 0 : 6;
+    return usChannel == 2 ? NiAnimationKey::FLOATKEY : NiAnimationKey::NUMKEYCONTENTS;
 }
 }   // namespace ns_NiTransformInterpolator_GetKeyContent
 

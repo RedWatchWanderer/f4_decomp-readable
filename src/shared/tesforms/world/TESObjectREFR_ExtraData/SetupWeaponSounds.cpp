@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSTArray.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 void* operator new(size_t) throw();
 void operator delete(void*) throw();
@@ -109,7 +110,7 @@ ExtraRefWeaponSounds* SetupWeaponSounds(TESObjectREFR& arRef) {
         BSScrapArray<const BGSKeyword*> soundKeywords;
         static_cast<TESObjectWEAP*>(pobj)->CollectSoundKeywords(soundKeywords, reinterpret_cast<const TESObjectWEAP::InstanceData*>(instanceData));
         if (BGSAudio::KeywordListToSoundData(soundKeywords, pmapping)) {
-            BSExtraData* extra = arRef.spExtraList.ptr->GetExtraData(0xd2);
+            BSExtraData* extra = arRef.spExtraList.ptr->GetExtraData(EXTRA_REF_WEAPON_SOUNDS);
             if (extra == 0) {
                 result = new ExtraRefWeaponSounds(*pmapping);
                 arRef.spExtraList.ptr->AddExtra(result);
@@ -118,7 +119,7 @@ ExtraRefWeaponSounds* SetupWeaponSounds(TESObjectREFR& arRef) {
                 result->soundKeywords = pmapping;
             }
         } else {
-            arRef.spExtraList.ptr->RemoveExtra(0xd2);
+            arRef.spExtraList.ptr->RemoveExtra(EXTRA_REF_WEAPON_SOUNDS);
         }
     }
     return result;

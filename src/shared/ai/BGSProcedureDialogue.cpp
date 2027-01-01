@@ -638,7 +638,7 @@ class BGSTopicSubtypeUnion {
 public:
   unsigned eMode, eGeneralTopicSubtype;
   bool IsForceGreet() const {
-    return eMode == 1 && eGeneralTopicSubtype == 0x58;
+    return eMode == ::BGSTopicSubtypeUnion::TOPIC_MODE_GENERAL && eGeneralTopicSubtype == 0x58;
   }
   TESTopicInfo *GetTopicInfo(TESObjectREFR *, TESObjectREFR *, bool &) const;
 };

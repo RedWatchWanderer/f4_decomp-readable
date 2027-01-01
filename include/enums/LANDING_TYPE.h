@@ -1,0 +1,10 @@
+// LANDING_TYPE
+// src: PC_PDB_2019
+#pragma once
+
+enum LANDING_TYPE
+{
+    LANDING_TYPE_DEFAULT,
+    LANDING_TYPE_HASTY,
+    LANDING_TYPE_CRASH,
+};

@@ -24,6 +24,7 @@
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
 #include "types/BSFixedStringCS.h"
+#include "enums/BGSCharacterTint.h"
 
 // @f4 0x140cab620  game/misc/ChargenUtils.cpp:1991
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -298,8 +299,8 @@ public:
     bool IsFaceExtra() const
     {
         switch (eSlot) {
-        case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14: case 15:
-        case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24:
+        case 7: case ::BGSCharacterTint::Slot_CheekColor: case ::BGSCharacterTint::Slot_Eyeliner: case ::BGSCharacterTint::Slot_EyeSocketUpper: case ::BGSCharacterTint::Slot_EyeSocketLower: case ::BGSCharacterTint::Slot_SkinTone: case ::BGSCharacterTint::Slot_Paint: case ::BGSCharacterTint::Slot_Laugh_Lines: case ::BGSCharacterTint::Slot_Cheek_Color_Lower:
+        case ::BGSCharacterTint::Slot_Nose: case ::BGSCharacterTint::Slot_Chin: case ::BGSCharacterTint::Slot_Neck: case ::BGSCharacterTint::Slot_Forehead: case ::BGSCharacterTint::Slot_Dirt: case 21: case ::BGSCharacterTint::Slot_FaceDetail: case ::BGSCharacterTint::Slot_Brow: case ::BGSCharacterTint::Slot_Wrinkles:
             return true;
         default:
             return false;

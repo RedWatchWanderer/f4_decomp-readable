@@ -31,6 +31,7 @@
 #include "shared/IAIWorldLocation.h"
 #include "enums/BSContainer.h"
 #include "enums/FLY_STATE.h"
+#include "enums/PROCESS_TYPE.h"
 
 // @f4 0x1406ea100  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -515,12 +516,12 @@ void BGSProcedureOrbit::Process(BGSProcessContext& arContext)
     {
         switch (Actor_GetProcessLevel(ractor))
         {
-        case 0:
-        case 1:
+        case PROCESS_TYPE_HIGH:
+        case PROCESS_TYPE_MIDDLE_HIGH:
             BGSProcedureOrbit_ProcessHigh(this, arContext);
             break;
-        case 2:
-        case 3:
+        case PROCESS_TYPE_MIDDLE_LOW:
+        case PROCESS_TYPE_LOW:
             BGSProcedureOrbit_ProcessLow(this, arContext);
             break;
         }

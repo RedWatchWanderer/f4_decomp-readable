@@ -2611,7 +2611,7 @@ void BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived();
 int BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_ProcessEvent()
 {
     BSTValueEventSink_VATSForcedEnemyHealthPercentEvent_OnEventReceived();
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140a5f6c0  bscore/BSTValueEvent.h:437

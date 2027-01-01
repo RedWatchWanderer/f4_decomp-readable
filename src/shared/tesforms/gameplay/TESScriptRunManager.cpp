@@ -20,6 +20,8 @@
 #include "types/ExpressionOperand.h"
 #include "types/SCRIPT_FUNCTION.h"
 #include "types/ScriptRunner.h"
+#include "enums/EXPRESSION_ERROR.h"
+#include "enums/SCRIPT_ERROR.h"
 
 // @f4 0x140556530  shared/tesforms/gameplay/TESScriptRunManager.cpp:227
 namespace ns_ScriptRunner_InitActionList {
@@ -830,9 +832,9 @@ public:
     uint8_t pad5D[3];
 
     ScriptRunner() {
-        m_expError = 0;
+        m_expError = ERROR_EXPRESSION_NOERROR;
         m_ifNested = 0;
-        m_error = 0;
+        m_error = ERROR_SCRIPT_NOERROR;
         memset(unk34, 0, sizeof(unk34));
         m_currentContainer = 0;
         m_currentObject = 0;

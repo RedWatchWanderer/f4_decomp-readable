@@ -245,7 +245,7 @@ bool CombatThreat_CheckValid(const CombatThreat* target, TESObjectREFR* apThreat
     if (apThreat != nullptr)
     {
         TESObjectCELL* inner = apThreat->pParentCell;
-        if (inner != nullptr && inner->cCellState == 8)
+        if (inner != nullptr && inner->cCellState == TESObjectCELL::CS_ATTACHED)
         {
             if (AITimer_fTimer < target->fEndTimeStamp)
                 return true;
@@ -336,7 +336,7 @@ bool CombatThreatMelee_CheckValid(const CombatThreatMelee* self, TESObjectREFR* 
             if (sub->m_b44 == 8)
             {
                 if (AITimer_fTimer < self->fEndTimeStamp)
-                    return Actor_IsStartingMeleeAttack(apThreat->cFormType == 0x41 ? apThreat : NULL);
+                    return Actor_IsStartingMeleeAttack(apThreat->cFormType == ACHR_ID ? apThreat : NULL);
             }
         }
     }

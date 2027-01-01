@@ -18,6 +18,7 @@
 #include "types/TESRace.h"
 #include "types/Perks.h"
 #include "types/BipedAnim.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
 
 // @f4 0x140bb77b0  game/interface/menus/ScopeMenu.cpp:376
 namespace ns_ScopeMenu_HandleEvent {
@@ -689,16 +690,16 @@ void ScopeMenu::HandleEvent(const ButtonEvent* apEvent)
         {
             if (pPlayer_2->unkE01 & 8)
             {
-                pPlayer_2->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(0x6b), false);
+                pPlayer_2->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND), false);
             }
         }
         else
         {
-            pPlayer_2->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(0x6a), false);
+            pPlayer_2->HeavyBreath(static_cast<DIALOGUE_SUBTYPE>(DST_MISC_BREATH_ENTER_BOW_ZOOM_SOUND), false);
         }
         int iSteady = (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f) ? 1 : 0;
         pPlayer_2->unkE01 = (pPlayer_2->unkE01 & ~8) | ((iSteady << 3) & 8);
-        const_cast<ButtonEvent*>(apEvent)->eHandled = 2;
+        const_cast<ButtonEvent*>(apEvent)->eHandled = InputEvent::HR_HANDLED_STOP;
     }
 }
 }   // namespace ns_ScopeMenu_HandleEvent

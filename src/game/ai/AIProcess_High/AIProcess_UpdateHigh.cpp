@@ -22,6 +22,9 @@
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 #include "enums/WEAPON_TYPE.h"
+#include "enums/PACK_LOC_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
+#include "enums/PTYPE.h"
 
 class BGSScene;
 class BGSSoundOutput;
@@ -436,7 +439,7 @@ static inline float GetGreetingTimer(const AIProcess* apProcess) {
 static inline unsigned int GetLastSpeakerBits(const MenuTopicManager* apManager) { return apManager->hLastSpeaker.iBits; }
 static inline TESObjectCELL* GetParentCell(const TESObjectREFR* apRef) { return apRef->pParentCell; }
 static inline bool IsHeadTracking(const Actor* apActor) { return apActor->bHeadTracking; }
-static inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0; }
+static inline Actor* AsActor(TESObjectREFR* apRef) { return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0; }
 static inline bool IsMount(const Actor* apActor) { return (apActor->uiFlags >> 1) & 1; }
 static inline bool IsActorFlagSet(const Actor* apActor, int aiBit) {
     return (*reinterpret_cast<const unsigned int*>(apActor->m_uFlags) >> aiBit) & 1;
@@ -819,7 +822,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(self->pHigh->hQueuedDialogueTarget, spact);
         if (spact && spact->pCurrentProcess) {
             TESPackage* ppack = spact->pCurrentProcess->CurrentPackage.pPackage;
-            if (ppack && ppack->PackData.cPackType == 0x1c) {
+            if (ppack && ppack->PackData.cPackType == PTYPE_IN_GAME_DIALOGUE) {
                 REFRVIRT(apActor)->PutCreatedPackage(ppack, false, true, false);
                 AIProcess_AddToCurrentProcedureIndex(self, 2);
             } else {
@@ -910,7 +913,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             TESPackage* pNewPackage = AIProcess_GetPackageThatIsRunning_2(self);
             if (pNewPackage) {
                 PackageTarget* pPackTarget = pNewPackage->pPackTarg;
-                if (pPackTarget && PackageTarget_GetTargType(pPackTarget) != 0 && PackageTarget_GetTargType(pPackTarget) != 3)
+                if (pPackTarget && PackageTarget_GetTargType(pPackTarget) != PTT_REFERENCE && PackageTarget_GetTargType(pPackTarget) != PTT_LINKEDREF)
                     self->iNumberItemsActivate = TESPackage_GetInitialTargetCount(pNewPackage);
             }
         }
@@ -921,10 +924,10 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         }
         if (!(self->pHigh && self->pHigh->pCommandPackage)) {
             if (self->pHigh->fAwarePlayerTimer >= 0.0f ||
-                (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) && AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)->PackData.cPackType == 1)) {
+                (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) && AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)->PackData.cPackType == PTYPE_FOLLOW)) {
                 if (self->pHigh->fAwarePlayerTimer <= 0.0f && !REFRVIRT(pPlayer_2)->IsTalking() &&
                     !(self->pHigh && self->pHigh->bDialoguewithPlayer) && AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) &&
-                    AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)->PackData.cPackType == 1) {
+                    AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)->PackData.cPackType == PTYPE_FOLLOW) {
                     self->pHigh->fAwarePlayerTimer = 0.0f;
                     AIProcess_ClearRunOncePackage(self, *apActor);
                     AIProcess_ClearActionHeadTrackTarget(self, apActor, true);
@@ -960,7 +963,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                    (peditorActorPack && IsModifiedFlagSet(peditorActorPack, 23)))) ||
                  AIProcess_GetAlert(self) || self->pHigh->bWeaponAlertDrawn || self->pHigh->bFistsDrawn)) {
                 if (eSitSleepState == 0) {
-                    if (pRunningPackage && pRunningPackage->PackData.cPackType == 0x1c && apActor == sptarget) {
+                    if (pRunningPackage && pRunningPackage->PackData.cPackType == PTYPE_IN_GAME_DIALOGUE && apActor == sptarget) {
                         if (peditorActorPack && IsModifiedFlagSet(peditorActorPack, 23)) {
                             BSScrapArray<EquippedItem> weaponArray;
                             AIProcess_ForEachEquippedItem_lambda_953a2414(self, 0x2b, &weaponArray);
@@ -1025,7 +1028,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                             pLocRef = sploc;
                         if (pLocRef &&
                             (pLocRef->data.pObjectReference->IsHeadingMarker() ||
-                             PackageLocation_GetLocType(pPackage->pPackLoc) == 3) &&
+                             PackageLocation_GetLocType(pPackage->pPackLoc) == PLT_EDITORLOC) &&
                             !Actor_DidPathingFail(apActor) && eSitSleepState == 0 &&
                             fabsf(pLocRef->data.Angle.z - apActor->data.Angle.z) > DEG_1_AIProcess_High)
                             Actor_RequestRotate(apActor, pLocRef->data.Angle.z, DEG_TO_RAD_AIProcess_High * fHeadingMarkerAngleTolerance_uValue_str);
@@ -1117,7 +1120,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                         if (!sptarget) {
                             AIProcess_SetTargetForPackage(self, apActor);
                             AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
-                        } else if (pPackage->PackData.cPackType == 1) {
+                        } else if (pPackage->PackData.cPackType == PTYPE_FOLLOW) {
                             const TESFollowPackageData* pFollowData = TESPackage_GetFollowPackageData(pPackage);
                             if (pPackage->ePROCEDURE_TYPE == PACKAGE_PROCEDURE_AMBUSH_FOLLOW && TESPackage_GetPackageSecondLocation(pPackage)) {
                                 if (TESPackage_IsTargetAtSecondLocation(pPackage, apActor, pFollowData->fTriggerRadius))
@@ -1131,12 +1134,12 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                                 TESPackage_SetNeverRun(pPackage, sptarget, true);
                                 return;
                             }
-                            if (pPackage->PackData.cPackType == 0xf) {
+                            if (pPackage->PackData.cPackType == PTYPE_DIALOGUE) {
                                 AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                                 return;
                             }
-                            if (pPackage->PackData.cPackType != 0x1c && !((pPackage->PackData.iPackFlags >> 16) & 1)) {
-                                if (Actor_GetCurrentPackage(apActor)->PackData.cPackType == 1) {
+                            if (pPackage->PackData.cPackType != PTYPE_IN_GAME_DIALOGUE && !((pPackage->PackData.iPackFlags >> 16) & 1)) {
+                                if (Actor_GetCurrentPackage(apActor)->PackData.cPackType == PTYPE_FOLLOW) {
                                     if (IsFartherThan(apActor, sptarget,
                                                       static_cast<float>(PackageTarget_GetTargValue(pPackage->pPackTarg))))
                                         AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
@@ -1265,7 +1268,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                         AIProcess_AddToProcedureIndexRunning(self, apActor, -3);
                         return;
                     }
-                    if (pPackage->PackData.cPackType == 3 || pPackage->PackData.cPackType == 4) {
+                    if (pPackage->PackData.cPackType == PTYPE_EAT || pPackage->PackData.cPackType == PTYPE_SLEEP) {
                         AIProcess_AddToProcedureIndexRunning(self, apActor, -1);
                         return;
                     }

@@ -63,7 +63,7 @@ struct KeywordMethods {
   bool (*HasKeyword)(IKeywordFormBase *, const BGSKeyword *, const void *);
 };
 static inline bool IsLivingActor(TESObjectREFR *picked) {
-  TESObjectREFR *actor = picked->cFormType == 65 ? picked : 0;
+  TESObjectREFR *actor = picked->cFormType == ACHR_ID ? picked : 0;
   return actor && !(*reinterpret_cast<ReferenceMethods **>(picked))->IsDead(picked, false);
 }
 static inline bool HasKeyword(TESObjectREFR *picked, const BGSKeyword *keyword) {

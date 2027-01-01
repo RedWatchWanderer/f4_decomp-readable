@@ -45,6 +45,7 @@
 #include "types/ExtraTimeLeft.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/TESFullName.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x14125a720  game/interface/menus/Console.cpp:729
 #pragma push_macro("SF_INLINE")
@@ -382,7 +383,7 @@ Console::Console(const UIMessage&) : pRumbleLock(0), bMinimized(false)
         uiMenuFlags |= 0x887;
         BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "Console", "root1.AnimHolder_mc.Menu_mc", Scaleform::GFx::Movie::kNoScale, 0.0f);
         ucDepthPriority = 19;
-        eInputContext = 6;
+        eInputContext = UserEvents::ICI_CONSOLE;
     }
     Console_bCreated = true;
 }

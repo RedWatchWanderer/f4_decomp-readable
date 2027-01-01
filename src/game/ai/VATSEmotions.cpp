@@ -15,6 +15,7 @@
 #include "shared/RegistryKey.h"
 #include "MemoryManager.h"
 #include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x1409dd170  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -480,7 +481,7 @@ int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
             }
         }
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x142a748a0  bsmain/bspointerhandlemanager.h:615

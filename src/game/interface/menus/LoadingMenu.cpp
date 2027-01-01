@@ -40,6 +40,7 @@
 #include "types/ImageSpaceManager.h"
 #include "types/GameMenuBase.h"
 #include "enums/BSGraphics.h"
+#include "enums/BSContainer.h"
 
 // @f4 0x1412965f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
@@ -1588,7 +1589,7 @@ int CollectGoodLoadingScreensFunctor_operator_call(void* context, void* item);
 void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 {    PointerArray& list = lists[aeType];
     for (void* item : list) {
-        if (item != nullptr && CollectGoodLoadingScreensFunctor_operator_call(arFunc, item) == 0) {
+        if (item != nullptr && CollectGoodLoadingScreensFunctor_operator_call(arFunc, item) == BSContainer::Stop) {
             break;
         }
     }

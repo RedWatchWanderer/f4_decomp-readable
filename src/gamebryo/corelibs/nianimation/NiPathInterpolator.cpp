@@ -1455,7 +1455,7 @@ NiPoint3 NiPathInterpolator::GenPathInterp(int iI1, int iI2, float fNormTime)
         ucSize = pkPathData->m_ucKeySize;
         pkKeys = pkPathData->m_pkKeys;
     } else {
-        ePathType = 0;
+        ePathType = NiAnimationKey::NOINTERP;
         ucSize = 0;
     }
 

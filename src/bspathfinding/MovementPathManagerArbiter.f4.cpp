@@ -19,6 +19,7 @@
 #include "BSFixedString.h"
 #include "IMovementInterface.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "types/MovementPathManagerArbiter.h"
 
 // @f4 0x1424ff5d0  bspathfinding/MovementPathManagerArbiter.cpp:462
 namespace ns_MovementPathManagerArbiter_SetGoal {
@@ -129,16 +130,16 @@ bool MovementPathManagerArbiter::SetGoal(const RequestPtr& aspRequest) {
         pDataTracker->SetGoal(aspRequest);
         spPath = 0;
         switch (eState) {
-        case 1:
+        case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_BUILDING_PATH:
             spMessageQueue = new BSActorPathingMessageQueue;
-        case 2:
+        case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_PROCESSING_PATH:
             if (spRequest.pPtr && spRequest.pPtr->IsStaticPath())
                 SetStaticPathState(false);
-        case 0:
-        case 3:
+        case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_IDLE:
+        case ::MovementPathManagerArbiter::PATH_MANAGER_STATE_COMPLETE:
             spRequest = aspRequest.pPtr;
             SetCurrentRequest(spRequest);
-            eState = 1;
+            eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_BUILDING_PATH;
             if (!(BSPathManager_QInstance_local_static_guard & 1)) {
                 BSPathManager_QInstance_local_static_guard |= 1;
                 BSPathManager_ctor(&BSPathManager_QInstance_instance);
@@ -724,7 +725,7 @@ public:
 void MovementPathManagerArbiter::SetPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspPath, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest)
 {
     BSAutoWriteLock lock(&Lock);
-    if (eState == 1)
+    if (eState == ::MovementPathManagerArbiter::PATH_MANAGER_STATE_BUILDING_PATH)
     {
         BSActorPathingMessageQueue* pNew = new BSActorPathingMessageQueue;
         BSActorPathingMessageQueue* pOld = spMessageQueue.pPtr;
@@ -1021,7 +1022,7 @@ void MovementPathManagerArbiter::SetCurrentPath(const BSTSmartPointer<BSPathingS
 {
     spPath = aspNewPath;
     pDataTracker->SetCurrentPath(spRequest, aspNewPath);
-    eState = 2;
+    eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_PROCESSING_PATH;
     const unsigned int uiCount = pAgentsA.uiSize;
     for (unsigned int i = 0; i < uiCount; ++i)
         pAgentsA.pBuffer[i]->SetCurrentPath(spRequest, spPath);
@@ -1376,9 +1377,9 @@ void MovementPathManagerArbiter::ClearPath(bool abSendFailureMessage) {
       pAgentsA[i]->ClearPath();
     BSTSmartPointer<BSPathingSolution> spprevPath(spPath);
     spPath = 0;
-    if (eState == 1)
+    if (eState == ::MovementPathManagerArbiter::PATH_MANAGER_STATE_BUILDING_PATH)
       spMessageQueue = new BSActorPathingMessageQueue();
-    eState = 0;
+    eState = ::MovementPathManagerArbiter::PATH_MANAGER_STATE_IDLE;
     if (pRegisterInterface) {
       IMovementMessageInterface *receiver = pRegisterInterface->GetInterface(IMovementMessageInterface_TypeString);
       if (receiver && spRequest.pObject) {

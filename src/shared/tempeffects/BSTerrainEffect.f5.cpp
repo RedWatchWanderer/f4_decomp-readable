@@ -9,6 +9,7 @@
 #include "BSTArray_inst.h"
 #include "types/NiCamera.h"
 #include "types/NiControllerSequence.h"
+#include "enums/BIPED_PART.h"
 
 // @f4 0x14073aee0  shared/tempeffects/BSTerrainEffect.cpp:245
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
@@ -159,7 +160,7 @@ void BSTerrainEffect::BeginEffect()
         if (p3D && 4 < p3D->m_usESize)
             pcellEffectNode = (NiNode*)p3D->m_pChildren[4];
         if (spPhysWorld && pcellEffectNode) {
-            TaskQueueInterface_pInstance->QueueHavokAdd(spModel, spPhysWorld, 0, (BIPED_PART)0x20);
+            TaskQueueInterface_pInstance->QueueHavokAdd(spModel, spPhysWorld, 0, (BIPED_PART)NUMFILTERPARTS);
             TaskQueueInterface_pInstance->QueueNodeAttach(spModel, pcellEffectNode, true, false);
             {
                 InstallPhysHandlerFunctor physInstaller(spPhysWorld, uiPhysGroup);

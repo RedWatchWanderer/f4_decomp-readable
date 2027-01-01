@@ -4,6 +4,7 @@
 #include <string.h>
 #include <emmintrin.h>
 #include "enums/Scaleform_Render_RBGenericImpl.h"
+#include "enums/Scaleform_Render_RBGenericImpl_RenderBufferManager_ReserveSpaceResult.h"
 
 // @f4 0x14233cc70  Scaleform/render/Render_BufferGeneric.cpp:89
 namespace ns_Scaleform_Render_RBGenericImpl_RenderBufferManager_ctor {
@@ -2427,7 +2428,7 @@ uint32_t Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace(uint8_t
     uint8_t *findMatch;
 
     if ((*(uint64_t *)(self + 0x28) != 0) && (requestSize > *(uint64_t *)(self + 0x28))) {
-        return 2;
+        return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Fail;
     }
     findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_LRU,size,type,format);
     *pdata = findMatch;
@@ -2440,31 +2441,31 @@ uint32_t Scaleform_Render_RBGenericImpl_RenderBufferManager_reserveSpace(uint8_t
                 findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_LRU,size,type,format);
                 *pdata = findMatch;
                 if (findMatch != (uint8_t *)0x0) {
-                    return 0;
+                    return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                 }
                 v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_LRU,requestSize);
                 if ((!v1) && (v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_Reuse_ThisFrame,requestSize), !v1)) {
                     findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_PrevFrame,size,type,format);
                     *pdata = findMatch;
                     if (findMatch != (uint8_t *)0x0) {
-                        return 0;
+                        return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                     }
                     v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_PrevFrame,requestSize);
                     if (!v1) {
                         findMatch = Scaleform_Render_RBGenericImpl_RenderBufferManager_findMatch(self,Scaleform::Render::RBGenericImpl::RBCL_ThisFrame,size,type,format);
                         *pdata = findMatch;
                         if (findMatch != (uint8_t *)0x0) {
-                            return 0;
+                            return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
                         }
                         v1 = Scaleform_Render_RBGenericImpl_RenderBufferManager_evictUntilAvailable(self,Scaleform::Render::RBGenericImpl::RBCL_ThisFrame,requestSize);
                         if (((!v1) && (*(uint64_t *)(self + 0x28) != 0)) && (*(int64_t *)(self + 0x30) + requestSize > *(uint64_t *)(self + 0x28))) {
-                            return 2;
+                            return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Fail;
                         }
                     }
                 }
             }
-            return 1;
+            return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Alloc;
         }
     }
-    return 0;
+    return Scaleform::Render::RBGenericImpl::RenderBufferManager_ReserveSpaceResult::RS_Match;
 }

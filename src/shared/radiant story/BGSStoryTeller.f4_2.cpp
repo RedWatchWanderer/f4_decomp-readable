@@ -435,7 +435,7 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
         dos.Functor.pKeyword = apKeyword;
     }
 
-    Actor* pActor = (apActor->cFormType == 0x41) ? static_cast<Actor*>(apActor) : 0;
+    Actor* pActor = (apActor->cFormType == ACHR_ID) ? static_cast<Actor*>(apActor) : 0;
     if (pActor && pActor->pCurrentProcess->pExclusiveQuest)
     {
         pActor->pCurrentProcess->pExclusiveQuest->GetAllMatchingInfos(dos.Functor);

@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "shared/Input.h"
+#include "enums/bnet_BNetServer.h"
 
 // @f4 0x14263f580
 struct OptionalCharPtr {
@@ -51,7 +52,7 @@ bnet::UgcUpdateReleaseNoteRequest::UgcUpdateReleaseNoteRequest(
     const void* user, const void* global, const char* contentId,
     const char* noteId, const char* note, OptionalCharPtr version, const void* callback)
     : UnwindBase(),
-      _bnet_HttpRequest_ctor_bnet_std(6, global, "/ugc-content/update-release-note", 2, callback, false)
+      _bnet_HttpRequest_ctor_bnet_std(bnet::Ugc, global, "/ugc-content/update-release-note", 2, callback, false)
 {
     __nop();
     *(void**)this = bnet_UgcUpdateReleaseNoteRequest_vftable;

@@ -57,6 +57,7 @@
 #include "enums/BSContainer.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
 #include "types/CombatNavmeshSearch.h"
+#include "enums/RAYCASTPATH_RESULT.h"
 
 // @f4 0x1411e2870  bsmain/BSModelDB.h:365
 namespace ns_CombatPathBuilder_lambda_3763db3e_ctor {
@@ -411,7 +412,7 @@ bool CombatRayCastPath::BuildPath(const BSPathingLocation& arStart, const BSPath
         }
     }
 
-    return eResult != 0;
+    return eResult != RCP_NONE;
 }
 }   // namespace ns_CombatRayCastPath_BuildPath_BSPathingLocation
 
@@ -574,7 +575,7 @@ bool CombatRayCastPath::BuildPath(BSPathingLocation const& arStart, void const* 
         BSTArray_CopyTo_BSNavmeshEdgeLocation(arEdgeArray, &request.alloc);
         CombatRayCastPath_BuildPath_BSRayCastPathRequest(this, &request);
     }
-    return eResult != 0;
+    return eResult != RCP_NONE;
 }
 }   // namespace ns_CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation
 
@@ -2645,10 +2646,10 @@ extern float fCombatPathingIncompletePathMinDistance_uValue_str;
 // src: PC_PDB_2019 0x1411e5dd0
 void CombatPathBuilderStandard::BuildDetailedPath() {
   if (spRequest->IsFlagSet(4) && BSPathManagerUtils::QIsTaskletThread()) {
-    eState = eState == 0 && BSPathManager::QInstance()->QueueHavokPathRequest(
+    eState = eState == ::CombatPathBuilder::NORMAL && BSPathManager::QInstance()->QueueHavokPathRequest(
                                 BSTSmartPointer<BSPathingRequest>(spRequest))
-                 ? 3
-                 : (spSearch && spSearch->eState == 1 ? 0 : 5);
+                 ? ::CombatPathBuilder::WAITING
+                 : (spSearch && spSearch->eState == ::CombatNavmeshSearch::FINISHED ? 0 : 5);
   } else {
     unsigned eResult = 2;
     NavmeshLock.Lock();
@@ -2666,7 +2667,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
             if (!(x * x + y * y + z * z > fCombatPathingIncompletePathMinDistance_uValue_str * fCombatPathingIncompletePathMinDistance_uValue_str)) goto finish;
           }
           eResult = 1;
-          spSearch->eState = 1;
+          spSearch->eState = ::CombatNavmeshSearch::FINISHED;
           RayCastPathArray[1].ClearPath();
         }
       } else if (eResult == 1 && spSolution->bRequestGoalUnused) {
@@ -2674,7 +2675,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
       }
     }
     finish:
-    eState = eState == 1 ? 3 : (eResult != 2 ? 0 : 5);
+    eState = eState == ::CombatPathBuilder::RESUMING ? ::CombatPathBuilder::WAITING : (eResult != 2 ? 0 : 5);
   }
 }
 }   // namespace ns_CombatPathBuilderStandard_BuildDetailedPath
@@ -3330,7 +3331,7 @@ void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, CombatPathBuilder* a
     BSTArrayHeapAllocator_ctor(&apThis->m1a8);
     BSTArrayBase_ctor(&apThis->m1b8);
     apThis->pAlternateGoalNode = 0;
-    apThis->eState = 0;
+    apThis->eState = ::CombatNavmeshSearch::NONE;
     return apThis;
 }
 }   // namespace ns_CombatNavmeshSearch_ctor

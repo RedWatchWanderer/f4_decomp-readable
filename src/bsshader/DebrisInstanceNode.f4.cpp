@@ -3,6 +3,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "types/NiRTTI.h"
+#include "enums/BSCRC32.h"
 
 // @f4 0x142834550  bsshader/DebrisInstanceNode.cpp:59
 struct DebrisInstanceNode;
@@ -242,12 +243,12 @@ NiPointer<DebrisInstanceNode> DebrisInstanceNode::Interpose(BSGeometry *geom) {
   UIPropCRC db;
   db.type = mat->GetType();
   if (textures) {
-    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[0], textures->GetTexturePath(0), 2, 0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[1], textures->GetTexturePath(1), 2, 0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[2], textures->GetTexturePath(2), 2, 0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[3], textures->GetTexturePath(7), 2, 0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[4], textures->GetTexturePath(4), 2, 0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[5], textures->GetTexturePath(2), 2, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[0], textures->GetTexturePath(0), BSCRC32::FORCE_CASE_UPPER, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[1], textures->GetTexturePath(1), BSCRC32::FORCE_CASE_UPPER, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[2], textures->GetTexturePath(2), BSCRC32::FORCE_CASE_UPPER, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[3], textures->GetTexturePath(7), BSCRC32::FORCE_CASE_UPPER, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[4], textures->GetTexturePath(4), BSCRC32::FORCE_CASE_UPPER, 0);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(db.crc[5], textures->GetTexturePath(2), BSCRC32::FORCE_CASE_UPPER, 0);
   } else {
     for (int i = 0; i < 6; i++)
       db.crc[i] = 0;

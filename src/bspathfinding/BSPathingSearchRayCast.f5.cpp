@@ -247,9 +247,9 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
     const float minimumRadius = 32.0f;
     aRetPath.eType = eType;
     fActorRadius = spRequest.pPtr->ActorAttributes.fRadius > minimumRadius ? spRequest.pPtr->ActorAttributes.fRadius : minimumRadius;
-    fMaxJump = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & 32) ? 80.0f : 0.0f;
-    fMaxStep = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & 8) ? fFloatMaxStepMultC * spRequest.pPtr->ActorAttributes.fFloatHeight : fMaxStep;
-    fMaxDrop = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & 8) ? fFloatMaxDropMultC * spRequest.pPtr->ActorAttributes.fFloatHeight : fMaxDrop;
+    fMaxJump = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & BSPathingActorAttributes::CAN_JUMP) ? 80.0f : 0.0f;
+    fMaxStep = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & BSPathingActorAttributes::CAN_FLOAT) ? fFloatMaxStepMultC * spRequest.pPtr->ActorAttributes.fFloatHeight : fMaxStep;
+    fMaxDrop = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & BSPathingActorAttributes::CAN_FLOAT) ? fFloatMaxDropMultC * spRequest.pPtr->ActorAttributes.fFloatHeight : fMaxDrop;
 
     switch (aRequest.eType) {
     case FromGoal:

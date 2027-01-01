@@ -2489,7 +2489,7 @@ uint32_t BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(Sc
 
 void BSFaceGenUtils_ApplyBlendedSkinTintToObject(SceneNode* ap3D)
 {
-    SceneTarget* pnpcSpouse = Actor_GetSex(pPlayer_2) == 0 ? PlayerSpouseFemale_pForm : PlayerSpouseMale_pForm;
+    SceneTarget* pnpcSpouse = Actor_GetSex(pPlayer_2) == SEX_MALE ? PlayerSpouseFemale_pForm : PlayerSpouseMale_pForm;
     if (pnpcSpouse)
     {
         Point3 projected;
@@ -4513,12 +4513,12 @@ extern "C" int32_t TESActorBase_GetSex(Npc* npc);
 // src: PC_PDB_2019 0x1406902e0 (<lambda_aa13ca36f8b140f2a04217d8eb9593e1>::operator())
 bool BSFaceGenUtils_lambda_aa13ca36_operator_call(Context* self, BGSHeadPart* apForm)
 {
-    if (apForm->eType == 2)
+    if (apForm->eType == ::BGSHeadPart::HeadPartEyes)
     {
         void* npcData = self->npc->unk1b8;
         if (BGSHeadPart_GetIsValidForRace(apForm, npcData))
         {
-            bool ok = (TESActorBase_GetSex(self->npc) == 0) ? ((static_cast<uint32_t>(apForm->cFlags) >> 2) & 1) == 0 : ((static_cast<uint32_t>(apForm->cFlags) >> 1) & 1) == 0;
+            bool ok = (TESActorBase_GetSex(self->npc) == SEX_MALE) ? ((static_cast<uint32_t>(apForm->cFlags) >> 2) & 1) == 0 : ((static_cast<uint32_t>(apForm->cFlags) >> 1) & 1) == 0;
             if (ok) {
                 void* recorded = (*self->record)->unk90;
                 if (apForm->pTextureSet == recorded)

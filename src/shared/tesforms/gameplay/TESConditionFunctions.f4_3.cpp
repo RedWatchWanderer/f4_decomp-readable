@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "types/ScrapHeap.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x1404d66a0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11106
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
@@ -85,7 +86,7 @@ public:
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return cFormType == 0x41 ? static_cast<Actor*>(this) : nullptr;
+    return cFormType == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // src: PC_PDB_2019 ProcessLists, f4decomp_symbols.json

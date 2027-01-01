@@ -18,6 +18,9 @@
 #include "shared/SavedContext.h"
 #include "shared/Scratch.h"
 #include "BSTArray_inst.h"
+#include "enums/BSScript_Stack_FreezeState.h"
+#include "enums/BSScript_Stack_StackType.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x142701ac0  bsscript/BSScriptStack.cpp:239
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -1425,7 +1428,7 @@ void BSScript::Stack::TranslateStackFrame(const BSScript::StackFrame& akFrame,
     kself.VarType.uData.eRawType = 0;
     BSScript_Variable_Assign(&kself, &akFrame.kSelf);
 
-    if (BSScript_TypeInfo_GetRawType(&kself.VarType) == 1) {
+    if (BSScript_TypeInfo_GetRawType(&kself.VarType) == ::BSScript::TypeInfo_RawType::OBJECT) {
         BSScript::Object* pSelf = BSScript_Variable_AsObjectReference(&kself)->pPtr;
         if (pSelf != nullptr)
             BSScript_Object_IncRef(pSelf);
@@ -1565,9 +1568,9 @@ const char* BSScript_StackFreezeStateToString(int aeState)
 {
 	const char* result = "<invalid freeze state>";
 	switch (aeState) {
-	case 0: result = "Unfrozen"; break;
-	case 1: result = "Freezing"; break;
-	case 2: result = "Frozen"; break;
+	case BSScript::Stack_FreezeState::FREEZE_UNFROZEN: result = "Unfrozen"; break;
+	case BSScript::Stack_FreezeState::FREEZE_FREEZING: result = "Freezing"; break;
+	case BSScript::Stack_FreezeState::FREEZE_FROZEN: result = "Frozen"; break;
 	}
 	return result;
 }
@@ -1583,13 +1586,13 @@ unsigned __int64 BSScript_StackTypeToString(unsigned int aeType)
 	unsigned __int64 uResult = sInvalidC;
 	switch (aeType)
 	{
-	case 0:
+	case BSScript::Stack_StackType::TYPE_NORMAL:
 		uResult = sNormalC;
 		break;
-	case 1:
+	case BSScript::Stack_StackType::TYPE_PROPERTY_INIT:
 		uResult = sPropInitC;
 		break;
-	case 2:
+	case BSScript::Stack_StackType::TYPE_INIT_EVENT:
 		uResult = sInitEventC;
 		break;
 	}

@@ -92,6 +92,8 @@
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/PipboyManager_LOWER_REASON.h"
 
 // @f4 0x140b176c0  game/interface/menus/ExamineMenu.cpp:531
 namespace ns_ExamineMenu_ctor_UIMessage {
@@ -2210,7 +2212,7 @@ void ExamineMenu_ShowInspectMenu(Source* ahOwner, void* ahItem, uint32_t aStackI
         InventoryInterface_Handle_operator_assign(&global->id, item);
         global->value = aStackID;
         InventoryInterface_Handle_dtor(item);
-        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, 3);
+        PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_INSPECT);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3046,7 +3048,7 @@ void ExamineMenu::ShowCurrent3D() {
   BGSInventoryItem *item = GetModdedItem();
   if (item) {
     TESBoundObject *pobj = GetSelectedObject();
-    if (pobj && pobj->cFormType == 0x1d) {
+    if (pobj && pobj->cFormType == ARMO_ID) {
       TESObjectARMO *armor = static_cast<TESObjectARMO *>(pobj);
       InstancePtr spcurrentExtra;
       const BGSObjectInstanceExtra *extra = GetInstanceExtra();
@@ -4698,7 +4700,7 @@ void* LocalFn(ExamineMenu* self) {
         ExtraDataList* inner = BGSInventoryItem_GetExtraDataAt(pp, 0);
         if (inner) {
             ScopedReadLock guard(&inner->lock20);
-            return BaseExtraList_GetExtraData(inner->sub8, 0x35);
+            return BaseExtraList_GetExtraData(inner->sub8, EXTRA_OBJECTINSTANCE);
         }
     }
     return 0;
@@ -4742,7 +4744,7 @@ public:
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
@@ -6636,7 +6638,7 @@ NiAVObject* ExamineMenu::GetCurrent3D() const
 {
     NiAVObject* pCurrent3D = 0;
     const TESBoundObject* pobj = ModdedInventoryItem.QObject();
-    if (pobj && pobj->cFormType == 29)  // armor: its 3D is the attach-point source model
+    if (pobj && pobj->cFormType == ARMO_ID)  // armor: its 3D is the attach-point source model
         pCurrent3D = BSResource::QAvailable(hattachPointSource3D) ? hattachPointSource3D->QData() : NiPointer<NiNode>();
     else
         pCurrent3D = _3DModelManager.GetModelAvailable() ? _3DModelManager.GetLastInventoryModel()->spModel : NiPointer<NiAVObject>();
@@ -7364,7 +7366,7 @@ void ExamineMenu::BuildWeaponScrappingArray() {
     ScrappableItemsMap.visit(search);
     if (found) {
       TESForm *form = TESForm_GetFormByNumericID(id);
-      if (form && form->cFormType == 0x8f) {
+      if (form && form->cFormType == COBJ_ID) {
         RecipeVisitor recipe = {addtolocalscrapfunc};
         BGSTypedFormValuePair_ForEachPair_lambda_c6aa9396(&recipe, static_cast<Recipe *>(form)->components);
       }
@@ -7381,7 +7383,7 @@ void ExamineMenu::BuildWeaponScrappingArray() {
     unsigned count = GamePlayFormulas::GetAdjustedScrapCount(
         *it->object, it->count, true, false);
     TESForm *obj = it->object->IsBoundObject() ? it->object : 0;
-    if (it->object->cFormType == 8 &&
+    if (it->object->cFormType == CMPO_ID &&
         static_cast<Component *>(it->object)->scrap)
       obj = static_cast<Component *>(it->object)->scrap;
     if (obj && count) {
@@ -9890,11 +9892,11 @@ static inline int FindKnownMod(AddLooseMod* context, InventoryEntry* entry)
 int ExamineMenu_lambda_b7609155_operator_call(AddLooseMod* context, InventoryEntry* entry)
 {
     TESObjectMISC* form = entry->form;
-    if (form && form->cFormType == 0x23 && (static_cast<uint8_t>(form->iFormFlags >> 7) & 1))
+    if (form && form->cFormType == MISC_ID && (static_cast<uint8_t>(form->iFormFlags >> 7) & 1))
     {
         Mod* pmod = TESObjectMISC_GetDefaultMod(form);
         void* slotPoint = context->menu->Slots()[context->menu->SlotIndex()].point;
-        if (BGSKeyword_GetTypedKeywordByIndex(2, pmod->AttachPoint()) == slotPoint)
+        if (BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, pmod->AttachPoint()) == slotPoint)
         {
             if (BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, context->menu->GetCurrentObj(), context->menu->GetItemExtraDataList()))
             {
@@ -10891,7 +10893,7 @@ namespace nsWorkbenchUtils
             TESForm* pOuterForm = (*iter).First;
             unsigned int uiCount = (*iter).Second;
             GiveSpareCountVisit kVisit(apRequiredItems, uiCount, spareChangeCounts);
-            if (pOuterForm->cFormType == 0x23)
+            if (pOuterForm->cFormType == MISC_ID)
             {
                 TESObjectMISC* pMisc = static_cast<TESObjectMISC*>(pOuterForm);
                 BGSTypedFormValuePair::ForEachPair(kVisit, pMisc->pComponentDataA);
@@ -10904,7 +10906,7 @@ namespace nsWorkbenchUtils
              iter != iterEnd; ++iter)
         {
             TESForm* pSpareForm = (*iter).First;
-            TESBoundObject* pItem = (pSpareForm && pSpareForm->cFormType == 0x8) ? static_cast<BGSComponent*>(pSpareForm)->GetScrapItem() : 0;
+            TESBoundObject* pItem = (pSpareForm && pSpareForm->cFormType == CMPO_ID) ? static_cast<BGSComponent*>(pSpareForm)->GetScrapItem() : 0;
             if (!pItem)
             {
                 if (pSpareForm)
@@ -13344,7 +13346,7 @@ template <>
 void BGSTypedKeywordValueArray<2>::ForEachKeyword<KeywordNodeClosure>(KeywordNodeClosure& aFunc) const
 {
 	for (unsigned int i = 0; i < uiSize; ++i)
-		aFunc(BGSKeyword_GetTypedKeywordByIndex(2, pArray[i].sIndex));
+		aFunc(BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, pArray[i].sIndex));
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -14677,8 +14679,8 @@ void ApplyChangesFunctor::WriteDataImpl(TESBoundObject&, BGSInventoryItem::Stack
         return;
 
     ExtraDataList* rextralist = arStack.spExtra.ptr;
-    rextralist->RemoveExtra(0x35);
-    rextralist->RemoveExtra(0xBA);
+    rextralist->RemoveExtra(EXTRA_OBJECTINSTANCE);
+    rextralist->RemoveExtra(EXTRA_INSTANCE_DATA);
 
     if (!pInstanceExtra)
         pInstanceExtra = new BGSObjectInstanceExtra;

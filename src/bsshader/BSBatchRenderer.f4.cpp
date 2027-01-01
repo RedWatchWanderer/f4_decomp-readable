@@ -8,6 +8,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "types/BSRenderPass.h"
+#include "enums/BATCHRENDERER_CREATION_MODE.h"
 
 // @f4 0x14287f4e0  bsshader/BSBatchRenderer.cpp:528
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -390,7 +391,7 @@ void BSBatchRenderer::GeometryGroup::RegisterPass(BSRenderPass* apRenderPass, bo
     }
     else {
         if (!pBatchRenderer)
-            pBatchRenderer = new BSBatchRenderer(100);
+            pBatchRenderer = new BSBatchRenderer(BRCM_NO_GROUPS);
         pBatchRenderer->bAutoClearPasses = abAutoClearPasses;
         pBatchRenderer->RegisterPassGeometryGroup(apRenderPass, GEOMETRY_GROUP_NONE, false);
     }

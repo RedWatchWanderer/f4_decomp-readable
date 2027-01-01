@@ -11,6 +11,7 @@
 #include "fields/TESRegionObject.h"
 #include "types/TESRegionObjectBase.h"
 #include "types/TESRegionObjectList.h"
+#include "enums/REGION_OBJECT_ID.h"
 
 // @f4 0x1402945a0  shared/regions/TESRegionObject.cpp:203
 namespace ns_TESRegionObject_AddToSaveArray {
@@ -533,14 +534,14 @@ TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apFor
         return NULL_FORM;
     if (apForm->IsDeleted())
         return DELETED;
-    if (apForm->cFormType != 0x17) {
+    if (apForm->cFormType != LTEX_ID) {
         if (!dynamic_cast<TESBoundObject*>(apForm))
             return NOT_BOUND_OBJECT;
         TESModel* pmodel = dynamic_cast<TESModel*>(apForm);
         if (!pmodel) {
-            if (apForm->cFormType != 0x12)
+            if (apForm->cFormType != SOUN_ID)
                 return NO_MODEL;
-        } else if (apForm->cFormType != 0x12) {
+        } else if (apForm->cFormType != SOUN_ID) {
             if (!pmodel->path.QLength())
                 return EMPTY_MODEL;
         }
@@ -676,7 +677,7 @@ public:
 
 uint32_t TESRegionObject::GetID() const
 {
-    return 0;
+    return REGION_OBJECT_OBJECT_ID;
 }
 
 // @f4 0x140295950  bscore/BSSimpleList.inl:80

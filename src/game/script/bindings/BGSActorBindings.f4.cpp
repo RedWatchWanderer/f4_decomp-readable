@@ -64,6 +64,8 @@
 #include "types/BGSBaseAlias.h"
 #include "types/ScrapHeap.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/HitData_Flag.h"
 
 // @f4 0x1413865c0  game/script/bindings/BGSActorBindings.cpp:151
 namespace ns_GameScript_PlayIdleAction {
@@ -1432,7 +1434,7 @@ namespace GameScript
         {
             bool bResult = false;
             if (arg1) {
-                if (arg1->cFormType != 0x19) {
+                if (arg1->cFormType != SPEL_ID) {
                     LogFormError(arg1, "Invalid parameter passed to HasSpell", apVM, auiStackID,
                                  BSScript::ErrorLogger::SEVERITY_ERROR);
                 } else {
@@ -2057,7 +2059,7 @@ namespace {
 void mem_Actor_EquipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, TESForm* arg1, bool arg2, bool arg3) {
     if (arg1) {
         if (arg1->IsBoundObject()) {
-            if (arg1->cFormType == 0x1d && !static_cast<TESObjectARMO*>(arg1)->UseArmor(apSelf->pRace))
+            if (arg1->cFormType == ARMO_ID && !static_cast<TESObjectARMO*>(arg1)->UseArmor(apSelf->pRace))
                 LogFormError(arg1, "armor cannot be equipped by the passed in actor's race", apVM, auiStackID, BSScript::ErrorLogger::kError);
             else
             {
@@ -2198,7 +2200,7 @@ void BSScript_IVirtualMachine_PostErrorToLogger_char_26(BSScript::IVirtualMachin
 void GameScript_mem_Actor_EquipSpell(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, SpellItem* arg1, uint32_t arg2) {
     if (arg1) {
         if (arg2 >= 3) {
-            BSScript_IVirtualMachine_PostErrorToLogger_char_26(apVM, "Casting source is invalid", auiStackID, 2);
+            BSScript_IVirtualMachine_PostErrorToLogger_char_26(apVM, "Casting source is invalid", auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
         } else {
             ActorEquipManager_EquipSpell_MagicSystem(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apSelf, arg1, arg2);
         }
@@ -2363,7 +2365,7 @@ SpellItem* GameScript_mem_Actor_GetEquippedSpell(BSScript::IVirtualMachine* apVM
         MagicItem* pselectedSpell = apSelf->pSelectedSpell[eSlot];
         if (pselectedSpell)
         {
-            if (pselectedSpell->cFormType == 0x19)
+            if (pselectedSpell->cFormType == SPEL_ID)
                 pSpell = reinterpret_cast<SpellItem*>(pselectedSpell);
         }
         else if (eSlot == Actor::kVoice)
@@ -3280,7 +3282,7 @@ void KillHelper(Actor* apSelf, Actor* apKiller, bool abSendEvent, BSScript::IVir
             BGSObjectInstance source(0, 0);
             HitData hitData;
             apSelf->avOwner.ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *pActorValue, apSelf->avOwner.GetActorValue(*pActorValue));
-            hitData.uiFlags |= 0x80;
+            hitData.uiFlags |= HitData_Flag::HD_EXPLODE_LIMB;
             hitData.iDamageLimb = 0;
             apSelf->DismemberLimbs(hitData, source, BGSBodyPartDefs::COD_NONE, false, false, false);
         }
@@ -5168,9 +5170,9 @@ void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine* apVM, unsigned int
         TESNPC* pplayer = pPlayer_2->GetNPC();
         Actor* pNonPlayer = 0;
         if (pSelfBase == pplayer)
-            pNonPlayer = arg1->cFormType == 0x41 ? arg1 : 0;
+            pNonPlayer = arg1->cFormType == ACHR_ID ? arg1 : 0;
         else if (pOtherBase == pplayer)
-            pNonPlayer = apSelf->cFormType == 0x41 ? apSelf : 0;
+            pNonPlayer = apSelf->cFormType == ACHR_ID ? apSelf : 0;
 
         if (pSelfBase && pOtherBase)
         {
@@ -5545,18 +5547,18 @@ void GameScript_mem_Actor_StartCombat(IVirtualMachine* apVM, uint32_t auiStackID
             BSString msg;
             BSStringT_char_1_DynamicMemoryManagementPol_Set(&msg, "Cannot start combat: ", 0);
             if (apSelf == TESObjectREFR_pPlayerRefr)
-                GameScript_LogFormError_TESForm(apSelf, "Actor is the player, cannot start combat", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(apSelf, "Actor is the player, cannot start combat", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
             else if (apSelf->IsDead(false))
-                GameScript_LogFormError_TESForm(apSelf, "Actor is dead, cannot start combat", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(apSelf, "Actor is dead, cannot start combat", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
             else if (arg1->IsDead(false))
-                GameScript_LogFormError_TESForm(arg1, "Actor is dead, cannot start combat", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(arg1, "Actor is dead, cannot start combat", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
             else if (!((ActorFields*)apSelf)->currentProcess)
-                GameScript_LogFormError_TESForm(apSelf, "Actor has no AI process, cannot start combat", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(apSelf, "Actor has no AI process, cannot start combat", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
             else
-                GameScript_LogFormError_TESForm(arg1, "Actor has no AI process, cannot start combat", apVM, auiStackID, 2);
+                GameScript_LogFormError_TESForm(arg1, "Actor has no AI process, cannot start combat", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
             FreeString(msg);
         } else if (Actor_IsinDialogue(apSelf) && arg1 != TESObjectREFR_pPlayerRefr) {
-            GameScript_LogFormError_TESForm(apSelf, "Actor is in a dialogue, cannot start combat", apVM, auiStackID, 2);
+            GameScript_LogFormError_TESForm(apSelf, "Actor is in a dialogue, cannot start combat", apVM, auiStackID, ::BSScript::ErrorLogger::ERR_ERROR);
         } else {
             TaskQueueInterface_QueueActorStartCombat(TaskQueueInterface_pInstance, apSelf, arg1, arg2);
         }
@@ -6107,7 +6109,7 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
 // src: PC_PDB_2019 0x14138bb60
 void mem_Actor_StartVampireFeed(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf, Actor* arg1)
 {
-    if (arg1 && (arg1->cFormType == 0x41 ? arg1 : 0))
+    if (arg1 && (arg1->cFormType == ACHR_ID ? arg1 : 0))
     {
         if (!arg1->IsDead(false) && arg1->pCurrentProcess)
         {

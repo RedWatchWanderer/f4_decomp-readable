@@ -574,7 +574,7 @@ bool IsSelectedValue(int aeType)
 {
     bool result = false;
     if (aeType > 0) {
-        if (aeType <= 4 || aeType == 6 || (unsigned int)(aeType - 8) <= 1) {
+        if (aeType <= 4 || aeType == BGSHeadPart::HeadPartEyebrows || (unsigned int)(aeType - 8) <= 1) {
             result = true;
         }
     }
@@ -587,7 +587,7 @@ bool IsSelectedValue(int aeType)
 unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
 {
     int uicursor = 0;
-    unsigned int eret = 10;
+    unsigned int eret = BGSHeadPart::HeadPartCount;
     int i = 0;
 
     do
@@ -602,7 +602,7 @@ unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
                 ++uicursor;
         }
         ++i;
-    } while (eret == 10);
+    } while (eret == BGSHeadPart::HeadPartCount);
 
     return eret;
 }

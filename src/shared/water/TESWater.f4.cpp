@@ -40,6 +40,7 @@
 #include "NiObjectNET.h"
 #include "types/BSWaterShaderMaterial.h"
 #include "types/BSTempEffect.h"
+#include "types/TESWaterObject.h"
 
 // @f4 0x1407db7b0  shared/water/TESWater.cpp:2540
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -203,7 +204,7 @@ TESWaterReflections::TESWaterReflections(const NiPlane& arPlane, BSWaterShaderMa
         if (BSTextureDB::Demand(apReflectionTexture, sptex, true, true, 0, false, false, true) == BSResource::RC_OK) {
             spWaterMaterial->spStaticReflectionMap = sptex;
             if (!spWaterMaterial->spStaticReflectionMap) {
-                uint32_t uiFlags = usFlags & ~2;
+                uint32_t uiFlags = usFlags & ~::TESWaterReflections::REFLECTION_FLAG_STATIC_CUBEMAP;
                 usFlags = uiFlags;
                 if (GetFlag(3))
                     usFlags = uiFlags | 0x400;
@@ -943,7 +944,7 @@ bool TESWaterReflections::Update()
                 BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetWaterVisible(bWaterVisible);
                 if (uiCurrentCubeMapFace >= 3)
                 {
-                    usFlags &= ~1;
+                    usFlags &= ~::TESWaterReflections::REFLECTION_FLAG_DIRTY;
                     uiCurrentCubeMapFace = 0;
                     fReflectionUpdateTimer = 0;
                     qsort(SortedCubeMapSideA, 6, sizeof(CubeMapSide), SortCubeMapSides);
@@ -962,7 +963,7 @@ bool TESWaterReflections::Update()
     }
     else
     {
-        usFlags &= 0xf7fe;
+        usFlags &= ~(::TESWaterReflections::REFLECTION_FLAG_DIRTY | ::TESWaterReflections::REFLECTION_FLAG_DONT_UPDATE);
         bActiveThisFrame = false;
     }
     return bActiveThisFrame;
@@ -1880,7 +1881,7 @@ bool TESWaterSystem::RemoveWater(NiAVObject* apWaterObj)
  {
   TESWaterObject* water=WaterObjects[index].m_pObject;
   if(water->spWaterObject.m_pObject!=apWaterObj)continue;
-  if(!(water->ucFlags&4))
+  if(!(water->ucFlags&::TESWaterObject::WATER_OBJECT_FLAG_NO_DISPLACEMENTS))
   {
    for(unsigned int i=0;i<WaterDisplacements.size;++i)
    {
@@ -1896,7 +1897,7 @@ bool TESWaterSystem::RemoveWater(NiAVObject* apWaterObj)
     }
    }
   }
-  if(!(water->ucFlags&2))
+  if(!(water->ucFlags&::TESWaterObject::WATER_OBJECT_FLAG_LOD))
   {
    for(unsigned int i=0;i<WaterReflections.size;++i)
    {

@@ -186,7 +186,7 @@ void hkxMeshSection::appendGeometry(hkGeometry &geometryInOut,
     for (int j = 0; j < count;) {
       hkGeometry::Triangle tri;
       switch (buf->m_indexType) {
-      case 1:
+      case ::hkxIndexBuffer::INDEX_TYPE_TRI_LIST:
         if (shortIndices) {
           tri.m_a = buf->m_indices16[j];
           tri.m_b = buf->m_indices16[j + 1];
@@ -198,7 +198,7 @@ void hkxMeshSection::appendGeometry(hkGeometry &geometryInOut,
         }
         j += 3;
         break;
-      case 2:
+      case ::hkxIndexBuffer::INDEX_TYPE_TRI_STRIP:
         if (j < 2) {
           ++j;
           continue;

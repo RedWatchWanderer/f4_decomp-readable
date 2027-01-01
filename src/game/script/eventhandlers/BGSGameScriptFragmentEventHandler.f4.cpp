@@ -19,6 +19,7 @@
 #include "types/TESScenePhaseEvent.h"
 #include "types/TESTopicInfoEvent.h"
 #include "types/TESPerkEntryRunEvent.h"
+#include "enums/TESSceneEvent_SceneEventType.h"
 
 // @f4 0x141307f50  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:262
 namespace ns_GameScript_FragmentEventHandler_ProcessEvent_TESPerkEntryRunEvent {
@@ -897,7 +898,7 @@ FragmentEventHandler::ProcessEvent(const TESSceneEvent &aEvt,
       pquest = static_cast<BGSScene *>(psceneForm)->pParentQuest;
   }
   BSFixedString objName, funcName, eventName;
-  if (aEvt.eType == 0) {
+  if (aEvt.eType == TESSceneEvent_SceneEventType::SCENE_BEGIN) {
     eventName = OnBeginEventC;
     rFragmentSystem.GetSceneBeginFragment(aEvt.uiSceneFormID, objName,
                                           funcName);
@@ -1252,7 +1253,7 @@ namespace BSScript
 // TESForm::As<Actor>() as the image inlines it (form type 0x41 = ACHR)
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 // BSScript::Internal::CreateVarFromValue<TESObjectREFR> / <Actor> (no decorated names in the shared symbol map)

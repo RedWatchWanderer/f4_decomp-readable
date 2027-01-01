@@ -384,7 +384,7 @@ void* CombatCoveredPath_ctor_Actor(CombatCoveredPath* apThis, Actor* apActor, ui
 {
     CombatPath_ctor(apThis, apActor, aParameters);
     apThis->vftable = CombatCoveredPath_vftable;
-    apThis->eInternalState = 0;
+    apThis->eInternalState = ::CombatPath::NONE;
     apThis->spCoveredPath = 0;
     apThis->spCoverLocation = 0;
     apThis->spCoverSearchResult = 0;
@@ -520,8 +520,8 @@ void CombatCoveredPath_Queue(CombatCoveredPath* request)
     if (request->eState - 5 > 1) {
         request->QueueRequest();
     }
-    CombatPath_SetState(request, 7);
-    request->eInternalState = 7;
+    CombatPath_SetState(request, CombatPath::QUEUED);
+    request->eInternalState = CombatPath::QUEUED;
 }
 }   // namespace ns_CombatCoveredPath_Queue
 
@@ -580,13 +580,13 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
     void* result;
     Object2* result2;
     void* result3;
-    if (apThis->eInternalState != 8)
+    if (apThis->eInternalState != CombatPath::BUILT)
     {
         if (((unsigned int)(apThis->eState - 5)) > 1)
         {
             result = apThis->QueueRequest();
         }
-        if (apThis->eState == 2)
+        if (apThis->eState == CombatPath::FOLLOWING)
         {
             result2 = apThis->GetRequest();
             if (!((((uint8_t)(result2->m144 >> 1) & 1)) == 0 || ((*(unsigned char*)&result2->m144) & 1) == 0))
@@ -598,7 +598,7 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
         value3 = 1;
         L_55: ;
         result3 = CombatPath_SetState(apThis, value3);
-        apThis->eInternalState = 7;
+        apThis->eInternalState = CombatPath::QUEUED;
         return;
     }
     CombatCoveredPath_BeginPath(apThis);
@@ -1624,17 +1624,17 @@ struct CombatCoveredPath
 // Advances the controller's state and drops the pending object.
 void CombatCoveredPath::CombatCoveredPath_BeginPath()
 {
-    if (eState == 7)
+    if (eState == ::CombatPath::QUEUED)
     {
-        CombatPath_SetState(8);
-        eInternalState = 8;
+        CombatPath_SetState(::CombatPath::BUILT);
+        eInternalState = ::CombatPath::BUILT;
         return;
     }
     CombatCoveredPath_LeaveCoverLocation();
     if (spCoveredPath && CombatCoveredPath_StartCoveredPath())
     {
-        CombatPath_SetState(2);
-        eInternalState = 2;
+        CombatPath_SetState(::CombatPath::FOLLOWING);
+        eInternalState = ::CombatPath::FOLLOWING;
     }
     else
     {
@@ -1715,23 +1715,23 @@ void CombatCoveredPath_Repath(CombatCoveredPath*);
 
 void CombatCoveredPath::RetryPath()
 {
-	if (eInternalState != 9)
+	if (eInternalState != CombatPath::REQUEUING)
 	{
 	unsigned char canRetryPath = CombatPath_CanRetryPath();
 	if (!(unsigned char)canRetryPath)
 	{
-	CombatPath_SetState(this, 6);
-	eInternalState = 6;
+	CombatPath_SetState(this, CombatPath::FAILED);
+	eInternalState = CombatPath::FAILED;
 	return;
 	}
 	}
-	if (eInternalState == 7)
+	if (eInternalState == CombatPath::QUEUED)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
-	unsigned int estate = (unsigned char)startRetryWaitTimer ? 9 : 6;
+	unsigned int estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142;
 	u142 = 6;
-	if ((estate) != 6)
+	if ((estate) != CombatPath::FAILED)
 	{
 	u142 = eState;
 	}
@@ -13809,7 +13809,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -14076,7 +14076,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -14329,7 +14329,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -14572,7 +14572,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -14815,7 +14815,7 @@ public:
             SphereQuery q(loc, fActorRadius);
             SphereLambda fn;
             fn.pSphere = &q;
-            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != 1) {
+            if (BSTArray_ForEach_lambda_2ebd2f63(spSearchArea->Shapes, fn) != BSContainer::Continue) {
                 return false;
             }
         }
@@ -15798,7 +15798,7 @@ void ModeOwner::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPathReques
 {
     switch (CurrentMode(this)) {
     case 1:
-        CombatPath_SetState(this, 6);
+        CombatPath_SetState(this, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(this);
@@ -15835,7 +15835,7 @@ void CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath_CombatPathReques
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -15872,7 +15872,7 @@ void CombatPathT_UpdateDestination_CombatCoveredPath_CombatPathRequestCovered_Co
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);
@@ -15909,7 +15909,7 @@ void CombatPathT_UpdateDestination_CombatPath_CombatPathRequestCovered(Obj* obj)
 {
     switch (GetMode(obj)) {
     case 1:
-        CombatPath_SetState(obj, 6);
+        CombatPath_SetState(obj, CombatPath::FAILED);
         break;
     case 2:
         CombatPath_Restart(obj);

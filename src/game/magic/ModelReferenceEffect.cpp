@@ -946,7 +946,7 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->m_size - uiposition, isizePosition);
         saveStream->AnimationStreamSaveGame::~AnimationStreamSaveGame();
     }
-    const uint32_t uisaveFlags = uiFlags & ~0x10;
+    const uint32_t uisaveFlags = uiFlags & ~::ModelReferenceEffect::ART_READY;
     apSaveGameBuffer->Write(uisaveFlags);
 }
 }   // namespace ns_ModelReferenceEffect_SaveGame
@@ -1318,7 +1318,7 @@ void ModelReferenceEffect::DetachImpl()
 
     if (spArtObject3D)
     {
-        if (uiFlags & 1)
+        if (uiFlags & ::ModelReferenceEffect::ATTACHED)
         {
             BGSAttachTechniques::DetachItem(HitEffectArtData);
             HitEffectArtData.Clear();

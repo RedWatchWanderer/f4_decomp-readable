@@ -14,6 +14,7 @@
 #include "types/NiCamera.h"
 #include "NiAVObject.h"
 #include "types/BaseExtraList.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // src: PC_PDB_2019 0x140430040
 
@@ -489,12 +490,12 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (BGSOpenCloseForm::IsOpenCloseForm(data.pObjectReference)) {
                     if (BGSOpenCloseForm_OpenStringSC == strlastFinishedSequence.c_str()) {
                         strlastFinishedSequence.Set(BGSOpenCloseForm_CloseStringSC.QString(), 0);
-                        if (data.pObjectReference->cFormType == 0x20)
+                        if (data.pObjectReference->cFormType == DOOR_ID)
                             BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(uiFormID, true);
                         fposition = -FLT_MAX;
                     } else if (BGSOpenCloseForm_CloseStringSC == strlastFinishedSequence.c_str()) {
                         strlastFinishedSequence.Set(BGSOpenCloseForm_OpenStringSC.QString(), 0);
-                        if (data.pObjectReference->cFormType == 0x20)
+                        if (data.pObjectReference->cFormType == DOOR_ID)
                             BSPrecomputedVisibility::DoorStateData::SetDoorIDOpen(uiFormID, false);
                         fposition = -FLT_MAX;
                     } else {
@@ -513,7 +514,7 @@ bool TESObjectREFR::LoadAnimation(BGSLoadFormBuffer* apLoadGameBuffer)
             BSExtraData* pdataA;
             {
                 BSAutoReadLock lock(&pList->kLock);
-                pdataA = pList->kExtraData.GetExtraData(0x10);
+                pdataA = pList->kExtraData.GetExtraData(EXTRA_HAVOKANIM);
             }
             if (pdataA) {
                 pdataA->fValue = 1.0f;

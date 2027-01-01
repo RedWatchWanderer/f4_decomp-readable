@@ -2812,7 +2812,7 @@ bool NiControllerManager::BlendFromPose(NiControllerSequence* pkSequence, float 
     bool flag;
     void* pkTempSequence;
 
-    if (pkSequence->m_eState != 0)
+    if (pkSequence->m_eState != NiControllerSequence::INACTIVE)
     {
         return false;
     }

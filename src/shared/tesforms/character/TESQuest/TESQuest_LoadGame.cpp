@@ -22,6 +22,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocationRefType.h"
 #include "enums/QUEST_OBJECTIVE_STATE.h"
+#include "types/QUEST_STAGE_DATA.h"
 
 // The engine routes every heap allocation through its memory manager.
 inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
@@ -479,13 +480,13 @@ public:
 class TESQuestStage
 {
 public:
-	bool IsDone() const { return (ucFlags & 1) != 0; }
+	bool IsDone() const { return (ucFlags & QUEST_STAGE_DATA::DONE) != 0; }
 	void SetDone(bool abDone)
 	{
 		if (abDone)
-			ucFlags |= 1;
+			ucFlags |= QUEST_STAGE_DATA::DONE;
 		else
-			ucFlags &= ~1;
+			ucFlags &= ~QUEST_STAGE_DATA::DONE;
 	}
 
 	uint64_t ListStageItemsA_pBuffer;

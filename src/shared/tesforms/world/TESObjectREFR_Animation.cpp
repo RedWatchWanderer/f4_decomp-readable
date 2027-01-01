@@ -54,6 +54,8 @@
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
 #include "types/BShkbAnimationGraph.h"
+#include "enums/BSEventNotifyControl.h"
+#include "enums/EXTRA_DATA_TYPE.h"
 
 // @f4 0x140430510  shared/tesforms/world/TESObjectREFR_Animation.cpp:728
 namespace ns_TESObjectREFR_PopulateGraphProjectsToLoad {
@@ -94,7 +96,7 @@ unsigned char TESObjectREFR_PopulateGraphProjectsToLoad(TESObjectREFR* apThis, u
 	TESBoundObject* pe02 = apThis->data_pObjectReference;
 	if (pe02)
 	{
-	if (pe02->cFormType != 0x2b)
+	if (pe02->cFormType != WEAP_ID)
 	{
 	if (!((unsigned char)(apThis->iFormFlags >> 0xe) & 1))
 	{
@@ -327,7 +329,7 @@ struct SubHolder
 int TESObjectREFR_ProcessEvent_BSActiveGraphIfInactiveEvent(SubHolder* self)
 {
     self->m_sub.m_pVtable->m_pRelease(&self->m_sub);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x1404305e0  shared/tesforms/world/TESObjectREFR_Animation.cpp:822
@@ -1221,7 +1223,7 @@ bool TESObjectREFR_SetAnimationGraphManagerImpl(TESObjectREFR* holder, const Gra
         ExtraDataList* extras = holder->pParentCell;
         ExtraDataWriteAccess access;
         access.Enter(extras->lock);
-        BaseExtraList_RemoveExtra_uchar(&extras->records, 0x10);
+        BaseExtraList_RemoveExtra_uchar(&extras->records, EXTRA_HAVOKANIM);
         access.Leave();
         return true;
     }

@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/BGSAimModel.h"
+#include "enums/HitData_Flag.h"
 
 class AIProcess;
 class Actor;
@@ -749,7 +750,7 @@ bool Actor::ShouldAttackKillActor(Actor* apTarget) {
                 }
             } else {
                 HitData hitData;
-                hitData.uiFlags |= 0x2000;
+                hitData.uiFlags |= HitData_Flag::HD_PREDICT_DAMAGE;
                 NiPointer<BGSAttackData> spattackData;
                 GetAttackDataMap().m_pObject->GetBestAttackData(spattackData);
                 hitData.SetAttackData(spattackData);

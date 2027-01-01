@@ -135,7 +135,7 @@ void AIProcess::ProcessUseIdleMarker_High(Actor *apActor, TESObjectREFR *apRef)
     } else if (!sptarget) {
         AIProcess_SetTargetForPackage(this, apActor);
         RefManager::GetSmartPointer(hTarget, sptarget);
-        if (!sptarget || !sptarget->pObjectReference || sptarget->pObjectReference->cFormType != 49)
+        if (!sptarget || !sptarget->pObjectReference || sptarget->pObjectReference->cFormType != IDLM_ID)
             goto done;
     }
     if (Actor_DidPathingFail(apActor)) {

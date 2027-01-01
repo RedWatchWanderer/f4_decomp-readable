@@ -44,6 +44,7 @@
 #include "TESForm.h"
 #include "shared/IBSTCreator.h"
 #include "types/BGSLoadFormBuffer.h"
+#include "types/PatrolActorPackageData.h"
 
 // @f4 0x1406ec780  shared/ai/BGSProcedurePatrol.cpp:567
 namespace ns_BGSProcedurePatrol_ProcessHigh {
@@ -793,7 +794,7 @@ void BGSProcedurePatrol::StartAtRefBehavior(BGSProcessContext& arContext) const
     AIProcess* pproc = rActor.pCurrentProcess;
     if (pproc) {
         rExecState.pPatrolData->fCurrentTimeAtReference = 0.0f;
-        rExecState.pPatrolData->eState = static_cast<PatrolActorPackageData::PATROL_STATE>(3);
+        rExecState.pPatrolData->eState = static_cast<PatrolActorPackageData::PATROL_STATE>(::PatrolActorPackageData::PATROL_STATE_AT_REF);
         rActor.ClearLookAtTarget();
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > href = rExecState.pPatrolData->GetCurrentReference();
         NiPointer<TESObjectREFR> spref;
@@ -1570,7 +1571,7 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
     if (bAtRef) {
         float fWaitTime = GetWaitTimeForPatrolPoint(*arContext.GetDataList(), spref);
         if (fWaitTime > 0.0f || rExecState.bAtPatrolPoint) {
-            if (spref->pObjectReference->cFormType == 0x31) {
+            if (spref->pObjectReference->cFormType == IDLM_ID) {
                 if (!rExecState.pIdleState) {
                     IProcedureTreeExecState* pNew = 0;
                     const ExecStateFactory::Entry* pEntry = BSTSingletonImplicit<ExecStateFactory>::QInstance().Find(BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes);

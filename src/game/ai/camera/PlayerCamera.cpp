@@ -63,6 +63,7 @@
 #include "enums/CameraStates.h"
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "BSHandleRefObject.h"
+#include "enums/PlayerCameraTransitionState_InterpolationType.h"
 
 // @f4 0x1412489b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerCamera_lambda_3917b636_operator_call {
@@ -376,15 +377,15 @@ uint32_t PlayerCamera_ProcessEvent_UserEventEnabledEvent(uint64_t self, uint64_t
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arEvent + 0x4);
     if ((value1 & 0x20) == 0) {
-        return 0;
+        return Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arEvent);
     if ((value2 & 0x20) != 0) {
-        return 0;
+        return Continue;
     }
     const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     PlayerCamera_StopAutoVanityMode(value3);
-    return 0;
+    return Continue;
 }
 
 // @f4 0x141249d40  game/ai/camera/PlayerCamera.cpp:479
@@ -3176,9 +3177,9 @@ void PlayerCamera::StopBleedoutMode(bool abWasKnockDown)
         BSTSmartPointer<TESCameraState> spLastSaved(PopState());
         PlayerCameraTransitionState* pTransition = (PlayerCameraTransitionState*)pCameraStates[5];
         if (!abWasKnockDown)
-            pTransition->SetTargets(spCurrentState, spLastSaved, iBleedoutTransitionMillis_G_uValue_str, 0);
+            pTransition->SetTargets(spCurrentState, spLastSaved, iBleedoutTransitionMillis_G_uValue_str, PlayerCameraTransitionState_InterpolationType::LINEAR);
         else
-            pTransition->SetTargets(spCurrentState, spLastSaved, 0, 0);
+            pTransition->SetTargets(spCurrentState, spLastSaved, 0, PlayerCameraTransitionState_InterpolationType::LINEAR);
         TESCamera_SetState(pTransition);
     }
     else

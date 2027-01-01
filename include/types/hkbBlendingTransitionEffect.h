@@ -18,6 +18,16 @@ class hkClass;
 class hkbBlendingTransitionEffect : public hkbTransitionEffect
 {
 public:
+    // src: PC_PDB_2019
+    enum FlagBits
+    {
+        FLAG_NONE,
+        FLAG_IGNORE_FROM_WORLD_FROM_MODEL,
+        FLAG_SYNC,
+        FLAG_IGNORE_TO_WORLD_FROM_MODEL = 4,
+        FLAG_IGNORE_TO_WORLD_FROM_MODEL_ROTATION = 8,
+    };
+
     virtual ~hkbBlendingTransitionEffect();
     virtual bool isSyncable(hkbBehaviorGraph &);
     virtual bool hasToGeneratorBeenActivatedInThisFrame() const;

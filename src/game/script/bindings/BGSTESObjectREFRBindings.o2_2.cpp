@@ -22,6 +22,8 @@
 #include "TESForm.h"
 #include "types/BGSImpactDataSet.h"
 #include "shared/Container.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
+#include "types/GameScript_DelayFunctor.h"
 
 // @f4 0x141436a90  bsscript/bsscriptnativefunctionimpl.inl:112
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_TESForm_0_BGSTESObjectREFRBindings_2 {
@@ -268,7 +270,7 @@ bool CallStub(
     bool ok = true;
     RefrOrInv self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -890,7 +892,7 @@ bool CallStub_1414376f0(
     bool ok = true;
     RefrOrInv_1414376f0 obj;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&obj);
-    bool valid = (BSScript_TypeInfo_GetRawType(&self) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&self) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&self);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -1067,7 +1069,7 @@ bool CallStub_141437980(
     bool ok = true;
     RefrOrInv_141437980 self;
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj(&self);
-    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == 1);
+    bool valid = (BSScript_TypeInfo_GetRawType(&arSelf) == BSScript::TypeInfo_RawType::OBJECT);
     if (valid) {
         void* ptr = *BSScript_Variable_AsObjectReference(&arSelf);
         valid = ptr && BSScript_Object_pHandlePolicy->HandleIsType(0x40, BSScript_Object_GetHandle(ptr));
@@ -4493,7 +4495,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x68)
@@ -4529,7 +4531,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x87)
@@ -4565,7 +4567,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x90)
@@ -4601,7 +4603,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4e)
@@ -4654,7 +4656,7 @@ extern void* BSScript_Object_GetHandle(void* self);
 
 void* BSScript_TypeTraits_ActorValueInfo_ExtractFromVariable_BGSTESObjectREFRBindings(void* akVar)
 {
-    bool ok = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    bool ok = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     if (!ok)
         goto done;
     {
@@ -4685,7 +4687,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x4)
@@ -4762,7 +4764,7 @@ struct IObjectHandlePolicyVtbl
 const void* BSScript_TypeTraits_TESForm_ExtractFromVariable_BGSTESObjectREFRBindings(Variable* akVar, void* arVM)
 {
     const void* result = nullptr;
-    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(&akVar->typeInfo) == BSScript::TypeInfo_RawType::OBJECT;
     if (isObject & isObject)
     {
         BSScriptObject* object = BSScript_Variable_AsObjectReference(akVar)->pPtr;
@@ -4908,7 +4910,7 @@ uint64_t* BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable(
 {
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj();
 
-    bool isObject = BSScript_TypeInfo_GetRawType(aVar) == 1;
+    bool isObject = BSScript_TypeInfo_GetRawType(aVar) == BSScript::TypeInfo_RawType::OBJECT;
     if ((isObject & isObject))
     {
         Object** reference = BSScript_Variable_AsObjectReference(aVar);
@@ -5489,7 +5491,7 @@ uint32_t GetFunctorTypeID(const ConcreteDelayFunctorFactory<ForceAddRemoveRagdol
 // @f4 0x14143bde0  game/script/BGSGameScriptDelayFunctor.h:140
 int GameScript_ConcreteDelayFunctorFactory_GetFunctorType()
 {
-    return 0;
+    return GameScript::DelayFunctor::FUNCTOR_MOVE_TO;
 }
 
 // @f4 0x14143bdf0  game/script/BGSGameScriptDelayFunctor.h:140
@@ -5760,7 +5762,7 @@ class AddItemFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const AddItemFunctor*)
 {
-    return 19;
+    return ::GameScript::DelayFunctor::FUNCTOR_ADD_ITEM;
 }
 }
 }   // namespace ns_GameScript_AddItemFunctor_GetType
@@ -5775,7 +5777,7 @@ class ApplyHavokImpulseFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const ApplyHavokImpulseFunctor*)
 {
-    return 16;
+    return ::GameScript::DelayFunctor::FUNCTOR_APPLY_HAVOK_IMPULSE;
 }
 }
 }   // namespace ns_GameScript_ApplyHavokImpulseFunctor_GetType
@@ -5790,7 +5792,7 @@ class ClearDestructionFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const ClearDestructionFunctor*)
 {
-    return 27;
+    return ::GameScript::DelayFunctor::FUNCTOR_CLEAR_DESTRUCTION;
 }
 }
 }   // namespace ns_GameScript_ClearDestructionFunctor_GetType
@@ -5805,7 +5807,7 @@ class DamageObjectFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const DamageObjectFunctor*)
 {
-    return 2;
+    return ::GameScript::DelayFunctor::FUNCTOR_DAMAGE_OBJECT;
 }
 }
 }   // namespace ns_GameScript_DamageObjectFunctor_GetType
@@ -5820,7 +5822,7 @@ class DeleteFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const DeleteFunctor*)
 {
-    return 5;
+    return ::GameScript::DelayFunctor::FUNCTOR_DELETE;
 }
 }
 }   // namespace ns_GameScript_DeleteFunctor_GetType
@@ -5850,7 +5852,7 @@ class DropObjectFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const DropObjectFunctor*)
 {
-    return 12;
+    return ::GameScript::DelayFunctor::FUNCTOR_DROP_OBJECT;
 }
 }
 }   // namespace ns_GameScript_DropObjectFunctor_GetType
@@ -5865,7 +5867,7 @@ class DropRefFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const DropRefFunctor*)
 {
-    return 30;
+    return ::GameScript::DelayFunctor::FUNCTOR_DROP_REF;
 }
 }
 }   // namespace ns_GameScript_DropRefFunctor_GetType
@@ -5880,7 +5882,7 @@ class EnableFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const EnableFunctor*)
 {
-    return 3;
+    return ::GameScript::DelayFunctor::FUNCTOR_ENABLE;
 }
 }
 }   // namespace ns_GameScript_EnableFunctor_GetType
@@ -5895,7 +5897,7 @@ class ForceAddRemoveRagdollFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const ForceAddRemoveRagdollFunctor*)
 {
-    return 15;
+    return ::GameScript::DelayFunctor::FUNCTOR_ADD_REMOVE_RAGDOLL;
 }
 }
 }   // namespace ns_GameScript_ForceAddRemoveRagdollFunctor_GetType
@@ -5903,7 +5905,7 @@ uint32_t GetFunctorTypeID(const ForceAddRemoveRagdollFunctor*)
 // @f4 0x14143bf70  game/script/bindings/BGSTESObjectREFRBindings.cpp:1716
 int GameScript_MoveToFunctor_GetType()
 {
-    return 0;
+    return GameScript::DelayFunctor::FUNCTOR_MOVE_TO;
 }
 
 // @f4 0x14143bf80  game/script/bindings/BGSTESObjectREFRBindings.cpp:1959
@@ -5916,7 +5918,7 @@ class MoveToNearestNavmeshLocFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const MoveToNearestNavmeshLocFunctor*)
 {
-    return 26;
+    return ::GameScript::DelayFunctor::FUNCTOR_MOVE_TO_NEAREST_NAVMESH;
 }
 }
 }   // namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_GetType
@@ -5931,7 +5933,7 @@ class MoveToOwnEditorLocFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const MoveToOwnEditorLocFunctor*)
 {
-    return 1;
+    return ::GameScript::DelayFunctor::FUNCTOR_MOVE_TO_OWN_EDITOR_LOC;
 }
 }
 }   // namespace ns_GameScript_MoveToOwnEditorLocFunctor_GetType
@@ -5946,7 +5948,7 @@ class NonLatentDeleteFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const NonLatentDeleteFunctor*)
 {
-    return 9;
+    return ::GameScript::DelayFunctor::FUNCTOR_NON_LATENT_DELETE;
 }
 }
 }   // namespace ns_GameScript_NonLatentDeleteFunctor_GetType
@@ -5961,7 +5963,7 @@ class RemoveComponentFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const RemoveComponentFunctor*)
 {
-    return 29;
+    return ::GameScript::DelayFunctor::FUNCTOR_REMOVE_COMPONENT;
 }
 }
 }   // namespace ns_GameScript_RemoveComponentFunctor_GetType
@@ -5976,7 +5978,7 @@ class RemoveItemFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const RemoveItemFunctor*)
 {
-    return 23;
+    return ::GameScript::DelayFunctor::FUNCTOR_REMOVE_ITEM;
 }
 }
 }   // namespace ns_GameScript_RemoveItemFunctor_GetType
@@ -5991,7 +5993,7 @@ class ResetFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const ResetFunctor*)
 {
-    return 17;
+    return ::GameScript::DelayFunctor::FUNCTOR_RESET_REFR;
 }
 }
 }   // namespace ns_GameScript_ResetFunctor_GetType
@@ -6006,7 +6008,7 @@ class SetAngleFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const SetAngleFunctor*)
 {
-    return 7;
+    return ::GameScript::DelayFunctor::FUNCTOR_SET_ANGLE;
 }
 }
 }   // namespace ns_GameScript_SetAngleFunctor_GetType
@@ -6021,7 +6023,7 @@ class SetMotionTypeFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const SetMotionTypeFunctor*)
 {
-    return 8;
+    return ::GameScript::DelayFunctor::FUNCTOR_SET_MOTION_TYPE;
 }
 }
 }   // namespace ns_GameScript_SetMotionTypeFunctor_GetType
@@ -6036,7 +6038,7 @@ class SetPositionFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const SetPositionFunctor*)
 {
-    return 6;
+    return ::GameScript::DelayFunctor::FUNCTOR_SET_POSITION;
 }
 }
 }   // namespace ns_GameScript_SetPositionFunctor_GetType
@@ -6051,7 +6053,7 @@ class SetScaleFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const SetScaleFunctor*)
 {
-    return 11;
+    return ::GameScript::DelayFunctor::FUNCTOR_SET_SCALE;
 }
 }
 }   // namespace ns_GameScript_SetScaleFunctor_GetType
@@ -6066,7 +6068,7 @@ class WaitFor3DFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const WaitFor3DFunctor*)
 {
-    return 24;
+    return ::GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_3D;
 }
 }
 }   // namespace ns_GameScript_WaitFor3DFunctor_GetType
@@ -6081,7 +6083,7 @@ class WaitForResourceRecalcFunctor;
 // src: RTTI identifies the functor and the matching ID in its factory specialization.
 uint32_t GetFunctorTypeID(const WaitForResourceRecalcFunctor*)
 {
-    return 28;
+    return ::GameScript::DelayFunctor::FUNCTOR_WAIT_FOR_RESOURCE_RECALC;
 }
 }
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_GetType
@@ -9612,7 +9614,7 @@ bool BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings(BSS
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -9705,7 +9707,7 @@ bool BSScript_NativeFunction10_StubHandler_CallStub_BGSTESObjectREFRBindings_2(B
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -9795,13 +9797,13 @@ extern bool BSScript_NativeFunction11_StubHandler_CallStub_TESObjectREFR(Variabl
 extern TESObjectREFR *BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(Variable *, IVirtualMachine *);
 
 static inline int readInteger(const Variable *argument) {
-  if (BSScript_TypeInfo_GetRawType(argument) == 3)
+  if (BSScript_TypeInfo_GetRawType(argument) == ::BSScript::TypeInfo_RawType::INT)
     return argument->value.integer;
   return 0;
 }
 static inline float readFloat(const Variable *argument) {
   float value;
-  if (BSScript_TypeInfo_GetRawType(argument) == 4)
+  if (BSScript_TypeInfo_GetRawType(argument) == ::BSScript::TypeInfo_RawType::FLOAT)
     value = argument->value.number;
   else
     value = 0.0f;
@@ -10061,7 +10063,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<GameScript::RefrOrInventoryObj, void, bool>::Callback callback, bool arg1,
@@ -10296,7 +10298,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_GameScript_RefrOrInventoryObj_bool_BGSTESObjectREFRBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction1<GameScript::RefrOrInventoryObj, bool, bool>::Callback callback, bool arg1,
@@ -10410,7 +10412,7 @@ bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR(NativeFunctionBi
     int p1;
     if (arStackFrame->uiSize > 0) {
         ScriptVariable* var = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(&var->VarType) == 3) {
+        if (BSScript_TypeInfo_GetRawType(&var->VarType) == BSScript::TypeInfo_RawType::INT) {
             int raw = var->uiValue;
             p1 = raw < 0 ? 0 : raw;
         } else {
@@ -10936,7 +10938,7 @@ bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_0_BGSTESObjectR
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -11030,7 +11032,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline float UnpackFloat(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 4 ? variable->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::FLOAT ? variable->value.f : 0.0f;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_float_0_BGSTESObjectREFRBindings_2(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectREFR, void, float>::Callback callback, float arg1,
@@ -11444,7 +11446,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectREFR, void, bool>::Callback callback, bool arg1,
@@ -11562,7 +11564,7 @@ inline float ReadFloatArgument(StackFrame* stack, uint32_t index)
     if (stack->argumentCount > 0)
     {
         ScriptVariable* variable = BSScript_Stack_GetStackFrameVariable(stack->frame, stack, 0, index);
-        if (BSScript_TypeInfo_GetRawType(variable) == 4)
+        if (BSScript_TypeInfo_GetRawType(variable) == BSScript::TypeInfo_RawType::FLOAT)
             return variable->floatValue;
     }
     return 0.0f;
@@ -11922,7 +11924,7 @@ uint32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* variable);
 
 inline bool UnpackBool(BSScript::Variable* variable)
 {
-    return BSScript_TypeInfo_GetRawType(variable) == 5 ? variable->value.raw != 0 : false;
+    return BSScript_TypeInfo_GetRawType(variable) == ::BSScript::TypeInfo_RawType::BOOL ? variable->value.raw != 0 : false;
 }
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3(BSScript::Variable& baseValue, BSScript::NativeFunction1<TESObjectREFR, bool, bool>::Callback callback, bool arg1,
@@ -12078,7 +12080,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -12160,7 +12162,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_GameScript_RefrOrInventoryObj
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -12242,7 +12244,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_GameScript_TESFaction(BSScrip
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -12324,7 +12326,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_GameScript_TESNPC(BSScript::V
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -12410,7 +12412,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_GameScript_BGSMod_Attachment_
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -12563,7 +12565,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BG
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -12642,7 +12644,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_BGSKeyword_0_BG
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    if (BSScript_TypeInfo_GetRawType(v) != 3) {
+    if (BSScript_TypeInfo_GetRawType(v) != ::BSScript::TypeInfo_RawType::INT) {
         return 0;
     }
     int32_t i = v->value.i;
@@ -13011,7 +13013,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_ArrayWrapper_BG
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -13170,7 +13172,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_TESForm(BSScript
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -13252,7 +13254,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_ArrayWrapper_ActorValueInfo(B
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -13441,7 +13443,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_int(Source* 
     if (arStackFrame->count > 1)
     {
         void* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, uipageHint);
-        extra = (BSScript_TypeInfo_GetRawType(item) == 3) ? ((Item*)item)->value : 0;
+        extra = (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::INT) ? ((Item*)item)->value : 0;
     }
     else
     {
@@ -13510,7 +13512,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_float(Source
     if (arStackFrame->count > 1)
     {
         void* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->reader, arStackFrame, 1, uipageHint);
-        number = (BSScript_TypeInfo_GetRawType(value) == 4) ? ((ValueEntry*)value)->number : 0.0f;
+        number = (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::FLOAT) ? ((ValueEntry*)value)->number : 0.0f;
     }
     else
     {
@@ -13576,7 +13578,7 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_BSFixedString_bo
     if (arStackFrame->unk38 > 1)
     {
         Item* item = BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, arStackFrame, 1, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(item) == 5)
+        if (BSScript_TypeInfo_GetRawType(item) == BSScript::TypeInfo_RawType::BOOL)
             flag = item->unk08 != 0;
         else
             flag = false;
@@ -13914,7 +13916,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESOb
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -13993,7 +13995,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_Actor(BSScript:
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -14072,7 +14074,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_BGSKeyword_bool(BSScript::Var
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -14308,7 +14310,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_ActorValueInfo_float(BSScript
 }
 
 static inline float UnpackFloat(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::FLOAT ? v->value.f : 0.0f;
 }
 
 namespace BSScript {
@@ -14387,7 +14389,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_TESForm(BSScrip
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -14470,7 +14472,7 @@ bool BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjec
     bool p1;
     if (arStackFrame->uiSize > 0
         && (firstArg = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint),
-            BSScript_TypeInfo_GetRawType(&firstArg->VarType) == 5))
+            BSScript_TypeInfo_GetRawType(&firstArg->VarType) == BSScript::TypeInfo_RawType::BOOL))
     {
         p1 = firstArg->uiValue != 0;
     }
@@ -14483,7 +14485,7 @@ bool BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjec
     bool p2;
     if (arStackFrame->uiSize > 1
         && (secondArg = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 1, uipageHint),
-            BSScript_TypeInfo_GetRawType(&secondArg->VarType) == 5))
+            BSScript_TypeInfo_GetRawType(&secondArg->VarType) == BSScript::TypeInfo_RawType::BOOL))
     {
         p2 = secondArg->uiValue != 0;
     }
@@ -14630,7 +14632,7 @@ inline bool ReadEnabledArgument(StackFrame* frame, uint32_t page)
 {
     if (frame->argumentCount > 1) {
         ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(frame->stack, frame, 1, page);
-        if (BSScript_TypeInfo_GetRawType(value) == 5)
+        if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::BOOL)
             return value->payload != 0;
     }
     return false;
@@ -14643,7 +14645,7 @@ bool NativeFunction::BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_
     int32_t p1;
     if (arStackFrame->argumentCount > 0) {
         ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->stack, arStackFrame, 0, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(value) == 3) {
+        if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::INT) {
             p1 = value->integer < 0 ? 0 : value->integer;
         } else {
             p1 = 0;
@@ -14702,7 +14704,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESOb
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -14781,7 +14783,7 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_bool_TESForm(BSScript::Variab
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -15059,7 +15061,7 @@ static inline float ReadFloatArgument(StackFrame* state, uint32_t index, uint32_
     if (state->numArgs > index) {
         VMValue* cell = BSScript_Stack_GetStackFrameVariable(state->argList, state, index, offset);
         float result;
-        if (BSScript_TypeInfo_GetRawType(cell) == 4) {
+        if (BSScript_TypeInfo_GetRawType(cell) == BSScript::TypeInfo_RawType::FLOAT) {
             result = cell->number;
         } else {
             result = 0.0f;
@@ -15207,7 +15209,7 @@ static inline float ReadFloatArgument(StackFrame* state, uint32_t index, uint32_
     if (state->numArgs > index) {
         VMValue* cell = BSScript_Stack_GetStackFrameVariable(state->argList, state, index, offset);
         float result;
-        if (BSScript_TypeInfo_GetRawType(cell) == 4) {
+        if (BSScript_TypeInfo_GetRawType(cell) == BSScript::TypeInfo_RawType::FLOAT) {
             result = cell->number;
         } else {
             result = 0.0f;
@@ -15394,7 +15396,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, 
     bool flag;
     if (arStackFrame->count > 1) {
         Element* second = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 1, uipageHint));
-        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(second)) == 5) {
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(second)) == BSScript::TypeInfo_RawType::BOOL) {
             flag = second->unk08.pointer != 0;
         } else {
             flag = false;
@@ -15406,7 +15408,7 @@ void BSScript_NativeFunction3_MarshallAndDispatch_BSFixedString(Source* source, 
     float number;
     if (arStackFrame->count > 2) {
         Element* third = reinterpret_cast<Element*>(BSScript_Stack_GetStackFrameVariable(arStackFrame->unk00, reinterpret_cast<Container*>(arStackFrame), 2, uipageHint));
-        number = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == 4 ? third->unk08.number : 0.0f;
+        number = BSScript_TypeInfo_GetRawType(reinterpret_cast<Item*>(third)) == BSScript::TypeInfo_RawType::FLOAT ? third->unk08.number : 0.0f;
     } else {
         number = 0.0f;
     }
@@ -15541,11 +15543,11 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_BGSComponent(BSScript::Variab
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -16090,7 +16092,7 @@ bool BSScript_NativeFunction4_StubHandler_CallStub_BGSKeyword(BSScript::Variable
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -16174,7 +16176,7 @@ bool BSScript_NativeFunction4_StubHandler_CallStub_TESTopic(BSScript::Variable& 
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 namespace BSScript {
@@ -16459,7 +16461,7 @@ bool __fastcall BSScript_NativeFunction4_StubHandler_CallStub_TESObjectREFR_TESF
 }
 
 static inline uint32_t UnpackUInt(const Variable* var) {
-    if (BSScript_TypeInfo_GetRawType(var) == 3) {
+    if (BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::INT) {
         int32_t v = var->intVal;
         return v < 0 ? 0u : static_cast<uint32_t>(v);
     }
@@ -16467,7 +16469,7 @@ static inline uint32_t UnpackUInt(const Variable* var) {
 }
 
 static inline bool UnpackBool(const Variable* var) {
-    if (BSScript_TypeInfo_GetRawType(var) == 5) {
+    if (BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::BOOL) {
         return var->raw != 0;
     }
     return false;
@@ -16724,11 +16726,11 @@ bool BSScript_NativeFunction5_StubHandler_CallStub_GameScript(BSScript::Variable
 }
 
 static inline bool UnpackBool(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 5 ? (v->value.raw != 0) : false;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::BOOL ? (v->value.raw != 0) : false;
 }
 
 static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
-    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+    return BSScript_TypeInfo_GetRawType(v) == ::BSScript::TypeInfo_RawType::INT ? (v->value.i < 0 ? 0 : v->value.i) : 0;
 }
 
 namespace BSScript {
@@ -17341,7 +17343,7 @@ extern void (*atexit_BSFixedString_QEmptyString_empty_address)();
 }
 
 static inline uint32_t UnpackUInt(const Variable* var) {
-    if (BSScript_TypeInfo_GetRawType(var) == 3) {
+    if (BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::INT) {
         int32_t v = var->intVal;
         return (v < 0) ? 0 : static_cast<uint32_t>(v);
     }
@@ -17349,7 +17351,7 @@ static inline uint32_t UnpackUInt(const Variable* var) {
 }
 
 static inline bool UnpackBool(const Variable* var) {
-    if (BSScript_TypeInfo_GetRawType(var) == 5) {
+    if (BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::BOOL) {
         return var->raw != 0;
     }
     return false;
@@ -17470,7 +17472,7 @@ extern bool BSScript_NativeFunction8_StubHandler_CallStub(Variable &, DispatchFu
                           IVirtualMachine &, unsigned, Variable &);
 static inline float readFloat(const Variable *argument) {
   float value;
-  if (BSScript_TypeInfo_GetRawType(argument) == 4)
+  if (BSScript_TypeInfo_GetRawType(argument) == ::BSScript::TypeInfo_RawType::FLOAT)
     value = argument->value.number;
   else
     value = 0.0f;
@@ -17788,7 +17790,7 @@ extern bool BSScript_NativeFunction9_StubHandler_CallStub_TESObjectREFR(Variable
 
 static inline float readFloat(const Variable *argument) {
   float value;
-  if (BSScript_TypeInfo_GetRawType(argument) == 4)
+  if (BSScript_TypeInfo_GetRawType(argument) == ::BSScript::TypeInfo_RawType::FLOAT)
     value = argument->value.number;
   else
     value = 0.0f;

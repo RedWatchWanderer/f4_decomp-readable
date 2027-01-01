@@ -26,6 +26,7 @@
 #include "types/_RTL_CRITICAL_SECTION.h"
 #include "types/BSBound.h"
 #include "types/hkCriticalSection.h"
+#include "enums/COL_LAYER.h"
 
 // @f4 0x141dc2eb0  bshavok/bhkCharProxyController.cpp:433
 #pragma push_macro("BSTALIGNEDHEAPARRAYALLOCATOR_SPECIAL_MEMBERS")
@@ -730,7 +731,7 @@ public:
     __forceinline void ClearFlags(unsigned int flags) { iFlags &= ~flags; }
     __forceinline void ClearSupportMaterial() {
         eSupportMaterial = 0;
-        eSupportLayer = 0;
+        eSupportLayer = L_UNIDENTIFIED;
     }
 protected:
     static bhkCharacterController* GetCharController(const hknpBSWorld* apWorld, const hknpBodyId& arBodyId);

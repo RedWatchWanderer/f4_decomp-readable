@@ -43,6 +43,7 @@
 #include "ActorValue.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/EffectArchetypes.h"
 
 // @f4 0x140aec790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
@@ -1194,8 +1195,8 @@ bool InventoryUserUIUtils::IsValidItem(const BGSInventoryItem& arItem, const BGS
 		if (bFound) {
 			TBO_InstanceData* pInstance = apStack->spExtra->GetInstanceData();
 			TESBoundObject* pobject = arItem.pObject;
-			TESObjectWEAP* pWeapon = pobject->cFormType == 0x2B ? (TESObjectWEAP*)pobject : 0;
-			TESObjectARMO* pArmor = pobject->cFormType == 0x2C ? (TESObjectARMO*)pobject : 0;
+			TESObjectWEAP* pWeapon = pobject->cFormType == WEAP_ID ? (TESObjectWEAP*)pobject : 0;
+			TESObjectARMO* pArmor = pobject->cFormType == AMMO_ID ? (TESObjectARMO*)pobject : 0;
 
 			if (TESFullName::GetFullNameLength(pobject) == 0)
 				return false;
@@ -1432,10 +1433,10 @@ extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(const TESBoundOb
 {
     uint32_t idx = 0xFFFFFFFF;
     if (apObj != nullptr) {
-        if (aShouldUpdateWeapons && apObj->cFormType == 0x2b) {
+        if (aShouldUpdateWeapons && apObj->cFormType == WEAP_ID) {
             goto skip;
         }
-        if (aShouldUpdateArmor && apObj->cFormType == 0x1d) {
+        if (aShouldUpdateArmor && apObj->cFormType == ARMO_ID) {
             goto skip;
         }
         {
@@ -3545,7 +3546,7 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
     bool isSpecial = true;
     bool percentFlag = false;
 
-    if (apItem->setting->data_eArchetype == 0 &&
+    if (apItem->setting->data_eArchetype == EffectArchetypes::VALUE_MODIFIER &&
         duration > 0.0f &&
         (static_cast<uint8_t>(apItem->setting->flags >> 1) & 1) == 0)
         showAsPercent = isSpecial;
@@ -3557,7 +3558,7 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
     if (abbrev.length != 0)
         ReplaceString(&entryText, abbrev.data != 0 ? abbrev.data : fallback);
 
-    if (apItem->setting->data_eArchetype == 0x1f)
+    if (apItem->setting->data_eArchetype == EffectArchetypes::STIMPAK)
     {
         isSpecial = false;
         percentFlag = true;

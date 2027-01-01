@@ -315,7 +315,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >(apProjectile->hShooter), spshooter);
         // Q14: the shooter read through spshooter's conversion at each use and the actor test as one select (a local copy of the pointer
         // or an if/else lets VS2012 thread the null paths), and fRange read after the auto-aim limit, as the game orders them.
-        Actor* pShooter = spshooter ? (spshooter->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spshooter)) : 0) : 0;
+        Actor* pShooter = spshooter ? (spshooter->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spshooter)) : 0) : 0;
         pSource = pShooter ? static_cast<TESObjectREFR*>(spshooter) : 0;
         float fMaxRange = (pSource && pSource == TESObjectREFR_pPlayerRefr) ? pPlayer_2->GetAutoAimDistance() : real_7f7fffff;
         fRange = apProjectile->fRange;
@@ -371,7 +371,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
             fConeAngle = static_cast<FlameProjectile*>(apProjectile)->fFlameLength;
             fRange = pBase->Data.fRange;
         }
-        else if (apProjectile->cFormType == 0x47)
+        else if (apProjectile->cFormType == PCON_ID)
         {
             pBase = apProjectile->GetProjectileBase();
             fConeAngle = DEG_1_CombatThreatMap * pBase->fConeSpread;

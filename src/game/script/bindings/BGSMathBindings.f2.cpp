@@ -156,7 +156,7 @@ float GameScript_st_Math_pow(void* apVM, int auiStackID, void* apArg3, float arg
     float magnitude = arg1 < 0.0f ? -arg1 : arg1;
     if (magnitude < 0.0001f && exponent < 0.0f)
     {
-        BSScript_IVirtualMachine_PostErrorToLogger_char_35(apVM, "Cannot raise 0 to a negative power", auiStackID, 2);
+        BSScript_IVirtualMachine_PostErrorToLogger_char_35(apVM, "Cannot raise 0 to a negative power", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
     else
     {

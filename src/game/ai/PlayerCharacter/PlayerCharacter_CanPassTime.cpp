@@ -23,6 +23,7 @@
 #include "types/BGSDecalGroup.h"
 #include "types/BGSDialogueBranch.h"
 #include "ActorState.h"
+#include "enums/PlayerCharacter_CHAR_GEN_DISABLE_FLAGS.h"
 
 // src: PC_PDB_2019 0x140e9c1e0 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -626,7 +627,7 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
 
     AIProcess* pProcess;
     TESForm* pOwner;
-    if (pParentCell->GetCantWaitHere() || DoGetMoveModeBits(0x400) || (byCharGenFlag & 2))
+    if (pParentCell->GetCantWaitHere() || DoGetMoveModeBits(0x400) || (byCharGenFlag & PlayerCharacter_CHAR_GEN_DISABLE_FLAGS::CGDF_DISABLE_WAIT))
     {
         if (abShowFailureMessage)
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepInCell_uValue_str : sNoWaitInCell_uValue_str, "UIMenuCancel", true, true);
@@ -703,7 +704,7 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
             pOwner = apBedRef->GetOwner();
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spact =
                 BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >(BSUntypedPointerHandle_21_5_hNull);
-            if (pOwner->cFormType == 0xe)
+            if (pOwner->cFormType == FACT_ID)
             {
                 spact = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> >(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(static_cast<TESFaction*>(pOwner), false, false));
                 if (!spact)

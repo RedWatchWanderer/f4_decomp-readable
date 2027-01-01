@@ -8,6 +8,7 @@
 #include "shared/EffectSetting.h"
 #include "types/EffectItem.h"
 #include "enums/MagicSystem.h"
+#include "enums/ACTOR_LOS_LOCATION.h"
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> Handle;
 template <class T> class NiPointer {
 public:
@@ -347,7 +348,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
           angle.z = Actor_GetAimHeading(pcasterActor);
           angle.x = Actor_GetAimLooking(pcasterActor);
           if (!Actor_IsInActiveCombat(pcasterActor) && sptargetObject && pcasterActor != TESObjectREFR_pPlayerRefr)
-            angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, 2);
+            angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
         }
       } else {
         if (hasMagicNode) {
@@ -367,7 +368,7 @@ BGSProjectile *MagicCaster::FireProjectileFromSource() {
           origin.z += fHeight * 0.5f;
         }
         if (sptargetObject)
-          angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, 2);
+          angle = CombatUtilities_GetAngleToProjectedTarget(origin, sptargetObject, pProjectile->Data.fSpeed, 0.0f, ACTOR_LOS_LOCATION_HEAD);
       }
       if (pcasterActor != pPlayer_2 && pcasterActor && Actor_IsInActiveCombat(pcasterActor)) {
         CombatController *pController = pcasterActor->pCombatController;

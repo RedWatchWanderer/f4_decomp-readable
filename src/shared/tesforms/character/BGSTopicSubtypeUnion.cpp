@@ -242,7 +242,7 @@ struct BGSTopicSubtypeUnion
 
 int BGSTopicSubtypeUnion::BGSTopicSubtypeUnion_GetDescription(BSString* arBuf)
 {
-    if (eMode == 0) {
+    if (eMode == ::BGSTopicSubtypeUnion::TOPIC_MODE_SPECIFIC) {
         TESTopic* ptopic = TESForm_GetFormByNumericID(index);
         const char* name = ptopic ? ptopic->GetFormEditorID() : "NONE";
         return FormatBSString(arBuf, "%s", name);
@@ -354,7 +354,7 @@ bool BGSTopicSubtypeUnion::Compare(const BGSTopicSubtypeUnion* apOther) const
     if (!bdifferent) {
         if (kind == 0) {
             Referenced* first = TESForm_GetFormByNumericID(eGeneralTopicSubtype);
-            Referenced* second = apOther->eMode == 0 ? TESForm_GetFormByNumericID(apOther->eGeneralTopicSubtype) : 0;
+            Referenced* second = apOther->eMode == BGSTopicSubtypeUnion::TOPIC_MODE_SPECIFIC ? TESForm_GetFormByNumericID(apOther->eGeneralTopicSubtype) : 0;
             bdifferent = first != second;
         } else {
             bdifferent = eGeneralTopicSubtype != apOther->eGeneralTopicSubtype;

@@ -13,6 +13,7 @@
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include <stdlib.h>
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140caad50
 namespace ns_BSTEventSink_BSCoreMessage_Event_scalar_deleting_dtor {
@@ -107,12 +108,12 @@ uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* 
                 char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
                 BGSMessageBox_ctor(4, value3, "ERROR");
             }
-            return 0;
+            return Continue;
         }
         char* value6 = *reinterpret_cast<char**>((arEvent + 0x8));
         BGSMessageBox_ctor(4, value6, "ASSERT");
     }
-    return 0;
+    return Continue;
 }
 
 // @f4 0x142a9b040  Scaleform/src/kernel/sf_array.h:61

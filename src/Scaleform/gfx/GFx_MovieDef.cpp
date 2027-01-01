@@ -22,6 +22,9 @@
 #include "types/Scaleform_GFx_StateBag.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "types/Scaleform_Render_MeshProvider.h"
+#include "enums/Scaleform_GFx_MovieDataDef_MovieLoadState.h"
+#include "enums/Scaleform_GFx_ResourceKey_KeyType.h"
+#include "types/Scaleform_GFx_CharacterDef.h"
 
 // @f4 0x1421ed1e0  Scaleform/kernel/SF_RefCount.h:409
 namespace ns_Scaleform_Ptr_Scaleform_GFx_MovieDefImpl_BindTaskData_ctor {
@@ -10795,7 +10798,7 @@ void Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(void*, int, int);
 void LoadTaskData::BeginSWFLoading()
 {
     Scaleform_GFx_MovieHeaderData_operator_assign(&m50);
-    Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(this, me8, 1);
+    Scaleform_GFx_MovieDataDef_LoadTaskData_UpdateLoadState(this, me8, Scaleform::GFx::MovieDataDef_MovieLoadState::LS_LoadingFrames);
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_BeginSWFLoading
 
@@ -16520,7 +16523,7 @@ ResourceKey::KeyType GFxMovieDefImplKeyInterface::GetKeyType(void* hdata) const 
 // Slot 60 of NiFloatInterpolator (RTTI): always returns true.
 int Scaleform_GFx_GFxMovieDefImplKeyInterface_GetKeyType()
 {
-    return 1;
+    return Scaleform::GFx::ResourceKey_KeyType::Key_Unique;
 }
 
 // @f4 0x1421fae70  Scaleform/gfx/GFx_MovieDef.h:884
@@ -17509,7 +17512,7 @@ int BGSActionData::Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount() {
 // @f4 0x1421fb940  Scaleform/gfx/GFx_MovieDef.h:804
 int Scaleform_GFx_MovieDataDef_GetType()
 {
-    return 2;
+    return Scaleform::GFx::CharacterDef::MovieData;
 }
 
 // @f4 0x1421fb950  Scaleform/gfx/GFx_CharacterDef.h:137

@@ -1179,7 +1179,7 @@ void BSTScrapSet_hkRefPtr_hkaSkeleton_ForEach_lambda_85e82267(SlotOwner* owner, 
             void** leading = &node->leadingSlot;
             do {
                 if (*slot != nullptr) {
-                    if (BSTBTreePolicy_IterateNode_hkRefPtr(*slot, &value) != 1) {
+                    if (BSTBTreePolicy_IterateNode_hkRefPtr(*slot, &value) != BSContainer::Continue) {
                         return;
                     }
                 }
@@ -1415,7 +1415,7 @@ struct Node {
 int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
 {
     uint32_t uientry = *(uint32_t*)((uint8_t*)apNode + 0x68);
-    int eresult = 1;
+    int eresult = BSContainer::Continue;
     if (uientry != 0)
     {
         Node** kid = (Node**)((uint8_t*)apNode + 0x30);
@@ -1425,11 +1425,11 @@ int BSTBTreePolicy_IterateNode_hkRefPtr(Node* apNode, void** arFunctor)
             if (*kid)
             {
                 eresult = BSTBTreePolicy_IterateNode_hkRefPtr(*kid, arFunctor);
-                if (eresult != 1)
+                if (eresult != BSContainer::Continue)
                     return eresult;
             }
             eresult = BSClothExtraData_lambda_85e82267_operator_call(*arFunctor, *item);
-            if (eresult != 1)
+            if (eresult != BSContainer::Continue)
                 return eresult;
             kid++;
             item++;

@@ -26,6 +26,12 @@
 #include "shared/ScatterEntry.h"
 #include "shared/TableEntry.h"
 #include "enums/BSPlatform.h"
+#include "enums/BSPlatform_BSExternalServerStatusInfo_Status.h"
+#include "enums/bnet_Country.h"
+#include "enums/bnet_Gateway_Environment.h"
+#include "enums/bnet_Status_ExtServerStatusResult_StatusEntry_Value.h"
+#include "enums/bnet_UgcType_AbuseType.h"
+#include "enums/bnet_UgcType_Sort.h"
 
 // @f4 0x14259bba0
 namespace ns_FormatWideStringV {
@@ -43,14 +49,14 @@ uint8_t BSPlatform_ConvertBdk(int value)
 {
     switch (value)
     {
-    case 1: return 0;
-    case 2: return 1;
-    case 3: return 2;
-    case 4: return 6;
-    case 5: return 3;
-    case 6: return 4;
-    case 7: return 5;
-    default: return 8;
+    case 1: return bnet::Gateway_Environment::Dev;
+    case 2: return bnet::Gateway_Environment::Testing;
+    case 3: return bnet::Gateway_Environment::Integration;
+    case 4: return bnet::Gateway_Environment::LoadTest;
+    case 5: return bnet::Gateway_Environment::Staging;
+    case 6: return bnet::Gateway_Environment::CertB;
+    case 7: return bnet::Gateway_Environment::Live;
+    default: return bnet::Gateway_Environment::Count;
     }
 }
 
@@ -78,15 +84,15 @@ int ReverseThreeWayIndex(int aePlatform)
 int ToBNetUgcFlagReason(int reason)
 {
     switch (reason) {
-    case 0: return 0;
-    case 1: return 1;
-    case 2: return 2;
-    case 3: return 3;
-    case 4: return 4;
-    case 5: return 5;
-    case 6: return 6;
-    case 7: return 7;
-    default: return 0;
+    case 0: return bnet::UgcType::GeneralAbuse;
+    case 1: return bnet::UgcType::OffensiveContent;
+    case 2: return bnet::UgcType::MaliciousContent;
+    case 3: return bnet::UgcType::Harassment;
+    case 4: return bnet::UgcType::PiracyOrStolen;
+    case 5: return bnet::UgcType::BadName;
+    case 6: return bnet::UgcType::Spam;
+    case 7: return bnet::UgcType::Misplaced;
+    default: return bnet::UgcType::GeneralAbuse;
     }
 }
 
@@ -98,41 +104,41 @@ int32_t BSPlatform_GetBDKSortType(int32_t kind)
 {
     switch (kind) {
     case 1:
-        return 1;
+        return bnet::UgcType::MostPopularAllTime;
     case 2:
-        return 2;
+        return bnet::UgcType::MostPopularDay;
     case 3:
-        return 3;
+        return bnet::UgcType::MostPopularWeek;
     case 4:
-        return 4;
+        return bnet::UgcType::MostPopularMonth;
     case 5:
-        return 5;
+        return bnet::UgcType::MostDownloadedAllTime;
     case 6:
-        return 6;
+        return bnet::UgcType::MostFollowedAllTime;
     case 7:
-        return 7;
+        return bnet::UgcType::MostFollowedDay;
     case 8:
-        return 8;
+        return bnet::UgcType::MostFollowedWeek;
     case 9:
-        return 9;
+        return bnet::UgcType::MostFollowedMonth;
     case 10:
-        return 10;
+        return bnet::UgcType::HighestRatedAllTime;
     case 11:
-        return 11;
+        return bnet::UgcType::HighestRatedDay;
     case 12:
-        return 12;
+        return bnet::UgcType::HighestRatedWeek;
     case 13:
-        return 13;
+        return bnet::UgcType::HighestRatedMonth;
     case 14:
-        return 14;
+        return bnet::UgcType::DatePublished;
     case 15:
-        return 15;
+        return bnet::UgcType::DateUpdated;
     case 16:
-        return 16;
+        return bnet::UgcType::Alphabetical;
     case 0:
-        return 0;
+        return bnet::UgcType::Unordered;
     default:
-        return 0;
+        return bnet::UgcType::Unordered;
     }
 }
 
@@ -166,11 +172,11 @@ int SwapOneAndTwo(int aPlatform)
 {
     switch (aPlatform) {
     case 1:
-        return 2;
+        return BSPlatform::BNET_XB1;
     case 2:
-        return 1;
+        return BSPlatform::BNET_PS4;
     default:
-        return 0;
+        return BSPlatform::BNET_WINDOWS;
     }
 }
 
@@ -553,12 +559,12 @@ uint32_t BSPlatform_GetBNetResult(uint64_t aeErrorCode) {
 int ClampToThreeStates(int aeStatus)
 {
     switch (aeStatus) {
-    case 0:
-        return 0;
-    case 1:
-        return 1;
+    case bnet::Status::ExtServerStatusResult_StatusEntry_Value::Up:
+        return BSPlatform::BSExternalServerStatusInfo_Status::Up;
+    case bnet::Status::ExtServerStatusResult_StatusEntry_Value::Down:
+        return BSPlatform::BSExternalServerStatusInfo_Status::Down;
     default:
-        return 2;
+        return BSPlatform::BSExternalServerStatusInfo_Status::Unknown;
     }
 }
 
@@ -585,10 +591,10 @@ extern uint32_t bnet_GetCurrentPlatform(const void *source);
 // src: reasoned mapping from an external status to the compact local state.
 uint32_t MapExternalStatus(const void *source) {
   switch (bnet_GetCurrentPlatform(source)) {
-    case 1: return 2;
-    case 2: return 1;
-    case 3: return 0;
-    default: return 0;
+    case 1: return BSPlatform::BNET_XB1;
+    case 2: return BSPlatform::BNET_PS4;
+    case 3: return BSPlatform::BNET_WINDOWS;
+    default: return BSPlatform::BNET_WINDOWS;
   }
 }
 
@@ -6181,162 +6187,162 @@ FixedArray<CountryEntry, 237> CountryBuilder::std_forward_bnet_StringCountryPair
     }
     {
         CountryEntry tmp;
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GR", 81));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GL", 82));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GD", 83));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GP", 84));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GU", 85));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GT", 86));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GG", 87));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GN", 88));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GW", 89));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GY", 90));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HT", 91));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HM", 92));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HN", 93));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HK", 94));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HU", 95));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IS", 96));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IN", 97));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ID", 98));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IQ", 99));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IE", 100));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IM", 101));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IL", 102));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IT", 103));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JM", 104));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JP", 105));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JE", 106));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JO", 107));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KZ", 108));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KE", 109));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KI", 110));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KW", 111));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KG", 112));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LA", 113));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LV", 114));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LB", 115));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LS", 116));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LR", 117));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LY", 118));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LI", 119));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LT", 120));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LU", 121));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MO", 122));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MK", 123));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MG", 124));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MW", 125));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MY", 126));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MV", 127));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ML", 128));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MT", 129));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MH", 130));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MQ", 131));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MR", 132));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MU", 133));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YT", 134));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MX", 135));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("FM", 136));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MD", 137));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MC", 138));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MN", 139));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ME", 140));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MS", 141));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MA", 142));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MZ", 143));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MM", 144));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NA", 145));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NR", 146));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NP", 147));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NL", 148));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NC", 149));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NZ", 150));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NI", 151));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NE", 152));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NG", 153));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NU", 154));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NF", 155));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MP", 156));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NO", 157));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("OM", 158));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PK", 159));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PW", 160));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PS", 161));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PA", 162));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PG", 163));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PY", 164));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PE", 165));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PH", 166));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PN", 167));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PL", 168));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PT", 169));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PR", 170));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("QA", 171));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CG", 172));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GM", 173));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RO", 174));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RU", 175));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RW", 176));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("BL", 177));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SH", 178));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KN", 179));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LC", 180));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PM", 181));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VC", 182));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MF", 183));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WS", 184));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SM", 185));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ST", 186));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SA", 187));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SN", 188));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RS", 189));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SC", 190));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SL", 191));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SG", 192));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SX", 193));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SK", 194));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SI", 195));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SB", 196));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SO", 197));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZA", 198));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GS", 199));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KR", 200));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ES", 201));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LK", 202));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SR", 203));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SJ", 204));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SZ", 205));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SE", 206));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CH", 207));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TW", 208));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TJ", 209));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TZ", 210));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TH", 211));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TG", 212));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TK", 213));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TO", 214));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TT", 215));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TN", 216));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TR", 217));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TM", 218));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TC", 219));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TV", 220));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VI", 221));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UG", 222));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UA", 223));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("AE", 224));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GB", 225));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("US", 226));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UY", 227));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UZ", 228));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VU", 229));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VA", 230));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VE", 231));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VN", 232));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WF", 233));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YE", 234));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZM", 235));
-        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZW", 236));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GR", bnet::GREECE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GL", bnet::GREENLAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GD", bnet::GRENADA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GP", bnet::GUADALOUPE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GU", bnet::GUAM));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GT", bnet::GUATEMALA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GG", bnet::GUERNSEY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GN", bnet::GUINEA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GW", bnet::GUINEA_BISSAU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GY", bnet::GUYANA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HT", bnet::HAITI));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HM", bnet::HEARD_ISLAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HN", bnet::HONDURAS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HK", bnet::HONG_KONG));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("HU", bnet::HUNGARY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IS", bnet::ICELAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IN", bnet::INDIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ID", bnet::INDONESIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IQ", bnet::IRAQ));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IE", bnet::IRELAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IM", bnet::ISLE_OF_MAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IL", bnet::ISRAEL));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("IT", bnet::ITALY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JM", bnet::JAMAICA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JP", bnet::JAPAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JE", bnet::JERSEY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("JO", bnet::JORDAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KZ", bnet::KAZAKHSTAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KE", bnet::KENYA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KI", bnet::KIRIBATI));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KW", bnet::KUWAIT));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KG", bnet::KYRGYZSTAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LA", bnet::LAOS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LV", bnet::LATVIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LB", bnet::LEBANON));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LS", bnet::LESOTHO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LR", bnet::LIBERIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LY", bnet::LIBYA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LI", bnet::LIECHTENSTEIN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LT", bnet::LITHUANIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LU", bnet::LUXEMBOURG));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MO", bnet::MACAO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MK", bnet::MACEDONIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MG", bnet::MADAGASCAR));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MW", bnet::MALAWI));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MY", bnet::MALAYSIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MV", bnet::MALDIVES));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ML", bnet::MALI));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MT", bnet::MALTA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MH", bnet::MARSHALL_ISLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MQ", bnet::MARTINIQUE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MR", bnet::MAURITANIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MU", bnet::MAURITIUS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YT", bnet::MAYOTTE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MX", bnet::MEXICO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("FM", bnet::MICRONESIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MD", bnet::MOLDOVA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MC", bnet::MONACO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MN", bnet::MONGOLIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ME", bnet::MONTENEGRO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MS", bnet::MONTSERRAT));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MA", bnet::MOROCCO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MZ", bnet::MOZAMBIQUE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MM", bnet::MYANMAR));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NA", bnet::NAMIBIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NR", bnet::NAURU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NP", bnet::NEPAL));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NL", bnet::NETHERLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NC", bnet::NEW_CALEDONIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NZ", bnet::NEW_ZEALAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NI", bnet::NICARAGUA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NE", bnet::NIGER));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NG", bnet::NIGERIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NU", bnet::NIUE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NF", bnet::NORFOLK_ISLAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MP", bnet::NORTHERN_MARIANA_ISLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("NO", bnet::NORWAY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("OM", bnet::OMAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PK", bnet::PAKISTAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PW", bnet::PALAU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PS", bnet::PALESTINE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PA", bnet::PANAMA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PG", bnet::PAPUA_NEW_GUINEA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PY", bnet::PARAGUAY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PE", bnet::PERU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PH", bnet::PHILIPPINES));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PN", bnet::PITCAIRN_ISLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PL", bnet::POLAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PT", bnet::PORTUGAL));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PR", bnet::PUERTO_RICO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("QA", bnet::QATAR));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CG", bnet::REPUBLIC_OF_THE_CONGO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GM", bnet::REPUBLIC_OF_THE_GAMBIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RO", bnet::ROMANIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RU", bnet::RUSSIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RW", bnet::RWANDA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("BL", bnet::SAINT_BARTHELEMY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SH", bnet::SAINT_HELENA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KN", bnet::SAINT_KITTS_AND_NEVIS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LC", bnet::SAINT_LUCIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("PM", bnet::SAINT_PIERRE_AND_MIQUELON));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VC", bnet::SAINT_VINCENT_AND_THE_GRENADINES));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("MF", bnet::SAINT_MARTIN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WS", bnet::SAMOA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SM", bnet::SAN_MARINO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ST", bnet::SAO_TOME_AND_PRINCIPE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SA", bnet::SAUDI_ARABIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SN", bnet::SENEGAL));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("RS", bnet::SERBIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SC", bnet::SEYCHELLES));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SL", bnet::SIERRA_LEONE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SG", bnet::SINGAPORE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SX", bnet::SINT_MAARTEN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SK", bnet::SLOVAKIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SI", bnet::SLOVENIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SB", bnet::SOLOMON_ISLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SO", bnet::SOMALIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZA", bnet::SOUTH_AFRICA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GS", bnet::SOUTH_GEORGIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("KR", bnet::SOUTH_KOREA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ES", bnet::SPAIN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("LK", bnet::SRI_LANKA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SR", bnet::SURINAME));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SJ", bnet::SVALBARD_AND_JAN_MAYEN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SZ", bnet::SWAZILAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("SE", bnet::SWEDEN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("CH", bnet::SWITZERLAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TW", bnet::TAIWAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TJ", bnet::TAJIKISTAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TZ", bnet::TANZANIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TH", bnet::THAILAND));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TG", bnet::TOGO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TK", bnet::TOKELAU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TO", bnet::TONGA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TT", bnet::TRINIDAD_AND_TOBAGO));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TN", bnet::TUNISIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TR", bnet::TURKEY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TM", bnet::TURKMENISTAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TC", bnet::TURKS_AND_CAICOS_ISLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("TV", bnet::TUVALU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VI", bnet::US_VIRGIN_ISLANDS));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UG", bnet::UGANDA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UA", bnet::UKRAINE));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("AE", bnet::UNITED_ARAB_EMIRATES));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("GB", bnet::UNITED_KINGDOM));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("US", bnet::UNITED_STATES));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UY", bnet::URUGUAY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("UZ", bnet::UZBEKISTAN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VU", bnet::VANUATU));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VA", bnet::VATICAN_CITY));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VE", bnet::VENEZUELA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("VN", bnet::VIETNAM));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("WF", bnet::WALLIS_AND_FUTUNA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("YE", bnet::YEMEN));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZM", bnet::ZAMBIA));
+        result.bnet_impl_FixedVector_push_back_StringCountryPair(tmp.bnet_StringCountryPair_ctor("ZW", bnet::ZIMBABWE));
     }
     CountrySorter sorter;
     sorter.std_Sort_bnet_StringCountryPair_int64_lambda_57038108_caller_2(result);

@@ -10,6 +10,7 @@
 #include "types/BSDiscBootSystemUtility.h"
 #include "types/BSSaveDataSystemUtility.h"
 #include "types/BSSystemUtilitiesStrings.h"
+#include "enums/SYSUTIL_REGION.h"
 
 // @f4 0x14292c470  bssystemutilities/BSSystemUtility.cpp:35
 namespace ns_BSSystemUtility_dtor {
@@ -186,7 +187,7 @@ void BSSystemUtility::BSSystemUtility_Destroy()
     BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility_QInstance());
     memset(block, 0, sizeof(block));
     bLostFocus = 0;
-    eRegion = 0;
+    eRegion = SYSUTIL_REGION_UNKNOWN;
     pEventNotificationCallback = 0;
     pFocusNotificationCallback = 0;
     Clear();

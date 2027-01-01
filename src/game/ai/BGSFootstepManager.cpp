@@ -6,6 +6,7 @@
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "enums/BSContainer.h"
+#include "enums/BSEventNotifyControl.h"
 
 // @f4 0x140e8f480  game/ai/BGSFootstepManager.cpp:85
 // The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
@@ -30,7 +31,7 @@ int BGSFootstepManager_ProcessEvent(void* self, uint32_t* arEvent)
         InitCachedFormData();
 
     etMemContextS = state.m_uSaved;
-    return 0;
+    return Continue;
 }
 
 // @f4 0x140e8f4d0  game/ai/BGSFootstepManager.cpp:99

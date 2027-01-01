@@ -10,6 +10,8 @@
 #include "shared/FixedString.h"
 #include "shared/MessageObject.h"
 #include "shared/StringHandle.h"
+#include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x142784e90  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_231cc2d7_GetErrorMsg {
@@ -74,7 +76,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_2694ca28_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot remove values from an array with a negative index", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot remove values from an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -136,7 +138,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
     if (message.pData == EmptyMessage().pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Cannot add values to an array with a negative or zero count", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Cannot add values to an array with a negative or zero count", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
 
@@ -181,7 +183,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_31d42345_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot create a struct into a non-struct variable", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot create a struct into a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -233,7 +235,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be greater than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -329,7 +331,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3961a85e_GetErrorMsg(Cached
 
 		if (apError->sCachedValue._data == BSFixedString_QEmptyString_empty._data)
 		{
-			BSScript_FormatError_Stack(apError->Functor->__this->pStack, "Array remove count must be an integer", 2, apOut, 0x400);
+			BSScript_FormatError_Stack(apError->Functor->__this->pStack, "Array remove count must be an integer", BSScript::ErrorLogger::ERR_ERROR, apOut, 0x400);
 			BSFixedString_operator_shl(&apError->sCachedValue, apOut);
 		}
 	}
@@ -409,7 +411,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Struct values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Struct values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -453,7 +455,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_3ec8a23c_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't a struct and therefore has no member variables", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't a struct and therefore has no member variables", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -499,7 +501,7 @@ BSFixedString& BSScript_Internal_CachedErrorMessageImpl_lambda_5442fb5b_GetError
         char buffer[0x400];
         MessageOuter* outer = self->outer;
         CodeTasklet* inner = outer->inner;
-        BSScript_FormatError_Stack(inner->pStack, "Struct variable name must be a string", 2, buffer, 0x400);
+        BSScript_FormatError_Stack(inner->pStack, "Struct variable name must be a string", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         BSFixedString_operator_shl(&self->cachedMessage, buffer);
     }
     return BSFixedString_operator_assign(&arMessage, &self->cachedMessage);
@@ -543,7 +545,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_55b0c554_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot access a member variable of a non-struct variable", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot access a member variable of a non-struct variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -595,7 +597,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -683,7 +685,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
     if (message.pData == EmptyMessage().pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Arrays cannot be greater than another", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
 
@@ -728,7 +730,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_6cc2429a_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot create an array into a non-array variable", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot create an array into a non-array variable", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -780,7 +782,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Array remove position must be an integer", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Array remove position must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -832,7 +834,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Variable isn't an array and cannot be searched", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Variable isn't an array and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -884,7 +886,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Boolean values cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -954,7 +956,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_7aeb830e_GetErrorMsg(Cached
 
 		if (apError->sCachedValue._data == BSFixedString_QEmptyString_empty._data)
 		{
-			BSScript_FormatError_Stack(apError->Functor->__this->pStack, "Arrays cannot be greater than another", 2, apOut, 0x400);
+			BSScript_FormatError_Stack(apError->Functor->__this->pStack, "Arrays cannot be greater than another", BSScript::ErrorLogger::ERR_ERROR, apOut, 0x400);
 			BSFixedString_operator_shl(&apError->sCachedValue, apOut);
 		}
 	}
@@ -1008,7 +1010,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -1086,7 +1088,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot set an object to a non-string state", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot set an object to a non-string state", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -1140,7 +1142,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_87f131a2_GetErrorMsg(Self* 
     if (self->str.ptr == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
         CodeTasklet* node = self->holder->node;
-        BSScript_FormatError_Stack(node->pStack, "Self variable is read-only, cannot assign a value to it", 2, buffer, 0x400);
+        BSScript_FormatError_Stack(node->pStack, "Self variable is read-only, cannot assign a value to it", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         BSFixedString_operator_shl(&self->str, buffer);
     }
 
@@ -1193,7 +1195,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Arrays cannot be less than another", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Arrays cannot be less than another", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -1234,7 +1236,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
     if (message.value == BSFixedString_QEmptyString_empty.value)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack(source->details->arguments, "Variable isn't an array and cannot be inserted into", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack(source->details->arguments, "Variable isn't an array and cannot be inserted into", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &message);
@@ -1286,7 +1288,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Array size must be an integer", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Array size must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -1380,7 +1382,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Cannot compare non-identical types", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -1458,7 +1460,7 @@ void CachedErrorMessage::GetMessage(BSFixedString* arMessage)
     }
     if (message == BSFixedString_QEmptyString_empty) {
         char buffer[0x400];
-        BSScript_FormatError_Stack((*source)->translator, "Array insert position must be an integer", 2, buffer, 0x400);
+        BSScript_FormatError_Stack((*source)->translator, "Array insert position must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, 0x400);
         message = buffer;
     }
     BSFixedString_operator_assign(arMessage, &message);
@@ -1539,7 +1541,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
     if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Array start index must be an integer", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Array start index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &message);
@@ -1620,7 +1622,7 @@ BSFixedString* CachedErrorMessage::BSScript_Internal_CachedErrorMessageImpl_lamb
     if (message.pData == BSFixedString_QEmptyString_empty.pData)
     {
         char buffer[1024];
-        BSScript_FormatError_Stack((*context)->formatter, "Type of element to find doesn't match array element type", 2, buffer, sizeof(buffer));
+        BSScript_FormatError_Stack((*context)->formatter, "Type of element to find doesn't match array element type", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &message);
@@ -1690,7 +1692,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_c940b58b_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array of structs and cannot be searched", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array of structs and cannot be searched", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -1760,7 +1762,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_de09c78a_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot insert a value into an array with a negative index", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Cannot insert a value into an array with a negative index", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -1849,7 +1851,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_e6f311dd_GetErrorMsg(ErrorC
     {
         char buffer[0x400];
         BSScript_FormatError_Stack(*reinterpret_cast<void**>(static_cast<char*>(*self->provider) + 0x10),
-                      "Array element index must be an integer", 2, buffer, sizeof(buffer));
+                      "Array element index must be an integer", BSScript::ErrorLogger::ERR_ERROR, buffer, sizeof(buffer));
         BSFixedString_operator_shl(&self->message, buffer);
     }
 
@@ -1894,7 +1896,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_e70861b1_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array and cannot be removed from", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -1964,7 +1966,7 @@ FixedString* BSScript_Internal_CachedErrorMessageImpl_lambda_fffb0ebd_GetErrorMs
     }
     if (cached->message.data == BSFixedString_QEmptyString_empty.data) {
         char buffer[1024];
-        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array and cannot be removed from", 2, buffer, 1024);
+        BSScript_FormatError_Stack(cached->holder->context->pStack, "Variable isn't an array and cannot be removed from", BSScript::ErrorLogger::ERR_ERROR, buffer, 1024);
         BSFixedString_operator_shl(&cached->message, buffer);
     }
     return BSFixedString_operator_assign(arMessage, &cached->message);
@@ -3122,7 +3124,7 @@ struct BindLambda
 void* BindLambda::std_Func_impl_Do_call_lambda_4651b87c(void* variable)
 {
     Form* f = form;
-    uint32_t formID = BSScript_TypeInfo_GetRawType(f) == 3 ? f->formID : 0;
+    uint32_t formID = BSScript_TypeInfo_GetRawType(f) == BSScript::TypeInfo_RawType::INT ? f->formID : 0;
     void* result = NULL;
     BSScript_Internal_CodeTasklet_GetArrayElement(vm, variable, formID, &result);
     return result;

@@ -37,6 +37,7 @@
 #include "types/BSGFxFunctionBase.h"
 #include "types/IUIMessageData.h"
 #include "types/BSUIMessageData.h"
+#include "Scaleform_GFx_Value.h"
 
 // @f4 0x14126f6c0  game/interface/menus/FavoritesMenu.cpp:91
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2061,7 +2062,7 @@ public:
         if (IsManagedValue()) {
             ReleaseManagedValue();
         }
-        Type = 0;
+        Type = ::Scaleform::GFx::Value::VT_Undefined;
     }
 
     Value& operator=(uint32_t v)

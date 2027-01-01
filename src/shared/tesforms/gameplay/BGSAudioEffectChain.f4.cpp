@@ -684,7 +684,7 @@ public:
 class BGSAudioEffectChain : public TESForm, public BSIAudioEffectChain {
     BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator> EffectA;
 public:
-    BGSAudioEffectChain() { cFormType = 149; TESForm_InitializeData(this); }
+    BGSAudioEffectChain() { cFormType = AECH_ID; TESForm_InitializeData(this); }
     virtual ~BGSAudioEffectChain();
 };
 

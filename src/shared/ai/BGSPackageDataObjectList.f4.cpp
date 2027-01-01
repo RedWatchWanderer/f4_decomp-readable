@@ -376,7 +376,7 @@ const IAIWorldLocation* BGSPackageDataObjectList::AllocateLocation(AIWorldLocati
             if (spRef)
             {
                 TESObjectREFR* ref = spRef;
-                Actor* actor = ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
+                Actor* actor = ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
                 if (actor)
                     fadjustedRadius += ref->GetRadius();
             }

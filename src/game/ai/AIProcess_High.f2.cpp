@@ -917,12 +917,12 @@ void AIProcess::ProcessCreateFollow_High(Actor *apActor) {
             AddToProcedureIndexRunning(apActor,1);
             return;
         }
-        Actor *actor = ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0;
+        Actor *actor = ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
         if (actor) {
             if (ref != pPlayer_2) {
                 CreateFollowforEscort(apActor,package);
                 EscortActorPackageData *running = static_cast<EscortActorPackageData *>(GetInstanceDataThatIsRunning());
-                ActorHandle hescortedActor = MakeHandle(ref->cFormType == 65 ? static_cast<Actor *>(ref) : 0);
+                ActorHandle hescortedActor = MakeHandle(ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0);
                 running->AddEscortedActor(hescortedActor);
             } else { escortPlayer = true; --needed; }
         }

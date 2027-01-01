@@ -16,6 +16,7 @@
 #include "shared/FixedString.h"
 #include "fields/BGSRefAlias.h"
 #include "BSScript_IVirtualMachine.h"
+#include "enums/BSScript_TypeInfo_RawType.h"
 
 // @f4 0x1413b18d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -118,7 +119,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
             BGSRefAlias_ApplyToRef(apSelf, handle, 0);
             return;
         } else {
-            GameScript_LogAliasError(apSelf, str_Cannot_apply_alias_data_to_non_aliased_r, (uint8_t*)apVM, auiStackID, 2);
+            GameScript_LogAliasError(apSelf, str_Cannot_apply_alias_data_to_non_aliased_r, (uint8_t*)apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
             return;
         }
     } else {
@@ -246,12 +247,12 @@ uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiSta
                 const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
                 return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
             }
-            const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), 2);
+            const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
             return callResult1;
         }
         return apSelf;
     }
-    const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force the alias's reference to a None reference"), apVM, static_cast<uint32_t>(auiStackID), 2);
+    const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force the alias's reference to a None reference"), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
     return callResult1;
 }
 }   // namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo
@@ -1082,7 +1083,7 @@ extern ScriptObjectRef* BSScript_Variable_AsObjectReference(const void* var);
 extern uint64_t BSScript_Object_GetHandle(void* obj);
 
 static inline bool IsObjectType(const void* var) {
-    return BSScript_TypeInfo_GetRawType(var) == 1 ? true : false;
+    return BSScript_TypeInfo_GetRawType(var) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x93)
@@ -1354,7 +1355,7 @@ extern "C" void* BSScript_Object_pHandlePolicy;
 
 bool BSScript_TypeTraits_BGSRefAlias_TypeMatches(void* akVar)
 {
-    bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == 1;
+    bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     void* target = bisObj ? *BSScript_Variable_AsObjectReference(akVar) : NULL;
     if (bisObj && target)
     {

@@ -29,6 +29,7 @@
 #include "shared/HandlerBaseB.h"
 #include "shared/ASStringNode.h"
 #include "types/Scaleform_MemoryHeap.h"
+#include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
 // @f4 0x142406380  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_0 {
@@ -15894,7 +15895,7 @@ void TextFieldEx::appendHtml(void* apArg2, TextField* textField, ASString* newHt
     if (textField == 0)
     {
         void* value = m28->m80;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&imageInfoArray, 0x5e3, m28->m80);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&imageInfoArray, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, m28->m80);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value, result);
         Object3* node = imageInfoArray.m8;
         if (--node->m18 == 0)
@@ -17001,7 +17002,7 @@ void TextFieldEx::Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getBidirectionalT
     if (!textField) {
         VM* vm = traits->vm;
         Error error;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, *Scaleform_GFx_AS3_VM_Error_ctor(&error, 1507, vm));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, *Scaleform_GFx_AS3_VM_Error_ctor(&error, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, vm));
         return;
     }
 
@@ -17622,7 +17623,7 @@ void TextFieldEx::getInactiveSelectionBkgColor(Object9* result, TextField* textF
     if (textField == 0)
     {
         Object4* vm = m28->m80;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, vm));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, vm));
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
         {
@@ -18056,7 +18057,7 @@ void TextFieldEx::getNoTranslate(uint8_t* result, TextField* textField)
     if (!textField) {
         void* settings = services->settings;
         Temp temp;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x5e3, settings));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, settings));
         Shared* shared = temp.shared;
         if (--shared->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(shared);
@@ -18281,7 +18282,7 @@ void TextFieldEx::Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getSelectionBkgCo
     {
         auto t1 = (&this->pTraits->pVM)[0];
         void* value = this->pTraits->pVM;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, t1);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, t1);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(value, result);
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
@@ -18379,7 +18380,7 @@ void TextFieldEx::getSelectionTextColor(Object9* result, TextField* textField)
     if (textField == nullptr)
     {
         Object4* t2 = m28->pVM;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(t2, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, t2));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(t2, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, t2));
         Object3* node = tmp.m8;
         if (--node->m18 == 0)
         {
@@ -18580,7 +18581,7 @@ void TextFieldEx::getVerticalAlign(void* result, TextField* textField)
     {
         void* handler = pTraits->handler;
         StringHolder text;
-        StringHolder* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, 0x5e3, handler);
+        StringHolder* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, handler);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(handler, t);
         StringNode* node = text.node;
         if (--node->refCount == 0)
@@ -18666,7 +18667,7 @@ void TextFieldEx::getVerticalAutoSize(void* result, TextField* textField)
     {
         void* handler = vm->handler;
         StringHolder text;
-        StringHolder* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, 0x5e3, handler);
+        StringHolder* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, handler);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(handler, t);
         StringNode* node = text.node;
         if (--node->refCount == 0)
@@ -19378,7 +19379,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setBidirectionalTextEnabled(Te
     if (textField == 0) {
         void* owner = self->field28->field80;
         ErrorOut err;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(owner, Scaleform_GFx_AS3_VM_Error_ctor(&err, 0x5e3, owner));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(owner, Scaleform_GFx_AS3_VM_Error_ctor(&err, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, owner));
         RefCounted* object = err.object;
         if (--object->refCount == 0) {
             Scaleform_GFx_ASStringNode_ReleaseNode(object);
@@ -19966,7 +19967,7 @@ void Scaleform::GFx::AS3::Classes::fl_gfx::TextFieldEx::setIMEEnabled(
     {
         void* vm = handle->vm;
         VMError error;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, 0x5e3, vm));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&error, ::Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, vm));
         ASStringNode* node = error.message;
         if (--node->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
@@ -20046,7 +20047,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setInactiveSelectionBkgColor(T
 	if (!textField) {
 		Ctx* ctx = self->pTraits->ctx;
 		Handle tmp;
-		Scaleform_GFx_AS3_VM_ThrowArgumentError(ctx, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, 0x5e3, ctx));
+		Scaleform_GFx_AS3_VM_ThrowArgumentError(ctx, Scaleform_GFx_AS3_VM_Error_ctor(&tmp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, ctx));
 		Counted* c = tmp.obj;
 		if (--c->refCount == 0)
 			Scaleform_GFx_ASStringNode_ReleaseNode(c);
@@ -20233,7 +20234,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setNoTranslate(TextFieldEx* se
     if (!textField) {
         void* settings = self->pTraits->settings;
         Temp temp;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x5e3, settings));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(settings, Scaleform_GFx_AS3_VM_Error_ctor(&temp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, settings));
         Shared* shared = temp.shared;
         if (--shared->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(shared);
@@ -20399,7 +20400,7 @@ void TextFieldEx::Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionBkgCo
     if (!textField) {
         LocalVM* vm = services->vm;
         Temp temp;
-        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&temp, 0x5e3, vm));
+        Scaleform_GFx_AS3_VM_ThrowArgumentError(vm, Scaleform_GFx_AS3_VM_Error_ctor(&temp, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, vm));
         Shared* shared = temp.shared;
         if (--shared->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(shared);
@@ -20482,7 +20483,7 @@ void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionTextColor(TextFiel
     {
         Service* service = context->pTraits->service;
         LocalHandle local;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, 0x5e3, service);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor(&local, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, service);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(service, result);
         RefObj* refObj = local.refObj;
         if (--refObj->refCount == 0)

@@ -26,6 +26,7 @@
 #include "types/TESTexture.h"
 #include "ActorValue.h"
 #include "enums/BSContainer.h"
+#include "enums/ActorValue_AVType.h"
 
 // @f4 0x14069af40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1926,7 +1927,7 @@ int     FormatTextBuffer(char* buffer, uint64_t size, const char* format, ...);
 
 bool ActorValueInfo::Load(TESFile* apFile)
 {
-    if (TESFile_GetTESForm(apFile) != 0x62)
+    if (TESFile_GetTESForm(apFile) != AVIF_ID)
         return false;
     TESForm_LoadForm(this, apFile);
     TESForm_SetInitialized(this, 0);
@@ -2056,7 +2057,7 @@ struct ActorValueInfo {
 
 extern "C" int ActorValue_lambda_c07e0742_helper_func_cdecl(ActorValueInfo* apInfo)
 {
-    if (apInfo != nullptr && apInfo->eAVType == 5) {
+    if (apInfo != nullptr && apInfo->eAVType == ActorValue_AVType::CONDITION) {
         struct {
             void* vtable;
             void (*fn)();

@@ -42,6 +42,9 @@
 #include "types/TESPackage.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/DIALOGUE_DATA.h"
+#include "enums/DIALOGUE_SUBTYPE.h"
+#include "enums/DIALOGUE_TYPE.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140598b30  shared/tesforms/character/BGSSceneActionDialogue.cpp:900
 namespace ns_BGSSceneActionDialogue_QFaceHeadTrackTarget {
@@ -198,7 +201,7 @@ public:
 
 inline Actor* AsActor(TESObjectREFR* apRef)
 {
-    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+    return apRef->cFormType == ACHR_ID ? static_cast<Actor*>(apRef) : 0;
 }
 
 class TESQuest
@@ -570,7 +573,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene *apParentScene) {
                 BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->AllocateNewLayer(pInputLayer, name);
               }
               if (pInputLayer)
-                BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer->uiLayerID, 3, false, 2);
+                BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, pInputLayer->uiLayerID, 3, false, UserEvents::SENDER_MENU);
             }
           }
         } else {
@@ -1228,7 +1231,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
         }
         else if (((uint8_t)(iFlags >> 14) & 1) == 0)
         {
-            TESObjectRefSmartPtr sptarget(actor->pCurrentProcess ? actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(4)) : actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(3)));
+            TESObjectRefSmartPtr sptarget(actor->pCurrentProcess ? actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(::AIProcess::HEAD_TRACK_TYPE_SCRIPT)) : actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(::AIProcess::HEAD_TRACK_TYPE_DIALOG)));
 
             bool bSkipDialogue = false;
             if (actor->IsTalking() && actor->pCurrentProcess)
@@ -1281,7 +1284,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                         TESTopicInfo* topicInfo = 0;
                         if (((uint8_t)(iFlags >> 10) & 1) != 0)
                         {
-                            topicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(static_cast<DIALOGUE_TYPE>(0), pSubtypeKeyword ? static_cast<DIALOGUE_SUBTYPE>(0) : static_cast<DIALOGUE_SUBTYPE>(2), actor, pPlayer_2, 0, 0, pSubtypeKeyword);
+                            topicInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(static_cast<DIALOGUE_TYPE>(DT_PLAYERDIALOGUE), pSubtypeKeyword ? static_cast<DIALOGUE_SUBTYPE>(DST_PLAYERDIALOGUE_CUSTOM) : static_cast<DIALOGUE_SUBTYPE>(DST_PLAYERDIALOGUE_PLAYER_RUMOR), actor, pPlayer_2, 0, 0, pSubtypeKeyword);
                             if (topicInfo)
                                 topic = topicInfo->pParentTopic;
                         }
@@ -1345,7 +1348,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                         }
                         else if (actor == TESObjectREFR_pPlayerRefr && ((spref) == pPlayer_2 || iHeadTrackTargetA.size >= 1))
                         {
-                            TESObjectRefSmartPtr spdialogHeadTarget(actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(4)));
+                            TESObjectRefSmartPtr spdialogHeadTarget(actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(::AIProcess::HEAD_TRACK_TYPE_SCRIPT)));
                             if (!spdialogHeadTarget)
                             {
                                 EndAction(apParentScene);
@@ -1774,7 +1777,7 @@ void BGSSceneActionDialogue::ComputeCurrentHeadtrackTarget(BGSScene* apParentSce
     TESObjectREFR* target = sphead;
     if (target) {
         apActor->pCurrentProcess->SetScriptHeadTrackTarget(apActor, target);
-        Actor* actorTarget = target->cFormType == 0x41 ? static_cast<Actor*>(target) : 0;
+        Actor* actorTarget = target->cFormType == ACHR_ID ? static_cast<Actor*>(target) : 0;
         if (actorTarget)
             apActor->hDialogueItemTarget.uiHandle = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(actorTarget).uiHandle;
     } else {
@@ -2309,7 +2312,7 @@ float BGSSceneActionDialogue::GetActionPercentDone(const BGSScene* apParentScene
     if (trackVoice) {
         NiPointer<TESObjectREFR> spref = apParentScene->pParentQuest->GetAliasedRef(uiActorID).get();
         if (spref) {
-            Actor* actor = spref->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
+            Actor* actor = spref->cFormType == ACHR_ID ? static_cast<Actor*>(spref.m_pObject) : 0;
             if (actor) {
                 DialogueItem* item = actor->pCurrentProcess->GetGreetingInfo();
                 if (!item)
