@@ -291,11 +291,7 @@ struct Slot4 {
 void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
     uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
     uint64_t t3;
-    uint64_t t4;
-    uint64_t r5;
     uint32_t t6;
     uint8_t* r7;
     uint32_t t8;
@@ -308,13 +304,9 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream
     uint64_t r17;
     NiObject_LoadBinary();
     t0 = *(uint64_t*)(kStream + 0x398);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (self + 0x24), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + r2);
+    reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x24), 4);
     t3 = *(uint64_t*)(kStream + 0x398);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-    r5 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(t3, (self + 0x20), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + r5);
+    reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x20), 4);
     t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     r7 = (uint8_t*)new Slot32[t6];
     t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
