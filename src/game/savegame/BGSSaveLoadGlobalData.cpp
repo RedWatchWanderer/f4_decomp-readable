@@ -1666,7 +1666,7 @@ void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apLoadGameBuffer)
                 void* pmod = RTDynamicCast(result6, 0, TESForm_RTTI_Type_Descriptor, TESImageSpaceModifier_RTTI_Type_Descriptor, 0);
                 if (pmod != 0)
                 {
-                    ImageSpaceModifierInstanceForm* pinstance = (ImageSpaceModifierInstanceForm*)(ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0));
+                    ImageSpaceModifierInstanceForm* pinstance = ImageSpaceModifierInstanceForm_Trigger(pmod, (*(float*)&fstrength), 0);
                     if (pinstance != 0)
                     {
                         pinstance->fAge = (*(float*)&fage);
@@ -2423,7 +2423,7 @@ InitObject* BSTHashMapBase_ctor_TESGlobal(InitObject* self)
     self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((MemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     DatabaseHandles handles;
     handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     handles.unk08 = 0;
@@ -2499,7 +2499,7 @@ InitObject* BSTScrapHashMap_TESGlobal_bool_ctor(InitObject* self)
     self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((MemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     DatabaseHandles handles;
     handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     handles.unk08 = 0;

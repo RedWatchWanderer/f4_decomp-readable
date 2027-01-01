@@ -1131,7 +1131,7 @@ void CombatInventory_dtor(CombatInventory* apThis)
     BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_dtor((uint8_t*)apThis + 0x118);
     BSTScatterTableBase_dtor_BGSObjectInstance((uint8_t*)apThis + 0xf0);
     void* zero = 0;
-    if (*(void* *)&(apThis)->SecondaryItemArray_pBuffer != zero)
+    if (*&(apThis)->SecondaryItemArray_pBuffer != zero)
     {
         BSTArrayHeapAllocator_Deallocate((uint8_t*)apThis + 0xc8);
         (apThis)->SecondaryItemArray_iSize = 0;
@@ -3331,11 +3331,10 @@ unsigned char CombatInventory_AddPotion(unsigned __int64 auiArg0, unsigned __int
 	Result0* instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 	unsigned __int64 ua82 = instance->ua8;
 	unsigned char checkSlot = CombatInventory_CheckSlot(auiArg0, ua82);
-	if ((unsigned char)checkSlot)
+	if (checkSlot)
 	{
 	unsigned __int64 createMagicInventoryItem = CombatInventory_CreateMagicInventoryItem(auiArg0, CombatInventoryItem::POTION, apPotion, apPotion);
 	return CombatInventory_AddItem_CombatInventoryItem(auiArg0, createMagicInventoryItem, ua82);
-
 	}
 	return 0;
 }
@@ -4449,10 +4448,10 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
     if ((uint64_t)apContObj != (uint64_t)0) {
         t0 = *(uint64_t*)(self);
         t1 = *(uint32_t*)(apContObj);
-        *(uint64_t*)((uint8_t*)(uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
-        t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
+        *(uint64_t*)((uint8_t*)t0) = *(uint64_t *)&((fields::ContainerObject *)apContObj)->pObj;
+        t2 = *(uint64_t*)((uint8_t*)t0 + 0x8);
         if (t2 != (uint64_t)0) {
-            *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
+            *(uint32_t*)((uint8_t*)t2 + 0x20) = ((t1 < 1) ? 1 : t1);
             v0 = t2;
         } else {
             v0 = (uint64_t)0;
@@ -4460,7 +4459,7 @@ uint32_t CombatInventory_lambda_cd692fed_operator_call(uint8_t* self, uint8_t* a
         t3 = *(uint64_t*)(self);
         *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self + 0x8);
         h10 = (uint8_t)0x0;
-        *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h10;
+        *l28 = (uint64_t)&h10;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = t3;
         BGSInventoryItem_ForEachStack_lambda_26edd084(t3, ((uint8_t*)l28));
         return BSContainer::Continue;
@@ -4528,8 +4527,8 @@ int Closure::CombatInventory_lambda_53770f84_operator_call(layout::ContainerObje
     }
     else
     {
-        fallback = (int)1;
-        return (int)fallback;
+        fallback = 1;
+        return fallback;
     }
 }
 }   // namespace ns_CombatInventory_lambda_53770f84_operator_call
@@ -4664,9 +4663,9 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->p0 = aP0;

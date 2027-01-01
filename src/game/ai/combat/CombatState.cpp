@@ -410,7 +410,7 @@ extern float AITimer_fTimer;
 void CombatState::FiredProjectile(Projectile*)
 {
     float temp = AITimer_fTimer;
-    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = *(int*)&temp;
 }
 }   // namespace ns_CombatState_FiredProjectile
 
@@ -443,7 +443,7 @@ extern float AITimer_fTimer;
 void CombatState::PerformedMeleeAttack()
 {
     float temp = AITimer_fTimer;
-    *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;
+    *(int*)&fLastAttackTimeStamp = *(int*)&temp;
 }
 }   // namespace ns_CombatState_PerformedMeleeAttack
 

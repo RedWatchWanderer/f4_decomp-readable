@@ -6088,7 +6088,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(static_cast<TESObjectREFR*>(rEntry.spPointer.m_pObject));
+        spSmartPointerOut = static_cast<TESObjectREFR*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
             (static_cast<BSHandleRefObject*>(spSmartPointerOut.m_pObject)->uiRefCount >> 11) != iIndex)
         {

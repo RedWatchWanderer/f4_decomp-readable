@@ -942,10 +942,10 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm38(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm38, capacity2, 0x24);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int v1 = r0;
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aP0->x;
@@ -953,7 +953,7 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 	v2->u8 = aP0->z;
 	v2->f18 = aP1;
 	v2->f1c = aP2;
-	v2->u20 = (unsigned int)aP3;
+	v2->u20 = aP3;
 	}
 	}
 	return v1;

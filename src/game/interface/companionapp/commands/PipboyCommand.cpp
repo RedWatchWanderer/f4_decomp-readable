@@ -69,7 +69,7 @@ extern void* PipboyCommand_vftable[];
 
 PipboyCommand* PipboyCommand_ctor(PipboyCommand* apThis, unsigned int auiId)
 {
-	apThis->uiId = (unsigned int)auiId;
+	apThis->uiId = auiId;
 	apThis->pVtable = PipboyCommand_vftable;
 	apThis->pValidationResult = 0;
 	apThis->pExecutionResult = 0;

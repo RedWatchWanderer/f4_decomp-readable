@@ -1363,10 +1363,10 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,B
   uint8_t value5 [48];
 
   BSPathingLocation_ctor((uint64_t)(mantleLocation));
-  char calculateMantleLocation = (char)(CombatCoverActorUtilities_CalculateMantleLocation((uint64_t)(apActor),(uint64_t)(mantleLocation)));
+  char calculateMantleLocation = (char)(CombatCoverActorUtilities_CalculateMantleLocation(apActor,(uint64_t)(mantleLocation)));
   if (calculateMantleLocation != '\0') {
     value2 = BSPathingLocation_ctor_2((uint64_t)(value5),(uint64_t)(mantleLocation));
-    BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),(uint64_t)(value2));
+    BSTArray_BSPathingStart_BSScrapArrayAllocator_Add_BSPathingLocation((uint64_t)(arPathStartArray),value2);
   }
   int value1 = arPathStartArray->iSize;
   BSPathingLocation_dtor((uint64_t)(mantleLocation));
@@ -2439,17 +2439,17 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(CombatPathingGoalPolicyRetre
     float thresholdBase;
     float thresholdSq;
 
-    float baseC = (float)(self->Location.y);
-    float baseA = (float)(self->Location.z);
+    float baseC = self->Location.y;
+    float baseA = self->Location.z;
     {
-        float baseB = (float)(self->Location.x);
-        diffB = (float)(baseB - (float)arNode->Location.x);
+        float baseB = self->Location.x;
+        diffB = baseB - arNode->Location.x;
     }
-    float diffA = (float)(baseA - (float)arNode->Location.z);
-    float sqA = (float)(diffA * diffA);
-    float diffC = (float)(baseC - (float)arNode->Location.y);
-    float sqB = (float)(diffB * diffB);
-    float sqC = (float)(diffC * diffC);
+    float diffA = baseA - arNode->Location.z;
+    float sqA = diffA * diffA;
+    float diffC = baseC - arNode->Location.y;
+    float sqB = diffB * diffB;
+    float sqC = diffC * diffC;
     {
         float& innerSumRef = innerSum;
         float& sqBRef = sqB;
@@ -2459,13 +2459,13 @@ unsigned char CombatPathingGoalPolicyRetreat_IsGoal(CombatPathingGoalPolicyRetre
         float& thresholdBaseRef = thresholdBase;
         __int64& a0Ref = *reinterpret_cast<__int64*>(&self);
         float& thresholdSqRef = thresholdSq;
-        innerSumRef = (float)(sqBRef + sqCRef);
-        totalRef = (float)(innerSumRef + sqARef);
-        thresholdBaseRef = (float)(*(float*)((char*)((__int64)(a0Ref)) + 20));
-        thresholdSqRef = (float)(thresholdBaseRef * thresholdBaseRef);
+        innerSumRef = sqBRef + sqCRef;
+        totalRef = innerSumRef + sqARef;
+        thresholdBaseRef = *(float*)((char*)(a0Ref) + 20);
+        thresholdSqRef = thresholdBaseRef * thresholdBaseRef;
     }
-    unsigned char result = (bool)(total >= thresholdSq);
-    return (unsigned char)(result);
+    unsigned char result = total >= thresholdSq;
+    return result;
 }
 }   // namespace ns_CombatPathingGoalPolicyRetreat_IsGoal
 

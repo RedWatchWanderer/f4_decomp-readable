@@ -201,7 +201,7 @@ void CombatBehaviorContextFlee_Enter(void)
                &CombatBehaviorController_pCurrentThread + 0x158) + 0x68);
   *(uint8_t *)(*(int64_t *)(value1 + 0x48) + 0x6d) = 1;
   CombatController_ForceUpdateCombatArea((uint64_t)(value1));
-  CombatInventory_ForceEquipmentUpdate((uint64_t)(*(uint64_t *)(value1 + 0x50)));
+  CombatInventory_ForceEquipmentUpdate(*(uint64_t *)(value1 + 0x50));
 }
 }   // namespace ns_CombatBehaviorContextFlee_Enter
 
@@ -6108,7 +6108,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Settin
 	apThis->Condition_Value_Function = arCondition->Value_Function;
 	apThis->Condition_Value_Data1_Value_Function = arCondition->Value_Data1_Value_Function;
 	apThis->Condition_Value_Data1_Value_Data1 = arCondition->Value_Data1_Value_Data1;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_SettingT
@@ -6142,7 +6142,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorMemberFunc_Actor;
 	apThis->Condition_Value_Function = arCondition->u0;
 	apThis->u30 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorMemberFunc_Actor
@@ -6173,7 +6173,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextFlee;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextFlee
@@ -7868,7 +7868,7 @@ void DestroyFleeCombatPath(CombatPathT* self)
 {
     self->vftable = &CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee;
     uint32_t state = self->eState;
-    if ((uint32_t)(state - 1) <= 3)
+    if ((state - 1) <= 3)
         CombatPath_Fail(self);
 
     CombatPathingRequest* shared = self->spRequest;
@@ -12979,7 +12979,7 @@ extern void CombatBehaviorThread_Descend_uint(uint64_t, uint64_t);
 
 void CombatBehaviorTreeConditionalNode_Enter_SettingT(int64_t self,int64_t apThread)
 {
-  ((Callback1V)(*(uint64_t *)(self + 0x30)))((uint64_t)(*(uint64_t *)(self + 0x38)));
+  ((Callback1V)(*(uint64_t *)(self + 0x30)))(*(uint64_t *)(self + 0x38));
   char value1 = (char)(((Callback0R)(*(uint64_t *)(self + 0x28)))());
   if (value1 != '\0') {
     CombatBehaviorThread_Descend_uint((uint64_t)(apThread), (uint64_t)(0));

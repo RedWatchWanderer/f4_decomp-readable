@@ -796,12 +796,12 @@ void BGSSaveLoadManager_Autosave(uint8_t *self)
         v1 = ((BGSSaveLoadManager *)(self))->IsSavingAllowed();
         if (v1) {
             ((BGSSaveLoadManager *)(self))->GenerateSaveFileName(pautosaveFileName, false, (BGSSaveLoadManager::SAVEFILE_CATEGORY)(1));
-            BSTScatterTableBase_GetAtImpl_uint_BSFixedString((uint8_t *)(self + 0xf0),(uint32_t *)(self + 0x38),(uint8_t *)(self + 0xe0));
+            BSTScatterTableBase_GetAtImpl_uint_BSFixedString(self + 0xf0,(uint32_t *)(self + 0x38),self + 0xe0);
             v1 = ((BGSSaveLoadManager *)(self))->SaveGame((char const *)(pautosaveFileName), -1, 0, false);
             if (v1) {
                 uint64_t name;
                 v2 = (uint8_t *)BSFixedString_ctor_char((uint8_t *)&name,pautosaveFileName);
-                BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator((uint8_t *)(self + 0xf0),(uint32_t *)(self + 0x38),v2);
+                BSTScatterTableBase_SetAtImpl_uint_BSFixedString_BSTScatterTableHeapAllocator(self + 0xf0,(uint32_t *)(self + 0x38),v2);
                 BSFixedString_dtor((uint8_t *)&name);
                 ((fields::BGSSaveLoadManager *)self)->uiCurrentAutoSaveNumber = ((fields::BGSSaveLoadManager *)self)->uiCurrentAutoSaveNumber % iAutoSaveCount_uValue_str + 1;
             }
@@ -813,7 +813,7 @@ void BGSSaveLoadManager_Autosave(uint8_t *self)
         event.type = 8;
         event.flag = true;
         if (BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent == 0) {
-            BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor ((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, (uint8_t *)(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
+            BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent = BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor (&BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent, (uint8_t *)(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer + 0x10));
         }
         BSTEventSource_SaveLoadMessageTypeEvent_Notify((uint8_t *)(BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent + 0x10), (uint8_t *)&event);
     }
@@ -1406,7 +1406,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameGenerated(unsigned __int64 apSave
 	if (apSaveFileName)
 	{
 	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Save", 4);
-	if (!(unsigned int)strnicmp)
+	if (!strnicmp)
 	{
 	return 1;
 	}
@@ -1424,7 +1424,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameAutosave(unsigned __int64 apSaveF
 	if (apSaveFileName)
 	{
 	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Autosave", 8);
-	if (!(unsigned int)strnicmp)
+	if (!strnicmp)
 	{
 	return 1;
 	}
@@ -1442,7 +1442,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameExitsave(unsigned __int64 apSaveF
 	if (apSaveFileName)
 	{
 	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Exitsave", 8);
-	if (!(unsigned int)strnicmp)
+	if (!strnicmp)
 	{
 	return 1;
 	}
@@ -1460,7 +1460,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameQuicksave(unsigned __int64 apSave
 	if (apSaveFileName)
 	{
 	unsigned int strnicmp = (unsigned int)_strnicmp((const char*)apSaveFileName, "Quicksave", 9);
-	if (!(unsigned int)strnicmp)
+	if (!strnicmp)
 	{
 	return 1;
 	}
@@ -4034,8 +4034,8 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_operator_call(uint64_t self, uint8_t
                 primitive = ExtraDataList_GetPrimitive((uint8_t*)t0);
                 if ((uint64_t)primitive != (uint64_t)0) {
                     if (*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0) {
-                        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b) {
-                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
+                        if (*((uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b) {
+                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
                             ((TESObjectREFR *)apRef)->InitHavok();
                         }
                     }
@@ -4075,9 +4075,9 @@ uint32_t BGSSaveLoadManager_lambda_50a8b7ee_helper_func_cdecl(uint8_t* apRef)
                 primitive = ExtraDataList_GetPrimitive((uint8_t*)t0);
                 if ((uint64_t)primitive != (uint64_t)0) {
                     if (*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != (uint64_t)0) {
-                        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b) {
-                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
-                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)(apRef) + 0x428))(apRef);
+                        if (*((uint8_t*)*(uint64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference + 0x1a) == (uint8_t)0x1b) {
+                            ((void (*)(uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)(apRef) + 0x420))(apRef, 0);
+                            ((void (*)(uint8_t*))*(uint8_t**)((uint8_t*)*(uint64_t*)(apRef) + 0x428))(apRef);
                         }
                     }
                 }

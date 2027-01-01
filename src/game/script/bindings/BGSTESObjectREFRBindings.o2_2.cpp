@@ -5237,7 +5237,7 @@ BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *ar
 
   if (auiIndex < aFrame->uiSize) {
     stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(aFrame->rkParent));
-    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(stackFrameVariable),(uint64_t)(arVM));
+    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),stackFrameVariable,arVM);
   }
   else {
     value2 = (uint64_t *)GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj((uint64_t)(value4));

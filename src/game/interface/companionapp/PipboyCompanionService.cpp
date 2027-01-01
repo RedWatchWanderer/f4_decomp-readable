@@ -381,10 +381,10 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     Json_Value_operator_assign(jsoncpp4, jsoncpp3);
     uint8_t* r8 = Json_FastWriter_ctor(((uint8_t*)l60));
     uint64_t t9 = *(uint64_t*)(r8);
-    uint64_t r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
+    uint64_t r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
     if (*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10) {
-        t11 = *(uint64_t*)(l88);
+        t11 = *l88;
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
@@ -397,7 +397,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
     *(uint8_t*)(l88) = (uint8_t)0x0;
-    *(uint64_t*)(l60) = (uint64_t)Json_FastWriter_vftable;
+    *l60 = (uint64_t)Json_FastWriter_vftable;
     if (t12 >= (uint64_t)0x10) {
         t13 = *(uint64_t*)((uint8_t*)l60 + 0x8);
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
@@ -410,7 +410,7 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     }
     *(uint64_t*)((uint8_t*)l60 + 0x20) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l60 + 0x18) = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
+    *((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
     Json_Writer_dtor(((uint8_t*)l60));
     Json_Value_dtor(((uint8_t*)settingsObject));
 }
@@ -835,7 +835,7 @@ std_basic_string_char* std_basic_string_operator_assign_PipboyCompanionService(s
         {
             void* buffer = object->data;
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
         }
 

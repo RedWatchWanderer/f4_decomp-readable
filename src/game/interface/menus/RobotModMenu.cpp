@@ -1621,12 +1621,12 @@ int RobotModMenu_lambda_8feaaf77_operator_call(lambda_8feaaf77* obj, layout::BGS
         if (modRank == 0) goto again;
     }
     if (pobj->cFormType == 35) {
-        if (((unsigned char)((unsigned int)pobj->iFormFlags >> 7) & 1) != 0) {
+        if (((unsigned char)(pobj->iFormFlags >> 7) & 1) != 0) {
             ptr3 = obj->__this;
-            ptr4 = (__int64)(unsigned int)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
+            ptr4 = (__int64)ptr3->uiModChoiceIndex * 56 + reinterpret_cast<__int64>(ptr3->ModChoiceArray.pBuffer);
             if (*(__int64*)ptr4 == TESObjectMISC_GetDefaultMod(reinterpret_cast<__int64>(pobj))) {
                 ptr5 = obj->__this;
-                if (*(unsigned char*)((char*)((__int64)(unsigned int)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
+                if (*(unsigned char*)((char*)((__int64)ptr5->uiModChoiceIndex * 56) + reinterpret_cast<__int64>(ptr5->ModChoiceArray.pBuffer) + 48) == value) {
                     WorkbenchMenuBase_RemoveItemFromWorkshopContainers(reinterpret_cast<__int64>(ptr5), pobj, 1);
                     *(unsigned char*)obj->foundLooseMod = 1;
                 }

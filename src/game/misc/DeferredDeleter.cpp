@@ -293,7 +293,7 @@ void DeferredDeleter_Add_BSPointerHandle(void* ahRef)
             TESForm_RemoveFromDataStructures(value2);
             value2->SetFormID(0, 1);
             Object4* value14 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
-            BSPointerHandle_TESObjectREFR* result11 = (BSPointerHandle_TESObjectREFR*)(TESObjectREFR_GetHandle(value2, &tmp2));
+            BSPointerHandle_TESObjectREFR* result11 = TESObjectREFR_GetHandle(value2, &tmp2);
             if (result11->iBits != 0)
             {
                 IDDQueueCollection_AddToQueue_BSPointerHandle(&value14->m8, result11, BSTSingletonSDMBase_pinstanceS_ReferenceQueuePolicy);
@@ -848,7 +848,7 @@ unsigned char TESObjectREFR_GetRefPersists();
 unsigned char ReferenceIsPersistent()
 {
 	unsigned char refPersists = TESObjectREFR_GetRefPersists();
-	if ((unsigned char)refPersists)
+	if (refPersists)
 	{
 	Type* v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	if (v0)
@@ -9021,7 +9021,7 @@ uint8_t BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BipedAnim(int64_t self,uin
   if (bipedAnim == 0) {
     return 0;
   }
-  BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint64_t)(bipedAnim),(uint64_t)(apObj));
+  BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList((uint64_t)(bipedAnim),apObj);
   BSTLocklessQueue_PtrMultiProdCons_Add_BipedAnim((uint64_t)(self + 0x200),(uint64_t)(bipedAnim));
   return 1;
 }
@@ -9283,7 +9283,7 @@ NiPointer_QueuedFile* BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_QueuedFile(BSTLocklessQueue_ObjQueueBase* apArg1, Object3* apObj)
 {
-    NiPointer_QueuedFile* pallocedObj = (NiPointer_QueuedFile*)(BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(apArg1->Free));
+    NiPointer_QueuedFile* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Next(apArg1->Free);
     if (pallocedObj == 0)
     {
         return 0;

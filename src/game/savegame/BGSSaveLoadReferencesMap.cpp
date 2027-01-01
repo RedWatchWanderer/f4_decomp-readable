@@ -496,7 +496,7 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(uint32_t id, BGSReconstructF
 
     uint32_t einitialDataType = BGSSaveLoadInitialData_GetInitialDataType_uint(id, (uint32_t)(zero + 0x40), query.iChangeFlags);
 
-    if ((uint32_t)(einitialDataType - 5) > 1) {
+    if ((einitialDataType - 5) > 1) {
         ((Reporter)SaveGameWarning_char)("Ref %08X is in the references map but is neither a created reference or a moved reference", id);
         return;
     }

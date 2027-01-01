@@ -145,13 +145,13 @@ void ButtonHintData::ReadValues()
 	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&ButtonText, memberString);
 	unsigned __int64 v0 = r1;
 	unsigned char memberBool = BSGFxObject_GetMemberBool(this, "ButtonDisabled");
-	bButtonDisabled = (unsigned char)memberBool;
+	bButtonDisabled = memberBool;
 	unsigned __int64 v1 = memberBool;
 	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, "SecondaryButtonDisabled");
-	bSecondaryButtonDisabled = (unsigned char)memberBool2;
+	bSecondaryButtonDisabled = memberBool2;
 	unsigned __int64 v2 = memberBool2;
 	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, "ButtonVisible");
-	bButtonVisible = (unsigned char)memberBool3;
+	bButtonVisible = memberBool3;
 	unsigned __int64 v3 = memberBool3;
 	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, "ButtonFlashing");
 	unsigned __int64 v4 = memberBool4;

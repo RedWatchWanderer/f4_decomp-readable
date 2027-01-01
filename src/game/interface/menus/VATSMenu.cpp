@@ -856,7 +856,6 @@ struct BSPointerHandleSmartPointer
 
 class Projectile
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1081,12 +1080,12 @@ unsigned int VATSMenu_lambda_e70009a0_operator_call(Object* apThis, BSPointerHan
 	if (v0)
 	{
 	unsigned char r0 = v0->IsGrenadeProjectile();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	Type4_0* v1 = apThis->abOnlyAccumulated;
 	unsigned __int64 handle = TESObjectREFR_GetHandle(apArg1->m_pObject, &kLocal10);
 	unsigned char r2 = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, v1->u0);
-	if ((unsigned char)r2)
+	if (r2)
 	{
 	VATSMenu_lambda_4aff7326_operator_call(apThis->addPotentialTarget, apArg1->m_pObject);
 	}
@@ -4396,11 +4395,11 @@ unsigned int VATSMenu_lambda_0e8115cd_operator_call(Object* apThis, BSPointerHan
 	{
 	unsigned char r0 = v0->IsGrenadeProjectile();
 	unsigned __int64 v1 = r0;
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal8);
 	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
-	apThis->btargetInFrustum->u0 = (unsigned char)tESObjectREFR;
+	apThis->btargetInFrustum->u0 = tESObjectREFR;
 	v1 = tESObjectREFR;
 	}
 	}
@@ -4940,7 +4939,7 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 {
 	Local18 kLocal18;
 	unsigned char projectileCellAttached = Projectile_Manager_IsProjectileCellAttached(aspProjectile);
-	if ((unsigned char)projectileCellAttached)
+	if (projectileCellAttached)
 	{
 	Type3_0* v0 = apThis->arFunctor;
 	Projectile* v1 = aspProjectile->m_pObject;
@@ -4949,11 +4948,11 @@ unsigned int VATSMenu_lambda_95bba1a9_operator_call(Object* apThis, BSPointerHan
 	{
 	unsigned char r1 = v1->IsGrenadeProjectile();
 	unsigned __int64 v2 = r1;
-	if ((unsigned char)r1)
+	if (r1)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(aspProjectile->m_pObject, &kLocal18);
 	unsigned char tESObjectREFR = VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(handle, 1);
-	v0->btargetInFrustum->u0 = (unsigned char)tESObjectREFR;
+	v0->btargetInFrustum->u0 = tESObjectREFR;
 	v2 = tESObjectREFR;
 	}
 	v3 = v2;
@@ -8354,7 +8353,7 @@ BSTFunction_VATSMenuPrivate_VatsMenuObj_ctor(uint64_t *self,int64_t arParentObje
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_VATSMenuPrivate_VatsMenuObj_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];

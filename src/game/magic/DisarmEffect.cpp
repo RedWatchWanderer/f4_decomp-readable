@@ -325,11 +325,11 @@ unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 	if (ptargetActor)
 	{
 	unsigned char canBeDisarmed = Actor_CanBeDisarmed(ptargetActor);
-	if ((unsigned char)canBeDisarmed)
+	if (canBeDisarmed)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}

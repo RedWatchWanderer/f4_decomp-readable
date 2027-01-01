@@ -1682,7 +1682,7 @@ extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* arg, uint
 extern "C" void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextUsePotion(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
     CombatBehaviorThread* obj = apThread;
-    uint8_t* base = reinterpret_cast<uint8_t*>(obj->Stack.pBuffer) + obj->uiStackPosition;
+    uint8_t* base = obj->Stack.pBuffer + obj->uiStackPosition;
     CombatBehaviorContextMagic_SaveGame(base, apSaveGameBuffer);
     void* field = *reinterpret_cast<void**>(base + 0x20);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, field, 0);

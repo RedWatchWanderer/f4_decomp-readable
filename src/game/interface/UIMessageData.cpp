@@ -557,7 +557,7 @@ void* std_unique_ptr_FaderData::UIMessageDataFactory_CreateT_FaderData()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    FaderData* __restrict result2 = (FaderData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0));
+    FaderData* __restrict result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0);
     if (result2)
     {
         UIMessage_ctor(result2);
@@ -608,7 +608,7 @@ void* UIMessageDataFactory_CreateT_InventoryUpdateData(std_unique_ptr_InventoryU
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    InventoryUpdateData* result2 = (InventoryUpdateData*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    InventoryUpdateData* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
     if (0 != result2)
     {
         UIMessage_ctor(result2);

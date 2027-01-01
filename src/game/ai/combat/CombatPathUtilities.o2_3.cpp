@@ -121,9 +121,9 @@ uint64_t * BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     destination1[0x19] = 0;
@@ -457,9 +457,9 @@ uint64_t * BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequ
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     CombatPathRequestWeightedMultiGoal_ctor((uint64_t)(destination1 + 0x19));

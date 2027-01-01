@@ -486,7 +486,6 @@ void CombatCoveredPath_Update(__int64 obj)
     if (value != 4) return;
     done:
     CombatPath_Update(obj);
-    return;
 }
 
 // @f4 0x1408ab620  game/ai/combat/CombatCoveredPath.cpp:597
@@ -1745,7 +1744,7 @@ void CombatCoveredPath::RetryPath()
 	if (eInternalState != CombatPath::REQUEUING)
 	{
 	unsigned char canRetryPath = CombatPath_CanRetryPath();
-	if (!(unsigned char)canRetryPath)
+	if (!canRetryPath)
 	{
 	CombatPath_SetState(this, CombatPath::FAILED);
 	eInternalState = CombatPath::FAILED;
@@ -1755,7 +1754,7 @@ void CombatCoveredPath::RetryPath()
 	if (eInternalState == CombatPath::QUEUED)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(this);
-	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
+	CombatPath::STATE estate = startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142 = 6;
 	if ((estate) != CombatPath::FAILED)
 	{
@@ -2165,7 +2164,7 @@ void CombatPathRequestCovered::SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) co
     }
     PathingStreamSaveGame_dtor((uint8_t *)s28);
     CombatObjectT_Save_CombatObject(a1,*(uint8_t **)(self + 8));
-    ((CombatCoveredPathParameters *)((uint8_t *)(self + 0x18)))->SaveGame((BGSSaveGameBuffer *)(a1));
+    ((CombatCoveredPathParameters *)(self + 0x18))->SaveGame((BGSSaveGameBuffer *)(a1));
     PathingStreamSaveGame_ctor((uint8_t *)s18,a1);
     (*(void (**)(int64_t *, uint8_t *))(s18[0] + 0x68))(s18,self + 0x10);
     PathingStreamSaveGame_dtor((uint8_t *)s18);
@@ -7513,7 +7512,7 @@ uint64_t CombatSuppressiveFireRequest_dtor(uint64_t self)
 {
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(self + 0x40);
     if (value91 != 0) {
-        const uint32_t atomicValue181 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value91 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue181 = reinterpret_cast<std::atomic<uint32_t>*>(value91 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue181 == 0) {
             const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value91);
             reinterpret_cast<NiRefObject*>(value91)->DeleteThis();
@@ -10622,9 +10621,9 @@ uint64_t * BSTDerivedCreator_CombatPathingRequestCovered_BSPathingRequest_Create
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(400),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(400),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatPathingRequest_ctor((uint64_t)(destination1));
     *destination1 = (uint64_t)CombatPathingRequestCovered_vftable;
@@ -12857,7 +12856,7 @@ namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_
 struct Obj {
     char m_pad[1];
 };
-Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (Obj*)(self + 0x1f8) : 0; }
+Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel(Obj* self) { return self ? (self + 0x1f8) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel
 
 // @f4 0x1408bcdf0  game/ai/combat/CombatPathBuilder.h:367
@@ -12865,7 +12864,7 @@ namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_
 struct Obj {
     char m_pad[1];
 };
-Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (Obj*)(self + 0x1f8) : 0; }
+Obj* CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard(Obj* self) { return self ? (self + 0x1f8) : 0; }
 }   // namespace ns_CombatNavmeshSearchT_QSearchPolicy_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard
 
 // @f4 0x1408bce00  game/ai/combat/CombatTacticalUtilities.h:58

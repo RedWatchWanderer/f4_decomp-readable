@@ -2252,7 +2252,6 @@ void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(BSTScatterTableBase* 
 
 // @f4 0x140c07f50  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_ActiveEffect {
-
 struct ActiveEffect
 {
     virtual void unk00(int flags) = 0;
@@ -2309,8 +2308,8 @@ void BSTScatterTableBase_dtor_ActiveEffect(HashMap* map)
         }
         entry = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;

@@ -714,7 +714,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
     TESBoundObject* pobj = reinterpret_cast< ::ExamineMenu*>(self)->GetCurrentObj();
     if (pobj != nullptr) {
-        uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
+        uint8_t value = *(reinterpret_cast<uint8_t*>(pobj) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
             ExamineMenu_SetInspectModeState(self, ::ExamineMenu::IMS_SELECT_NEW_MOD);
         }
@@ -2983,7 +2983,6 @@ namespace ns_ExamineMenu_lambda_da73b2bc_operator_call {
 
 namespace Scaleform {
 namespace GFx {
-
 class Value {
 public:
     struct ObjectInterface {
@@ -3000,7 +2999,6 @@ public:
     Value() : pObjectInterface(0), Type(0) {}
     Value(const char* text) : pObjectInterface(0), Type(6), mValue((void*)text) {}
 };
-
 } // namespace GFx
 } // namespace Scaleform
 
@@ -3037,12 +3035,11 @@ int ExamineKeywordFunctor::operator()(BGSKeyword* apObj)
     Scaleform::GFx::Value arg(apObj->GetDisplayName());
     tmpObj.pObjectInterface->SetMember(tmpObj.mValue, "text", arg, (tmpObj.Type & 0x8f) == 0xa);
     if (((uint8_t)(arg.Type >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)arg.pObjectInterface)->ObjectRelease(&arg, arg.mValue);
+        (arg.pObjectInterface)->ObjectRelease(&arg, arg.mValue);
 
     pArray->pObjectInterface->PushBack(pArray->mValue, tmpObj);
     if (((uint8_t)(tmpObj.Type >> 6) & 1) != 0)
-        ((Scaleform::GFx::Value::ObjectInterface*)tmpObj.pObjectInterface)->ObjectRelease(&tmpObj, tmpObj.mValue);
-
+        (tmpObj.pObjectInterface)->ObjectRelease(&tmpObj, tmpObj.mValue);
     }
     return 1;
 }
@@ -6584,13 +6581,13 @@ unsigned int BSTArray_Add_BGSComponent(Object* apThis, unsigned __int64 aP0, uns
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned char)((unsigned char)aP1);
+	v1->u8 = aP1;
 	}
 	}
 	return iindex;
@@ -7083,12 +7080,12 @@ uint32_t Find_lambda_b4b60dbe(const FormCountArray& arArray, TESForm* const* __r
 void Find_lambda_e3bc5ae5(uint64_t * arArray,uint64_t * __restrict arValue,unsigned int aiStartIndex)
 {
   uint64_t entry;
-  uint64_t *entry64 = (uint64_t *)&entry;
+  uint64_t *entry64 = &entry;
 
   int64_t value2 = (uint64_t)aiStartIndex;
   uint32_t value1 = 4294967295;
   if ((uint32_t)value2 < *(uint32_t *)(arArray + 0x2)) {
-    value2 = (int64_t)value2 << 4u;
+    value2 <<= 4u;
     do {
       if (value1 != 0xffffffffull) {
         break;
@@ -14422,9 +14419,9 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if ((void*)revent->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
+        if (revent->m0 != UserEvents_QLTrigger_LTriggerStr)
         {
-            BSFixedString* result4 = (BSFixedString*)UserEvents_QRTrigger();
+            BSFixedString* result4 = UserEvents_QRTrigger();
             if (revent->m0 != (void*)result4->pData)
             {
                 return false;

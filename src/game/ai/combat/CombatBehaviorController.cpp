@@ -491,7 +491,7 @@ void CombatBehaviorController::Abort()
 
     if (*(int64_t *)(self + 0x60) != 0) {
         if (*(int64_t *)(*(int64_t *)(self + 0x60) + 0x138) != 0) {
-            BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add((uint8_t *)(self + 0x48),(uint8_t **)(self + 0x60));
+            BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add(self + 0x48,(uint8_t **)(self + 0x60));
             ((CombatBehaviorThread *)(*(uint8_t **)(self + 0x60)))->Abort();
             while (*(int *)(self + 0x58) != 0) {
                 v1 = *(uint8_t **)(*(int64_t *)(self + 0x48) + (uint64_t)(*(int *)(self + 0x58) - 1U) * 8);
@@ -514,9 +514,9 @@ void CombatBehaviorController::Abort()
         if (v1 != nullptr) {
             CombatBehaviorThread_dtor(v1);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
         }
         *(uint64_t *)(self + 0x60) = 0;
     }

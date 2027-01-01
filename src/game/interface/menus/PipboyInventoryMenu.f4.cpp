@@ -2178,7 +2178,6 @@ public:
 
 namespace Scaleform {
 namespace GFx {
-
 // A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -2235,7 +2234,6 @@ public:
     ValueType Type;
     ValueUnion mValue;
 };
-
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -2253,7 +2251,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* object, cons
                                                  Scaleform::GFx::Value& out)
 {
     PipboyPrimitiveValue<bool>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
+    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(member->value));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_bool_bool
 
@@ -2461,7 +2459,6 @@ public:
 
 namespace Scaleform {
 namespace GFx {
-
 // A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -2518,7 +2515,6 @@ public:
     ValueType Type;
     ValueUnion mValue;
 };
-
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -2537,7 +2533,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<bool, bool>(PipboyObject* obj
 {
     PipboyPrimitiveValue<bool>* pValue = object->GetPrimitiveMember(memberName);
     if (pValue) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(pValue->value)));
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(pValue->value));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_bool_bool

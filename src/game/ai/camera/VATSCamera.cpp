@@ -256,9 +256,9 @@ int64_t VATSCamera_Camera_ctor(int64_t self)
 {
   VATSCamera_BaseCamera_ctor();
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  int64_t allocate = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x250),(uint64_t)(0),(uint64_t)(0));
+  int64_t allocate = MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0x250),(uint64_t)(0),(uint64_t)(0));
   if (allocate != 0) {
     VATSCamera_LookAtCameraState_ctor((uint64_t)(allocate));
     VATSCamera_StationaryCameraState_ctor((uint64_t)(allocate + 0x140));

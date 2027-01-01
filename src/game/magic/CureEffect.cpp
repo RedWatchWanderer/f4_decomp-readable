@@ -77,7 +77,7 @@ CureEffect* CureEffect_ctor_MagicSystem(CureEffect* apThis, void*, void*, void*,
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
 	apThis->eArchetypeID = 0xffffffff;
-	apThis->eSpellType = (unsigned int)aeSpellType;
+	apThis->eSpellType = aeSpellType;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_MagicSystem
@@ -102,7 +102,7 @@ CureEffect* CureEffect_ctor_EffectArchetypes(CureEffect* apThis, void*, void*, v
 	ActiveEffect_ctor();
 	apThis->pVtable = CureEffect_vftable;
 	apThis->eSpellType = 0;
-	apThis->eArchetypeID = (unsigned int)aeArchetype;
+	apThis->eArchetypeID = aeArchetype;
 	return apThis;
 }
 }   // namespace ns_CureEffect_ctor_EffectArchetypes

@@ -456,12 +456,12 @@ unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64);
 unsigned int BGSSaveLoadFormIDMap::GetFormID(unsigned int aiFormIDIndex)
 {
 	unsigned char formIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
-	if ((unsigned char)formIDCreated)
+	if (formIDCreated)
 	{
-	return (unsigned int)aiFormIDIndex;
+	return aiFormIDIndex;
 	}
 	unsigned int hv0;
-	bool r1 = Get(IndexToFormIDMap, (unsigned int)aiFormIDIndex, hv0);
+	bool r1 = Get(IndexToFormIDMap, aiFormIDIndex, hv0);
 	if (r1)
 	{
 	return hv0;

@@ -957,7 +957,7 @@ void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
 void SPECIALMenu::PlayPerkSound(void* apArg2)
 {
-    Object2* psndDesc = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
+    Object2* psndDesc = BGSAudio_GetSoundDescriptor_char(apArg2, apArg2);
     BSSoundHandle_Stop(hPerkSound);
     if (psndDesc != 0)
     {

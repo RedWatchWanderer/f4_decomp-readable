@@ -189,7 +189,7 @@ uint64_t * CombatTunnelPathController_ctor(uint64_t *self,uint64_t apActor)
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   self[2] = 0;
   *self = (uint64_t)CombatTunnelPathController_vftable;
-  Actor_GetActorHandle((uint64_t)(apActor),(uint64_t)(self + 3));
+  Actor_GetActorHandle(apActor,(uint64_t)(self + 3));
   *(uint32_t *)(self + 6) = 0xff7fffff;
   *(uint32_t *)&((fields::CombatTunnelPathController *)self)->TunnelTimer_fTargetTime = 0xff7fffff;
   self[4] = 0;

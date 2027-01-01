@@ -3141,7 +3141,7 @@ void CombatAimController_ctor(CombatMatchTargetAimController*, unsigned __int64,
 
 CombatMatchTargetAimController* CombatMatchTargetAimController_ctor(CombatMatchTargetAimController* apThis, unsigned __int64 apCombatController, BSPointerHandle_Actor* ahTarget, unsigned int aePriority)
 {
-	CombatAimController_ctor(apThis, apCombatController, (unsigned int)aePriority);
+	CombatAimController_ctor(apThis, apCombatController, aePriority);
 	apThis->pVtable = CombatMatchTargetAimController_vftable;
 	apThis->hTarget = ahTarget->iBits;
 	return apThis;
@@ -5266,7 +5266,7 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);

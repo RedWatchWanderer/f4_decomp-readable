@@ -95,12 +95,12 @@ void HUDActionPointMeter_dtor(uint64_t *self)
   self[10] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSTEventSink);
   self[0x81] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable);
   if (BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent != 0) {
-    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10), (uint64_t)(self + 0x81));
+    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10, (uint64_t)(self + 0x81));
   }
   BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x85));
   self[0x82] = reinterpret_cast<uint64_t>(BSTValueEventSink_ShowingWideSubtitleEvent_vftable);
   if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent != 0) {
-    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10), (uint64_t)(self + 0x82));
+    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10, (uint64_t)(self + 0x82));
   }
   if (*(char *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue != '\0') {
     *(uint8_t *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue = 0;

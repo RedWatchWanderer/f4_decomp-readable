@@ -1370,7 +1370,7 @@ void HitData_Copy(uint8_t* self, uint8_t* arSource)
     uint64_t t1 = *(uint64_t*)(arSource + 0x50);
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;

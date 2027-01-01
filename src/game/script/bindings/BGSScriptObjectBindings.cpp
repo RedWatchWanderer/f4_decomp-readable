@@ -849,18 +849,18 @@ static inline void FreeObject(Object* object)
 void GameScript_mem_ScriptObject_RegisterForRadiationDamageEvent(Object* apVM, uint32_t auiStackID, Object* apSelf, Object* arg1)
 {
     Object* vm = (Object*)BSScript_Object_pHandlePolicy;
-    uint64_t handle = (uint64_t)vm->EmptyHandle();
+    uint64_t handle = vm->EmptyHandle();
     uint64_t selfHandle = BSScript_Object_GetHandle(apSelf);
     if (selfHandle != handle)
     {
         Object* target = (Object*)apVM->GetObjectHandlePolicy();
-        handle = (uint64_t)target->EmptyHandle();
+        handle = target->EmptyHandle();
         if (arg1 != 0)
         {
             handle = BSScript_Object_GetHandle(arg1);
         }
         void* rcombatEventHandler = BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-        if (GameScript_CombatEventHandler_ValidRadiationDamageTarget(rcombatEventHandler, handle) != false)
+        if (GameScript_CombatEventHandler_ValidRadiationDamageTarget(rcombatEventHandler, handle))
         {
             Object* updateTarget = apSelf;
             if (apSelf != 0)
@@ -1301,14 +1301,14 @@ extern "C" void GameScript_mem_ScriptObject_StartTimerGameTime(
 {
     Locals locals;
 
-    unsigned __int64 emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)(unsigned __int64)BSScript_Object_pHandlePolicy))->EmptyHandle();
+    unsigned __int64 emptyHandle = ((BSScript::IObjectHandlePolicy *)((void*)BSScript_Object_pHandlePolicy))->EmptyHandle();
 
     if (BSScript_Object_GetHandle(apSelf) != emptyHandle) {
         locals.apObject.pPtr = apSelf;
         if (apSelf != 0) {
             BSScript_Object_IncRef(apSelf);
         }
-        GameScript_TimerEventHandler_StartGameTimeTimer((void*)(unsigned __int64)BSTSingletonSDMBase_pinstanceS_TimerEventHandler, arg1, arg2, &locals.apObject);
+        GameScript_TimerEventHandler_StartGameTimeTimer((void*)BSTSingletonSDMBase_pinstanceS_TimerEventHandler, arg1, arg2, &locals.apObject);
         if (locals.apObject.pPtr != 0) {
             BSScript_Object* pPtr = locals.apObject.pPtr;
             if (BSScript_Object_DecRef(pPtr) == 0) {

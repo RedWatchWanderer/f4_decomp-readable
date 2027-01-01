@@ -3196,7 +3196,7 @@ void Projectile_DetachLight(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x198) = 0;
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }
@@ -6149,15 +6149,15 @@ bool Projectile_GetMuzzleFlashReady(uint8_t* self)
     uint64_t t5;
     int32_t interlockedExchangeAdd;
     uint64_t t0 = *(uint64_t *)&((fields::Projectile *)self)->data_pObjectReference;
-    if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0) {
+    if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)t0 + 0xc0) >> (uint8_t)0x3) & (uint8_t)0x1) != (uint8_t)0x0) {
         length = BSFixedString_QLength((uint8_t*)(t0 + (uint64_t)0x158));
         if (length != 0) {
             if (*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry != (uint64_t)0) {
                 if (*(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject == (uint64_t)0) {
-                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry))->f & 0x70000000;
+                    uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)*(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry))->f & 0x70000000;
                     if (((tt - 0x30000000) & 0xefffffff) == 0) {
                         t2 = *(uint64_t *)&((fields::Projectile *)self)->hMuzzleFlashDBHandle_pEntry;
-                        t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x20);
+                        t3 = *(uint64_t*)((uint8_t*)t2 + 0x20);
                         clone = NiObject_Clone((uint8_t*)t3);
                         t5 = *(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject;
                         if (t5 != (uint64_t)clone) {
@@ -6169,9 +6169,9 @@ bool Projectile_GetMuzzleFlashReady(uint8_t* self)
                             }
                             *(uint64_t *)&((fields::Projectile *)self)->spMuzzleFlashArt_m_pObject = (uint64_t)v0;
                             if (t5 != (uint64_t)0) {
-                                interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t5 + 0x8), -1);
+                                interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)t5 + 0x8), -1);
                                 if (((uint32_t)interlockedExchangeAdd - 1) == 0) {
-                                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
+                                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5) + 0x8))(t5);
                                 }
                             }
                         }
@@ -8821,13 +8821,13 @@ int Projectile_lambda_cbc23d4a_operator_call(DecalLambda* self, NiAVObject* apNo
             if (!*self->dynamicApplied && isCurrentNodeDynamic) {
                 self->data->spAVObj = apNode;
                 self->data->bDynamic = true;
-                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, (BGSDecalGroup*)*self->apDecalGroup);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, *self->apDecalGroup);
                 *self->dynamicApplied = true;
             } else if (!*self->bstaticapplied && !isCurrentNodeDynamic) {
                 *self->bstaticapplied = true;
                 self->data->spAVObj.Reset();
                 self->data->bDynamic = false;
-                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, (BGSDecalGroup*)*self->apDecalGroup);
+                BSTSingletonSDMBase_pinstanceS_BGSDecalManager->AddDecal(*self->data, *self->abForceAdd, *self->apDecalGroup);
             }
         } else {
             iResult = 2;
@@ -9887,7 +9887,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
 {
   int64_t value3;
 
-  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
     return;
   }
@@ -9906,9 +9906,9 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
       return;
     }
   }
-  int value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
-  if ((value1 == 1) && (value1 = (int32_t)((EnchantmentItem *)value4)->GetDelivery(), value1 == 1)) {
-    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(arFunc->spshooter->m_pObject), (uint64_t)(value4), (uint64_t)(*(uint64_t *)arFunc->pcollideeActor), (uint64_t)(0));
+  int value1 = ((EnchantmentItem *)value4)->GetCastingType();
+  if ((value1 == 1) && (value1 = ((EnchantmentItem *)value4)->GetDelivery(), value1 == 1)) {
+    TESObjectREFR_QuickRelease_MagicItem((uint64_t)(arFunc->spshooter->m_pObject), (uint64_t)(value4), *(uint64_t *)arFunc->pcollideeActor, (uint64_t)(0));
   }
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3

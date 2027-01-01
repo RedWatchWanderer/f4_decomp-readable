@@ -534,7 +534,7 @@ unsigned char BSInputEnableManager_UserEventEnabled_2(unsigned __int64, unsigned
 unsigned char GameScript_mem_InputEnableLayer_IsMovementEnabled(void*, void*, BSInputEnableLayer* apSelf)
 {
 	unsigned char userEventEnabled = BSInputEnableManager_UserEventEnabled_2(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, 1);
-	if ((unsigned char)userEventEnabled)
+	if (userEventEnabled)
 	{
 	unsigned char userEventEnabled2 = BSInputEnableManager_UserEventEnabled_2(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, apSelf->uiLayerID, 0x400);
 	unsigned __int64 v0 = userEventEnabled2;
@@ -1695,7 +1695,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls GameVM_GetStackFrame).
 void BSInputEnableManager_DebugNameFunctor_lambda_3f645720_operator_call(DebugNameFunctor* self, void* arArg)
 {
-    GameVM_GetStackFrame(BSTSingletonSDMBase_pinstanceS_GameVM, *reinterpret_cast<uint32_t*>(self->rFunctor->auiStackID), 0x1, arArg);
+    GameVM_GetStackFrame(BSTSingletonSDMBase_pinstanceS_GameVM, *self->rFunctor->auiStackID, 0x1, arArg);
 }
 }   // namespace ns_BSInputEnableManager_DebugNameFunctor_lambda_3f645720_operator_call
 

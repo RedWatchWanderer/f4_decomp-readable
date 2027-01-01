@@ -727,8 +727,8 @@ void CombatBehaviorAvoidThreatBase_SaveGame(uint64_t *self,uint64_t apSaveGameBu
 {
   int64_t stream [2];
 
-  CombatObjectT_Save_CombatObject((uint64_t)(apSaveGameBuffer),(uint64_t)(*self));
-  PathingStreamSaveGame_ctor((uint64_t)(stream),(uint64_t)(apSaveGameBuffer));
+  CombatObjectT_Save_CombatObject(apSaveGameBuffer,*self);
+  PathingStreamSaveGame_ctor((uint64_t)(stream),apSaveGameBuffer);
   reinterpret_cast<PathingStreamSaveGame*>(stream)->DoWritePathingRequest(reinterpret_cast<void*>(self + 1));
   PathingStreamSaveGame_dtor((uint64_t)(stream));
 }
@@ -801,7 +801,7 @@ void CombatBehaviorAvoidThreatBase_RestartInterruptedPath(uint64_t self, uint64_
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
-    const uint32_t atomicValue12 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value10 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue12 = reinterpret_cast<std::atomic<uint32_t>*>(value10 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue12 != 0) {
         return;
     }
@@ -864,16 +864,16 @@ void CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
 void CombatBehaviorDodgeThreat_SaveGame(uint64_t *self,uint64_t apSaveGameBuffer)
 {
-  CombatObjectT_Save_CombatObject((uint64_t)(apSaveGameBuffer), (uint64_t)(*self));
+  CombatObjectT_Save_CombatObject(apSaveGameBuffer, *self);
   {
     int64_t value1 [2];
-    PathingStreamSaveGame_ctor((uint64_t)(value1), (uint64_t)(apSaveGameBuffer));
+    PathingStreamSaveGame_ctor((uint64_t)(value1), apSaveGameBuffer);
     ((PathingStreamSaveGame *)value1)->DoWritePathingRequest((void *)(self + 1));
     PathingStreamSaveGame_dtor((uint64_t)(value1));
   }
-  CombatObjectT_Save_CombatObject((uint64_t)(apSaveGameBuffer), (uint64_t)(self[2]));
-  AITimer_SaveGame((uint64_t)(self + 3), (uint64_t)(apSaveGameBuffer));
-  AITimer_SaveGame((uint64_t)(self + 4), (uint64_t)(apSaveGameBuffer));
+  CombatObjectT_Save_CombatObject(apSaveGameBuffer, self[2]);
+  AITimer_SaveGame((uint64_t)(self + 3), apSaveGameBuffer);
+  AITimer_SaveGame((uint64_t)(self + 4), apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorDodgeThreat_SaveGame
 
@@ -2632,7 +2632,7 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorResetResour
 	CombatBehaviorStack_CheckBuffer(this, v0);
 	unsigned int v1 = this->uiSize;
 	Arg1 kResult(this, v1);
-	this->uiSize = (unsigned int)v0;
+	this->uiSize = v0;
 	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
 	if (v2)
 	{
@@ -3639,7 +3639,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorAvoidThreat(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x30)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(apArg1->uiSize - 0x30)));
     if (sub->m10 != 0)
     {
         NiRefObject* value2 = sub->m10;
@@ -3785,7 +3785,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorDodgeThreat(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x28)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(apArg1->uiSize - 0x28)));
     if (sub->m10 != 0)
     {
         NiRefObject* value2 = sub->m10;
@@ -3852,7 +3852,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorEvadeThreat(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x18)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(apArg1->uiSize - 0x18)));
     if (sub->m10 != 0)
     {
         NiRefObject* value2 = sub->m10;
@@ -3909,7 +3909,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorResetResource
@@ -5361,7 +5361,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextAvoidThreat;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextAvoidThreat
@@ -6774,7 +6774,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
     if (value341 != 0) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
@@ -8889,8 +8889,8 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_scalar_deleting_dto
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
     }
     return object;
 }
@@ -11832,7 +11832,7 @@ void CombatBehaviorTreeNodeObject_CombatBehaviorAvoidThreat_Enter(uint64_t self,
         words->unk28 = 0;
         quads->unk10 = 0;
     }
-    CombatBehaviorAvoidThreat_Enter((uint64_t)((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread));
+    CombatBehaviorAvoidThreat_Enter((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAvoidThreat_Enter
 
@@ -16250,8 +16250,8 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorEvadeThreat_SaveGame(uint64_
 
   uint32_t value1 = apThread->uiStackPosition;
   int64_t value2 = reinterpret_cast<int64_t>(apThread->Stack.pBuffer);
-  CombatObjectT_Save_CombatObject((uint64_t)(apSaveGameBuffer),(uint64_t)(*(uint64_t *)((uint64_t)value1 + value2)));
-  PathingStreamSaveGame_ctor((uint64_t)(alStack_18),(uint64_t)(apSaveGameBuffer));
+  CombatObjectT_Save_CombatObject(apSaveGameBuffer,*(uint64_t *)((uint64_t)value1 + value2));
+  PathingStreamSaveGame_ctor((uint64_t)(alStack_18),apSaveGameBuffer);
   reinterpret_cast<PathingStreamSaveGame*>(alStack_18)->DoWritePathingRequest(reinterpret_cast<void*>((uint64_t *)((uint64_t)value1 + value2) + 1));
   PathingStreamSaveGame_dtor((uint64_t)(alStack_18));
 }

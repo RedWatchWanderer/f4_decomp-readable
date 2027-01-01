@@ -2018,7 +2018,7 @@ Result1* PipboyObject_CreateMember_char(unsigned __int64 auiArg0, unsigned __int
 	{
 	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
-	r1->u18 = (unsigned char)v0;
+	r1->u18 = v0;
 	r1->pVtable = PipboyPrimitiveValue_char_vftable;
 	v1 = r1;
 	}

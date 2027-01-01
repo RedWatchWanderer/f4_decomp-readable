@@ -138,7 +138,7 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
     {
         unsigned char tmp[16];
         void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
-        Object2* result5 = (Object2*)(NiTexture_CreateEmpty(result4, 0, 0));
+        Object2* result5 = NiTexture_CreateEmpty(result4, 0, 0);
         if (apArg1->m_pObject != (void*)result5)
         {
             NiTexture* value7 = apArg1->m_pObject;
@@ -239,7 +239,7 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
         if (2 != MemoryManager_Instance_uiinitFence) {
             MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
         }
-        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(size), (int)(0), (int)(0));
+        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), size, 0, 0);
         auto t1 = textureAccess.m0;
         imp_memcpy_s(_Dst, size, t1, size);
         BSGraphics_Renderer_UnmapTexture((uint64_t)(&BSGraphics_gRenderer), *(pl1 + 7));

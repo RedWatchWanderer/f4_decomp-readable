@@ -2783,7 +2783,7 @@ void* MovementControllerNPC_GetActionForPathingIdleType(const MovementController
         }
     }
     void* value9 = 0;
-    if ((int)value7 < 0x18a)
+    if (value7 < 0x18a)
     {
         Object* sub = (Object*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
         value9 = *(void**)((uint8_t*)sub + (__int64)(value7) * 8 + 0x20);
@@ -3666,7 +3666,7 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 	if (u3002)
 	{
 	unsigned char animationGraphDelta = AIProcess_GetAnimationGraphDelta(u3002, v0, &kLocal8);
-	if ((unsigned char)animationGraphDelta)
+	if (animationGraphDelta)
 	{
 	return 1;
 	}
@@ -3737,7 +3737,7 @@ unsigned int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(MovementCo
 	unsigned __int64 v0 = p1902;
 	unsigned int v1 = (unsigned int)v0;
 	unsigned int p1903 = Actor_GetDesiredProcessLevel(apThis->pActor);
-	if ((unsigned int)p1903 == (unsigned int)aeCurrentProcessLevel)
+	if (p1903 == aeCurrentProcessLevel)
 	{
 	unsigned int u102 = apThis->pActor->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))

@@ -546,7 +546,7 @@ void ActorMover::StopMoving(float afDecelerationMult)
                 float fDeceleration = Actor_GetNormalizedDeceleration(pActor) * afDecelerationMult;
                 float fAcceleration = Actor_GetNormalizedAcceleration(pActor);
                 pParameters->uiRefCount = 0;
-                pParameters->__vftable = (void**)&MovementParameters_vftable;
+                pParameters->__vftable = &MovementParameters_vftable;
                 pParameters->DefaultRotationSpeedMult = DefaultRotationSpeedMultS_ActorMover;
                 pParameters->fNormalizedAcceleration = fAcceleration;
                 pParameters->fNormalizedDeceleration = fDeceleration;
@@ -721,14 +721,14 @@ bool ActorMover::HasLookAtTarget() const
     if (v1 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v1 + 1));
         if (v1 > 0) {
-            v3 = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*v1 + 0x18)))(v1,&IMovementQueryState_TypeString);
+            v3 = (int64_t *)(**(vfunc_t **)(*v1 + 0x18))(v1,&IMovementQueryState_TypeString);
             if (v3 != nullptr) {
-                v4 = (int *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 8)))(v3);
+                v4 = (int *)(**(vfunc_t **)(*v3 + 8))(v3);
                 v5 = *v4 != 0;
             }
             v3 = v1 + 1;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(vfunc_t *)(*(vfunc_t **)*v1))(v1,1);
+                (**(vfunc_t **)*v1)(v1,1);
             }
         }
     }
@@ -777,7 +777,7 @@ void ActorMover::ClearLookAtTarget()
             }
             v3 = v1 + 1;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
-                (*(vfunc_t *)(*(vfunc_t **)*v1))(v1,1);
+                (**(vfunc_t **)*v1)(v1,1);
                 return;
             }
         }

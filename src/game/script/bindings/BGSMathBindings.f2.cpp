@@ -65,12 +65,12 @@ float GameScript_st_Math_asin(int64_t *apVM,uint32_t auiStackID,uint64_t a3,floa
         m_s28.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
         m_s28.f1 = "Argument for asin out of range. Must be between -1 and 1";
         BSFixedString_ctor(s18);
-        (*(vfunc_t *)(*(vfunc_t **)(*apVM + 0x1e0)))(apVM,&m_s28.f0,auiStackID,2);
+        (**(vfunc_t **)(*apVM + 0x1e0))(apVM,&m_s28.f0,auiStackID,2);
         BSFixedString_dtor(s18);
         BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
         return 0.0f;
     }
-    float v1 = (float)asinf(arg1);
+    float v1 = asinf(arg1);
     return v1 * RAD_TO_DEG_BGSMathBindings;
 }
 }   // namespace ns_GameScript_st_Math_asin

@@ -1604,8 +1604,8 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   int64_t value1 = WorldCameraMode_DetermineMapWorld();
   if (value1 != 0) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
-    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
-    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC)));
+    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),value2);
+    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject,reinterpret_cast<uintptr_t>(PipboyMapData_CurrWorldspaceNameKeySC));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -1617,7 +1617,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
       value6 = pworldMapTextureName;
     }
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value6));
-    value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC)));
+    value4 = (int64_t *)PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject,reinterpret_cast<uintptr_t>(PipboyMapData_WorldMapTextureKeySC));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback3*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -1627,8 +1627,8 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
   value1 = *(int64_t *)(pPlayer + 0xb8);
   if (value1 != 0) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
-    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));
-    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS((uint64_t)(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject),(uint64_t)(reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC)));
+    value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),value2);
+    value4 = (int64_t *)PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(*(uint64_t *)&((fields::PipboyMapData *)self)->rMapObject,reinterpret_cast<uintptr_t>(PipboyMapData_CurrCellNameKeySC));
     if (value4[3] != *value3) {
       BSFixedStringCS_operator_assign((uint64_t)(value4 + 3),(uint64_t)(value3));
       (*reinterpret_cast<const StoredCallback5*>((*value4 + 0x28)))((uint64_t)(value4));
@@ -2837,7 +2837,7 @@ Result1* PipboyObject_CreateMember_unsigned_char_PipboyMapData(unsigned __int64 
 	{
 	unsigned char v0 = aValue->u0;
 	PipboyValue_ctor(r1, auiArg0);
-	r1->u18 = (unsigned char)v0;
+	r1->u18 = v0;
 	r1->pVtable = PipboyPrimitiveValue_unsigned_char_vftable;
 	v1 = r1;
 	}
@@ -7689,7 +7689,7 @@ void PipboyPrimitiveValue_SerializeChanges(int64_t self,uint64_t arSerializer)
   if (*(uint8_t **)(self + 0x18) != nullptr) {
     value2 = *(uint8_t **)(self + 0x18);
   }
-  BSBinarySerializer_Serialize((uint64_t)(arSerializer), (uint64_t)(value2), (uint64_t)(value1 & 0xffffffff));
+  BSBinarySerializer_Serialize(arSerializer, (uint64_t)(value2), value1 & 0xffffffff);
 }
 }   // namespace ns_PipboyPrimitiveValue_SerializeChanges
 

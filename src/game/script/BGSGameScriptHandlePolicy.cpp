@@ -1773,16 +1773,15 @@ unsigned int TESQuest_GetAlias_uint(Result0*, unsigned int);
 unsigned int GameScript_GetAlias(unsigned short ausAliasID, unsigned int auiFormID)
 #endif
 {
-	Result0* pform = TESForm_GetFormByNumericID((unsigned int)auiFormID);
+	Result0* pform = TESForm_GetFormByNumericID(auiFormID);
 	Result0* v0 = pform;
 	if (v0)
 	{
 	if (v0->cFormType == 0x50)
 	{
-	if ((unsigned short)((unsigned short)ausAliasID) != 0xffff)
+	if (ausAliasID != 0xffff)
 	{
-	return TESQuest_GetAlias_uint(v0, (unsigned short)((unsigned short)ausAliasID));
-
+	return TESQuest_GetAlias_uint(v0, ausAliasID);
 	}
 	}
 	}
@@ -1866,7 +1865,7 @@ void* GameScript_GetInventoryObjectBase(uint16_t ausInventoryID, uint32_t auiCon
     void* ret = 0;
     void* pform = TESForm_GetFormByNumericID(auiContainerID);
     if (pform != 0) {
-        TESObjectREFR* prefr = reinterpret_cast<TESObjectREFR*>(((TESForm *)pform)->IsReference());
+        TESObjectREFR* prefr = ((TESForm *)pform)->IsReference();
         if (prefr != 0) {
             ResultPair kvisitor;
             kvisitor.pFoundObj = ret;
@@ -3773,7 +3772,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };

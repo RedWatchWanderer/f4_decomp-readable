@@ -633,11 +633,11 @@ unsigned char Projectile_GetAllowMovement();
 unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis)
 {
 	unsigned char allowMovement = Projectile_GetAllowMovement();
-	if (!(unsigned char)allowMovement)
+	if (!allowMovement)
 	{
 	if (apThis->eImpactResult != IR_IMPALE)
 	{
-	return (unsigned char)allowMovement;
+	return allowMovement;
 	}
 	}
 	return 1;
@@ -957,14 +957,14 @@ void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer
     uint8_t* objectByName;
     Projectile_Revert(reinterpret_cast<uint8_t*>(self), apLoadGameBuffer);
     self->eImpactResult = 0;
-    uint64_t r1 = (uint64_t)((MissileProjectile *)self)->Get3D();
+    uint64_t r1 = (uint64_t)(self)->Get3D();
     if (r1 != (uint64_t)0) {
         t2 = *(uint64_t*)(self);
-        r3 = (uint64_t)((MissileProjectile *)self)->Get3D();
-        t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
+        r3 = (uint64_t)(self)->Get3D();
+        t4 = *(uint8_t**)((uint8_t*)t2 + 0x460);
+        t5 = *(uint64_t*)((uint8_t*)r3);
         r6 = (uint64_t)((NiAVObject *)r3)->IsNode();
-        t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
+        t7 = *(uint8_t**)((uint8_t*)t5 + 0x20);
         if (r6 != (uint64_t)0) {
             objectByName = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
             if ((uint64_t)objectByName != (uint64_t)0) {

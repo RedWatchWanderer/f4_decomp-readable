@@ -6099,7 +6099,7 @@ Object* BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBu
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 0x18);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, aiReserveSize, 0x18);
 	return apThis;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_ctor_CombatPathBuilder

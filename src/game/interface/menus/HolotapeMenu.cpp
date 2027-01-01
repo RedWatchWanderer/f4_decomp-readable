@@ -197,7 +197,7 @@ bool HolotapeDataManager::QueryHolotapeData(BSFixedString* astrKey, void* val, T
             }
             ++i;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x10);
-        } while (((unsigned int)(i)) < (unsigned int)value);
+        } while (i < (unsigned int)value);
     }
     return false;
 }
@@ -2025,7 +2025,7 @@ PipboyHolotapeMenu* PipboyHolotapeMenu_scalar_deleting_dtor(PipboyHolotapeMenu* 
 	unsigned __int64 holotape = HUDMode_QHolotape();
 	SendHUDMessage_PopHudMode(holotape);
 	HolotapeMenu_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -2079,7 +2079,7 @@ TerminalHolotapeMenu* TerminalHolotapeMenu_scalar_deleting_dtor(TerminalHolotape
 	apThis->pVtablee0 = TerminalHolotapeMenu_vftable;
 	TESAudio_DisableCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
 	HolotapeMenu_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}

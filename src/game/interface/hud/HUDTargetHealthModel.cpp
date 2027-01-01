@@ -3251,7 +3251,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             Object4* value4 = apArg1->isHostileToPlayer;
             Object5* value5 = apArg1->isHostileToPlayer->Functor;
             void* value6 = pPlayer;
-            Object6* result = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->isHostileToPlayer->Functor->Functor, value3));
+            Object6* result = BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->isHostileToPlayer->Functor->Functor, value3);
             void* result2 = GetAsActor_TESForm(result->m0);
             (&value5->m0)[0] = result2;
             if (value5->hasValue == 0)
@@ -3279,7 +3279,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             Object7* value13 = apArg1->inCombat;
             Object8* value14 = apArg1->inCombat->Functor;
             void* value15 = pPlayer;
-            Object6* result4 = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->inCombat->Functor->Functor, value3));
+            Object6* result4 = BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->inCombat->Functor->Functor, value3);
             void* result5 = GetAsActor_TESForm(result4->m0);
             (&value14->m0)[0] = result5;
             if (value14->hasValue == 0)
@@ -3356,7 +3356,7 @@ unsigned int HUDTargetHealthModel_lambda_f736af1e_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDTargetHealthModel_lambda_2af2aa84_operator_call(&v0->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -3368,7 +3368,7 @@ unsigned int HUDTargetHealthModel_lambda_f736af1e_operator_call(Object* apThis)
 	if (!v1->hasValue)
 	{
 	unsigned char r1 = HUDTargetHealthModel_lambda_592c41d3_operator_call(&apThis->calculateColor->k8);
-	v1->AlignedBuffer = (unsigned char)r1;
+	v1->AlignedBuffer = r1;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;
@@ -3575,7 +3575,7 @@ bool HUDTargetHealthModel_lambda_ff05af96_operator_call(Object* apArg1)
         if (apArg1->hasForcedHealthPercent->hasValue == 0)
         {
             Object4* value4 = apArg1->hasForcedHealthPercent;
-            Object5* result = (Object5*)(BSTCachedCalculation_lambda_d2ce6ae4_operator_call(apArg1->hasForcedHealthPercent->Functor, value3));
+            Object5* result = BSTCachedCalculation_lambda_d2ce6ae4_operator_call(apArg1->hasForcedHealthPercent->Functor, value3);
             value4->AlignedBuffer = result->m4;
             if (value4->hasValue == 0)
             {
@@ -3691,7 +3691,7 @@ float HUDTargetHealthModel_lambda_3d413924_operator_call(Object* apThis)
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDTargetHealthModel_lambda_ff05af96_operator_call(&v0->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -6502,15 +6502,15 @@ int64_t BSTCachedCalculation_lambda_db3130bb_operator_call(int64_t self)
   if (*(char *)(self + 8) == 0) {
     value1 = *(uint64_t **)(self + 0x10);
     if (*(char *)(value1 + 1) == 0) {
-      value2 = (uint64_t *)BSTCachedCalculation_lambda_bf069a7c_operator_call((uint64_t)(value1[2]));
-      value3 = GetAsActor_TESForm((uint64_t)(*value2));
+      value2 = (uint64_t *)BSTCachedCalculation_lambda_bf069a7c_operator_call(value1[2]);
+      value3 = GetAsActor_TESForm(*value2);
       *value1 = value3;
       if (*(char *)(value1 + 1) == 0) {
         *(uint8_t *)(value1 + 1) = 1;
       }
     }
-    value3 = TESObjectREFR_GetDisplayFullName((uint64_t)(*value1));
-    BSFixedString_ctor_char((uint64_t)(value4), (uint64_t)(value3));
+    value3 = TESObjectREFR_GetDisplayFullName(*value1);
+    BSFixedString_ctor_char((uint64_t)(value4), value3);
     if (*(char *)(self + 8) != 0) {
       BSFixedString_operator_assign_2((uint64_t)(self), (uint64_t)(value4));
       BSFixedString_dtor((uint64_t)(value4));

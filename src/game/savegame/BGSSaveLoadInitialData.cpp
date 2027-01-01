@@ -624,8 +624,8 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer(uint64_t
   if (aeType == INITIAL_DATA_NONE) {
     return 0;
   }
-  BGSLoadGameBuffer_LoadDataEndian((uint64_t)(apLoadGameBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
-  uint64_t value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
+  BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer,(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))),(uint64_t)(1));
+  uint64_t value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),apInitialDataBuffer);
   return value1;
 }
 }   // namespace ns_BGSSaveLoadInitialData_LoadInitialDataStruct_BGSLoadFormBuffer
@@ -643,8 +643,8 @@ uint64_t BGSSaveLoadInitialData_LoadInitialDataStruct_BGSUnloadedFormBuffer(uint
   if (aeType == 0) {
     return 0;
   }
-  BGSUnloadedFormBuffer_CopyData((uint64_t)(arUnloadedFormBuffer),(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
-  uint64_t value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),(uint64_t)(apInitialDataBuffer));
+  BGSUnloadedFormBuffer_CopyData(arUnloadedFormBuffer,(uint64_t)(pbuffer),(uint64_t)(*(uint8_t *)((int64_t)aeType * 3 + reinterpret_cast<uintptr_t>(BGSSaveLoadInitialData_iInitialDataTypeData))));
+  uint64_t value1 = BGSSaveLoadInitialData_LoadInitialDataStruct_char((uint64_t)(pbuffer),(uint32_t)(aeType),apInitialDataBuffer);
   return value1;
 }
 

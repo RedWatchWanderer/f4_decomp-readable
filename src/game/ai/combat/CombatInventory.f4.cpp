@@ -784,7 +784,7 @@ public:
             HandleTableEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : 0;
             if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-                || (static_cast<uint32_t>(spSmartPointerOut->m_uiRefCount) >> 11) != uiIndex) {
+                || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex) {
                 spSmartPointerOut = 0;
             }
         } else {
@@ -1067,7 +1067,6 @@ public:
     virtual void CheckBusy();
     virtual bool CheckShouldEquip(CombatController* apController) const;
     virtual bool GetResource(CombatController* apController, CombatItemResource& arResource) const;
-
 };
 
 // src: PDB 1.10.155 (class CombatInventory: the combat controller pointer, the inventory arrays, the item validity test and the target function; flat otherwise)

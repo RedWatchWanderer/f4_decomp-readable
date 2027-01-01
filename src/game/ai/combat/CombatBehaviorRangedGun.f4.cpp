@@ -1815,7 +1815,7 @@ public:
             uint32_t uiEntryMeta = pEntry->m_uiNextFreeEntry;
             if (((uiEntryMeta >> 26) & 1) == 0 ||
                 (uiEntryMeta & 0x3e00000) != uiAge ||
-                (static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != uiIndex)
+                (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arSmartPointer = 0;
             }

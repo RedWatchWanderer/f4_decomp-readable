@@ -808,8 +808,8 @@ void ReadConsoleFiles(uint8_t *apUserName)
   while (apUserName != nullptr && (value1 = (char)BSStringUtilities_IsWhitespace((uint64_t)(*apUserName)), value1 != '\0')) {
     ++apUserName;
   }
-  ReadConsoleFile_2((uint64_t)(sConsoleDefaultINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(1));
-  ReadConsoleFile_2((uint64_t)(sConsoleINIFile_uValue_str), (uint64_t)(apUserName), (uint8_t)(0));
+  ReadConsoleFile_2(sConsoleDefaultINIFile_uValue_str, (uint64_t)(apUserName), (uint8_t)(1));
+  ReadConsoleFile_2(sConsoleINIFile_uValue_str, (uint64_t)(apUserName), (uint8_t)(0));
 }
 }   // namespace ns_ReadConsoleFiles
 

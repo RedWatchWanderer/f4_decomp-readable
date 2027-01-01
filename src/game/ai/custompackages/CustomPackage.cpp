@@ -200,12 +200,12 @@ void CustomActorPackageData_SaveGame(char* thisPtr, BGSSaveFormBuffer* apSaveGam
     {
         BGSPackageDataList_SaveGame(thisPtr + 8, apSaveGameBuffer, (char*)pkg + 8);
     }
-    if (*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
+    if (*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState != 0)
     {
-        void* name = ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
+        void* name = ((IProcedureTreeExecState*)*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->QType();
         const char* str = (const char*)BSFixedString_QString(name);
         BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str, 0);
-        ((IProcedureTreeExecState*)*(void* *)&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
+        ((IProcedureTreeExecState*)*&((fields::CustomActorPackageData *)thisPtr)->pProcedureExecState)->SaveGame(apSaveGameBuffer, thisPtr);
     }
     else
     {

@@ -942,8 +942,8 @@ void LoadingMenu_UpdateSounds(int64_t self,unsigned __int64 aTime,bool aAutoRota
 {
   char valid = (char)(BSSoundHandle_IsValid((uint64_t)(self + 0x238)));
   if (valid != '\0') {
-    if (((aAutoRotating == '\0') || (bLoadingModel_PlaySoundLoopDuringAutoSpin_uValue_str != '\0')) &&
-       ((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastRotationTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
+    if ((!aAutoRotating || (bLoadingModel_PlaySoundLoopDuringAutoSpin_uValue_str != '\0')) &&
+       ((aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastRotationTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
       BSSoundHandle_Play((uint64_t)(self + 0x238));
     }
     else {
@@ -952,8 +952,8 @@ void LoadingMenu_UpdateSounds(int64_t self,unsigned __int64 aTime,bool aAutoRota
   }
   valid = (char)(BSSoundHandle_IsValid((uint64_t)(self + 0x240)));
   if (valid != '\0') {
-    if (((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastZoomTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str) ||
-       ((uint64_t)(aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastPanTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
+    if (((aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastZoomTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str) ||
+       ((aTime - *(int64_t *)&((fields::LoadingMenu *)self)->LastPanTime) < (uint64_t)uLoadingModel_DelayBeforeSoundLoopEnds_uValue_str)) {
       BSSoundHandle_Play((uint64_t)(self + 0x240));
     }
     else {
@@ -992,13 +992,13 @@ void BSSoundHandle_Release(void*, unsigned char);
 void LoadingMenu::ReleaseSounds()
 {
 	unsigned char k2382 = BSSoundHandle_IsValid(&hRotationSoundLoop);
-	if ((unsigned char)k2382)
+	if (k2382)
 	{
 	BSSoundHandle_Stop(&hRotationSoundLoop);
 	BSSoundHandle_Release(&hRotationSoundLoop, 1);
 	}
 	unsigned char k2402 = BSSoundHandle_IsValid(&hZoomSoundLoop);
-	if ((unsigned char)k2402)
+	if (k2402)
 	{
 	BSSoundHandle_Stop(&hZoomSoundLoop);
 	BSSoundHandle_Release(&hZoomSoundLoop, 1);

@@ -1145,7 +1145,7 @@ BSTFunction_HUDPerkVaultBoy_ctor(uint64_t *self,int64_t arParentObject,uint64_t 
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_HUDPerkVaultBoy_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];

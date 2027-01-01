@@ -537,10 +537,10 @@ InventoryItemDisplayData* InventoryItemDisplayData_ctor_InventoryUserUIInterface
 	apThis->ItemCount = arRHS->ItemCount;
 	apThis->EquipState = arRHS->EquipState;
 	apThis->FilterFlag = arRHS->FilterFlag;
-	apThis->IsLegendary = (unsigned char)arRHS->IsLegendary;
-	apThis->IsFavorite = (unsigned char)arRHS->IsFavorite;
-	apThis->IsTaggedForSearch = (unsigned char)arRHS->IsTaggedForSearch;
-	apThis->IsBetterThanEquippedItem = (unsigned char)arRHS->IsBetterThanEquippedItem;
+	apThis->IsLegendary = arRHS->IsLegendary;
+	apThis->IsFavorite = arRHS->IsFavorite;
+	apThis->IsTaggedForSearch = arRHS->IsTaggedForSearch;
+	apThis->IsBetterThanEquippedItem = arRHS->IsBetterThanEquippedItem;
 	return apThis;
 }
 }   // namespace ns_InventoryItemDisplayData_ctor_InventoryUserUIInterface_2
@@ -777,14 +777,14 @@ unsigned char InventoryItemDisplayData_operator_eq(Object* apThis, InventoryItem
 	{
 	if (apThis->FilterFlag == arRHS->FilterFlag)
 	{
-	if (apThis->IsLegendary == (unsigned char)arRHS->IsLegendary)
+	if (apThis->IsLegendary == arRHS->IsLegendary)
 	{
-	if (apThis->IsFavorite == (unsigned char)arRHS->IsFavorite)
+	if (apThis->IsFavorite == arRHS->IsFavorite)
 	{
-	if (apThis->IsTaggedForSearch == (unsigned char)arRHS->IsTaggedForSearch)
+	if (apThis->IsTaggedForSearch == arRHS->IsTaggedForSearch)
 	{
 	unsigned char u172 = arRHS->IsBetterThanEquippedItem;
-	if (apThis->IsBetterThanEquippedItem == (unsigned char)u172)
+	if (apThis->IsBetterThanEquippedItem == u172)
 	{
 	return 1;
 	}
@@ -3998,50 +3998,50 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     uint64_t t36;
     uint64_t t37;
     uint64_t t0 = *(uint64_t*)(self);
-    *(uint64_t*)(bestObj) = (uint64_t)0;
+    *bestObj = (uint64_t)0;
     *(uint32_t*)((uint8_t*)bestObj + 0x8) = 0;
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x98) == arEntry) {
+    if (*(uint64_t*)((uint8_t*)t0 + 0x98) == arEntry) {
         t1 = *(uint64_t*)(self + 0x8);
         t2 = *(uint64_t*)(self + 0x10);
-        t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
-        t5 = *(uint32_t*)((uint8_t*)(uint8_t*)t2);
+        t3 = *(uint64_t*)((uint8_t*)t1 + 0x10);
+        t4 = *(uint64_t*)((uint8_t*)t1);
+        t5 = *(uint32_t*)((uint8_t*)t2);
         element = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t4, (uint8_t*)t3, t5, ((uint8_t*)bestObj));
         v0 = (uint64_t)element;
     } else {
         v0 = t0;
     }
     uint64_t t7 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0xa0) == arEntry) {
+    if (*(uint64_t*)((uint8_t*)t7 + 0xa0) == arEntry) {
         t8 = *(uint64_t*)(self + 0x8);
         t9 = *(uint64_t*)(self + 0x10);
-        t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t8 + 0x10);
-        t11 = *(uint64_t*)((uint8_t*)(uint8_t*)t8);
-        t12 = *(uint32_t*)((uint8_t*)(uint8_t*)t9);
+        t10 = *(uint64_t*)((uint8_t*)t8 + 0x10);
+        t11 = *(uint64_t*)((uint8_t*)t8);
+        t12 = *(uint32_t*)((uint8_t*)t9);
         element2 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t11, (uint8_t*)t10, t12, ((uint8_t*)bestObj));
         v1 = (uint64_t)element2;
     } else {
         v1 = t7;
     }
     uint64_t t14 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t14 + 0xa8) == arEntry) {
+    if (*(uint64_t*)((uint8_t*)t14 + 0xa8) == arEntry) {
         t15 = *(uint64_t*)(self + 0x8);
         t16 = *(uint64_t*)(self + 0x10);
-        t17 = *(uint64_t*)((uint8_t*)(uint8_t*)t15 + 0x10);
-        t18 = *(uint64_t*)((uint8_t*)(uint8_t*)t15);
-        t19 = *(uint32_t*)((uint8_t*)(uint8_t*)t16);
+        t17 = *(uint64_t*)((uint8_t*)t15 + 0x10);
+        t18 = *(uint64_t*)((uint8_t*)t15);
+        t19 = *(uint32_t*)((uint8_t*)t16);
         element3 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t18, (uint8_t*)t17, t19, ((uint8_t*)bestObj));
         v2 = (uint64_t)element3;
     } else {
         v2 = t14;
     }
     uint64_t t21 = *(uint64_t*)(self);
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)t21 + 0x1b0) == arEntry) {
+    if (*(uint64_t*)((uint8_t*)t21 + 0x1b0) == arEntry) {
         t22 = *(uint64_t*)(self + 0x8);
         t23 = *(uint64_t*)(self + 0x10);
-        t24 = *(uint64_t*)((uint8_t*)(uint8_t*)t22 + 0x10);
-        t25 = *(uint64_t*)((uint8_t*)(uint8_t*)t22);
-        t26 = *(uint32_t*)((uint8_t*)(uint8_t*)t23);
+        t24 = *(uint64_t*)((uint8_t*)t22 + 0x10);
+        t25 = *(uint64_t*)((uint8_t*)t22);
+        t26 = *(uint32_t*)((uint8_t*)t23);
         element4 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t25, (uint8_t*)t24, t26, ((uint8_t*)bestObj));
         v3 = (uint64_t)element4;
     } else {
@@ -4050,12 +4050,12 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     uint64_t v4 = (uint64_t)0xb0;
     do {
         t28 = *(uint64_t*)(self);
-        if (*(uint64_t*)(((uint8_t*)(uint8_t*)v4 + t28)) == arEntry) {
+        if (*(uint64_t*)(((uint8_t*)v4 + t28)) == arEntry) {
             t29 = *(uint64_t*)(self + 0x8);
             t30 = *(uint64_t*)(self + 0x10);
-            t31 = *(uint64_t*)((uint8_t*)(uint8_t*)t29 + 0x10);
-            t32 = *(uint64_t*)((uint8_t*)(uint8_t*)t29);
-            t33 = *(uint32_t*)((uint8_t*)(uint8_t*)t30);
+            t31 = *(uint64_t*)((uint8_t*)t29 + 0x10);
+            t32 = *(uint64_t*)((uint8_t*)t29);
+            t33 = *(uint32_t*)((uint8_t*)t30);
             element5 = Scaleform_GFx_Value_ObjectInterface_GetElement((uint8_t*)t32, (uint8_t*)t31, t33, ((uint8_t*)bestObj));
             v5 = (uint64_t)element5;
         } else {
@@ -4066,18 +4066,18 @@ uint32_t InventoryUserUIInterface_lambda_6a92c181_operator_call(uint8_t* self, u
     uint32_t t35 = *(uint32_t*)((uint8_t*)bestObj + 0x8);
     if ((t35 & 0x8f) != 0) {
         t36 = *(uint64_t*)((uint8_t*)bestObj + 0x10);
-        t37 = *(uint64_t*)(bestObj);
-        *(uint64_t*)(l28) = (uint64_t)0;
+        t37 = *bestObj;
+        *l28 = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l28 + 0x8) = 2;
-        *(uint8_t*)((uint8_t*)l28 + 0x10) = (uint8_t)0x1;
+        *((uint8_t*)l28 + 0x10) = (uint8_t)0x1;
         Scaleform_GFx_Value_ObjectInterface_SetMember((uint8_t*)t37, (uint8_t*)t36, str_bestInClass, ((uint8_t*)l28), (((t35 & 0x8f) == 0xa) != 0));
         if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)l28 + 0x8) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0) {
-            Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(l28), ((uint8_t*)l28), (uint8_t*)*(uint64_t*)((uint8_t*)l28 + 0x10));
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*l28, ((uint8_t*)l28), (uint8_t*)*(uint64_t*)((uint8_t*)l28 + 0x10));
         }
     }
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) + 1);
+    *(uint32_t*)((uint8_t*)*(uint64_t*)(self + 0x10)) = (*(uint32_t*)((uint8_t*)*(uint64_t*)(self + 0x10)) + 1);
     if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)bestObj + 0x8) >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0) {
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t*)(bestObj), ((uint8_t*)bestObj), (uint8_t*)*(uint64_t*)((uint8_t*)bestObj + 0x10));
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*bestObj, ((uint8_t*)bestObj), (uint8_t*)*(uint64_t*)((uint8_t*)bestObj + 0x10));
     }
     return BSContainer::Continue;
 }
@@ -7612,9 +7612,9 @@ void BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllo
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
         destination2 += 2;

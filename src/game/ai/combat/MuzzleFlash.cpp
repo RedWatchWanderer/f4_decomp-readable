@@ -619,7 +619,7 @@ void MuzzleFlash_DetachLight(MuzzleFlash* self)
         return;
     }
     self->spLight.m_pObject = nullptr;
-    const uint32_t atomicValue6 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value4->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(&value4->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }

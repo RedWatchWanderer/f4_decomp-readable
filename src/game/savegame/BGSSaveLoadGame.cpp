@@ -1652,7 +1652,7 @@ struct BGSSaveLoadGame
 unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int aiOldFormID)
 {
 	unsigned int hv0;
-	bool r0 = Get(ChangedFormIDMap, (unsigned int)aiOldFormID, hv0);
+	bool r0 = Get(ChangedFormIDMap, aiOldFormID, hv0);
 	if (r0)
 	{
 	return hv0;
@@ -5911,11 +5911,11 @@ extern "C" void BSTBTreePolicy_ShiftRight_int64(uint8_t* self, uint32_t edx, uin
     uint32_t r8d2 = eax;
     uint64_t rdx = static_cast<uint64_t>(count) << 4;
     uint64_t r8 = (static_cast<uint64_t>(r8d2) << 4) + reinterpret_cast<uint64_t>(self);
-    memmove_s(reinterpret_cast<void*>(r8 + 0x10), static_cast<size_t>(rdx), reinterpret_cast<const void*>(r8), static_cast<size_t>(rdx));
+    memmove_s(reinterpret_cast<void*>(r8 + 0x10), rdx, reinterpret_cast<const void*>(r8), rdx);
     uint64_t rdx2 = static_cast<uint64_t>(count) * 8;
     uint64_t r8b = reinterpret_cast<uint64_t>(self) + 0x48 + static_cast<uint64_t>(eax) * 8;
     uint64_t rbx = static_cast<uint64_t>(eax) + 0xa;
-    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), static_cast<size_t>(rdx2), reinterpret_cast<const void*>(r8b), static_cast<size_t>(rdx2));
+    memmove_s(reinterpret_cast<void*>(reinterpret_cast<uint64_t>(self) + rbx * 8), rdx2, reinterpret_cast<const void*>(r8b), rdx2);
 }
 
 // @f4 0x142a9c360  bsmain/bspointerhandlemanager.h:615

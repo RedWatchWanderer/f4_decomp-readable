@@ -565,7 +565,7 @@ typedef unsigned int Result;
 Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(CombatPathT* apThis, unsigned int auiType)
 {
 	unsigned int combatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-	if ((unsigned int)combatPathingGoalPolicyFollow == (unsigned int)auiType)
+	if (combatPathingGoalPolicyFollow == auiType)
 	{
 	if (apThis)
 	{
@@ -991,7 +991,7 @@ typedef unsigned int Result;
 Result CombatPathT_GetPathRequest_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(CombatPathT* apThis, unsigned int auiType)
 {
 	unsigned int combatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-	if ((unsigned int)combatPathingGoalPolicyFollow == (unsigned int)auiType)
+	if (combatPathingGoalPolicyFollow == auiType)
 	{
 	if (apThis)
 	{
@@ -1441,7 +1441,7 @@ typedef unsigned int Result;
 Result CombatPathT_GetPathRequest_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(CombatPathT* apThis, unsigned int auiType)
 {
 	unsigned int combatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow();
-	if ((unsigned int)combatPathingGoalPolicyFollow == (unsigned int)auiType)
+	if (combatPathingGoalPolicyFollow == auiType)
 	{
 	if (apThis)
 	{

@@ -845,7 +845,7 @@ extern "C" {
 
 void CombatMember_SaveGame(void* self, void* apSaveGameBuffer) {
     CombatActor_SaveGame(self);
-    void* arg_rdx = *(void* *)&((fields::CombatMember *)self)->spCluster_m_pObject;
+    void* arg_rdx = *&((fields::CombatMember *)self)->spCluster_m_pObject;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, arg_rdx);
 }
 
@@ -2057,7 +2057,7 @@ void CombatGroup::RemoveAllMembers()
     if (0 != MemberArray_iSize)
     {
         uint32_t value = MemberArray_iSize;
-        unsigned __int64 cur = (unsigned int)value;
+        unsigned __int64 cur = value;
         __int64 cur2 = 0;
         void* value11;
         do
@@ -7336,7 +7336,7 @@ unsigned char CombatController_CheckMovement_BGSWorldLocation(unsigned __int64, 
 unsigned int CombatGroup_lambda_abdbd35d_operator_call(Object* apThis, Arg1* apMember)
 {
 	unsigned char canMove = Actor_CanMove(apMember);
-	if ((unsigned char)canMove)
+	if (canMove)
 	{
 	unsigned __int64 u3282 = apMember->pCombatController;
 	if (u3282)
@@ -8034,7 +8034,7 @@ int32_t CombatGroup_lambda_670f9290_operator_call(void*, void*);
 int32_t CombatGroup_lambda_71bcb00b_operator_call(Object** self, layout::BSPointerHandle_Actor* ahMember)
 {
     CombatHandlePtr_Actor spmember;
-    uint32_t handle = (uint32_t)ahMember->iBits;
+    uint32_t handle = ahMember->iBits;
     spmember.spObject = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spmember);
     void* smartPtr = spmember.spObject;
@@ -14934,7 +14934,7 @@ void CombatCluster_dtor(uint64_t self)
     BSTArrayHeapAllocator_Deallocate(allocPtr);
     *(uint32_t *)(allocPtr + 0x10) = 0;
   }
-  BSTArrayBase_dtor((uint64_t)(allocPtr + 0x10));
+  BSTArrayBase_dtor(allocPtr + 0x10);
   BSTArrayHeapAllocator_dtor(allocPtr);
   CombatObjectBase_dtor(self);
 }
@@ -15741,7 +15741,7 @@ uintptr_t* AdvanceChunkIteratorBy10ToBoundary200(uintptr_t* fields) {
 // @f4 0x141039d70  game/ai/combat/combatdelegate.h:87
 void CombatDelegate_void_cdecl_CombatActorKilledEvent_operator_call(__int64 self)
 {
-    ((void (*)(__int64))(*(__int64*)((char*)((__int64)(self)) + 16)))((__int64)((__int64)(self)));
+    ((void (*)(__int64))(*(__int64*)((char*)(self) + 16)))(self);
 }
 
 // @f4 0x141039d80  game/ai/combat/combatdelegate.h:87
@@ -16427,8 +16427,8 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
+	unsigned int v1 = iindex;
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (ploc)
 	{
 	ploc->u0 = amValue->hActor;

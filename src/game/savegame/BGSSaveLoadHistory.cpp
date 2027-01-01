@@ -189,13 +189,13 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     if (*(int *)(self + 0x10) + icount > *(uint32_t *)(self + 8)) {
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
+        BSTArrayBase_SetAllocSize(self + 0x10,(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
     }
     for (i = 0; i < icount; ++i) {
         pstring = ((BGSLoadGameBuffer *)(loadBuffer))->LoadStringA((char *)0x0);
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s58.f0, acc_8_1(self),8);
         m_s58.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
         if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != nullptr)) {
             *v1 = (uint64_t)(pstring);
@@ -282,7 +282,7 @@ void BGSSaveLoadHistory_AddHistory(uint64_t self,BGSSaveLoadHistory* apHistory)
     value2 = (uint64_t)apHistory->Notes.iSize;
     index = 0;
     do {
-      BGSSaveLoadHistory_AddNote((uint64_t)(self),(uint64_t)(*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index)));
+      BGSSaveLoadHistory_AddNote(self,*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index));
       index += 8;
       --value2;
     } while (value2 != 0);

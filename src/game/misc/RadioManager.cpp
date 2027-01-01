@@ -1798,7 +1798,7 @@ uint64_t ReceiverData_ActivelyReceives(uint64_t, uint64_t);
 bool RadioManager_lambda_5d8f05d7_operator_call(lambda_5d8f05d7* self,uint64_t argument2,uint64_t apRcvrData)
 
 {
-  char activelyReceives = (char)(ReceiverData_ActivelyReceives((uint64_t)(apRcvrData),(uint64_t)(*(uint64_t *)self->ptransData)));
+  char activelyReceives = (char)(ReceiverData_ActivelyReceives(apRcvrData,*(uint64_t *)self->ptransData));
   if (activelyReceives != '\0') {
     *(uint64_t *)self->pretval = apRcvrData;
   }
@@ -4223,14 +4223,14 @@ uint32_t RadioManager_lambda_140beac6_operator_call(lambda_140beac6* self, uint6
     uint64_t l28[4];
     uint8_t h8;
     apChannel = (uint64_t)a2_in;
-    *(uint64_t*)(l28) = reinterpret_cast<uint64_t>(self->ahTransRef);
-    *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)(uint8_t*)&h8;
+    *l28 = reinterpret_cast<uint64_t>(self->ahTransRef);
+    *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)&h8;
     h8 = (uint8_t)0x0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)(uint8_t*)&apChannel;
     BSTScatterTableBase_ConditionalRemoveImpl_SceneChannel((a2_in + 0x8), ((uint8_t*)l28));
     uint64_t t0 = apChannel;
     if (*(uint32_t*)(t0 + 0xc) - *(uint32_t*)(t0 + 0x10) == 0) {
-        *(uint8_t*)((uint8_t*)(uint8_t*)arbRemoveChannel) = (uint8_t)0x1;
+        *(uint8_t*)arbRemoveChannel = (uint8_t)0x1;
         StaticObjectCache_SceneChannel_32_Release(SceneChannelCache, (uint8_t*)t0);
     }
     return BSContainer::Continue;

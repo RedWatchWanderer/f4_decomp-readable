@@ -4055,12 +4055,12 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t self,CombatNavmes
   char checkAngle;
 
   if (static_cast<char>(arNode->ucGoalIndex) != '\x01') {
-    checkAngle = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(self), (uint64_t)(&arNode->Location)));
+    checkAngle = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle(self, (uint64_t)(&arNode->Location)));
     if (checkAngle == '\0') {
       return CombatPathingGoalPolicy::NONE;
     }
   }
-  uint64_t goal = CombatPathingGoalPolicyFindCover_IsGoal((uint64_t)(self), (uint64_t)(arNode));
+  uint64_t goal = CombatPathingGoalPolicyFindCover_IsGoal(self, (uint64_t)(arNode));
   return goal;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_IsGoal
@@ -7728,7 +7728,7 @@ struct PopStack16 {
 // size.
 void CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush(PopStack16* stack)
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(stack->pBuffer + (stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     stack->uiSize -= sizeof(PopStackElement16);
 }
 
@@ -10570,7 +10570,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_OpLess
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_OpLessThan;
 	apThis->Condition_Value_Value1 = arCondition->u0;
 	apThis->u30 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_OpLessThan
@@ -10601,7 +10601,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorMemberFunc_CombatBehaviorContextCover;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorMemberFunc_CombatBehaviorContextCover
@@ -10632,7 +10632,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorUnaryExpression_CombatBehaviorContextCover;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUnaryExpression_CombatBehaviorContextCover

@@ -629,8 +629,8 @@ struct vc0 {
 
 void CombatBehaviorTreeRootNode_Abort(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Update();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Update();
 }
 
 // @f4 0x1410cbde0  game/ai/combat/CombatBehaviorTreeNode.cpp:146

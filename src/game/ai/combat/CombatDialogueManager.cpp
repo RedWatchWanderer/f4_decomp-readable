@@ -617,13 +617,13 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* apCombatBlackboar
     case 5:
     {
         if ((unsigned int)(aiDialogueTopic - 0x3f) <= 0xb)
-            entry = (TimerEntry*)((char*)&DetectionDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x3f) * 0x38);
+            entry = (TimerEntry*)(&DetectionDialogueTopicDataArray + (int64_t)(aiDialogueTopic - 0x3f) * 0x38);
         break;
     }
     case 3:
     {
         if ((unsigned int)(aiDialogueTopic - 0x19) <= 0x14)
-            entry = (TimerEntry*)((char*)&CombatDialogueTopicDataArray + (int64_t)(int)(aiDialogueTopic - 0x19) * 0x38);
+            entry = (TimerEntry*)(&CombatDialogueTopicDataArray + (int64_t)(aiDialogueTopic - 0x19) * 0x38);
         break;
     }
     }

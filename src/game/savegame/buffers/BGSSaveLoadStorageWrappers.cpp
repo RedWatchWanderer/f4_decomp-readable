@@ -261,7 +261,7 @@ unsigned int BGSSaveLoadFile_GetFilePosition(unsigned __int64);
 unsigned int LoadStorageWrapper_GetPosition(const LoadStorageWrapper* apThis)
 {
 	unsigned int u202 = BGSSaveLoadFile_GetFilePosition(apThis->rFile);
-	return (unsigned int)u202 - apThis->uiStartingFilePosition;
+	return u202 - apThis->uiStartingFilePosition;
 }
 }   // namespace ns_LoadStorageWrapper_GetPosition
 
@@ -408,10 +408,10 @@ uint64_t SaveStorageWrapper_scalar_deleting_dtor(SaveStorageWrapper* a0, uint32_
     StreamBuffer* t0 = a0->upStreamBuffer._Myptr;
     *(uint64_t*)(a0) = (uint64_t)SaveStorageWrapper_vftable;
     if (t0 != (uint64_t)0) {
-        t1 = ((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f;
+        t1 = ((Vol_10_uint64_t*)((uint8_t*)t0))->f;
         if (t1 != reinterpret_cast<uint64_t>(t0->Buffer.pPtr)) {
             a0->UseStreamBuffer = false;
-            ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(reinterpret_cast<uint8_t*>(a0), (((Vol_10_uint64_t*)((uint8_t*)(uint8_t*)t0))->f - reinterpret_cast<uint64_t>(t0->Buffer.pPtr)), reinterpret_cast<uint64_t>(t0->Buffer.pPtr));
+            ((void (*)(uint8_t*, uint64_t, uint64_t))SaveStorageWrapper_dtor_data)(reinterpret_cast<uint8_t*>(a0), (((Vol_10_uint64_t*)((uint8_t*)t0))->f - reinterpret_cast<uint64_t>(t0->Buffer.pPtr)), reinterpret_cast<uint64_t>(t0->Buffer.pPtr));
             t2 = a0->upStreamBuffer._Myptr;
             a0->UseStreamBuffer = true;
             t3 = reinterpret_cast<uint64_t>(t2->Buffer.pPtr);

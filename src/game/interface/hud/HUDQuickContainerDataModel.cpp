@@ -1420,7 +1420,7 @@ unsigned __int64 OpenContainer(TESObjectREFR* apThis)
 	if (apThis->data_pObjectReference->cFormType == 0x1f)
 	{
 	unsigned int currentOpenState = BGSOpenCloseForm_GetOpenState();
-	unsigned int v0 = (unsigned int)currentOpenState - 3;
+	unsigned int v0 = currentOpenState - 3;
 	if (v0)
 	{
 	if (v0 - 1)
@@ -1754,7 +1754,7 @@ bool HUDQuickContainerDataModel_lambda_7c8da3a7_operator_call(Object* apArg1)
         Object3* value4 = apArg1->rolloverSuppressed;
         if (value4->hasValue == 0)
         {
-            (&value4->AlignedBuffer)[0] = *(uint8_t*)((uint8_t*)value4->Functor + 0x118);
+            (&value4->AlignedBuffer)[0] = *((uint8_t*)value4->Functor + 0x118);
             value4->hasValue = 1;
         }
         if (value4->AlignedBuffer == 0)
@@ -2157,7 +2157,7 @@ unsigned char HUDQuickContainerDataModel_lambda_0bc2ddee_operator_call(Object* a
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDQuickContainerDataModel_lambda_af2669b5_operator_call(&v0->Functor);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -2167,7 +2167,7 @@ unsigned char HUDQuickContainerDataModel_lambda_0bc2ddee_operator_call(Object* a
 	{
 	QuickContainerStateData* r1 = BSTCachedCalculation_lambda_b5a70c2f_operator_call(apThis->currentState);
 	unsigned int ka02 = BSFixedStringCS_QLength(&r1->PerkButtonText);
-	if ((unsigned int)ka02)
+	if (ka02)
 	{
 	return 1;
 	}
@@ -3267,7 +3267,7 @@ int HUDQuickContainerDataModel_lambda_7fcb73db_operator_call(Handle* handle)
 
         if (state->AlignedBuffer != 0)
         {
-            int* counters = (int*)((Owner*)handle)->counters;
+            int* counters = ((Owner*)handle)->counters;
             return counters[0x274 / 4] - counters[0x270 / 4];
         }
     }
@@ -3431,7 +3431,7 @@ unsigned char HUDQuickContainerDataModel_lambda_54702566_operator_call(Object* a
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDQuickContainerDataModel_lambda_e3098e7f_operator_call(&apThis->containerSizeGrew->k8);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -3522,13 +3522,13 @@ uint32_t HUDQuickContainerDataModel_lambda_9bc426d7_operator_call(uint64_t self,
     uint32_t addUninitialized;
     bool validHandle = BGSInventoryInterface_IsValidHandle((uint8_t*)arEntry);
     if ((uint8_t)validHandle != (uint8_t)0x0) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self);
-        t2 = *(uint32_t*)((uint8_t*)(uint8_t*)t1 + 0x10);
-        *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        t1 = *(uint64_t*)((uint8_t*)self);
+        t2 = *(uint32_t*)((uint8_t*)t1 + 0x10);
+        *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = t1;
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(t1 + (uint64_t)0x18), ((uint8_t*)l18), t2, 8);
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
+        if ((*(uint64_t*)((uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
+            *(uint64_t*)((uint8_t*)(*(uint64_t*)((uint8_t*)t1 + 0x8) + ((uint64_t)addUninitialized * (uint64_t)8))) = arEntry;
             return BSContainer::Continue;
         } else {
             return BSContainer::Continue;
@@ -3581,7 +3581,7 @@ unsigned int HUDQuickContainerDataModel_lambda_bba0e22e_operator_call(Object* ap
 {
 	Localm18 newItem;
 	unsigned char isPlayableDroppedWeapon = ExtraDataList_GetIsPlayableDroppedWeapon(arRef);
-	if ((unsigned char)isPlayableDroppedWeapon)
+	if (isPlayableDroppedWeapon)
 	{
 	unsigned int u102 = arRef->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))
@@ -3815,15 +3815,15 @@ uint8_t HUDQuickContainerDataModel_lambda_d6589927_operator_call(uint64_t *self)
 
   char *destination1 = (char *)*self;
   if (destination1[1] == '\0') {
-    value3 = (uint64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)(destination1 + 8)));
-    value5 = (char)(TESObjectREFR_IsFurniture((uint64_t)(*value3)));
+    value3 = (uint64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call(*(uint64_t *)(destination1 + 8));
+    value5 = (char)(TESObjectREFR_IsFurniture(*value3));
     *destination1 = value5;
     if (destination1[1] == '\0') {
       destination1[1] = '\x01';
     }
   }
   if (*destination1 != '\0') {
-    value4 = (int64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call((uint64_t)(*(uint64_t *)self[1]));
+    value4 = (int64_t *)BSTCachedCalculation_lambda_511d3e05_operator_call(*(uint64_t *)self[1]);
     value2 = *(int64_t *)(*value4 + 0xe0);
     value5 = (char)(TESFurniture_IsWorkbench((uint64_t)(value2),(uint64_t)(0)));
     if ((value5 != '\0') && (*(char *)(value2 + 0x178) == '\b')) {
@@ -3872,13 +3872,13 @@ unsigned char HUDQuickContainerDataModel_lambda_5a6b4f60_operator_call(Object* a
 {
 	Result0* r0 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->sppickRef);
 	unsigned char r1 = TESObjectREFR_IsActivationBlocked(r0->u0);
-	if ((unsigned char)r1)
+	if (r1)
 	{
 	Type2_8* v0 = apThis->isPowerArmorWorkbench;
 	if (!v0->hasValue)
 	{
 	unsigned char r2 = HUDQuickContainerDataModel_lambda_d6589927_operator_call(&apThis->isPowerArmorWorkbench->k8);
-	v0->AlignedBuffer = (unsigned char)r2;
+	v0->AlignedBuffer = r2;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -4235,7 +4235,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                     value45 = value16;
                     if (value20->AlignedBuffer == 0)
                     {
-                        result5 = (Object10*)(BSTCachedCalculation_lambda_5a6b4f60_operator_call(apArg1->isActivationBlocked, value20));
+                        result5 = BSTCachedCalculation_lambda_5a6b4f60_operator_call(apArg1->isActivationBlocked, value20);
                         value42 = apArg1;
                         value43 = value16;
                         if (result5->m0 == 0)
@@ -11773,10 +11773,10 @@ InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItem
 	apThis->ItemCount = apArg1->ItemCount;
 	apThis->EquipState = apArg1->EquipState;
 	apThis->FilterFlag = apArg1->FilterFlag;
-	apThis->IsLegendary = (unsigned char)apArg1->IsLegendary;
-	apThis->IsFavorite = (unsigned char)apArg1->IsFavorite;
-	apThis->IsTaggedForSearch = (unsigned char)apArg1->IsTaggedForSearch;
-	apThis->IsBetterThanEquippedItem = (unsigned char)apArg1->IsBetterThanEquippedItem;
+	apThis->IsLegendary = apArg1->IsLegendary;
+	apThis->IsFavorite = apArg1->IsFavorite;
+	apThis->IsTaggedForSearch = apArg1->IsTaggedForSearch;
+	apThis->IsBetterThanEquippedItem = apArg1->IsBetterThanEquippedItem;
 	return apThis;
 }
 }   // namespace ns_InventoryItemDisplayData_operator_assign
@@ -13653,7 +13653,7 @@ Object* BSTCachedCalculation_lambda_db61711d_operator_call(Object* apThis)
 	{
 	Result0* u102 = BSTCachedCalculation_lambda_170b21ea_operator_call(p102->u10);
 	unsigned int r1 = HUDQuickContainerDataModel_CalculateMode(p102->u8, u102->u0);
-	p102->u0 = (unsigned int)r1;
+	p102->u0 = r1;
 	if (!p102->u4)
 	{
 	p102->u4 = 1;

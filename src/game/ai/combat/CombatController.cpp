@@ -9498,7 +9498,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384::BSTArray_Combat
 // @f4 0x1408a8b90  game/ai/combat/CombatArea.h:76
 void CombatArea_ClearCombatController(void* rcx)
 {
-    *(void* *)&((fields::CombatArea *)rcx)->pCombatController = nullptr;
+    *&((fields::CombatArea *)rcx)->pCombatController = nullptr;
 }
 
 // @f4 0x1408a8ba0  bscore/BSTArray.inl:1313

@@ -1934,7 +1934,7 @@ void* ScreenSplatter_GetCamera()
     struct BSPathingRequest { char m_pad[1];
     BSPathingRequest* GetCenter();
 };
-BSPathingRequest* BSPathingRequest::GetCenter() { return (BSPathingRequest*)(this + 0xa0); }
+BSPathingRequest* BSPathingRequest::GetCenter() { return this + 0xa0; }
 
 // @f4 0x140d4d1a0  shared/sky/Sun.h:102
 namespace ns_Sun_GetCloudSunLight {
@@ -2143,7 +2143,7 @@ void BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM(void)
   uint32_t value1;
 
   BSPointerHandleManager_BSUntypedPointerHandle_21_5_iFreeListHead = 0;
-  memset_2((uint64_t)(reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries)),(uint64_t)(0),(uint64_t)(0x2000000));
+  memset_2(reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries),(uint64_t)(0),(uint64_t)(0x2000000));
   uint32_t *destination3 = (uint32_t *)reinterpret_cast<uintptr_t>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries);
   uint32_t value2 = 0;
   do {

@@ -2062,9 +2062,9 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
     MemoryContextScope ctx0(0x42);
     if (aAllowReentry) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
         v2 = nullptr;
         nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != nullptr ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }

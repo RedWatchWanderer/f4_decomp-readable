@@ -1790,7 +1790,7 @@ unsigned char nsPipboyStatsData_ShouldStoreEffectData_PipboyInventoryData(Object
 	EffectSetting* v1 = effectSetting;
 	if (!((unsigned char)(effectSetting->data_iFlags >> 0xf) & 1))
 	{
-	if ((unsigned int)aeEffectID != 0x3b)
+	if (aeEffectID != 0x3b)
 	{
 	return 1;
 	}
@@ -1823,7 +1823,7 @@ unsigned char nsPipboyStatsData_ShouldStoreEffectData(Object* arspEffect)
 {
 	unsigned int effectIconID = nsPipboyStatsData_GetEffectIconID();
 	unsigned __int64 v0 = arspEffect->pPtr;
-	unsigned int v1 = (unsigned int)effectIconID;
+	unsigned int v1 = effectIconID;
 	if (v0)
 	{
 	EffectSetting* effectSetting = ActiveEffect_QEffectSetting(v0);

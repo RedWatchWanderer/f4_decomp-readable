@@ -1361,7 +1361,7 @@ void ThirdPersonState_Revert(__int64 a0)
     *(uint64_t*)(a0 + 0xc0) = freeRot;
     *(uint8_t *)&((fields::ThirdPersonState *)a0)->bAnimatorMode = (uint8_t)zero;
 
-    void* bone = *(void* *)&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
+    void* bone = *&((fields::ThirdPersonState *)a0)->spAnimatedBone_m_pObject;
     if (bone)
     {
         *(uint64_t*)(self + 0xe0) = zero;

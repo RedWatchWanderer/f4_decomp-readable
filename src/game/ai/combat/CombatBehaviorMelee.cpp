@@ -1195,14 +1195,14 @@ int CombatBehaviorMelee_lambda_c9021b2b_operator_call(Object3* apArg1, void* apA
     int8_t tmp;
     void* tmp2;
     void* tmp3;
-    if ((((unsigned int)apArg3->m_pObject->Data_uiFlags >> 1) & 1) == (apArg1->__this->eType == 1))
+    if (((apArg3->m_pObject->Data_uiFlags >> 1) & 1) == (apArg1->__this->eType == 1))
     {
         if (apArg3->m_pObject->pWeaponEquipSlot)
         {
             int value = apArg1->__this->EquipIndex;
             auto t1 = apArg3->m_pObject->pWeaponEquipSlot;
             auto t2 = apArg1->spattacker->pObject;
-            BGSEquipIndex* result = (BGSEquipIndex*)(TESObjectREFR_GetEquipIndex(t2, &tmp, t1));
+            BGSEquipIndex* result = TESObjectREFR_GetEquipIndex(t2, &tmp, t1);
             if (result->uiIndex != value)
             {
                 return BSContainer::Continue;
@@ -1647,15 +1647,15 @@ struct Elem2_0
 
 void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(CombatStaticBlackboardMemberArray* apThis, CombatStaticBlackboardMember* apMember, unsigned int auiOffset)
 {
-	unsigned int uioffset = apThis->uiMemberSize + (unsigned int)auiOffset;
+	unsigned int uioffset = apThis->uiMemberSize + auiOffset;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	apMember->uiOffset = (uioffset + 3) & 0xfffffffc;
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, apThis->k0.capacity, 8);
 	Elem2_0* v3 = (Elem2_0*)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
 	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
-	Elem2_0* v2 = (Elem2_0*)&data2[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v2 = &data2[(unsigned __int64)(r0)];
 	if (v2)
 	{
 	v2->p0 = apMember;
@@ -2097,7 +2097,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextMelee(layout
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
     uint32_t uiobjectSize = aligned + 0x70;
     uint32_t offset = p->uiSize - uiobjectSize;
-    CombatBehaviorContextMelee_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
+    CombatBehaviorContextMelee_dtor(p->pBuffer + offset);
     p->uiSize -= (uiobjectSize + 3) & 0xFFFFFFFC;
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextMelee
@@ -5203,7 +5203,7 @@ void CombatBehaviorAttack_scalar_deleting_dtor(void* element, uint32_t flags);  
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_Exit(void* owner, CombatBehaviorThread* apThread)
 {
     CombatBehaviorAttack_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
-    CombatBehaviorAttack_scalar_deleting_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x18), 0);
+    CombatBehaviorAttack_scalar_deleting_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x18), 0);
     apThread->Stack_uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_Exit
@@ -5227,7 +5227,7 @@ void CombatBehaviorRetargetAttack_scalar_deleting_dtor(void* element, uint32_t f
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_Exit(void* owner, CombatBehaviorThread* apThread)
 {
     CombatBehaviorAttack_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
-    CombatBehaviorRetargetAttack_scalar_deleting_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x18), 0);
+    CombatBehaviorRetargetAttack_scalar_deleting_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x18), 0);
     apThread->Stack_uiSize -= 0x18;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorRetargetAttack_Exit

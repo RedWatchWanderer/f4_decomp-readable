@@ -1165,7 +1165,7 @@ void WorldCameraMode::ReturnWorldToNormal()
         }
 
         void* skyCell = TES_GetSkyCell(tes);
-        if (skyCell != 0 && *(uint8_t*)((uint8_t*)skyCell + 0x44) == 8)
+        if (skyCell != 0 && *((uint8_t*)skyCell + 0x44) == 8)
         {
             CullCellNodeFunctor_operator_call(cullNodeFunc, skyCell);
         }

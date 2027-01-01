@@ -528,7 +528,7 @@ void* PipboyManager_PlayPipboyOpenAnim(PipboyManager* owner, void* value);
 
 // Store the argument in the owner's slot, then chain through the two helpers.
 void PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* apTerminalRef) {
-    *(void* *)&((fields::PipboyManager *)this)->pTerminalToLoad = apTerminalRef;
+    *&((fields::PipboyManager *)this)->pTerminalToLoad = apTerminalRef;
     void* value = InterfaceStrings_QTerminalMenu(this, apTerminalRef);
     PipboyManager_PlayPipboyOpenAnim(this, value);
 }
@@ -2656,12 +2656,12 @@ void PipboyManager_UpdateCursorConstraint(void*, bool abEnable)
 	if ((unsigned char)abEnable)
 	{
 	unsigned char usingGamepad = BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
-	if ((unsigned char)usingGamepad)
+	if (usingGamepad)
 	{
 	unsigned __int64 v0 = usingGamepad;
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(pPlayer);
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-	if ((unsigned char)actorInPowerArmor)
+	if (actorInPowerArmor)
 	{
 	unsigned int v2 = uPipboyConstraintHeight_PowerArmor_uValue_str;
 	MenuCursor_SetCursorConstraintsRaw(v1, uPipboyConstraintTLX_PowerArmor_uValue_str, uPipboyConstraintTLY_PowerArmor_uValue_str, uPipboyConstraintWidth_PowerArmor_uValue_str, uPipboyConstraintHeight_PowerArmor_uValue_str);

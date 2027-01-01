@@ -1219,7 +1219,7 @@ void Projectile_RemoveImpacts(int64_t self)
     }
     ((fields::Projectile *)self)->ImpactsA_iSize = 0;
   }
-  *(uint64_t *)&((fields::Projectile *)self)->uiFlags &= 0xffffff7fffbfffff;
+  *&((fields::Projectile *)self)->uiFlags &= 0xffffff7fffbfffff;
 }
 }   // namespace ns_Projectile_RemoveImpacts
 

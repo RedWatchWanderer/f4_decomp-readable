@@ -232,10 +232,10 @@ void CombatBehaviorContextMagic_StopCast(uint64_t *self)
 
 {
   uint32_t *destination1;
-  MagicCaster_InterruptCast((uint64_t)(*self),(uint64_t)(0));
-  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))((uint64_t)(self[2]), (uint64_t)(*(uint64_t *)
+  MagicCaster_InterruptCast(*self,(uint64_t)(0));
+  (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self[2] + 0x60)))(self[2], *(uint64_t *)
               (*(int64_t *)
-                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68)));
+                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68));
   if (self[3] != 0) {
     destination1 = (uint32_t *)(self[3] + 0x34);
     *destination1 &= 0xfffffebf;
@@ -251,9 +251,9 @@ extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 uint64_t CombatBehaviorContextMagic_GetTarget(int64_t argument1,uint64_t argument2)
 
 {
-  (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(argument1 + 0x10) + 0x50)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), (uint64_t)(argument2), (uint64_t)(*(uint64_t *)
+  (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)(argument1 + 0x10) + 0x50)))((uint64_t)(*(int64_t **)(argument1 + 0x10)), argument2, *(uint64_t *)
               (*(int64_t *)
-                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68)));
+                (CombatBehaviorController_pCurrentThread + 0x158) + 0x68));
   return argument2;
 }
 }   // namespace ns_CombatBehaviorContextMagic_GetTarget
@@ -2882,7 +2882,7 @@ uint8_t* CombatBehaviorTree_CreateObject_CombatBehaviorCastImmediateSpell_bool(u
     if ((uint64_t)allocate != (uint64_t)0) {
         CombatBehaviorTreeNode_ctor(allocate);
         *(uint64_t*)(allocate) = (uint64_t)CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastImmediateSpell;
-        *(uint8_t*)(allocate + 0x28) = (uint8_t)*(uint8_t*)(arData1);
+        *(allocate + 0x28) = *arData1;
         return allocate;
     } else {
         return allocate;
@@ -3157,7 +3157,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextMagic;
 	apThis->Condition_Value_Function = arCondition->u0;
 	apThis->Condition_Value_Data1 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextMagic
@@ -3222,7 +3222,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_ctor_CombatBehavior
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastConcentrationSpell;
-	apThis->u28 = (unsigned char)arData1->u0;
+	apThis->u28 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorCastConcentrationSpell
@@ -3251,7 +3251,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1_CombatBehaviorCastI
 {
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_CombatBehaviorCastImmediateSpell;
-	apThis->u28 = (unsigned char)arData1->u0;
+	apThis->u28 = arData1->u0;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorCastImmediateSpell_bool_ctor

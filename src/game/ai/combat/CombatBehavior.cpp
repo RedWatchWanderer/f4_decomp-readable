@@ -202,7 +202,7 @@ int64_t CombatBehavior_CreateChildThread(uint64_t self,uint32_t auiChildIndex,bo
   *(uint32_t *)(l2 + 0x148) = 0;
   CombatBehaviorThread_Descend_CombatBehaviorTreeNode(l2,*(uint64_t *)(*(int64_t *)(l1 + 0x18) + (uint64_t)auiChildIndex * 8));
   *(int64_t *)(l2 + 0x140) = l1;
-  if (abAddThread != '\0') {
+  if (abAddThread) {
     CombatBehaviorController_AddThread(*(uint64_t *)(l2 + 0x158),l2);
   }
   return l2;
@@ -221,11 +221,11 @@ void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t aui
   int64_t value1 = *(int64_t *)
            (CombatBehaviorController_pCurrentThread + 0x138);
   *(uint32_t *)&((fields::CombatBehaviorThread *)apThread)->eStatus = 0;
-  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(apThread),(uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)auiChildIndex * 8)))
+  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(apThread),*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)auiChildIndex * 8))
   ;
   *(int64_t *)&((fields::CombatBehaviorThread *)apThread)->pPreviousNode = value1;
-  if (abAddThread != '\0') {
-    CombatBehaviorController_AddThread((uint64_t)(*(uint64_t *)&((fields::CombatBehaviorThread *)apThread)->pController),(uint64_t)(apThread));
+  if (abAddThread) {
+    CombatBehaviorController_AddThread(*(uint64_t *)&((fields::CombatBehaviorThread *)apThread)->pController,(uint64_t)(apThread));
   }
 }
 }   // namespace ns_CombatBehavior_StartChildThread

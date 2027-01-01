@@ -3996,7 +3996,7 @@ void BSTScatterTableEntry::BSTScatterTableEntry_dtor_SceneFragments()
 {
     SceneFragments* p = Value;
     pNext = 0;
-    if (p && _InterlockedDecrement((long*)&p->uiRefCount) == 0)
+    if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
         delete p;
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_SceneFragments

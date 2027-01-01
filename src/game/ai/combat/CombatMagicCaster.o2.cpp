@@ -3111,7 +3111,7 @@ void Actor::ForEachMagicCaster(CheckForHostileCasterFunctor* visitor)
         bcontinue = (visitor->bHostileCaster == 0);
         ++i;
         cur3 = (Object2*)((uint8_t*)cur3 + 0x8);
-    } while (((unsigned int)(i)) < 4);
+    } while (i < 4);
 }
 }   // namespace ns_Actor_ForEachMagicCaster_CheckForHostileCasterFunctor
 

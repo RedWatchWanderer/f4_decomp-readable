@@ -2002,7 +2002,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->Condition_Value_Function = arCondition->Value_Function;
 	apThis->Condition_Value_Data1_Value_Function = arCondition->Value_Data1_Value_Function;
 	apThis->u38 = arCondition->u10;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorFunc2_CombatBehaviorTarget

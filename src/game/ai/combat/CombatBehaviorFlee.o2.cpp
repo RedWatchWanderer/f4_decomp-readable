@@ -2708,7 +2708,7 @@ void* CombatNavmeshSearchT_QGoalPolicy_CombatPathingGoalPolicyFlee(void* self) {
 // @f4 0x14114d0d0  game/ai/combat/combatpathingrequestgeneric.h:67
 namespace ns_CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee {
 struct Obj { char m_pad[1]; };
-Obj* CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee(Obj* self) { return (Obj*)(self + 0x168); }
+Obj* CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee(Obj* self) { return self + 0x168; }
 }   // namespace ns_CombatPathingRequestGeneric_QGoalPolicy_CombatPathingGoalPolicyFlee
 
 // @f4 0x14114d0e0  bscore/bstsingleton.h:412

@@ -2902,7 +2902,7 @@ public:
             arspObject = pObj ? static_cast<T*>(pObj) : 0;
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge) {
-                if ((static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) == uiIndex) {
+                if ((arspObject->m_uiRefCount >> 11) == uiIndex) {
                     return arspObject != 0;
                 }
             }
@@ -2930,7 +2930,6 @@ public:
 
 namespace GameScript {
 namespace {
-
 struct FindUniqueIDVisitor {
     TESObjectREFR* pRefr;
     BSContainer::ForEachResult eResult;
@@ -2946,7 +2945,6 @@ struct FindUniqueIDVisitor {
         return eResult;
     }
 };
-
 }
 }
 

@@ -940,7 +940,7 @@ static __forceinline void Help_1(Spring**& end, Manager*& manager)
 
 inline char Cond_1(int64_t& self, Spring** current)
 {
-    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call((int64_t*)&self, (((int64_t*)current))) != BSContainer::Continue;
+    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call(&self, (((int64_t*)current))) != BSContainer::Continue;
 }
 __forceinline bool Cond_2(Spring** current, Spring** end)
 {
@@ -950,7 +950,6 @@ __forceinline bool Cond_2(Spring** current, Spring** end)
 void TelekinesisEffect_RemoveSpring(uint64_t a1)
 {
     {
-
         Spring** end;
         int64_t self = a1;
         union { Manager* manager; unsigned char pad_1[4]; }; manager = (Manager*)pPlayer;

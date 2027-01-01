@@ -667,7 +667,7 @@ void ScopeMenu_OnExitingFade(uint8_t* self)
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) = (uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
+    *((uint8_t*)pPlayer + 0xe01) = (uint8_t)(*((uint8_t*)pPlayer + 0xe01) & (uint8_t)0xfb);
 }
 }   // namespace ns_ScopeMenu_OnExitingFade
 

@@ -91,7 +91,7 @@ void CombatBehaviorResource_dtor(uint64_t *self)
 
 {
   *self = (uint64_t)CombatBehaviorResource_vftable;
-  CombatBehaviorController_RemoveResource((uint64_t)(self[2]),(uint64_t)(self));
+  CombatBehaviorController_RemoveResource(self[2],(uint64_t)(self));
   if (self[8] != 0) {
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self + 8));
     *(uint32_t *)(self + 10) = 0;
@@ -1004,7 +1004,7 @@ uint64_t CombatBehaviorAcquireResource_ctor_BSFixedString(uint8_t* self, uint64_
     ((uint32_t*)(self + 0x8))[0] = auiPriority;
     *(uint64_t *)&((fields::CombatBehaviorAcquireResource *)self)->pChildThread = (uint64_t)0;
     *(uint32_t *)&((fields::CombatBehaviorAcquireResource *)self)->Flags_Flags = aFlags;
-    CombatBehaviorController_GetResource((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)CombatBehaviorController_pCurrentThread + 0x158), (uint8_t*)arResourceID, self);
+    CombatBehaviorController_GetResource((uint8_t*)*(uint64_t*)((uint8_t*)CombatBehaviorController_pCurrentThread + 0x158), (uint8_t*)arResourceID, self);
     return (uint64_t)self;
 }
 }   // namespace ns_CombatBehaviorAcquireResource_ctor_BSFixedString
@@ -1749,12 +1749,12 @@ unsigned int BSTArray_Add_CombatBehaviorThread(Object* apThis, unsigned int auiA
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	v1->u8 = auiArg2;
 	}
 	}

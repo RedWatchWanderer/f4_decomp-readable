@@ -1818,7 +1818,7 @@ unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(Object* apThis
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDNotificationsModel_lambda_f9bdea5a_operator_call(&v0->Functor);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -1830,7 +1830,7 @@ unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(Object* apThis
 	if (!v1->hasValue)
 	{
 	unsigned char r1 = HUDNotificationsModel_lambda_e1192457_operator_call(&apThis->showingQuestVignette->k8);
-	v1->AlignedBuffer = (unsigned char)r1;
+	v1->AlignedBuffer = r1;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;

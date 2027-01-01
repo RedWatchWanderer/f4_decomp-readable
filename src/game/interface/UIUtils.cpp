@@ -1133,11 +1133,11 @@ uint64_t ControlMap_GetButtonNameFromUserEvent(uint64_t, uint64_t, uint64_t, uin
 void UIUtils_GetAllButtonsForUserEvent(uint64_t arEventName,uint64_t arOutPCKey,uint64_t arOutGamepadButton)
 
 {
-  char buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey)));
+  char buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap,arEventName,(uint64_t)(0),0xffffffff,arOutPCKey));
   if (buttonNameFromUserEvent == '\0') {
-    ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey));
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap,arEventName,(uint64_t)(1),0xffffffff,arOutPCKey);
   }
-  ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(arOutGamepadButton));
+  ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap,arEventName,(uint64_t)(2),0xffffffff,arOutGamepadButton);
 }
 
 // @f4 0x1412c0b80  game/interface/UIUtils.cpp:1048
@@ -3560,7 +3560,7 @@ void BSFixedStringCS_ctor_2(BSTScatterTableEntry_BSFixedStringCS_char*, unsigned
 BSTScatterTableEntry_BSFixedStringCS_char* BSTScatterTableEntry_ctor_BSFixedStringCS_char(BSTScatterTableEntry_BSFixedStringCS_char* apThis, unsigned __int64 apNext, unsigned __int64 aKey, Arg3* aValue)
 {
 	BSFixedStringCS_ctor_2(apThis, aKey);
-	apThis->Value = (unsigned char)aValue->u0;
+	apThis->Value = aValue->u0;
 	apThis->pNext = apNext;
 	return apThis;
 }
@@ -3843,12 +3843,12 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     float effectHPGain;
         v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc50_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
     if (v0 != (uint64_t)0) {
-        if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
             t0 = pPlayer;
             tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
             if ((uint8_t)tESObjectREFR != (uint8_t)0x0) {
                 t2 = pPlayer;
-                t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
+                t3 = *(uint64_t*)((uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
                 if ((uint8_t)checkConditions != (uint8_t)0x0) {
                     t5 = arspEffect->pPtr;

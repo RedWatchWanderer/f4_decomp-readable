@@ -2002,7 +2002,6 @@ extern "C" int32_t CombatInventoryItemRanged_GetEquipType(void* self, int32_t au
 
 // @f4 0x14104eda0  game/ai/combat/CombatInventoryItem.cpp:92
 namespace ns_CombatInventoryItemRanged_GetCategory {
-
 struct TBO_InstanceData
 {
     void* __vftable;
@@ -2034,7 +2033,7 @@ unsigned int CombatInventoryItemRanged_GetCategory(const CombatInventoryItemRang
     unsigned int category = isSecondary ? 5 : 0;
     if (pPtr != nullptr && _InterlockedDecrement(&pPtr->uiRefCount) == 0)
     {
-        ((void(__fastcall *)(TBO_InstanceData*, __int64))(void*)((void**)pPtr->__vftable)[0])(pPtr, 1);
+        ((void(__fastcall *)(TBO_InstanceData*, __int64))((void**)pPtr->__vftable)[0])(pPtr, 1);
     }
     return category;
 }
@@ -4405,7 +4404,7 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
     const uint64_t value22 = localState1.value2;
     const uint64_t value12 = localState1.value1;
     if (value22 != 0) {
-        const uint32_t atomicValue351 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue351 = reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue351 == 0) {
             const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value22);
             reinterpret_cast<TBO_InstanceData*>(value22)->Invoke(1);
@@ -6536,7 +6535,7 @@ void* CombatInventoryItemThrown_ctor(CombatInventoryItemThrown* self, const void
     CombatInventoryItem_ctor(self, pSrc);
 
     *(void**)self = CombatInventoryItemComposite_vftable;
-    *(void* *)&((fields::CombatInventoryItemThrown *)self)->pSecondaryItem = *(void**)((char*)pSrc + 0x38);
+    *&((fields::CombatInventoryItemThrown *)self)->pSecondaryItem = *(void**)((char*)pSrc + 0x38);
     *(void**)self = CombatInventoryItemRanged_vftable;
     *(void**)((char*)self + 0x40) = *(void**)((char*)pSrc + 0x40);
     *(uint32_t *)&((fields::CombatInventoryItemThrown *)self)->fOptimalRange = *(uint32_t*)((char*)pSrc + 0x48);

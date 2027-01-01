@@ -1643,15 +1643,15 @@ struct Elem2_0
 
 void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMovement(CombatStaticBlackboardMemberArray* apThis, CombatStaticBlackboardMember* apMember, unsigned int auiOffset)
 {
-	unsigned int uioffset = apThis->uiMemberSize + (unsigned int)auiOffset;
+	unsigned int uioffset = apThis->uiMemberSize + auiOffset;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	apMember->uiOffset = (uioffset + 3) & 0xfffffffc;
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, apThis->k0.capacity, 8);
 	Elem2_0* v3 = (Elem2_0*)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
 	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
-	Elem2_0* v2 = (Elem2_0*)&data2[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v2 = &data2[(unsigned __int64)(r0)];
 	if (v2)
 	{
 	v2->p0 = apMember;
@@ -3059,13 +3059,13 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t * CombatBehaviorTree_CreateObject_CombatBehaviorChangeResourcePriority(uint64_t arData1,uint32_t *arData2)
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)&MemoryManager_Instance_uiinitFence));
+    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)&MemoryManager_Instance_uiinitFence);
   }
   uint64_t *value1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint32_t)(0x38), (uint64_t)(0), (uint64_t)(0));
   if (value1 != nullptr) {
     CombatBehaviorTreeNode_ctor((uint64_t)(value1));
     *value1 = (uint64_t)CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorChangeResourcePriority;
-    BSFixedString_ctor_2((uint64_t)(value1 + 5), (uint64_t)(arData1));
+    BSFixedString_ctor_2((uint64_t)(value1 + 5), arData1);
     *(uint32_t *)(value1 + 6) = *arData2;
     return value1;
   }
@@ -3211,7 +3211,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAcquireOptimalRange
@@ -3243,7 +3243,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAdjustRange
@@ -3276,7 +3276,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeResourcePriority
@@ -3378,7 +3378,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorStrafe
@@ -3858,7 +3858,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextRangedMovement;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextRangedMovement
@@ -6677,7 +6677,7 @@ struct CombatBehaviorThread {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     apThread->Stack_uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAcquireOptimalRange_Exit
@@ -7552,14 +7552,14 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorAcquireO
     CombatBehaviorStack_CheckBuffer(rdi, ebx);
     uint32_t ecx = rdi->Stack.uiSize;
     rdi->Stack.uiSize = ebx;
-    uint8_t* rcx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ecx;
+    uint8_t* rcx = rdi->Stack.pBuffer + ecx;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
         *reinterpret_cast<uint32_t*>(rcx + 8) = 0xff7fffffU;
         *reinterpret_cast<uint32_t*>(rcx + 0xc) = 0xff7fffffU;
     }
     uint32_t ebx2 = rdi->uiStackPosition;
-    void* rbx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ebx2;
+    void* rbx = rdi->Stack.pBuffer + ebx2;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(rsi);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {

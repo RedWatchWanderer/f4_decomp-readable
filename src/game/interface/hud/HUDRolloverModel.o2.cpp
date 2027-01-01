@@ -2168,7 +2168,7 @@ const BSString& BSTCachedCalculation_lambda_ec15795b_operator_call(CachedCalcula
                 auto thirdArg = args->third;
                 MultiActivateManager_ButtonInfo* third = BSTCachedCalculation_lambda_9752f469_operator_call(thirdArg);
                 auto text = third->TextStr_pString;
-                const char* suffix = third->TextStr_pString != 0 ? text : (char*)(str_OnDeleteExtra + 0x10);
+                const char* suffix = third->TextStr_pString != 0 ? text : (str_OnDeleteExtra + 0x10);
                 BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(&result, suffix);
                 newCapacity = result.capacity;
                 newLength = result.length;

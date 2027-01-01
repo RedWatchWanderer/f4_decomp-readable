@@ -926,12 +926,12 @@ void CombatThreatProjectile_CalculateCachedLinearVelocity(int64_t self, int64_t 
         h10[0] = (unsigned int)pl4[0x35];
         (&spshooter)[0] = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(h10,(&spshooter));
-        pl4 = (int64_t*)((&spshooter)[0]);
+        pl4 = (&spshooter)[0];
         if ((&spshooter)[0] != nullptr) {
           Help_1(spshooter, self);
-          int64_t *sub90 = (int64_t *)(4 + pl4);
+          int64_t *sub90 = 4 + pl4;
           interlockedExchangeAdd = _InterlockedExchangeAdd((long *)(sub90 + 1), -1);
-          if (((int)interlockedExchangeAdd - 1U & 0x3ff) == 0) {
+          if ((interlockedExchangeAdd - 1U & 0x3ff) == 0) {
             (**(code_t **)(*sub90 + 8u))(sub90);
             return;
           }

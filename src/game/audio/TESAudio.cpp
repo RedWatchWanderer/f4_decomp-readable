@@ -4188,11 +4188,11 @@ unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(const Setting& arSetting)
 {
 	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(arSetting.uValue_i);
-	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = (unsigned short)r0;
-	unsigned int v0 = (unsigned short)r0;
+	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = r0;
+	unsigned int v0 = r0;
 	float v1 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v1);
-	unsigned int v2 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v2 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS = v2;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI
@@ -4214,7 +4214,7 @@ void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(const Setting& arSetti
 {
 	float v0 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI
@@ -4236,7 +4236,7 @@ void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(const Setting& arSetting
 {
 	float v0 = arSetting.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
-	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
+	unsigned int v1 = clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS = v1;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI
@@ -5283,7 +5283,7 @@ void TESAudio_lambda_71af7551_operator_call(void*, unsigned short aAtten, unsign
 	if (&holotapeSoundCategory->k30)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal20, &holotapeSoundCategory->k30);
-	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, (unsigned short)((unsigned short)aAtten), (unsigned short)((unsigned short)aFadeMS));
+	BSSoundCategoryHandle_FadeTo(&kLocal20, 0, aAtten, aFadeMS);
 	}
 	}
 }
@@ -11617,7 +11617,7 @@ unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_2eb0e3dc_operator_call
 	if (v2)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal8, v2);
-	if ((unsigned char)v3)
+	if (v3)
 	{
 	BSSoundCategoryHandle_Pause(&kLocal8, 1, 0);
 	return BSContainer::Continue;
@@ -12982,7 +12982,7 @@ unsigned char SpeechEntry::CheckExpired()
 	unsigned __int64 r0 = GetTickCount64();
 	unsigned __int64 u102 = r0 - GraceEndTime;
 	unsigned char r1 = BSSoundHandle_IsValid(&VoiceSound);
-	if (!(unsigned char)r1)
+	if (!r1)
 	{
 	if ((__int64)u102 >= 0)
 	{

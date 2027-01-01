@@ -4059,19 +4059,19 @@ bool CombatBehaviorContextMovementRequest_ClearRequest(uint8_t* self)
     int32_t interlockedExchangeAdd;
     uint64_t t0 = *(uint64_t*)(self);
     if (t0 != (uint64_t)0) {
-        if ((((uint32_t)((int32_t)((Vol_10_uint32_t*)((uint8_t*)(uint8_t*)t0))->f >> (int8_t)0x1d) & 7) - 2) <= 1) {
-            v0 = ((uint32_t)((int32_t)*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) >> (int8_t)0x1d) & 7);
+        if ((((uint32_t)((int32_t)((Vol_10_uint32_t*)((uint8_t*)t0))->f >> (int8_t)0x1d) & 7) - 2) <= 1) {
+            v0 = ((uint32_t)((int32_t)*(uint32_t*)((uint8_t*)t0 + 0x10) >> (int8_t)0x1d) & 7);
         } else {
             v0 = 3;
         }
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) & 0x1fffffff);
-        *(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)(uint8_t*)t0 + 0x10) | (v0 << (uint8_t)0x1d));
+        *(uint32_t*)((uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)t0 + 0x10) & 0x1fffffff);
+        *(uint32_t*)((uint8_t*)t0 + 0x10) = (*(uint32_t*)((uint8_t*)t0 + 0x10) | (v0 << (uint8_t)0x1d));
         ((CombatMovementRequest *)(*(uint64_t*)(self)))->Clear();
     }
     uint64_t t1 = *(uint64_t*)(self);
     if (t1 != (uint64_t)0) {
         *(uint64_t*)(self) = (uint64_t)0;
-        interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)(uint8_t*)t1 + 0x8), -1);
+        interlockedExchangeAdd = _InterlockedExchangeAdd((long*)((uint8_t*)t1 + 0x8), -1);
         if (((uint32_t)interlockedExchangeAdd - 1) == 0) {
             ((CombatMovementRequest *)t1)->DeleteThis();
         }

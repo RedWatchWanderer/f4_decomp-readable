@@ -248,7 +248,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex)
+        (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
@@ -2662,7 +2662,7 @@ namespace ns_TESEffectShader_GetTextureShaderTexture {
     struct TESEffectShader { char m_pad[1];
     TESEffectShader* GetTextureShaderTexture();
 };
-TESEffectShader* TESEffectShader::GetTextureShaderTexture() { return (TESEffectShader*)(this + 0xf8); }
+TESEffectShader* TESEffectShader::GetTextureShaderTexture() { return this + 0xf8; }
 }   // namespace ns_TESEffectShader_GetTextureShaderTexture
 
 // @f4 0x140c82bc0  game/magic/ShaderReferenceEffect.h:99

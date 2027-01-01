@@ -329,7 +329,6 @@ struct Result1
 
 class MagicItem
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -461,7 +460,7 @@ void LightEffect_Finish(LightEffect* apThis)
 	}
 	}
 	unsigned int r3 = apThis->pSpell->GetDelivery();
-	if ((unsigned int)r3)
+	if (r3)
 	{
 	PlayerCharacter_SetLightTarget(pPlayer, 0);
 	return;

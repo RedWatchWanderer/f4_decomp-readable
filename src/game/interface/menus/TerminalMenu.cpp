@@ -303,7 +303,7 @@ TerminalMenu::~TerminalMenu()
     if (handle) {
         this->spTerminalRunResultsCallback = 0;
         if (_InterlockedDecrement(&handle->uiRefCount) == 0)
-            handle->release((int)(negativeOne + 2));
+            handle->release(negativeOne + 2);
     }
 
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);

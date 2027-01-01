@@ -1093,11 +1093,11 @@ int GameScript_SortBySaveIDFunctor_operator_call(GameScript_SortBySaveIDFunctor*
     void* hoist0 = apObj2->pPtr;
     void* uisaveID2 = apArg1->SaveLoadInterface->GetSaveHandleForObject(hoist0);
     int iretVal = 0;
-    if ((unsigned __int64)(void*)uisaveID1 < (unsigned __int64)(void*)uisaveID2)
+    if ((unsigned __int64)uisaveID1 < (unsigned __int64)uisaveID2)
     {
         iretVal = -1;
     }
-    else if ((unsigned __int64)(void*)uisaveID1 > (unsigned __int64)(void*)uisaveID2)
+    else if ((unsigned __int64)uisaveID1 > (unsigned __int64)uisaveID2)
     {
         iretVal = 1;
     }
@@ -6641,7 +6641,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6698,7 +6698,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6795,7 +6795,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -6978,7 +6978,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7035,7 +7035,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -7223,7 +7223,7 @@ static inline int32_t PackTag(const char* tag)
 // Looks up the channel with this tag.
 static inline int32_t ResolveChannel(uint32_t id, const char* tag)
 {
-    return BGSStoryEventManager_GetEventMemberIndex((ChannelTable*)(BSTSingletonImplicit_BGSStoryEventManager_QInstance()), id, PackTag(tag));
+    return BGSStoryEventManager_GetEventMemberIndex(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), id, PackTag(tag));
 }
 
 // Resolves the four tagged channels of source.
@@ -10707,9 +10707,9 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aValue->uiStackID;

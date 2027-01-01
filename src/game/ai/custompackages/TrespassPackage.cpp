@@ -166,14 +166,14 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
   *(uint32_t *)(self + 4) |= 6;
   PackageLocation_ctor((uint64_t)(loc));
-  PackageLocation_SetLocReference((uint64_t)(loc),(uint64_t)(apCriminal));
+  PackageLocation_SetLocReference((uint64_t)(loc),apCriminal);
   TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));
   PackageTarget_ctor((uint64_t)(newtarget));
   TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(newtarget));
   *(uint32_t *)(self + 0x18) = 0x12;
-  PackageTarget_SetTargType((uint64_t)(self[8]),(uint64_t)(0));
-  PackageTarget_SetTargReference((uint64_t)(self[8]),(uint64_t)(apCriminal));
-  PackageTarget_SetTargValue((uint64_t)(self[8]),(uint32_t)(400));
+  PackageTarget_SetTargType(self[8],(uint64_t)(0));
+  PackageTarget_SetTargReference(self[8],apCriminal);
+  PackageTarget_SetTargValue(self[8],(uint32_t)(400));
   *(uint32_t *)(self + 0x1b) = 0xffffffff;
   *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
   *(uint32_t *)(self + 0x1c) = 0;

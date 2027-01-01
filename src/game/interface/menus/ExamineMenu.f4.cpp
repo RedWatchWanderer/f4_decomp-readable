@@ -2219,7 +2219,7 @@ void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* a
         void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
         Object* pparams = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
         pparams->formId = ahOwner->iBits;
-        InventoryInterface_Handle_operator_assign((uint32_t*)&pparams->handle, ahItem);
+        InventoryInterface_Handle_operator_assign(&pparams->handle, ahItem);
         pparams->flag3 = aForFeaturedItem;
         pparams->value = aStackID;
         pparams->flag1 = 1;
@@ -12360,7 +12360,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

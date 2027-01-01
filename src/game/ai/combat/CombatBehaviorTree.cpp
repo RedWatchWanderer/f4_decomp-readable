@@ -187,9 +187,9 @@ uint64_t CombatBehaviorTree_AddNode(uint64_t argument1,uint64_t apName,int64_t a
   uint8_t auStackX_8 [8];
 
   uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
-  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),(uint64_t)(value1));
+  BSFixedString_operator_assign_2((uint64_t)(apNode + 8),value1);
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  CombatBehaviorTree_TreeBuilder_ctor((uint64_t)(argument1),(uint64_t)(apNode));
+  CombatBehaviorTree_TreeBuilder_ctor(argument1,(uint64_t)(apNode));
   return argument1;
 }
 }   // namespace ns_CombatBehaviorTree_AddNode
@@ -457,9 +457,9 @@ TreeBuilder* CombatBehaviorTree_TreeBuilder_ctor(TreeBuilder* apThis, unsigned _
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r2 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)r2 != 0xffffffff)
+	if (r2 != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r2)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(r2)];
 	if (!v1)
 	{
 	return apThis;

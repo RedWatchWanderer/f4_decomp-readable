@@ -266,19 +266,19 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_GoldKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_GoldKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformGoldKeySC, value);
         value.Release();
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_PerkPointsKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_PerkPointsKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC, value);
         value.Release();
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_LevelKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_LevelKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformLevelKeySC, value);
         value.Release();
     }
@@ -290,7 +290,7 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_DateMonthKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_DateMonthKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformDateMonthKeySC, value);
         value.Release();
     }
@@ -302,7 +302,7 @@ void PipboyPlayerInfoMenu_UpdateData(PipboyPlayerInfoMenu* view)
     }
     {
         Scaleform_GFx_Value* root = view->rDataObj;
-        Scaleform_GFx_Value value(static_cast<uint32_t>(player->Get(PipboyPlayerInfoData_DateYearKeySC)->data.integer));
+        Scaleform_GFx_Value value(player->Get(PipboyPlayerInfoData_DateYearKeySC)->data.integer);
         root->Set(PipboyPlayerInfoMenu_ScaleformDateYearKeySC, value);
         value.Release();
     }

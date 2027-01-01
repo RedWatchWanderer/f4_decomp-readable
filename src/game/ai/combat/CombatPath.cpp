@@ -5051,10 +5051,10 @@ void CombatPathDestinationActor_CalculateActorLocation(void*, TESObjectREFR*, vo
 void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& arActor, TESObjectREFR& apArg3, void* arRefWorldLoc)
 {
     __int64 tmp;
-    TESObjectREFR* value3 = (TESObjectREFR*)(apArg3.cFormType == ACHR_ID ? &apArg3 : 0);
+    TESObjectREFR* value3 = apArg3.cFormType == ACHR_ID ? &apArg3 : 0;
     if ((apArg3.cFormType == ACHR_ID ? &apArg3 : 0) != 0)
     {
-        TESObjectREFR* value = (TESObjectREFR*)(apArg3.cFormType == ACHR_ID ? &apArg3 : 0);
+        TESObjectREFR* value = apArg3.cFormType == ACHR_ID ? &apArg3 : 0;
         int value2 = arActor.hCurrentCombatTarget;
         if (((Actor_GetActorHandle((apArg3.cFormType == ACHR_ID ? &apArg3 : 0), &tmp, &apArg3))->m0) == value2 && arActor.pCombatController->pCombatState->bTargetKnown == 0)
         {
@@ -5282,7 +5282,7 @@ extern "C" {
 
 void CombatPathController_SaveGame(void* self, void* apSaveGameBuffer) {
     CombatObjectT_SaveGame_CombatObject(self);
-    void* arg_rdx = *(void* *)&((fields::CombatPathController *)self)->spNextController_m_pObject;
+    void* arg_rdx = *&((fields::CombatPathController *)self)->spNextController_m_pObject;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, arg_rdx);
 }
 
@@ -5544,7 +5544,7 @@ bool CombatPathManager_QueueRequest(void* apArg1, void* apPath, BSTSmartPointer_
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, 0));
+    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, 0);
     Object* value5;
     if (result2 != 0)
     {

@@ -819,7 +819,7 @@ void CombatManager_AddSpectatorForCombatGroup(uint64_t self,Actor* apSpectator,i
     if ((ppack != 0) && (ppack->PackData.cPackType == '\x18')) {
       SpectatorPackage_AddThreatFromActorToCombatTarget((uint64_t)(ppack),(uint64_t)(apCombatant));
     }
-    CombatManager_AddLocalActor((uint64_t)(self),(uint64_t)(apSpectator));
+    CombatManager_AddLocalActor(self,(uint64_t)(apSpectator));
   }
 }
 }   // namespace ns_CombatManager_AddSpectatorForCombatGroup
@@ -1643,14 +1643,14 @@ float Actor_CalculateCombatStrength(unsigned __int64, unsigned __int64);
 unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigned __int64 apMember)
 {
 	unsigned char fleeing = Actor_IsFleeing(apMember);
-	if ((unsigned char)fleeing)
+	if (fleeing)
 	{
 	return BSContainer::Continue;
 	}
 	if (apThis->abDetectedOnly->u0)
 	{
 	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer, apMember, DETECTION_PRIORITY_NORMAL);
-	if ((int)((unsigned int)requestDetectionLevel) <= 0)
+	if ((int)(requestDetectionLevel) <= 0)
 	{
 	return BSContainer::Continue;
 	}

@@ -485,7 +485,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -1431,8 +1431,6 @@ void SummonPlacementEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140c86d80  game/magic/SummonCreatureEffect.cpp:334
 namespace ns_SummonPlacementEffect_LoadGame {
-
-
 class TESForm {
 public:
     virtual ~TESForm() throw();
@@ -1538,8 +1536,8 @@ class EntryDB {
 public:
     void ReleaseEntry(BSModelDB::EntryType* entry) throw() {
         if (EntryDBBaseUtil::ReleaseEntryAction(entry)) {
-            uint64_t s = static_cast<uint32_t>(queueIndex + 0x1ffu);
-            queues[static_cast<size_t>(s) & 0x1ffu].Push(entry);
+            uint64_t s = queueIndex + 0x1ffu;
+            queues[s & 0x1ffu].Push(entry);
         }
     }
 
@@ -1768,7 +1766,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
 
     int64_t *v1 = *(int64_t **)(self - 0x30);
     if (v1 != nullptr) {
-        (*(vfunc_t *)(*(vfunc_t **)(*v1 + 8)))(v1,arEventC + 8);
+        (**(vfunc_t **)(*v1 + 8))(v1,arEventC + 8);
     }
     if (*(int64_t *)(arEventC + 8) == FixedStrings_strEndAnim) {
         *(uint64_t *)(self - 0x30) = 0;
@@ -1776,7 +1774,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
     }
     uint8_t *v4 = ((uint8_t *)&(BGSAnimSoundStateManager::QStopTag()));
     if (*(int64_t *)v4 == *(int64_t *)(arEventC + 8)) {
-        v3 = ((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QLength();
+        v3 = ((BSFixedString *)(arEventC + 0x10))->QLength();
         if (v3 != 0) {
             v2 = *(int64_t *)(self + 0x20);
             if (v2 != 0) {
@@ -1787,7 +1785,7 @@ uint32_t SummonPlacementEffect_ProcessEvent(uint8_t *self,uint8_t *arEventC, uin
                 fdistance = 0.0f;
             }
             SoundHandle handle;
-            v6 = ((char *)(((BSFixedString *)((uint8_t *)(arEventC + 0x10)))->QString()));
+            v6 = ((char *)(((BSFixedString *)(arEventC + 0x10))->QString()));
             instance = (uint8_t *)BSAudioManager_QInstance();
             ((BSAudioManager *)(instance))->GetSoundHandleByName(*(BSSoundHandle *)((uint8_t *)&handle), (char const *)(v6), fdistance, 0x10, (BSISoundDescriptor::ExtraResolutionData *)((uint8_t *)0x0));
             ((BSSoundHandle *)((uint8_t *)&handle))->SetObjectToFollow((NiAVObject *)(*(uint8_t **)(self + 0x20)));

@@ -240,7 +240,7 @@ void CombatBehaviorThread_SetFailed(uint8_t*, bool);
 void CombatBehaviorChildSelector_RandomChanceChildSelector_Enter(uint8_t* self)
 {
     uint64_t t0 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
-    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x138);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0 + 0x138);
     uint32_t uichildIndex = RandomChanceChildSelector_SelectChild((self + 0x4), (uint8_t*)t1, 0xffffffffu);
     uint64_t t3 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
     if (uichildIndex != 0xffffffffu) {
@@ -331,7 +331,7 @@ void CombatBehaviorFallbackSelector_NextChildSelector_Enter(uint8_t* self)
 {
     uint32_t t0 = *(uint32_t*)(self + 0x4);
     uint64_t t1 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
-    uint64_t t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x138);
+    uint64_t t2 = *(uint64_t*)((uint8_t*)t1 + 0x138);
     uint32_t selectChild = NextChildSelector_SelectChild((self + 0x1), (uint8_t*)t2, t0);
     *(uint32_t*)(self + 0x4) = selectChild;
     uint64_t t4 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
@@ -392,7 +392,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread*);
 void CombatBehaviorTreeConditionalNode_Enter_CombatBehaviorFunc1_bool_float_CombatBehaviorMemberFunc1(CombatBehaviorTreeConditionalNode* apThis, CombatBehaviorThread* apThread)
 {
 	unsigned char k282 = CombatBehaviorFunc1_operator_cast_bool_bool_CombatBehaviorMemberFunc1(&apThis->Condition);
-	if ((unsigned char)k282)
+	if (k282)
 	{
 	CombatBehaviorThread_Descend_uint(apThread, 0);
 	return;
@@ -3097,25 +3097,25 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyWithd
     uint32_t home_10;
     uint32_t home_18;
 
-    if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) == 0)) {
-        if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) != 0)) {
+    if ((!bit_1(*(uint32_t *)(self + 0x144))) || ((self[0x144] & 1) == 0)) {
+        if ((!bit_1(*(uint32_t *)(self + 0x144))) || ((self[0x144] & 1) != 0)) {
             if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
                 CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-                BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+                BSCRC32::GenerateCRC(*&home_18, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
                 CombatPathBuilderOpen_GetClassType_uiclassType = home_18;
                 return home_18;
             }
         }
         else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
             CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-            BSCRC32::GenerateCRC(*(unsigned int *)(&home_10), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&home_10, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
             CombatPathBuilderOpen_GetClassType_uiclassType = home_10;
             return home_10;
         }
     }
     else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+        BSCRC32::GenerateCRC(*&home_8, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = home_8;
         return home_8;
     }
@@ -8179,7 +8179,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame(uint64_t se
     value2[3] = 0x19;
     *(uint8_t *)(value2 + 4) = 1;
   }
-  CombatBehaviorAnimate_LoadGame((uint64_t)((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread), (uint64_t)(apLoadGameBuffer));
+  CombatBehaviorAnimate_LoadGame((uint64_t)*(uint32_t *)(apThread + 0x24) + *apThread, apLoadGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAnimate_LoadGame
 
@@ -12168,7 +12168,7 @@ void CombatSharedPathT_CombatPath_RetryPath(CombatSharedPathT_CombatPath* apThis
 	if (apThis->eInternalState != 9)
 	{
 	unsigned char canRetryPath = CombatPath_CanRetryPath();
-	if (!(unsigned char)canRetryPath)
+	if (!canRetryPath)
 	{
 	CombatPath_SetState(apThis, CombatPath::FAILED);
 	apThis->eInternalState = 6;
@@ -12178,7 +12178,7 @@ void CombatSharedPathT_CombatPath_RetryPath(CombatSharedPathT_CombatPath* apThis
 	if (apThis->eInternalState == 7)
 	{
 	unsigned char startRetryWaitTimer = CombatPath_StartRetryWaitTimer(apThis);
-	CombatPath::STATE estate = (unsigned char)startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
+	CombatPath::STATE estate = startRetryWaitTimer ? CombatPath::REQUEUING : CombatPath::FAILED;
 	unsigned int u142 = 6;
 	if ((estate) != CombatPath::FAILED)
 	{

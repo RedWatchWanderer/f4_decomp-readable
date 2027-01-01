@@ -278,7 +278,7 @@ float CombatCoverSearchData::GetEdgeOffset(const CombatCoverEdgeSegment& arCover
         offset = arCoverEdgeSegment.fOffsetArray[auiDirection];
 
     float radius = fActorRadius;
-    if ((unsigned char)((unsigned int)(short)arCoverEdgeSegment.Flags >> 2) & 1) {
+    if ((unsigned char)((unsigned int)arCoverEdgeSegment.Flags >> 2) & 1) {
         offset = (arCoverEdgeSegment.fOffsetArray[1] + arCoverEdgeSegment.fOffsetArray[0]) * 0.5f;
     } else {
         float lim;
@@ -295,7 +295,7 @@ float CombatCoverSearchData::GetEdgeOffset(const CombatCoverEdgeSegment& arCover
         }
     }
 
-    if (!((unsigned char)((unsigned int)(short)arCoverEdgeSegment.Flags >> 2) & 1)) {
+    if (!((unsigned char)((unsigned int)arCoverEdgeSegment.Flags >> 2) & 1)) {
         float check;
         if (auiDirection == 0)
             check = offset;

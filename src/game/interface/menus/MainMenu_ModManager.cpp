@@ -7351,7 +7351,7 @@ GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest*
 {
 	apThis->_ID = aID;
 	apThis->_AffectedContentID = aAffectedContent;
-	apThis->_Type = (unsigned int)aType;
+	apThis->_Type = aType;
 	apThis->_Result = BSPlatform::BNET_NONE;
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
 	BSPlatform_BSUserContent_ctor(&apThis->_ContentUGC);
@@ -8159,9 +8159,9 @@ void ModManager_DownloadImageRequest_dtor(uint64_t *self)
   int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
     *self = (uint64_t)ModManager_AsyncModRequest_vftable;
     return;
@@ -8186,9 +8186,9 @@ void ModManager_DownloadModRequest_dtor(uint64_t *self)
   int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
     *self = (uint64_t)ModManager_AsyncModRequest_vftable;
     return;
@@ -8410,17 +8410,17 @@ void ModManager_StringStringRequest_dtor(uint64_t *self)
   int64_t value1 = self[6];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[6] = 0;
   }
   value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
@@ -10931,12 +10931,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
     if (self->iSize == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;
@@ -10956,12 +10955,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator
     if (self->iSize == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;
@@ -10981,12 +10979,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator
     if (self->iSize == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;

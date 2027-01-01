@@ -102,14 +102,14 @@ extern "C" void StartMenuBase_StopRemapMode()
         return;
     }
     uint32_t eax = nsStartMenu_InputMapping_RemappingHandler_G_EntryList_Type;
-    if ((unsigned char)((unsigned int)eax >> 6) & 1) {
+    if ((unsigned char)(eax >> 6) & 1) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, &nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface, nsStartMenu_InputMapping_RemappingHandler_G_EntryList_mValue_IValue);
         rcx = nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
         nsStartMenu_InputMapping_RemappingHandler_G_EntryList_pObjectInterface = nullptr;
     }
     uint32_t eax2 = nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_Type;
     nsStartMenu_InputMapping_RemappingHandler_G_EntryList_Type = 0;
-    if ((unsigned char)((unsigned int)eax2 >> 6) & 1) {
+    if ((unsigned char)(eax2 >> 6) & 1) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, &nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface, nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_mValue_IValue);
         rcx = nsStartMenu_InputMapping_RemappingHandler_G_spMoviePtr_pObject;
         nsStartMenu_InputMapping_RemappingHandler_G_MenuObj_pObjectInterface = nullptr;
@@ -570,8 +570,8 @@ struct InputMappingCollector
 InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 arMovie, unsigned int aeDevice, unsigned __int64 arEntryList, bool abUsePCKey)
 {
 	apThis->rMovie = arMovie;
-	apThis->eDevice = (unsigned int)aeDevice;
-	apThis->bUsePCKey = (unsigned char)((unsigned char)abUsePCKey);
+	apThis->eDevice = aeDevice;
+	apThis->bUsePCKey = (unsigned char)abUsePCKey;
 	apThis->rEntryList = arEntryList;
 	return apThis;
 }

@@ -229,7 +229,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+          (out.ptr->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -342,7 +342,6 @@ public:
 
 // src: PC_PDB_2019 0x141188490
 CombatBehaviorContextBow::CombatBehaviorContextBow(const CombatInventoryItem *apEquippedItem) throw() {
-
   CombatController *combat = CombatBehaviorController_pCurrentThread->pController->pCombatController;
   CombatHandlePtr_Actor spattacker(ActorSource(combat->spCachedAttacker, ActorHandle(combat->hAttacker)));
 
@@ -1316,7 +1315,7 @@ extern "C" void CombatBehaviorStack_Deallocate_CombatBehaviorContextBow(layout::
     uint32_t aligned = (size + 3) & 0xFFFFFFFC;
     uint32_t total = aligned + 0x10;
     uint32_t offset = p->uiSize - total;
-    CombatBehaviorContextBow_dtor(reinterpret_cast<uint8_t*>(p->pBuffer) + offset);
+    CombatBehaviorContextBow_dtor(p->pBuffer + offset);
     p->uiSize -= (total + 3) & 0xFFFFFFFC;
 }
 

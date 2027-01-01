@@ -637,9 +637,9 @@ void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* apRequest)
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if (t2 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -972,7 +972,6 @@ class CombatPathingRequest;
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -996,7 +995,6 @@ public:
 
 class CombatPathingRequest
 {
-
 public:
 	virtual void V0();
 	virtual void GetType();
@@ -1023,9 +1021,9 @@ void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if (v0 == classType)
 	{
 	apThis->SaveGame(arStream->u8);
 	return;
@@ -1041,7 +1039,6 @@ class CombatPathingRequest;
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1066,7 +1063,6 @@ public:
 
 class CombatPathingRequest
 {
-
 public:
 	virtual void V0();
 	virtual void GetType();
@@ -1094,9 +1090,9 @@ void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if (v0 == classType)
 	{
 	apThis->LoadGame(arStream->u8);
 	return;
@@ -1253,8 +1249,8 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer * apLoadGameBuffer)
 
     PathingStreamLoadGame_ctor((uint8_t *)stream,a1);
     ((BSPathingRequest *)(self))->BSPathingRequest::Read(*(BSPathingStreamRead *)(stream));
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,(uint8_t *)(self + 0x140));
-    CombatFlagsT_int_LoadGame((uint8_t *)(self + 0x144),a1);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,self + 0x140);
+    CombatFlagsT_int_LoadGame(self + 0x144,a1);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x148), 4, 4);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x14c), 4, 4);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x150), 4, 4);
@@ -1337,9 +1333,9 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* apRequest)
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if (t2 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -1347,16 +1343,16 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* apRequest)
     uint64_t t5 = *(uint64_t*)(apRequest + 0x168);
     if (t4 != t5) {
         if (t4 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
             v2 = t4;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t*)(apRequest + 0x168) = v2;
         if (t5 != (uint64_t)0) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t5 + 0x8));
             if (interlockedDecrement2 == 0) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
             }
         }
     }
@@ -1447,7 +1443,7 @@ void CombatPathingRequestAdapter_LoadGame(int64_t self,uint64_t apLoadGameBuffer
   int64_t stream [2];
 
   CombatPathingRequest_LoadGame();
-  PathingStreamLoadGame_ctor((uint64_t)(stream),(uint64_t)(apLoadGameBuffer));
+  PathingStreamLoadGame_ctor((uint64_t)(stream),apLoadGameBuffer);
   reinterpret_cast<PathingStreamLoadGame*>(stream)->DoReadPathingRequest(reinterpret_cast<void*>(self + 0x168));
   PathingStreamLoadGame_dtor((uint64_t)(stream));
 }
@@ -1544,7 +1540,7 @@ uint8_t * CombatPathingRequestMultiGoal_CreateBuilder(uint8_t *self, uint8_t *ar
 {
     uint8_t *v1;
 
-    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || (((uint8_t)self[0x144] & 1) == 0)) && (!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || (((uint8_t)self[0x144] & 1) != 0))) {
+    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || ((self[0x144] & 1) == 0)) && (!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || ((self[0x144] & 1) != 0))) {
         v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,arspSolution);
         return v1;
     }
@@ -1589,9 +1585,9 @@ void CombatPathingRequestMultiGoal_CopyTo(uint8_t* self, uint8_t* apRequest)
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
         if (t2 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }

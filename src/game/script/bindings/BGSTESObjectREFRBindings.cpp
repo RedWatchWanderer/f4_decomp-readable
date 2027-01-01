@@ -774,10 +774,10 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
     uint64_t t15;
     apForm = (uint64_t)a1_in;
     if ((uint64_t)a1_in != (uint64_t)0) {
-        t0 = *(uint8_t*)(a1_in + 0x1a);
-        if ((uint8_t)t0 == (uint8_t)0x4) {
+        t0 = *(a1_in + 0x1a);
+        if (t0 == (uint8_t)0x4) {
             t1 = reinterpret_cast<uint64_t>(self->apContainer);
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t1);
+            t2 = *(uint64_t*)((uint8_t*)t1);
             if (t2 != (uint64_t)0) {
                 t3 = self->scrapRemoveA;
                 keywordItemCount = TESObjectREFR_GetKeywordItemCount((uint8_t*)t2, a1_in, NO_FORM, false, (uint8_t*)t3);
@@ -786,12 +786,12 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
                 v0 = t1;
             }
             t5 = reinterpret_cast<uint64_t>(self->bhasgood);
-            *(uint8_t*)((uint8_t*)(uint8_t*)t5) = (uint8_t)0x1;
+            *(uint8_t*)t5 = (uint8_t)0x1;
             v4 = t5;
         } else {
-            if ((uint8_t)t0 == (uint8_t)0x8) {
+            if (t0 == (uint8_t)0x8) {
                 t6 = reinterpret_cast<uint64_t>(self->apContainer);
-                t7 = *(uint64_t*)((uint8_t*)(uint8_t*)t6);
+                t7 = *(uint64_t*)((uint8_t*)t6);
                 if (t7 != (uint64_t)0) {
                     t8 = self->scrapRemoveA;
                     TESObjectREFR_GetComponentItems((uint8_t*)t7, a1_in, (uint8_t*)t8);
@@ -802,16 +802,16 @@ uint32_t BGSTESObjectREFRBindings_lambda_740c9704_operator_call(lambda_740c9704*
                     v1 = t6;
                 }
                 t11 = reinterpret_cast<uint64_t>(self->bhasgood);
-                *(uint8_t*)((uint8_t*)(uint8_t*)t11) = (uint8_t)0x1;
+                *(uint8_t*)t11 = (uint8_t)0x1;
                 v3 = t11;
             } else {
                 t12 = *(uint64_t*)(a1_in);
                 r13 = ((TESForm *)a1_in)->IsBoundObject();
-                t14 = *(uint8_t**)((uint8_t*)(uint8_t*)t12 + 0x170);
+                t14 = *(uint8_t**)((uint8_t*)t12 + 0x170);
                 if ((uint8_t)r13 != (uint8_t)0x0) {
                     AddUnique_TESForm_BSScrapArrayAllocator((uint8_t*)self->scrapRemoveA, (uint8_t*)&apForm);
                     t15 = reinterpret_cast<uint64_t>(self->bhasgood);
-                    *(uint8_t*)((uint8_t*)(uint8_t*)t15) = (uint8_t)0x1;
+                    *(uint8_t*)t15 = (uint8_t)0x1;
                     v2 = t15;
                 } else {
                     v2 = (uint64_t)0;
@@ -1237,7 +1237,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1394,7 +1393,7 @@ unsigned char GameScript_IsRefLoadedOrWontLoad(TESObjectREFR* aObj)
 	if (!r0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, aObj->pParentCell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	unsigned char checkRefWants3D = TESObjectCELL_CheckRefWants3D(aObj->pParentCell, aObj);
 	unsigned __int64 v0 = checkRefWants3D;
@@ -5911,7 +5910,7 @@ void GameScript_DropObjectHelper(unsigned __int64, unsigned __int64, unsigned __
 
 void GameScript_latentMem_ObjectReference_DropObject(unsigned __int64 apVM, unsigned __int64 auiStackID, unsigned __int64 apSelf, unsigned __int64 arg1, unsigned int arg2)
 {
-	GameScript_DropObjectHelper(apVM, auiStackID, apSelf, arg1, (unsigned int)arg2, 0);
+	GameScript_DropObjectHelper(apVM, auiStackID, apSelf, arg1, arg2, 0);
 }
 }   // namespace ns_GameScript_latentMem_ObjectReference_DropObject
 
@@ -6375,17 +6374,17 @@ uint32_t BGSTESObjectREFRBindings_lambda_10580ac7_operator_call(lambda_412e22a1*
     uint32_t addUninitialized;
     uint8_t t0 = apRef->cFormType;
     if (((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0) != (uint64_t)0) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0));
-        r2 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x600))(((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0), 0);
+        t1 = *(uint64_t*)((uint8_t*)((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0));
+        r2 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x600))(((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0), 0);
         if ((uint8_t)r2 == (uint8_t)0x0) {
             t3 = self->outrefA;
             t4 = t3->uiAllocSize;
-            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t3);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t3) + (uint64_t)0x18), ((uint8_t*)l18), t4, 8);
             if (addUninitialized != 0xffffffffu) {
                 if ((reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = ((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0);
+                    *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t3->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = ((t0 == (uint8_t)0x41) ? (uint64_t)apRef : (uint64_t)0);
                     return BSContainer::Continue;
                 } else {
                     return BSContainer::Continue;
@@ -8391,7 +8390,7 @@ bool GameScript_mem_ObjectReference_Is3DLoaded(char* apVM, char* auiStackID, lay
 {
     TESObjectREFR* value1 = apSelf->pRef;
     if (value1 != 0) {
-        char* result3 = reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(value1)->Get3D());
+        char* result3 = reinterpret_cast<char*>(value1->Get3D());
         bool value4 = result3 != 0;
         return value4;
     }
@@ -9189,7 +9188,7 @@ unsigned char TESObjectREFR_CanBeMoved();
 unsigned char GameScript_CanBeMovedByScript(TESObjectREFR* apREFR)
 {
 	unsigned char canBeMoved = TESObjectREFR_CanBeMoved();
-	if ((unsigned char)canBeMoved)
+	if (canBeMoved)
 	{
 	TESBoundObject* pe02 = apREFR->data_pObjectReference;
 	if (apREFR->data_pObjectReference->cFormType != 0x5a)
@@ -9320,7 +9319,7 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint3
     text.f1 = 0;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((uint8_t *)&text.f0,"",0);
     if (arg2 != 0) {
-        v3 = (char *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(arg2 + 0x20) + 0x40)))(arg2 + 0x20);
+        v3 = (char *)(**(vfunc_t **)(*(int64_t *)(arg2 + 0x20) + 0x40))(arg2 + 0x20);
         BSStringT_char_1_DynamicMemoryManagementPol_Set((uint8_t *)&text.f0,v3,0);
         if ((short)text.f1 == 0) {
             TESDescription_GetDescription((uint8_t *)(arg2 + 0x30),(uint8_t *)&text.f0,(uint8_t *)0x0);
@@ -9330,9 +9329,9 @@ uint32_t GameScript_mem_ObjectReference_RaidTargetsAvailable(uint8_t *apVM,uint3
     uint8_t *v1 = text.f0;
     if (text.f0 != nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),(uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState((char *)(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate((uint8_t *)&MemoryManager_Instance_cbuffer,v1,false);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer,v1,false);
     }
     return returnVal;
 }
@@ -10545,14 +10544,14 @@ void GameScript_LogFormError_TESForm(void*, const char*, void*, unsigned int, in
 
 void GameScript_mem_ObjectReference_SendStealAlarm(void* apVM, unsigned int auiStackID, void* apSelf, void* arg1)
 {
-    void* form = *(void* *)&((fields::TESObjectREFR *)apSelf)->data_pObjectReference;
-    void* instanceData = ExtraDataList_GetInstanceData(*(void* *)&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
+    void* form = *&((fields::TESObjectREFR *)apSelf)->data_pObjectReference;
+    void* instanceData = ExtraDataList_GetInstanceData(*&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
     BGSObjectInstance objInstance;
     BGSObjectInstance_ctor_TESForm(&objInstance, form, instanceData);
 
     if (arg1 != 0)
     {
-        int count = ExtraDataList_GetCount(*(void* *)&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
+        int count = ExtraDataList_GetCount(*&((fields::TESObjectREFR *)apSelf)->spExtraList_pPtr);
         bool flag = false;
         Actor_StealAlarm(arg1, apSelf, &objInstance, count, 0, 0, flag);
     }
@@ -11691,10 +11690,10 @@ void GameScript_mem_ObjectReference_StartWorkshop(unsigned __int64 apVM, unsigne
 {
 	Localm38 workshopContext;
 	unsigned char workshopActi = Workshop_IsWorkshopActi(apSelf);
-	if ((unsigned char)workshopActi)
+	if (workshopActi)
 	{
 	unsigned char enabled = Workshop_QEnabled();
-	if ((unsigned char)((unsigned char)arg1) != (unsigned char)enabled)
+	if (arg1 != enabled)
 	{
 	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	Workshop_ToggleWorkshopMode(&workshopContext, apSelf);
@@ -11702,7 +11701,7 @@ void GameScript_mem_ObjectReference_StartWorkshop(unsigned __int64 apVM, unsigne
 	}
 	else
 	{
-	GameScript_LogFormError_TESForm(apSelf, "StartWorkshop called on non-workshop reference.", apVM, (unsigned int)auiStackID, BSScript::ErrorLogger::ERR_WARNING);
+	GameScript_LogFormError_TESForm(apSelf, "StartWorkshop called on non-workshop reference.", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
 	}
 }
 }   // namespace ns_GameScript_mem_ObjectReference_StartWorkshop
@@ -18230,7 +18229,7 @@ void BGSListForm::ForEachIDAndItemInList(Object3* arFunc)
         TESForm* result2;
         do
         {
-            result2 = (TESForm*)(TESForm_GetFormByNumericID(((int*)cur2->pBuffer)[(unsigned int)cur3]));
+            result2 = TESForm_GetFormByNumericID(((int*)cur2->pBuffer)[(unsigned int)cur3]);
             if (result2 != 0 && result2->cFormType == 4)
             {
                 Object4* result3 = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);

@@ -2718,7 +2718,7 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_WeightedRandomChildSelect
 	CombatBehaviorStack_CheckBuffer(this, v0);
 	unsigned int v1 = this->uiSize;
 	Arg1 kResult(this, v1);
-	this->uiSize = (unsigned int)v0;
+	this->uiSize = v0;
 	Blob2* v2 = (Blob2*)(this->pBuffer + (unsigned __int64)v1);
 	if (v2)
 	{
@@ -3077,7 +3077,7 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorLand_float(
 	CombatBehaviorStack_CheckBuffer(this, v0);
 	unsigned int v1 = this->uiSize;
 	Arg1 kResult(this, v1);
-	this->uiSize = (unsigned int)v0;
+	this->uiSize = v0;
 	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)v1);
 	if (v2)
 	{
@@ -4655,7 +4655,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement16*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorOrbit
@@ -4687,7 +4687,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorOrbitDistant
@@ -5213,7 +5213,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_FLY_ST
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_FLY_STATE;
 	apThis->Condition_Value_Value1 = arCondition->u0;
 	apThis->u30 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_FLY_STATE
@@ -8911,8 +8911,8 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorRepeat(int64_t self,int64
     value2[2] = 0xff7fffff;
     value2[3] = 0xff7fffff;
   }
-  CombatBehaviorThread_Descend_uint((uint64_t)(*(uint64_t *)
-                 &CombatBehaviorController_pCurrentThread), (uint64_t)(0));
+  CombatBehaviorThread_Descend_uint(*(uint64_t *)
+                 &CombatBehaviorController_pCurrentThread, (uint64_t)(0));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorRepeat
 
@@ -9534,7 +9534,7 @@ struct CombatBehaviorThread {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    reinterpret_cast<PopStackElement8*>(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     apThread->Stack_uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorDiveBomb_Exit
@@ -9783,7 +9783,7 @@ struct CombatBehaviorThread {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     apThread->Stack_uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_Exit
@@ -10967,14 +10967,14 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorOrbit_LoadGame(Cl
     CombatBehaviorStack_CheckBuffer(rdi, ebx);
     uint32_t ecx = rdi->Stack.uiSize;
     rdi->Stack.uiSize = ebx;
-    uint8_t* rcx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ecx;
+    uint8_t* rcx = rdi->Stack.pBuffer + ecx;
     if (rcx != nullptr) {
         *reinterpret_cast<void**>(rcx) = nullptr;
         *reinterpret_cast<uint32_t*>(rcx + 8) = 0xff7fffffU;
         *reinterpret_cast<uint32_t*>(rcx + 0xc) = 0xff7fffffU;
     }
     uint32_t ebx2 = rdi->uiStackPosition;
-    void* rbx = reinterpret_cast<uint8_t*>(rdi->Stack.pBuffer) + ebx2;
+    void* rbx = rdi->Stack.pBuffer + ebx2;
     void* rax = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(rsi);
     void* rcx2 = *reinterpret_cast<void**>(rbx);
     if (rcx2 != rax) {

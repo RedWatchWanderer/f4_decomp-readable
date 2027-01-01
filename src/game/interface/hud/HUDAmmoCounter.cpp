@@ -704,7 +704,7 @@ uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *self)
   uint64_t *destination1 = (uint64_t *)*self;
 
   if ((char)destination1[1] == '\0') {
-    value2 = (uint64_t *)BSTCachedCalculation_lambda_31be82fb_operator_call((uint64_t)(destination1[2]));
+    value2 = (uint64_t *)BSTCachedCalculation_lambda_31be82fb_operator_call(destination1[2]);
     value3 = *value2 & 0xffffffff;
     *destination1 = *value2;
     if ((char)destination1[1] == '\0') {

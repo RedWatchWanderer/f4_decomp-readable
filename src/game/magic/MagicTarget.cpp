@@ -2028,7 +2028,7 @@ bool MagicTarget_IsEnchantmentTarget(MagicTarget* target, TESBoundObject* apEnch
         auto isEnchantmentActive = [target, &bfound, &apEnchantmentSource](EnchantmentItem* enchantment) {
             if (enchantment != nullptr)
             {
-                ActiveEffectList* effectList = reinterpret_cast<MagicTarget*>(target)->GetActiveEffectList();
+                ActiveEffectList* effectList = target->GetActiveEffectList();
                 if (effectList != nullptr)
                 {
                     ++effectList->iterationDepth;
@@ -3039,7 +3039,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
+        (spSmartPointerOut.pObject->m_uiRefCount >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -4395,7 +4395,7 @@ uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t 
             return BSContainer::Continue;
         }
         if ((*(int *)(self + 0x28) == 4) || (*(int *)(*(int64_t *)a1 + 0x90) == *(int *)(self + 0x28))) {
-            if (((uint8_t)(*(uint8_t **)(self + 0x20))[0x10] & 1) != 0) {
+            if (((*(uint8_t **)(self + 0x20))[0x10] & 1) != 0) {
                 home_10 = *(uint32_t *)(self + 8);
                 MagicTarget_QueueSpellDispel(*(uint8_t **)(self + 0x20),(uint8_t *)(*(uint64_t *)self),(uint8_t)(&home_10),a1);
                 return BSContainer::Continue;
@@ -4493,7 +4493,7 @@ public:
     static __forceinline MemoryManager& GetSingleton()
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, (unsigned*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
     }
 protected:
@@ -5815,7 +5815,7 @@ int MagicTarget_lambda_f184e560_operator_call(DispelContext* ctx, ActiveEffect**
 
     bool bcasterCheck = pVtable == nullptr || ActiveEffect_IsCaster(peffect, (const Actor*)pVtable);
 
-    if (peffect != nullptr && ((unsigned char)((unsigned int)peffect->uiFlags >> 0x12) & 1) == 0)
+    if (peffect != nullptr && ((unsigned char)(peffect->uiFlags >> 0x12) & 1) == 0)
     {
         EffectSetting* pSetting = ActiveEffect_QEffectSetting(peffect);
         if (pSetting->eArchetype == *(const int*)ctx->aeID && bcasterCheck)
@@ -6815,7 +6815,7 @@ uint32_t FindFirstGreaterEqualSorted(
     }
     if (iFound != -1)
         { ret_p2 = static_cast<uint32_t>(iFound); goto exit_p2; }
-    ret_p2 = static_cast<int32_t>(iLow);
+    ret_p2 = iLow;
     exit_p2:
     return ret_p2;
 }
@@ -8835,17 +8835,17 @@ int BSTArray_ForEach_lambda_fcde67ea(BSTArray* arr, Object3* functor)
     Object2* it;
     Object2* end;
     BSTArray* array = arr;
-    if (((uint32_t)(arr->iSize)) == 0) {
+    if (arr->iSize == 0) {
         it = nullptr;
     } else {
         it = (Object2*)array->pBuffer;
     }
-    if (((uint32_t)(arr->iSize)) == 0) {
+    if (arr->iSize == 0) {
         end = nullptr;
     }
     else
     {
-        end = (Object2*)((uint8_t*)array->pBuffer + (uint64_t)((uint32_t)(arr->iSize)) * 8);
+        end = (Object2*)((uint8_t*)array->pBuffer + (uint64_t)(arr->iSize) * 8);
     }
     int result = 1;
     if (it != end)
@@ -12802,7 +12802,7 @@ void BSTArray_RemoveLast_ActiveEffect(BSTArray* self)
     const uint64_t value91 = reinterpret_cast<uint64_t>(self->pBuffer);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value91 + (static_cast<uint64_t>((value61 - 1)) * 8));
     if (value171 != 0) {
-        const uint32_t atomicValue261 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value171 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue261 = reinterpret_cast<std::atomic<uint32_t>*>(value171 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue261 == 0) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value171);
             reinterpret_cast<DispatchInterface_28*>(value171)->Invoke(1);

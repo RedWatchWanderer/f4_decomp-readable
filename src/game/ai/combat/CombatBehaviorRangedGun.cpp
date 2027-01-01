@@ -2767,7 +2767,7 @@ void CombatBehaviorGunReloadBehindCover_Exit(uint8_t* self)
 {
     uint64_t spresource = (uint64_t)0;
     uint64_t t0 = *(uint64_t*)(CombatBehaviorController_pCurrentThread);
-    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x158);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0 + 0x158);
     bool resource = CombatBehaviorController_GetResource((uint8_t*)t1, CombatMovementResource, (uint8_t*)&spresource);
     if ((uint8_t)resource != (uint8_t)0x0) {
         CombatBehaviorResource_ForceReleaseResource((uint8_t*)spresource, (uint8_t*)*(uint64_t*)(CombatBehaviorController_pCurrentThread));
@@ -6885,7 +6885,7 @@ extern uint64_t CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(ui
 void CombatBehaviorTreeConditionalNode_Enter_float_Actor_CombatBehaviorTree_CombatBehaviorAttacker(int64_t self,int64_t apThread)
 {
   uint64_t actor = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor((uint64_t)(self + 0x38));
-  ((Callback1V)(*(uint64_t *)(self + 0x30)))((uint64_t)(actor));
+  ((Callback1V)(*(uint64_t *)(self + 0x30)))(actor);
   char value2 = (char)(((Callback0R)(*(uint64_t *)(self + 0x28)))());
   if (value2 != '\0') {
     CombatBehaviorThread_Descend_uint((uint64_t)(apThread), (uint64_t)(0));

@@ -21,7 +21,7 @@ void* PipboyThrottleManager_ctor(PipboyThrottleManager* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     ((fields::PipboyThrottleManager *)rcx)->ValueMap_uiLastFree = 0;
-    *(void* *)&((fields::PipboyThrottleManager *)rcx)->ValueMap_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_IPipboyThrottledValue;
+    *&((fields::PipboyThrottleManager *)rcx)->ValueMap_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_IPipboyThrottledValue;
     *(uint64_t *)&((fields::PipboyThrottleManager *)rcx)->ValueMap_pTable = 0;
     return rcx;
 }
@@ -123,27 +123,27 @@ void PipboyThrottleManager_Unregister(uint8_t* self, uint8_t* apValue, uint32_t 
     uint64_t t2;
     BSCRC32_GenerateCRC_2((uint8_t*)&h8, aId, 0);
     if (*(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTable != (uint64_t)0) {
-        if (*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTable + (((uint64_t)(((fields::PipboyThrottleManager *)self)->ValueMap_uiSize - 1) & (uint64_t)h8) + (((uint64_t)(((fields::PipboyThrottleManager *)self)->ValueMap_uiSize - 1) & (uint64_t)h8) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0) {
+        if (*(uint64_t*)(((uint8_t*)*(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTable + (((uint64_t)(((fields::PipboyThrottleManager *)self)->ValueMap_uiSize - 1) & (uint64_t)h8) + (((uint64_t)(((fields::PipboyThrottleManager *)self)->ValueMap_uiSize - 1) & (uint64_t)h8) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0) {
             v0 = 0;
             v1 = (*(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTable + ((((uint64_t)(((fields::PipboyThrottleManager *)self)->ValueMap_uiSize - 1) & (uint64_t)h8) + (((uint64_t)(((fields::PipboyThrottleManager *)self)->ValueMap_uiSize - 1) & (uint64_t)h8) * (uint64_t)2)) * (uint64_t)8));
             do {
-                t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
-                if (*(uint32_t*)((uint8_t*)(uint8_t*)v1) == aId) {
-                    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
+                t0 = *(uint64_t*)((uint8_t*)v1 + 0x10);
+                if (*(uint32_t*)((uint8_t*)v1) == aId) {
+                    t1 = *(uint64_t*)((uint8_t*)v1 + 0x10);
                     if (t1 == *(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTerminator) {
                         if (v0 != (uint64_t)0) {
-                            *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = *(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTerminator;
+                            *(uint64_t*)((uint8_t*)v0 + 0x10) = *(uint64_t *)&((fields::PipboyThrottleManager *)self)->ValueMap_pTerminator;
                             v2 = v0;
                         } else {
                             v2 = (uint64_t)0;
                         }
-                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)v1 + 0x10) = (uint64_t)0;
                         ((fields::PipboyThrottleManager *)self)->ValueMap_uiFree = (((fields::PipboyThrottleManager *)self)->ValueMap_uiFree + 1);
                         return;
                     } else {
-                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)v1 + 0x10) = (uint64_t)0;
                         ((void (*)(uint64_t, uint32_t, uint64_t, uint32_t))imp_memcpy_s)(v1, 0x18, t1, 0x18);
-                        *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)t1 + 0x10) = (uint64_t)0;
                         ((fields::PipboyThrottleManager *)self)->ValueMap_uiFree = (((fields::PipboyThrottleManager *)self)->ValueMap_uiFree + 1);
                         return;
                     }

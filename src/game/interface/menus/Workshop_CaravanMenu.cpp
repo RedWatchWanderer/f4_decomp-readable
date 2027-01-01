@@ -1899,7 +1899,7 @@ Workshop_CaravanMenu* Workshop_CaravanMenu_scalar_deleting_dtor(Workshop_Caravan
 	SendHUDMessage_PopHudMode(workshopCaravanMode);
 	nsWS_Caravan_MessageData_dtor(&apThis->CurrData);
 	GameMenuBase_dtor(apThis);
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -1934,7 +1934,7 @@ void nsWS_Caravan_MessageData_Clear(uint64_t self)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
-    const uint32_t atomicValue9 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue9 = reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue9 != 0) {
         *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
         *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);

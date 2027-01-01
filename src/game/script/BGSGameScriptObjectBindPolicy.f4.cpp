@@ -1551,7 +1551,7 @@ public:
     template <class T>
     bool ReadValue(T& arValue) const
     {
-        return Read(sizeof(T), (uint8_t*)&arValue) == 0;
+        return Read(sizeof(T), &arValue) == 0;
     }
 
     void* upStreamBuffer;

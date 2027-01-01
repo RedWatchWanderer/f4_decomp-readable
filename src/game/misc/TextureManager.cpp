@@ -202,7 +202,7 @@ void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
     ProcessObjectsLocal* value1 = self->pProcess;
-    reinterpret_cast<ProcessObjectsLocal*>(value1)->Run();
+    value1->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -1319,8 +1319,8 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, lambda_296
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
-            *(int32_t*)aFunctor->eres = val;
-            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
+            *aFunctor->eres = val;
+            econtinue = (*aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {
@@ -1388,8 +1388,8 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, lambda_5c1
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
-            *(int32_t*)aFunctor->eres = val;
-            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
+            *aFunctor->eres = val;
+            econtinue = (*aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {

@@ -864,7 +864,7 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract(layout::
     CombatPathingRequest_CopyTo(reinterpret_cast<uint8_t*>(self), apRequest);
     *(uint64_t*)(apRequest + 0x168) = reinterpret_cast<uint64_t>(self->GoalData.pSearch);
     *(uint64_t*)(apRequest + 0x170) = reinterpret_cast<uint64_t>(self->GoalData.Goal.pNavMesh);
-    *(uint16_t*)(apRequest + 0x178) = (uint16_t)self->GoalData.Goal.usTriangle;
+    *(uint16_t*)(apRequest + 0x178) = self->GoalData.Goal.usTriangle;
     *(uint32_t*)(apRequest + 0x180) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x);
     *(uint32_t*)(apRequest + 0x184) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y);
     *(uint32_t*)(apRequest + 0x188) = *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z);
@@ -879,9 +879,9 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyDistract(layout::
         }
         *(uint64_t*)(apRequest + 0x190) = reinterpret_cast<uint64_t>(v0);
         if (t0 != (uint64_t)0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t0 + 0x8));
             if (interlockedDecrement == 0) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t0) + 0x8))();
             }
         }
     }
@@ -1427,9 +1427,9 @@ uint64_t * BSTDerivedCreator_Create_CombatPathingGoalPolicyFlankDistant(void)
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x1a8),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0x1a8),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     CombatPathingRequest_ctor((uint64_t)(destination1));
     *destination1 = (uint64_t)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlankDistant;
@@ -2919,7 +2919,7 @@ void CombatBehaviorChase_dtor(void* element);   // destroys a 32-byte element
 // and shrinks the size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorChase_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x20));
+    CombatBehaviorChase_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x20));
     apThread->Stack_uiSize -= 0x20;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChase_Exit
@@ -2947,7 +2947,7 @@ void CombatBehaviorFlank_dtor(void* element);   // destroys a 32-byte element
 // and shrinks the size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    CombatBehaviorFlank_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x20));
+    CombatBehaviorFlank_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x20));
     apThread->Stack_uiSize -= 0x20;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_Exit
@@ -3522,25 +3522,25 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyDistr
     uint32_t home_10;
     uint32_t home_18;
 
-    if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || (((uint8_t)*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) == 0)) {
-        if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || (((uint8_t)*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) != 0)) {
+    if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || ((*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) == 0)) {
+        if ((!bit_1(static_cast<uint32_t>(self->Flags.Flags))) || ((*reinterpret_cast<uint8_t*>(&self->Flags.Flags) & 1) != 0)) {
             if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
                 CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-                BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+                BSCRC32::GenerateCRC(*&home_18, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
                 CombatPathBuilderOpen_GetClassType_uiclassType = home_18;
                 return home_18;
             }
         }
         else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
             CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-            BSCRC32::GenerateCRC(*(unsigned int *)(&home_10), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&home_10, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
             CombatPathBuilderOpen_GetClassType_uiclassType = home_10;
             return home_10;
         }
     }
     else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+        BSCRC32::GenerateCRC(*&home_8, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = home_8;
         return home_8;
     }
@@ -3635,25 +3635,25 @@ uint32_t CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFlank
     uint32_t home_10;
     uint32_t home_18;
 
-    if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) == 0)) {
-        if ((!bit_1(*(uint32_t *)(self + 0x144))) || (((uint8_t)self[0x144] & 1) != 0)) {
+    if ((!bit_1(*(uint32_t *)(self + 0x144))) || ((self[0x144] & 1) == 0)) {
+        if ((!bit_1(*(uint32_t *)(self + 0x144))) || ((self[0x144] & 1) != 0)) {
             if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
                 CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-                BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+                BSCRC32::GenerateCRC(*&home_18, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
                 CombatPathBuilderOpen_GetClassType_uiclassType = home_18;
                 return home_18;
             }
         }
         else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
             CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-            BSCRC32::GenerateCRC(*(unsigned int *)(&home_10), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&home_10, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
             CombatPathBuilderOpen_GetClassType_uiclassType = home_10;
             return home_10;
         }
     }
     else if ((CombatPathBuilderOpen_GetClassType_local_static_guard & 1) == 0) {
         CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
-        BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
+        BSCRC32::GenerateCRC(*&home_8, (char const *__restrict)("CombatPathBuilderOpen"), (BSCRC32::ForceCaseMode)(0), 0);
         CombatPathBuilderOpen_GetClassType_uiclassType = home_8;
         return home_8;
     }
@@ -9614,7 +9614,7 @@ struct Cls {
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorDistract_SaveGame(Cls* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint8_t* p = base + apThread->uiStackPosition;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 8));
@@ -9634,7 +9634,7 @@ struct Cls {
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFlank_SaveGame(Cls* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint8_t* p = base + apThread->uiStackPosition;
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(p + 8));
@@ -9679,7 +9679,7 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorStalk_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
     uint32_t offset = apThread->uiStackPosition;
-    uint8_t* obj = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer) + offset;
+    uint8_t* obj = apThread->Stack.pBuffer + offset;
     AITimer_SaveGame(obj + 8, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(obj + 0x10));

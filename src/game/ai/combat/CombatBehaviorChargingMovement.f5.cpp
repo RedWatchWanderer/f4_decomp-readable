@@ -145,7 +145,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arspObject = 0;
             }
@@ -168,7 +168,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.iBits = 0;
                 arspObject = 0;
@@ -638,7 +638,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arspObject = 0;
             }
@@ -1155,7 +1155,7 @@ public:
             arspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arspObject = 0;
             }

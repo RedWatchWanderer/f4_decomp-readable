@@ -2305,7 +2305,7 @@ void nsPauseMenu_UserDisengagedCallback_operator_call()
 	unsigned __int64 v2 = pauseMenu;
 	unsigned __int64 v3 = v2;
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v1, v3);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	PauseMenu_TogglePauseMenu();
 	}

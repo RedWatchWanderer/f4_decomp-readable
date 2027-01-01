@@ -1606,7 +1606,7 @@ int CombatMagicCaster::CheckTargetValid(void* apCombatController)
 {
     unsigned char tmp[16];
     CombatHandlePtr_Actor sptarget;
-    Object2* result = (Object2*)(GetMagicTarget(tmp, apCombatController));
+    Object2* result = GetMagicTarget(tmp, apCombatController);
     sptarget.spObject = 0;
     BSPointerHandle_Actor* sub = (BSPointerHandle_Actor*)&result->m8;
     Object4* value5;
@@ -2110,7 +2110,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else
@@ -3446,7 +3446,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
+          (out.m_pObject->m_uiRefCount >> 11) != index) {
         out.Set(0);
       }
     } else

@@ -122,8 +122,8 @@ struct vc0 {
 
 void CombatAnimation_Execute(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoIt();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoIt();
 }
 
 // @f4 0x140ff98e0  game/ai/combat/CombatAnimation.cpp:141
@@ -134,7 +134,6 @@ struct Localm18;
 
 class CombatAnimation
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -151,7 +150,6 @@ public:
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -374,15 +372,15 @@ unsigned char CombatAnimation::ExecuteTween(unsigned __int64 arLocation)
 	kLocalm18.f8 = r0;
 	kLocalm18.u0 = 0;
 	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, arLocation, &kLocalm18);
-	if ((unsigned char)setupTweenerForNextIdleTargetLocAndOrient)
+	if (setupTweenerForNextIdleTargetLocAndOrient)
 	{
 	unsigned char r2 = V5();
-	unsigned int v2 = (unsigned char)r2;
-	if (!(unsigned char)r2)
+	unsigned int v2 = r2;
+	if (!r2)
 	{
 	Actor_ClearTweenerData(ActionData_spRef);
 	}
-	return (unsigned char)(unsigned char)v2;
+	return (unsigned char)v2;
 	}
 	return 0;
 }

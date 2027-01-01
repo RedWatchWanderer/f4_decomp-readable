@@ -251,12 +251,12 @@ uint32_t MainMenu_ModManager_lambda_62b8d407_operator_call(lambda_62b8d407* self
         }
         t5 = self->modfileA;
         t6 = t5->iAllocSize;
-        *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t5);
         addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t5) + (uint64_t)0x10), ((uint8_t*)l18), t6, 8);
         if (addUninitialized != 0xffffffffu) {
             if ((reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
+                *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t5->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)listFile;
                 return BSContainer::Continue;
             } else {
                 return BSContainer::Continue;

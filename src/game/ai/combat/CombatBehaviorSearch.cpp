@@ -5220,7 +5220,7 @@ struct PopStack16 {
 // size.
 void CombatBehaviorStack_Deallocate_CombatBehaviorSearch(PopStack16* stack)
 {
-    reinterpret_cast<PopStackElement16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(stack->pBuffer + (stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     stack->uiSize -= sizeof(PopStackElement16);
 }
 
@@ -5331,7 +5331,7 @@ struct PopStackTail16 {
 // the size.
 void CombatBehaviorStack_Deallocate_CombatBehaviorSearchInvestigateFromCover(PopStackTail16* stack)
 {
-    reinterpret_cast<PopStackElementTail16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElementTail16))))->~PopStackElementTail16();
+    reinterpret_cast<PopStackElementTail16*>(stack->pBuffer + (stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElementTail16))))->~PopStackElementTail16();
     stack->uiSize -= sizeof(PopStackElementTail16);
 }
 
@@ -5394,7 +5394,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchWander
@@ -9126,7 +9126,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextSearch;
 	apThis->Condition_Value_Value1 = arCondition->u0;
 	apThis->u30 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextSearch
@@ -9188,7 +9188,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatGroup;
 	apThis->Condition_Value_Value1_Function = arCondition->u0;
 	apThis->u30 = arCondition->u8;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatGroup

@@ -4264,7 +4264,7 @@ uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(BSScript_
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(p1, "");
-            atexit_atonexit((uint8_t*)&atexit_BSFixedString_QEmptyString_empty_address);
+            atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
 

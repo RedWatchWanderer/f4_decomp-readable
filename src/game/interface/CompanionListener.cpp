@@ -137,8 +137,8 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     uint8_t *v4 = spcompanion[0];
     uint8_t *tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
     uint64_t v3 = CompanionDisableMenuAllDO_SC_pForm;
-    uint8_t *v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
-    if ((((tESForm != nullptr) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && ((v5 = ((PlayerCharacter *)(pPlayer))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion))) {
+    uint8_t *v9 = ((uint8_t *)(pPlayer->GetActorDoingPlayerCommand()));
+    if ((((tESForm != nullptr) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && ((v5 = pPlayer->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion))) {
         v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
         v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,v3,v11);
         home_18 = true;
@@ -146,9 +146,9 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     }
     home_18 = false;
 LAB:
-    BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent((uint8_t *)(self + 0x18),&home_18);
+    BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(self + 0x18,&home_18);
     if (self[0x20] != (uint8_t)0x0) {
-        ecommandType = (((PlayerCharacter *)(pPlayer))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4)));
+        ecommandType = (pPlayer->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4)));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
     }

@@ -374,7 +374,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, TESForm* apForm)
     unsigned int value5;
     __int64 value6;
     unsigned int value7;
-    __int64 value2 = (__int64)((TESForm *)apForm)->IsReference();
+    __int64 value2 = (__int64)(apForm)->IsReference();
     if (value2 != 0) {
         BGSSaveFormBuffer_ctor((__int64)&saveFormBuffer);
         value3 = *(__int64*)pSaveLoadManager;
@@ -388,7 +388,7 @@ void BGSLoadGameSubBuffer_SaveHavokData(__int64 value, TESForm* apForm)
         BGSSaveGameBuffer_dtor((__int64)&saveFormBuffer);
     } else {
         value7 = apForm->iFormID;
-        SaveGameWarning_char((__int64)"Form '%s' %08X passed to BGSLoadGameSubBuffer::SaveHavokData() is not a reference", (__int64)((TESForm *)apForm)->GetFormEditorID(), value7);
+        SaveGameWarning_char((__int64)"Form '%s' %08X passed to BGSLoadGameSubBuffer::SaveHavokData() is not a reference", (__int64)(apForm)->GetFormEditorID(), value7);
     }
 }
 }   // namespace ns_BGSLoadGameSubBuffer_SaveHavokData
@@ -602,9 +602,9 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
                     if (*v5 != 0) {
                         w_v1.v = (uint8_t *)v5[-1];
                         if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                         }
-                        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
                         *v5 = 0;
                     }
                     v5 += 3;

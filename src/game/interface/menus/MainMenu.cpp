@@ -505,7 +505,7 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 
     uint8_t *v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
     if (*(int64_t *)arEvent == *(int64_t *)v3) {
-        MVar1 = *(uint8_t *)(arEvent + 8);
+        MVar1 = *(arEvent + 8);
         self[0x54] = MVar1;
         if (MVar1 == (uint8_t)0x0) {
             ((MainMenu *)(self - 0x228))->UpdateDLCList(false);
@@ -522,11 +522,11 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
             v2 = ((BSSystemUtility *)(this_00))->GetUserSignedIn();
             if (v2) {
                 ((MainMenu *)(self - 0x228))->ShowGamerTagAndIcon(true);
-                ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self - 0x208)))->Invoke((void *)(*(uint8_t **)(self - 0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), (char const *)("ReturnToMainState"), (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self - 0x200) & 0x8f) == 10);
+                ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self - 0x208)))->Invoke((void *)(*(uint8_t **)(self - 0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), "ReturnToMainState", (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self - 0x200) & 0x8f) == 10);
             }
-            ((BSSoundHandle *)((uint8_t *)&nsMainMenu_hMainMenuMusicHandle))->FadeOutAndRelease(uMainMenuMusicFadeTimeMS_uValue_str);
+            ((BSSoundHandle *)(&nsMainMenu_hMainMenuMusicHandle))->FadeOutAndRelease(uMainMenuMusicFadeTimeMS_uValue_str);
             nsMainMenu_MusicCategoryApplied = 0;
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set((uint8_t *)&nsMainMenu_strMainMenuMusicFilename, (char *)(sMainMenuMusic_uValue_str),0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, (char *)(sMainMenuMusic_uValue_str),0);
             nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
             ((BSPlatform::BSBethesdaPlatform *)(BSTSingletonSDMBase_pinstanceS_BSPlatform))->SubmitBizIntClientTrackingEvent((BSPlatform::BizInt::ClientTrackingEventType)(0));
         }
@@ -649,7 +649,7 @@ void MainMenu::ContinueLastSavedGame()
 {
 	bChoseContinue = 1;
 	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-	if ((unsigned char)continueLastSavedGame)
+	if (continueLastSavedGame)
 	{
 	eMainMenuExitCondition = ::MainMenu::MMEC_CONTINUE;
 	AppResourceCaching_Pause();

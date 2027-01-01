@@ -159,8 +159,8 @@ void CombatBehaviorSequence_LoadGame(CombatBehaviorSequence* self,uint64_t apLoa
            (*(int64_t *)
              &CombatBehaviorController_pCurrentThread + 0x138);
   BSFixedString_ctor((uint64_t)(buffer8));
-  BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(apLoadGameBuffer), (uint64_t)(buffer8));
-  uint32_t childIndex = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
+  BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, (uint64_t)(buffer8));
+  uint32_t childIndex = CombatBehaviorTreeNode_FindChildIndex(value1, (uint64_t)(buffer8));
   self->uiCurrentChild = childIndex;
   BSFixedString_dtor((uint64_t)(buffer8));
 }
@@ -800,13 +800,13 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
     if (v6 > ((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize) {
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
+        BSTArrayBase_SetAllocSize(self + 0x10,(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
     for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); ++v6) {
         v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
-        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_1(self),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
         if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
             *v2 = (uint64_t)(v5);
@@ -1162,7 +1162,7 @@ void CombatBehaviorSpawnParallel::Enter()
             v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
-            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
+            addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_0(self),8);
             m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
             if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
                 *v2 = (uint64_t)(v5);
@@ -1868,13 +1868,13 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f4 = afArg2;
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	}
 	}
 	return iindex;

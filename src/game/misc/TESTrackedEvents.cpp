@@ -3849,15 +3849,15 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
             if (t1 == TESObjectREFR_pPlayerRefr) {
                 t2 = ((Actor*)t0)->pRace;
                 if (t2 != (uint64_t)0) {
-                    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) = (uint8_t)0x0;
+                    *((uint8_t*)self + 0x8) = (uint8_t)0x0;
                     BGSKeywordForm_ForEachKeyword_ActorKillToMiscStatHandler((t2 + (uint64_t)0x78), self);
-                    if (*(uint8_t*)((uint8_t*)(uint8_t*)self + 0x8) == (uint8_t)0x0) {
+                    if (*((uint8_t*)self + 0x8) == (uint8_t)0x0) {
                         MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilled, true);
                     }
                     t3 = *(uint64_t*)(arEvt + 0x8);
                     t4 = ActorTypeCreatureDLC03_DO_pForm;
                     t5 = ActorTypeCreatureNukaWorld_DO_pForm;
-                    t6 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x50);
+                    t6 = *(uint64_t*)((uint8_t*)t3 + 0x50);
                     r7 = reinterpret_cast<IKeywordFormBase*>((t3 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t4), 0);
                     if ((uint8_t)r7 != (uint8_t)0x0) {
                         increment = MiscStatManager_Increment(TESTrackedEvents_strCreaturesKilledDLC03, true);
@@ -3866,9 +3866,9 @@ uint32_t ActorKillToMiscStatHandler_ProcessEvent(uint64_t self, uint8_t* arEvt)
                         v0 = (uint64_t)0;
                     }
                     t9 = *(uint64_t*)(arEvt + 0x8);
-                    t10 = *(uint64_t*)((uint8_t*)(uint8_t*)t9 + 0x50);
+                    t10 = *(uint64_t*)((uint8_t*)t9 + 0x50);
                     r11 = reinterpret_cast<IKeywordFormBase*>((t9 + (uint64_t)0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(t5), 0);
-                    t12 = *(uint8_t**)((uint8_t*)(uint8_t*)t10 + 0x8);
+                    t12 = *(uint8_t**)((uint8_t*)t10 + 0x8);
                     if ((uint8_t)r11 != (uint8_t)0x0) {
                         t13 = NukaColaSpell_DO_pForm;
                         if (t13 != (uint64_t)0) {

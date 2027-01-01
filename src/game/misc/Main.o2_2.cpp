@@ -399,7 +399,7 @@ void Main::InitTES(NiNode* pScene)
     GameWorld* tes;
     if (memory != 0)
         tes = TES_ctor((GameWorld*)memory, "DATA\\", scene, node,
-                            (SkyState*)Main_pSky, Main_pWaterLOD);
+                            Main_pSky, Main_pWaterLOD);
     else
         tes = 0;
     GameWorld* result = tes;
@@ -486,7 +486,7 @@ void Main::InitTES(NiNode* pScene)
     MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
 
     uint32_t value = iFPSClamp_uValue_str;
-    if ((uint32_t)(value - 1) <= 0xc6) {
+    if ((value - 1) <= 0xc6) {
         if (value)
             appTimer_fClamp = 1000.0f / (float)value;
         else
@@ -1463,18 +1463,18 @@ void Main::StartOfFrameUpdate()
         point.f0 = *(float *)(pPlayer + 0xd0);
         point.f1 = *(float *)(pPlayer + 0xd4);
         point.f2 = *(float *)(pPlayer + 0xd8);
-        if ((this_00 != nullptr) && (((uint8_t)this_00[0x40] & 1) == 0)) {
+        if ((this_00 != nullptr) && ((this_00[0x40] & 1) == 0)) {
             v2 = ((TESObjectCELL *)(this_00))->IsPointInCellExterior(*(NiPoint3 const *)(&point.f0));
             if (!v2) {
                 v4 = nullptr;
                 v5 = v4;
-                if (((uint8_t)this_00[0x40] & 1) == 0) {
+                if ((this_00[0x40] & 1) == 0) {
                     v5 = *(uint8_t **)(this_00 + 200);
                 }
                 this_01 = ((uint8_t *)(((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetCellFromWorldCoord(point.f0, point.f1, (TESWorldSpace *)(v5), false)));
                 if ((this_01 == nullptr) || (((uint8_t)(this_01[0x44] - 4) & 0xfb) != 0)) {
                     ((TES *)(tes))->UpdateCurrentGridCell(*(NiPoint3 const *)((uint8_t *)&point.f0), false, (TESObjectCELL *)((uint8_t *)0x0));
-                    if (((uint8_t)this_00[0x40] & 1) == 0) {
+                    if ((this_00[0x40] & 1) == 0) {
                         v4 = *(uint8_t **)(this_00 + 200);
                     }
                     this_01 = ((uint8_t *)(((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetCellFromWorldCoord(point.f0, point.f1, (TESWorldSpace *)(v4), true)));
@@ -1495,7 +1495,7 @@ void Main::StartOfFrameUpdate()
     uint8_t BVar1 = v3[0xe5];
     v3[0xe5] = (uint8_t)0x0;
     if ((BVar1 != (uint8_t)0x0) && (MainMenu_AddonsMenuOpen == '\0')) {
-        ((MessageMenuManager *)(BSTSingletonSDMBase_pinstanceS_MessageMenuManager))->CreateOKMessage((char const *)(""), (char const *)("$ChangedDLC_WarnReset"), (IMessageBoxCallback *)((uint8_t *)0x0), (WARNING_TYPES)(0x14), true);
+        ((MessageMenuManager *)(BSTSingletonSDMBase_pinstanceS_MessageMenuManager))->CreateOKMessage("", "$ChangedDLC_WarnReset", (IMessageBoxCallback *)((uint8_t *)0x0), (WARNING_TYPES)(0x14), true);
     }
     BSResource::Update();
 }

@@ -3779,7 +3779,7 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *se
         currentCombatInventory = CombatBehaviorController_GetCurrentCombatInventory();
         v5 = (*(uint32_t (**)(uint64_t))(self + 0x28))(currentCombatInventory);
         BSTArrayHeapAllocator_ctor(this_00);
-        BSTArrayBase_ctor((uint8_t *)(this_00 + 0x10));
+        BSTArrayBase_ctor(this_00 + 0x10);
         *(uint32_t *)(this_00 + 0x18) = w_v3.v;
         *(uint32_t *)(this_00 + 0x20) = v5;
     }

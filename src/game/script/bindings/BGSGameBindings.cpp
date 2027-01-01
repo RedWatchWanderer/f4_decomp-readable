@@ -989,11 +989,11 @@ uint32_t BGSGameBindings_lambda_0f6520bf_operator_call(lambda_0f6520bf* self, ui
         if ((uint8_t)r1 != (uint8_t)0x0) {
             t2 = self->boundObjects;
             t3 = t2->uiAllocSize;
-            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+            *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t2);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t2) + (uint64_t)0x18), ((uint8_t*)l18), t3, 8);
             if ((reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
+                *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t2->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = (uint64_t)apForm;
                 return BSContainer::Continue;
             } else {
                 return BSContainer::Continue;
@@ -1455,7 +1455,7 @@ unsigned int GameScript_st_Game_GetFormFromFile(void*, void*, void*, unsigned in
 	if (listFile)
 	{
 	unsigned char compiledFile = TESFile_IsCompiledFile(listFile);
-	if ((unsigned char)compiledFile)
+	if (compiledFile)
 	{
 	TESFile_AdjustFormIDFileIndex(listFile, &arg1);
 	return TESForm_GetFormByNumericID(arg1);

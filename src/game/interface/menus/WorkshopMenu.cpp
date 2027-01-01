@@ -339,14 +339,14 @@ void WorkshopMenu::ResetOnInput()
 	Localm38 workshopContext;
 	Workshop_ContextData_ctor(&workshopContext, pPlayer);
 	unsigned char newItemMode = Workshop_QNewItemMode();
-	if ((unsigned char)newItemMode)
+	if (newItemMode)
 	{
 	Workshop_ToggleEditMode(&workshopContext);
 	}
 	else
 	{
 	unsigned char hasActiveEditItem = Workshop_HasActiveEditItem();
-	if ((unsigned char)hasActiveEditItem)
+	if (hasActiveEditItem)
 	{
 	Workshop_CancelActiveEdit(&workshopContext);
 	}
@@ -3960,9 +3960,9 @@ unsigned int BSTArray_NiPoint3_BSTArrayHeapAllocator_Add_float_float_float(Objec
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm48(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm48, capacity2, 0xc);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f0 = aP0;
@@ -7594,10 +7594,10 @@ unsigned int BSTArray_Add_nsInventory3DManager_NewInventoryMenuItemLoadTask(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)r0;
-	if ((unsigned int)r0 != 0xffffffff)
+	unsigned int v1 = r0;
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->First;

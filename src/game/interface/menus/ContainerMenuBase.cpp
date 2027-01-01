@@ -645,7 +645,7 @@ extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
 {
     void* result = InterfaceStrings_QExamineMenu();
     uint64_t value = *reinterpret_cast<uint64_t*>(result);
-    if (*reinterpret_cast<uint64_t*>(arg) == value && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
+    if (*reinterpret_cast<uint64_t*>(arg) == value && *(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
         uint8_t* obj = reinterpret_cast<uint8_t*>(self) - 0xE8;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, void*);

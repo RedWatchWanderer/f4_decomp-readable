@@ -1789,7 +1789,6 @@ class Type6_0;
 
 class PowerArmorGeometry
 {
-
 public:
 	virtual void V0();
 	virtual void NotifyAnimationGraphImpl();
@@ -1806,7 +1805,6 @@ public:
 
 class NiNode
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -1879,7 +1877,6 @@ struct BSTSmartPointer_BSAnimationGraphManager
 
 class BSAnimationGraphManager
 {
-
 public:
 	virtual ~BSAnimationGraphManager();
 	volatile long uiRefCount;
@@ -1892,7 +1889,6 @@ struct Local8
 
 class Type6_0
 {
-
 public:
 	virtual ~Type6_0();
 	volatile long uiRefCount;
@@ -1915,10 +1911,10 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	spplayerManager.pPtr = 0;
 	spgeometryManager.pPtr = 0;
 	unsigned char r2 = pPlayer->k48.GetAnimationGraphManagerImpl(&spplayerManager);
-	if ((unsigned char)r2)
+	if (r2)
 	{
 	unsigned char r3 = GetAnimationGraphManagerImpl(&spgeometryManager);
-	if ((unsigned char)r3)
+	if (r3)
 	{
 	BSAnimationGraphManager_RemoveDependentManager(spplayerManager.pPtr, &spgeometryManager);
 	}
@@ -1947,7 +1943,7 @@ namespace ns_PowerArmorGeometry_GetPipboyPAGeometry {
     struct PowerArmorGeometry { char m_pad[1];
     PowerArmorGeometry* GetPipboyPAGeometry();
 };
-PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return (PowerArmorGeometry*)(this + 0xf0); }
+PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return this + 0xf0; }
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80  game/interface/menus/HUDMenu.cpp:1466

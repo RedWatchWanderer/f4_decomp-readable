@@ -339,10 +339,10 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 	{
 	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, v0);
 	unsigned __int64 v3 = corrupt;
-	if (!(unsigned char)corrupt)
+	if (!corrupt)
 	{
 	unsigned char needsSync = BGSSaveLoadFileEntry_GetNeedsSync(v2);
-	if (!(unsigned char)needsSync)
+	if (!needsSync)
 	{
 	return 1;
 	}

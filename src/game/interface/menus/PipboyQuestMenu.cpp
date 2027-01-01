@@ -245,7 +245,7 @@ void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int)
 void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Scaleform_GFx_Value* arQuestMenu)
 {
     uint32_t questFlags = arSelectedQuest->Type & 0x8f;
-    if ((uint32_t)(questFlags - 8) <= 3)
+    if ((questFlags - 8) <= 3)
     {
         Locals loc;
 

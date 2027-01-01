@@ -386,7 +386,7 @@ void* JobListManager_lambda_edb63c29_operator_call(void* apJobA, const JobEntry*
     JobList* list = (JobList*)memory;
     if (memory != nullptr)
     {
-        void** wakeEvent = (void**)&list->wakeEvent;
+        void** wakeEvent = &list->wakeEvent;
         BSJobs_JobList_ctor(list, &name, aNumThreads, aNumThreadsa, maxJobs, maxSyncs, true,
                       (BSEventFlag*)wakeEvent, false);
         *wakeEvent = CreateEventA(nullptr, false, false, nullptr);

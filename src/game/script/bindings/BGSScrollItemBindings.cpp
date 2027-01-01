@@ -109,10 +109,10 @@ unsigned char GameScript_ScrollCastFunctor_SaveImpl(Object* apThis, unsigned __i
 	{
 	unsigned char k182 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k18);
 	unsigned __int64 v2 = k182;
-	if ((unsigned char)k182)
+	if (k182)
 	{
 	unsigned char k1c2 = GameScript_SaveObjectReferenceHandle(arStorage, &apThis->k1c);
-	if ((unsigned char)k1c2)
+	if (k1c2)
 	{
 	return 1;
 	}

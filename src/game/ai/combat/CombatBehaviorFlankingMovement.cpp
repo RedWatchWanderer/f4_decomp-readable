@@ -1748,7 +1748,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
     uint64_t t1 = *(uint64_t*)(arPolicy + 0x20);
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
@@ -1762,7 +1762,7 @@ void CombatPathingSearchPolicyFlank_operator_assign(uint8_t* self, uint8_t* arPo
     uint64_t t4 = *(uint64_t*)(arPolicy + 0x18);
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
@@ -3713,7 +3713,7 @@ struct CombatBehaviorStack
 
 void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorStalk()
 {
-    Elem* e = (Elem*)(pBuffer + (uint32_t)(uiSize - 0x18));
+    Elem* e = (Elem*)(pBuffer + (uiSize - 0x18));
     NiRefObject* p = e->second;
     if (p && AtomicDecrement(&p->refCount) == 0)
         p->DeleteThis();
@@ -3750,7 +3750,7 @@ struct PopStackTail16 {
 // the size.
 void CombatBehaviorStack_Deallocate_CombatBehaviorWatchTarget(PopStackTail16* stack)
 {
-    reinterpret_cast<PopStackElementTail16*>(stack->pBuffer + static_cast<uint32_t>(stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElementTail16))))->~PopStackElementTail16();
+    reinterpret_cast<PopStackElementTail16*>(stack->pBuffer + (stack->uiSize - static_cast<uint32_t>(sizeof(PopStackElementTail16))))->~PopStackElementTail16();
     stack->uiSize -= sizeof(PopStackElementTail16);
 }
 
@@ -7601,7 +7601,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextFlankingMovement;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextFlankingMovement
@@ -8812,7 +8812,7 @@ uint64_t * CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2(Combat
         _InterlockedIncrement((long *)((int *)(&value1->m_uiRefCount)));
   }
   self->GoalData.spSearchData.m_pObject = value1;
-  CombatPathingSearchPolicyFlank_ctor((uint64_t)(&self->SearchData),(uint64_t)(arSearchPolicy));
+  CombatPathingSearchPolicyFlank_ctor((uint64_t)(&self->SearchData),arSearchPolicy);
   return reinterpret_cast<uint64_t*>(self);
 }
 }   // namespace ns_CombatPathRequestGeneric_ctor_CombatBehaviorFlankingMovement_2
@@ -11772,7 +11772,7 @@ uint64_t * CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement(layou
         _InterlockedIncrement((long *)((int *)(&value1->m_uiRefCount)));
   }
   self->GoalData.spSearchData.m_pObject = value1;
-  CombatPathingSearchPolicyFlank_ctor((uint64_t)(&self->SearchData),(uint64_t)(arSearchPolicy));
+  CombatPathingSearchPolicyFlank_ctor((uint64_t)(&self->SearchData),arSearchPolicy);
   return reinterpret_cast<uint64_t*>(self);
 }
 }   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorFlankingMovement
@@ -13076,7 +13076,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0xd0);
     if (value341 != 0) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
@@ -13173,7 +13173,7 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     }
     const uint64_t value341 = *reinterpret_cast<const uint64_t*>(self + 0x98);
     if (value341 != 0) {
-        const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue461 = reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue461 == 0) {
             const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);

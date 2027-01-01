@@ -93,7 +93,7 @@ void ToggleComponentFavoriteCommand_Init(ToggleComponentFavoriteCommand* apThis,
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
 	unsigned __int64 v0 = jsoncpp;
 	unsigned int asUInt = Json_Value_asUInt(v0);
-	apThis->uiComponentID = (unsigned int)asUInt;
+	apThis->uiComponentID = asUInt;
 	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
 	unsigned __int64 v2 = jsoncpp2;
@@ -129,8 +129,8 @@ void* ToggleComponentFavoriteCommand_DoValidate(const ToggleComponentFavoriteCom
 {
     bool bisValid = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate((LocalMemoryManager*)&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->uiId, bisValid, 0);
     return 0;

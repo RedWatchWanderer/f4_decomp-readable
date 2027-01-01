@@ -1575,7 +1575,7 @@ void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Exit(void* a
     }
     else
     {
-        value4 = *(void**)&apThread->ContextPtr_pThread->m18;
+        value4 = *&apThread->ContextPtr_pThread->m18;
     }
 
     CombatBehaviorContextCover_Exit((uint8_t*)apThread->ContextPtr_pThread->Stack_pBuffer + ((uint64_t)(uint32_t)(*(int*)((uint8_t*)value4 + (((uint64_t)(uint32_t)apThread->ContextPtr_uiStackIndex) + ((uint64_t)(uint32_t)apThread->ContextPtr_uiStackIndex)) * 8 + 0x8))), apThread->ContextPtr_pThread);
@@ -1753,7 +1753,7 @@ void CombatBehaviorFindCover_dtor(void* entry);     // destroys the 0x38-byte to
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Exit(void* owner, CombatBehaviorThread* apThread)
 {
     CombatBehaviorFindCover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
-    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x38));
+    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x38));
     apThread->Stack_uiSize -= 0x38;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Exit
@@ -1777,7 +1777,7 @@ void CombatBehaviorFindCover_dtor(void* entry);     // destroys the 0x38-byte to
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Exit(void* owner, CombatBehaviorThread* apThread)
 {
     CombatBehaviorFindCover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
-    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x38));
+    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x38));
     apThread->Stack_uiSize -= 0x38;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Exit
@@ -1808,7 +1808,7 @@ struct PopStack16 {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Exit(void* owner, PopStack16* stack)
 {
-    reinterpret_cast<PopStackElement16*>(stack->Stack_pBuffer + static_cast<uint32_t>(stack->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(stack->Stack_pBuffer + (stack->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     stack->Stack_uiSize -= sizeof(PopStackElement16);
 }
 
@@ -1831,7 +1831,7 @@ void CombatBehaviorFindCover_dtor(void* entry);     // destroys the 0x38-byte to
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Exit(void* owner, CombatBehaviorThread* apThread)
 {
     CombatBehaviorFindCover_Exit(apThread->Stack_pBuffer + apThread->uiStackPosition);
-    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - 0x38));
+    CombatBehaviorFindCover_dtor(apThread->Stack_pBuffer + (apThread->Stack_uiSize - 0x38));
     apThread->Stack_uiSize -= 0x38;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Exit
@@ -6167,7 +6167,7 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint32_t offset = apThread->uiStackPosition;
     uint8_t* obj = base + offset;
     AITimer_SaveGame(obj + 4, apSaveGameBuffer);
@@ -6184,7 +6184,7 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorBlindFireFromCover(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint32_t offset = apThread->uiStackPosition;
     uint8_t* obj = base + offset;
     AITimer_SaveGame(obj + 4, apSaveGameBuffer);
@@ -6459,7 +6459,7 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
 extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_SaveGame(void* self, CombatBehaviorThread* apThread, void* apSaveGameBuffer)
 {
-    uint8_t* base = reinterpret_cast<uint8_t*>(apThread->Stack.pBuffer);
+    uint8_t* base = apThread->Stack.pBuffer;
     uint32_t offset = apThread->uiStackPosition;
     uint8_t* obj = base + offset;
 

@@ -577,7 +577,7 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
 	if (pcombatTarget)
 	{
-	if ((short)((unsigned short)pcombatTarget->DetectionLevel_sVisualLevel) > 0)
+	if ((short)(pcombatTarget->DetectionLevel_sVisualLevel) > 0)
 	{
 	unsigned int v0 = pcombatTarget->Flags >> 0x11;
 	if (0.0f < pcombatTarget->fStealthPoints || ((unsigned char)(v0) & 1))
@@ -585,7 +585,7 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	return 0;
 	}
 	}
-	return (short)((unsigned short)pcombatTarget->DetectionLevel_sVisualLevel);
+	return (short)(pcombatTarget->DetectionLevel_sVisualLevel);
 	}
 	}
 	return 0xfffffc18;

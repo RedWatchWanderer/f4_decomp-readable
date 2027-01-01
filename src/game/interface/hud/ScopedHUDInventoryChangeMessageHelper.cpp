@@ -102,8 +102,8 @@ HUDInventoryChangeMessageEvent* HUDInventoryChangeMessageEvent_ctor_TESBoundObje
 {
 	apThis->pBoundObject = apBoundObject;
 	BSFixedStringCS_ctor_char(&apThis->FullDisplayName, apFullDisplayName);
-	apThis->Count = (unsigned int)aCount;
-	apThis->eChangeType = (unsigned int)aeChangeType;
+	apThis->Count = aCount;
+	apThis->eChangeType = aeChangeType;
 	return apThis;
 }
 }   // namespace ns_HUDInventoryChangeMessageEvent_ctor_TESBoundObject

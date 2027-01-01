@@ -114,7 +114,7 @@ HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* a
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);
 	BSTArrayBase_ctor(&apThis->k108);
-	apThis->ShowFQMSettingEnabled = (unsigned char)bShowFloatingQuestMarkers_uValue_str;
+	apThis->ShowFQMSettingEnabled = bShowFloatingQuestMarkers_uValue_str;
 	HUDComponentBase_SetWidgetDisplayEnabled(apThis, bShowFloatingQuestMarkers_uValue_str);
 	return apThis;
 }

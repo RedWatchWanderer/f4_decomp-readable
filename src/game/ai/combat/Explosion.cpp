@@ -3934,10 +3934,10 @@ extern "C" uint64_t BSSoundHandle_GetDuration(void* self);
 extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(lambda_6e39fe28* self, void* arHandle)
 {
     uint64_t v = BSSoundHandle_GetDuration(arHandle);
-    uint64_t* p = reinterpret_cast<uint64_t*>(self->uisoundLifetimeInMS);
+    uint64_t* p = self->uisoundLifetimeInMS;
     if (v > *p) {
         uint64_t duration = BSSoundHandle_GetDuration(arHandle);
-        *reinterpret_cast<uint64_t*>(self->uisoundLifetimeInMS) = duration;
+        *self->uisoundLifetimeInMS = duration;
     }
     return BSContainer::Continue;
 }

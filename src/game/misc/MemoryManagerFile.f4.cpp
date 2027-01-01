@@ -31,9 +31,9 @@ uint8_t MemoryManagerFileFactory_Create(uint64_t self,char *apFileName,uint64_t 
     bool v4 = MemoryManager_Instance_uiinitFence != 2;
     MemoryContextScope ctx0(9);
     if (v4) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    uint64_t *v2 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false))));
+    uint64_t *v2 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false))));
     if (v2 != nullptr) {
         *v2 = (uint64_t)(&MemoryManagerFile_vftable);
         BSSystemFile_ctor_char((uint8_t *)(v2 + 1),apFileName,BSSystemFile::AM_RDWR,BSSystemFile::OM_CREAT,false,0,false);

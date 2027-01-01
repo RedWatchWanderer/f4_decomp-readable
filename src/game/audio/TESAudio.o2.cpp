@@ -3103,7 +3103,7 @@ struct SettingObj
 static inline INIPrefSettingCollection* ConstructCollection(void* mem, void* collectionVtbl)
 {
     (*(void**)((uint8_t*)mem + 0x110)) = nullptr;
-    (*(uint8_t*)((uint8_t*)mem + 8)) = 0;
+    (*((uint8_t*)mem + 8)) = 0;
     (*(void**)((uint8_t*)mem + 0x118)) = nullptr;
     (*(void**)((uint8_t*)mem + 0x120)) = nullptr;
     (&((SettingObj*)mem)->vtbl)[0] = (VTable**)collectionVtbl;

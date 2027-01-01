@@ -254,7 +254,7 @@ void BaseLoadedInventoryModel_dtor(BaseLoadedInventoryModel* apThis)
 	if (v2)
 	{
 	unsigned char created = TESForm_IsCreated(v2);
-	if ((unsigned char)created)
+	if (created)
 	{
 	if (v2->cFormType == ALCH_ID)
 	{
@@ -480,7 +480,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     uint32_t home_8 [2];
 
     *(uint8_t ***)self = (uint8_t **)(&Inventory3DManager_vftable);
-    BSCRC32::GenerateCRC(*(unsigned int *)(home_8), (uint64_t)self, 0);
+    BSCRC32::GenerateCRC(*home_8, (uint64_t)self, 0);
     if (nsInventory3DManager_Active3DManagers_pTable != 0) {
         _Dst = (int64_t *)((uint64_t)(nsInventory3DManager_Active3DManagers_uiSize - 1U & home_8[0]) * 0x10 + nsInventory3DManager_Active3DManagers_pTable);
         if (_Dst[1] != 0) {
@@ -510,17 +510,17 @@ void Inventory3DManager_dtor(uint8_t *self)
     (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSMaterialDB);
     (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSModelDB);
     (*(void (**)(int64_t *))(*BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x10))(BSTSingletonSDMBase_pinstanceS_BSTextureDB);
-    BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy ((uint8_t *)(self + 0xf8));
-    BGSInventoryItem_dtor((uint8_t *)(self + 200));
-    BSFixedString_dtor((uint8_t *)(self + 0xc0));
+    BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy (self + 0xf8);
+    BGSInventoryItem_dtor(self + 200);
+    BSFixedString_dtor(self + 0xc0);
     uint8_t *v3 = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
     if (v3 != nullptr) {
         if (_InterlockedDecrement((long *)&*v3) == 0) {
             ClearEmbeddedList((Record *)(v3));
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
         }
     }
     uint64_t *v4 = *(uint64_t * *)&((fields::Inventory3DManager *)self)->spLoadTask_m_pObject;
@@ -531,12 +531,12 @@ void Inventory3DManager_dtor(uint8_t *self)
         }
     }
     if (*(int64_t *)&((fields::Inventory3DManager *)self)->LoadedModelsA_pBuffer != 0) {
-        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems((uint8_t *)(self + 0x30),0, ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize);
-        BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x30));
+        BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems(self + 0x30,0, ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize);
+        BSTArrayHeapAllocator_Deallocate(self + 0x30);
         ((fields::Inventory3DManager *)self)->LoadedModelsA_iSize = 0;
     }
-    BSTArrayBase_dtor((uint8_t *)(self + 0x40));
-    BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x30));
+    BSTArrayBase_dtor(self + 0x40);
+    BSTArrayHeapAllocator_dtor(self + 0x30);
     *(uint8_t ***)self = (uint8_t **)(&BSInputEventUser_vftable);
 }
 }   // namespace ns_Inventory3DManager_dtor
@@ -567,7 +567,7 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     *(uint32_t *)&((fields::Inventory3DManager *)self)->ModelPosition_z = 0x3f800000;
     ((fields::Inventory3DManager *)self)->ModelPosition_x = t1;
     ((fields::Inventory3DManager *)self)->ModelPosition_y = t0;
-    *(uint8_t*)(self + 0x10) = (uint8_t)(((uint8_t*)(self + 0x10))[0] | (uint8_t)0x10);
+    *(self + 0x10) = (uint8_t)((self + 0x10)[0] | (uint8_t)0x10);
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
@@ -580,8 +580,8 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     }
     *(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef = (uint64_t)v0;
     TESForm_SetTemporary(v0);
-    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe0));
-    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
+    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)pPlayer + 0xe0));
+    BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
     *(uint8_t *)&((fields::Inventory3DManager *)self)->bMouseRotation = (uint8_t)0x0;
 }
@@ -2738,7 +2738,7 @@ addToTable:
 uint32_t Inventory3DManager_lambda_fd0cb865_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
     NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
     return 1;
 }
 
@@ -3038,7 +3038,7 @@ __int64 __fastcall Inventory3DManager_lambda_c6c95ac0_operator_call(SceneGraphVi
     if ((void *)((::NiAVObject *)apObject)->IsLight() == nullptr
         && (void *)((::NiAVObject *)apObject)->IsParticleSystem() == nullptr) {
         const NiRTTI* pRTTI =
-            (const NiRTTI *)((::NiAVObject *)apObject)->GetRTTI();
+            ((::NiAVObject *)apObject)->GetRTTI();
         for (; pRTTI != nullptr; pRTTI = pRTTI->m_pkBaseRTTI) {
             if (pRTTI == (const NiRTTI*)NiBillboardNode_ms_RTTI)
                 goto add_entry;
@@ -3072,7 +3072,7 @@ add_entry:
 uint32_t Inventory3DManager_lambda_e25afece_operator_call(void* self, layout::NiPointer_NiAVObject* arspObj, char* apParent)
 {
     NiAVObject* v2 = arspObj->m_pObject;
-    reinterpret_cast<NiNode*>(apParent)->DetachChild(reinterpret_cast<NiAVObject*>(v2));
+    reinterpret_cast<NiNode*>(apParent)->DetachChild(v2);
     return 1;
 }
 
@@ -8577,19 +8577,19 @@ namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles {
     struct NewInventoryMenuItemLoadTask { char m_pad[1];
     NewInventoryMenuItemLoadTask* QModelHandles();
 };
-NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return (NewInventoryMenuItemLoadTask*)(this + 0x88); }
+NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::QModelHandles() { return this + 0x88; }
 }   // namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QModelHandles
 
 // @f4 0x141295860  bsmain/BSQueuedResourceCollection.h:227
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB {
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return (Obj*)(self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB(Obj* self) { return self + 0x88; }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_BSMaterialDB
 
 // @f4 0x141295870  bsmain/BSQueuedResourceCollection.h:224
 namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager {
 struct Obj { char m_pad[1]; };
-Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return (Obj*)(self + 0x88); }
+Obj* BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager(Obj* self) { return self + 0x88; }
 }   // namespace ns_BSQueuedResourceCollection_QRequestedHandles_Inventory3DManager
 
 // @f4 0x141295880  bscore/bsthashmap.h:309

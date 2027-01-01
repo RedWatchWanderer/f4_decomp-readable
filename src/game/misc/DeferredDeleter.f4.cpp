@@ -2127,7 +2127,7 @@ void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t self,int64_t *aItem)
         _InterlockedIncrement((long *)&*(int *)(v3 + 1));
         v1 = (int *)(v3 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
 }
@@ -2183,7 +2183,7 @@ void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t self,int64_t *aItem)
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
 }

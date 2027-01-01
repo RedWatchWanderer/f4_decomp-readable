@@ -446,7 +446,7 @@ void BGSSaveLoadFileEntry_SetPlayTime(BGSSaveLoadFileEntry* self, char* apString
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pPlayTime = reinterpret_cast<char*>(apString);
+    self->pPlayTime = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayTime
 
@@ -466,7 +466,7 @@ void BGSSaveLoadFileEntry_SetPlayerName(BGSSaveLoadFileEntry* self, char* apStri
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pPlayerName = reinterpret_cast<char*>(apString);
+    self->pPlayerName = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetPlayerName
 
@@ -486,7 +486,7 @@ void BGSSaveLoadFileEntry_SetRaceName(BGSSaveLoadFileEntry* self, char* apString
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
-    self->pRaceName = reinterpret_cast<char*>(apString);
+    self->pRaceName = apString;
 }
 }   // namespace ns_BGSSaveLoadFileEntry_SetRaceName
 

@@ -779,7 +779,7 @@ bool StartMenuBase_lambda_c80e109b_operator_call(const unsigned int* aHandle, la
     void* entry = aEntrySlot->pEntry;
     if (entry != nullptr)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, (unsigned int)*aHandle);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, *aHandle);
     }
     return false;
 }

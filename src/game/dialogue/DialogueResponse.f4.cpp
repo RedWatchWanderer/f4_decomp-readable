@@ -131,8 +131,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) ||
           (entry.uiState & 0x3e00000) != uiage ||
-          (static_cast<unsigned int>(
-               spSmartPointerOut.m_pObject->m_uiRefCount) >>
+          ((spSmartPointerOut.m_pObject->m_uiRefCount) >>
            11) != uiindex) {
         spSmartPointerOut.Set(0);
       }

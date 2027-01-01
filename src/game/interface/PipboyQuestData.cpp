@@ -415,7 +415,7 @@ void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned
     if ((validForJournal != '\0') &&
        ((*(int64_t *)(objInst[0] + 8) == reinterpret_cast<int64_t>(formByNumericID) && ((int)objInst[1] == aiInstanceId)) ||
         (value1 && (*(char *)(*(int64_t *)(objInst[0] + 8) + 0xf7) == '\x06')))) {
-      PipboyQuestData_AddObjectiveToQuest((uint64_t)(self), (uint64_t)(objInst), (uint64_t)(apObjectiveArray));
+      PipboyQuestData_AddObjectiveToQuest(self, (uint64_t)(objInst), apObjectiveArray);
     }
     value5 += 2;
   }
@@ -1480,7 +1480,7 @@ Object* PipboyObject_CreateMember_BSFixedString(void* arName, void* aValue, void
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, apArg1);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
     Object* value8;
     if (result2 != 0)
     {

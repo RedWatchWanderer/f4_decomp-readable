@@ -1368,7 +1368,7 @@ uint32_t VATS::GetFrontRequestId()
 // VATS_SetForce1stPerson: set a byte on the sub-object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then byte store (Q4).
 void VATS_SetForce1stPerson(void* self, unsigned char abForce1st) {
-    void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
+    void* inner = *&((fields::VATS *)self)->rCameraContext;
     *(unsigned char*)((char*)inner + 0x6d) = abForce1st;
 }
 
@@ -1898,7 +1898,7 @@ void VATS::UpdateFollowCameraLocation(Projectile* apProjectile) {
 // VATS_SetForceCameraPath: set qword at the object pointed to by field 0x48.
 // src: reasoned â€” chained pointer load then qword store (Q4).
 void VATS_SetForceCameraPath(void* self, long long apPath) {
-    void* inner = *(void* *)&((fields::VATS *)self)->rCameraContext;
+    void* inner = *&((fields::VATS *)self)->rCameraContext;
     *(long long*)inner = apPath;
 }
 
@@ -2319,7 +2319,7 @@ void VATS::CreateVATSLight()
         {
             value5 = 0;
         }
-        Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
+        Object2* result4 = ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1);
         if (spVATSLight != (void*)result4)
         {
             BSLight* value8 = spVATSLight;
@@ -3897,7 +3897,6 @@ struct NiPointer_Actor
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -4121,7 +4120,7 @@ void VATSUtils_ApplyPathStraightLine(NiPointer_Actor* aspVATSAttacker, NiPointer
 {
 	Localm18 newPos;
 	unsigned char tESObjectREFR = Pathing_FindSafeStraightLinePathPoint_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, aspVATSAttacker->m_pObject, aspTargetRef->m_pObject, afRadius, &newPos);
-	if (!(unsigned char)tESObjectREFR)
+	if (!tESObjectREFR)
 	{
 	TESObjectREFR* v0 = aspTargetRef->m_pObject;
 	newPos.f0 = aspTargetRef->m_pObject->data_Location_x;
@@ -5373,7 +5372,7 @@ int BSTArray_ForEach_lambda_373211b8(BSTArray* apArg1, Object3* functor)
     }
     { ret_p2 = 1; goto exit_p2; }
     L_89: ;
-    ret_p2 = (int)(0);
+    ret_p2 = 0;
     exit_p2:
     return ret_p2;
 }

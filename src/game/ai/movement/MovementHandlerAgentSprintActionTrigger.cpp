@@ -341,7 +341,6 @@ struct MovementHandlerAgentSprintActionTrigger
 
 class IMovementState
 {
-
 public:
 	virtual void V0();
 	virtual unsigned int DoGetNumericID();
@@ -370,8 +369,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = (unsigned int)r0;
-	apThis->MyID = (unsigned int)r0;
+	unsigned int v0 = r0;
+	apThis->MyID = r0;
 	TESForm* pform = TESForm_GetFormByNumericID(v0);
 	if (pform)
 	{

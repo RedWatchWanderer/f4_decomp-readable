@@ -2147,7 +2147,7 @@ Arg1 CombatBehaviorStack::CombatBehaviorStack_Allocate_CombatBehaviorAcquireReso
 	CombatBehaviorStack_CheckBuffer(this, v0);
 	unsigned int v1 = this->uiSize;
 	Arg1 kResult(this, v1);
-	this->uiSize = (unsigned int)v0;
+	this->uiSize = v0;
 	Blob3* v2 = (Blob3*)(this->pBuffer + (unsigned __int64)v1);
 	if (v2)
 	{
@@ -3029,7 +3029,7 @@ struct Object5
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorAcquireFurniture(CombatBehaviorStack* apArg1)
 {
-    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(unsigned int)(apArg1->uiSize - 0x40)));
+    Object2* sub = (Object2*)(apArg1->pBuffer + ((unsigned __int64)(apArg1->uiSize - 0x40)));
     if (sub->m20 != 0)
     {
         TBO_InstanceData* value2 = sub->m20;
@@ -7035,9 +7035,9 @@ void CombatAcquireObject_Clear(uint8_t* self)
     BGSObjectInstance_operator_assign((self + 0x8), ((uint8_t*)l18));
     uint64_t t0 = *(uint64_t*)((uint8_t*)l18 + 0x8);
     if (t0 != (uint64_t)0) {
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t0 + 0x8));
         if (interlockedDecrement == 0) {
-            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0)))(t0, 1);
+            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t0)))(t0, 1);
         }
     }
     *(uint32_t *)&((fields::CombatAcquireObject *)self)->fRadius = 0xbf800000u;

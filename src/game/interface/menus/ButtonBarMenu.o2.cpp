@@ -38,7 +38,7 @@ BSTFunction_ButtonHintDataWithClone_ctor(uint64_t *self,int64_t arParentObject,u
   if (arParentObject != 0) {
     value1 = arParentObject + 0x20;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_ButtonHintDataWithClone_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -844,9 +844,9 @@ void BSTArray_Clear_ButtonHintDataWithClone(BSTArray* self,char abFreeMemory)
           ButtonHintData_dtor((uint64_t)(value1 + 0x98));
           ButtonHintData_dtor((uint64_t)(value1));
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
         }
         ++value3;
         --value2;

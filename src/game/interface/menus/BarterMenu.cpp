@@ -435,7 +435,7 @@ void BarterMenu::ClearTradingData()
     InventoryUserUIInterface_ClearEntries(self->PlayerTentativeInv);
     InventoryUserUIInterface_QueueListUpdate(self->PlayerInv);
     InventoryUserUIInterface_QueueListUpdate(self->listB);
-    *(unsigned char*)InventoryUpdateData_bSuppressInventoryUpdateMessages = 0;
+    *InventoryUpdateData_bSuppressInventoryUpdateMessages = 0;
 
     Message* first = NewMessage();
     int firstType = *(int*)hPlayer;
@@ -2651,7 +2651,7 @@ unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, uns
 {
 	Type2_0* v0 = apThis->pbarterData->p0;
 	unsigned int partialQuantity = 0;
-	Get(apThis->pbarterData->p0->k0, (unsigned int)aStackID, partialQuantity);
+	Get(apThis->pbarterData->p0->k0, aStackID, partialQuantity);
 	apThis->barterQuantity->u0 += partialQuantity;
 	return BSContainer::Continue;
 }
@@ -2750,7 +2750,7 @@ unsigned int BarterMenu_lambda_5ead4c7d_operator_call(Object* apThis, void*, uns
 {
 	Type2_0* v0 = apThis->pbarterData->p0;
 	unsigned int partialQuantity = 0;
-	Get(apThis->pbarterData->p0->k0, (unsigned int)aStackID, partialQuantity);
+	Get(apThis->pbarterData->p0->k0, aStackID, partialQuantity);
 	apThis->barterQuantity->u0 += partialQuantity;
 	return BSContainer::Continue;
 }

@@ -286,8 +286,8 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_Update(uint
 {
   if (*(float *)((uint64_t)apThread->uiStackPosition + 0x14 + reinterpret_cast<int64_t>(apThread->Stack.pBuffer)) <=
       AITimer_fTimer - *(float *)((uint64_t)apThread->uiStackPosition + 0x10 + reinterpret_cast<int64_t>(apThread->Stack.pBuffer))) {
-    CombatBehaviorThread_Ascend((uint64_t)(*(uint64_t *)
-                   &CombatBehaviorController_pCurrentThread));
+    CombatBehaviorThread_Ascend(*(uint64_t *)
+                   &CombatBehaviorController_pCurrentThread);
     return;
   }
 }

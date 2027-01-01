@@ -1389,7 +1389,7 @@ uint64_t GameVM_ProcessEvent_TESResolveNPCTemplatesEvent(int64_t self,uint32_t *
 
   if ((pform != 0) && (static_cast<char>(pform->cFormType) == '-')) {
     hnpcHandle = reinterpret_cast<GameScript::HandlePolicy*>(self + 0x1a0)->GetHandleForObject(0x2d, reinterpret_cast<const void*>(pform));
-    GameScript_ObjectBindPolicy_ResolveNPCTemplate((uint64_t)(self + 0x248),(uint64_t)(hnpcHandle));
+    GameScript_ObjectBindPolicy_ResolveNPCTemplate((uint64_t)(self + 0x248),hnpcHandle);
   }
   return Continue;
 }
@@ -6874,9 +6874,9 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTab
                         BSFixedString_dtor((RefSlot*)&object->unk08);
                         if (MemoryManager_Instance_uiinitFence != 2)
                         {
-                            MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
-                        MemoryManager_Deallocate((ObjectPool*)&MemoryManager_Instance_cbuffer, object, 0);
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
                     }
                 }
             }
@@ -6887,9 +6887,9 @@ void BSTScatterTableBase_KillTable_BSTSmartPointer_BSScript_BoundScript(EntryTab
             BSTScatterTableEntry* released = self->entries;
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Deallocate((ObjectPool*)&MemoryManager_Instance_cbuffer, released, 0);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, 0);
             self->count = 0;
             self->entries = nullptr;
         }
@@ -11307,9 +11307,9 @@ void std_default_delete_operator_call_StringTableScrapPage(void* unused, void* _
     BSTObjectArena_dtor_ReadableStringTable(_Ptr);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((ObjectPool*)&MemoryManager_Instance_cbuffer, (int32_t*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    MemoryManager_Deallocate((ObjectPool*)&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_default_delete_operator_call_StringTableScrapPage
 
@@ -13901,7 +13901,7 @@ void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena* self, bool ab
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + (uint64_t)0x1010);
     Page* t0 = self->pHead;
     if (reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010));
+        t1 = *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010));
         if (t0 == self->pCurr) {
             self->ppTail = reinterpret_cast<Page**>(reinterpret_cast<uint8_t*>(self) + 0x8);
             self->pCurrAddPos = nullptr;
@@ -13910,10 +13910,10 @@ void BSTObjectArena_ClearFront_ReadableStringTable(BSTObjectArena* self, bool ab
         } else {
             self->pCurrHeadPos = reinterpret_cast<char*>(t1);
         }
-        if ((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0) {
+        if ((uint8_t)abFreeMemory != (uint8_t)0x0) {
             BSTObjectArenaScrapAlloc_Deallocate(reinterpret_cast<uint8_t*>(self), (uint8_t*)t0);
         } else {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010)) = reinterpret_cast<uint64_t>(self->pAvail);
+            *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x1010)) = reinterpret_cast<uint64_t>(self->pAvail);
             self->pAvail = self->pHead;
         }
         self->pHead = reinterpret_cast<Page*>(t1);

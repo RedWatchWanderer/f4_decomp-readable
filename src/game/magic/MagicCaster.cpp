@@ -1022,9 +1022,9 @@ void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apS
     uint32_t uitargetCount;
     if (apSpell != 0) {
         self->pCurrentSpell = reinterpret_cast<MagicItem*>(apSpell);
-        reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
+        self->SetCastingTimerForCharge();
         self->eState = 0;
-        reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
+        self->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
@@ -4210,7 +4210,7 @@ void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
         BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
         eid = (eid + 1);
-        if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
+        if (static_cast<int32_t>(eid) <= 4) {
             continue;
         } else {
             return;

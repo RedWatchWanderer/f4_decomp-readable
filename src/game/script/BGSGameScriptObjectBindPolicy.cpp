@@ -714,16 +714,16 @@ void GameScript_ObjectBindPolicy_ObjectNoLongerNeeded(uint8_t* self, uint64_t aC
     uint64_t refr[3];
     uint64_t t1;
     GameScript_RefrOrInventoryObj_ctor_uint64(((uint8_t*)refr), aCObjHandle);
-    if (*(uint64_t*)(refr) != (uint64_t)0) {
-        TESForm_SetFormRetainsID((uint8_t*)*(uint64_t*)(refr), false);
+    if (*refr != (uint64_t)0) {
+        TESForm_SetFormRetainsID((uint8_t*)*refr, false);
     }
     bool refrOrInventoryObj = GameScript_IsInContainer_RefrOrInventoryObj(((uint8_t*)refr));
     if ((uint8_t)refrOrInventoryObj != (uint8_t)0x0) {
         t1 = *(uint64_t*)((uint8_t*)refr + 0x8);
-        *(uint64_t*)(findUniqueID) = (uint64_t)GameScript_UniqueIDCompareFunctor_vftable;
-        *(uint16_t*)((uint8_t*)findUniqueID + 0x8) = (uint16_t)*(uint16_t*)((uint8_t*)refr + 0x10);
-        *(uint64_t*)(cleanItem) = (uint64_t)GameScript_RemoveUniqueIDAndRefrFunctor_vftable;
-        *(uint8_t*)((uint8_t*)cleanItem + 0x8) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)cleanItem + 0x8) + 1) = (uint8_t)0x0;
+        *findUniqueID = (uint64_t)GameScript_UniqueIDCompareFunctor_vftable;
+        *(uint16_t*)((uint8_t*)findUniqueID + 0x8) = *(uint16_t*)((uint8_t*)refr + 0x10);
+        *cleanItem = (uint64_t)GameScript_RemoveUniqueIDAndRefrFunctor_vftable;
+        *((uint8_t*)cleanItem + 0x8) = (uint8_t)0x0; *(((uint8_t*)cleanItem + 0x8) + 1) = (uint8_t)0x0;
         TESObjectREFR_FindAndWriteStackDataForInventoryItem((uint8_t*)t1, ((uint8_t*)findUniqueID), ((uint8_t*)cleanItem), false);
     }
 }
@@ -1625,13 +1625,13 @@ void BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call(uint64_t *self,
   uint8_t smsg [512];
 
   BSFixedString_ctor((uint64_t)(auStackX_8));
-  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString((uint64_t)(*(uint64_t *)self[1]), *reinterpret_cast<BSFixedString*>(auStackX_8));
-  uint64_t string = BSFixedString_QString((uint64_t)(self[4]));
+  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString(*(uint64_t *)self[1], *reinterpret_cast<BSFixedString*>(auStackX_8));
+  uint64_t string = BSFixedString_QString(self[4]);
   uint64_t string2 = BSFixedString_QString((uint64_t)(auStackX_8));
   uint64_t string3 = BSFixedString_QString((uint64_t)(*(int64_t *)(self[1] + 8) + 0x10));
-  uint64_t string4 = BSFixedString_QString((uint64_t)(self[3]));
-  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)("%s %s on script %s attached to %s cannot be bound because an object of type %s could not be created"),(uint64_t)(*(uint64_t *)self[2]),(uint64_t)(string4),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(smsg));
+  uint64_t string4 = BSFixedString_QString(self[3]);
+  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)("%s %s on script %s attached to %s cannot be bound because an object of type %s could not be created"),*(uint64_t *)self[2],string4,string3,string2,string);
+  BSFixedString_operator_shl(arsError,(uint64_t)(smsg));
   BSFixedString_dtor((uint64_t)(auStackX_8));
 }
 }   // namespace ns_BGSGameScriptObjectBindPolicy_lambda_033381a3_operator_call
@@ -1652,15 +1652,15 @@ void BGSGameScriptObjectBindPolicy_lambda_d261d8e3_operator_call(uint64_t *self,
   uint8_t smsg [512];
 
   BSFixedString_ctor((uint64_t)(sobjToBindString));
-  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString((uint64_t)(*(uint64_t *)self[1]), *reinterpret_cast<BSFixedString*>(sobjToBindString));
+  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString(*(uint64_t *)self[1], *reinterpret_cast<BSFixedString*>(sobjToBindString));
   BSFixedString_ctor((uint64_t)(auStackX_8));
-  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString((uint64_t)(*(uint64_t *)self[2]), *reinterpret_cast<BSFixedString*>(auStackX_8));
+  reinterpret_cast<BSScript::IObjectHandlePolicy*>(*self)->ConvertHandleToString(*(uint64_t *)self[2], *reinterpret_cast<BSFixedString*>(auStackX_8));
   uint64_t string = BSFixedString_QString((uint64_t)(sobjToBindString));
   uint64_t string2 = BSFixedString_QString((uint64_t)(auStackX_8));
   uint64_t string3 = BSFixedString_QString((uint64_t)(*(int64_t *)(self[2] + 8) + 0x10));
-  uint64_t string4 = BSFixedString_QString((uint64_t)(self[4]));
-  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)("%s %s on script %s attached to %s cannot be bound because %s is not the right type"),(uint64_t)(*(uint64_t *)self[3]),(uint64_t)(string4),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsError),(uint64_t)(smsg));
+  uint64_t string4 = BSFixedString_QString(self[4]);
+  BSsprintf_char_uint64((uint64_t)(smsg),(uint64_t)(0x200),(uint64_t)("%s %s on script %s attached to %s cannot be bound because %s is not the right type"),*(uint64_t *)self[3],string4,string3,string2,string);
+  BSFixedString_operator_shl(arsError,(uint64_t)(smsg));
   BSFixedString_dtor((uint64_t)(auStackX_8));
   BSFixedString_dtor((uint64_t)(sobjToBindString));
 }
@@ -3192,7 +3192,7 @@ void BSTScatterTableBase_KillTable_Variable(BSTScatterTableBase* map, EntryCallb
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
-                BSScript_Variable_Cleanup((Variable*)&pentry->Value);
+                BSScript_Variable_Cleanup(&pentry->Value);
                 BSFixedString_dtor(&pentry->key);
             }
             ++pentry;
@@ -4789,7 +4789,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_BGSGameScript
     self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     DatabaseHandles handles;
     handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     handles.unk08 = 0;
@@ -5197,7 +5197,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_
     self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     DatabaseHandles handles;
     handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     handles.unk08 = 0;
@@ -5235,7 +5235,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_BGSGameScriptOb
     self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     DatabaseHandles handles;
     handles.handle = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
     handles.unk08 = 0;
@@ -5876,7 +5876,7 @@ void BSTSmartPointer_BSScript_Struct_BSTSmartPointerIntrusiveRefCount_dtor(RefCo
     BSScript_Struct_dtor(object);
 
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (uint32_t*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
 }

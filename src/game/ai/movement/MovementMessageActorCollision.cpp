@@ -789,8 +789,8 @@ struct vc0 {
 
 void MovementMessage_GetMessageType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetType();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->GetType();
 }
 
 // @f4 0x140f3b9c0  bscore/BSTScatterTable.h:236

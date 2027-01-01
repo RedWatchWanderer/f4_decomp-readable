@@ -327,9 +327,9 @@ void BSGraphics_Renderer_Lock(uint64_t);
 void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* aFreeData,bool abLockRenderer,bool abPauseIOManager)
 
 {
-  if ((abPauseIOManager != '\0') && (static_cast<char>(self->bBackgroundThreadOOM) == '\0')) {
+  if (abPauseIOManager && !self->bBackgroundThreadOOM) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
     if (cbuffer_1112 == 0) {
       IOManager_Pause((uint64_t)(pIOManager));
@@ -339,8 +339,8 @@ void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* 
   }
   aFreeData->bPausedIOManager = '\0';
 finish:
-  if (abLockRenderer != '\0') {
-    BSGraphics_Renderer_Lock((uint64_t)(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer)));
+  if (abLockRenderer) {
+    BSGraphics_Renderer_Lock(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
   }
   aFreeData->bLockedRenderer = abLockRenderer;
 }

@@ -1890,9 +1890,9 @@ uint64_t BuildABot_lambda_f1e3f634_operator_call(uint64_t *self,int64_t *apParen
             BSFixedString_dtor((uint8_t *)(v1 + 4));
             BSFixedString_dtor((uint8_t *)(v1 + 2));
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v1)), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v1)), false);
         }
     }
     return BSContainer::Continue;
@@ -3461,15 +3461,15 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
     uint8_t* reserve;
     uint64_t t0 = *(uint64_t*)(apAVObj);
     uint64_t r1 = (uint64_t)((NiAVObject *)apAVObj)->IsGeometry();
-    uint8_t* t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x40);
+    uint8_t* t2 = *(uint8_t**)((uint8_t*)t0 + 0x40);
     if (r1 != (uint64_t)0) {
         pchildOrg = NiObjectNET_GetExtraData((uint8_t*)r1, BSConnectPoint_ChildOrigin_TagS);
         if ((uint64_t)pchildOrg != (uint64_t)0) {
             t4 = *(uint32_t*)(pchildOrg + 0x28);
             pgeomMod = BGSObjectInstanceExtra_GetModFromID(t4);
-            if ((uint64_t)pgeomMod == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8))) {
-                if (*(uint8_t*)(pchildOrg + 0x2c) == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8)) {
-                    BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10), r1);
+            if ((uint64_t)pgeomMod == *(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)self + 0x8))) {
+                if (*(pchildOrg + 0x2c) == *((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x8) + 0x8)) {
+                    BSTObjectArena_Add_BSGeometry(*(uint64_t*)((uint8_t*)self + 0x10), r1);
                     return BSVisit::Continue;
                 } else {
                     return BSVisit::Continue;
@@ -3483,7 +3483,7 @@ uint32_t BuildABot_lambda_0d46497f_operator_call(uint64_t self, uint8_t* apAVObj
     } else {
         r7 = (uint64_t)((NiAVObject *)apAVObj)->IsFadeNode();
         if (r7 != (uint64_t)0) {
-            t8 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18);
+            t8 = *(uint64_t*)((uint8_t*)self + 0x18);
             reserve = BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve((uint8_t*)t8);
             if ((uint64_t)reserve != (uint64_t)0) {
                 *(uint64_t*)(reserve) = (uint64_t)apAVObj;
@@ -7252,7 +7252,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(BSAnimationGraphMan
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -8561,13 +8561,13 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_e651b510(layout::BGSTyped
         uint64_t rax = (uint64_t)((BGSKeyword *)typedKeywordByIndex)->GetFormEditorID();
         int64_t bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((int64_t)(strrchr((char*)rax, 0x5f)), (char*)(*rdi));
         if (bGSModelMaterialSwap) {
-            uint64_t rax2 = *(uint64_t*)(rdi + 2);
+            uint64_t rax2 = *(rdi + 2);
             uint8_t sil = *(uint8_t*)rax2;
-            uint64_t rax3 = *(uint64_t*)(rdi + 1);
+            uint64_t rax3 = *(rdi + 1);
             uint64_t rbp = *(uint64_t*)rax3;
             if ((BuildABot_FindModTreeNode_BGSKeyword(rbp, typedKeywordByIndex, sil)) == 0) {
                 BuildABot_ModTreeNode_AddChild(rbp, typedKeywordByIndex, sil, 1);
-                *(uint8_t*)*(uint64_t*)(rdi + 3) = 1;
+                *(uint8_t*)*(rdi + 3) = 1;
             }
         }
         i++;

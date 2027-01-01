@@ -9478,11 +9478,11 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	BSFastNavmeshEdgeHandle* ploc = (BSFastNavmeshEdgeHandle*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->pNavMesh = amValue->pNavMesh;
-	ploc->usTriangle = (unsigned short)amValue->usTriangle;
+	ploc->usTriangle = amValue->usTriangle;
 	ploc->iEdgeIndex = amValue->iEdgeIndex;
 	}
 	return iindex;

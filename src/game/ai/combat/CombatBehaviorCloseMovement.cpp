@@ -2955,9 +2955,9 @@ uint8_t* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTarget
     *(float*)((uint8_t*)l58 + 0x24) = t1;
     *(uint64_t*)((uint8_t*)l58 + 0x10) = reinterpret_cast<uint64_t>(t2);
     uint16_t t4 = arGoalPolicy->Goal.usTriangle;
-    *(uint64_t*)(l58) = (uint64_t)0;
+    *l58 = (uint64_t)0;
     *(float*)((uint8_t*)l58 + 0x28) = t3;
-    *(uint16_t*)((uint8_t*)l58 + 0x18) = (uint16_t)t4;
+    *(uint16_t*)((uint8_t*)l58 + 0x18) = t4;
     layout::CombatTargetLocationSearch* t5 = reinterpret_cast<layout::CombatTargetLocationSearch*>(arGoalPolicy->spTargetLocationSearch.m_pObject);
     if (t5 != (uint64_t)0) {
         _InterlockedIncrement((long*)(&t5->m_uiRefCount));
@@ -2972,16 +2972,16 @@ uint8_t* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindTarget
     uint64_t combatPathingGoalPolicyFindTargetLocation = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindTargetLocation(apActor, ((uint8_t*)l58), arDestination, aParameters);
     uint64_t t7 = *(uint64_t*)((uint8_t*)l58 + 0x30);
     if (t7 != (uint64_t)0) {
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t7 + 0x8));
         if (interlockedDecrement == 0) {
-            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)l58 + 0x30)) + 0x8))(*(uint64_t*)((uint8_t*)l58 + 0x30));
+            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)l58 + 0x30)) + 0x8))(*(uint64_t*)((uint8_t*)l58 + 0x30));
         }
     }
-    uint64_t t9 = *(uint64_t*)(l58);
+    uint64_t t9 = *l58;
     if (t9 != (uint64_t)0) {
-        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
+        interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t9 + 0x8));
         if (interlockedDecrement2 == 0) {
-            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(l58))))(*(uint64_t*)(l58), 1);
+            ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*l58)))(*l58, 1);
         }
     }
     return (uint8_t*)combatPathingGoalPolicyFindTargetLocation;
@@ -3458,7 +3458,7 @@ struct CombatBehaviorStack {
 // size.
 void CombatBehaviorStack::Deallocate()
 {
-    reinterpret_cast<PopStackElement8*>(pBuffer + static_cast<uint32_t>(uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(pBuffer + (uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCircleDistant
@@ -4037,7 +4037,7 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode_ctor_Combat
 	CombatBehaviorTreeNode_ctor();
 	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextCloseMovement;
 	apThis->Condition = arCondition->u0;
-	apThis->bFail = (unsigned char)((unsigned char)abFail);
+	apThis->bFail = abFail;
 	return apThis;
 }
 }   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorContextCloseMovement
@@ -5672,7 +5672,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGener
 {
     self->vftable = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat;
 
-    if ((unsigned int)(self->eState - 1) <= 3)
+    if ((self->eState - 1) <= 3)
         CombatPath_Fail(self);
 
     CombatPathingRequest* request = self->spRequest;
@@ -7826,7 +7826,7 @@ struct CombatBehaviorThread {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    reinterpret_cast<PopStackElement8*>(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
+    reinterpret_cast<PopStackElement8*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement8))))->~PopStackElement8();
     apThread->Stack_uiSize -= sizeof(PopStackElement8);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Exit
@@ -7858,7 +7858,7 @@ struct CombatBehaviorThread {
 // size.
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Exit(void* owner, CombatBehaviorThread* apThread)
 {
-    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + static_cast<uint32_t>(apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    reinterpret_cast<PopStackElement16*>(apThread->Stack_pBuffer + (apThread->Stack_uiSize - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
     apThread->Stack_uiSize -= sizeof(PopStackElement16);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Exit
@@ -9283,10 +9283,10 @@ void CombatBehaviorTreeNodeObjectBase<T>::LoadGame(CombatBehaviorThread* apThrea
     CombatBehaviorStack_CheckBuffer(&apThread->Stack, newSize);
     unsigned int oldSize = apThread->Stack.uiSize;
     apThread->Stack.uiSize = newSize;
-    void* pSlot = (unsigned char*)apThread->Stack.pBuffer + oldSize;
+    void* pSlot = apThread->Stack.pBuffer + oldSize;
     if (pSlot != nullptr)
         *(unsigned __int64*)pSlot = 0;
-    NiRefObject** pFrame = (NiRefObject**)((unsigned char*)apThread->Stack.pBuffer + apThread->uiStackPosition);
+    NiRefObject** pFrame = (NiRefObject**)(apThread->Stack.pBuffer + apThread->uiStackPosition);
     NiRefObject* pNew = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     NiRefObject* pOld = *pFrame;
     if (pOld != pNew)

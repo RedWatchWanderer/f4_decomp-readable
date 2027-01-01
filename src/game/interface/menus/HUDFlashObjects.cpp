@@ -537,7 +537,7 @@ void SingleDirectionalHitIndicator::OnDirectionalHitIndicatorActive(float afThet
 	BSGFxDisplayObjectScopedUpdate_ctor(&DisplayInfoUpdater, this);
 	BSGFxDisplayObjectScopedUpdate_SetVisible(&DisplayInfoUpdater, 1);
 	BSGFxDisplayObjectScopedUpdate_SetRotation(&DisplayInfoUpdater, afTheta);
-	if ((unsigned char)((unsigned char)aIsNew))
+	if ((unsigned char)aIsNew)
 	{
 	BSGFxDisplayObject_GotoAndPlayI(&Arc_mc, 0);
 	}
@@ -938,7 +938,7 @@ BSTFunction_FlashHitIndicator_ctor(uint64_t *self,int64_t arParentObject,uint64_
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_FlashHitIndicator_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];

@@ -940,7 +940,7 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
     *(uint32_t*)((uint8_t*)base + 0x20) = value;
     OwnedController_UpdateAttachRootOverride(base);
     base->vtable = &OwnedCameraEffectController_vftable;
-    *(uint8_t*)((uint8_t*)base + 0x28) = inherit;
+    *((uint8_t*)base + 0x28) = inherit;
 }
 }   // namespace ns_OwnedCameraEffectController_ctor
 
@@ -2357,7 +2357,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
     iFirstPerson = 0;
   }
   *(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson = (uint8_t)iFirstPerson;
-  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource()) == 0)) {
+  if ((*(char *)(l2 + 0x2cf) == '\a') || (reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource() == 0)) {
     u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
     pl8 = (int64_t *)AIProcess_GetTorchBone(l10,u8);
   }

@@ -343,7 +343,6 @@ CombatNavmeshCoverEdge::CombatNavmeshCoverEdge(const BSFastNavmeshEdgeHandle& ar
 
 // @f4 0x141008370  game/ai/combat/CombatCoverUtilities.cpp:226
 namespace ns_CombatNavmeshCoverEdge_ctor_BSNavmesh {
-
 extern "C" void BSNavmesh_GetEdgeForCoverEdge(BSNavmesh*, unsigned short, unsigned short*, int*);
 
 // src: PDB 1.10.155
@@ -381,10 +380,10 @@ CombatNavmeshCoverEdge::CombatNavmeshCoverEdge(BSNavmesh* apNavmesh,
                                                const NiPoint3* arLeftVertex,
                                                const NiPoint3* arRightVertex)
     : hEdge(apNavmesh, -1, 0xffff) {
-    usCoverEdgeIndex = (unsigned short)ausCoverEdgeIndex;
+    usCoverEdgeIndex = ausCoverEdgeIndex;
     VertexArray[0] = *arLeftVertex;
     VertexArray[1] = *arRightVertex;
-    BSNavmesh_GetEdgeForCoverEdge(apNavmesh, (unsigned short)ausCoverEdgeIndex, &hEdge.usTriangle, &hEdge.iEdgeIndex);
+    BSNavmesh_GetEdgeForCoverEdge(apNavmesh, ausCoverEdgeIndex, &hEdge.usTriangle, &hEdge.iEdgeIndex);
     int coverEdgeIndex = usCoverEdgeIndex;
     uiCoverKey = coverEdgeIndex | (hEdge.pNavMesh->QNavmeshID() << 16);
 }
@@ -1791,7 +1790,7 @@ void CombatCoverSearch_StartedSearch(CombatCoverSearch* self)
         return;
     }
     value1->spCoverLocation.m_pObject = nullptr;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(&value2->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
@@ -6073,14 +6072,14 @@ unsigned int BSTArray_Add_CombatCoverEdgeLocation_uint(Object* apThis, unsigned 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm28, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f4 = aP2;
-	v1->u0 = (unsigned short)((unsigned int)aP0);
-	v1->u2 = (unsigned short)((unsigned int)aP1);
+	v1->u0 = (unsigned short)(aP0);
+	v1->u2 = (unsigned short)(aP1);
 	}
 	}
 	return iindex;
@@ -11311,7 +11310,7 @@ Object* BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_ctor_uint(Object* 
 	BSTArrayBase_ctor(&apThis->k10);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, (unsigned int)aiReserveSize, 0x18);
+	BSTArrayBase_InitialReserve(&apThis->k10, &kLocalm18, aiReserveSize, 0x18);
 	return apThis;
 }
 }   // namespace ns_BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_ctor_uint
@@ -17720,14 +17719,14 @@ bool CombatPathingSearchArea_CheckLocation_CombatCoverUtilities(uint8_t* self, N
     uint64_t point[2];
     float t0 = arLocation->x;
     float t1 = arLocation->y;
-    *(uint8_t*)((uint8_t*)point + 0x2) = (uint8_t)CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
+    *((uint8_t*)point + 0x2) = CombatMathUtilities_ShapeT_CombatMathUtilities_Point_uiShapeType;
     *(float*)((uint8_t*)point + 0x4) = t0;
     float t2 = arLocation->z;
     *(float*)((uint8_t*)point + 0x8) = t1;
     uint64_t h8 = (uint64_t)(point);
     *(float*)((uint8_t*)point + 0xc) = t2;
     *(uint16_t*)(point) = (uint16_t)0x0;
-    *(uint8_t*)((uint8_t*)point + 0x3) = (uint8_t)0x0;
+    *((uint8_t*)point + 0x3) = (uint8_t)0x0;
     uint64_t r3 = BSTArray_ForEach_lambda_162f7a33((self + 0x10), (uint8_t*)&h8);
     return ((uint32_t)r3 == 1);
 }
