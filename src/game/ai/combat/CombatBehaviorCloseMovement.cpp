@@ -4083,19 +4083,19 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float* ConstructCombatB
 
 // @f4 0x1410fe830
 namespace ns_CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_ConditionalChildSelector[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> > constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_ConditionalChildSelector;
@@ -4105,19 +4105,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_Cond
 
 // @f4 0x1410fe860
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCircleDistant>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCircleDistant> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_vftable;
@@ -4127,19 +4127,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1410fe890
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFallbackToRanged>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFallbackToRanged> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_vftable;
@@ -4188,19 +4188,19 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_
 
 // @f4 0x1410fe950
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_vftable;
@@ -12046,12 +12046,12 @@ class CombatBehaviorCircleDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -12063,12 +12063,12 @@ class CombatBehaviorFallbackToRanged;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -12080,12 +12080,12 @@ class CombatBehaviorMovementIdle;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

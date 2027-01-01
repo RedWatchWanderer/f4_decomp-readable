@@ -2059,7 +2059,7 @@ void* std_Func_impl_Get_lambda_c4dfd8b8(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_c4dfd8b8
 
 // @f4 0x1426eeb60  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_bool_Object();
 
@@ -2068,7 +2068,7 @@ public:
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_bool_Object()
+bool std___Func_class::std_Func_class_Local_bool_Object()
 {
     return _Impl == this;
 }

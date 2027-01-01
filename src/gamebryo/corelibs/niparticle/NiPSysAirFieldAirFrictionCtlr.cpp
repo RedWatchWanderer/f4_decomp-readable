@@ -185,19 +185,19 @@ CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_cha
 
 // @f4 0x141c67c50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:30
 namespace ns_NiPSysAirFieldAirFrictionCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysAirFieldAirFrictionCtlr.  src: RTTI
 extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysAirFieldAirFrictionCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor();
+    NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysAirFieldAirFrictionCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor()
+// src: RTTI - NiPSysAirFieldAirFrictionCtlr constructor.
+NiPSysAirFieldAirFrictionCtlr* NiPSysAirFieldAirFrictionCtlr::NiPSysAirFieldAirFrictionCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysAirFieldAirFrictionCtlr_vftable;

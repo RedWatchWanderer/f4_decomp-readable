@@ -4382,7 +4382,7 @@ void std_Func_impl_Do_call_lambda_b16391e4(Object* apArg1)
 }   // namespace ns_std_Func_impl_Do_call_lambda_b16391e4
 
 // @f4 0x14276cd10  VC/functional:515
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSTSmartPointer();
 
@@ -4391,7 +4391,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSTSmartPointer()
+bool std___Func_class::std_Func_class_Empty_BSTSmartPointer()
 {
     return _Impl == 0;
 }

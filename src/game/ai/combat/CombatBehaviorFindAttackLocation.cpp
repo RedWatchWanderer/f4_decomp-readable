@@ -4383,19 +4383,19 @@ extern "C" CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorSetBlackboardData_St
 
 // @f4 0x14110cfe0
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindAllyAttackLocation_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindAllyAttackLocation>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindAllyAttackLocation[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFindAllyAttackLocation_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFindAllyAttackLocation_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFindAllyAttackLocation_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindAllyAttackLocation> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFindAllyAttackLocation_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_CombatBehaviorFindAllyAttackLocation;
@@ -4405,19 +4405,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x14110d010
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFindAttackLocation>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFindAttackLocation> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFindAttackLocation_vftable;
@@ -4453,19 +4453,19 @@ DispatchObject* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorFindLateralAttac
 
 // @f4 0x14110d0a0
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindAllyAttackLocation {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindAllyAttackLocation[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindAllyAttackLocation();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindAllyAttackLocation();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindAllyAttackLocation()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindAllyAttackLocation()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindAllyAttackLocation;
@@ -4501,19 +4501,19 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindHoldPosi
 
 // @f4 0x14110d130
 namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindLateralAttackLocation {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindLateralAttackLocation[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindLateralAttackLocation();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindLateralAttackLocation();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindLateralAttackLocation()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorFindLateralAttackLocation()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_vftable_CombatBehaviorFindLateralAttackLocation;
@@ -14959,12 +14959,12 @@ class CombatBehaviorFindAllyAttackLocation;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindAllyAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindAllyAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -14976,12 +14976,12 @@ class CombatBehaviorFindAttackLocation;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -14993,12 +14993,12 @@ class CombatBehaviorFindHoldPositionAttackLocation;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindHoldPositionAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindHoldPositionAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -15010,12 +15010,12 @@ class CombatBehaviorFindLateralAttackLocation;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindLateralAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindLateralAttackLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindLateralAttackLocation>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -15027,12 +15027,12 @@ class CombatBehaviorSetBlackboardData;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardData(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorSetBlackboardData(CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

@@ -1024,7 +1024,7 @@ uint32_t GetFunctorTypeID(const ScrollCastFunctor*)
 
 // @f4 0x1413e6a40  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_ScrollItem();
 
@@ -1034,7 +1034,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_ScrollItem()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_ScrollItem()
 {
     return pStub != 0;
 }

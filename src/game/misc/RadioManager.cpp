@@ -12770,22 +12770,22 @@ void* BSTScatterTableHeapAllocator_Allocate_Handles(ArrayAllocator*, uint32_t au
 
 // @f4 0x140cd0f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -12796,22 +12796,22 @@ void NiCamera::BSTArray_RangeInfo_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 
 // @f4 0x140cd0f80  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ReceiverData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ReceiverData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

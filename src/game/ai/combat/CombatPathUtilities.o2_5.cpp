@@ -8293,7 +8293,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 
-class BSPathingStreamWrite;
+class BGSSaveGameBuffer;
 
 class BSPathingRequest {
 public:
@@ -8336,7 +8336,7 @@ struct BSTSmartPointer_BSPathingSolution {
 // Stack image of a PathingStreamSaveGame: built and destroyed by its out-of-line constructor and destructor.
 struct PathingStreamSaveGameData {
     const void* const* vtable;
-    BSPathingStreamWrite* stream;
+    BGSSaveGameBuffer* stream;
 };
 
 class PathingStreamSaveGame {
@@ -8357,7 +8357,7 @@ public:
     virtual bool DoWritePathingSolution(BSTSmartPointer_BSPathingSolution& solution);
 };
 
-PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGameData* saver, BSPathingStreamWrite* stream);
+PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGameData* saver, BGSSaveGameBuffer* apBuffer);
 void PathingStreamSaveGame_dtor(PathingStreamSaveGameData* saver);
 
 class CombatPath;
@@ -8370,12 +8370,12 @@ public:
 extern PathingManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 struct CombatPathDestination {
-    void CombatPathDestinationActor_SaveGame(BSPathingStreamWrite* stream);
+    void CombatPathDestinationActor_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 };
 
 class CombatPath {
 public:
-    void CombatPath_SaveGame(BSPathingStreamWrite* stream);
+    void CombatPath_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -8393,7 +8393,7 @@ public:
 template <class PathBase, class Request, class Destination>
 class CombatPathT : public PathBase {
 public:
-    void SaveGame(BSPathingStreamWrite* stream);
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
 
     CombatPathDestination destination;
     uint64_t unk48;
@@ -8407,7 +8407,7 @@ public:
 };
 
 template <>
-void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>::SaveGame(BSPathingStreamWrite* apSaveGameBuffer)
+void CombatPathT<CombatPath, CombatPathRequestFlight, CombatPathDestinationActor>::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPath_SaveGame(apSaveGameBuffer);
     {

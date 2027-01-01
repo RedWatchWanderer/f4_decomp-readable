@@ -12395,12 +12395,12 @@ void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // BSTArray<CombatCoverEdgeSegment, BSTArrayHeapAllocator>
-struct CombatCoverEdgeSegmentArray : BSTArrayHeapAllocator, BSTArrayBase {
+struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
     void BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
 };
 
 // Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void CombatCoverEdgeSegmentArray::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_dtor()
+void BSTArray::BSTArray_CombatCoverEdgeSegment_BSTArrayHeapAllocator_dtor()
 {
     if (data) {
         Deallocate();
@@ -19871,11 +19871,11 @@ struct CombatPathRequestData {
 };
 
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingGoalPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingGoalPolicyFindCover" base when asked for that type id)
-CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingGoalPolicy* GetGoalPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindCover_GetClassType_local_static_guard |= 1;
@@ -19884,7 +19884,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
         CombatPathingGoalPolicyFindCover_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;
-    if (CombatPathingGoalPolicyFindCover_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingGoalPolicyFindCover_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel

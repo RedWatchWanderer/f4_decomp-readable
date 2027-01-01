@@ -1750,13 +1750,13 @@ extern BSPlatform::AsyncOp bnet_Ugc_ListCreationClubCategories(const BSPlatform:
 namespace BSPlatform {
 
 struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
-struct BSModsManager {
+struct BSCreationClubManager {
     Platform* pParent;
     AccountMgr* pAccountManager;
     uint64_t GetCategoriesListAsync(Fn_t aCallback);
 };
 
-uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
+uint64_t BSCreationClubManager::GetCategoriesListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pParent && pParent->bInitialized) {
         AsyncOp asyncProxy = bnet_Ugc_ListCreationClubCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCategoriesList));

@@ -1054,11 +1054,11 @@ struct CombatPathingGoalPolicy {
     uint32_t unk00;
 };
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingGoalPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingGoalPolicyFindValidLocation" base when asked for that type id)
-CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingGoalPolicy* GetGoalPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingGoalPolicyFindValidLocation_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindValidLocation_GetClassType_local_static_guard |= 1;
@@ -1067,7 +1067,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
         CombatPathingGoalPolicyFindValidLocation_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;
-    if (CombatPathingGoalPolicyFindValidLocation_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingGoalPolicyFindValidLocation_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard
@@ -1088,11 +1088,11 @@ struct CombatPathingGoalPolicy {
     uint32_t unk00;
 };
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingGoalPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingGoalPolicyReturnToCombatArea" base when asked for that type id)
-CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingGoalPolicy* GetGoalPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingGoalPolicyReturnToCombatArea_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyReturnToCombatArea_GetClassType_local_static_guard |= 1;
@@ -1101,7 +1101,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
         CombatPathingGoalPolicyReturnToCombatArea_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;
-    if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyTunnel
@@ -1122,11 +1122,11 @@ struct CombatPathingGoalPolicy {
     uint32_t unk00;
 };
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingGoalPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingGoalPolicyReturnToCombatArea" base when asked for that type id)
-CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingGoalPolicy* GetGoalPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingGoalPolicyReturnToCombatArea_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyReturnToCombatArea_GetClassType_local_static_guard |= 1;
@@ -1135,7 +1135,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
         CombatPathingGoalPolicyReturnToCombatArea_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;
-    if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingGoalPolicyReturnToCombatArea_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyReturnToCombatArea_CombatPathingSearchPolicyStandard
@@ -8435,12 +8435,12 @@ template <class T> class CombatBehaviorTreeNodeObjectBase;
 
 template <class T> class CombatBehaviorWaitForEvent;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 1
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<const CombatUnreachableTargetAddedEvent>>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatUnreachableTargetAddedEvent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<const CombatUnreachableTargetAddedEvent>>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<const CombatUnreachableTargetAddedEvent>>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 1.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatUnreachableTargetAddedEvent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForEvent<const CombatUnreachableTargetAddedEvent>>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorBranch_Validate(apNode);
 }
@@ -8451,12 +8451,12 @@ class CombatBehaviorCheckUnreachableTarget;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCheckUnreachableTarget(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorCheckUnreachableTarget(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCheckUnreachableTarget>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8467,12 +8467,12 @@ class CombatBehaviorFindValidLocation;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocation(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocation>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8484,12 +8484,12 @@ class CombatBehaviorFindValidLocationLargeActor;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocationLargeActor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocationLargeActor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationLargeActor>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8501,12 +8501,12 @@ class CombatBehaviorFindValidLocationOnNavmesh;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocationOnNavmesh(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorFindValidLocationOnNavmesh(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindValidLocationOnNavmesh>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -8518,12 +8518,12 @@ class CombatBehaviorReturnToCombatArea;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorReturnToCombatArea(CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorReturnToCombatArea(CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

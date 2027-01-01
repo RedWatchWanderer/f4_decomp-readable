@@ -2863,7 +2863,7 @@ protected:
 };
 }
 
-class hkcdConvexCellsCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {
+class hkcdPlanarGeometryPolygonCollection : public hkcdPlanarGeometryPrimitives::Collection<28> {
 public:
     struct CellIdDiscriminant;
     typedef hkHandle<unsigned, 0, CellIdDiscriminant> CellId;
@@ -2871,7 +2871,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f1d680
-void hkcdConvexCellsCollection::freeCell(CellId polyId)
+void hkcdPlanarGeometryPolygonCollection::freeCell(CellId polyId)
 {
     const unsigned first = polyId.value();
     unsigned end = first;

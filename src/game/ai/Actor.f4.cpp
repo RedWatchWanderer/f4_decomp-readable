@@ -41924,13 +41924,13 @@ struct PathingStreamScrapMaps
     BSTArray<BSTTuple<IMovementPlayIdleResult*, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> >, BSScrapArrayAllocator> idleResults;   // 0x40
 };
 
-struct PathingStreamLoadGameScrapMaps : PathingStreamScrapMaps
+struct PathingStreamSaveGameScrapMaps : PathingStreamScrapMaps
 {
-    ~PathingStreamLoadGameScrapMaps();
+    ~PathingStreamSaveGameScrapMaps();
 };
 
 // src: PC_PDB_2019 0x140de4ce0
-PathingStreamLoadGameScrapMaps::~PathingStreamLoadGameScrapMaps()
+PathingStreamSaveGameScrapMaps::~PathingStreamSaveGameScrapMaps()
 {
     PathingStreamScrapMaps_pInstance = 0;
 }

@@ -2004,26 +2004,26 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceHandle::hkArrayBase_hkRefPtr_hkMemoryRe
 
 // @f4 0x141efaff0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:135
 namespace ns_hkResourceContainer_getType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkResourceContainer virtual slot 4: returns zero.
+class hkResourceContainer {
 public:
     virtual int hkResourceContainer_getType();
 };
 
-int BGSActionData::hkResourceContainer_getType() {
+int hkResourceContainer::hkResourceContainer_getType() {
     return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceContainer_getType
 
 // @f4 0x141efb000  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:70
 namespace ns_hkResourceHandle_getType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkResourceHandle virtual slot 4: returns zero.
+class hkResourceHandle {
 public:
     virtual int hkResourceHandle_getType();
 };
 
-int BGSActionData::hkResourceHandle_getType() {
+int hkResourceHandle::hkResourceHandle_getType() {
     return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceHandle_getType

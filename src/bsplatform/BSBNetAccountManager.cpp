@@ -13364,7 +13364,7 @@ void std__Func_impl::std_Func_impl_Do_call_Pmf_wrap_BSBNetAccountManager(BSPlatf
 
 // @f4 0x1425c1b50  VC/functional:516
 namespace ns_std_Func_class_Empty_BSEntitlement {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSEntitlement();
 
@@ -13373,7 +13373,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSEntitlement()
+bool std___Func_class::std_Func_class_Empty_BSEntitlement()
 {
     return _Impl == 0;
 }
@@ -13381,7 +13381,7 @@ bool NiRefObject::std_Func_class_Empty_BSEntitlement()
 
 // @f4 0x1425c1b60  VC/functional:516
 namespace ns_std_Func_class_Empty_BSLegalDocument {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSLegalDocument();
 
@@ -13390,7 +13390,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSLegalDocument()
+bool std___Func_class::std_Func_class_Empty_BSLegalDocument()
 {
     return _Impl == 0;
 }
@@ -13398,7 +13398,7 @@ bool NiRefObject::std_Func_class_Empty_BSLegalDocument()
 
 // @f4 0x1425c1b70  VC/functional:516
 namespace ns_std_Func_class_Empty_char {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_char();
 
@@ -13407,7 +13407,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_char()
+bool std___Func_class::std_Func_class_Empty_char()
 {
     return _Impl == 0;
 }

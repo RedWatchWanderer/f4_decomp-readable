@@ -24104,7 +24104,7 @@
 },
 {
 "address":"0x1419fb1b0",
-"symbol":"?accessBehavior@hkbLuaBase@ns_hkbLuaBase_accessContext@@CAPEBVhkbBehaviorGraph@2@PEAUlua_State@hkbInternal@2@PEBVhkbContext@2@@Z",
+"symbol":"?accessBehavior@hkbLuaBase@ns_hkbLuaBase_accessContext@@CAPEBVhkbBehaviorGraph@2@PEAUlua_State@hkbInternal@2@PEBVLuaOptions@2@@Z",
 "size":40
 },
 {
@@ -42776,7 +42776,7 @@
 },
 {
 "address":"0x1419b7d60",
-"symbol":"?hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData@@YAXPEAVhkbGeneratorOutput@@H@Z",
+"symbol":"?hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData@@YAXPEAUGenerateWorkingData@@H@Z",
 "size":104
 },
 {
@@ -44517,7 +44517,7 @@
 },
 {
 "address":"0x1418d24d0",
-"symbol":"?getPtr@hkbVariableBindingSetUtils@ns_hkArrayBase_hkbVariableBounds_begin@@QEBAPEAXXZ",
+"symbol":"?getPtr@hkArrayBase@ns_hkArrayBase_hkbVariableBounds_begin@@QEBAPEAXXZ",
 "size":4
 },
 {

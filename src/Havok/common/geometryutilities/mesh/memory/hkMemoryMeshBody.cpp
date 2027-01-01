@@ -589,13 +589,13 @@ const hkMeshBoneIndexMapping* hkMemoryMeshBody_getIndexMappings(const hkMemoryMe
 
 // @f4 0x141ac2fb0  Havok/common/geometryutilities/mesh/hkMeshBody.h:105
 namespace ns_hkMeshBody_getIndexMappings {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshBody virtual slot 14: returns zero.
+class hkMeshBody {
 public:
     virtual int hkMeshBody_getIndexMappings();
 };
 
-int BGSActionData::hkMeshBody_getIndexMappings() {
+int hkMeshBody::hkMeshBody_getIndexMappings() {
     return 0;
 }
 }   // namespace ns_hkMeshBody_getIndexMappings
@@ -627,13 +627,13 @@ const hkStringPtr* hkMemoryMeshBody_getIndexTransformNames(const hkMemoryMeshBod
 
 // @f4 0x141ac2fd0  Havok/common/geometryutilities/mesh/hkMeshBody.h:103
 namespace ns_hkMeshBody_getIndexTransformNames {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshBody virtual slot 13: returns zero.
+class hkMeshBody {
 public:
     virtual int hkMeshBody_getIndexTransformNames();
 };
 
-int BGSActionData::hkMeshBody_getIndexTransformNames() {
+int hkMeshBody::hkMeshBody_getIndexTransformNames() {
     return 0;
 }
 }   // namespace ns_hkMeshBody_getIndexTransformNames
@@ -664,13 +664,13 @@ void* hkMemoryMeshBody_getIndexTransformsOrder(const hkMemoryMeshBody* apArg1)
 
 // @f4 0x141ac2ff0  Havok/common/geometryutilities/mesh/hkMeshBody.h:101
 namespace ns_hkMeshBody_getIndexTransformsOrder {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshBody virtual slot 12: returns zero.
+class hkMeshBody {
 public:
     virtual int hkMeshBody_getIndexTransformsOrder();
 };
 
-int BGSActionData::hkMeshBody_getIndexTransformsOrder() {
+int hkMeshBody::hkMeshBody_getIndexTransformsOrder() {
     return 0;
 }
 }   // namespace ns_hkMeshBody_getIndexTransformsOrder
@@ -742,13 +742,13 @@ uint64_t hkMemoryMeshBody_getName(hkMemoryMeshBody* obj)
 
 // @f4 0x141ac3040  Havok/common/geometryutilities/mesh/hkMeshBody.h:122
 namespace ns_hkMeshBody_getName {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshBody virtual slot 19: returns zero.
+class hkMeshBody {
 public:
     virtual int hkMeshBody_getName();
 };
 
-int BGSActionData::hkMeshBody_getName() {
+int hkMeshBody::hkMeshBody_getName() {
     return 0;
 }
 }   // namespace ns_hkMeshBody_getName
@@ -774,13 +774,13 @@ uint32_t hkMemoryMeshBody_getNumIndexMappings(Outer* object)
 
 // @f4 0x141ac3060  Havok/common/geometryutilities/mesh/hkMeshBody.h:107
 namespace ns_hkMeshBody_getNumIndexMappings {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshBody virtual slot 15: returns zero.
+class hkMeshBody {
 public:
     virtual int hkMeshBody_getNumIndexMappings();
 };
 
-int BGSActionData::hkMeshBody_getNumIndexMappings() {
+int hkMeshBody::hkMeshBody_getNumIndexMappings() {
     return 0;
 }
 }   // namespace ns_hkMeshBody_getNumIndexMappings

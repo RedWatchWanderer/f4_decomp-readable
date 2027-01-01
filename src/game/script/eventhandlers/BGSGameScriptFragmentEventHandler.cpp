@@ -7980,7 +7980,7 @@ void* std_Func_impl_Get_TopicInfoEventArguments(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_TopicInfoEventArguments
 
 // @f4 0x141311510  VC/functional:515
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_BSTSmartPointer_Object();
 
@@ -7989,7 +7989,7 @@ public:
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSTSmartPointer_Object()
+bool std___Func_class::std_Func_class_Local_BSTSmartPointer_Object()
 {
     return _Impl == this;
 }

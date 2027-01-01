@@ -2348,12 +2348,12 @@ void CombatPath::SetSearchRadius(float afRadius)
 // @f4 0x1411dad60  game/ai/combat/CombatPath.cpp:544
 namespace ns_CombatPath_SetSearchDistance {
 struct CombatSettings;
-struct CombatController;
+struct CombatPath;
 
 struct CombatControllerOperations
 {
     void (*reserved[17])();
-    CombatSettings* (*GetRequest)(CombatController*);
+    CombatSettings* (*GetRequest)(CombatPath*);
 };
 
 struct CombatSettings
@@ -2362,14 +2362,14 @@ struct CombatSettings
     float responseTime;
 };
 
-struct CombatController
+struct CombatPath
 {
     const CombatControllerOperations* operations;
 
     void CombatPath_SetSearchDistance(float responseTime);
 };
 
-void CombatController::CombatPath_SetSearchDistance(float afDistance)
+void CombatPath::CombatPath_SetSearchDistance(float afDistance)
 {
     operations->GetRequest(this)->responseTime = afDistance;
 }

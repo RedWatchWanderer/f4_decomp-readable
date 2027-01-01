@@ -5804,14 +5804,14 @@ EventSource::EventSource()
 
 // @f4 0x140a6bf70
 namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel {
-void BSFixedStringCS_ctor_2(NiObject* object1, NiObject* object2);
+void BSFixedStringCS_ctor_2(BSFixedStringCS* self, BSFixedStringCS* aRhs);
 
-NiObject* HUDNotificationDisplayData_ctor_HUDNotificationsModel(NiObject* object1, NiObject* object2)
+HUDNotificationDisplayData* HUDNotificationDisplayData_ctor_HUDNotificationsModel(HUDNotificationDisplayData* self, HUDNotificationDisplayData* object2)
 {
-    BSFixedStringCS_ctor_2(object1, object2);
-    BSFixedStringCS_ctor_2(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object1) + 8),
-                   reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object2) + 8));
-    return object1;
+    BSFixedStringCS_ctor_2(reinterpret_cast<BSFixedStringCS*>(self), reinterpret_cast<BSFixedStringCS*>(object2));
+    BSFixedStringCS_ctor_2(reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uintptr_t>(self) + 8),
+                   reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uintptr_t>(object2) + 8));
+    return self;
 }
 }   // namespace ns_HUDNotificationDisplayData_ctor_HUDNotificationsModel
 
@@ -6360,18 +6360,18 @@ void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_dtor(BSTArrayHeapAl
 
 // @f4 0x140a6c780
 namespace ns_BSTCachedCalculation_lambda_ac7b54ec_dtor {
-class NiAVObject {
+class BSTCachedCalculation {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTCachedCalculation_lambda_ac7b54ec_dtor(NiAVObject* apArg1)
+void BSTCachedCalculation_lambda_ac7b54ec_dtor(BSTCachedCalculation* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -6924,18 +6924,18 @@ void BSTValueEvent_HUDNotificationDisplayData_dtor(char* self)
 
 // @f4 0x140a6d3f0
 namespace ns_BSTValueEvent_BSFixedString_dtor {
-class NiAVObject {
+class BSTValueEvent {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEvent_BSFixedString_dtor(NiAVObject* apArg1)
+void BSTValueEvent_BSFixedString_dtor(BSTValueEvent* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -7589,18 +7589,18 @@ void HUDObjectiveDisplayEvent_dtor(HUDObjectiveDisplayEvent* self) {
 
 // @f4 0x140a6da30
 namespace ns_HUDQuestVaultBoySwfName_dtor {
-class NiAVObject {
+class HUDQuestVaultBoySwfName {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void HUDQuestVaultBoySwfName_dtor(NiAVObject* apArg1)
+void HUDQuestVaultBoySwfName_dtor(HUDQuestVaultBoySwfName* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -7608,18 +7608,18 @@ void HUDQuestVaultBoySwfName_dtor(NiAVObject* apArg1)
 
 // @f4 0x140a6da50
 namespace ns_HUDTutorialTextEvent_dtor {
-class NiAVObject {
+class HUDTutorialTextEvent {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void HUDTutorialTextEvent_dtor(NiAVObject* apArg1)
+void HUDTutorialTextEvent_dtor(HUDTutorialTextEvent* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

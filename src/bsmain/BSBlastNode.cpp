@@ -131,19 +131,19 @@ void CreateNS_BSBlastNode_Create(void)
 
 // @f4 0x141cc04c0  bsmain/BSBlastNode.h:43
 namespace ns_BSBlastNode_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSBlastNode.  src: RTTI
 extern const void* const BSBlastNode_vftable[];
 
-struct CombatInventoryItem {
+struct BSBlastNode {
     const void* const* vftable;
 
-    CombatInventoryItem* BSBlastNode_ctor();
+    BSBlastNode* BSBlastNode_ctor();
 };
 // Base class constructor.
-void BSRangeNode_ctor(CombatInventoryItem* item);
+void BSRangeNode_ctor(BSBlastNode* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSBlastNode_ctor()
+// src: RTTI - BSBlastNode constructor.
+BSBlastNode* BSBlastNode::BSBlastNode_ctor()
 {
     BSRangeNode_ctor(this);
     vftable = BSBlastNode_vftable;

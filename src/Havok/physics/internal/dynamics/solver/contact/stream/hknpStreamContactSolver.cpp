@@ -12977,13 +12977,13 @@ void BlockStreamReaderU8::hkBlockStream_Modifier_dtor()
 
 // @f4 0x1416d16c0
 namespace ns_hkBlockStreamBase_Modifier_dtor {
-class hkBaseObject {
+class Modifier {
 public:
     virtual void hkBlockStreamBase_Modifier_dtor();
 };
 
 // src: PC_PDB_2019 0x1416d16c0
-void hkBaseObject::hkBlockStreamBase_Modifier_dtor() {}
+void Modifier::hkBlockStreamBase_Modifier_dtor() {}
 }   // namespace ns_hkBlockStreamBase_Modifier_dtor
 
 // @f4 0x1416d16d0

@@ -12403,7 +12403,7 @@ int BGSCharacterTint_Template_Palette_QDefaultIndex(BGSCharacterTint::Template::
 
 // @f4 0x140cb9f00  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_NiTexture {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool BSTObjectArena_QEmpty_NiTexture();
 
@@ -12412,7 +12412,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::BSTObjectArena_QEmpty_NiTexture()
+bool BSTObjectArena::BSTObjectArena_QEmpty_NiTexture()
 {
     return Size == 0;
 }

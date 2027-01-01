@@ -837,14 +837,14 @@ unsigned int hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signe
 
 // @f4 0x1418d24d0  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkbVariableBounds_begin {
-// src: PC_PDB_2019 0x1418d24d0  hkbVariableBindingSetUtils::MemberTypeToVariableTypeConverter
-struct hkbVariableBindingSetUtils
+// src: PC_PDB_2019 0x1418d24d0  (the name)
+struct hkArrayBase
 {
     void* m_data;                // 0x00
     void* getPtr() const;
 };
 
-void* hkbVariableBindingSetUtils::getPtr() const
+void* hkArrayBase::getPtr() const
 {
     return m_data;
 }

@@ -10372,7 +10372,7 @@ template bool BSTDefaultScatterTable<unsigned int, CombatTargetReservation*>::Ta
 
 // @f4 0x14109e650  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFindTargetLocation {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x14109e650
 
@@ -10388,7 +10388,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -10398,7 +10398,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;
@@ -10730,11 +10730,11 @@ struct CombatPathRequestData {
 };
 
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingGoalPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingGoalPolicyFindTargetLocation" base when asked for that type id)
-CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingGoalPolicy* GetGoalPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard |= 1;
@@ -10743,7 +10743,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
         CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;
-    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
@@ -10764,11 +10764,11 @@ struct CombatPathingGoalPolicy {
     uint32_t unk00;
 };
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingGoalPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingGoalPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingGoalPolicyFindTargetLocation" base when asked for that type id)
-CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingGoalPolicy* GetGoalPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard & 1)) {
         CombatPathingGoalPolicyFindTargetLocation_GetClassType_local_static_guard |= 1;
@@ -10777,7 +10777,7 @@ CombatPathingGoalPolicy* GetGoalPolicy(CombatPathRequest* request, uint32_t type
         CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType = hash;
     }
     CombatPathingGoalPolicy* policy = 0;
-    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingGoalPolicyFindTargetLocation_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard

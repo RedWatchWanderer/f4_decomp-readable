@@ -851,7 +851,7 @@ void std_Func_impl_Do_call_lambda_fe01bf3e(Object* object, const uint32_t& _V0, 
 
 // @f4 0x1425d7ca0  VC/functional:516
 namespace ns_std_Func_class_Empty_uint {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_uint();
 
@@ -860,7 +860,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_uint()
+bool std___Func_class::std_Func_class_Empty_uint()
 {
     return _Impl == 0;
 }
@@ -868,7 +868,7 @@ bool NiRefObject::std_Func_class_Empty_uint()
 
 // @f4 0x1425d7cb0  VC/functional:516
 namespace ns_std_Func_class_Empty_BSTArray_BSCreation {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSTArray_BSCreation();
 
@@ -877,7 +877,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSTArray_BSCreation()
+bool std___Func_class::std_Func_class_Empty_BSTArray_BSCreation()
 {
     return _Impl == 0;
 }
@@ -885,7 +885,7 @@ bool NiRefObject::std_Func_class_Empty_BSTArray_BSCreation()
 
 // @f4 0x1425d7cc0  VC/functional:516
 namespace ns_std_Func_class_Empty_BSPlatform_BSCreation {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSPlatform_BSCreation();
 
@@ -894,7 +894,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSPlatform_BSCreation()
+bool std___Func_class::std_Func_class_Empty_BSPlatform_BSCreation()
 {
     return _Impl == 0;
 }
@@ -902,7 +902,7 @@ bool NiRefObject::std_Func_class_Empty_BSPlatform_BSCreation()
 
 // @f4 0x1425d7cd0  VC/functional:516
 namespace ns_std_Func_class_Empty_int {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_int();
 
@@ -911,7 +911,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_int()
+bool std___Func_class::std_Func_class_Empty_int()
 {
     return _Impl == 0;
 }

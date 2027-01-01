@@ -1442,13 +1442,13 @@ bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_IAnimationStanceData_4(c
 namespace ns_AnimationStanceDataSingletonDBData_GetDBDataTypeImpl {
 extern char AnimationStanceDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class AnimationStanceDataSingletonDBData
 {
 public:
     const void* AnimationStanceDataSingletonDBData_GetDBDataTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationStanceDataSingletonDBData_GetDBDataTypeImpl() const
+const void* AnimationStanceDataSingletonDBData::AnimationStanceDataSingletonDBData_GetDBDataTypeImpl() const
 {
     return &AnimationStanceDBDataNameSC;
 }

@@ -923,13 +923,13 @@ void BoundAnimationData_AttachToSingleton(BoundAnimationData* self)
 namespace ns_BSTInterpolatorData_NiPoint3_GetZeroItem {
 extern char NiPoint3_ZERO;
 
-class BGSProcedureRangeExecState
+class BSTInterpolatorData
 {
 public:
     const void* BSTInterpolatorData_NiPoint3_GetZeroItem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTInterpolatorData_NiPoint3_GetZeroItem() const
+const void* BSTInterpolatorData::BSTInterpolatorData_NiPoint3_GetZeroItem() const
 {
     return &NiPoint3_ZERO;
 }
@@ -939,13 +939,13 @@ const void* BGSProcedureRangeExecState::BSTInterpolatorData_NiPoint3_GetZeroItem
 namespace ns_BSTInterpolatorData_NiQuaternion_GetZeroItem {
 extern char NiQuaternion_IDENTITY;
 
-class BGSProcedureRangeExecState
+class BSTInterpolatorData
 {
 public:
     const void* BSTInterpolatorData_NiQuaternion_GetZeroItem() const;
 };
 
-const void* BGSProcedureRangeExecState::BSTInterpolatorData_NiQuaternion_GetZeroItem() const
+const void* BSTInterpolatorData::BSTInterpolatorData_NiQuaternion_GetZeroItem() const
 {
     return &NiQuaternion_IDENTITY;
 }
@@ -6583,12 +6583,12 @@ template void BSTDefaultScatterTable<SubgraphIdentifier, SubgraphClipData*>::Tab
 namespace ns_BSTScatterTableKernel_DestructEntry_BoundAnimationData {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableEntry {
 public:
     void BSTScatterTableKernel_DestructEntry_BoundAnimationData();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_BoundAnimationData()
+void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_BoundAnimationData()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
@@ -6631,12 +6631,12 @@ void TESObjectREFR::BSTScatterTableKernel_DestructEntry_ClipGeneratorData()
 namespace ns_BSTScatterTableKernel_DestructEntry_float {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableEntry {
 public:
     void BSTScatterTableKernel_DestructEntry_float();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_float()
+void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_float()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);
@@ -6858,13 +6858,13 @@ bool BSTScatterTableBase_GetAtImpl_BSFixedString_BSTScatterTableHeapAllocator(BS
 namespace ns_SubgraphAndOffsetDBData_GetDBDataTypeImpl {
 extern char SubgraphClipDataDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class SubgraphAndOffsetDBData
 {
 public:
     const void* SubgraphAndOffsetDBData_GetDBDataTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::SubgraphAndOffsetDBData_GetDBDataTypeImpl() const
+const void* SubgraphAndOffsetDBData::SubgraphAndOffsetDBData_GetDBDataTypeImpl() const
 {
     return &SubgraphClipDataDBDataNameSC;
 }

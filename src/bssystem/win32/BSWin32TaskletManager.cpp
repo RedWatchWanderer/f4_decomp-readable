@@ -14581,10 +14581,10 @@ bool BSWin32TaskletManager::CloseTaskGroupData(BSWin32TaskletManager* apGroupDat
 class BGSProcedureRangeCreator
 {
 public:
-    void BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData);
+    void BSWin32TaskletManager_DestroyTaskGroupData(BSTaskletGroupData* apData);
 };
 
-void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BGSProcedureRange* apData)
+void BGSProcedureRangeCreator::BSWin32TaskletManager_DestroyTaskGroupData(BSTaskletGroupData* apData)
 {
     delete apData;
 }

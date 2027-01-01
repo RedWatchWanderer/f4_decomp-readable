@@ -2420,13 +2420,13 @@ done:
 
 // @f4 0x1410b8640  game/ai/combat/CombatUtilities.cpp:3357
 namespace ns_CombatUtilities_CalculateMovementAngle {
-struct NiPoint2 {
+struct NiPoint3 {
     float x;
     float y;
 
-    NiPoint2(float x, float y) : x(x), y(y) {}
-    NiPoint2 operator-(const NiPoint2& other) const { return NiPoint2(x - other.x, y - other.y); }
-    float Dot(const NiPoint2& other) const { return x * other.x + y * other.y; }
+    NiPoint3(float x, float y) : x(x), y(y) {}
+    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y); }
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y; }
     float Length() const { return sqrtf(x * x + y * y); }
     void Unitize()
     {
@@ -2443,10 +2443,10 @@ struct NiPoint2 {
 };
 
 // src: reasoned name (angle at origin between the directions to the two points, in radians)
-float AngleBetween2D(const NiPoint2& arLocation, const NiPoint2& arDestination, const NiPoint2& arReferenceLocation)
+float AngleBetween2D(const NiPoint3& arLocation, const NiPoint3& arDestination, const NiPoint3& arReferenceLocation)
 {
-    NiPoint2 referenceVec = arReferenceLocation - arLocation;
-    NiPoint2 directionVec = arDestination - arLocation;
+    NiPoint3 referenceVec = arReferenceLocation - arLocation;
+    NiPoint3 directionVec = arDestination - arLocation;
     directionVec.Unitize();
     referenceVec.Unitize();
     float cosine = directionVec.Dot(referenceVec);

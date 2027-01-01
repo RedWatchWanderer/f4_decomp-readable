@@ -408,7 +408,7 @@ bool BSScript_NativeFunction0_TESGlobal_float_HasStub(Attached12ed* self)
 
 // @f4 0x1413f1170  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESGlobal_void_float_HasStub();
 
@@ -418,7 +418,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()
 {
     return pStub != 0;
 }

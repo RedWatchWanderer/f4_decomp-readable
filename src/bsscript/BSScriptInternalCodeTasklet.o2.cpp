@@ -3208,7 +3208,7 @@ void std_Func_impl_Do_call_lambda_d2f89bfd(Object* apArg1)
 
 // @f4 0x142788020  VC/functional:515
 namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet {
-class NiRefObject {
+class std___Func_class {
 public:
     bool IsNull();
 
@@ -3217,7 +3217,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::IsNull()
+bool std___Func_class::IsNull()
 {
     return _Impl == 0;
 }
@@ -3225,7 +3225,7 @@ bool NiRefObject::IsNull()
 
 // @f4 0x142788030  VC/functional:515
 namespace ns_std_Func_class_Empty_BSScript_Variable_BSScriptInternalCodeTasklet_2 {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_Variable();
 
@@ -3234,7 +3234,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_Variable()
+bool std___Func_class::std_Func_class_Empty_Variable()
 {
     return _Impl == 0;
 }

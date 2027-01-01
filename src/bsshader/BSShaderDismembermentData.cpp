@@ -387,13 +387,13 @@ namespace ns_BSDismember_BSShaderDismembermentExtraData_GetRTTI {
 class NiRTTI;
 extern char BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BSShaderDismembermentExtraData
 {
 public:
     const void* BSDismember_BSShaderDismembermentExtraData_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSDismember_BSShaderDismembermentExtraData_GetRTTI() const
+const void* BSShaderDismembermentExtraData::BSDismember_BSShaderDismembermentExtraData_GetRTTI() const
 {
     return &BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
 }

@@ -475,19 +475,19 @@ extern "C" BSLODTriShape* BSLODTriShape_ctor_NiTriShapeData(BSLODTriShape* self,
 
 // @f4 0x141bd8b10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:110
 namespace ns_BSLODTriShape_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSLODTriShape.  src: RTTI
 extern const void* const BSLODTriShape_vftable[];
 
-struct CombatInventoryItem {
+struct BSLODTriShape {
     const void* const* vftable;
 
-    CombatInventoryItem* BSLODTriShape_ctor();
+    BSLODTriShape* BSLODTriShape_ctor();
 };
 // Base class constructor.
-void NiTriShape_ctor(CombatInventoryItem* item);
+void NiTriShape_ctor(BSLODTriShape* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSLODTriShape_ctor()
+// src: RTTI - BSLODTriShape constructor.
+BSLODTriShape* BSLODTriShape::BSLODTriShape_ctor()
 {
     NiTriShape_ctor(this);
     vftable = BSLODTriShape_vftable;

@@ -11508,13 +11508,13 @@ void* Scaleform_Render_DrawableImage_GetAsImage(void* value)
 
 // @f4 0x1422d9a40  Scaleform/render/Render_DrawableImage_Queue.h:514
 namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DICommand_ApplyFilter {
 public:
     virtual int Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps() {
+int DICommand_ApplyFilter::Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps
@@ -11575,26 +11575,26 @@ int Scaleform_Render_DICommand_CopyPixels_GetCPUCaps()
 
 // @f4 0x1422d9aa0  Scaleform/render/Render_DrawableImage_Queue.h:407
 namespace ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DICommand_CreateTexture {
 public:
     virtual int Scaleform_Render_DICommand_CreateTexture_GetCPUCaps();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_CreateTexture_GetCPUCaps() {
+int DICommand_CreateTexture::Scaleform_Render_DICommand_CreateTexture_GetCPUCaps() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps
 
 // @f4 0x1422d9ab0  Scaleform/render/Render_DrawableImage_Queue.h:538
 namespace ns_Scaleform_Render_DICommand_Draw_GetCPUCaps {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DICommand_Draw {
 public:
     virtual int Scaleform_Render_DICommand_Draw_GetCPUCaps();
 };
 
-int BGSActionData::Scaleform_Render_DICommand_Draw_GetCPUCaps() {
+int DICommand_Draw::Scaleform_Render_DICommand_Draw_GetCPUCaps() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DICommand_Draw_GetCPUCaps
@@ -13015,13 +13015,13 @@ DICommandType DICommand_Threshold::GetType() const
 
 // @f4 0x1422da6a0  Scaleform/render/Render_DrawableImage.h:307
 namespace ns_Scaleform_Render_DrawableImage_GetUse {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DrawableImage {
 public:
     virtual int Scaleform_Render_DrawableImage_GetUse();
 };
 
-int BGSActionData::Scaleform_Render_DrawableImage_GetUse() {
+int DrawableImage::Scaleform_Render_DrawableImage_GetUse() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_GetUse

@@ -136,13 +136,13 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName
 namespace ns_BSAudioEffects_BSOverdriveParams_GetName {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSOverdriveParams
 {
 public:
     const void* BSAudioEffects_BSOverdriveParams_GetName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName() const
+const void* BSOverdriveParams::BSAudioEffects_BSOverdriveParams_GetName() const
 {
     return &BSAudioEffects_sBSOverdriveParamsNameC;
 }
@@ -531,13 +531,13 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterPara
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetName {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSStateVariableFilterParams
 {
 public:
     const void* BSAudioEffects_BSStateVariableFilterParams_GetName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetName() const
+const void* BSStateVariableFilterParams::BSAudioEffects_BSStateVariableFilterParams_GetName() const
 {
     return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
 }
@@ -959,13 +959,13 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNa
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetName {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSDelayEffectParams
 {
 public:
     const void* BSAudioEffects_BSDelayEffectParams_GetName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetName() const
+const void* BSDelayEffectParams::BSAudioEffects_BSDelayEffectParams_GetName() const
 {
     return &BSAudioEffects_sBSDelayEffectParamsNameC;
 }

@@ -406,13 +406,13 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
 namespace ns_MovementPathManagerArbiter_GetPipelineStage {
 extern char IMovementPathManagerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementPathManagerArbiter
 {
 public:
     const void* MovementPathManagerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementPathManagerArbiter_GetPipelineStage() const
+const void* MovementPathManagerArbiter::MovementPathManagerArbiter_GetPipelineStage() const
 {
     return &IMovementPathManagerAgent_StageString;
 }

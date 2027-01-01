@@ -2687,13 +2687,13 @@ bool BShkbAnimationGraph::BShkbAnimationGraph_GetStateImpl(BSFixedString& arStat
 namespace ns_BShkbAnimationGraph_GetGraphTypeImpl {
 extern char BShkbAnimationGraph_GraphTypeName;
 
-class BGSProcedureRangeExecState
+class BShkbAnimationGraph
 {
 public:
     const void* BShkbAnimationGraph_GetGraphTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbAnimationGraph_GetGraphTypeImpl() const
+const void* BShkbAnimationGraph::BShkbAnimationGraph_GetGraphTypeImpl() const
 {
     return &BShkbAnimationGraph_GraphTypeName;
 }

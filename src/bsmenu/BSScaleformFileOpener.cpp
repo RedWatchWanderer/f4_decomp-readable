@@ -4240,13 +4240,13 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
 
 // @f4 0x142118260  Scaleform/src/kernel/SF_File.h:427
 namespace ns_Scaleform_MemoryFile_GetErrorCode {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Scaleform::MemoryFile virtual slot 8: returns zero.
+class MemoryFile {
 public:
     virtual int Scaleform_MemoryFile_GetErrorCode();
 };
 
-int BGSActionData::Scaleform_MemoryFile_GetErrorCode() {
+int MemoryFile::Scaleform_MemoryFile_GetErrorCode() {
     return 0;
 }
 }   // namespace ns_Scaleform_MemoryFile_GetErrorCode

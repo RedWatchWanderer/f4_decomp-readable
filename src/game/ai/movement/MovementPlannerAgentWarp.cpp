@@ -183,7 +183,7 @@ extern "C" void MovementPlannerAgentWarp_dtor(MovementPlannerAgentWarp* self)
 
 // @f4 0x140f3cd40  game/ai/movement/MovementPlannerAgentWarp.cpp:129
 namespace ns_MovementPlannerAgentWarp_RegisterWithController {
-class MovementPlannerArbiter;
+class MovementPlannerAgentWarp;
 
 extern const void* IMovementSetWarp_TypeString;  // an interface id
 
@@ -192,9 +192,9 @@ struct IMovementControllerRegisterInterface {
     virtual bool RegisterInterface(const void* const* id, void* result);
 };
 
-// src: RTTI (slot 4 of MovementPlannerArbiter's vtable). Keeps the registry it is given at +0xa8 and
+// src: RTTI (slot 4 of MovementPlannerAgentWarp's vtable). Keeps the registry it is given at +0xa8 and
 // asks it (its second virtual function) for the interface IMovementSetWarp_TypeString, stored at +0x20.
-void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& arRegisterInterface)
+void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerAgentWarp* object, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     char* bytes = reinterpret_cast<char*>(object);
     *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xa8) = &arRegisterInterface;
@@ -204,7 +204,7 @@ void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* obj
 
 // @f4 0x140f3cd70  game/ai/movement/MovementPlannerAgentWarp.cpp:140
 namespace ns_MovementPlannerAgentWarp_UnregisterWithController {
-class MovementPlannerArbiter;
+class MovementPlannerAgentWarp;
 
 extern const void* IMovementSetWarp_TypeString;
 
@@ -216,9 +216,9 @@ struct IMovementControllerRegisterInterface {
     virtual void UnregisterInterface(const void* const* id);
 };
 
-// src: RTTI (slot 12 of MovementPlannerArbiter's vtable). Withdraws the interface IMovementSetWarp_TypeString from the
+// src: RTTI (slot 10 of MovementPlannerAgentWarp's vtable). Withdraws the interface IMovementSetWarp_TypeString from the
 // registry kept at +0xa8 (its fifth virtual function) and forgets the registry.
-void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerArbiter* object)
+void MovementPlannerAgentWarp_UnregisterWithController(MovementPlannerAgentWarp* object)
 {
     IMovementControllerRegisterInterface*& registry = *reinterpret_cast<IMovementControllerRegisterInterface**>(reinterpret_cast<char*>(object) + 0xa8);
     if (registry) {

@@ -604,13 +604,13 @@ namespace ns_NVFlex_DebrisInstanceNode_GetRTTI {
 class NiRTTI;
 extern char NVFlex_DebrisInstanceNode_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class DebrisInstanceNode
 {
 public:
     const void* NVFlex_DebrisInstanceNode_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::NVFlex_DebrisInstanceNode_GetRTTI() const
+const void* DebrisInstanceNode::NVFlex_DebrisInstanceNode_GetRTTI() const
 {
     return &NVFlex_DebrisInstanceNode_ms_RTTI;
 }

@@ -576,11 +576,11 @@ struct CombatPathRequestData {
 };
 
 
-struct CombatPathRequest : CombatPathRequestData, CombatPathingSearchPolicy {
+struct CombatNavmeshSearchT : CombatPathRequestData, CombatPathingSearchPolicy {
 };
 
 // src: reasoned name (returns the "CombatPathingSearchPolicyStandard" base when asked for that type id)
-CombatPathingSearchPolicy* GetSearchPolicy(CombatPathRequest* request, uint32_t typeID)
+CombatPathingSearchPolicy* GetSearchPolicy(CombatNavmeshSearchT* self, uint32_t typeID)
 {
     if (!(CombatPathingSearchPolicyStandard_GetClassType_local_static_guard & 1)) {
         CombatPathingSearchPolicyStandard_GetClassType_local_static_guard |= 1;
@@ -589,7 +589,7 @@ CombatPathingSearchPolicy* GetSearchPolicy(CombatPathRequest* request, uint32_t 
         CombatPathingSearchPolicyStandard_GetClassType_uiclassType = hash;
     }
     CombatPathingSearchPolicy* policy = 0;
-    if (CombatPathingSearchPolicyStandard_GetClassType_uiclassType == typeID) policy = request;
+    if (CombatPathingSearchPolicyStandard_GetClassType_uiclassType == typeID) policy = self;
     return policy;
 }
 }   // namespace ns_CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard

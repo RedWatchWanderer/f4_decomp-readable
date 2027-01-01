@@ -1571,19 +1571,19 @@ ModelInfo* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(ModelInfo* o
 
 // @f4 0x142928b70
 namespace ns_BSSystemMonitor_SocketThread_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSSystemMonitor::SocketThread.  src: RTTI
 extern const void* const BSSystemMonitor_SocketThread_vftable[];
 
-struct CombatInventoryItem {
+struct SocketThread {
     const void* const* vftable;
 
-    CombatInventoryItem* BSSystemMonitor_SocketThread_ctor();
+    SocketThread* BSSystemMonitor_SocketThread_ctor();
 };
 // Base class constructor.
-void BSThread_ctor(CombatInventoryItem* item);
+void BSThread_ctor(SocketThread* item);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSSystemMonitor_SocketThread_ctor()
+// src: RTTI - BSSystemMonitor::SocketThread constructor.
+SocketThread* SocketThread::BSSystemMonitor_SocketThread_ctor()
 {
     BSThread_ctor(this);
     vftable = BSSystemMonitor_SocketThread_vftable;

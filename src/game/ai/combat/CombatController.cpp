@@ -6102,12 +6102,12 @@ struct PathingNodeFunctor
 };
 
 // BSTArray<BSPathingNode, BSTArrayHeapAllocator>. // src: PDB 1.10.155
-struct PathingNodeArray : BSTArrayHeapAllocator, BSTArrayBase
+struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
 {
 };
 
 // BSTArray<BSPathingNode, BSTArrayHeapAllocator>::ForEach<lambda> // src: PDB 1.10.155
-int BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb(PathingNodeArray* aArray, const PathingNodeFunctor* functor)
+int BSTArray_BSPathingNode_BSTArrayHeapAllocator_ForEach_lambda_7a02edfb(BSTArray* aArray, const PathingNodeFunctor* functor)
 {
     BSPathingNode* begin;
     if (aArray->size == 0)

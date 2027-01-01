@@ -10582,13 +10582,13 @@ CopyableBlock* std_Func_impl_Move_Callable_fun_BSPlatform_BSUserContent(Copyable
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSUserContent;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSTArray_BSUserContent() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSUserContent;
 }
@@ -10598,13 +10598,13 @@ const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_B
 namespace ns_std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent {
 extern char void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_RTTI_Type_Descriptor;
 
-class BGSProcedureRangeExecState
+class std___Func_impl
 {
 public:
     const void* std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent() const;
 };
 
-const void* BGSProcedureRangeExecState::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent() const
+const void* std___Func_impl::std_Func_impl_Target_type_Callable_fun_BSPlatform_BSUserContent() const
 {
     return &void_cdecl_enum_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_RTTI_Type_Descriptor;
 }

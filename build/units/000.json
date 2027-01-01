@@ -147908,12 +147908,12 @@
 },
 {
 "address":"0x141610730",
-"symbol":"?BSTInterpolatorData_NiPoint3_GetZeroItem@BGSProcedureRangeExecState@ns_BSTInterpolatorData_NiPoint3_GetZeroItem@@QEBAPEBXXZ",
+"symbol":"?BSTInterpolatorData_NiPoint3_GetZeroItem@BSTInterpolatorData@ns_BSTInterpolatorData_NiPoint3_GetZeroItem@@QEBAPEBXXZ",
 "size":8
 },
 {
 "address":"0x141610740",
-"symbol":"?BSTInterpolatorData_NiQuaternion_GetZeroItem@BGSProcedureRangeExecState@ns_BSTInterpolatorData_NiQuaternion_GetZeroItem@@QEBAPEBXXZ",
+"symbol":"?BSTInterpolatorData_NiQuaternion_GetZeroItem@BSTInterpolatorData@ns_BSTInterpolatorData_NiQuaternion_GetZeroItem@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -148813,7 +148813,7 @@
 },
 {
 "address":"0x1416185d0",
-"symbol":"?BSTScatterTableKernel_DestructEntry_BoundAnimationData@TESObjectREFR@ns_BSTScatterTableKernel_DestructEntry_BoundAnimationData@@QEAAXXZ",
+"symbol":"?BSTScatterTableKernel_DestructEntry_BoundAnimationData@BSTScatterTableEntry@ns_BSTScatterTableKernel_DestructEntry_BoundAnimationData@@QEAAXXZ",
 "size":13
 },
 {
@@ -148828,7 +148828,7 @@
 },
 {
 "address":"0x141618600",
-"symbol":"?BSTScatterTableKernel_DestructEntry_float@TESObjectREFR@ns_BSTScatterTableKernel_DestructEntry_float@@QEAAXXZ",
+"symbol":"?BSTScatterTableKernel_DestructEntry_float@BSTScatterTableEntry@ns_BSTScatterTableKernel_DestructEntry_float@@QEAAXXZ",
 "size":13
 },
 {
@@ -148908,7 +148908,7 @@
 },
 {
 "address":"0x141618e40",
-"symbol":"?SubgraphAndOffsetDBData_GetDBDataTypeImpl@BGSProcedureRangeExecState@ns_SubgraphAndOffsetDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
+"symbol":"?SubgraphAndOffsetDBData_GetDBDataTypeImpl@SubgraphAndOffsetDBData@ns_SubgraphAndOffsetDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -154049,7 +154049,7 @@
 },
 {
 "address":"0x1416edfb0",
-"symbol":"?BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed@NiCamera@ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator@@QEAAX_N@Z",
+"symbol":"?BSTArray_Clear_float_AnimationSpeedInformationTypes_RequestedSpeed@BSTArray@ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator@@QEAAX_N@Z",
 "size":38
 },
 {
@@ -154326,7 +154326,7 @@
 "?BSResource_EntryDBBaseUtil_ReleaseEntryAction@ns_atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle@@YA_NPEAX@Z":"0x141b6e100",
 "?BSResource_EntryQueue_Push_BSAnimationDBData@EntryQueue@ns_atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle@@QEAAXPEAX@Z":"0x140005280",
 "?BSScrapArrayAllocator_Deallocate@ns_BSScrapArray_dtor_AnimationSpeedInformationTypes@@YAXPEAUBSScrapArray@1@@Z":"0x141b114b0",
-"?BSScrapArrayAllocator_Deallocate@ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator@@YAXPEAVNiAVObject@1@@Z":"0x141b114b0",
+"?BSScrapArrayAllocator_Deallocate@ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator@@YAXPEAVBSScrapArrayAllocator@1@@Z":"0x141b114b0",
 "?BSScrapArrayAllocator_Deallocate@ns_BSTArray_dtor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator@@YAXPEAUBSTArray@1@@Z":"0x141b114b0",
 "?BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign@ns_LoadStringHelper_BSStaticStringT_260@@YAXPEAXPEBD@Z":"0x1400395c0",
 "?BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable@ns_BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator@@3PAPEBXA":"0x142c49db8",
@@ -155136,7 +155136,7 @@
 },
 {
 "address":"0x1416ef3f0",
-"symbol":"?IndividualClipAnimationSpeedContour_GetContourTypeImpl@BGSProcedureRangeExecState@ns_IndividualClipAnimationSpeedContour_GetContourTypeImpl@@QEBAPEBXXZ",
+"symbol":"?IndividualClipAnimationSpeedContour_GetContourTypeImpl@IndividualClipAnimationSpeedContour@ns_IndividualClipAnimationSpeedContour_GetContourTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -155156,7 +155156,7 @@
 },
 {
 "address":"0x1416efc20",
-"symbol":"?SpeedSampledAnimationSpeedContour_GetContourTypeImpl@BGSProcedureRangeExecState@ns_SpeedSampledAnimationSpeedContour_GetContourTypeImpl@@QEBAPEBXXZ",
+"symbol":"?SpeedSampledAnimationSpeedContour_GetContourTypeImpl@SpeedSampledAnimationSpeedContour@ns_SpeedSampledAnimationSpeedContour_GetContourTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -155186,7 +155186,7 @@
 },
 {
 "address":"0x1416f02d0",
-"symbol":"?CollectionAnimationSpeedContour_GetContourTypeImpl@BGSProcedureRangeExecState@ns_CollectionAnimationSpeedContour_GetContourTypeImpl@@QEBAPEBXXZ",
+"symbol":"?CollectionAnimationSpeedContour_GetContourTypeImpl@CollectionAnimationSpeedContour@ns_CollectionAnimationSpeedContour_GetContourTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -156974,7 +156974,7 @@
 },
 {
 "address":"0x14164c170",
-"symbol":"?AnimationSpeedInformationDBData_GetDBDataTypeImpl@BGSProcedureRangeExecState@ns_AnimationSpeedInformationDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
+"symbol":"?AnimationSpeedInformationDBData_GetDBDataTypeImpl@AnimationSpeedInformationDBData@ns_AnimationSpeedInformationDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -159052,12 +159052,12 @@
 },
 {
 "address":"0x1416b1740",
-"symbol":"?AnimationStanceData_AnimationBoneTransform_GetType@BGSProcedureRangeExecState@ns_AnimationStanceData_AnimationBoneTransform_GetType@@QEBAPEBXXZ",
+"symbol":"?AnimationStanceData_AnimationBoneTransform_GetType@AnimationStanceData@ns_AnimationStanceData_AnimationBoneTransform_GetType@@QEBAPEBXXZ",
 "size":8
 },
 {
 "address":"0x1416b1750",
-"symbol":"?AnimationStanceData_NiPoint3_GetType@BGSProcedureRangeExecState@ns_AnimationStanceData_NiPoint3_GetType@@QEBAPEBXXZ",
+"symbol":"?AnimationStanceData_NiPoint3_GetType@AnimationStanceData@ns_AnimationStanceData_NiPoint3_GetType@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -160414,7 +160414,7 @@
 },
 {
 "address":"0x1416acfd0",
-"symbol":"?AnimationStanceDataSingletonDBData_GetDBDataTypeImpl@BGSProcedureRangeExecState@ns_AnimationStanceDataSingletonDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
+"symbol":"?AnimationStanceDataSingletonDBData_GetDBDataTypeImpl@AnimationStanceDataSingletonDBData@ns_AnimationStanceDataSingletonDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -166077,7 +166077,7 @@
 },
 {
 "address":"0x1416faf30",
-"symbol":"?CleanupQueue_GetName_GlobalTransitionDataQueuePolicy@BGSProcedureRangeExecState@ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy@@QEBAPEBXXZ",
+"symbol":"?CleanupQueue_GetName_GlobalTransitionDataQueuePolicy@CleanupQueue@ns_CleanupQueue_GetName_GlobalTransitionDataQueuePolicy@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -168429,7 +168429,7 @@
 },
 {
 "address":"0x1416269a0",
-"symbol":"?BShkbAnimationGraph_GetGraphTypeImpl@BGSProcedureRangeExecState@ns_BShkbAnimationGraph_GetGraphTypeImpl@@QEBAPEBXXZ",
+"symbol":"?BShkbAnimationGraph_GetGraphTypeImpl@BShkbAnimationGraph@ns_BShkbAnimationGraph_GetGraphTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -177543,7 +177543,7 @@
 },
 {
 "address":"0x1414a68e0",
-"symbol":"?BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl@BGSProcedureRangeExecState@ns_BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
+"symbol":"?BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl@ProjectDBData@ns_BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -178048,7 +178048,7 @@
 },
 {
 "address":"0x1414ac250",
-"symbol":"?BSTScatterTableKernel_DestructEntry_int@TESObjectREFR@ns_BSTScatterTableKernel_DestructEntry_int@@QEAAXXZ",
+"symbol":"?BSTScatterTableKernel_DestructEntry_int@BSTScatterTableEntry@ns_BSTScatterTableKernel_DestructEntry_int@@QEAAXXZ",
 "size":13
 },
 {
@@ -187283,7 +187283,7 @@
 },
 {
 "address":"0x141734c70",
-"symbol":"?setPoseWorldSpace@hkbnpSerializedRagdollInterface@ns_hkbnpSerializedRagdollInterface_setSkeleton@@UEAAXPEBVhkQsTransformf@@@Z",
+"symbol":"?setPoseWorldSpace@hkbnpSerializedRagdollInterface@ns_hkbnpSerializedRagdollInterface_setSkeleton@@UEAAXPEBVhkaSkeleton@@@Z",
 "size":3
 },
 {
@@ -188504,7 +188504,7 @@
 },
 {
 "address":"0x141711ae0",
-"symbol":"?IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData@ns_IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData@@YAXPEAVIGCQueue@1@AEBV?$NiPointer@VBSSubBehaviorGraphSingletonData@ns_IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData@@@1@AEAVCleanupQueue@1@@Z",
+"symbol":"?IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData@ns_IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData@@YAXPEAVIDDQueueCollection@1@AEBV?$NiPointer@VBSSubBehaviorGraphSingletonData@ns_IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData@@@1@AEAVCleanupQueue@1@@Z",
 "size":160
 },
 {
@@ -200302,7 +200302,7 @@
 },
 {
 "address":"0x141aebb20",
-"symbol":"?BSAudioEffects_BSOverdriveParams_GetName@BGSProcedureRangeExecState@ns_BSAudioEffects_BSOverdriveParams_GetName@@QEBAPEBXXZ",
+"symbol":"?BSAudioEffects_BSOverdriveParams_GetName@BSOverdriveParams@ns_BSAudioEffects_BSOverdriveParams_GetName@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -200347,7 +200347,7 @@
 },
 {
 "address":"0x141aec1a0",
-"symbol":"?BSAudioEffects_BSStateVariableFilterParams_GetName@BGSProcedureRangeExecState@ns_BSAudioEffects_BSStateVariableFilterParams_GetName@@QEBAPEBXXZ",
+"symbol":"?BSAudioEffects_BSStateVariableFilterParams_GetName@BSStateVariableFilterParams@ns_BSAudioEffects_BSStateVariableFilterParams_GetName@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -200387,7 +200387,7 @@
 },
 {
 "address":"0x141aec730",
-"symbol":"?BSAudioEffects_BSDelayEffectParams_GetName@BGSProcedureRangeExecState@ns_BSAudioEffects_BSDelayEffectParams_GetName@@QEBAPEBXXZ",
+"symbol":"?BSAudioEffects_BSDelayEffectParams_GetName@BSDelayEffectParams@ns_BSAudioEffects_BSDelayEffectParams_GetName@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -201907,7 +201907,7 @@
 "functions":[
 {
 "address":"0x141af1140",
-"symbol":"?BSNullImplAudio_GetSystemName@BGSProcedureRangeExecState@ns_BSNullImplAudio_GetSystemName@@QEBAPEBXXZ",
+"symbol":"?BSNullImplAudio_GetSystemName@BSNullImplAudio@ns_BSNullImplAudio_GetSystemName@@QEBAPEBXXZ",
 "size":8
 },
 {
@@ -203478,7 +203478,7 @@
 "functions":[
 {
 "address":"0x141af1270",
-"symbol":"?BSXAudio2Audio_GetSystemName@BGSProcedureRangeExecState@ns_BSXAudio2Audio_GetSystemName@@QEBAPEBXXZ",
+"symbol":"?BSXAudio2Audio_GetSystemName@BSXAudio2Audio@ns_BSXAudio2Audio_GetSystemName@@QEBAPEBXXZ",
 "size":8
 },
 {

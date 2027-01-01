@@ -162,19 +162,19 @@ CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor_NiTriBasedGeomData
 
 // @f4 0x141bc9be0  gamebryo/corelibs/nimain/NiTriBasedGeom.cpp:31
 namespace ns_NiTriBasedGeom_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiTriBasedGeom.  src: RTTI
 extern const void* const NiTriBasedGeom_vftable[];
 
-struct CombatInventoryItem {
+struct NiTriBasedGeom {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTriBasedGeom_ctor();
+    NiTriBasedGeom* NiTriBasedGeom_ctor();
 };
 // Base class constructor.
-void NiGeometry_ctor(CombatInventoryItem* item);
+void NiGeometry_ctor(NiTriBasedGeom* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor()
+// src: RTTI - NiTriBasedGeom constructor.
+NiTriBasedGeom* NiTriBasedGeom::NiTriBasedGeom_ctor()
 {
     NiGeometry_ctor(this);
     vftable = NiTriBasedGeom_vftable;

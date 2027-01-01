@@ -161,13 +161,13 @@ void MovementTweenerArbiter_dtor(uint64_t *self)
 namespace ns_MovementTweenerArbiter_GetPipelineStage {
 extern char IMovementTweenerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementTweenerArbiter
 {
 public:
     const void* MovementTweenerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementTweenerArbiter_GetPipelineStage() const
+const void* MovementTweenerArbiter::MovementTweenerArbiter_GetPipelineStage() const
 {
     return &IMovementTweenerAgent_StageString;
 }

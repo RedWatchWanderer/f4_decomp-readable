@@ -216,19 +216,19 @@ NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierBoolCtlr*
 
 // @f4 0x141c80b90  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:31
 namespace ns_NiPSysModifierBoolCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysModifierBoolCtlr.  src: RTTI
 extern const void* const NiPSysModifierBoolCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysModifierBoolCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysModifierBoolCtlr_ctor();
+    NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierCtlr_ctor(NiPSysModifierBoolCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysModifierBoolCtlr_ctor()
+// src: RTTI - NiPSysModifierBoolCtlr constructor.
+NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_ctor()
 {
     NiPSysModifierCtlr_ctor(this);
     vftable = NiPSysModifierBoolCtlr_vftable;

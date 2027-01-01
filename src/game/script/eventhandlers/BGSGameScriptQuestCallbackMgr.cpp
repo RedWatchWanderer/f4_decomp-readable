@@ -712,7 +712,7 @@ namespace GameScript
 			}
 			return bSaved;
 		}
-		class WaitingOnProcessEventScripts
+		class WaitingOnQuestStartScripts
 		{
 		public:
 			bool Save(BSStorage& arkStorage) const;
@@ -722,7 +722,7 @@ namespace GameScript
 		};
 
 		// src: PC_PDB_2019 0x14134c1a0 (Game/Script/EventHandlers/BGSGameScriptQuestCallbackMgr.cpp)
-		bool WaitingOnProcessEventScripts::Save(BSStorage& arkStorage) const
+		bool WaitingOnQuestStartScripts::Save(BSStorage& arkStorage) const
 		{
 			bool bResult = arkStorage.WriteData(kScripts.size) == BSStorageDefs::kSuccess;
 			if (bResult)

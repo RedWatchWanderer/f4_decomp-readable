@@ -7042,13 +7042,13 @@ unsigned int Scaleform::Render::PrimitiveBatch::GetMeshIndex() const
 
 // @f4 0x14214ce40  Scaleform/kernel/sf_array.h:64
 namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ArrayConstPolicy {
 public:
     virtual int Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity();
 };
 
-int BGSActionData::Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity() {
+int ArrayConstPolicy::Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity() {
     return 0;
 }
 }   // namespace ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity
@@ -7204,26 +7204,26 @@ void* BlurFilterImpl::Scaleform_Render_BlurFilterImpl_GetParams()
 
 // @f4 0x14214cf60  Scaleform/render/render_profiler.h:244
 namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ProfileViews {
 public:
     virtual int Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag);
 };
 
-int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag) {
+int ProfileViews::Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag) {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag
 
 // @f4 0x14214cf70  Scaleform/render/render_profiler.h:241
 namespace ns_Scaleform_Render_ProfileViews_GetProfileMode {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ProfileViews {
 public:
     virtual int Scaleform_Render_ProfileViews_GetProfileMode();
 };
 
-int BGSActionData::Scaleform_Render_ProfileViews_GetProfileMode() {
+int ProfileViews::Scaleform_Render_ProfileViews_GetProfileMode() {
     return Scaleform::Render::Profile_None;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileMode
@@ -7695,26 +7695,26 @@ void* Scaleform_Render_D3D1x_HAL_GetRenderSync(HAL* apArg1)
 
 // @f4 0x14214d1c0  Scaleform/render/Render_HAL.h:622
 namespace ns_Scaleform_Render_HAL_GetRenderSync {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class HAL {
 public:
     virtual int Scaleform_Render_HAL_GetRenderSync();
 };
 
-int BGSActionData::Scaleform_Render_HAL_GetRenderSync() {
+int HAL::Scaleform_Render_HAL_GetRenderSync() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_HAL_GetRenderSync
 
 // @f4 0x14214d1d0  Scaleform/render/render_shader.h:366
 namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class StaticShaderManager {
 public:
     virtual int Scaleform_Render_StaticShaderManager_GetShaderVersion();
 };
 
-int BGSActionData::Scaleform_Render_StaticShaderManager_GetShaderVersion() {
+int StaticShaderManager::Scaleform_Render_StaticShaderManager_GetShaderVersion() {
     return Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion_D3D1xFL91;
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_GetShaderVersion
@@ -7887,13 +7887,13 @@ int Scaleform_Render_RenderTarget_GetStatus()
 
 // @f4 0x14214d270  Scaleform/render/render_buffer.h:241
 namespace ns_Scaleform_Render_DepthStencilBuffer_GetSurface {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DepthStencilBuffer {
 public:
     virtual int Scaleform_Render_DepthStencilBuffer_GetSurface();
 };
 
-int BGSActionData::Scaleform_Render_DepthStencilBuffer_GetSurface() {
+int DepthStencilBuffer::Scaleform_Render_DepthStencilBuffer_GetSurface() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_DepthStencilBuffer_GetSurface
@@ -7937,13 +7937,13 @@ Texture* PrimitiveFill::GetTexture(unsigned int index) const
 
 // @f4 0x14214d290  Scaleform/render/render_buffer.h:192
 namespace ns_Scaleform_Render_RenderTarget_GetTexture {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class RenderTarget {
 public:
     virtual int Scaleform_Render_RenderTarget_GetTexture();
 };
 
-int BGSActionData::Scaleform_Render_RenderTarget_GetTexture() {
+int RenderTarget::Scaleform_Render_RenderTarget_GetTexture() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_RenderTarget_GetTexture

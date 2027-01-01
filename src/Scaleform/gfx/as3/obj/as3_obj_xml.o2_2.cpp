@@ -9445,13 +9445,13 @@ void* Scaleform_GFx_AS3_InstanceTraits_UserDefined_GetGlobalObjectScript(UserDef
 
 // @f4 0x142192a00  Scaleform/gfx/as3/obj/as3_obj_xml.cpp:4321
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_GetInScopeNamespaces {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XML {
 public:
     virtual int Scaleform_GFx_AS3_Instances_fl_XML_GetInScopeNamespaces();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_Instances_fl_XML_GetInScopeNamespaces() {
+int XML::Scaleform_GFx_AS3_Instances_fl_XML_GetInScopeNamespaces() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_GetInScopeNamespaces
@@ -9885,13 +9885,13 @@ unsigned long Instances::Function::GetMaxParamNum() const
 
 // @f4 0x142192cc0  Scaleform/gfx/as3/obj/as3_obj_function.cpp:287
 namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class FunctionBase {
 public:
     virtual int Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum() {
+int FunctionBase::Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_GetMaxParamNum

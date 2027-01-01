@@ -4790,7 +4790,7 @@ const uint8_t* BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt(const uint8_t
 
 // @f4 0x1412217d0  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFollow {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x1412217d0
 
@@ -4806,7 +4806,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -4816,7 +4816,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;

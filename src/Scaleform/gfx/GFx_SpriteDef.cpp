@@ -3608,7 +3608,7 @@ public:
     char m_base[8];
 };
 
-class PlaceObject3Tag : public GFxPlaceObjectBase
+class PlaceObject2Tag : public GFxPlaceObjectBase
 {
 public:
     PlaceActionType GetPlaceType() const;
@@ -3622,7 +3622,7 @@ public:
 using namespace Scaleform::GFx;
 
 Scaleform::GFx::GFxPlaceObjectBase::PlaceActionType
-Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
+Scaleform::GFx::PlaceObject2Tag::GetPlaceType() const
 {
     const unsigned char po2Flags = pData[0];
     const bool hasChar = (po2Flags & 2) != 0;

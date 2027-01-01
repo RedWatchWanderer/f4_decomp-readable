@@ -2123,13 +2123,13 @@ void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(TextureFormat* ap
 
 // @f4 0x142143be0  Scaleform/render/Render_Image.h:1852
 namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class TextureFormat {
 public:
     virtual int Scaleform_Render_TextureFormat_GetScanlineUncopyFn();
 };
 
-int BGSActionData::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
+int TextureFormat::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn

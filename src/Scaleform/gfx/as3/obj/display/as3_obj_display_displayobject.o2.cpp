@@ -12946,13 +12946,13 @@ const ASString& Stage::GetCurrentStageOrientation() const
 }   // namespace ns_Scaleform_GFx_AS3_Stage_GetCurrentStageOrientation
 
 // @f4 0x142251b90  Scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h:356
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class VectorBase {
 public:
     virtual int Scaleform_GFx_AS3_VectorBase_unsigned_long_GetDefaultValue();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_VectorBase_unsigned_long_GetDefaultValue() {
+int VectorBase::Scaleform_GFx_AS3_VectorBase_unsigned_long_GetDefaultValue() {
     return 0;
 }
 

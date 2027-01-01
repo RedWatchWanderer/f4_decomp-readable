@@ -21774,11 +21774,11 @@ void PlayerCharacter::AddRumorInfo(TESTopicInfo* apInfo)
 }   // namespace ns_PlayerCharacter_AddRumorInfo
 
 // @f4 0x140eb8a10  game/ai/PlayerCharacter.cpp:14783
-class MovementHandlerArbiter;
+class PlayerCharacter;
 
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable). Resets the 32-bit value at
+// src: PDB 1.10.155 (the name). Resets the 32-bit value at
 // +0x9e8 when the pointer at +0x9d8 is set.
-void PlayerCharacter_ClearRumorInfos(MovementHandlerArbiter* object)
+void PlayerCharacter_ClearRumorInfos(PlayerCharacter* object)
 {
     char* bytes = reinterpret_cast<char*>(object);
     if (*reinterpret_cast<void**>(bytes + 0x9d8)) {

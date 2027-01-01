@@ -1287,14 +1287,14 @@ public:
     BGSEquipSlot* pEquipSlot;
 };
 
-class CombatInventoryItemRanged : public CombatInventoryItem
+class CombatInventoryItemMelee : public CombatInventoryItem
 {
 public:
     virtual bool CheckBusy(CombatController* apController) const;
 };
 
 // src: PC_PDB_2019 0x14104e380
-bool CombatInventoryItemRanged::CheckBusy(CombatController* apCombatController) const
+bool CombatInventoryItemMelee::CheckBusy(CombatController* apCombatController) const
 {
     CombatHandlePtr<Actor> spattacker(apCombatController->GetAttackerProxy());
     bool bBusy = spattacker->IsMidAttack(spattacker->GetEquipIndex(pEquipSlot)) || spattacker->GetBlocking();

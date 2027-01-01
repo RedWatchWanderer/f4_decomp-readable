@@ -8300,7 +8300,7 @@ unsigned int BSTArray_NiPointer_CombatCluster_BSTArrayHeapAllocator_Add_CombatCl
 
 // @f4 0x141032ef0  bscore/BSTArray.inl:653
 namespace ns_BSTArray_Add_ClusterMember {
-struct NiPoint4 {
+struct NiPoint3A {
     union {
         __m128 v;
         struct {
@@ -8311,7 +8311,7 @@ struct NiPoint4 {
         };
     };
 
-    NiPoint4(const NiPoint4& other) : v(other.v) {}
+    NiPoint3A(const NiPoint3A& other) : v(other.v) {}
 };
 
 // One queued entry: two object pointers and a location.
@@ -8320,7 +8320,7 @@ struct LocationEntry {
     void* second;
     NiPoint3 location;
 
-    LocationEntry(void* a, void* b, const NiPoint4& point) : first(a), second(b)
+    LocationEntry(void* a, void* b, const NiPoint3A& point) : first(a), second(b)
     {
         location.x = point.x;
         location.y = point.y;
@@ -8332,16 +8332,16 @@ struct LocationEntryScrapArray {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
 
-    uint32_t Add(void* first, void* second, const NiPoint4& point);
+    uint32_t Add(void* first, void* second, const NiPoint3A& point);
 };
 
 // src: reasoned name (BSScrapArray emplace_back: appends one slot, builds the entry in it and returns its index)
-uint32_t LocationEntryScrapArray::Add(void* aP0, void* aP1, const NiPoint4& aP2)
+uint32_t LocationEntryScrapArray::Add(void* aP0, void* aP1, const NiPoint3A& aP2)
 {
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
     uint32_t iindex = base.AddUninitialized(functor, allocator.capacity, sizeof(LocationEntry));
     if (iindex != 0xFFFFFFFF) {
-        NiPoint4 location = aP2;
+        NiPoint3A location = aP2;
         new (static_cast<LocationEntry*>(allocator.data) + iindex) LocationEntry(aP0, aP1, location);
     }
     return iindex;
@@ -13010,7 +13010,7 @@ void CombatEventSource_NotifyInternal_CombatActorKilledEvent(void* controller, c
 }
 
 struct Actor;
-struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
+struct CombatActorKilledEvent;    // src: PDB 1.10.155
 
 struct BSTArray_CombatMember {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
@@ -13071,7 +13071,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
 }
 
 // Instantiate the specialization the game uses.
-template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
+template void CombatGroup::NotifyMembers<CombatActorKilledEvent>(const CombatActorKilledEvent& arEvent, Actor* apIgnoreMember) const;
 }   // namespace ns_CombatGroup_NotifyMembers_CombatActorKilledEvent
 
 // @f4 0x141037830  game/ai/combat/CombatGroup.h:582
@@ -13086,7 +13086,7 @@ void CombatEventSource_NotifyInternal_CombatGroupMergedEvent(void* controller, c
 }
 
 struct Actor;
-struct CombatSuppressiveFireRequest;    // src: PDB 1.10.155
+struct CombatGroupMergedEvent;    // src: PDB 1.10.155
 
 struct BSTArray_CombatMember {            // src: PDB 1.10.155 (BSTArray shape)
     CombatMember* pBuffer;
@@ -13147,7 +13147,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
 }
 
 // Instantiate the specialization the game uses.
-template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
+template void CombatGroup::NotifyMembers<CombatGroupMergedEvent>(const CombatGroupMergedEvent& arEvent, Actor* apIgnoreMember) const;
 }   // namespace ns_CombatGroup_NotifyMembers_CombatGroupMergedEvent
 
 // @f4 0x1410378f0  bscore/bstarrayalg.inl:99

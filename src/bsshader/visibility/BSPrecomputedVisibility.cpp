@@ -613,13 +613,13 @@ protected:
     const bool bPausable;
 };
 
-class CellLoaderTask : public IOTask {
+class TomeCollectionBuildTask : public IOTask {
 public:
     void GenerateKey() override;
 };
 
 // src: PC_PDB_2019 0x1427b02a0
-void CellLoaderTask::GenerateKey()
+void TomeCollectionBuildTask::GenerateKey()
 {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
     const unsigned char priority = keyFields.priority;

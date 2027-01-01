@@ -6079,7 +6079,7 @@ uint32_t GetFunctorTypeID(const WaitForResourceRecalcFunctor*)
 // @f4 0x14143c040  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub();
 
@@ -6089,7 +6089,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub()
 {
     return pStub != 0;
 }
@@ -6098,7 +6098,7 @@ bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasSt
 // @f4 0x14143c050  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_HasStub_TESFaction {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_HasStub_TESFaction();
 
@@ -6108,7 +6108,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_HasStub_TESFaction()
+bool NativeFunction0::BSScript_NativeFunction0_HasStub_TESFaction()
 {
     return pStub != 0;
 }
@@ -6117,7 +6117,7 @@ bool TESFile::BSScript_NativeFunction0_HasStub_TESFaction()
 // @f4 0x14143c060  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub();
 
@@ -6127,7 +6127,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub()
 {
     return pStub != 0;
 }
@@ -6136,7 +6136,7 @@ bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_Has
 // @f4 0x14143c070  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub();
 
@@ -6146,7 +6146,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub()
 {
     return pStub != 0;
 }
@@ -6170,7 +6170,7 @@ bool BSScript_NativeFunction0_HasStub_GameScript_RefrOrInventoryObj(BSScript_Nat
 // @f4 0x14143c090  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub();
 
@@ -6180,7 +6180,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub()
 {
     return pStub != 0;
 }
@@ -6204,7 +6204,7 @@ bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_bool_HasStub(BSScrip
 // @f4 0x14143c0b0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_int_HasStub();
 
@@ -6214,7 +6214,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
 {
     return pStub != 0;
 }
@@ -6223,7 +6223,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
 // @f4 0x14143c0c0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub();
 
@@ -6233,7 +6233,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -6242,7 +6242,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
 // @f4 0x14143c0d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_float_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_float_HasStub();
 
@@ -6252,7 +6252,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectREFR_float_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectREFR_float_HasStub()
 {
     return pStub != 0;
 }
@@ -6974,7 +6974,7 @@ bool BSScript_NativeFunction2_HasStub_TESNPC(BSScript_NativeFunction2* self)
 // @f4 0x14143c3e0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod();
 
@@ -6984,7 +6984,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod()
 {
     return pStub != 0;
 }
@@ -7068,7 +7068,7 @@ bool BSScript_NativeFunction2_HasStub_Actor_BGSKeyword(BSScript_NativeFunction2*
 // @f4 0x14143c440  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint();
 
@@ -7078,7 +7078,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint()
 {
     return pStub != 0;
 }
@@ -7312,7 +7312,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_void_ActorValueInfo_float_HasStub(BS
 // @f4 0x14143c540  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub();
 
@@ -7322,7 +7322,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub()
 {
     return pStub != 0;
 }
@@ -7376,7 +7376,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool_HasStub(BSScr
 // @f4 0x14143c580  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub();
 
@@ -7386,7 +7386,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub()
+bool NativeFunction2::BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub()
 {
     return pStub != 0;
 }
@@ -7410,7 +7410,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_HasStub(BS
 // @f4 0x14143c5a0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESObjectREFR_bool {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_TESObjectREFR_bool();
 
@@ -7420,7 +7420,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_TESObjectREFR_bool()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESObjectREFR_bool()
 {
     return pStub != 0;
 }
@@ -7459,7 +7459,7 @@ bool BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_float(BSScri
 // @f4 0x14143c5d0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString {
 class BSFile;
-class TESFile {
+class NativeFunction3 {
 public:
     bool BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString();
 
@@ -7469,7 +7469,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString()
+bool NativeFunction3::BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString()
 {
     return pStub != 0;
 }
@@ -7523,7 +7523,7 @@ bool BSScript_NativeFunction3_HasStub_BSFixedString_float(BSScript_NativeFunctio
 // @f4 0x14143c610  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
 class BSFile;
-class TESFile {
+class NativeFunction3 {
 public:
     bool BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2();
 
@@ -7533,7 +7533,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2()
+bool NativeFunction3::BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2()
 {
     return pStub != 0;
 }
@@ -7602,7 +7602,7 @@ bool BSScript_NativeFunction4_HasStub_TESObjectREFR_float_bool(BSScript_NativeFu
 // @f4 0x14143c660  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction4_HasStub_BGSKeyword {
 class BSFile;
-class TESFile {
+class NativeFunction4 {
 public:
     bool IsValid();
 
@@ -7612,7 +7612,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::IsValid()
+bool NativeFunction4::IsValid()
 {
     return pStub != 0;
 }
@@ -7621,7 +7621,7 @@ bool TESFile::IsValid()
 // @f4 0x14143c670  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction4_HasStub_TESTopic {
 class BSFile;
-class TESFile {
+class NativeFunction4 {
 public:
     bool BSScript_NativeFunction4_HasStub_TESTopic();
 
@@ -7631,7 +7631,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction4_HasStub_TESTopic()
+bool NativeFunction4::BSScript_NativeFunction4_HasStub_TESTopic()
 {
     return pStub != 0;
 }
@@ -14648,12 +14648,13 @@ void BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BSFixedStri
 
 // @f4 0x141440c40  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_3 {
+struct TypeInfo;
 struct Stack;
 struct VirtualMachine;
 struct BoundObject;
 
-struct ScriptVariable {
-    uint64_t type;
+struct Variable {
+    uint64_t VarType;
     union {
         uint64_t payload;
         int32_t integer;
@@ -14672,21 +14673,21 @@ struct BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool {
     uint64_t metadata[10];
     NativeCallback pStub;
 
-    bool BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(ScriptVariable* self, VirtualMachine* vm, uint32_t stackId,
-                       ScriptVariable* result, StackFrame* frame);
+    bool BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(Variable* self, VirtualMachine* vm, uint32_t stackId,
+                       Variable* result, StackFrame* frame);
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(Stack*, StackFrame*);
-ScriptVariable* BSScript_Stack_GetStackFrameVariable(Stack*, StackFrame*, uint32_t argument, uint32_t page);
-uint32_t BSScript_TypeInfo_GetRawType(ScriptVariable*);
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3(ScriptVariable* self, NativeCallback callback, int32_t count, bool enabled,
-                   VirtualMachine* vm, uint32_t stackId, ScriptVariable* result);
+Variable* BSScript_Stack_GetStackFrameVariable(Stack*, StackFrame*, uint32_t argument, uint32_t page);
+uint32_t BSScript_TypeInfo_GetRawType(TypeInfo*);
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_3(Variable* self, NativeCallback callback, int32_t count, bool enabled,
+                   VirtualMachine* vm, uint32_t stackId, Variable* result);
 
 inline int32_t ReadCountArgument(StackFrame* frame, uint32_t page)
 {
     if (frame->uiSize > 0) {
-        ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 0, page);
-        if (BSScript_TypeInfo_GetRawType(value) == 3)
+        Variable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 0, page);
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<TypeInfo*>(value)) == 3)
             return value->integer < 0 ? 0 : value->integer;
     }
     return 0;
@@ -14695,21 +14696,21 @@ inline int32_t ReadCountArgument(StackFrame* frame, uint32_t page)
 inline bool ReadEnabledArgument(StackFrame* frame, uint32_t page)
 {
     if (frame->uiSize > 1) {
-        ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 1, page);
-        if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::BOOL)
+        Variable* value = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 1, page);
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<TypeInfo*>(value)) == BSScript::TypeInfo_RawType::BOOL)
             return value->payload != 0;
     }
     return false;
 }
 
-bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool::BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(ScriptVariable* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
-                                   ScriptVariable* arRetVal, StackFrame* arStackFrame)
+bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool::BSScript_NativeFunction2_MarshallAndDispatch_TESObjectREFR_bool_BGSTESObjectREFRBindings_2(Variable* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
+                                   Variable* arRetVal, StackFrame* arStackFrame)
 {
     const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     unsigned int p1;
     if (arStackFrame->uiSize > 0) {
-        ScriptVariable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
-        if (BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::INT) {
+        Variable* value = BSScript_Stack_GetStackFrameVariable(arStackFrame->rkParent, arStackFrame, 0, uipageHint);
+        if (BSScript_TypeInfo_GetRawType(reinterpret_cast<TypeInfo*>(value)) == BSScript::TypeInfo_RawType::INT) {
             p1 = value->integer < 0 ? 0 : value->integer;
         } else {
             p1 = 0;

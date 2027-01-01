@@ -108,19 +108,19 @@ DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self, const 
 
 // @f4 0x141c73720  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:29
 namespace ns_NiPSysGravityStrengthCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysGravityStrengthCtlr.  src: RTTI
 extern const void* const NiPSysGravityStrengthCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysGravityStrengthCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysGravityStrengthCtlr_ctor();
+    NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysGravityStrengthCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysGravityStrengthCtlr_ctor()
+// src: RTTI - NiPSysGravityStrengthCtlr constructor.
+NiPSysGravityStrengthCtlr* NiPSysGravityStrengthCtlr::NiPSysGravityStrengthCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysGravityStrengthCtlr_vftable;

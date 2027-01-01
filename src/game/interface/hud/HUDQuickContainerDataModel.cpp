@@ -10371,18 +10371,18 @@ void BSTCachedCalculation_lambda_b5a70c2f_dtor(OptionalStringRecord* optional)
 
 // @f4 0x140a9cba0
 namespace ns_BSTCachedCalculation_lambda_db61711d_dtor {
-class NiAVObject {
+class BSTCachedCalculation {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedStringCS_dtor(NiAVObject* object);
+void BSFixedStringCS_dtor(BSFixedStringCS* self);
 
-void BSTCachedCalculation_lambda_db61711d_dtor(NiAVObject* apArg1)
+void BSTCachedCalculation_lambda_db61711d_dtor(BSTCachedCalculation* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedStringCS_dtor(apArg1);
+        BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

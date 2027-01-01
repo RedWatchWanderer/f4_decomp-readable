@@ -7071,18 +7071,18 @@ void NiCamera::ResetCamera()
 
 // @f4 0x140a593f0
 namespace ns_BSTValueEvent_HUDEnemyHealthDisplayData_dtor {
-class NiAVObject {
+class BSTValueEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEvent_HUDEnemyHealthDisplayData_dtor(NiAVObject* apArg1)
+void BSTValueEvent_HUDEnemyHealthDisplayData_dtor(BSTValueEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -7928,18 +7928,18 @@ void LocalEventSource::BSTGlobalEvent_EventSource_VATSForcedEnemyHealthPercentEv
 
 // @f4 0x140a59c20
 namespace ns_HUDEnemyHealthDisplayEvent_dtor {
-class NiAVObject {
+class HUDEnemyHealthDisplayEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void HUDEnemyHealthDisplayEvent_dtor(NiAVObject* apArg1)
+void HUDEnemyHealthDisplayEvent_dtor(HUDEnemyHealthDisplayEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }

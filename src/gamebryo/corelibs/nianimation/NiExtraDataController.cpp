@@ -424,7 +424,7 @@ struct NiTimeController
     float weightedLastTime;
     float scaledTime;
     bool updateScaledTime;
-    NiObjectNET* target;
+    NiStream* target;
     NiTimeController* next;
 };
 
@@ -434,18 +434,18 @@ struct NiFloatExtraDataController : NiTimeController
     BSFixedString m_kExtraDataName;
     NiExtraData* m_spExtraData;
 
-    void NiExtraDataController_PostLinkObject(NiObjectNET* object);
+    void NiExtraDataController_PostLinkObject(NiStream* kStream);
 };
 
-void NiObject_PostLinkObject(NiTimeController* controller, NiObjectNET* object);
+void NiObject_PostLinkObject(NiTimeController* controller, NiStream* object);
 NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* object, const BSFixedString* name);
 
-void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiObjectNET* kStream)
+void NiFloatExtraDataController::NiExtraDataController_PostLinkObject(NiStream* kStream)
 {
     NiObject_PostLinkObject(this, kStream);
     if (target)
     {
-        NiExtraData* replacement = NiObjectNET_GetExtraData(target, &m_kExtraDataName);
+        NiExtraData* replacement = NiObjectNET_GetExtraData(reinterpret_cast<NiObjectNET*>(target), &m_kExtraDataName);
         NiExtraData* previous = m_spExtraData;
         if (previous != replacement)
         {

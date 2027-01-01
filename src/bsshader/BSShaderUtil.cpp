@@ -5685,7 +5685,7 @@ NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return this + 0xac; }
 
 // @f4 0x142824cd0  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSShaderUtil {
-class NiAVObject {
+class BSTObjectArena {
 public:
     bool IsHidden();
 
@@ -5694,7 +5694,7 @@ public:
     uint32_t Size;
 };
 
-bool NiAVObject::IsHidden()
+bool BSTObjectArena::IsHidden()
 {
     return Size == 0;
 }

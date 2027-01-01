@@ -6261,13 +6261,13 @@ void LoadProcess::GetResourceHandle(void* phandle, Scaleform_GFx_ResourceId* rid
 
 // @f4 0x142136150  Scaleform/gfx/GFx_ShapeSwf.h:120
 namespace ns_Scaleform_GFx_ShapeDataBase_GetStartingPos {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class ShapeDataBase {
 public:
     virtual int Scaleform_GFx_ShapeDataBase_GetStartingPos();
 };
 
-int BGSActionData::Scaleform_GFx_ShapeDataBase_GetStartingPos() {
+int ShapeDataBase::Scaleform_GFx_ShapeDataBase_GetStartingPos() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_GetStartingPos
@@ -9157,13 +9157,13 @@ void Scaleform_GFx_PlaceObject2Taga_Unpack(void* apArg1, void* apArg2)
 
 // @f4 0x142137420  Scaleform/gfx/GFx_MovieDef.h:1766
 namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class GFxPlaceObjectBase {
 public:
     virtual int Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers();
 };
 
-int BGSActionData::Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers() {
+int GFxPlaceObjectBase::Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers

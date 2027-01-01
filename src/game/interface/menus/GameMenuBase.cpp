@@ -536,18 +536,18 @@ void BSGFxShaderFXTargetPtrArray::BSTArray_BSGFxShaderFXTarget_BSTArrayHeapAlloc
 
 // @f4 0x140b32db0  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDModeType_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDModeType_dtor(NiAVObject* apArg1)
+void BSTOptional_HUDModeType_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -643,18 +643,18 @@ template void BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator>::Clear(bool)
 
 // @f4 0x140b32f50  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDModeType_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDModeType_ClearValue(NiAVObject* apArg1)
+void BSTOptional_HUDModeType_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

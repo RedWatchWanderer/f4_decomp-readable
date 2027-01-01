@@ -472,19 +472,19 @@ template BSTScatterTableEntry<BSFixedString, char const*, BSTScatterTableDefault
 
 // @f4 0x141bc13e0  gamebryo/corelibs/nimain/NiAVObjectPalette.h:31
 namespace ns_NiAVObjectPalette_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiAVObjectPalette.  src: RTTI
 extern const void* const NiAVObjectPalette_vftable[];
 
-struct CombatInventoryItem {
+struct NiAVObjectPalette {
     const void* const* vftable;
 
-    CombatInventoryItem* NiAVObjectPalette_ctor();
+    NiAVObjectPalette* NiAVObjectPalette_ctor();
 };
 // Base class constructor.
-void NiObject_ctor(CombatInventoryItem* item);
+void NiObject_ctor(NiAVObjectPalette* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiAVObjectPalette_ctor()
+// src: RTTI - NiAVObjectPalette constructor.
+NiAVObjectPalette* NiAVObjectPalette::NiAVObjectPalette_ctor()
 {
     NiObject_ctor(this);
     vftable = NiAVObjectPalette_vftable;

@@ -5244,6 +5244,7 @@ void* hkAllocateStack_hkMxVector_4(int n)
 
 // @f4 0x141821900  Havok/common/base/memory/router/hkMemoryRouter.h:383
 namespace ns_hkDeallocateStack_VertexInfo {
+struct VertexInfo;
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* self, void* p, int numBytes);
 
 
@@ -5253,7 +5254,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 
 
 // src: PC_PDB_2019 0x141821900
-void hkDeallocateStack_VertexInfo(hkbGeneratorOutput* ptr, int n) {
+void hkDeallocateStack_VertexInfo(VertexInfo* ptr, int n) {
     int bytes = (n * 48 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     stack->fastBlockFree(ptr, bytes);

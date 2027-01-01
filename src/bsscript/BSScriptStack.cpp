@@ -3213,7 +3213,7 @@ void* std_Func_impl_Get_lambda_95c1f664(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_95c1f664
 
 // @f4 0x142709cf0  VC/functional:516
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_TypeInfo();
 
@@ -3222,7 +3222,7 @@ public:
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_TypeInfo()
+bool std___Func_class::std_Func_class_Local_TypeInfo()
 {
     return _Impl == this;
 }

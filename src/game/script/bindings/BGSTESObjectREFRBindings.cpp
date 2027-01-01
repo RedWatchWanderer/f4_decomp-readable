@@ -6772,7 +6772,7 @@ namespace GameScript
 namespace ns_GameScript_mem_ObjectReference_GetAnimationVariableFloat {
 int FormatTextBuffer(char* buffer, size_t bufferSize, const char* format, ...);
 
-class TESForm;
+class BSFixedString;
 
 // Value lookup interface; slot 19 reads a form's value.
 class IAnimationGraphManagerHolder
@@ -6797,7 +6797,7 @@ public:
     virtual void Function016();
     virtual void Function017();
     virtual void Function018();
-    virtual bool GetGraphVariableImpl(TESForm* form, float* value);
+    virtual bool GetGraphVariableImpl(BSFixedString* form, float* value);
 };
 
 // Object that owns a value provider at 0x48 and reports errors.
@@ -6810,11 +6810,11 @@ struct ValueOwner
 struct ErrorSource;
 
 
-const char* BSFixedString_QString(TESForm* form);
+const char* BSFixedString_QString(BSFixedString* self);
 void GameScript_LogFormError_TESForm(ValueOwner* owner, const char* message, ErrorSource* source, uint32_t line, int severity);
 
 // Reads a form's value from the owner, reporting an error naming the form when it has none.
-float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* owner, TESForm* arg1)
+float GameScript_mem_ObjectReference_GetAnimationVariableFloat(ErrorSource* apVM, uint32_t auiStackID, ValueOwner* owner, BSFixedString* arg1)
 {
     float fret = 0.0f;
     if (!owner->provider.GetGraphVariableImpl(arg1, &fret))
@@ -11262,7 +11262,7 @@ public:
 	T* pPtr;
 };
 
-class IStorage
+class BSStorage
 {
 public:
 	virtual void QueryInterface();
@@ -11290,12 +11290,12 @@ struct GlobalData
 
 extern GlobalData* BSTSingletonSDMBase_pinstanceS_GameVM;
 
-bool GameScript_LoadObjectReferenceHandle(IStorage* a_storage, void* a_target, void* a_context);
+bool GameScript_LoadObjectReferenceHandle(BSStorage* a_storage, void* a_target, void* a_context);
 
 class SetMotionTypeFunctor
 {
 public:
-	bool GameScript_SetMotionTypeFunctor_LoadImpl(IStorage* a_storage, void* a_unused, void* a_context);
+	bool GameScript_SetMotionTypeFunctor_LoadImpl(BSStorage* a_storage, void* a_unused, void* a_context);
 
 	uint8_t                         unk00[0x10];
 	uint32_t                        unk10;  // 10
@@ -11304,7 +11304,7 @@ public:
 	bool                            bAllowActivate;  // 20
 };
 
-bool SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_LoadImpl(IStorage* aStorage, void*, void* arDataValid)
+bool SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_LoadImpl(BSStorage* aStorage, void*, void* arDataValid)
 {
 	uint8_t tempValue = 0;
 	bool ok = GameScript_LoadObjectReferenceHandle(aStorage, &unk10, arDataValid) && aStorage->ReadValue(tempValue);

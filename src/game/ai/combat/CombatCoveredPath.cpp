@@ -6171,7 +6171,7 @@ VtableObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyStandard(VtableObje
 
 // @f4 0x1408b2b40  game/ai/combat/CombatPath.h:256
 namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone {
-struct CombatController;
+struct Actor;
 struct CombatPathContext;
 
 struct CoverReference
@@ -6235,10 +6235,10 @@ struct CombatCoveredPath
 };
 
 extern const char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestCovered;
-void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatCoveredPath* path, CombatController* controller,
+void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatCoveredPath* path, Actor* apActor,
                    CombatPathContext* context);
 
-CombatCoveredPath* CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(CombatCoveredPath* path, CombatController* apActor,
+CombatCoveredPath* CombatPathT_ctor_CombatSharedPathT_CombatPathRequestCovered_CombatPathDestinationNone(CombatCoveredPath* path, Actor* apActor,
                                 const CombatPathRequestCovered* arRequest,
                                 const CombatPathDestinationNone* arDestination,
                                 CombatPathContext* aParameters)

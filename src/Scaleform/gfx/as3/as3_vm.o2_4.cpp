@@ -414,26 +414,26 @@ void Scaleform_Memory_GetHeapByAddress(void* p)
 
 // @f4 0x1420a7060  Scaleform/gfx/GFx_DisplayObjContainer.h:101
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitArea {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjContainer {
 public:
     virtual int Scaleform_GFx_DisplayObjContainer_GetHitArea();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjContainer_GetHitArea() {
+int DisplayObjContainer::Scaleform_GFx_DisplayObjContainer_GetHitArea() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitArea
 
 // @f4 0x1420a7070  Scaleform/gfx/GFx_DisplayObjContainer.h:102
 namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjContainer {
 public:
     virtual int Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder() {
+int DisplayObjContainer::Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_GetHitAreaHolder
@@ -928,13 +928,13 @@ void* VM::GetITraitsVoid()
 
 // @f4 0x1420a71c0  Scaleform/gfx/as3/as3_vm.cpp:1195
 namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXML {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XMLSupport {
 public:
     virtual int Scaleform_GFx_AS3_XMLSupport_GetITraitsXML();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_XMLSupport_GetITraitsXML() {
+int XMLSupport::Scaleform_GFx_AS3_XMLSupport_GetITraitsXML() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXML
@@ -965,13 +965,13 @@ void* Scaleform_GFx_AS3_XMLSupportImpl_GetITraitsXML(XMLSupportImpl* apArg1)
 
 // @f4 0x1420a71e0  Scaleform/gfx/as3/as3_vm.cpp:1205
 namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class XMLSupport {
 public:
     virtual int Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList();
 };
 
-int BGSActionData::Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList() {
+int XMLSupport::Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_XMLSupport_GetITraitsXMLList
@@ -2787,13 +2787,13 @@ int Scaleform_GFx_AS3_FrameCounter_GetLoadingFrame()
 
 // @f4 0x1420a7d80  Scaleform/gfx/GFx_InteractiveObject.h:394
 namespace ns_Scaleform_GFx_InteractiveObject_GetLoadingFrame {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class InteractiveObject {
 public:
     virtual int Scaleform_GFx_InteractiveObject_GetLoadingFrame();
 };
 
-int BGSActionData::Scaleform_GFx_InteractiveObject_GetLoadingFrame() {
+int InteractiveObject::Scaleform_GFx_InteractiveObject_GetLoadingFrame() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_InteractiveObject_GetLoadingFrame
@@ -6871,13 +6871,13 @@ void* Scaleform_GFx_AS3_VM_GetRegisteredClassTraits(VM* object, Key* mn, VMAppDo
 
 // @f4 0x1420ab910  Scaleform/gfx/GFx_DisplayObject.h:552
 namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderContainer {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class DisplayObjectBase {
 public:
     virtual int Scaleform_GFx_DisplayObjectBase_GetRenderContainer();
 };
 
-int BGSActionData::Scaleform_GFx_DisplayObjectBase_GetRenderContainer() {
+int DisplayObjectBase::Scaleform_GFx_DisplayObjectBase_GetRenderContainer() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetRenderContainer
@@ -7218,13 +7218,13 @@ Scaleform::GFx::MovieDefImpl* Scaleform_GFx_DisplayObjectBase_GetResourceMovieDe
 
 // @f4 0x1420abb30  Scaleform/gfx/GFx_Resource.h:460
 namespace ns_Scaleform_GFx_Resource_GetResourceReport {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Resource {
 public:
     virtual int Scaleform_GFx_Resource_GetResourceReport();
 };
 
-int BGSActionData::Scaleform_GFx_Resource_GetResourceReport() {
+int Resource::Scaleform_GFx_Resource_GetResourceReport() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Resource_GetResourceReport
@@ -7263,13 +7263,13 @@ unsigned int Scaleform_GFx_ImageResource_GetResourceTypeCode(const FlagsOwner* o
 
 // @f4 0x1420abb70  Scaleform/gfx/GFx_Resource.h:458
 namespace ns_Scaleform_GFx_Resource_GetResourceTypeCode {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class Resource {
 public:
     virtual int Scaleform_GFx_Resource_GetResourceTypeCode();
 };
 
-int BGSActionData::Scaleform_GFx_Resource_GetResourceTypeCode() {
+int Resource::Scaleform_GFx_Resource_GetResourceTypeCode() {
     return 0;
 }
 }   // namespace ns_Scaleform_GFx_Resource_GetResourceTypeCode

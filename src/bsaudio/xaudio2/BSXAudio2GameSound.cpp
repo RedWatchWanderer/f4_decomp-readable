@@ -2716,13 +2716,13 @@ int BSXAudio2DataSrc::QDPDSPacketCount() { return RiffData_uiDPDSPackets; }
 // @f4 0x141b003e0  bsaudio/BSGameSound.h:145
 namespace ns_BSGameSound_QDebugIDCString {
 
-class BGSProcedureRangeExecState
+class BSGameSound
 {
 public:
     const char* BSGameSound_QDebugIDCString() const;
 };
 
-const char* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
+const char* BSGameSound::BSGameSound_QDebugIDCString() const
 {
     return "";
 }

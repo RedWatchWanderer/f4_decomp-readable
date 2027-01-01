@@ -2028,13 +2028,13 @@ void * Object20::Scaleform_Render_RenderBuffer_GetRenderTargetData()
 
 // @f4 0x14204ede0  Scaleform/src/render/Render_Image.h:1136
 namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// `anonymous namespace'::BSScaleformTextureManager virtual slot 2: returns zero.
+class TextureManager {
 public:
     virtual int Scaleform_Render_TextureManager_GetTextureFormatSupport();
 };
 
-int BGSActionData::Scaleform_Render_TextureManager_GetTextureFormatSupport() {
+int TextureManager::Scaleform_Render_TextureManager_GetTextureFormatSupport() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureManager_GetTextureFormatSupport

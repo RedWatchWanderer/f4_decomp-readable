@@ -215,19 +215,19 @@ void NiBlendTransformInterpolator_CreateCloneInPlace(void)
 
 // @f4 0x141c248e0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:35
 namespace ns_NiBlendTransformInterpolator_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiBlendTransformInterpolator.  src: RTTI
 extern const void* const NiBlendTransformInterpolator_vftable[];
 
-struct CombatInventoryItem {
+struct NiBlendTransformInterpolator {
     const void* const* vftable;
 
-    CombatInventoryItem* NiBlendTransformInterpolator_ctor();
+    NiBlendTransformInterpolator* NiBlendTransformInterpolator_ctor();
 };
 // Base class constructor.
-void NiBlendInterpolator_ctor(CombatInventoryItem* item);
+void NiBlendInterpolator_ctor(NiBlendTransformInterpolator* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiBlendTransformInterpolator_ctor()
+// src: RTTI - NiBlendTransformInterpolator constructor.
+NiBlendTransformInterpolator* NiBlendTransformInterpolator::NiBlendTransformInterpolator_ctor()
 {
     NiBlendInterpolator_ctor(this);
     vftable = NiBlendTransformInterpolator_vftable;

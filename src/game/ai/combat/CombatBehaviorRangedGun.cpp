@@ -5111,16 +5111,16 @@ VtableObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor(VtableObje
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunFire_ctor
 
 // @f4 0x140895410
-struct CombatBehaviorNode {
+struct CombatBehaviorTreeNodeObject {
     const void* const* dispatch;
 };
 
 extern "C" {
     extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_vftable[];
-    void CombatBehaviorTreeNode_ctor(CombatBehaviorNode*);
+    void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject*);
 }
 
-CombatBehaviorNode* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_ctor(CombatBehaviorNode* node)
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_ctor(CombatBehaviorTreeNodeObject* node)
 {
     CombatBehaviorTreeNode_ctor(node);
     node->dispatch = CombatBehaviorTreeNodeObject_CombatBehaviorGunFireCharge_vftable;

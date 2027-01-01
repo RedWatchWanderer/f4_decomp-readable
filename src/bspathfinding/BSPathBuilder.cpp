@@ -3002,22 +3002,22 @@ bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(const BSFastNavmes
 
 // @f4 0x142529530  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NodeData {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_NodeData(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_NodeData(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_NodeData(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -3077,22 +3077,22 @@ template void BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArray
 
 // @f4 0x142529600  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_WaveSettings {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_WaveSettings(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_WaveSettings(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_WaveSettings(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

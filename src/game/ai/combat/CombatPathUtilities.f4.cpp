@@ -3070,10 +3070,10 @@ CombatPathDestinationRefs::CombatPathDestinationRefs(const CombatPathDestination
 
 // @f4 0x14120e210  game/ai/combat/CombatPathingRequest.h:197
 namespace ns_CombatPathingRequestAdapter_ctor_BSPathingRequest {
-class NiRefObject {
+class BSPathingRequest {
 public:
-    virtual ~NiRefObject();
-    volatile long refCount;
+    virtual ~BSPathingRequest();
+    volatile long uiRefCount;
 };
 
 template <class T>
@@ -3081,7 +3081,7 @@ struct NiPointer {
     __forceinline NiPointer() : pPtr(0) {}
     __forceinline NiPointer& operator=(T* other) {
         if (other) {
-            _InterlockedIncrement(&other->refCount);
+            _InterlockedIncrement(&other->uiRefCount);
         }
         T* old = pPtr;
         if (old != other) {
@@ -3089,7 +3089,7 @@ struct NiPointer {
             other = old;
         }
         if (other) {
-            if (_InterlockedDecrement(&other->refCount) == 0) {
+            if (_InterlockedDecrement(&other->uiRefCount) == 0) {
                 delete other;
             }
         }
@@ -3098,7 +3098,7 @@ struct NiPointer {
     T* pPtr;
 };
 
-void BSPathingRequest_CopyTo(NiRefObject* request, void* adapter);
+void BSPathingRequest_CopyTo(BSPathingRequest* request, void* adapter);
 
 class __declspec(novtable) PathingRequestAdapter {
 public:
@@ -3113,13 +3113,13 @@ public:
 
 class CombatPathingRequestAdapter : public PathingRequestAdapter {
 public:
-    CombatPathingRequestAdapter(NiRefObject* request);
+    CombatPathingRequestAdapter(BSPathingRequest* request);
     virtual ~CombatPathingRequestAdapter();
 
-    NiPointer<NiRefObject> request;
+    NiPointer<BSPathingRequest> request;
 };
 
-CombatPathingRequestAdapter::CombatPathingRequestAdapter(NiRefObject* apRequest) {
+CombatPathingRequestAdapter::CombatPathingRequestAdapter(BSPathingRequest* apRequest) {
     this->request = apRequest;
     BSPathingRequest_CopyTo(this->request.pPtr, this);
 }

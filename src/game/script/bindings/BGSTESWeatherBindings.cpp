@@ -2195,7 +2195,7 @@ struct ScriptObjectPtr
 };
 
 // Script variable: raw type at +0, value at +8.
-struct ScriptVariable
+struct Variable
 {
     uint32_t BSScript_TypeInfo_GetRawType() const;
     const ScriptObjectPtr& BSScript_Variable_AsObjectReference() const;
@@ -2214,7 +2214,7 @@ public:
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // True when the variable holds a script object bound to a form of type 0x39.
-bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
+bool BSScript_TypeTraits_TESWeather_TypeMatches(const Variable* akVar, BSScript::IVirtualMachine&)
 {
     ScriptObject* object = 0;
     bool valid = akVar->IsObject();

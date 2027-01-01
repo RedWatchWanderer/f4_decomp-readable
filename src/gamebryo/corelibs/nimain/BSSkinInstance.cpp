@@ -3071,13 +3071,13 @@ namespace ns_BSSkin_BoneData_GetRTTI {
 class NiRTTI;
 extern char BSSkin_BoneData_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BoneData
 {
 public:
     const void* BSSkin_BoneData_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSkin_BoneData_GetRTTI() const
+const void* BoneData::BSSkin_BoneData_GetRTTI() const
 {
     return &BSSkin_BoneData_ms_RTTI;
 }
@@ -3088,13 +3088,13 @@ namespace ns_BSSkin_Instance_GetRTTI {
 class NiRTTI;
 extern char BSSkin_Instance_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class Instance
 {
 public:
     const void* BSSkin_Instance_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSkin_Instance_GetRTTI() const
+const void* Instance::BSSkin_Instance_GetRTTI() const
 {
     return &BSSkin_Instance_ms_RTTI;
 }

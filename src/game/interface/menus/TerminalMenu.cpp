@@ -6432,13 +6432,13 @@ uint32_t HackingGame_GetStarted()
 namespace ns_TerminalRunResultsCallback_GetType {
 extern char TerminalRunResultsCallback_sCallbackTypeC;
 
-class BGSProcedureRangeExecState
+class TerminalRunResultsCallback
 {
 public:
     const void* TerminalRunResultsCallback_GetType() const;
 };
 
-const void* BGSProcedureRangeExecState::TerminalRunResultsCallback_GetType() const
+const void* TerminalRunResultsCallback::TerminalRunResultsCallback_GetType() const
 {
     return &TerminalRunResultsCallback_sCallbackTypeC;
 }

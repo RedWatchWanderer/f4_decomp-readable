@@ -219,19 +219,19 @@ extern "C" BSPSysSubTexModifier* BSPSysSubTexModifier_ctor_char(BSPSysSubTexModi
 
 // @f4 0x141cfe0d0  bsmain/BSPSysSubTexModifier.cpp:43
 namespace ns_BSPSysSubTexModifier_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSPSysSubTexModifier.  src: RTTI
 extern const void* const BSPSysSubTexModifier_vftable[];
 
-struct CombatInventoryItem {
+struct BSPSysSubTexModifier {
     const void* const* vftable;
 
-    CombatInventoryItem* BSPSysSubTexModifier_ctor();
+    BSPSysSubTexModifier* BSPSysSubTexModifier_ctor();
 };
 // Base class constructor.
-void NiPSysModifier_ctor(CombatInventoryItem* item);
+void NiPSysModifier_ctor(BSPSysSubTexModifier* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPSysSubTexModifier_ctor()
+// src: RTTI - BSPSysSubTexModifier constructor.
+BSPSysSubTexModifier* BSPSysSubTexModifier::BSPSysSubTexModifier_ctor()
 {
     NiPSysModifier_ctor(this);
     vftable = BSPSysSubTexModifier_vftable;

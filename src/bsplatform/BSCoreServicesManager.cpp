@@ -2192,7 +2192,7 @@ void std_Func_impl_Do_call_lambda_d63480f7(Captures* captures, const int* code, 
 }
 
 // @f4 0x1425dd990  VC/functional:516
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSExternalServerStatusInfo();
 
@@ -2201,7 +2201,7 @@ public:
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSExternalServerStatusInfo()
+bool std___Func_class::std_Func_class_Empty_BSExternalServerStatusInfo()
 {
     return _Impl == 0;
 }

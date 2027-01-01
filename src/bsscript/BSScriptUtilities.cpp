@@ -3566,13 +3566,13 @@ int BSScript_Internal_NativeFunctionStub_Call(NativeFunctionStub* aThis, Stack*&
 namespace ns_BSScript_Internal_NativeFunctionStub_GetSourceFilename {
 extern char sNativeFileNameC;
 
-class BGSProcedureRangeExecState
+class NativeFunctionStub
 {
 public:
     const void* BSScript_Internal_NativeFunctionStub_GetSourceFilename() const;
 };
 
-const void* BGSProcedureRangeExecState::BSScript_Internal_NativeFunctionStub_GetSourceFilename() const
+const void* NativeFunctionStub::BSScript_Internal_NativeFunctionStub_GetSourceFilename() const
 {
     return &sNativeFileNameC;
 }

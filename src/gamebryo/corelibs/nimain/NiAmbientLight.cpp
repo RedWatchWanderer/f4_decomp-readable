@@ -154,19 +154,19 @@ NiAmbientLight* NiAmbientLight_CreateObject()
 
 // @f4 0x141bcfcc0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:23
 namespace ns_NiAmbientLight_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiAmbientLight.  src: RTTI
 extern const void* const NiAmbientLight_vftable[];
 
-struct CombatInventoryItem {
+struct NiAmbientLight {
     const void* const* vftable;
 
-    CombatInventoryItem* NiAmbientLight_ctor();
+    NiAmbientLight* NiAmbientLight_ctor();
 };
 // Base class constructor.
-void NiLight_ctor(CombatInventoryItem* item);
+void NiLight_ctor(NiAmbientLight* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiAmbientLight_ctor()
+// src: RTTI - NiAmbientLight constructor.
+NiAmbientLight* NiAmbientLight::NiAmbientLight_ctor()
 {
     NiLight_ctor(this);
     vftable = NiAmbientLight_vftable;

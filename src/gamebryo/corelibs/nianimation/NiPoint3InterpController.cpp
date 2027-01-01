@@ -341,19 +341,19 @@ NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(const NiPo
 }   // namespace ns_NiPoint3InterpController_CreateBlendInterpolator
 
 // @f4 0x141c56350  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:27
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPoint3InterpController.  src: RTTI
 extern const void* const NiPoint3InterpController_vftable[];
 
-struct CombatInventoryItem {
+struct NiPoint3InterpController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPoint3InterpController_ctor();
+    NiPoint3InterpController* NiPoint3InterpController_ctor();
 };
 // Base class constructor.
-void NiSingleInterpController_ctor(CombatInventoryItem* item);
+void NiSingleInterpController_ctor(NiPoint3InterpController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPoint3InterpController_ctor()
+// src: RTTI - NiPoint3InterpController constructor.
+NiPoint3InterpController* NiPoint3InterpController::NiPoint3InterpController_ctor()
 {
     NiSingleInterpController_ctor(this);
     vftable = NiPoint3InterpController_vftable;

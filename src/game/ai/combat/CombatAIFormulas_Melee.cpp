@@ -311,18 +311,17 @@ float Actor::CombatAIFormulas_CalcBlockThreatChance()
 
 // @f4 0x14123e4e0  game/ai/combat/CombatAIFormulas_Melee.cpp:230
 namespace ns_CombatAIFormulas_CalcBlockStartDistance {
-struct CombatPath;
-struct CombatActor;
+struct Actor;
 
 extern const float fCombatBlockStartDistanceMax_uValue_str;
 extern const float fCombatBlockStartDistanceMin_uValue_str;
 
-float CombatAIFormulas_CalcDefensiveMult(CombatPath* path);
-bool CombatUtilities_IsActorUsingMagic(CombatActor* actor);
+float CombatAIFormulas_CalcDefensiveMult(Actor* apActor);
+bool CombatUtilities_IsActorUsingMagic(Actor* actor);
 float CombatAIFormulas_Interpolate(float score, float threshold, float scale);
-float CombatUtilities_CalculateMeleeAttackRange(CombatActor* actor, CombatPath* path);
+float CombatUtilities_CalculateMeleeAttackRange(Actor* actor, Actor* apTarget);
 
-float CombatAIFormulas_CalcBlockStartDistance(CombatPath* apActor, CombatActor* apTarget)
+float CombatAIFormulas_CalcBlockStartDistance(Actor* apActor, Actor* apTarget)
 {
     float fbaseMult = CombatAIFormulas_CalcDefensiveMult(apActor);
     if (CombatUtilities_IsActorUsingMagic(apTarget))

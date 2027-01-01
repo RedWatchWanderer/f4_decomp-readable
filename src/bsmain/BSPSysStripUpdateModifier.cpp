@@ -248,19 +248,19 @@ void BSPSysStripUpdateModifier::Initialize(NiPSysData* apData, uint16_t ausNewPa
 
 // @f4 0x141cfd970  bsmain/BSPSysStripUpdateModifier.cpp:36
 namespace ns_BSPSysStripUpdateModifier_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSPSysStripUpdateModifier.  src: RTTI
 extern const void* const BSPSysStripUpdateModifier_vftable[];
 
-struct CombatInventoryItem {
+struct BSPSysStripUpdateModifier {
     const void* const* vftable;
 
-    CombatInventoryItem* BSPSysStripUpdateModifier_ctor();
+    BSPSysStripUpdateModifier* BSPSysStripUpdateModifier_ctor();
 };
 // Base class constructor.
-void NiPSysModifier_ctor(CombatInventoryItem* item);
+void NiPSysModifier_ctor(BSPSysStripUpdateModifier* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSPSysStripUpdateModifier_ctor()
+// src: RTTI - BSPSysStripUpdateModifier constructor.
+BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::BSPSysStripUpdateModifier_ctor()
 {
     NiPSysModifier_ctor(this);
     vftable = BSPSysStripUpdateModifier_vftable;

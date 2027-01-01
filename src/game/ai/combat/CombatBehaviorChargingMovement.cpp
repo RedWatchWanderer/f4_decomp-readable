@@ -3902,7 +3902,7 @@ struct Actor
     NiRefObject handleRefObject;  // src: PDB 1.10.155
 };
 
-struct CombatBehaviorSideswipe
+struct CombatBehaviorSprintAway
 {
     char pad0[8];
     CombatPath* spPath;  // src: PDB 1.10.155
@@ -3934,9 +3934,9 @@ struct CombatState
 // Per-thread combat state slot.  // src: PDB 1.10.155
 extern __declspec(thread) CombatState* CombatBehaviorController_pCurrentThread;
 
-// CombatBehaviorSideswipe::ProcessEvent  // src: PDB 1.10.155
-// CombatBehaviorSprintAway::ProcessEvent in the 2019 PC symbols; placeholder name kept (this parameter type CombatBehaviorSideswipe* is not a stand-in)
-void CombatBehaviorSprintAway_ProcessEvent(CombatBehaviorSideswipe* self, const void* /*event*/)
+// CombatBehaviorSprintAway::ProcessEvent  // src: PDB 1.10.155
+// src: PDB 1.10.155 (the name)
+void CombatBehaviorSprintAway_ProcessEvent(CombatBehaviorSprintAway* self, const void* /*event*/)
 {
     ContactEvent* contact = CombatBehaviorController_pCurrentThread->holder->event;
     unsigned rawBits = contact->contactBits;

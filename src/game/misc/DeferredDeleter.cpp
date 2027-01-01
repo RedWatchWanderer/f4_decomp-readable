@@ -4294,19 +4294,19 @@ ConstructedObject* ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor(Constr
 }   // namespace ns_ReferenceHandleProcessPolicy_ReferenceQueuePolicy_ctor
 
 // @f4 0x140d28ab0  game/misc/DeferredDeleter.cpp:442
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of `anonymous namespace'::TempEffectProcessPolicy<`anonymous namespace'::TempEffectQueuePolicy>.  src: RTTI
 extern const void* const TempEffectProcessPolicy_TempEffectQueuePolicy_vftable[];
 
-struct CombatInventoryItem {
+struct TempEffectProcessPolicy {
     const void* const* vftable;
 
-    CombatInventoryItem* TempEffectProcessPolicy_TempEffectQueuePolicy_ctor();
+    TempEffectProcessPolicy* TempEffectProcessPolicy_TempEffectQueuePolicy_ctor();
 };
 // Base class constructor.
-void ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor(CombatInventoryItem* item);
+void ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor(TempEffectProcessPolicy* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::TempEffectProcessPolicy_TempEffectQueuePolicy_ctor()
+// src: RTTI - `anonymous namespace'::TempEffectProcessPolicy<`anonymous namespace'::TempEffectQueuePolicy> constructor.
+TempEffectProcessPolicy* TempEffectProcessPolicy::TempEffectProcessPolicy_TempEffectQueuePolicy_ctor()
 {
     ProcessQueuePolicyBase_TempEffectQueuePolicy_ctor(this);
     vftable = TempEffectProcessPolicy_TempEffectQueuePolicy_vftable;

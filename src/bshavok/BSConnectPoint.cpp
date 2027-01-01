@@ -5764,13 +5764,13 @@ namespace ns_BSConnectPoint_Children_GetRTTI {
 class NiRTTI;
 extern char BSConnectPoint_Children_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class Children
 {
 public:
     const void* BSConnectPoint_Children_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSConnectPoint_Children_GetRTTI() const
+const void* Children::BSConnectPoint_Children_GetRTTI() const
 {
     return &BSConnectPoint_Children_ms_RTTI;
 }
@@ -5781,13 +5781,13 @@ namespace ns_BSConnectPoint_Parents_GetRTTI {
 class NiRTTI;
 extern char BSConnectPoint_Parents_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class Parents
 {
 public:
     const void* BSConnectPoint_Parents_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSConnectPoint_Parents_GetRTTI() const
+const void* Parents::BSConnectPoint_Parents_GetRTTI() const
 {
     return &BSConnectPoint_Parents_ms_RTTI;
 }

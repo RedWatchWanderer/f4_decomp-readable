@@ -387,19 +387,19 @@ void NiFloatExtraDataController_CreateBlendInterpolator(void* object, uint32_t i
 
 // @f4 0x141c25ba0  gamebryo/corelibs/nianimation/NiFloatExtraDataController.cpp:34
 namespace ns_NiFloatExtraDataController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiFloatExtraDataController.  src: RTTI
 extern const void* const NiFloatExtraDataController_vftable[];
 
-struct CombatInventoryItem {
+struct NiFloatExtraDataController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiFloatExtraDataController_ctor();
+    NiFloatExtraDataController* NiFloatExtraDataController_ctor();
 };
 // Base class constructor.
-void NiExtraDataController_ctor(CombatInventoryItem* item);
+void NiExtraDataController_ctor(NiFloatExtraDataController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor()
+// src: RTTI - NiFloatExtraDataController constructor.
+NiFloatExtraDataController* NiFloatExtraDataController::NiFloatExtraDataController_ctor()
 {
     NiExtraDataController_ctor(this);
     vftable = NiFloatExtraDataController_vftable;

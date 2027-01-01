@@ -128,11 +128,11 @@ namespace ns_hkbnpSerializedRagdollInterface_setSkeleton {
 class hkbnpSerializedRagdollInterface
 {
 public:
-    virtual void setPoseWorldSpace(hkQsTransformf const* pose);
+    virtual void setPoseWorldSpace(hkaSkeleton const* pose);
 };
 
 // src: PC_PDB_2019 0x141734c70
-void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkQsTransformf const* pose)
+void hkbnpSerializedRagdollInterface::setPoseWorldSpace(hkaSkeleton const* pose)
 {
 }
 }   // namespace ns_hkbnpSerializedRagdollInterface_setSkeleton

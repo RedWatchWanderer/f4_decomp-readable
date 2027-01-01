@@ -807,13 +807,13 @@ template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformati
 namespace ns_AnimationSpeedInformationDBData_GetDBDataTypeImpl {
 extern char AnimationSpeedInformationDBDataNameSC;
 
-class BGSProcedureRangeExecState
+class AnimationSpeedInformationDBData
 {
 public:
     const void* AnimationSpeedInformationDBData_GetDBDataTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::AnimationSpeedInformationDBData_GetDBDataTypeImpl() const
+const void* AnimationSpeedInformationDBData::AnimationSpeedInformationDBData_GetDBDataTypeImpl() const
 {
     return &AnimationSpeedInformationDBDataNameSC;
 }

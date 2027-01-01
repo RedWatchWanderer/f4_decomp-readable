@@ -606,7 +606,8 @@ template bool NativeFunction0<TESPackage, const TESPackage*>::MarshallAndDispatc
 
 // @f4 0x141448bd0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches {
-struct ScriptVariable;
+struct TypeInfo;
+struct Variable;
 struct BSScript_Object;
 
 struct IObjectHandlePolicy
@@ -617,16 +618,16 @@ struct IObjectHandlePolicy
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
-uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint32_t BSScript_TypeInfo_GetRawType(const TypeInfo* value);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const Variable* value);
 uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
-inline bool IsScriptObject(const ScriptVariable* value)
+inline bool IsScriptObject(const Variable* value)
 {
-    return BSScript_TypeInfo_GetRawType(value) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
+    return BSScript_TypeInfo_GetRawType(reinterpret_cast<const TypeInfo*>(value)) == BSScript::TypeInfo_RawType::OBJECT ? true : false;
 }
 
-bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
+bool BSScript_TypeTraits_TESPackage_TypeMatches(const Variable* akVar, BSScript::IVirtualMachine&)
 {
     const bool bisObj = IsScriptObject(akVar);
     if (bisObj)

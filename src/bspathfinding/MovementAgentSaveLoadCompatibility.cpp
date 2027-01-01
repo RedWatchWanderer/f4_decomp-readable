@@ -441,19 +441,19 @@ ConstructedObject* MovementHandlerAgentAngleControllerLoadScrapper_ctor(Construc
 
 // @f4 0x14252fee0  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:65
 namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of `anonymous namespace'::MovementHandlerAgentLargeDeltaLoadScrapper.  src: RTTI
 extern const void* const MovementHandlerAgentLargeDeltaLoadScrapper_vftable[];
 
-struct CombatInventoryItem {
+struct MovementHandlerAgentLargeDeltaLoadScrapper {
     const void* const* vftable;
 
-    CombatInventoryItem* MovementHandlerAgentLargeDeltaLoadScrapper_ctor();
+    MovementHandlerAgentLargeDeltaLoadScrapper* MovementHandlerAgentLargeDeltaLoadScrapper_ctor();
 };
 // Base class constructor.
-void MovementAgent_ctor(CombatInventoryItem* item);
+void MovementAgent_ctor(MovementHandlerAgentLargeDeltaLoadScrapper* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::MovementHandlerAgentLargeDeltaLoadScrapper_ctor()
+// src: RTTI - `anonymous namespace'::MovementHandlerAgentLargeDeltaLoadScrapper constructor.
+MovementHandlerAgentLargeDeltaLoadScrapper* MovementHandlerAgentLargeDeltaLoadScrapper::MovementHandlerAgentLargeDeltaLoadScrapper_ctor()
 {
     MovementAgent_ctor(this);
     vftable = MovementHandlerAgentLargeDeltaLoadScrapper_vftable;
@@ -463,19 +463,19 @@ CombatInventoryItem* CombatInventoryItem::MovementHandlerAgentLargeDeltaLoadScra
 
 // @f4 0x14252ff10  bspathfinding/MovementAgentSaveLoadCompatibility.cpp:117
 namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of `anonymous namespace'::MovementHandlerAgentTranslationControllerLoadScrapper.  src: RTTI
 extern const void* const MovementHandlerAgentTranslationControllerLoadScrapper_vftable[];
 
-struct CombatInventoryItem {
+struct MovementHandlerAgentTranslationControllerLoadScrapper {
     const void* const* vftable;
 
-    CombatInventoryItem* MovementHandlerAgentTranslationControllerLoadScrapper_ctor();
+    MovementHandlerAgentTranslationControllerLoadScrapper* MovementHandlerAgentTranslationControllerLoadScrapper_ctor();
 };
 // Base class constructor.
-void MovementAgent_ctor(CombatInventoryItem* item);
+void MovementAgent_ctor(MovementHandlerAgentTranslationControllerLoadScrapper* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::MovementHandlerAgentTranslationControllerLoadScrapper_ctor()
+// src: RTTI - `anonymous namespace'::MovementHandlerAgentTranslationControllerLoadScrapper constructor.
+MovementHandlerAgentTranslationControllerLoadScrapper* MovementHandlerAgentTranslationControllerLoadScrapper::MovementHandlerAgentTranslationControllerLoadScrapper_ctor()
 {
     MovementAgent_ctor(this);
     vftable = MovementHandlerAgentTranslationControllerLoadScrapper_vftable;

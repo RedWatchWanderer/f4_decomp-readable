@@ -587,13 +587,13 @@ uint32_t BShkbHkxDB_ProjectDBData_EndInit(layout::BShkbHkxDB_ProjectDBData* self
 namespace ns_BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl {
 extern char ProjecthkxDBDataName;
 
-class BGSProcedureRangeExecState
+class ProjectDBData
 {
 public:
     const void* BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const;
 };
 
-const void* BGSProcedureRangeExecState::BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const
+const void* ProjectDBData::BShkbHkxDB_ProjectDBData_GetDBDataTypeImpl() const
 {
     return &ProjecthkxDBDataName;
 }
@@ -4873,12 +4873,12 @@ template void BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableKer
 namespace ns_BSTScatterTableKernel_DestructEntry_int {
 void BSFixedString_dtor(void*);
 
-class TESObjectREFR {
+class BSTScatterTableEntry {
 public:
     void BSTScatterTableKernel_DestructEntry_int();
 };
 
-void TESObjectREFR::BSTScatterTableKernel_DestructEntry_int()
+void BSTScatterTableEntry::BSTScatterTableKernel_DestructEntry_int()
 {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(this) + 0x10) = nullptr;
     BSFixedString_dtor(this);

@@ -14669,13 +14669,13 @@ bool Actor::GetAnimationCanBeInterpolated() const {
 namespace ns_Actor_GetResponseString {
 extern char FixedStrings_strActorResponse;
 
-class BGSProcedureRangeExecState
+class Actor
 {
 public:
     const void* Actor_GetResponseString() const;
 };
 
-const void* BGSProcedureRangeExecState::Actor_GetResponseString() const
+const void* Actor::Actor_GetResponseString() const
 {
     return &FixedStrings_strActorResponse;
 }
@@ -17027,13 +17027,13 @@ bool Actor::DoMakeDefaultMovementParameters(BSTSmartPointer_IMovementParameters&
 namespace ns_Actor_DoGetDefaultMovementParameters {
 extern char DefaultMovementParametersS;
 
-class BGSProcedureRangeExecState
+class Actor
 {
 public:
     const void* Actor_DoGetDefaultMovementParameters() const;
 };
 
-const void* BGSProcedureRangeExecState::Actor_DoGetDefaultMovementParameters() const
+const void* Actor::Actor_DoGetDefaultMovementParameters() const
 {
     return &DefaultMovementParametersS;
 }

@@ -347,7 +347,7 @@ void* UnpackScriptForm(const void* akVar) {
 
 // @f4 0x1413f7a40  bsscript/bsscriptnativefunctionimpl.inl:160
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESObjectACTI_bool_HasStub();
 
@@ -357,7 +357,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESObjectACTI_bool_HasStub()
 {
     return pStub != 0;
 }

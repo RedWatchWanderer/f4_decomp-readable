@@ -3784,18 +3784,18 @@ void BSTOptional_ShowHUDMessageEvent_dtor(BSTOptional_ShowHUDMessageEvent* optio
 
 // @f4 0x140a42400  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BSFixedString_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_BSFixedString_dtor(NiAVObject* apArg1)
+void BSTOptional_BSFixedString_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -4391,18 +4391,18 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent(BSTValu
 
 // @f4 0x140a42b20
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName {
-class NiAVObject {
+class BSTEventValueData {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(BSTEventValueData* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -5462,18 +5462,18 @@ void BSTOptional_ShowHUDMessageEvent_ClearValue(BSTOptional_ShowHUDMessageEvent*
 
 // @f4 0x140a444f0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BSFixedString_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_BSFixedString_ClearValue(NiAVObject* apArg1)
+void BSTOptional_BSFixedString_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }

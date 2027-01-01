@@ -155,19 +155,19 @@ void* Create_NiTransformController()
 
 // @f4 0x141c26360  gamebryo/corelibs/nianimation/NiTransformController.cpp:29
 namespace ns_NiTransformController_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiTransformController.  src: RTTI
 extern const void* const NiTransformController_vftable[];
 
-struct CombatInventoryItem {
+struct NiTransformController {
     const void* const* vftable;
 
-    CombatInventoryItem* NiTransformController_ctor();
+    NiTransformController* NiTransformController_ctor();
 };
 // Base class constructor.
-void NiSingleInterpController_ctor(CombatInventoryItem* item);
+void NiSingleInterpController_ctor(NiTransformController* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiTransformController_ctor()
+// src: RTTI - NiTransformController constructor.
+NiTransformController* NiTransformController::NiTransformController_ctor()
 {
     NiSingleInterpController_ctor(this);
     vftable = NiTransformController_vftable;

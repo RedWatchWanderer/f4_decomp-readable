@@ -969,6 +969,7 @@ void CombatBehaviorTreeNodeObject_Enter_CombatBehaviorFallbackSelector_NextChild
 
 // @f4 0x14086f440  game/ai/combat/CombatBehaviorTreeNode.inl:95
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter {
+struct CombatBehaviorTreeNodeObject;
 
 // Per-node frame: two cleared handles and two scores starting at the lowest float.
 struct AttackFrame
@@ -995,7 +996,7 @@ void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread* stack, uint32_t size)
 void CombatBehaviorAOEAttack_Enter(void* frame);
 
 // Enter: pushes a fresh frame, then starts the current one.
-void CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter(CombatBehaviorNode* node, CombatBehaviorThread* apThread)
+void CombatBehaviorTreeNodeObject_CombatBehaviorAOEAttack_Enter(CombatBehaviorTreeNodeObject* node, CombatBehaviorThread* apThread)
 {
     uint32_t newUsed = apThread->Stack_uiSize + sizeof(AttackFrame);
     CombatBehaviorStack_CheckBuffer(apThread, newUsed);
@@ -2880,7 +2881,7 @@ bool BSTScatterTableBase_GetAtImpl_BSTTuple_uchar(BSTScatterTableBase* table, co
 
 // @f4 0x140870860  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyCharge {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x140870860
 
@@ -2896,7 +2897,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -2906,7 +2907,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;

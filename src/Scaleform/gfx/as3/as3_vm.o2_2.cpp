@@ -11065,7 +11065,7 @@ struct WeakProxy {
     }
 };
 
-struct RefCountBase {
+struct Class {
     char pad00[0x20];
     unsigned int RefCount;
 
@@ -11083,7 +11083,7 @@ public:
     };
 
     struct VU {
-        RefCountBase* VObj;
+        Class* VObj;
         void* VPad;
     };
 
@@ -11114,10 +11114,10 @@ public:
         }
     }
 
-    void AssignObject(RefCountBase* p);
+    void AssignObject(Class* p);
 };
 
-void Value::AssignObject(RefCountBase* v) {
+void Value::AssignObject(Class* v) {
     Release();
     Flags = (Flags & ~0x1Fu) | kClass;
     VU u;

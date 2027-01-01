@@ -206,13 +206,13 @@ void MovementPlannerArbiter_dtor(MovementPlannerArbiter* self)
 namespace ns_MovementPlannerArbiter_GetPipelineStage {
 extern char IMovementPlannerAgent_StageString;
 
-class BGSProcedureRangeExecState
+class MovementPlannerArbiter
 {
 public:
     const void* MovementPlannerArbiter_GetPipelineStage() const;
 };
 
-const void* BGSProcedureRangeExecState::MovementPlannerArbiter_GetPipelineStage() const
+const void* MovementPlannerArbiter::MovementPlannerArbiter_GetPipelineStage() const
 {
     return &IMovementPlannerAgent_StageString;
 }

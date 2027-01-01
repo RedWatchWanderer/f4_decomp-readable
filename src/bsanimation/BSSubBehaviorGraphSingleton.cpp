@@ -1050,20 +1050,20 @@ public:
     char data[0xF00];
 };
 
-class IGCQueue
+class IDDQueueCollection
 {
 public:
     virtual bool IsEnabled();
 };
 
-class CleanupQueue : public IGCQueue
+class CleanupQueue : public IDDQueueCollection
 {
 public:
     char pad08[0x80 - 8];
     QueueWithOverflow<NiPointer<BSSubBehaviorGraphSingletonData>, 64> ItemQueue;   // 0x80
 };
 
-void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IGCQueue* collection, const NiPointer<BSSubBehaviorGraphSingletonData>& aObject, CleanupQueue& aQueue)
+void IDDQueueCollection_AddToQueue_BSSubBehaviorGraphSingletonData(IDDQueueCollection* collection, const NiPointer<BSSubBehaviorGraphSingletonData>& aObject, CleanupQueue& aQueue)
 {
     if (collection->IsEnabled())
     {

@@ -2367,7 +2367,7 @@ float lua_State::accessTimestep(hkbInternal::lua_State* L, const LuaOptions* opt
 namespace ns_hkbLuaBase_accessContext {
 
 class hkbBehaviorGraph;
-class hkbContext;
+class LuaOptions;
 
 namespace hkbInternal
 {
@@ -2377,11 +2377,11 @@ struct lua_State;
 class hkbLuaBase
 {
     static int hklua_error(hkbInternal::lua_State* L, bool a2, const char* a3, ...);
-    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State* L, const hkbContext* context);
+    static const hkbBehaviorGraph* accessBehavior(hkbInternal::lua_State* L, const LuaOptions* options);
 };
 
 // src: PC_PDB_2019 0x1419fb1b0
-const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const hkbContext* options)
+const hkbBehaviorGraph* hkbLuaBase::accessBehavior(hkbInternal::lua_State* L, const LuaOptions* options)
 {
     const hkbBehaviorGraph* behavior = *reinterpret_cast<const hkbBehaviorGraph* const*>(reinterpret_cast<const char*>(options) + 0x10);
     hklua_error(L, behavior != 0, "The Behavior Context is not available from this callback.");

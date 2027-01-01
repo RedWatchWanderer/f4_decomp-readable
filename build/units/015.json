@@ -24633,7 +24633,7 @@
 },
 {
 "address":"0x1421f9e00",
-"symbol":"?Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount@BGSActionData@ns_Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount@ConstShapeNoStyles@ns_Scaleform_GFx_ConstShapeNoStyles_GetFillStyleCount@@UEAAHXZ",
 "size":3
 },
 {
@@ -24948,7 +24948,7 @@
 },
 {
 "address":"0x1421fb670",
-"symbol":"?GetResourceTypeCode@MovieDefImpl@GFx@Scaleform@ns_Scaleform_GFx_MovieDataDef_GetResourceTypeCode@@UEBAIXZ",
+"symbol":"?GetResourceTypeCode@MovieDataDef@GFx@Scaleform@ns_Scaleform_GFx_MovieDataDef_GetResourceTypeCode@@UEBAIXZ",
 "size":6
 },
 {
@@ -25013,7 +25013,7 @@
 },
 {
 "address":"0x1421fb930",
-"symbol":"?Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount@BGSActionData@ns_Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount@ConstShapeNoStyles@ns_Scaleform_GFx_ConstShapeNoStyles_GetStrokeStyleCount@@UEAAHXZ",
 "size":3
 },
 {
@@ -25023,7 +25023,7 @@
 },
 {
 "address":"0x1421fb950",
-"symbol":"?Scaleform_GFx_CharacterDef_GetVersion@BGSActionData@ns_Scaleform_GFx_CharacterDef_GetVersion@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_CharacterDef_GetVersion@CharacterDef@ns_Scaleform_GFx_CharacterDef_GetVersion@@UEAAHXZ",
 "size":3
 },
 {
@@ -35351,7 +35351,7 @@
 },
 {
 "address":"0x142316790",
-"symbol":"?GetPlaceType@PlaceObject3Tag@GFx@Scaleform@ns_Scaleform_GFx_PlaceObject2Tag_GetPlaceType@@QEBA?AW4PlaceActionType@GFxPlaceObjectBase@234@XZ",
+"symbol":"?GetPlaceType@PlaceObject2Tag@GFx@Scaleform@ns_Scaleform_GFx_PlaceObject2Tag_GetPlaceType@@QEBA?AW4PlaceActionType@GFxPlaceObjectBase@234@XZ",
 "size":39
 },
 {
@@ -38413,7 +38413,7 @@
 },
 {
 "address":"0x142136150",
-"symbol":"?Scaleform_GFx_ShapeDataBase_GetStartingPos@BGSActionData@ns_Scaleform_GFx_ShapeDataBase_GetStartingPos@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_ShapeDataBase_GetStartingPos@ShapeDataBase@ns_Scaleform_GFx_ShapeDataBase_GetStartingPos@@UEAAHXZ",
 "size":3
 },
 {
@@ -38768,7 +38768,7 @@
 },
 {
 "address":"0x142137420",
-"symbol":"?Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers@BGSActionData@ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers@GFxPlaceObjectBase@ns_Scaleform_GFx_GFxPlaceObjectBase_UnpackEventHandlers@@UEAAHXZ",
 "size":3
 },
 {
@@ -42550,7 +42550,7 @@
 },
 {
 "address":"0x1422f7de0",
-"symbol":"?Scaleform_GFx_Clipboard_GetAvailableFormats@BGSActionData@ns_Scaleform_GFx_Clipboard_GetAvailableFormats@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_Clipboard_GetAvailableFormats@Clipboard@ns_Scaleform_GFx_Clipboard_GetAvailableFormats@@UEAAHXZ",
 "size":3
 },
 {
@@ -42575,7 +42575,7 @@
 },
 {
 "address":"0x1422f7e30",
-"symbol":"?Scaleform_GFx_Clipboard_GetSupportedFormats@BGSActionData@ns_Scaleform_GFx_Clipboard_GetSupportedFormats@@UEAAHXZ",
+"symbol":"?Scaleform_GFx_Clipboard_GetSupportedFormats@Clipboard@ns_Scaleform_GFx_Clipboard_GetSupportedFormats@@UEAAHXZ",
 "size":3
 },
 {
@@ -50118,7 +50118,7 @@
 },
 {
 "address":"0x14203ad10",
-"symbol":"?Scaleform_SysAllocPaged_GetBase@BGSActionData@ns_Scaleform_SysAllocPaged_GetBase@@UEAAHXZ",
+"symbol":"?Scaleform_SysAllocPaged_GetBase@SysAllocPaged@ns_Scaleform_SysAllocPaged_GetBase@@UEAAHXZ",
 "size":3
 },
 {
@@ -50128,7 +50128,7 @@
 },
 {
 "address":"0x14203ad60",
-"symbol":"?Scaleform_SysAllocPaged_GetFootprint@BGSActionData@ns_Scaleform_SysAllocPaged_GetFootprint@@UEAAHXZ",
+"symbol":"?Scaleform_SysAllocPaged_GetFootprint@SysAllocPaged@ns_Scaleform_SysAllocPaged_GetFootprint@@UEAAHXZ",
 "size":3
 },
 {
@@ -50153,7 +50153,7 @@
 },
 {
 "address":"0x14203adc0",
-"symbol":"?Scaleform_SysAllocPaged_GetSize@BGSActionData@ns_Scaleform_SysAllocPaged_GetSize@@UEAAHXZ",
+"symbol":"?Scaleform_SysAllocPaged_GetSize@SysAllocPaged@ns_Scaleform_SysAllocPaged_GetSize@@UEAAHXZ",
 "size":3
 },
 {
@@ -50163,7 +50163,7 @@
 },
 {
 "address":"0x14203ae40",
-"symbol":"?Scaleform_SysAllocPaged_GetUsedSpace@BGSActionData@ns_Scaleform_SysAllocPaged_GetUsedSpace@@UEAAHXZ",
+"symbol":"?Scaleform_SysAllocPaged_GetUsedSpace@SysAllocPaged@ns_Scaleform_SysAllocPaged_GetUsedSpace@@UEAAHXZ",
 "size":3
 },
 {
@@ -57967,7 +57967,7 @@
 },
 {
 "address":"0x14214ce40",
-"symbol":"?Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity@BGSActionData@ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity@@UEAAHXZ",
+"symbol":"?Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity@ArrayConstPolicy@ns_Scaleform_ArrayConstPolicy_0_8_1_GetMinCapacity@@UEAAHXZ",
 "size":3
 },
 {
@@ -57997,12 +57997,12 @@
 },
 {
 "address":"0x14214cf60",
-"symbol":"?Scaleform_Render_ProfileViews_GetProfileFlag@BGSActionData@ns_Scaleform_Render_ProfileViews_GetProfileFlag@@UEAAHI@Z",
+"symbol":"?Scaleform_Render_ProfileViews_GetProfileFlag@ProfileViews@ns_Scaleform_Render_ProfileViews_GetProfileFlag@@UEAAHI@Z",
 "size":3
 },
 {
 "address":"0x14214cf70",
-"symbol":"?Scaleform_Render_ProfileViews_GetProfileMode@BGSActionData@ns_Scaleform_Render_ProfileViews_GetProfileMode@@UEAAHXZ",
+"symbol":"?Scaleform_Render_ProfileViews_GetProfileMode@ProfileViews@ns_Scaleform_Render_ProfileViews_GetProfileMode@@UEAAHXZ",
 "size":3
 },
 {
@@ -58102,12 +58102,12 @@
 },
 {
 "address":"0x14214d1c0",
-"symbol":"?Scaleform_Render_HAL_GetRenderSync@BGSActionData@ns_Scaleform_Render_HAL_GetRenderSync@@UEAAHXZ",
+"symbol":"?Scaleform_Render_HAL_GetRenderSync@HAL@ns_Scaleform_Render_HAL_GetRenderSync@@UEAAHXZ",
 "size":3
 },
 {
 "address":"0x14214d1d0",
-"symbol":"?Scaleform_Render_StaticShaderManager_GetShaderVersion@BGSActionData@ns_Scaleform_Render_StaticShaderManager_GetShaderVersion@@UEAAHXZ",
+"symbol":"?Scaleform_Render_StaticShaderManager_GetShaderVersion@StaticShaderManager@ns_Scaleform_Render_StaticShaderManager_GetShaderVersion@@UEAAHXZ",
 "size":3
 },
 {
@@ -58152,7 +58152,7 @@
 },
 {
 "address":"0x14214d270",
-"symbol":"?Scaleform_Render_DepthStencilBuffer_GetSurface@BGSActionData@ns_Scaleform_Render_DepthStencilBuffer_GetSurface@@UEAAHXZ",
+"symbol":"?Scaleform_Render_DepthStencilBuffer_GetSurface@DepthStencilBuffer@ns_Scaleform_Render_DepthStencilBuffer_GetSurface@@UEAAHXZ",
 "size":3
 },
 {
@@ -58162,7 +58162,7 @@
 },
 {
 "address":"0x14214d290",
-"symbol":"?Scaleform_Render_RenderTarget_GetTexture@BGSActionData@ns_Scaleform_Render_RenderTarget_GetTexture@@UEAAHXZ",
+"symbol":"?Scaleform_Render_RenderTarget_GetTexture@RenderTarget@ns_Scaleform_Render_RenderTarget_GetTexture@@UEAAHXZ",
 "size":3
 },
 {
@@ -82788,7 +82788,7 @@
 },
 {
 "address":"0x142143be0",
-"symbol":"?Scaleform_Render_TextureFormat_GetScanlineUncopyFn@BGSActionData@ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn@@UEAAHXZ",
+"symbol":"?Scaleform_Render_TextureFormat_GetScanlineUncopyFn@TextureFormat@ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn@@UEAAHXZ",
 "size":3
 },
 {
@@ -90968,7 +90968,7 @@
 },
 {
 "address":"0x1422d9a40",
-"symbol":"?Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps@BGSActionData@ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps@@UEAAHXZ",
+"symbol":"?Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps@DICommand_ApplyFilter@ns_Scaleform_Render_DICommand_ApplyFilter_GetCPUCaps@@UEAAHXZ",
 "size":3
 },
 {
@@ -90998,12 +90998,12 @@
 },
 {
 "address":"0x1422d9aa0",
-"symbol":"?Scaleform_Render_DICommand_CreateTexture_GetCPUCaps@BGSActionData@ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps@@UEAAHXZ",
+"symbol":"?Scaleform_Render_DICommand_CreateTexture_GetCPUCaps@DICommand_CreateTexture@ns_Scaleform_Render_DICommand_CreateTexture_GetCPUCaps@@UEAAHXZ",
 "size":3
 },
 {
 "address":"0x1422d9ab0",
-"symbol":"?Scaleform_Render_DICommand_Draw_GetCPUCaps@BGSActionData@ns_Scaleform_Render_DICommand_Draw_GetCPUCaps@@UEAAHXZ",
+"symbol":"?Scaleform_Render_DICommand_Draw_GetCPUCaps@DICommand_Draw@ns_Scaleform_Render_DICommand_Draw_GetCPUCaps@@UEAAHXZ",
 "size":3
 },
 {
@@ -91503,7 +91503,7 @@
 },
 {
 "address":"0x1422da6a0",
-"symbol":"?Scaleform_Render_DrawableImage_GetUse@BGSActionData@ns_Scaleform_Render_DrawableImage_GetUse@@UEAAHXZ",
+"symbol":"?Scaleform_Render_DrawableImage_GetUse@DrawableImage@ns_Scaleform_Render_DrawableImage_GetUse@@UEAAHXZ",
 "size":3
 },
 {
@@ -120772,7 +120772,7 @@
 },
 {
 "address":"0x1424700a0",
-"symbol":"?generateNullVectorMesh@TextMeshProvider@Render@Scaleform@ns_Scaleform_Render_VectorGlyphShape_generateNullVectorMesh@@AEAA_NPEAVVertexOutput@234@@Z",
+"symbol":"?generateNullVectorMesh@VectorGlyphShape@Render@Scaleform@ns_Scaleform_Render_VectorGlyphShape_generateNullVectorMesh@@AEAA_NPEAVVertexOutput@234@@Z",
 "size":215
 },
 {
@@ -122476,7 +122476,7 @@
 },
 {
 "address":"0x142361b70",
-"symbol":"?Scaleform_Render_BundleEntry_HasNextPattern@NiObject@@QEAA_NXZ",
+"symbol":"?Scaleform_Render_BundleEntry_HasNextPattern@BundleEntry@@QEAA_NXZ",
 "size":9
 },
 {

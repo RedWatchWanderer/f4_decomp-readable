@@ -49,7 +49,7 @@ void* std_Func_impl_Get_lambda_ba854661(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_ba854661
 
 // @f4 0x1427ac290  VC/functional:514
-class NiPointer {
+class std___Func_class {
 public:
     bool std_Func_class_Local_BSScriptLinkerProcessor();
 
@@ -58,7 +58,7 @@ public:
     void* _Impl;
 };
 
-bool NiPointer::std_Func_class_Local_BSScriptLinkerProcessor()
+bool std___Func_class::std_Func_class_Local_BSScriptLinkerProcessor()
 {
     return _Impl == this;
 }
