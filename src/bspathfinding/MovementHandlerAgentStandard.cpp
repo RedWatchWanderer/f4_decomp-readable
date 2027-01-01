@@ -291,7 +291,7 @@ extern char IMovementSelectIdle_TypeString;
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void V01();
     virtual void V02();
     virtual void V03();
@@ -476,7 +476,7 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
 namespace ns_MovementHandlerAgentStandard_LoadGame {
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float&);
     virtual bool ReadDouble(double&);
     virtual bool ReadInt(int&);

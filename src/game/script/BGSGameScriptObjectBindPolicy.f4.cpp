@@ -2873,13 +2873,8 @@ namespace
                     FormatTextBuffer(smsg, 0x200, "Property %s on script %s attached to %s cannot be initialized because the script no longer contains that property", pPropName, pTypeName, pObjStr);
                     {
                         BSScript::IVirtualMachine* pVM = mpVM;
-<<<<<<< HEAD
-                        BSScript::Internal::CachedErrorMessageImpl<char*> smsg(buf);
-                        pVM->PostCachedErrorToLogger(&smsg, 1);
-=======
                         BSScript::Internal::CachedErrorMessageImpl<char*> message(smsg);
-                        pVM->PostError(&message, 1);
->>>>>>> merge-2026-12-31
+                        pVM->PostCachedErrorToLogger(&message, 1);
                     }
                     ++mCount;
                 }

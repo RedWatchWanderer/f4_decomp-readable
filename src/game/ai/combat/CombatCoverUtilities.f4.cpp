@@ -2309,7 +2309,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -2496,7 +2496,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -2677,7 +2677,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -2861,7 +2861,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -3033,7 +3033,7 @@ public:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();                                                                        // 0
+    virtual void Unk00();                                                                        // 0
     virtual void Unused01();                                                                                // 1
     virtual void Unused02();                                                                                // 2
     virtual void Unused03();                                                                                // 3

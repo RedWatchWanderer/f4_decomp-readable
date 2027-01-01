@@ -1945,7 +1945,7 @@ template <class T> struct NavInfoTable {
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void ReadByte();
   virtual void ReadShort();
   virtual void ReadInt();

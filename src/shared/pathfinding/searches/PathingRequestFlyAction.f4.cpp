@@ -9,7 +9,7 @@
 // @f4 0x1407932e0  shared/pathfinding/searches/PathingRequestFlyAction.cpp:91
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void WriteFloat(float) = 0;
     virtual void WriteDouble(double) = 0;
     virtual void WriteInt(int) = 0;

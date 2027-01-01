@@ -4059,7 +4059,7 @@ namespace ns_BSPathingStream_Trait_BSNavmeshEdgeHandle_Write {
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Slot01();
     virtual void Slot02();
     virtual void Slot03();

@@ -50,7 +50,7 @@ static inline BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Cre
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arValue);                  // slot 1 (+0x08)
     virtual void vslot02();
     virtual void vslot03();

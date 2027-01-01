@@ -641,7 +641,7 @@ public:
 // A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), RTTI (vtable order)
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arValue);
     virtual bool Unknown10();
     virtual bool Unknown18();
@@ -754,7 +754,7 @@ public:
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();                                                                    // 0
+    virtual void Unk00();                                                                    // 0
     virtual void Unused01();                                                                            // 1
     virtual void Unused02();                                                                            // 2
     virtual void Unused03();                                                                            // 3
@@ -924,7 +924,7 @@ public:
 // A stream a pathing object is read from.  src: RTTI (BSPathingStreamRead), RTTI (vtable order)
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arValue);
     virtual bool Unknown10();
     virtual bool Unknown18();

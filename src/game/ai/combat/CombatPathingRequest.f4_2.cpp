@@ -42,7 +42,7 @@ extern BSNavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 // Only the stream slots used by the path reader have typed arguments here.
 class BSPathingStreamRead {
   public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float &arValue);
     virtual void Slot2();
     virtual void Slot3();

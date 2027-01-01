@@ -2235,7 +2235,7 @@ inline BSPathManager& GetPathManager()
 // A stream the pathing objects read themselves from.  src: PC_PDB_2019 (class key); the two read slots' names are reasoned
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void unresolved_08();
     virtual void unresolved_10();
     virtual void unresolved_18();

@@ -2736,13 +2736,8 @@ uint32_t hkcdStaticTree_Tree_processLeaf_RayCastWrapper(void* unused, hkcdTreeQu
     RaycastCollector* object = inner->m_collector;
     __m128 saved = _mm_shuffle_ps(vec, vec, 0xff);
     float* savedPtr = saved.m128_f32;
-<<<<<<< HEAD
-    uint32_t code = ((uint32_t)tag->m_hiData << 16) | tag->m_loData;
-    uint32_t result = object->processLeaf(code, leaf, savedPtr);
-=======
     uint32_t code = tag->getData();
-    uint32_t result = object->unk08(code, leaf, savedPtr);
->>>>>>> merge-2026-12-31
+    uint32_t result = object->processLeaf(code, leaf, savedPtr);
     inner->m_hasHit |= result;
     __m128 current = q->m_ray_m_direction;
     __m128 combined = _mm_unpackhi_ps(current, _mm_load_ps(savedPtr));
