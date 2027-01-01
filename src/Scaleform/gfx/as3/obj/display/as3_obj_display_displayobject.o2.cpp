@@ -9919,7 +9919,12 @@ void Scaleform_GFx_DisplayObjectBase_SetDirtyFlag(void* self);
 void Scaleform_GFx_DisplayObjectBase_InvalidateHitResult(void* self);
 void Scaleform_GFx_DrawingContext_AcquirePath(void* self, uint8_t flag);
 
-struct Controller {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+struct Graphics {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -9931,8 +9936,13 @@ struct Controller {
     void* pDrawing;
     void* pDispObj;
 };
+}
+}
+}
+}
+}
 
-void Scaleform_GFx_AS3_Instances_fl_display_Graphics_AcquirePath(Controller* controller, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_display_Graphics_AcquirePath(Scaleform::GFx::AS3::Instances::fl_display::Graphics* controller, uint8_t flag)
 {
     void* state = controller->pDispObj;
     uint8_t savedFlag = flag;
@@ -13151,16 +13161,26 @@ bool Scaleform_GFx_AS3_Instances_fl_display_Sprite_GetFrameScript()
 
 // @f4 0x142251cc0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.h:105
 // A Rectangle's data: an fl::Object base subobject followed by four doubles.
-struct RectangleData {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_geom {
+struct Rectangle {
     char base[0x40];
     double height;
     double width;
     double x;
     double y;
 };
+}
+}
+}
+}
+}
 
 // Returns the rectangle's height.
-double Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_GetHeight(const RectangleData* self) {
+double Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_GetHeight(const Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* self) {
     return self->height;
 }
 

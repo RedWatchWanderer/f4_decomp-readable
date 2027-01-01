@@ -34,7 +34,6 @@ extern "C" TargetStruct* hkRefCountedProperties_ctor(TargetStruct* self)
 // @f4 0x1414d7370  Havok/common/base/types/properties/hkRefCountedProperties.cpp:28
 namespace ns_hkRefCountedProperties_ctor_2 {
 struct hkRefCountedProperties;
-struct Arg1;
 
 struct hkRefCountedProperties
 {
@@ -43,16 +42,11 @@ struct hkRefCountedProperties
 	unsigned int m_entries_m_capacityAndFlags;
 };
 
-struct Arg1
-{
-	unsigned __int64 m_entries_m_data;
-	unsigned int m_entries_m_size;
-};
 
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkRefCountedProperties_Entry_append(hkRefCountedProperties*, void*, unsigned __int64, unsigned int);
 
-hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, Arg1* other)
+hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, hkRefCountedProperties* other)
 {
 	apThis->m_entries_m_capacityAndFlags = 0x80000000;
 	apThis->m_entries_m_data = 0;

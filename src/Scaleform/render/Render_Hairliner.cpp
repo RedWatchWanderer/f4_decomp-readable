@@ -1422,9 +1422,15 @@ void Scaleform_Render_ArrayPaged_PushBack_FanEdgeType(Scaleform_Render_ArrayPage
 
 // @f4 0x142390b80  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_PushBack_HorizontalEdgeType {
-struct Elem20 {
+namespace Scaleform {
+namespace Render {
+struct Hairliner {
+struct HorizontalEdgeType {
     uint32_t d[5];
 };
+};
+}
+}
 
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(uint64_t* p, uint64_t blockIdx);
 
@@ -1433,10 +1439,10 @@ struct Scaleform_Render_ArrayPaged {
     uint64_t Size;
     uint64_t NumPages;
     uint64_t MaxPages;
-    Elem20** Pages;
+    Scaleform::Render::Hairliner::HorizontalEdgeType** Pages;
 };
 
-void target(Scaleform_Render_ArrayPaged* self, const Elem20& val) {
+void target(Scaleform_Render_ArrayPaged* self, const Scaleform::Render::Hairliner::HorizontalEdgeType& val) {
     uint64_t block = self->Size >> 2;
     if (block >= self->NumPages) {
         Scaleform_Render_ArrayPaged_allocPage_HorizontalEdgeType(&self->pHeap, block);

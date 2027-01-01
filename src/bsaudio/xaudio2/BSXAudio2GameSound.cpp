@@ -3552,15 +3552,17 @@ void* BSXAudio2Audio::QX3DAudioHandle() {
 // An object with a 32-bit counter at offset 0x10; the class holding it is not
 // known yet. The counter is shared between threads, so it is incremented
 // atomically.
-struct S_Counter {
+struct BSXAudio2DataSrc {
+struct StreamPacket {
     uint32_t uiRefCount;
     uint32_t uiPlaybackBufferUtilization;
     uint32_t uiDataOffset;
     uint32_t uiFlags;
     volatile long uiReleasesQueued;
 };
+};
 
-void BSXAudio2DataSrc_StreamPacket_QueueRelease(S_Counter* counter)
+void BSXAudio2DataSrc_StreamPacket_QueueRelease(BSXAudio2DataSrc::StreamPacket* counter)
 {
     _InterlockedIncrement(&counter->uiReleasesQueued);
 }

@@ -545,18 +545,15 @@ hkVectorNf::hkVectorNf(hkVectorNf const& rhs)
 
 // @f4 0x1419b9510  Havok/common/base/math/vector/hkVectorNf.cpp:213
 namespace ns_hkVectorNf_operator_assign {
-struct DestArray {
-    __m128* m_elements;
-};
 
 struct hkVectorNf {
     __m128* m_elements;
     int m_size;
 };
 
-void hkVectorNf_setSize(DestArray* dest, int count);
+void hkVectorNf_setSize(hkVectorNf* dest, int count);
 
-void hkVectorNf_operator_assign(DestArray* dest, hkVectorNf* rhs)
+void hkVectorNf_operator_assign(hkVectorNf* dest, hkVectorNf* rhs)
 {
     hkVectorNf_setSize(dest, rhs->m_size);
 

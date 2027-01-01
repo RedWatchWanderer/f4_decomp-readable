@@ -590,7 +590,7 @@ struct TreeOperand
 	char data[0x70];
 };
 
-class TreeContext
+class BSMultiBoundShape
 {
 public:
 	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -617,12 +617,12 @@ struct ConditionTree
 	int nodeCount;           // 0xc4
 	unsigned int iFirstOp;  // 0xc8
 
-	bool WalkToLeaf(TreeContext* context);
+	bool WalkToLeaf(BSMultiBoundShape* context);
 };
 
 // Walks the tree from its root until a leaf; true when it ends on a pass leaf (an empty tree passes).
 // src: reasoned name (walks typed test nodes down to a pass or fail leaf)
-bool ConditionTree::WalkToLeaf(TreeContext* context)
+bool ConditionTree::WalkToLeaf(BSMultiBoundShape* context)
 {
 	if (nodeCount > 0)
 	{

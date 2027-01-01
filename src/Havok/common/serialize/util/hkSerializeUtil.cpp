@@ -2191,7 +2191,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141504050  Havok/common/base/container/array/hkarray.inl:406
 namespace ns_hkArrayBase_unsigned_short_append {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 
 struct hkArrayBase_unsigned_short
 {
@@ -2205,10 +2205,10 @@ struct ReserveResult
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator,
+void hkArrayUtil_reserve(ReserveResult* result, hkMemoryAllocator* allocator,
                    hkArrayBase_unsigned_short* array, int32_t capacity, int32_t elementSize);
 
-inline void ReserveWords(hkArrayBase_unsigned_short* array, ArrayAllocator* allocator, int32_t size)
+inline void ReserveWords(hkArrayBase_unsigned_short* array, hkMemoryAllocator* allocator, int32_t size)
 {
     const int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < size)
@@ -2220,7 +2220,7 @@ inline void ReserveWords(hkArrayBase_unsigned_short* array, ArrayAllocator* allo
     }
 }
 
-void hkArrayBase_unsigned_short_append(hkArrayBase_unsigned_short* array, ArrayAllocator* alloc,
+void hkArrayBase_unsigned_short_append(hkArrayBase_unsigned_short* array, hkMemoryAllocator* alloc,
                    const uint16_t* a, int32_t numtoinsert)
 {
     const int32_t newsize = array->m_size + numtoinsert;

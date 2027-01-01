@@ -3517,13 +3517,13 @@ struct WorldLockScope
     }
 };
 
-struct PhysicsSystemData;
-struct PhysicsTransform;
+struct hknpPhysicsSystemData;
+struct hkTransformf;
 struct hknpPhysicsSystem
 {
     const void* dispatch;
     uint32_t m_memSizeAndRefCount;
-    PhysicsSystemData* m_data;
+    hknpPhysicsSystemData* m_data;
     hknpBSWorld* m_world;
     struct IndexArray
     {
@@ -3535,18 +3535,18 @@ struct hknpPhysicsSystem
     IndexArray m_constraintIds;
 };
 
-hknpPhysicsSystem* hknpPhysicsSystem_ctor(void* storage, PhysicsSystemData* data, hknpBSWorld* world,
-    const PhysicsTransform* transform, uint32_t collisionFilter, bool activate, uint32_t options);
+hknpPhysicsSystem* hknpPhysicsSystem_ctor(void* storage, hknpPhysicsSystemData* data, hknpBSWorld* world,
+    const hkTransformf* transform, uint32_t collisionFilter, bool activate, uint32_t options);
 
 struct bhkWorld
 {
     uint8_t contextState[0x60];
     hknpBSWorld* spWorldNP;
 
-    hknpPhysicsSystem* bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* data, const PhysicsTransform* transform);
+    hknpPhysicsSystem* bhkWorld_CreatePhysicsSystemInstance(hknpPhysicsSystemData* data, const hkTransformf* transform);
 };
 
-hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(PhysicsSystemData* arPhysicsSystem, const PhysicsTransform* arInitialTransf)
+hknpPhysicsSystem* bhkWorld::bhkWorld_CreatePhysicsSystemInstance(hknpPhysicsSystemData* arPhysicsSystem, const hkTransformf* arInitialTransf)
 {
     WorldLockScope scope;
     scope.Enter(spWorldNP);

@@ -947,18 +947,24 @@ struct StyleKey
     size_t HashValue;
 };
 
-struct CallbackEntry;
+namespace Scaleform {
+namespace Render {
+namespace Text {
+struct Style;
+}
+}
+}
 
 struct CallbackInsertion
 {
     const StyleKey* pFirst;
-    CallbackEntry** pSecond;
+    Scaleform::Render::Text::Style** pSecond;
 };
 
 void Scaleform_HashSetBase_add_StyleKey(CallbackTable** table, const void* allocationContext,
     const CallbackInsertion* insertion, size_t hash);
 
-void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, CallbackEntry* pstyle)
+void Scaleform_GFx_Text_StyleManager_AddStyle(StyleManager* registry, const StyleKey* key, Scaleform::Render::Text::Style* pstyle)
 {
     CallbackInsertion insertion = { key, &pstyle };
     Scaleform_HashSetBase_add_StyleKey(&registry->table, &registry->table, &insertion, key->HashValue);

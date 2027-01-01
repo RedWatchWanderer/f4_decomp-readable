@@ -3578,14 +3578,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace BSAudioUtil {
+class MasterVolumeChangedEvent;
+}
 class BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent* source) = 0;
+    virtual int ProcessEvent(const BSAudioUtil::MasterVolumeChangedEvent* event, BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3598,12 +3600,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const BSAudioUtil::MasterVolumeChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent::BSTEventSource_BSAudioUtil_MasterVolumeChangedEvent_Notify(const BSAudioUtil::MasterVolumeChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

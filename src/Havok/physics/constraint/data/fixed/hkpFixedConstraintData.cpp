@@ -246,7 +246,7 @@ uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(const hkpFixedConstraintDat
 }   // namespace ns_hkpFixedConstraintData_getNotifiedBodyIndex
 
 // @f4 0x14192b7d0  Havok/physics/constraint/data/fixed/hkpFixedConstraintData.cpp:107
-struct StateObject
+struct hkpFixedConstraintData
 {
     char pad00[0xb2];
     uint8_t m_atoms_m_setupStabilization_m_enabled;
@@ -254,7 +254,7 @@ struct StateObject
     uint8_t m_atoms_m_ballSocket_m_solvingMethod;
 };
 
-void hkpFixedConstraintData_setSolvingMethod(StateObject* object, int mode)
+void hkpFixedConstraintData_setSolvingMethod(hkpFixedConstraintData* object, int mode)
 {
     if (mode != 0)
     {

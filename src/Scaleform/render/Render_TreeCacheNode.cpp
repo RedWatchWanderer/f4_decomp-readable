@@ -136,11 +136,15 @@ public:
     virtual void AddRef(void* argument);
 };
 
-struct CallbackRef
+namespace Scaleform {
+namespace Render {
+struct SortKey
 {
     Callback* pImpl;
     void* Data;
 };
+}
+}
 
 struct Task
 {
@@ -154,7 +158,7 @@ struct Task
     void* pSourceNode;                    // 0x38
 };
 
-Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const CallbackRef* ref)
+Task* Scaleform_Render_BundleEntry_ctor(Task* self, void* owner, const Scaleform::Render::SortKey* ref)
 {
     self->pNextPattern = 0;
     self->pChain = 0;
@@ -773,23 +777,27 @@ void TreeCacheRoot::AddToDepthUpdate(TreeCacheNode* pnode, unsigned int flags)
 }   // namespace ns_Scaleform_Render_TreeCacheRoot_AddToDepthUpdate
 
 // @f4 0x14235f9a0  Scaleform/render/Render_TreeCacheNode.cpp:1709
-struct DirtyNode
+namespace Scaleform {
+namespace Render {
+struct TreeCacheNode
 {
     uint8_t unk00[0x4c];
     uint32_t UpdateFlags;
-    DirtyNode* pNextUpdate;
+    TreeCacheNode* pNextUpdate;
 };
+}
+}
 
 struct DirtyList
 {
     uint8_t unk00[0xb8];
-    DirtyNode* pUpdateList;
+    Scaleform::Render::TreeCacheNode* pUpdateList;
 
-    void Scaleform_Render_TreeCacheRoot_AddToUpdate(DirtyNode* node, uint32_t changes);
+    void Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* node, uint32_t changes);
 };
 
 // Marks the node with the given change bits; the first time, it is also linked into the dirty list.
-void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(DirtyNode* node, uint32_t changes)
+void DirtyList::Scaleform_Render_TreeCacheRoot_AddToUpdate(Scaleform::Render::TreeCacheNode* node, uint32_t changes)
 {
     if (!(node->UpdateFlags & 0x80000000)) {
         changes |= 0x80000000;
@@ -1174,7 +1182,7 @@ unsigned int Scaleform_Render_BundleEntryRange_GetLength(Unk142360E20* obj) {
 
 // @f4 0x142360e30  Scaleform/render/Render_TreeCacheNode.h:278
 // Object holding a pointer-sized entry at 0x40.
-struct Holder40 {
+struct Scaleform_Render_TreeCacheNode {
     uint64_t unk00;  // 0x00
     uint64_t unk08;  // 0x08
     uint64_t unk10;  // 0x10
@@ -1186,7 +1194,7 @@ struct Holder40 {
     void*    pMask;  // 0x40
 };
 
-void* Scaleform_Render_TreeCacheNode_GetMask(Holder40* object)
+void* Scaleform_Render_TreeCacheNode_GetMask(Scaleform_Render_TreeCacheNode* object)
 {
     return object->pMask;
 }
@@ -1258,15 +1266,19 @@ void* TreeCacheNode::GetMatrixPool()
 }   // namespace ns_Scaleform_Render_TreeCacheNode_GetMatrixPool
 
 // @f4 0x142360fb0  Scaleform/render/Render_TreeCacheNode.h:447
-struct Getter {
+namespace Scaleform {
+namespace Render {
+struct TreeCacheContainer {
     void* f00;
     void* f08;
     void* f10;
     void* pRoot;
     void* pNode;
 };
+}
+}
 
-void* Scaleform_Render_TreeCacheContainer_GetNode(Getter* self) {
+void* Scaleform_Render_TreeCacheContainer_GetNode(Scaleform::Render::TreeCacheContainer* self) {
     return self->pNode;
 }
 
@@ -1469,12 +1481,16 @@ namespace Scaleform
     }
 }
 
-struct StreamResult
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRange
 {
     void* begin;
     void* end;
     uint32_t Length;
 };
+}
+}
 
 struct Stream
 {
@@ -1515,10 +1531,10 @@ struct Stream
 };
 
 void Scaleform_Render_CacheEffectChain_UpdateEffects(void* self, Stream* stream, uint32_t flags);
-void Scaleform_Render_TreeCacheNode_updateEffectChain(Stream* stream, StreamResult* result);
-void Scaleform_Render_BundleEntryRange_StripChainsByDepth(StreamResult* result, uint16_t value);
+void Scaleform_Render_TreeCacheNode_updateEffectChain(Stream* stream, Scaleform::Render::BundleEntryRange* result);
+void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* result, uint16_t value);
 
-bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamResult* result)
+bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, Scaleform::Render::BundleEntryRange* result)
 {
     uint16_t flags = stream->Flags;
     if ((flags & 3) != 1 && (flags & 0x40) == 0)

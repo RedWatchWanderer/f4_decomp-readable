@@ -169,7 +169,7 @@ void hkbHandle::getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInter
 #pragma pop_macro("g_vectorfConstants")
 
 // @f4 0x14198b240  Havok/behavior/behavior/utils/hkbHandle.cpp:151
-struct CompareRecord {
+struct hkbHandle {
     uint8_t unk00[0x10];
     uint64_t m_frame;
     uint64_t m_rigidBody;
@@ -177,7 +177,7 @@ struct CompareRecord {
     uint16_t m_animationBoneIndex;
 };
 
-bool hkbHandle_areHandlesSame(const CompareRecord* lhs, const CompareRecord* rhs)
+bool hkbHandle_areHandlesSame(const hkbHandle* lhs, const hkbHandle* rhs)
 {
     return lhs->m_frame == rhs->m_frame
         && lhs->m_rigidBody == rhs->m_rigidBody

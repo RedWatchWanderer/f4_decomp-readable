@@ -103,14 +103,14 @@ uint64_t* hknpDefaultBroadPhaseConfig_getLayer(uint64_t* base, uint8_t index)
 }
 
 // @f4 0x141769e90  Havok/physics/physics/collide/broadphase/hknpBroadPhaseConfig.cpp:54
-struct TableEntry
+struct hknpBody
 {
     uint8_t unk00[0x40];
     uint32_t m_flags;
     uint8_t unk44[0x4c];
 };
 
-void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* indices, int32_t count, const TableEntry* table, uint8_t* output)
+void hknpDefaultBroadPhaseConfig_getLayerIndices(void* context, const uint32_t* indices, int32_t count, const hknpBody* table, uint8_t* output)
 {
     for (int64_t i = 0; i < count; ++i)
     {

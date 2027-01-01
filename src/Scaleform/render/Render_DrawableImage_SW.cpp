@@ -1304,7 +1304,9 @@ struct DrawRequest
     DrawOwner* owner;
 };
 
-struct DrawOperation
+namespace Scaleform {
+namespace Render {
+struct DICommand_GetPixel32
 {
     const void* vtable;
     void* resource;
@@ -1312,8 +1314,10 @@ struct DrawOperation
     uint32_t drawMode;
     uint32_t* result;
 };
+}
+}
 
-void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, const DrawRequest& request, const void* input)
+void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(Scaleform::Render::DICommand_GetPixel32* operation, const DrawRequest& request, const void* input)
 {
     DrawContext* context = request.owner->GetDrawProvider()->GetDrawContext();
     DrawArguments args;

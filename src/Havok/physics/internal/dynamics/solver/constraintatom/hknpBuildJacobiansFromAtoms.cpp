@@ -347,7 +347,7 @@ struct hkpConstraintQueryIn
     uint8_t m_axisIndex;
 };
 
-struct NpMatrix
+struct hkTransformf
 {
     __m128 m_rotation[3];
     __m128 m_translation;
@@ -357,14 +357,14 @@ class hkpLinConstraintAtom
 {
 public:
     static void buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
-        const NpMatrix* baseA, const NpMatrix* baseB, void* out);
+        const hkTransformf* baseA, const hkTransformf* baseB, void* out);
 };
 
 extern "C" void hk1dLinearBilateralConstraintBuildJacobian(void* bp, const void* in, void* out);
 
 // src: PC_PDB_2019 0x1419d80a0
 void hkpLinConstraintAtom::buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
-    const NpMatrix* baseA, const NpMatrix* baseB, void* out)
+    const hkTransformf* baseA, const hkTransformf* baseB, void* out)
 {
     __m128 bp[3];
     bp[0] = baseA->m_translation;
@@ -1687,7 +1687,7 @@ public:
 };
 
 
-struct AngularFrictionInfo {
+struct hkp1dAngularFrictionInfo {
   hkPadSpu<const hkVector4f *> m_constrainedDofW;
   hkPadSpu<const hkpSolverResults *> m_lastSolverResults;
   hkPadSpu<float> m_maxFrictionTorque;
@@ -1716,12 +1716,12 @@ public:
 
 namespace NpJacobianBuilder {
 template <class Query>
-void _1dAngularFrictionBuildJacobian(const AngularFrictionInfo &, const Query &,
+void _1dAngularFrictionBuildJacobian(const hkp1dAngularFrictionInfo &, const Query &,
                                      hkpConstraintQueryOut &);
 
 template <>
 // src: PC_PDB_2019 0x1419dd2c0
-void _1dAngularFrictionBuildJacobian<hkpConstraintQueryIn>(const AngularFrictionInfo &info,
+void _1dAngularFrictionBuildJacobian<hkpConstraintQueryIn>(const hkp1dAngularFrictionInfo &info,
                                                            const hkpConstraintQueryIn &in,
                                                            hkpConstraintQueryOut &out) {
   const hkVector4f *axes = info.m_constrainedDofW;

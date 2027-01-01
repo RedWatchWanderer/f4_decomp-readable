@@ -2301,7 +2301,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -2310,14 +2310,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x1415261d0
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -2412,7 +2412,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -2420,12 +2420,12 @@ struct Aabb {
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB overlap tree query.
 // src: PC_PDB_2019 0x141526630
-void hkcdTreeQueries_aabbOverlaps(const void* tree, const Aabb& aabb, void* query) {
+void hkcdTreeQueries_aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = aabb;
@@ -2519,7 +2519,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -2527,12 +2527,12 @@ struct Aabb {
 struct hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper {
     void* m_query;
     uint64_t pad08;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB overlap tree query.
 // src: PC_PDB_2019 0x141526770
-void hkcdTreeQueries_aabbOverlaps(const void* tree, const Aabb& aabb, void* query) {
+void hkcdTreeQueries_aabbOverlaps(const void* tree, const hkAabb& aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsNoEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_aabb = aabb;
@@ -17478,7 +17478,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -17487,13 +17487,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141535c00
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -24573,7 +24573,7 @@ uint64_t hkArrayBase_hkcdDynamicTree_Codec32_reserveExactly(uint64_t arg1, uint6
 
 // @f4 0x14153c120  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_unsigned_short_setSize_hknpDynamicCompoundShape {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 
 struct hkArrayBase_unsigned_short
 {
@@ -24587,10 +24587,10 @@ struct ReserveResult
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator,
+void hkArrayUtil_reserve(ReserveResult* result, hkMemoryAllocator* allocator,
                    hkArrayBase_unsigned_short* array, int32_t capacity, int32_t elementSize);
 
-void hkArrayBase_unsigned_short_setSize(hkArrayBase_unsigned_short* array, ArrayAllocator* alloc, int32_t n, const uint16_t& fill)
+void hkArrayBase_unsigned_short_setSize(hkArrayBase_unsigned_short* array, hkMemoryAllocator* alloc, int32_t n, const uint16_t& fill)
 {
     int32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
@@ -27873,14 +27873,16 @@ void hknpShapeInstance::setLeafIndex(int index)
 
 // @f4 0x141541bb0  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:130
 // src: reasoned layout: a packed 32-bit value at +0xc
-struct Packed {
+namespace hkcdDynamicTree {
+struct Codec32 {
     void* unk00;          // 00
     unsigned int unk08;   // 08
     unsigned int packed;  // 0c
 };
+}
 
 // src: reasoned; stores the 16-bit value with 0x3f000000 in the upper bits. Name unknown.
-void hkcdDynamicTree_Codec32_setParent(Packed* object, unsigned short parent)
+void hkcdDynamicTree_Codec32_setParent(hkcdDynamicTree::Codec32* object, unsigned short parent)
 {
     object->packed = parent | 0x3f000000;
 }

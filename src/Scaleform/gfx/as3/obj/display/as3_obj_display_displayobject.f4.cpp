@@ -15095,10 +15095,16 @@ struct Value_1422342f0 {
     }
 };
 
-struct VM_1422342f0 {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
+}
+}
+}
 
 struct ThunkInfo_1422342f0 {
     uint8_t unk00[0x10];
@@ -15113,10 +15119,10 @@ struct MemberFnPtr_1422342f0 {
 extern "C" MemberFnPtr_1422342f0 Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19;
 
 struct UnboxResult_1422342f0 {
-    VM_1422342f0* vm;
+    Scaleform::GFx::AS3::VM* vm;
     Value_1422342f0* result;
     uint32_t val;
-    UnboxResult_1422342f0(VM_1422342f0& v, Value_1422342f0& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_1422342f0(Scaleform::GFx::AS3::VM& v, Value_1422342f0& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_1422342f0() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -15127,7 +15133,7 @@ struct UnboxResult_1422342f0 {
 // src: PC_PDB_2019 0x1422342f0
 void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_19(
     const void*,
-    VM_1422342f0& vm,
+    Scaleform::GFx::AS3::VM& vm,
     const ThunkInfo_1422342f0& ti,
     Value_1422342f0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
@@ -15708,7 +15714,7 @@ struct VU_142234790 {
     explicit VU_142234790(uint32_t u) : VUInt(u) {}
 };
 
-struct Value_142234790 {
+struct Scaleform_GFx_AS3_Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -15720,7 +15726,7 @@ struct Value_142234790 {
     }
 };
 
-struct VM_142234790 {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -15738,10 +15744,10 @@ struct MemberFnPtr_142234790 {
 extern "C" MemberFnPtr_142234790 Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11;
 
 struct UnboxResult_142234790 {
-    VM_142234790* vm;
-    Value_142234790* result;
+    Scaleform_GFx_AS3_VM* vm;
+    Scaleform_GFx_AS3_Value* result;
     uint32_t val;
-    UnboxResult_142234790(VM_142234790& v, Value_142234790& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_142234790(Scaleform_GFx_AS3_VM& v, Scaleform_GFx_AS3_Value& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_142234790() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -15752,9 +15758,9 @@ struct UnboxResult_142234790 {
 // src: PC_PDB_2019 0x142234790
 void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_11(
     const void*,
-    VM_142234790& vm,
+    Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo_142234790& ti,
-    Value_142234790& result, unsigned int, const Scaleform::GFx::AS3::Value*
+    Scaleform_GFx_AS3_Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142234790 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11.adj;

@@ -44,13 +44,15 @@ FourDwordValue& FourDwordValue::operator=(const FourDwordValue& other)
 }   // namespace ns_hkaNURBS_Point_operator_assign
 
 // @f4 0x141fc0880  Havok/animation/internal/compression/spline/hkaNURBS.cpp:1794
-struct Components
+struct hkaNURBS {
+struct Point
 {
     float w, x, y, z;
-    Components& hkaNURBS_Point_operator_add_assign(const Components& other);
+    Point& hkaNURBS_Point_operator_add_assign(const Point& other);
+};
 };
 
-Components& Components::hkaNURBS_Point_operator_add_assign(const Components& other)
+hkaNURBS::Point& hkaNURBS::Point::hkaNURBS_Point_operator_add_assign(const hkaNURBS::Point& other)
 {
     w = other.w + w;
     x += other.x;

@@ -774,7 +774,6 @@ void hkbEventsFromRangeModifier_operator_delete(GameObject* object, uint64_t ind
 // @f4 0x141ed4910
 namespace ns_hkbEventRangeData_operator_assign {
 struct hkbEventRangeData;
-struct Object2;
 
 struct hkbEventRangeData
 {
@@ -786,15 +785,6 @@ struct hkbEventRangeData
     unsigned char m_eventMode; // +0x18
 };
 
-struct Object2
-{
-    float m_upperBound; // +0x0
-    uint8_t pad4[0x4];
-    int m_event_m_id; // +0x8
-    uint8_t padc[0x4];
-    void* m_event_m_payload; // +0x10
-    unsigned char m_eventMode; // +0x18
-};
 
 static inline void HkAddReference(void* p)
 {
@@ -830,7 +820,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbEventRangeData_operator_assign(Object2* apArg1, hkbEventRangeData* apArg2)
+void* hkbEventRangeData_operator_assign(hkbEventRangeData* apArg1, hkbEventRangeData* apArg2)
 {
     apArg1->m_upperBound = apArg2->m_upperBound;
     apArg1->m_event_m_id = apArg2->m_event_m_id;

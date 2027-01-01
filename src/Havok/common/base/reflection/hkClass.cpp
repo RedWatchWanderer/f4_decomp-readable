@@ -368,17 +368,17 @@ extern "C" void* hkClass_getMemberByName(void* self, void* name)
 namespace ns_hkClass_getMemberIndexByName {
 // Stand-in for the owning list and one of its 40-byte string entries. The entry's
 // name pointer is the only field this lookup reads.
-struct NameList;
+struct hkClass;
 struct hkClassMember {
     const char* m_name;
 };
 
-extern "C" int hkClass_getNumMembers(NameList* list);
-extern "C" hkClassMember* hkClass_getMember(NameList* list, int index);
+extern "C" int hkClass_getNumMembers(hkClass* list);
+extern "C" hkClassMember* hkClass_getMember(hkClass* list, int index);
 extern "C" int hkString_strCmp(const char* a, const char* b);
 
 // Returns the first index whose entry name equals `name`, or -1 when none matches.
-int hkClass_getMemberIndexByName(NameList* list, const char* name)
+int hkClass_getMemberIndexByName(hkClass* list, const char* name)
 {
     int index = 0;
     int count = hkClass_getNumMembers(list);
@@ -628,7 +628,7 @@ int* hkClass_getDefault_hkStreamWriter(void* self, int* result, uint32_t memberI
 // @f4 0x1414ffbd0  Havok/common/base/reflection/hkClass.cpp:407
 namespace ns_hkClass_getDefault {
 struct MemberDescriptor;
-struct MemberTable;
+struct hkClass;
 
 enum LookupStatus
 {
@@ -636,10 +636,10 @@ enum LookupStatus
     MemberMissing
 };
 
-LookupStatus* hkClass_retrieveMember(MemberTable* table, LookupStatus* status, int32_t index,
+LookupStatus* hkClass_retrieveMember(hkClass* table, LookupStatus* status, int32_t index,
                           const char** name, const MemberDescriptor** descriptor);
 
-const char* hkClass_getDefault(MemberTable* table, int32_t memberIndex)
+const char* hkClass_getDefault(hkClass* table, int32_t memberIndex)
 {
     LookupStatus res;
     const char* defaultPtr = 0;

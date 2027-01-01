@@ -7092,16 +7092,16 @@ struct Object;
 struct PtrArray;
 struct Variant;
 
-struct RefNode {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     uint32_t refCount;
 };
 
 struct Scratch {
     uint64_t unk00;
-    RefNode* node;
+    Scaleform_GFx_ASStringNode* node;
 };
 
 struct Scaleform_GFx_AS3_VectorBase_double {
@@ -7125,7 +7125,7 @@ void Scaleform_GFx_AS3_VectorBase_double_Pop_double(Scaleform_GFx_AS3_VectorBase
         Scratch scratch;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor((Variant*)&scratch, Scaleform::GFx::AS3::VM_ErrorID::eVectorFixedError, (uint8_t*)task);
         Scaleform_GFx_AS3_VM_ThrowRangeError((uint8_t*)task, (Object*)result);
-        RefNode* node = scratch.node;
+        Scaleform_GFx_ASStringNode* node = scratch.node;
         if (--node->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)node);
     }

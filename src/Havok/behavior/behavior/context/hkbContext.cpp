@@ -683,18 +683,20 @@ LocalC* hkRefPtr_hkbPhysicsInterface_ctor(LocalC* self)
 
 // @f4 0x141720a10
 // Record of a 32-bit key, three pointer-sized values and a trailing 32-bit value.
-struct KeyedRecord {
+struct hkbSharedEventQueue {
+struct QueueEntry {
     uint32_t key;
     void* first;
     void* second;
     void* third;
     uint32_t extra;
 
-    KeyedRecord& hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const KeyedRecord& other);
+    QueueEntry& hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const QueueEntry& other);
+};
 };
 
 // Copies every field from the other record and returns this one.
-KeyedRecord& KeyedRecord::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const KeyedRecord& other)
+hkbSharedEventQueue::QueueEntry& hkbSharedEventQueue::QueueEntry::hkbSharedEventQueue_QueueEntry_ctor_hkbContext(const hkbSharedEventQueue::QueueEntry& other)
 {
     key = other.key;
     first = other.first;

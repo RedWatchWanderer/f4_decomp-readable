@@ -181,7 +181,7 @@ extern "C" void BSNullImplGameSound_PlayImpl(Cls* self)
 }
 
 // @f4 0x141af53a0  bsaudio/BSNullImplGameSound.cpp:37
-struct StateBits
+struct BSNullImplGameSound
 {
     char reserved[0x98];
     unsigned int bits0to6 : 7;
@@ -191,7 +191,7 @@ struct StateBits
 };
 
 // src: reasoned name (bit 7 = 0, bit 9 = 1 in the flags dword at +0x98)
-void ClearFlag7SetFlag9(StateBits* state)
+void ClearFlag7SetFlag9(BSNullImplGameSound* state)
 {
     state->bit9 = 1;
     state->bit7 = 0;

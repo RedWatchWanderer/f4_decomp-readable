@@ -125,12 +125,12 @@ struct Range
     Entry* m_end;
 };
 
-struct Owner;
+struct hkSubString;
 
-void hkTrackerTypeTreeParser_parseTokens(QueryResult* result, Owner* owner, List* list);
+void hkTrackerTypeTreeParser_parseTokens(QueryResult* result, hkSubString* owner, List* list);
 void* hkTrackerTypeTreeParser_parseType_TokenRange(Range* range, void* key);
 
-void* hkTrackerTypeTreeParser_parseNewType(Owner* owner, void* key)
+void* hkTrackerTypeTreeParser_parseNewType(hkSubString* owner, void* key)
 {
     List list;
     QueryResult query;

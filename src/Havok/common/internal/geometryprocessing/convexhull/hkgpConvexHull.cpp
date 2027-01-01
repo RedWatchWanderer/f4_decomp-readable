@@ -1488,10 +1488,10 @@ hkSimdFloat32 hkgpConvexHull::getMaxWidth() const
 }   // namespace ns_hkgpConvexHull_getMaxWidth
 
 // @f4 0x1418199a0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:2169
-struct Obj;
+struct hkgpConvexHull;
 
-void hkgpConvexHull_getOrientedBoundingBox(Obj* obj, __m128* out, __m128* scratch);
-int hkgpConvexHull_getDimensions(Obj* obj);
+void hkgpConvexHull_getOrientedBoundingBox(hkgpConvexHull* obj, __m128* out, __m128* scratch);
+int hkgpConvexHull_getDimensions(hkgpConvexHull* obj);
 
 extern float hkVector4fComparison_maskToComparison_hkgpConvexHull[];
 
@@ -1506,7 +1506,7 @@ static inline __m128 ReduceTail(__m128 value)
     return _mm_or_ps(_mm_shuffle_ps(value, value, 0xb1), value);
 }
 
-void hkgpConvexHull_getWidthBounds(Obj* obj, __m128* minOut, __m128* maxOut)
+void hkgpConvexHull_getWidthBounds(hkgpConvexHull* obj, __m128* minOut, __m128* maxOut)
 {
     __m128 local = _mm_setzero_ps();
     __m128 scratch[4];
@@ -3128,7 +3128,7 @@ void addUniqueEdge_1(const hkgpConvexHull* hull, const hkgpConvexHull::Triangle*
 
 // @f4 0x14181bfe0  Havok/common/internal/geometryprocessing/convexhull/hkgpConvexHull.cpp:485
 namespace ns_addUniqueEdge_2 {
-struct Hull;
+struct hkgpConvexHull;
 struct Vertex;
 
 struct Triangle {
@@ -3155,11 +3155,11 @@ struct hkArray_unsigned_int_hkContainerTempAllocator {
     void pushBackUnchecked(const int& e) { m_data[m_size] = e; m_size++; }
 };
 
-int hkgpConvexHull_getPlaneIndex(const Hull* hull, const Triangle* triangle);
-int hkgpConvexHull_getIndex(const Hull* hull, const Vertex* vertex);
+int hkgpConvexHull_getPlaneIndex(const hkgpConvexHull* hull, const Triangle* triangle);
+int hkgpConvexHull_getIndex(const hkgpConvexHull* hull, const Vertex* vertex);
 
 // src: PC_PDB_2019 0x14181bfe0
-void addUniqueEdge_2(const Hull* hull, const Triangle* triangle, hkArray_unsigned_int_hkContainerTempAllocator* edgesOut)
+void addUniqueEdge_2(const hkgpConvexHull* hull, const Triangle* triangle, hkArray_unsigned_int_hkContainerTempAllocator* edgesOut)
 {
     const Triangle* linkedTriangle = (const Triangle*)((uintptr_t)triangle->unk38 & ~(uintptr_t)3);
     int linkedPlane = hkgpConvexHull_getPlaneIndex(hull, linkedTriangle);

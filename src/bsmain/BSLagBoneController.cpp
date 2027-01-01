@@ -125,7 +125,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -133,14 +133,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -166,11 +166,11 @@ struct BSLagBoneControllerStreamView {
     float fMaxDistance;  // 6C
 };
 
-void NiTimeController_SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiTimeController_SaveBinary(BSLagBoneControllerStreamView* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by BSLagBoneController) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void SaveBinary(BSLagBoneControllerStreamView* object, PairStream& stream)
+void SaveBinary(BSLagBoneControllerStreamView* object, NiStream& stream)
 {
     NiTimeController_SaveBinary(object, stream);
     PairSaveBinary(stream, object->fLinVelocity);

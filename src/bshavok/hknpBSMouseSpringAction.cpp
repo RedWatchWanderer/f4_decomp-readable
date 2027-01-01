@@ -147,7 +147,7 @@ struct Float4x4
     Float4 r3;
 };
 
-struct OutputObject
+struct hknpBSMouseSpringAction
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -160,7 +160,7 @@ struct OutputObject
 void hkTransformf_setMul(Float4x4* out, void* third, Float4x4* source);
 void hkMatrix3f_mul(Float4x4* out, void* second);
 
-void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* arUserRotation, void* arUserWorldTransf)
+void hknpBSMouseSpringAction_setGoalRotation(hknpBSMouseSpringAction* output, void* arUserRotation, void* arUserWorldTransf)
 {
     Float4x4 local;
     hkTransformf_setMul(&local, arUserWorldTransf, &output->m_grabOffsetTransf);

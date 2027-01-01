@@ -51,7 +51,7 @@ unsigned char* hclCopyVerticesOperator_spuSupported(const void* context, unsigne
 void hclBufferUsageTracker_flagVertexRead(void* dest, uint32_t srcIndex, uint32_t vertexIndex, uint32_t reverse);
 void hclBufferUsageTracker_flagVertexWritten(void* dest, uint32_t srcIndex, uint32_t vertexIndex, uint32_t reverse);
 
-struct CopyVerticesOperator {
+struct hclCopyVerticesOperator {
     char reserved0[0x20];
     uint32_t m_inputBufferIdx;
     uint32_t m_outputBufferIdx;
@@ -63,7 +63,7 @@ struct CopyVerticesOperator {
 
 // hclCopyVerticesOperator (virtual slot 7): copy every tracked vertex into
 // the destination, optionally copying back the second attribute set.
-void hclCopyVerticesOperator_getBufferUsage(CopyVerticesOperator* self, void* dest)
+void hclCopyVerticesOperator_getBufferUsage(hclCopyVerticesOperator* self, void* dest)
 {
     for (uint32_t i = 0; i < self->m_numberOfVertices; i++) {
         hclBufferUsageTracker_flagVertexRead(dest, self->m_inputBufferIdx, self->m_startVertexIn + i, 0);

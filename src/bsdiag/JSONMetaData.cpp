@@ -62,16 +62,18 @@ struct StringToken {
 extern const char* TYPE_FLOAT_JSON_VALUE;
 extern const char* BGSJSONUtil_TYPE_JSON_NAME;
 
-struct ShaderNode;
+namespace Json {
+struct Value;
+}
 struct ShaderParam;
-ShaderParam* Json_Value_operator_index_char_jsoncpp(ShaderNode* node, const char* name);
+ShaderParam* Json_Value_operator_index_char_jsoncpp(Json::Value* node, const char* name);
 void Json_Value_operator_assign(ShaderParam* param, StringToken* token);
 void Json_Value_ctor_ValueType(StringToken* token, void* value);
-void CreateRangeT_float_JSONMetaData_2(ShaderNode* node, StringToken* token, float a, float b, int32_t c);
+void CreateRangeT_float_JSONMetaData_2(Json::Value* node, StringToken* token, float a, float b, int32_t c);
 void Json_Value_dtor(StringToken* token);
 
 // Binds the default parameter token and forwards the values.
-ShaderNode* BGSJSONUtil_CreateRangedType_JSONMetaData_2(ShaderNode* arParent, float afMin, float afMax, unsigned int auiFlags) {
+Json::Value* BGSJSONUtil_CreateRangedType_JSONMetaData_2(Json::Value* arParent, float afMin, float afMax, unsigned int auiFlags) {
     StringToken token;
     StringToken* initialized = token.InitFromString(TYPE_FLOAT_JSON_VALUE);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(arParent, BGSJSONUtil_TYPE_JSON_NAME), initialized);
@@ -91,7 +93,7 @@ struct StringToken
     char data[0x30];
 };
 
-struct Table;
+struct Json_Value;
 struct Entry;
 
 extern const char* TYPE_BYTE_JSON_VALUE;
@@ -99,11 +101,11 @@ extern void* BGSJSONUtil_TYPE_JSON_NAME;
 
 void Json_Value_ctor_ValueType(StringToken* token, int flag);
 void Json_Value_dtor(StringToken* token);
-Entry* Json_Value_operator_index_char_jsoncpp(Table* table, void* key);
+Entry* Json_Value_operator_index_char_jsoncpp(Json_Value* table, void* key);
 void* Json_Value_operator_assign(Entry* entry, StringToken* token);
-void CreateRangeT_unsigned_int_JSONMetaData(Table* table, StringToken* token, uint32_t flag, uint32_t value);
+void CreateRangeT_unsigned_int_JSONMetaData(Json_Value* table, StringToken* token, uint32_t flag, uint32_t value);
 
-Table* BGSJSONUtil_CreateRangedByteType_JSONMetaData(Table* arParent, uint8_t auiMin, uint32_t auiFlags)
+Json_Value* BGSJSONUtil_CreateRangedByteType_JSONMetaData(Json_Value* arParent, uint8_t auiMin, uint32_t auiFlags)
 {
     StringToken token;
     StringToken* name = token.InitFromString(TYPE_BYTE_JSON_VALUE);
@@ -1060,13 +1062,15 @@ struct StringToken
     char data[0x20];
 };
 
-struct Table;
+namespace Json {
+struct Value;
+}
 struct Entry;
 
-Entry* Json_Value_operator_index_char_jsoncpp(Table* table, void* key);
+Entry* Json_Value_operator_index_char_jsoncpp(Json::Value* table, void* key);
 void* Json_Value_operator_assign(Entry* entry, StringToken* token);
 
-void BGSJSONUtil_Add64BitValue(Table* arData, void* apDataElementName, uint64_t auiValue)
+void BGSJSONUtil_Add64BitValue(Json::Value* arData, void* apDataElementName, uint64_t auiValue)
 {
     StringToken token;
     char pvalue64[0x15];

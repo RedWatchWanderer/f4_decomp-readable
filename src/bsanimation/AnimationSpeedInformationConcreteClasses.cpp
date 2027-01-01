@@ -452,15 +452,15 @@ void CollectionAnimationSpeedContour_dtor(CollectionAnimationSpeedContour* apThi
 }   // namespace ns_CollectionAnimationSpeedContour_dtor
 
 // @f4 0x1416efdc0  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:446
-struct SpeedContour {
+struct CollectionAnimationSpeedContour {
     char base[0x70];
     bool useAlternateContour;
 };
 
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(SpeedContour*, void*, void*, void*, void*, void*);
-extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(SpeedContour*, void*, void*, void*, void*, void*);
+extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(CollectionAnimationSpeedContour*, void*, void*, void*, void*, void*);
+extern void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionForSpeedContourHelper(CollectionAnimationSpeedContour*, void*, void*, void*, void*, void*);
 
-void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(SpeedContour* contour, void* context, void* input,
+void* CollectionAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl(CollectionAnimationSpeedContour* contour, void* context, void* input,
                     void* output, void* state, void* extraData)
 {
     if (contour->useAlternateContour)

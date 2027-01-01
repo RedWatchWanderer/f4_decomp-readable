@@ -16,13 +16,15 @@
 void BSGraphics_Renderer_IncRef_VertexBuffer(void* owner, void* ptr);
 void BSGraphics_Renderer_DecRef_VertexBuffer(void* owner, void* ptr);
 
-struct RefCountedHolder
+namespace BSGraphics {
+struct TriShape
 {
     void* uiVertexDesc;
     void* pVB;
 };
+}
 
-void BSGraphics_Renderer_SetVertexBuffer(void* owner, RefCountedHolder* apTriShape, void* apVB)
+void BSGraphics_Renderer_SetVertexBuffer(void* owner, BSGraphics::TriShape* apTriShape, void* apVB)
 {
     if (apVB == apTriShape->pVB)
         return;

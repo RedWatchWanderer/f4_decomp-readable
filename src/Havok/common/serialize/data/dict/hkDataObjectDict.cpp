@@ -5801,7 +5801,7 @@ MemberData* hkArrayBase_StructArrayImplementation_MemberData_expandOne(hkArrayBa
 
 // @f4 0x1417d08c0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectDict_MemberData_expandOne {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 struct MemberData
 {
     void* m_memberName;
@@ -5816,12 +5816,12 @@ struct hkArrayBase_hkDataObjectDict_MemberData
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    MemberData* hkArrayBase_hkDataObjectDict_MemberData_expandOne(ArrayAllocator* allocator);
+    MemberData* hkArrayBase_hkDataObjectDict_MemberData_expandOne(hkMemoryAllocator* allocator);
 };
 
-void hkArrayUtil_reserveMore(ArrayAllocator* allocator, hkArrayBase_hkDataObjectDict_MemberData* array, int32_t entrySize);
+void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, hkArrayBase_hkDataObjectDict_MemberData* array, int32_t entrySize);
 
-MemberData* hkArrayBase_hkDataObjectDict_MemberData::hkArrayBase_hkDataObjectDict_MemberData_expandOne(ArrayAllocator* alloc)
+MemberData* hkArrayBase_hkDataObjectDict_MemberData::hkArrayBase_hkDataObjectDict_MemberData_expandOne(hkMemoryAllocator* alloc)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, this, sizeof(MemberData));
@@ -6380,7 +6380,7 @@ int32_t* hkArrayBase_hkDataArrayImpl_reserve(hkArrayBase_hkDataArrayImpl_ptr* se
 
 // @f4 0x1417d1290  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDataClassImpl_reserve {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 
 struct hkResult
 {
@@ -6394,13 +6394,13 @@ struct hkArrayBase_hkDataClassImpl_ptr
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    hkResult* hkArrayBase_hkDataClassImpl_reserve(hkResult* result, ArrayAllocator* allocator, int32_t requestedCapacity);
+    hkResult* hkArrayBase_hkDataClassImpl_reserve(hkResult* result, hkMemoryAllocator* allocator, int32_t requestedCapacity);
 };
 
-void hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator, hkArrayBase_hkDataClassImpl_ptr* array,
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, hkArrayBase_hkDataClassImpl_ptr* array,
                    int32_t capacity, int32_t elementSize);
 
-hkResult* hkArrayBase_hkDataClassImpl_ptr::hkArrayBase_hkDataClassImpl_reserve(hkResult* result, ArrayAllocator* alloc, int32_t n)
+hkResult* hkArrayBase_hkDataClassImpl_ptr::hkArrayBase_hkDataClassImpl_reserve(hkResult* result, hkMemoryAllocator* alloc, int32_t n)
 {
     const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
     if (capacity < n)
@@ -6463,7 +6463,7 @@ int32_t* hkArrayBase_hkDataClass_Cinfo_Member_reserve(hkArrayBase_hkDataClass_Ci
 
 // @f4 0x1417d1380  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_int64_reserve {
-struct MemoryAllocator;
+struct hkMemoryAllocator;
 
 // Success (0) or failure result of an operation.
 struct hkResult
@@ -6476,7 +6476,7 @@ struct hkResult
 
 struct hkArrayBase_int64;
 
-hkResult hkArrayUtil_reserve(MemoryAllocator* allocator, hkArrayBase_int64* array, int capacity, int elementSize);
+hkResult hkArrayUtil_reserve(hkMemoryAllocator* allocator, hkArrayBase_int64* array, int capacity, int elementSize);
 
 // Dynamic array of 8-byte elements; the top two bits of the capacity word are flags.
 struct hkArrayBase_int64
@@ -6485,11 +6485,11 @@ struct hkArrayBase_int64
     int m_size;                // 0x08
     int m_capacityAndFlags;    // 0x0c
 
-    hkResult hkArrayBase_int64_reserve(MemoryAllocator* allocator, int capacity);
+    hkResult hkArrayBase_int64_reserve(hkMemoryAllocator* allocator, int capacity);
 };
 
 // Makes room for at least capacity elements, at least doubling when it has to grow.
-hkResult hkArrayBase_int64::hkArrayBase_int64_reserve(MemoryAllocator* alloc, int n)
+hkResult hkArrayBase_int64::hkArrayBase_int64_reserve(hkMemoryAllocator* alloc, int n)
 {
     int current = m_capacityAndFlags & 0x3fffffff;
     if (current < n)
@@ -13549,7 +13549,7 @@ hkDataClass hkDataClass::getParent() const
 
 // @f4 0x1417d47b0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:457
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+struct hkDataClassDict
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -13559,7 +13559,7 @@ struct Word28Holder
     uint64_t m_parent; // 028
 };
 
-uint64_t hkDataClassDict_getParent(Word28Holder* object)
+uint64_t hkDataClassDict_getParent(hkDataClassDict* object)
 {
     return object->m_parent;
 }

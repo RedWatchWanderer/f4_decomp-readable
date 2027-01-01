@@ -105,9 +105,9 @@ inline long AtomicDecrement(volatile long* value)
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
 
-struct RefObject
+struct NiTexture
 {
-    virtual ~RefObject();
+    virtual ~NiTexture();
     virtual void DeleteThis();
     volatile long m_uiRefCount;
 };
@@ -120,10 +120,10 @@ struct Request
 
 struct ObjectPtr
 {
-    RefObject* m_pObject;
-    ObjectPtr& operator=(RefObject* p) throw()
+    NiTexture* m_pObject;
+    ObjectPtr& operator=(NiTexture* p) throw()
     {
-        RefObject* old = m_pObject;
+        NiTexture* old = m_pObject;
         if (old != p)
         {
             if (p)
@@ -201,7 +201,7 @@ void BSFixedString_operator_assign(void* dst, const void* src);
 void BSTextureStreamer_NativeDesc_BSGraphics_TextureHeader_operator_assign(Item* item, Request* request);
 void BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(void* queue, Item* item);
 
-bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, RefObject* apTexture, Request* arDesc,
+bool BSTextureStreamer_Manager_RequestLoadForArraySlice(Manager* self, NiTexture* apTexture, Request* arDesc,
                    uint32_t auiSlice, uint32_t auiPriority, uint64_t apTag)
 {
     Spin sleeper;

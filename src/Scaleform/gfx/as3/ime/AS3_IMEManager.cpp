@@ -1362,12 +1362,16 @@ bool Scaleform_GFx_AS3_IMEManager_SetCompositionString()
 }
 
 // @f4 0x14241be70  Scaleform/gfx/gfx_asimemanager.h:146
-struct Obj {
+namespace Scaleform {
+namespace GFx {
+struct ASIMEManager {
     char m_pad_0x0[0x98];
     void* pimeManager;
 };
+}
+}
 
-void Scaleform_GFx_ASIMEManager_SetIMEManager(Obj* self, void* v) { self->pimeManager = v; }
+void Scaleform_GFx_ASIMEManager_SetIMEManager(Scaleform::GFx::ASIMEManager* self, void* v) { self->pimeManager = v; }
 
 // @f4 0x14241be80  Scaleform/gfx/gfx_asimemanager.h:141
 // Does nothing (an empty override or callback).

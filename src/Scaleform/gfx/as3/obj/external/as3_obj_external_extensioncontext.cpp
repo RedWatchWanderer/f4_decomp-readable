@@ -316,14 +316,14 @@ struct NativeTarget : NativeBaseA, NativeBaseB
 
 extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)(bool& result);
 
-struct CallArgs
+struct Scaleform_GFx_AS3_Value
 {
     uint64_t unknown00;
     uint64_t unknown08;
     NativeTarget* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* self, CallState* state, CallArgs* args, ResultSlot* out, unsigned int,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* self, CallState* state, Scaleform_GFx_AS3_Value* args, ResultSlot* out, unsigned int,
     const Scaleform::GFx::AS3::Value*)
 {
     CallContext context = { state, out, false };

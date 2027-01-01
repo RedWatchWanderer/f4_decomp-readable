@@ -225,17 +225,23 @@ Scaleform::GFx::AS3::ClassTraits::fl_system::Capabilities::MakeClassTraits(VM& v
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_system_Capabilities_MakeClassTraits
 
 // @f4 0x1422a73b0  Scaleform/gfx/as3/as3_marshalling.h:2636
-struct Holder
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value
 {
     uint8_t unknown000[0x10];
     uint64_t unknown010;
 };
+}
+}
+}
 
 extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_system_IME_3)(uint64_t target, void* context, uint32_t flag);
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_system_IME(void* object, Condition* condition, Holder* holder, void* context, uint32_t count, void* buffer)
+void Scaleform_GFx_AS3_ThunkFunc1_Func_Classes_fl_system_IME(void* object, Condition* condition, Scaleform::GFx::AS3::Value* holder, void* context, uint32_t count, void* buffer)
 {
     uint64_t target = holder->unknown010;
     bool flag = false;

@@ -5164,12 +5164,22 @@ struct HolderB {
     HolderC* pVM;
 };
 
-struct HolderA {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+struct Stage {
     uint8_t unk00[0x28];
     HolderB* pTraits;
 };
+}
+}
+}
+}
+}
 
-void Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet(HolderA* source, double* result)
+void Scaleform_GFx_AS3_Instances_fl_display_Stage_frameRateGet(Scaleform::GFx::AS3::Instances::fl_display::Stage* source, double* result)
 {
     HolderB* b = source->pTraits;
     HolderC* c = b->pVM;

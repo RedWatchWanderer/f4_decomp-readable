@@ -17346,7 +17346,7 @@ double Scaleform_GFx_AS3_Instances_fl_toInt(double value)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto {
 struct RefCounted;
 
-struct LocalRefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -17359,17 +17359,17 @@ struct Value {
     void* unk10;
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, LocalRefCounted** out);
+void* Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(void* source, Scaleform_GFx_ASStringNode** out);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 
 void Scaleform_GFx_AS3_Instances_fl_RegExp_toStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
     const Scaleform::GFx::AS3::Value* argv)
 {
-    LocalRefCounted* local;
+    Scaleform_GFx_ASStringNode* local;
     void* value = Scaleform_GFx_AS3_Instances_fl_RegExp_ToString(source->unk10, &local);
     Scaleform_GFx_AS3_Value_Assign_ASString(result, value);
-    LocalRefCounted* object = local;
+    Scaleform_GFx_ASStringNode* object = local;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)object);
 }

@@ -648,7 +648,7 @@ struct BSLookAtModifier
     unsigned char m_useIndividualLimitAngles; // +0x290
 };
 
-struct Object2
+struct hkVector4f
 {
     __m128 m_quad; // +0x0
 };
@@ -709,7 +709,7 @@ static __forceinline float acosApprox(float r)
     return _mm_cvtss_f32(_mm_sub_ps(hkMath_hkSse_piOver2, zz));
 }
 
-void GetTargetAngles(BSLookAtModifier* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, Object2* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
+void GetTargetAngles(BSLookAtModifier* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, hkVector4f* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
 {
     __m128 sourceBoneFwdMS;
     __m128 sourceBoneUpMS;

@@ -176,10 +176,16 @@ struct Value_1422aba30 {
     }
 };
 
-struct VM_1422aba30 {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
+}
+}
+}
 
 struct ThunkInfo_1422aba30 {
     uint8_t unk00[0x10];
@@ -194,10 +200,10 @@ struct MemberFnPtr_1422aba30 {
 extern "C" MemberFnPtr_1422aba30 Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong;
 
 struct UnboxResult_1422aba30 {
-    VM_1422aba30* vm;
+    Scaleform::GFx::AS3::VM* vm;
     Value_1422aba30* result;
     uint32_t val;
-    UnboxResult_1422aba30(VM_1422aba30& v, Value_1422aba30& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_1422aba30(Scaleform::GFx::AS3::VM& v, Value_1422aba30& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_1422aba30() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -208,7 +214,7 @@ struct UnboxResult_1422aba30 {
 // src: PC_PDB_2019 0x1422aba30
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double(
     const void*,
-    VM_1422aba30& vm,
+    Scaleform::GFx::AS3::VM& vm,
     const ThunkInfo_1422aba30& ti,
     Value_1422aba30& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
@@ -821,7 +827,7 @@ struct VU_1422abf60 {
     explicit VU_1422abf60(uint32_t u) : VUInt(u) {}
 };
 
-struct Value_1422abf60 {
+struct Scaleform_GFx_AS3_Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -833,7 +839,7 @@ struct Value_1422abf60 {
     }
 };
 
-struct VM_1422abf60 {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -851,10 +857,10 @@ struct MemberFnPtr_1422abf60 {
 extern "C" MemberFnPtr_1422abf60 Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong;
 
 struct UnboxResult_1422abf60 {
-    VM_1422abf60* vm;
-    Value_1422abf60* result;
+    Scaleform_GFx_AS3_VM* vm;
+    Scaleform_GFx_AS3_Value* result;
     uint32_t val;
-    UnboxResult_1422abf60(VM_1422abf60& v, Value_1422abf60& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_1422abf60(Scaleform_GFx_AS3_VM& v, Scaleform_GFx_AS3_Value& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_1422abf60() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -865,9 +871,9 @@ struct UnboxResult_1422abf60 {
 // src: PC_PDB_2019 0x1422abf60
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object(
     const void*,
-    VM_1422abf60& vm,
+    Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo_1422abf60& ti,
-    Value_1422abf60& result, unsigned int, const Scaleform::GFx::AS3::Value*
+    Scaleform_GFx_AS3_Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422abf60 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong.adj;

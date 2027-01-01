@@ -8795,15 +8795,21 @@ void MovieRoot::AddToGeolocations(Instances::fl_sensors::Geolocation* pGeolocati
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_AddToGeolocations
 
 // @f4 0x14207f670  Scaleform/render/Render_Context.h:324
-struct ObjectState
+namespace Scaleform {
+namespace Render {
+namespace ContextImpl {
+struct Entry
 {
     char pad00[0x28];
     uint64_t unk28;
 };
+}
+}
+}
 
-void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(ObjectState* state);
+void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(Scaleform::Render::ContextImpl::Entry* state);
 
-void Scaleform_Render_ContextImpl_Entry_AddToPropagate(ObjectState* state)
+void Scaleform_Render_ContextImpl_Entry_AddToPropagate(Scaleform::Render::ContextImpl::Entry* state)
 {
     if (state->unk28 == 0)
         Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(state);
@@ -12322,12 +12328,12 @@ Value::TraceNullType Tracer::LocalCanBeNull(const Value& v) const {
 
 // @f4 0x142082bd0  Scaleform/gfx/as3/as3_tracer.h:1437
 namespace ns_Scaleform_GFx_AS3_Tracer_CanBeNull_InstanceTraits {
-struct Ref;
+struct Scaleform_GFx_AS3_InstanceTraits_Traits;
 
 // src: reasoned name
 struct Slot {
     char unknown000[0xc8];
-    Ref* ref;
+    Scaleform_GFx_AS3_InstanceTraits_Traits* ref;
 };
 
 // src: reasoned name
@@ -12340,7 +12346,7 @@ struct Scaleform_GFx_AS3_VM {
 };
 
 // src: reasoned name
-inline bool HasRef(Scaleform_GFx_AS3_VM* holder, Ref* ref)
+inline bool HasRef(Scaleform_GFx_AS3_VM* holder, Scaleform_GFx_AS3_InstanceTraits_Traits* ref)
 {
     return ref == holder->TraitsInt->ref || ref == holder->TraitsUint->ref
         || ref == holder->TraitsNumber->ref || ref == holder->TraitsBoolean->ref;
@@ -12362,11 +12368,11 @@ struct Scaleform_GFx_AS3_CallFrame {
 struct Tracer {
     char unknown000[0x20];
     Scaleform_GFx_AS3_CallFrame* CF;
-    int32_t CanBeNull(Ref* ref);
+    int32_t CanBeNull(Scaleform_GFx_AS3_InstanceTraits_Traits* ref);
 };
 
 // Returns 0 when the ref sits in one of the holder's four slots, else 2.
-int32_t Tracer::CanBeNull(Ref* tr)
+int32_t Tracer::CanBeNull(Scaleform_GFx_AS3_InstanceTraits_Traits* tr)
 {
     return HasRef(CF->pFile->VMRef, tr) ? Scaleform::GFx::AS3::Value_TraceNullType::NotNull : Scaleform::GFx::AS3::Value_TraceNullType::NullOrNot;
 }
@@ -17733,7 +17739,7 @@ struct Inner
     void* unk80;
 };
 
-struct RefCounted
+struct Scaleform_GFx_ASStringNode
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -17756,7 +17762,7 @@ void Scaleform_GFx_AS3_Instance_Construct(Instance* owner)
     void* result = Scaleform_GFx_AS3_VM_Error_ctor(&out, Scaleform::GFx::AS3::VM_ErrorID::eNotConstructorError, target);
     Scaleform_GFx_AS3_VM_ThrowErrorInternal(target, result, &Scaleform_GFx_AS3_fl_TypeErrorTI);
 
-    RefCounted* ref = (RefCounted*)out[1];
+    Scaleform_GFx_ASStringNode* ref = (Scaleform_GFx_ASStringNode*)out[1];
     if (--ref->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefTarget*)ref);
 }

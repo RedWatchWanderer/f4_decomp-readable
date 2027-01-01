@@ -2764,11 +2764,11 @@ struct Vector4
     float w;
 };
 
-struct VectorTarget;
-void BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f(VectorTarget* target, void* key, const Vector4& value);
+struct BShkbAnimationGraph;
+void BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f(BShkbAnimationGraph* target, void* key, const Vector4& value);
 
 // Forwards a point as a four-component vector with w = 0.
-void BShkbAnimationGraph_SetVariableImpl_NiPoint3(VectorTarget* target, void* arVarName, const NiPoint3& arVal)
+void BShkbAnimationGraph_SetVariableImpl_NiPoint3(BShkbAnimationGraph* target, void* arVarName, const NiPoint3& arVal)
 {
     BShkbAnimationGraph_SetQuadVariableImplHelper_hkVector4f(target, arVarName, Vector4(arVal));
 }
@@ -2776,7 +2776,7 @@ void BShkbAnimationGraph_SetVariableImpl_NiPoint3(VectorTarget* target, void* ar
 
 // @f4 0x141626a80  bsanimation/BShkbAnimationGraph.cpp:3126
 namespace ns_BShkbAnimationGraph_SetVariableImpl_NiQuaternion {
-struct PhysicsPose;
+struct BShkbAnimationGraph;
 struct BoneName;
 
 struct NiQuaternion
@@ -2789,10 +2789,10 @@ struct __declspec(align(16)) PhysicsQuaternion
     float x, y, z, w;
 };
 
-bool BShkbAnimationGraph_SetQuadVariableImplHelper_hkQuaternionf(PhysicsPose* pose, const BoneName& bone,
+bool BShkbAnimationGraph_SetQuadVariableImplHelper_hkQuaternionf(BShkbAnimationGraph* pose, const BoneName& bone,
                   const PhysicsQuaternion& rotation);
 
-bool BShkbAnimationGraph_SetVariableImpl_NiQuaternion(PhysicsPose* pose, const BoneName& arVarName,
+bool BShkbAnimationGraph_SetVariableImpl_NiQuaternion(BShkbAnimationGraph* pose, const BoneName& arVarName,
                   const NiQuaternion& arVal)
 {
     PhysicsQuaternion quat;
@@ -9219,7 +9219,9 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 // @f4 0x14162e3d0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7 {
 struct MapEntry;
-struct MapValue;
+namespace BShkbUtils {
+struct SavedStateMachineData;
+}
 
 // Hash map keyed by a 64-bit key (BSTHashMap-style); only the entry table pointer is named.
 struct BSTScatterTableBase
@@ -9229,7 +9231,7 @@ struct BSTScatterTableBase
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, int seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(BSTScatterTableBase* map, MapEntry* entries, uint32_t hash, const uint64_t* key, MapValue* value, MapEntry** inserted);
+bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(BSTScatterTableBase* map, MapEntry* entries, uint32_t hash, const uint64_t* key, BShkbUtils::SavedStateMachineData* value, MapEntry** inserted);
 void BSTScatterTableBase_Rehash_SavedStateMachineData(BSTScatterTableBase* map);
 
 // CRC32 of a 64-bit key.
@@ -9241,7 +9243,7 @@ inline uint32_t HashKey(uint64_t key)
 }
 
 // Inserts value under key, growing the table until the insert finds room; the new entry goes to inserted.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(BSTScatterTableBase* map, const uint64_t* aKey, MapValue* aValue, MapEntry** arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_7(BSTScatterTableBase* map, const uint64_t* aKey, BShkbUtils::SavedStateMachineData* aValue, MapEntry** arPreviousValue)
 {
     uint32_t hash = HashKey(*aKey);
     while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_6(map, map->pTable, hash, aKey, aValue, arPreviousValue))
@@ -9269,7 +9271,9 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtil
 
 // @f4 0x14162e4f0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9 {
-struct EntryValue;
+namespace BShkbUtils {
+struct SavedTweenerModifierData;
+}
 struct InsertPolicy;
 
 struct ScatterTable
@@ -9285,10 +9289,10 @@ struct ScatterTable
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_8(ScatterTable* table, HashEntry* entries, uint32_t hash, const uint64_t& key,
-                   const EntryValue& value, const InsertPolicy& policy);
+                   const BShkbUtils::SavedTweenerModifierData& value, const InsertPolicy& policy);
 void BSTScatterTableBase_Rehash_SavedTweenerModifierData(ScatterTable* table);
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9(ScatterTable* table, const uint64_t& aKey, const EntryValue& aValue, const InsertPolicy& arPreviousValue)
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BShkbUtils_BShkbAnimationGraph_9(ScatterTable* table, const uint64_t& aKey, const BShkbUtils::SavedTweenerModifierData& aValue, const InsertPolicy& arPreviousValue)
 {
     uint32_t computedHash;
     BSCRC32_GenerateCRC_uint64(&computedHash, aKey, 0);
@@ -9824,12 +9828,14 @@ int32_t SortedInsert_BShkbAnimationGraph(SortedPointerArray* arArray, ArrayEntry
 
 // @f4 0x14162eaf0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor {
-struct TraversalVisitor;
+namespace BShkbUtils {
+struct RemoveControllersFunctor;
+}
 
-int BShkbUtils_RemoveControllersFunctor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BShkbUtils_RemoveControllersFunctor_operator_call(BShkbUtils::RemoveControllersFunctor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_BShkbUtils_RemoveControllersFunctor(TraversalNode* apAVObject, BShkbUtils::RemoveControllersFunctor* visitor)
 {
     unsigned int i = 0;
     int result = 0;

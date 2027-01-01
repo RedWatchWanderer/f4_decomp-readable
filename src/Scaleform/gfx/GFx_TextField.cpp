@@ -2253,18 +2253,24 @@ namespace Scaleform
 
 // @f4 0x142290660  Scaleform/kernel/SF_RefCount.h:462
 namespace ns_Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField {
-class ScaleformEditorKit;
+namespace Scaleform {
+namespace GFx {
+namespace Text {
+class EditorKit;
+}
+}
+}
 
 class Scaleform_Ptr_Scaleform_GFx_Text_EditorKit
 {
 public:
-    ScaleformEditorKit* pObject; // 0x00
+    Scaleform::GFx::Text::EditorKit* pObject; // 0x00
 };
 
 void Scaleform_RefCountImpl_Release(void* apObject);
 
 // src: PC_PDB_2019 0x142290660
-Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField(Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* apThis, ScaleformEditorKit& src)
+Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* Scaleform_Ptr_Scaleform_GFx_Text_EditorKit_operator_assign_GFx_TextField(Scaleform_Ptr_Scaleform_GFx_Text_EditorKit* apThis, Scaleform::GFx::Text::EditorKit& src)
 {
     if (apThis->pObject != 0)
         Scaleform_RefCountImpl_Release(apThis->pObject);

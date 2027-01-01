@@ -4216,14 +4216,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class bhkCharacterMoveFinishEvent;
 class BSTEventSource_bhkCharacterMoveFinishEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_bhkCharacterMoveFinishEvent* source) = 0;
+    virtual int ProcessEvent(const bhkCharacterMoveFinishEvent* event, BSTEventSource_bhkCharacterMoveFinishEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4236,12 +4236,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const bhkCharacterMoveFinishEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_bhkCharacterMoveFinishEvent::BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_bhkCharacterMoveFinishEvent::BSTEventSource_bhkCharacterMoveFinishEvent_Notify(const bhkCharacterMoveFinishEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4358,14 +4358,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class bhkNonSupportContactEvent;
 class BSTEventSource_bhkNonSupportContactEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_bhkNonSupportContactEvent* source) = 0;
+    virtual int ProcessEvent(const bhkNonSupportContactEvent* event, BSTEventSource_bhkNonSupportContactEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4378,12 +4378,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_bhkNonSupportContactEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_bhkNonSupportContactEvent_Notify(const bhkNonSupportContactEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_bhkNonSupportContactEvent::BSTEventSource_bhkNonSupportContactEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_bhkNonSupportContactEvent::BSTEventSource_bhkNonSupportContactEvent_Notify(const bhkNonSupportContactEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5036,13 +5036,13 @@ void hknpBSCharacterProxy::set(int aiFilter)
 }   // namespace ns_hknpBSCharacterProxy_setCollisionFilterInfo
 
 // @f4 0x141dc9070  Havok/common/base/types/physics/contactpoint/hkContactPoint.inl:111
-struct Quat
+struct hkContactPoint
 {
     __m128 m_position;
     __m128 m_separatingNormal;
 };
 
-void hkContactPoint_setFlipped(Quat* out, const Quat* in)
+void hkContactPoint_setFlipped(hkContactPoint* out, const hkContactPoint* in)
 {
     __m128 w = in->m_separatingNormal;
     __m128 ww = _mm_shuffle_ps(w, w, 0xff);

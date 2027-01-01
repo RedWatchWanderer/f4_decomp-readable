@@ -5445,21 +5445,23 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace BSConnectPoint {
+struct ChildOrigin {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSConnectPoint::ChildOrigin* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* self, BSConnectPoint::ChildOrigin* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSConnectPoint::ChildOrigin* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -5477,13 +5479,15 @@ RefCell42a* NiPointer_BSConnectPoint_ChildOrigin_operator_assign(RefCell42a* sel
 }
 
 // @f4 0x141d6b1c0  bshavok/BSConnectPoint.cpp:147
-struct Rec
+namespace BSConnectPoint {
+struct ConnectPointName
 {
     char BaseNameA[0x80];
     char key[1];
 };
+}
 
-bool BSConnectPoint_ConnectPointName_operator_eq(const Rec* a, const Rec* arSrc)
+bool BSConnectPoint_ConnectPointName_operator_eq(const BSConnectPoint::ConnectPointName* a, const BSConnectPoint::ConnectPointName* arSrc)
 {
     bool same = true;
     if (a->key[0] && arSrc->key[0])
@@ -7697,15 +7701,17 @@ void BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef::BSTScatterTab
 }   // namespace ns_BSTScatterTableEntry_SetValue_NiAVObject
 
 // @f4 0x141d6c480  bshavok/BSConnectPoint.cpp:131
-struct NamedObject;
+namespace BSConnectPoint {
+struct ConnectPointName;
+}
 
 // Returns the name stored inside object.
-inline const char* GetName(const NamedObject* object) {
+inline const char* GetName(const BSConnectPoint::ConnectPointName* object) {
     return reinterpret_cast<const char*>(object) + 0x80;
 }
 
 // True when either name is empty or both name the same thing, ignoring case.
-bool BSConnectPoint_ConnectPointName_SuffixEqual(const NamedObject* first, const NamedObject* arSrc) {
+bool BSConnectPoint_ConnectPointName_SuffixEqual(const BSConnectPoint::ConnectPointName* first, const BSConnectPoint::ConnectPointName* arSrc) {
     const char* firstName = GetName(first);
     if (*firstName) {
         const char* secondName = GetName(arSrc);

@@ -409,7 +409,13 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_InteractiveObject_4(int32_t first, void* 
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Stage_46 {
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
-struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM { uint8_t pad00[0xa8]; bool exception; };
+}
+}
+}
 struct BaseA { void* a; };
 struct BaseB { void* b; };
 struct Obj : BaseA, BaseB {};
@@ -437,18 +443,18 @@ typedef void (Obj::*Method)(SPtr&, int32_t);
 extern "C" Method Scaleform_GFx_AS3_ThunkFunc1_Method_Stage_46;
 
 struct Scaleform_GFx_AS3_UnboxArgV1 {
-    LocalVM& Vm;
+    Scaleform::GFx::AS3::VM& Vm;
     Value& Result;
     SPtr resVal;
     int32_t a1;
-    Scaleform_GFx_AS3_UnboxArgV1(LocalVM& v, Value& r) : Vm(v), Result(r), resVal(), a1(0) {}
+    Scaleform_GFx_AS3_UnboxArgV1(Scaleform::GFx::AS3::VM& v, Value& r) : Vm(v), Result(r), resVal(), a1(0) {}
 };
 
 // Dispatches a 1-argument Scaleform AS3 method returning a smart pointer.
 // src: PC_PDB_2019 0x14222e770
 void Func(
     const void* ti,
-    LocalVM& vm,
+    Scaleform::GFx::AS3::VM& vm,
     const Value& selfVal,
     Value& result,
     uint32_t argc,
@@ -2420,7 +2426,13 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_BitmapData_10(int32_t first, void* vm, Va
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_DisplayObjectContainer_10 {
 struct RefCount { uint8_t pad00[0x20]; uint32_t refCount; };
 struct Value { uint32_t flags; uint32_t pad04; void* bonus; uint64_t val0; uint64_t val1; };
-struct LocalVM { uint8_t pad00[0xa8]; bool exception; };
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM { uint8_t pad00[0xa8]; bool exception; };
+}
+}
+}
 struct BaseA { void* a; };
 struct BaseB { void* b; };
 struct Obj : BaseA, BaseB {};
@@ -2448,18 +2460,18 @@ typedef void (Obj::*Method)(SPtr&, int32_t);
 extern "C" Method Scaleform_GFx_AS3_ThunkFunc1_Method_DisplayObjectContainer_10;
 
 struct Scaleform_GFx_AS3_UnboxArgV1 {
-    LocalVM& Vm;
+    Scaleform::GFx::AS3::VM& Vm;
     Value& Result;
     SPtr resVal;
     int32_t a1;
-    Scaleform_GFx_AS3_UnboxArgV1(LocalVM& v, Value& r) : Vm(v), Result(r), resVal(), a1(0) {}
+    Scaleform_GFx_AS3_UnboxArgV1(Scaleform::GFx::AS3::VM& v, Value& r) : Vm(v), Result(r), resVal(), a1(0) {}
 };
 
 // Dispatches a 1-argument Scaleform AS3 method returning a smart pointer.
 // src: PC_PDB_2019 0x1422324f0
 void Func(
     const void* ti,
-    LocalVM& vm,
+    Scaleform::GFx::AS3::VM& vm,
     const Value& selfVal,
     Value& result,
     uint32_t argc,
@@ -4497,18 +4509,24 @@ void Scaleform_GFx_AS3_ThunkFunc6_Func_GraphicsPath(
 
 // @f4 0x142237c50  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Graphics_5 {
-struct AS3Value {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t ValLo;
     uint64_t ValHi;
 };
+}
+}
+}
 
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
-CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Scaleform::GFx::AS3::Value* self, CheckResult* out, double& v);
 }
 
 struct Scaleform_GFx_AS3_VM {
@@ -4517,7 +4535,7 @@ struct Scaleform_GFx_AS3_VM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, AS3Value&, double, double, double);
+    void (*fn)(void*, Scaleform::GFx::AS3::Value&, double, double, double);
     int32_t adj;
 };
 
@@ -4525,15 +4543,15 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Graphics_5;
 
 struct UnboxArgV0 {
     Scaleform_GFx_AS3_VM* vm;
-    AS3Value* result;
+    Scaleform::GFx::AS3::Value* result;
 
-    UnboxArgV0(Scaleform_GFx_AS3_VM& v, AS3Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(Scaleform_GFx_AS3_VM& v, Scaleform::GFx::AS3::Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
+    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -4545,7 +4563,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
+    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.HandleException && argc > 1) {
             CheckResult cr;
@@ -4557,7 +4575,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.HandleException && argc > 2) {
             CheckResult cr;
@@ -4571,9 +4589,9 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_display(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    AS3Value& result,
+    Scaleform::GFx::AS3::Value& result,
     uint32_t argc,
-    const AS3Value* argv
+    const Scaleform::GFx::AS3::Value* argv
 ) {
     void* obj = ti.obj;
     double d3 = Scaleform_GFx_NumberUtil_NaN();
@@ -4956,7 +4974,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_4)(Value& result, double first, double second);
 
@@ -4992,7 +5016,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_4(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_4(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5385,7 +5409,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_5)(Value& result, double first, double second);
 
@@ -5421,7 +5451,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_5(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_5(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5478,7 +5508,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_6)(Value& result, double first, double second);
 
@@ -5514,7 +5550,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_6(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_6(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -5883,7 +5919,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_GraphicsPath_7)(Value& result, double first, double second);
 
@@ -5919,7 +5961,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_7(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_GraphicsPath_7(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -7679,7 +7721,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_15)(Value& result, double first, double second);
 
@@ -7715,7 +7763,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_15(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_15(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -8041,7 +8089,13 @@ struct VM
     bool HandleException;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Graphics_16)(Value& result, double first, double second);
 
@@ -8077,7 +8131,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_16(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Graphics_16(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;

@@ -1077,7 +1077,7 @@ struct ActiveBodyArray
     int32_t m_size;  // 0x08
 };
 
-struct BodyManager
+struct hknpBodyManager
 {
     uint8_t pad00[0x68];             // 0x00
     ActiveBodyArray m_activeBodyIds; // 0x68
@@ -1085,7 +1085,7 @@ struct BodyManager
 
 // hknpBodyManager::getActiveBodies  // src: PDB 1.10.155
 // Temporarily grows the active-body array, zeroes four slots, then shrinks it back.
-ActiveBodyArray* hknpBodyManager_getActiveBodies(BodyManager* self)
+ActiveBodyArray* hknpBodyManager_getActiveBodies(hknpBodyManager* self)
 {
     int32_t size = self->m_activeBodyIds.m_size;
     ActiveBodyArray* array = &self->m_activeBodyIds;

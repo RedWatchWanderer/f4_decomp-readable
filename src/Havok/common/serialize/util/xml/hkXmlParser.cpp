@@ -24,7 +24,8 @@ struct Slot {
     uint64_t value;
 };
 
-struct SlotArray {
+struct hkXmlParser {
+struct StartElement {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -33,10 +34,11 @@ struct SlotArray {
     int32_t attributes_m_size;
     uint32_t attributes_m_capacityAndFlags;
 };
+};
 
 int hkString_strCmp(uint64_t key, void* context);
 
-void* hkXmlParser_StartElement_getAttribute(SlotArray* array, void* context, void* defaultValue)
+void* hkXmlParser_StartElement_getAttribute(hkXmlParser::StartElement* array, void* context, void* defaultValue)
 {
     for (int index = 0; index < array->attributes_m_size; ++index)
     {

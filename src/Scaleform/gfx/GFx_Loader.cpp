@@ -776,13 +776,17 @@ uint8_t Loader::GetMovieInfo(const char* pfilename, void* pinfo, void* getTagCou
 }   // namespace ns_Scaleform_GFx_Loader_GetMovieInfo
 
 // @f4 0x142041350  Scaleform/gfx/GFx_Loader.cpp:359
-struct C {
+namespace Scaleform {
+namespace GFx {
+struct Loader {
     long long unk00;
     long long pImpl;
     void* pStrongResourceLib;
 };
+}
+}
 
-void* Scaleform_GFx_Loader_GetResourceLib(C* self)
+void* Scaleform_GFx_Loader_GetResourceLib(Scaleform::GFx::Loader* self)
 {
     return self->pStrongResourceLib;
 }
@@ -829,13 +833,13 @@ public:
     virtual void GetStateAddRef(uint32_t state);
 };
 
-class StateSource {
+class Scaleform_GFx_StateBag {
 public:
     virtual StateTarget* GetStateBagImpl();
 };
 
 // Forwards state to the source's target, when there is one.
-void Scaleform_GFx_StateBag_GetStateAddRef(StateSource* source, uint32_t state) {
+void Scaleform_GFx_StateBag_GetStateAddRef(Scaleform_GFx_StateBag* source, uint32_t state) {
     StateTarget* target = source->GetStateBagImpl();
     if (target) {
         target->GetStateAddRef(state);

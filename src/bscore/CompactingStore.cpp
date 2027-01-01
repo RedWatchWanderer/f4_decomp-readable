@@ -123,12 +123,14 @@ struct Counted {
     volatile long uiAccessFlags;  // 08
 };
 
-struct Holder {
+namespace CompactingStore {
+struct Accessor {
     Counted* pStoreBlock;  // 00
 };
+}
 
 // src: reasoned; drops one reference from the held object when there is one. Name unknown.
-void CompactingStore_Accessor_dtor(const Holder* holder)
+void CompactingStore_Accessor_dtor(const CompactingStore::Accessor* holder)
 {
     Counted* object = holder->pStoreBlock;
     if (object) {
@@ -1586,15 +1588,17 @@ struct FreeNode {
     FreeNode* pRight; // here a list link: next
 };
 
-struct FreeBins {
+namespace CompactingStore {
+struct Store {
     char unk0[0x38];
     FreeNode* pSmallFreeA[0x42];
     FreeNode* pCurrentFree;
     char unk250[0x40];
     unsigned int uiNumFreeBlocks;
 };
+}
 
-void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size) {
+void __fastcall LocalFn(CompactingStore::Store* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;

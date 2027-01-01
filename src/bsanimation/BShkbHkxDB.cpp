@@ -45,13 +45,13 @@
 #include "layout/BShkbHkxDB_ProjectDBData.h"
 
 // @f4 0x1414a5c00  bsanimation/BShkbHkxDB.cpp:74
-struct Obj {
+struct BShkbGlobalTransitionData {
     void* m_value;
 };
 
 extern "C" char BShkbGlobalTransitionData_vftable;
-extern "C" void hkbBehaviorGraph_GlobalTransitionData_dtor(Obj*);
-void BShkbGlobalTransitionData_dtor(Obj* self) { self->m_value = &BShkbGlobalTransitionData_vftable; hkbBehaviorGraph_GlobalTransitionData_dtor(self); }
+extern "C" void hkbBehaviorGraph_GlobalTransitionData_dtor(BShkbGlobalTransitionData*);
+void BShkbGlobalTransitionData_dtor(BShkbGlobalTransitionData* self) { self->m_value = &BShkbGlobalTransitionData_vftable; hkbBehaviorGraph_GlobalTransitionData_dtor(self); }
 
 // @f4 0x1414a5c20  bsanimation/BShkbHkxDB.cpp:77
 namespace ns_BSAnimationDBData_dtor {
@@ -157,7 +157,7 @@ struct ResolverVTable {
 };
 
 // The object that resolves a value.  src: reasoned name
-struct Resolver {
+struct BSAnimationDBData {
     ResolverVTable* vtable;  // 0x00
 };
 
@@ -169,7 +169,7 @@ extern "C" void* ProjecthkxDBDataName;
 
 // Tells whether the resolved value is one of the two accepted ones.
 // src: reasoned name
-bool Resolver_IsAccepted(Resolver* arDBData)
+bool Resolver_IsAccepted(BSAnimationDBData* arDBData)
 {
     void* rdataType = arDBData->vtable->Resolve(arDBData);
     return *(void**)rdataType == hkxDBDataName
@@ -4710,20 +4710,22 @@ void* BShkbGlobalTransitionData::BShkbGlobalTransitionData_scalar_deleting_dtor(
 
 // @f4 0x1414ac010  bsresource/BSResourceEntryDB.h:1078
 namespace ns_BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType {
-class ResourceID;
+namespace BSResource {
+class ID;
+}
 class ResourceHandle;
 class DemandArgs;
 class EntryDatabase;
 
-void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(EntryDatabase* database, void* entry, ResourceID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
+void BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(EntryDatabase* database, void* entry, BSResource::ID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
 
 class EntryDatabase
 {
 public:
-    void BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
+    void BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(BSResource::ID& id, ResourceHandle& handle, bool wait, DemandArgs& args);
 };
 
-void EntryDatabase::BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(ResourceID& arNameID, ResourceHandle& arResult, bool abCreateIfNotExist, DemandArgs& arUserArgs)
+void EntryDatabase::BSResource_EntryDBBase_Demand_BShkbHkxDB_ID_BSAnimationDBData_ArgsType(BSResource::ID& arNameID, ResourceHandle& arResult, bool abCreateIfNotExist, DemandArgs& arUserArgs)
 {
     BSResource_EntryDBBase_Demand_BShkbHkxDB_char_ID_BSAnimationDBData(this, NULL, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }

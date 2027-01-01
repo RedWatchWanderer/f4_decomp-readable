@@ -2297,12 +2297,16 @@ bool Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie(Object* apArg1)
 }   // namespace ns_Scaleform_HashsetCachedNodeEntry_IsEndOfChain_Movie
 
 // @f4 0x1422e36e0  Scaleform/gfx/GFx_TextField.h:252
-struct UnkObject {
+namespace Scaleform {
+namespace GFx {
+struct TextField {
     uint8_t unk00[0xfc];
     uint32_t Flags;
 };
+}
+}
 
-uint32_t Scaleform_GFx_TextField_IsIMEDisabledFlag(UnkObject* obj)
+uint32_t Scaleform_GFx_TextField_IsIMEDisabledFlag(Scaleform::GFx::TextField* obj)
 {
     return (obj->Flags >> 11) & 1;
 }

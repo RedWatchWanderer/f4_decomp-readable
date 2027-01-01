@@ -308,10 +308,16 @@ struct Value_14229bae0 {
     }
 };
 
-struct VM_14229bae0 {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
+}
+}
+}
 
 struct ThunkInfo_14229bae0 {
     uint8_t unk00[0x10];
@@ -326,10 +332,10 @@ struct MemberFnPtr_14229bae0 {
 extern "C" MemberFnPtr_14229bae0 Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3;
 
 struct UnboxResult_14229bae0 {
-    VM_14229bae0* vm;
+    Scaleform::GFx::AS3::VM* vm;
     Value_14229bae0* result;
     uint32_t val;
-    UnboxResult_14229bae0(VM_14229bae0& v, Value_14229bae0& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_14229bae0(Scaleform::GFx::AS3::VM& v, Value_14229bae0& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_14229bae0() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -340,7 +346,7 @@ struct UnboxResult_14229bae0 {
 // src: PC_PDB_2019 0x14229bae0
 void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_3(
     const void*,
-    VM_14229bae0& vm,
+    Scaleform::GFx::AS3::VM& vm,
     const ThunkInfo_14229bae0& ti,
     Value_14229bae0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
@@ -359,7 +365,7 @@ struct VU_14229bbc0 {
     explicit VU_14229bbc0(uint32_t u) : VUInt(u) {}
 };
 
-struct Value_14229bbc0 {
+struct Scaleform_GFx_AS3_Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
@@ -371,7 +377,7 @@ struct Value_14229bbc0 {
     }
 };
 
-struct VM_14229bbc0 {
+struct Scaleform_GFx_AS3_VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
@@ -389,10 +395,10 @@ struct MemberFnPtr_14229bbc0 {
 extern "C" MemberFnPtr_14229bbc0 Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5;
 
 struct UnboxResult_14229bbc0 {
-    VM_14229bbc0* vm;
-    Value_14229bbc0* result;
+    Scaleform_GFx_AS3_VM* vm;
+    Scaleform_GFx_AS3_Value* result;
     uint32_t val;
-    UnboxResult_14229bbc0(VM_14229bbc0& v, Value_14229bbc0& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_14229bbc0(Scaleform_GFx_AS3_VM& v, Scaleform_GFx_AS3_Value& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_14229bbc0() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -403,9 +409,9 @@ struct UnboxResult_14229bbc0 {
 // src: PC_PDB_2019 0x14229bbc0
 void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_5(
     const void*,
-    VM_14229bbc0& vm,
+    Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo_14229bbc0& ti,
-    Value_14229bbc0& result, unsigned int, const Scaleform::GFx::AS3::Value*
+    Scaleform_GFx_AS3_Value& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_14229bbc0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5.adj;
@@ -12019,7 +12025,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty {
 // src: PC_PDB_2019 0x1422a3600 (declaration types; members are read and written at byte offsets)
 // Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::GetProperty(const Multiname& prop_name, Value& value) (symbols file)
 
-struct LocalMultiname;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Multiname;
+}
+}
+}
 
 // Scaleform::GFx::AS3::CheckResult
 class Scaleform_GFx_AS3_CheckResult
@@ -12042,7 +12054,7 @@ struct Value
 };
 
 // Scaleform::GFx::AS3::GetArrayInd
-Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_GetArrayInd_Multiname(const LocalMultiname& prop_name, uint32_t& ind);
+Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_GetArrayInd_Multiname(const Scaleform::GFx::AS3::Multiname& prop_name, uint32_t& ind);
 
 class LocalVM;
 
@@ -12082,7 +12094,7 @@ public:
     LocalVM& GetVM() const { return GetTraits().GetVM(); }
 
     // Object::GetProperty
-    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Object_GetProperty(const LocalMultiname& prop_name, Value& value);
+    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Object_GetProperty(const Scaleform::GFx::AS3::Multiname& prop_name, Value& value);
 
     uint8_t pad00[0x28];
     Traits* pTraits;
@@ -12093,7 +12105,7 @@ public:
 class ByteArray : public LocalObject
 {
 public:
-    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, Value& value);
+    Scaleform_GFx_AS3_CheckResult Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const Scaleform::GFx::AS3::Multiname& prop_name, Value& value);
 
     uint32_t GetLength() const { return Length; }
 
@@ -12110,7 +12122,7 @@ public:
     uint8_t* Data;          // 0x50
 };
 
-Scaleform_GFx_AS3_CheckResult ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const LocalMultiname& prop_name, Value& value)
+Scaleform_GFx_AS3_CheckResult ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_GetProperty(const Scaleform::GFx::AS3::Multiname& prop_name, Value& value)
 {
     uint32_t ind;
     if (Scaleform_GFx_AS3_GetArrayInd_Multiname(prop_name, ind))

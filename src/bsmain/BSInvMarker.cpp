@@ -321,7 +321,7 @@ void BSInvMarker_RegisterStreamables(void)
 
 // @f4 0x141cfca30  bsmain/BSInvMarker.cpp:109
 namespace ns_BSInvMarker_SaveBinary {
-struct Arg;
+struct NiStream;
 
 
 // An object with a member at +0x18.  src: reasoned name
@@ -329,14 +329,14 @@ struct BSInvMarker {
     char unknown000[0x18];
     InvMarkerData Mark;
 
-    void BSInvMarker_SaveBinary(Arg* arg);
+    void BSInvMarker_SaveBinary(NiStream* arg);
 };
 
-void NiExtraData_SaveBinary(BSInvMarker* owner, Arg* arg);
-void InvMarkerData_SaveBinary(InvMarkerData* member, Arg* arg);
+void NiExtraData_SaveBinary(BSInvMarker* owner, NiStream* arg);
+void InvMarkerData_SaveBinary(InvMarkerData* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void BSInvMarker::BSInvMarker_SaveBinary(Arg* arStream)
+void BSInvMarker::BSInvMarker_SaveBinary(NiStream* arStream)
 {
     NiExtraData_SaveBinary(this, arStream);
     InvMarkerData_SaveBinary(&Mark, arStream);

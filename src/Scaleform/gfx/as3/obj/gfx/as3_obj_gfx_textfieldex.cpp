@@ -570,17 +570,17 @@ struct MovieValue;
 struct Movie;
 struct CallbackContext;
 
-struct StringNode
+struct Scaleform_GFx_ASStringNode
 {
     char* pData;
     StringManager* pManager;
-    StringNode* link;
+    Scaleform_GFx_ASStringNode* link;
     uint32_t RefCount;
 };
 
 struct Scaleform_GFx_ASString
 {
-    StringNode* pNode;
+    Scaleform_GFx_ASStringNode* pNode;
 };
 
 struct CallbackArguments
@@ -604,18 +604,18 @@ struct CallbackTarget
 };
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(MovieValue* result, const Scaleform_GFx_ASString* value);
-void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
 
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_SystemEx_4_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_gfx_SystemEx_4)(void* object, Scaleform_GFx_ASString* result);
 
-inline StringNode* EmptyString(Movie* movie)
+inline Scaleform_GFx_ASStringNode* EmptyString(Movie* movie)
 {
     const size_t stringManagerOffset = 0x208;
     const size_t emptyStringOffset = 0x40;
     StringManager* manager = *reinterpret_cast<StringManager**>(
         reinterpret_cast<char*>(movie) + stringManagerOffset);
-    return reinterpret_cast<StringNode*>(reinterpret_cast<char*>(manager) + emptyStringOffset);
+    return reinterpret_cast<Scaleform_GFx_ASStringNode*>(reinterpret_cast<char*>(manager) + emptyStringOffset);
 }
 
 void Scaleform_GFx_AS3_ThunkFunc0_Func_SystemEx_4(CallbackContext*, CallbackArguments* arguments, CallbackTarget* obj, MovieValue* result,
@@ -638,7 +638,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_SystemEx_4(CallbackContext*, CallbackArgu
     if (!invocation.arguments->HasException())
         Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(invocation.result, &invocation.value);
 
-    StringNode* node = invocation.value.pNode;
+    Scaleform_GFx_ASStringNode* node = invocation.value.pNode;
     if (--node->RefCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
 }
@@ -4780,7 +4780,8 @@ struct StringData
     }
 };
 
-struct StringKey
+namespace Scaleform {
+struct String
 {
     uintptr_t dataAndFlags;
 
@@ -4789,6 +4790,7 @@ struct StringKey
         return reinterpret_cast<const StringData*>(dataAndFlags & ~uintptr_t(3));
     }
 };
+}
 
 struct HashTableData
 {
@@ -4800,13 +4802,13 @@ struct StringHashTable
 {
     HashTableData* table;
 
-    ptrdiff_t Scaleform_HashSetBase_findIndexAlt_Text(const StringKey& key) const;
+    ptrdiff_t Scaleform_HashSetBase_findIndexAlt_Text(const Scaleform::String& key) const;
 };
 
 size_t Scaleform_String_BernsteinHashFunctionCIS(const char* text, size_t length, size_t seed);
-ptrdiff_t Scaleform_HashSetBase_findIndexCore_ImageDesc(const StringHashTable* table, const StringKey& key, size_t bucket);
+ptrdiff_t Scaleform_HashSetBase_findIndexCore_ImageDesc(const StringHashTable* table, const Scaleform::String& key, size_t bucket);
 
-ptrdiff_t StringHashTable::Scaleform_HashSetBase_findIndexAlt_Text(const StringKey& key) const
+ptrdiff_t StringHashTable::Scaleform_HashSetBase_findIndexAlt_Text(const Scaleform::String& key) const
 {
     if (!table)
         return -1;
@@ -6619,8 +6621,14 @@ void Scaleform_GFx_AS3_Impl_CoerceInternal(void* vm, const void* traits, Value& 
 
 extern const char Scaleform_GFx_AS3_fl_display_SpriteTI[];
 
-struct ScriptVM;
-inline bool IsException(const ScriptVM& vm) { return *(reinterpret_cast<const uint8_t*>(&vm) + 0xa8) != 0; }
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM;
+}
+}
+}
+inline bool IsException(const Scaleform::GFx::AS3::VM& vm) { return *(reinterpret_cast<const uint8_t*>(&vm) + 0xa8) != 0; }
 
 // Default values for the two unboxed arguments.
 struct Scaleform_GFx_AS3_DefArgs2 {
@@ -6630,15 +6638,15 @@ struct Scaleform_GFx_AS3_DefArgs2 {
 
 // Unboxed arguments of a two-argument native: an object and an unsigned int.
 struct Scaleform_GFx_AS3_UnboxArgV2 {
-    ScriptVM* Vm;     // 0x00
+    Scaleform::GFx::AS3::VM* Vm;     // 0x00
     Value* r;    // 0x08
     void* a0;         // 0x10
     uint32_t a1;      // 0x18
 
-    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(ScriptVM& vm, Value& result, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defaults);
+    Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(Scaleform::GFx::AS3::VM& vm, Value& result, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& defaults);
 };
 
-Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(ScriptVM& machine, Value& out, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da)
+Scaleform_GFx_AS3_UnboxArgV2* Scaleform_GFx_AS3_UnboxArgV2::Scaleform_GFx_AS3_UnboxArgV2_ctor_Sprite_ulong(Scaleform::GFx::AS3::VM& machine, Value& out, unsigned argc, const Value* argv, const Scaleform_GFx_AS3_DefArgs2& da)
 {
     Vm = &machine;
     r = &out;
@@ -11329,8 +11337,18 @@ struct Scaleform_GFx_AS3_Value {
     uint64_t extra;
 };
 
-struct ScriptObject;
-extern void Scaleform_GFx_AS3_Class_dtor(ScriptObject*);
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Classes {
+namespace fl_gfx {
+struct GamePad;
+}
+}
+}
+}
+}
+extern void Scaleform_GFx_AS3_Class_dtor(Scaleform::GFx::AS3::Classes::fl_gfx::GamePad*);
 extern void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value*);
 extern void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value*);
 
@@ -11345,11 +11363,11 @@ inline void ReleaseValue(Scaleform_GFx_AS3_Value& value)
     }
 }
 
-static inline Scaleform_GFx_AS3_Value& Property(ScriptObject* object, size_t index)
+static inline Scaleform_GFx_AS3_Value& Property(Scaleform::GFx::AS3::Classes::fl_gfx::GamePad* object, size_t index)
 {
     return *reinterpret_cast<Scaleform_GFx_AS3_Value*>(reinterpret_cast<char*>(object) + 0x50 + index * sizeof(Scaleform_GFx_AS3_Value));
 }
-void Scaleform_GFx_AS3_Classes_fl_gfx_GamePad_dtor(ScriptObject* object)
+void Scaleform_GFx_AS3_Classes_fl_gfx_GamePad_dtor(Scaleform::GFx::AS3::Classes::fl_gfx::GamePad* object)
 {
 
     ReleaseValue(Property(object, 28));
@@ -18579,18 +18597,18 @@ void InteractiveObjectEx::getTopmostLevel(bool& result, Instances::fl_display::I
 
 // @f4 0x142415580  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_textfieldex.cpp:114
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getVerticalAlign {
-struct StringNode
+struct Scaleform_GFx_ASStringNode
 {
     char pad00[0x18];
     int RefCount;                   // 0x18
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
 
 struct Scaleform_GFx_AS3_VM_Error
 {
     void* unknown00;
-    StringNode* Message;     // 0x08
+    Scaleform_GFx_ASStringNode* Message;     // 0x08
 
 };
 
@@ -18627,7 +18645,7 @@ struct TextFieldEx
 
 Scaleform_GFx_AS3_VM_Error* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error* out, uint32_t code, void* handler);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* handler, Scaleform_GFx_AS3_VM_Error* message);
-void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
 void Scaleform_GFx_ASString_operator_assign_char(void* result, const char* name);
 
 
@@ -18639,7 +18657,7 @@ void TextFieldEx::getVerticalAlign(void* result, TextField* textField)
         Scaleform_GFx_AS3_VM_Error text;
         Scaleform_GFx_AS3_VM_Error* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, handler);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(handler, t);
-        StringNode* node = text.Message;
+        Scaleform_GFx_ASStringNode* node = text.Message;
         if (--node->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;
@@ -18664,18 +18682,18 @@ void TextFieldEx::getVerticalAlign(void* result, TextField* textField)
 
 // @f4 0x142415650  Scaleform/gfx/as3/obj/gfx/as3_obj_gfx_textfieldex.cpp:168
 namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_getVerticalAutoSize {
-struct StringNode
+struct Scaleform_GFx_ASStringNode
 {
     char pad00[0x18];
     int RefCount;                   // 0x18
 };
 
-void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
 
 struct Scaleform_GFx_AS3_VM_Error
 {
     void* unknown00;
-    StringNode* Message;     // 0x08
+    Scaleform_GFx_ASStringNode* Message;     // 0x08
 
 };
 
@@ -18713,7 +18731,7 @@ struct TextFieldEx
 
 Scaleform_GFx_AS3_VM_Error* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error* out, uint32_t code, void* handler);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* handler, Scaleform_GFx_AS3_VM_Error* message);
-void Scaleform_GFx_ASStringNode_ReleaseNode(StringNode* node);
+void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
 void Scaleform_GFx_ASString_operator_assign_char(void* result, const char* name);
 
 
@@ -18725,7 +18743,7 @@ void TextFieldEx::getVerticalAutoSize(void* result, TextField* textField)
         Scaleform_GFx_AS3_VM_Error text;
         Scaleform_GFx_AS3_VM_Error* t = Scaleform_GFx_AS3_VM_Error_ctor(&text, Scaleform::GFx::AS3::VM_ErrorID::eNullArgumentError, handler);
         Scaleform_GFx_AS3_VM_ThrowArgumentError(handler, t);
-        StringNode* node = text.Message;
+        Scaleform_GFx_ASStringNode* node = text.Message;
         if (--node->RefCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;

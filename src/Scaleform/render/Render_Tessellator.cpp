@@ -3372,9 +3372,13 @@ void Scaleform_Render_ArrayPaged_Scaleform_Render_TessMesh_4_4_PushBack(Scalefor
 
 // @f4 0x1423742e0  Scaleform/render/render_containers.h:204
 namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16_PushBack {
-struct Elem20 {
+namespace Scaleform {
+namespace Render {
+struct TessVertex {
     uint32_t d[5];
 };
+}
+}
 
 void InsertArenaPointerTableBlockOfSize140(uint64_t* p, uint64_t blockIdx);
 
@@ -3383,10 +3387,10 @@ struct Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16 {
     uint64_t Size;
     uint64_t NumPages;
     uint64_t MaxPages;
-    Elem20** Pages;
+    Scaleform::Render::TessVertex** Pages;
 };
 
-void target(Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16* self, const Elem20& val) {
+void target(Scaleform_Render_ArrayPaged_Scaleform_Render_TessVertex_4_16* self, const Scaleform::Render::TessVertex& val) {
     uint64_t block = self->Size >> 4;
     if (block >= self->NumPages) {
         InsertArenaPointerTableBlockOfSize140(&self->pHeap, block);
@@ -7305,13 +7309,13 @@ bool Scaleform_Render_Tessellator_cmpOuterEdges(OuterEdgeType* a, OuterEdgeType*
 }   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 
 // @f4 0x1423774b0  Scaleform/render/Render_Tessellator.cpp:263
-struct FormIdPair
+struct Scaleform_Render_Tessellator_StrokerEdgeType
 {
     uint32_t node1;
     uint32_t node2;
 };
 
-bool Scaleform_Render_Tessellator_cmpStrokerEdges(const FormIdPair* a, const FormIdPair* b)
+bool Scaleform_Render_Tessellator_cmpStrokerEdges(const Scaleform_Render_Tessellator_StrokerEdgeType* a, const Scaleform_Render_Tessellator_StrokerEdgeType* b)
 {
     uint32_t aFirst = a->node1 & 0x0FFFFFFF;
     uint32_t bFirst = b->node1 & 0x0FFFFFFF;

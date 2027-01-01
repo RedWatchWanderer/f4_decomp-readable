@@ -1043,12 +1043,16 @@ struct TrackNode {
     TrackInfo* pSourceNode;        // +0x38
 };
 
-struct TrackList {
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRange {
     TrackNode* pFirst;        // +0
     TrackNode* pLast;        // +8
 };
+}
+}
 
-void Scaleform_Render_BundleEntryRange_StripChainsByDepth(TrackList* list, uint32_t offset)
+void Scaleform_Render_BundleEntryRange_StripChainsByDepth(Scaleform::Render::BundleEntryRange* list, uint32_t offset)
 {
     TrackNode* node = list->pFirst;
     if (!node)
@@ -1228,13 +1232,13 @@ struct Node
     Node* pChain;
 };
 
-struct Wrapper
+struct Scaleform_Render_BundleEntryRange
 {
     Node* pFirst;
     Node* pLast;
 };
 
-void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Wrapper* wrapper)
+void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Scaleform_Render_BundleEntryRange* wrapper)
 {
     Node* node = wrapper->pFirst;
     Node* end = wrapper->pLast;
@@ -1299,15 +1303,19 @@ void* Scaleform_Render_BundleEntryRangeMatcher_getLastEntry_List::Scaleform_Rend
 }
 
 // @f4 0x14239c7a0  Scaleform/render/Render_Bundle.cpp:150
-struct SlotArray {
+namespace Scaleform {
+namespace Render {
+struct BundleEntryRangeMatcher {
     uint64_t pFirst;
     uint64_t pLast;
     uint64_t unk10;
     uint64_t pLastEntries[8];
     uint64_t LastEntryCount;
 };
+}
+}
 
-void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(SlotArray* array, uint64_t index, uint64_t value)
+void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::BundleEntryRangeMatcher* array, uint64_t index, uint64_t value)
 {
     uint64_t count = array->LastEntryCount;
 

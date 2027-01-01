@@ -4947,7 +4947,7 @@ void ByteArrayImplementation_setInt64(ByteArrayImplementation* array, int i, uns
 }   // namespace ns_ByteArrayImplementation_setInt64
 
 // @f4 0x1417d7700  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1524
-struct IndexedPointerTable {
+struct VariableIntArrayImplementation {
     uint8_t unk00[0x18];
     int32_t m_arrayType;
     uint8_t unk1C[0x14];
@@ -4956,11 +4956,11 @@ struct IndexedPointerTable {
     uint8_t m_assigned;
 };
 
-void VariableIntArrayImplementation_reallocateArray(IndexedPointerTable* table);
+void VariableIntArrayImplementation_reallocateArray(VariableIntArrayImplementation* table);
 
-void VariableIntArrayImplementation_setInt64(IndexedPointerTable* table, int index, void* value)
+void VariableIntArrayImplementation_setInt64(VariableIntArrayImplementation* table, int index, void* value)
 {
-    IndexedPointerTable& ref = *table;
+    VariableIntArrayImplementation& ref = *table;
     if (ref.m_arrayType != 1)
         VariableIntArrayImplementation_reallocateArray(table);
     ref.m_assigned = 1;

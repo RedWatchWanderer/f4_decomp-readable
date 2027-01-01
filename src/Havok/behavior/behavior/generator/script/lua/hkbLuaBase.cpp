@@ -2630,12 +2630,12 @@ void* hkbLuaBase_accessGeneratorOutput(void* L, LuaOptions* options)
 namespace ns_hkbLuaBase_getLocalPose {
 // src: symbol map
 class hkQsTransformf;
-class GeneratorOutput;
+class hkbGeneratorOutput;
 namespace hkbInternal { struct lua_State; }
 
 class lua_State {
 private:
-    static hkQsTransformf* getLocalPose(hkbInternal::lua_State* L, GeneratorOutput* output);
+    static hkQsTransformf* getLocalPose(hkbInternal::lua_State* L, hkbGeneratorOutput* output);
 };
 
 struct TrackHeader {
@@ -2658,7 +2658,7 @@ struct Tracks {
     TrackHeader m_trackHeaders[1];
 };
 
-class GeneratorOutput {
+class hkbGeneratorOutput {
 public:
     Tracks* m_tracks;
 };
@@ -2677,7 +2677,7 @@ inline PoseView getPose(Tracks* tracks)
 }
 
 // src: PC_PDB_2019 0x1419fb380
-hkQsTransformf* lua_State::getLocalPose(hkbInternal::lua_State*, GeneratorOutput* output)
+hkQsTransformf* lua_State::getLocalPose(hkbInternal::lua_State*, hkbGeneratorOutput* output)
 {
     Tracks* tracks = output->m_tracks;
     if (tracks->m_masterHeader_m_numTracks > 2 && !(tracks->m_trackHeaders[2].m_flags & 0x10)) {
@@ -6051,14 +6051,16 @@ int hkbLuaBase_hkQuaternion_setInverseMul(void* L)
 namespace ns_hkbLuaBase_hkQuaternion_setAxisAngle {
 struct Quaternion;
 
-struct LocalQuaternion;
+namespace hkbInternal {
+struct lua_State;
+}
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
-float hkbLuaBase_hkReal_check(LocalQuaternion* self, int axis);
+float hkbLuaBase_hkReal_check(hkbInternal::lua_State* self, int axis);
 void* hkbLuaBase_hkVector4_check(void*,int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void hkQuaternionf_setAxisAngle_float(void* a, void* b, float angle);
 
-int hkbLuaBase_hkQuaternion_setAxisAngle(LocalQuaternion* L)
+int hkbLuaBase_hkQuaternion_setAxisAngle(hkbInternal::lua_State* L)
 {
     hkbLuaBase_checkNumArgs(L, 3, "hkQuaternion:setAxisAngle");
     float angle = hkbLuaBase_hkReal_check(L, 3);
@@ -6091,13 +6093,15 @@ namespace ns_hkbLuaBase_hkQuaternion_setSlerp {
 struct Quaternion;
 struct LocalQuaternion;
 
-struct ScriptRegistrar;
+namespace hkbInternal {
+struct lua_State;
+}
 void* hkbLuaBase_checkNumArgs(void*,int,const char*);
 float hkbLuaBase_hkReal_check(LocalQuaternion*,int);
 Quaternion* hkbLuaBase_hkQuaternion_check(void*,int);
 void hkQuaternionf_setSlerp(void* first, void* second, void* third, const __m128* values);
 
-int hkbLuaBase_hkQuaternion_setSlerp(ScriptRegistrar* L)
+int hkbLuaBase_hkQuaternion_setSlerp(hkbInternal::lua_State* L)
 {
     hkbLuaBase_checkNumArgs(L, 4, "hkQuaternion:setSlerp");
     float scalar = hkbLuaBase_hkReal_check((LocalQuaternion*)L, 4);

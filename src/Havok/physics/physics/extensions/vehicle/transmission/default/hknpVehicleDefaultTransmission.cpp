@@ -242,11 +242,13 @@ void hknpVehicleDefaultTransmission::updateCurrentGear(float deltaTime, hknpVehi
 }   // namespace ns_hknpVehicleDefaultTransmission_updateCurrentGear
 
 // @f4 0x141f96ed0  Havok/physics/physics/extensions/vehicle/transmission/default/hknpVehicleDefaultTransmission.cpp:25
-struct Param
+struct hknpVehicleTransmission {
+struct TransmissionOutput
 {
     uint8_t unk00[0x11];
     uint8_t m_isReversing;
     int8_t m_currentGear;
+};
 };
 
 struct Data
@@ -260,7 +262,7 @@ struct Data
 };
 
 
-float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, Param* param)
+float hknpVehicleDefaultTransmission_getCurrentRatio(Data* data, void* unused, hknpVehicleTransmission::TransmissionOutput* param)
 {
     if (param->m_isReversing != 0)
     {

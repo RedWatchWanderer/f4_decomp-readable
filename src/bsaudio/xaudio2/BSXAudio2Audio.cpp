@@ -241,15 +241,15 @@ void BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice
 // @f4 0x141af1820  bsaudio/xaudio2/BSXAudio2Audio.cpp:969
 namespace ns_BSXAudio2Audio_ApplyReverbType {
 struct EffectDispatcher;
-struct TimedEffect;
+struct BSIReverbType;
 struct EffectManager;
 
 extern EffectDispatcher* spMainGraph;
 extern EffectDispatcher* spProtectedGraph;
 
-void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const TimedEffect* effect, uint64_t duration);
+void BSXAudio2Graph_ApplyReverbType(EffectDispatcher* dispatcher, uint8_t channel, const BSIReverbType* effect, uint64_t duration);
 
-void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, const TimedEffect* apReverb, uint64_t auiTransitionMS)
+void BSXAudio2Audio_ApplyReverbType(EffectManager*, uint8_t aucReverbIndex, const BSIReverbType* apReverb, uint64_t auiTransitionMS)
 {
     if (spMainGraph)
         BSXAudio2Graph_ApplyReverbType(spMainGraph, aucReverbIndex, apReverb, auiTransitionMS);

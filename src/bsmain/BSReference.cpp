@@ -19,7 +19,7 @@
 
 // @f4 0x141cfb6d0  bsmain/BSReference.cpp:66
 // The load stream (virtual 0x48 registers a loaded object).
-class BSReference_LoadBinary_Stream
+class NiStream
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
@@ -34,14 +34,14 @@ public:
 // Reasoned: a node that loads its base data and a link to another object.
 struct BSReference_LoadBinary_Node
 {
-    void NiObject_LoadBinary(BSReference_LoadBinary_Stream* stream); // the base load
-    void BSReference_LoadBinary(BSReference_LoadBinary_Stream* stream);
+    void NiObject_LoadBinary(NiStream* stream); // the base load
+    void BSReference_LoadBinary(NiStream* stream);
 
     uint8_t unk00[0x10];
     void*   pName; // 0x10
 };
 
-void BSReference_LoadBinary_Node::BSReference_LoadBinary(BSReference_LoadBinary_Stream* stream)
+void BSReference_LoadBinary_Node::BSReference_LoadBinary(NiStream* stream)
 {
     NiObject_LoadBinary(stream);
     stream->NiStream_LoadCString(&pName);
@@ -186,7 +186,7 @@ void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
 
 // @f4 0x141cfb950  bsmain/BSReference.cpp:179
 namespace ns_BSNodeReferences_LinkObject {
-struct ObjectStream;
+struct NiStream;
 struct SceneObject;
 struct SceneNode;
 
@@ -210,15 +210,15 @@ struct BSNodeReferences
     uint32_t m_uiRefCount;
     NodeReferenceStorage RefNodeA;
 
-    void BSNodeReferences_LinkObject(ObjectStream* stream);
+    void BSNodeReferences_LinkObject(NiStream* stream);
 };
 
-void NiObject_LinkObject(BSNodeReferences* references, ObjectStream* stream);
-uint32_t NiStream_GetNumberOfLinkIDs(ObjectStream* stream);
+void NiObject_LinkObject(BSNodeReferences* references, NiStream* stream);
+uint32_t NiStream_GetNumberOfLinkIDs(NiStream* stream);
 void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(NodeReferenceStorage* references, uint32_t count);
-void* NiStream_GetObjectFromLinkID(ObjectStream* stream);
+void* NiStream_GetObjectFromLinkID(NiStream* stream);
 
-void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* arStream)
+void BSNodeReferences::BSNodeReferences_LinkObject(NiStream* arStream)
 {
     NiObject_LinkObject(this, arStream);
     const uint32_t linkCount = NiStream_GetNumberOfLinkIDs(arStream);

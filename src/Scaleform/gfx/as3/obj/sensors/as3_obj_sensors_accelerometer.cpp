@@ -716,7 +716,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListen
 struct Accelerometer;
 struct DisplayObjectList;
 struct ObjectClass;
-struct ObjectInitData;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 
 struct ASString
 {
@@ -742,16 +748,16 @@ struct Accelerometer
     unsigned char stateBeforeMovie[0x40];
     MovieContext* VMRef;
 
-    void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* parent, const ASString& objectClass, ObjectInitData* init,
+    void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* parent, const ASString& objectClass, Scaleform::GFx::AS3::Value* init,
                        bool initialize, long flags, bool update);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(Accelerometer* object, void* parent, const ASString& objectClass,
-                   ObjectInitData* init, bool initialize, uint32_t flags, bool update);
+                   Scaleform::GFx::AS3::Value* init, bool initialize, uint32_t flags, bool update);
 void Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(DisplayObjectList* list, Accelerometer* object);
 
 void Accelerometer::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* result, const ASString& type,
-                                 ObjectInitData* listener, bool useCapture, long priority, bool useWeakReference)
+                                 Scaleform::GFx::AS3::Value* listener, bool useCapture, long priority, bool useWeakReference)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(this, result, type, listener, useCapture, priority, useWeakReference);
     if (VMRef->StringManagerRef->trackedClass == type.pNode)

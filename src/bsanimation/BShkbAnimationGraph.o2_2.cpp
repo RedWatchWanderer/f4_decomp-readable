@@ -3705,7 +3705,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
 
 // @f4 0x141647e40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph {
-class hkDataAllocator
+class hkMemoryAllocator
 {
 public:
     virtual void Unknown00();
@@ -3720,7 +3720,7 @@ struct hkArray
 {
     enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph(hkDataAllocator& alloc)
+    void hkArrayBase_float_clearAndDeallocate_BShkbAnimationGraph(hkMemoryAllocator& alloc)
     {
         m_size = 0;
         if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)

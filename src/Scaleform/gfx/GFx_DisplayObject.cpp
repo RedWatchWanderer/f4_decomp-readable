@@ -304,7 +304,10 @@ PerspectiveDataType* Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor(Pe
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_PerspectiveDataType_ctor
 
 // @f4 0x1421e3e20
-struct TransformState
+namespace Scaleform {
+namespace GFx {
+struct DisplayObject {
+struct ScrollRectInfo
 {
     void* unk00;
     void* unk08;
@@ -314,8 +317,11 @@ struct TransformState
     uint64_t unk28;
     float values[12];
 };
+};
+}
+}
 
-TransformState* Scaleform_GFx_DisplayObject_ScrollRectInfo_ctor(TransformState* self)
+Scaleform::GFx::DisplayObject::ScrollRectInfo* Scaleform_GFx_DisplayObject_ScrollRectInfo_ctor(Scaleform::GFx::DisplayObject::ScrollRectInfo* self)
 {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -6401,13 +6407,17 @@ void Scaleform::GFx::DisplayObject::OnEventLoad()
 }   // namespace ns_Scaleform_GFx_DisplayObject_OnEventLoad
 
 // @f4 0x1421e7a50  Scaleform/gfx/GFx_DisplayObject.h:569
-struct FlagsObject
+namespace Scaleform {
+namespace GFx {
+struct DisplayObjectBase
 {
     uint8_t unk00[0x6a];
     uint16_t Flags;
 };
+}
+}
 
-void Scaleform_GFx_DisplayObjectBase_OnEventLoad(FlagsObject* object)
+void Scaleform_GFx_DisplayObjectBase_OnEventLoad(Scaleform::GFx::DisplayObjectBase* object)
 {
     object->Flags |= 0x2000;
 }
@@ -6634,10 +6644,10 @@ bool Scaleform_GFx_DisplayObjectBase_OnUnloading()
 // @f4 0x1421e7d20  Scaleform/gfx/GFx_DisplayObject.cpp:1787
 struct ChildList;
 struct Group;
-struct Child;
+struct Scaleform_GFx_DisplayObject;
 struct Item;
 
-Item* Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(ChildList* list, Child* child);
+Item* Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(ChildList* list, Scaleform_GFx_DisplayObject* child);
 void Scaleform_GFx_DisplayList_RemoveFromRenderTree(ChildList* list, Group* group, Item* item);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(ChildList* list, Group* group, Item* item);
 
@@ -6658,7 +6668,7 @@ struct Group {
 };
 
 // src: reasoned name
-struct Child {
+struct Scaleform_GFx_DisplayObject {
     char unknown000[0x38];
     Group* parent;
     char unknown040[0x28];
@@ -6666,7 +6676,7 @@ struct Child {
 };
 
 // Flushes a child's pending change into its parent group.  src: reasoned name
-void Scaleform_GFx_DisplayObject_ResetClipDepth(Child* child)
+void Scaleform_GFx_DisplayObject_ResetClipDepth(Scaleform_GFx_DisplayObject* child)
 {
     if (!child->ClipDepth)
         return;

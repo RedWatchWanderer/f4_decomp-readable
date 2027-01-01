@@ -2008,7 +2008,7 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 }   // namespace ns_hkMeshVertexBufferUtil_cloneBuffer
 
 // @f4 0x1420034c0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:790
-struct ChannelLayout
+struct hkMeshVertexBuffer_LockedVertices_Buffer
 {
     uint8_t* m_start;
     int32_t m_stride;
@@ -2016,8 +2016,8 @@ struct ChannelLayout
     uint8_t m_element_m_numValues;
 };
 
-void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const ChannelLayout* source,
-                   ChannelLayout* dest,
+void hkMeshVertexBufferUtil_convertUint8DwordToUint8(const hkMeshVertexBuffer_LockedVertices_Buffer* source,
+                   hkMeshVertexBuffer_LockedVertices_Buffer* dest,
                    int32_t count)
 {
     uint8_t bytes = source->m_element_m_numValues;

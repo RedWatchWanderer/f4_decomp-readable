@@ -193,10 +193,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -219,7 +225,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -763,10 +769,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -789,7 +801,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -2132,10 +2144,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -2158,7 +2176,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -2694,10 +2712,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -2720,7 +2744,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -3389,10 +3413,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -3415,7 +3445,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -3505,10 +3535,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
@@ -3531,7 +3567,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -3881,10 +3917,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -3907,7 +3949,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -4258,10 +4300,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
@@ -4284,7 +4332,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -4564,10 +4612,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -4590,7 +4644,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -4735,10 +4789,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
@@ -4761,7 +4821,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -5299,10 +5359,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr& a) {
@@ -5325,7 +5391,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;
@@ -5470,10 +5536,16 @@ struct Scaleform_GFx_AS3_VM {
     uint8_t HandleException;
 };
 
-struct Handler {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     uint8_t pad[0x10];
     uint8_t* obj;
 };
+}
+}
+}
 
 struct Stack {
     void Set(const Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point& a) {
@@ -5496,7 +5568,7 @@ struct Ctx {
 
 // Dispatches an optional script parameter call and writes the resulting array to the stack.
 // src: reasoned name
-void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Handler* handler, Stack* result, uint32_t argc, void* argv) {
+void InvokeScriptArrayMethod(void* self, Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* handler, Stack* result, uint32_t argc, void* argv) {
     uint8_t* obj = handler->obj;
     Ctx args;
     args.vm = vm;

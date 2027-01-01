@@ -16,7 +16,7 @@
 
 // @f4 0x141abc570  Havok/common/base/reflection/typetree/hkTrackerTypeTreeCache.cpp:25
 namespace ns_hkTrackerTypeTreeCache_getTypeExpressionTree {
-struct LookupTable
+struct hkTrackerTypeTreeCache
 {
     uint8_t unk000[0x158];
     unsigned char m_expressionTypeMap[0x18];
@@ -26,7 +26,7 @@ void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(voi
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void* table, uint8_t* found, void* entry);
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(void* table, void* entry);
 
-uint8_t* hkTrackerTypeTreeCache_getTypeExpressionTree(LookupTable* self, uint8_t* found, const void* name, void** nodeOut)
+uint8_t* hkTrackerTypeTreeCache_getTypeExpressionTree(hkTrackerTypeTreeCache* self, uint8_t* found, const void* name, void** nodeOut)
 {
     void* table = self->m_expressionTypeMap;
     void* entry = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(table, name);

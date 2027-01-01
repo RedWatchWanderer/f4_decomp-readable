@@ -848,14 +848,20 @@ void Scaleform_Render_RBGenericImpl_RenderBufferManager_EndFrame(RenderBufferMan
 
 // @f4 0x14233d790  Scaleform/render/Render_BufferGeneric.h:276
 // A node of a linked structure; only the leading links are modelled here.
-struct LinkedNodeE
+namespace Scaleform {
+namespace Render {
+namespace RBGenericImpl {
+struct CacheData
 {
     void* unk00;  // 0x00
     void* unk08;  // 0x08
     void* pBuffer;  // 0x10
 };
+}
+}
+}
 
-void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(LinkedNodeE* node)
+void* Scaleform_Render_RBGenericImpl_CacheData_GetDepthStencilBuffer(Scaleform::Render::RBGenericImpl::CacheData* node)
 {
     return node->pBuffer;
 }

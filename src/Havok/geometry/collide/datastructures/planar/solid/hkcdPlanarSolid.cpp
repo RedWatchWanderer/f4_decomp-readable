@@ -3987,7 +3987,8 @@ void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(hkAr
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity
 
 // @f4 0x141f33f20  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:314
-struct Out {
+namespace hkcdBspImpl {
+struct StackEntry {
     hkUint32* m_planeIds;
     hkUint32* m_polygonIds;
     int m_numPlaneIds;
@@ -3995,8 +3996,9 @@ struct Out {
     hkUint32 m_isLeftChild;
     hkUint32 m_parentNodeId;
 };
+}
 
-void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, Out* out) {
+void hkcdBspImpl_Stack_pop(hkArray<hkUint32>* arr, hkcdBspImpl::StackEntry* out) {
     int sz = arr->getSize();
     out->m_isLeftChild = (*arr)[sz - 2] & 0x80000000u;
     out->m_parentNodeId = (*arr)[sz - 1];

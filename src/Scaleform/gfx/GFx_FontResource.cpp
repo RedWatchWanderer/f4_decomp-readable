@@ -11865,14 +11865,18 @@ struct NamedRecord
     unsigned int kind;            // 0x20
 };
 
-struct RecordKey
+namespace Scaleform {
+namespace GFx {
+struct ResourceKey
 {
     void* pKeyInterface;                         // 0x00
     NamedRecord* hKeyData;       // 0x08
 };
+}
+}
 
 // True when the key belongs to the owner and its record has the same name, id and kind.
-bool Scaleform_GFx_GFxSystemFontResourceKeyInterface_KeyEquals(void* owner, NamedRecord* record, RecordKey* key)
+bool Scaleform_GFx_GFxSystemFontResourceKeyInterface_KeyEquals(void* owner, NamedRecord* record, Scaleform::GFx::ResourceKey* key)
 {
     if (owner != key->pKeyInterface)
         return false;

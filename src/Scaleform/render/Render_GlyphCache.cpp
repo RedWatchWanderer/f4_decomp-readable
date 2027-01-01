@@ -3292,9 +3292,13 @@ void Scaleform_ConstructorPOD_ConstructArray_Render(void*, unsigned __int64)
 }
 
 // @f4 0x142433c90  Scaleform/render/Render_GlyphCache.cpp:1259
-struct PixelCopyRegion { unsigned char* Img; unsigned int Pitch; unsigned int Sx; unsigned int Sy; };
+namespace Scaleform {
+namespace Render {
+struct ImgBlurWrapperX { unsigned char* Img; unsigned int Pitch; unsigned int Sx; unsigned int Sy; };
+}
+}
 // src: reasoned name; copies bytes into a pitched region at a relative pixel offset.
-void CopyPitchedRegionBytes(PixelCopyRegion* region, unsigned int x, unsigned int y,
+void CopyPitchedRegionBytes(Scaleform::Render::ImgBlurWrapperX* region, unsigned int x, unsigned int y,
     unsigned int count, const void* source)
 {
     unsigned __int64 offset = (region->Sy + y) * region->Pitch;
@@ -4114,7 +4118,9 @@ float Rasterizer::GetGamma2() { return Gamma2; }
 }   // namespace ns_Scaleform_Render_Rasterizer_GetGamma2
 
 // @f4 0x142434f00  Scaleform/render/Render_TextMeshProvider.h:94
-struct HashKey
+namespace Scaleform {
+namespace Render {
+struct VectorGlyphKey
 {
     uint64_t pFont;
     uint16_t GlyphIndex;
@@ -4123,8 +4129,10 @@ struct HashKey
     uint16_t Flags;
     uint16_t Outline;
 };
+}
+}
 
-uint64_t Scaleform_Render_VectorGlyphKey_GetHashValue(const HashKey* key)
+uint64_t Scaleform_Render_VectorGlyphKey_GetHashValue(const Scaleform::Render::VectorGlyphKey* key)
 {
     uint64_t value = key->pFont;
     uint64_t hash = key->HintedRaster;
@@ -4711,14 +4719,18 @@ int Scaleform_Render_ImgBlurWrapperX_GetWidth(const Record_142435270* record)
 }
 
 // @f4 0x142435280  Scaleform/render/Render_GlyphCache.cpp:1279
-struct Object_142435280
+namespace Scaleform {
+namespace Render {
+struct ImgBlurWrapperY
 {
     uint8_t unk00[0x18];
     uint32_t H; // 0x18
 };
+}
+}
 
 // Returns the 32-bit field at offset 0x18.
-uint32_t Scaleform_Render_ImgBlurWrapperY_GetWidth(const Object_142435280* object)
+uint32_t Scaleform_Render_ImgBlurWrapperY_GetWidth(const Scaleform::Render::ImgBlurWrapperY* object)
 {
     return object->H;
 }

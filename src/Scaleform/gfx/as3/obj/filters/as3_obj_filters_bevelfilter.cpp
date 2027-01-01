@@ -1398,14 +1398,20 @@ struct Scaleform_GFx_AS3_VM {
     bool HandleException;
 };
 
-struct MovieObject {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value {
     char pad[0x10];
     char* base;
 };
+}
+}
+}
 
 class Handler {
 public:
-    void Call(Scaleform_GFx_AS3_VM* state, MovieObject* object, void* result, uint32_t argCount, void* args);
+    void Call(Scaleform_GFx_AS3_VM* state, Scaleform::GFx::AS3::Value* object, void* result, uint32_t argCount, void* args);
 };
 
 bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* value);
@@ -1413,7 +1419,7 @@ extern int Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_GlowFilter_9)(void* target, void* result, bool flag);
 
 // src: reasoned name (forwards the first argument as a bool to the bound setter unless paused)
-void Handler::Call(Scaleform_GFx_AS3_VM* vm, MovieObject* obj, void* result, uint32_t argc, void* argv)
+void Handler::Call(Scaleform_GFx_AS3_VM* vm, Scaleform::GFx::AS3::Value* obj, void* result, uint32_t argc, void* argv)
 {
     char* base = obj->base;
     bool flag = false;
@@ -12293,15 +12299,29 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_filters_DropShadowFilter_MakeObject(voi
 
 // @f4 0x1423de990  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:306
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_filters_GlowFilter_MakeObject {
-class ScaleformValue;
-class ScaleformMovieView;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace InstanceTraits {
+class Traits;
+}
+}
+}
+}
 
-void* Scaleform_GFx_AS3_Traits_Alloc(ScaleformMovieView* movie);
-void* Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_ctor(void* object, ScaleformMovieView* movie);
-void Scaleform_GFx_AS3_Value_Pick_Object(ScaleformValue* value, void* object);
+void* Scaleform_GFx_AS3_Traits_Alloc(Scaleform::GFx::AS3::InstanceTraits::Traits* movie);
+void* Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_ctor(void* object, Scaleform::GFx::AS3::InstanceTraits::Traits* movie);
+void Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* value, void* object);
 
 // src: reasoned name (looks up an object in the movie and stores it in the result value)
-void AssignResolvedObjectToValue(void* context, ScaleformValue* result, ScaleformMovieView* t)
+void AssignResolvedObjectToValue(void* context, Scaleform::GFx::AS3::Value* result, Scaleform::GFx::AS3::InstanceTraits::Traits* t)
 {
     void* object = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (object)
@@ -13284,12 +13304,22 @@ void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_blurYSet(Scaleform_GFx_AS
 
 // @f4 0x1423def20  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:314
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_AS3_Obj_Filters_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct BevelFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::BevelFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_clone_SPtr(self, out);
@@ -13318,12 +13348,22 @@ void BitmapFilter::clone() const
 
 // @f4 0x1423df490  Scaleform/gfx/as3/obj/filters/as3_obj_filters_blurfilter.cpp:118
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_clone_AS3_Obj_Filters_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct BlurFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_clone_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_clone_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_clone_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_clone_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_clone_SPtr(self, out);
@@ -13453,12 +13493,22 @@ void BlurFilter::clone(SPtr<BitmapFilter>& result)
 
 // @f4 0x1423df5e0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.cpp:121
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_AS3_Obj_Filters_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct ColorMatrixFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr(self, out);
@@ -13557,12 +13607,22 @@ void ColorMatrixFilter::clone(RefCounted** slot)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr
 
 // @f4 0x1423df710  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:294
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct DisplacementMapFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_clone_SPtr(self, out);
@@ -14139,12 +14199,22 @@ void DisplacementMapFilter::clone(SPtr<BitmapFilter>& result)
 
 // @f4 0x1423dfa90  Scaleform/gfx/as3/obj/filters/as3_obj_filters_dropshadowfilter.cpp:275
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_AS3_Obj_Filters_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct DropShadowFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::DropShadowFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::DropShadowFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_SPtr(self, out);
@@ -14154,12 +14224,22 @@ Result** Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_clone_AS3_Obj_F
 
 // @f4 0x1423dfda0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_glowfilter.cpp:217
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct GlowFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::GlowFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::GlowFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_SPtr(self, out);
@@ -14971,7 +15051,7 @@ struct BSRecord {
     };
 };
 
-class BSRecordOwner {
+class Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -14996,7 +15076,7 @@ public:
     virtual BSRecord* GetBevelFilterData();
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(BSRecordOwner* self, int unused, uint32_t value)
+void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightColorSet(Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter* self, int unused, uint32_t value)
 {
     BSRecord* record = self->GetBevelFilterData();
     uint8_t savedFlags = record->flags;
@@ -15429,12 +15509,22 @@ void GlowFilter::knockoutSet(const Value&, bool value)
 
 // @f4 0x1423e0370  Scaleform/gfx/as3/obj/filters/as3_obj_filters_displacementmapfilter.cpp:282
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_AS3_Obj_Filters_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct DisplacementMapFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr(self, out);
@@ -15680,12 +15770,22 @@ void DisplacementMapFilter::mapPointSet(const Value&, fl_geom::Point* value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapPointSet
 
 // @f4 0x1423e0530  Scaleform/gfx/as3/obj/filters/as3_obj_filters_colormatrixfilter.cpp:115
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_filters {
+struct ColorMatrixFilter;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_AS3_Obj_Filters_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_AS3_Obj_Filters_All(Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(self, out);

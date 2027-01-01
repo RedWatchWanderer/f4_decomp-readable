@@ -4146,15 +4146,17 @@ void BSGraphics::Renderer::DrawInstancedTriShape(TriShape* apTriShape, unsigned 
 
 // @f4 0x141d0c5c0  bsgraphics/win32/BSGraphicsRenderer.cpp:3996
 // Object whose reference count is bumped; only the count field is known.
-struct RefCountTarget {
+namespace BSGraphics {
+struct TriShape {
     void* uiVertexDesc;
     void* pVB;
     void* pIB;
     volatile long uiRefCount; // 0x18
 };
+}
 
 // src: reasoned name -- atomically increments the second argument's reference count
-void BSGraphics_Renderer_IncRef_TriShape(void* context, RefCountTarget* apTriShape)
+void BSGraphics_Renderer_IncRef_TriShape(void* context, BSGraphics::TriShape* apTriShape)
 {
     _InterlockedIncrement(&apTriShape->uiRefCount);
 }
@@ -4850,15 +4852,17 @@ void BSGraphics_Renderer_DrawParticleShaderTriShape(void *, const QuadVertex *ap
 }   // namespace ns_BSGraphics_Renderer_DrawParticleShaderTriShape
 
 // @f4 0x141d0ce60  bsgraphics/win32/BSGraphicsRenderer.cpp:4004
-struct CounterContext
+namespace BSGraphics {
+struct DynamicTriShape
 {
     long* Count()
     {
         return reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(this) + 0x18);
     }
 };
+}
 
-void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, CounterContext* apTriShape)
+void BSGraphics_Renderer_IncRef_DynamicTriShape(void*, BSGraphics::DynamicTriShape* apTriShape)
 {
     _InterlockedIncrement(apTriShape->Count());
 }
@@ -5501,15 +5505,17 @@ void BSGraphics::Renderer::DrawDynamicLineShape(DynamicLineShape* apLineShape, u
 // @f4 0x141d0d4b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4017
 struct ReferencePolicy;
 
-struct SharedState
+namespace BSGraphics {
+struct DynamicLineShape
 {
     uintptr_t uiVertexDesc;
     uintptr_t pVB;
     uintptr_t pIB;
     volatile long uiRefCount;
 };
+}
 
-void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, SharedState* apLineShape)
+void BSGraphics_Renderer_IncRef_DynamicLineShape(ReferencePolicy*, BSGraphics::DynamicLineShape* apLineShape)
 {
     _InterlockedIncrement(&apLineShape->uiRefCount);
 }
@@ -6026,18 +6032,22 @@ void BSGraphics_Renderer_ClearBufferUAVSRV_IndexBuffer(void* source, BSGraphics_
 
 // @f4 0x141d0dd30  bsgraphics/win32/BSGraphicsRenderer.cpp:8755
 namespace ns_BSGraphics_Renderer_GetTriShapeDataAccess_TriShape {
-struct Arg1;
+namespace BSGraphics {
+struct TriShape;
+}
 
-struct Arg1
+namespace BSGraphics {
+struct TriShape
 {
 	char pad00[0x8];
 	unsigned __int64 pVB;
 	unsigned __int64 pIB;
 };
+}
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
-void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apTriShape)
+void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, BSGraphics::TriShape* apTriShape)
 {
 	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
@@ -6045,18 +6055,22 @@ void BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(void*, Arg1* apTriShape)
 
 // @f4 0x141d0dd50  bsgraphics/win32/BSGraphicsRenderer.cpp:8760
 namespace ns_BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess {
-struct Arg1;
+namespace BSGraphics {
+struct DynamicTriShape;
+}
 
-struct Arg1
+namespace BSGraphics {
+struct DynamicTriShape
 {
 	char pad00[0x8];
 	unsigned __int64 pVB;
 	unsigned __int64 pIB;
 };
+}
 
 void BSGraphics_CreateTriShapeDataAccess(unsigned __int64, unsigned __int64);
 
-void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, Arg1* apTriShape)
+void BSGraphics_Renderer_GetDynamicTriShapeStaticDataAccess(void*, BSGraphics::DynamicTriShape* apTriShape)
 {
 	BSGraphics_CreateTriShapeDataAccess(apTriShape->pVB, apTriShape->pIB);
 }
@@ -6335,14 +6349,14 @@ namespace BSGraphics
 
 // @f4 0x141d0e000  bsgraphics/win32/BSGraphicsRenderer.cpp:4747
 struct InstanceBatch;
-struct RenderGeometry
+struct BSMultiStreamInstanceTriShape
 {
     uint8_t geometryState[0x160];
     uint32_t TriangleCount;
     uint16_t VertexCount;
 };
 
-uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const RenderGeometry* apTrishape)
+uint32_t BSGraphics_Renderer_UpdateIndexBufferForInstancing(const InstanceBatch*, const BSMultiStreamInstanceTriShape* apTrishape)
 {
     const uint32_t maxIndexCount = UINT16_MAX;
     const uint32_t indexLimit = maxIndexCount / (apTrishape->TriangleCount * 3);
@@ -8269,14 +8283,18 @@ extern "C" char BSGraphics_Renderer_GetTextureInfoFromFile(void* renderer, const
 
 // @f4 0x141d0f2f0  bsgraphics/win32/BSGraphicsRenderer.cpp:5158
 namespace ns_BSGraphics_Renderer_MapTexture {
-struct Arg1;
+namespace BSGraphics {
+struct Texture;
+}
 class ID3D11DeviceContext;
 
-struct Arg1
+namespace BSGraphics {
+struct Texture
 {
 	char pad00[0x8];
 	unsigned __int64 pTexture2D;
 };
+}
 
 class ID3D11DeviceContext
 {
@@ -8301,7 +8319,7 @@ public:
 
 extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 
-unsigned char BSGraphics_Renderer_MapTexture(void*, Arg1* apTexture, unsigned int aeMap, unsigned __int64 arTextureAccess)
+unsigned char BSGraphics_Renderer_MapTexture(void*, BSGraphics::Texture* apTexture, unsigned int aeMap, unsigned __int64 arTextureAccess)
 {
 	if (apTexture)
 	{
@@ -10479,15 +10497,19 @@ void BSGraphics_Renderer_RemoveTextureArraySlice()
 
 // @f4 0x141d100e0  bsgraphics/win32/BSGraphicsRenderer.cpp:7643
 namespace ns_BSGraphics_Renderer_RunComputeShader {
-struct Arg1;
+namespace BSGraphics {
+struct ComputeShader;
+}
 class ID3D11DeviceContext;
 struct LocalType;
 
-struct Arg1
+namespace BSGraphics {
+struct ComputeShader
 {
 	char pad00[0x8];
 	unsigned __int64 pShader;
 };
+}
 
 class ID3D11DeviceContext
 {
@@ -10582,7 +10604,7 @@ extern __declspec(thread) ID3D11DeviceContext* BSGraphics_pContext;
 extern __declspec(thread) LocalType* BSGraphics_pCurContext;
 void BSGraphics_SetDirtyStates(unsigned int, unsigned char);
 
-void BSGraphics_Renderer_RunComputeShader(void*, Arg1* apShader, unsigned int auiThreadGroupsX, unsigned int auiThreadGroupsY, unsigned int auiThreadGroupsZ)
+void BSGraphics_Renderer_RunComputeShader(void*, BSGraphics::ComputeShader* apShader, unsigned int auiThreadGroupsX, unsigned int auiThreadGroupsY, unsigned int auiThreadGroupsZ)
 {
 	BSGraphics_SetDirtyStates(0, 1);
 	BSGraphics_pContext->CSSetShader(apShader->pShader, 0, 0);

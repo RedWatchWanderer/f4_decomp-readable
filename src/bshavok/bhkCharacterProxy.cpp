@@ -200,12 +200,12 @@ const void* bhkCharacterProxy_GethknpBSWorld(const CharacterProxy* proxy)
 }
 
 // @f4 0x141e1d060  bshavok/bhkCharacterProxy.cpp:135
-struct Obj {
+struct bhkCharacterProxy {
     char m_pad_0x0[0x10];
     char* m_value;
 };
 
-void* bhkCharacterProxy_GethknpBSWorldRw(Obj* self) { return self->m_value ? *(void**)(self->m_value + 0x38) : 0; }
+void* bhkCharacterProxy_GethknpBSWorldRw(bhkCharacterProxy* self) { return self->m_value ? *(void**)(self->m_value + 0x38) : 0; }
 
 // @f4 0x141e1d080  bshavok/bhkCharacterProxy.cpp:141
 extern __declspec(thread) volatile int etMemContextS[1];

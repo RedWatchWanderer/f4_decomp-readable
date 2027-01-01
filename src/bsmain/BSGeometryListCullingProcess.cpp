@@ -277,7 +277,7 @@ void BSGeometryListCullingProcess::ClearCollectedGeometry()
 }   // namespace ns_BSGeometryListCullingProcess_ClearCollectedGeometry
 
 // @f4 0x142977ee0  bsmain/BSGeometryListCullingProcess.cpp:112
-class GroupedItemVisitor
+class NiAccumulator
 {
 public:
     virtual void Unknown00();
@@ -343,7 +343,7 @@ struct GroupedItemList {
 };
 
 // src: reasoned name (walks the items in order, opening and closing each group around the items it spans)
-void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* list, GroupedItemVisitor* visitor)
+void BSGeometryListCullingProcess_RegisterCollectedGeometry(GroupedItemList* list, NiAccumulator* visitor)
 {
     uint32_t uicurAlphaGroup = 0;
     for (uint32_t igeom = 0; igeom < list->itemCount.size; ++igeom) {

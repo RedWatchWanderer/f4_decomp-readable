@@ -230,15 +230,23 @@ void BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, N
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary
 
 // @f4 0x141cdabb0  bsmain/BSProceduralGeometry.cpp:1041
-struct Arg1;
+namespace BSProceduralGeometry {
+namespace Lightning {
+struct GenerationParams;
+}
+}
 struct Object;
 
-struct Arg1
+namespace BSProceduralGeometry {
+namespace Lightning {
+struct GenerationParams
 {
 	unsigned short usSubdivisions;
 	unsigned short usNumBranches;
 	unsigned short usNumBranchesVar;
 };
+}
+}
 
 struct Object
 {
@@ -247,7 +255,7 @@ struct Object
 	unsigned short usNumBranchesVar;
 };
 
-unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* arParam2)
+unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, BSProceduralGeometry::Lightning::GenerationParams* arParam2)
 {
 	if (apThis->usSubdivisions == (unsigned short)arParam2->usSubdivisions)
 	{
@@ -1157,13 +1165,13 @@ Value Geometry::BSProceduralGeometry_Geometry_QNormals() const
 }   // namespace ns_BSProceduralGeometry_Geometry_QNormals
 
 // @f4 0x141cdd110  bsmain/BSProceduralGeometry.h:47
-struct C {
+struct BSProceduralGeometry_Geometry {
     unsigned char pad00;
     unsigned char pad01;
     unsigned short usNumTris;
 };
 
-unsigned short BSProceduralGeometry_Geometry_QNumTris(C* self)
+unsigned short BSProceduralGeometry_Geometry_QNumTris(BSProceduralGeometry_Geometry* self)
 {
     return self->usNumTris;
 }

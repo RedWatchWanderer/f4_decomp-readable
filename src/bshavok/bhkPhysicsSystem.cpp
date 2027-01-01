@@ -311,7 +311,7 @@ struct ShapeOwner
     const CollisionShape* m_world;
 };
 
-struct CollisionBody
+struct bhkWorld
 {
     unsigned char bodyState[0x60];
     const CollisionShape* spWorldNP;
@@ -322,10 +322,10 @@ struct ShapeFilter
     unsigned char filterState[0x18];
     const ShapeOwner* spSystemInstance;
 
-    bool bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const;
+    bool bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) const;
 };
 
-bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const CollisionBody* arWorld) const
+bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) const
 {
     return spSystemInstance && spSystemInstance->m_world == arWorld->spWorldNP;
 }

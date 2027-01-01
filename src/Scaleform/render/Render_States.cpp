@@ -253,13 +253,17 @@ uint64_t Scaleform_Render_FilterState_GetFilterCount_Owner::Scaleform_Render_Fil
 
 // @f4 0x142326500  Scaleform/render/Render_States.cpp:113
 // Stand-in for the object whose pointer field at offset 8 this accessor returns.
-struct Unk {
+namespace Scaleform {
+namespace Render {
+struct FilterState {
     void* unk00;
     void* unk08;
 };
+}
+}
 
 // Returns the pointer stored at offset 8 of the object.
-void* Scaleform_Render_FilterState_GetFilters(Unk* obj) {
+void* Scaleform_Render_FilterState_GetFilters(Scaleform::Render::FilterState* obj) {
     return obj->unk08;
 }
 

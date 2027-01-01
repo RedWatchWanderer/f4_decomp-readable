@@ -7286,10 +7286,10 @@ struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo
     uint32_t m_capacityAndFlags;
 };
 
-struct HavokAllocator;
-void hkArrayUtil_reserveMore(HavokAllocator* allocator, hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* array, int32_t elementSize);
+struct hkMemoryAllocator;
+void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* array, int32_t elementSize);
 
-ProspectiveTransitionInfo* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_expandOne(hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* array, HavokAllocator* alloc)
+ProspectiveTransitionInfo* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_expandOne(hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* array, hkMemoryAllocator* alloc)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, sizeof(ProspectiveTransitionInfo));
@@ -7428,9 +7428,9 @@ unsigned __int64 field30;
 unsigned __int64 field38;
 unsigned __int64 field40;
 TransitionInfo(const TransitionInfo& other):field0(other.field0),field8(other.field8),field10(other.field10),field18(other.field18),field20(other.field20),field28(other.field28),field30(other.field30),field38(other.field38),field40(other.field40){}};
-struct Heap;struct hkArrayBase_hkbStateMachine_TransitionInfo;extern void hkArrayUtil_reserveMore(Heap*,hkArrayBase_hkbStateMachine_TransitionInfo*,int);
-struct hkArrayBase_hkbStateMachine_TransitionInfo {TransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(Heap&,const TransitionInfo&);};
-void hkArrayBase_hkbStateMachine_TransitionInfo::hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(Heap& alloc,const TransitionInfo& t){if(m_size==(m_capacityAndFlags&0x3fffffff))hkArrayUtil_reserveMore(&alloc,this,sizeof(TransitionInfo));::new(m_data+m_size)TransitionInfo(t);++m_size;}
+struct hkMemoryAllocator;struct hkArrayBase_hkbStateMachine_TransitionInfo;extern void hkArrayUtil_reserveMore(hkMemoryAllocator*,hkArrayBase_hkbStateMachine_TransitionInfo*,int);
+struct hkArrayBase_hkbStateMachine_TransitionInfo {TransitionInfo* m_data;int m_size,m_capacityAndFlags;void hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(hkMemoryAllocator&,const TransitionInfo&);};
+void hkArrayBase_hkbStateMachine_TransitionInfo::hkArrayBase_hkbStateMachine_TransitionInfo_pushBack(hkMemoryAllocator& alloc,const TransitionInfo& t){if(m_size==(m_capacityAndFlags&0x3fffffff))hkArrayUtil_reserveMore(&alloc,this,sizeof(TransitionInfo));::new(m_data+m_size)TransitionInfo(t);++m_size;}
 }   // namespace ns_hkArrayBase_hkbStateMachine_TransitionInfo_pushBack
 
 // @f4 0x1418a2ae0  Havok/common/base/container/array/hkarray.inl:274
@@ -7708,7 +7708,7 @@ struct hkResult {
     int m_enum;
 };
 
-struct HeapAllocator;
+struct hkMemoryAllocator;
 
 struct Triple6 {
     Triple6() : a(-2), b(-1), c(-1) {}
@@ -7727,11 +7727,11 @@ struct DelayedTransitionInfo {
 
 struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo;
 
-hkResult hkArrayUtil_reserve(HeapAllocator* heap, hkArrayBase_hkbStateMachine_DelayedTransitionInfo* array, int capacity, int itemSize);
+hkResult hkArrayUtil_reserve(hkMemoryAllocator* heap, hkArrayBase_hkbStateMachine_DelayedTransitionInfo* array, int capacity, int itemSize);
 
 // Array of 0x18-byte entries: data, size, capacity (top two bits are flags).
 struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo {
-    void hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(HeapAllocator* heap, int newSize);
+    void hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(hkMemoryAllocator* heap, int newSize);
 
     DelayedTransitionInfo* m_data;
     int m_size;
@@ -7739,7 +7739,7 @@ struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo {
 };
 
 // Grows the array to newSize, default-constructing the new entries.
-void hkArrayBase_hkbStateMachine_DelayedTransitionInfo::hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(HeapAllocator* alloc, int newSize)
+void hkArrayBase_hkbStateMachine_DelayedTransitionInfo::hkArrayBase_hkbStateMachine_DelayedTransitionInfo_setSize(hkMemoryAllocator* alloc, int newSize)
 {
     if ((m_capacityAndFlags & 0x3fffffff) < newSize) {
         int grow = (m_capacityAndFlags & 0x3fffffff) * 2;

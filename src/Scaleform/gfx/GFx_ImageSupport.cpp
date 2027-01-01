@@ -97,7 +97,11 @@ ObjectSlot* Scaleform_Ptr_Scaleform_GFx_ZlibSupportBase_ctor_GFx_ImageSupport(Ob
 
 // @f4 0x142301d10  Scaleform/gfx/GFx_ImageSupport.h:116
 namespace ns_Scaleform_GFx_MemoryBufferZlibImage_ctor {
-struct ImageDecoder;
+namespace Scaleform {
+namespace GFx {
+struct ZlibSupportBase;
+}
+}
 struct ImageUpdateSync;
 struct ImageFile;
 struct ImageHeap;
@@ -126,7 +130,7 @@ struct MemoryBufferImage
 
 struct MemoryBufferZlibImage : MemoryBufferImage
 {
-    ImageDecoder* Zlib;
+    Scaleform::GFx::ZlibSupportBase* Zlib;
     uint16_t ColorTableSize;
     uint32_t BitmapFormatId;
 };
@@ -136,9 +140,9 @@ extern const void* Scaleform_GFx_MemoryBufferZlibImage_vftable[];
 MemoryBufferImage* Scaleform_Render_MemoryBufferImage_ctor(MemoryBufferImage* image, uint32_t format,
     const ImageSize& dimensions, uint32_t useFlags, ImageUpdateSync* updateSync,
     ImageFile* file, size_t offset, size_t length);
-void Scaleform_RefCountImpl_AddRef(ImageDecoder* decoder);
+void Scaleform_RefCountImpl_AddRef(Scaleform::GFx::ZlibSupportBase* decoder);
 
-MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlibImage* image, ImageDecoder* zlib,
+MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlibImage* image, Scaleform::GFx::ZlibSupportBase* zlib,
     uint32_t format, const ImageSize& size, uint32_t bmpFormatId,
     uint16_t colorTableSize, uint32_t use, ImageUpdateSync* sync,
     ImageFile* file, __int64 filePos, size_t length)

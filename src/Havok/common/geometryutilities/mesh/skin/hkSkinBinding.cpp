@@ -369,14 +369,14 @@ struct Matrix {
     }
 };
 
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 struct MatrixArray;
 
 struct ReserveResult {
     int32_t m_enum;
 };
 
-extern void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator,
+extern void hkArrayUtil_reserve(ReserveResult* result, hkMemoryAllocator* allocator,
                          MatrixArray* array, int32_t capacity, uint32_t elementSize);
 
 struct MatrixArray {
@@ -384,7 +384,7 @@ struct MatrixArray {
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    void Reserve(ArrayAllocator* allocator, int32_t requestedCapacity) {
+    void Reserve(hkMemoryAllocator* allocator, int32_t requestedCapacity) {
         const int32_t capacity = m_capacityAndFlags & 0x3fffffff;
         if (capacity < requestedCapacity) {
             ReserveResult result;
@@ -394,10 +394,10 @@ struct MatrixArray {
         }
     }
 
-    void hkArrayBase_hkMatrix4f_append(ArrayAllocator* allocator, const Matrix* source, int32_t count);
+    void hkArrayBase_hkMatrix4f_append(hkMemoryAllocator* allocator, const Matrix* source, int32_t count);
 };
 
-void MatrixArray::hkArrayBase_hkMatrix4f_append(ArrayAllocator* allocator, const Matrix* source, int32_t count) {
+void MatrixArray::hkArrayBase_hkMatrix4f_append(hkMemoryAllocator* allocator, const Matrix* source, int32_t count) {
     const int32_t newSize = m_size + count;
     if (newSize > (m_capacityAndFlags & 0x3fffffff))
         Reserve(allocator, newSize);

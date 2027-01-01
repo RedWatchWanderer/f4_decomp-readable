@@ -3315,14 +3315,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSActiveGraphIfInactiveEvent;
 class BSTEventSource_BSActiveGraphIfInactiveEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSActiveGraphIfInactiveEvent* source) = 0;
+    virtual int ProcessEvent(const BSActiveGraphIfInactiveEvent* event, BSTEventSource_BSActiveGraphIfInactiveEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3335,12 +3335,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const BSActiveGraphIfInactiveEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSActiveGraphIfInactiveEvent::BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSActiveGraphIfInactiveEvent::BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(const BSActiveGraphIfInactiveEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

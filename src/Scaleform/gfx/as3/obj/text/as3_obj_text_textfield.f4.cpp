@@ -1273,7 +1273,13 @@ struct VM
     bool exceptionPending;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc0_Method_51_StyleSheet)(Scaleform_GFx_AS3_SPtr& result);
 
@@ -1286,7 +1292,7 @@ struct ObjectResult
     Scaleform_GFx_AS3_SPtr value;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_51_StyleSheet(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t count, const Value* arguments)
 {
     ObjectResult args(vm, result);
@@ -10983,14 +10989,24 @@ struct UnkLevel1
     UnkLevel2* pVM;  // 80
 };
 
-struct UnkArgument
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct TextFormat
 {
     void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_GetTextFormat(UnkValueB& out, const UnkValueA& value);
 };
+}
+}
+}
+}
+}
 
 struct UnkOwner
 {
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, UnkArgument* argument);
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, Scaleform::GFx::AS3::Instances::fl_text::TextFormat* argument);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -11007,7 +11023,7 @@ struct UnkOwner
     UnkNode* pDispObj;  // 60
 };
 
-void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, UnkArgument* argument)
+void UnkOwner::Scaleform_GFx_AS3_Instances_fl_text_TextField_defaultTextFormatSet(void* unused, Scaleform::GFx::AS3::Instances::fl_text::TextFormat* argument)
 {
     UnkNode* node = this->pDispObj;
     if (node->Scaleform_GFx_TextField_HasStyleSheet())

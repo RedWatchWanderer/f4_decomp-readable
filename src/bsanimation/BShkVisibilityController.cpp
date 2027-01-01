@@ -419,13 +419,13 @@ void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformC
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
 // @f4 0x14171c4d0  bsanimation/BShkVisibilityController.cpp:42
-struct UnkObject {
+struct BShkVisibilityController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
+void* BShkVisibilityController_QAVObjectTarget(BShkVisibilityController* self) {
     return self->spTarget;
 }
 

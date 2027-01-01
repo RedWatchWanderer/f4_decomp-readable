@@ -10,7 +10,7 @@
 // @f4 0x141a9a8e0  Havok/common/scenedata/mesh/hkxMeshSection.cpp:39
 int hkxIndexBuffer_getNumTriangles(void* item);
 
-struct ItemList {
+struct hkxMeshSection {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_vertexBuffer;
@@ -18,7 +18,7 @@ struct ItemList {
     uint32_t m_indexBuffers_m_size;
 };
 
-int hkxMeshSection_getNumTriangles(ItemList* list)
+int hkxMeshSection_getNumTriangles(hkxMeshSection* list)
 {
     int total = 0;
     for (int i = 0; i < (int)list->m_indexBuffers_m_size; ++i) {

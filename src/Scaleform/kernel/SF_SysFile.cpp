@@ -260,13 +260,15 @@ struct ForwardTarget {
     virtual bool Close();
 };
 
-struct ForwardHolder {
+namespace Scaleform {
+struct DelegatedFile {
     void* unused0;
     void* unused8;
     ForwardTarget* target;
 };
+}
 
-void Scaleform_DelegatedFile_Close(ForwardHolder* holder)
+void Scaleform_DelegatedFile_Close(Scaleform::DelegatedFile* holder)
 {
     holder->target->Close();
 }

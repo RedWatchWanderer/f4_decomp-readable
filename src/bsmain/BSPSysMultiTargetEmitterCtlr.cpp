@@ -60,7 +60,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -68,23 +68,23 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     reinterpret_cast<NiBinaryStream*>(input)->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
 }
 
-void* NiStream_ResolveLinkID(PairStream& stream);  // NiStream::ReadLinkID
+void* NiStream_ResolveLinkID(NiStream& stream);  // NiStream::ReadLinkID
 
 // src: RTTI (.?AVBSPSysMultiTargetEmitterCtlr@@, a NiPSysEmitterCtlr); fields from this function
-struct MultiTargetEmitterCtlrLoadView {
+struct BSPSysMultiTargetEmitterCtlr {
     void* vtable;
     void* unk08;
     void* unk10;
@@ -105,11 +105,11 @@ struct MultiTargetEmitterCtlrLoadView {
     uint16_t usMaxFullEmitters;   // 88
 };
 
-void NiPSysEmitterCtlr_LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& stream);  // NiPSysEmitterCtlr::LoadBinary
+void NiPSysEmitterCtlr_LoadBinary(BSPSysMultiTargetEmitterCtlr* controller, NiStream& stream);  // NiPSysEmitterCtlr::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSPSysMultiTargetEmitterCtlr) and RTTI. Loads
 // the base controller, the emitter count (at least 1) and the link to its master particle system.
-void LoadBinary(MultiTargetEmitterCtlrLoadView* controller, PairStream& kStream)
+void LoadBinary(BSPSysMultiTargetEmitterCtlr* controller, NiStream& kStream)
 {
     NiPSysEmitterCtlr_LoadBinary(controller, kStream);
     PairLoadBinary(kStream, controller->usMaxFullEmitters);

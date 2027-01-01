@@ -1554,7 +1554,9 @@ void QuickSort_unsigned_int_lambda_b179ea54_BSTArrayHeapAllocator(CountedList* a
 // @f4 0x141ce7900  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_MasterTextureDB {
 // src: reasoned name
-struct Owner;
+namespace BSTextureArray {
+struct PagerType;
+}
 
 // A 0x800-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -1562,7 +1564,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BSTextureArray::PagerType* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -1573,15 +1575,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BSTextureArray::PagerType* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BSTextureArray::PagerType* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureArray::PagerType* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -1598,7 +1600,9 @@ BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
 // @f4 0x141ce7970  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_MasterTexture {
 // src: reasoned name
-struct Owner;
+namespace BSTextureArray {
+struct PagerType;
+}
 
 // A 0x800-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -1606,7 +1610,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BSTextureArray::PagerType* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -1617,15 +1621,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BSTextureArray::PagerType* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BSTextureArray::PagerType* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSTextureArray::PagerType* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -9816,16 +9820,16 @@ TreePage* BSBTreeFile_PageBasics_BSTextureArray_Info_2048_Underflow(TreePage* ap
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTextureArray_MasterTexture_UpdateMapping {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-struct TextureNode {
-  TextureNode *pLeft, *pRight; // here a list link: next
+struct BSTextureArray_MasterTexture_PhysicalEntry {
+  BSTextureArray_MasterTexture_PhysicalEntry *pLeft, *pRight; // here a list link: next
   unsigned uiPinCount, index, uiReadComplete;
 };
 struct NodeList {
-  TextureNode *head;
-  TextureNode *pop() {
-    TextureNode *n = head;
+  BSTextureArray_MasterTexture_PhysicalEntry *head;
+  BSTextureArray_MasterTexture_PhysicalEntry *pop() {
+    BSTextureArray_MasterTexture_PhysicalEntry *n = head;
     if (n) {
-      TextureNode *next = n->pRight;
+      BSTextureArray_MasterTexture_PhysicalEntry *next = n->pRight;
       if (next == n)
         head = 0;
       else {
@@ -9843,7 +9847,7 @@ struct NodeList {
 };
 struct TextureSlot {
   char textureInfo[16];
-  TextureNode *node;
+  BSTextureArray_MasterTexture_PhysicalEntry *node;
   unsigned priority, flags;
 };
 struct TextureIndices : BSTArrayHeapAllocator, BSTArrayBase {
@@ -9873,8 +9877,8 @@ extern unsigned ArrayPartitionRecursive_lambda_b179ea54(TextureIndices *, const 
                               unsigned);
 extern void ArrayQuickSortRecursive_lambda_b179ea54(TextureIndices *, const TextureOrder &, unsigned,
                           unsigned);
-extern void BSTextureArray_MasterTexture_AddDataToPhysicalEntry(MasterTexture *, TextureSlot *, TextureNode *);
-extern TextureNode *BSTextureArray_MasterTexture_GetFromLRU(MasterTexture *, unsigned);
+extern void BSTextureArray_MasterTexture_AddDataToPhysicalEntry(MasterTexture *, TextureSlot *, BSTextureArray_MasterTexture_PhysicalEntry *);
+extern BSTextureArray_MasterTexture_PhysicalEntry *BSTextureArray_MasterTexture_GetFromLRU(MasterTexture *, unsigned);
 struct BSTextureArray::MasterTexture {
   struct Methods {
     void *preceding[45];
@@ -9885,7 +9889,7 @@ struct BSTextureArray::MasterTexture {
   TextureIndices pending;
   char poolState[0x20];
   NodeList pFree;
-  TextureNode *active;
+  BSTextureArray_MasterTexture_PhysicalEntry *active;
   char pNext[8];
   BSReadWriteLock lock;
   unsigned uiTotalEntry, uiUsedSlices;
@@ -9901,8 +9905,8 @@ struct BSTextureArray::MasterTexture {
         ArrayQuickSortRecursive_lambda_b179ea54(&list, order, mid + 1, last);
     }
   }
-  void unlink(TextureNode *n) {
-    TextureNode *next = n->pRight;
+  void unlink(BSTextureArray_MasterTexture_PhysicalEntry *n) {
+    BSTextureArray_MasterTexture_PhysicalEntry *next = n->pRight;
     if (!next)
       return;
     if (next == n)
@@ -9916,20 +9920,20 @@ struct BSTextureArray::MasterTexture {
     n->pRight = 0;
     n->pLeft = 0;
   }
-  TextureNode *takeFree() {
-    TextureNode *n = pFree.pop();
+  BSTextureArray_MasterTexture_PhysicalEntry *takeFree() {
+    BSTextureArray_MasterTexture_PhysicalEntry *n = pFree.pop();
     if (n)
       ++uiUsedSlices;
     return n;
   }
-  void attach(unsigned index, TextureNode *n) {
+  void attach(unsigned index, BSTextureArray_MasterTexture_PhysicalEntry *n) {
     n->index = index;
     n->uiPinCount = 0;
     n->uiReadComplete = 0;
     slots[index].node = n;
     BSTextureArray_MasterTexture_AddDataToPhysicalEntry(this, &slots[index], n);
   }
-  void append(TextureNode *n) {
+  void append(BSTextureArray_MasterTexture_PhysicalEntry *n) {
     if (active) {
       n->pRight = active;
       n->pLeft = active->pLeft;
@@ -9956,7 +9960,7 @@ void MasterTexture::UpdateMapping() {
     bool exhausted = false;
     while (!exhausted && i < total) {
       unsigned index = list[i];
-      TextureNode *n = slots[index].node;
+      BSTextureArray_MasterTexture_PhysicalEntry *n = slots[index].node;
       if (n)
         unlink(n);
       else if ((n = takeFree()) != 0)
@@ -9967,7 +9971,7 @@ void MasterTexture::UpdateMapping() {
     }
     for (; i < total && active; ++i) {
       unsigned index = list[i];
-      TextureNode *n = slots[index].node;
+      BSTextureArray_MasterTexture_PhysicalEntry *n = slots[index].node;
       if (n)
         unlink(n);
       else if ((n = BSTextureArray_MasterTexture_GetFromLRU(this, slots[index].priority &

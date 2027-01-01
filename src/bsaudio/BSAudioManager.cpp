@@ -1356,10 +1356,10 @@ struct F4Skip<1> {
     uint8_t x;
 };
 
-struct RenderCommand;
+struct BSSoundMessage;
 
 struct SoundMessageList {
-    void PushBack(RenderCommand* cmd);
+    void PushBack(BSSoundMessage* cmd);
 };
 
 struct BSAudioManager {
@@ -1373,7 +1373,7 @@ struct BSAudioManager {
 
 extern BSSpinLock MessageSpinLock;
 extern uint8_t NiPoint3_ZERO;
-RenderCommand* BSAudioManager_AcquireMessage(BSAudioManager* a1, uint32_t a2, void* a3, void* a4, void* a5, uint64_t a6, void* a7);
+BSSoundMessage* BSAudioManager_AcquireMessage(BSAudioManager* a1, uint32_t a2, void* a3, void* a4, void* a5, uint64_t a6, void* a7);
 
 void BSAudioManager::ClearLocationOverride(void* apAVObj) {
     if (!apAVObj) {
@@ -1381,7 +1381,7 @@ void BSAudioManager::ClearLocationOverride(void* apAVObj) {
     }
     if (m_o20c & 1) {
         MessageSpinLock.Lock(nullptr);
-        RenderCommand* cmd = BSAudioManager_AcquireMessage(this, MCLEAR_LOCATION_OVERRIDE, nullptr, nullptr, apAVObj, 0, &NiPoint3_ZERO);
+        BSSoundMessage* cmd = BSAudioManager_AcquireMessage(this, MCLEAR_LOCATION_OVERRIDE, nullptr, nullptr, apAVObj, 0, &NiPoint3_ZERO);
         m_o8[iMessageListIndex]->PushBack(cmd);
         MessageSpinLock.Unlock();
     }
@@ -1443,9 +1443,9 @@ void BSAudioManager::BSAudioManager_Play(uint32_t auiSoundID)
 namespace ns_BSAudioManager_PlayAfter {
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
-struct RenderCommand {};
+struct BSSoundMessage {};
 struct SoundMessageList {
-    void PushBack(RenderCommand* cmd);
+    void PushBack(BSSoundMessage* cmd);
 };
 
 extern BSSpinLock MessageSpinLock;
@@ -1460,14 +1460,14 @@ struct BSAudioManager {
     void PlayAfter(uint32_t auiSoundID, uint64_t auiDelay);
 };
 
-extern RenderCommand* BSAudioManager_AcquireMessage(BSAudioManager* self, uint32_t op, uint32_t a, uint64_t t, uint64_t b, uint64_t c, void* d);
+extern BSSoundMessage* BSAudioManager_AcquireMessage(BSAudioManager* self, uint32_t op, uint32_t a, uint64_t t, uint64_t b, uint64_t c, void* d);
 
 void BSAudioManager::PlayAfter(uint32_t auiSoundID, uint64_t auiDelay) {
     uint64_t now = GetTickCount64();
     uint64_t t = now + (auiDelay < 10000 ? auiDelay : 10000);
     if (flags20c & 1) {
         MessageSpinLock.Lock();
-        RenderCommand* cmd = BSAudioManager_AcquireMessage(this, MPLAY_AFTER, auiSoundID, t, 0, 0, &NiPoint3_ZERO);
+        BSSoundMessage* cmd = BSAudioManager_AcquireMessage(this, MPLAY_AFTER, auiSoundID, t, 0, 0, &NiPoint3_ZERO);
         pMessages[iMessageListIndex]->PushBack(cmd);
         MessageSpinLock.Unlock();
     }
@@ -1865,7 +1865,7 @@ void BSAudioManager_SetSoundOutputModel(uint64_t self, uint64_t auiSoundID, uint
 namespace ns_BSAudioManager_SetEffectChain {
 class BSIAudioEffectChain;
 struct RenderQueue;
-struct RenderCommand;
+struct BSSoundMessage;
 
 struct BSAudioManager
 {
@@ -1882,9 +1882,9 @@ extern long MessageSpinLock_uiLockCount;
 extern const char NiPoint3_ZERO[];
 
 void BSSpinLock_Lock(uint32_t* lock, int32_t spinCount);
-RenderCommand* BSAudioManager_AcquireMessage(BSAudioManager* context, size_t size, uint32_t type,
+BSSoundMessage* BSAudioManager_AcquireMessage(BSAudioManager* context, size_t size, uint32_t type,
                              uint32_t options, const void* data, const void* userContext, const char* label);
-void SoundMessageList_AddTail(RenderQueue* queue, RenderCommand* command);
+void SoundMessageList_AddTail(RenderQueue* queue, BSSoundMessage* command);
 
 inline void ReleaseQueueLock()
 {
@@ -1907,7 +1907,7 @@ void BSAudioManager::BSAudioManager_SetEffectChain(uint32_t auiSoundID, const BS
     if (uiStateFlags & 1)
     {
         BSSpinLock_Lock(&MessageSpinLock, 0);
-        RenderCommand* command = BSAudioManager_AcquireMessage(this, MSET_EFFECT_CHAIN, auiSoundID, 0, apEffectChain, 0, NiPoint3_ZERO);
+        BSSoundMessage* command = BSAudioManager_AcquireMessage(this, MSET_EFFECT_CHAIN, auiSoundID, 0, apEffectChain, 0, NiPoint3_ZERO);
         SoundMessageList_AddTail(queues[iMessageListIndex], command);
         ReleaseQueueLock();
     }
@@ -1999,15 +1999,15 @@ float BSAudioManager::BSAudioManager_GetVolume() throw()
 
 // @f4 0x141acbce0  bsaudio/BSAudioManager.cpp:1561
 namespace ns_BSAudioManager_SetVolume {
-struct RenderCommand;
+struct BSSoundMessage;
 
 struct SoundMessageList {
-    void PushBack(RenderCommand* cmd);
+    void PushBack(BSSoundMessage* cmd);
 };
 
 extern BSSpinLock MessageSpinLock;
 extern uint8_t NiPoint3_ZERO;
-extern RenderCommand* BSAudioManager_AcquireMessage(void* ctx, uint32_t a1, uint32_t a2, int64_t a3, uint64_t a4, uint64_t a5, void* a6);
+extern BSSoundMessage* BSAudioManager_AcquireMessage(void* ctx, uint32_t a1, uint32_t a2, int64_t a3, uint64_t a4, uint64_t a5, void* a6);
 
 struct BSAudioManager {
     int32_t iMessageListIndex;
@@ -2025,7 +2025,7 @@ void BSAudioManager::BSAudioManager_SetVolume(uint32_t auiSoundID, float afNewVo
     }
     MessageSpinLock.Lock(0);
     int32_t ms = (int32_t)(afNewVolume * 1000.0f);
-    RenderCommand* cmd = BSAudioManager_AcquireMessage(this, MSET_VOLUME, auiSoundID, (int64_t)ms, 0, 0, &NiPoint3_ZERO);
+    BSSoundMessage* cmd = BSAudioManager_AcquireMessage(this, MSET_VOLUME, auiSoundID, (int64_t)ms, 0, 0, &NiPoint3_ZERO);
     m_o08[iMessageListIndex]->PushBack(cmd);
     MessageSpinLock.Unlock();
 }
@@ -5417,9 +5417,9 @@ struct BSSoundMessage { char pad[0x38]; uint32_t uiID; };
 struct Inner { void* p; };
 struct Context { Inner* inner; };
 struct List { char data[8]; };
-struct Obj { char data[8]; };
+struct BSGameSound { char data[8]; };
 
-bool BSGameSound_IsInCategory(Obj* obj, Inner* inner, int flags);
+bool BSGameSound_IsInCategory(BSGameSound* obj, Inner* inner, int flags);
 BSSoundMessage* BSAudioManager_GetFreeMessage(List* list, void* key);
 int BSAudioManager_ProcessMessage(List* list, BSSoundMessage* entry);
 void BSAudioManager_FreeMessage(List* list, BSSoundMessage* entry);
@@ -5429,10 +5429,10 @@ struct Owner {
     List* __this;           // 0x08
     void** apMsg;         // 0x10
 
-    int BSAudioManager_lambda_12d2e65b_operator_call(uint32_t value, Obj* obj);
+    int BSAudioManager_lambda_12d2e65b_operator_call(uint32_t value, BSGameSound* obj);
 };
 
-int Owner::BSAudioManager_lambda_12d2e65b_operator_call(uint32_t auiKey, Obj* apSound)
+int Owner::BSAudioManager_lambda_12d2e65b_operator_call(uint32_t auiKey, BSGameSound* apSound)
 {
     if (BSGameSound_IsInCategory(apSound, *pcategory, 0))
     {

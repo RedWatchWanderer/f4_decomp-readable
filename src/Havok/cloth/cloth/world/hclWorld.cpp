@@ -22,13 +22,13 @@
 
 // @f4 0x141dced60  Havok/cloth/cloth/world/hclWorld.cpp:54
 // A small object whose first byte is a flag.
-struct FlagByte
+struct hclWorld_Options
 {
     unsigned char m_onTheFlyNotifications;
 };
 
 // src: reasoned name (sets the flag and returns the object).
-FlagByte* hclWorld_Options_ctor(FlagByte* self)
+hclWorld_Options* hclWorld_Options_ctor(hclWorld_Options* self)
 {
     self->m_onTheFlyNotifications = 1;
     return self;

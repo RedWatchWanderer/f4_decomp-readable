@@ -295,9 +295,9 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSEventOnFalseToTrueModifier_cloneNode
 
 // @f4 0x141f67660  Havok/behavior/custom/modifier/bseventonfalsetotrue/BSEventOnFalseToTrueModifier.cpp:117
-struct Report;
-void hkStringPtr_operator_assign_char(Report* report, const char* message);
-int hkStringPtr_getLength(Report* report);
+struct hkStringPtr;
+void hkStringPtr_operator_assign_char(hkStringPtr* report, const char* message);
+int hkStringPtr_getLength(hkStringPtr* report);
 
 // src: RTTI (class name)
 class BSEventOnFalseToTrueModifier
@@ -316,7 +316,7 @@ public:
     virtual void deactivate();
     virtual void getMaxNumChildren();
     virtual void getChildren();
-    virtual bool isValid(void* unused, Report* report);
+    virtual bool isValid(void* unused, hkStringPtr* report);
 
     char pad08[0x60 - 0x8];
     int m_EventToSend1_m_id;             // 0x60
@@ -326,7 +326,7 @@ public:
     int m_EventToSend3_m_id;             // 0x90
 };
 
-bool BSEventOnFalseToTrueModifier::isValid(void* unused, Report* report)
+bool BSEventOnFalseToTrueModifier::isValid(void* unused, hkStringPtr* report)
 {
     if (m_EventToSend1_m_id == -1 && m_EventToSend2_m_id == -1 && m_EventToSend3_m_id == -1)
         hkStringPtr_operator_assign_char(report, "At least one event has to be valid.");

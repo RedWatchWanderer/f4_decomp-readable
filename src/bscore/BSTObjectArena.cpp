@@ -65,12 +65,12 @@ void BSTObjectArenaScrapAllocBase_dtor()
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
 
 // A holder of the thread scrap heap.  src: reasoned name
-struct ScrapHeapRef {
+struct BSTObjectArenaScrapAlloc {
     ScrapHeap* pScrapHeap;   // +0x00
 };
 
 // Allocates an array from the holder's scrap heap.
-void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t auiSize)
+void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc* self, uint32_t auiSize)
 {
     return ScrapHeap_Allocate(self->pScrapHeap, auiSize, 8);
 }

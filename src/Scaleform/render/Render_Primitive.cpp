@@ -2784,16 +2784,20 @@ bool Scaleform_Ptr_Scaleform_Render_Mesh::Scaleform_Ptr_Scaleform_Render_Mesh_op
 
 // @f4 0x14232b730  Scaleform/render/Render_Vertex.h:151
 // Reasoned: whether two (a, b) pairs differ.
-struct Scaleform_Render_VertexElement_operator_ne_Pair
+namespace Scaleform {
+namespace Render {
+struct VertexElement
 {
-    bool Scaleform_Render_VertexElement_operator_ne(const Scaleform_Render_VertexElement_operator_ne_Pair& other) const;
-    bool operator==(const Scaleform_Render_VertexElement_operator_ne_Pair& other) const { return Offset == other.Offset && b == other.b; }
+    bool Scaleform_Render_VertexElement_operator_ne(const VertexElement& other) const;
+    bool operator==(const VertexElement& other) const { return Offset == other.Offset && b == other.b; }
 
     uint32_t Offset;
     uint32_t b;
 };
+}
+}
 
-bool Scaleform_Render_VertexElement_operator_ne_Pair::Scaleform_Render_VertexElement_operator_ne(const Scaleform_Render_VertexElement_operator_ne_Pair& other) const
+bool Scaleform::Render::VertexElement::Scaleform_Render_VertexElement_operator_ne(const Scaleform::Render::VertexElement& other) const
 {
     return !(*this == other);
 }

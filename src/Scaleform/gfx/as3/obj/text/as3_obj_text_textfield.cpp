@@ -685,8 +685,8 @@ struct Value
     char* receiver;
 };
 
-struct ScriptResult;
-struct CallbackBinding;
+struct Scaleform_GFx_AS3_Value;
+struct Scaleform_GFx_AS3_ThunkInfo;
 
 struct Scaleform_GFx_ASString
 {
@@ -699,18 +699,18 @@ struct Scaleform_GFx_ASString
     }
 };
 
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(ScriptResult* result, const Scaleform_GFx_ASString& node);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(Scaleform_GFx_AS3_Value* result, const Scaleform_GFx_ASString& node);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* node);
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4)(void* receiver, Scaleform_GFx_ASString& node, Value* target, ScriptResult* result);
+extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4)(void* receiver, Scaleform_GFx_ASString& node, Value* target, Scaleform_GFx_AS3_Value* result);
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TextField_4_at_8;
 
 struct CallbackInvocation
 {
     Movie* movie;
-    ScriptResult* result;
+    Scaleform_GFx_AS3_Value* result;
     Scaleform_GFx_ASString node;
 
-    void Invoke(char* receiver, Value* target, ScriptResult* output)
+    void Invoke(char* receiver, Value* target, Scaleform_GFx_AS3_Value* output)
     {
 
         node.Acquire(movie->state->scriptObject->root);
@@ -723,7 +723,7 @@ struct CallbackInvocation
     }
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_4_ASString(CallbackBinding* binding, Movie* vm, Value* obj, ScriptResult* result, unsigned int,
+void Scaleform_GFx_AS3_ThunkFunc0_Func_4_ASString(Scaleform_GFx_AS3_ThunkInfo* binding, Movie* vm, Value* obj, Scaleform_GFx_AS3_Value* result, unsigned int,
     const Scaleform::GFx::AS3::Value*)
 {
     char* receiver = obj->receiver;
@@ -1366,7 +1366,13 @@ struct VM
     bool exceptionPending;
 };
 
-struct CallInfo;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct ThunkInfo;
+}
+}
+}
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc1_Method_TextField_50)(Value& result, double argument);
 
@@ -1384,7 +1390,7 @@ struct NumberArgument
     double value;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_50(const CallInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc1_Func_TextField_50(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -6238,11 +6244,17 @@ struct Scaleform_GFx_AS3_SPtr {
     }
 };
 
-struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
-void GCHolder_Set(GCHolder* to, const Scaleform_GFx_AS3_SPtr& from)
+void GCHolder_Set(Scaleform::GFx::AS3::Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
     Scaleform_GFx_AS3_SPtr held(from);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, held.pObject);
@@ -6288,11 +6300,17 @@ struct Scaleform_GFx_AS3_SPtr {
     }
 };
 
-struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
-void GCHolder_Set(GCHolder* to, const Scaleform_GFx_AS3_SPtr& from)
+void GCHolder_Set(Scaleform::GFx::AS3::Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
     Scaleform_GFx_AS3_SPtr held(from);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, held.pObject);
@@ -6338,11 +6356,17 @@ struct Scaleform_GFx_AS3_SPtr {
     }
 };
 
-struct GCHolder;
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(GCHolder* holder, GCObject* object) throw();
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* holder, GCObject* object) throw();
 
 // src: reasoned name (holds a reference to the object across the call)
-void GCHolder_Set(GCHolder* to, const Scaleform_GFx_AS3_SPtr& from)
+void GCHolder_Set(Scaleform::GFx::AS3::Value* to, const Scaleform_GFx_AS3_SPtr& from)
 {
     Scaleform_GFx_AS3_SPtr held(from);
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, held.pObject);
@@ -7241,11 +7265,17 @@ struct ObjectReference
     }
 };
 
-struct ScriptValue;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct NativeCall;
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ScriptValue* result, ObjectReference object);
+void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform::GFx::AS3::Value* result, ObjectReference object);
 
-NativeCall* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat(NativeCall* call, ScriptValue* to, ObjectReference* from)
+NativeCall* Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_TextFormat(NativeCall* call, Scaleform::GFx::AS3::Value* to, ObjectReference* from)
 {
     Scaleform_GFx_AS3_Value_AssignUnsafe_Object(to, *from);
     from->Release();
@@ -16632,16 +16662,22 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextField_MakeObject(void* object,
 
 // @f4 0x1423b0ea0  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:800
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject {
-struct Owner;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct Target;
 struct Node;
 
 Node* Scaleform_GFx_AS3_Traits_Alloc(Target* target);
 Node* Scaleform_GFx_AS3_Instances_fl_text_TextFormat_ctor(Node* node, Target* target);
-void* Scaleform_GFx_AS3_Value_Pick_Object(Owner* owner, Node* node);
+void* Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* owner, Node* node);
 
 // Finds the target's node, resolves it against the target, and hands the result to the owner.
-void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* context, Owner* result, Target* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_text_TextFormat_MakeObject(void* context, Scaleform::GFx::AS3::Value* result, Target* t)
 {
     Node* node = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (node)
@@ -16937,7 +16973,7 @@ struct KindSourceVtable
 };
 
 // The owner whose field is forwarded.  src: reasoned name
-struct KindOwner
+struct Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts___l2_FontsVisitor
 {
     char pad0[8];
     void* m_pField8;  // +0x08
@@ -16947,7 +16983,7 @@ void Scaleform_HashSetBase_Set_GFx_PlayerImpl(void* aTarget, void* aTarget2, uns
 
 // Forwards the value when the source reports the expected kind.
 // src: reasoned name
-void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(KindOwner* aOwner, void* aArg2, KindSource* aSource)
+void Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts_FontsVisitor_Visit(Scaleform_GFx_AS3_Classes_fl_text_Font_enumerateFonts___l2_FontsVisitor* aOwner, void* aArg2, KindSource* aSource)
 {
     if ((aSource->m_pVtable->m_pGetKind(aSource) & 0xFF00) != 0x200)
         return;

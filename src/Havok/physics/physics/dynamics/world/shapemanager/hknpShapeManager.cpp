@@ -1764,7 +1764,7 @@ Info* hkSignal1_unsubscribe_uchar(Signal* self, Info* object,
 
 // @f4 0x141750550  Havok/common/base/types/hkSignalSlots.hxx:110
 namespace ns_hkSignal0_unsubscribe {
-class Signal {
+class hkSignal0 {
 };
 
 class Info {
@@ -1774,11 +1774,11 @@ struct BoolResult {
     unsigned char value;
 };
 
-extern "C" void hkSignal_unsubscribeInternal(Signal* self, Info* object,
+extern "C" void hkSignal_unsubscribeInternal(hkSignal0* self, Info* object,
                               void* method, BoolResult* out, int flags);
 
 // src: PC_PDB_2019 0x141750550 (hkSignal0::unsubscribe; name template-bound)
-Info* hkSignal0_unsubscribe(Signal* self, Info* object,
+Info* hkSignal0_unsubscribe(hkSignal0* self, Info* object,
                               void* method, unsigned __int64 extra)
 {
     hkSignal_unsubscribeInternal(self, object, method, (BoolResult*)&extra, 8);

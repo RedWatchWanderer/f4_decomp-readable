@@ -1205,17 +1205,23 @@ public:
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 
-struct ObservedLayout2 {
+namespace Scaleform {
+namespace Render {
+struct HAL {
+struct FilterStackEntry {
     uint64_t pPrimitive;
     uint64_t pRenderTarget;
 };
+};
+}
+}
 
 struct ObservedLayout1 {
     uint64_t pPrimitive;
     uint64_t pRenderTarget;
 };
 
-uint64_t Scaleform_Render_HAL_FilterStackEntry_operator_assign(ObservedLayout1* typed1, const ObservedLayout2* typed2)
+uint64_t Scaleform_Render_HAL_FilterStackEntry_operator_assign(ObservedLayout1* typed1, const Scaleform::Render::HAL::FilterStackEntry* typed2)
 {
     const uint64_t value131 = typed2->pPrimitive;
     if (!(value131 == 0)) {
@@ -1737,7 +1743,7 @@ struct SubObject
     void** vtable;
 };
 
-struct RenderObject
+struct Scaleform_Render_HAL
 {
     void** vtable;
     uint64_t unk08;
@@ -1747,7 +1753,7 @@ struct RenderObject
 void* Scaleform_String_ctor_char_SF_String_2(ProfileScope* scope, const char* name);
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(void* target);
 
-bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
+bool Scaleform_Render_HAL_BeginFrame(Scaleform_Render_HAL* object)
 {
     uint32_t flags = object->HALState;
     if ((flags & 1) == 0)
@@ -1755,7 +1761,7 @@ bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
     if ((flags & 0x2000) != 0)
         return false;
 
-    SubObject* frame = ((SubObject* (*)(RenderObject*, int))object->vtable[0x1e0 / 8])(object, 1);
+    SubObject* frame = ((SubObject* (*)(Scaleform_Render_HAL*, int))object->vtable[0x1e0 / 8])(object, 1);
     void** frameVtable = frame->vtable;
 
     ProfileScope scope;
@@ -1764,23 +1770,23 @@ bool Scaleform_Render_HAL_BeginFrame(RenderObject* object)
 
     object->HALState |= 2;
 
-    SubObject* display = ((SubObject* (*)(RenderObject*))object->vtable[0x208 / 8])(object);
+    SubObject* display = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x208 / 8])(object);
     if (display != 0)
     {
-        SubObject* next = ((SubObject* (*)(RenderObject*))object->vtable[0x208 / 8])(object);
+        SubObject* next = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x208 / 8])(object);
         ((void (*)(SubObject*))next->vtable[8 / 8])(next);
     }
 
-    void* handle = ((void* (*)(RenderObject*))object->vtable[0x200 / 8])(object);
+    void* handle = ((void* (*)(Scaleform_Render_HAL*))object->vtable[0x200 / 8])(object);
     Scaleform_Render_RenderQueueProcessor_BeginFrame(handle);
 
-    SubObject* stage = ((SubObject* (*)(RenderObject*))object->vtable[0x1f0 / 8])(object);
+    SubObject* stage = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x1f0 / 8])(object);
     ((void (*)(SubObject*))stage->vtable[0x18 / 8])(stage);
 
-    SubObject* context = ((SubObject* (*)(RenderObject*))object->vtable[0x1e8 / 8])(object);
+    SubObject* context = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x1e8 / 8])(object);
     ((void (*)(SubObject*))context->vtable[0x48 / 8])(context);
 
-    SubObject* tail = ((SubObject* (*)(RenderObject*))object->vtable[0x98 / 8])(object);
+    SubObject* tail = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x98 / 8])(object);
     ((void (*)(SubObject*))tail->vtable[0x18 / 8])(tail);
 
     return true;
@@ -2970,7 +2976,11 @@ void Scaleform_Render_HAL_DrawablePaletteMap()
 // @f4 0x142332c00  Scaleform/render/Render_HAL.cpp:448
 namespace ns_Scaleform_Render_HALBeginDisplayItem_EmitToHAL {
 struct Scaleform_Render_RenderQueueProcessor;
-struct Arg1;
+namespace Scaleform {
+namespace Render {
+struct RenderQueueItem;
+}
+}
 class HAL;
 
 struct Scaleform_Render_RenderQueueProcessor
@@ -2978,11 +2988,15 @@ struct Scaleform_Render_RenderQueueProcessor
 	HAL* pHAL;
 };
 
-struct Arg1
+namespace Scaleform {
+namespace Render {
+struct RenderQueueItem
 {
 	char pad00[0x8];
 	unsigned __int64 Data;
 };
+}
+}
 
 class HAL
 {
@@ -3002,7 +3016,7 @@ public:
 	virtual void beginDisplay(unsigned __int64);
 };
 
-void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Arg1* item, Scaleform_Render_RenderQueueProcessor* qp)
+void Scaleform_Render_HALBeginDisplayItem_EmitToHAL(void*, Scaleform::Render::RenderQueueItem* item, Scaleform_Render_RenderQueueProcessor* qp)
 {
 	qp->pHAL->beginDisplay(item->Data);
 }
@@ -3248,22 +3262,26 @@ bool Scaleform_Render_RenderEvent_GetListenerStatus()
 
 // @f4 0x142333040  Scaleform/render/Render_Primitive.h:1245
 // A node of a linked structure; only the leading links are modelled here.
-struct LinkedNode
+namespace Scaleform {
+namespace Render {
+struct MaskPrimitive
 {
     void* unk00;  // 0x00
     void* unk08;  // 0x08
     void* unk10;  // 0x10
     void* MaskAreas_Data_Data;  // 0x18
 };
+}
+}
 
-void* Scaleform_Render_MaskPrimitive_GetMaskAreaMatrices(LinkedNode* node)
+void* Scaleform_Render_MaskPrimitive_GetMaskAreaMatrices(Scaleform::Render::MaskPrimitive* node)
 {
     return node->MaskAreas_Data_Data;
 }
 
 // @f4 0x142333050  Scaleform/render/Render_Primitive.h:1244
 // A node of a linked structure; only the leading links are modelled here.
-struct LinkedNodeC
+struct Scaleform_Render_MaskPrimitive
 {
     void* unk00;  // 0x00
     void* unk08;  // 0x08
@@ -3272,7 +3290,7 @@ struct LinkedNodeC
     void* MaskAreas_Data_Size;  // 0x20
 };
 
-void* Scaleform_Render_MaskPrimitive_GetMaskCount(LinkedNodeC* node)
+void* Scaleform_Render_MaskPrimitive_GetMaskCount(Scaleform_Render_MaskPrimitive* node)
 {
     return node->MaskAreas_Data_Size;
 }

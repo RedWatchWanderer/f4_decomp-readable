@@ -1502,7 +1502,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_ThunkFunction(uint64_t first, uint64_t se
 namespace ns_Scaleform_GFx_AS3_Instances_fl_Array_toLocaleStringProto {
 struct LocalRefCounted;
 
-struct RefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -1515,17 +1515,17 @@ struct Value {
     void* unk10;
 };
 
-void* Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(void* source, RefCounted** out);
+void* Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(void* source, Scaleform_GFx_ASStringNode** out);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 
 void Scaleform_GFx_AS3_Instances_fl_Array_toLocaleStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
     const Scaleform::GFx::AS3::Value* argv)
 {
-    RefCounted* local;
+    Scaleform_GFx_ASStringNode* local;
     void* value = Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(source->unk10, &local);
     Scaleform_GFx_AS3_Value_Assign_ASString(result, value);
-    RefCounted* object = local;
+    Scaleform_GFx_ASStringNode* object = local;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)object);
 }
@@ -2103,12 +2103,12 @@ namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_valueOfProto {
 struct Class;
 struct LocalVM;
 
-struct StringNode {
+struct Scaleform_GFx_ASStringNode {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pManager;
     uint64_t unk10;
     uint32_t refCount;
-    uint32_t unk1c;
+    uint32_t HashFlags;
 };
 
 union VU {
@@ -2126,7 +2126,7 @@ struct Value {
 
 struct Error {
     uint64_t unk00;
-    StringNode* node;
+    Scaleform_GFx_ASStringNode* node;
 };
 
 struct Handle;
@@ -2180,7 +2180,7 @@ extern "C" void Scaleform_GFx_AS3_InstanceTraits_fl_Boolean_valueOfProto(void* t
         Error error;
         void* err = Scaleform_GFx_AS3_VM_Error_ctor((Handle*)&error, Scaleform::GFx::AS3::VM_ErrorID::eInvokeOnIncompatibleObjectError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, err);
-        StringNode* node = error.node;
+        Scaleform_GFx_ASStringNode* node = error.node;
         if (--node->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)node);
     }
@@ -9505,13 +9505,19 @@ namespace ns_Scaleform_HashSetBase_findIndex_AS3 {
 // Scaleform::HashSetBase<GFx::AS3::Value, Value::HashFunctor, ...>::findIndex<Value>(const Value&) const (symbols file)
 
 // Scaleform::GFx::AS3::Value
-class LocalValue;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+class Value;
+}
+}
+}
 
 // Scaleform::GFx::AS3::Value::HashFunctor
 struct LocalHashFunctor
 {
     // operator()(const Value&) const
-    uint64_t Scaleform_GFx_AS3_Value_HashFunctor_operator_call(const LocalValue& v) const;
+    uint64_t Scaleform_GFx_AS3_Value_HashFunctor_operator_call(const Scaleform::GFx::AS3::Value& v) const;
 };
 
 // Scaleform::HashSetBase<Value, Value::HashFunctor, Value::HashFunctor, AllocatorGH<Value, 2>, HashsetCachedEntry<Value, Value::HashFunctor> >
@@ -9525,14 +9531,14 @@ public:
     };
 
     // findIndexCore<Value>(const Value&, UPInt) const
-    int64_t Scaleform_HashSetBase_findIndexCore_Value_HashFunctor(const LocalValue& key, uint64_t hashValue) const;
+    int64_t Scaleform_HashSetBase_findIndexCore_Value_HashFunctor(const Scaleform::GFx::AS3::Value& key, uint64_t hashValue) const;
 
-    int64_t Scaleform_HashSetBase_findIndex_AS3(const LocalValue& key) const;
+    int64_t Scaleform_HashSetBase_findIndex_AS3(const Scaleform::GFx::AS3::Value& key) const;
 
     TableType* pTable;
 };
 
-int64_t Scaleform_HashSetBase::Scaleform_HashSetBase_findIndex_AS3(const LocalValue& key) const
+int64_t Scaleform_HashSetBase::Scaleform_HashSetBase_findIndex_AS3(const Scaleform::GFx::AS3::Value& key) const
 {
     if (pTable == 0) {
         return -1;

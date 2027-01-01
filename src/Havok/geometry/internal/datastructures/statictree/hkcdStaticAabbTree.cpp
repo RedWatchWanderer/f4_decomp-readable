@@ -379,7 +379,7 @@ struct hkLocalArray {
     }
 };
 
-struct Aabb {
+struct hkAabb {
     __m128 m_min;
     __m128 m_max;
 };
@@ -387,12 +387,12 @@ struct hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper {
     void* m_query;
     uint32_t m_continue;
     uint32_t pad0c;
-    Aabb m_aabb;
+    hkAabb m_aabb;
 };
 
 // Runs a Havok tree AABB overlap query with early-exit support using a LIFO stack.
 // src: PC_PDB_2019 0x141f3cc90
-void TreeQuery(void* tree, const Aabb* aabb, void* query) {
+void TreeQuery(void* tree, const hkAabb* aabb, void* query) {
     hkcdTreeQueries_AabbOverlapsWithEarlyExitWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_continue = 1;
@@ -3367,14 +3367,14 @@ void hkcdTreeQueries_BinaryTrampoline_processLeaves_hkcdStaticTree(uint64_t self
 namespace ns_hkcdTreeQueries_rayCast_hkcdStaticTree_DefaultTreeStorage6_hkcdRay {
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
-struct SimdFloat {
+struct hkSimdFloat32 {
     float v[4];
 };
 
 struct hkcdRay {
-    SimdFloat m_origin;
-    SimdFloat m_direction;
-    SimdFloat m_invDirection;
+    hkSimdFloat32 m_origin;
+    hkSimdFloat32 m_direction;
+    hkSimdFloat32 m_invDirection;
 };
 
 struct LifoAllocator {
@@ -3420,7 +3420,7 @@ struct HitProcessor {
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
-SimdFloat* hkcdTreeQueries_rayCast(SimdFloat* output, void* tree,
+hkSimdFloat32* hkcdTreeQueries_rayCast(hkSimdFloat32* output, void* tree,
                                    const hkcdRay* ray, void* query)
 {
     hkcdTreeQueriesStacks_Dynamic stack;
@@ -3617,7 +3617,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -3627,14 +3627,14 @@ struct Ray {
 struct hkcdTreeQueries_SphereCastWrapper {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_radius;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: reasoned name
-hkSimdFloat32 hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, const __m128& radius, void* query) {
+hkSimdFloat32 hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, const __m128& radius, void* query) {
     hkcdTreeQueries_SphereCastWrapper masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;

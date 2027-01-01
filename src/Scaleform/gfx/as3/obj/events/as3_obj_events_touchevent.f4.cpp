@@ -30,10 +30,16 @@ struct Value_14220b8e0 {
     }
 };
 
-struct VM_14220b8e0 {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM {
     uint8_t unk00[0xa8];
     bool ExceptionThrown;
 };
+}
+}
+}
 
 struct ThunkInfo_14220b8e0 {
     uint8_t unk00[0x10];
@@ -48,10 +54,10 @@ struct MemberFnPtr_14220b8e0 {
 extern "C" MemberFnPtr_14220b8e0 Scaleform_GFx_AS3_ThunkFunc0_Method_KeyboardEvent_10;
 
 struct UnboxResult_14220b8e0 {
-    VM_14220b8e0* vm;
+    Scaleform::GFx::AS3::VM* vm;
     Value_14220b8e0* result;
     uint32_t val;
-    UnboxResult_14220b8e0(VM_14220b8e0& v, Value_14220b8e0& r) : vm(&v), result(&r), val(0) {}
+    UnboxResult_14220b8e0(Scaleform::GFx::AS3::VM& v, Value_14220b8e0& r) : vm(&v), result(&r), val(0) {}
     ~UnboxResult_14220b8e0() {
         if (!vm->ExceptionThrown) {
             result->SetVal(val);
@@ -62,7 +68,7 @@ struct UnboxResult_14220b8e0 {
 // src: PC_PDB_2019 0x14220b8e0
 void Scaleform_GFx_AS3_ThunkFunc0_Func_KeyboardEvent_10(
     const void*,
-    VM_14220b8e0& vm,
+    Scaleform::GFx::AS3::VM& vm,
     const ThunkInfo_14220b8e0& ti,
     Value_14220b8e0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {

@@ -1358,13 +1358,17 @@ struct Value
     float element16;
 };
 
-struct Destination
+namespace Scaleform {
+namespace Render {
+struct ScreenToWorld
 {
     char prefix[16];
     Value MatProj;
 };
+}
+}
 
-void Scaleform_Render_ScreenToWorld_SetProjection(Destination* destination, const Value* source)
+void Scaleform_Render_ScreenToWorld_SetProjection(Scaleform::Render::ScreenToWorld* destination, const Value* source)
 {
     destination->MatProj.element1 = source->element1;
     destination->MatProj.element2 = source->element2;

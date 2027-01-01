@@ -1344,7 +1344,7 @@ class Event;
 }
 
 // ActionScript value: type flags followed by a 16-byte payload. // src: PDB 1.10.155
-struct AS3Value
+struct Scaleform_GFx_AS3_Value
 {
     char pad00[0x10];
     void* pObject; // +0x10
@@ -1369,12 +1369,12 @@ struct GcObject
 struct UnboxArgV0
 {
     Scaleform_GFx_AS3_VM* Vm;        // +0x00
-    AS3Value* Result; // +0x08
+    Scaleform_GFx_AS3_Value* Result; // +0x08
     GcObject* r;      // +0x10
 };
 
 extern "C" {
-extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(AS3Value* result, GcObject* object); // src: PDB 1.10.155 Value::AssignUnsafe
+extern void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Scaleform_GFx_AS3_Value* result, GcObject* object); // src: PDB 1.10.155 Value::AssignUnsafe
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(GcObject* object); // src: PDB 1.10.155 RefCountBaseGC<328>::ReleaseInternal
 
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event)(void* instance, GcObject** outObject); // src: PDB 1.10.155
@@ -1401,14 +1401,14 @@ void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_events::
 {
     UnboxArgV0 args;
     args.Vm = (Scaleform_GFx_AS3_VM*)&vm;
-    args.Result = (AS3Value*)&result;
+    args.Result = (Scaleform_GFx_AS3_Value*)&result;
     args.r = nullptr;
 
-    Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event((char*)((const AS3Value*)&obj)->pObject + Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event_at_8, &args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event((char*)((const Scaleform_GFx_AS3_Value*)&obj)->pObject + Scaleform_GFx_AS3_ThunkFunc0_Method_IMEEvent_Event_at_8, &args.r);
 
     if (!args.Vm->HandleException)
     {
-        AS3Value* out = args.Result;
+        Scaleform_GFx_AS3_Value* out = args.Result;
         GcObject* pObject = args.r;
         if (pObject != nullptr)
         {

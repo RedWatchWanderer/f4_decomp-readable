@@ -472,20 +472,24 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH(void* context, void* valu
 }
 
 // @f4 0x14211f230  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:270
-struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record
+namespace Scaleform {
+namespace HeapMH {
+struct PageInfoMH
 {
     void* Page;  // 0x00
     void* Node; // 0x08
     void* UsableSize;  // 0x10
 };
+}
+}
 
 // Reasoned: fills a record with the value in its first slot (the owner is not used).
 struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner
 {
-    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record* record) const;
+    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform::HeapMH::PageInfoMH* record) const;
 };
 
-void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record* record) const
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform::HeapMH::PageInfoMH* record) const
 {
     record->Node = NULL;
     record->UsableSize = NULL;

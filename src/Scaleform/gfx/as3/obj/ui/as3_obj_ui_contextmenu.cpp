@@ -2257,8 +2257,8 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_ClassTraits_fl_ui_Ke
 // @f4 0x142403b40  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keyboard.cpp:280
 namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor {
 struct Keyboard;
-struct ClassTraits;
-extern void Scaleform_GFx_AS3_Class_ctor(Keyboard*, ClassTraits*);
+struct Scaleform_GFx_AS3_ClassTraits_Traits;
+extern void Scaleform_GFx_AS3_Class_ctor(Keyboard*, Scaleform_GFx_AS3_ClassTraits_Traits*);
 extern const void* const Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_vftable[];
 
 struct Keyboard {
@@ -2266,7 +2266,7 @@ struct Keyboard {
     void* _pRCC;
     void* collectorLinks[2];
     unsigned RefCount;
-    ClassTraits* pTraits;
+    Scaleform_GFx_AS3_ClassTraits_Traits* pTraits;
     void* DynAttrs;
     void* pUserDataHolder;
     void* ParentClass;
@@ -2282,10 +2282,10 @@ struct Keyboard {
     const char* keyCharacters[72];
     enum { T, TAB, U, UP, V, W, X, Y, Z };
     unsigned lastKeyCodes[9];
-    Keyboard* Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* traits);
+    Keyboard* Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(Scaleform_GFx_AS3_ClassTraits_Traits* traits);
 };
 
-Keyboard* Keyboard::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(ClassTraits* t) {
+Keyboard* Keyboard::Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_ctor(Scaleform_GFx_AS3_ClassTraits_Traits* t) {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     dispatch = Scaleform_GFx_AS3_Classes_fl_ui_Keyboard_vftable;
 
@@ -4506,12 +4506,22 @@ void Mouse::cursorSet(void* result, void* value)
 
 // @f4 0x142405b60  Scaleform/gfx/as3/obj/ui/as3_obj_ui_contextmenu.cpp:116
 namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui_All {
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_ui {
+struct ContextMenu;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_AS3_Obj_Ui_All(Scaleform::GFx::AS3::Instances::fl_ui::ContextMenu* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(self, out);

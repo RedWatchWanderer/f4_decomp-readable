@@ -642,7 +642,7 @@ void hkArrayBase<hkSolverAllocator::Element>::removeAtAndCopy(int index)
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy
 
 // @f4 0x141e20f40  Havok/common/base/container/array/hkarray.inl:521
-struct HkSolverAllocatorElement
+struct hkSolverAllocator_Element
 {
     char* m_start; // 0x00
     int m_size;    // 0x08
@@ -651,13 +651,13 @@ struct HkSolverAllocatorElement
 class HkArrayBaseElement
 {
 public:
-    HkSolverAllocatorElement* m_data; // 0x00
+    hkSolverAllocator_Element* m_data; // 0x00
     int m_size;                       // 0x08
     int m_capacityAndFlags;           // 0x0c
 };
 
 // src: PC_PDB_2019 0x141e20f40
-void hkArrayBase_hkSolverAllocator_Element_setDataUserFree(HkArrayBaseElement* apThis, HkSolverAllocatorElement* apPtr, int aiSize, int aiCapacity)
+void hkArrayBase_hkSolverAllocator_Element_setDataUserFree(HkArrayBaseElement* apThis, hkSolverAllocator_Element* apPtr, int aiSize, int aiCapacity)
 {
     apThis->m_data = apPtr;
     apThis->m_size = aiSize;

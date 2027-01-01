@@ -12,13 +12,13 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141a8eff0  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:18
-struct CallbackHolder
+struct hkRemoteObjectClientSideListener
 {
     uint64_t unk00;
     void (*m_sendFunc)(void* arg);
 };
 
-void hkRemoteObjectClientSideListener_sendObject(CallbackHolder* holder, void* arg)
+void hkRemoteObjectClientSideListener_sendObject(hkRemoteObjectClientSideListener* holder, void* arg)
 {
     if (holder->m_sendFunc != 0)
         holder->m_sendFunc(arg);

@@ -948,13 +948,19 @@ struct BSSimpleList_char_ptr
     BSSimpleList_char_ptr* m_pkNext;
 };
 
-struct PathResolver;
-struct ResolveContext;
+namespace BSModelDB {
+struct QueuedHandles;
+}
+namespace BSModelDB {
+struct DBTraits {
+struct ArgsType;
+};
+}
 
-void BSModelDB_QueuedHandles_AddRequest(PathResolver* resolver, const char* path, ResolveContext* context);
+void BSModelDB_QueuedHandles_AddRequest(BSModelDB::QueuedHandles* resolver, const char* path, BSModelDB::DBTraits::ArgsType* context);
 
-void BSModelDB_QueuedHandles_AddRequestList(PathResolver* resolver, const BSSimpleList_char_ptr* arModelList, const char* apBasePath,
-                  ResolveContext* arArgs)
+void BSModelDB_QueuedHandles_AddRequestList(BSModelDB::QueuedHandles* resolver, const BSSimpleList_char_ptr* arModelList, const char* apBasePath,
+                  BSModelDB::DBTraits::ArgsType* arArgs)
 {
     if (arModelList)
     {
@@ -986,14 +992,16 @@ void BSModelDB_QueuedHandles_OnErrorImpl(QueuedActor*)
 }
 
 // @f4 0x141c8eb30  bsmain/BSModelDB.cpp:628
-struct ModelAnimationHandles {
+namespace BSModelDB {
+struct QueuedHandles {
     char base[0x78];
     unsigned int uiBusyCount;
 };
+}
 
-extern void BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(ModelAnimationHandles*, unsigned int*);
+extern void BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(BSModelDB::QueuedHandles*, unsigned int*);
 
-bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
+bool BSModelDB_QueuedHandles_TryCompleteTask(BSModelDB::QueuedHandles* handles)
 {
     unsigned int previousState;
     BSQueuedResourceCollection_ProcessBusyHandles_lambda_01b159ed(handles, &previousState);

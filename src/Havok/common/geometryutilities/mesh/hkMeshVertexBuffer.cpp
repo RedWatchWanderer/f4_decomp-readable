@@ -226,14 +226,14 @@ struct Entry
 };
 
 // src: reasoned name — a fixed table of entries.
-struct Table
+struct hkVertexFormat
 {
     Entry m_elements[32];  // 0x000
     int32_t m_numElements;      // 0x100
 };
 
 // src: reasoned name — returns the largest value stored for the key, plus one.
-int hkVertexFormat_findNextSubUsage(Table* self, int key)
+int hkVertexFormat_findNextSubUsage(hkVertexFormat* self, int key)
 {
     int result = 0;
     int64_t count = self->m_numElements;

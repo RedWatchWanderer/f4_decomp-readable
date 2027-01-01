@@ -2161,7 +2161,7 @@ hkVector4fComparison hkcdIntersectRayAabbBundle(const hkcdRay& ray, const hkFour
 namespace ns_includeCentersToAabb {
 // src: PC_PDB_2019 0x14179d8c0
 
-struct Aabb16 {
+struct hkAabb16 {
     uint16_t m_min[3];
     uint16_t m_key;
     uint16_t m_max[3];
@@ -2188,7 +2188,7 @@ struct KeyCenter2 {
     uint32_t m_center2[3];
 };
 
-void target(const KeyCenter2* idxStart, int numIdx, Aabb16* aabbInOut) {
+void target(const KeyCenter2* idxStart, int numIdx, hkAabb16* aabbInOut) {
     for (int i = 0; i < numIdx; ++i) {
         uint32_t center[3];
         center[0] = idxStart[i].m_center2[0] >> 1;

@@ -693,13 +693,19 @@ bool Scaleform_Render_ImageFileWriter_IsWriter()
 // The callee operates on a stored object at offset +8 of the receiver.
 extern "C" void png_read_image(void* object);
 
-struct OwnerHolder {
+namespace Scaleform {
+namespace Render {
+namespace PNG {
+struct LibPNGInput {
     void* reserved; // +0x00
     void* object;   // +0x08
 };
+}
+}
+}
 
 // src: reasoned name — passes the held object to png_read_image and reports success.
-int Scaleform_Render_PNG_LibPNGInput_ReadData(OwnerHolder* self)
+int Scaleform_Render_PNG_LibPNGInput_ReadData(Scaleform::Render::PNG::LibPNGInput* self)
 {
     png_read_image(self->object);
     return true;

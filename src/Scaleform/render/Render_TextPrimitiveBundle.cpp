@@ -760,10 +760,14 @@ struct Obj_V {
     char field_38;
 };
 
-struct Obj_A {
+namespace Scaleform {
+namespace Render {
+struct BundleEntry {
     char pad_0[0x28];
     Obj_V *pBundle;
 };
+}
+}
 
 struct Obj_B;
 
@@ -781,12 +785,16 @@ struct Obj_B {
     Obj_BVtbl *vtbl;
 };
 
-struct Obj_C {
+namespace Scaleform {
+namespace Render {
+struct Renderer2DImpl {
     char pad_0[0x50];
     Obj_B *pHal;
 };
+}
+}
 
-void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Obj_A *p, Obj_C *r)
+void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Scaleform::Render::BundleEntry *p, Scaleform::Render::Renderer2DImpl *r)
 {
     Obj_V *v = p->pBundle;
     if (v) {
@@ -1056,7 +1064,9 @@ void Scaleform_Render_TextPrimitiveBundle_InsertEntry(void)
 
 // @f4 0x1424782d0  Scaleform/render/Render_TextMeshProvider.h:427
 // Object whose only known field is the 64-bit counter at 0x88.
-struct Unk {
+namespace Scaleform {
+namespace Render {
+struct TextMeshProvider {
     void* unk00;
     void* unk08;
     void* unk10;
@@ -1076,11 +1086,13 @@ struct Unk {
     void* Layers_Data_pHeap;
     unsigned __int64 PinCount;
 };
+}
+}
 
-static_assert(offsetof(Unk, PinCount) == 0x88, "counter must sit at 0x88");
+static_assert(offsetof(Scaleform::Render::TextMeshProvider, PinCount) == 0x88, "counter must sit at 0x88");
 
 // Increments the counter at 0x88.
-void Scaleform_Render_TextMeshProvider_Pin(Unk* object)
+void Scaleform_Render_TextMeshProvider_Pin(Scaleform::Render::TextMeshProvider* object)
 {
     ++object->PinCount;
 }
@@ -1857,7 +1869,11 @@ bool Scaleform_Render_SKI_TextPrimitive_UpdateBundleEntry(void* unused, void* ar
 
 // @f4 0x142478a60  Scaleform/render/Render_TextPrimitiveBundle.cpp:434
 namespace ns_Scaleform_Render_TextPrimitiveBundle_UpdateMesh {
-struct LinkManager;
+namespace Scaleform {
+namespace Render {
+struct TextPrimitiveBundle;
+}
+}
 struct LinkHandle;
 struct LinkEntry;
 
@@ -1882,12 +1898,12 @@ struct BundleEntry
     LinkData* pSourceNode;  // 0x38
 };
 
-bool Scaleform_Render_Bundle_findEntryIndex(LinkManager* manager, LinkEntry** entry, BundleEntry* item);
+bool Scaleform_Render_Bundle_findEntryIndex(Scaleform::Render::TextPrimitiveBundle* manager, LinkEntry** entry, BundleEntry* item);
 Scaleform_Render_TextMeshProvider* Scaleform_Render_TreeCacheText_GetMeshProvider(LinkData* data);
-void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(LinkManager* manager, LinkHandle** handle);
+void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(Scaleform::Render::TextPrimitiveBundle* manager, LinkHandle** handle);
 
 // Releases the item's link if the manager knows the item and the link is still held.
-void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(LinkManager* manager, BundleEntry* entry)
+void Scaleform_Render_TextPrimitiveBundle_UpdateMesh(Scaleform::Render::TextPrimitiveBundle* manager, BundleEntry* entry)
 {
     LinkEntry* index;
     if (Scaleform_Render_Bundle_findEntryIndex(manager, &index, entry))

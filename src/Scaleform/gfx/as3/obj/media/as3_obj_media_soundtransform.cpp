@@ -2231,16 +2231,22 @@ void Scaleform_GFx_AS3_Value_Pick_SoundChannel(void* a_first, void* v, Less a_pr
 
 // @f4 0x1423ba420  Scaleform/gfx/as3/as3_value.h:675
 namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext {
-struct ScriptValue;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 struct ScriptObject;
 struct Scaleform_Pickable {
     ScriptObject* pV;
     explicit Scaleform_Pickable(ScriptObject* source) : pV(source) {}
 };
 
-extern void Scaleform_GFx_AS3_Value_Pick_Object(ScriptValue* value, ScriptObject* object);
+extern void Scaleform_GFx_AS3_Value_Pick_Object(Scaleform::GFx::AS3::Value* value, ScriptObject* object);
 
-void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(ScriptValue* value, Scaleform_Pickable v) {
+void Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext(Scaleform::GFx::AS3::Value* value, Scaleform_Pickable v) {
     Scaleform_GFx_AS3_Value_Pick_Object(value, v.pV);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_SoundLoaderContext

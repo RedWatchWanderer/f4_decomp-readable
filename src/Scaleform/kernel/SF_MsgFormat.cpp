@@ -5718,7 +5718,8 @@ template unsigned __int64 StackArray<fmt_record, 16, ArrayPOD<fmt_record, 2, Arr
 
 // @f4 0x1421b8700  Scaleform/kernel/SF_MsgFormat.cpp:391
 // An object whose 8-byte field at offset 0x28 is read and returned.
-struct Word28Holder
+namespace Scaleform {
+struct BoolFormatter
 {
     uint64_t unk00; // 000
     uint64_t pParentFmt; // 008
@@ -5727,8 +5728,9 @@ struct Word28Holder
     uint64_t result_pStr; // 020
     uint64_t result_Size; // 028
 };
+}
 
-uint64_t Scaleform_BoolFormatter_GetSize(Word28Holder* object)
+uint64_t Scaleform_BoolFormatter_GetSize(Scaleform::BoolFormatter* object)
 {
     return object->result_Size;
 }

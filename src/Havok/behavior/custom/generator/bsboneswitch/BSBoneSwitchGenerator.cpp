@@ -310,13 +310,13 @@ struct hkMemoryAllocator {
     virtual void* blockAlloc(int size);
 };
 
-struct LocalBSBoneSwitchGenerator;
+struct BSBoneSwitchGenerator;
 
-void* BSBoneSwitchGenerator_ctor(void* memory, const LocalBSBoneSwitchGenerator* source);
+void* BSBoneSwitchGenerator_ctor(void* memory, const BSBoneSwitchGenerator* source);
 
 // src: RTTI (slot 15 of BSBoneSwitchGenerator's vtable). Clones the generator: a
 // 0xB0-byte block from the thread's heap, copy-constructed with BSBoneSwitchGenerator_ctor (null when out of memory).
-void* BSBoneSwitchGenerator_cloneNode(const LocalBSBoneSwitchGenerator* object)
+void* BSBoneSwitchGenerator_cloneNode(const BSBoneSwitchGenerator* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xB0);
@@ -613,14 +613,14 @@ void hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr::hkArrayBase_BSBoneSwitchGene
 
 // @f4 0x141f5f2a0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr;
 struct hkResult
 {
     int32_t m_enum;
 };
 
-void hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator, hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr* array,
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr* array,
                    int32_t requestedCapacity, uint32_t elementSize);
 
 struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr
@@ -629,10 +629,10 @@ struct hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr
     int32_t m_size;
     int32_t m_capacityAndFlags;
 
-    hkResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(hkResult* result, ArrayAllocator* allocator, int32_t requestedCapacity);
+    hkResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(hkResult* result, hkMemoryAllocator* allocator, int32_t requestedCapacity);
 };
 
-hkResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(hkResult* result, ArrayAllocator* alloc, int32_t n)
+hkResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_ptr::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(hkResult* result, hkMemoryAllocator* alloc, int32_t n)
 {
     if ((m_capacityAndFlags & 0x3fffffff) < n)
     {

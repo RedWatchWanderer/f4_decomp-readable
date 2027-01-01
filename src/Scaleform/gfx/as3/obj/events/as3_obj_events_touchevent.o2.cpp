@@ -5676,13 +5676,23 @@ struct Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass
     Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass_struct368* pVM;
 };
 
-struct Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass_struct28
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_events {
+struct StageOrientationEvent
 {
     uint8_t unknown000[0x28];
     Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass_struct80* pTraits;
 };
+}
+}
+}
+}
+}
 
-uint64_t Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass(Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass_struct28* object)
+uint64_t Scaleform_GFx_AS3_Instances_fl_events_StageOrientationEvent_GetEventClass(Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent* object)
 {
     return object->pTraits->pVM->field368;
 }

@@ -862,7 +862,7 @@ struct String
     char data[1];
 };
 
-struct Holder
+struct Scaleform_String
 {
     String* string;
 };
@@ -877,7 +877,7 @@ int Scaleform_String_CompareNoCase_SF_String(const char* text, const char* suffi
 void Scaleform_String_Clear(void* context);
 void Scaleform_String_AppendString_char(void* context, const char* data, uint64_t length);
 
-void* Scaleform_GFx_GetUrlStrGfx(void* context, Holder* url)
+void* Scaleform_GFx_GetUrlStrGfx(void* context, Scaleform_String* url)
 {
     Scaleform_String_ctor_SF_String_2(context);
     String* first = (String*)((uintptr_t)url->string & ~3ULL);

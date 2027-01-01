@@ -89,14 +89,14 @@ extern LocalObject hkContainerHeapAllocator_s_alloc;
 
 void hkbBindable_dtor(void* object);
 
-struct Object2 {
+struct hkbBoneIndexArray {
     uint8_t field00[0x30];
     void* m_boneIndices_m_data;
     uint32_t m_boneIndices_m_size;
     int32_t m_boneIndices_m_capacityAndFlags;
 };
 
-void hkbBoneIndexArray_dtor(Object2* object)
+void hkbBoneIndexArray_dtor(hkbBoneIndexArray* object)
 {
     int32_t count = object->m_boneIndices_m_capacityAndFlags;
     object->m_boneIndices_m_size = 0;

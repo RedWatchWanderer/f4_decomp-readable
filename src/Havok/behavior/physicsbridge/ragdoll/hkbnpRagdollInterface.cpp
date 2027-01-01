@@ -1841,9 +1841,9 @@ struct hkArrayBase_hkLocalFrame_ptr {
     int32_t m_capacityAndFlags;
 };
 
-struct IArrayAllocator;
+struct hkMemoryAllocator;
 
-void hkArrayUtil_reserveMore(IArrayAllocator* allocator, hkArrayBase_hkLocalFrame_ptr* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, hkArrayBase_hkLocalFrame_ptr* array, uint32_t itemSize);
 
 static void CopyItem(void* destination, const void* source, int size)
 {
@@ -1852,7 +1852,7 @@ static void CopyItem(void* destination, const void* source, int size)
 
 // Appends one element, growing the storage when it is full.
 // src: reasoned name (Havok hkArray push-back idiom)
-void hkArrayPushBack(hkArrayBase_hkLocalFrame_ptr* array, IArrayAllocator* alloc, const uint64_t* t)
+void hkArrayPushBack(hkArrayBase_hkLocalFrame_ptr* array, hkMemoryAllocator* alloc, const uint64_t* t)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, 8);

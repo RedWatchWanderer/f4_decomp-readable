@@ -1960,12 +1960,14 @@ void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
 // @f4 0x1422f9b30  Scaleform/gfx/GFx_TextFieldDef.cpp:358
 namespace ns_Scaleform_GFx_Clipboard_SetText_String {
 struct Clipboard;
-struct Arg;
+namespace Scaleform {
+struct String;
+}
 
 extern const char str_empty_69[];
 
 void Scaleform_RefCountNTSImpl_Release(void* ptr);
-uint64_t Scaleform_String_GetLength(Arg* arg);
+uint64_t Scaleform_String_GetLength(Scaleform::String* arg);
 bool Scaleform_WStringBuffer_Resize(void*,uint64_t);
 void Scaleform_UTF8Util_DecodeString(void* dest, void* src, uint64_t count);
 
@@ -1985,10 +1987,10 @@ struct Clipboard {
     uint64_t PlainText_Reserved_pBuffer;
     uint64_t PlainText_Reserved_Size;
     void* pStyledText;
-    void SetText(Arg* arg);
+    void SetText(Scaleform::String* arg);
 };
 
-void Clipboard::SetText(Arg* arg)
+void Clipboard::SetText(Scaleform::String* arg)
 {
     if (pStyledText)
     {

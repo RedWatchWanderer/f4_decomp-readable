@@ -1563,7 +1563,7 @@ void BSCullingProcess_dtor(BSCullingProcess* self)
 
 // @f4 0x141ccdf70  bsmain/BSCullingProcess.cpp:1686
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiAccumulator {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
@@ -1572,15 +1572,15 @@ struct RefObject {
 // An object holding a counted pointer at +0x190.  src: reasoned name
 struct Holder {
     char unknown000[0x190];
-    RefObject* spAccumulator;
+    NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_SetAccumulator(RefObject* other);
+    void BSCullingProcess_SetAccumulator(NiAccumulator* other);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSCullingProcess_SetAccumulator(RefObject* other)
+void Holder::BSCullingProcess_SetAccumulator(NiAccumulator* other)
 {
-    RefObject* old = spAccumulator;
+    NiAccumulator* old = spAccumulator;
     if (old != other) {
         if (other)
             _InterlockedIncrement(&other->m_uiRefCount);
@@ -1941,7 +1941,7 @@ void BSCullingProcess::ProcessNonRecurse(const NiCamera* apCamera, NiAVObject* a
 
 // @f4 0x141cce540  bsmain/BSCullingProcess.cpp:1965
 namespace ns_BSCullingProcess_AppendVirtual {
-struct Arg;
+struct BSGeometry;
 // Takes the forwarded argument.  src: reasoned name
 struct NiAccumulator {
     virtual void Unknown00();
@@ -1989,7 +1989,7 @@ struct NiAccumulator {
     virtual void RegisterObjectArray();
     virtual void StartGroupingAlphas();
     virtual void StopGroupingAlphas();
-    virtual bool RegisterObject(Arg* arg) = 0;  // vtable +0x168
+    virtual bool RegisterObject(BSGeometry* arg) = 0;  // vtable +0x168
 };
 
 // An object with an optional part at +0x190.  src: reasoned name
@@ -1997,11 +1997,11 @@ struct BSCullingProcess {
     char unknown000[0x190];
     NiAccumulator* spAccumulator;
 
-    void BSCullingProcess_AppendVirtual(Arg* arg);
+    void BSCullingProcess_AppendVirtual(BSGeometry* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BSCullingProcess::BSCullingProcess_AppendVirtual(Arg* kVisible)
+void BSCullingProcess::BSCullingProcess_AppendVirtual(BSGeometry* kVisible)
 {
     if (spAccumulator)
         spAccumulator->RegisterObject(kVisible);

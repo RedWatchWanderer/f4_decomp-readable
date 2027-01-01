@@ -97,13 +97,13 @@ extern "C" void ZeroOverheadHeap_dtor(ZeroOverheadHeap* self)
 }   // namespace ns_ZeroOverheadHeap_dtor
 
 // @f4 0x141b1ab00  bscore/ZeroOverheadHeap.cpp:53
-struct UnkObject {
+struct ZeroOverheadHeap {
     uint64_t unk00;
     uint64_t iSize;
     void* pName;
 };
 
-void* ZeroOverheadHeap_GetName(UnkObject* self) {
+void* ZeroOverheadHeap_GetName(ZeroOverheadHeap* self) {
     return self->pName;
 }
 

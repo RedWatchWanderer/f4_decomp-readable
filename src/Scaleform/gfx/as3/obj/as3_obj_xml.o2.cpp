@@ -2465,10 +2465,14 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* ref);
 void Scaleform_GFx_AS3_Instance_dtor(Owner*);
 
-struct LocalRefCounted {
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode {
     uint8_t unk00[0x18];
     int refCount;
 };
+}
+}
 
 struct Scaleform_GFx_AS3_RefCountBaseGC_328 {
     uint8_t unk00[0x20];
@@ -2502,7 +2506,7 @@ static void ReleaseSmart(void** slot)
 
 static void ReleaseRef(void* p)
 {
-    LocalRefCounted* ref = (LocalRefCounted*)p;
+    Scaleform::GFx::ASStringNode* ref = (Scaleform::GFx::ASStringNode*)p;
     if (--ref->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)ref);
 }
@@ -15290,15 +15294,25 @@ void Date::AS3getUTCMinutes(double& result)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMinutes
 
 // @f4 0x142175810  Scaleform/gfx/as3/obj/as3_obj_date.cpp:299
-struct FloatHolder
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl {
+struct Date
 {
     uint8_t unk00[0x48];
     double TimeValue;
 };
+}
+}
+}
+}
+}
 
 uint32_t Scaleform_GFx_AS3_Instances_fl_Date_MonthFromTime();
 
-void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth(const FloatHolder* holder, double* out)
+void Scaleform_GFx_AS3_Instances_fl_Date_AS3getUTCMonth(const Scaleform::GFx::AS3::Instances::fl::Date* holder, double* out)
 {
     double value = holder->TimeValue;
     uint64_t bits;
@@ -18775,7 +18789,7 @@ struct Scaleform_GFx_ASStringNode {
     long RefCount;
 };
 
-struct Owner {
+struct Scaleform_GFx_AS3_Instances_fl_XMLList {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -18783,9 +18797,9 @@ struct Owner {
     uint64_t unk20;
     void* unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t pUserDataHolder;
     uint64_t unk40;
-    uint64_t unk48;
+    uint64_t TargetProperty;
     uint64_t unk50;
     void** List_Data_Data;
     uint64_t List_Data_Size;
@@ -18801,7 +18815,7 @@ void Scaleform_GFx_AS3_VM_ThrowTypeError(void* arg, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_Instances_fl_XML_AS3replace(void* arg);
 
-Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Owner* owner, Result* result)
+Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Scaleform_GFx_AS3_Instances_fl_XMLList* owner, Result* result)
 {
     result->pObject = 0;
 
@@ -19001,14 +19015,14 @@ void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_AS3_Obj_All(void* ap
 // @f4 0x1421796f0  Scaleform/gfx/as3/obj/as3_obj_xmllist.cpp:664
 namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr {
 
-struct LocalRefCounted {
+struct Scaleform_GFx_ASStringNode {
     uint8_t unk00[0x18];
     long refCount;
 };
 
 struct Local {
     uint64_t unk00;
-    LocalRefCounted* refTarget;
+    Scaleform_GFx_ASStringNode* refTarget;
 };
 
 struct Scaleform_GFx_AS3_Traits {
@@ -19094,7 +19108,7 @@ void XMLList::AS3setChildren(void* target, void* value)
         void* inner = pTraits->pVM;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, result);
-        LocalRefCounted* refTarget = local.refTarget;
+        Scaleform_GFx_ASStringNode* refTarget = local.refTarget;
         if (--refTarget->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)refTarget);
         return;
@@ -21138,7 +21152,7 @@ struct Value
     uint8_t unk04[28];
 };
 
-struct LocalRefCounted
+struct Scaleform_GFx_ASStringNode
 {
     uint8_t unk00[0x18];
     int32_t refCount;
@@ -21147,7 +21161,7 @@ struct LocalRefCounted
 struct Local
 {
     uint64_t unk00;
-    LocalRefCounted* item;
+    Scaleform_GFx_ASStringNode* item;
 };
 
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* collection, void* value);
@@ -21164,7 +21178,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* ti, void* vm, V
         void* value = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, Scaleform::GFx::AS3::VM_ErrorID::eIllegalOperandTypeError, vm);
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, value);
 
-        LocalRefCounted* ref = local.item;
+        Scaleform_GFx_ASStringNode* ref = local.item;
         if (--ref->refCount == 0)
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)ref);
         return;

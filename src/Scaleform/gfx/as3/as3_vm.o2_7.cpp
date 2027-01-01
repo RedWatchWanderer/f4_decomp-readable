@@ -22605,10 +22605,16 @@ void VM::exec_pushint(SInt32 v)
 extern "C" double Scaleform_GFx_NumberUtil_NaN();
 
 // The arena owner.  src: reasoned name
-struct ArenaOwner {
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct VM {
     uint8_t m_pad000[0x40];
     uint8_t* OpStack_pCurrent;   // +0x40
 };
+}
+}
+}
 
 // The allocated record.  src: reasoned name
 struct AllocatedRecord {
@@ -22626,7 +22632,7 @@ struct LocalPair {
 };
 
 // Allocates and initialises a record from the arena.  src: reasoned name
-void Scaleform_GFx_AS3_VM_exec_pushnan(ArenaOwner* self)
+void Scaleform_GFx_AS3_VM_exec_pushnan(Scaleform::GFx::AS3::VM* self)
 {
     self->OpStack_pCurrent += 0x20;
     *(uint64_t*)self->OpStack_pCurrent = 0;

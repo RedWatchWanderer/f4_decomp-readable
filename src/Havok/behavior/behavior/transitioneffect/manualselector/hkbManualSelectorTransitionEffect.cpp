@@ -407,7 +407,7 @@ void hkbManualSelectorTransitionEffect::getChildren(int flags, hkbNode::Children
 extern "C" void hkStringPtr_operator_assign_char(void* self, const char* str);
 
 // src: modding community
-struct Validator {
+struct hkbManualSelectorTransitionEffect {
     uint8_t pad[0xa8];
     void** m_transitionEffects_m_data;
     int count;
@@ -415,7 +415,7 @@ struct Validator {
     uint8_t m_selectedIndex;
 };
 
-bool Validate(Validator* self, void* dummy, void* out) {
+bool Validate(hkbManualSelectorTransitionEffect* self, void* dummy, void* out) {
     int n = self->count;
     int64_t i = 0;
     if (n > 0) {

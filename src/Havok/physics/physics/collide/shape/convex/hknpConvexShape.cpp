@@ -1015,15 +1015,15 @@ struct Geometry {
     unsigned int version;
 };
 
-struct SurfaceShape {
+struct hknpConvexShape {
     unsigned int unused;
 };
 
-extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const SurfaceShape* shape,
+extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const hknpConvexShape* shape,
                          unsigned int version, unsigned int extra, int sentinel);
 
 // src: PC_PDB_2019 0x141651250
-BuildConfig* hknpConvexShape_buildSurfaceGeometry(SurfaceShape* self, const BuildConfig* config,
+BuildConfig* hknpConvexShape_buildSurfaceGeometry(hknpConvexShape* self, const BuildConfig* config,
                            const Geometry* geometryOut, unsigned int extra)
 {
     hknpShapeUtil_createConvexHullGeometry(config, self, geometryOut->version, extra, 0xffff);

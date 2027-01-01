@@ -456,14 +456,16 @@ int Scaleform_FILEFile_GetLength(Interface* self)
 }
 
 // @f4 0x14241c680  Scaleform/kernel/SF_FileFILE.cpp:310
-struct UnkObject {
+namespace Scaleform {
+struct FILEFile {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t FileName;
     uint8_t Opened;
 };
+}
 
-unsigned int Scaleform_FILEFile_IsValid(UnkObject* self) {
+unsigned int Scaleform_FILEFile_IsValid(Scaleform::FILEFile* self) {
     return self->Opened;
 }
 

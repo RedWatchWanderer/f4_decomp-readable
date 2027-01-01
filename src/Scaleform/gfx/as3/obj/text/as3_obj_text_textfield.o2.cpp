@@ -580,12 +580,22 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength(void
 }
 
 // @f4 0x1423b4910  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1220
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct TextField;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out);
@@ -830,12 +840,22 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* cont
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText
 
 // @f4 0x1423b63c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1226
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct TextField;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out);
@@ -843,12 +863,22 @@ Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Tex
 }
 
 // @f4 0x1423b6570  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:263
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct TextSnapshot;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out);
@@ -2579,12 +2609,22 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_sizeSet(Binding* self, void*
 #pragma pop_macro("AS3_VALUE_ASSIGN_DECL")
 
 // @f4 0x1423b8040  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:576
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct StyleSheet;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_styleNamesGet_SPtr(self, out);
@@ -2610,11 +2650,21 @@ struct LookupMap
 
 // The owner of the map.
 // src: reasoned name
-struct LookupOwner
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct TextField
 {
     char pad0[0x60];
     LookupMap* pDispObj;  // +0x60
 };
+}
+}
+}
+}
+}
 
 // The object the interface resolves to (base sub-object at +0x38).
 // src: reasoned name
@@ -2647,7 +2697,7 @@ extern "C" void Scaleform_GFx_AS3_SPtr_operator_assign_StyleSheet(LookupResult* 
 
 // Resolves and stores the lookup record for the object.
 // src: reasoned name
-LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All(LookupOwner* self, LookupResult* out)
+LookupResult* Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetGet_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, LookupResult* out)
 {
     out->pObject = NULL;
 
@@ -2985,12 +3035,22 @@ void TextField::styleSheetSet(const Value&, StyleSheet* value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_styleSheetSet
 
 // @f4 0x1423b8500  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:395
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct TextFormat;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextFormat* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextFormat* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_text_TextFormat_tabStopsGet_SPtr(self, out);
@@ -3785,12 +3845,22 @@ void TextField::thicknessSet() const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_thicknessSet
 
 // @f4 0x1423b88e0  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:582
-struct Self;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_text {
+struct StyleSheet;
+}
+}
+}
+}
+}
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out)
 {
     *out = 0;
     Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out);

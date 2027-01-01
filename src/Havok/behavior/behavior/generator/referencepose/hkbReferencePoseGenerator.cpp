@@ -165,14 +165,14 @@ struct Holder {
     BranchNode* branch;
 };
 
-struct FirstArg {
+struct hkbReferencePoseGenerator {
     char unk00[0x88];
     Chain* chain;
 };
 
 void hkbReferencePoseGeneratorUtils_generateInternal(const char* data, void* value, uint32_t flags);
 
-void hkbReferencePoseGenerator_generate(FirstArg* first, Holder** second)
+void hkbReferencePoseGenerator_generate(hkbReferencePoseGenerator* first, Holder** second)
 {
     Chain* chain = first->chain;
     if (!chain)

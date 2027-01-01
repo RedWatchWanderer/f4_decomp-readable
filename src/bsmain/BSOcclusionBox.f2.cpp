@@ -298,7 +298,7 @@ struct Plane
 };
 
 // Six planes and the mask of active ones.  src: reasoned name
-struct PlaneSet
+struct NiFrustumPlanes
 {
     Plane m_akCullingPlanes[6];   // 0x00
     uint32_t m_uiActivePlanes;     // 0x60
@@ -314,14 +314,14 @@ struct Vertex
 };
 
 // The volume with its eight vertices.  src: reasoned name
-struct Volume
+struct BSOcclusionBox
 {
     uint8_t m_auUnk000[0x150];
     Vertex kCachedVertices[8];  // 0x150
 };
 
 // Tests whether every vertex is inside all active planes.  src: reasoned name
-bool BSOcclusionBox_CompletelyWithinFrustum(Volume* pVolume, PlaneSet* aPlanes)
+bool BSOcclusionBox_CompletelyWithinFrustum(BSOcclusionBox* pVolume, NiFrustumPlanes* aPlanes)
 {
     uint32_t uiMask = aPlanes->m_uiActivePlanes;
     for (int i = 0; i < 6; ++i)

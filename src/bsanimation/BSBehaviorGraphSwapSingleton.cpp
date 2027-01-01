@@ -243,7 +243,7 @@ struct SpinLockScope
 };
 
 struct QueryKey;
-struct QueryResult;
+struct SubgraphIdentifier;
 
 struct BehaviorGraphSwapData
 {
@@ -251,7 +251,7 @@ struct BehaviorGraphSwapData
 };
 
 bool BehaviorGraphSwapDataRootGraphComparisonFunctor(const BehaviorGraphSwapData* entry, const QueryKey* key);
-bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const BehaviorGraphSwapData* entry, QueryResult* result);
+bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const BehaviorGraphSwapData* entry, SubgraphIdentifier* result);
 
 class hkbStateMachine;
 class hkbBehaviorGraph;
@@ -280,11 +280,11 @@ struct BShkbAnimationGraph
 
 struct BSBehaviorGraphSwapSingleton
 {
-    bool BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& owner, const QueryKey* key, QueryResult* result);
+    bool BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& owner, const QueryKey* key, SubgraphIdentifier* result);
 };
 
 bool BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_GetSubGraphID(const BShkbAnimationGraph& arAnimationGraph, const QueryKey* auiRootSubGraph,
-    QueryResult* arIdentifier)
+    SubgraphIdentifier* arIdentifier)
 {
     BShkbAnimationGraphSwapData* pswapData = arAnimationGraph.pSwapData;
     bool breturnVal = false;
@@ -6434,14 +6434,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSSubGraphActivationUpdate;
 class BSTEventSource_BSSubGraphActivationUpdate;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSSubGraphActivationUpdate* source) = 0;
+    virtual int ProcessEvent(const BSSubGraphActivationUpdate* event, BSTEventSource_BSSubGraphActivationUpdate* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6454,12 +6454,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSSubGraphActivationUpdate_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSSubGraphActivationUpdate_Notify(const BSSubGraphActivationUpdate* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSSubGraphActivationUpdate::BSTEventSource_BSSubGraphActivationUpdate_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSSubGraphActivationUpdate::BSTEventSource_BSSubGraphActivationUpdate_Notify(const BSSubGraphActivationUpdate* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

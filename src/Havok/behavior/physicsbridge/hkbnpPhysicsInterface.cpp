@@ -4615,7 +4615,7 @@ void hknpWorldSignals_ConstraintDestroyedSignal_implicitSubscribe(void* first, v
 
 // @f4 0x1418d89d0  Havok/common/serialize/util/hkSerializeUtil.inl:11
 namespace ns_hkSerializeUtil_loadObject_hkLocalFrame {
-struct StreamReader;
+struct hkStreamReader;
 struct ErrorDetails;
 struct Class;
 struct LocalFrame;
@@ -4667,12 +4667,12 @@ struct GlobalObject {
 
 extern GlobalObject* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 
-hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(StreamReader* reader, ErrorDetails* errorOut, LoadOptions options);
+hkObjectResource* hkSerializeUtil_loadOnHeap_hkStreamReader(hkStreamReader* reader, ErrorDetails* errorOut, LoadOptions options);
 Class const& hkLocalFrame_staticClass();
 char const* hkClass_getName(Class const* cls);
 
 // src: PC_PDB_2019 0x1418d89d0
-LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorDetails* errorOut)
+LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(hkStreamReader* reader, ErrorDetails* errorOut)
 {
     LocalFrame* object = 0;
     LoadOptions options;

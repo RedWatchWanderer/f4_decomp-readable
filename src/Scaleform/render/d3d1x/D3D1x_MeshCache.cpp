@@ -1578,7 +1578,7 @@ namespace Scaleform
 // @f4 0x142337f70  Scaleform/render/d3d1x/D3D1x_MeshCache.h:68
 namespace ns_Scaleform_Render_D3D1x_MeshCacheItem_Create {
 struct Context;
-struct ChildList;
+struct Scaleform_Render_MeshCacheItem_MeshBaseContent;
 
 struct MeshCacheItem
 {
@@ -1604,10 +1604,10 @@ struct MeshCacheItem
 };
 
 MeshCacheItem* Scaleform_Render_MeshCacheItem_Create(uint32_t kind, Context* context, size_t headerSize,
-                            const ChildList* children, size_t storageSize,
+                            const Scaleform_Render_MeshCacheItem_MeshBaseContent* children, size_t storageSize,
                             uint32_t storageFlags, uint32_t storageGroup);
 
-MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t type, Context* pcacheList, const ChildList* mc,
+MeshCacheItem* Scaleform_Render_D3D1x_MeshCacheItem_Create(uint32_t type, Context* pcacheList, const Scaleform_Render_MeshCacheItem_MeshBaseContent* mc,
                             void* pvb, void* pib, void* vertexOffset,
                             size_t vertexAllocSize, uint32_t vertexCount, void* indexOffset,
                             size_t indexAllocSize, uint32_t indexCount)

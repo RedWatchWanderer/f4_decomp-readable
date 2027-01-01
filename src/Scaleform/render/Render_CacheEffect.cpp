@@ -2028,12 +2028,16 @@ public:
     VirtualObject* pNext;
 };
 
-struct ObjectList
+namespace Scaleform {
+namespace Render {
+struct CacheEffectChain
 {
     VirtualObject* pEffect;
 };
+}
+}
 
-void Scaleform_Render_CacheEffectChain_dtor(ObjectList* root)
+void Scaleform_Render_CacheEffectChain_dtor(Scaleform::Render::CacheEffectChain* root)
 {
     VirtualObject* object = root->pEffect;
     while (object)

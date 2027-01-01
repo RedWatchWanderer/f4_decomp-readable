@@ -3286,10 +3286,10 @@ struct hkArrayBase_hknpCharacterProxy_Contact
     uint32_t m_capacityAndFlags;
 };
 
-struct ArrayAllocator;
-void hkArrayUtil_reserveMore(ArrayAllocator* allocator, hkArrayBase_hknpCharacterProxy_Contact* array, uint32_t entrySize);
+struct hkMemoryAllocator;
+void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, hkArrayBase_hknpCharacterProxy_Contact* array, uint32_t entrySize);
 
-void hkArrayBase_hknpCharacterProxy_Contact_pushBack(hkArrayBase_hknpCharacterProxy_Contact* array, ArrayAllocator* alloc, const Contact& t)
+void hkArrayBase_hknpCharacterProxy_Contact_pushBack(hkArrayBase_hknpCharacterProxy_Contact* array, hkMemoryAllocator* alloc, const Contact& t)
 {
     if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, array, sizeof(Contact));

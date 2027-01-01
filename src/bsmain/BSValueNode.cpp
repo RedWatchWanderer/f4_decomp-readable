@@ -139,7 +139,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -147,14 +147,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     reinterpret_cast<NiBinaryStream*>(input)->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
@@ -207,11 +207,11 @@ struct ValueNodeStreamView {
     int iValue;           // 144
 };
 
-void NiNode_LoadBinary(ValueNodeStreamView* node, PairStream& stream);  // NiNode::LoadBinary
+void NiNode_LoadBinary(ValueNodeStreamView* node, NiStream& stream);  // NiNode::LoadBinary
 
 // src: modding community (NiObject::LoadBinary, slot 27, overridden by BSValueNode) and RTTI. Loads the node, then
 // the value (through a local) and its flags byte.
-void LoadBinary(ValueNodeStreamView* node, PairStream& arStream)
+void LoadBinary(ValueNodeStreamView* node, NiStream& arStream)
 {
     NiNode_LoadBinary(node, arStream);
     int ival;

@@ -94,7 +94,7 @@ struct TtLinkSolverInput {
     void* links;
 };
 
-struct TtLinkSolver {
+struct hclStandardLinkConstraintSet {
     char pad00[0x20];
     void* linkData;
     int numLinks;
@@ -113,7 +113,7 @@ static inline void TimerCommand(hkMonitorStream* stream, const char* name)
 }
 
 // src: STRING "TtSolve Links" (timer around the link solver step)
-void TtLinkSolver_SolveLinks(TtLinkSolver* solver, TtLinkSolverInput* input, void* unused1, void* unused2, float stepSize)
+void TtLinkSolver_SolveLinks(hclStandardLinkConstraintSet* solver, TtLinkSolverInput* input, void* unused1, void* unused2, float stepSize)
 {
     if (stepSize > 0.0f) {
         void* links = input->links;

@@ -21723,16 +21723,20 @@ void hkbInternal_hks_DebugInstance_MethodReleased(int64_t self,uint64_t s,uint64
 // @f4 0x141a11c30  Havok/script/vm/debugger/DebugInstance.cpp:233
 void hkbInternal_hks_Debugger_OnPrint(void* target, void* source);
 
-struct Waiter
+namespace hkbInternal {
+namespace hks {
+struct DebugInstance
 {
     uint64_t unk00;
     void* callback;
-    uint64_t unk10;
+    uint64_t m_mainState;
     void* target;
     uint32_t depth;
 };
+}
+}
 
-void hkbInternal_hks_DebugInstance_DebugPrintEvent(Waiter* self, void* callback)
+void hkbInternal_hks_DebugInstance_DebugPrintEvent(hkbInternal::hks::DebugInstance* self, void* callback)
 {
     uint32_t oldDepth = self->depth;
     int nested = (oldDepth != 0) ? 1 : 0;

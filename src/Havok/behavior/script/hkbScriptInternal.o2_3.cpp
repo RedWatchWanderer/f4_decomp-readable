@@ -149,12 +149,14 @@ void MemoryManager::freeExternal(void* ptr, void* size)
 }   // namespace ns_hkbInternal_hks_MemoryManager_freeExternal
 
 // @f4 0x141a4ee40  Havok/script/vm/virtualmachine/memoryutils.h:81
-struct CallbackHolder
+namespace hkbInternal {
+struct lua_State
 {
     void* m_flags;
     void* m_next;
     void* m_global;
 };
+}
 
 struct CallbackTarget
 {
@@ -162,7 +164,7 @@ struct CallbackTarget
     void* context;
 };
 
-void hkbInternal_hks_freeMemoryExternal(CallbackHolder* holder, void* ptr, void* size)
+void hkbInternal_hks_freeMemoryExternal(hkbInternal::lua_State* holder, void* ptr, void* size)
 {
     CallbackTarget* target = (CallbackTarget*)holder->m_global;
     target->fn(target->context, ptr, size, 0);
@@ -4311,12 +4313,14 @@ void* hkbInternal_hks_obj_touserdata(const HksObject* obj)
 
 // @f4 0x141a51210  Havok/script/vm/virtualmachine/HksObject.inl:22
 // Returns the type held in the low four bits of the header, reporting types 9 and 10 as type 6. Name unknown.
-struct hkbInternal_hks_obj_type_Value
+namespace hkbInternal {
+struct HksObject
 {
     unsigned int t;  // 00
 };
+}
 
-unsigned int hkbInternal_hks_obj_type(const hkbInternal_hks_obj_type_Value* apValue)
+unsigned int hkbInternal_hks_obj_type(const hkbInternal::HksObject* apValue)
 {
     unsigned int uiType = apValue->t & 0xF;
     if (uiType == 9 || uiType == 10)

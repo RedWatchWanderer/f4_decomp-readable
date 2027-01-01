@@ -284,7 +284,7 @@ void hkpPrismaticConstraintData::setInWorldSpace(const hkTransformf& bodyATransf
 #undef hkSse_floatThree
 #undef hkSse_floatHalf
 
-struct Prismatic
+struct hkpPrismaticConstraintData
 {
     char pad[0x30];
     __m128 m_atoms_m_transforms_m_transformA_m_rotation_m_col0;        // 0x30
@@ -316,7 +316,7 @@ static __forceinline __m128 perpendicular(__m128 axis, __m128 perp)
 }
 
 // src: PC_PDB_2019 0x14192f490
-void hkpPrismaticConstraintData_setInBodySpace(Prismatic* self, const __m128* pivotA, const __m128* pivotB,
+void hkpPrismaticConstraintData_setInBodySpace(hkpPrismaticConstraintData* self, const __m128* pivotA, const __m128* pivotB,
                    const __m128* axisA, const __m128* axisB,
                    const __m128* axisAPerp, const __m128* axisBPerp)
 {
@@ -474,7 +474,7 @@ void hkpPrismaticConstraintData_getRuntimeInfo(const hkpPrismaticConstraintData*
 }   // namespace ns_hkpPrismaticConstraintData_getRuntimeInfo
 
 // @f4 0x14192f800  Havok/physics/constraint/data/prismatic/hkpPrismaticConstraintData.h:60
-struct SlotRecord {
+struct hkpPrismaticConstraintData_Atoms {
 	uint16_t m_transforms_m_type;
 	char gap0[0x8E];
 	uint16_t slotA;
@@ -495,7 +495,7 @@ struct SlotRecord {
 };
 
 // src: reasoned name
-SlotRecord* hkpPrismaticConstraintData_Atoms_ctor(SlotRecord* self)
+hkpPrismaticConstraintData_Atoms* hkpPrismaticConstraintData_Atoms_ctor(hkpPrismaticConstraintData_Atoms* self)
 {
 	self->m_transforms_m_type = 2;
 	bool* flags = &self->m_motor_m_isEnabled;

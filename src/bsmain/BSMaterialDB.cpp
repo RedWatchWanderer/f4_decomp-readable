@@ -4833,15 +4833,17 @@ int BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(Container* 
 // @f4 0x141ca17a0  bsresource/BSResourceEntryDB.h:1001
 namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType {
 struct ResourceManager;
-struct ResourceRequest;
+namespace BSResource {
+struct ID;
+}
 struct ResourceHandle;
 struct ResourceContext;
 
 uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(ResourceManager* manager, ResourceContext* context,
-                      const ResourceRequest* request, ResourceHandle* handle,
+                      const BSResource::ID* request, ResourceHandle* handle,
                       bool createIfMissing, uint32_t flags, void* callbackContext);
 
-uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const ResourceRequest* arNameID,
+uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const BSResource::ID* arNameID,
                       ResourceHandle* arResult, bool abCreateIfNotExist,
                       uint32_t aPriority, void* arUserArgs)
 {

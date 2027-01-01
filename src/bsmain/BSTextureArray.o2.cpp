@@ -317,7 +317,11 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_
 
 // @f4 0x141ce8ee0  bscore/BSTArray.inl:602
 struct Object;
-struct Arg1;
+namespace BSTextureArray {
+struct MasterTexture {
+struct VirtualToPhysicalEntry;
+};
+}
 struct Elem2_0;
 
 struct Object
@@ -326,7 +330,7 @@ struct Object
 	BSTArrayBase k10;
 };
 
-struct Arg1
+struct BSTextureArray::MasterTexture::VirtualToPhysicalEntry
 {
 	unsigned int ID_uiFile;
 	unsigned int ID_uiExt;
@@ -348,7 +352,7 @@ struct Elem2_0
 	unsigned int u1c;
 };
 
-unsigned int BSTArray_Add_BSTextureArray(Object* apThis, Arg1* apArg1)
+unsigned int BSTArray_Add_BSTextureArray(Object* apThis, BSTextureArray::MasterTexture::VirtualToPhysicalEntry* apArg1)
 {
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);

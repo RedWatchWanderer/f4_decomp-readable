@@ -336,12 +336,12 @@ BSAutoReadAndWriteLock* BSAutoReadAndWriteLock_ctor(BSAutoReadAndWriteLock* apTh
 
 // @f4 0x141b10ca0  bscore/BSReadWriteLock.cpp:289
 // Holds a spin lock for its lifetime.  src: modding community (BSAutoLock)
-struct SpinLockGuard {
+struct BSAutoReadAndWriteLock {
     BSSpinLock* lock;
 };
 
 // Releases the guard's lock: the owning thread clears ownership on its last release, other releases just count down.
-void BSAutoReadAndWriteLock_dtor(SpinLockGuard* guard) {
+void BSAutoReadAndWriteLock_dtor(BSAutoReadAndWriteLock* guard) {
     BSSpinLock* lock = guard->lock;
     if (GetCurrentThreadId() == lock->owningThread) {
         lock = guard->lock;

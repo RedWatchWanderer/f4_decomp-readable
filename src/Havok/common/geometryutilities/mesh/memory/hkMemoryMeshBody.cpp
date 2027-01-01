@@ -847,12 +847,12 @@ const hkMeshShape* hkMemoryMeshBody::hkMemoryMeshBody_getMeshShape()
 }   // namespace ns_hkMemoryMeshBody_getMeshShape
 
 // @f4 0x141ac3030  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:75
-struct UnkObject {
+struct hkMemoryMeshBody {
     uint8_t unk00[0x70];
     uint64_t m_name;
 };
 
-uint64_t hkMemoryMeshBody_getName(UnkObject* obj)
+uint64_t hkMemoryMeshBody_getName(hkMemoryMeshBody* obj)
 {
     return obj->m_name & ~1ull;
 }

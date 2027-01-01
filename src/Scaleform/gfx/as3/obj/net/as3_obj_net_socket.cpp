@@ -12683,11 +12683,15 @@ void Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_ASString_unsigned_long_dtor(Scal
 namespace ns_Scaleform_GFx_AS3_UnboxArgV2_dtor_ASString_ulong {
 struct LocalRefCounted;
 
-struct RefCountedItem
+namespace Scaleform {
+namespace GFx {
+struct ASStringNode
 {
     uint8_t unk00[0x18];
     int32_t refCount;
 };
+}
+}
 
 struct OwnerObject
 {
@@ -12697,18 +12701,18 @@ struct OwnerObject
 
 struct Scaleform_GFx_AS3_UnboxArgV2
 {
-    RefCountedItem* Vm;
+    Scaleform::GFx::ASStringNode* Vm;
     void* Result;
-    RefCountedItem* r;
+    Scaleform::GFx::ASStringNode* r;
     uint8_t unk18[8];
-    RefCountedItem* itemAt20;
+    Scaleform::GFx::ASStringNode* itemAt20;
 };
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* context, void* data);
 
 void Scaleform_GFx_AS3_UnboxArgV2_dtor_ASString_ulong(Scaleform_GFx_AS3_UnboxArgV2* task)
 {
-    RefCountedItem* first = task->itemAt20;
+    Scaleform::GFx::ASStringNode* first = task->itemAt20;
     if (--first->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)first);
 
@@ -12716,7 +12720,7 @@ void Scaleform_GFx_AS3_UnboxArgV2_dtor_ASString_ulong(Scaleform_GFx_AS3_UnboxArg
     if (owner->flagA8 == 0)
         Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(task->Result, &task->r);
 
-    RefCountedItem* second = task->r;
+    Scaleform::GFx::ASStringNode* second = task->r;
     if (--second->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((LocalRefCounted*)second);
 }

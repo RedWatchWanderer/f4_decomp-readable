@@ -67,13 +67,17 @@ void IMenu_dtor(uint8_t* self)
 }
 
 // @f4 0x14210ee50  bsmenu/IMenu.cpp:205
-struct ContainerMovie;
-struct ContainerMessageData;
+namespace Scaleform {
+namespace GFx {
+struct Movie;
+}
+}
+struct IUIMessageData;
 
 struct ContainerMessage {
     virtual void Slot0();
     virtual void Slot1();
-    virtual ContainerMessageData* QData();
+    virtual IUIMessageData* QData();
 
     char unknown[8];
     uint32_t eType;
@@ -81,14 +85,14 @@ struct ContainerMessage {
 
 struct ContainerMenuBase {
     char unknown[0x40];
-    ContainerMovie* pUIMovie;
+    Scaleform::GFx::Movie* pUIMovie;
 
     int IMenu_ProcessMessage(ContainerMessage* message);
 };
 
 void IMenu_RefreshPlatform(ContainerMenuBase* menu, ContainerMessage* message);
-int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, ContainerMovie* movie,
-                   ContainerMessageData* data);
+int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, Scaleform::GFx::Movie* movie,
+                   IUIMessageData* data);
 
 int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
 {
@@ -97,8 +101,8 @@ int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
     case 3:
         return UIMR_HANDLED;
     case 5: {
-        ContainerMovie* view = pUIMovie;
-        ContainerMessageData* data = message->QData();
+        Scaleform::GFx::Movie* view = pUIMovie;
+        IUIMessageData* data = message->QData();
         return IMenu_ProcessScaleformEvent(this, view, data);
     }
     case 7:

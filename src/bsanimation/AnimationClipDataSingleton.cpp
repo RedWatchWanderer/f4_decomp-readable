@@ -6220,16 +6220,16 @@ uint32_t BSContainer_HashMapDeleter_operator_call_SubgraphClipData(void* context
 // @f4 0x1416173e0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call {
 struct MemoryManager;
-struct ResourceCollection;
+struct LoadedGraphData;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void LoadedGraphData_dtor(ResourceCollection* collection);
+void LoadedGraphData_dtor(LoadedGraphData* collection);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-int32_t BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call(void* owner, void* key, ResourceCollection* apItem)
+int32_t BSContainer_HashMapDeleter_BSFixedString_LoadedGraphData_operator_call(void* owner, void* key, LoadedGraphData* apItem)
 {
     if (apItem)
     {

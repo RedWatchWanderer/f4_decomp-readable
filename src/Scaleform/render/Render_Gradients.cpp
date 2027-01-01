@@ -355,15 +355,19 @@ bool Scaleform_Render_GradientRecord_operator_eq(const Scaleform_Render_Gradient
 }   // namespace ns_Scaleform_Render_GradientRecord_operator_eq
 
 // @f4 0x1423670d0  Scaleform/render/Render_Gradients.h:55
-struct ActionKey {
-    bool operator==(const ActionKey& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
-    bool operator!=(const ActionKey& other) const;
+namespace Scaleform {
+namespace Render {
+struct GradientRecord {
+    bool operator==(const GradientRecord& other) const { return Ratio == other.Ratio && ColorV == other.ColorV; }
+    bool operator!=(const GradientRecord& other) const;
 
     uint8_t Ratio;
     uint32_t ColorV;
 };
+}
+}
 
-bool ActionKey::operator!=(const ActionKey& other) const {
+bool Scaleform::Render::GradientRecord::operator!=(const Scaleform::Render::GradientRecord& other) const {
     return !(*this == other);
 }
 
@@ -690,12 +694,16 @@ void* Scaleform_Render_GradientImage_GetAsImage(void* value)
 }
 
 // @f4 0x142367d00  Scaleform/render/Render_Gradients.h:89
-struct Obj {
+namespace Scaleform {
+namespace Render {
+struct GradientData {
     char m_pad[0x20];
     float FocalRatio;
 };
+}
+}
 
-float Scaleform_Render_GradientData_GetFocalRatio(Obj* self) { return self->FocalRatio; }
+float Scaleform_Render_GradientData_GetFocalRatio(Scaleform::Render::GradientData* self) { return self->FocalRatio; }
 
 // @f4 0x142367d10  Scaleform/render/Render_Gradients.h:160
 // Returns the fixed value 0x1; what the value means is not known yet.
