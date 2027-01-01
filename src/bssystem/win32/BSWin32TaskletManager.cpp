@@ -6,7 +6,7 @@
 #include <Windows.h>
 #include <intrin.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
@@ -14417,7 +14417,7 @@ BSWin32Tasklet* BSWin32TaskletGroupData_ctor(void* memory);  // the tasklet's co
 // tasklet on the engine heap, stores it in the result and says whether that worked.
 bool BSWin32TaskletManager_CreateTaskGroupData(BSWin32TaskletManager* manager, BSWin32Tasklet** result)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     BSWin32Tasklet* pData = memory ? BSWin32TaskletGroupData_ctor(memory) : 0;
     *result = pData;
     return pData != 0;
@@ -14854,7 +14854,7 @@ void* ScalarDeletingDestructor(BSTaskletManager* object, unsigned int flags)
 {
     BSTaskletManager_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -14885,7 +14885,7 @@ void* BSWin32TaskletManager_scalar_deleting_dtor(BSWin32TaskletManager* apArg1, 
     BSTaskletManager_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d4ea0  bsshader/ImageSpaceEffectMap.cpp:33
 
@@ -16,7 +16,6 @@ class ImageSpaceManager;
 class ImageSpaceShaderParam : public ImageSpaceEffectParam
 {
 public:
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     ImageSpaceShaderParam();
     void ResizeConstantGroup(int32_t aiVertexCount, int32_t aiPixelCount);

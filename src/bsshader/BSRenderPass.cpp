@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "fields/BSRenderPass.h"
@@ -118,7 +119,7 @@ void BSRenderPass_dtor(uint8_t* self)
         if (((fields::BSRenderPass *)self)->ucNumLights <= (uint8_t)0x4) {
             BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics((uint8_t*)pLightArrayCacheAlloc, (uint8_t*)t0);
         } else {
-            MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
+            operator delete[]((uint8_t*)t0);
         }
         v0 = t0;
     } else {
@@ -130,7 +131,7 @@ void BSRenderPass_dtor(uint8_t* self)
     if (t1 != (uint64_t)0) {
         BSGraphics_Renderer_CleanupCommandBuffer(BSGraphics_gRenderer, (uint8_t*)t1);
         t2 = *(uint64_t*)(self);
-        MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
+        operator delete[]((uint8_t*)t2);
         v1 = t2;
     } else {
         v1 = v0;
@@ -410,10 +411,6 @@ extern void* pLightArrayCacheAlloc;
 struct PoolSlot {
     void* value;
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 // Returns a shared small-array block for counts up to four, otherwise allocates count pointer slots from the pool.
@@ -438,7 +435,7 @@ void DeallocateLightArray(void* appLights, uint32_t aCount)
         BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, appLights);
         return;
     }
-    MemoryManager::Instance().Deallocate(appLights, false);
+    operator delete[](appLights);
 }
 }   // namespace ns_DeallocateLightArray
 

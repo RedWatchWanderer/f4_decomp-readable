@@ -6,7 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -678,7 +678,7 @@ Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t fl
     BSGameDataSystemUtility_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

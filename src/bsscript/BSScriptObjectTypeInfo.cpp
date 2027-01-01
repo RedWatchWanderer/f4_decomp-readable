@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <utility>
 #include <stddef.h>
@@ -4102,7 +4103,7 @@ unsigned int IdAssigner::BSScript_MemberHashBuilderFunctor_operator_call(void** 
 // @f4 0x1426fa780
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_IFunction {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_IFunction(void** self, uint32_t flags) {
@@ -4126,7 +4127,7 @@ void* BSScript_ObjectTypeInfo_InitialValueInfo_scalar_deleting_dtor(void* apArg1
     BSScript_Variable_Cleanup((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4141,7 +4142,7 @@ void* BSScript_ObjectTypeInfo_NamedStateInfo_scalar_deleting_dtor(void* apArg1, 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4156,7 +4157,7 @@ void* BSScript_ObjectTypeInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScript_ObjectTypeInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4171,7 +4172,7 @@ void* BSScript_ObjectTypeInfo_PropertyInfo_scalar_deleting_dtor(void* apArg1, in
     BSScript_ObjectTypeInfo_PropertyInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4199,7 +4200,7 @@ UnlinkedNativeFunction* BSScript_ObjectTypeInfo_UnlinkedNativeFunction_scalar_de
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_this, false);
+        operator delete(a_this);
     }
     return a_this;
 }
@@ -4226,7 +4227,7 @@ void* BSScript_ObjectTypeInfo_UserFlagInfo_scalar_deleting_dtor(UserFlagInfo* ob
     object->name.data &= ~(uintptr_t)1;
     object->name.~BSFixedString();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4241,7 +4242,7 @@ void* BSScript_ObjectTypeInfo_VariableInfo_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

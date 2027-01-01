@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -1716,10 +1717,6 @@ struct Source
 class Node_BSPrecomputedVisibility_TomeCollection_ctor
 {
 public:
-    void* operator new(size_t a_size)
-    {
-        return MemoryManager::Instance().Allocate(a_size, 0, false);
-    }
 
     void operator delete(void* a_memory)
     {

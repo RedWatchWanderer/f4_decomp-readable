@@ -7,21 +7,14 @@
 #include "BSScrapArray.h"
 #include "BSScript_ICachedErrorMessage.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 #include <intrin.h>
 #include <new>
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 int FormatTextBuffer(char* apBuffer, unsigned __int64 auiBufferSize, const char* apFormat, ...);
 
@@ -799,7 +792,7 @@ bool BSScript::ObjectTypeInfo::CopyFromLinkedData(
     }
     else
     {
-            pData = MemoryManager::Instance().Allocate(dataSize, 0, false);
+            pData = ourMalloc(dataSize);
 
             UserFlagInfo* destUserFlags = QUserFlags();
             VariableInfo* destVariables = QVariables();

@@ -5,6 +5,7 @@
 #include "BSScrapArray.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1427902a0  bscore/BSTArray.h:676
 namespace BSContainer {
@@ -69,8 +70,6 @@ namespace BSScript {
     namespace UnlinkedTypes {
         // src: PC_PDB_2019 (class name).  Reasoned fields: object, state and function names, then the line numbers.
         struct FunctionDebugInfo {
-            static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
-
             unsigned int eFunctionType;
             BSFixedString sObjectName;
             BSFixedString sStateName;

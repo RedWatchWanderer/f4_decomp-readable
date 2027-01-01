@@ -1,10 +1,7 @@
 #include "f4_common.h"
 #include "types/FanFgFileDataS.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
-// FaceGen units route the global heap to the game's memory manager.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-inline void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
 #include <string>
 

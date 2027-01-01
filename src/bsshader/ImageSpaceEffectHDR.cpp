@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceTexture.h"
 
@@ -135,7 +135,7 @@ extern const float fDownSample1024[];
 extern const float fDownSample1024NoFiltering[];
 
 static inline ShaderPass* NewShaderPass() {
-    void* storage = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -348,7 +348,7 @@ void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectHDR_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

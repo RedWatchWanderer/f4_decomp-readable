@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
@@ -197,7 +197,7 @@ BSWin32TaskletGroupData* BSWin32TaskletGroupData_scalar_deleting_dtor(BSWin32Tas
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

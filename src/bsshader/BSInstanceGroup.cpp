@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "shared/NiColor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSLightingShaderMaterialBase.h"
 #include "types/NiNode.h"
 #include "types/BSShaderProperty.h"
@@ -466,9 +467,6 @@ struct BSInstanceGroupPass {
   BSInstanceGroupPass(BSInstanceGroup *g, unsigned t)
       : pGroup(g), pRenderPass(0), uiVisibleCount(0), iShader(t) {
     memset(kInstanceDataArray, 0, sizeof(kInstanceDataArray));
-  }
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct BSGeometry {

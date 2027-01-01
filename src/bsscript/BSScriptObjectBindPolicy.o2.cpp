@@ -25,6 +25,7 @@
 #include <xutility>
 #include <xmemory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "shared/AlwaysMatch.h"
@@ -10886,7 +10887,7 @@ void EntryTable::BSTScatterTableBase_KillTable_BSScript_BoundScript_BSTScatterTa
                 {
                     BSScript_BoundScript_ClearProperties(value);
                     BSFixedString_dtor(&value->sType);
-                    MemoryManager::Instance().Deallocate(value, false);
+                    ourFree(value);
                 }
                 BSFixedString_dtor(&pentry->key);
             }
@@ -12796,7 +12797,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTSmartPointer(vo
     BSTScatterTableDefaultKVStorage_dtor_BSScript_BoundScript(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12824,7 +12825,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MergedBoundScript(BSTScatterTabl
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12847,7 +12848,7 @@ namespace BSScript
         this->IFindBoundObjectFunctor::~IFindBoundObjectFunctor();
         if (deleteFlags & 1)
         {
-            MemoryManager::Instance().Deallocate(this, false);
+            operator delete(this);
         }
         return this;
     }
@@ -12861,7 +12862,7 @@ extern uint8_t BSScript_IVMObjectBindInterface_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSScript_IVMObjectBindInterface_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -13028,7 +13029,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* init
 void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(ArrayAllocator*, uint32_t auiCount)
 {
     const size_t elementSize = 32;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 
 // @f4 0x1426e9ee0  bscore/BSTObjectArena.h:367
@@ -13070,7 +13071,7 @@ void BSTSmallSharedArray_Clear(BSTSmallSharedArray* v)
             }
         }
         BSScript_BoundScript** items = v->items;
-        MemoryManager::Instance().Deallocate(items, false);
+        ourFree(items);
         v->uiSize = 0;
     } else {
         v->uiSize = 0;

@@ -8,7 +8,7 @@
 #include "BSTArray.h"
 #include "NiPointer.h"
 #include "enums/BSGraphics.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428326d0  bsshader/shaders/BSBloodSplatterShaderProperty.cpp:67
 namespace ns_BSBloodSplatterShaderProperty_CopyMembers {
@@ -203,7 +203,7 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
     BSBloodSplatterShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

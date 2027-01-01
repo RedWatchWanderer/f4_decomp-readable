@@ -8,6 +8,7 @@
 #include <string.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint2.h"
 #include "BSTSingletonSDM.h"
 #include "BSIntrusiveRefCounted.h"
@@ -40,7 +41,7 @@ public:
 };
 // src: PC_PDB_2019 0x14285fa50
 BSMaterialManager::BSMaterialManager()
-    :ppTable(static_cast<BSShaderMaterial**>(MemoryManager::Instance().Allocate(8192*sizeof(BSShaderMaterial*),0,false))),TableSize(8192),Active(0),MaxActive(5461),UniqueCounter(0),Ctrl(0) {
+    :ppTable(static_cast<BSShaderMaterial**>(ourMalloc(8192*sizeof(BSShaderMaterial*)))),TableSize(8192),Active(0),MaxActive(5461),UniqueCounter(0),Ctrl(0) {
     memset(ppTable,0,TableSize*sizeof(*ppTable));
     bActive=true;
 }
@@ -229,7 +230,7 @@ class BSMaterialManager : public BSTSingletonSDM<BSMaterialManager, BSTSingleton
                 TableSize = count;
                 MaxActive = count * 2 / 3;
                 BSShaderMaterial **old = ppTable;
-                MemoryManager::Instance().Deallocate(old, false);
+                ourFree(old);
                 ppTable = table;
               }
             } else {

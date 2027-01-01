@@ -7,7 +7,7 @@
 #include "types/BSSkyShader.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14287abf0  bsshader/shaders/BSSkyShader.cpp:52
 namespace ns_BSSkyShader_ctor {
@@ -804,7 +804,7 @@ BSSkyShader* BSSkyShader_scalar_deleting_dtor(BSSkyShader* self, unsigned int fl
     BSShader_dtor(self);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;

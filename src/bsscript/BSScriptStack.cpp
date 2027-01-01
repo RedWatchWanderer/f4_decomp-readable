@@ -14,6 +14,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <new>
 #include "BSSpinLock.h"
@@ -658,7 +659,7 @@ void BSScript_Stack_dtor(Stack* self)
     if (block) {
         if (BSScript_Object_DecRef(block) == 0) {
             BSScript_Object_dtor(block);
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
         }
     }
     Counted* shared = self->kCallback;
@@ -1516,7 +1517,7 @@ void BSScript_Stack_MemoryPageData_dtor(MemoryPageData* holder)
 {
     void* block = holder->pPage.pPtr;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
     }
 }
 }   // namespace ns_BSScript_Stack_MemoryPageData_dtor
@@ -2003,7 +2004,7 @@ void BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor(layout::BST
 {
     void* block = holder->pPtr;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
     }
 }
 }   // namespace ns_BSTSmartPointer_BSScript_MemoryPage_BSTSmartPointerAutoPtr_dtor
@@ -2162,7 +2163,7 @@ namespace ns_BSScript_MemoryPage_operator_delete {
 void BSScript_MemoryPage_operator_delete(void* apMem)
 {
     if (apMem != 0) {
-        MemoryManager::Instance().Deallocate(apMem, false);
+        ourFree(apMem);
     }
 }
 }   // namespace ns_BSScript_MemoryPage_operator_delete
@@ -2226,7 +2227,7 @@ EventSink* EventSink::std_Func_base_scalar_deleting_dtor_TypeInfo(uint32_t flags
     vftable = std_Func_base_vftable_TypeInfo;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2239,7 +2240,7 @@ extern uint8_t std_Func_base_vftable_TypeInfo[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_07eb95b2(void** self, uint32_t flags) {
@@ -2258,7 +2259,7 @@ extern uint8_t std_Func_base_vftable_BSFixedString[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_299489c7(void** self, uint32_t flags) {
@@ -2277,7 +2278,7 @@ extern uint8_t std_Func_base_vftable_bool_Object[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_95c1f664(void** self, uint32_t flags) {
@@ -2297,7 +2298,7 @@ void* BSScript_MemoryPage_scalar_deleting_dtor(void* apArg1, unsigned char apArg
     {
         if (apArg1 != 0)
         {
-            MemoryManager::Instance().Deallocate(apArg1, false);
+            ourFree(apArg1);
         }
     }
     return apArg1;
@@ -2459,7 +2460,7 @@ void BSTArray::BSTArray_Clear_Stack(bool abFreeMemory)
                 void* buffer = entry->data;
                 if (buffer)
                 {
-                    MemoryManager::Instance().Deallocate(buffer, false);
+                    ourFree(buffer);
                 }
                 ++entry;
             } while (--remaining);
@@ -2502,7 +2503,7 @@ void SmallPooledBlockArray_FreeRange(SmallPooledBlockArray* array, uint32_t aiSt
         do {
             void* block = ploc->pPage;
             if (block) {
-                MemoryManager::Instance().Deallocate(block, false);
+                ourFree(block);
             }
             ++ploc;
         } while (--remaining);
@@ -2673,7 +2674,7 @@ namespace ns_BSTSmartPointerAutoPtr_BSScript_MemoryPage_Release {
 void BSTSmartPointerAutoPtr_BSScript_MemoryPage_Release(void* apPtr)
 {
     if (apPtr != 0) {
-        MemoryManager::Instance().Deallocate(apPtr, false);
+        ourFree(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerAutoPtr_BSScript_MemoryPage_Release
@@ -2703,7 +2704,7 @@ void BSTArray_RemoveLast_Stack(BSTArray* stack)
     uint32_t last = stack->iSize - 1;
     void* memory = stack->Entries()[last].memory;
     if (memory) {
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
     }
     --stack->iSize;
 }

@@ -1,7 +1,7 @@
 #define BSSIMPLELIST_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AIProcess.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include <type_traits>
@@ -9,10 +9,6 @@
 #include "types/HighProcessData.h"
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 class SpellItem;
 typedef BSSimpleList<SpellItem*> SpellList;
@@ -125,13 +121,13 @@ SpellList*AIProcess::GetLeveledSpells(Actor* apActor, bool abIncludeDiseases)
                     SpellList* discard = pspellList->m_pkNext;
                     if (discard) {
                         BSSimpleList_SpellItem_dtor(discard);
-                        MemoryManager::Instance().Deallocate(discard, false);
+                        operator delete(discard);
                     }
                     pspellList->m_pkNext = following;
                 }
                 pspellList->m_item = 0;
                 BSSimpleList_SpellItem_dtor(pspellList);
-                MemoryManager::Instance().Deallocate(pspellList, false);
+                operator delete(pspellList);
             }
         }
     }

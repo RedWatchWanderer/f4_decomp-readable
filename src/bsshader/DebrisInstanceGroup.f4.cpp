@@ -10,7 +10,7 @@
 #include "NiPoint3.h"
 #include <functional>
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "types/NiRTTI.h"
@@ -209,9 +209,6 @@ class DebrisInstanceGroupPass : public DebrisPassBase {
 public:
     BSRenderPass* m_renderPass;
     NiPointer<DebrisInstanceData> m_visibleInstances;
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     explicit DebrisInstanceGroupPass(BSRenderPass* pass) : m_renderPass(pass) {}
     virtual ~DebrisInstanceGroupPass();
 };
@@ -264,7 +261,7 @@ class DebrisInstanceGroup : public DebrisInstanceDataOwner {
             if (pass->pCommandBuffer) {
                 BSGraphics_gRenderer.CleanupCommandBuffer(pass->pCommandBuffer);
                 char* buffer = pass->pCommandBuffer;
-                MemoryManager::Instance().Deallocate(buffer, false);
+                operator delete[](buffer);
                 pass->pCommandBuffer = 0;
             }
             BSRenderPass* next = pass->pNext;

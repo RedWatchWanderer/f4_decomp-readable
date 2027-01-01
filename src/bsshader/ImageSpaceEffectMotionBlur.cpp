@@ -1,6 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectMotionBlur in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142871590  bsshader/ImageSpaceEffectMotionBlur.cpp:17
 namespace ns_ImageSpaceEffectMotionBlur_ctor {
@@ -146,7 +146,7 @@ void ImageSpaceEffectMotionBlur_dtor(ImageSpaceEffectMotionBlur* effect);
 
 inline void ReleaseMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class ImageSpaceEffectMotionBlur

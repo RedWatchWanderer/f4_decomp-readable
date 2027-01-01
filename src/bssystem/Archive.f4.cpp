@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdio.h>
 #include <string.h>
 #include <io.h>
@@ -177,7 +178,7 @@ bool ArchiveManager::OpenMasterArchives()
             pfilename = list;
             strtok_s(list, ",", &list);
         }
-        MemoryManager::Instance().Deallocate(pstringAlloc, false);
+        operator delete[](pstringAlloc);
         GetTickCount64();
     }
     return bResult;
@@ -1336,17 +1337,17 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 			if (strstr(pstring, "\\"))
 			{
 				if (!ArchiveManager_pInvalidateDirectoryHashes)
-					ArchiveManager_pInvalidateDirectoryHashes = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BSHash*>), 0, false)) BSTArray<BSHash*>;
+					ArchiveManager_pInvalidateDirectoryHashes = new (operator new(sizeof(BSTArray<BSHash*>))) BSTArray<BSHash*>;
 				const char* pstring2 = pstring;
 				if (pstring[0] == '\\')
 					pstring2 = pstring + 1;
-				ArchiveManager_pInvalidateDirectoryHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_DIRECTORY)));
+				ArchiveManager_pInvalidateDirectoryHashes->push_back(new BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_DIRECTORY)));
 			}
 			else
 			{
 				if (!ArchiveManager_pInvalidateFileNameHashes)
-					ArchiveManager_pInvalidateFileNameHashes = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BSHash*>), 0, false)) BSTArray<BSHash*>;
-				ArchiveManager_pInvalidateFileNameHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_FILENAME)));
+					ArchiveManager_pInvalidateFileNameHashes = new (operator new(sizeof(BSTArray<BSHash*>))) BSTArray<BSHash*>;
+				ArchiveManager_pInvalidateFileNameHashes->push_back(new BSHash(pstring, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_FILENAME)));
 			}
 		}
 		// Q14: the file is deleted in each branch; one delete after the if gives an rsi/rdi rotation and moves the
@@ -1625,12 +1626,11 @@ extern unsigned __int64 ArchiveManager_uiArchiveFileBufferSizeS;
 // A block from the game's heap.  src: reasoned
 inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new[](size);
 }
 // A zlib stream with its inflate state in the same block.  src: reasoned
 struct ArchiveInflateStream {
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     z_stream_s kStream;
     uint8_t kState[0x1be8];
 };

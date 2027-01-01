@@ -3,7 +3,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <cstdint>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSStorage.h"
 #include "shared/BSSystemFile.h"
 #include "enums/BSStorageDefs.h"
@@ -295,7 +295,7 @@ void BSStorage_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSSystemFileStorage_scalar_deleting_dtor(void** self, uint32_t flags) {

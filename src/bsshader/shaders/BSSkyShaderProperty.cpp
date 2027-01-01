@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/FixedString.h"
 #include "fields/BSSkyShaderProperty.h"
@@ -23,7 +23,7 @@ void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderPro
 // src: RTTI (slot 26 of BSSkyShaderProperty's vtable) and Gamebryo (CreateClone): a new BSSkyShaderProperty on the engine heap (0xb0 bytes) with the base members copied.
 BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& arCloneData)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSSkyShaderProperty* pprop = memory ? BSSkyShaderProperty_ctor(memory) : 0;
     BSSkyShaderProperty_CopyMembers(object, pprop, arCloneData);
     return pprop;
@@ -454,7 +454,7 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSkyShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

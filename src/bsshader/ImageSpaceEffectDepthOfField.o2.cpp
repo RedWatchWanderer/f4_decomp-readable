@@ -5,7 +5,7 @@
 #include "shared/NiTPrimitiveArray.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/ImageSpaceEffectDepthOfField_DepthOfFieldMode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d0890  bsshader/ImageSpaceEffectDepthOfField.cpp:53
 namespace ns_ImageSpaceEffectDepthOfField_dtor {
@@ -508,7 +508,7 @@ void* ImageSpaceEffectDepthOfField_scalar_deleting_dtor(void* apArg1, int apArg2
     ImageSpaceEffectDepthOfField_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,7 +1,7 @@
 // Functions of bssystem/BSSearchPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <stdint.h>
@@ -53,7 +53,7 @@ NiSearchPath* NiSearchPath_ctor(NiSearchPath* path);
 NiSearchPath* BSSearchPath_GetBSSearchPath()
 {
     NiSearchPath* path = static_cast<NiSearchPath*>(
-        MemoryManager::Instance().Allocate(sizeof(NiSearchPath), 0, false));
+        operator new(sizeof(NiSearchPath)));
     if (path)
     {
         NiSearchPath_ctor(path);
@@ -90,7 +90,7 @@ void* ScalarDeletingDestructor(BSSearchPath* object, unsigned int flags)
 {
     NiSearchPath_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

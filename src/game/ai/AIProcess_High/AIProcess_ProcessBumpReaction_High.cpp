@@ -298,6 +298,7 @@ public:
 };
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "Setting.h"
 
@@ -453,8 +454,6 @@ class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode, BS
 {
 public:
     ~BSPathingAvoidNodeArray() { Clear(); }
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <> struct BSTSmartPointerIntrusiveRefCount<BSPathingAvoidNodeArray>
@@ -510,8 +509,6 @@ class PathingRequestFlee : public PathingRequest
 {
 public:
     PathingRequestFlee();
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     float fFleeDistance;   // 0x140
 };

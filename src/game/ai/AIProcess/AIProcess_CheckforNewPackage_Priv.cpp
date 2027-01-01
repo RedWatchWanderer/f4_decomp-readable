@@ -1,6 +1,7 @@
 #include "AIProcess.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "f4_common.h"
 #include <intrin.h>
@@ -141,7 +142,7 @@ static __forceinline void rememberRunOnce(Actor *actor, TESPackage *pack) {
 static __forceinline void releaseNode(ObjectListNode *node) {
   node->m_pkNext = 0;
   node->RemoveAll(0, 0);
-  MemoryManager::Instance().Deallocate(node, false);
+  operator delete(node);
 }
 static __forceinline void removeItem(ObjectListNode *head,
                                      ObjectstoAcquire *item) {

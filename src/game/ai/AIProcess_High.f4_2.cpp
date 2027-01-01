@@ -29,6 +29,7 @@
 #include "types/BGSSoundOutput.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140e3b8f0  game/ai/AIProcess_High.cpp:6975
 namespace ns_AIProcess_CallforHelpQueued {
@@ -634,7 +635,7 @@ extern void BSTArrayBase_ctor(BSTArrayBase *self);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self);
 
 __forceinline void *GameAllocate(unsigned __int64 aSize) {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
+    return operator new(aSize);
 }
 
 extern const NiPoint3 NiPoint3_ZERO;

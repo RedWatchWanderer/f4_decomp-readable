@@ -8,7 +8,7 @@
 #include "types/ImageSpaceModData.h"
 #include "types/ImageSpaceTexture.h"
 #include "layout/ImageSpaceManager.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428996a0  bsshader/ImageSpaceEffectGetHit.cpp:42
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -252,7 +252,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 2, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
-    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
+    void* memory = operator new(0x90);
     ImageSpaceShaderParam* pparam;
     if (memory)
         pparam = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
@@ -473,7 +473,7 @@ void* ImageSpaceEffectGetHit_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectGetHit_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

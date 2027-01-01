@@ -16,6 +16,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HandleOwner.h"
 #include "Setting.h"
 #include "BSFixedString.h"
@@ -615,7 +616,7 @@ void BSFadeNode_KillSDM()
     {
         void* oldFadeNodeAnimName = BSFadeNode_pFadeNodeAnimName;
         BSFixedString_dtor(BSFadeNode_pFadeNodeAnimName);
-        MemoryManager::Instance().Deallocate(oldFadeNodeAnimName, false);
+        operator delete(oldFadeNodeAnimName);
         value7 = oldFadeNodeAnimName;
     }
     BSFadeNode_pFadeNodeAnimName = 0;
@@ -1448,7 +1449,7 @@ FlattenedGeometryData* BSFadeNode_FlattenedGeometryData_scalar_deleting_dtor(Fla
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

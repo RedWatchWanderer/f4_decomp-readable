@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray_inst.h"
 #include <stdint.h>
@@ -1766,7 +1767,7 @@ extern "C" void BSBatchRenderer_KillSDM()
             BSSimpleList_unsigned_int* cur = list->head;
             if (cur != nullptr) {
                 BSSimpleList_unsigned_int_RemoveAll(cur, 0, 0);
-                MemoryManager::Instance().Deallocate(cur, false);
+                operator delete(cur);
             }
             list->head = next;
             if (next == nullptr) {
@@ -2950,8 +2951,7 @@ BSBatchRenderer::CommandBufferPassesData* BSBatchRenderer::AllocateCommandBuffer
         data->uiFrame = BSGraphics_gState_uiFrameCount;
         CommandBufferPassesA_pBuffer[data->OwnerIndex].pData = 0;
     } else {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(CommandBufferPassesData), 0, false);
-        data = storage ? new (storage) CommandBufferPassesData() : 0;
+        data = new CommandBufferPassesData();
         *ppBufferPassesTail = data;
         ppBufferPassesTail = &data->pNext;
     }
@@ -3372,7 +3372,7 @@ void* BSSimpleList_unsigned_int_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSimpleList_unsigned_int_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3386,7 +3386,7 @@ void* BSBatchRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSBatchRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3400,7 +3400,7 @@ HeapObject* BSBatchRenderer_CommandBufferPassesData_scalar_deleting_dtor(HeapObj
 {
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3412,7 +3412,7 @@ void* BSBatchRenderer_CommandBufferPassesDataEntry_scalar_deleting_dtor(void* ap
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3442,7 +3442,7 @@ void* BSBatchRenderer_GeometryGroup_scalar_deleting_dtor(GeometryGroup* apArg1, 
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3457,7 +3457,7 @@ void* BSBatchRenderer_PassGroup_scalar_deleting_dtor(void* apArg1, unsigned char
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3943,7 +3943,7 @@ void BSSimpleList_unsigned_int::BSSimpleList_unsigned_int_RemoveAll(NodeCallback
         {
             BSSimpleList_unsigned_int* node = m_pkNext;
             node->BSSimpleList_unsigned_int_RemoveAll(0, 0);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         m_pkNext = pkSave;
     }

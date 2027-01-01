@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include <string.h>
 #include "BSTArray_inst.h"
@@ -149,7 +150,7 @@ struct Guard {
 void* BSPackedCombinedGeomDataExtra_CreateObject()
 {
     Guard oldGuard(0x3b);
-    void* block = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* block = operator new(0xb0);
     if (block) {
         void* r = BSPackedCombinedGeomDataExtra_ctor(block);
         return r;
@@ -478,10 +479,6 @@ struct ShapeID
 {
     void* value;
 
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 struct BSPackedCombinedSharedGeomDataExtra
@@ -646,7 +643,7 @@ extern "C" void BSPackedCombinedSharedGeomDataExtra_dtor(BSPackedCombinedSharedG
 {
     void* p = self->pGeomDataIDA;
     self->vtable = &BSPackedCombinedSharedGeomDataExtra_vftable;
-    MemoryManager::Instance().Deallocate(p, false);
+    operator delete[](p);
     BSPackedCombinedGeomDataExtra_dtor(self);
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_dtor
@@ -686,7 +683,7 @@ extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* 
         }
         BSTArrayBase_dtor(&entry->unk10);
         BSTAlignedHeapArrayAllocatorBase_dtor(entry);
-        MemoryManager::Instance().Deallocate(entry, false);
+        operator delete(entry);
     }
     return BSContainer::Continue;
 }
@@ -2663,7 +2660,7 @@ void BSTScatterTableBase_KillTable_lambda_39f59bf9(BSTScatterTableBase* map, Ent
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
+            ourFree((OwnedObject*)entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -2725,7 +2722,7 @@ struct Table
 {
     static void Free(void* apMemory)
     {
-        MemoryManager::Instance().Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 
     void BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool abFreeMemory);
@@ -2875,7 +2872,7 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
     BSTArrayBase_dtor(&array->count);
     BSTAlignedHeapArrayAllocatorBase_dtor(&array->allocator);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(array, false);
+        operator delete(array);
     }
     return array;
 }
@@ -2919,7 +2916,7 @@ void* BSPackedSharedGeometryBuilder_scalar_deleting_dtor(void* apArg1, int apArg
     BSPackedSharedGeometryBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

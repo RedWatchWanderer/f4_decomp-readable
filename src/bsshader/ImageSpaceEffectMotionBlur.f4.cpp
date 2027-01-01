@@ -4,7 +4,7 @@
 #include "shared/NiTMallocInterface.h"
 #include "shared/BSShader.h"
 #include "types/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142871640  bsshader/ImageSpaceEffectMotionBlur.cpp:35
 
@@ -64,7 +64,6 @@ class ImageSpaceEffect;
 class ImageSpaceTexture
 {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     ImageSpaceTexture()
         : bForceAniso(false), pTexture(0), unk10(-1), iStencilBuffer(-1), iFilterMode(0), iClampMode(0), AcquiredTarget(false)
@@ -88,7 +87,6 @@ void ImageSpaceTexture_SetClampMode(ImageSpaceTexture* texture, int value);
 class ImageSpaceShaderParam : public ImageSpaceEffectParam
 {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     // src: PC_PDB_2019 0x14282c200
     ImageSpaceShaderParam();

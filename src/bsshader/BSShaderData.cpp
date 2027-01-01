@@ -8,7 +8,7 @@
 #include <math.h>
 #include "BSFixedString.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ConstructedObject.h"
 #include "shared/HandleOwner.h"
 #include "shared/NiColor.h"
@@ -1002,7 +1002,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
   uint32_t version = 0;
   BSFixedString_ctor(&texName);
   if (!shaderData->spTextureSet) {
-    void *storage = MemoryManager::Instance().Allocate(sizeof(BSShaderTextureSet), 0, false);
+    void *storage = operator new(sizeof(BSShaderTextureSet));
     BSShaderTextureSet *textures = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
     BSShaderTextureSet *oldTextures = shaderData->spTextureSet;
     if (oldTextures != textures) {
@@ -1888,7 +1888,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     Json_Value_ctor_ValueType(&val, Json::nullValue);
 
     if (!spTextureSet) {
-        void* storage = MemoryManager::Instance().Allocate(sizeof(BSShaderTextureSet), 0, false);
+        void* storage = operator new(sizeof(BSShaderTextureSet));
         BSTextureSet* textureSet = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
         BSTextureSet* previous = spTextureSet;
         if (previous != textureSet) {
@@ -2527,7 +2527,7 @@ void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
 
     if (arRhs.textureSet) {
         if (!target->textureSet) {
-            void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
+            void* memory = operator new(0x60);
             target->textureSet = memory ? BSShaderTextureSet_ctor(memory) : 0;
         }
         BSShaderTextureSet_CopyTextureFileNames(target->textureSet, arRhs.textureSet);
@@ -4608,7 +4608,7 @@ void* BSLightingShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

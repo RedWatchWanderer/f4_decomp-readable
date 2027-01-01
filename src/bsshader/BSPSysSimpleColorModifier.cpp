@@ -12,7 +12,7 @@
 #include "types/BSShaderProperty.h"
 #include "enums/BSVisit.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c6c10  bsshader/BSPSysSimpleColorModifier.cpp:264
 namespace ns_BSPSysSimpleColorModifier_CopyMembers {
@@ -234,7 +234,7 @@ NiObject* BSPSysSimpleColorModifier::CreateObject()
     Saved previous = { etMemContextS };
     etMemContextS = 0x3b;
 
-    BSPSysSimpleColorModifier* pkObject = (BSPSysSimpleColorModifier*)MemoryManager::Instance().Allocate(0x80, 0, false);
+    BSPSysSimpleColorModifier* pkObject = (BSPSysSimpleColorModifier*)operator new(0x80);
     if (pkObject) {
         NiPSysModifier_ctor((NiPSysModifier*)pkObject);
         pkObject->vtable = BSPSysSimpleColorModifier_vftable;
@@ -755,7 +755,7 @@ void* BSPSysSimpleColorModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

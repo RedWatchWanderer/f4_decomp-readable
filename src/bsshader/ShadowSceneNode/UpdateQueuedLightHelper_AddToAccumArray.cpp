@@ -8,6 +8,7 @@
 #include "NiPointer.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #define NDEBUG
 #include <DirectXMath.h>
@@ -431,8 +432,6 @@ public:
     BSCompoundFrustum* GetVisibility(const void* apKey) const { return GetVisibilityFromMap(apKey); }
     void SetVisibility(void* apKey, BSCompoundFrustum* apFrustum) { AddVisibilityToMap(apKey, apFrustum); }
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-
     BSPortalGraph* pPortalGraph;                                                        // 0x10
     BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> lMultiBoundRoomAccumList;   // 0x18
     NiPointer<BSMultiBoundRoom> spMultiBoundRoomRoot;                                   // 0x30
@@ -478,8 +477,6 @@ class BSParabolicCullingProcess : public BSCullingProcess
 public:
     BSParabolicCullingProcess(NiVisibleArray* apVisibleSet);
     void SetCamera(NiCamera* apCamera, float afRadius, bool abActiveOnly);
-
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad_1a0[0x40];
 };
