@@ -1005,19 +1005,14 @@ void* BSLensFlareSpriteRenderData::GetLoadedTexture()
                     value4 = value3;
                 }
                 (&spLoadedTexture)[0] = (Object4*)value4;
-                if (value5 != 0)
+                if (value5 != 0 && _InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
                 {
-                    if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
-                    {
-                        value5->DeleteThis(value4);
-                    }
+                    value5->DeleteThis(value4);
                 }
             }
             (spLoadedTexture->uiFlags) &= -0x41;
-            goto tail_p2;
         }
     }
-    tail_p2:
     return &spLoadedTexture;
 }
 }   // namespace ns_BSLensFlareSpriteRenderData_GetLoadedTexture

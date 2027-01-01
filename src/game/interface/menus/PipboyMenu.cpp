@@ -1514,22 +1514,16 @@ extern GlobalState* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 bool PipboyMenu::ShouldProcessInput()
 {
     if (DisableInputCounter > 0)
-        goto fail;
+        return false;
 
     {
         GlobalState* g = BSTSingletonSDMBase_pinstanceS_PipboyManager;
         if (g->flag1c6 != 0)
-            goto fail;
-        if (g->flag1c7 != 0)
-            goto fail;
-        if (g->unk1a8 != 0)
-            goto fail;
+            return false;
+        if (g->flag1c7 != 0 || g->unk1a8 != 0) return false;
     }
 
     return true;
-
-fail:
-    return false;
 }
 }   // namespace ns_PipboyMenu_ShouldProcessInput
 

@@ -128,19 +128,17 @@ bool BSNavmeshGrid::IsTriangleInGridCell(unsigned short aiTriangle, unsigned int
     int iFound = -1;
     uint32_t iSize = pArray->size;
     uint32_t i = 0;
-    if (iSize == 0)
-        goto done;
-    __int64 byteOffset = 0;
-scan:
-    if (iFound != -1)
-        goto done;
-    if (*((unsigned short*)((char*)pArray->data + byteOffset)) == aiTriangle)
-        iFound = (int)i;
-    ++i;
-    byteOffset += 2;
-    if (i < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        __int64 byteOffset = 0;
+        do {
+            if (iFound != -1)
+                break;
+            if (*((unsigned short*)((char*)pArray->data + byteOffset)) == aiTriangle)
+                iFound = (int)i;
+            ++i;
+            byteOffset += 2;
+        } while (i < iSize);
+    }
     return iFound != -1;
 }
 }   // namespace ns_BSNavmeshGrid_IsTriangleInGridCell_2

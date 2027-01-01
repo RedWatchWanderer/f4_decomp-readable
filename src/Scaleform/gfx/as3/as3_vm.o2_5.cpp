@@ -3721,13 +3721,8 @@ bool Scaleform_GFx_AS3_Tracer_IsNumericType(NodeA* root, void* value)
     NodeE* e = static_cast<NodeE*>(c->unk28);
 
     if (value == e->unk200->unkC8)
-        goto found;
-    if (value == e->unk208->unkC8)
-        goto found;
-    if (value == e->unk1f8->unkC8)
-        goto found;
-    return false;
-found:
+        return true;
+    if (value != e->unk208->unkC8 && value != e->unk1f8->unkC8) return false;
     return true;
 }
 
@@ -3797,13 +3792,8 @@ struct VM
 bool VM::IsNumericType(uint64_t tr) const
 {
     if (tr == TraitsInt->value)
-        goto found;
-    if (tr == TraitsUint->value)
-        goto found;
-    if (tr == TraitsNumber->value)
-        goto found;
-    return false;
-found:
+        return true;
+    if (tr != TraitsUint->value && tr != TraitsNumber->value) return false;
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_InstanceTraits
@@ -7462,26 +7452,20 @@ bool Scaleform_GFx_AS3_IsXMLObject_Value(Value* v)
 {
     uint32_t code = v->Flags & 0x1f;
     if (code < 12 || code > 15)
-        goto fail;
+        return false;
 
     Inner* inner = (Inner*)v->unk10;
     if (inner == 0)
-        goto fail;
+        return false;
 
     Target* target = (Target*)inner->unk28;
 
-    if (target->kind != 0xd)
-        goto fail;
-
-    uint8_t bits = target->bitFlags;
-    bits >>= 5;
-    bits = (uint8_t)~bits;
-    if ((bits & 1) == 0)
-        goto fail;
-
-    return true;
-
-fail:
+    if (target->kind == 0xd) {
+        uint8_t bits = target->bitFlags;
+        bits >>= 5;
+        bits = (uint8_t)~bits;
+        if ((bits & 1) != 0) return true;
+    }
     return false;
 }
 }   // namespace ns_Scaleform_GFx_AS3_IsXMLObject_Value

@@ -7947,12 +7947,11 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Dictionary_GetDynamicProperty(Dictiona
         {
             if ((unsigned __int64)cur2->m0 != -2)
             {
-                goto L_32;
+                break;
             }
             cur = cur + 1;
             cur2 = (Object4*)((uint8_t*)cur2 + 0x50);
         } while (((unsigned __int64)(cur)) <= (unsigned __int64)value3);
-        L_32: ;
         value7 = sub;
     }
     Scaleform_GFx_AS3_Value_Assign_AS3_All(value, (uint8_t*)value7->m0 + (((((unsigned __int64)(unsigned int)ind) * 5) << 4) + 0x40), value3, sub);

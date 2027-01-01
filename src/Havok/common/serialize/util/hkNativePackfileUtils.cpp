@@ -189,23 +189,17 @@ void* hkPackfileHeader_getSectionHeader(void* header, void* arg, uint32_t zero);
 
 void* hkNativePackfileUtils_getContentsClassName(Header* packfileData, int dataSize)
 {
-    if (packfileData == 0)
-        goto fail;
-    if (dataSize < 0x40)
-        goto fail;
-    if (packfileData->magic0 != 0x57e0e057)
-        goto fail;
-    if (packfileData->magic1 != 0x10c0c010)
-        goto fail;
+    if (packfileData == 0 || dataSize < 0x40) return 0;
+    if (packfileData->magic0 != 0x57e0e057 || packfileData->magic1 != 0x10c0c010) return 0;
 
     {
         int count = packfileData->m_numSections;
         if (count <= 0)
-            goto fail;
+            return 0;
 
         int total = (count + 1) << 6;
         if (dataSize < total)
-            goto fail;
+            return 0;
 
         {
             uint8_t* base = (uint8_t*)hkPackfileHeader_getSectionHeader(packfileData, packfileData, 0);
@@ -213,14 +207,10 @@ void* hkNativePackfileUtils_getContentsClassName(Header* packfileData, int dataS
             int64_t index = packfileData->m_contentsClassNameSectionIndex;
             int64_t entryOffset = index << 6;
             int end = *(int*)(base + entryOffset + 0x14) + packfileData->m_contentsClassNameSectionOffset;
-            if (end > dataSize)
-                goto fail;
-
-            return (uint8_t*)packfileData + end;
+            if (end <= dataSize) return (uint8_t*)packfileData + end;
         }
     }
 
-fail:
     return 0;
 }
 }   // namespace ns_hkNativePackfileUtils_getContentsClassName

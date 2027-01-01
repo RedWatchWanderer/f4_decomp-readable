@@ -63,16 +63,10 @@ bool BSTextureDB_DBTraits_IsReleasable(void* __formal, NiPointer_NiTexture* arpT
 {
     if (BSTextureDB_bForceRelease == 0 && arpTexture->m_pObject != 0)
     {
-        if (arpTexture->m_pObject->m_uiRefCount == 1)
-        {
-            if (!(arpTexture->m_pObject->pRendererTexture != 0 && arpTexture->m_pObject->pRendererTexture->uiRefCount != 1))
-            {
-                goto L_40;
-            }
-        }
+        if (arpTexture->m_pObject->m_uiRefCount == 1 &&
+                !(arpTexture->m_pObject->pRendererTexture != 0 && arpTexture->m_pObject->pRendererTexture->uiRefCount != 1)) return true;
         return false;
     }
-    L_40: ;
     return true;
 }
 }   // namespace ns_BSTextureDB_DBTraits_IsReleasable

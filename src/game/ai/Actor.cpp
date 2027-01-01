@@ -7141,26 +7141,18 @@ bool Actor::IsJumping()
         bool bState = false;
         if (spactor->pCurrentProcess != 0)
         {
-            ControllerContext* pcon = AIProcess_GetCharController(spactor->pCurrentProcess);
-            if (pcon == 0)
-                goto L_false;
-            void* stateContext = &pcon->stateContext;
-            if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_IN_AIR)
-                goto L_true;
-            if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_JUMPING)
-                goto L_true;
-            if (hknpCharacterContext_getState(stateContext) != hknpCharacterState::HK_CHARACTER_USER_STATE_1)
-                goto L_false;
-            if (((ActorVTable*)*(void**)this)->check(this))
-                goto L_false;
+                ControllerContext* pcon = AIProcess_GetCharController(spactor->pCurrentProcess);
+                if (pcon == 0)
+                    goto L_false;
+                void* stateContext = &pcon->stateContext;
+                if (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_IN_AIR ||
+                        hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_JUMPING ||
+                        (hknpCharacterContext_getState(stateContext) == hknpCharacterState::HK_CHARACTER_USER_STATE_1 && !((ActorVTable*)*(void**)this)->check(this)))
+                {
+                    bState = true;
+                    goto L_after;
+                }
         }
-        else
-        {
-            goto L_false;
-        }
-    L_true:
-        bState = true;
-        goto L_after;
     L_false:
         bState = false;
     L_after:
@@ -20577,21 +20569,12 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         }
         unsigned int stateFlags = *(unsigned int*)((char*)self + 0x130);
         unsigned int ragdollState = (stateFlags >> 0x15) & 0xf;
-        if (ragdollState == 0)
-            goto doCall;
-        if (IsRagdollState(ragdollState))
-            goto doCall;
-        return 1;
-    doCall:
+        if (ragdollState != 0 && !IsRagdollState(ragdollState)) return 1;
         __int64 graphThis = self + 0x48;
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0)
-        {
-            if (bgraphWantsRagdoll != 0)
-                return 1;
-        }
+        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
         return 0;
     }
     return 1;

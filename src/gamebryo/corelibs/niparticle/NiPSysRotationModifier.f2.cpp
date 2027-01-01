@@ -120,9 +120,8 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
                 if (!(newVal <= maxSpeed))
                 {
                     *(int*)((uint8_t*)pfRotationAngles + floatOff) = (int)zero;
-                    goto Lnext;
                 }
-                if (!(newVal <= twoPi))
+                else if (!(newVal <= twoPi))
                 {
                     do
                     {
@@ -130,7 +129,6 @@ bool NiPSysRotationModifier_Update(__int64 self, float fTime, __int64 pkData, Ta
                     } while (newVal > twoPi);
                     *(float*)((uint8_t*)pfRotationAngles + floatOff) = newVal;
                 }
-            Lnext:
                 us = (unsigned short)(us + 1);
             } while (us < *(unsigned short *)&((fields::NiPSysData *)pkData)->m_usActive);
             *(float*)fTenPi = maxSpeed;

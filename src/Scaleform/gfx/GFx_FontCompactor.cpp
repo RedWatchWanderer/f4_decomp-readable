@@ -770,10 +770,7 @@ long long Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash(Scaleform_Has
     long long previous = hashValue;
     Node* node = &table->m_nodes[hashValue];
 
-    if (node->m_link == -2)
-        goto fail;
-    if (node->m_hash != hashValue)
-        goto fail;
+    if (node->m_link == -2 || node->m_hash != hashValue) return -1;
 
     for (;;)
     {
@@ -782,12 +779,11 @@ long long Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash(Scaleform_Has
 
         previous = node->m_link;
         if (previous == -1)
-            goto fail;
+            break;
 
         node = &table->m_nodes[previous];
     }
 
-fail:
     return -1;
 }
 }   // namespace ns_Scaleform_HashSetBase_findIndexCore_ushort_FixedSizeHash

@@ -3372,15 +3372,12 @@ void SkipArgumentSeparators(const char* apExpLine, uint32_t& auiLineOffset)
 bool CheckQuotes(const char* apExpLine, int auiLineOffset) {
     int count = 0;
     const char* p = apExpLine + (long long)auiLineOffset;
-    if (*(apExpLine + auiLineOffset) == count) goto fail;
-loop:
-    if (*p == '"') ++count;
-    ++p;
-    if (*p != 0) goto loop;
-    if (count < 2) goto fail;
-    if ((count & 1) != 0) goto fail;
-    return true;
-fail:
+    if (*(apExpLine + auiLineOffset) == count) return false;
+    do {
+        if (*p == '"') ++count;
+        ++p;
+    } while (*p != 0);
+    if (count >= 2 && (count & 1) == 0) return true;
     return false;
 }
 

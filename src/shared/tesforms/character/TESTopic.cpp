@@ -518,12 +518,11 @@ int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int ui4CC)
     const Rec* table = (const Rec*)pTopicSubtypeData_0_uiUniqueID;
     int esubtype = DST_COUNT;
     unsigned int i = 0;
-loop:
-    if (i >= 0x7d) goto done;
-    if (table[i].key == ui4CC) esubtype = (int)i;
-    ++i;
-    if (esubtype == DST_COUNT) goto loop;
-done:
+    do {
+        if (i >= 0x7d) break;
+        if (table[i].key == ui4CC) esubtype = (int)i;
+        ++i;
+    } while (esubtype == DST_COUNT);
     return esubtype;
 }
 

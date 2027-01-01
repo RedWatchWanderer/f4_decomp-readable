@@ -1326,31 +1326,27 @@ BSResource::ErrorCode BSFaceGenDB::FG::Demand(const char* apNameText,
     if (bCanWait)
     {
         err = RequestLocal(pDB, ctx.pName, ids[0], handle);
-        if (err != BSResource::EC_BUSY)
-            goto applyResult;
-
-        err = WaitLocal(handle);
+        if (err == BSResource::EC_BUSY)
+        {
+            err = WaitLocal(handle);
+        }
     }
     else
     {
         err = pDB->EntryDBBase.AcquireNow(ctx.pName, ids[1], handle);
     }
 
-applyResult:
     if (!err)
     {
         BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB(&arResult, &handle.pEntry->Data);
-        goto release;
     }
-    if (arResult.pPtr != NULL)
+    else if (arResult.pPtr != NULL)
     {
         BSFaceGenDB::FG::CoordData* pPtr = arResult.pPtr;
         arResult.pPtr = NULL;
         if (pPtr->DecRef() == 0)
             ReleaseData(pPtr);
     }
-
-release:
     if (handle.pEntry != NULL)
     {
         FaceGenEntryDB* pDB2 = QInstance();

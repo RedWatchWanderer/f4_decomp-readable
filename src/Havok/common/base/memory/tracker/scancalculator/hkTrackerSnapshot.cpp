@@ -386,26 +386,28 @@ template <>
 void hkAlgorithm::quickSortRecursive<hkDefaultMemoryTracker::ClassAlloc, CmpFn_t>(hkDefaultMemoryTracker::ClassAlloc* pArr, int d, int h, CmpFn_t cmpLess) {
     int i, j;
     __declspec(align(16)) hkDefaultMemoryTracker::ClassAlloc str;
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
-    do {
-        while (cmpLess(pArr[j], str)) { j++; }
-        while (cmpLess(str, pArr[i])) { i--; }
-        if (i >= j) {
-            if (i != j) {
-                hkDefaultMemoryTracker::ClassAlloc* pi = pArr + i;
-                hkDefaultMemoryTracker::ClassAlloc* pj = pArr + j;
-                __declspec(align(16)) hkDefaultMemoryTracker::ClassAlloc zal;
-                zal = *pi; *pi = *pj; *pj = zal;
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
+        do {
+            while (cmpLess(pArr[j], str)) { j++; }
+            while (cmpLess(str, pArr[i])) { i--; }
+            if (i >= j) {
+                if (i != j) {
+                    hkDefaultMemoryTracker::ClassAlloc* pi = pArr + i;
+                    hkDefaultMemoryTracker::ClassAlloc* pj = pArr + j;
+                    __declspec(align(16)) hkDefaultMemoryTracker::ClassAlloc zal;
+                    zal = *pi; *pi = *pj; *pj = zal;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
-    if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
-    if (j < h) { d = j; goto begin; }
+        } while (j <= i);
+        if (d < i) { quickSortRecursive(pArr, d, i, cmpLess); }
+        if (j >= h) break;
+        d = j;
+    }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkDefaultMemoryTracker
 

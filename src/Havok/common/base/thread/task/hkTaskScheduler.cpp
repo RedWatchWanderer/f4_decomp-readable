@@ -451,37 +451,36 @@ void quickSortRecursive<hkTaskScheduler::TaskDepth, CmpFn>(hkTaskScheduler::Task
     int i, j;
     __declspec(align(16)) hkTaskScheduler::TaskDepth str;
 
-begin:
-    i = h;
-    j = d;
+    for (;;) {
+        i = h;
+        j = d;
 
-    str = pArr[(d + h) >> 1];
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) {
-            j++;
-        }
-        while (cmpLess(str, pArr[i])) {
-            i--;
-        }
-        if (i >= j) {
-            if (i != j) {
-                hkTaskScheduler::TaskDepth zal;
-                zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
+        do {
+            while (cmpLess(pArr[j], str)) {
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+            while (cmpLess(str, pArr[i])) {
+                i--;
+            }
+            if (i >= j) {
+                if (i != j) {
+                    hkTaskScheduler::TaskDepth zal;
+                    zal = pArr[i];
+                    pArr[i] = pArr[j];
+                    pArr[j] = zal;
+                }
+                i--;
+                j++;
+            }
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 

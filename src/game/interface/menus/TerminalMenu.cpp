@@ -898,49 +898,48 @@ void TerminalMenu::SetBodyText() throw()
         if (item->conditions.IsTrue(TerminalMenuUtils_spTerminalRef.get(), pPlayer)) {
             text = BGSLocalizedString_QString(&item->text);
             if (text) {
-                if (*text)
-                    goto display;
+                if (*text) {
+                    DisplayString strdisplayText;
+                    strdisplayText.pString = 0;
+                    strdisplayText.sLen = strdisplayText.sMaxLen = 0;
+                    strdisplayText.Set(text, 0);
+                    {
+                        MemoryManager::AutoScrapBuffer buffer(size_t(strdisplayText.length()) + 1, 8);
+                        const char* in = strdisplayText.c_str();
+                        char* out = static_cast<char*>(buffer.pPtr);
+                        while (in && *in) {
+                            if (*in != '\r')
+                                *out++ = *in;
+                            ++in;
+                        }
+                        *out = 0;
+                        strdisplayText.Set(static_cast<char*>(buffer.pPtr), 0);
+                    }
+                    if (TerminalMenuUtils_spTerminalRef) {
+                        ExtraTextDisplayData* data = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->GetExtraList());
+                        if (data)
+                            data->ReplaceTagsInString(strdisplayText);
+                    }
+                    Scaleform::GFx::Value& element = gfxMenuElements[4];
+                    Scaleform::GFx::Value value;
+                    value.pObjectInterface = 0;
+                    value.Type = 2;
+                    value.mValue.boolean = true;
+                    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
+                    if (value.IsManagedValue())
+                        value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
+                    SetDisplayText(strdisplayText.c_str());
+                    char* allocation = strdisplayText.pString;
+                    if (allocation)
+                        MemoryManager::Instance().Deallocate(allocation, false);
+                    return;
+                }
                 break;
             }
         }
     }
     SetElementVisibility(TME_DISPLAY_TEXT, false);
     return;
-
-display:
-    DisplayString strdisplayText;
-    strdisplayText.pString = 0;
-    strdisplayText.sLen = strdisplayText.sMaxLen = 0;
-    strdisplayText.Set(text, 0);
-    {
-        MemoryManager::AutoScrapBuffer buffer(size_t(strdisplayText.length()) + 1, 8);
-        const char* in = strdisplayText.c_str();
-        char* out = static_cast<char*>(buffer.pPtr);
-        while (in && *in) {
-            if (*in != '\r')
-                *out++ = *in;
-            ++in;
-        }
-        *out = 0;
-        strdisplayText.Set(static_cast<char*>(buffer.pPtr), 0);
-    }
-    if (TerminalMenuUtils_spTerminalRef) {
-        ExtraTextDisplayData* data = ExtraDataList_GetTextData(TerminalMenuUtils_spTerminalRef->GetExtraList());
-        if (data)
-            data->ReplaceTagsInString(strdisplayText);
-    }
-    Scaleform::GFx::Value& element = gfxMenuElements[4];
-    Scaleform::GFx::Value value;
-    value.pObjectInterface = 0;
-    value.Type = 2;
-    value.mValue.boolean = true;
-    element.pObjectInterface->SetMember(element.mValue.object, "disableInput", value, (element.Type & 0x8f) == 10);
-    if (value.IsManagedValue())
-        value.pObjectInterface->ObjectRelease(&value, value.mValue.object);
-    SetDisplayText(strdisplayText.c_str());
-    char* allocation = strdisplayText.pString;
-    if (allocation)
-        MemoryManager::Instance().Deallocate(allocation, false);
 }
 }   // namespace ns_TerminalMenu_SetBodyText
 

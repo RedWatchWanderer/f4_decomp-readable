@@ -2300,31 +2300,31 @@ void BGSRangeFormationsSingleton_Revert(__int64 self)
     v1008 = (__int64)((__int64)(self));
     if (v1007 != (__int64)0) {
         v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 28));
-        if (v1009 == (unsigned int)0) goto LocalL;
-        v1010 = (__int64)(v1007 + (__int64)16);
-        v1011 = (unsigned int)((unsigned int)0);
-        do {
-            v1009 = (unsigned int)(v1009 - (unsigned int)1);
-            if ((__int64)*(__int64*)((char*)(v1010)) != v1011) {
-                v1012 = (__int64)(*(__int64*)((char*)(v1010) - 8));
-                if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                    v1013 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                    v1014 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                    MemoryManager_UpdateInitState((__int64)(v1014), (__int64)(v1013));
+        if (v1009 != (unsigned int)0) {
+            v1010 = (__int64)(v1007 + (__int64)16);
+            v1011 = (unsigned int)((unsigned int)0);
+            do {
+                v1009 = (unsigned int)(v1009 - (unsigned int)1);
+                if ((__int64)*(__int64*)((char*)(v1010)) != v1011) {
+                    v1012 = (__int64)(*(__int64*)((char*)(v1010) - 8));
+                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
+                        v1013 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                        v1014 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+                        MemoryManager_UpdateInitState((__int64)(v1014), (__int64)(v1013));
+                    }
+                    v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+                    v1029 = (unsigned int)((unsigned int)0);
+                    v1030 = (__int64)(v1012);
+                    MemoryManager_Deallocate((__int64)(v1028), (__int64)(v1030), (int)((int)(v1029)));
+                    *(__int64*)((char*)(v1010)) = (__int64)(v1011);
                 }
-                v1028 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                v1029 = (unsigned int)((unsigned int)0);
-                v1030 = (__int64)(v1012);
-                MemoryManager_Deallocate((__int64)(v1028), (__int64)(v1030), (int)((int)(v1029)));
-                *(__int64*)((char*)(v1010)) = (__int64)(v1011);
-            }
-            v1010 = (__int64)(v1010 + (__int64)24);
-        } while (v1009 != (unsigned int)0);
-        goto LocalL;
+                v1010 = (__int64)(v1010 + (__int64)24);
+            } while (v1009 != (unsigned int)0);
+        }
+    } else {
+        v1045 = (unsigned int)((unsigned int)0);
+        *(int*)((char*)((__int64)(self)) + 28) = (int)(v1045);
     }
-    v1045 = (unsigned int)((unsigned int)0);
-    *(int*)((char*)((__int64)(self)) + 28) = (int)(v1045);
-    LocalL:;
     v1046 = (unsigned int)(*(int*)((char*)(v1008) + 28));
     v1047 = (__int64)(v1008 + (__int64)72);
     v1048 = (__int64)((__int64)&v_lh0);
@@ -3634,17 +3634,16 @@ bool IsInArray_BGSProcedureRange(BSTArray_BSPointerHandle_Actor_BSUntypedPointer
     int found = -1;
     uint32_t i = 0;
     uint64_t idx = 0;
-    if (n == 0)
-        goto done;
-    do {
-        if (found != -1)
-            break;
-        if (arArray->pBuffer[idx] == static_cast<int>(arValue->iBits))
-            found = (int)i;
-        ++i;
-        ++idx;
-    } while (i < (uint32_t)n);
-done:
+    if (n != 0) {
+        do {
+            if (found != -1)
+                break;
+            if (arArray->pBuffer[idx] == static_cast<int>(arValue->iBits))
+                found = (int)i;
+            ++i;
+            ++idx;
+        } while (i < (uint32_t)n);
+    }
     return found != -1;
 }
 }   // namespace ns_IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_BGSProcedureRange

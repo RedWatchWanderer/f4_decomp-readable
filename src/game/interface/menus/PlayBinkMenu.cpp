@@ -210,10 +210,12 @@ bool GetSuffixForLanguage(int aLanguage, void* aSuffix)
     bool ret_p2;
     if (Cond_2(aLanguage))
     {
-        Help_5(aSuffix, aLanguage, ret_p2); goto exit_p2;
+        Help_5(aSuffix, aLanguage, ret_p2);
     }
-    ret_p2 = false;
-    exit_p2:
+    else
+    {
+        ret_p2 = false;
+    }
     return ret_p2;
 }
 }   // namespace ns_GetSuffixForLanguage

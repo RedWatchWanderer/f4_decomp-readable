@@ -179,7 +179,7 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
         {
             if (!(apFilenameList->m0->m_pkNext != 0 || apFilenameList->m0->m_item != 0))
             {
-                goto L_c4;
+                break;
             }
             pfilename = apFilenameList->m0->m_item;
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -209,7 +209,6 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
             value12 = apFilenameList->m0;
             apFilenameList->m0->m_item = 0;
         } while (1);
-        L_c4: ;
         value17 = apFilenameList->m0;
         if (apFilenameList->m0 != 0)
         {

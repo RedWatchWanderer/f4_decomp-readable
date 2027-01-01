@@ -1232,19 +1232,7 @@ struct BSShaderAccumulator
 // src: PC_PDB_2019 0x14282da60
 bool BSShaderAccumulator::RegisterObject_VatsQuery(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    if (apGeometry != nullptr)
-    {
-        if (apGeometry->vptr->GetRenderPass(apGeometry) != nullptr)
-        {
-            goto registerPass;
-        }
-    }
-    if ((apShaderProp->ulFlags & 0x0800000000000000ull) <= 0)
-    {
-        return true;
-    }
-
-registerPass:
+    if ((apGeometry == nullptr || apGeometry->vptr->GetRenderPass(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
     BSRenderPass* ppass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
     if (ppass == nullptr || ppass->uiPassEnum == -1)
     {

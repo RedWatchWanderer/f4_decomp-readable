@@ -353,19 +353,19 @@ void TES::InitGridCells(const NiPoint3& arPos, bool abFullreload)
         float fx = arPos.x;
         float integral = (float)(int)fx;
         float frac = fx - integral;
-        if (frac >= zero)
-            goto keepX;
-        integral -= one;
-    keepX:
+        if (!(frac >= zero))
+        {
+            integral -= one;
+        }
         iCurrentGridX = (int)integral >> 12;
 
         float fy = arPos.y;
         float integralY = (float)(int)fy;
         float fracY = fy - integralY;
-        if (fracY >= zero)
-            goto keepY;
-        integralY -= one;
-    keepY:
+        if (!(fracY >= zero))
+        {
+            integralY -= one;
+        }
         gridY = (int)integralY >> 12;
     }
 
@@ -388,13 +388,10 @@ void TES::InitGridCells(const NiPoint3& arPos, bool abFullreload)
     if (pWorldSpace)
     {
         TESObjectCELL* pskycell = TESWorldSpace_GetSkyCell(pWorldSpace);
-        if (pskycell)
+        if (pskycell && ((unsigned char*)pskycell)[0x44] != 8)
         {
-            if (((unsigned char*)pskycell)[0x44] != 8)
-            {
-                TESObjectCELL_AttachToWorld(pskycell, pObjRoot);
-                TESObjectCELL_AttachModels(pskycell, false);
-            }
+            TESObjectCELL_AttachToWorld(pskycell, pObjRoot);
+            TESObjectCELL_AttachModels(pskycell, false);
         }
     }
 }

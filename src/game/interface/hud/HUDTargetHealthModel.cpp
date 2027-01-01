@@ -518,7 +518,8 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
             {
                 value5 = apArg1->vatsTargetCleared;
                 unsigned char value6;
-                if ((apArg1->vatsTargetCleared->Functor___this->eCurrentTargetType == 0 && BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->vatsTargetCleared->Functor_copyVatsEvent)->EventReceived != 0) && BSTCachedCalculation_lambda_ab606b13_operator_call(value5->Functor_copyVatsEvent)->OptionalValue_hasValue == 0)
+                if ((apArg1->vatsTargetCleared->Functor___this->eCurrentTargetType == 0 && BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->vatsTargetCleared->Functor_copyVatsEvent)->EventReceived != 0) &&
+                        BSTCachedCalculation_lambda_ab606b13_operator_call(value5->Functor_copyVatsEvent)->OptionalValue_hasValue == 0)
                 {
                     value6 = 1;
                 }
@@ -535,12 +536,11 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
             }
             if (!(value7->AlignedBuffer != 0 || apArg1->__this->eCurrentTargetType == 2))
             {
-                goto L_b9;
+                return false;
             }
         }
         return true;
     }
-    L_b9: ;
     return false;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_165293f3_operator_call
@@ -1247,29 +1247,26 @@ bool HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(OwnerObject* pOwner)
         if (!pFirst->hasValue)
             pFirst->hasValue = 1;
     }
-    if (!pFirst->AlignedBuffer)
-        goto fail;
-
-    LazySecond* pSecond = pOwner->targetIsEssentialDown;
-    if (!pSecond->hasValue)
+    if (pFirst->AlignedBuffer)
     {
-        InnerRecord* pInner = pSecond->Functor;
-        if (!pInner->hasValue)
-        {
-            pInner->m_pValue = GetAsActor_TESForm(*BSTCachedCalculation_lambda_ba986178_operator_call(pInner->Functor));
-            if (!pInner->hasValue)
-                pInner->hasValue = 1;
-        }
-
-        FlaggedObject* pValue = (FlaggedObject*)pInner->m_pValue;
-        pSecond->AlignedBuffer = (pValue->m_uiFlags & 0x1E0000) == 0xE0000;
+        LazySecond* pSecond = pOwner->targetIsEssentialDown;
         if (!pSecond->hasValue)
-            pSecond->hasValue = 1;
+        {
+            InnerRecord* pInner = pSecond->Functor;
+            if (!pInner->hasValue)
+            {
+                pInner->m_pValue = GetAsActor_TESForm(*BSTCachedCalculation_lambda_ba986178_operator_call(pInner->Functor));
+                if (!pInner->hasValue)
+                    pInner->hasValue = 1;
+            }
+
+            FlaggedObject* pValue = (FlaggedObject*)pInner->m_pValue;
+            pSecond->AlignedBuffer = (pValue->m_uiFlags & 0x1E0000) == 0xE0000;
+            if (!pSecond->hasValue)
+                pSecond->hasValue = 1;
+        }
+        if (pSecond->AlignedBuffer) return true;
     }
-    if (!pSecond->AlignedBuffer)
-        goto fail;
-    return true;
-fail:
     return false;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_1dcd6e1e_operator_call
@@ -1315,32 +1312,24 @@ extern "C" bool HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(void* source)
 // src: PC_PDB_2019 0x140adb250
 bool lambda_0decbe5db9670466415220d42eed41b6_operator(LambdaContext* self)
 {
-    if (BSTCachedCalculation_lambda_c5b5acc7_operator_call(self->copyActivateEvent)->data.OptionalValue_hasValue == 0)
-        goto fail;
-
-    if (*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget) == nullptr)
-        goto fail;
+    if (BSTCachedCalculation_lambda_c5b5acc7_operator_call(self->copyActivateEvent)->data.OptionalValue_hasValue == 0 ||
+            *(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget) == nullptr) return false;
 
     TargetNode* node = (TargetNode*)*(void**)BSTCachedCalculation_lambda_ba986178_operator_call(self->spActivateTarget);
     TargetNode* matched = node->kind == 0x41 ? node : nullptr;
-    if (matched == nullptr)
-        goto fail;
-
-    TargetCache* cache = self->cache;
-    if (cache->hasValue == 0)
+    if (matched != nullptr)
     {
-        bool result = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&cache->source);
-        cache->AlignedBuffer = result;
+        TargetCache* cache = self->cache;
         if (cache->hasValue == 0)
-            cache->hasValue = 1;
+        {
+            bool result = HUDTargetHealthModel_lambda_1dcd6e1e_operator_call(&cache->source);
+            cache->AlignedBuffer = result;
+            if (cache->hasValue == 0)
+                cache->hasValue = 1;
+        }
+
+        if (cache->AlignedBuffer != 0) return true;
     }
-
-    if (cache->AlignedBuffer == 0)
-        goto fail;
-
-    return true;
-
-fail:
     return false;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_0decbe5d_operator_call
@@ -2566,10 +2555,9 @@ bool CheckCachedNode(OwnerObject* self)
         bool ok;
         if (node->pTemplateScene) {
             ok = BGSScene_QPlayerDialogueScene(node->pTemplateScene);
-            goto done;
+        } else {
+            ok = (node->uiFlags >> 5) & 1;
         }
-        ok = (node->uiFlags >> 5) & 1;
-done:
         if (!ok)
             goto fail;
     }
@@ -5704,27 +5692,25 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_bc;
-            }
-            value8 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value7 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value8 = (Object5*)value7;
-            }
-            apArg1->m0 = (Object5*)tmp;
-            if (value8 == 0)
-            {
-                goto L_bc;
-            }
-            sub = (NiRefObject*)&value8->m20;
-            result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (((result3) & 0x3ff) == 0)
-            {
-                result4 = sub->DeleteThis();
+                value8 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value7 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value8 = (Object5*)value7;
+                }
+                apArg1->m0 = (Object5*)tmp;
+                if (value8 != 0)
+                {
+                    sub = (NiRefObject*)&value8->m20;
+                    result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+                    if (((result3) & 0x3ff) == 0)
+                    {
+                        result4 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -5737,7 +5723,6 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
             apArg1->m0 = (Object5*)tmp;
             apArg1->m8 = 1;
         }
-        L_bc: ;
         value15 = -1;
         if (tmp != 0)
         {
@@ -6046,27 +6031,25 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_b4;
-            }
-            value7 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value6 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value7 = (Object5*)value6;
-            }
-            apArg1->m0 = (Object5*)tmp;
-            if (value7 == 0)
-            {
-                goto L_b4;
-            }
-            sub = (NiRefObject*)&value7->m20;
-            result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (((result3) & 0x3ff) == 0)
-            {
-                result4 = sub->DeleteThis();
+                value7 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value6 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value7 = (Object5*)value6;
+                }
+                apArg1->m0 = (Object5*)tmp;
+                if (value7 != 0)
+                {
+                    sub = (NiRefObject*)&value7->m20;
+                    result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+                    if (((result3) & 0x3ff) == 0)
+                    {
+                        result4 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -6079,7 +6062,6 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
             apArg1->m0 = (Object5*)tmp;
             apArg1->m8 = 1;
         }
-        L_b4: ;
         value14 = -1;
         if (tmp != 0)
         {
@@ -6232,27 +6214,25 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
         result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_b4;
-            }
-            value7 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value6 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value7 = (Object5*)value6;
-            }
-            apArg1->m0 = (Object5*)tmp;
-            if (value7 == 0)
-            {
-                goto L_b4;
-            }
-            sub = (NiRefObject*)&value7->m20;
-            result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (((result3) & 0x3ff) == 0)
-            {
-                result4 = sub->DeleteThis();
+                value7 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value6 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value7 = (Object5*)value6;
+                }
+                apArg1->m0 = (Object5*)tmp;
+                if (value7 != 0)
+                {
+                    sub = (NiRefObject*)&value7->m20;
+                    result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+                    if (((result3) & 0x3ff) == 0)
+                    {
+                        result4 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -6265,7 +6245,6 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
             apArg1->m0 = (Object5*)tmp;
             apArg1->m8 = 1;
         }
-        L_b4: ;
         value14 = -1;
         if (tmp != 0)
         {
@@ -6400,27 +6379,25 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
         result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value, &tmp);
         if (apArg1->m8 != 0)
         {
-            if (apArg1->m0 == (void*)tmp)
+            if (apArg1->m0 != (void*)tmp)
             {
-                goto L_9b;
-            }
-            value4 = apArg1->m0;
-            if (tmp != 0)
-            {
-                value3 = apArg1->m0;
-                _InterlockedIncrement((long*)&tmp->m28);
-                value4 = (Object4*)value3;
-            }
-            apArg1->m0 = (Object4*)tmp;
-            if (value4 == 0)
-            {
-                goto L_9b;
-            }
-            sub = (NiRefObject*)&value4->m20;
-            result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result2 - 1) & 0x3ff) == 0)
-            {
-                result3 = sub->DeleteThis();
+                value4 = apArg1->m0;
+                if (tmp != 0)
+                {
+                    value3 = apArg1->m0;
+                    _InterlockedIncrement((long*)&tmp->m28);
+                    value4 = (Object4*)value3;
+                }
+                apArg1->m0 = (Object4*)tmp;
+                if (value4 != 0)
+                {
+                    sub = (NiRefObject*)&value4->m20;
+                    result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                    if (((result2 - 1) & 0x3ff) == 0)
+                    {
+                        result3 = sub->DeleteThis();
+                    }
+                }
             }
         }
         else
@@ -6433,7 +6410,6 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
             apArg1->m0 = (Object4*)tmp;
             apArg1->m8 = 1;
         }
-        L_9b: ;
         if (tmp != 0)
         {
             sub2 = (Object6*)&tmp->m20;

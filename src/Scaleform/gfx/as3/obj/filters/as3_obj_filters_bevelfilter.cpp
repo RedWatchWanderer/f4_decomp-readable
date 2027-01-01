@@ -15397,14 +15397,11 @@ void DisplacementMapFilter::Scaleform_GFx_AS3_Instances_fl_filters_DisplacementM
     if (old) {
         if ((uintptr_t)old & 1) {
             *result = (BitmapData*)((uintptr_t)old - 1);
-            goto assign;
-        }
-        if (old->RefCount & 0x3FFFFF) {
+        } else if (old->RefCount & 0x3FFFFF) {
             old->RefCount = old->RefCount - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(old);
         }
     }
-assign:
     *result = MapBitmap;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_mapBitmapGet_SPtr

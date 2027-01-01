@@ -37,18 +37,16 @@ struct State
 int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 {
     void* a = *(void**)InterfaceStrings_QLoadingMenu();
-    if (arEvent->MenuName == a)
-        goto matched;
-
-    void* b = *(void**)InterfaceStrings_QConsole();
-    if (arEvent->MenuName == b)
-        goto matched;
-
-    void* c = *(void**)InterfaceStrings_QMainMenu();
-    if (arEvent->MenuName != c)
-        return Continue;
-
-matched:
+    if (arEvent->MenuName != a)
+    {
+        void* b = *(void**)InterfaceStrings_QConsole();
+        if (arEvent->MenuName != b)
+        {
+            void* c = *(void**)InterfaceStrings_QMainMenu();
+            if (arEvent->MenuName != c)
+                return Continue;
+        }
+    }
     if (arEvent->bOpening != 0)
     {
         ++state->counter;
@@ -241,23 +239,18 @@ extern "C" bool BSInputEnableManager_UserEventEnabled(void* a1, int a2);
 // src: reasoned name
 bool BSIdleInputWatcher::ShouldCheckForIdleness()
 {
-    if (byDisableCount != 0)
-        goto fail;
+    if (byDisableCount == 0) {
+        {
+            Sub* p = (Sub*)pMoviePlayer->m_p18;
+            bool v = false;
+            if (p != NULL)
+                v = p->m_i30 != 0;
+            if (v)
+                return false;
+        }
 
-    {
-        Sub* p = (Sub*)pMoviePlayer->m_p18;
-        bool v = false;
-        if (p != NULL)
-            v = p->m_i30 != 0;
-        if (v)
-            goto fail;
+        if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3)) return true;
     }
-
-    if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3))
-        goto fail;
-
-    return true;
-fail:
     return false;
 }
 

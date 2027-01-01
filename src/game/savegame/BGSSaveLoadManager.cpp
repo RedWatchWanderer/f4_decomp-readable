@@ -3043,7 +3043,7 @@ void BGSSaveLoadManager::StartLoadGame()
         result20 = BSPathManager_QIdle(BSPathManager_QInstance_instance);
         if (result20 != 0)
         {
-            goto L_1c1;
+            break;
         }
         if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
         {
@@ -3055,7 +3055,6 @@ void BGSSaveLoadManager::StartLoadGame()
         result24 = NavMeshObstacleManager_Update(BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager);
         result25 = DynamicNavmesh_Update(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh);
     } while (1);
-    L_1c1: ;
     if ((BSPathManager_QInstance_local_static_guard & 1) == 0)
     {
         BSPathManager_QInstance_local_static_guard = BSPathManager_QInstance_local_static_guard | 1;

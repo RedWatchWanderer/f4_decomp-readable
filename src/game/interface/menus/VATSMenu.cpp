@@ -7716,20 +7716,18 @@ bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor(VatsTargetAr
 
     (void)arFunctor;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
-        *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
+                *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor

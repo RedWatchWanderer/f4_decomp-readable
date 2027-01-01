@@ -910,13 +910,13 @@ unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
     unsigned int level = 0;
     unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
-loop:
-    if (level != 0) return level;
-    IntelligenceThreshold* p = *entry;
-    if (auiIntelligenceValue >= p->threshold) level = i;
-    --entry;
-    --i;
-    if (i != 0) goto loop;
+    do {
+        if (level != 0) return level;
+        IntelligenceThreshold* p = *entry;
+        if (auiIntelligenceValue >= p->threshold) level = i;
+        --entry;
+        --i;
+    } while (i != 0);
     return level;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel

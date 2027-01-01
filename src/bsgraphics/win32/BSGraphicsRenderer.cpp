@@ -23900,12 +23900,9 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
     void* pallocPage;
     if (arPool->TotalFreeBlocks != 0) {
         pallocPage = arPool->pCurrAlloc;
-        if (pallocPage != nullptr) {
-            if (static_cast<Node*>(pallocPage)->unk1a != 0) {
-                goto done;
-            }
+        if (pallocPage == nullptr || static_cast<Node*>(pallocPage)->unk1a == 0) {
+            pallocPage = arPool->pPageList;
         }
-        pallocPage = arPool->pPageList;
     } else {
         if (MemoryManager_Instance_uiinitFence != 2U) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -23914,7 +23911,6 @@ extern "C" void* BSSmallBlockAllocatorUtil_ExternalAllocHelper_ExternalAlloc_BSG
         pallocPage = static_cast<uint8_t*>(mem) + 0x1fe0;
         BSSmallBlockAllocatorUtil_Pool_AddPageExternal(arPool, pallocPage);
     }
-done:
     if (pallocPage != nullptr) {
         return BSSmallBlockAllocatorUtil_Pool_AllocateFromPage(arPool, pallocPage);
     }

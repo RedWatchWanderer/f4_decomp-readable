@@ -1445,34 +1445,25 @@ struct BSTArray_TESBoundObject_ptr {
 extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(const TESBoundObject* apObj, BSTArray_TESBoundObject_ptr* arUpdateItemsA, bool aShouldUpdateWeapons, bool aShouldUpdateArmor)
 {
     uint32_t idx = 0xFFFFFFFF;
-    if (apObj != nullptr) {
-        if (aShouldUpdateWeapons && apObj->cFormType == WEAP_ID) {
-            goto skip;
-        }
-        if (aShouldUpdateArmor && apObj->cFormType == ARMO_ID) {
-            goto skip;
-        }
-        {
-            uint32_t n = arUpdateItemsA->iSize;
-            idx = 0xFFFFFFFF;
-            uint32_t i = 0;
-            if (n != 0) {
-                uint64_t off = 0;
-                do {
-                    if (idx != 0xFFFFFFFF) {
-                        break;
-                    }
-                    void** data = arUpdateItemsA->pBuffer;
-                    if (*(void**)((uint8_t*)data + off) == apObj) {
-                        idx = i;
-                    }
-                    ++i;
-                    off += 8;
-                } while (i < n);
-            }
+    if (apObj != nullptr && (!aShouldUpdateWeapons || apObj->cFormType != WEAP_ID) && (!aShouldUpdateArmor || apObj->cFormType != ARMO_ID)) {
+        uint32_t n = arUpdateItemsA->iSize;
+        idx = 0xFFFFFFFF;
+        uint32_t i = 0;
+        if (n != 0) {
+            uint64_t off = 0;
+            do {
+                if (idx != 0xFFFFFFFF) {
+                    break;
+                }
+                void** data = arUpdateItemsA->pBuffer;
+                if (*(void**)((uint8_t*)data + off) == apObj) {
+                    idx = i;
+                }
+                ++i;
+                off += 8;
+            } while (i < n);
         }
     }
-skip:
     {
         uint32_t n = arUpdateItemsA->iSize;
         uint32_t idx2 = 0xFFFFFFFF;
@@ -2250,13 +2241,12 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
             {
                 BGSBipedObjectForm* bipedModel = reinterpret_cast<BGSBipedObjectForm*>(&pobj->bipedModel);
                 if (bipedModel->FillsBipedSlot(n) != 0)
-                    goto foundSlot;
+                {
+                    InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(n) + 0x16) * 8, &arEntry);
+                    break;
+                }
                 ++n;
             } while (n < 0x20);
-            break;
-
-        foundSlot:
-            InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(n) + 0x16) * 8, &arEntry);
             break;
         }
         }

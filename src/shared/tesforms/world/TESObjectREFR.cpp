@@ -6104,7 +6104,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
         {
             if (!(cur2->m_pkNext != 0 || cur2->m_item != 0))
             {
-                goto L_154;
+                return;
             }
             tmp2 = 0;
             result10 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(cur2, &tmp2);
@@ -6137,7 +6137,6 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
         } while (cur2 != 0);
         value34 = cur2;
     }
-    L_154: ;
 }
 }   // namespace ns_TESObjectREFR_RemoveParentsFromPersistentChildren
 
@@ -11496,17 +11495,16 @@ void TESObjectREFR::AddLight()
     if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
         return;
 
-    if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) == nullptr)
-        goto generate;
-    if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) == nullptr)
-        return;
-    BSSimpleList_TESObjectREFR_ptr* refs = ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100));
-    if (refs->m_pkNext != nullptr)
-        return;
-    if (refs->m_item != nullptr)
-        return;
-
-generate:
+    if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)
+    {
+        if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) == nullptr)
+            return;
+        BSSimpleList_TESObjectREFR_ptr* refs = ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100));
+        if (refs->m_pkNext != nullptr)
+            return;
+        if (refs->m_item != nullptr)
+            return;
+    }
     NiAVObject* lightNode = self->vtbl->getNode(self);
     NiPointer_BSLight* lightPtr = nullptr;
     float brightness = 0.0f;

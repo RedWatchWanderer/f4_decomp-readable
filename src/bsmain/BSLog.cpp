@@ -492,22 +492,22 @@ void LogWriteThread::RemoveLog(BSLog* apLog)
                 found = i;
             ++i;
         } while (i < iSize);
-        if (found == 0xFFFFFFFFu)
-            goto unlock;
-        if (iSize == 1)
+        if (found != 0xFFFFFFFFu)
         {
-            if (kLogs.data != nullptr)
-                kLogs.size = 0;
-        }
-        else
-        {
-            BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
-                          iSize - found - 1u, sizeof(BSLog*));
-            --kLogs.size;
+            if (iSize == 1)
+            {
+                if (kLogs.data != nullptr)
+                    kLogs.size = 0;
+            }
+            else
+            {
+                BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
+                              iSize - found - 1u, sizeof(BSLog*));
+                --kLogs.size;
+            }
         }
     }
 
-unlock:
     if (pLock != nullptr)
     {
         uint32_t uiLockCount = pLock->lockCount;

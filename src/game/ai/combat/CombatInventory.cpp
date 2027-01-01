@@ -1715,42 +1715,37 @@ float CombatInventory_CalculateCurrentEquipmentScore(const CombatInventory* targ
 {
     float fscore = -1.0f;
 
-    if (!CombatInventory_IsItemValid((ObjectA*)target, (ObjectB*)apItem))
-        goto done;
-
-    uint32_t mask = 1u << ((apItem->Flags >> 4) & 0xf);
-    if ((target->uiItemRestrictions & mask) > 0)
-        goto done;
-
-    if (!CombatInventory_CheckMinimumRange((ObjectA*)target, (ObjectB*)apItem))
-        goto done;
-
-    fscore = apItem->fScore;
-
-    bool bequipped = (target->EquippedItemArray_iSize == 0) || CombatInventory_IsItemEquipped_CombatInventoryItem((ObjectA*)target, (ObjectB*)apItem);
-
-    float v = apItem->GetEquipRange();
-    float fmaxRange = v + target->fActorExtents;
-
-    float fmodifiedMaxRange = (bequipped ? fCombatInventoryMaxRangeEquippedBonus_uValue_str : 0.0f) + fmaxRange;
-    if (target->fEffectiveDistanceMin > fmodifiedMaxRange)
+    if (CombatInventory_IsItemValid((ObjectA*)target, (ObjectB*)apItem))
     {
-        fscore *= (fCombatInventoryMaxRangeScoreMult_uValue_str * fmaxRange) / target->fEffectiveDistanceMin;
-    }
-    else
-    {
-        float v2 = apItem->GetMinRange();
-        if (v2 > 0.0f)
+        uint32_t mask = 1u << ((apItem->Flags >> 4) & 0xf);
+        if (!((target->uiItemRestrictions & mask) > 0) && CombatInventory_CheckMinimumRange((ObjectA*)target, (ObjectB*)apItem))
         {
-            float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;
-            if (t > target->fEffectiveDistanceMax)
-                fscore *= fCombatInventoryMinRangeScoreMult_uValue_str;
+            fscore = apItem->fScore;
+
+            bool bequipped = (target->EquippedItemArray_iSize == 0) || CombatInventory_IsItemEquipped_CombatInventoryItem((ObjectA*)target, (ObjectB*)apItem);
+
+            float v = apItem->GetEquipRange();
+            float fmaxRange = v + target->fActorExtents;
+
+            float fmodifiedMaxRange = (bequipped ? fCombatInventoryMaxRangeEquippedBonus_uValue_str : 0.0f) + fmaxRange;
+            if (target->fEffectiveDistanceMin > fmodifiedMaxRange)
+            {
+                fscore *= (fCombatInventoryMaxRangeScoreMult_uValue_str * fmaxRange) / target->fEffectiveDistanceMin;
+            }
+            else
+            {
+                float v2 = apItem->GetMinRange();
+                if (v2 > 0.0f)
+                {
+                    float t = (bequipped ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;
+                    if (t > target->fEffectiveDistanceMax)
+                        fscore *= fCombatInventoryMinRangeScoreMult_uValue_str;
+                }
+            }
+
+            fscore += (bequipped ? fCombatInventoryEquippedScoreBonus_uValue_str : 0.0f);
         }
     }
-
-    fscore += (bequipped ? fCombatInventoryEquippedScoreBonus_uValue_str : 0.0f);
-
-done:
     return fscore;
 }
 }   // namespace ns_CombatInventory_CalculateCurrentEquipmentScore

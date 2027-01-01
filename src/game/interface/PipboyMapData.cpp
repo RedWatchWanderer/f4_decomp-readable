@@ -1180,21 +1180,17 @@ BSEventNotifyControl PipboyMapData::PipboyMapData_ProcessEvent_LocationMarkerArr
         Entry* cursor = entries;
         if (cursor != 0) {
             uint32_t count = capacity;
-            if (count == 0)
-                goto done;
-            do {
+            while (count != 0) {
                 --count;
                 if (cursor->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_MapMarkerData(cursor->handle, cursor->marker);
                     cursor->next = 0;
                 }
                 ++cursor;
-            } while (count != 0);
-            goto done;
+            }
+        } else {
+            capacity = 0;
         }
-        capacity = 0;
-
-    done:
         uint32_t value = capacity;
         pPendingRegistersA_iSize = value;
         freeIndex = value;

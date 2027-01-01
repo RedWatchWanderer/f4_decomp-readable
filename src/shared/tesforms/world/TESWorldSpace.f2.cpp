@@ -185,16 +185,8 @@ struct TESWorldSpace_GetHideMapMarkers_Struct {
 
 extern "C" bool TESWorldSpace_GetHideMapMarkers(TESWorldSpace_GetHideMapMarkers_Struct* self)
 {
-    if (self->WorldMapOffsetData_fMapOffsetX != 0.0f)
-        goto fail;
-    if (self->WorldMapOffsetData_fMapOffsetY != 0.0f)
-        goto fail;
-    if (self->WorldMapOffsetData_fMapOffsetZ != 0.0f)
-        goto fail;
-    if (self->WorldMapOffsetData_fMapScale != -1.0f)
-        goto fail;
-    return true;
-fail:
+    if (self->WorldMapOffsetData_fMapOffsetX != 0.0f || self->WorldMapOffsetData_fMapOffsetY != 0.0f) return false;
+    if (self->WorldMapOffsetData_fMapOffsetZ == 0.0f && self->WorldMapOffsetData_fMapScale == -1.0f) return true;
     return false;
 }
 

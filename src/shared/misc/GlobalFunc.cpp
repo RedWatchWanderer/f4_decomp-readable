@@ -1923,24 +1923,15 @@ NiAVObject* RecurseAndGetGeometryByIndexInSceneGraph(NiAVObject* apRoot, int* ar
 {
     if (!apRoot)
         return 0;
-    if (apRoot->IsTriShape()) {
-        if (abIgnoreDecals) {
-            if (!BSFixedString_QString(&apRoot->m_kName) || strncmp(BSFixedString_QString(&apRoot->m_kName), "Decal", 5) == 0)
-                goto children;
+    if (apRoot->IsTriShape() &&
+            (!abIgnoreDecals || (BSFixedString_QString(&apRoot->m_kName) && strncmp(BSFixedString_QString(&apRoot->m_kName), "Decal", 5) != 0))) {
+        if ((!abIgnoreSkinnedDecals || (BSFixedString_QString(&apRoot->m_kName) && strncmp(BSFixedString_QString(&apRoot->m_kName), "Skinned Decal", 13) != 0)) &&
+                (!abRestrictToBlocks || strncmp(BSFixedString_QString(&apRoot->m_kName), "Block (", 7) == 0)) {
+            if (*ariIndex == 0)
+                return apRoot;
+            --*ariIndex;
         }
-        if (abIgnoreSkinnedDecals) {
-            if (!BSFixedString_QString(&apRoot->m_kName) || strncmp(BSFixedString_QString(&apRoot->m_kName), "Skinned Decal", 13) == 0)
-                goto children;
-        }
-        if (abRestrictToBlocks) {
-            if (strncmp(BSFixedString_QString(&apRoot->m_kName), "Block (", 7) != 0)
-                goto children;
-        }
-        if (*ariIndex == 0)
-            return apRoot;
-        --*ariIndex;
     }
-children:
     NiNode* pnode = apRoot->IsNode();
     if (pnode) {
         for (unsigned i = 0; i < pnode->m_kChildren_m_usSize; ++i) {

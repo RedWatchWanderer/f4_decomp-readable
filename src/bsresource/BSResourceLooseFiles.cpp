@@ -1173,28 +1173,26 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
             if (t9 != 0) {
                 v1057 = *(unsigned char*)((char*)&bcompleted + 332);
                 v1058 = *(unsigned char*)((char*)&bcompleted + 333);
-                if (v1057 == str_empty_2[0] && v1058 == pcReplaceWith_part[0]) goto LCopy;
-                if (v1057 == str_empty_31[0] && v1058 == op_part[0]) {
-                    if (memcmp((const char*)&bcompleted + 334, op_part_2, 1) == 0) goto LCopy;
+                if ((v1057 != str_empty_2[0] || v1058 != pcReplaceWith_part[0]) &&
+                        (v1057 != str_empty_31[0] || v1058 != op_part[0] || memcmp((const char*)&bcompleted + 334, op_part_2, 1) != 0)) {
+                    uiappend = strlen((const char*)((char*)&bcompleted + 332));
+                    ++uiappend;
+                    v1062 = v1005;
+                    v1064 = v1009;
+                    v1065 = v1062 - v1009;
+                    v1067 = v1065 + 260;
+                    strcpy_s((char*)v1064, (size_t)v1067, (const char*)((char*)&bcompleted + 332));
+                    strcat_s((char*)v1009, (size_t)(uiappend + 1), (const char*)cSep);
+                    v1097 = arLocation;
+                    v1098 = apBarePath;
+                    v1099 = (__int64)uiappend + v1009;
+                    v1100 = v1008;
+                    v1101 = v1005;
+                    BSResource_TraversePath(v1101, v1098, v1099, v1100, v1097);
+                    v1053 = arLocation;
+                    goto LType;
                 }
-                uiappend = strlen((const char*)((char*)&bcompleted + 332));
-                ++uiappend;
-                v1062 = v1005;
-                v1064 = v1009;
-                v1065 = v1062 - v1009;
-                v1067 = v1065 + 260;
-                strcpy_s((char*)v1064, (size_t)v1067, (const char*)((char*)&bcompleted + 332));
-                strcat_s((char*)v1009, (size_t)(uiappend + 1), (const char*)cSep);
-                v1097 = arLocation;
-                v1098 = apBarePath;
-                v1099 = (__int64)uiappend + v1009;
-                v1100 = v1008;
-                v1101 = v1005;
-                BSResource_TraversePath(v1101, v1098, v1099, v1100, v1097);
-                v1053 = arLocation;
-                goto LType;
             }
-            LCopy:;
             t28 = v1054 & 672u;
             if (t28 != 0) {
                 v1115 = v1005;

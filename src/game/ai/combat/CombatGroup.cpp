@@ -2814,19 +2814,14 @@ bool CombatGroup_GetTargetLastDetectedLocation(void* list, Actor* form, BGSWorld
         uint32_t key;
         void* id = Actor_GetActorHandle(form, &key);
         obj = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(list, id);
-        if (obj == 0) {
-            goto fail;
+        if (obj != 0 && !(AITimer_fTimer - *(float*)((char*)obj + 0xAC) >= afMaxTime)) {
+            arLastDetectedLocation.Point_x = *(uint32_t*)((char*)obj + 0x30);
+            arLastDetectedLocation.Point_y = *(uint32_t*)((char*)obj + 0x34);
+            arLastDetectedLocation.Point_z = *(uint32_t*)((char*)obj + 0x38);
+            arLastDetectedLocation.pSpace = *(uint64_t*)((char*)obj + 0x40);
+            goto done;
         }
-        if (AITimer_fTimer - *(float*)((char*)obj + 0xAC) >= afMaxTime) {
-            goto fail;
-        }
-        arLastDetectedLocation.Point_x = *(uint32_t*)((char*)obj + 0x30);
-        arLastDetectedLocation.Point_y = *(uint32_t*)((char*)obj + 0x34);
-        arLastDetectedLocation.Point_z = *(uint32_t*)((char*)obj + 0x38);
-        arLastDetectedLocation.pSpace = *(uint64_t*)((char*)obj + 0x40);
-        goto done;
     }
-fail:
     obj = 0;
 done:
     return obj != 0;
@@ -4421,18 +4416,14 @@ extern "C" bool CombatGroup_IsTarget(void* a, void* b);
 bool CombatGroup_CheckTargetValid(void* self, Actor* apTarget)
 {
     bool bresult = true;
-    if (!apTarget) goto fail;
-    if ((apTarget->flags130 & 0x1e0000u) == 0x60000u) goto fail;
+    if (!apTarget || (apTarget->flags130 & 0x1e0000u) == 0x60000u) return false;
     uint32_t flags = apTarget->iFormFlags.raw;
     bool b11 = (flags >> 11) & (uint32_t)bresult;
     bool b5 = (flags >> 5) & (uint32_t)bresult;
-    if (b11) goto fail;
-    if (b5) goto fail;
-    if (apTarget->vtable->query(apTarget, 0)) goto fail;
+    if (b11 || b5) return false;
+    if (apTarget->vtable->query(apTarget, 0)) return false;
     if (!CombatGroup_IsTarget(self, apTarget)) bresult = false;
     return bresult;
-fail:
-    return false;
 }
 }   // namespace ns_CombatGroup_CheckTargetValid
 

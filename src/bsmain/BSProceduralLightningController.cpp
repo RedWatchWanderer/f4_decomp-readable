@@ -1048,62 +1048,55 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
         v1059 = (__int64)(v1058 + t9);
         t10 = (__int64)(v1059 << (int)3);
         v1060 = (__int64)(v1054 + t10);
-        if (v1060 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1060) + 16) != v1021) {
-                LocalL:;
-                if ((__int64)*(__int64*)((char*)(v1060)) != v1006) {
-                    v1060 = (__int64)(*(__int64*)((char*)(v1060) + 16));
-                    if (v1060 == (__int64)0) goto LCopy;
-                    if (v1060 != (__int64)*(__int64*)((char*)(v1005) + 24)) goto LocalL;
-                    return;
-                }
-                if (hold16(v1060).p != (__int64)0) {
-                    v1065 = (__int64)(*(__int64*)((char*)(v1060) + 8));
-                    if (v1065 != (__int64)0) {
-                        if ((__int64)*(__int64*)((char*)(v1065) + 56) != (__int64)0) {
-                            v1066 = (__int64)(*(__int64*)((char*)(v1006) + 56));
-                            if (v1066 != (__int64)0) {
-                                (*(__int64*)((char*)(v1066)));
-                                v1072 = (__int64)((vc1*)(v1066))->s4((__int64)(v1054));
-                                if (v1072 != (__int64)0) {
-                                    if ((unsigned short)*(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
-                                        v1081 = (__int64)(*(__int64*)((char*)(v1072) + 296));
-                                        v1082 = (__int64)(*(__int64*)((char*)(v1081)));
-                                        if (v1082 != (__int64)0) {
-                                            (*(__int64*)((char*)(v1082)));
-                                            v1088 = (__int64)((vc2*)(v1082))->IsGeometry();
-                                            if (v1088 != (__int64)0) {
-                                                v1097 = (__int64)(*(__int64*)((char*)(v1088) + 312));
-                                                if (v1097 != (__int64)0) {
-                                                    t28 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
-                                                    _InterlockedIncrement((long*)(t28));
-                                                }
-                                                v1098 = (__int64)(*(__int64*)((char*)(v1065) + 288));
-                                                if (v1098 != v1097) {
-                                                    if (v1097 != (__int64)0) {
-                                                        t33 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
-                                                        _InterlockedIncrement((long*)(t33));
-                                                    }
-                                                    *(__int64*)((char*)(v1065) + 288) = (__int64)(v1097);
-                                                    if (v1098 != (__int64)0) {
-                                                        t37 = (__int64)((__int64)&*(int*)((char*)(v1098) + 8));
-                                                        t39 = (int)_InterlockedDecrement((long*)(t37));
-                                                        if (t39 == (int)0) {
-                                                            (*(__int64*)((char*)(v1098)));
-                                                            ((vc3*)(v1098))->s1();
-                                                        }
-                                                    }
-                                                }
-                                                if (v1097 != (__int64)0) {
-                                                    t43 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
-                                                    t45 = (int)_InterlockedDecrement((long*)(t43));
-                                                    if (t45 == (int)0) {
-                                                        v1113 = (__int64)(*(__int64*)((char*)(v1097)));
-                                                        v1114 = (__int64)(v1097);
-                                                        ((void (*)(__int64))(*(__int64*)((char*)(v1113) + 8)))((__int64)(v1114));
-                                                    }
-                                                }
+        if (v1060 != (__int64)0 && (__int64)*(__int64*)((char*)(v1060) + 16) != v1021) {
+            while ((__int64)*(__int64*)((char*)(v1060)) != v1006) {
+                v1060 = (__int64)(*(__int64*)((char*)(v1060) + 16));
+                if (v1060 == (__int64)0) return;
+                if (v1060 != (__int64)*(__int64*)((char*)(v1005) + 24)) continue;
+                return;
+            }
+            if (hold16(v1060).p != (__int64)0) {
+                v1065 = (__int64)(*(__int64*)((char*)(v1060) + 8));
+                if (v1065 != (__int64)0 && (__int64)*(__int64*)((char*)(v1065) + 56) != (__int64)0) {
+                    v1066 = (__int64)(*(__int64*)((char*)(v1006) + 56));
+                    if (v1066 != (__int64)0) {
+                        (*(__int64*)((char*)(v1066)));
+                        v1072 = (__int64)((vc1*)(v1066))->s4((__int64)(v1054));
+                        if (v1072 != (__int64)0 && (unsigned short)*(unsigned short*)((char*)(v1072) + 306) > (unsigned short)0) {
+                            v1081 = (__int64)(*(__int64*)((char*)(v1072) + 296));
+                            v1082 = (__int64)(*(__int64*)((char*)(v1081)));
+                            if (v1082 != (__int64)0) {
+                                (*(__int64*)((char*)(v1082)));
+                                v1088 = (__int64)((vc2*)(v1082))->IsGeometry();
+                                if (v1088 != (__int64)0) {
+                                    v1097 = (__int64)(*(__int64*)((char*)(v1088) + 312));
+                                    if (v1097 != (__int64)0) {
+                                        t28 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+                                        _InterlockedIncrement((long*)(t28));
+                                    }
+                                    v1098 = (__int64)(*(__int64*)((char*)(v1065) + 288));
+                                    if (v1098 != v1097) {
+                                        if (v1097 != (__int64)0) {
+                                            t33 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+                                            _InterlockedIncrement((long*)(t33));
+                                        }
+                                        *(__int64*)((char*)(v1065) + 288) = (__int64)(v1097);
+                                        if (v1098 != (__int64)0) {
+                                            t37 = (__int64)((__int64)&*(int*)((char*)(v1098) + 8));
+                                            t39 = (int)_InterlockedDecrement((long*)(t37));
+                                            if (t39 == (int)0) {
+                                                (*(__int64*)((char*)(v1098)));
+                                                ((vc3*)(v1098))->s1();
                                             }
+                                        }
+                                    }
+                                    if (v1097 != (__int64)0) {
+                                        t43 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+                                        t45 = (int)_InterlockedDecrement((long*)(t43));
+                                        if (t45 == (int)0) {
+                                            v1113 = (__int64)(*(__int64*)((char*)(v1097)));
+                                            v1114 = (__int64)(v1097);
+                                            ((void (*)(__int64))(*(__int64*)((char*)(v1113) + 8)))((__int64)(v1114));
                                         }
                                     }
                                 }
@@ -1114,7 +1107,6 @@ void BSProceduralLightningController_ProcessClone(__int64 self, __int64 arClonin
             }
         }
     }
-    LCopy:;
     return;
 }
 

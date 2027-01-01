@@ -1615,13 +1615,8 @@ extern "C" void Main_LaunchVisibilityQueries() {
         void* result = ((PlayerCharacter *)obj)->Get3D();
         if (!result) return;
 
-        if (bPauseMenuDrawOptimization_uValue_str == 0) goto L83;
-        if (UI_UseFreezeFrameMenuBackground(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) goto L8c;
-    L83:
-        if (bFreezeFrameForced == 0) goto L95;
-    L8c:
-        if (bFreezeFrameTargetCopied != 0) return;
-    L95:
+        if (((bPauseMenuDrawOptimization_uValue_str != 0 && UI_UseFreezeFrameMenuBackground(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) || bFreezeFrameForced != 0) &&
+                bFreezeFrameTargetCopied != 0) return;
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
         BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
     }

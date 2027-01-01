@@ -282,64 +282,55 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     Object4* value7;
     void* value6;
     void* result2;
-    if (apArg1->pImageSpaceMod == 0 || apArg1->pImageSpaceMod->Data_bAnimatable == 0)
+    if ((apArg1->pImageSpaceMod == 0 || apArg1->pImageSpaceMod->Data_bAnimatable == 0) && !(apArg2 != 0 && apArg2->Data_bAnimatable != 0))
     {
-        if (!(apArg2 != 0 && apArg2->Data_bAnimatable != 0))
+        apArg1->pLastImageSpaceMod = apArg1->pImageSpaceMod;
+        apArg1->fLastStrength = apArg1->fStrength;
+        if ((void*)apArg1->spLastTarget != apArg1->spTarget)
         {
-            goto L_41;
-        }
-    }
-    value9 = 0;
-    goto L_c3;
-    L_41: ;
-    apArg1->pLastImageSpaceMod = apArg1->pImageSpaceMod;
-    apArg1->fLastStrength = apArg1->fStrength;
-    if ((void*)apArg1->spLastTarget != apArg1->spTarget)
-    {
-        value3 = apArg1->spTarget;
-        value4 = apArg1->spLastTarget;
-        if (apArg1->spTarget != 0)
-        {
-            value = apArg1->spTarget;
-            value2 = apArg1->spLastTarget;
-            _InterlockedIncrement((long*)&apArg1->spTarget->m_uiRefCount);
-            value3 = value;
-            value4 = (Object5*)value2;
-        }
-        apArg1->spLastTarget = (Object5*)value3;
-        if (value4 != 0)
-        {
-            long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
-            if (count0 == 0)
+            value3 = apArg1->spTarget;
+            value4 = apArg1->spLastTarget;
+            if (apArg1->spTarget != 0)
             {
-                result = value4->vf1(apArg2);
+                value = apArg1->spTarget;
+                value2 = apArg1->spLastTarget;
+                _InterlockedIncrement((long*)&apArg1->spTarget->m_uiRefCount);
+                value3 = value;
+                value4 = (Object5*)value2;
+            }
+            apArg1->spLastTarget = (Object5*)value3;
+            if (value4 != 0)
+            {
+                long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
+                if (count0 == 0)
+                {
+                    result = value4->vf1(apArg2);
+                }
             }
         }
-    }
-    apArg1->fTransitionTime = apArg3;
-    (*(float*)&apArg1->fStrength) = apArg4;
-    apArg1->fAge = 0;
-    (&apArg1->pImageSpaceMod)[0] = (Object2*)apArg2;
-    if ((void*)apArg1->spTarget != apArg5)
-    {
-        value7 = apArg1->spTarget;
-        if (apArg5 != 0)
+        apArg1->fTransitionTime = apArg3;
+        (*(float*)&apArg1->fStrength) = apArg4;
+        apArg1->fAge = 0;
+        (&apArg1->pImageSpaceMod)[0] = (Object2*)apArg2;
+        if ((void*)apArg1->spTarget != apArg5)
         {
-            value6 = apArg1->spTarget;
-            _InterlockedIncrement((long*)&apArg5->m_uiRefCount);
-            value7 = (Object4*)value6;
-        }
-        apArg1->spTarget = (Object4*)apArg5;
-        if (value7 != 0)
-        {
-            if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
+            value7 = apArg1->spTarget;
+            if (apArg5 != 0)
+            {
+                value6 = apArg1->spTarget;
+                _InterlockedIncrement((long*)&apArg5->m_uiRefCount);
+                value7 = (Object4*)value6;
+            }
+            apArg1->spTarget = (Object4*)apArg5;
+            if (value7 != 0 && _InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
             {
                 result2 = value7->vf1();
             }
         }
+        value9 = 1;
+        return value9;
     }
-    value9 = 1;
-    L_c3: ;
+    value9 = 0;
     return value9;
 }
 

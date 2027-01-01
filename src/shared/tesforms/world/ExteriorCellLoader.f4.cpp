@@ -1513,30 +1513,30 @@ struct QueuedCellTable {
     Entry *prev = 0;
     do {
       // A matching key exits the chain scan directly into removal.
-      if (entry->key == key)
-        goto found;
+      if (entry->key == key) {
+          Entry *successor = entry->next;
+          if (successor == sentinel) {
+            if (prev)
+              prev->next = sentinel;
+            CellLoaderTask *old = entry->value.ptr;
+            entry->next = 0;
+            if (old)
+              old->Release();
+          } else {
+            CellLoaderTask *old = entry->value.ptr;
+            entry->next = 0;
+            if (old)
+              old->Release();
+            memcpy_s(entry, sizeof(Entry), successor, sizeof(Entry));
+            successor->next = 0;
+          }
+          ++freeCount;
+          return;
+      }
       prev = entry;
       entry = entry->next;
     } while (entry != sentinel);
     return;
-  found:
-    Entry *successor = entry->next;
-    if (successor == sentinel) {
-      if (prev)
-        prev->next = sentinel;
-      CellLoaderTask *old = entry->value.ptr;
-      entry->next = 0;
-      if (old)
-        old->Release();
-    } else {
-      CellLoaderTask *old = entry->value.ptr;
-      entry->next = 0;
-      if (old)
-        old->Release();
-      memcpy_s(entry, sizeof(Entry), successor, sizeof(Entry));
-      successor->next = 0;
-    }
-    ++freeCount;
   }
 };
 struct ExteriorCellLoader {

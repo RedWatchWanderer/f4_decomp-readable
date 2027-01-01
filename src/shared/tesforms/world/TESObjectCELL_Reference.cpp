@@ -1210,18 +1210,16 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         writeMark.eMark = 1;
         if (bhkAutoWorldMark_UseEmptyMarks == 0)
         {
-            if (pphysicsWorld == 0)
+            if (pphysicsWorld != 0)
             {
-                goto L_83;
+                result3 = hknpBSWorld_markForWrite(pphysicsWorld);
             }
-            result3 = hknpBSWorld_markForWrite(pphysicsWorld);
         }
         else
         {
             writeMark.pWorld = 0;
             writeMark.eMark = 2;
         }
-        L_83: ;
         tmp2.pphysicsWorld = pphysicsWorld;
         tmp2.writeMark = &writeMark;
         result4 = arRef.Get3D();

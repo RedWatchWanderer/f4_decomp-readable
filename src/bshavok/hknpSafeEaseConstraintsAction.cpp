@@ -130,20 +130,19 @@ void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg
         {
             if (cur2->m0 == aConstraintId)
             {
-                goto L_3a;
+                if (cur != -1)
+                {
+                    result = hknpEaseConstraintsAction_restoreConstraints(this, pWorld, 0.0f, cur);
+                    result2 = hknpBSWorld_getActionManager(pWorld);
+                    result3 = hknpActionManager_removeAction(result2, &tmp, this);
+                }
+                return;
             }
             cur = cur + 1;
             cur2 = (Object2*)((uint8_t*)cur2 + 0x4);
             cur3 = cur3 + 1;
         } while (cur3 < value);
         return;
-        L_3a: ;
-        if (cur != -1)
-        {
-            result = hknpEaseConstraintsAction_restoreConstraints(this, pWorld, 0.0f, cur);
-            result2 = hknpBSWorld_getActionManager(pWorld);
-            result3 = hknpActionManager_removeAction(result2, &tmp, this);
-        }
     }
 }
 }   // namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal

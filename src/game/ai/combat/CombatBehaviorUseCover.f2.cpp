@@ -6179,13 +6179,7 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
         return;
     BSTSmartPointer_MovementControllerNPC* wrapper = Actor_QMovementControllerNPC(node);
     IMovementQueryPathFollowing* pquery = wrapper->pPtr->GetInterface(&IMovementQueryPathFollowing_TypeString);
-    if (!pquery)
-        goto release;
-    if (!pquery->getPoint(&pathTangent.point))
-        goto release;
-    if (pathTangent.point.x == 0.0f && pathTangent.point.y == 0.0f)
-        goto release;
-    {
+    if (pquery && pquery->getPoint(&pathTangent.point) && (pathTangent.point.x != 0.0f || pathTangent.point.y != 0.0f)) {
         __m128 signv = _mm_load_ss(&xmm_80000000800000008000000080000000);
         __m128 offv = _mm_load_ss(&DEG_90_CombatBehaviorUseCover);
         if (controller->uiDirection)
@@ -6209,7 +6203,6 @@ void CombatChangePositionPathController_Update(CombatChangePositionPathControlle
         value += node->data_Angle_z;
         TESObjectREFR_SetAngleOnReferenceZ(node, value);
     }
-release:
     node->counter.decrement();
 }
 }   // namespace ns_CombatChangePositionPathController_Update

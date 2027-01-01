@@ -269,53 +269,52 @@ int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor
         v1026 = (__int64)(*(__int64*)((char*)(v1006)));
         if (!(v1009 < (float)*(float*)((char*)(v1026)))) {
             v1027 = (unsigned int)((int)2);
-            goto LocalL;
+        } else {
+            v1028 = (__int64)(*(__int64*)((char*)(v1026) + 40));
+            if (v1028 != (__int64)0) {
+                v1029 = (__int64)(*(__int64*)((char*)(v1026) + 48));
+                *(__int64*)((char*)(v1028)) = (__int64)(v1029);
+            }
+            v1030 = (__int64)(*(__int64*)((char*)(v1026) + 48));
+            if (v1030 != (__int64)0) {
+                v1031 = (__int64)(*(__int64*)((char*)(v1026) + 40));
+                *(__int64*)((char*)(v1030) + 40) = (__int64)(v1031);
+            }
+            v1032 = (unsigned int)((unsigned int)0);
+            *(__int64*)((char*)(v1026) + 40) = (__int64)(v1032);
+            *(__int64*)((char*)(v1026) + 48) = (__int64)(v1032);
+            v1033 = (__int64)(*(__int64*)((char*)(v1006)));
+            *(float*)((char*)(v1033)) = (float)(v1009);
+            v1027 = (unsigned int)((unsigned int)(v1032) + (unsigned int)1);
         }
-        v1028 = (__int64)(*(__int64*)((char*)(v1026) + 40));
-        if (v1028 != (__int64)0) {
-            v1029 = (__int64)(*(__int64*)((char*)(v1026) + 48));
-            *(__int64*)((char*)(v1028)) = (__int64)(v1029);
-        }
-        v1030 = (__int64)(*(__int64*)((char*)(v1026) + 48));
-        if (v1030 != (__int64)0) {
-            v1031 = (__int64)(*(__int64*)((char*)(v1026) + 40));
-            *(__int64*)((char*)(v1030) + 40) = (__int64)(v1031);
-        }
-        v1032 = (unsigned int)((unsigned int)0);
-        *(__int64*)((char*)(v1026) + 40) = (__int64)(v1032);
-        *(__int64*)((char*)(v1026) + 48) = (__int64)(v1032);
-        v1033 = (__int64)(*(__int64*)((char*)(v1006)));
-        *(float*)((char*)(v1033)) = (float)(v1009);
-        v1027 = (unsigned int)((unsigned int)(v1032) + (unsigned int)1);
-        goto LocalL;
-    }
-    v1034 = (__int64)(*(__int64*)((char*)(v1012)));
-    v1035 = (__int64)(*(__int64*)((char*)(v1012) + 8));
-    v1040 = (__int64)BSTObjectArena_Reserve_BSNavmeshInfo((__int64)(v1034));
-    v1049 = (unsigned int)((unsigned int)0);
-    if (v1040 != (__int64)0) {
-        ((Node*)v1040)->m0 = (__int64)(v1049);
-        v1050 = (__int64)(*(__int64*)((char*)(v1035)));
-        (&((Node*)v1040)->m8)[0] = (__int64)(v1050);
-        ((Node*)v1040)->m10 = (__int64)(v1049);
-        ((Node*)v1040)->m18 = (__int64)(v1049);
-        ((Node*)v1040)->m20 = (__int64)(v1049);
-        ((Node*)v1040)->m28 = (__int64)(v1049);
-        ((Node*)v1040)->m30 = (__int64)(v1049);
     } else {
-        v1040 = (__int64)(v1049);
+        v1034 = (__int64)(*(__int64*)((char*)(v1012)));
+        v1035 = (__int64)(*(__int64*)((char*)(v1012) + 8));
+        v1040 = (__int64)BSTObjectArena_Reserve_BSNavmeshInfo((__int64)(v1034));
+        v1049 = (unsigned int)((unsigned int)0);
+        if (v1040 != (__int64)0) {
+            ((Node*)v1040)->m0 = (__int64)(v1049);
+            v1050 = (__int64)(*(__int64*)((char*)(v1035)));
+            (&((Node*)v1040)->m8)[0] = (__int64)(v1050);
+            ((Node*)v1040)->m10 = (__int64)(v1049);
+            ((Node*)v1040)->m18 = (__int64)(v1049);
+            ((Node*)v1040)->m20 = (__int64)(v1049);
+            ((Node*)v1040)->m28 = (__int64)(v1049);
+            ((Node*)v1040)->m30 = (__int64)(v1049);
+        } else {
+            v1040 = (__int64)(v1049);
+        }
+        v1051 = (__int64)((__int64)(aiKey));
+        *(__int64*)((char*)(v1006)) = (__int64)(v1040);
+        v1052 = (__int64)(v1006);
+        *(__int64*)((char*)(v1040) + 24) = (__int64)(v1051);
+        v1053 = (__int64)(*(__int64*)((char*)(v1006)));
+        v1054 = (__int64)(v1007);
+        *(float*)((char*)(v1053)) = (float)(v1009);
+        v1055 = (__int64)((__int64)&aiKey);
+        BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2((__int64)(v1054), (__int64)(v1055), (__int64)(v1052));
+        v1027 = (unsigned int)((unsigned int)(v1049));
     }
-    v1051 = (__int64)((__int64)(aiKey));
-    *(__int64*)((char*)(v1006)) = (__int64)(v1040);
-    v1052 = (__int64)(v1006);
-    *(__int64*)((char*)(v1040) + 24) = (__int64)(v1051);
-    v1053 = (__int64)(*(__int64*)((char*)(v1006)));
-    v1054 = (__int64)(v1007);
-    *(float*)((char*)(v1053)) = (float)(v1009);
-    v1055 = (__int64)((__int64)&aiKey);
-    BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSNavmeshInfo_BSNavmeshInfoSearch_2((__int64)(v1054), (__int64)(v1055), (__int64)(v1052));
-    v1027 = (unsigned int)((unsigned int)(v1049));
-    LocalL:;
     return (int)((int)(v1027));
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch

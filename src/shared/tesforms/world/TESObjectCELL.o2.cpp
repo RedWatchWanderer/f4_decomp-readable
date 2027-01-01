@@ -2678,7 +2678,15 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
             if (uiright < v1006) {
                 v1014 = (unsigned int)(uiright);
                 v1015 = (__int64)(v1014 + v1014);
-                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) goto LocalL;
+                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
+                    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
+                    v1022 = (unsigned int)(uiright);
+                    v1023 = (__int64)(v1022 + v1022);
+                    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
+                    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
+                    v1025 = (unsigned char)((unsigned char)1);
+                    return (unsigned char)(v1025);
+                }
             }
         }
         v1001 = (unsigned int)(uiright);
@@ -2686,14 +2694,6 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     } while (v1005 != (__int64)0);
     v1016 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1016);
-    LocalL:;
-    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
-    v1022 = (unsigned int)(uiright);
-    v1023 = (__int64)(v1022 + v1022);
-    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
-    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
-    v1025 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1025);
 }
 }   // namespace ns_BSTBTreePolicy_Search_CollectedObjectData
 

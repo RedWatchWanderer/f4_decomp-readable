@@ -10677,10 +10677,8 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
 
             result = (linkTypeA == 1);
         }
-        goto done;
     }
-
-    if (this->WiredOnly)
+    else if (this->WiredOnly)
     {
         result = (arConnection.uiConnector != 0);
         if (!result)
@@ -10692,12 +10690,11 @@ bool PowerUtils::TraverseConnectionsOptions::CheckConnection(unsigned int aRoot,
                 result = (pconnection != nullptr && PowerUtils_TransmitsPowerWhenSnapped(pconnection));
             }
         }
-        goto done;
     }
-
-    result = true;
-
-done:
+    else
+    {
+        result = true;
+    }
     return result;
 }
 }   // namespace ns_PowerUtils_TraverseConnectionsOptions_CheckConnection

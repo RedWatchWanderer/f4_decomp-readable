@@ -860,22 +860,17 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 arEffectPtr, __int
     __int64 ptr2;
     unsigned int value2;
     ptr = *(__int64*)arEffectPtr;
-    if (ptr != 0) {
-        if (((BSTempEffect*)ptr)->GetRTTI() == (__int64)BSTempEffectGeometryDecal_ms_RTTI) {
-            value = *(__int64*)obj;
-            ptr2 = *(__int64*)arEffectPtr;
-            if (value != 0) {
-                if (value != *(__int64*)(ptr2 + 0x48)) {
-                    value2 = 0;
-                    goto done;
-                }
-            }
+    if (ptr != 0 && ((BSTempEffect*)ptr)->GetRTTI() == (__int64)BSTempEffectGeometryDecal_ms_RTTI) {
+        value = *(__int64*)obj;
+        ptr2 = *(__int64*)arEffectPtr;
+        if (value != 0 && value != *(__int64*)(ptr2 + 0x48)) {
+            value2 = 0;
+        } else {
             value2 = 1;
-            done:
-            *(unsigned char*)arbShouldDelete = (unsigned char)value2;
-            if ((unsigned char)value2 != 0) {
-                BSTempEffectGeometryDecal_DetachFromWorld(ptr2);
-            }
+        }
+        *(unsigned char*)arbShouldDelete = (unsigned char)value2;
+        if ((unsigned char)value2 != 0) {
+            BSTempEffectGeometryDecal_DetachFromWorld(ptr2);
         }
     }
     return BSContainer::Continue;

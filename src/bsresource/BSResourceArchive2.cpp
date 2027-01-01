@@ -2988,19 +2988,17 @@ bool IsInArray_ArchiveRegisteredEvent(const SinkArray* arArray, ArchiveSink* con
     int foundIndex = -1;
     uint32_t index = 0;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(ArchiveSink**)((char*)arArray->data + byteOffset) == *arValue)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(ArchiveSink*);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(ArchiveSink**)((char*)arArray->data + byteOffset) == *arValue)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(ArchiveSink*);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTEventSink_BSResource_ArchiveRegisteredEvent

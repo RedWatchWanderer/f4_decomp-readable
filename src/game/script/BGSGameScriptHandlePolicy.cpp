@@ -3851,27 +3851,27 @@ public:
         do
         {
             if (pEntry->kKey == kKey)
-                goto found;
+            {
+                entry_type* pNext = pEntry->pNext;
+                if (pNext == pSentinel)
+                {
+                    if (pPrev)
+                        pPrev->pNext = pSentinel;
+                    pEntry->pNext = 0;
+                }
+                else
+                {
+                    pEntry->pNext = 0;
+                    memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
+                    pNext->pNext = 0;
+                }
+                ++uiFree;
+                return true;
+            }
             pPrev = pEntry;
             pEntry = pEntry->pNext;
         } while (pEntry != pSentinel);
         return false;
-    found:
-        entry_type* pNext = pEntry->pNext;
-        if (pNext == pSentinel)
-        {
-            if (pPrev)
-                pPrev->pNext = pSentinel;
-            pEntry->pNext = 0;
-        }
-        else
-        {
-            pEntry->pNext = 0;
-            memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-            pNext->pNext = 0;
-        }
-        ++uiFree;
-        return true;
     }
 
 protected:
@@ -5095,7 +5095,6 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
                 pprev->pNext = table->pTerminator;
             }
             pfree = pCurr;
-            goto advance;
         }
         else
         {
@@ -5105,7 +5104,6 @@ BSTScatterTableBase_Iterator* BSTScatterTableBase_RemoveAtImpl_bool(BSTScatterTa
             if (pfree >= pCurr)
                 goto label11;
         }
-    advance:
         ++pCurr;
     label11:
         pfree->pNext = nullptr;

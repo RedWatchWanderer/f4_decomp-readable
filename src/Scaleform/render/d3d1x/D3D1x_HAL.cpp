@@ -12430,47 +12430,43 @@ uint32_t StaticShaderManager::StaticShaderForFill(PrimitiveFill* pfill, uint32_t
     uint32_t primitiveType = 0;
     uint32_t shaderFlags = 0;
 
-    if (fillType - 5u > 1u)
-        goto fallback;
-
-    primitiveType = pfill->Data_Type;
-    if (primitiveType - 5u > 3u && static_cast<int32_t>(primitiveType) < 0xb)
-        goto fallback;
-
-    if (Scaleform_Render_ImageData_GetFormatPlaneCount(pfill->m_texture->GetFormat()) < 3u)
-        goto fallback;
-
-    shaderFlags = (pfill->Data_Type == 6u) ? 0x40020u : 0x40000u;
-    if (Scaleform_Render_ImageData_GetFormatPlaneCount(pfill->m_texture->GetFormat()) == 4u)
-        shaderFlags += 0x2000u;
-
-    if (shaderFlags != 0x20800u)
+    if (!(fillType - 5u > 1u))
     {
-        uint32_t flags = fillflags;
-        if ((flags & 0xcu) == 0xcu)
-            shaderFlags += 0x100u;
-        else if (flags & 8u)
-            shaderFlags += 0x10u;
+        primitiveType = pfill->Data_Type;
+        if ((!(primitiveType - 5u > 3u) || !(static_cast<int32_t>(primitiveType) < 0xb)) &&
+                !(Scaleform_Render_ImageData_GetFormatPlaneCount(pfill->m_texture->GetFormat()) < 3u))
+        {
+            shaderFlags = (pfill->Data_Type == 6u) ? 0x40020u : 0x40000u;
+            if (Scaleform_Render_ImageData_GetFormatPlaneCount(pfill->m_texture->GetFormat()) == 4u)
+                shaderFlags += 0x2000u;
+
+            if (shaderFlags != 0x20800u)
+            {
+                uint32_t flags = fillflags;
+                if ((flags & 0xcu) == 0xcu)
+                    shaderFlags += 0x100u;
+                else if (flags & 8u)
+                    shaderFlags += 0x10u;
+            }
+
+            switch (batchType)
+            {
+            case 1u:
+                shaderFlags += 2u;
+                break;
+            case 2u:
+                shaderFlags += 4u;
+                break;
+            }
+
+            if (fillflags & 1u)
+                ++shaderFlags;
+            if (fillflags & 0x10u)
+                shaderFlags += 8u;
+
+            return shaderFlags;
+        }
     }
-
-    switch (batchType)
-    {
-    case 1u:
-        shaderFlags += 2u;
-        break;
-    case 2u:
-        shaderFlags += 4u;
-        break;
-    }
-
-    if (fillflags & 1u)
-        ++shaderFlags;
-    if (fillflags & 0x10u)
-        shaderFlags += 8u;
-
-    return shaderFlags;
-
-fallback:
     return Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFillType(this, fillType, fillflags, batchType);
 }
 }   // namespace ns_Scaleform_Render_StaticShaderManager_StaticShaderForFill_PrimitiveFill

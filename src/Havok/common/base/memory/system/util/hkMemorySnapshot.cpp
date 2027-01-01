@@ -649,34 +649,33 @@ void quickSortRecursive(
     int i, j;
     __declspec(align(16)) Alloc str;
 
-begin:
-    i = h;
-    j = d;
-    str = pArr[(d + h) >> 1];
+    for (;;) {
+        i = h;
+        j = d;
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) j++;
-        while (cmpLess(str, pArr[i])) i--;
+        do {
+            while (cmpLess(pArr[j], str)) j++;
+            while (cmpLess(str, pArr[i])) i--;
 
-        if (i >= j) {
-            if (i != j) {
-                Alloc& a = pArr[i];
-                Alloc& b = pArr[j];
-                __declspec(align(16)) Alloc t = a;
-                a = b;
-                b = t;
+            if (i >= j) {
+                if (i != j) {
+                    Alloc& a = pArr[i];
+                    Alloc& b = pArr[j];
+                    __declspec(align(16)) Alloc t = a;
+                    a = b;
+                    b = t;
+                }
+                i--;
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 }   // namespace ns_hkAlgorithm_quickSortRecursive_hkMemorySnapshot
