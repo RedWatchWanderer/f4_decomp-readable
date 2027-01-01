@@ -113,7 +113,6 @@ void BGSZoomData_InitializeData(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->ClearData();
-    return;
 }
 
 // @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77
@@ -128,13 +127,12 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-    outputValue1 = value2;
+    uint32_t outputValue1 = value2;
     if (value2 == 0) {
         return;
     }
@@ -144,7 +142,6 @@ void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x38) = callResult4;
-    return;
 }
 }   // namespace ns_BGSZoomData_InitItemImpl
 

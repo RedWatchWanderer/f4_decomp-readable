@@ -1619,9 +1619,9 @@ uint64_t TESForm_InitItem(uint64_t);
 uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t self, uint64_t pidle, uint64_t abRemove)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(pidle);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-        if (!((static_cast<uint8_t>((value2 >> 3)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value2 >> 3)) & 1) == 0) {
             TESForm_InitItem(value1);
             return BSContainer::Continue;
         }

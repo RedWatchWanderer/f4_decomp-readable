@@ -499,7 +499,7 @@ unsigned __int64 BGSSceneAction_Revert();
 
 void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 {
-	apThis->iFlags = apThis->iFlags & 0xfdffbfff;
+	apThis->iFlags &= 0xfdffbfff;
 	apThis->pTopic = 0;
 	unsigned __int64 revert = BGSSceneAction_Revert();
 	unsigned __int64 v0 = revert;
@@ -820,14 +820,14 @@ float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* 
     uint8_t* greetingInfo;
     bool hasNextResponse;
     uint64_t t4;
-    if (((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0xe) & (uint8_t)0x1) == (uint8_t)0x0)) {
-        if (((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0x19) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0xe) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if ((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0x19) & (uint8_t)0x1) != (uint8_t)0x0) {
             t0 = pPlayer;
             t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x300);
             greetingInfo = AIProcess_GetGreetingInfo((uint8_t*)t1);
-            if (((uint64_t)greetingInfo != (uint64_t)0)) {
+            if ((uint64_t)greetingInfo != (uint64_t)0) {
                 hasNextResponse = DialogueItem_HasNextResponse(greetingInfo);
-                if (((uint8_t)hasNextResponse == (uint8_t)0x0)) {
+                if ((uint8_t)hasNextResponse == (uint8_t)0x0) {
                     t4 = pPlayer;
                     return Actor_GetPercentVoiceDone((uint8_t*)t4);
                 } else {

@@ -610,7 +610,6 @@ void TESObjectLIGH_Update_NiPointer();
 void TESObjectLIGH_Update_REFR_LIGHT(void)
 {
     TESObjectLIGH_Update_NiPointer();
-    return;
 }
 
 // @f4 0x140321b70  shared/tesforms/objects/TESLight.cpp:1305

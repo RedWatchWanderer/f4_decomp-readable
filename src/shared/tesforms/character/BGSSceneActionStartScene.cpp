@@ -213,7 +213,6 @@ void BGSSceneAction_ResetActionData();
 void BGSSceneActionStartScene_ResetActionData(void)
 {
     BGSSceneAction_ResetActionData();
-    return;
 }
 
 // @f4 0x1402c8d40  shared/tesforms/character/BGSSceneActionStartScene.cpp:224

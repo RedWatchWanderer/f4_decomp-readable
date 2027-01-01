@@ -582,9 +582,8 @@ public:
 
 // src: PC_PDB_2019 0x1402d67e0
 bool BGSMaterialSwap::GetSwapMaterial(const BSFixedString &arcBase, BSFixedString &arcSwap) const {
-    bool bfound;
     Entry kdata;
-    bfound = SwapMap.GetAt(arcBase, kdata);
+    bool bfound = SwapMap.GetAt(arcBase, kdata);
     arcSwap = kdata.swap;
     if (!bfound) {
         SwapLambda lambda = {arcBase, arcSwap, bfound};

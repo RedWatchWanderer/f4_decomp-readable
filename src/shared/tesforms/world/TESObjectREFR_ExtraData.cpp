@@ -1109,17 +1109,14 @@ float RadioManager_QInvalidStation();
 float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
 {
     uint64_t receiverData[3];
-    float fretval;
-    float t1;
-    bool currentReceiverData;
-    fretval = RadioManager_QInvalidStation();
-    t1 = 1.0f;
+    float fretval = RadioManager_QInvalidStation();
+    float t1 = 1.0f;
     *(uint64_t*)(receiverData) = (uint64_t)0;
     *(uint8_t*)((uint8_t*)receiverData + 0x10) = (uint8_t)0x1; *(uint8_t*)(((uint8_t*)receiverData + 0x10) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)receiverData + 0x8) = 0.0f;
     *(float*)((uint8_t*)receiverData + 0xc) = t1;
-    currentReceiverData = TESObjectREFR_GetCurrentReceiverData(self, ((uint8_t*)receiverData));
-    if (((uint8_t)currentReceiverData != (uint8_t)0x0)) {
+    bool currentReceiverData = TESObjectREFR_GetCurrentReceiverData(self, ((uint8_t*)receiverData));
+    if ((uint8_t)currentReceiverData != (uint8_t)0x0) {
         return *(float*)((uint8_t*)receiverData + 0x8);
     } else {
         return fretval;
@@ -2948,7 +2945,6 @@ void TESObjectREFR_GetModelBoundHeight();
 void TESObjectREFR_GetActorHeightOrRefBound(void)
 {
     TESObjectREFR_GetModelBoundHeight();
-    return;
 }
 
 // @f4 0x14047fb20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1711
@@ -2957,7 +2953,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2989,8 +2984,7 @@ void ExtraDataList_SetTeleportPtr(unsigned __int64, unsigned __int64);
 unsigned __int64 TESObjectREFR::AddTeleport()
 {
 	unsigned __int64 u1002 = ExtraDataList_GetTeleport(spExtraList);
-	unsigned __int64 v1;
-	v1 = u1002;
+	unsigned __int64 v1 = u1002;
 	if (!u1002)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -3221,7 +3215,7 @@ uint64_t TESObjectREFR_GetMapMarkerName(TESObjectREFR* self)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->spExtraList.pPtr);
     const uint64_t callResult1 = ExtraDataList_GetMapMarkerData(value1);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         return MapMarkerData_GetLocationName(callResult1);
     }
     return reinterpret_cast<uintptr_t>("");
@@ -3455,7 +3449,6 @@ void TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2();
 void TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(void)
 {
     TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2();
-    return;
 }
 }   // namespace ns_TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData
 
@@ -3844,9 +3837,9 @@ uint64_t TESObjectREFR_GetMultiBoundData(uint64_t self, uint64_t arg2, uint64_t 
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
     const uint64_t value2 = pBoundMarker;
-    if (!(value1 == value2)) {
+    if (value1 != value2) {
         const uint64_t value3 = pRoomMarker;
-        if (!(value1 == value3)) {
+        if (value1 != value3) {
             return static_cast<uint64_t>(0);
         }
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x100);
@@ -3909,9 +3902,8 @@ void* MultiBoundMarkerData_CreateMultiBoundForRef(void*);
 
 void* TESObjectREFR_GetMultiBound(BSPointerHandle_TESObjectREFR* ahRef)
 {
-    Object* spref;
     int tmp2;
-    spref = 0;
+    Object* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     void* value9 = 0;
     Object4* value10 = (Object4*)spref;
@@ -3919,7 +3911,7 @@ void* TESObjectREFR_GetMultiBound(BSPointerHandle_TESObjectREFR* ahRef)
     {
         void* value7 = 0;
         void* value8 = spref;
-        if ((((uint8_t)(spref->m10 >> 5) & 1)) == 0)
+        if (((uint8_t)(spref->m10 >> 5) & 1) == 0)
         {
             Object3* value2 = (Object3*)spref;
             void* result2 = ExtraDataList_GetMultiBound(spref->m100);
@@ -4260,7 +4252,7 @@ uint64_t TESObjectREFR_GetBaseLocationRefType(const TESObjectREFR* self)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->data.pObjectReference);
     const uint64_t callResult1 = TESForm_GetFormComponent_2(value1, 0x524c4643);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
         return value3;
     }
@@ -4712,17 +4704,16 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
     uint8_t * a1 = (uint8_t *)apRef;
     uint8_t * a2 = (uint8_t *)apKeyword;
     bool v1;
-    uint8_t *this_00;
 
-    this_00 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->GetLinkedRef((BGSKeyword *)(a2), true)));
+    uint8_t *this_00 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->GetLinkedRef((BGSKeyword *)(a2), true)));
     if (this_00 != a1) {
         ((::TESObjectREFR *)self)->AddChange(0x100);
         ((ExtraDataList *)(*(uint8_t **)(self + 0x100)))->SetLinkedRefData((TESObjectREFR *)(a1), (BGSKeyword *)(a2), false);
-        if ((bit_3(*(uint32_t *)(self + 0x10))) && ((!bit_14(*(uint32_t *)(self + 0x10)) || (*(int64_t *)(self + 0xe0) == pSplineEndpointMarker)))) {
+        if ((bit_3(*(uint32_t *)(self + 0x10))) && (!bit_14(*(uint32_t *)(self + 0x10)) || (*(int64_t *)(self + 0xe0) == pSplineEndpointMarker))) {
             uint32_t hthis;
             uint32_t home_10;
             TESObjectREFR_GetHandle(self,(uint8_t *)&hthis);
-            if ((this_00 != (uint8_t *)0x0) && ((!bit_14(*(uint32_t *)(this_00 + 0x10)) || (*(int64_t *)(this_00 + 0xe0) == pSplineEndpointMarker)))) {
+            if ((this_00 != nullptr) && (!bit_14(*(uint32_t *)(this_00 + 0x10)) || (*(int64_t *)(this_00 + 0xe0) == pSplineEndpointMarker))) {
                 home_10 = hthis;
                 ExtraDataList_RemoveLinkedRefChild(*(uint8_t **)(this_00 + 0x100),(uint8_t)(&home_10),0);
                 v1 = ((TESObjectREFR *)(this_00))->GetPermanentlyPersistent();
@@ -4730,7 +4721,7 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
                     ((BGSDynamicPersistenceManager *)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager))->DemoteReference((TESObjectREFR *)(this_00), (TESForm *)(self), false);
                 }
             }
-            if ((a1 != (uint8_t *)0x0) && ((!bit_14(*(uint32_t *)(a1 + 0x10)) || (*(int64_t *)(a1 + 0xe0) == pSplineEndpointMarker)))) {
+            if ((a1 != nullptr) && (!bit_14(*(uint32_t *)(a1 + 0x10)) || (*(int64_t *)(a1 + 0xe0) == pSplineEndpointMarker))) {
                 home_10 = hthis;
                 ExtraDataList_AddLinkedRefChild(*(uint8_t **)(a1 + 0x100),(uint8_t)(&home_10),a2);
                 v1 = ((TESObjectREFR *)(a1))->GetPermanentlyPersistent();
@@ -4754,7 +4745,6 @@ void TESObjectREFR::SetLinkedRef(TESObjectREFR * apRef, BGSKeyword * apKeyword)
             }
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectREFR_SetLinkedRef
 
@@ -6088,14 +6078,14 @@ void TESObjectREFR_SetDroppedItemData(layout::TESObjectREFR* apDropper, layout::
 {
     uint32_t hdroppedRef;
     uint32_t outputValue2;
-    if (!(apDroppedItem == 0)) {
-        if (!(apDropper == 0)) {
+    if (apDroppedItem != 0) {
+        if (apDropper != 0) {
             const uint64_t value301 = TESObjectREFR_pPlayerRefr;
-            if (!(reinterpret_cast<uint64_t>(apDropper) == value301)) {
+            if (reinterpret_cast<uint64_t>(apDropper) != value301) {
                 const uint64_t callResult421 = TESObjectREFR_GetRefPersists(apDroppedItem);
-                if (!(static_cast<uint8_t>(callResult421) != 0)) {
+                if (static_cast<uint8_t>(callResult421) == 0) {
                     const uint64_t callResult541 = TESObjectREFR_GetQuestObject(apDroppedItem);
-                    if (!(static_cast<uint8_t>(callResult541) != 0)) {
+                    if (static_cast<uint8_t>(callResult541) == 0) {
                         ExtraDataList* value631 = apDropper->spExtraList.pPtr;
                         ExtraDataList_AddDroppedItem(value631, apDroppedItem);
                         TESObjectREFR_GetHandle(apDropper, reinterpret_cast<uintptr_t>(&hdroppedRef));
@@ -6333,10 +6323,9 @@ void TaskQueueInterface_QueueStopInteractingQuick(void*, void*, unsigned char, i
 int TESObjectREFR_ExtraData_lambda_d6da41d1_operator_call(Object* apArg1, int aiIndex)
 {
     int huser;
-    Object2* spuser;
     int tmp;
     TESObjectREFR_GetMarkerUser(apArg1->__this, &huser, aiIndex, 1);
-    spuser = 0;
+    Object2* spuser = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&huser, &spuser);
     if (spuser != 0)
     {
@@ -6851,7 +6840,7 @@ uint64_t TESObjectREFR_GetRefSavedFormTypeForBaseObject(uint64_t);
 uint64_t TESObjectREFR_ExtraData_lambda_62b214dc_operator_call(lambda_62b214dc* self, uint64_t apForm)
 {
     const uint64_t callResult221 = reinterpret_cast<TESForm*>(apForm)->IsBoundObject();
-    if (!(static_cast<uint8_t>(callResult221) == 0)) {
+    if (static_cast<uint8_t>(callResult221) != 0) {
         const uint64_t callResult351 = TESObjectREFR_GetRefSavedFormTypeForBaseObject(apForm);
         const uint64_t value401 = reinterpret_cast<uint64_t>(self->esavetype);
         const uint32_t value441 = *reinterpret_cast<const uint32_t*>(value401);
@@ -8478,7 +8467,6 @@ struct Node {
 extern "C" uint32_t BSTScatterTableBase_ClearImpl_uint(BSTScatterTableBase* self, uint8_t abFreeMemory)
 {
     Node* node = static_cast<Node*>(self->pTable);
-    uint32_t result;
     if (node != nullptr) {
         for (uint32_t count = self->uiSize; count-- != 0;) {
             if (node->unk08 != nullptr) {
@@ -8495,7 +8483,7 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_uint(BSTScatterTableBase* self
     } else {
         self->uiSize = 0;
     }
-    result = self->uiSize;
+    uint32_t result = self->uiSize;
     self->uiFree = result;
     self->uiLastFree = result;
     return result;

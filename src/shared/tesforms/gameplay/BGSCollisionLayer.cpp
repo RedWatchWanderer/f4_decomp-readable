@@ -516,7 +516,6 @@ void TESForm_SetDelete();
 void BGSCollisionLayer_SetDelete(void)
 {
     TESForm_SetDelete();
-    return;
 }
 
 // @f4 0x1404a72d0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:156

@@ -295,7 +295,7 @@ void* BGSNote::GetNoteProgram()
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -367,17 +367,16 @@ public:
 void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x101);
-    if (!(value1 == static_cast<uint8_t>(abRead))) {
+    if (value1 != static_cast<uint8_t>(abRead)) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
-        if (!(static_cast<uint8_t>(abRead) == 0)) {
+        if (static_cast<uint8_t>(abRead) != 0) {
             reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);
             return;
         }
         reinterpret_cast<DispatchInterface_1e*>(self)->RemoveChange(0x80000000u);
         return;
     }
-    return;
 }
 
 // @f4 0x14056eb60  shared/tesforms/character/BGSNote.cpp:331

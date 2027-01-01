@@ -114,14 +114,13 @@ void BGSTextureSet_dtor(BGSTextureSet* apArg1)
     apArg1->m_uiRefCount = 0;
     BSShaderData_dtor(&apArg1->m170);
     void* __restrict cur = &apArg1->m100;
-    int cur2;
-    cur2 = 7;
+    int cur2 = 7;
     do
     {
         auto t1 = (uint8_t*)cur;
         cur = (uint8_t*)cur - 0x10;
         TESTexture_dtor(t1 - 0x10);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     BSFixedString_dtor(&apArg1->m78);
     apArg1->m68 = NiRefObject_vftable;
@@ -134,39 +133,19 @@ void BGSTextureSet_dtor(BGSTextureSet* apArg1)
 typedef void (*StoredCallback1)(uint64_t);
 
 void BGSTextureSet_InitializeData(int64_t self)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
-  int64_t *value3;
-
-  value1 = (int64_t *)(self + 0x80);
-
-  value2 = 8;
-
-  value3 = value1;
+  int64_t *value1 = (int64_t *)(self + 0x80);
+  int64_t value2 = 8;
+  int64_t *value3 = value1;
 
   do {
-
     (*reinterpret_cast<const StoredCallback1*>((*value1 + 0x10)))((uint64_t)(value3));
-
-    value3 = value3 + 2;
-
-    value1 = value1 + 2;
-
-    value2 = value2 + -1;
-
+    value3 += 2;
+    value1 += 2;
+    --value2;
   } while (value2 != 0);
-
   *(uint64_t *)&((fields::BGSTextureSet *)self)->pDecalData = 0;
-
   ((fields::BGSTextureSet *)self)->iFlags = 0;
-
-  return;
-
 }
 
 // @f4 0x1404c30a0  shared/tesforms/gameplay/BGSTextureSet.cpp:104
@@ -515,7 +494,6 @@ void BGSTextureSet_GetTexturesFromMaterial();
 void BGSTextureSet_InitItemImpl(void)
 {
     BGSTextureSet_GetTexturesFromMaterial();
-    return;
 }
 
 // @f4 0x1404c3560  shared/tesforms/gameplay/BGSTextureSet.cpp:284

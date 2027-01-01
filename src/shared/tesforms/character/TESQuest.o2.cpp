@@ -2212,10 +2212,10 @@ uint64_t BGSBaseAlias_QForceToAlias(uint64_t);
 
 bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
 {
-    if (!(arg2 == 0)) {
+    if (arg2 != 0) {
         const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
         const uint32_t value221 = arg1->uiSearchID;
-        if (!(static_cast<uint32_t>(callResult171) != value221)) {
+        if (static_cast<uint32_t>(callResult171) == value221) {
             arg1->bFound = true;
         }
     }
@@ -2307,11 +2307,11 @@ int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActor
     }
     if (aData->pNPC == value)
     {
-        if ((((uint8_t)(apThis->pAlias->uiFlags >> 4) & 1)) != 0 || (TES_GetDeadCount(tes, aData->pNPC)) == 0)
+        if (((uint8_t)(apThis->pAlias->uiFlags >> 4) & 1) != 0 || (TES_GetDeadCount(tes, aData->pNPC)) == 0)
         {
-            if ((((uint8_t)(apThis->pAlias->uiFlags >> 7) & 1)) != 0 || BGSLocation_IsRefDisabled(aData->iRefID) == 0)
+            if (((uint8_t)(apThis->pAlias->uiFlags >> 7) & 1) != 0 || BGSLocation_IsRefDisabled(aData->iRefID) == 0)
             {
-                if ((((uint8_t)(apThis->pAlias->uiFlags >> 9) & 1)) != 0 || TESQuest_IsFormReserved(aData->iRefID) == 0)
+                if (((uint8_t)(apThis->pAlias->uiFlags >> 9) & 1) != 0 || TESQuest_IsFormReserved(aData->iRefID) == 0)
                 {
                     apThis->pOutData->uiRefFormID = aData->iRefID;
                     apThis->pOutData->pEditorLoc = aData->pEditorLoc;
@@ -3411,15 +3411,14 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t *, uint8_t *, uint32_t, uint32_t)
 
 uint32_t BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Add(BSTArray_BGSLocationReferenceIDArray* self, BGSLocationReferenceIDArray* aValue)
 {
-    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
     m_s18.f1 = reinterpret_cast<uint8_t*>(self);
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
+    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x10),(uint8_t *)&m_s18.f0, self->iAllocSize,0x20);
     m_s18.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != (uint64_t *)0x0)) {
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x20 + reinterpret_cast<int64_t>(self->pBuffer)), v2 != nullptr)) {
         *v2 = reinterpret_cast<uint64_t>(aValue->pLocation);
         BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB((uint8_t *)(v2 + 1),(uint8_t *)(&aValue->ReferenceIDArray));
     }
@@ -4418,8 +4417,8 @@ void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(BSTArray_B
         }
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
-        value1 = value1 + 4;
-        value2 = value2 - 1;
+        value1 += 4;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -4427,7 +4426,6 @@ void BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear(BSTArray_B
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear
 
@@ -7003,7 +7001,6 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* apLoc,
         uint32_t formID = apLoc->iFormID;
         uint32_t crcFirst;
         uint32_t count = 0;
-        uint32_t uicount;
         uint32_t key[1];
         uint32_t crcSecond[1];
 
@@ -7032,7 +7029,7 @@ void TESQuest::OnLocAliasRemoved(BGSLocation* apLoc,
             }
         }
         --count;
-        uicount = count;
+        uint32_t uicount = count;
 
         if (count == 0)
         {

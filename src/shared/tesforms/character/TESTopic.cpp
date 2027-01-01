@@ -1120,8 +1120,7 @@ uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uin
 
 uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
-    bool bInfoRefusal;
-    bInfoRefusal = false;
+    bool bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
     const uint8_t value3 = bInfoRefusal;
     return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
@@ -1550,18 +1549,16 @@ uint64_t TESTopic_InfoTree_ctor(uint64_t, uint64_t, uint64_t);
 void TESTopic_InitInfoTree(int64_t self)
 
 {
-  uint32_t uiNumTopicInfos2;
-  int64_t value2;
   uint64_t uiNumTopicInfos3;
 
-  value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
+  int64_t value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
   if (value2 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
   }
-  uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
+  uint32_t uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
@@ -1572,7 +1569,6 @@ void TESTopic_InitInfoTree(int64_t self)
     return;
   }
   *(uint64_t *)&((fields::TESTopic *)self)->pInfoTree = 0;
-  return;
 }
 }   // namespace ns_TESTopic_InitInfoTree
 
@@ -3287,7 +3283,6 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         return;
     }
     *reinterpret_cast<uint64_t*>(value6) = apResponse;
-    return;
 }
 }   // namespace ns_DialogueItem_InsertResponse
 
@@ -3658,7 +3653,6 @@ void BSRandom_UnsignedInt_uint_2();
 void RandomUnsignedInt(void)
 {
     BSRandom_UnsignedInt_uint_2();
-    return;
 }
 
 // @f4 0x14061e670  bscore/BSTScatterTable.h:916

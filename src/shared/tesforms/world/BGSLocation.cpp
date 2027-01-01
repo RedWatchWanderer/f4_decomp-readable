@@ -2751,7 +2751,6 @@ void BGSLocation_KillSDM();
 void BGSLocation_RevertStaticData(void)
 {
     BGSLocation_KillSDM();
-    return;
 }
 
 // @f4 0x140381f00  shared/tesforms/world/BGSLocation.cpp:2151
@@ -3404,18 +3403,15 @@ void BGSDynamicPersistenceManager_PromoteReference(uint64_t, uint64_t, uint64_t)
 uint64_t BGSLocation_lambda_6abf1cb5_operator_call(lambda_6abf1cb5* self,uint32_t auiRefID)
 
 {
-  int64_t *formByNumericID;
-  int64_t value2;
-
-  formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
-  if (formByNumericID == (int64_t *)0x0) {
+  int64_t *formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
+  if (formByNumericID == nullptr) {
     BGSSaveLoadGame_LoadCreatedReference((uint64_t)(pSaveLoadGame),(uint64_t)(auiRefID));
     formByNumericID = (int64_t *)TESForm_GetFormByNumericID((uint64_t)(auiRefID));
-    if (formByNumericID == (int64_t *)0x0) {
+    if (formByNumericID == nullptr) {
       return BSContainer::Continue;
     }
   }
-  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
+  int64_t value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
   if (value2 != 0) {
     BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(self->__this->pLocation));
   }
@@ -3582,9 +3578,9 @@ uint32_t BGSLocation_lambda_6733fb5b_operator_call(lambda_6733fb5b* self, TESFor
     uint8_t localRecord3;
     uint32_t uicount;
     uint64_t localRecord5;
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint8_t value161 = apForm->cFormType;
-        if (!(value161 != 5)) {
+        if (value161 == 5) {
             const BGSLocation* value221 = self->__this;
             localRecord5 = reinterpret_cast<uint64_t>(apForm);
             localRecord1 = reinterpret_cast<uintptr_t>(&uicount);
@@ -8679,7 +8675,7 @@ uint64_t OverrideData_dtor(uint64_t self)
 {
     BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy((self + 0x20));
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(value181 == 0)) {
+    if (value181 != 0) {
         BSTArrayHeapAllocator_Deallocate(self);
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }

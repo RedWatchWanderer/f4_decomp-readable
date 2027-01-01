@@ -1044,7 +1044,6 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
 {
     bhkAutoWorldMark writeMark;
     StackObj30 tmp2;
-    void* value10;
     bhkWorld* result;
     bhkWorld* result2;
     void* result3;
@@ -1052,7 +1051,7 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
     void* result5;
     void* result6;
     void* result7;
-    value10 = apThis;
+    void* value10 = apThis;
     if (arRef.pLoadedData != 0)
     {
         result = TESObjectCELL_GetbhkWorld(apThis);
@@ -1524,8 +1523,7 @@ extern unsigned char UpdateAllDecalsRefFunctor_vftable[];
 
 uint64_t TESObjectCELL_UpdateAllDecals(uint64_t self)
 {
-    uint64_t func;
-    func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
+    uint64_t func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
     TESObjectCELL_ForEachDecalRef(self, reinterpret_cast<uintptr_t>(&func));
     const uint64_t callResult2 = TESObjectCELL_IDecalRefFunctor_dtor(reinterpret_cast<uintptr_t>(&func));
     return callResult2;
@@ -6937,7 +6935,7 @@ void BSTArray_Clear_QueuedNodeAttaches(Object* apArg1, unsigned char abFreeMemor
                     value11 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }

@@ -511,7 +511,6 @@ void TESForm_SaveGame();
 void TESClass_SaveGame(void)
 {
     TESForm_SaveGame();
-    return;
 }
 
 // @f4 0x1405a3590  shared/tesforms/character/TESClass.cpp:209
@@ -520,7 +519,6 @@ void TESForm_LoadGame();
 void TESClass_LoadGame(void)
 {
     TESForm_LoadGame();
-    return;
 }
 
 // @f4 0x1405a35a0  shared/tesforms/character/TESClass.cpp:216
@@ -529,7 +527,6 @@ void TESForm_Revert();
 void TESClass_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x1405a35b0  shared/tesforms/character/TESClass.cpp:48
@@ -803,7 +800,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, Lambda& arFunc)
             int type = *arFunc.aeType;
             if (type == 0xa || pform->m170 == type)
             {
-                if ((((uint8_t)(pform->m16c >> 1) & 1)) == 0)
+                if (((uint8_t)(pform->m16c >> 1) & 1) == 0)
                 {
                     BGSPropertySheet_SetPropertyValue(&(*arFunc.arFunctor)->m58, pform, 0.0f);
                 }

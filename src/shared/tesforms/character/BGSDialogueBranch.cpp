@@ -66,7 +66,7 @@ uint64_t BGSDialogueBranch_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSDialogueBranch_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x38);
         TESQuest_RemoveBranch(value191, value281, self);
     }
@@ -122,7 +122,6 @@ void BGSDialogueBranch_ClearData(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->InitializeData();
-    return;
 }
 
 // @f4 0x1405602b0  shared/tesforms/character/BGSDialogueBranch.cpp:61

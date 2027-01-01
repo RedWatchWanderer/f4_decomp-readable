@@ -802,7 +802,6 @@ void ObjectiveState_NotifyOfObjectiveState(uint64_t apObjective, uint64_t aePrev
     localState1.value3 = apObjective;
     const uint64_t callResult1 = ObjectiveState_QEventSource();
     BSTEventSource_ObjectiveState_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 }   // namespace ns_ObjectiveState_NotifyOfObjectiveState
 

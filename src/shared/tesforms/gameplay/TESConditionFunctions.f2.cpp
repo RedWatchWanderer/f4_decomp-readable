@@ -3880,20 +3880,19 @@ int32_t BGSListForm_GetItemIndex(uint8_t*, uint8_t*);
 uint32_t TESConditionFunctions_lambda_b85d3c7a_operator_call(lambda_b85d3c7a* self, layout::EquippedItem* arEquippedItem)
 {
     float v0;
-    TESForm* t0;
     const lambda_b1f4adc9* t1;
     const lambda_4e813d3c* t2;
     uint64_t t3;
     uint64_t t4;
     int32_t itemIndex;
-    t0 = arEquippedItem->Item.pObject;
-    if ((t0->cFormType == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)self->aeFormType))) {
+    TESForm* t0 = arEquippedItem->Item.pObject;
+    if (t0->cFormType == (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)self->aeFormType)) {
         t1 = self->arFunctor;
         t2 = t1->arFunctor;
         t3 = reinterpret_cast<uint64_t>(t2->pformlist);
         t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
         itemIndex = BGSListForm_GetItemIndex((uint8_t*)t4, (uint8_t*)t0);
-        if (((int32_t)itemIndex >= 0)) {
+        if ((int32_t)itemIndex >= 0) {
             v0 = 1.0f;
         } else {
             v0 = 0.0f;

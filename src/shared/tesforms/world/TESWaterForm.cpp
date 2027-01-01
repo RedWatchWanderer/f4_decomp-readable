@@ -973,9 +973,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
 {
-    uint32_t uitempInt;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apSpell);
-    uitempInt = value1;
+    uint32_t uitempInt = value1;
     if (value1 == 0) {
         return;
     }
@@ -988,7 +987,6 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
     const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
-    return;
 }
 }   // namespace ns_TESWaterForm_InitSpellItem
 

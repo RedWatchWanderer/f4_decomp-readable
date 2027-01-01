@@ -510,7 +510,6 @@ void TESFurniture_InitializeData();
 void BGSTerminal_InitializeData(void)
 {
     TESFurniture_InitializeData();
-    return;
 }
 }   // namespace ns_BGSTerminal_InitializeData
 
@@ -1076,7 +1075,6 @@ void TESObjectACTI_LoadGame();
 void BGSTerminal_LoadGame(void)
 {
     TESObjectACTI_LoadGame();
-    return;
 }
 
 // @f4 0x140308620  shared/tesforms/objects/BGSTerminal.cpp:602
@@ -1085,7 +1083,6 @@ void TESForm_Revert();
 void BGSTerminal_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x140308630  game/ai/AIProcess.h:1380
@@ -1182,7 +1179,7 @@ uint64_t BGSTerminal_lambda_9ea1470d_operator_call(lambda_9ea1470d* self,MenuIte
   }
 finish:
   TESCondition_InitItem((uint64_t)(&arItem->Conditions),(uint64_t)(self->__this));
-  *(int *)self->iindex = *(int *)self->iindex + 1;
+  ++*(int *)self->iindex;
   return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerminal_lambda_9ea1470d_operator_call
@@ -1607,18 +1604,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTerminal_BodyTextItem* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1626,7 +1622,6 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor(BSTArray_BGSTe
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_dtor
 
@@ -2095,18 +2090,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_BodyTextItem* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         TESCondition_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x10;
-        value2 = value2 - 1;
+        value1 += 0x10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2114,7 +2108,6 @@ void BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear(BSTArray_BGST
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_BodyTextItem_BSTArrayHeapAllocator_Clear
 
@@ -2130,10 +2123,9 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTerminal_MenuItem* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -2142,8 +2134,8 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTermi
         TESCondition_dtor((uint64_t)(value1 + 0x18));
         BSFixedStringCS_dtor((uint64_t)(value1 + 8));
         BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x28;
-        value2 = value2 - 1;
+        value1 += 0x28;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2151,7 +2143,6 @@ void BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear(BSTArray_BGSTermi
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSTerminal_MenuItem_BSTArrayHeapAllocator_Clear
 

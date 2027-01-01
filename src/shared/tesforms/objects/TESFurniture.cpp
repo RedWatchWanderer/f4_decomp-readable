@@ -870,7 +870,6 @@ void TESBoundObject_Clone3D_TESObject();
 void TESFurniture_Clone3D(void)
 {
     TESBoundObject_Clone3D_TESObject();
-    return;
 }
 
 // @f4 0x1403153f0  shared/tesforms/objects/TESFurniture.cpp:1217
@@ -927,53 +926,27 @@ void TESFurniture::TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t auiMarker
 
 // @f4 0x140315440  shared/tesforms/objects/TESFurniture.cpp:1233
 uint32_t TESFurniture_GetEntryPointFlags(int64_t self,int auiEntryPoint)
-
 {
-
-  bool value1;
-
-  uint32_t i;
-
   int64_t index2;
-
-  uint32_t value4;
-
-  value4 = 0;
-
-  value1 = false;
-
-  i = 0;
+  uint32_t value4 = 0;
+  bool value1 = false;
+  uint32_t i = 0;
 
   if (((fields::TESFurniture *)self)->EntryPointDataArray_iSize != 0) {
-
     index2 = 0;
-
     do {
-
       if (value1) {
-
         return value4;
-
       }
-
       if (*(int *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + index2) == auiEntryPoint) {
-
         value4 = *(uint32_t *)(*(int64_t *)&((fields::TESFurniture *)self)->EntryPointDataArray_pBuffer + 4 + index2);
-
         value1 = true;
-
       }
-
-      i = i + 1;
-
-      index2 = index2 + 8;
-
+      ++i;
+      index2 += 8;
     } while (i < ((fields::TESFurniture *)self)->EntryPointDataArray_iSize);
-
   }
-
   return value4;
-
 }
 
 // @f4 0x1403154a0  shared/tesforms/objects/TESFurniture.cpp:1251
@@ -1456,17 +1429,13 @@ uint64_t BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void TESFurniture_SetupSpecial(int64_t self)
 
 {
-  int64_t instance;
-  bool bval;
-
-  instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-  bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
+  int64_t instance = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+  bool bval = (reinterpret_cast<IKeywordFormBase*>(self + 0xd8)->HasKeyword(reinterpret_cast<const BGSKeyword*>(*(uint64_t *)(instance + 0x708)), nullptr));
   if (bval != '\0') {
-    ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags | 0x20000000;
+    ((fields::TESFurniture *)self)->iFurnFlags |= 0x20000000;
     return;
   }
-  ((fields::TESFurniture *)self)->iFurnFlags = ((fields::TESFurniture *)self)->iFurnFlags & 0xdfffffff;
-  return;
+  ((fields::TESFurniture *)self)->iFurnFlags &= 0xdfffffff;
 }
 }   // namespace ns_TESFurniture_SetupSpecial
 
@@ -1640,8 +1609,8 @@ uint32_t TESFurniture_lambda_cfdfa0f9_operator_call(uint64_t self, uint64_t arMa
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint32_t*>(value2) = static_cast<uint32_t>(value1);
-    if (!(static_cast<uint32_t>(value1) == 0)) {
-        if (!(value3 == 0)) {
+    if (static_cast<uint32_t>(value1) != 0) {
+        if (value3 != 0) {
             const uint64_t callResult1 = TESForm_GetFile(value3, (static_cast<uint32_t>(arMarker) | 0xffffffffu));
             TESForm_AddCompileIndex(value2, callResult1);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value2);
@@ -2578,7 +2547,6 @@ int BGSMod_Container_ForEachPropertyMod_lambda_467e152c(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -2609,7 +2577,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_467e152c(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    int result = 1;
     do
     {
         if (i >= count)

@@ -1129,29 +1129,18 @@ Obj* BSTArray_BGSQuestInstanceText_StringData_BSTArrayHeapAllocator_ctor(Obj* se
 uint64_t TESQuest_GetInstanceData_2(uint64_t, uint64_t);
 
 int64_t * InstanceDataParserFunc_ctor(int64_t *self,int64_t apQuest,uint32_t auiInstanceID)
-
 {
-
   int64_t instanceData;
 
   *self = apQuest;
-
   self[1] = 0;
-
   self[2] = 0;
-
   *(uint32_t *)(self + 3) = 0;
-
   if (*self != 0) {
-
     instanceData = TESQuest_GetInstanceData_2((uint64_t)(*self),(uint64_t)(auiInstanceID));
-
     self[1] = instanceData;
-
   }
-
   return self;
-
 }
 
 // @f4 0x140575fe0  bscore/BSTArray.inl:155
@@ -1281,7 +1270,7 @@ uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1
 {
     const uint32_t value1 = arg1->uiAliasID;
     const uint32_t value2 = arData->uiAliasID;
-    if (!(value2 != value1)) {
+    if (value2 == value1) {
         const uint32_t value3 = arData->uiFullNameFormID;
         const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
         arg1->pForm = reinterpret_cast<TESForm*>(callResult1);

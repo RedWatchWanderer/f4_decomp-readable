@@ -1667,16 +1667,16 @@ uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(lambda_cbeb122f* self
     BSTArray_bhkNPCollisionObject_ptr* t0;
     uint32_t t1;
     uint32_t addUninitialized;
-    if ((apCol != (uint64_t)0)) {
+    if (apCol != (uint64_t)0) {
         bhkNPCollisionObject_GetCollisionFilterInfo(apCol, (uint8_t*)&colInfo);
-        if (((colInfo & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)self->aLayer))) {
+        if ((colInfo & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)self->aLayer)) {
             t0 = self->colA;
             t1 = t0->iAllocSize;
             *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t0);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
-            if ((addUninitialized != 0xffffffffu)) {
-                if (((reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0)) {
+            if (addUninitialized != 0xffffffffu) {
+                if ((reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
                     *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
                     return BSContainer::Continue;
                 } else {
@@ -3687,13 +3687,13 @@ void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(BSAutoQueuedR
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_vftable);
     QueuedBGSStaticCollection* value191 = self->spCollection.pPtr;
-    if (!(value191 == 0)) {
+    if (value191 != 0) {
         QueuedFile_QueueMe(reinterpret_cast<uint64_t>(value191));
     }
     QueuedBGSStaticCollection* value331 = self->spCollection.pPtr;
-    if (!(value331 == 0)) {
+    if (value331 != 0) {
         const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
-        if (!(atomicValue421 != 0)) {
+        if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
         }
@@ -4201,18 +4201,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSMeshCombiner_dtor(BSMeshCombiner* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
   BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_dtor((uint64_t)(&self->markers));
-  value1 = reinterpret_cast<int64_t>(self->entries.pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->entries.pBuffer);
   if (value1 != 0) {
     if (self->entries.iSize != 0) {
       value2 = (uint64_t)self->entries.iSize;
       do {
         BSMeshCombiner_DescEntry_dtor((uint64_t)(value1));
-        value1 = value1 + 0x60;
-        value2 = value2 - 1;
+        value1 += 0x60;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -4220,7 +4219,6 @@ void BSMeshCombiner_dtor(BSMeshCombiner* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSMeshCombiner_dtor
 
@@ -5335,20 +5333,17 @@ extern void BSFixedString_dtor(uint64_t);
 
 void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSStaticCollection(uint64_t self,int64_t *amHandle)
 {
-  uint64_t value1;
-  bool value2;
   uint8_t buffer10 [8];
   uint32_t kind;
 
-  value2 = false;
+  bool value2 = false;
   if (*amHandle != 0) {
     kind = *(uint32_t *)(*amHandle + 0xc) & 0x70000000;
     value2 = (kind == 0x10000000 || kind == 0x20000000);
   }
-  value1 = BSFixedString_ctor((uint64_t)(buffer10));
+  uint64_t value1 = BSFixedString_ctor((uint64_t)(buffer10));
   BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool((uint64_t)(self), (uint64_t)(amHandle), (uint64_t)(value2), (uint64_t)(value1));
   BSFixedString_dtor((uint64_t)(buffer10));
-  return;
 }
 
 // @f4 0x140303bb0  bscore/BSTArray.inl:602
@@ -6295,13 +6290,11 @@ void BGSModelMaterialSwap_ctor(uint64_t);
 uint64_t * ConcreteFormFactory_BGSStaticCollection_37_Create(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     TESBoundObject_ctor((uint64_t)(destination1));
     BGSModelMaterialSwap_ctor((uint64_t)(destination1 + 0xd));
     *destination1 = (uint64_t)BGSStaticCollection_vftable_TESBoundObject;

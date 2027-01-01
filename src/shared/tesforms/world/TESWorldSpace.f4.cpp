@@ -1072,15 +1072,15 @@ void TESWorldSpace::ClearCellMap()
             if (v3 != 0) {
                 v4 = (int64_t *)(*(int64_t *)(self + 0x68) + 0x10);
                 do {
-                    v3 = v3 + -1;
+                    --v3;
                     if (*v4 != 0) {
                         v2 = (uint64_t *)v4[-1];
-                        if (v2 != (uint64_t *)0x0) {
+                        if (v2 != nullptr) {
                             (*(vfunc_t *)(*(vfunc_t **)*v2))(v2,1);
                         }
                         *v4 = 0;
                     }
-                    v4 = v4 + 3;
+                    v4 += 3;
                 } while (v3 != 0);
             }
         }
@@ -1090,7 +1090,6 @@ void TESWorldSpace::ClearCellMap()
         *(uint32_t *)(self + 0x50) = *(uint32_t *)(self + 0x4c);
         *(uint32_t *)(self + 0x54) = *(uint32_t *)(self + 0x4c);
     }
-    return;
 }
 }   // namespace ns_TESWorldSpace_ClearCellMap
 

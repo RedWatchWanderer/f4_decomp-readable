@@ -2380,9 +2380,8 @@ uint64_t TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(u
 uint64_t TESWorldSpace_UpdateLargeRefData(uint64_t self)
 {
     uint64_t outputValue1;
-    uint64_t outputValue2;
     BGSLargeRefData_ClearAllOverlapData(self + 0x258);
-    outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     outputValue1 = self + 0x258;
     const uint64_t callResult2 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
     return callResult2;
@@ -5456,12 +5455,10 @@ public:
 
 void TESDataHandler::Process(int32_t aeType, Ctx* arFunc)
 {
-    RealForm** it;
     BSTFormArray& forms = pFormArrayA[aeType];
     auto t1 = 0 == forms.size ? 0 : (RealForm**)forms.data;
-    it = t1;
-    RealForm** e;
-    e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
+    RealForm** it = t1;
+    RealForm** e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
     for (; it != e; ++it) {
         RealForm* pform = *it;
         if (pform) {
@@ -5525,12 +5522,10 @@ public:
 
 void TESDataHandler::ForEachFormOfType(int32_t aeType, AddMapMarkersScrapFunctor* arFunc)
 {
-    RealForm** it;
     BSTFormArray& forms = pFormArrayA[aeType];
     auto t1 = 0 == forms.size ? 0 : (RealForm**)forms.data;
-    it = t1;
-    RealForm** e;
-    e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
+    RealForm** it = t1;
+    RealForm** e = (forms.size == 0 ? 0 : (RealForm**)forms.data + forms.size);
     for (; it != e; ++it) {
         RealForm* pform = *it;
         if (pform) {

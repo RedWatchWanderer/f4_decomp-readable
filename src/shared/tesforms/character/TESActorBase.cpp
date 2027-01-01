@@ -524,7 +524,6 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     }
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
     BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
-    return;
 }
 
 // @f4 0x1405a2ac0  shared/tesforms/character/TESActorBase.cpp:202
@@ -577,7 +576,6 @@ void TESForm_Revert();
 void TESActorBase_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x1405a2b90  shared/tesforms/character/TESActorBase.cpp:243

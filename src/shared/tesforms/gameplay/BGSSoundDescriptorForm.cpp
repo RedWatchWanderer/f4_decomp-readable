@@ -1525,7 +1525,6 @@ void BGSSoundDescriptor_HasChildForm(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((BGSSoundDescriptor*)((__int64)(self)))->DoHasChildForm();
-    return;
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm
 

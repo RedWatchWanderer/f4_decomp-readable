@@ -2577,10 +2577,9 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, BGS
     auto printItemHeader = [&headerPrinted, arStack, capturedForm]() {
         headerPrinted = headerPrinted && (arStack != 0) && (capturedForm != 0);
     };
-    uint32_t baseID;
     headerPrinted = false;
     *reinterpret_cast<uint16_t*>(&uniqueID) = 0;
-    baseID = 0;
+    uint32_t baseID = 0;
 
     ExtraDataList_GetUniqueID(arStack->spExtra, reinterpret_cast<uint16_t*>(&uniqueID), &baseID);
     if ((uint16_t)uniqueID != 0)

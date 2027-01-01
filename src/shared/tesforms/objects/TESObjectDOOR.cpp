@@ -362,7 +362,6 @@ void TESObjectDOOR_dtor(uint64_t *self)
   BSFixedStringCS_dtor((uint64_t)(self + 0xe));
   self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
   TESBoundAnimObject_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_TESObjectDOOR_dtor
 
@@ -1241,7 +1240,6 @@ struct TESBoundObject;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1413,8 +1411,7 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 	if (apItemActivated)
 	{
 	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apItemActivated);
-	unsigned __int64 v2;
-	v2 = teleport;
+	unsigned __int64 v2 = teleport;
 	if (!teleport)
 	{
 	if (!(unsigned char)((unsigned char)abSnap))
@@ -1429,12 +1426,10 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 	}
 	}
 	unsigned __int64 r3 = apItemActivated->Get3D();
-	unsigned __int64 v1;
-	v1 = r3;
+	unsigned __int64 v1 = r3;
 	if (r3)
 	{
-	unsigned __int64 v0;
-	v0 = (unsigned __int64)apItemActivated->data_pObjectReference;
+	unsigned __int64 v0 = (unsigned __int64)apItemActivated->data_pObjectReference;
 	if (!((unsigned char)(apItemActivated->data_pObjectReference->iFormFlags >> 4) & 1))
 	{
 	unsigned __int64 setDoorIDOpen = BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apItemActivated->iFormID, 1);
@@ -2212,14 +2207,14 @@ uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(lambda_2be1e6d6* self, uint
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pform);
     TESObjectDOOR* value3 = self->__this;
     *reinterpret_cast<uint32_t*>(value1) = value2;
-    if (!(value2 == 0)) {
-        if (!(value3 == 0)) {
+    if (value2 != 0) {
+        if (value3 != 0) {
             const uint64_t callResult1 = TESForm_GetFile(reinterpret_cast<uint64_t>(value3), (static_cast<uint32_t>(pform) | 0xffffffffu));
             TESForm_AddCompileIndex(value1, callResult1);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value1);
             const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
             *reinterpret_cast<uint64_t*>(pform) = callResult3;
-            if (!(callResult3 != 0)) {
+            if (callResult3 == 0) {
                 *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(1);
                 return BSContainer::Continue;
             }

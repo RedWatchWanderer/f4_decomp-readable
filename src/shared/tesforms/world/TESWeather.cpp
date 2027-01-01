@@ -1219,7 +1219,7 @@ int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
         {
             TESWeather_SpellData_LoadFrom(cur, &streamer);
             cur = (uint8_t*)cur + 0x10;
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
         value8 = cur;
     }

@@ -284,23 +284,20 @@ extern uint64_t ScriptCompiler_ScriptError(uint64_t, uint64_t, uint64_t);
 uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t self)
 {
   uint64_t *value1;
-  uint64_t *value2;
-  uint64_t scriptError;
-  uint8_t *value4;
 
-  value2 = (uint64_t *)(self + 0x60);
+  uint64_t *value2 = (uint64_t *)(self + 0x60);
   do {
-    if ((value2 == (uint64_t *)0x0) ||
-       (value1 = (uint64_t *)*value2, value1 == (uint64_t *)0x0)) {
+    if ((value2 == nullptr) ||
+       (value1 = (uint64_t *)*value2, value1 == nullptr)) {
       return (1);
     }
     value2 = (uint64_t *)value2[1];
   } while ((value1[2] != 0) || (*(int *)(value1 + 3) != 0));
-  value4 = str_empty;
-  if ((uint8_t *)*value1 != (uint8_t *)0x0) {
+  uint8_t *value4 = str_empty;
+  if ((uint8_t *)*value1 != nullptr) {
     value4 = (uint8_t *)*value1;
   }
-  scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
+  uint64_t scriptError = ScriptCompiler_ScriptError((uint64_t)(self), (uint64_t)("Unknown referenced object \'%s\'."), (uint64_t)(value4));
   return (uint8_t)(scriptError & 0xffffffffffffff00);
 }
 }   // namespace ns_ScriptCompileData_VerifyReferencedObjectList
@@ -3161,9 +3158,8 @@ char ScriptCompiler_GetFunction(SCRIPT_WORD *apWord) // ScriptCompiler::GetFunct
 {
     int i = 0;
     int iConsole = 0;
-    const char **pName;
 
-    pName = &flow[0].pShortName;
+    const char **pName = &flow[0].pShortName;
     do
     {
         if (_stricmp(pName[-1], apWord->pText) == 0 || _stricmp(pName[0], apWord->pText) == 0)
@@ -3457,7 +3453,6 @@ int axtoi(char* hexStg)
 {
 	int n = 0;
 	int m = 0;
-	int count;
 	int intValue = 0;
 	int digit[12];
 
@@ -3474,10 +3469,10 @@ int axtoi(char* hexStg)
 			break;
 		n++;
 	}
-	count = n;
+	int count = n;
 	m = n - 1;
 	for (n = 0; n < count; ++n) {
-		intValue = intValue | (digit[n] << (m << 2));
+		intValue |= (digit[n] << (m << 2));
 		m--;
 	}
 	return intValue;
@@ -4151,7 +4146,7 @@ uint32_t FindObjectTypeHelper_VisitFactory(uint64_t self, uint64_t arFactory)
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_16*>(arFactory)->GetObjectName();
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value3), reinterpret_cast<const char*>(callResult1)));
-    if (!(callResult2 != 0)) {
+    if (callResult2 == 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arFactory);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_30*>(arFactory)->GetObjectType();
         *reinterpret_cast<uint32_t*>(self + 0x10) = static_cast<uint32_t>(callResult3);

@@ -526,9 +526,8 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 uint64_t BGSSceneActionDialogue_LoadGame(uint64_t self, uint64_t apParentScene, uint64_t apLoadGameBuffer)
 {
-    uint32_t uiinputLayer;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
-    uiinputLayer = 0xffffffffu;
+    uint32_t uiinputLayer = 0xffffffffu;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&uiinputLayer), 4, 4);
     const uint32_t value4 = uiinputLayer;
     if (value4 == 0xffffffffu) {

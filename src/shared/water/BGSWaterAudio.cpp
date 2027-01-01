@@ -315,7 +315,7 @@ void BSTArray_ConditionalRemove_lambda_65388e11(SampleArray& points, SampleStats
             } else {
                 unsigned index = static_cast<unsigned>(it.pCurrent - (points.local ? points.stored : points.heap));
                 if (points.count.size == 1) {
-                    if ((points.local ? points.stored : points.heap)) points.count.size = 0;
+                    if (points.local ? points.stored : points.heap) points.count.size = 0;
                 } else {
                     unsigned remaining = points.count.size - index - 1;
                     points.count.MoveItems((points.local ? points.stored : points.heap), index, index + 1, remaining, sizeof(SamplePoint));
@@ -1202,7 +1202,7 @@ unsigned int UnderwaterCategoryManipulator_operator_call(Object* apThis, Arg1* a
 	{
 	if (!((unsigned char)(apArg1->iFormFlags >> 5) & 1))
 	{
-	if ((apArg1->u60 & 1))
+	if (apArg1->u60 & 1)
 	{
 	BSSoundCategoryHandle_ctor(&kLocal10, &apArg1->k30);
 	if (apThis->bMute)

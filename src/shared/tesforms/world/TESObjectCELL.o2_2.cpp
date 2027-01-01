@@ -1366,7 +1366,7 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

@@ -536,7 +536,6 @@ void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
     localState1.value2 = afNewVolume;
     localState1.value1 = self - 0x30;
     BSTEventSource_Notify_BGSSoundCategoryUtils(reinterpret_cast<uintptr_t>(BGSSoundCategoryUtils_MenuVolChangedSrc), reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 }   // namespace ns_BGSSoundCategory_SetCategoryVolume
 

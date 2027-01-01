@@ -1229,11 +1229,10 @@ void TESObjectCELL_RemoveWaterRef(TESObjectCELL* self, uint8_t *ahRef)
         w_this_00.v = (uint8_t *)(&self->pLoadedData->kWaterLock);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
         BSSimpleList_Remove((uint8_t *)(&self->pLoadedData->WaterRefs),ahRef, (vfunc_t *)0x0,(uint8_t *)0x0);
-        if (w_this_00.v != (uint8_t *)0x0) {
+        if (w_this_00.v != nullptr) {
             ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_RemoveWaterRef
 
@@ -1533,13 +1532,13 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
     int64_t spref;
 
     MemoryContextScope ctx0(0x67);
-    if (!((apRef == (uint8_t *)0x0) || ((((fields::TESObjectREFR *)apRef)->m_uiRefCount & 0x3ff) != 0))) {
+    if (!((apRef == nullptr) || ((((fields::TESObjectREFR *)apRef)->m_uiRefCount & 0x3ff) != 0))) {
         href = BSUntypedPointerHandle_21_5_hNull;
     }
     else {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
-    if ((apRef != (uint8_t *)0x0) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
+    if ((apRef != nullptr) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
         v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
         if (v7) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
@@ -1555,7 +1554,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             DecRefCount((uint8_t *)(v6 + 0x20));
         }
         else {
-            if (*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell != (uint8_t *)0x0) {
+            if (*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell != nullptr) {
                 ((TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell))->RemoveReference((TESObjectREFR *)(apRef));
             }
             ((TESObjectCELL *)(self))->CellRefLockEnter();
@@ -1571,7 +1570,6 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
             ((TESObjectREFR *)(apRef))->AddLight();
         }
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_AddReferenceSimple
 
@@ -2171,12 +2169,10 @@ public:
 };
 void TESObjectCELL_AddMovingRef(TESObjectCELL* self, uint8_t *ahRef)
 {
-
     MemoryContextScope ctx0(0x67);
     if (self->pLoadedData != 0) {
         AddUnique_BSPointerHandle_TESObjectREFR ((uint8_t *)(&self->pLoadedData->MovingRefs),ahRef);
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_AddMovingRef
 
@@ -2201,14 +2197,11 @@ public:
 // src: PC_PDB_2019 0x1403e3ba0
 void TESObjectCELL::InitQueuedAttachSystem()
 {
-    bool v3;
-
-    v3 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager == 0;
+    bool v3 = BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager == 0;
     MemoryContextScope ctx0(0x67);
     if (v3) {
         BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager = BSTSingletonSDMOpStaticBuffer_QueuedCellAttachManager_Create();
     }
-    return;
 }
 }   // namespace ns_TESObjectCELL_InitQueuedAttachSystem
 

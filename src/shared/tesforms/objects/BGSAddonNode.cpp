@@ -236,7 +236,7 @@ void BGSAddonNode_AddAttachedMasterParticleSystemsToManager(unsigned __int64 arR
 	BSXFlags* v0 = pbsx;
 	if (v0)
 	{
-	if (((unsigned char)(v0->m_iValue >> 4) & 1))
+	if ((unsigned char)(v0->m_iValue >> 4) & 1)
 	{
 	unsigned int v1 = v0->m_iValue >> 4;
 	BSVisit_TraverseScenegraphNodes_BSVisit_BSVisitControl_cdecl_NiAVObject(arRootNode, AddOnNodeAddingVisitor);
@@ -1396,21 +1396,20 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     int64_t *v3;
     uint8_t *v4;
     unsigned int uisize;
-    int64_t v6;
 
-    v6 = *(int64_t *)(self + 0x20);
+    int64_t v6 = *(int64_t *)(self + 0x20);
     if (v6 != 0) {
         uisize = *(int *)(self + 4);
         while (uisize != 0) {
-            uisize = uisize + -1;
+            --uisize;
             if (*(int64_t *)(v6 + 0x10) != 0) {
                 ((void (*)(int64_t, int64_t))(aFunctor))(v6,v6 + 8);
                 v2 = *(int **)(v6 + 8);
                 *(uint64_t *)(v6 + 0x10) = 0;
-                if (v2 != (int *)0x0) {
+                if (v2 != nullptr) {
                     if (_InterlockedDecrement((long *)&*v2) == 0) {
                         v3 = *(int64_t **)(v2 + 2);
-                        if (v3 != (int64_t *)0x0) {
+                        if (v3 != nullptr) {
                             v1 = v3 + 1;
                             decref_21(v1, v3);
                         }
@@ -1421,7 +1420,7 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
                     }
                 }
             }
-            v6 = v6 + 0x18;
+            v6 += 0x18;
         }
         if (abFreeMemory != '\0') {
             v4 = *(uint8_t **)(self + 0x20);
@@ -1438,7 +1437,6 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
     }
     *(uint32_t *)(self + 8) = *(uint32_t *)(self + 4);
     *(uint32_t *)(self + 0xc) = *(uint32_t *)(self + 4);
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra
 

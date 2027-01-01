@@ -22,7 +22,7 @@ BGSWorldLocation* BGSWorldLocation_ctor_BSPathingLocation(BGSWorldLocation* self
     *reinterpret_cast<uint32_t*>(&self->Point.z) = value5;
     const uint64_t callResult1 = BSPathingLocation_GetCell(arPathingLocation);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);
-    if (!(value8 == 0)) {
+    if (value8 != 0) {
         const uint64_t callResult2 = BSPathingLocation_GetCell(arPathingLocation);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult2);
         const uint64_t callResult3 = PathingCell_GetParentSpace(value10);
@@ -134,7 +134,7 @@ extern uint64_t tes;
 uint64_t BGSWorldLocation_IsLocationLoaded()
 {
     const uint64_t pcell = BGSWorldLocation_GetCell();
-    if (!(pcell != 0)) {
+    if (pcell == 0) {
         return pcell;
     }
     const uint64_t value2 = tes;
@@ -151,7 +151,7 @@ extern uint64_t tes;
 uint64_t BGSWorldLocation_IsLocationAttached()
 {
     const uint64_t pcell = BGSWorldLocation_GetCell();
-    if (!(pcell != 0)) {
+    if (pcell == 0) {
         return pcell;
     }
     const uint64_t value2 = tes;

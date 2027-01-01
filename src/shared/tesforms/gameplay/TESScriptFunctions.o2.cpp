@@ -969,11 +969,10 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
              uint64_t apScript,uint64_t apScriptLocals,uint64_t afReturnValue,uint64_t auiOffset)
 
 {
-  char parseParameters;
   uint32_t iindex [4];
 
   iindex[0] = 0xffffffff;
-  parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(iindex)));
+  char parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(iindex)));
   if (parseParameters == '\0') {
     return 0;
   }
@@ -1487,8 +1486,7 @@ uint64_t BGSTalkingActivator_SetTempRef(uint64_t, uint64_t);
 
 uint8_t Script_SetTalkingActivatorActorFunction(uint64_t apParameters, uint64_t apCompiledParams, layout::TESObjectREFR* apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
-    uint64_t pactor;
-    pactor = 0;
+    uint64_t pactor = 0;
     Script_ParseParameters(apParameters, apCompiledParams, auiOffset, reinterpret_cast<uint64_t>(apRefObject), apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pactor));
     if (apRefObject == 0) {
         return 1;
@@ -4365,7 +4363,7 @@ unsigned char Script_OpenActorContainerFunction(unsigned __int64 apParameters, u
 	Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apArg2, apContainer, apScript, apScriptLocals, &kLocal18);
 	if (apArg2)
 	{
-	if ((apArg2->cFormType == 0x41 ? apArg2 : 0))
+	if (apArg2->cFormType == 0x41 ? apArg2 : 0)
 	{
 	if (((unsigned char)(apArg2->u2d0 >> 0x1a) & 1) || kLocal18.u0)
 	{
@@ -5714,13 +5712,9 @@ bool __fastcall Script_CreateDetectionEventFunction(const SCRIPT_PARAMETER *apPa
 {
     if (apRefObject != nullptr)
     {
-        Actor *pactor;
-        TESObjectREFR *pref;
-        int isound;
-
-        pactor = nullptr;
-        pref = nullptr;
-        isound = 0;
+        Actor *pactor = nullptr;
+        TESObjectREFR *pref = nullptr;
+        int isound = 0;
 
         if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer,
                            apScript, apScriptLocals, &pref, &isound))
@@ -7770,17 +7764,15 @@ extern __declspec(thread) uint64_t Script_pScopeQuest;
 
 uint8_t Script_SetLocAliasClearedFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
-    uint32_t uialiasID;
-    int iflag;
-    uialiasID = 0xffffffffu;
-    iflag = 0;
+    uint32_t uialiasID = 0xffffffffu;
+    int iflag = 0;
     const uint64_t callResult781 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&uialiasID), reinterpret_cast<uintptr_t>(&iflag));
-    if (!(static_cast<uint8_t>(callResult781) == 0)) {
+    if (static_cast<uint8_t>(callResult781) != 0) {
         const uint64_t value1111 = Script_pScopeQuest;
-        if (!(value1111 == 0)) {
+        if (value1111 != 0) {
             const uint32_t value1201 = uialiasID;
             const uint64_t callResult1241 = TESQuest_GetAliasedLoc(value1111, value1201);
-            if (!(callResult1241 == 0)) {
+            if (callResult1241 != 0) {
                 const uint32_t value1341 = iflag;
                 BGSLocation_SetLocationCleared(callResult1241, value1341 != 0);
             }
@@ -14130,13 +14122,12 @@ extern "C" int TESScriptFunctions_lambda_1262c53e_operator_call(void* self, Arg*
         uint64_t unk08;
         uint64_t unk10;
     } local;
-    uint32_t flags;
     uint64_t a = *reinterpret_cast<uint64_t*>(self);
     uint64_t b = *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8);
     local.unk08 = reinterpret_cast<uint64_t>(arg);
     local.unk00 = a;
     local.unk10 = b;
-    flags = arg->usFlags & 7;
+    uint32_t flags = arg->usFlags & 7;
     BGSInventoryEquipSlots_ForEachEquipSlotIndex_lambda_37e87303(&flags, &local);
     return 1;
 }

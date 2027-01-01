@@ -3261,7 +3261,7 @@ uint8_t GetFunctionFromPapyrusObject(SmartPtrHolder* apObjType, const String& as
 
         SmartPtr* parent;
         auto t1 = (TypeInfo*)current;
-        parent = ((t1))->parent;
+        parent = (t1)->parent;
         if (parent != current)
         {
             SmartPtr* previous = current;
@@ -3949,8 +3949,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
 {
     if (!apObj->IsTriShape() || (apSubObjectName && !operator_eq_BSFixedString_char(apObj->name, apSubObjectName)))
     {
-        SubObjectList* list;
-        list = apObj->IsNode();
+        SubObjectList* list = apObj->IsNode();
         if (!list)
             return;
 
@@ -3960,18 +3959,15 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
         return;
     }
 
-    TESForm* form;
-    form = apObj->IsTriShape();
+    TESForm* form = apObj->IsTriShape();
 
     BSShaderProperty* shader;
     shader = form->shader;
 
     if (shader)
     {
-        bool found;
-        BSShaderMaterial* node;
-        found = false;
-        node = shader->GetRTTI();
+        bool found = false;
+        BSShaderMaterial* node = shader->GetRTTI();
         while (node)
         {
             if (node == &BSEffectShaderProperty_ms_RTTI)
@@ -3982,22 +3978,18 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
             node = node->next;
         }
 
-        BSShaderProperty* property;
-        property = found ? shader : 0;
+        BSShaderProperty* property = found ? shader : 0;
 
         if (!property)
             return;
 
-        const char* formName;
-        formName = BSFixedString_QString(form->name);
+        const char* formName = BSFixedString_QString(form->name);
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Subobject: %s", formName);
         BSShaderProperty_SetMaterial(property, property->pMaterial, true);
         BSShaderProperty_SetFlag(property, 7, true);
 
-        BSShaderMaterial* material;
-        material = property->pMaterial;
-        NiRefObject* previousMap;
-        previousMap = material->map;
+        BSShaderMaterial* material = property->pMaterial;
+        NiRefObject* previousMap = material->map;
         if (previousMap != apMap)
         {
             if (apMap)
@@ -4005,16 +3997,14 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
             material->map = apMap;
             if (previousMap)
             {
-                long remaining;
-                remaining = _InterlockedDecrement(&previousMap->m_uiRefCount);
+                long remaining = _InterlockedDecrement(&previousMap->m_uiRefCount);
                 if (remaining == 0)
                     previousMap->DeleteThis();
             }
         }
 
         material = property->pMaterial;
-        NiRefObject* previousNormals;
-        previousNormals = material->normals;
+        NiRefObject* previousNormals = material->normals;
         if (previousNormals != apNormals)
         {
             if (apNormals)
@@ -4022,8 +4012,7 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
             material->normals = apNormals;
             if (previousNormals)
             {
-                long remaining;
-                remaining = _InterlockedDecrement(&previousNormals->m_uiRefCount);
+                long remaining = _InterlockedDecrement(&previousNormals->m_uiRefCount);
                 if (remaining == 0)
                     previousNormals->DeleteThis();
             }
@@ -4032,8 +4021,6 @@ void SetEnv(NiAVObject* apObj, const char* apSubObjectName,
         property->pMaterial->scale = afScale;
         return BSShaderProperty_ClearRenderPasses(property);
     }
-
-    return;
 }
 }   // namespace ns_SetEnv
 
@@ -4843,9 +4830,8 @@ extern unsigned char Script_ModifyFaceGen_ReplaceHeadTask_vftable[];
 
 uint64_t Script_ModifyFaceGen_ReplaceHeadTask_ctor(uint64_t self, uint64_t apNPC, layout::BSPointerHandle_TESObjectREFR* ahActor, uint64_t abChargen)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = ahActor->iBits;
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     BSFaceGenPendingHeadData_ctor(self, apNPC, reinterpret_cast<uintptr_t>(&outputValue1), abChargen, 1, static_cast<uint8_t>(0), IO_TASK_PRIORITY_CRITICAL, static_cast<uint64_t>(0));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Script_ModifyFaceGen_ReplaceHeadTask_vftable);
     return self;
@@ -5491,7 +5477,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -5687,7 +5672,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_operator_call(void*, TES
 	if (apRef)
 	{
 	apRef->ResetInventory(0);
-	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
+	if (apRef->cFormType == ACHR_ID ? apRef : 0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
@@ -5706,7 +5691,6 @@ class TESObjectREFR;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -5902,7 +5886,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(TESObj
 	if (apRef)
 	{
 	apRef->ResetInventory(0);
-	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
+	if (apRef->cFormType == ACHR_ID ? apRef : 0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
@@ -7321,8 +7305,7 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
     if (apArg1->bfilteringForVariables->m0 != 0)
     {
         void* result = BSFixedString_QString(apArg1->asVarMatchPattern);
-        void* result2;
-        result2 = BSFixedString_QString(asVarName);
+        void* result2 = BSFixedString_QString(asVarName);
         unsigned char result3 = WildCard_Match(result2, result, 0);
         if (0 == result3)
         {
@@ -7336,8 +7319,7 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
         apArg1->printLocalHeader->blocalHeaderPrinted->m0 = 1;
         if (value4->aPrintHeader->bheaderPrinted->m0 == 0)
         {
-            Object5* value7;
-            value7 = value4->aPrintHeader;
+            Object5* value7 = value4->aPrintHeader;
             value4->aPrintHeader->bheaderPrinted->m0 = 1;
             TESScriptFunctions_Console_lambda_e4ea931f_operator_call(value7->aPrintHeader);
         }
@@ -7351,9 +7333,8 @@ int TESScriptFunctions_Console_lambda_a979ecb3_operator_call(Object* apArg1, voi
     }
     auto t2 = apArg1->ptype->pPtr;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->spobj, apArg1->ptype, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->apVM));
-    int32_t value17;
     auto t1 = result9 == 0 && apArg1->bprintedVars->m0 == 0 ? 0 : 1;
-    value17 = t1;
+    int32_t value17 = t1;
     apArg1->bprintedVars->m0 = value17;
     return BSContainer::Continue;
 }
@@ -7596,8 +7577,7 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
     if (apArg1->bfilteringForVariables->m0 != 0)
     {
         void* result = BSFixedString_QString(apArg1->asVarMatchPattern);
-        void* result2;
-        result2 = BSFixedString_QString(asVarName);
+        void* result2 = BSFixedString_QString(asVarName);
         unsigned char result3 = WildCard_Match(result2, result, 0);
         if (0 == result3)
         {
@@ -7611,8 +7591,7 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
         apArg1->printLocalHeader->blocalHeaderPrinted->m0 = 1;
         if (value4->aPrintHeader->bheaderPrinted->m0 == 0)
         {
-            Object5* value7;
-            value7 = value4->aPrintHeader;
+            Object5* value7 = value4->aPrintHeader;
             value4->aPrintHeader->bheaderPrinted->m0 = 1;
             TESScriptFunctions_Console_lambda_28a33824_operator_call(value7->aPrintHeader);
         }
@@ -7626,9 +7605,8 @@ int TESScriptFunctions_Console_lambda_b549ae88_operator_call(Object* apArg1, voi
     }
     auto t2 = apArg1->ptype->pPtr;
     unsigned char result9 = PrintPapyrusVariableToConsole(apArg1->spobj, apArg1->ptype, (BSScript_ObjectTypeInfo_GetVariableIndex(t2, asVarName)), asVarName, (apArg1->apVM));
-    int32_t value17;
     auto t1 = result9 == 0 && apArg1->bprintedVars->m0 == 0 ? 0 : 1;
-    value17 = t1;
+    int32_t value17 = t1;
     apArg1->bprintedVars->m0 = value17;
     return BSContainer::Continue;
 }
@@ -17213,7 +17191,7 @@ void* BSScript_PropertyTypeInfo_ctor_TESScriptFunctions_Console(PropertyTypeInfo
     apArg1->uiUserFlags = 0;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }

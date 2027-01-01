@@ -1412,9 +1412,9 @@ uint64_t TESObjectARMO_CopyHelper(layout::TESObjectARMO*, uint64_t);
 
 void TESObjectARMO_Copy(layout::TESObjectARMO* self, TESForm* apCopy)
 {
-    if (!(apCopy == 0)) {
+    if (apCopy != 0) {
         const uint8_t value151 = apCopy->cFormType;
-        if (!(value151 != 0x1d)) {
+        if (value151 == 0x1d) {
             TESForm_CopyAllComponents();
             TESObjectARMO_CopyHelper(self, reinterpret_cast<uint64_t>(apCopy));
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apCopy) + 0x2c0);
@@ -2573,7 +2573,6 @@ void BGSKeywordForm_ModKeywords();
 void ModKeywords_TESObjectARMO(void)
 {
     BGSKeywordForm_ModKeywords();
-    return;
 }
 
 // @f4 0x140332fc0  shared/tesforms/objects/tesobjectarmobridge.cxx:54
@@ -2770,7 +2769,6 @@ void EnchantmentItem_ModEnchantments();
 void ModEnchantments_TESObjectARMO(void)
 {
     EnchantmentItem_ModEnchantments();
-    return;
 }
 }   // namespace ns_ModEnchantments_TESObjectARMO
 
@@ -2780,7 +2778,6 @@ void BGSMaterialSwap_ModMaterialSwaps();
 void ModMaterialSwaps_TESObjectARMO(void)
 {
     BGSMaterialSwap_ModMaterialSwaps();
-    return;
 }
 
 // @f4 0x1403330e0  shared/tesforms/objects/tesobjectarmobridge.cxx:111
@@ -2789,7 +2786,6 @@ void BGSBlockBashData_ModBlockBashImpactData();
 void ModBlockBashImpactData(void)
 {
     BGSBlockBashData_ModBlockBashImpactData();
-    return;
 }
 
 // @f4 0x1403330f0  shared/tesforms/objects/tesobjectarmobridge.cxx:121
@@ -2798,7 +2794,6 @@ void BGSBlockBashData_ModBlockBashMaterial();
 void ModBlockBashMaterial(void)
 {
     BGSBlockBashData_ModBlockBashMaterial();
-    return;
 }
 
 // @f4 0x140333100  shared/tesforms/objects/tesobjectarmobridge.cxx:136
@@ -3213,7 +3208,7 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
   uint16_t value1;
   int64_t value2;
 
-  if (apObj != (int64_t *)0x0) {
+  if (apObj != nullptr) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
     if (value2 != 0) {
       value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
@@ -3225,7 +3220,6 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
 finish:
   value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
   arData->usIndex = value1;
-  return;
 }
 }   // namespace ns_ModusIndex
 
@@ -4430,7 +4424,6 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -4461,7 +4454,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    int result = 1;
     do
     {
         if (i >= count)
@@ -5422,41 +5415,22 @@ uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 extern uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 0xe);
-
   return 0xffffffff;
-
 }
 
 // @f4 0x140335760  shared/tesforms/objects/BGSMod_Bridge.h:167

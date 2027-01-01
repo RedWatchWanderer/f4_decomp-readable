@@ -382,10 +382,9 @@ uint32_t BGSCompoundSoundDef_DoAudibilityTest(uint64_t self, float afDistance)
         uint8_t value2;
     };
     LocalHelperState1 kfunctor;
-    uint64_t localState2;
     kfunctor.value1 = afDistance;
     kfunctor.value2 = 0;
-    localState2 = reinterpret_cast<uintptr_t>(&kfunctor);
+    uint64_t localState2 = reinterpret_cast<uintptr_t>(&kfunctor);
     BSTScatterTableBase_ForEachImpl_AudibilityTestFunctor((self + 0x20), reinterpret_cast<uintptr_t>(&localState2));
     const uint8_t value22 = kfunctor.value2;
     return static_cast<uint32_t>(value22);
@@ -3261,7 +3260,6 @@ void BSISoundOutputModel_GetAttenuation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoGetAttenuation();
-    return;
 }
 
 // @f4 0x1402d0650  bscore/BSTScatterTable.h:236

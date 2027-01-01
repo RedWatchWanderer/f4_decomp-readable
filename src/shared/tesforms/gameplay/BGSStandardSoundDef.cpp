@@ -145,7 +145,6 @@ void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
   if (*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions != 0) {
     TESCondition_InitItem((uint64_t)(*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions), (uint64_t)(apOwner));
   }
-  return;
 }
 
 // @f4 0x1404c1f00  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:75
@@ -908,7 +907,6 @@ void BSISoundOutputModel_GetAudibility(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
     ((vc0*)((__int64)(self)))->DoGetAudibility();
-    return;
 }
 
 // @f4 0x1404c2c30  shared/tesforms/gameplay/BGSSoundOutput.h:242

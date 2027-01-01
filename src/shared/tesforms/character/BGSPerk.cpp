@@ -1659,7 +1659,7 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void BGSPerk_InitItemImpl(BGSPerk* apThis)
 {
     int tmp;
-    if ((((uint8_t)(apThis->iFormFlags >> 3) & 1)) == 0)
+    if (((uint8_t)(apThis->iFormFlags >> 3) & 1) == 0)
     {
         TESCondition_InitItem(&apThis->m60, apThis);
         void* value2;
@@ -2211,14 +2211,13 @@ char BGSPerk_GetIsPlayable(int64_t) __asm__("?BGSPerk_GetIsPlayable@ns_BGSPerk_G
 F4_RESULT BGSPerk_GetIsPlayable(int64_t self)
 
 {
-  char value1;
   uint64_t *value2;
 
-  value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
+  char value1 = *(char *)&((fields::BGSPerk *)self)->Data_bPlayable;
   if (value1 != '\0') {
     value2 = *(uint64_t * *)&((fields::BGSPerk *)self)->PerkConditions_pHead;
     do {
-      if (value2 == (uint64_t *)0x0) {
+      if (value2 == nullptr) {
         F4_RETURN(value1);
       }
       if (*(short *)(value2 + 3) == 0x46) {
@@ -2580,10 +2579,10 @@ void BGSPerk::GetSPECIALForPerk(ActorValueInfo*& arSPECIALInfo, unsigned int& aS
 // @f4 0x140571740  shared/tesforms/character/BGSPerk.cpp:121
 uint32_t BGSPerk_FindPerkInRanksVisitor_operator_call(uint64_t arg1, uint64_t apPerkRankData)
 {
-    if (!(apPerkRankData == 0)) {
+    if (apPerkRankData != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apPerkRankData);
-        if (!(value2 != value1)) {
+        if (value2 == value1) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apPerkRankData;
             return BSContainer::Stop;
         }

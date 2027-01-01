@@ -120,7 +120,6 @@ void BGSSceneAction_LoadGame();
 void BGSSceneActionNPCResponseDialogue_LoadGame(void)
 {
     BGSSceneAction_LoadGame();
-    return;
 }
 
 // @f4 0x1402c36d0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:441
@@ -129,7 +128,6 @@ void BGSSceneAction_SaveGame();
 void BGSSceneActionNPCResponseDialogue_SaveGame(void)
 {
     BGSSceneAction_SaveGame();
-    return;
 }
 
 // @f4 0x1402c36e0  shared/tesforms/character/BGSSceneActionNPCResponseDialogue.cpp:448
@@ -147,7 +145,7 @@ void BGSSceneAction_Revert();
 
 void BGSSceneActionNPCResponseDialogue_Revert(Object* apThis)
 {
-	apThis->iFlags = apThis->iFlags & 0xffffbfff;
+	apThis->iFlags &= 0xffffbfff;
 	apThis->pCurrentTopic = 0;
 	BGSSceneAction_Revert();
 }

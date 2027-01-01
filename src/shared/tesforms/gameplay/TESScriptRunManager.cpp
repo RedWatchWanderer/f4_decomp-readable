@@ -535,8 +535,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     if (aeNextExp == FLOW_REFERENCE_FUNCTION) {
         unsigned int uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
-        SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
-        pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
+        SCRIPT_REFERENCED_OBJECT* pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
         if (pScriptRefObj != 0)
             if (pScriptRefObj->pForm != 0)
                 *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);
@@ -636,7 +635,7 @@ void* ScriptRunManager_Instance()
 {
     if ((S20_TESScriptRunManager & 1) == 0)
     {
-        S20_TESScriptRunManager = S20_TESScriptRunManager | 1;
+        S20_TESScriptRunManager |= 1;
         instance_TESScriptRunManager = 0;
         instance_pCurrentRunner = 0;
         atexit_atonexit(atexit_ScriptRunManager_Instance_instance);

@@ -193,7 +193,6 @@ void TESObjectCONT_dtor(uint8_t *self)
     *(uint8_t ***)(self + 0x80) = (uint8_t **)(&BaseFormComponent_vftable);
     TESContainer_dtor((uint8_t *)(self + 0x68));
     TESBoundAnimObject_dtor(self);
-    return;
 }
 }   // namespace ns_TESObjectCONT_dtor
 
@@ -584,9 +583,7 @@ void TESObjectCONT_InitItemImpl(TESObjectCONT* self)
     unsigned char initByte = (unsigned char)(self->iFormFlags >> 3);
     if ((initByte & 1) == 0)
     {
-        unsigned int tempint;
-
-        tempint = (unsigned int)self->pOpenSound;
+        unsigned int tempint = (unsigned int)self->pOpenSound;
         if (tempint != 0)
         {
             TESFile* file = TESForm_GetFile(self, -1);
@@ -811,10 +808,10 @@ uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint6
 
 uint64_t TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
-    if (!(static_cast<uint8_t>(abSnap) != 0)) {
+    if (static_cast<uint8_t>(abSnap) == 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-        if (!(value1 == 0)) {
-            if (!(apItemActivated == 0)) {
+        if (value1 != 0) {
+            if (apItemActivated != 0) {
                 return TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
             }
             return apItemActivated;
@@ -831,10 +828,10 @@ uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint6
 
 uint64_t TESObjectCONT_HandleCloseStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
-    if (!(static_cast<uint8_t>(abSnap) != 0)) {
+    if (static_cast<uint8_t>(abSnap) == 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x68);
-        if (!(value1 == 0)) {
-            if (!(apItemActivated == 0)) {
+        if (value1 != 0) {
+            if (apItemActivated != 0) {
                 return TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
             }
             return apItemActivated;

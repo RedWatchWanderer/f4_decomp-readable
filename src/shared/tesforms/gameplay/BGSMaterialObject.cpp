@@ -949,11 +949,10 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_B
 
 {
   uint64_t value1;
-  uint64_t *value2;
   uint64_t value3;
 
-  value2 = (uint64_t *)self->pBuffer;
-  if (value2 != (uint64_t *)0x0) {
+  uint64_t *value2 = (uint64_t *)self->pBuffer;
+  if (value2 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
@@ -962,8 +961,8 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_B
           MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
         }
         MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
-        value2 = value2 + 2;
-        value3 = value3 - 1;
+        value2 += 2;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -971,7 +970,6 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear(BSTArray_B
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Clear
 

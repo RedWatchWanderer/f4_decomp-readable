@@ -142,7 +142,6 @@ void BGSExplosion_dtor(uint8_t *self)
     BSFixedStringCS_dtor((uint8_t *)(self + 0x70));
     *(uint8_t ***)(self + 0x68) = (uint8_t **)(&BaseFormComponent_vftable);
     TESBoundObject_dtor(self);
-    return;
 }
 }   // namespace ns_BGSExplosion_dtor
 
@@ -655,9 +654,9 @@ uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
 uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xf0);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
-        if (!(callResult1 == 0)) {
+        if (callResult1 != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;
         }

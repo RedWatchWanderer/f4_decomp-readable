@@ -512,16 +512,13 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSSoundOutput_ClearData(int64_t self)
 
 {
-  uint64_t *pAttenuation2;
-  uint64_t pSpeakerOutputArrays2;
-
   *(uint64_t *)(self + 0x40) = 0;
   ((fields::BGSSoundOutput *)self)->uiStaticAttenuation = 0;
-  pAttenuation2 = *(uint64_t * *)&((fields::BGSSoundOutput *)self)->pAttenuation;
-  if (pAttenuation2 != (uint64_t *)0x0) {
+  uint64_t *pAttenuation2 = *(uint64_t * *)&((fields::BGSSoundOutput *)self)->pAttenuation;
+  if (pAttenuation2 != nullptr) {
     (*reinterpret_cast<const StoredCallback1*>(*pAttenuation2))((uint64_t)(pAttenuation2), (uint64_t)(1));
   }
-  pSpeakerOutputArrays2 = *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays;
+  uint64_t pSpeakerOutputArrays2 = *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays;
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pAttenuation = 0;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
@@ -529,7 +526,6 @@ void BGSSoundOutput_ClearData(int64_t self)
   MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pSpeakerOutputArrays2),(uint64_t)(0));
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays = 0;
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pEffectChain = 0;
-  return;
 }
 }   // namespace ns_BGSSoundOutput_ClearData
 
@@ -602,7 +598,7 @@ extern float fAbsoluteMaxDistC;
 float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const float value2 = *reinterpret_cast<const float*>(self + 0x14);
         return value2;
     }
@@ -1091,10 +1087,9 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpFormPtr)
 {
-    uint32_t uiformID;
-    uiformID = 0;
+    uint32_t uiformID = 0;
     const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&uiformID), 4);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint32_t value3 = uiformID;
         *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(value3);
         return callResult1;

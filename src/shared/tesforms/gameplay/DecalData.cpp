@@ -48,7 +48,7 @@ void DecalData_dtor()
 // @f4 0x1404c4920  shared/tesforms/gameplay/DecalData.cpp:63
 void DecalData_Copy(uint64_t self, uint64_t apCopy)
 {
-    if (!(apCopy == 0)) {
+    if (apCopy != 0) {
         const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCopy);
         *reinterpret_cast<uint64_t*>(self) = value1;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apCopy + 0x8);

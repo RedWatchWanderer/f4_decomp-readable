@@ -402,13 +402,10 @@ bool Script_ShowHelpMessageFunction(const SCRIPT_PARAMETER* apParameters, const 
 {
     BGSMessage* pmessage;
     char cevent[0x200];
-    float fduration;
-    float finterval;
-    int imaxTimes;
     memset(cevent, 0, 0x200);
-    fduration = 0.0f;
-    finterval = 0.0f;
-    imaxTimes = 0;
+    float fduration = 0.0f;
+    float finterval = 0.0f;
+    int imaxTimes = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmessage, cevent, &fduration, &finterval, &imaxTimes))
         return false;
     if (!pmessage)
@@ -878,10 +875,10 @@ uint8_t Script_OnCloseFunction(uint64_t apParameters, uint64_t apCompiledParams,
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apRefObject == 0)) {
-        if (!(apScriptLocals == 0)) {
+    if (apRefObject != 0) {
+        if (apScriptLocals != 0) {
             const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, 0, 0x20000);
-            if (!(static_cast<uint8_t>(callResult1) == 0)) {
+            if (static_cast<uint8_t>(callResult1) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -948,10 +945,10 @@ uint8_t Script_OnReleaseFunction(uint64_t apParameters, uint64_t apCompiledParam
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apRefObject == 0)) {
-        if (!(apScriptLocals == 0)) {
+    if (apRefObject != 0) {
+        if (apScriptLocals != 0) {
             const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, 0, 0x100000);
-            if (!(static_cast<uint8_t>(callResult1) == 0)) {
+            if (static_cast<uint8_t>(callResult1) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5949,11 +5946,11 @@ uint8_t Script_ScriptEffectStartFunction(uint64_t apParameters, uint64_t apCompi
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apScriptLocals == 0)) {
+    if (apScriptLocals != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2);
-            if (!(value3 == 0)) {
+            if (value3 != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5969,11 +5966,11 @@ uint8_t Script_ScriptEffectFinishFunction(uint64_t apParameters, uint64_t apComp
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apScriptLocals == 0)) {
+    if (apScriptLocals != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apScriptLocals + 0x20);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0x1);
-            if (!(value3 == 0)) {
+            if (value3 != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -5989,10 +5986,10 @@ uint8_t Script_ScriptEffectUpdateFunction(uint64_t apParameters, uint64_t apComp
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apScript == 0)) {
-        if (!(apScript + 0x20 == 0)) {
+    if (apScript != 0) {
+        if (apScript + 0x20 != 0) {
             const uint8_t value2 = *reinterpret_cast<const uint8_t*>(apScript + 0x31);
-            if (!(value2 == 0)) {
+            if (value2 != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -7750,12 +7747,10 @@ unsigned char Script_StartQuestFunction(unsigned __int64 apParameters, unsigned 
 	return (unsigned char)parseParameters;
 	}
 	TESQuest* v0 = pquest.p0;
-	unsigned __int64 v2;
-	v2 = parseParameters;
+	unsigned __int64 v2 = parseParameters;
 	if (v0)
 	{
-	unsigned __int64 v1;
-	v1 = parseParameters;
+	unsigned __int64 v1 = parseParameters;
 	if (v0->uiEventID == 0xffffffff)
 	{
 	bthrowaway.u0 = 0;
@@ -8528,8 +8523,7 @@ unsigned char Script_SetCellPublicFunction(unsigned __int64 apParameters, unsign
 	return (unsigned char)parseParameters;
 	}
 	unsigned __int64 v0 = iFlag.u8;
-	unsigned __int64 v1;
-	v1 = parseParameters;
+	unsigned __int64 v1 = parseParameters;
 	if (v0)
 	{
 	unsigned __int64 setPublic = TESObjectCELL_SetPublic(v0, (int)iFlag.u0 > 0);
@@ -10663,10 +10657,10 @@ uint8_t Script_EvaluatePackageFunction(uint64_t apParameters, uint64_t apCompile
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
-    if (!(pactor == 0)) {
+    if (pactor != 0) {
         const uint32_t value2 = pactor->iFormFlags;
-        if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
-            if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value2 >> 11)) & 1) == 0) {
+            if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
                 Actor_EvaluatePackage(pactor, 0, 0);
                 return 1;
             }
@@ -10690,10 +10684,10 @@ uint8_t Script_ResetAIFunction(uint64_t apParameters, uint64_t apCompiledParams,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     Actor* pactor = reinterpret_cast<Actor*>(RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0));
-    if (!(pactor == 0)) {
+    if (pactor != 0) {
         const uint32_t value2 = pactor->iFormFlags;
-        if (!((static_cast<uint8_t>((value2 >> 11)) & 1) != 0)) {
-            if (!((static_cast<uint8_t>((value2 >> 5)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value2 >> 11)) & 1) == 0) {
+            if ((static_cast<uint8_t>((value2 >> 5)) & 1) == 0) {
                 Actor_EvaluatePackage(pactor, 0, 1);
                 return 1;
             }
@@ -10860,12 +10854,11 @@ Script_GetPCMiscStat(uint64_t apParameters,uint64_t apCompiledParams,uint64_t ap
              uint64_t apScript,uint64_t apScriptLocals,uint64_t afReturnValue,uint64_t auiOffset)
 
 {
-  char parseParameters;
   uint32_t uistatID [4];
   uint8_t kdata [112];
 
   uistatID[0] = 0;
-  parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(uistatID)));
+  char parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(uistatID)));
   if (parseParameters == '\0') {
     return 0;
   }
@@ -11030,15 +11023,15 @@ uint8_t Script_StopLookFunction(uint64_t apParameters, uint64_t apCompiledParams
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     uint32_t outputValue1;
-    if (!(apRefObject == 0)) {
+    if (apRefObject != 0) {
         const uint64_t callResult481 = RTDynamicCast(apRefObject, 0, reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(Actor_RTTI_Type_Descriptor), 0);
-        if (!(callResult481 == 0)) {
+        if (callResult481 != 0) {
             const uint32_t value611 = BSUntypedPointerHandle_21_5_hNull;
             outputValue1 = value611;
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x100);
             ExtraDataList_SetHeadTrackTargetExtra(value761, reinterpret_cast<uintptr_t>(&outputValue1));
             const uint64_t value881 = *reinterpret_cast<const uint64_t*>(callResult481 + 0x300);
-            if (!(value881 == 0)) {
+            if (value881 != 0) {
                 AIProcess_ClearScriptHeadTrackTarget(value881, callResult481);
                 Actor_ClearLookAtTarget(callResult481);
                 const uint32_t value1161 = BSUntypedPointerHandle_21_5_hNull;
@@ -11341,10 +11334,10 @@ uint8_t Script_OnCombatEndFunction(uint64_t apParameters, uint64_t apCompiledPar
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apRefObject == 0)) {
-        if (!(apScriptLocals == 0)) {
+    if (apRefObject != 0) {
+        if (apScriptLocals != 0) {
             const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, 0, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x40));
-            if (!(static_cast<uint8_t>(callResult1) == 0)) {
+            if (static_cast<uint8_t>(callResult1) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -11454,10 +11447,10 @@ uint8_t Script_OnLoadFunction(uint64_t apParameters, uint64_t apCompiledParams, 
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apRefObject == 0)) {
-        if (!(apScriptLocals == 0)) {
+    if (apRefObject != 0) {
+        if (apScriptLocals != 0) {
             const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, 0, 0x1000);
-            if (!(static_cast<uint8_t>(callResult1) == 0)) {
+            if (static_cast<uint8_t>(callResult1) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -11716,10 +11709,10 @@ uint8_t Script_OnResetFunction(uint64_t apParameters, uint64_t apCompiledParams,
     unsigned int& auiOffset)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apRefObject == 0)) {
-        if (!(apScriptLocals == 0)) {
+    if (apRefObject != 0) {
+        if (apScriptLocals != 0) {
             const uint64_t callResult1 = ScriptLocals_CheckActionFlag(apScriptLocals, 0, 0x80000000u);
-            if (!(static_cast<uint8_t>(callResult1) == 0)) {
+            if (static_cast<uint8_t>(callResult1) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -11741,11 +11734,11 @@ uint8_t Script_OnSayToDoneFunction(uint64_t apParameters, uint64_t apCompiledPar
     uint64_t pTopic = 0;
     Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pTopic));
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apRefObject == 0)) {
-        if (!(apScriptLocals == 0)) {
+    if (apRefObject != 0) {
+        if (apScriptLocals != 0) {
             const uint64_t value4 = pTopic;
             const uint64_t callResult2 = ScriptLocals_CheckActionFlag(apScriptLocals, value4, 0x40000);
-            if (!(static_cast<uint8_t>(callResult2) == 0)) {
+            if (static_cast<uint8_t>(callResult2) != 0) {
                 *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                 return 1;
             }
@@ -15066,12 +15059,10 @@ bool Cmd_ShowGenericMenu_Execute(const SCRIPT_PARAMETER* apParameters, const cha
     char pstring[260];                // the .swf name without ".swf"
     char pstring2[260];
     char pstring3[260];
-    unsigned int ui1;
-    unsigned int ui2;
     pstring2[0] = 0;
     pstring3[0] = 0;
-    ui1 = 0;
-    ui2 = 0;
+    unsigned int ui1 = 0;
+    unsigned int ui2 = 0;
     bool parsed = false;
     if (Script_ParseParameters(apParameters, apCompiledParams, arOffset, apRefObject, apContainer, apScript, apScriptLocals, pstring,
             pstring2, pstring3, &ui1, &ui2)) {

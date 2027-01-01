@@ -1768,7 +1768,7 @@ void TESObjectACTI_LoadGame(TESObjectACTI* apThis, BGSLoadFormBuffer* apLoadGame
 {
 	Localm118 pfullname;
 	TESForm_LoadGame();
-	if (((unsigned char)(apLoadGameBuffer->iChangeFlags >> 2) & 1))
+	if ((unsigned char)(apLoadGameBuffer->iChangeFlags >> 2) & 1)
 	{
 	BGSLoadGameBuffer_LoadStringA_char(apLoadGameBuffer, &pfullname);
 	unsigned int v0 = etMemContextS;
@@ -4922,7 +4922,7 @@ uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 void BSTScatterTableKernel_ConstructEntry_uint_BGSLocalizedString(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
-    if (!(apEntry == 0)) {
+    if (apEntry != 0) {
         const uint32_t value151 = *reinterpret_cast<const uint32_t*>(aKey);
         *reinterpret_cast<uint32_t*>(apEntry) = value151;
         BSFixedStringCS_ctor_2((apEntry + 8), aValue);

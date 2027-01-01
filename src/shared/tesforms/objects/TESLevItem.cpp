@@ -150,10 +150,9 @@ void BSCRC32_GenerateCRC_uint64(void*, TESLevItem*, int);
 void TESLevItem_dtor(TESLevItem* apArg1)
 {
     {
-        void* tmp;
         int tmp2;
         char tmp3;
-        tmp = apArg1;
+        void* tmp = apArg1;
         apArg1->m0 = TESLevItem_vftable_TESBoundObject;
         apArg1->m68 = TESLevItem_vftable_TESLeveledList;
         BSCRC32_GenerateCRC_uint64(&tmp2, apArg1, 0);

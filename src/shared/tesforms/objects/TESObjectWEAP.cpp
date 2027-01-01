@@ -798,7 +798,6 @@ struct Memberb8_Object
 
 class InstanceData
 {
-
 public:
 	virtual void V0();
 	virtual void GetKeywordData();
@@ -822,7 +821,6 @@ public:
 
 class BGSAimModel
 {
-
 public:
 	virtual ~BGSAimModel();
 	char pad08[0x8];
@@ -831,7 +829,6 @@ public:
 
 class BGSZoomData
 {
-
 public:
 	virtual ~BGSZoomData();
 	char pad08[0x8];
@@ -858,7 +855,7 @@ void InstanceData::Clear()
 	BGSAimModel* p882 = pAimModel;
 	if (p882)
 	{
-	if (((unsigned char)(p882->iFormFlags >> 0xe) & 1))
+	if ((unsigned char)(p882->iFormFlags >> 0xe) & 1)
 	{
 	delete p882;
 	pAimModel = 0;
@@ -867,7 +864,7 @@ void InstanceData::Clear()
 	BGSZoomData* p902 = pZoomData;
 	if (p902)
 	{
-	if (((unsigned char)(p902->iFormFlags >> 0xe) & 1))
+	if ((unsigned char)(p902->iFormFlags >> 0xe) & 1)
 	{
 	delete p902;
 	pZoomData = 0;
@@ -1115,9 +1112,7 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(InstanceData* self)
 
 {
-  BSTArray_EnchantmentItem_ptr* value1;
-
-  value1 = self->pEnchantments;
+  BSTArray_EnchantmentItem_ptr* value1 = self->pEnchantments;
   if (value1 != 0) {
     if (value1->pBuffer != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -1133,7 +1128,6 @@ void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(InstanceData* self)
     return;
   }
   self->pEnchantments = nullptr;
-  return;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteEnchantmentArray
 
@@ -1234,9 +1228,7 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(InstanceData* self)
 
 {
-  BSTArray_BGSMaterialSwap_ptr* value1;
-
-  value1 = self->pMaterialSwapA;
+  BSTArray_BGSMaterialSwap_ptr* value1 = self->pMaterialSwapA;
   if (value1 != 0) {
     if (value1->pBuffer != 0) {
       BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -1252,7 +1244,6 @@ void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(InstanceData* self)
     return;
   }
   self->pMaterialSwapA = nullptr;
-  return;
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_DeleteMaterialSwapArray
 
@@ -2064,7 +2055,6 @@ void TESObjectWEAP_dtor(uint64_t *self)
   BSFixedStringCS_dtor((uint64_t)(self + 0xe));
   self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
   TESBoundObject_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_TESObjectWEAP_dtor
 
@@ -5207,7 +5197,6 @@ void BGSKeywordForm_ModKeywords();
 void WeaponProperties_ModKeywords(void)
 {
     BGSKeywordForm_ModKeywords();
-    return;
 }
 }   // namespace ns_WeaponProperties_ModKeywords
 
@@ -5441,7 +5430,6 @@ void EnchantmentItem_ModEnchantments();
 void WeaponProperties_ModEnchantments(void)
 {
     EnchantmentItem_ModEnchantments();
-    return;
 }
 
 // @f4 0x14034e990  shared/tesforms/objects/tesobjectweapbridge.cxx:98
@@ -5451,7 +5439,6 @@ void BGSMaterialSwap_ModMaterialSwaps();
 void WeaponProperties_ModMaterialSwaps(void)
 {
     BGSMaterialSwap_ModMaterialSwaps();
-    return;
 }
 }   // namespace ns_WeaponProperties_ModMaterialSwaps
 
@@ -6337,7 +6324,6 @@ void BGSBlockBashData_ModBlockBashImpactData();
 void WeaponProperties_ModBlockBashImpactData(void)
 {
     BGSBlockBashData_ModBlockBashImpactData();
-    return;
 }
 
 // @f4 0x14034f060  shared/tesforms/objects/tesobjectweapbridge.cxx:343
@@ -6346,7 +6332,6 @@ void BGSBlockBashData_ModBlockBashMaterial();
 void WeaponProperties_ModBlockBashMaterial(void)
 {
     BGSBlockBashData_ModBlockBashMaterial();
-    return;
 }
 
 // @f4 0x14034f070  shared/tesforms/objects/tesobjectweapbridge.cxx:351
@@ -12378,7 +12363,7 @@ void WeaponProperties_ModcAccuracyBonus(layout::TESObjectWEAP_InstanceData* arDa
   uint8_t value1;
   int64_t value2;
 
-  if (apObj != (int64_t *)0x0) {
+  if (apObj != nullptr) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
     if (value2 != 0) {
       value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
@@ -12390,7 +12375,6 @@ void WeaponProperties_ModcAccuracyBonus(layout::TESObjectWEAP_InstanceData* arDa
 finish:
   value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->cAccuracyBonus),(uint64_t)(value1),(uint64_t)(acRank)));
   arData->cAccuracyBonus = value1;
-  return;
 }
 }   // namespace ns_WeaponProperties_ModcAccuracyBonus
 
@@ -13256,7 +13240,7 @@ bool TESObjectWEAP_lambda_6f217846_operator_call(lambda_6f217846* self, uint64_t
     const uint64_t value251 = reinterpret_cast<uint64_t>(self->aiFormID);
     localState1.value2 = value251;
     const uint64_t callResult421 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState1));
-    if (!(static_cast<uint32_t>(callResult421) != 1)) {
+    if (static_cast<uint32_t>(callResult421) == 1) {
         localState2 = reinterpret_cast<uintptr_t>(&localState1);
         BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(apItem + 0x10, reinterpret_cast<uintptr_t>(&localState2));
     }
@@ -14901,12 +14885,11 @@ uint64_t BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(uint64_t, uint64_
 
 uint64_t BGSMod_Container_ForAllPropertyMods_lambda_fb832080(uint64_t self, uint64_t arFunctor)
 {
-    uint64_t outputValue1;
     const uint64_t callResult1 = BGSMod_Container_ForEachPropertyMod_lambda_fb832080();
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
-    outputValue1 = arFunctor;
+    uint64_t outputValue1 = arFunctor;
     const uint64_t callResult2 = BGSMod_Container_ForEachAttachmentMod_lambda_c1c4039a(self, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult2;
 }
@@ -16130,7 +16113,6 @@ int BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -16161,7 +16143,7 @@ int BGSMod_Container_ForEachPropertyMod_lambda_62943b9f(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    int result = 1;
     do
     {
         if (i >= count)

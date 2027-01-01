@@ -400,7 +400,7 @@ Cursor* ReverseRemoveAt_SubBound_BSTArrayHeapAllocator(Cursor* pCursor, ElementA
         pLast = pArray->pBuffer - 1;
 
     if (pCursor->pCurrent != pLast)
-        pCursor->pCurrent = pCursor->pCurrent - 1;
+        --pCursor->pCurrent;
 
     return pCursor;
 }

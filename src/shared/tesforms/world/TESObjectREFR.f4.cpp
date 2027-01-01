@@ -5976,7 +5976,7 @@ float TESObjectREFR::Compute(void* arInfo)
         if (pstorage)
         {
             Modifiers* pmodifiers = ActorValueStorage_GetModifiers(pstorage, arInfo);
-            fresult = fresult + (pmodifiers ? pmodifiers->fModifiers[0] : 0.0f);
+            fresult += (pmodifiers ? pmodifiers->fModifiers[0] : 0.0f);
         }
     }
     return fresult;

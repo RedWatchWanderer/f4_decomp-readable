@@ -1687,25 +1687,22 @@ static inline uint8_t SecondFlag(int64_t p, uint32_t u)
 
 void BGSScene_SetLastTarget(uint64_t self,uint64_t apRef)
 {
-  int64_t pTemplateScene2;
-  uint32_t u1;
   uint32_t *pu4;
   uint8_t b3;
   uint8_t h8 [8];
 
-  pTemplateScene2 = *(uint64_t *)&((fields::BGSScene *)self)->pTemplateScene;
+  int64_t pTemplateScene2 = *(uint64_t *)&((fields::BGSScene *)self)->pTemplateScene;
   if (pTemplateScene2 != 0) {
     b3 = BGSScene_QPlayerDialogueScene(pTemplateScene2);
   } else {
     b3 = (uint8_t)(((fields::BGSScene *)self)->uiFlags >> 5) & 1;
   }
-  u1 = ((fields::BGSScene *)self)->uiFlags;
+  uint32_t u1 = ((fields::BGSScene *)self)->uiFlags;
   if (((uint8_t)((b3 != 0) ? (!((uint8_t)((Bits*)&u1)->bit11)) : (((uint8_t)((Bits*)&u1)->bit11) != 0))) != 0 ||
       (SecondFlag(pTemplateScene2, u1) != 0)) {
     pu4 = (uint32_t *)TESObjectREFR_GetHandle(apRef,(uint64_t)(h8));
     ((fields::BGSScene *)self)->hTargetRef_iBits = *pu4;
   }
-  return;
 }
 }   // namespace ns_BGSScene_SetLastTarget
 

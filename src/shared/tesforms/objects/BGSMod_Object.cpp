@@ -1463,7 +1463,7 @@ struct Mod
 
 void BGSMod_Attachment_Mod_InitializeData(Mod* apThis)
 {
-	apThis->uc6 = apThis->uc6 & 0xfc;
+	apThis->uc6 &= 0xfc;
 	apThis->uc2 = 0;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_InitializeData
@@ -2207,7 +2207,6 @@ void BGSMod_Attachment_Mod_FindModsForLooseMod(uint64_t apLooseMod, uint64_t arM
     const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     localState1.value2 = arModA;
     TESDataHandler_ForEachFormOfType_lambda_6a926313(value4, OMOD_ID, reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 
 // @f4 0x1402f2b10  shared/tesforms/objects/BGSMod_Object.cpp:1073
@@ -3037,7 +3036,7 @@ bool BGSMod_Object_lambda_1f42233b_operator_call(uint64_t *self,int64_t *apObjec
   uint32_t niNode;
   int64_t ppotParent;
 
-  if (apObject != (int64_t *)0x0) {
+  if (apObject != nullptr) {
     ppotParent = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObject)->IsNode());
     if ((ppotParent != 0) && (ppotParent != *(int64_t *)*self)) {
       niNode = (uint32_t)(BGSMod_Attachment_Mod_Attach3D_NiNode((uint64_t)(self[2]),(uint64_t)(ppotParent),(uint64_t)(*(int64_t *)*self),(uint64_t)(*(uint64_t *)self[3])));
@@ -6239,8 +6238,7 @@ uint64_t BGSTypedKeywordValue_2_Load_uint(uint64_t, uint32_t, uint64_t);
 
 uint64_t BGSTypedKeywordValue_2_Load_TESFile(uint64_t self, uint64_t apFile, uint64_t apOwner)
 {
-    uint32_t uitempint;
-    uitempint = 0;
+    uint32_t uitempint = 0;
     TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&uitempint), 4);
     const uint32_t value3 = uitempint;
     const uint64_t callResult2 = BGSTypedKeywordValue_2_Load_uint(self, value3, apOwner);

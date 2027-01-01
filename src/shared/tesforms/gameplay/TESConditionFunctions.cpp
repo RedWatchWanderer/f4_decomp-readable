@@ -470,9 +470,8 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apArg2, void* apParam2, Object* afReturnValue)
 {
     BSPointerHandleSmartPointer spgrab;
-    int tmp2;
     afReturnValue->m0 = 0;
-    tmp2 = pPlayer->mb5c;
+    int tmp2 = pPlayer->mb5c;
     spgrab.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spgrab, apParam2, afReturnValue);
     void* grabbed = spgrab.m_pObject;
@@ -18874,7 +18873,7 @@ uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arData, uint6
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     const uint64_t value2 = pPlayer;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
-    if (!((value3 & 8) == 0)) {
+    if ((value3 & 8) != 0) {
         const float value4 = real_3f800000;
         *reinterpret_cast<float*>(afReturnValue) = value4;
         return 1;
@@ -20583,13 +20582,13 @@ uint64_t BGSMod_Template_Item_HasNameKeyword(uint64_t);
 uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apParam1 == 0)) {
+    if (apParam1 != 0) {
         layout::Template_Item* value2 = arData->pObjectTemplateItem;
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint8_t value3 = value2->cKeywords;
-            if (!(value3 == 0)) {
+            if (value3 != 0) {
                 const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(reinterpret_cast<uint64_t>(value2));
-                if (!(static_cast<uint8_t>(callResult1) == 0)) {
+                if (static_cast<uint8_t>(callResult1) != 0) {
                     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                     return 1;
                 }
@@ -20872,9 +20871,9 @@ uint64_t ExamineMenu_ModdedItemHasKeyword(uint64_t);
 uint8_t Script_GetModdedItemHasKeywordConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    if (!(apParam1 == 0)) {
+    if (apParam1 != 0) {
         const uint64_t callResult1 = ExamineMenu_ModdedItemHasKeyword(apParam1);
-        if (!(static_cast<uint8_t>(callResult1) == 0)) {
+        if (static_cast<uint8_t>(callResult1) != 0) {
             *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
             return 1;
         }
@@ -21685,19 +21684,18 @@ static __forceinline void DecRefCount(uint8_t *obj)
 bool Script_GetDialogueTargetDistanceConditionFunction(layout::ConditionCheckParams* arData,uint8_t *apParam1,uint8_t *apParam2,float *afReturnValue)
 {
     uint8_t *v2;
-    uint8_t *self;
     uint8_t *lastTarget;
     float v5;
     uint64_t home_8;
     uint8_t *sptar [2];
 
-    self = (uint8_t *)(arData->pActionRef)->GetCurrentScene();
-    if (self != (uint8_t *)0x0) {
+    uint8_t *self = (uint8_t *)(arData->pActionRef)->GetCurrentScene();
+    if (self != nullptr) {
         lastTarget = BGSScene_GetLastTarget(self,(uint8_t *)(&home_8));
-        sptar[0] = (uint8_t *)0x0;
+        sptar[0] = nullptr;
         ResolveHandle((unsigned int const *)(lastTarget), *(SmartPtr *)(sptar));
         v2 = sptar[0];
-        if (sptar[0] != (uint8_t *)0x0) {
+        if (sptar[0] != nullptr) {
             v5 = ((TESObjectREFR *)(arData->pActionRef))->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
             *afReturnValue = v5;
             DecRefCount(v2 + 0x20);

@@ -7214,9 +7214,9 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_b592087f_operator_call(uin
     const uint64_t value91 = *reinterpret_cast<const uint64_t*>(akKey);
     const uint64_t value121 = *reinterpret_cast<const uint64_t*>(value61);
     const uint64_t callResult151 = BSTObjectArena_Reserve_TESObjectREFR_64(value121);
-    if (!(callResult151 == 0)) {
+    if (callResult151 != 0) {
         *reinterpret_cast<uint64_t*>(callResult151) = value91;
-        if (!(value91 == 0)) {
+        if (value91 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value91)->value);
         }
     }
@@ -9941,7 +9941,6 @@ void BSTObjectArena_ClearFront_CollectedObjectData(BSTObjectArena* self, uint8_t
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CollectedObjectData
 
@@ -11328,7 +11327,6 @@ void BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
 void BSTScrapSet_GetIsElement(void)
 {
     BSTBTreePolicy_QContainsKeyImpl_BSPointerHandle();
-    return;
 }
 }   // namespace ns_BSTScrapSet_GetIsElement
 
@@ -11374,10 +11372,9 @@ void BSReadWriteLock_UnlockRead(uint64_t);
 int64_t * NavMeshArray_GetNavMeshByID(NavMeshArray* a1,int64_t *a2,unsigned int auiNavMeshID)
 {
   int64_t *pl2;
-  uint32_t i;
 
   BSReadWriteLock_LockForRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
-  i = 0;
+  uint32_t i = 0;
   if (a1->NavMeshes.iSize != 0) {
     int64_t l1;
     pl2 = (int64_t *)a1->NavMeshes.pBuffer;
@@ -11394,7 +11391,7 @@ int64_t * NavMeshArray_GetNavMeshByID(NavMeshArray* a1,int64_t *a2,unsigned int 
         }
       }
       ++i;
-      pl2 = pl2 + 1;
+      ++pl2;
     } while (i < a1->NavMeshes.iSize);
   }
   *a2 = 0;
@@ -11976,17 +11973,11 @@ namespace ns_BSTBTreePolicy_MoveToNode_CollectedObjectData {
 void BSTBTreePolicy_MoveToNode_CollectedObjectData(int64_t apDestNode,uint32_t auiDestIndex,int64_t apSourceNode,uint64_t auiSourceIndex,uint32_t auiCount)
 
 {
-
   if (auiCount != 0) {
-
     memcpy_s((void*)((uint64_t)auiDestIndex * 0x10 + apDestNode), (size_t)((uint64_t)auiCount << 4), (const void*)((auiSourceIndex & 0xffffffff) * 0x10 + apSourceNode), (size_t)((uint64_t)auiCount << 4));
 
     memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x15) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)((auiSourceIndex & 0xffffffff) * 8 + 0xa8 + apSourceNode), (size_t)((uint64_t)auiCount * 8));
-
   }
-
-  return;
-
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_CollectedObjectData
 
@@ -12675,21 +12666,19 @@ void BSTArrayBase_MoveItems(uint8_t *, uint8_t *, uint32_t, uint32_t, uint32_t, 
 
 uint8_t * BSTArray_RemoveAt_TESObjectCELL(BSTArray* self,uint8_t *a1,BSTArrayIterator* aWhere)
 {
-    uint8_t *v1;
-    uint32_t v2;
     struct { uint64_t v; } w_v3;
 
-    v1 = reinterpret_cast<uint8_t*>(self->pBuffer);
+    uint8_t *v1 = reinterpret_cast<uint8_t*>(self->pBuffer);
     w_v3.v = (reinterpret_cast<int64_t>(aWhere->pCurrent) - (int64_t)v1) >> 4;
-    v2 = (uint32_t)w_v3.v;
+    uint32_t v2 = (uint32_t)w_v3.v;
     if (self->iSize == 1) {
-        if (v1 != (uint8_t *)0x0) {
+        if (v1 != nullptr) {
             self->iSize = 0;
         }
     }
     else {
         BSTArrayBase_MoveItems((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x18),v1,v2,v2 + 1, (self->iSize - v2) - 1,0x10);
-        self->iSize = self->iSize + -1;
+        --self->iSize;
     }
     if (self->iSize == 0) {
         *(int64_t *)a1 = 0;
@@ -14181,7 +14170,6 @@ void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
 
 int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, void* apArg1)
 {
-    int tmp4;
     StackObj40 tmp2;
     StackObj50 tmp3;
     char tmp;
@@ -14209,7 +14197,7 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
     tmp3.Entry_Key = 0;
     tmp3.Entry_pValue = 0;
     tmp3.pNode = 0;
-    tmp4 = 0;
+    int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
     unsigned char result2 = BSTBTreePolicy_InsertEntry_TESObjectCELL(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)
@@ -14300,7 +14288,6 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
-    int tmp4;
     if (arKey->pRoot == 0)
     {
         Object3* value4;
@@ -14324,7 +14311,7 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
     tmp2.rHandler = &tmp;
     tmp3.Entry = 0;
     tmp3.pNode = 0;
-    tmp4 = 0;
+    int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
     unsigned char result2 = BSTBTreePolicy_InsertEntry_ExtraDataList(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 0);
     if (tmp4 != 0)

@@ -648,7 +648,7 @@ uint64_t HandleEntryPointVisitor_operator_call(int64_t argument1,int64_t *apPerk
   uint64_t value3;
   uint8_t params [112];
 
-  if (apPerkEntry != (int64_t *)0x0) {
+  if (apPerkEntry != nullptr) {
     ConditionCheckParams_ctor_TESCondition((uint64_t)(params));
     reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->SetConditionParams(*reinterpret_cast<ConditionCheckParams*>(params), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)));
     value1 = (char)(reinterpret_cast<BGSPerkEntry*>(apPerkEntry)->CheckConditionFilters(*(uint8_t *)(argument1 + 0x28), reinterpret_cast<BGSObjectInstance**>(*(uint64_t *)(argument1 + 0x18)), *reinterpret_cast<ConditionCheckParams*>(params)));

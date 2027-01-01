@@ -136,75 +136,75 @@ unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, voi
 	{
 	if (0.0f != apMinMax->Minima_kPosition_x)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 1;
+	apThis->uiaxes->u0 |= 1;
 	}
 	if (0.0f != apMinMax->Maxima_kPosition_x)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 1;
+	apThis->uiaxes->u0 |= 1;
 	}
 	if (0.0f != apMinMax->Minima_kPosition_y)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 2;
+	apThis->uiaxes->u0 |= 2;
 	}
 	if (0.0f != apMinMax->Maxima_kPosition_y)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 2;
+	apThis->uiaxes->u0 |= 2;
 	}
 	if (0.0f != apMinMax->Minima_kPosition_z)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 4;
+	apThis->uiaxes->u0 |= 4;
 	}
 	if (0.0f != apMinMax->Maxima_kPosition_z)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 4;
+	apThis->uiaxes->u0 |= 4;
 	}
 	if (0.0f != apMinMax->Minima_kRotation_x)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 8;
+	apThis->uiaxes->u0 |= 8;
 	}
 	if (0.0f != apMinMax->Maxima_kRotation_x)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 8;
+	apThis->uiaxes->u0 |= 8;
 	}
 	if (0.0f != apMinMax->Minima_kRotation_y)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x10;
+	apThis->uiaxes->u0 |= 0x10;
 	}
 	if (0.0f != apMinMax->Maxima_kRotation_y)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x10;
+	apThis->uiaxes->u0 |= 0x10;
 	}
 	if (0.0f != apMinMax->Minima_kRotation_z)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x20;
+	apThis->uiaxes->u0 |= 0x20;
 	}
 	if (0.0f != apMinMax->Maxima_kRotation_z)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x20;
+	apThis->uiaxes->u0 |= 0x20;
 	}
 	if (0.0f != apMinMax->Minima_kScale_x)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x40;
+	apThis->uiaxes->u0 |= 0x40;
 	}
 	if (0.0f != apMinMax->Maxima_kScale_x)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x40;
+	apThis->uiaxes->u0 |= 0x40;
 	}
 	if (0.0f != apMinMax->Minima_kScale_y)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x80;
+	apThis->uiaxes->u0 |= 0x80;
 	}
 	if (0.0f != apMinMax->Maxima_kScale_y)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x80;
+	apThis->uiaxes->u0 |= 0x80;
 	}
 	if (0.0f != apMinMax->Minima_kScale_z)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x100;
+	apThis->uiaxes->u0 |= 0x100;
 	}
 	if (0.0f != apMinMax->Maxima_kScale_z)
 	{
-	apThis->uiaxes->u0 = apThis->uiaxes->u0 | 0x100;
+	apThis->uiaxes->u0 |= 0x100;
 	}
 	}
 	return BSContainer::Continue;

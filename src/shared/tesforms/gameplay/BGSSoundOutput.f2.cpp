@@ -264,7 +264,7 @@ void SetupDoubleFade(DynamicAttenuationCharacteristicsDataType& arNewData, float
 uint8_t BGSSoundOutput_DynamicAttenuationCharacteristics_QUsesFadeInCurve(uint64_t self)
 {
     const float value31 = *reinterpret_cast<const float*>(self + 0xc);
-    if (!(_mm_cvtss_f32(_mm_setzero_ps()) == value31)) {
+    if (_mm_cvtss_f32(_mm_setzero_ps()) != value31) {
         return 1;
     } else {
         return 0;

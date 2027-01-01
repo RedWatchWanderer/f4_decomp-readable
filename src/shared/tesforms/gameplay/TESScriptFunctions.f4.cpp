@@ -3359,12 +3359,9 @@ bool Script::PlaceLeveledActorAtMeFunction(const SCRIPT_PARAMETER* apParameters,
                                            ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     afReturnValue = 0.0f;
-    int ilevmod;
-    TESForm* pItem;
-    BGSEncounterZone* pforcezone;
-    pItem = 0;
-    ilevmod = 4;
-    pforcezone = 0;
+    TESForm* pItem = 0;
+    int ilevmod = 4;
+    BGSEncounterZone* pforcezone = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
                          &pItem, &ilevmod, &pforcezone))
         return false;

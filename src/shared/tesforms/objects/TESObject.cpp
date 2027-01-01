@@ -464,9 +464,9 @@ void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apRef)
 {
 	if (apRef)
 	{
-	if ((apRef->cFormType == 0x41 ? apRef : 0))
+	if (apRef->cFormType == 0x41 ? apRef : 0)
 	{
-	if (((unsigned char)(apRef->u440 >> 5) & 1))
+	if ((unsigned char)(apRef->u440 >> 5) & 1)
 	{
 	unsigned __int64 nPC = Actor_GetNPC(apRef);
 	unsigned __int64 model = TESNPC_GetModel(nPC, 1);
@@ -1048,9 +1048,9 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 void TESBoundObject_LoadObjectBound(uint64_t self, uint64_t apFile)
 {
-    if (!(apFile == 0)) {
+    if (apFile != 0) {
         const uint64_t callResult241 = TESFile_GetTESChunk(apFile);
-        if (!(static_cast<uint32_t>(callResult241) != 0x444e424f)) {
+        if (static_cast<uint32_t>(callResult241) == 0x444e424f) {
             TESFile_GetChunkData_uint(apFile, self + 0x20, 12);
         }
     }

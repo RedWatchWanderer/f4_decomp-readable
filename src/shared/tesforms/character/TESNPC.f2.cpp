@@ -1053,13 +1053,12 @@ void BSFixedString_dtor(uint8_t *);
 uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,float afValue)
 {
     uint32_t v1;
-    uint8_t *v2;
     char *v3;
     float v4;
     uint64_t home_8;
 
-    v2 = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
-    if (v2 != (uint8_t *)0x0) {
+    uint8_t *v2 = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
+    if (v2 != nullptr) {
         v4 = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(v2 + 0x1c));
         BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(v2 + 8), v4);
     }

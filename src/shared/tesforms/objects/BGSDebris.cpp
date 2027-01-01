@@ -243,11 +243,10 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** 
 // Whether the visit finds anything in the object (false without an object).
 bool BGSDebris::TestHavokLayer(NiAVObject* apObj)
 {
-    bool* pointer;
     bool found = false;
     if (!apObj)
         return false;
-    pointer = &found;
+    bool* pointer = &found;
     BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(apObj, &pointer);
     return found;
 }

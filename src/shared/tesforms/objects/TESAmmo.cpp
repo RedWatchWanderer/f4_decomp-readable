@@ -197,7 +197,6 @@ void TESAmmo_dtor(uint64_t *self)
   BSFixedStringCS_dtor((uint64_t)(self + 0xe));
   self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
   TESBoundObject_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_TESAmmo_dtor
 
@@ -513,10 +512,10 @@ void TESAmmo_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x160);
         outputValue1 = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult361 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult361);
             const uint32_t value541 = outputValue1;
@@ -2240,20 +2239,19 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor(int64_
       value1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
-        if (*(int64_t *)(value1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 + -6));
+        if (*(int64_t *)(value1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(value1 - 6));
           *value1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(value1));
-        value1 = value1 + 10;
-        value2 = value2 - 1;
+        value1 += 10;
+        --value2;
       } while (value2 != 0);
     }
     BSScrapArrayAllocator_Deallocate((uint64_t)(self));
     *(uint32_t *)(self + 0x18) = 0;
   }
   BSTArrayBase_dtor((uint64_t)(self + 0x18));
-  return;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_dtor
 
@@ -2525,13 +2523,13 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
       destination1 = (uint32_t *)(*(int64_t *)(self + 8) + 0x20);
       value2 = (uint64_t)*(uint32_t *)(self + 0x18);
       do {
-        if (*(int64_t *)(destination1 + -4) != 0) {
-          BSScrapArrayAllocator_Deallocate((uint64_t)(destination1 + -6));
+        if (*(int64_t *)(destination1 - 4) != 0) {
+          BSScrapArrayAllocator_Deallocate((uint64_t)(destination1 - 6));
           *destination1 = 0;
         }
         BSTArrayBase_dtor((uint64_t)(destination1));
-        destination1 = destination1 + 10;
-        value2 = value2 - 1;
+        destination1 += 10;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -2539,7 +2537,6 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
     }
     *(uint32_t *)(self + 0x18) = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear
 

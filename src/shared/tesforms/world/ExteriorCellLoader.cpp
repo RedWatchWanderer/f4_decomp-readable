@@ -574,7 +574,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	return;
 	}
 	ExteriorCellLoader_RemoveCell_uint(apThis->pLoader, pcell->iFormID);
-	if (((unsigned char)(pcell->iFormFlags >> 4) & 1))
+	if ((unsigned char)(pcell->iFormFlags >> 4) & 1)
 	{
 	ExtraDataList_RemoveExtra_uchar(pcell->spExtraList, EXTRA_CELL_TRANSCOUNT);
 	}
@@ -985,7 +985,6 @@ void ExteriorCellLoader_ClearData();
 void ExteriorCellLoader_CancelAllCellLoads(void)
 {
     ExteriorCellLoader_ClearData();
-    return;
 }
 
 // @f4 0x140392ed0  shared/tesforms/world/ExteriorCellLoader.cpp:601
@@ -3542,9 +3541,9 @@ void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFr
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
-    if (!(value201 == 0)) {
+    if (value201 != 0) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
-        if (!(atomicValue281 != 0)) {
+        if (atomicValue281 == 0) {
             const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }

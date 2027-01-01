@@ -3545,7 +3545,6 @@ void ClearArray_BGSCharacterTint_Template_Group_BSTArrayHeapAllocator(RecordArra
 
 // @f4 0x1402a8140  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_7848109b {
-
 class TESFile;
 
 // One entry of the color list: a form ID while loading, the resolved form afterwards.
@@ -3628,7 +3627,7 @@ void BSTArray_ConditionalRemove_Template(ColorArray* list, ResolveContext* aFunc
                 goto next;
         }
         if (*aFunctor->uiindex < aFunctor->__this->uiDefaultIndex)
-            aFunctor->__this->uiDefaultIndex = aFunctor->__this->uiDefaultIndex - 1;
+            --aFunctor->__this->uiDefaultIndex;
         failed = true;
 next:
         ++*aFunctor->uiindex;
@@ -6173,22 +6172,20 @@ struct BSTArray_BGSCharacterTint_Template_Palette_ColorValue { void* pBuffer; };
 void BSTArray_ConstructDefaultItems_BGSCharacterTint(BSTArray_BGSCharacterTint_Template_Palette_ColorValue* self, uint32_t aiStartIndex,uint32_t aiCount)
 {
     struct { uint64_t v; } w_v1;
-    uint64_t *v2;
 
-    v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
+    uint64_t *v2 = (uint64_t *)(reinterpret_cast<int64_t>(self->pBuffer) + (uint64_t)aiStartIndex * 0x18);
     if (aiCount != 0) {
         w_v1.v = (uint64_t)aiCount;
         do {
-            if (v2 != (uint64_t *)0x0) {
+            if (v2 != nullptr) {
                 *v2 = 0;
                 v2[1] = 0;
                 *(uint16_t *)(v2 + 2) = 0;
             }
-            v2 = v2 + 3;
-            w_v1.v = w_v1.v - 1;
+            v2 += 3;
+            --w_v1.v;
         } while (w_v1.v != 0);
     }
-    return;
 }
 }   // namespace ns_BSTArray_ConstructDefaultItems_BGSCharacterTint
 

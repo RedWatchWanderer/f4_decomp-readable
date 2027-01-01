@@ -1183,10 +1183,7 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     void* result5;
     void* result6;
     void* result7;
-    void* result8;
-    void* value15;
     void* result9;
-    void* result10;
     void* value11;
     if (abAttachToCamera != 0)
     {
@@ -1231,14 +1228,14 @@ void* ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(void* apRefObje
     {
         result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
-    value15 = 0;
+    void* result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xd8, 0, 0);
+    void* value15 = 0;
     if (result8 != 0)
     {
         result9 = ModelReferenceEffect_ctor_ReferenceEffectController(result8, value11);
         value15 = result9;
     }
-    result10 = ReferenceEffect_InitializeTransientHitEffect(value15, afTime, abInterfaceEffect);
+    void* result10 = ReferenceEffect_InitializeTransientHitEffect(value15, afTime, abInterfaceEffect);
     return value15;
 }
 }   // namespace ns_ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject

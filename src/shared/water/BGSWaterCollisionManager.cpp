@@ -232,7 +232,6 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
 void BGSWaterCollisionManager_Update(void)
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_UpdateAll();
-    return;
 }
 
 // @f4 0x1407d7800  shared/water/BGSWaterCollisionManager.cpp:784
@@ -793,7 +792,7 @@ void BGSWaterCollisionManager::BGSWaterUpdateI::UpdateAll(float afDeltaTime)
     __m128 vec = _mm_mul_ps(pState->unk0d0, vBS2HkScaleSC_BGSWaterCollisionManager);
     PlayerPosition = _mm_and_ps(vec, DirectX_g_XMMask3);
     fDistanceLODSquared = lod;
-    fSplashTimer = fSplashTimer - afDeltaTime;
+    fSplashTimer -= afDeltaTime;
 
     BGSWaterCollisionManager_BGSWaterUpdateI* piter = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
     while (piter != 0) {
@@ -837,7 +836,7 @@ void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater()
         for (;;) {
             const uint64_t value181 = *reinterpret_cast<const uint64_t*>(loopValue1);
             const uint64_t callResult241 = reinterpret_cast<BGSWaterUpdateI*>(loopValue1)->IsEnabled();
-            if (!(static_cast<uint8_t>(callResult241) == 0)) {
+            if (static_cast<uint8_t>(callResult241) != 0) {
                 const uint64_t value311 = *reinterpret_cast<const uint64_t*>(loopValue1);
                 reinterpret_cast<DispatchInterface_25*>(loopValue1)->RefreshCameraInWater();
             }

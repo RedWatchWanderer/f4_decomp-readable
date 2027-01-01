@@ -603,10 +603,10 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0x68);
         outputValue1 = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             const uint64_t callResult331 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult331);
             const uint32_t value511 = outputValue1;
@@ -760,7 +760,6 @@ void TESObject_ClearRequesterHandle();
 void TESSound_UnClone3D(void)
 {
     TESObject_ClearRequesterHandle();
-    return;
 }
 
 // @f4 0x140559f90  bsmain/BSQueuedResourceCollection.h:216

@@ -1714,7 +1714,6 @@ void BGSInventoryList_InventoryWeightFunctor_operator_call();
 void CalcContainerWeight_operator_call(void)
 {
     BGSInventoryList_InventoryWeightFunctor_operator_call();
-    return;
 }
 }   // namespace ns_CalcContainerWeight_operator_call_TESObjectREFR
 
@@ -1753,13 +1752,11 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 
 int CollectUsedUniqueIDsVisitor_operator_call_ExtraDataList(CollectUsedUniqueIDsVisitor* apThis, void* arExtra)
 {
-    unsigned int uiignore;
-    unsigned short usuniqueID;
     int tmp3;
     unsigned char tmp4;
     char tmp5;
-    uiignore = 0;
-    usuniqueID = 0;
+    unsigned int uiignore = 0;
+    unsigned short usuniqueID = 0;
     ExtraDataList_GetUniqueID(arExtra, &usuniqueID, &uiignore);
     if (usuniqueID != 0)
     {
@@ -2292,7 +2289,7 @@ BSContainer::ForEachResult GetKeywordItemCountFunctor::operator()(const BGSInven
     pCurrentForm = arItem.pObject;
     BGSInventoryItem::Stack* pStack = arItem.spStackData;
     for (;;) {
-        if (pStack && ((!bSkipUnowned || (pStack->uiFlags & 7))) && pStack->HasKeyword(pKeyword, pKeywordForm)) {
+        if (pStack && (!bSkipUnowned || (pStack->uiFlags & 7)) && pStack->HasKeyword(pKeyword, pKeywordForm)) {
             uiCount += pStack->uiCount;
             if (pFormsSeen)
                 AddUnique(*pFormsSeen, pCurrentForm);
@@ -2502,10 +2499,8 @@ unsigned char ExtraDataList_HasQuestObjectAlias(void*);
 int HasQuestObjectFunctor_operator_call_BGSInventoryItem(HasQuestObjectFunctor* apThis, BGSInventoryItem* arItem)
 {
     unsigned int result = 0;
-    void* value;
-    Object2* cur;
-    value = arItem->spStackData;
-    cur = (Object2*)value;
+    void* value = arItem->spStackData;
+    Object2* cur = (Object2*)value;
     int value3;
     do
     {
@@ -2533,7 +2528,7 @@ uint64_t ExtraDataList_HasQuestObjectAlias(uint64_t);
 uint32_t HasQuestObjectFunctor_operator_call_ExtraDataList(HasQuestObjectFunctor* arg1, uint64_t arExtra)
 {
     const uint64_t callResult1 = ExtraDataList_HasQuestObjectAlias(arExtra);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         arg1->bFound = true;
         return BSContainer::Stop;
     }
@@ -2733,8 +2728,6 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     StackObj60 tmp4;
     int tmp5;
     BGSObjectInstanceT_TESObjectARMO armor;
-    void* result;
-    void* result2;
     int value3;
     void* result3;
     int value5;
@@ -2746,9 +2739,8 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
     void* result8;
     void* result9;
     TBO_InstanceData* value11;
-    TBO_InstanceData* value12;
-    result = ExtraDataList_GetInstanceData(arStack->spExtra);
-    result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
+    void* result = ExtraDataList_GetInstanceData(arStack->spExtra);
+    void* result2 = BGSObjectInstance_ctor_TESForm(&currentObject, apThis->pCurrentObj, result);
     if (apThis->eCurrentFormType != ARMO_ID)
     {
         if (apThis->eCurrentFormType != LIGH_ID)
@@ -2794,7 +2786,7 @@ int InitWornFunctor_operator_call(InitWornFunctor* apThis, BGSInventoryItem_Stac
             result8 = value11->vf0(1);
         }
     }
-    value12 = currentObject.spInstanceData;
+    TBO_InstanceData* value12 = currentObject.spInstanceData;
     if (value12 != 0 && _InterlockedDecrement((long*)&value12->uiRefCount) == 0)
     {
         result9 = value12->vf0(1);
@@ -5472,7 +5464,6 @@ extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint6
 uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t evaluateObject;
 
   if (*(char *)&((fields::GetBestArmorFunctor *)self)->bUseCannotWear != '\0') {
     value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
@@ -5484,7 +5475,7 @@ uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_
       }
     }
   }
-  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
   return evaluateObject;
 }
 }   // namespace ns_GetBestArmorFunctor_EvaluateObject
@@ -5499,7 +5490,6 @@ extern uint64_t InventoryScoringFunctor_EvaluateObject(uint64_t, uint64_t, uint6
 uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_t arObject)
 {
   char value1;
-  uint64_t evaluateObject;
 
   if (((fields::GetBestWeaponFunctor *)self)->eBipedObject != -1) {
     value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
@@ -5511,7 +5501,7 @@ uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64
       }
     }
   }
-  evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
   return evaluateObject;
 }
 }   // namespace ns_GetBestWeaponFunctor_EvaluateObject
@@ -10061,24 +10051,22 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void HandleDetail_AsKeyStorage_Set(uint8_t* self, uint8_t* aRhs)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
     int32_t interlockedDecrement;
     *(uint32_t*)(self) = *(uint32_t*)(aRhs);
-    t0 = *(uint64_t*)(aRhs + 0x8);
-    t1 = ((uint64_t*)(self + 0x8))[0];
-    if ((t0 != t1)) {
-        if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(aRhs + 0x8);
+    uint64_t t1 = ((uint64_t*)(self + 0x8))[0];
+    if (t0 != t1) {
+        if (t0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(uint8_t*)t0);
             v0 = t0;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x8) = v0;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t1);
-            if ((interlockedDecrement == 0)) {
-                if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+            if (interlockedDecrement == 0) {
+                if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t1, false);
@@ -11143,10 +11131,9 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     ExtraDataList* value2 = arStack->spExtra.pPtr;
-    outputValue1 = value1;
+    uint32_t outputValue1 = value1;
     const uint64_t callResult1 = ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -11275,7 +11262,7 @@ struct BSTArray_CALCED_OBJECT_BSScrapArrayAllocator { char pad00[0x8]; void* pBu
 uint64_t BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_end(BSTArray_CALCED_OBJECT_BSScrapArrayAllocator* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }
@@ -11322,7 +11309,7 @@ struct BSTArray { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int 
 uint64_t BSTArray_end_BipedAnim(BSTArray* arg1, uint64_t arg2)
 {
     const uint32_t value1 = arg1->iSize;
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         *reinterpret_cast<uint64_t*>(arg2) = 0;
         return arg2;
     }

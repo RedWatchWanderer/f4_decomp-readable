@@ -490,9 +490,8 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 // src: PC_PDB_2019 0x14056aec0
 void BGSLocAlias::InitItem(void* apOwner)
 {
-    int tmp;
     TESCondition_InitItem(this->pConditions, apOwner);
-    tmp = this->m28;
+    int tmp = this->m28;
     if (this->m28 != 0 && apOwner != 0)
     {
         void* result2 = TESForm_GetFile(apOwner, -1);

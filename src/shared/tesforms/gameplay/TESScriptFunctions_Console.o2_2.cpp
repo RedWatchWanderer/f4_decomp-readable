@@ -8343,7 +8343,6 @@ void IAnimationGraphManagerLoadingTask_SetDefaultTargets();
 void ForceReloadLoadingTask_ReportTaskFinished(void)
 {
     IAnimationGraphManagerLoadingTask_SetDefaultTargets();
-    return;
 }
 
 // @f4 0x140550a80  bsdevices/BSInputEnableManager.h:357
@@ -8919,12 +8918,11 @@ extern uint8_t bEnableWetnessMaterials_uValue_str;
 void ShadowSceneNode_SetWetnessLevel(uint64_t self, float afWetnessLevel)
 {
     const uint8_t value1 = bEnableWetnessMaterials_uValue_str;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         *reinterpret_cast<float*>(self + 0x2f8) = afWetnessLevel;
         return;
     }
     *reinterpret_cast<float*>(self + 0x2f8) = _mm_cvtss_f32(_mm_setzero_ps());
-    return;
 }
 
 // @f4 0x140551670  shared/speedtree/BSTreeManager.h:101

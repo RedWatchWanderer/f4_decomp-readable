@@ -481,7 +481,7 @@ void BGSFootstepSet_dtor(Object* apArg1)
         }
         BSTArrayBase_dtor(&sub->m10);
         BSTArrayHeapAllocator_dtor(sub);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     TESForm_dtor(apArg1);
 }

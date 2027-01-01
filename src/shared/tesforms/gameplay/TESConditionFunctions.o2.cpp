@@ -2262,12 +2262,12 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
         }
         else {
             v4 = *(int64_t **)(a1 + 0x20);
-            home_8 = (uint8_t *)0x0;
+            home_8 = nullptr;
             v6 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(a1 + 0x10) + 0x10)))->QString()));
             v2 = (*(char (**)(int64_t *, uint64_t, char *, bool, uint8_t * *, uint8_t))(*v4 + 0xf8))(v4,hcurAlias,v6,true,&home_8,0);
             self = home_8;
-            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == (uint8_t *)0x0) ? 0 : v1);
-            if ((home_8 != (uint8_t *)0x0) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
+            *(uint8_t *)(a1 + 0x2c) = ((v2 == '\0') || (v1 = 1, home_8 == nullptr) ? 0 : v1);
+            if ((home_8 != nullptr) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
                 BSScript_Object_dtor(self);
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -2770,7 +2770,7 @@ void BSTArray_EquippedItem_BSScrapArrayAllocator_Clear(BSTArray_EquippedItem_BSS
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -2937,8 +2937,7 @@ uint64_t AIProcess_ForEachEquippedItem_lambda_82386431(uint64_t, uint64_t, uint6
 
 uint32_t AIProcess_GetEquippedItems_uchar(uint64_t self, uint64_t aeFormType, BSScrapArray_EquippedItem* arEquippedItemArray)
 {
-    uint64_t outputValue1;
-    outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
+    uint64_t outputValue1 = reinterpret_cast<uint64_t>(arEquippedItemArray);
     AIProcess_ForEachEquippedItem_lambda_82386431(self, aeFormType, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value3 = arEquippedItemArray->iSize;
     return value3;
@@ -3114,7 +3113,7 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
             uint64_t offset = 0;
             do
             {
-                if (((found) != -0x1))
+                if ((found) != -0x1)
                     break;
                 uint64_t* base;
                 if ((*(uint32_t*)((uint8_t*)self + 0x68) & 0x80000000u) != 0)
@@ -3125,13 +3124,11 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
                     found = (int32_t)index;
                 ++offset;
                 ++index;
-
             } while (index < count);
         }
         if (found != -1)
             { ret_p2 = 1; goto exit_p2;
     }
-
 }
     ret_p2 = 0;
     exit_p2:
@@ -4933,7 +4930,6 @@ void PlayerCharacter_ResetLastPlayingTimeUpdate(layout::PlayerCharacter* self)
     }
     const uint64_t callResult1 = GetTickCount64();
     self->iLastPlayingTimeUpdate = callResult1;
-    return;
 }
 
 // @f4 0x1404dec20  game/ai/PlayerCharacter.h:957

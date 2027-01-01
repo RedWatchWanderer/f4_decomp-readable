@@ -385,11 +385,11 @@ void TESWaterObject_SetPosition(uint64_t self, uint64_t arPos, uint64_t arg3, ui
     const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = value101;
     const uint64_t value221 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (!(value221 == 0)) {
+    if (value221 != 0) {
         TESWaterDisplacement_SetPosition(value221, arPos, arg3, arg4);
     }
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
         *reinterpret_cast<uint32_t*>(value361 + 0x20) = value451;
     }
@@ -406,28 +406,25 @@ extern uint8_t NiRefObject_ms_uiObjects[];
 
 uint64_t TESWaterReflections_dtor(uint8_t* self)
 {
-    uint64_t t0;
     int32_t interlockedDecrement;
-    uint64_t t2;
-    uint64_t t4;
     *(uint64_t*)(self) = (uint64_t)TESWaterReflections_vftable;
-    if ((*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess != (uint64_t)0) {
         delete (BSCullingProcess *)(*(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess);
         *(uint64_t *)&((fields::TESWaterReflections *)self)->pCullingProcess = (uint64_t)0;
     }
-    t0 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spWaterMaterial_pPtr;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spWaterMaterial_pPtr;
+    if (t0 != (uint64_t)0) {
         interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        if ((interlockedDecrement == 0)) {
+        if (interlockedDecrement == 0) {
             delete (BSWaterShaderMaterial *)t0;
         }
     }
-    t2 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spSorter_m_pObject;
-    if ((t2 != (uint64_t)0)) {
+    uint64_t t2 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spSorter_m_pObject;
+    if (t2 != (uint64_t)0) {
         ((NiRefObject *)t2)->DecRefCount();
     }
-    t4 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spCubeMapCamera_m_pObject;
-    if ((t4 != (uint64_t)0)) {
+    uint64_t t4 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spCubeMapCamera_m_pObject;
+    if (t4 != (uint64_t)0) {
         ((NiRefObject *)t4)->DecRefCount();
     }
     *(uint64_t*)(self) = (uint64_t)NiRefObject_vftable;
@@ -698,7 +695,7 @@ extern "C" int TESWaterDisplacement_SetStencilBit(TESWaterDisplacement* self)
     if (self->uiStencilBit == 0) {
         uint32_t eax = TESWaterDisplacement_uiCurrentStencilBit;
         if (eax < 7U) {
-            eax = eax + 1;
+            ++eax;
             TESWaterDisplacement_uiCurrentStencilBit = eax;
             self->uiStencilBit = eax;
             void* p = self->spDisplacementGeometry;
@@ -709,7 +706,7 @@ extern "C" int TESWaterDisplacement_SetStencilBit(TESWaterDisplacement* self)
                     uint32_t ecx = self->uiStencilBit;
                     Obj* o = *reinterpret_cast<Obj**>(static_cast<uint8_t*>(pdispgeom) + 0x138);
                     int edx = 1;
-                    edx = edx << ecx;
+                    edx <<= ecx;
                     *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(o) + 0x74) = edx;
                 }
             }
@@ -1567,14 +1564,14 @@ uint64_t TESWaterSystem_GetWaterGeometry(int64_t self,int64_t *apWaterRef)
   int64_t *value1;
   int64_t value2;
 
-  if (apWaterRef != (int64_t *)0x0) {
+  if (apWaterRef != nullptr) {
     value1 = (int64_t *)reinterpret_cast<TESObjectREFR*>(apWaterRef)->Get3D();
-    if (value1 != (int64_t *)0x0) {
+    if (value1 != nullptr) {
       ++
       ((fields::TESWaterSystem *)self)->iGlobalGetWaterGeometryCount;
 
       value2 = reinterpret_cast<NiAVObject*>(value1)->IsNode();
-      if ((value2 != 0) && (value1 = *(int64_t **)value1[0x25], value1 != (int64_t *)0x0)) {
+      if ((value2 != 0) && (value1 = *(int64_t **)value1[0x25], value1 != nullptr)) {
         value2 = (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x20)))((uint64_t)(value1));
         if (value2 != 0) {
           return *(uint64_t *)value1[0x25];
@@ -4177,10 +4174,10 @@ extern unsigned char BSWaterShaderProperty_ms_RTTI[];
 uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
 {
     const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
-    if (!(pprop == 0)) {
+    if (pprop != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
         const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
-        if (!(callResult1 != reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI))) {
+        if (callResult1 == reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI)) {
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
             return 1;
@@ -5557,7 +5554,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apAVObject)->IsTriShape();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
         const uint64_t callResult2 = TESWaterSystem_RemoveWater(value3, callResult1);
         return BSVisit::Continue;
@@ -5566,7 +5563,7 @@ uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
     const uint64_t callResult2 = reinterpret_cast<NiObject*>(apAVObject)->IsNode();
     const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
     const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(value5, callResult2);
-    if (!(static_cast<uint8_t>(callResult3) == 0)) {
+    if (static_cast<uint8_t>(callResult3) != 0) {
         const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
         BGSWaterAudio_UnRegisterWaterAudioEmitter(value7, callResult2);
         return BSVisit::Continue;
@@ -6201,7 +6198,6 @@ void BGSWaterAudio_dtor();
 void BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Destroy(void)
 {
     BGSWaterAudio_dtor();
-    return;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSWaterAudio_Destroy
 
@@ -6242,48 +6238,48 @@ void ImageSpaceEffectDepthOfField_DoFog(uint8_t* self)
 {
     uint64_t v0;
     uint64_t v1;
-    if (((uint16_t)0x0 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize)) {
+    if ((uint16_t)0x0 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)(0 + 0x1);
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         v0 = 0;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase) == (uint8_t)0x0)) {
+        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase) == (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
         v0 = *(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase;
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase) = (uint8_t)(0 + 0x1);
-    if (((uint16_t)(0 + 0x1) >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize)) {
+    if ((uint16_t)(0 + 0x1) >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x2;
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) == (uint8_t)0x0)) {
+        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) == (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) = (uint8_t)(0 + 0x1);
-    if (((uint16_t)0x2 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize)) {
+    if ((uint16_t)0x2 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x3;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) != (uint8_t)0x0)) {
+        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) != (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0xffff);
         }
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) = (uint8_t)0x0;
-    if (((uint16_t)0x3 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize)) {
+    if ((uint16_t)0x3 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x4;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) != (uint8_t)0x0)) {
+        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) != (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0xffff);
         }
     }
     *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) = (uint8_t)0x0;
-    if (((uint16_t)0x4 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize)) {
+    if ((uint16_t)0x4 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x5;
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         v1 = 5;
     } else {
-        if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) == (uint8_t)0x0)) {
+        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) == (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
         v1 = *(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase;
@@ -6395,17 +6391,14 @@ typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
 uint8_t NiTMapBase_GetAt_BSPointerHandle(NiTMapBase* self,layout::BSPointerHandle_Actor* key,uint64_t *val)
 {
-  uint64_t *value1;
-  uint64_t value2;
-  uint64_t value3;
   uint32_t buffer8 [2];
   uint32_t buffer10 [2];
 
   buffer8[0] = key->iBits;
-  value3 = ((Callback2R)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 8)))((uint64_t)(self), (uint64_t)(buffer8));
-  value1 = *(uint64_t **)(reinterpret_cast<int64_t>(self->m_ppkHashTable) + (value3 & 0xffffffff) * 8);
+  uint64_t value3 = ((Callback2R)(*(uint64_t *)(*reinterpret_cast<int64_t*>(self) + 8)))((uint64_t)(self), (uint64_t)(buffer8));
+  uint64_t *value1 = *(uint64_t **)(reinterpret_cast<int64_t>(self->m_ppkHashTable) + (value3 & 0xffffffff) * 8);
   while( true ) {
-    if (value1 == (uint64_t *)0x0) {
+    if (value1 == nullptr) {
       return (uint8_t)(value3 & 0xffffffffffffff00);
     }
     buffer8[0] = *(uint32_t *)(value1 + 1);
@@ -6414,7 +6407,7 @@ uint8_t NiTMapBase_GetAt_BSPointerHandle(NiTMapBase* self,layout::BSPointerHandl
     if ((char)value3 != '\0') break;
     value1 = (uint64_t *)*value1;
   }
-  value2 = value1[2];
+  uint64_t value2 = value1[2];
   *val = value2;
   return (1);
 }

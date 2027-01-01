@@ -608,7 +608,6 @@ void TESObjectBOOK_dtor(TESObjectBOOK *self)
   BSFixedStringCS_dtor((BSFixedStringCS*)(&(self->strFullName).StringData));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x68)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
   TESBoundObject_dtor((TESBoundObject*)(self));
-  return;
 }
 }   // namespace ns_TESObjectBOOK_dtor
 
@@ -656,7 +655,6 @@ void TESForm_ClearData();
 void TESObjectBOOK_ClearData(void)
 {
     TESForm_ClearData();
-    return;
 }
 }   // namespace ns_TESObjectBOOK_ClearData
 

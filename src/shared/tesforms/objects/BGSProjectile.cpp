@@ -1144,7 +1144,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     if (arsp3d->m_pObject != 0)
     {
         L_e0: ;
-        if ((((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1)) != 0)
+        if (((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1) != 0)
         {
             pfn = arsp3d->m_pObject->IsFadeNode();
             if (pfn != 0)

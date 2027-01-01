@@ -1662,7 +1662,6 @@ extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, unsigned int);
 bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTreePolicy* apArg1, void* arKey, void* arValue)
 {
     StackObj40 tmp;
-    uint32_t tmp3;
     uint8_t tmp2;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp4;
 
@@ -1690,7 +1689,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTre
     void* value6 = apArg1->pRoot;
     tmp4.rHandler = &tmp2;
     tmp.m8 = 0;
-    tmp3 = 0;
+    uint32_t tmp3 = 0;
     tmp4.uiUniqueKey = 1;
 
     bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, value6, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
@@ -5649,7 +5648,7 @@ void init_WeaponUtils_weaponToWeaponBoneName()
     {
         BSFixedString_ctor(cur);
         cur = (uint8_t*)cur + 0x8;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_WeaponUtils_weaponToWeaponBoneName);
 }

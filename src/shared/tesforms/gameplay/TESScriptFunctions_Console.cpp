@@ -590,7 +590,7 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
     const uint8_t value731 = Script_m_bSystemOutput;
-    if (!(value731 == 0)) {
+    if (value731 != 0) {
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
         const uint64_t value1181 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -737,14 +737,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, TESObjectREFR* apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    if (!(apRefObject == 0)) {
+    if (apRefObject != 0) {
         const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
         TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
         const uint64_t value431 = tes;
         TES_ToggleCollision(value431);
         const uint8_t value791 = Script_m_bSystemOutput;
-        if (!(value791 == 0)) {
+        if (value791 != 0) {
             const uint8_t value851 = TES_bCollisionDisable;
             const uint64_t value921 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(value921, reinterpret_cast<uintptr_t>("Collision -> %s"), (value851 != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
@@ -3527,8 +3527,6 @@ void* ConsoleLog_PrintLine(void*, const char*, void*, int);
 bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue,
     unsigned int& auiOffset)
 {
-    int tmp;
-    void* spref;
     unsigned char tmp3[4];
     int tmp4;
     Object* value2;
@@ -3540,8 +3538,8 @@ bool Script_PickLastRefFunction(void* apParameters, void* apCompiledParams, void
     {
         value2 = (Object*)BSUntypedPointerHandle_21_5_hNull;
     }
-    tmp = value2->m0;
-    spref = 0;
+    int tmp = value2->m0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp, &spref);
     TESObjectREFR* value9 = (TESObjectREFR*)spref;
     if (spref != 0)
@@ -4109,10 +4107,8 @@ bool Script_SetFogDepthFunction(const ScriptParameter* apParameters, const uint8
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
-    int32_t imaxDepth;
-    int32_t iminDepth;
-    iminDepth = 0;
-    imaxDepth = 0;
+    int32_t iminDepth = 0;
+    int32_t imaxDepth = 0;
     if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript, apScriptLocals,
         &iminDepth, &imaxDepth))
     {
@@ -4486,7 +4482,7 @@ uint8_t Script_ToggleAnimations(const SCRIPT_PARAMETER* apParameters, const char
     const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     ProcessLists_ToggleAnimation(value41);
     const uint8_t value401 = Script_m_bSystemOutput;
-    if (!(value401 == 0)) {
+    if (value401 != 0) {
         const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
         const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
         const uint64_t value851 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -6066,7 +6062,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_SetTargetDOF()
 {
     const uint8_t value281 = Script_m_bSystemOutput;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         const uint64_t value341 = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(value341, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
@@ -7916,21 +7912,20 @@ void BSFixedString_dtor(uint8_t *);
 bool Script_SetDisplayPlayerID(uint8_t *apParameters,const char* apCompiledParams,uint8_t *apRefObject, uint8_t *apContainer,uint8_t *apScript,uint8_t *apScriptLocals,float& afReturnValue, unsigned int& auiOffset)
 {
     bool v1;
-    uint32_t strtoui;
     char *v3;
     uint64_t name;
     char *pend [2];
     char pstring [512];
 
     pstring[0] = '\0';
-    if (apParameters != (uint8_t *)0x0) {
+    if (apParameters != nullptr) {
         v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
         if (!v1) {
             return false;
         }
     }
-    pend[0] = (char *)0x0;
-    strtoui = (uint32_t)(_strtoui64(pstring,pend,0x10));
+    pend[0] = nullptr;
+    uint32_t strtoui = (uint32_t)(_strtoui64(pstring,pend,0x10));
     ((BGSSaveLoadManager *)(pSaveLoadManager))->ChangeDisplayPlayerID(strtoui & 0xffffffff);
     if ((int)strtoui != 0) {
         BSFixedString_ctor((uint8_t *)(&name));
@@ -9437,12 +9432,10 @@ uint8_t Script_ReloadCurrentClimate(const SCRIPT_PARAMETER* apParameters, const 
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 
 {
-  int64_t *value1;
-  int64_t value2;
   uint64_t value3;
 
-  value2 = Sky_GetInstance();
-  value1 = *(int64_t **)(value2 + 0x40);
+  int64_t value2 = Sky_GetInstance();
+  int64_t *value1 = *(int64_t **)(value2 + 0x40);
   value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
   if (value2 != 0) {
     value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
@@ -9469,12 +9462,10 @@ uint8_t Script_ReloadCurrentWeather(const SCRIPT_PARAMETER* apParameters, const 
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 
 {
-  int64_t *value1;
-  int64_t value2;
   uint64_t threadSafeFile;
 
-  value2 = Sky_GetInstance();
-  value1 = *(int64_t **)(value2 + 0x48);
+  int64_t value2 = Sky_GetInstance();
+  int64_t *value1 = *(int64_t **)(value2 + 0x48);
   value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
   if (value2 != 0) {
     threadSafeFile = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
@@ -11079,10 +11070,9 @@ void* UIMessageQueue_AddMessage(void*, void*, int);
 
 bool Script_HideMenu(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
-    int iindex;
     unsigned char movieName[272];
     unsigned char tmp3[8];
-    iindex = 0;
+    int iindex = 0;
     unsigned char result = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, movieName, &iindex);
     if (result == 0)
     {
@@ -12025,10 +12015,8 @@ bool Script_SetTreeWindDirection(const ScriptParameter* apParameters, const uint
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double*, unsigned int& auiOffset)
 {
-    float fvalueY;
-    float fvalueX;
-    fvalueX = 0.0f;
-    fvalueY = 0.0f;
+    float fvalueX = 0.0f;
+    float fvalueY = 0.0f;
 
     const bool parsed = Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject,
         apContainer, apScript, apScriptLocals, &fvalueX, &fvalueY);
@@ -15531,17 +15519,14 @@ unsigned char Script_SwitchSkeletonFunction(unsigned __int64 apParameters, unsig
 	Localm18 uiskeleton;
 	uiskeleton.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiskeleton);
-	unsigned __int64 v2;
-	v2 = parseParameters;
+	unsigned __int64 v2 = parseParameters;
 	if ((unsigned char)parseParameters)
 	{
-	unsigned __int64 v1;
-	v1 = parseParameters;
+	unsigned __int64 v1 = parseParameters;
 	if (apRefObject)
 	{
-	unsigned __int64 v0;
-	v0 = parseParameters;
-	if ((apRefObject->cFormType == 0x41 ? apRefObject : 0))
+	unsigned __int64 v0 = parseParameters;
+	if (apRefObject->cFormType == 0x41 ? apRefObject : 0)
 	{
 	unsigned __int64 setHasChargenSkeleton = Actor_SetHasChargenSkeleton(apRefObject, uiskeleton.u0 > 0, 1);
 	v0 = setHasChargenSkeleton;
@@ -15618,7 +15603,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     uint8_t *this_00;
     int iregionIndex;
 
-    if (apRefObject != (uint8_t *)0x0) {
+    if (apRefObject != nullptr) {
         iregionIndex = 0x7fffffff;
         v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
         if (!v1) {
@@ -15626,13 +15611,13 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
         }
         self = (uint8_t *)((TESObjectREFR *)apRefObject)->GetVisualsRace();
         this_00 = *(uint8_t * *)&((fields::TESObjectREFR *)apRefObject)->data_pObjectReference;
-        if ((this_00 == (uint8_t *)0x0) || (this_00[0x1a] != (uint8_t)0x2d)) {
-            this_00 = (uint8_t *)0x0;
+        if ((this_00 == nullptr) || (this_00[0x1a] != (uint8_t)0x2d)) {
+            this_00 = nullptr;
         }
-        if ((self != (uint8_t *)0x0) && (this_00 != (uint8_t *)0x0)) {
+        if ((self != nullptr) && (this_00 != nullptr)) {
             SVar2 = ((uint32_t)(((TESActorBase *)(this_00))->GetSex()));
             v3 = ((uint8_t *)(((TESRace *)(self))->GetFacialBoneRegionByIndex((SEX)(SVar2), iregionIndex)));
-            if (v3 != (uint8_t *)0x0) {
+            if (v3 != nullptr) {
                 BSFaceGenUtils::AddBoneTint((TESObjectREFR *)(apRefObject), *(int *)(v3 + 0x88));
                 return true;
             }
@@ -15797,16 +15782,14 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 uint8_t Script_PlayEventCamera(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer, uint64_t apScript, uint64_t apScriptLocals, uint64_t afReturnValue, uint64_t auiOffset)
 {
-    uint64_t pform;
-    uint64_t pref;
-    pform = static_cast<uint64_t>(0);
-    pref = static_cast<uint64_t>(0);
+    uint64_t pform = static_cast<uint64_t>(0);
+    uint64_t pref = static_cast<uint64_t>(0);
     const uint64_t callResult1 = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, reinterpret_cast<uintptr_t>(&pform), reinterpret_cast<uintptr_t>(&pref));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value4 = pform;
-        if (!(value4 == 0)) {
+        if (value4 != 0) {
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4 + 0x1a);
-            if (!(value5 != 0x63)) {
+            if (value5 == 0x63) {
                 const uint64_t value6 = pref;
                 const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
                 PlayerCamera_PlayDialogueCameraEventCam(value7, value4, value6, value6);
@@ -16956,15 +16939,11 @@ extern uint64_t TaskQueueInterface_pInstance;
 uint8_t Script_CalculateWorkshopBudgetFunction(uint64_t apParameters, uint64_t apCompiledParams, uint64_t apRefObject, uint64_t apContainer,
     Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    uint32_t stored;
-    uint32_t scrapped;
-    uint32_t trianglesBefore;
-    uint32_t drawsBefore;
-    drawsBefore = 0;
-    trianglesBefore = 0;
+    uint32_t drawsBefore = 0;
+    uint32_t trianglesBefore = 0;
     Workshop_GetLoadedCounts(reinterpret_cast<uintptr_t>(&drawsBefore), reinterpret_cast<uintptr_t>(&trianglesBefore), apRefObject, apContainer);
-    scrapped = 0;
-    stored = 0;
+    uint32_t scrapped = 0;
+    uint32_t stored = 0;
     Workshop_ScrapAll(reinterpret_cast<uintptr_t>(&scrapped), reinterpret_cast<uintptr_t>(&stored));
     const uint32_t value7 = stored;
     const uint32_t value8 = scrapped;

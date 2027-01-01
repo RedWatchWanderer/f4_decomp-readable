@@ -808,12 +808,12 @@ void TESShout_Preload(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             MagicItem_Preload(value191);
         }
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -828,12 +828,12 @@ void TESShout_Unload(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             MagicItem_Unload(value191, 1);
         }
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }

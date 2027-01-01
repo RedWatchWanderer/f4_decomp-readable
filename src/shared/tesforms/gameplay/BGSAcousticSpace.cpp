@@ -517,7 +517,6 @@ void TESForm_InitItemTT_BGSReverbParameters();
 void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
 {
     TESForm_InitItemTT_BGSReverbParameters();
-    return;
 }
 
 // @f4 0x14049ee60  shared/formcomponents/TESForm.h:1236
@@ -539,7 +538,6 @@ void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
 void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
 {
     TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
-    return;
 }
 
 // @f4 0x14049ee90  shared/formcomponents/TESForm.h:1165
