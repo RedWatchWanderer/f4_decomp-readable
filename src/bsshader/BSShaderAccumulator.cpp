@@ -3064,7 +3064,8 @@ bool GetGeometryHasSegmentData(Obj* p)
 // @f4 0x14282f580  bsshader/BSShaderAccumulator.cpp:1361
 namespace ns_RenderDebugGeo_Recursive {
 extern uint32_t BSShaderManager_St_uiFrameCount;
-extern uint64_t BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 
 struct BSShaderAccumulator {
     uint8_t unk00[0x560];

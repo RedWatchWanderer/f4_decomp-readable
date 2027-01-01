@@ -752,7 +752,7 @@ class PlayerCharacter {
 public:
   static bool IsGodMode() throw();
 };
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern int iMaxArrowsInQuiver_uValue_str;
 extern BSFixedString FixedStrings_strArrow0;
 extern BSFixedString FixedStrings_strArrow;
@@ -900,7 +900,7 @@ class PlayerCharacter {
 public:
   static bool IsGodMode() throw();
 };
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern int iMaxArrowsInQuiver_uValue_str;
 extern BSFixedString FixedStrings_strArrow0;
 extern BSFixedString FixedStrings_strArrow;
@@ -2081,8 +2081,10 @@ void Actor_IsInCombatWithActor(char* self, char* apActor)
 
 // @f4 0x140dffad0  game/ai/Actor_Combat.cpp:2520
 namespace ns_Actor_GetWeaponPosition {
-extern "C" unsigned __int64 TESObjectREFR_pPlayerRefr;
-extern "C" unsigned __int64 pPlayer;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" unsigned char NiPoint3_ZERO[];
 
 
@@ -2763,7 +2765,8 @@ void Actor_SetBeenAttacked(Actor* owner)
 // @f4 0x140e006c0  game/ai/Actor_Combat.cpp:1238
 namespace ns_Actor_HitMe {
 class Actor;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueActorHitMe(void*, void*, void*);
 
 void Actor_HitMe(Actor* apArg1, void* arData)
@@ -4890,7 +4893,7 @@ class TESObjectREFR;
 // addr: 0x140e03ec0
 // src: reasoned name from call targets
 
-extern void* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void CombatSpellApplySuccessCallback();
 extern "C" float BSRandom_Float(float minValue, float maxValue);
 extern "C" float MagicFormulas_CalcDiseaseTransferChance(int level);

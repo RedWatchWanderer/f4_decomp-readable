@@ -1425,7 +1425,7 @@ public:
   void StopTempForced3rdPerson();
 };
 extern PlayerCharacter *pPlayer;
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 namespace CorpseEaten {
 void NotifyOfCorpseEaten();
@@ -5312,7 +5312,8 @@ void AIProcess_CleanUpGreetingInfo(int64_t self)
 // @f4 0x140e3a750  game/ai/AIProcess_High.cpp:5334
 namespace ns_AIProcess_QueueDeathDialogue {
 class Actor;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void AIProcess_QueueDialogueToSay(void* self, void* a, uint32_t b, uint32_t c, void* d, void* e);
 
 struct AIProcess {
@@ -5480,7 +5481,8 @@ struct QueuedDialogueType
     void* pInfo;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void operator_delete_BGSAIWorldLocation(void*);
 void* AIProcess_ProcessGreet_TESTopic(AIProcess*, void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
 void* AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess*, void*, int, int, void*, __int64, unsigned char, unsigned char, unsigned char, unsigned char);
@@ -7171,7 +7173,8 @@ finished:
 }   // namespace ns_AIProcess_StartCombatFleePackage
 
 // @f4 0x140e3b8d0  game/ai/AIProcess_High.cpp:6965
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueCallForHelp(void*);
 
@@ -11588,7 +11591,8 @@ void PathingStreamLoadGame_ctor(PathingStreamLoadGame*, SaveReader*);
 void BSPathingAvoidNode_Read(AvoidAreaStruct*, PathingStreamLoadGame*);
 void PathingStreamLoadGame_dtor(PathingStreamLoadGame*);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_QueueSubBuffer(void*, unsigned, SaveReader*, bool);
 bool BSTArrayHeapAllocator_Allocate(void*, uint32_t, unsigned);
 bool BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, unsigned, unsigned, unsigned);
@@ -21029,7 +21033,8 @@ private:
     void ProcessGreetDead_High(Actor* apActor);  // src: PC_PDB_2019 0x140e5c830
 };
 
-extern unsigned __int64 pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float fDeadReactionDistance_uValue_str;
 
 extern "C" {

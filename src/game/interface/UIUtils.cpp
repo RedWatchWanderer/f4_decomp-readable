@@ -1149,7 +1149,8 @@ public:
     virtual ~TESImageSpaceModifier();
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern char TESImageSpaceModifier_bAllowGetHit;
 extern TESImageSpaceModifier* TESImageSpaceModifier_pGetHit;
 
@@ -1382,7 +1383,8 @@ float UIUtils::GetPlayerHPGain()
 }   // namespace ns_UIUtils_GetPlayerHPGain
 
 // @f4 0x1412c1780  game/interface/UIUtils.cpp:910
-extern void* UIUtils_pScreenTarget;
+class NiAVObject;
+extern NiAVObject* UIUtils_pScreenTarget;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern uint8_t UIUtils_bMouseOverScreen;
 extern float UIUtils_fMouseScreenX;
@@ -1405,7 +1407,8 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
 
 // @f4 0x1412c17d0  game/interface/UIUtils.cpp:931
 namespace ns_UIUtils_GetRefractionOffset {
-extern void* UIUtils_pScreenTarget;
+class NiAVObject;
+extern NiAVObject* UIUtils_pScreenTarget;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern uint8_t UIUtils_bMouseOverScreen;
 extern float UIUtils_fRefractionOffsetX;
@@ -1430,7 +1433,7 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* aX, uint32_t* aY) {
 // @f4 0x1412c1820  game/interface/UIUtils.cpp:900
 namespace ns_UIUtils_SetScreenGeometry {
 class NiAVObject;
-extern void* UIUtils_pScreenTarget;
+extern NiAVObject* UIUtils_pScreenTarget;
 
 void UIUtils_SetScreenGeometry(NiAVObject* apMouseTarget)
 {
@@ -2655,7 +2658,8 @@ uint32_t BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREF
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd {
 struct Data { char pad[0x10]; int count; };
 struct BGSInventoryItem { Form* pObject; void* spStackData; };
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 Data* TESForm_GetFormComponent_2(Form*, unsigned int);
 bool HasNullMods(void*, void*, BGSInventoryItem*, Data*);
 struct Caps { unsigned char* bhasWeap; void** apWorkbenchRef; };

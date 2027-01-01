@@ -648,7 +648,8 @@ void __fastcall ConditionCheckParams_ctor_TESForm(ConditionCheckParams*, void*, 
 char __fastcall TESCondition_IsTrue_ConditionCheckParams(TESCondition*, ConditionCheckParams*);
 
 // pPlayer singleton pointer
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 // BGSScenePhase::EndPhase // src: PDB 1.10.155
 char __fastcall BGSScenePhase_EndPhase(
@@ -715,7 +716,8 @@ void MarkIndexedFormListEntry(uint32_t auiSceneId, uint32_t auiPhaseID) {
 // @f4 0x14059f720  shared/tesforms/character/BGSScenePhase.cpp:298
 namespace ns_BGSScenePhase_CheckStartConditions {
 class BGSScenePhase;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void ConditionCheckParams_ctor_TESForm(void* self, void* a2, void* a3, void* a4);
 extern "C" void TESCondition_IsTrue_ConditionCheckParams(void* self, void* a2);
 

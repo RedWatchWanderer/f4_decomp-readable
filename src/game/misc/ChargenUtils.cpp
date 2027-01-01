@@ -1394,7 +1394,8 @@ struct Handle {
 void* Actor_GetActorHandle(void* owner, Handle* handle);
 // Notify the manager that a slot's item changed.
 void TaskQueueInterface_QueueReplaceHeadPart(void* manager, void* reference, LocalItem* oldItem, LocalItem* newItem);
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct ItemList {
     LocalItem** data;   // 00
@@ -4333,7 +4334,8 @@ struct BGSChargenUtils {
 };
 
 extern "C" {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer_2;
 
 void BGSCharacterTint_Entries_CopyFrom(void* pDestination, void* pSource);
@@ -5820,7 +5822,8 @@ struct BGSChargenUtils {
 };
 
 extern GlobalMgr* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void TESNPC_SetTintingData(void* a, unsigned short b, float c, unsigned int d);
 extern void* Actor_GetNPC(void* mgr);
 extern void PlayerCharacter_SetTintingData(void* mgr, unsigned short b, float c, unsigned int d);
@@ -5956,7 +5959,8 @@ struct TESNPC
     virtual void AddChange(int);
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESNPC_SetTintingData(void*, int, float, int);
 void* Actor_GetNPC(void*);
 void PlayerCharacter_SetTintingData(void*, int, float, int);

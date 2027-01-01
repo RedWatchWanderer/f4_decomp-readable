@@ -70,7 +70,8 @@ bool BSTerrainEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 namespace ns_BSTerrainEffect_BoneAdjustment_SampleHeight {
 struct BoneAdjustment { char pad00[0x30]; NiAVObject* pBone; float fZOffset; };   // the members used here
 
-extern "C" void* tes;
+class TES;
+extern "C" TES* tes;
 extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
 
 extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(BoneAdjustment* self, float value)
@@ -410,7 +411,7 @@ private:
 };
 
 extern const __m128 DirectX_g_XMIdentityR3;
-extern void* tes;
+extern TES* tes;
 void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
 {
     NiNode* view = this->spModel;
@@ -439,7 +440,7 @@ void BSTerrainEffect::SampleAdjustments(BoneAdjustmentArray& arAdjustmentsA)
     for (BoneAdjustment* p = adjustment; p != end; ++p) {
         BoneAdjustment* adjustment = p;
         float height;
-        static_cast<TES*>(tes)->GetLandHeight(adjustment->pBone->m_kWorld_m_Translate, height);
+        tes->GetLandHeight(adjustment->pBone->m_kWorld_m_Translate, height);
         adjustment->fZOffset = height - fbaseHeight;
         adjustment->SampleOrientation(worldToSkin);
     }

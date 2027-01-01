@@ -2215,7 +2215,8 @@ namespace Workshop
 extern bool Workshop_bEnabled;         // shared workshop container refills are enabled
 extern BGSKeyword* Workshop_WorkshopLocationShareResourcesKeyword_pForm;  // the workshop keyword
 extern void* Workshop_hCurrentWorkshop;        // handle of the workshop reference
-extern void* TaskQueueInterface_pInstance;        // the task queue
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;        // the task queue
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* apHandle, void** appOut);
 extern "C" void TaskQueueInterface_QueueRefillSharedWorkshopContainer(TaskQueueInterface* apQueue);

@@ -392,7 +392,8 @@ struct NiUpdateData
 };
 
 extern float fDebrisFadeTime_uValue_str;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
 bool BSTempEffect_Update(BSTempEffectDebris* a_this, float afTimeDelta);

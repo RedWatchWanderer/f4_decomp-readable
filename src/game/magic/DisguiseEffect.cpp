@@ -543,7 +543,8 @@ struct MagicItem
 };
 
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void* ActiveEffect_Dispel(void*, int);
 void* MagicTarget_FindEffect(void*, int, unsigned char);
@@ -596,7 +597,8 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
 namespace ns_DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void Actor_AddDetectionListener(void* self, void* a, void* b, int c);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct DisguiseEffect_InitiatePlayerDetectionFunctor {
     void* pListener;
@@ -628,7 +630,8 @@ namespace ns_DisguiseEffect_Start {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void PlayerCharacter_SetAssumedIdentity(void* a, void* b);
 extern "C" bool Actor_IsInCombatWithActor(void* self, void* a);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct DisguiseEffect {
     uint8_t unk00[0x58];

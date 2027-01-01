@@ -881,7 +881,8 @@ namespace ns_PlayerEvaluateCombatFunctor_operator_call_Actor {
 // The player's combat evaluation functor: a live combatant that is close enough
 // and can detect the player is added to the player's combat list.
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern unsigned int hPlayer;
 extern float AITimer_fTimer;
 extern float fCombatActiveCombatantLastSeenTime_uValue_str;

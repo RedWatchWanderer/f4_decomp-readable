@@ -587,7 +587,8 @@ struct TESActorBase
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 unsigned char TESDataHandler_IsFormIDCreated(void*, int);
 void TESActorBaseData_AddChangeFlags(void*, int);
 bool TESForm_AddChange(TESActorBase*, int);
@@ -611,7 +612,8 @@ bool TESActorBase_AddChange(TESActorBase* apArg1, int aiChangeFlags)
 // @f4 0x1405a29d0  shared/tesforms/character/TESActorBase.cpp:168
 namespace ns_TESActorBase_RemoveChange {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern "C" void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" bool TESDataHandler_IsFormIDCreated(void* self, uint32_t id);
 extern "C" bool BGSSaveLoadGame_ShouldRemoveChanges(void* self, void* obj);
 extern "C" void TESActorBaseData_RemoveChangeFlags(void* self, uint32_t flags);

@@ -3792,7 +3792,8 @@ bool   BGSScene_GetSceneActorFlagValue(BGSScene* group, int index, int mode);
 BGSScene* PlayerCharacter_QHoloTapeScene(void* manager);
 int    Actor_GetProcessLevel(TESObjectREFR* actor);
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 static inline bool IsLocked(GroupMember* member)
 {

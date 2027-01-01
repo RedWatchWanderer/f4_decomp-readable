@@ -124,7 +124,8 @@ void hkReferencedObject_lockAll(void)
 // @f4 0x1414ba160  Havok/common/base/object/HkReferencedObject.cpp:143
 namespace ns_hkReferencedObject_unlockAll {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern void* hkSingleton_hkReferencedObjectLock_s_instance;
+class hkReferencedObjectLock;
+extern hkReferencedObjectLock* hkSingleton_hkReferencedObjectLock_s_instance;
 
 struct LockState
 {
@@ -267,7 +268,8 @@ void hkReferencedObject::initializeLock()
 
 // @f4 0x1414ba2d0  Havok/common/base/object/HkReferencedObject.cpp:105
 namespace ns_hkReferencedObject_deinitializeLock {
-extern void* hkSingleton_hkReferencedObjectLock_s_instance;
+class hkReferencedObjectLock;
+extern hkReferencedObjectLock* hkSingleton_hkReferencedObjectLock_s_instance;
 
 static inline void HkRemoveReference(void* p)
 {

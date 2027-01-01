@@ -20348,7 +20348,8 @@ public:
 class ScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 static inline void AddItem(ScrapArray* arr, TESNPC* npc)
 {
@@ -20453,7 +20454,8 @@ namespace ns_MakeFriendanEnemyofPlayerfunctor_operator_call {
 extern "C" int BGSRelationship_GetRelationshipLevel(void* self);
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BGSRelationship_SetRelationshipLevel_TESNPC(void* self, void* a, int b);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int MakeFriendanEnemyofPlayerfunctor_operator_call(void* self, BGSRelationship* apRel)
 {

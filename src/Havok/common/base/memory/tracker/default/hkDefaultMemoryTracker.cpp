@@ -494,7 +494,8 @@ struct hkMap
     unsigned int m_hashMod; // +0xc
 };
 
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
+class hkMemoryAllocator;
+extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_reserve_uint64(hkMap*, void*, int);
 
 void* hkMap_ctor_hkDefaultMemoryTrackerAllocator(hkMap* apArg1, int nelem)
@@ -548,7 +549,8 @@ void hkCachedHashMap_dtor(hkCachedHashMap* item)
 
 // @f4 0x141ac3ea0  Havok/common/base/container/pointermap/hkMap.h:232
 namespace ns_hkMap_dtor_hkDefaultMemoryTrackerAllocator {
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
+class hkMemoryAllocator;
+extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
@@ -561,7 +563,8 @@ void hkMap_dtor_hkDefaultMemoryTrackerAllocator(void* apArg1)
 
 // @f4 0x141ac3ed0  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_void_int_hkDefaultMemoryTrackerAllocator_dtor {
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
+class hkMemoryAllocator;
+extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
@@ -574,7 +577,8 @@ void hkPointerMap_void_int_hkDefaultMemoryTrackerAllocator_dtor(void* apArg1)
 
 // @f4 0x141ac3f00  Havok/common/base/container/pointermap/hkpointermap.h:123
 namespace ns_hkPointerMap_dtor_hkDefaultMemoryTracker {
-extern void* hkDefaultMemoryTrackerAllocator_s_allocator;
+class hkMemoryAllocator;
+extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 void hkMapBase_dtor_uint64(void*);
 void hkMapBase_clearAndDeallocate_uint64(void*, void*);
 
@@ -587,7 +591,8 @@ void hkPointerMap_dtor_hkDefaultMemoryTracker(void* apArg1)
 
 // @f4 0x141ac3f40
 extern uint8_t hkMemoryTracker_vftable[];
-extern uint64_t hkDefaultMemoryTrackerAllocator_s_allocator;
+class hkMemoryAllocator;
+extern hkMemoryAllocator* hkDefaultMemoryTrackerAllocator_s_allocator;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void *);
 extern void hkMapBase_dtor_uint64(uint64_t);
 extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);

@@ -840,7 +840,8 @@ namespace ns_Scaleform_GFx_LoadProcess_dtor {
 extern const unsigned char Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_vftable[];
 extern const unsigned char Scaleform_GFx_LoadProcess_vftable_LoaderTask[];
 extern const unsigned char Scaleform_GFx_LoadProcess_vftable_LogBase[];
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 extern "C" void Scaleform_RefCountImpl_AddRef(void* p);

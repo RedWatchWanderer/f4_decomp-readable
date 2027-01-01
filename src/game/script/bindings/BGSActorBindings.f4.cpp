@@ -5521,7 +5521,8 @@ struct BSStringT_char_1 {
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1* s, const char* text, uint32_t maxLength);
 void GameScript_LogFormError_TESForm(Actor* who, const char* message, IVirtualMachine* vm, uint32_t stackID, int severity);
 bool Actor_IsinDialogue(Actor* actor);

@@ -7,9 +7,12 @@
 
 // @f4 0x141505530  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:81
 namespace ns_hkCreateBuiltInTypeRegistry {
-extern void* hkSingleton_hkVtableClassRegistry_s_instance;
-extern void* hkSingleton_hkDefaultClassNameRegistry_s_instance;
-extern void* hkSingleton_hkTypeInfoRegistry_s_instance;
+class hkVtableClassRegistry;
+extern hkVtableClassRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
+class hkDefaultClassNameRegistry;
+extern hkDefaultClassNameRegistry* hkSingleton_hkDefaultClassNameRegistry_s_instance;
+class hkTypeInfoRegistry;
+extern hkTypeInfoRegistry* hkSingleton_hkTypeInfoRegistry_s_instance;
 
 class hkDefaultBuiltinTypeRegistry : public hkReferencedObject {
 public:

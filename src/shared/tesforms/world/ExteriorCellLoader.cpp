@@ -435,7 +435,8 @@ void CellLoaderTask::Run()
 
 // @f4 0x140391690  shared/tesforms/world/ExteriorCellLoader.cpp:182
 extern "C" {
-    extern void* pIOManager;
+    class IOManager;
+    extern IOManager* pIOManager;
     extern void IOManager_AddPostProcessTask(void* rcx, void* rdx);
 }
 
@@ -463,7 +464,8 @@ namespace ns_CellLoaderTask_PostProcess {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 // Global queue used by the reschedule path.  src: reasoned name
-extern "C" void* pIOManager;
+class IOManager;
+extern "C" IOManager* pIOManager;
 
 // Tells whether the object passes the filter.  src: reasoned name
 bool ModelLoader_IsFileQueuedForCell(void* filter, void* object, uint8_t mode);
@@ -746,7 +748,8 @@ bool CellLoaderTask_GetCanAttach_Task::CellLoaderTask_GetCanAttach()
 
 // @f4 0x140391990  shared/tesforms/world/ExteriorCellLoader.cpp:224
 extern "C" {
-    extern void* pIOManager;
+    class IOManager;
+    extern IOManager* pIOManager;
     extern void IOManager_TryCancelTask(void* rcx, void* rdx, uint32_t r8);
 }
 
@@ -1057,7 +1060,8 @@ int ExteriorCellLoader_QueuedCellCount(Obj* self) { return self->QueuedCellMap_u
 
 // @f4 0x140392f90  shared/tesforms/world/ExteriorCellLoader.cpp:618
 namespace ns_ExteriorCellLoader_FinishLoadingAllQueuedCells {
-extern "C" void* pIOManager;
+class IOManager;
+extern "C" IOManager* pIOManager;
 extern "C" void  IOManager_LoadQueuedPriority(void* a, uint32_t b);
 
 // src: reasoned name
@@ -1471,7 +1475,8 @@ struct CellLoaderTask
 
 extern void IOManager_CancelTask(void* manager, CellLoaderTask* task, void* callback);
 
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 struct CellLoaderEntry;
 
@@ -1602,7 +1607,8 @@ namespace ns_ExteriorCellLoader_lambda_8599f87e_operator_call {
 struct CellLoaderTask { char pad00[0x68]; layout::NiPointer_QueuedFile spAuxLoadTask; };   // the members used here
 struct NiPointer_CellLoaderTask { CellLoaderTask* m_pObject; };   // the members used here
 
-extern "C" void* pIOManager;
+class IOManager;
+extern "C" IOManager* pIOManager;
 extern "C" bool IOManager_TryCancelTask(void* self, void* ptr, int flag);
 
 extern "C" int ExteriorCellLoader_lambda_8599f87e_operator_call(void* self, void* parameter0, NiPointer_CellLoaderTask* arspTask, bool* arbRemove)
@@ -1623,7 +1629,8 @@ namespace ns_ExteriorCellLoader_lambda_8599f87e_helper_func_cdecl {
 struct CellLoaderTask { char pad00[0x68]; layout::NiPointer_QueuedFile spAuxLoadTask; };   // the members used here
 struct NiPointer_CellLoaderTask { CellLoaderTask* m_pObject; };   // the members used here
 
-extern void *pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 extern bool IOManager_TryCancelTask(void *manager, void *task, bool wait);
 // src: reasoned — processes a task dependency and records the task's completion
 // result.
@@ -2509,7 +2516,8 @@ public:
     volatile long iRefCount;
 };
 
-extern LocalIOManager* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 class CellLoaderTask : public LocalIOTask
 {

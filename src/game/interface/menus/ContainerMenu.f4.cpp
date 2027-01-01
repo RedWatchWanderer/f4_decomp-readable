@@ -4391,7 +4391,8 @@ struct BGSKeywordForm;
 
 extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BobbleheadKeyword_DO_pForm;
 
 void** InterfaceStrings_QContainerMenu();

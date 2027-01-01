@@ -1565,7 +1565,7 @@ struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op> >
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_NVFlex;
 
 // Shared object pointer of the singleton op. // src: PDB 1.10.155
-extern unsigned __int64 NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
+extern NVFlex::DebrisInstanceManager* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 
 // Clears the instance pointer and releases the object the singleton shares
 // with it.

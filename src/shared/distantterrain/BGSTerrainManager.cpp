@@ -661,7 +661,8 @@ bool BGSTerrainManager_QPendingLoads()
 
 // @f4 0x1407c2770  shared/distantterrain/BGSTerrainManager.cpp:659
 namespace ns_BGSTerrainManager_GetCurrentWorldHasLOD {
-extern uint64_t tes;
+class TES;
+extern TES* tes;
 uint64_t TES_GetWorldSpace(uint64_t);
 uint64_t TESWorldSpace_GetTerrainManager(uint64_t, uint64_t);
 

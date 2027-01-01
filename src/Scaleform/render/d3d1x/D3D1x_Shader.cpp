@@ -1281,7 +1281,8 @@ void Scaleform_HashSetBase_Clear_SourceFormatHash(Scaleform_HashSetBase* object)
 // @f4 0x14233b270  Scaleform/render/render_containers.h:1583
 namespace ns_Scaleform_Render_MultiKeyCollection_Clear {
 // The global memory manager singleton used to release list nodes.
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Clears the sub-object that follows the two list links.
 extern void Scaleform_Render_PagedItemBuffer_freePages(void* subObject, uint32_t value);

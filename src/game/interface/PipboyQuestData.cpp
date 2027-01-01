@@ -693,7 +693,8 @@ PipboyObject* PipboyQuestData::GetObjective(const BGSInstancedQuestObjective* ap
 // @f4 0x140c368f0  game/interface/PipboyQuestData.cpp:592
 namespace ns_PipboyQuestData_GetQuestTargetInfo {
 // The lookup table the object is resolved in.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // Resolves the looked-up object.  src: traced callee
 extern "C" void PlayerCharacter_GetQuestTargetArray(void* table, void* key, void** out);
@@ -808,7 +809,8 @@ struct PipboyIntValue
 extern PipboyKey PipboyQuestData_MiscQuestKeySC;
 extern uint8_t PipboyQuestData_ObjectiveArrayKeySC;
 extern uint8_t PipboyQuestData_TargetIDKeySC;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* PipboyPrimitiveValue_int_vftable;
 extern void* MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;

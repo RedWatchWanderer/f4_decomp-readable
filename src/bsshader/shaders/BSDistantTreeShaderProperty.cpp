@@ -273,7 +273,8 @@ struct RenderPassArray {
                                 void* lightA, void* lightB, void* lightC, void* lightD);
 };
 
-extern void* BSDistantTreeShader_pInstance;
+class BSDistantTreeShader;
+extern BSDistantTreeShader* BSDistantTreeShader_pInstance;
 
 struct BSDistantTreeShaderProperty {
     const void* const* vtable;
@@ -300,7 +301,8 @@ RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* apGeom, uint
 // @f4 0x1428891c0  bsshader/shaders/BSDistantTreeShaderProperty.cpp:139
 namespace ns_BSDistantTreeShaderProperty_GetRenderDepthPass {
 class BSGeometry;
-extern void* BSDistantTreeShader_pInstance;
+class BSDistantTreeShader;
+extern BSDistantTreeShader* BSDistantTreeShader_pInstance;
 
 extern void* BSRenderPass_operator_new(int size);
 extern void* BSRenderPass_ctor_BSShader(void* object, void* data, void* owner, void* param, int a5, bool a6, void* a7);

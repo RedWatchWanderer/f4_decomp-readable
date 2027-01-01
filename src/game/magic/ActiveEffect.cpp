@@ -1972,7 +1972,8 @@ public:
 bool PlayerCharacter_AllowHitEffects(ActiveEffect* owner);
 void ActiveEffectReferenceEffectController_SetTarget(ActiveEffectReferenceEffectController* handle, void* target);
 void TaskQueueInterface_QueueMHEInstantiateHitEffects(void* manager, ActiveEffect* owner);
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // When the handle holds something and the owner is ready, rebinds the handle to the owner's target and notifies the manager.
 void ActiveEffect::StartHitEffects() {

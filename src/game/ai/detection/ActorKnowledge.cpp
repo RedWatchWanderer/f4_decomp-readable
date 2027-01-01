@@ -414,7 +414,8 @@ struct Arg {
     void* p;
 };
 
-extern void* pDetectionManager;
+class DetectionManager;
+extern DetectionManager* pDetectionManager;
 
 bool DetectionManager_QueueDetectionRequest(void*, Arg, uint32_t);
 

@@ -245,7 +245,8 @@ namespace PowerArmor
 }
 
 extern unsigned char Main_bGameDataLoaded;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern const float fPAEffectColorR_uValue_str;
 extern const float fPAEffectColorG_uValue_str;
 extern const float fPAEffectColorB_uValue_str;

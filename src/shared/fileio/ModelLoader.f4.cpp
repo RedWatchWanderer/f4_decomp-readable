@@ -3944,7 +3944,8 @@ struct ModelLoader
 };
 
 
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 void IOManager_CancelTask(void* a_manager, QueuedReference* a_object, uint32_t a_flags);
 

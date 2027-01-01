@@ -565,7 +565,8 @@ extern void MoviePlayer_Stop(void*); // MoviePlayer::Stop // src: PDB 1.10.155
 // Globals from DECLS.txt
 extern unsigned char StreamingInstallMenu_MovieIsPreLoading; // StreamingInstallMenu::MovieIsPreLoading // src: PDB 1.10.155
 extern unsigned char *StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo[]; // StreamingInstallMenu::MsgThreadHasFinishedPreLoadingVideo // src: PDB 1.10.155
-extern void *pMoviePlayer; // StreamingInstallMenu::pMoviePlayer // src: PDB 1.10.155
+class MoviePlayer;
+extern MoviePlayer* pMoviePlayer; // StreamingInstallMenu::pMoviePlayer // src: PDB 1.10.155
 
 // StreamingInstallMenu::OnThreadVideoLoaded // src: PDB 1.10.155
 void __fastcall StreamingInstallMenu_OnThreadVideoLoaded(void)

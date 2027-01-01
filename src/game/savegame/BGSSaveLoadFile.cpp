@@ -719,7 +719,8 @@ extern "C" void BGSSaveLoadFileEntry_GetSaveCreationFileTime(BGSSaveLoadFileEntr
 namespace ns_BGSSaveLoadFileEntry_CalculateFileTime {
 struct Manager;
 
-extern Manager* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 union _FILETIME {
     uint64_t full;
@@ -947,7 +948,8 @@ extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern "C" BGSSaveLoadManager* pSaveLoadManager;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dest, size_t size, const char* src);
 

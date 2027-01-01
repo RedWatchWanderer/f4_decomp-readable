@@ -571,7 +571,8 @@ extern unsigned char strholotapeLoaded[];
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSFixedString_QEmptyString_empty;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void* BSstristr_BGSModelMaterialSwap(void*, const char*);
 void* BSFixedString_QEmptyString();
 BSFixedString* BGSNote_GetNoteProgram(void*);
@@ -1223,7 +1224,8 @@ namespace ns_PipboyManager_AddMenuToPipboy {
 const BSFixedString& InterfaceStrings_QPipboyMenu();                                // PipboyMenu's MENU_NAME ("PipboyMenu")
 void BSFixedString_operator_assign(BSFixedString* a_this, const BSFixedString& a_rhs);  // BSFixedString assignment
 bool PowerArmor_QActorInPowerArmor(void* a_actor);                                  // state test on the actor below
-extern void* pPlayer;                                         // the player character
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;                                         // the player character
 
 // The object being pointed at the Pip-Boy menu; only what this function needs.
 class IMenu
@@ -1296,7 +1298,8 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void InventoryInterface_Handle_operator_assign(void*, void*);
 extern "C" bool PowerArmor_QActorInPowerArmor(void*);
 extern "C" Object2* WorkbenchMenuBase_InitParams_ctor(void*);
@@ -1361,7 +1364,8 @@ void PipboyManager::LowerPipboy(int aeReason)
 // @f4 0x140c1f950  game/interface/PipboyManager.cpp:735
 namespace ns_PipboyManager_RaisePipboy {
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 // Two sets of four integer settings passed to MenuCursor_SetCursorConstraintsRaw.
@@ -2413,7 +2417,8 @@ bool PipboyManager_GetLoadMenuImmediate(char* self, char* arMenuName)
 
 // @f4 0x140c21220  game/interface/PipboyManager.cpp:338
 namespace ns_PipboyManager_GetAnimationsAllowed {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 uint8_t PowerArmor_QActorInPowerArmor(void*);
 
@@ -2606,7 +2611,8 @@ void PipboyManager_DisablePipboyShader(char* self)
 
 // @f4 0x140c214c0  game/interface/PipboyManager.cpp:757
 namespace ns_PipboyManager_ProcessLoweringReason {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
 bool PowerArmor_QActorInPowerArmor(void* value);

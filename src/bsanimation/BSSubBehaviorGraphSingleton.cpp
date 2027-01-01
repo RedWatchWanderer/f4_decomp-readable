@@ -3786,7 +3786,8 @@ void* BSTScatterTableHeapAllocator_Allocate_hkbAnimationBindingWithTriggers(Arra
 
 // @f4 0x141715370  bsanimation/BSSubBehaviorGraphSingleton.cpp:115
 namespace ns_BSSubBehaviorGraphSingletonData_Cancel {
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 void IOManager_CancelTask(void* manager, void* item, void* extra);
 
@@ -3807,7 +3808,8 @@ void BSSubBehaviorGraphSingletonData_Cancel(const BSSubBehaviorGraphSingletonDat
 }   // namespace ns_BSSubBehaviorGraphSingletonData_Cancel
 
 // @f4 0x1417153a0  bsanimation/BSSubBehaviorGraphSingleton.cpp:107
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 void IOManager_CancelTask(void*, void*, int);
 
 void BSSubBehaviorGraphSingletonData_CancelSingletonDataTask(void* apArg1)

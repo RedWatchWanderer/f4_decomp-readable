@@ -2418,7 +2418,8 @@ ReferenceEffectController::~ReferenceEffectController()
 // @f4 0x140c7e240  game/magic/ReferenceEffectControllers.cpp:844
 namespace ns_SkyEffectController_GetTargetReference {
 // A global singleton pointer.
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 // Returns the singleton stored at pPlayer.
 void* SkyEffectController_GetTargetReference()
@@ -2484,7 +2485,8 @@ void SkyEffectController_RemoveHitEffect(void*, void* apHitEffect)
 }
 
 // @f4 0x140c7e2b0  game/magic/ReferenceEffectControllers.cpp:874
-extern void* Main_spWeatherRoot;
+class NiNode;
+extern NiNode* Main_spWeatherRoot;
 
 void* SkyEffectController_GetAttachRoot()
 {

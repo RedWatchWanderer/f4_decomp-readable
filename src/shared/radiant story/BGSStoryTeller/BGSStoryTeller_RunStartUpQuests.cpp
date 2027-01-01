@@ -14,7 +14,7 @@ public:
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern uint8_t * tes;
+extern TES* tes;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint8_t TESDataHandler_ForEachFormOfType_RunQuestsFunctor(uint64_t, uint64_t, uint8_t * *);

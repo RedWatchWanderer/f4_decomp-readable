@@ -548,7 +548,8 @@ namespace ns_Inventory3DManager_Begin3D {
 
 extern float fInventory3DItemScreenPosX_uValue_str;
 extern float fInventory3DItemScreenPosY_uValue_str;
-extern uint64_t pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(uint8_t*, uint8_t*);

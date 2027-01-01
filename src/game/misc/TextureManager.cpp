@@ -877,7 +877,8 @@ extern "C" void ResetToggle(void* obj);
 extern "C" int BSPortalGraph_GetAlwaysRenderArrayCount(void* obj);
 extern "C" void* BSPortalGraph_GetAlwaysRenderAt(void* obj, uint32_t index);
 
-extern "C" void* Main_pObjectLOD;
+class NiNode;
+extern "C" NiNode* Main_pObjectLOD;
 extern "C" void* Main_pLandLOD;
 extern "C" void* BSShaderManager_St;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
@@ -2510,7 +2511,8 @@ void TextureUpdateStage_DetermineDegradeParameters()
 // @f4 0x140d6be90  game/misc/TextureManager.cpp:214
 namespace ns_TextureUpdateStage_EndBatch {
 extern uint8_t TextureUpdateStage_bBatchSubmitted;
-extern void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 
 uint8_t BSTextureStreamer_SubmitBatch(void*);
 
@@ -2850,7 +2852,8 @@ void BSTArray_RemoveFast_CacheEvent(void* storage, uint32_t aiIndex, uint32_t ai
 
 // @f4 0x140d6c4a0  game/misc/TextureManager.cpp:268
 namespace ns_TextureUpdateStage_ResetBatch {
-extern "C" void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern "C" BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern "C" void BSTextureStreamer_ReleaseBatch(void* p);
 extern "C" volatile uint32_t TextureUpdateStage_uiTextureBatchTag;
 extern "C" uint32_t TextureUpdateStage_uiTextureBatchTagValue;
@@ -3035,7 +3038,8 @@ void ProcessObjects::ProcessObjects_ResetFrame()
 // @f4 0x140d6c540  game/misc/TextureManager.cpp:866
 namespace ns_ProcessObjects1_Run {
 class ProcessObjects1;
-extern void* Main_pObjectLOD;
+class NiNode;
+extern NiNode* Main_pObjectLOD;
 void ProcessObjects_UpdateRec(void*, void*);
 
 void ProcessObjects1_Run(ProcessObjects1* apArg1)
@@ -3520,7 +3524,8 @@ bool TextureUpdateStage::TestBatch() {
 namespace ns_TextureUpdateStage_TryAddToBatch {
 class NiTexture;
 extern unsigned char TextureUpdateStage_uiTextureBatchTag[];
-extern void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern unsigned char TextureUpdateStage_uiTextureBatchTagValue[];
 
 void BSTextureStreamer_TryAddToBatch(void*, void*, void*, void*, uint32_t);
@@ -3813,7 +3818,8 @@ bool ProcessObjects_Update(ProcessObjects* tracker) {
 
 // @f4 0x140d6d370  game/misc/TextureManager.cpp:1135
 namespace ns_TextureUpdateDone_Update {
-extern "C" void* TextureUpdateStage_pCurTextureBatch;
+namespace BSTextureStreamer { class TextureModifyBatch; }
+extern "C" BSTextureStreamer::TextureModifyBatch* TextureUpdateStage_pCurTextureBatch;
 extern "C" uint8_t TextureUpdateStage_bBatchSubmitted;
 extern "C" uint32_t TextureUpdateStage_uiUpdateStageS;
 extern "C" uint32_t TextureUpdateStage_uiFuncCountS;

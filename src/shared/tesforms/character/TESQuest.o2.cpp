@@ -2286,7 +2286,8 @@ struct Object4
     void* pEditorLoc; // +0x18
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 unsigned short TES_GetDeadCount(void*, void*);
 unsigned char BGSLocation_IsRefDisabled(int);
 unsigned char TESQuest_IsFormReserved(int);
@@ -6114,7 +6115,8 @@ extern "C" uint32_t* TESQuest_DoGetAliasedRef(const TESQuest* self, uint32_t* ou
 }   // namespace ns_TESQuest_DoGetAliasedRef
 
 // @f4 0x1405f39c0  shared/tesforms/character/TESQuest.cpp:909
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 void QueuedPromoteReferencesTask_Finish(void*);
 void IOManager_AddPostProcessTask(void*, void*);
 

@@ -3900,8 +3900,9 @@ struct NiRefObject
 };
 
 
-extern void* pBoundMarker;
-extern void* pRoomMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
+extern TESObjectSTAT* pRoomMarker;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* ExtraDataList_GetMultiBound(void*);
 void* ExtraDataList_SetMultiBound(void*, void*);
@@ -4201,8 +4202,9 @@ void TESObjectREFR::TESObjectREFR_GetMultiBoundRef()
 
 // @f4 0x140480b20  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2526
 namespace ns_TESObjectREFR_SetMultiBoundRef {
-extern void* pBoundMarker;
-extern void* pRoomMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
+extern TESObjectSTAT* pRoomMarker;
 
 void ExtraDataList_SetMultiBoundRef(void* arg);
 
@@ -6322,7 +6324,8 @@ struct NiRefObject
     int m_uiRefCount;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void TESObjectREFR_GetMarkerUser(void*, void*, int, unsigned char);
 void TaskQueueInterface_QueueStopInteractingQuick(void*, void*, unsigned char, int);

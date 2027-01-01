@@ -157,7 +157,8 @@ struct CombatManager {
 
 extern __declspec(thread) int etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float appTimer_fDelta;
 

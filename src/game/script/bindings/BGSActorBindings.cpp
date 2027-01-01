@@ -574,7 +574,8 @@ namespace ns_GameScript_mem_Actor_AddPerk {
 // the script error channel.  src: string "Attempted to add invalid perk to the actor".
 
 extern "C" {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const char* sPerkAdded_uValue_str;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -651,7 +652,8 @@ struct BSPointerHandle_Actor
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* object, const Actor* source);
 bool TaskQueueInterface_QueueRemoveSpell(void* global, BSPointerHandle_Actor* object, void* context);
@@ -683,7 +685,8 @@ struct BSPointerHandle_Actor
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(BSPointerHandle_Actor* object, const Actor* source);
 bool TaskQueueInterface_QueueDispelSpell(void* global, BSPointerHandle_Actor* object, void* context);
@@ -3364,7 +3367,8 @@ struct CachedErrorMessageImpl : CachedErrorMessageBase {
 };
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable_2;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void Actor_SetCriticalStage(Actor* self, uint32_t criticalStage);
 void TaskQueueInterface_QueueActorApplyCriticalStage(void* singleton, Actor* self);
@@ -4353,7 +4357,8 @@ void GameScript_mem_Actor_StopCombatAlarm(void* apVM, void* auiStackID, char* ap
 
 // @f4 0x14138bda0  game/script/bindings/BGSActorBindings.cpp:2811
 namespace ns_GameScript_A0x930aebc0_SwitchFromHelper {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 uint8_t PowerArmor_IsExitLocationClear(void*, int);
 void PowerArmor_SwitchFromPowerArmorStart(void*);

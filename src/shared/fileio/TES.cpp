@@ -2229,7 +2229,8 @@ void TES::LoadGridCell(TESObjectCELL* cell)
 // @f4 0x1400f9310  shared/fileio/TES.cpp:2885
 namespace ns_TES_CancelMasterFileLoads {
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-extern void* pExteriorCellLoader;
+class ExteriorCellLoader;
+extern ExteriorCellLoader* pExteriorCellLoader;
 void BGSDynamicPersistenceManager_Pause(void*);
 void ExteriorCellLoader_CancelAllCellLoads(void*);
 
@@ -2833,7 +2834,8 @@ extern bool BSGraphics_gState_ImmediateTextureLoads;                       // Im
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;                      // UI instance
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;                      // UIMessageQueue instance
 extern void* BSTSingletonSDMBase_pinstanceS_SubtitleManager;                      // SubtitleManager instance
-extern void* ImageSpaceManager_pInstance;                      // ImageSpaceManager instance
+class ImageSpaceManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;                      // ImageSpaceManager instance
 
 extern "C" void Sky_StopPlayingAllWeatherSounds(void* apSky);
 extern "C" void Rumble_PauseRumble();
@@ -2986,7 +2988,8 @@ extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned int uGridsToLoad_uValue_str;
 extern class TES* tes;
-extern TESObjectCELL* pBoundMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
 extern void TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(TESObjectCELL* pCell, SetCullMarkersMultiBoundFunctor* pFunctor);
 extern void SetCullCellMarkers(TESObjectCELL* pCell, bool abDohide);
 }
@@ -6432,7 +6435,8 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* apWorldSpace, int aiGridX, int aiG
 namespace ns_TES_SetMenuLoadThreadPrefs {
 extern "C" {
 extern uint8_t bUseMenuLoadThreadPrefs_uValue_str;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 void BSSystemFileStreamer_SetThreadAffinityEnabled(bool enabled);
@@ -7920,7 +7924,8 @@ OptimizationData* (*keep)() = GetOptimizationData;
 
 // @f4 0x1401010d0  shared/fileio/TES.cpp:1101
 namespace ns_SetCullCellMultibounds {
-extern void* pBoundMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pBoundMarker;
 struct Request {
     void* pBoundMarker;   // 00
     bool bCull;      // 08

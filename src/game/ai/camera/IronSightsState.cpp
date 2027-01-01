@@ -64,7 +64,8 @@ void BSInputEventUser::IronSightsState_dtor()
 }
 
 // @f4 0x1412484e0  game/ai/camera/IronSightsState.cpp:23
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_Show1stPerson(void*, unsigned char);
 
 void IronSightsState_Begin()

@@ -909,7 +909,8 @@ extern "C" bool Hazard_CheckInit3D(void* self);
 extern "C" void TaskQueueInterface_QueueUpdateHazardLight(void* queue, void* hazard, float delta);
 extern "C" void Hazard_Kill(void* self);
 extern "C" void Hazard_FindTargets(void* self);
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 union HazardFlags {
     uint32_t raw;
@@ -1729,7 +1730,8 @@ struct Hazard;
 void TESObjectLIGH_Update_NiPointer(void* handler, TimedTarget** target, Hazard* controller, float delta);
 void TaskQueueInterface_QueueDetachHazardLight(void* manager, Hazard* controller);
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // Owner object: only the handler pointer at +0xE0 is used here.
 struct ControllerOwner {
@@ -1903,8 +1905,10 @@ extern __m128 hkVector4fComparison_maskToComparison_8_Hazard;
 extern __m128 hkVector4fComparison_maskToComparison_16_Hazard;
 extern float fHazardDropMaxDistance_uValue_str;
 extern float fHk2BSScaleSC_Hazard;
-extern void* tes;
-extern void* TaskQueueInterface_pInstance;
+class TES;
+extern TES* tes;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void* TES_AttachModel(void*, Hazard*, Hazard*, int, bool, void*);
 void* TES_Pick(void*, void*);

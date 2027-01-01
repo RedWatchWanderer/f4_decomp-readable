@@ -980,7 +980,8 @@ struct TESActorBaseData
 
 extern uint32_t uLegendaryRarity_uValue_str;
 extern uint32_t uimundanecount;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 uint32_t PlayerCharacter_GetDifficultyLevel(void* p);
 void GamePlayFormulas_GetDifficultyLegendaryMultipliers(uint32_t id, float* a, float* b);

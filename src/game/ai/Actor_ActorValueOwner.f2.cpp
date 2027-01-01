@@ -114,7 +114,8 @@ struct Actor {
 struct Registry { ActorValueInfo* entries[92]; };
 extern Registry* BSTSingletonImplicit_ActorValue_QInstance();
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float fEssentialNonCombatHealRateBonus_uValue_str, fEssentialDownCombatHealthRegenMult_uValue_str, fBleedoutRate_uValue_str, fCombatActionPointsRegenRateMult_uValue_str, fEssentialNonCombatFatigueRate_uValue_str, fEssentialNonCombatRadsRate_uValue_str, fCombatConditionRegenRateMult_uValue_str;
 bool Actor_GetEssential(Actor*, bool);
 bool Actor_IsInCombatWithActor(Actor*, void*);

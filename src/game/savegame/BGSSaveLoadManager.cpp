@@ -1884,7 +1884,8 @@ extern BSSaveDataSystemUtility* BSSaveDataSystemUtility_QInstance();
 inline BSSaveDataSystemUtility* Service() { BSSystemUtility_QInstance(); return BSSaveDataSystemUtility_QInstance(); }
 extern void BSSystemUtility_SetLostFocus(Platform*,bool);
 extern void BGSSaveLoadManager_GenerateSaveFileName(BGSSaveLoadManager*,char*,unsigned,int),BGSSaveLoadManager_StartSaveGame(BGSSaveLoadManager*),BGSSaveLoadManager_EndSaveGame(BGSSaveLoadManager*);
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern void BGSSaveLoadGame_CleanupExpiredData(void*);
 extern BGSSaveLoadFile* BGSSaveLoadFile_ctor(void*,const char*,bool,unsigned);
 extern void BGSSaveLoadFile_SetSaveFileName(BGSSaveLoadFile*,const char*),BGSSaveLoadFile_dtor(BGSSaveLoadFile*);
@@ -2822,7 +2823,8 @@ extern unsigned char BSPathManager_QInstance_instance[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* BSTSingletonSDMBase_pinstanceS_UIBlurManager;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 void* BSTScatterTableBase_dtor_uint64_CombatObjectBase(void*, void*);
 void* UIBlurManager_EndSaveGame(void*);
 void* GameVM_EndSaveLoad(void*);
@@ -2918,8 +2920,10 @@ extern void* BSTSingletonSDMBase_pinstanceS_CombatObjectSharedSaveLoadManager;
 extern void* cBuffer_20;
 extern void* cBuffer_32_BGSSaveLoadManager;
 extern void* cBuffer_48_BGSSaveLoadManager;
-extern void* tes;
-extern void* TaskQueueInterface_pInstance;
+class TES;
+extern TES* tes;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 extern "C" {
 void* ModelLoader_CancelAllFiles(void*);
@@ -3574,9 +3578,11 @@ struct OwnedObject;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct SaveString {
     uint8_t data[0x108];
@@ -4953,7 +4959,7 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes;
+extern "C" TES* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_50a8b7ee(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
@@ -7198,7 +7204,8 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_uint64_B
 
 // @f4 0x140cf8840  game/savegame/BGSSaveLoadManager.cpp:1458
 namespace ns_LoadGameMissingContentCallBack_operator_call {
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern uint32_t LoadGameMissingContentType;
 void BGSSaveLoadManager_QueueSaveLoadTask(void* manager, uint32_t value);
 void RevertUIFromBadSave(void* a, uint8_t kind);
@@ -9265,7 +9272,8 @@ void BSTCommonStaticMessageQueue_BGSSaveLoadThread_AsyncRequest_8_Pop(void)
 // @f4 0x140cfb2f0  game/savegame/BGSSaveLoadManager.cpp:317
 namespace ns_PlayerIDUpdater_ProcessEvent {
 extern unsigned char MainMenu_bLoadFromMainMenu;
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 void BGSSaveLoadManager_UpdateCurrentPlayerID(void*, unsigned char);
 
 int PlayerIDUpdater_ProcessEvent()

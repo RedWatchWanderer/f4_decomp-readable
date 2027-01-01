@@ -2378,7 +2378,8 @@ struct NiPointer_TESObjectREFR
 
 bool ResolveHandle(const uint32_t* handle, NiPointer_TESObjectREFR& out);
 void TESObjectREFR_PayGoldToContainer(LocalTESObjectREFR* refr, void* global, int count);
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 template <class T, class H>
 inline void BSPointerHandle<T, H>::Get(NiPointer_TESObjectREFR& sp) const throw()

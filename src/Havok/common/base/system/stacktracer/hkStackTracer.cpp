@@ -739,7 +739,8 @@ void hkStackTracer_refreshSymbols()
 // @f4 0x1418e4e10  Havok/common/base/system/stacktracer/impl/hkstacktracerwin32.cxx:263
 namespace ns_hkStackTracer_getModuleInfo {
 class hkStackTracer;
-extern void* s_impl;
+class hkStackTracerImpl;
+extern hkStackTracerImpl* s_impl;
 void hkString_snprintf(void*, int, const char*, void*);
 void hkStackTracerImpl_ensureInitialized(void*, void*, void*);
 extern "C" __declspec(dllimport) int __stdcall GetModuleFileNameA(int, void*, int);

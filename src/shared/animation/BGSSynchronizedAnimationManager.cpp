@@ -976,7 +976,8 @@ void VATS_QuitVATSPlayback(void* a, int b, int c, int d) throw();
 extern uint32_t hPlayer;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint32_t BGSEquipIndex_DEFAULT;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct BGSSynchronizedAnimationInstance
 {
@@ -1643,7 +1644,8 @@ struct VirtualDestructible {
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton;  // the cached result
-extern void* ISynchronizedAnimationSingleton_pInstance;        // a pointer cleared with it
+class ISynchronizedAnimationSingleton;
+extern ISynchronizedAnimationSingleton* ISynchronizedAnimationSingleton_pInstance;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.

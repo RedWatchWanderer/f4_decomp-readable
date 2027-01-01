@@ -46,7 +46,8 @@ void BSSplatterExtraData_InitSDM()
 
 extern int ScreenSplatter_uiCount;
 extern unsigned char ScreenSplatter_bEnabled;
-extern void* ScreenSplatter_spRoot;
+class NiNode;
+extern NiNode* ScreenSplatter_spRoot;
 void NiNode_DetachAllChildren(void*);
 
 void ScreenSplatter::Clear()

@@ -6532,7 +6532,8 @@ void Anonymous_namespace_BSRagdollDriverInterfaceSDMBase::KillSDM()
 // @f4 0x140f99920  game/ai/animation/BSAlignBoneModifierInterface.h:71
 namespace ns_BSAlignBoneModifierInterface_KillSDM {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
-extern "C" uint64_t BSIAlignBoneModifierSingleton_pInstanceS;
+class BSIAlignBoneModifierSingleton;
+extern "C" BSIAlignBoneModifierSingleton* BSIAlignBoneModifierSingleton_pInstanceS;
 
 extern "C" void BSAlignBoneModifierInterface_KillSDM()
 {
@@ -6577,7 +6578,8 @@ struct BSLookAtModifierInterface {
 };
 
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;  // the cached result
-extern void* BSILookAtModifierSingleton_pInstanceS;        // a pointer cleared with it
+class BSILookAtModifierSingleton;
+extern BSILookAtModifierSingleton* BSILookAtModifierSingleton_pInstanceS;        // a pointer cleared with it
 
 // src: reasoned name (one instance of a lazy-static teardown, the partner of the initializer that fills
 // BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface). Clears the companion pointer, then destroys the cached result (without freeing it) and forgets it.
@@ -6595,7 +6597,8 @@ void BSLookAtModifierInterface_KillSDM()
 // @f4 0x140f999e0  game/ai/animation/BSPassByTargetTriggerModifierInterface.h:67
 namespace ns_BSPassByTargetTriggerModifierInterface_KillSDM {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
-extern "C" uint64_t BSIPassByTargetTriggerModifierSingleton_pInstanceS;
+class BSIPassByTargetTriggerModifierSingleton;
+extern "C" BSIPassByTargetTriggerModifierSingleton* BSIPassByTargetTriggerModifierSingleton_pInstanceS;
 
 extern "C" void BSPassByTargetTriggerModifierInterface_KillSDM()
 {

@@ -428,7 +428,8 @@ namespace ns_PipboyMapMenu_CheckFastTravel {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern unsigned __int64 pPlayer_2;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer_2;
 
 // src: PDB 1.10.155
 struct TravelMarkerFunctor
@@ -948,7 +949,8 @@ void PipboyMapMenu::CheckForMapTexturesLoaded()
 
 // @f4 0x140b88100  game/interface/menus/PipboyMapMenu.cpp:972
 namespace ns_PipboyMapMenu_ClearPlayerMarker {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_RemovePlayerMapMarker(void*);
 
 void PipboyMapMenu_ClearPlayerMarker()
@@ -1206,7 +1208,8 @@ struct Object4
 extern "C" {
     extern int MemoryManager_Instance_uiinitFence;
     extern unsigned char MemoryManager_Instance_cbuffer[];
-    extern void* pPlayer;
+    class PlayerCharacter;
+    extern PlayerCharacter* pPlayer;
     extern float fLocalCompanionMapRatio_uValue_str;
     extern float fLocalCompanionMapMinFrustumWidth_Interior_G_uValue_str;
     extern float fLocalMapMinFrustumWidth_Interior_G_uValue_str;
@@ -1335,7 +1338,8 @@ extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t nsPipboy_LocalMap_RendererLock;
 extern long nsPipboy_LocalMap_RendererLock_uiLockCount;
-extern void* nsPipboy_LocalMap_pMapRenderer;
+class LocalMapRenderer;
+extern LocalMapRenderer* nsPipboy_LocalMap_pMapRenderer;
 void BSSpinLock_Lock(void*, int);
 void LocalMapRenderer_dtor(void*);
 void MemoryManager_Deallocate(void*, void*, int);
@@ -1386,7 +1390,8 @@ struct CallbackTarget
 
 extern "C" uint32_t nsPipboy_LocalMap_RendererLock;
 extern "C" uint32_t nsPipboy_LocalMap_RendererLock_uiLockCount;
-extern "C" void* nsPipboy_LocalMap_pMapRenderer;
+class LocalMapRenderer;
+extern "C" LocalMapRenderer* nsPipboy_LocalMap_pMapRenderer;
 extern "C" uint32_t S23_PipboyMapMenu;
 extern "C" FixedString localMapTextureID;
 extern "C" CallbackTarget atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID;

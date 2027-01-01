@@ -1845,7 +1845,8 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 namespace ns_TESBoundObject_CalculateDoFavor {
 class TESBoundObject;
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 

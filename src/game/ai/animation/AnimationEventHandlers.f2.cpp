@@ -63,7 +63,8 @@ extern GlobalA* BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint8_t appTimer[];
 extern GlobalB* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void BSTimer_SetGlobalTimeMultiplier(void*, float, uint32_t);

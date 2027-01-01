@@ -756,7 +756,7 @@ template <class T> inline void BSTGlobalEvent::Notify(const T& arEvent)
 
 extern const char* sRandomDoorTeleportFailureMessage_uValue_str;
 extern const char* sOpenWithKey_uValue_str;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TESBoundObject* pLockpick;
 extern PlayerCharacter* pPlayer;
 extern TESImageSpaceModifier* TransitionCellExitEffect_pForm;
@@ -2975,7 +2975,8 @@ struct Arg {
     void** ptransdoor;
 };
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern bool ShouldRefMoveWithTransCell(void* item);
 extern bool TESObjectDOOR_IsRefInTransitionCell(void* item, void* a);
 extern void MoveRefToLinkedCell(void* a, void* b, void* c, void* item);

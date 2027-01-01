@@ -1051,7 +1051,8 @@ extern bool TES_IsCellLoaded(void *self, TESObjectCELL *apCell, bool abIgnorebuf
 extern void Explosion_Manager_AddTransientRef(void *self, TESObjectREFR &arRef, float afDelay);
 extern int BSModelDB_Request(char const *apNameText, void *arResult, void *arArgs, unsigned int auiPriority);
 extern Actor *pPlayer;
-extern void *tes;
+class TES;
+extern TES* tes;
 extern void *BSTSingletonSDMBase_pinstanceS_Explosion;
 
 struct ArgsType {

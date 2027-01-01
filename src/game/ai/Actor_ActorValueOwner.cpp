@@ -851,7 +851,7 @@ private:
 };
 
 extern "C" BGSSaveLoadGame* pSaveLoadGame;
-extern "C" Actor* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // src: PC_PDB_2019 0x140df6ef0
 float Actor::GetBaseActorValue(const ActorValueInfo& info) const
@@ -1272,7 +1272,7 @@ namespace TESAudio {
 void UpdatePlayerHeartbeatSound(float);
 }
 
-extern "C" Actor* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" PlayerCharacter* pPlayer;
 extern "C" const float fEssentialCompanionDeathTime_uValue_str;
 extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*);
@@ -1681,7 +1681,7 @@ public:
 class PlayerCharacter : public Actor
 {};
 
-extern "C" PlayerCharacter* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 
 class ActorValue : public BSTSingletonImplicit<ActorValue>

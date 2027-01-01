@@ -932,7 +932,7 @@ extern float appTimer_fDelta;           // the frame's time delta
 extern bool NiBlendTransformInterpolator_bsAlwaysBlend;            // whether the next animation update blends everything
 }
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern unsigned __int64 pPlayer;
+extern PlayerCharacter* pPlayer;
 
 // BGSSynchronizedAnimationManager::QInstance
 inline BGSSynchronizedAnimationManager* QSynchronizedAnimationManager()
@@ -1069,7 +1069,7 @@ void Actor::Update(float afDelta)
         pcontroller = AIProcess_GetCharController(this->pCurrentProcess);
         if (pcontroller)
         {
-            if (this != reinterpret_cast<PlayerCharacter*>(pPlayer))
+            if (this != pPlayer)
             {
                 NiPoint3 cameraPos;
                 PlayerCamera_GetCameraPosition(reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera), &cameraPos, true);
@@ -1137,7 +1137,7 @@ void Actor::Update(float afDelta)
         }
     }
 
-    if (this != reinterpret_cast<PlayerCharacter*>(pPlayer) && !Actor_IsInActiveCombat(this))
+    if (this != pPlayer && !Actor_IsInActiveCombat(this))
     {
         if (this->pCurrentProcess)
             AIProcess_GetPackageThatIsRunning_2(this->pCurrentProcess);
@@ -1146,8 +1146,8 @@ void Actor::Update(float afDelta)
         // The flag is read as a bool, as ActorState's bit getters return it (GetTalkingToPlayer, src: PC_PDB_2019 0x140deb800).
         if (static_cast<bool>(this->bForceSneak) || (pactorpack && TestBit(pactorpack->iModifiedPackageFlag, 17))
             || (TestBit(FlagWord(this), ACTOR_FOLLOWS_PLAYER_SNEAK_BIT)
-                && Actor_IsSneaking(reinterpret_cast<PlayerCharacter*>(pPlayer))
-                && reinterpret_cast<PlayerCharacter*>(pPlayer)->IsActorFollowingEscortingPlayer(this)))
+                && Actor_IsSneaking(pPlayer)
+                && pPlayer->IsActorFollowingEscortingPlayer(this)))
             bshouldSneak = true;
         if (bshouldSneak != Actor_IsSneaking(this))
         {
@@ -1183,7 +1183,7 @@ void Actor::Update(float afDelta)
             if (this == TESObjectREFR_pPlayerRefr && !bwasUnderWater && bneckInWater)
             {
                 TESObjectREFR_Events_SendOnPlayerSwimming();
-                reinterpret_cast<PlayerCharacter*>(pPlayer)->SetActorDoingPlayerCommand(0);
+                pPlayer->SetActorDoingPlayerCommand(0);
             }
             SetBit(FlagWord(this), ACTOR_IN_WATER_BIT, bfeetInWater);
             SetBit(this->uiFlags, FLAG_UNDER_WATER_BIT, bneckInWater);

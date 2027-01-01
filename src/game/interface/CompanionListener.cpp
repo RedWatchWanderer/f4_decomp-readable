@@ -88,7 +88,7 @@ extern uint64_t CompanionDisableMenuAllDO_SC_pForm;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern char CompanionListener_CompanionModeActiveS;
 extern uint32_t CompanionListener_CurrCompanion;
-extern uint8_t * pPlayer;
+extern PlayerCharacter* pPlayer;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint8_t *, uint8_t *);
 
 uint64_t GetAsActor_TESForm(uint8_t *);

@@ -1621,9 +1621,11 @@ extern "C" uint32_t BGSTerminal_GetHackDifficultyLockLevel(void* pFirst, void* p
 uint32_t GetClampedSlot(uint32_t uSlot, bool bFlag);
 
 // The first global object.  src: data in the executable
-extern "C" void* TerminalMenuUtils_pTerminalObj;
+class BGSTerminal;
+extern "C" BGSTerminal* TerminalMenuUtils_pTerminalObj;
 // The second global object.  src: data in the executable
-extern "C" void* TerminalMenuUtils_spTerminalRef;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 
 // The object holding the flag word.  src: reasoned name
 struct FlagObject {
@@ -1657,8 +1659,8 @@ extern char TerminalMenuUtils_pcLoginScreenTextA[0x104];
 extern char* sTerminalPasswordRequired_uValue_str;
 extern char* sTerminalLogin_uValue_str;
 extern unsigned __int64 uipwdpos;
-extern void* TerminalMenuUtils_pTerminalObj;
-extern void* TerminalMenuUtils_spTerminalRef;
+extern BGSTerminal* TerminalMenuUtils_pTerminalObj;
+extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 
 int BSsprintf(char* buffer, size_t size, char const* format, ...);
 
@@ -2420,7 +2422,8 @@ struct FormMap;
 extern char PipboyInventoryData_HandleIDKeySC;
 extern char PipboyInventoryData_StackIDKeySC;
 extern FormMap* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* TerminalMenuUtils_spTerminalRef;
+class TESObjectREFR;
+extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 
 int32_t PipboyValue_GetId(Element* element);
 PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu_2(Element* element, const void* name);

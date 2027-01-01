@@ -119,7 +119,8 @@ extern __declspec(thread) uint32_t etMemContextS;
 extern EventManager* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern MiscStatHandler InventoryMiscStatHandler;
 extern Stat TESTrackedEvents_strMostCapsCarried;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESTrackedEvents_InstallStats();
 void BSTEventSource_InventoryInterface_CountChangedEvent_RegisterSink(void* events, MiscStatHandler* handler);
 int MiscStatManager_ModVal(Stat* stat, int increment, bool update);
@@ -4041,7 +4042,8 @@ uint32_t DisarmedToMiscStatHandler::ProcessEvent(const Event* arEvt) {
 
 // @f4 0x140d68cf0  game/misc/TESTrackedEvents.cpp:536
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strFatmanDeaths;
 
 extern "C" int32_t FatmanDeathsToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
@@ -4081,7 +4083,8 @@ int FusionCoreEjectedToMiscStatHandler_ProcessEvent()
 
 // @f4 0x140d68d60  game/misc/TESTrackedEvents.cpp:194
 namespace ns_HarvestToMiscStatHandler_ProcessEvent {
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strPlantsHarvested;
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
 
@@ -4419,7 +4422,8 @@ uint32_t JunkItemFoundStatHandler_ProcessEvent(uint64_t self, uint64_t arEvent)
 
 // @f4 0x140d69070  game/misc/TESTrackedEvents.cpp:785
 extern unsigned char TESTrackedEvents_strSurvivalLevelUps[];
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void MiscStatManager_Increment(void*, bool);
 uint32_t PlayerCharacter_GetDifficultyLevel(void*);
@@ -4730,7 +4734,8 @@ int TerminalsHackedToMiscStatHandler_ProcessEvent()
 // @f4 0x140d69320  game/misc/TESTrackedEvents.cpp:520
 namespace ns_TrespassToMiscStatHandler_ProcessEvent {
 extern "C" void MiscStatManager_Increment(void* self, uint8_t flag);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" void* TESTrackedEvents_strTrespasses;
 
 extern "C" int32_t TrespassToMiscStatHandler_ProcessEvent(void* self, void* arEvt)
@@ -4931,7 +4936,8 @@ extern "C" int MiscStatManager_ModVal(void* self, int count, bool flag);
 extern "C" void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 extern "C" int TESObjectREFR_GetInventoryObjectCount(void* a, void* b);
 extern "C" char TESTrackedEvents_strMostCapsCarried;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int InventoryToMiscStatHandler_UpdateMaxGold()
 {

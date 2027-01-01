@@ -1109,7 +1109,8 @@ struct Container
     BSTArrayBase base;
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void TES_InitDistantTextureBlending(void* target);
 

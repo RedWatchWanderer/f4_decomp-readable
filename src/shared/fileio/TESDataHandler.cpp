@@ -1902,7 +1902,8 @@ namespace ns_TESDataHandler_GetNextID {
 // TESDataHandler::GetNextID  // src: PC_PDB_2019 0x140115740
 
 extern "C" BSSpinLock NextIDLock;
-extern "C" void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 
 void* TESForm_GetFormByNumericID(unsigned int aId);
 bool BGSSaveLoadGame_IsFormIDInUse(void* apGame, unsigned int aId);
@@ -3940,14 +3941,18 @@ extern "C" void InitJL_DoTemplateActorBaseCopy(void*);
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t BSTSingletonSDMOpStaticBuffer_Calendar_QBuffer_cBuffer;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 extern void* InitJL_spInitJL;
-extern void* tes;
+class TES;
+extern TES* tes;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-extern void* pCameraPathManager;
-extern void* pLastLoadedCell;
+class BGSCameraPathManager;
+extern BGSCameraPathManager* pCameraPathManager;
+class TESObjectCELL;
+extern TESObjectCELL* pLastLoadedCell;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataCleanupEvent;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
@@ -15377,7 +15382,8 @@ void InitJL::DoExtInit(void*)
 
 // @f4 0x140128350  shared/fileio/TESDataHandler.cpp:587
 namespace ns_InitJL_DoGetNVInfoMap {
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 void TESForm_InitItem(void*);

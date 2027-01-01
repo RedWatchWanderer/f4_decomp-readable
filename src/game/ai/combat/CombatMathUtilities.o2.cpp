@@ -28282,7 +28282,8 @@ void CombatMathUtilities_InitializeShape_CombatMathUtilities_Cone(void* apName)
 namespace ns_CombatMathUtilities_InitializeShape_CombatMathUtilities_HalfSpace {
 // Builds a dispatch table for a staged loader object.
 extern unsigned int CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType;
-extern void* CombatMathUtilities_pShapeDataArray;
+namespace CombatMathUtilities { class ShapeData; }
+extern CombatMathUtilities::ShapeData* CombatMathUtilities_pShapeDataArray;
 
 extern void CombatMathUtilities_InitDispatchTable_HalfSpace_Point();
 extern void CombatMathUtilities_InitDispatchTable_HalfSpace_Sphere();

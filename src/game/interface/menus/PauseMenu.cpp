@@ -593,8 +593,10 @@ void PauseMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 
 // @f4 0x140b7fce0  game/interface/menus/PauseMenu.cpp:687
 namespace ns_PauseMenu_CheckIfSaveLoadPossible {
-extern void* pSaveLoadManager;
-extern void* pPlayer;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint8_t bStroud_uValue_str;
 extern uint32_t StartMenuBase_DLC_DataVersion;
 extern uint8_t TESTrackedEvents_strSurvivalDenied;

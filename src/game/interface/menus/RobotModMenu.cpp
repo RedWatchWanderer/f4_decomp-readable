@@ -1191,7 +1191,8 @@ struct NiRefObject
 };
 
 
-extern void* BuildABot_pCurrentModNode;
+namespace BuildABot { class ModTreeNode; }
+extern BuildABot::ModTreeNode* BuildABot_pCurrentModNode;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* BuildABot_QBuildRobot(void*);
 void* WorkbenchMenuBase_UpdateMenu(void*);
@@ -2179,7 +2180,7 @@ struct ForEachModSlotLambda {
     ModArenaT* modNodeA;
 };
 
-extern void* BuildABot_pModRootNode;
+extern BuildABot::ModTreeNode* BuildABot_pModRootNode;
 extern "C" void BuildABot_ForEachModSlot_lambda_dc889d73(void* aOwner, ForEachModSlotLambda* aCallback);
 extern "C" void RobotModMenu_lambda_fcd8abc5_operator_call(FilterClosure* aFilter, void* apForm);
 
@@ -2783,7 +2784,8 @@ struct State {
 };
 
 extern "C" {
-    extern void* pPlayer;
+    class PlayerCharacter;
+    extern PlayerCharacter* pPlayer;
 }
 
 // src: PC_PDB_2019 0x140bb0a60
@@ -2869,7 +2871,8 @@ struct EffectItem {
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, void* perkOwner, ...);
 uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ItemOwner* owner);
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct ValuePair {
     uint32_t key;

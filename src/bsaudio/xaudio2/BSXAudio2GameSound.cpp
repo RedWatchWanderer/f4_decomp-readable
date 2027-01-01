@@ -1753,7 +1753,8 @@ struct BSXAudio2GameSound {
     IXAudio2SourceVoice* pSourceVoice;
 };
 
-extern void* BSXAudio2GameSound_pAudioImplementation;
+class BSXAudio2Audio;
+extern BSXAudio2Audio* BSXAudio2GameSound_pAudioImplementation;
 
 bool BSGameSound_Is3DSound(BSXAudio2GameSound* obj);
 void BSXAudio2Audio_PatchVoiceToReverbIndex(void* context, void* ptr, uint16_t value, SubObject* sub, uint8_t byte, float amount, bool flag);

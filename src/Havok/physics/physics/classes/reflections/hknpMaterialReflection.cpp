@@ -261,9 +261,10 @@ hknpMaterialDescriptor* hknpMaterialDescriptor_scalar_deleting_dtor(hknpMaterial
 }   // namespace ns_hknpMaterialDescriptor_scalar_deleting_dtor
 
 // @f4 0x142ae7410  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:91
-extern void* hknpMaterialCombinePolicyEnum;
-extern void* hknpMaterialMassChangerCategoryEnum;
-extern void* hknpMaterialTriggerTypeEnum;
+class hkClassEnum;
+extern hkClassEnum* hknpMaterialCombinePolicyEnum;
+extern hkClassEnum* hknpMaterialMassChangerCategoryEnum;
+extern hkClassEnum* hknpMaterialTriggerTypeEnum;
 extern void* hknpMaterial_Members_3_m_enum;
 extern void* hknpMaterial_Members_8_m_enum;
 extern void* hknpMaterial_Members_9_m_enum;

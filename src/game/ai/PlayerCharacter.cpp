@@ -6216,7 +6216,8 @@ extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, layout::
 
 // @f4 0x140ea0cc0  game/ai/PlayerCharacter.cpp:6937
 namespace ns_PlayerCharacter_Show1stPerson {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueShow1stPerson(void*);
 
 void PlayerCharacter_Show1stPerson()
@@ -8859,7 +8860,8 @@ namespace ns_PlayerCharacter_IsGodMode {
 struct DifficultyContext;
 
 extern bool bGodMode;
-extern DifficultyContext* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern int32_t iDifficultySetting_G_uValue_str;
 extern bool bStroud_uValue_str;
 
@@ -8915,7 +8917,8 @@ void PlayerCharacter_SetImmortal(char abValue)
 // @f4 0x140ea3c00  game/ai/PlayerCharacter.cpp:7144
 namespace ns_PlayerCharacter_IsImmortal {
 extern bool bImmortalMode;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern int iDifficultySetting_G_uValue_str;
 extern bool bStroud_uValue_str;
 bool PlayerCharacter_IsImmortal()
@@ -9599,7 +9602,8 @@ struct ActiveEffect
 
 void* MagicTarget_GetTargetAsActor(void* object);
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern GlobalSettings* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern int32_t iDeferredHitEffectCount;
 
@@ -15595,7 +15599,8 @@ Handle PlayerCharacter::PlayerCharacter_GetAutoAimActorSimple()
 // @f4 0x140eb38a0  game/ai/PlayerCharacter.cpp:12048
 namespace ns_PlayerCharacter_StopLowHealthIMod {
 extern unsigned char bshouldPlayLowHealthIMod;
-extern void* pLowHealthIMod;
+class TESImageSpaceModifier;
+extern TESImageSpaceModifier* pLowHealthIMod;
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*);
 
 void PlayerCharacter_StopLowHealthIMod()
@@ -15624,7 +15629,8 @@ void PlayerCharacter_UpdateConcussionIMod(void*, bool abPlay)
 }   // namespace ns_PlayerCharacter_UpdateConcussionIMod
 
 // @f4 0x140eb3900  game/ai/PlayerCharacter.cpp:12014
-extern void* pLowHealthIMod;
+class TESImageSpaceModifier;
+extern TESImageSpaceModifier* pLowHealthIMod;
 
 void PlayerCharacter_ClearLowHealthIMod()
 {
@@ -18427,7 +18433,7 @@ public:
 extern uint8_t * sAddCrimeGold_uValue_str;
 extern uint32_t BGSEscapeJailEvent_uiIndex;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern uint8_t * pPlayer;
+extern PlayerCharacter* pPlayer;
 
 uint8_t * BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 
@@ -20716,7 +20722,7 @@ struct PlayerCharacter
 
 extern bool bImmortalMode;
 extern bool bGodMode;
-extern DifficultyContext* pPlayer;
+extern PlayerCharacter* pPlayer;
 extern int32_t iDifficultySetting_G_uValue_str;
 extern bool bStroud_uValue_str;
 
@@ -25989,7 +25995,8 @@ uint32_t PlayerCharacter_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint
 
 // @f4 0x140ebc580  game/ai/PlayerCharacter.cpp:15282
 namespace ns_PlayerCharacter_ProcessEvent_PerkValueEvents {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* param, float* out);
 extern "C" void PerkUtilities_PreloadGrenadeTrajectory();
 

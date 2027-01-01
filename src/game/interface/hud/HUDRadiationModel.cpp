@@ -754,7 +754,8 @@ unsigned int HUDRadiationModel::GetTierForRads() const
 // @f4 0x140aab3d0  game/interface/hud/HUDRadiationModel.cpp:187
 namespace ns_HUDRadiationModel_lambda_30cf0868_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 extern bool PipboyManager_QPipboyActive(void* pointer);
 extern bool PowerArmor_QActorInPowerArmor(void* pointer);
@@ -830,7 +831,8 @@ struct Object4
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 unsigned char PowerArmor_QActorInPowerArmor(void*);
 unsigned char PipboyManager_QPipboyActive(void*, void*);
 

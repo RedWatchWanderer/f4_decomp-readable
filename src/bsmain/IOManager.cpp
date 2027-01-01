@@ -1857,7 +1857,8 @@ void IOManager::GetFirstGreaterEqual(NiPointer<IOTask>& arspTask, unsigned __int
 namespace ns_IOManager_OnRequestQueuedCB {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
-extern "C" void* pIOManager;
+class IOManager;
+extern "C" IOManager* pIOManager;
 
 struct IOManager_OnRequestQueuedCB_Struct {
     uint8_t unk00[0x40];
@@ -2765,7 +2766,8 @@ void IOTask_PostProcess(AudioLoadForPlaybackTask*)
 // @f4 0x141ca4cc0  bsmain/IOManager.cpp:467
 namespace ns_IOTask_Requeue {
 class IOTask;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 void IOManager_RequeueTask(void*, void*, int);
 
 void IOTask_Requeue(IOTask* apArg1, int aeNewPriority)

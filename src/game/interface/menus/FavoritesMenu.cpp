@@ -321,7 +321,8 @@ struct EventSource {
 };
 
 extern EventSource* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct IOTask {
     virtual void Release(int flags) = 0;
@@ -2207,7 +2208,8 @@ int FavoritesMenu_lambda_f009e72b_operator_call(Target** slot)
 // @f4 0x141272060  game/interface/menus/FavoritesMenu.cpp:157
 namespace ns_GetCurrentWeaponQuickkey {
 extern uint32_t BGSEquipIndex_DEFAULT;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 extern "C" void Actor_GetCurrentWeapon(void* manager, void* result, uint32_t type);
 extern "C" uint32_t TESObjectREFR_GetInventoryItemStack(void* manager, void* result);
@@ -6533,7 +6535,8 @@ void atexit_UserEvents_QQuickkeys_QuickkeysStr() { BSFixedString_dtor(&UserEvent
 namespace ns_atexit_spInputLayer_FavoritesMenu {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* spInputLayer;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* spInputLayer;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);

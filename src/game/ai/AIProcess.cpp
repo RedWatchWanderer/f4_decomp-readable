@@ -5571,7 +5571,7 @@ public:
 };
 
 class PlayerCharacter;
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;   // the player
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player
 
 // src: PC_PDB_2019 (RefrInteraction, intrusive count after the vtable)
 class RefrInteraction

@@ -1449,7 +1449,8 @@ public:
 };
 
 // The terminal reference, if a terminal is shown.  src: reasoned
-extern void* TerminalMenuUtils_spTerminalRef;
+class TESObjectREFR;
+extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 // The alpha of the button bar.  src: reasoned
 
 // The button bar of the terminal menu.  src: PC_PDB_2019 (class name)

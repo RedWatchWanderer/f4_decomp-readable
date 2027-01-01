@@ -317,7 +317,8 @@ struct BGSSoundOutput {
     BSISoundOutputModel sub;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 bool TESCondition_IsTrue_TESObjectREFR(void* self, void* a, void* b);
 
 class TESCondition;

@@ -667,7 +667,8 @@ struct BGSObjectInstance
     TBO_InstanceData* spInstanceData;    // 08
 };
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 bool TESAmmo_GetReloadsWithAmmoRef(TESAmmo* target);
 void* TESObjectREFR_GetInventoryItem(void* actor, TESAmmo* target);
 void BGSInventoryItem_ForEachStack_lambda_81e8e7cb(void* entry, FloatSink* sink);

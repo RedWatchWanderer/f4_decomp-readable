@@ -20,7 +20,7 @@ public:
 };
 
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern uint8_t * tes;
+extern TES* tes;
 
 uint8_t * ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);
 uint8_t * ReferenceEffect_InstantiateTransientHitEffect_BGSArtObject(uint8_t *, uint8_t *, float, uint8_t *, bool, bool, uint8_t *, bool);

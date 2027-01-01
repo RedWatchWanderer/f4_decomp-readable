@@ -457,7 +457,8 @@ LocalBSTEventSource* GetEventSource();
 void BSTEventSource_ObjectiveState_Event_Notify(LocalBSTEventSource* source, const StateChangeEvent* event);
 void TESQuest_OnObjectiveDisplayed(TESQuest* target);
 void PlayerCharacter_UpdateInstancedQuestObjective(void* manager, BGSQuestObjective* owner, uint32_t id);
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 class BGSQuestObjective
 {

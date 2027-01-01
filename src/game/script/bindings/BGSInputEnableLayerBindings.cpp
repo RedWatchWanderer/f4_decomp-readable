@@ -103,7 +103,8 @@ struct BSInputEnableLayer {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t handle, uint32_t mask, uint32_t zero, uint32_t flags);
 void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t handle, uint32_t mask, uint32_t zero, uint32_t flags);

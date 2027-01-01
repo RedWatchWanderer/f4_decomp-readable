@@ -3082,7 +3082,7 @@ namespace ns_Scaleform_ArrayBase_dtor_Value_AllocatorGH_CPP {
 extern "C" void Scaleform_ConstructorCPP_Scaleform_GFx_Value_DestructArray(void* elements, uint64_t count);
 
 // The allocation manager singleton that owns the element block.  src: shared symbol map
-extern "C" uint8_t* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // The manager whose twelfth virtual slot releases a tracked block.  src: reasoned name
 class MemoryHeap {
@@ -3642,7 +3642,8 @@ void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_dtor_MethodInfo()
 namespace ns_Scaleform_ArrayDataBase_dtor_SlotContainerType {
 extern "C" void Scaleform_GFx_AS3_SlotInfo_dtor(void* self);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_GFx_AS3_SlotContainerType_Pair {
     void* Key;
@@ -3692,7 +3693,8 @@ extern "C" void Scaleform_ArrayDataBase_dtor_SlotContainerType(Scaleform_ArrayDa
 namespace ns_Scaleform_ArrayDataBase_dtor_Slots {
 extern "C" void Scaleform_GFx_AS3_SlotInfo_dtor(void* self);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_GFx_AS3_Slots_Pair {
     void* Key;
@@ -3847,7 +3849,8 @@ void Scaleform_ArrayDataBase_dtor_InteractiveObject_323(Scaleform_ArrayDataBase*
 // @f4 0x142067630  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_ASStringNode_340 {
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void* ptr);
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_ArrayDataBase {
     void** Data;
@@ -4194,7 +4197,8 @@ extern "C" void Scaleform_ArrayDataBase_dtor_VMAppDomain(Scaleform_ArrayDataBase
 
 // @f4 0x142067a20  Scaleform/kernel/sf_array.h:94
 namespace ns_Scaleform_ArrayDataBase_dtor_DisplayObject {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_ArrayDataBase {
     void** Data;
@@ -5840,7 +5844,8 @@ struct Table {
 };
 
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ArrayDataBase_dtor_DisplayObject(Object* obj);
 
@@ -6127,7 +6132,8 @@ struct Table {
 
 class LocalHandleManager;
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_Resource_Release(Object* obj);
 
@@ -6323,7 +6329,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* obj);
 
@@ -6392,7 +6399,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct RefCounted {
     uint64_t unk00;
@@ -6458,7 +6466,8 @@ public:
 
 class LocalHandleManager;
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_GFx_ASStringNode {
     uint64_t pData;
@@ -7247,7 +7256,7 @@ public:
     virtual void Free(void* block);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern const char Scaleform_GFx_AS3_RefCountCollector_328_vftable;
 extern const char Scaleform_GFx_AS3_RefCountBaseGC_328_vftable;
 
@@ -7858,7 +7867,7 @@ public:
     virtual void Free(void* block);
 };
 
-extern HandleManager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct Table
@@ -8556,7 +8565,8 @@ uint64_t Scaleform_GFx_AS3_Class_dtor(Class* typed1)
 
 // @f4 0x14206bd60
 namespace ns_Scaleform_GFx_AS3_Abc_ClassInfo_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct VTable {
     uint64_t unk_field_1[12];
@@ -9499,7 +9509,8 @@ extern "C" void Scaleform_GFx_AS3_MovieRoot_MemContextPtr_dtor(void** self)
 
 // @f4 0x14206c6e0  Scaleform/gfx/as3/abc/AS3_Abc.h:594
 namespace ns_Scaleform_GFx_AS3_Abc_MetadataTable_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MetadataTable {
     void** Info_Data_Data;
@@ -9533,7 +9544,8 @@ extern "C" void Scaleform_GFx_AS3_Abc_MetadataTable_dtor(MetadataTable* self)
 
 // @f4 0x14206c760
 namespace ns_Scaleform_GFx_AS3_MethodInfo_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MethodInfo {
     uint64_t MaxOpStackSize;
@@ -9559,7 +9571,8 @@ extern "C" void Scaleform_GFx_AS3_MethodInfo_dtor(MethodInfo* self)
 
 // @f4 0x14206c7a0
 namespace ns_Scaleform_GFx_AS3_Abc_MethodInfo_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct MethodInfo {
     uint64_t unk00;
@@ -11586,7 +11599,8 @@ ReadValueObject::~ReadValueObject() throw() {}
 
 // @f4 0x14206dc90  Scaleform/gfx/as3/abc/AS3_Abc.h:1123
 namespace ns_Scaleform_GFx_AS3_Abc_ScriptTable_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct ScriptTable {
     void** Info_Data_Data;
@@ -12040,7 +12054,8 @@ void Scaleform_GFx_AS3_Tracer_dtor(layout::AS3_Tracer* self)
 
 // @f4 0x14206e340  Scaleform/gfx/as3/abc/AS3_Abc.h:803
 namespace ns_Scaleform_GFx_AS3_Abc_TraitTable_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct TraitTable {
     void** TraitInfos_Data_Data;
@@ -13104,7 +13119,8 @@ void* Scaleform_GFx_DisplayObjectBase_operator_new(void* sz, void* adr)
 
 // @f4 0x14206f910  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_operator_assign_Accelerometer {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
@@ -13144,7 +13160,8 @@ extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_Aut
 
 // @f4 0x14206f980  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_operator_assign_fl_external {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
@@ -13184,7 +13201,8 @@ extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_Aut
 
 // @f4 0x14206f9f0  Scaleform/kernel/sf_autoptr.h:57
 namespace ns_Scaleform_AutoPtr_operator_assign_Geolocation {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
@@ -18633,7 +18651,8 @@ void *ObjectStub::Scaleform_GFx_ASStringHash_Scaleform_GFx_AS3_Value_scalar_dele
 
 // @f4 0x142075370
 namespace ns_Scaleform_ArrayLH_scalar_deleting_dtor_Accelerometer {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
@@ -18662,7 +18681,8 @@ extern "C" Scaleform_ArrayLH* Scaleform_ArrayLH_scalar_deleting_dtor_Acceleromet
 
 // @f4 0x1420753c0
 namespace ns_Scaleform_ArrayLH_scalar_deleting_dtor_fl_external {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
@@ -18691,7 +18711,8 @@ extern "C" Scaleform_ArrayLH* Scaleform_ArrayLH_scalar_deleting_dtor_fl_external
 
 // @f4 0x142075410
 namespace ns_Scaleform_ArrayLH_scalar_deleting_dtor_Geolocation {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
@@ -18743,7 +18764,8 @@ void *ObjectStub::Scaleform_ArrayLH_scalar_deleting_dtor_WeakPtr(unsigned int fl
 
 // @f4 0x1420754a0
 namespace ns_Scaleform_ArrayPOD_scalar_deleting_dtor {
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_ArrayPOD_unsigned_char_2 {
     void* Data_Data;

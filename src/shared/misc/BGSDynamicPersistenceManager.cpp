@@ -402,7 +402,8 @@ namespace ns_BGSDynamicPersistenceManager_Destroy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-extern void* pDynamicPersistenceManager;
+class BGSDynamicPersistenceManager;
+extern BGSDynamicPersistenceManager* pDynamicPersistenceManager;
 
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*);
 void MemoryManager_Deallocate(void*, void*, int);

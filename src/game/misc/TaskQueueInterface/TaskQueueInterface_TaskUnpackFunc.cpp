@@ -473,7 +473,8 @@ namespace InventoryInterface {
 }
 void BGSInventoryItemEvent_NotifyOfItemStackUpdated(ObjectRefHandle&, InventoryInterface::Handle);
 
-extern Obj TESObjectREFR_pPlayerRefr;  // pPlayerRefr@TESObjectREFR
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;  // pPlayerRefr@TESObjectREFR
 extern Obj BSTSingletonSDMBase_pinstanceS_TESWaterSystem, BSTSingletonSDMBase_pinstanceS_BGSDecalManager, pPlayer, BSTSingletonSDMBase_pinstanceS_ProcessLists, BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern U8 g_vectorfConstants_2_m128_f32_0[], BSLightingShaderProperty_ms_RTTI[], BSGrassShaderProperty_ms_RTTI[];
 extern U32 BSUntypedPointerHandle_21_5_hNull;

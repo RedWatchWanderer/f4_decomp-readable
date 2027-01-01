@@ -352,7 +352,8 @@ struct Obj3
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* IRendererResourceManager_pInstance;
+class IRendererResourceManager;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_GetThreadScrapHeap(void*);
 void ScrapHeap_Deallocate(void*, void*);

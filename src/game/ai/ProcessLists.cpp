@@ -1596,7 +1596,8 @@ struct HandleArray {
     BSTArrayBase base;
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* handle, Actor** out);
 void AIProcess_CheckforNewPackage(void* manager, Actor* ref, bool flag);
@@ -3896,7 +3897,8 @@ void ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR *apParentRef) {
 
 // @f4 0x140f0d920  game/ai/ProcessLists.cpp:4406
 namespace ns_ProcessLists_AddTempEffect {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueAddTempEffect(void*);
 
 void ProcessLists_AddTempEffect()
@@ -3907,7 +3909,8 @@ void ProcessLists_AddTempEffect()
 
 // @f4 0x140f0d940  game/ai/ProcessLists.cpp:4463
 namespace ns_ProcessLists_RemoveTempEffect {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRemoveTempEffect(void*);
 
 void ProcessLists_RemoveTempEffect()
@@ -4747,7 +4750,8 @@ struct ProcessLists
     void ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* target);
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, TESObjectREFR** out) throw();
 void* Actor_GetCrimeTrackingFaction(TESObjectREFR* refr) throw();
@@ -7830,7 +7834,8 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetCommandState(Actor* object);
 int Actor_RequestDetectionLevel(Actor* object, void* key, uint32_t index);
 bool Actor_ShouldSkipFallOutBehavior(Actor* object, uint32_t index);
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool CheckCanComment(void* ahHandle)
 {
@@ -9368,7 +9373,8 @@ struct BSTempEffect {
     virtual void Detach();  // +0x150
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueDetachTempEffect(void* manager, BSTempEffect* item);
 
 struct ItemIterator_BSTArray_ForEach_DetachTempEffectFunctor {
@@ -12351,7 +12357,8 @@ namespace ns_DetachTempEffectFunctor_operator_call {
 struct DetachTempEffectFunctor { bool bImmediate; };   // the members used here
 
 extern "C" void TaskQueueInterface_QueueDetachTempEffect(void* self);
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct Vtbl {
     uint8_t unk00[0x150];
@@ -14282,7 +14289,8 @@ void Array::BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocator_InitialRese
 
 // @f4 0x140f1aed0  game/ai/ProcessLists.cpp:6127
 namespace ns_ProcessListMovementInterface_IsPlayerWaiting {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_IsSleepingorResting(void*);
 
 void ProcessListMovementInterface_IsPlayerWaiting()

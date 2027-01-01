@@ -611,7 +611,8 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_a7aca241_operator_call()
 namespace ns_BSTCachedCalculation_lambda_b156a8d1_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" bool PlayerCharacter_CanActivateAtADistance(void* self, void* key);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct {
     uint8_t unk00;
@@ -2018,7 +2019,8 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_ea7887a4_operator_call()
 
 // @f4 0x140ac8be0  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_eb2c4bf4_operator_call {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 

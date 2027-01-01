@@ -1353,7 +1353,8 @@ unsigned __int64 HUDRolloverModel_lambda_d824e8ea_operator_call(Object* apThis, 
 // @f4 0x140ab9110  game/interface/hud/HUDRolloverModel.cpp:252
 namespace ns_HUDRolloverModel_lambda_f2190dfd_operator_call {
 class TaskManager;
-extern TaskManager* pPlayer;  // the manager
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;  // the manager
 
 // src: reasoned name. What the getter returns: a record whose word at +0x258 is wanted.
 struct GotRecord258 {
@@ -1389,7 +1390,8 @@ bool HUDRolloverModel_lambda_f2190dfd_operator_call(void* source)
 // @f4 0x140ab9150  game/interface/hud/HUDRolloverModel.cpp:252
 namespace ns_HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl {
 class TaskManager;
-extern TaskManager* pPlayer;  // the manager
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;  // the manager
 
 // src: reasoned name. What the getter returns: a record whose word at +0x258 is wanted.
 struct GotRecord258 {
@@ -1913,7 +1915,8 @@ extern "C" void* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" void* GetAsActor_TESForm(void* self);
 extern "C" bool Actor_IsInCombatWithActor(void* self, void* arg);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct Cls {
     void* pickRefIsActor;
@@ -2340,7 +2343,8 @@ extern "C" bool HUDRolloverModel_lambda_6a9bf61a_operator_call(Cls* self)
 // @f4 0x140ab9ce0  game/interface/hud/HUDRolloverModel.cpp:284
 namespace ns_HUDRolloverModel_lambda_634c9550_operator_call {
 extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(void* self);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct HUDRolloverModel_lambda_634c9550_operator_call_Inner {
     void* unk00;
@@ -2383,7 +2387,8 @@ struct LazyPtr
     bool hasValue;                 // 0x08
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* arg) throw();
 
 bool HUDRolloverModel_lambda_ccbb3670_operator_call(LazyPtr** self)
@@ -2459,7 +2464,8 @@ bool PlayerCheck::HUDRolloverModel_lambda_cbd5779d_operator_call() {
 
 // @f4 0x140ab9e40  game/interface/hud/HUDRolloverModel.cpp:287
 namespace ns_HUDRolloverModel_lambda_61e1e618_operator_call {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(void* arg);
 extern "C" void TESObjectREFR_GetDisplayFullName(void* arg);
 
@@ -14875,7 +14881,8 @@ extern "C" Cls* BSTCachedCalculation_lambda_5adeb368_operator_call(Cls* self)
 namespace ns_BSTCachedCalculation_lambda_5b6056a2_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" bool PlayerCharacter_CloseEnoughForPlayerToActivate(void* self, void* key);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct {
     uint8_t unk00;

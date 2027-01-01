@@ -1353,7 +1353,7 @@ struct TESObjectCELL
     void* GetLocation();
 };
 
-extern void* BGSEncounterZone_pNoZone;
+extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 
 BGSEncounterZone* TESObjectCELL_CalculateEncounterZone(TESObjectCELL* owner);
 void* ExtraDataList_GetLocation(void* arg);
@@ -17610,7 +17610,8 @@ extern "C" void QueueCellReference(void* apCell, layout::NiPointer_TESObjectREFR
 // @f4 0x1403c7b90  shared/tesforms/world/TESObjectCELL.cpp:560
 namespace ns_CELLJobs_RunMPS {
 extern "C" float Main_fFrameAnimTime;
-extern "C" void* BSParticleSystemManager_spInstance;
+class BSParticleSystemManager;
+extern "C" BSParticleSystemManager* BSParticleSystemManager_spInstance;
 extern "C" void BSParticleSystemManager_UpdateChild(void* a, void* b, uint32_t c);
 
 extern "C" void CELLJobs_RunMPS(uint32_t apData)
@@ -19338,7 +19339,8 @@ struct lambda_4406c6e1 { int* aeAsProxyForNode; bool* abCull; };   // the member
 
 extern "C" bool TESObjectREFR_IsMarker(void* apRef);
 extern "C" void* ExtraDataList_GetPrimitive(void* apList);
-extern const void* pPlaneMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pPlaneMarker;
 
 typedef void* (__fastcall* PFN_460)(void*);
 typedef void (__fastcall* PFN_168)(void*, unsigned char);

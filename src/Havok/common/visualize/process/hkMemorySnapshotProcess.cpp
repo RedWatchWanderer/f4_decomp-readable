@@ -34,7 +34,8 @@ int64_t hkMemorySnapshotProcess_create(uint64_t contexts)
 // @f4 0x141a8ed70  Havok/common/visualize/process/hkMemorySnapshotProcess.cpp:21
 namespace ns_hkMemorySnapshotProcess_registerProcess {
 extern int hkMemorySnapshotProcess_m_tag;
-extern void* hkSingleton_hkProcessFactory_s_instance;
+class hkProcessFactory;
+extern hkProcessFactory* hkSingleton_hkProcessFactory_s_instance;
 int hkProcessFactory_registerProcess(void*, const char*, void (*)());
 void hkMemorySnapshotProcess_create();
 

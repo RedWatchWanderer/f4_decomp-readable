@@ -52,9 +52,10 @@ void* getVtablehkbBlendingTransitionEffect()
 }   // namespace ns_getVtablehkbBlendingTransitionEffect
 
 // @f4 0x142af9e60  Havok/behavior/behavior/classes/reflections/hkbBlendingTransitionEffectReflection.cpp:152
-extern void* hkbBlendCurveUtilsBlendCurveEnum;
-extern void* hkbBlendingTransitionEffectEndModeEnum;
-extern void* hkbBlendingTransitionEffectFlagBitsEnum;
+class hkClassEnum;
+extern hkClassEnum* hkbBlendCurveUtilsBlendCurveEnum;
+extern hkClassEnum* hkbBlendingTransitionEffectEndModeEnum;
+extern hkClassEnum* hkbBlendingTransitionEffectFlagBitsEnum;
 extern void* hkbBlendingTransitionEffect_Members_2_m_enum;
 extern void* hkbBlendingTransitionEffect_Members_3_m_enum;
 extern void* hkbBlendingTransitionEffect_Members_4_m_enum;

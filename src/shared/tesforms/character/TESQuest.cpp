@@ -4522,7 +4522,8 @@ void TESQuest::TESQuest_ClearCachedTextDataOnAliases() throw()
 namespace ns_TESQuest_GetAlias_uint {
 class BGSBaseAlias;
 class TESQuest;
-extern "C" void* TESQuest_pPlayerDefaultAlias;
+class BGSRefAlias;
+extern "C" BGSRefAlias* TESQuest_pPlayerDefaultAlias;
 extern "C" uint32_t TESQuest_GetAliasIndex_uint(void* self, int id);
 
 extern "C" void* TESQuest_GetAlias_uint(layout::TESQuest* self, unsigned int aiAliasID)
@@ -4647,7 +4648,8 @@ BGSRefAlias* TESQuest::GetRefAlias(unsigned int aiAliasID) const
 // @f4 0x1405d9a10  shared/tesforms/character/TESQuest.cpp:803
 namespace ns_TESQuest_GetLocAlias {
 extern uint64_t BGSLocAlias_Type;
-extern uint64_t TESQuest_pPlayerDefaultAlias;
+class BGSRefAlias;
+extern BGSRefAlias* TESQuest_pPlayerDefaultAlias;
 extern uint64_t TESQuest_GetAliasIndex_uint(void);
 
 int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
@@ -10713,7 +10715,8 @@ unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(BGSScene* apScene)
 }   // namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl
 
 // @f4 0x1405e45d0  shared/tesforms/character/TESQuest.cpp:6700
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
 int TESQuest_lambda_b1cbd501_operator_call(void* apArg1, void* apInfo)
@@ -10724,7 +10727,8 @@ int TESQuest_lambda_b1cbd501_operator_call(void* apArg1, void* apInfo)
 
 // @f4 0x1405e4600  shared/tesforms/character/TESQuest.cpp:6704
 namespace ns_TESQuest_lambda_b1cbd501_helper_func_cdecl {
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
 int TESQuest_lambda_b1cbd501_helper_func_cdecl(void* apInfo)
@@ -10736,7 +10740,8 @@ int TESQuest_lambda_b1cbd501_helper_func_cdecl(void* apInfo)
 
 // @f4 0x1405e4640  shared/tesforms/character/TESQuest.cpp:6706
 namespace ns_TESQuest_lambda_4b461259_operator_call {
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
 int TESQuest_lambda_4b461259_operator_call(void* apArg1, void* apScene)
@@ -10748,7 +10753,8 @@ int TESQuest_lambda_4b461259_operator_call(void* apArg1, void* apScene)
 
 // @f4 0x1405e4670  shared/tesforms/character/TESQuest.cpp:6710
 namespace ns_TESQuest_lambda_4b461259_helper_func_cdecl {
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 void BGSSaveLoadGame_UnloadForm(void*, void*, int);
 
@@ -10763,7 +10769,8 @@ uint32_t TESQuest_lambda_4b461259_helper_func_cdecl(void* apScene)
 namespace ns_TESQuest_lambda_d90fba81_operator_call {
 extern "C" void TESDataHandler_ReleaseForm(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 struct Cls {
     void** vtable;
@@ -11335,7 +11342,8 @@ uint32_t TESQuest_lambda_58603c1d_operator_call(Node* object, void* context, voi
 
 // @f4 0x1405e5060  shared/tesforms/character/TESQuest.h:1030
 namespace ns_TESQuest_lambda_c61225d1_operator_call {
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern void BGSSaveLoadGame_UnloadForm(void* manager, void* item, uint32_t flags);
 
 struct ItemContainer {
@@ -11432,7 +11440,8 @@ struct State
     volatile int value;
 };
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(void* manager, Item* item) throw();
 
 struct Owner
@@ -13834,7 +13843,8 @@ struct TESForm
 	uint32_t  iFormFlags;  // 10
 };
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 // Hands one element to the manager held in pSaveLoadGame.
 void BGSSaveLoadGame_LoadForm(void* a_manager, TESForm* a_item);
@@ -13963,7 +13973,8 @@ int BSTArray_BSTTuple_BGSLocationRefType_unsigned_int::BSTArray_ForEach_lambda_4
 namespace ns_BSTArray_BGSScene_BSTArrayHeapAllocator_ForEach_lambda_4b461259 {
 extern "C" void BGSSaveLoadGame_UnloadForm(void* object, void* element, uint32_t flags);
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class ItemArray
 {
@@ -13993,7 +14004,8 @@ struct TESForm
 	uint32_t  iFormFlags;  // 10
 };
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 // Hands one element to the manager held in pSaveLoadGame.
 void BGSSaveLoadGame_LoadForm(void* a_manager, TESForm* a_item);
@@ -18460,7 +18472,8 @@ void BGSStoryEvent::ForEachRefMember(void* arFunc)
 namespace ns_TESQuest_ForEachScene_lambda_4b461259 {
 extern "C" void BGSSaveLoadGame_UnloadForm(void* manager, void* item, uint8_t flags);
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class TESQuest
 {

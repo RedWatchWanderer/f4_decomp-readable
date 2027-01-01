@@ -830,7 +830,8 @@ extern float BSFadeNode_pfFadeOutMultiplierA_4;
 extern float BSFadeNode_pfFadeOutMultiplierA_5;
 extern float BSFadeNode_pfFadeOutMultiplierA_8;
 extern float BSFadeNode_pfFadeOutMultiplierA_10;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 

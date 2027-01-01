@@ -15642,7 +15642,8 @@ bool BSResource_EntryQueue_Pop_ModelDB(LockedQueue* queue, QueueNode** arpEntry)
 
 // @f4 0x14036cb80  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:925
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_PostProcess {
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 uint8_t BGSCombinedCellGeometryDB_LoadTask_TryFinish(void*);
 void IOManager_AddPostProcessTask(void*, void*);

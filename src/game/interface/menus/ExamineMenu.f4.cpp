@@ -9356,7 +9356,8 @@ struct ModChoiceData
 };
 
 bool BGSConstructibleObject_ListHasRequiredItems(void* owner, void* list, void* a, void* b);
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 // One rank of the visible list.
 struct RankElement
@@ -9435,8 +9436,10 @@ struct PerkSearch
     bool FavoritesManager_IsModFavorite(BGSConstructibleObject* link);
 };
 extern PerkSearch* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-extern void* nsUIUtils_pModdedObject;
-extern void* nsUIUtils_pModdedInstanceData;
+class TESBoundObject;
+extern TESBoundObject* nsUIUtils_pModdedObject;
+class TBO_InstanceData;
+extern TBO_InstanceData* nsUIUtils_pModdedInstanceData;
 
 
 struct PerkListBuilder;

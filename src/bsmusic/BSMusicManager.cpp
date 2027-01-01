@@ -33,7 +33,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
 extern "C" void* MESink;
 extern "C" char MESource;
 extern "C" void* MusicQueue;
-extern "C" void* pCurrent;
+class BSIMusicType;
+extern "C" BSIMusicType* pCurrent;
 extern "C" uint32_t MusicQueue_HeapArray_iSize;
 
 extern "C" void BSMusicManager_KillSDM()
@@ -55,7 +56,8 @@ extern uint32_t MusicLock;                  // lock: owning thread
 extern uint32_t MusicLock_uiLockCount;                  // lock: lock count
 extern BSTArrayHeapAllocator MusicQueue;     // array storage
 extern uint32_t MusicQueue_HeapArray_iSize;                  // array size
-extern void* pCurrent;
+class BSIMusicType;
+extern BSIMusicType* pCurrent;
 extern char MESource[];
 extern char MESink[];
 
@@ -91,7 +93,8 @@ void BSMusicManager_Reset()
 }   // namespace ns_BSMusicManager_Reset
 
 // @f4 0x1424871e0  bsmusic/BSMusicManager.cpp:221
-extern void* pCurrent;
+class BSIMusicType;
+extern BSIMusicType* pCurrent;
 
 void* BSMusicManager_QCurrentMusic()
 {

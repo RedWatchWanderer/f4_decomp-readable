@@ -69,7 +69,8 @@ DetectionState* ActorKnowledge::GetResult(int aePriority)
 }   // namespace ns_ActorKnowledge_RequestDetectionState
 
 // @f4 0x140f5dad0  game/ai/detection/ActorKnowledge.cpp:354
-extern void* pDetectionManager;
+class DetectionManager;
+extern DetectionManager* pDetectionManager;
 
 void DetectionManager_QueueDetectionRequest(void* arg0, void* arg1, int arg2);
 

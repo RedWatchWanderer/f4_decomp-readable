@@ -2400,9 +2400,10 @@ struct TypeInfo {
     uint8_t unk1a;
 };
 
-extern void* pDoorMarker;
-extern void* pTravelMarker;
-extern void* pSplineEndpointMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pDoorMarker;
+extern TESObjectSTAT* pTravelMarker;
+extern TESObjectSTAT* pSplineEndpointMarker;
 
 void TESObjectCELL_CellRefLockEnter(Object* obj);
 void TESObjectCELL_CellRefLockLeave(Object* obj);

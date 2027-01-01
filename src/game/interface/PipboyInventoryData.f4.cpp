@@ -3174,7 +3174,8 @@ struct AccumulateCaptures {
     KeyedValueTable* aDamageValuesPerType;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* out, Actor* actor, int flags);
 bool BGSEntryPoint_HandleEntryPoint(int id, void* form, uint64_t* source, BGSObjectInstance* target, void* extra, float* value);

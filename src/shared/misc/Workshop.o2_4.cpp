@@ -1764,7 +1764,8 @@ struct Outer
     Inner* findNearestWorkshopFunctor;
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void TES_ForEachLoadedCell_lambda_1b331e43(void* manager, Outer* functor, int flags);
 
@@ -1979,7 +1980,8 @@ BSPointerHandle_TESObjectREFR* BSPointerHandle_TESObjectREFR::Workshop_QSharedWo
 
 // @f4 0x1401f5b80  shared/misc/Workshop.cpp:15092
 namespace ns_Workshop_GetRecipeDisplayName {
-extern void *pSplineEndpointMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pSplineEndpointMarker;
 extern void *sWireDisplayName_uValue_str;
 extern void *TESFullName_GetFullName_TESForm(void *state);
 // src: reasoned — resolves an object's state, using the shared default when
@@ -4623,7 +4625,8 @@ bool IsValidSnapPoint(BSTSmartPointer_BSConnectPoint_Parent* arspItemConnectPoin
 // @f4 0x1401fc580  shared/misc/Workshop.cpp:560
 extern const unsigned char SwitchByteTable[0x1fc6b4] = {1};
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern float fWorkshopShaderSolidBurstAmount_uValue_str;
 extern uint8_t bWorkshopShaderOutlineByDefault_uValue_str;
@@ -9825,7 +9828,8 @@ void Workshop_SetPowerConnectionItem(const layout::BSPointerHandle_TESObjectREFR
 // @f4 0x140207a30  shared/misc/Workshop.cpp:14291
 namespace ns_Workshop_DeleteWorkshopItem {
 extern void* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct Tmp
 {
@@ -11019,7 +11023,8 @@ struct BSPointerHandleSmartPointer {
 
 extern "C" WorkshopMenuNode Workshop_WireNode;  // Workshop::WireNode
 extern "C" __int64 Workshop_hCurrentWorkshop;            // Workshop::hCurrentWorkshop
-extern "C" TESObjectREFR* pPlayer;     // pPlayer.m_pObject
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;     // pPlayer.m_pObject
 
 WorkshopMenuNode* Workshop_GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int* auiColumn);
 unsigned int Workshop_GetBuildCount(WorkshopMenuNode* pNode, unsigned int* storedCount);
@@ -11118,7 +11123,8 @@ extern "C" bool TESObjectREFR_IsFurniture(void* self);
 extern "C" void TESObjectREFR_FreeUpAllMarkers(void* self);
 extern "C" void* TESObjectREFR_GetOriginalObjectReference(const void* self);
 extern "C" void TESObjectREFR_SetMarkerUsed(void* self, uint32_t index, void* a, uint8_t b, uint8_t c);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 class TESBoundObject;
 struct TESObjectREFR {
@@ -12321,7 +12327,8 @@ namespace ns_Workshop_GetPlayerInPlayableArea {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" bool Workshop_IsReferenceWithinBuildableArea(void* self, void* arg);
 extern "C" void* Workshop_hLastWorkshop;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" bool Workshop_GetPlayerInPlayableArea()
 {

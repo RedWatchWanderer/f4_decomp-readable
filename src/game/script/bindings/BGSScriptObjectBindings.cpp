@@ -496,7 +496,7 @@ extern const unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
-extern unsigned __int64 BSScript_Object_pHandlePolicy;
+extern BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Vtable layout of the script object handle policy: EmptyHandle is slot 6.
 struct IObjectHandlePolicy

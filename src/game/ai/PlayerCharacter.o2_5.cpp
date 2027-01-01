@@ -4536,7 +4536,8 @@ extern int BGSEquipIndex_INVALID;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern int PerkUtilities_hGrenadeTrajectory;
 extern int PerkUtilities_GrenadeEquipIndex;
-extern void* PerkUtilities_pGrenadeProjectile;
+class BGSProjectile;
+extern BGSProjectile* PerkUtilities_pGrenadeProjectile;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* TESObjectCELL_RemoveReference(void*, void*);
 void* DeferredDeleter_Add_BSPointerHandle(void*);
@@ -4780,7 +4781,8 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
 namespace ns_PlayerCharacter_lambda_22a6eea3_operator_call {
 extern "C" int CombatGroup_ForEachMemberT_lambda_620b808c(void* self, void* out, uint32_t flags);
 extern "C" void CombatGroup_RemoveTarget_Actor(void* self, void* arg);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int PlayerCharacter_lambda_22a6eea3_operator_call(void* self, void* apGroup)
 {
@@ -4796,7 +4798,8 @@ extern "C" int PlayerCharacter_lambda_22a6eea3_operator_call(void* self, void* a
 namespace ns_PlayerCharacter_lambda_22a6eea3_helper_func_cdecl {
 extern "C" int CombatGroup_ForEachMemberT_lambda_620b808c(void* self, void* out, uint32_t flags);
 extern "C" void CombatGroup_RemoveTarget_Actor(void* self, void* arg);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int PlayerCharacter_lambda_22a6eea3_helper_func_cdecl(void* apGroup)
 {
@@ -4865,7 +4868,8 @@ unsigned int PlayerCharacter_lambda_2a26719a_operator_call(void*, unsigned __int
 // @f4 0x140ec5710  game/ai/PlayerCharacter.cpp:3631
 namespace ns_PlayerCharacter_lambda_2a26719a_helper_func_cdecl {
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(void* self, void* a, int b, int c, uint8_t d);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" int PlayerCharacter_lambda_2a26719a_helper_func_cdecl(void* apRef1, void* apRef2)
 {

@@ -439,7 +439,8 @@ protected:
 };
 
 extern bool bUseAllNonDefaultLoadScreensFirst_uValue_str;
-extern void* pPlayer;                 // the player
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;                 // the player
 extern unsigned int LoadingMenu_uiLoadGameLevel;
 extern float LoadingMenu_fLoadGameLevelProgress;
 extern float LoadingMenu_fLoadGameLevelThreshold;

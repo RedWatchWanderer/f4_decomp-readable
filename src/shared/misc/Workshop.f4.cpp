@@ -692,7 +692,8 @@ extern PlayerCharacter* pPlayer_2;   // the player
 extern bool Workshop_bEnabled;               // workshop mode forced off
 extern ObjectRefHandle Workshop_hCurrentWorkshop;    // the current workshop
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;  // the invalid handle
-extern void* Main_pObjectLOD;              // the manager the loaded workshop items are walked through
+class NiNode;
+extern NiNode* Main_pObjectLOD;              // the manager the loaded workshop items are walked through
 
 
 // src: PC_PDB_2019 (class and member names)
@@ -6872,7 +6873,8 @@ public:
 };
 
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
-extern void* pSplineEndpointMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pSplineEndpointMarker;
 extern WorkshopRecipeForm* Workshop_WireNode_pRecipe;
 extern void* Workshop_WireNode_pForm;
 

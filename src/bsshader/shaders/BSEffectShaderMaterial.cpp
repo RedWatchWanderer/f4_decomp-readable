@@ -519,7 +519,8 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
 
 // @f4 0x142884ca0  bsshader/shaders/BSEffectShaderMaterial.cpp:88
 namespace ns_BSEffectShaderMaterial_GetDefault {
-extern void* BSEffectShaderMaterial_pEffectDefault;
+class BSEffectShaderMaterial;
+extern BSEffectShaderMaterial* BSEffectShaderMaterial_pEffectDefault;
 
 void* BSEffectShaderMaterial_GetDefault()
 {
@@ -561,7 +562,8 @@ void BSEffectShaderMaterial_CreateDefault()
 // @f4 0x142885030  bsshader/shaders/BSEffectShaderMaterial.cpp:40
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
-extern void* BSEffectShaderMaterial_pEffectDefault;
+class BSEffectShaderMaterial;
+extern BSEffectShaderMaterial* BSEffectShaderMaterial_pEffectDefault;
 void BSMaterialManager_UnregisterMaterial(void*, void*);
 
 void BSEffectShaderMaterial::DestroyDefault()

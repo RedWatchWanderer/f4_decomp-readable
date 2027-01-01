@@ -897,7 +897,8 @@ Sky* Sky_GetInstance()
 // @f4 0x140128dd0  shared/fileio/TESDataHandler.cpp:487
 namespace ns_InitJL_GetNVInfoMap {
 extern void* InitJL_spInitJL;
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 void InitJL_DoGetNVInfoMap();

@@ -4463,7 +4463,8 @@ struct TESObjectCELL {
     int ForEachReference();
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern bool TES_IsCellLoaded(void* a, void* b, uint32_t c);
 extern void ModelLoader_QueueReference(void* a, TESObjectREFR* item, uint32_t b, uint32_t c);

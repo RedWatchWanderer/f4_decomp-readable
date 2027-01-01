@@ -19,7 +19,8 @@ public:
     virtual ::COMMAND_REFUSAL_TYPE CalculateDoFavor(::Actor * apActor, bool abOwned, ::TESObjectREFR * apItemActivated, float afMoralityMult) const;
 };
 
-extern uint8_t * pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x14033a080
 ::COMMAND_REFUSAL_TYPE TESObjectCONT::CalculateDoFavor(::Actor * apActor, bool abOwned, ::TESObjectREFR * apItemActivated, float afMoralityMult) const

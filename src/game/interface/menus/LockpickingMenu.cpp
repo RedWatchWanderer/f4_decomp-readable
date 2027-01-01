@@ -679,7 +679,8 @@ DefaultObjectList* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 struct PickPlayer;
 
 extern PickPlayer* pPlayer;
-extern void* pLockpick;
+class TESObjectMISC;
+extern TESObjectMISC* pLockpick;
 extern void* sOutOfLockpicks_uValue_str;
 
 int TESObjectREFR_GetInventoryObjectCount(PickPlayer* a_player, void* a_item);

@@ -1441,7 +1441,8 @@ class TESObjectREFR;
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void TESObjectREFR_PlayOneShotSoundAtRef(void* self, void* arg);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 class BGSTransform;
 struct TESObjectDOOR {
@@ -1505,7 +1506,8 @@ extern "C" void TESObjectDOOR_CanActorOpenDoor(TESObjectREFR* apDoorRef, Actor* 
 namespace ns_TESObjectDOOR_RequestTransitionCell {
 extern uint32_t ExtraDataList_IncTransCellCount(void *data);
 extern void TES_PreloadInterior(void *manager, void *object);
-extern void *tes;
+class TES;
+extern TES* tes;
 // src: reasoned — sends objects without a data count to the current manager.
 void DispatchObjectWithoutData(layout::TESObjectCELL* arCell) {
   void *data =
@@ -2937,7 +2939,8 @@ namespace ns_TESObjectDOOR_lambda_789b5c97_operator_call {
 extern "C" bool ShouldRefMoveWithTransCell(void* self);
 extern "C" bool TESObjectDOOR_IsRefInTransitionCell(void* self, void* a);
 extern "C" void MoveRefToLinkedCell(void* a, void* b, void* c, void* d);
-extern "C" void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 struct Cls {
     void** apItemActivated;

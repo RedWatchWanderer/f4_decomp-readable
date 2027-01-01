@@ -30,7 +30,8 @@ layout::WStringBuffer* Scaleform_WStringBuffer_ctor(layout::WStringBuffer* self,
 
 // @f4 0x1422f69c0  Scaleform/kernel/SF_WString.cpp:32
 namespace ns_Scaleform_WStringBuffer_dtor {
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Vtable {
     void* pad0[12];
@@ -170,7 +171,8 @@ public:
 };
 }
 
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: PC_PDB_2019 0x1422f6ba0
 bool Scaleform::WStringBuffer::Resize(unsigned __int64 size)

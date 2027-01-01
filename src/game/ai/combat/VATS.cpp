@@ -773,7 +773,8 @@ void VATS_dtor(VATS* self)
 
 // @f4 0x140fdfef0  game/ai/combat/VATS.cpp:3540
 namespace ns_VATS_InitializeCommand {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint32_t BGSEquipIndex_DEFAULT;
 
 class TBO_InstanceData

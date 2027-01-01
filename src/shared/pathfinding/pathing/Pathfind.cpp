@@ -925,7 +925,8 @@ void Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell(void*, Arg1* aCell
 // @f4 0x1407689d0  shared/pathfinding/pathing/Pathfind.cpp:892
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL {
 class TESObjectCELL;
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 void NavMeshInfoMap_FindNavMeshInfoForCell(void*, void*);
@@ -952,7 +953,8 @@ void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 apWo
 // @f4 0x140768a40  shared/pathfinding/pathing/Pathfind.cpp:904
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3 {
 class TESWorldSpace;
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 uint32_t TESWorldSpace_GetKeyForWorldCoord(void*);
@@ -972,7 +974,8 @@ extern "C" uint32_t TESWorldSpace_GetKeyForWorldCoord(void* self);
 extern "C" void* TES_GetNavMeshInfoMap(void* self);
 extern "C" void NavMeshInfoMap_FindNavMeshInfoForCellKey(void* a, void* b, uint32_t c);
 extern "C" void NavMeshInfoMap_FindNavMeshInfoForCell(void* a, void* b);
-extern "C" void* tes;
+class TES;
+extern "C" TES* tes;
 
 struct TESObjectREFR {
     uint8_t unk00[0xb8];

@@ -3238,7 +3238,8 @@ struct Object9
     unsigned char hasValue;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* GetAsActor_TESForm(void*);
 Object6* BSTCachedCalculation_lambda_bf069a7c_operator_call(void*, void*);
 unsigned char Actor_GetHostileToActor(void*, void*);

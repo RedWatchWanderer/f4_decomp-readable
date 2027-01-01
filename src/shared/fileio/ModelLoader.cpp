@@ -1355,7 +1355,8 @@ void QueuedAnimationObject::QueuedAnimationObject_QueueModels()
 
 // @f4 0x1400e33c0  shared/fileio/ModelLoader.cpp:1416
 namespace ns_QueuedAnimationObject_DoOnCollectionFinished {
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 extern void IOManager_AddPostProcessTask(void* manager, void* task);
 // src: RTTI for QueuedAnimationObject, reasoned dispatch of a task without a dependency.
 void DispatchUnlinkedAnimationTask(void* task)
@@ -1369,7 +1370,8 @@ void DispatchUnlinkedAnimationTask(void* task)
 }   // namespace ns_QueuedAnimationObject_DoOnCollectionFinished
 
 // @f4 0x1400e33f0  shared/fileio/ModelLoader.cpp:1424
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueAttachAnimationObject(void*, void*);
 
 void QueuedAnimationObject_DoAttach(void* apArg1)

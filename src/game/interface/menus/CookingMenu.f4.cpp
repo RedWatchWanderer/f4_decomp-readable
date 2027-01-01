@@ -1550,7 +1550,8 @@ struct AddPerkEntry
     uint32_t* uiindex;                 // 0x18
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 void Scaleform_GFx_Movie_CreateObject(void* view, Value* value, void* first, void* second, uint32_t count);

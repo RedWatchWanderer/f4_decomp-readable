@@ -197,7 +197,8 @@ extern const float real_43340000;          // 180.0f
 extern float DEG_TO_RAD_PlayerControls;                // DEG_TO_RAD
 extern float fReverseDirThreshold_G_uValue_str;                // fReverseDirThreshold_G.uValue.f
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;     // BSInputDeviceManager instance
-extern unsigned __int64 pPlayer;     // pPlayer
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;     // pPlayer
 extern unsigned char strReverseDirAnim[];      // strReverseDirAnim
 extern unsigned S13_PlayerControls;             // one-time init guard
 extern void atexit_PlayerControls_HandleMovementInput_strReverseDirAnim();               // atexit destructor for strReverseDirAnim
@@ -1633,7 +1634,8 @@ extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
 extern void* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint8_t atexit_UserEvents_QSprint_SprintStr;
 extern uint8_t atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void BSFixedString_ctor_char(void* str, const char* value);
 void atexit_atonexit(void* registry);
 void PlayerCharacter_ModGrabUserRotation(void* target, uint8_t index, float value);
@@ -1675,7 +1677,8 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
 // @f4 0x140f49670  game/ai/movement/PlayerControls.cpp:2187
 namespace ns_JumpHandler_HandleEvent {
 // The player singleton and the sound/notification owner.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 // Actor and weapon-state probes used to decide whether the jump is instant.
@@ -2434,7 +2437,8 @@ void RunHandler_HandleEvent(Self* self, Arg* apEvent) {
 }
 
 // @f4 0x140f4a200  game/ai/movement/PlayerControls.cpp:1006
-extern uint64_t pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void Actor_StopSneaking(uint64_t);
 extern uint32_t Actor_GetWantSprinting(uint64_t);
 extern uint32_t Actor_GetMobilityCrippled(uint64_t);
@@ -2468,7 +2472,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern void* pPlayer;
+extern PlayerCharacter* pPlayer;
 
 
 

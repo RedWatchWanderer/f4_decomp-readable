@@ -5281,7 +5281,8 @@ void NiTPointerMap_NiObject_unsigned_int_NewItem(NiTPointerMap_NiObject_ptr_unsi
 }   // namespace ns_NiTPointerMap_NiObject_unsigned_int_NewItem
 
 // @f4 0x141bbe9c0  gamebryo/corelibs/nimain/NiTexture.h:71
-extern void* ITextureDB_pHandler;
+class ITextureDB;
+extern ITextureDB* ITextureDB_pHandler;
 
 void* ITextureDB_QInstance()
 {

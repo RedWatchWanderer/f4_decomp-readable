@@ -116,7 +116,8 @@ bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescrip
 // @f4 0x141ca89a0  bsmain/BSQueuedResourceCollection.cpp:99
 namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe {
 extern "C" void IOManager_AddTask(void* manager, void* obj);
-extern "C" void* pIOManager;
+class IOManager;
+extern "C" IOManager* pIOManager;
 
 struct BSQueuedResourceCollectionBase {
     virtual void vfunc00();

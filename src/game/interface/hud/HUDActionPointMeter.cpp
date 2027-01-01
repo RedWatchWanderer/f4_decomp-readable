@@ -245,7 +245,8 @@ void FaceAnimation::HUDActionPointMeter_SetColor() {
 
 // @f4 0x140a03990  game/interface/hud/HUDActionPointMeter.cpp:155
 namespace ns_HUDActionPointMeter_GetValueInfo {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void Actor_GetActionCostActorValue(void*);
 
 void HUDActionPointMeter_GetValueInfo()

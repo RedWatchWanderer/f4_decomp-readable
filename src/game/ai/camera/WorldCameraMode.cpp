@@ -80,7 +80,8 @@ namespace ns_WorldCameraMode_ReturnAllToNormal {
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();
 extern "C" void WorldCameraMode_ReturnWorldToNormal();
 extern "C" BSPortalGraphEntry* Main_GetCameraPortalGraphEntry(void* self);
-extern "C" void* appMain;
+class Main;
+extern "C" Main* appMain;
 extern "C" uint8_t WorldCameraMode_bSwitchLODImmediately;
 extern "C" uint8_t WorldCameraMode_bUndidCameraMoveTransition;
 extern "C" uint8_t WorldCameraMode_bInMapMode;
@@ -245,7 +246,8 @@ extern "C" char WorldCameraMode_bInMapMode;
 extern "C" char WorldCameraMode_bSwitchLODImmediately;
 extern "C" char WorldCameraMode_bUndidCameraMoveTransition;
 extern "C" char BGSTerrainManager_bLockedUpdates;
-extern "C" void* appMain;
+class Main;
+extern "C" Main* appMain;
 
 extern "C" void WorldCameraMode_UndoImmediateTransition()
 {
@@ -928,7 +930,7 @@ extern BGSTerrainManager* BGSTerrainManager_pActiveManager;
 extern bool WorldCameraMode_bLODCulled;
 extern TES* tes;
 extern uint32_t WorldCameraMode_CulledCellNodes[6];
-extern void* BGSTerrainManager_spLODLandRoot;
+extern NiNode* BGSTerrainManager_spLODLandRoot;
 
 void CullCellNodeFunctor_operator_call(CullCellNodeFunctor* apFunctor, TESObjectCELL* apCell);
 void TESObjectCELL_ForEachReference_MoveMapRefFunctor(TESObjectCELL* apCell, MoveMapRefFunctor* apFunctor);

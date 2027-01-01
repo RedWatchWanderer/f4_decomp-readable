@@ -320,7 +320,8 @@ struct MEM_FREE_DATA { bool bLockedRenderer; bool bPausedIOManager; };   // the 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t cbuffer_1112;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint64_t pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 extern uint8_t BSGraphics_gRenderer[];
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void IOManager_Pause(uint64_t);
@@ -361,7 +362,8 @@ struct MemoryLevelManager_MEM_FREE_DATA {
 extern "C" char BSGraphics_gRenderer[];
 
 // The second registration table pointer.  src: reasoned name
-extern "C" void* pIOManager;
+class IOManager;
+extern "C" IOManager* pIOManager;
 
 extern "C" void BSGraphics_Renderer_Unlock(void* table);
 extern "C" void IOManager_Resume(void* table);

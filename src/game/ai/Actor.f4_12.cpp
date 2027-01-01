@@ -203,7 +203,8 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint8_t FixedStrings_strLimbNodeName;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern void* hkContainerHeapAllocator_s_alloc;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern uint8_t ManualGraphChange;
 

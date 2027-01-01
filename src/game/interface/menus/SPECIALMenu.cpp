@@ -654,7 +654,8 @@ struct TESActorBase {
     void* strFullName;
 };
 struct Event { void* pFullName; bool bCommitted; };
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern __declspec(thread) int etMemContextS;
 TESActorBase* Actor_GetNPC(void*);
 void BGSLocalizedString_SetString(void*, void*);

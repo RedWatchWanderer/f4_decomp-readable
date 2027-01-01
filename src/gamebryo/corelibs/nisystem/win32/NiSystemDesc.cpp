@@ -48,7 +48,8 @@ void NiSystemDesc_InitSystemDesc()
 // @f4 0x141b401b0  gamebryo/corelibs/nisystem/win32/NiSystemDesc.cpp:30
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* NiSystemDesc_ms_pkSystemDesc;
+class NiSystemDesc;
+extern NiSystemDesc* NiSystemDesc_ms_pkSystemDesc;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);

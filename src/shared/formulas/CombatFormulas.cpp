@@ -518,7 +518,8 @@ struct CombatModeState {
 extern CombatModeState* BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern uint32_t BGSEquipIndex_DEFAULT;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 extern BGSObjectInstance BGSObjectInstance_ctor(const EquippedItem* equippedItem);
@@ -593,7 +594,8 @@ struct Handle
 
 struct Source;
 void Actor_GetUnarmedWeapon(Source* source, Handle* out) throw();
-extern void* pDefaultUnarmedWeapon;
+class TESObjectWEAP;
+extern TESObjectWEAP* pDefaultUnarmedWeapon;
 
 Handle GetUnarmedWeapon(Source* apActorForm)
 {

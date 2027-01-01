@@ -69,9 +69,10 @@ extern uint8_t * JobListManager_pPlayerClothJobList;
 extern int64_t JobListManager_pJobListA;
 extern uint32_t numJobsListManagerThreadsC;
 extern uint32_t S38_JobListManager;
-extern uint8_t * appMain;
-extern uint8_t * tes;
-extern uint8_t * pPlayer;
+class Main;
+extern Main* appMain;
+extern TES* tes;
+extern PlayerCharacter* pPlayer;
 
 uint64_t JobListManager_SkyUD(...);
 uint64_t JobListManager_FinishClothStep(...);

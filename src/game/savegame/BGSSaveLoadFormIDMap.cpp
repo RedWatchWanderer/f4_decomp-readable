@@ -595,7 +595,8 @@ struct BGSSaveLoadFormIDMap
     void Load(Stream* stream);
 };
 
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 void BGSSaveLoadFormIDMap_Clear(BGSSaveLoadFormIDMap* self);
 void LoadGameDataFromFileFunction(Stream* stream, void* buffer, uint32_t size);

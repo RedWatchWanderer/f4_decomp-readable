@@ -1715,7 +1715,8 @@ struct MemoryManager;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void* spInputLayer;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* spInputLayer;
 
 int BSInputEnableLayer_DecRef(void* a_block);
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);

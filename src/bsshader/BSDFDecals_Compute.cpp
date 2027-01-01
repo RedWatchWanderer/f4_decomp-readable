@@ -37,7 +37,8 @@ void BSDFDecals_Compute_InitSDM(unsigned __int64 apStream)
 }   // namespace ns_BSDFDecals_Compute_InitSDM
 
 // @f4 0x142860370  bsshader/BSDFDecals_Compute.cpp:35
-extern void* BSDFDecals_Compute_pDFDecalCS;
+class BSComputeShader;
+extern BSComputeShader* BSDFDecals_Compute_pDFDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSDFDecals_Compute_ReloadShaders()
@@ -47,7 +48,8 @@ void BSDFDecals_Compute_ReloadShaders()
 
 // @f4 0x142860390  bsshader/BSDFDecals_Compute.cpp:55
 namespace ns_BSDFDecals_Compute_KillSDM {
-extern void* BSDFDecals_Compute_pDFDecalCS;
+class BSComputeShader;
+extern BSComputeShader* BSDFDecals_Compute_pDFDecalCS;
 void BSComputeShader_FreeComputeShaders(void*);
 
 void BSDFDecals_Compute_KillSDM()

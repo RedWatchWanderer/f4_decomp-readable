@@ -84,7 +84,8 @@ struct RenderStateBlock {
 };
 
 extern __declspec(thread) RenderContext* BSGraphics_pCurContext;
-extern RenderContext* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern BSGraphics::Context* BSGraphics_pDefaultContext;
 
 static inline RenderStateBlock& StateOf(RenderContext* current)
 {
@@ -784,7 +785,7 @@ extern const unsigned char BSSkyShader_vftable_NiRefObject[];
 extern const unsigned char BSSkyShader_vftable_BSReloadShaderI[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void* BSSkyShader_pInstance;
+extern BSSkyShader* BSSkyShader_pInstance;
 
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);

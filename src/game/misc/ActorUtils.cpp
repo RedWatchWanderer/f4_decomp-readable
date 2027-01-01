@@ -359,7 +359,7 @@ public:
     bool CloseEnoughForPlayerToActivate(TESObjectREFR const *) const;
 };
 
-extern uint8_t * pPlayer;
+extern PlayerCharacter* pPlayer;
 
 inline bool bit_26(uint32_t f) { return (f >> 26) & 1; }
 
@@ -702,7 +702,8 @@ bool ActorUtils_HasRepairKits(void* owner);
 
 extern void* KeywordPlayerCanStimpak_pForm;
 extern void* KeywordPlayerCanRepairKit_pForm;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* StimpakObject_pForm;
 extern void* RepairKitObject_pForm;
 

@@ -513,7 +513,8 @@ uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 // @f4 0x140b395a0  game/interface/menus/LevelUpMenu.cpp:489
 namespace ns_LevelUpMenu_SelectPerk {
 // The UI manager singleton and its per-frame byte.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // String constants addressed by their image addresses.  src: the executable's literals
 

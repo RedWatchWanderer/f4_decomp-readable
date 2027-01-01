@@ -509,7 +509,8 @@ void BGSLoadedReferenceCollection_dtor(BGSLoadedReferenceCollection* apThis)
 namespace ns_BGSLoadedReferenceCollection_Destroy {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* pLoadedReferenceCollection;
+class BGSLoadedReferenceCollection;
+extern BGSLoadedReferenceCollection* pLoadedReferenceCollection;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);

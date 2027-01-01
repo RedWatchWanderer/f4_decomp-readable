@@ -1602,7 +1602,8 @@ public:
 }
 }
 
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);

@@ -1254,7 +1254,8 @@ struct Event
 struct PipboyInventoryData;
 
 extern uint32_t hPlayer;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PipboyDataGroup_LockDataGroup(PipboyInventoryData* data);
 void PipboyDataGroup_UnlockDataGroup(PipboyInventoryData* data);
 void PipboyInventoryData_ClearAllItems(PipboyInventoryData* data);
@@ -4013,7 +4014,8 @@ struct Context
     BSScrapArray_BSTTuple_unsigned_int_float* aDamageValuesPerType;
 };
 
-extern "C" GlobalState* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 void* EffectSetting_GetResistanceVariable(EffectSetting* object);
 float EffectItem_GetMagnitude(EffectItem* arg);
@@ -4698,7 +4700,8 @@ extern char MemoryManager_Instance_cbuffer[];                  // the memory man
 extern unsigned int MemoryManager_Instance_uiinitFence;            // its one-time init state
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;         // the shared empty fixed string
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;            // its one-time init guard
-extern unsigned __int64 pPlayer;        // the player reference
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;        // the player reference
 extern BSFixedStringCS PipboyInventoryData_DurationKeySC;         // the duration key
 extern BSFixedStringCS PipboyInventoryData_ShowAsPercentKeySC;         // the show-as-percent key
 extern BSFixedStringCS PipboyInventoryData_ScaleWithDurationKeySC;         // the show-as-duration key
@@ -4915,7 +4918,8 @@ uint32_t PipboyInventoryData_lambda_21694398_operator_call(EffectItem* apItem, u
 
 // @f4 0x140c140a0  game/interface/PipboyInventoryData.cpp:1673
 namespace ns_PipboyInventoryData_lambda_2be16369_operator_call {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 class Str_BSFixedStringCS_dtor
 {
@@ -5124,7 +5128,8 @@ struct ValueList {
     Iter end() const { Iter it; it.p = empty() ? 0 : data + size; return it; }
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern ValueList* HC_ActorValueCausesAlchemyItemRepopulateList_pForm;
 int PlayerCharacter_GetDifficultyLevel(void*) throw();
 

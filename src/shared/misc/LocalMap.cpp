@@ -543,7 +543,7 @@ struct LocalMapRenderer
     void SetupFogOfWar();
 };
 
-extern void* tes_2;
+extern TES* tes_2;
 void* TES_GetSkyCell(void*);
 void** GridCellArray_Get(void*, uint32_t, uint32_t);
 __declspec(noalias) int BuildOverlayFunctor_operator_call(BuildOverlayFunctor*, TESObjectCELL*);
@@ -575,7 +575,7 @@ void LocalMapRenderer::SetupFogOfWar()
     overlay->m_uFlags |= 0x800;
     overlay->m_fBoundRadius = 1.0f;
 
-    TES* tes = (TES*)tes_2;
+    TES* tes = tes_2;
     TESObjectCELL* cell = tes->pInteriorCell;
     bool binterior = cell != 0;
     BuildOverlayFunctor builder;
@@ -1495,7 +1495,8 @@ void* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1
 namespace ns_AccumulateSceneFunctor_ctor {
 struct AccumulateSceneFunctor { LocalMapRenderer* Renderer; bool bAccumulateLand; };   // the members used here
 
-extern uint64_t tes;
+class TES;
+extern TES* tes;
 layout::TESWorldSpace* TES_GetWorldSpace(uint64_t);
 
 uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arRenderer)
@@ -2175,7 +2176,8 @@ namespace ns_BSGraphics_Renderer_AlphaBlendStateSetWriteMode {
 extern "C" __declspec(thread) void* BSGraphics_pCurContext;
 
 // The process-wide fallback object.  src: reasoned name
-extern "C" void* BSGraphics_pDefaultContext;
+namespace BSGraphics { class Context; }
+extern "C" BSGraphics::Context* BSGraphics_pDefaultContext;
 
 // The settings sub-object.  src: reasoned name
 struct BSGraphics_RendererShadowState

@@ -4474,8 +4474,10 @@ namespace ns_SetDebugData {
 extern uint8_t ImageSpaceManager_bEOFEnabled;
 extern uint8_t bdebugSetS;
 extern void* BSShaderManager_St;
-extern void* tes;
-extern void* BGSTerrainManager_spLODLandRoot;
+class TES;
+extern TES* tes;
+class NiNode;
+extern NiNode* BGSTerrainManager_spLODLandRoot;
 extern int BSShaderManager_St_usDebugMode;
 
 void* TES_GetWorldSpace(void* object);
@@ -6168,7 +6170,8 @@ public:
     TESBoundObject* data_pObjectReference;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* ref, void* target, int a, int b, bool flag);
 bool TESObjectREFR_IsMarker(TESObjectREFR* ref);
 void Script_AddPendingDisabledReference(TESObjectREFR* ref, int arg);
@@ -12766,7 +12769,7 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes;
+extern "C" TES* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
@@ -12804,7 +12807,7 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes;
+extern "C" TES* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
@@ -12842,7 +12845,7 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes;
+extern "C" TES* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);

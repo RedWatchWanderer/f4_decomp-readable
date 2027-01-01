@@ -183,7 +183,8 @@ extern float fHeadingMarkerAngleTolerance_uValue_str;
 extern float DEG_TO_RAD_AIProcess_High;
 extern const int *Procedure_Action[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
-extern unsigned __int64 pXMarker;
+class TESObjectSTAT;
+extern TESObjectSTAT* pXMarker;
 extern Actor *pPlayer;
 extern float appTimer_fDelta;
 

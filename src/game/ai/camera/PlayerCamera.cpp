@@ -617,7 +617,8 @@ float PlayerCamera::PlayerCamera_Get3rdPersonCameraEyeHeight() const
 
 // @f4 0x14124a190  game/ai/camera/PlayerCamera.cpp:489
 namespace ns_PlayerCamera_Set1stPerson {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
@@ -2154,7 +2155,8 @@ uint32_t PlayerCamera_SetSpecialCameraRotation(char* self)
 // @f4 0x14124ac10  game/ai/camera/PlayerCamera.cpp:664
 namespace ns_PlayerCamera_StartPlayerDeathCamera {
 extern "C" uint32_t hPlayer;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool PlayerCamera_IsInVATSState();
 extern "C" void PlayerCharacter_StopDialogueCamera(void* self, uint32_t a, uint32_t b);
 extern "C" void PlayerCamera_StartVATSMode(void* self);
@@ -4249,7 +4251,8 @@ void PlayerCamera::UpdateTargetLooking()
 
 // @f4 0x14124d4f0  game/ai/camera/PlayerCamera.cpp:2058
 namespace ns_PlayerCamera_ProcessWeaponDrawnChange {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool Actor_IsOnMount(void* device);
 
@@ -4293,7 +4296,8 @@ void PlayerCamera::ProcessWeaponDrawnChange(bool abDrawn)
 }   // namespace ns_PlayerCamera_ProcessWeaponDrawnChange
 
 // @f4 0x14124d550  game/ai/camera/PlayerCamera.cpp:2070
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void PlayerCharacter_SetBlendingOutFirstPersonRotationOffset(void* manager, unsigned char value);
 
 // src: reasoned name; notifies the manager before updating a changed byte property.
@@ -4503,7 +4507,8 @@ struct PlayerCamera {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool PlayerControls_QAllowChangePOV(void* manager);
 bool Actor_IsOnMount(void* ref);
@@ -4533,7 +4538,8 @@ extern "C" bool Actor_IsOnMount(void* self);
 extern "C" void* Actor_GetMountHandle(void* self, void* out);
 extern "C" void* PlayerCamera_PopState(void* self);
 extern "C" void TESCamera_SetState(void* self, void* arg);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" int hPlayer;
 
 struct PlayerCamera {

@@ -954,7 +954,8 @@ void hkVtableClassRegistry_getClassFromVtable(hkVtableClassRegistry* apArg1, voi
 
 // @f4 0x1415060d0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:61
 namespace ns_hkDefaultBuiltinTypeRegistry_getClassNameRegistry {
-extern void* hkSingleton_hkDefaultClassNameRegistry_s_instance;
+class hkDefaultClassNameRegistry;
+extern hkDefaultClassNameRegistry* hkSingleton_hkDefaultClassNameRegistry_s_instance;
 
 void* hkDefaultBuiltinTypeRegistry_getClassNameRegistry()
 {
@@ -1183,7 +1184,8 @@ int hkArrayBase::getSize() const
 
 // @f4 0x1415063e0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:56
 namespace ns_hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry {
-extern void* hkSingleton_hkTypeInfoRegistry_s_instance;
+class hkTypeInfoRegistry;
+extern hkTypeInfoRegistry* hkSingleton_hkTypeInfoRegistry_s_instance;
 
 void* hkDefaultBuiltinTypeRegistry_getTypeInfoRegistry()
 {
@@ -1276,7 +1278,8 @@ void * Object20::hkTypeInfo_getVtable()
 }
 
 // @f4 0x141506430  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:66
-extern void* hkSingleton_hkVtableClassRegistry_s_instance;
+class hkVtableClassRegistry;
+extern hkVtableClassRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
 
 void* hkDefaultBuiltinTypeRegistry_getVtableClassRegistry()
 {

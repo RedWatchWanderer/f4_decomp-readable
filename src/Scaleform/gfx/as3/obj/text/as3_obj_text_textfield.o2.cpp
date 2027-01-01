@@ -1763,7 +1763,8 @@ namespace ns_Scaleform_GFx_AS3_CSSTextFormatLoader_processSub {
 long strtol_2(const char* str, char** endPtr, int base);
 int strncmp_2(const char* a, const char* b, size_t n);
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 
 struct ASString {

@@ -50,7 +50,7 @@ struct BSDistantTreeShader
 	void** pVtable10;
 };
 
-extern unsigned __int64 BSDistantTreeShader_pInstance;
+extern BSDistantTreeShader* BSDistantTreeShader_pInstance;
 extern void* BSDistantTreeShader_vftable_NiRefObject[];
 extern void* BSDistantTreeShader_vftable_BSReloadShaderI[];
 void BSShader_DeleteShaders();
@@ -303,7 +303,7 @@ struct BSDistantTreeShader {
 extern const void* const BSDistantTreeShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSDistantTreeShader@@6BBSReloadShaderI@@@
 extern const void* const BSDistantTreeShader_vftable_BSReloadShaderI[];
-extern void* BSDistantTreeShader_pInstance;
+extern BSDistantTreeShader* BSDistantTreeShader_pInstance;
 void BSShader_DeleteShaders(void* object);
 void BSShader_dtor(void* object);
 

@@ -2321,7 +2321,8 @@ struct IOTask
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void* IOManager_TryCancelTask(void*, void*, int);
@@ -2378,7 +2379,8 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
 namespace ns_AIProcess_RemoveAllQueuedItems {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void IOManager_TryCancelTask(void* registry, void* object, int flag);
@@ -5049,7 +5051,8 @@ void AIProcess::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Targ
 
 // @f4 0x140e73370  game/ai/AIProcess_MiddleHigh.cpp:3083
 namespace ns_AIProcess_AlignToFurnitureAndAddPostAnimSitSleep {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void Actor_StopInteractingQuick(void* self, uint8_t a, uint8_t b, uint8_t c);
 extern "C" bool AIProcess_SitOrSleep(void* self, void* arg);
@@ -6413,7 +6416,8 @@ struct NiPoint3
     float z;
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueActorKnockExplosion(void* manager, void* a, float x, float y, float z, float w);
 
@@ -12654,7 +12658,8 @@ struct AIProcess
     void AIProcess_EndDeferredKill(bool mode, void* target);
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void Actor_Kill(void* target, void* global, float value, bool a, bool b);
 
@@ -17013,7 +17018,7 @@ public:
   BoundObjectInfo(TESBoundObject *, TESObjectREFR *, bool) throw();
 };
 } // namespace ModelLoader
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSInventoryItem const *TESObjectREFR_GetInventoryItem(TESObjectREFR const *, TESBoundObject const *) throw();
 extern ExtraDataList *BGSInventoryItem_GetExtraDataAt(BGSInventoryItem const *, unsigned) throw();
 extern BGSObjectInstanceExtra *ExtraDataList_GetExtraData(ExtraDataList const *, unsigned char) throw();
@@ -17499,7 +17504,8 @@ uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(lambda_3eca36aa* sel
 
 // @f4 0x140e86550  game/ai/AIProcess_MiddleHigh.cpp:3835
 namespace ns_DoKnockAction {
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* TESActionData_vftable[];
 extern void* BGSActionData_vftable[];

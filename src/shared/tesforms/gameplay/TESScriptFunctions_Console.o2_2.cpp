@@ -6213,7 +6213,8 @@ uint8_t TESWaterSystem_GetWaterEnabled(void* object)
 }
 
 // @f4 0x14054f240  shared/distantterrain/BGSTerrainManager.h:122
-extern void* BGSTerrainManager_spWaterNode;
+class NiNode;
+extern NiNode* BGSTerrainManager_spWaterNode;
 
 // src: PDB 1.10.155 (name); a global accessor. Returns the pointer stored in global 0x145a544c0.
 void* BGSTerrainManager_GetWaterNode()
@@ -7372,7 +7373,8 @@ uint8_t ProcessLists_QRunSchedules(layout::ProcessLists* object)
 }
 
 // @f4 0x14054ff90  game/interface/menus/Console.h:68
-extern void* Console_pScopeQuest;
+class TESQuest;
+extern TESQuest* Console_pScopeQuest;
 
 // src: PDB 1.10.155 (name); a global accessor. Returns the pointer stored in global 0x145adb408.
 void* Console_QScopeQuest()

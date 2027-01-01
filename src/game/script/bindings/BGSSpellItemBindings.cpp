@@ -156,7 +156,8 @@ struct MagicCaster
 };
 
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);

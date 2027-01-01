@@ -875,7 +875,8 @@ bool (*keep)(const BGSMaterialType&, BGSMaterialType&, const BGSCollisionSoundEv
 }   // namespace ns_PlayCollisionSound
 
 // @f4 0x140d1bdc0  game/misc/BGSImpactManager.cpp:219
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 float TESObjectREFR_GetDistanceSqFromPoint(void* source, void* target);
 

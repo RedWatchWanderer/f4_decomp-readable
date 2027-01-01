@@ -274,7 +274,8 @@ struct PathAllocator {
 } // namespace GFx
 } // namespace Scaleform
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // src: PC_PDB_2019 0x1421e35b0
 void Scaleform::GFx::PathAllocator::Clear()

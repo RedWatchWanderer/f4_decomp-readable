@@ -4974,7 +4974,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Clear_Value_HashFunctor(void* entry);
 
@@ -6822,7 +6823,8 @@ public:
     virtual void Free(void* block);
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_HashsetCachedNodeEntry_Clear_Value_HashFunctor(void* entry);
 
@@ -10435,7 +10437,7 @@ struct MemoryHeap {
     virtual void* unk70(void* owner, uint64_t size, uint32_t flags);
 };
 
-extern void* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void compress2_2(void* destination, uint64_t* size, void* source, uint32_t count, int mode);
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Write(Object*, double*, uint32_t);

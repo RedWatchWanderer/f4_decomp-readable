@@ -6131,7 +6131,8 @@ extern const unsigned char SettingT_INISettingCollection_vftable[];
 // the f3PArrowTiltUpAngle INI setting object  // src: PDB 1.10.155
 extern unsigned __int64 f3PArrowTiltUpAngle;
 // SettingT<INISettingCollection>::pCollection  // src: PDB 1.10.155
-extern unsigned __int64 SettingT_INISettingCollection_pCollection;
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 extern void SettingT_INISettingCollection_InitCollection();         // SettingT<INISettingCollection>::InitCollection
 extern void Setting_dtor(void *);   // Setting::~Setting

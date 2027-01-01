@@ -540,7 +540,8 @@ extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, i
 
 // @f4 0x1406647f0  shared/formulas/GamePlayFormulas.cpp:1314
 namespace ns_GamePlayFormulas_CanPickLockGateCheck {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, float* value);
 
@@ -563,7 +564,8 @@ unsigned int GetClampedSlot(unsigned int aeLockLevel, bool abHighEnd)
 // @f4 0x1406648f0  shared/formulas/GamePlayFormulas.cpp:1364
 namespace ns_GamePlayFormulas_CanHackGateCheck {
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id, void* param, float* out);
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" bool GamePlayFormulas_CanHackGateCheck(int aeLockLevel)
 {

@@ -1345,7 +1345,8 @@ void Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_dtor(ExternalIn
 
 // @f4 0x142401980
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_scalar_deleting_dtor {
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Reference-counted traits object; RefCount sits at offset 0x20. // src: PDB 1.10.155
 struct Traits

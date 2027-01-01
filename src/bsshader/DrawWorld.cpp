@@ -100,7 +100,8 @@ extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, layout::Han
 // @f4 0x14284d180  bsshader/DrawWorld.cpp:86
 namespace ns_NVHBAO_QEnabled {
 extern uint8_t NVHBAO_bEnable_uValue_str;
-extern void* NVHBAO_pAOContext;
+class GFSDK_SSAO_Context_D3D11;
+extern GFSDK_SSAO_Context_D3D11* NVHBAO_pAOContext;
 
 bool NVHBAO_QEnabled()
 {
@@ -511,7 +512,8 @@ void LightUpdate()
 namespace ns_DrawWorld_UpdateWater {
 extern bool DrawWorld_bWaterEnable;
 extern void* BSShaderManager_St[];
-extern void* DrawWorld_pDrawWorldGeomListCullProc0;
+class BSGeometryListCullingProcess;
+extern BSGeometryListCullingProcess* DrawWorld_pDrawWorldGeomListCullProc0;
 extern void (*DrawWorld_UpdateWaterFunc)(void* argument);
 
 // When enabled at 0x1438c938b, runs the callback at 0x146723280 with the manager's +0x225 flag set.
@@ -1202,7 +1204,7 @@ extern NiCamera* DrawWorld_sp1stPersonCamera;
 extern DrawWorldSettings* DrawWorld_pShadowSceneNode;
 extern BSShaderAccumulator* DrawWorld_spDrawWorldAccum;
 extern BSShaderAccumulator* DrawWorld_spDraw1stPersonAccum;
-extern void* DrawWorld_pVisCamera;
+extern NiCamera* DrawWorld_pVisCamera;
 extern BSGeometryListCullingProcess* DrawWorld_pDrawWorldGeomListCullProc0;
 extern BSGeometryListCullingProcess* DrawWorld_pDrawWorldGeomListCullProc1;
 extern bool DrawWorld_b1stPersonInWorld;
@@ -3105,7 +3107,7 @@ void DrawWorld_Render_PostUI(void)
 namespace ns_DrawWorld_QWorldAccum {
 class BSShaderAccumulator;
 // A global singleton pointer.
-extern void* DrawWorld_spDrawWorldAccum;
+extern BSShaderAccumulator* DrawWorld_spDrawWorldAccum;
 
 // Returns the singleton stored at DrawWorld_spDrawWorldAccum.
 void* DrawWorld_QWorldAccum()
@@ -3117,7 +3119,7 @@ void* DrawWorld_QWorldAccum()
 // @f4 0x142857730  bsshader/DrawWorld.cpp:4781
 namespace ns_DrawWorld_Q1stPersonAccum {
 class BSShaderAccumulator;
-extern void* DrawWorld_spDraw1stPersonAccum;
+extern BSShaderAccumulator* DrawWorld_spDraw1stPersonAccum;
 
 void* DrawWorld_Q1stPersonAccum()
 {
@@ -3128,7 +3130,7 @@ void* DrawWorld_Q1stPersonAccum()
 // @f4 0x142857740  bsshader/DrawWorld.cpp:4785
 namespace ns_DrawWorld_QGeometryListCullingProcess {
 class BSGeometryListCullingProcess;
-extern void* DrawWorld_pDrawWorldGeomListCullProc0;
+extern BSGeometryListCullingProcess* DrawWorld_pDrawWorldGeomListCullProc0;
 
 void* DrawWorld_QGeometryListCullingProcess()
 {
@@ -3139,7 +3141,7 @@ void* DrawWorld_QGeometryListCullingProcess()
 // @f4 0x142857750  bsshader/DrawWorld.cpp:4789
 namespace ns_DrawWorld_Q1stPersonCamera {
 class NiCamera;
-extern void* DrawWorld_sp1stPersonCamera;
+extern NiCamera* DrawWorld_sp1stPersonCamera;
 
 void* DrawWorld_Q1stPersonCamera()
 {
@@ -3165,7 +3167,7 @@ void DrawWorld_Set1stPersonCameraLocation(const NiPoint3* aLoc)
 // @f4 0x142857790  bsshader/DrawWorld.cpp:4797
 namespace ns_DrawWorld_SetSkyRoot {
 class BSMultiBoundNode;
-extern void* DrawWorld_pSkyRoot;
+extern BSMultiBoundNode* DrawWorld_pSkyRoot;
 
 void DrawWorld_SetSkyRoot(BSMultiBoundNode* apSkyRoot)
 {
@@ -3176,7 +3178,7 @@ void DrawWorld_SetSkyRoot(BSMultiBoundNode* apSkyRoot)
 // @f4 0x1428577a0  bsshader/DrawWorld.cpp:4801
 namespace ns_DrawWorld_SetWeatherRoot {
 class NiNode;
-extern void* DrawWorld_pWeatherRoot;
+extern NiNode* DrawWorld_pWeatherRoot;
 
 void DrawWorld_SetWeatherRoot(NiNode* apWeatherRoot)
 {
@@ -3187,7 +3189,7 @@ void DrawWorld_SetWeatherRoot(NiNode* apWeatherRoot)
 // @f4 0x1428577b0  bsshader/DrawWorld.cpp:4805
 namespace ns_DrawWorld_SetSunQueryGeom {
 class BSTriShape;
-extern void* DrawWorld_pSunQueryGeom;
+extern BSTriShape* DrawWorld_pSunQueryGeom;
 
 void DrawWorld_SetSunQueryGeom(BSTriShape* apGeom)
 {
@@ -3214,7 +3216,7 @@ void DrawWorld_SetPathingDebugZBiasRoot(void* apNode)
 // @f4 0x1428577e0  bsshader/DrawWorld.cpp:4817
 namespace ns_DrawWorld_Set1stPerson {
 class NiAVObject;
-extern void* DrawWorld_p1stPerson;
+extern NiAVObject* DrawWorld_p1stPerson;
 
 void DrawWorld_Set1stPerson(NiAVObject* ap1stPerson)
 {
@@ -3273,7 +3275,7 @@ void DrawWorld_SetScreenSplatterRoot(void* apScreenSplatterRoot)
 // @f4 0x142857850  bsshader/DrawWorld.cpp:4845
 namespace ns_DrawWorld_SetCamera {
 class NiCamera;
-extern void* DrawWorld_pCamera;
+extern NiCamera* DrawWorld_pCamera;
 
 void DrawWorld_SetCamera(NiCamera* apCamera)
 {

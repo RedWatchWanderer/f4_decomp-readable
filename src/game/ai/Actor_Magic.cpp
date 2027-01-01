@@ -404,7 +404,7 @@ extern "C" void BSTEventSource_SpellsLearned_Event_Notify(void* a, const SpellsL
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
 
 extern "C" unsigned int BGSNewVoicePowerEvent_uiIndex;
-extern "C" void* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" char HasSpellVisitor_vftable;
 extern "C" char AddSpellPermanentMagicSuccessCallback;
 extern "C" char BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable;
@@ -1879,7 +1879,7 @@ public:
     ~ScopedInventoryChangeMessageContext() throw();
   };
 };
-extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern const char *sDiscoveredIngredientEffectEating_uValue_str;
 extern unsigned short IngredientItem_iIngredientWortcraftUses_uValue_str;
 extern float IngredientItem_fSkillUseModifier;
@@ -2602,7 +2602,7 @@ public:
   void ResetInsufficientChargeMessage(unsigned char) throw();
 };
 
-extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer;
 
 // src: PC_PDB_2019 0x140e12790
@@ -5068,7 +5068,7 @@ public:
 
 typedef BSPointerHandle<Actor> ActorHandle;
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 class AIProcess {
 public:
@@ -5787,8 +5787,10 @@ void Actor::PostReanimate()
 // @f4 0x140e15820  game/ai/Actor_Magic.cpp:3072
 namespace ns_Actor_SetWeaponMagicDrawn {
 extern void atexit_Actor_SetWeaponMagicDrawn_imagicEquipped();
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
-extern unsigned __int64 TaskQueueInterface_pInstance;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern unsigned char imagicEquipped[];
 extern unsigned S10_Actor_Magic;
 
@@ -7001,7 +7003,8 @@ struct MagicItem
     virtual int GetCastingType();
 };
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 unsigned char MagicItem_IsPermanent(void*);
 unsigned char Actor_GetGhost(void*, void*);
 

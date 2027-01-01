@@ -1227,7 +1227,8 @@ struct TESFurniture {
     BGSKeywordForm source;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool TESCondition_IsTrue_TESObjectREFR(void** slot, void* a, void* b);
 
@@ -1247,7 +1248,8 @@ bool BGSConstructibleObject_CanBeCreatedOnWorkbench(BGSConstructibleObject* self
 
 // @f4 0x1402e8090  shared/tesforms/objects/BGSConstructibleObject.cpp:315
 namespace ns_BGSConstructibleObject_PlayerPassesConditions {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool  TESCondition_IsTrue_TESObjectREFR(void* field, void* a, void* b);
 
 // src: reasoned name

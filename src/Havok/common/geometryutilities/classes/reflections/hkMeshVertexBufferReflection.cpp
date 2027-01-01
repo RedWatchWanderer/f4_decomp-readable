@@ -190,9 +190,10 @@ void init_hkVertexFormatElementClass()
 }
 
 // @f4 0x142aeb250  Havok/common/geometryutilities/classes/reflections/hkMeshVertexBufferReflection.cpp:172
-extern void* hkVertexFormatComponentTypeEnum;
-extern void* hkVertexFormatComponentUsageEnum;
-extern void* hkVertexFormatHintFlagsEnum;
+class hkClassEnum;
+extern hkClassEnum* hkVertexFormatComponentTypeEnum;
+extern hkClassEnum* hkVertexFormatComponentUsageEnum;
+extern hkClassEnum* hkVertexFormatHintFlagsEnum;
 extern void* hkVertexFormat_ElementClass_Members_0_m_enum;
 extern void* hkVertexFormat_ElementClass_Members_2_m_enum;
 extern void* hkVertexFormat_ElementClass_Members_4_m_enum;

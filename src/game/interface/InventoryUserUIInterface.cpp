@@ -2522,7 +2522,8 @@ struct BGSInventoryItem_Stack {
     void* spExtra;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 TESForm* ExtraDataList_GetOwner(void* handle);
 TESForm* TESObjectREFR_GetOwner(TESForm* form);
 bool PlayerCharacter_IsFriendAnOwner(void* player, TESForm* target, uint32_t count);
@@ -3466,7 +3467,8 @@ struct EffectItem
 };
 
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern FixedString BSFixedStringCS_QEmptyString_empty;
 extern uint8_t atexit_BSFixedStringCS_QEmptyString_empty;
@@ -3763,7 +3765,8 @@ struct Scaleform_GFx_Value
 };
 
 extern "C" {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 float EffectItem_GetMagnitude(EffectItem*);
 unsigned char EffectSetting_CheckConditions(void*, void*, void*);
 Object3* ActorValueInfo_QAbbreviation(void*);

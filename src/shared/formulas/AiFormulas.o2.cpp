@@ -306,7 +306,8 @@ namespace ns_AiFormulas_GetSpeechChallangeXP {
 extern float fAVDCharismaXPEasy_uValue_str;
 extern float fAVDCharismaXPMedium_uValue_str;
 extern float fAVDCharismaXPHard_uValue_str;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 class TBO_InstanceData
 {

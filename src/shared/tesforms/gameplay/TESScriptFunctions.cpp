@@ -1101,7 +1101,8 @@ bool Cmd_ShowDialogSubtitles_Execute(const SCRIPT_PARAMETER* apParameters, const
 
 // @f4 0x1404f0c40  shared/tesforms/gameplay/TESScriptFunctions.cpp:1421
 namespace ns_Script_PurgeCellBuffers {
-extern void* tes;
+class TES;
+extern TES* tes;
 
 void TES_PurgeBufferedCells(void* manager, void* const& item);
 
@@ -3472,7 +3473,8 @@ bool Script_ParseParameters(const void* a_paramInfo, const void* a_scriptData, u
 	TESObjectREFR* a_container, void* a_script, void* a_locals, ...);
 void TaskQueueInterface_QueueScriptFunctionCall(void* a_log, uint32_t a_messageID, TESObjectREFR* a_ref, ...);
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern const float RAD_TO_DEG_TESScriptFunctions;
 
 bool Script_ModAngleFunction(const SCRIPT_PARAMETER* apParameters, const void* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
@@ -6603,7 +6605,8 @@ class TESObjectREFR;
 struct SCRIPT_PARAMETER;
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 bool Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, char*);
 void BGSSaveLoadManager_CopySaveGames(void*, bool);
@@ -9194,7 +9197,8 @@ bool Script_GetFactionRank(void* apParameters, void* apCompiledParams, void* apR
 namespace ns_Script_SetFactionRank {
 
 
-extern Actor* pPlayer;                        // the player
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;                        // the player
 
 bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scriptData, uint32_t& opcodeOffset,
     TESObjectREFR* thisObj, TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, ...);
@@ -13736,7 +13740,8 @@ class Script;
 class ScriptLocals;
 class TESObjectREFR;
 struct SCRIPT_PARAMETER;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct ResultData
 {
@@ -14687,7 +14692,8 @@ bool Cmd_SetForceSneak_Execute(const SCRIPT_PARAMETER* apParameters, const char*
 // @f4 0x1404ffd30  shared/tesforms/gameplay/TESScriptFunctions.cpp:10952
 namespace ns_Script_AdvanceLevelFunction {
 // The global settings object.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // Reads the object's current index.  src: reasoned name
 extern "C" unsigned short Actor_GetLevel(void* aObject);
@@ -14972,7 +14978,8 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 
 class ExtraDataList;
 
-extern void* pSaveLoadGame;  // the save/load change tracker
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;  // the save/load change tracker
 
 // The base form class's virtual functions up to slot 14 (vtable offset 0x70); the earlier slots are not used here.
 class TESForm {
@@ -17054,7 +17061,8 @@ bool Script_GetOwnershipFunction(void* apParameters, void* apCompiledParams, TES
 
 // @f4 0x1405019c0  shared/tesforms/gameplay/TESScriptFunctions.cpp:1182
 extern "C" {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 bool Script_ParseParameters(void* a1, void* a2, void* a3, void* a4,
                    void* a5, void* a6, void* a7, void** a8);
@@ -17232,7 +17240,8 @@ bool Script_ParseParameters(void* first, void* second, void* source, TESObjectRE
                    void* sixth, void** result);
 void ExtraDataList_SetOwnership(void* holder, void* result, bool replace);
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 // Runs Script_ParseParameters; on success hands its result (or the default one) to the context's holder and flags the context.
 bool Script_SetActorRefOwnerFunction(void* apParameters, void* apCompiledParams, TESObjectREFR* apRefObject, void* apContainer, void* apScript, void* apScriptLocals,

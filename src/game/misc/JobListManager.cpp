@@ -248,7 +248,8 @@ namespace ns_JobListManager_PlayerCharacterUpdateTimers {
 extern "C" float VATS_GetPlayerUpdateMult(void* self);
 extern "C" void PlayerCharacter_UpdateTimers(void* self, float value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" float appTimer_fDelta;
 
 extern "C" void JobListManager_PlayerCharacterUpdateTimers()
@@ -263,7 +264,8 @@ extern "C" void JobListManager_PlayerCharacterUpdateTimers()
 
 // @f4 0x140cbd0e0  game/misc/JobListManager.cpp:1116
 namespace ns_JobListManager_PlayerCharacterUpdateNearbyMapMarkers {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_UpdateNearbyMapMarkers(void*);
 
 void JobListManager_PlayerCharacterUpdateNearbyMapMarkers()
@@ -440,7 +442,8 @@ void JobListManager_NonActorMagicCaster()
 
 // @f4 0x140cbd430  game/misc/JobListManager.cpp:711
 namespace ns_JobListManager_Trees {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_TreeUpdate(void*);
 
 void JobListManager_Trees()
@@ -460,7 +463,8 @@ struct ContextData {
 };
 static_assert(sizeof(ContextData) == 0x30,
               "reference snapshot layout");
-extern void *pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void *BSTSingletonImplicit_MemoryLevelManager_QInstance();
 extern void MemoryLevelManager_CheckMemoryLevel(void *manager, bool enabled);
 extern bool Workshop_QEnabled();
@@ -513,7 +517,8 @@ extern "C" void** JobListManager_pJobListA;
 extern "C" uint32_t JobListManager_ActorProcessJobListIndex;
 extern "C" uint32_t JobListManager_DynamicJobListIndex;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Projectile;
-extern "C" void* tes;
+class TES;
+extern "C" TES* tes;
 
 extern "C" void JobListManager_UIJob();
 extern "C" void JobListManager_AsyncCollisionQuery();
@@ -544,7 +549,8 @@ void JobListManager_TESAnimations(void)
 
 // @f4 0x140cbd5b0  game/misc/JobListManager.cpp:779
 namespace ns_JobListManager_AnimsAndEffects {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateAnimationsAndEffects(void*);
 
 void JobListManager_AnimsAndEffects()
@@ -610,7 +616,8 @@ void JobListManager_FootIKReset()
 
 // @f4 0x140cbd670  game/misc/JobListManager.cpp:823
 namespace ns_JobListManager_SkyUD {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateSky(void*);
 
 void JobListManager_SkyUD()
@@ -621,7 +628,8 @@ void JobListManager_SkyUD()
 
 // @f4 0x140cbd690  game/misc/JobListManager.cpp:828
 namespace ns_JobListManager_PollControls {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_PollControls(void*);
 
 void JobListManager_PollControls()
@@ -631,7 +639,8 @@ void JobListManager_PollControls()
 }   // namespace ns_JobListManager_PollControls
 
 // @f4 0x140cbd6b0  game/misc/JobListManager.cpp:833
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdatePlayer(void*);
 
 void JobListManager_UpdatePlayer()
@@ -642,7 +651,8 @@ void JobListManager_UpdatePlayer()
 // @f4 0x140cbd6d0  game/misc/JobListManager.cpp:840
 namespace ns_JobListManager_Detection {
 extern void* BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager;
-extern void* pDetectionManager;
+class DetectionManager;
+extern DetectionManager* pDetectionManager;
 void AttractionObjectLOSManager_ProcessAttractionObjectLOSQueue(void*);
 void DetectionManager_RunDetection(void*);
 
@@ -782,7 +792,8 @@ void JobListManager_RunDeferredHavokPhysicsCommands(void)
 }   // namespace ns_JobListManager_RunDeferredHavokPhysicsCommands
 
 // @f4 0x140cbd830  game/misc/JobListManager.cpp:949
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateIOManager(void*);
 void Main_OnIdle_UpdateMessageBox(void*);
 
@@ -923,7 +934,8 @@ void JobListManager_ApplyActorFootIKResults()
 
 // @f4 0x140cbd9e0  game/misc/JobListManager.cpp:1003
 namespace ns_JobListManager_MiddleHighProcessLists {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateProcessLists(void*);
 
 void JobListManager_MiddleHighProcessLists()
@@ -1348,7 +1360,8 @@ void* JobListManager_ScriptClear()
 }   // namespace ns_JobListManager_ScriptClear
 
 // @f4 0x140cbded0  game/misc/JobListManager.cpp:1196
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_PostSwapProcess(void*);
 
 void JobListManager_PostSwap()
@@ -1358,8 +1371,10 @@ void JobListManager_PostSwap()
 
 // @f4 0x140cbdef0  game/misc/JobListManager.cpp:1202
 namespace ns_JobListManager_NonRendersafeAI {
-extern void* appMain;
-extern void* tes;
+class Main;
+extern Main* appMain;
+class TES;
+extern TES* tes;
 void TES_RunReferenceMovement(void*);
 void Main_UpdateNonRenderSafeAITasks(void*);
 
@@ -1420,7 +1435,8 @@ bool JobListManager_PlayerClothFilter(uint64_t apTransformSet)
 }   // namespace ns_JobListManager_PlayerClothFilter
 
 // @f4 0x140cbdfa0  game/misc/JobListManager.cpp:1245
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 
 

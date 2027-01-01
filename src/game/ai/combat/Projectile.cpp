@@ -1016,7 +1016,8 @@ struct Projectile
 };
 
 extern Mgr* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 bool TESDataHandler_IsFormIDCreated(Mgr* mgr, uint32_t id);
 bool TESObjectREFR_GetRefPersists(Projectile* obj);
@@ -5064,7 +5065,8 @@ struct NiUpdateData
 };
 
 extern GlobalSettings* pSaveLoadGame;
-extern void* tes;
+class TES;
+extern TES* tes;
 extern float fCellAppTime;
 extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
@@ -5504,7 +5506,7 @@ public:
 };
 
 extern const unsigned char TESObjectWEAP_ucDefaultNumProjectiles;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TESAmmo* AmmoJunkJet_DO_pForm;
 
 class bhkNPCollisionObject;
@@ -5934,9 +5936,11 @@ extern "C" bool TES_IsCellLoaded(void* pManager, void* pObject, bool bFlag);
 extern "C" void TaskQueueInterface_QueueProjectile3DLoaded(void* pManager, void* pObject);
 
 // The sound manager.  src: data in the executable
-extern "C" void* tes;
+class TES;
+extern "C" TES* tes;
 // The sound starter.  src: data in the executable
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // The object that owns the sound state.  src: reasoned name
 class TESObjectCELL;

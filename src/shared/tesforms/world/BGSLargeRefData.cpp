@@ -2496,7 +2496,8 @@ struct State {
     bool bAttached;
 };
 
-extern "C" void* tes;
+class TES;
+extern "C" TES* tes;
 
 bool TES_IsCellLoaded(void* manager, Form* form, bool flag);
 bool TES_IsCellInLoadedArea(void* manager, Form* form, bool flag);
@@ -2870,7 +2871,8 @@ void BSTScatterTableHeapAllocator_Deallocate_QueuedPromoteLargeReferencesTask(vo
 }
 
 // @f4 0x140377b40  shared/tesforms/world/BGSLargeRefData.cpp:64
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 void QueuedPromoteReferencesTask_Finish(void*);
 void IOManager_AddPostProcessTask(void*, void*);
 
@@ -3520,7 +3522,8 @@ struct Object6
     unsigned char m258;
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 void* TESObjectCELL_GetWorldSpace(void*);
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* ExtraDataList_AddLargeRefOwnerCell(void*, void*);

@@ -438,7 +438,8 @@ extern bool BSWaterShader_bUnderWater;
 extern uint8_t BSShaderManager_St_bInterior;
 extern uint8_t BSShaderManager_St_ScreenSpaceReflectionsEnabled;
 extern void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
-extern void* BSWaterShader_pInstance;
+class BSWaterShader;
+extern BSWaterShader* BSWaterShader_pInstance;
 
 RenderPassArray* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderProperty* self, void* geometry, int renderMode, BSShaderAccumulator* accumulator);
 uint64_t BSGeometry_GetVertexDesc(void* geometry);
@@ -654,7 +655,8 @@ BSShaderProperty_RenderPassArray* GetDepthPasses(BSWaterShaderProperty* property
 // @f4 0x1428320f0  bsshader/shaders/BSWaterShaderProperty.cpp:550
 namespace ns_BSWaterShaderProperty_GetRenderPasses_LocalMap {
 extern char BSWaterShaderProperty_bEnabled;
-extern void* BSWaterShader_pInstance;
+class BSWaterShader;
+extern BSWaterShader* BSWaterShader_pInstance;
 
 
 
@@ -877,7 +879,8 @@ struct BSWaterShaderProperty
     RenderPassArray* GetSimpleRenderPassArray(BSGeometry* geometry, int renderMode, void* accumulator);
 };
 
-extern void* BSWaterShader_pInstance;
+class BSWaterShader;
+extern BSWaterShader* BSWaterShader_pInstance;
 
 void BSShaderProperty_RenderPassArray_Clear(RenderPassArray* list);
 BSRenderPass* BSShaderProperty_RenderPassArray_Add(RenderPassArray* list, void* shader, BSWaterShaderProperty* property, BSGeometry* geometry,

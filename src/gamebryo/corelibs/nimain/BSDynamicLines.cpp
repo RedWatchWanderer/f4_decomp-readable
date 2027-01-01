@@ -114,7 +114,7 @@ struct IRendererResourceManager
     void** vtable;
 };
 
-extern unsigned __int64 IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 void* NiMalloc(uint64_t size); // src: PDB 1.10.155 -- _NiMalloc
 void NiFree(void* ptr); // src: PDB 1.10.155 -- _NiAlignedFree
@@ -145,12 +145,12 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
     read = ((::NiBinaryStream *)stream)->DoRead(data, size);
     stream->m_uiAbsoluteCurrentPos += read;
 
-    IRendererResourceManager* manager = (IRendererResourceManager*)IRendererResourceManager_pInstance;
+    IRendererResourceManager* manager = IRendererResourceManager_pInstance;
     void** vtable = manager->vtable;
     uint32_t vertexCount = usVertexCount * 2;
     uint32_t lineCount = usLineCount;
     uint64_t desc = BSGeometry::GetVertexDesc();
-    void* result = ((CreateLineShapeFn)vtable[20])((IRendererResourceManager*)IRendererResourceManager_pInstance, kStream, desc, lineCount, vertexCount);
+    void* result = ((CreateLineShapeFn)vtable[20])(IRendererResourceManager_pInstance, kStream, desc, lineCount, vertexCount);
     BSGeometry_SetRendererData(this, result);
 }
 }   // namespace ns_BSDynamicLines_LoadBinary
@@ -554,7 +554,8 @@ void init_BSDynamicLines_ms_RTTI()
 // @f4 0x142976d50  gamebryo/corelibs/nimain/BSDynamicLines.cpp:52
 namespace ns_BSDynamicLines_dtor {
 extern "C" void* BSDynamicLines_vftable;
-extern "C" void* IRendererResourceManager_pInstance;
+class IRendererResourceManager;
+extern "C" IRendererResourceManager* IRendererResourceManager_pInstance;
 extern "C" void NiFree_NiMemoryDefines(void* p);
 extern "C" void BSGeometry_SetRendererData(void* self, void* p);
 extern "C" void BSLines_dtor(void* self);

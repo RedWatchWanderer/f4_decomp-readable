@@ -469,7 +469,8 @@ extern "C" void StartMenuBase_HandleEvent(void* self, CreationClubMenu_HandleEve
 }
 
 // @f4 0x140bbd0e0  game/interface/menus/StartMenuBase.cpp:689
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_RequestQuitGame(void*);
 
 void StartMenuBase_QuitToDesktop()

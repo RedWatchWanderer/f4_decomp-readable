@@ -8,7 +8,8 @@
 // vftables of nsInventory3DManager::WorkshopMenuItemLoadTask (PostFlushNotify and QueuedFile bases)
 extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_BSResource;
 extern uint64_t nsInventory3DManager_WorkshopMenuItemLoadTask_vftable_QueuedFile;
-extern uint64_t pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float fWorkshopFadeOut3DAlpha_uValue_str;
 
 

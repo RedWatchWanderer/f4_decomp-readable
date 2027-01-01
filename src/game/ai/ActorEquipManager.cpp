@@ -1842,7 +1842,8 @@ VisitResult AllItemsPassFunctor::ActorEquipManager_lambda_7324d07e_operator_call
 
 // @f4 0x140e1e060  game/ai/ActorEquipManager.cpp:789
 namespace ns_ActorEquipManager_lambda_1b1d7206_operator_call {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_AddLastOneHandItem(void*);
 
 int ActorEquipManager_lambda_1b1d7206_operator_call()
@@ -1854,7 +1855,8 @@ int ActorEquipManager_lambda_1b1d7206_operator_call()
 
 // @f4 0x140e1e080  game/ai/ActorEquipManager.cpp:789
 namespace ns_ActorEquipManager_lambda_1b1d7206_helper_func_cdecl {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_AddLastOneHandItem(void*, void*);
 
 int ActorEquipManager_lambda_1b1d7206_helper_func_cdecl(void* arEquippedItem)
@@ -2101,7 +2103,8 @@ int Closure::ActorEquipManager_lambda_910ab8cb_operator_call(EquippedItem* arEqu
 }   // namespace ns_ActorEquipManager_lambda_910ab8cb_operator_call
 
 // @f4 0x140e1e270  game/ai/ActorEquipManager.cpp:789
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_AddLastOneHandItem(void*);
 
 int ActorEquipManager_lambda_59e4fc32_operator_call()
@@ -2112,7 +2115,8 @@ int ActorEquipManager_lambda_59e4fc32_operator_call()
 
 // @f4 0x140e1e290  game/ai/ActorEquipManager.cpp:789
 namespace ns_ActorEquipManager_lambda_59e4fc32_helper_func_cdecl {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_AddLastOneHandItem(void*, void*);
 
 int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* arEquippedItem)

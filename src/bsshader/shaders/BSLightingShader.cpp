@@ -109,7 +109,7 @@ struct BSLightingShader
 	Member128_Object k128;
 };
 
-extern unsigned __int64 BSLightingShader_pInstance;
+extern BSLightingShader* BSLightingShader_pInstance;
 extern void* BSLightingShader_vftable_NiRefObject[];
 extern void* BSLightingShader_vftable_BSReloadShaderI[];
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void*);
@@ -2243,7 +2243,7 @@ struct BSLightingShader {
 extern const void* const BSLightingShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSLightingShader@@6BBSReloadShaderI@@@
 extern const void* const BSLightingShader_vftable_BSReloadShaderI[];
-extern void* BSLightingShader_pInstance;
+extern BSLightingShader* BSLightingShader_pInstance;
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void* object);
 void BSShader_dtor(void* object);
 

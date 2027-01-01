@@ -1049,7 +1049,7 @@ struct CasterPtr {
 };
 
 void TESObjectREFR_Events_SendSpellCast(const CasterPtr&, uint32_t) throw();
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 // src: RTTI
 class MagicCaster {
@@ -1442,7 +1442,7 @@ void ActorMagicCaster::AdjustLight(NiPoint3 const& arAdjustPos)
 
 // @f4 0x140c53a50  game/magic/ActorMagicCaster.cpp:568
 namespace ns_ActorMagicCaster_AttachEnchantmentVisuals {
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern unsigned int BGSEquipIndex_DEFAULT;
 
 struct Actor;
@@ -1796,9 +1796,11 @@ struct ActorMagicCaster
 };
 
 extern "C" {
-extern unsigned __int64 TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern unsigned __int64 TaskQueueInterface_pInstance;
-extern unsigned __int64 pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 void BGSAttachTechniques_DetachItem(AttachTechniqueInput* input);
 void ActorMagicCaster_DetachEnchantmentVisuals(ActorMagicCaster* self);

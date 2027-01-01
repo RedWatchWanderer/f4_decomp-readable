@@ -424,7 +424,8 @@ void ContainerMenu::ContainerMenu_RemoveTempItems()
 
 // @f4 0x141265e70  game/interface/menus/ContainerMenu.cpp:1429
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* TESObjectREFR_GetHandle(void* source, void* scratch);
 int InventoryUserUIInterfaceEntry_GetEquipState(InventoryUserUIInterfaceEntry* item, void* owner, uint8_t flag);
 

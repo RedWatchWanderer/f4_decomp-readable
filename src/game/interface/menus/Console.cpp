@@ -210,7 +210,7 @@ void Console_SetTargetREFR(const layout::BSPointerHandle_TESObjectREFR* commandI
 // @f4 0x14125bc80  game/interface/menus/Console.cpp:1708
 
 class TESQuest;
-extern void* Console_pScopeQuest;
+extern TESQuest* Console_pScopeQuest;
 
 void Console::SetScopeQuest(TESQuest* apQuest)
 {

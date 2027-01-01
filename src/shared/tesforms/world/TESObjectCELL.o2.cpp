@@ -12086,7 +12086,8 @@ void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext(v
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_GetNext
 
 // @f4 0x1403db210  shared/tesforms/world/BGSEncounterZone.h:141
-extern void* BGSEncounterZone_pNoZone;
+class BGSEncounterZone;
+extern BGSEncounterZone* BGSEncounterZone_pNoZone;
 
 void* BGSEncounterZone_GetNoZone()
 {

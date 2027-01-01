@@ -93,7 +93,7 @@ public:
     BSTArrayIterator<T> end() const { return BSTArrayIterator<T>(!size ? 0 : static_cast<T*>(this->data) + size); }
 };
 
-extern void* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
+extern BSLensFlareRenderData* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 extern unsigned NumLensFlareLights;
 extern unsigned SunFrameCount;
 extern unsigned SunLastFrame;

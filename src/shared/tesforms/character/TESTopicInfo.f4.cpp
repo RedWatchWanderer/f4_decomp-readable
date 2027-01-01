@@ -184,7 +184,8 @@ public:
     TESResponse* m_ListResponses;    // +0x48
 };
 
-extern void* TESTopic_pLastTopic;
+class TESTopic;
+extern TESTopic* TESTopic_pLastTopic;
 extern TextTable AllPromptMap_at_8;
 extern VoiceTable AllOverrideFilenameMap_at_8;
 extern const uint16_t TESQuestStage_usInvalidStageIndexC;

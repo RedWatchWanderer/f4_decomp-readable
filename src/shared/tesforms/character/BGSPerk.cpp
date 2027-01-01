@@ -2183,7 +2183,8 @@ void BGSPerk::RemovePerkEntry(BGSPerkEntry* apPerkEntry)
 
 // @f4 0x140570ea0  shared/tesforms/character/BGSPerk.cpp:1181
 namespace ns_BGSPerk_GetIsPlayable {
-extern uint64_t pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 uint64_t TESConditionItem_IsTrue_TESObjectREFR(uint64_t, uint64_t, uint64_t);
 
 // The callers read the result from al. The original compiler left it there by itself; Clang has to be told.

@@ -999,8 +999,10 @@ extern unsigned char BSTEventSink_BSAnimationGraphEvent_vftable[];
 extern unsigned char SummonPlacementEffect_vftable_ReferenceEffect[];
 extern unsigned char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder[];
 extern unsigned char SummonPlacementEffect_vftable_BSTEventSink[];
-extern void* TaskQueueInterface_pInstance;
-extern void* pIOManager;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
+class IOManager;
+extern IOManager* pIOManager;
 void* IAnimationGraphManagerHolder_ClearAnimationGraphManager(Object2*);
 void* SimpleAnimationGraphManagerHolder_dtor(void*);
 void ReferenceEffect_dtor(void*);
@@ -1980,7 +1982,8 @@ struct NiUpdateData {
 void NiAVObject_Update(NiAVObject* object, NiUpdateData& data);
 void TaskQueueInterface_QueueNodeAttach(void* manager, NiAVObject* object, void* target, bool first, bool second);
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct NodeOwner;
 

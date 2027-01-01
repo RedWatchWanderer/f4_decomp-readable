@@ -527,7 +527,8 @@ void TESObjectREFR_PreModelLoaderQueueing()
 
 // @f4 0x1403ebd10  shared/tesforms/world/TESObjectREFR.cpp:799
 namespace ns_TESObjectREFR_InitializeData {
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
 struct LOADED_REF_DATA {
@@ -636,7 +637,8 @@ public:
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TES *tes;
-extern void *pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
 extern __declspec(thread) bool TESDataHandler_bHotLoading;
 struct OBJ_REFR {
@@ -5512,7 +5514,8 @@ extern "C" void TESObjectREFR_SetHasTemp3D(void* rcx, uint8_t abVal)
 namespace ns_TESObjectREFR_IsCellLoaded {
 // name: callers: inventory item / fire weapon natives
 
-extern void* tes;
+class TES;
+extern TES* tes;
 
 bool TES_IsCellLoaded(void* manager, void* object, bool flag);
 
@@ -8618,7 +8621,8 @@ void TESObjectREFR::ShowDefaultOffAddonLights(NiNode *apNode, bool abShow, bool 
 
 // @f4 0x1403f6b30  shared/tesforms/world/TESObjectREFR.cpp:2477
 namespace ns_TESObjectREFR_GetOriginalOpenByDefaultState {
-extern "C" void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern "C" BGSSaveLoadGame* pSaveLoadGame;
 extern "C" bool BGSSaveLoadGame_GetChange(void* a, void* b, uint32_t c);
 extern "C" bool ExtraDataList_GetAction(void* self, uint32_t flags);
 
@@ -11671,7 +11675,8 @@ struct Sub;
 bool BGSSaveLoadGame_GetChange(void* table, void* obj, uint32_t mask);
 bool ExtraDataList_GetAction(void* p, int id);
 void ExtraDataList_SetAction(void* p, int id);
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class ExtraDataList;
 class TESObjectREFR {
@@ -11717,7 +11722,8 @@ void TESObjectREFR::TESObjectREFR_SetAction(int type)
 
 // @f4 0x1403f9230  shared/tesforms/world/TESObjectREFR.cpp:10149
 namespace ns_TESObjectREFR_ClearAction {
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 class ExtraDataList;
 struct TESObjectREFR
@@ -16462,7 +16468,8 @@ bool TESObjectREFR_InvalidatesPreCalcDataForCell_Form::TESObjectREFR_Invalidates
 // @f4 0x140402270  shared/tesforms/world/TESObjectREFR.cpp:12147
 namespace ns_TESObjectREFR_QuickRelease_MagicUtilities {
 class TESObjectREFR;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueQuickRelease(void*, void*, void*);
 
 void TESObjectREFR_QuickRelease_MagicUtilities(TESObjectREFR* apArg1, void* arParams)
@@ -16472,7 +16479,8 @@ void TESObjectREFR_QuickRelease_MagicUtilities(TESObjectREFR* apArg1, void* arPa
 }   // namespace ns_TESObjectREFR_QuickRelease_MagicUtilities
 
 // @f4 0x140402290  shared/tesforms/world/TESObjectREFR.cpp:12158
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueQuickRelease(void* self, void* a, void* b);
 
 extern "C" void TESObjectREFR_QuickRelease_MagicItem(void* a, void* apSpell, void* apTarget, void* apSource)
@@ -18280,7 +18288,8 @@ namespace ns_TESObjectREFR_ShouldBackgroundClone {
 
 class TESObjectCELL;
 
-extern void* tes;
+class TES;
+extern TES* tes;
 bool TES_IsCellLoaded(void* owner, TESObjectCELL* cell, bool value);
 
 // src: RTTI (TESObjectREFR), parentCell after CommonLibF4 TESObjectREFRs.h
@@ -19418,7 +19427,8 @@ OwnerData* TESObjectREFR_FindReferenceFor3D(SceneNode* apAVObjectIn) {
 namespace ns_TESObjectREFR_ShouldAttachLightsFor3D {
 extern "C" void* TESObjectREFR_FindReferenceFor3D();
 extern "C" bool TES_IsCellLoaded(void* a, void* b, bool c);
-extern "C" void* tes;
+class TES;
+extern "C" TES* tes;
 
 struct Cls {
     uint8_t unk00[0x20];

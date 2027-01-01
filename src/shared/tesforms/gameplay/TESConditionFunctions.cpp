@@ -2398,7 +2398,8 @@ bool Cmd_SameSex_Eval(ConditionCheckParams& arData, void* apParam1, void* apPara
 
 // @f4 0x1404c88d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1181
 namespace ns_Script_SameFactionAsPCConditionFunction {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void Script_SameFactionConditionFunction(void*, void*, int);
 
 void Script_SameFactionAsPCConditionFunction(void* arData)
@@ -2409,7 +2410,8 @@ void Script_SameFactionAsPCConditionFunction(void* arData)
 
 // @f4 0x1404c88f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1198
 namespace ns_Script_SameRaceAsPCConditionFunction {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void Script_SameRaceConditionFunction(void*, void*, int);
 
 void Script_SameRaceAsPCConditionFunction(void* arData)
@@ -2420,7 +2422,8 @@ void Script_SameRaceAsPCConditionFunction(void* arData)
 
 // @f4 0x1404c8910  shared/tesforms/gameplay/TESConditionFunctions.cpp:1215
 namespace ns_Script_SameSexAsPCConditionFunction {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void Script_SameSexConditionFunction(void*, void*, int);
 
 void Script_SameSexAsPCConditionFunction(void* arData)
@@ -8583,7 +8586,8 @@ extern "C" __declspec(thread) unsigned char Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The player state object.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // Logs a formatted message.  src: reasoned name
 extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
@@ -11167,7 +11171,8 @@ bool Script_GetTimeDeadConditionFunction(ConditionCheckParams& arData, void* apP
 // @f4 0x1404cfcc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5944
 namespace ns_Script_GetLastPlayerActionConditionFunction {
 // The global settings object.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // Reads the current level.  src: reasoned name
 extern "C" int PlayerCharacter_GetRecentAction(void* aSettings);
@@ -18045,7 +18050,8 @@ struct ConditionCheckParams {
     TESForm* pActionRef;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 TESForm* Actor_GetCrimeTrackingFaction(TESForm* reference);
@@ -18086,7 +18092,8 @@ struct Target;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 Target* Actor_GetCrimeTrackingFaction(TESObjectREFR* object, ConditionCheckParams* subject);
 uint32_t PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(void* manager, Target* target);
@@ -20965,7 +20972,8 @@ bool GetCommandDistance(ConditionSubject* arData, void* apParam1, void* apParam2
 
 // @f4 0x1404d8970  shared/tesforms/gameplay/TESConditionFunctions.cpp:12840
 namespace ns_Script_GetTypeofCommandPerformConditionFunction {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
@@ -23004,13 +23012,17 @@ bool Cmd_IsInRobotWorkbench_Eval(ConditionCheckParams& arData, void* apParam1, v
 namespace ns_Script_ClearCachedValues {
 extern int fInFaction;
 extern int fIsPlayableRace;
-extern void* pFaction;
-extern void* pInFactionRef;
-extern void* pOPTidobj;
-extern void* pOPTidref;
-extern void* pOPTvoice;
-extern void* pOPTvoiceref;
-extern void* pIsPlayableRaceRef;
+class TESFaction;
+extern TESFaction* pFaction;
+class TESObjectREFR;
+extern TESObjectREFR* pInFactionRef;
+class TESBoundObject;
+extern TESBoundObject* pOPTidobj;
+extern TESObjectREFR* pOPTidref;
+class BGSVoiceType;
+extern BGSVoiceType* pOPTvoice;
+extern TESObjectREFR* pOPTvoiceref;
+extern TESObjectREFR* pIsPlayableRaceRef;
 
 int Script_ClearCachedValues()
 {

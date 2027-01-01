@@ -8214,7 +8214,8 @@ struct AIProcess
 extern PlayerCharacter* pPlayer;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 void BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(void*, void*);
 void BipedAnim_dtor(void*);
 void BipedAnim_RemoveAllParts(void*);
@@ -10269,8 +10270,10 @@ struct Object2
 
 extern "C"
 {
-    extern void* pPlayer;
-    extern void* TESObjectREFR_pPlayerRefr;
+    class PlayerCharacter;
+    extern PlayerCharacter* pPlayer;
+    class TESObjectREFR;
+    extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
     void Actor_UnloadRaceData(Actor*);
     void Actor_CastPermanentMagic(Actor*, bool, bool);
     void Actor_UpdateMagic(Actor*, float);
@@ -19662,7 +19665,8 @@ void GrandTheftHorse_NotifyOfHorseTheft()
 
 // @f4 0x140dc6520  game/ai/Actor.cpp:1231
 namespace ns_Actor_lambda_8f1e6343_operator_call {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct Source {
     uint8_t pad[0x1c8];

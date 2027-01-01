@@ -1460,7 +1460,8 @@ struct TESObjectREFR
     ExtraDataList* spExtraList;         // 0x100
 };
 
-extern "C" unsigned __int64 pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 extern "C" bool TESObjectREFR_IsFurniture(TESObjectREFR* apRef) throw();
 extern "C" int BGSOpenCloseForm_GetOpenState(TESObjectREFR* apRef) throw();
@@ -3669,7 +3670,8 @@ unsigned char HUDQuickContainerDataModel_lambda_f3285d06_operator_call(Object* a
 
 // @f4 0x140a94f20  game/interface/hud/HUDQuickContainerDataModel.cpp:969
 namespace ns_HUDQuickContainerDataModel_lambda_fe182d9d_operator_call {
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 extern "C" void* BSTCachedCalculation_lambda_511d3e05_operator_call(void* value) throw();
 extern "C" void* PowerArmor_GetFurnitureKeyword() throw();

@@ -344,7 +344,8 @@ struct PlayerControls
     int ProcessEvent(const ToggleRunHandler& arEvent, void* source);
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -1694,7 +1695,8 @@ void SpellAttack_NotifyOfSpellAttack(MagicItem* apSpell)
 
 // @f4 0x140f461b0  game/ai/movement/PlayerControls.cpp:1162
 namespace ns_PlayerControls_lambda_165fdcca_operator_call {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
 struct EquippedWeapon {
@@ -1721,7 +1723,8 @@ extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, Equipped
 
 // @f4 0x140f46200  game/ai/movement/PlayerControls.cpp:1162
 namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
 struct EquippedWeapon {
@@ -2012,7 +2015,8 @@ __int64 PlayerControls_lambda_47f80438_operator_call(EquippedItem* arEquippedIte
 
 // @f4 0x140f46a30  game/ai/AIProcess.h:1453
 namespace ns_PlayerControls_lambda_e75f3b23_operator_call {
-extern "C" unsigned __int64 pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 
 extern "C" bool Actor_IsAttacking(void* apActor, BGSEquipIndex aEquipIndex);  // Actor::IsAttacking  // src: PDB 1.10.155
@@ -4846,7 +4850,8 @@ void AttackBlockHandler::HandlePowerAttacks(float afHeldSecs)
 namespace ns_AttackBlockHandler_IsPlayerThrowingWeapon {
 // src: PC_PDB_2019 0x140f4b390
 
-extern unsigned __int64 pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct EquippedItems;
 

@@ -708,7 +708,8 @@ void TESAudio_ClearAcousticSpace(BGSAcousticSpace* apSpace)
 namespace ns_TESAudio_QCurrentAcousticSpace {
 extern long SpaceLock;
 extern long SpaceLock_uiLockCount;
-extern void* pCurrentSpace;
+class BGSAcousticSpace;
+extern BGSAcousticSpace* pCurrentSpace;
 
 void BSSpinLock_Lock(long*, int);
 
@@ -1651,7 +1652,8 @@ void TESAudio_StopPlayerHeartbeatSound()
 namespace ns_TESAudio_SaveGame {
 class BGSSaveGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
-extern void* pNoActivationSound;
+class BGSSoundDescriptorForm;
+extern BGSSoundDescriptorForm* pNoActivationSound;
 
 void TESAudio_ScriptedMusicState_SaveGame(void*, void*);
 void TESAudio_SnapshotSaveGame(void*);
@@ -5320,7 +5322,8 @@ struct Packet
 };
 
 extern char NonHighlightSpeech;
-extern void* NonDialogSubCategory_pNonDialogVoiceCategory;
+class BSISoundCategory;
+extern BSISoundCategory* NonDialogSubCategory_pNonDialogVoiceCategory;
 
 void BSSoundCategoryHandle_ctor(Packet* packet, const void* source);
 void BSSoundCategoryHandle_FadeTo(Packet* packet, bool flag, uint16_t a, uint16_t b);

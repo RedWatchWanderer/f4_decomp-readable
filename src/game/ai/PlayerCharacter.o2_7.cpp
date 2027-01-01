@@ -35,8 +35,10 @@ public:
 
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint64_t pXMarkerHeading;
-extern uint8_t * pPlayer;
+class TESObjectSTAT;
+extern TESObjectSTAT* pXMarkerHeading;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 uint8_t * BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint8_t *, uint8_t *);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint8_t *, uint8_t *);
 

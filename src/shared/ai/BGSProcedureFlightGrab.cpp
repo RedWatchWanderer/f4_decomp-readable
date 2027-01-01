@@ -426,7 +426,8 @@ struct NiPoint3
 };
 
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* TESObjectREFR_SetLocationOnReference(void*, void*);
 void* TESObjectREFR_MoveRefToNewSpace(void*, void*, void*);

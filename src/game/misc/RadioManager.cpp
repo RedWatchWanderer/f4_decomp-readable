@@ -304,7 +304,8 @@ struct RadioManager_PipboyRadioTuningEvent
 
 extern __declspec(thread) int etMemContextS;
 extern unsigned char PipboyRadioTuningEventSource[];
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* TESObjectREFR_GetHandle(void*, void*);
 void* RadioManager_SetReceiverFrequency(void*, float);
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_Notify(void*, void*);
@@ -2879,7 +2880,8 @@ extern unsigned char ReceiverMap_at_8[];
 extern unsigned char RadioStateLock[];
 extern unsigned char ReceiverDataCache[];
 extern void* ReceiverMap_pTable;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESObjectREFR_GetHandle(void*, void*);
 void* BGSAudio_QPipboyMusicOutputModel(int);
 unsigned char BSTScatterTableKernel_SetAt_RadioManager_2(void*, void*, int, void*, void*, void*);

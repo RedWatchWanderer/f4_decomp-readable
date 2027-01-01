@@ -104,10 +104,13 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSGraphics_gState[];
 extern unsigned char BSShaderManager_bInitialized;
 extern bool BSShaderManager_pspShader[];
-extern void* BSShaderManager_pCurrentShaderAccumulator;
-extern void* BSShaderManager_spCamera;
+class BSShaderAccumulator;
+extern BSShaderAccumulator* BSShaderManager_pCurrentShaderAccumulator;
+class NiCamera;
+extern NiCamera* BSShaderManager_spCamera;
 extern void* BSShaderManager_DismembermentTextureArray;
-extern void* ImageSpaceManager_pInstance;
+class ImageSpaceManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 void* BSsprintf_char_uint64(void*, int, const char*, int, int);
 void* MemoryManager_Deallocate(void*, void*, int32_t);
 void* MemoryManager_UpdateInitState(void*, void*);
@@ -1029,7 +1032,8 @@ void BSShaderManager::UpdateSLIMode()
 namespace ns_BSShaderManager_ReloadShaders_bool {
 typedef void (*Callback2V)(uint64_t, uint64_t);
 extern uint8_t BSShaderManager_pspShader[];
-extern uint64_t ImageSpaceManager_pInstance;
+class ImageSpaceManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern void BSSystemFileStreamer_UncacheAll(uint8_t);
 extern void ImageSpaceManager_ReloadShaders(uint64_t);
 extern void BSDismemberCompute_ReloadShaders(void);
@@ -1152,7 +1156,7 @@ void BSShaderManager_ClearAllRenderPasses()
 // @f4 0x1427d6ff0  bsshader/BSShaderManager.cpp:694
 namespace ns_BSShaderManager_GetCurrentAccumulator {
 class BSShaderAccumulator;
-extern void* BSShaderManager_pCurrentShaderAccumulator;
+extern BSShaderAccumulator* BSShaderManager_pCurrentShaderAccumulator;
 
 void* BSShaderManager_GetCurrentAccumulator()
 {
@@ -1163,7 +1167,7 @@ void* BSShaderManager_GetCurrentAccumulator()
 // @f4 0x1427d7000  bsshader/BSShaderManager.cpp:702
 
 class BSShaderAccumulator;
-extern void* BSShaderManager_pCurrentShaderAccumulator;
+extern BSShaderAccumulator* BSShaderManager_pCurrentShaderAccumulator;
 
 void BSShaderManager::SetCurrentAccumulator(BSShaderAccumulator* apAccum)
 {
@@ -1349,8 +1353,10 @@ extern bool BSShaderManager_bInitialized,BSShaderManager_bImageSpaceEffects,BSSh
 extern unsigned int BSShaderManager_iSelfIllumCount;
 extern NiPointer<NiTexture> BSShaderManager_pspShader[13];
 extern float BSParticleShader_fFOVAdjust;
-extern void* BSShaderManager_spCamera;
-extern void* ImageSpaceManager_pInstance;
+class NiCamera;
+extern NiCamera* BSShaderManager_spCamera;
+class ImageSpaceManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern const NiColor NiColor_WHITE;
 // src: PC_PDB_2019 0x1427d7350
 BSShaderManager::BSShaderManager() {

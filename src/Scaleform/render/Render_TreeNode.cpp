@@ -927,7 +927,7 @@ struct MemoryHeap
     virtual void Free(Object4*);
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_Render_TreeNodeArray_operator_assign(Object* apArg1, Object2* src)
 {
@@ -1272,7 +1272,7 @@ struct Data
     uint64_t RendererString;
 };
 
-extern Manager* Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void Scaleform_RefCountImplCore_dtor(Owner*);
 
 Data* Scaleform_Render_UserDataState_Data_scalar_deleting_dtor(Data* ptr, uint32_t flags)

@@ -158,7 +158,8 @@ void JobListManager::UpdatePartialBGSTerrainManager(void* __formal)
 
 // @f4 0x140cbe290  game/misc/JobListManager.cpp:1355
 namespace ns_JobListManager_AudioUpdate {
-extern void* appMain;
+class Main;
+extern Main* appMain;
 void Main_OnIdle_UpdateAudio(void*);
 
 void JobListManager_AudioUpdate()

@@ -376,7 +376,8 @@ void GameScript_mem_Faction_GetCrimeGoldViolent(void*, void*, void* apSelf)
 namespace ns_GameScript_mem_Faction_GetInfamy {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetTotalAccumulatedCrimeGold(void*, void*, void*);
 
 void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf)
@@ -389,7 +390,8 @@ void GameScript_mem_Faction_GetInfamy(void* apVM, void* auiStackID, void* apSelf
 namespace ns_GameScript_mem_Faction_GetInfamyNonViolent {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(void*, void*, void*);
 
 void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, void* apSelf)
@@ -402,7 +404,8 @@ void GameScript_mem_Faction_GetInfamyNonViolent(void* apVM, void* auiStackID, vo
 namespace ns_GameScript_mem_Faction_GetInfamyViolent {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(void*, void*, void*);
 
 void GameScript_mem_Faction_GetInfamyViolent(void* apVM, void* auiStackID, void* apSelf)
@@ -524,7 +527,8 @@ uint32_t GameScript_mem_Faction_GetFactionReaction(IVirtualMachine* apVM, uint32
 namespace ns_GameScript_mem_Faction_GetStolenItemValueCrime {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetStolenItemValueCrime(void*, void*, void*);
 
 void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID, void* apSelf)
@@ -537,7 +541,8 @@ void GameScript_mem_Faction_GetStolenItemValueCrime(void* apVM, void* auiStackID
 namespace ns_GameScript_mem_Faction_GetStolenItemValueNoCrime {
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_GetStolenItemValueNoCrime(void*, void*, void*);
 
 void GameScript_mem_Faction_GetStolenItemValueNoCrime(void* apVM, void* auiStackID, void* apSelf)

@@ -8910,7 +8910,8 @@ struct DoorTeleportData
     uint8_t cFlags;
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 
 DoorTeleportData* TESObjectREFR_GetTeleport(TESObjectREFR* reference);
 bool TES_IsCellLoaded(void* manager, TESObjectCELL* cell, bool flag);
@@ -10166,7 +10167,8 @@ namespace GameScript
 
 // @f4 0x14140c6e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7563
 namespace ns_GameScript_mem_ObjectReference_PreloadExteriorCell {
-extern void* tes;
+class TES;
+extern TES* tes;
 
 struct TESObjectREFR
 {
@@ -10433,7 +10435,8 @@ extern "C" void BGSTESObjectREFRBindings_lambda_cb557151_operator_call(BGSTESObj
 
 // @f4 0x14140d830  game/script/bindings/BGSTESObjectREFRBindings.cpp:7864
 namespace ns_GameScript_A0x4e78afc4_Reload3DHelper {
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 bool TES_IsCellLoaded(void* manager, void* target, uint32_t flags);
@@ -10701,7 +10704,8 @@ void GameScript_mem_ObjectReference_RemoveModFromInventoryItem(unsigned __int64 
 // @f4 0x14140db90  game/script/bindings/BGSTESObjectREFRBindings.cpp:7977
 // Same code as 0x1413b11e0 (matched). Original name unknown.
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueRepairWorkshopObject(void*, void*, void*);
 
 void GameScript_mem_ObjectReference_Repair(void* apVM, void* auiStackID, void* apSelf)
@@ -12376,7 +12380,8 @@ struct IVirtualMachine
     virtual void ReturnFromLatent(int value, LocalVariable* variable);
 };
 
-extern void* tes_2;
+class TES;
+extern TES* tes_2;
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 void* operator_new(size_t size);
@@ -17753,7 +17758,8 @@ struct TESObjectCELL {
     uint16_t usVisCalcDate;
 };
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* owner, uint32_t outer, uint32_t inner);

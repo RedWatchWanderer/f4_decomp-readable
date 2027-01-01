@@ -688,8 +688,10 @@ extern "C" void* TES_GetWorldSpace(void* self);
 extern "C" void* TESWorldSpace_GetParentWorld(void* self, int a);
 
 extern "C" int Main_iSceneIsComplex;
-extern "C" void* tes;
-extern "C" void* pPlayer;
+class TES;
+extern "C" TES* tes;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" float fLODFadeOutObjectMultComplex_uValue_str;
 extern "C" float fLODFadeOutItemMultComplex_uValue_str;
 extern "C" float fLODFadeOutActorMultComplex_uValue_str;
@@ -844,7 +846,8 @@ void Main_OnIdle_PollControls()
 // @f4 0x140d39db0  game/misc/Main.cpp:4810
 namespace ns_Main_OnIdle_UpdateAudio {
 extern float fAudioRumblePowerAttackAdj_uValue_str;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BGSAudioMonitors_Update(float);
 void TESAudio_DoUpdates();
@@ -868,7 +871,8 @@ void Main_OnIdle_UpdateAudio()
 // @f4 0x140d39e00  game/misc/Main.cpp:4921
 namespace ns_Main_OnIdle_UpdateProcessLists {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void ProcessLists_UpdateProcessLists(void* p);
 void PlayerCharacter_UpdateAutoAimActor(void* p, float f, int z);
 
@@ -997,8 +1001,10 @@ namespace ns_Main_OnIdle_UpdateCurrentGridCell {
 class Main;
 extern "C" uint8_t UpdateCurrentGridCell_PlayerOnFlyingMount(void* self);
 extern "C" void TES_UpdateCurrentGridCell(void* a, void* b, uint8_t c, uint32_t d);
-extern "C" void* pPlayer;
-extern "C" void* tes;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
+class TES;
+extern "C" TES* tes;
 
 extern "C" void Main_OnIdle_UpdateCurrentGridCell(Main* self)
 {
@@ -1201,7 +1207,8 @@ void Main::OnIdle_UpdateImageSpace(bool abAdvanceTime)
 // @f4 0x140d3a560  game/misc/Main.cpp:6051
 namespace ns_Main_OnIdle_PostThreadsProcess {
 extern float fTaskQueueBudgetMS_uValue_str;
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void Script_RunDelayedScriptActionsOnReferences();
 void TaskQueueInterface_ProcessQueues(void*, float, int);
 
@@ -1224,7 +1231,8 @@ extern "C" void BGSGrassManager_ProcessAttachQueue(void* self);
 extern "C" void BSPortalGraph_ProcessQueue(void* self);
 extern "C" void CombatManager_UpdateMainThread(void* self, uint8_t flag);
 extern "C" float fTaskQueueBudgetMS_uValue_str;
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_Explosion;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
@@ -2992,7 +3000,8 @@ int NiPointer_TESObjectREFR::Main_lambda_5101354c_helper_func_cdecl(uint8_t* abR
 
 // @f4 0x140d40d40  game/misc/Main.cpp:3692
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
-extern void* pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 void BGSDynamicPersistenceManager_DemoteQueuedActors(void*);
 void BGSSaveLoadManager_UpdateQueuedTasks(void*);
 
@@ -3321,7 +3330,8 @@ struct PlayerCharacter
 };
 
 extern "C" PlayerCharacter* pPlayer;   // pPlayer.m_pObject
-extern "C" void* appMain;              // appMain
+class Main;
+extern "C" Main* appMain;              // appMain
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;              // MenuTopicManager::pinstanceS
 extern "C" void* tes_2;              // tes
 extern "C" void* BSTSingletonSDMBase_pinstanceS_GameVM;              // GameVM::pinstanceS
@@ -3540,7 +3550,8 @@ void ThreadEntryFunc()
 namespace ns_Main_lambda_ae04aed5_helper_func_cdecl {
 // Same code as 0x1400e33f0 (matched). Original name unknown.
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueNodeDetach(void*, void*);
 
 void Main_lambda_ae04aed5_helper_func_cdecl(void* apObj)

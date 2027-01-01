@@ -2969,7 +2969,8 @@ extern BSTEventSink<BGSHotloadCompletedEvent> PlayerOPMMgr_TheHotloadRefresher; 
 extern BSSpinLock AllAudioPauseLock;                                    // AllAudioPauseLock
 extern int AllAudioPauseCount;                                           // AllAudioPauseCount
 extern TESAudio::ScriptedMusicState* BSTSingletonSDMBase_pinstanceS_TESAudio;                 // TESAudio::ScriptedMusicState::pinstanceS
-extern void* pNoActivationSound;                                         // pNoActivationSound
+class BGSSoundDescriptorForm;
+extern BGSSoundDescriptorForm* pNoActivationSound;                                         // pNoActivationSound
 
 namespace
 {

@@ -395,7 +395,8 @@ void MainMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 namespace ns_MainMenu_OpenMainMenu {
 extern "C" uint8_t nsMainMenu_bInitialLoad;
 extern "C" uint8_t LoadingMenu_bLoadingToMainMenu_S;
-extern "C" void* StartMenuBase_pMenu_S;
+class StartMenuBase;
+extern "C" StartMenuBase* StartMenuBase_pMenu_S;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QMainMenu();
 extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
@@ -417,7 +418,8 @@ extern "C" void MainMenu_OpenMainMenu(bool abInitialMainMenu)
 extern bool nsMainMenu_bInitialLoad;
 extern uint8_t MainMenu_bShowIntroBink;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern void* StartMenuBase_pMenu_S;
+class StartMenuBase;
+extern StartMenuBase* StartMenuBase_pMenu_S;
 extern bool LoadingMenu_bLoadingToMainMenu_S;
 
 void* InterfaceStrings_QMainMenu();
@@ -1032,7 +1034,8 @@ namespace ns_MainMenu_CheckSaveDevice {
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-extern uint64_t pSaveLoadManager;
+class BGSSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern uint8_t str_empty[];
 extern uint8_t nsMainMenu_DeviceSelectCallback_vftable[];
 extern uint8_t str_SaveGameDeviceError[];

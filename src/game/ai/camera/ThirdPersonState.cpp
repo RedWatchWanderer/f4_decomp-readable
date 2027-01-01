@@ -311,7 +311,8 @@ struct NiAVObject
     virtual void* IsNode() = 0;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint8_t FixedStrings_strCameraControlNode;
 
 void* ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* allocator, void* arg, uint32_t* local, uint32_t zero);

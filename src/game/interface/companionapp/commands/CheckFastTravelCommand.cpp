@@ -107,7 +107,8 @@ struct PipboyCommandResult
 
 bool PlayerCharacter_CanFastTravel(void* owner, int id, BSStringT_char_1* block) throw();
 PipboyCommandResult* FastTravelCommandResult_ctor(PipboyCommandResult* self, uint32_t id, bool a, bool b, BSStringT_char_1* block) throw();
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct CheckFastTravelCommand
 {

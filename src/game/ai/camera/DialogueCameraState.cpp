@@ -1909,7 +1909,8 @@ struct PlayerCamera {
   bool refresh;
 };
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern void *spInputLayer;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* spInputLayer;
 extern int MemoryManager_Instance_uiinitFence, iInputLayerID;
 extern bool bPlayerInputThisFrame, bDialgoueCameraPlayShootCameras_uValue_str;
 extern float fPlayerControlsTimer;
@@ -2978,7 +2979,8 @@ void atexit_UserEvents_QTogglePOV_TogglePOVStr() { BSFixedString_dtor(&UserEvent
 namespace ns_atexit_spInputLayer_DialogueCameraState {
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* spInputLayer;
+class BSInputEnableLayer;
+extern BSInputEnableLayer* spInputLayer;
 
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);

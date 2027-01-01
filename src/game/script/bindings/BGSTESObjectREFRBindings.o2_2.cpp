@@ -4853,7 +4853,8 @@ struct HandlePolicy {
 
 }
 
-extern "C" unsigned __int64 BSScript_Object_pHandlePolicy;
+namespace BSScript { class IObjectHandlePolicy; }
+extern "C" BSScript::IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // src: PC_PDB_2019 0x14143b6d0
 GameScript::FormOrInventoryObj BSScript::TypeTraits<GameScript::FormOrInventoryObj>::ExtractFromVariable(BSScript::Variable const& aVar, BSScript::IVirtualMachine& arVM)

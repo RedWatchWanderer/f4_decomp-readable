@@ -124,7 +124,8 @@ extern float fBarterMax_uValue_str;               // src: PDB 1.10.155  fBarterM
 extern float fBarterMin_uValue_str;               // src: PDB 1.10.155  fBarterMin
 extern float fBarterBuyMax_uValue_str;               // src: PDB 1.10.155  fBarterBuyMax
 extern float fBarterSellMax_uValue_str;               // src: PDB 1.10.155  fBarterSellMax
-extern unsigned __int64 pPlayer;    // src: PDB 1.10.155  pPlayer.m_pObject
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;    // src: PDB 1.10.155  pPlayer.m_pObject
 
 
 class TBO_InstanceData                    // src: PDB 1.10.155

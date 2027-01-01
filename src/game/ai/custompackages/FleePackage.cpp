@@ -147,7 +147,7 @@ public:
 };
 
 extern TES* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* pcombatActor_FleePackage;
+extern TESObjectREFR* pcombatActor_FleePackage;
 extern TESObjectREFR* spstaticTeleportDoor_FleePackage;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 bool TESObjectREFR_GetRefPersists(TESObjectREFR* ref);

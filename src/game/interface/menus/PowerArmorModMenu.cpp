@@ -2176,7 +2176,8 @@ void BGSInventoryItem_ctor(Temp* temp); // constructor
 void BGSInventoryItem_dtor(Temp* temp); // destructor
 void TESObjectREFR_AddTemporaryInventoryItem(void* manager, Temp* temp);
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct Object
 {
@@ -2218,7 +2219,8 @@ struct Temp
     void* spStackData;                // 0x08
 };
 
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void BGSInventoryItem_ctor(Temp* temp, BGSInventoryItem* self);
 extern "C" void BGSInventoryItem_dtor(Temp* temp);
 extern "C" void TESObjectREFR_AddTemporaryInventoryItem(void* owner, Temp* temp);
@@ -2819,7 +2821,8 @@ struct TESBoundObject
     unsigned char cFormType; // +0x1a
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* BGSInventoryItem_ctor(void*, void*, void*);
 void* BGSInventoryItem_dtor(void*);
 void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
@@ -3178,7 +3181,8 @@ struct List
 void BGSInventoryItem_ctor(Temp* out, BGSInventoryItem* entry) throw();
 void BGSInventoryItem_dtor(Temp* temp) throw();
 void TESObjectREFR_AddTemporaryInventoryItem(void* target, Temp* temp) throw();
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_765d97b0(List* list)
 {
@@ -3744,7 +3748,8 @@ struct Local {
     uint64_t spStackData;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BGSInventoryItem_ctor(Local* local, Context* ctx);
 void TESObjectREFR_AddTemporaryInventoryItem(void* global, Local* local);

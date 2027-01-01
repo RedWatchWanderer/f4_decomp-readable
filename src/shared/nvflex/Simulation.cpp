@@ -787,7 +787,8 @@ struct Simulation
     void tick(float dt);
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern float NVFlex_maxSpeed;
 void NVFlex_CollisionGeometryCache_TrimTriangleMeshes(void*);
 void NVFlex_Timer_NVFlex_timer_CPU_ctor(void*, const char*);

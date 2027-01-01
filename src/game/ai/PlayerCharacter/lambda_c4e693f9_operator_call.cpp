@@ -15,7 +15,7 @@ public:
     void PreloadWorld(::TESWorldSpace *, int, int, bool);
 };
 
-extern uint8_t * tes;
+extern TES* tes;
 
 uint8_t PlayerCharacter_lambda_419f76bc_operator_call(uint64_t, uint8_t *);
 

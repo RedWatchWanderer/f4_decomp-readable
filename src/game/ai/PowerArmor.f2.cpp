@@ -5,7 +5,8 @@
 #include "ActorValueOwner.h"
 
 // @f4 0x1409cbf70  game/ai/PowerArmor.cpp:1705
-extern void* TESObjectREFR_pPlayerRefr;   // the object this applies to
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the object this applies to
 extern float fPowerArmorPowerDrainPerActionPoint_uValue_str;   // the push scale
 
 void PowerArmor_DrainPlayerBattery(float push);  // applies the push

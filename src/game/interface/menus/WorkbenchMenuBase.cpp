@@ -72,7 +72,8 @@ bool WorkbenchMenuBase_lambda_4b841932_operator_call(void* context, ManagedObjec
 namespace ns_WorkbenchMenuBase_InitParams_ctor {
 extern uint8_t InventoryInterface_Handle_INVALID_HANDLE[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern uint64_t pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESObjectREFR_GetHandle(uint64_t, uint64_t);
 void InventoryInterface_Handle_ctor_uint(uint64_t, uint64_t);
 

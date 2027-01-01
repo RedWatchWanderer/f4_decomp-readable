@@ -1979,7 +1979,8 @@ struct AttackBlockHandler
     uint8_t bCheckPostThrowActions;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -2083,7 +2084,8 @@ struct BGSObjectInstance
     TBO_InstanceData* spInstanceData;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 Item** Actor_GetEquippedItem(void* manager, BGSObjectInstance* out, int flag);
 int16_t BGSEquipType_GetEquipTypeID(Item* item);

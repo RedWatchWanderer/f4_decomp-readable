@@ -192,7 +192,8 @@ bool HUDRolloverModel::TryToHandleButtonEvent(const ButtonEvent* apEvent, const 
 }
 
 // @f4 0x140aba4b0  game/interface/hud/HUDRolloverModel.cpp:304
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* arg);
 void BGSEntryPoint_HandleEntryPoint(int code, void* data, void* out, float* result);

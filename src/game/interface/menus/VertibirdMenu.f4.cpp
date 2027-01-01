@@ -218,7 +218,8 @@ inline MountPtr::~MountPtr()
     }
 }
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 unsigned char Actor_GetMount(__int64, __int64);
 unsigned char AIProcess_ForceMountToLand(__int64);

@@ -811,7 +811,8 @@ void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(Scaleform_ArrayDataBase* o
 // @f4 0x1423198b0  Scaleform/gfx/GFx_ShapeSwf.cpp:1369
 namespace ns_Scaleform_GFx_ConstShapeWithStyles_dtor {
 extern char Scaleform_GFx_ConstShapeWithStyles_vftable;
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_RefCountImpl_Release(void* obj);
 void Scaleform_RefCountImplCore_dtor(void* self);

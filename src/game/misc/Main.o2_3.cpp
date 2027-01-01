@@ -116,7 +116,8 @@ extern char BSTSingletonSDMOpStaticBuffer_BGSSceneFillerSingleton_QBuffer_cBuffe
 extern char cBuffer_8_Main;
 extern char cBuffer_24_Main;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
-extern void* SettingT_RegSettingCollection_pCollection;
+class RegSettingCollection;
+extern RegSettingCollection* SettingT_RegSettingCollection_pCollection;
 
 extern bool bAutoloadDLC_uValue_str;
 extern bool bInvalidateOlderFiles_uValue_str;
@@ -164,7 +165,8 @@ extern char SystemUtilityDialogIdleCallback;
 extern bool bEnableFileStreamer_uValue_str;
 extern int iFileLogging_uValue_str;
 extern void* sBasePathS_uValue_str;
-extern void* FileFinder_pFinder;
+class FileFinder;
+extern FileFinder* FileFinder_pFinder;
 extern bool bEnableFileCaching_uValue_str;
 extern void* sEssentialFileCacheList_uValue_str;
 extern void* sUnessentialFileCacheList_uValue_str;
@@ -203,12 +205,14 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 extern char BSTSingletonSDMOpStaticBuffer_BSThreadStagesManager_QBuffer_cBuffer;
 extern bool bDynamicObjectQueryManager_uValue_str;
 extern bool bMultiThreadedAccumulation_uValue_str;
-extern void* tes;
+class TES;
+extern TES* tes;
 extern const char* sStartingCell_uValue_str;
 extern const char* sStartingWorld_uValue_str;
 extern const char* sStartingCellX_uValue_str;
 extern const char* sStartingCellY_uValue_str;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 struct Flags940_FUN {
     char unk000[0x940];
@@ -729,7 +733,8 @@ public:
 };
 extern Main* appMain;
 extern TES* tes;
-extern void* spcameraPath;
+class NiNode;
+extern NiNode* spcameraPath;
 extern bool bAlwaysActive_uValue_str;
 extern bool Main_bGameDataLoaded;
 extern BSIdleInputWatcher* BSTSingletonSDMBase_pinstanceS_BSIdleInputWatcher;
@@ -829,7 +834,8 @@ extern uint32_t S48_Main;
 extern HighActorCuller cullHA;
 extern uint8_t atexit_Main_Swap_cullHA;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern void* pMoviePlayer;
+class MoviePlayer;
+extern MoviePlayer* pMoviePlayer;
 extern bool Main_bGameSystemsShouldUpdate;
 extern bool bTakeScreenShots;
 extern uint32_t iFrameNumber;
@@ -1584,7 +1590,8 @@ void BSShaderUtil_SetCameraFOV_BSSceneGraph(void* self, float value, unsigned ch
 
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern void* Main_spWorldRoot;
+class SceneGraph;
+extern SceneGraph* Main_spWorldRoot;
 extern void* pPlayer;
 extern unsigned char bPauseMenuDrawOptimization_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -2125,7 +2132,8 @@ void Main::SetActive(bool abValue)
 // @f4 0x140d3c6b0  game/misc/Main.cpp:6801
 namespace ns_Main_WorldRootCamera {
 class NiCamera;
-extern "C" void* Main_spWorldRoot;
+class SceneGraph;
+extern "C" SceneGraph* Main_spWorldRoot;
 struct Obj {
     char m_pad_0[0x140];
     void* m_v;
@@ -2149,7 +2157,8 @@ void* Main_MenuRootCamera() { return ((Obj*)Main_spMenuRoot)->m_v; }
 // @f4 0x140d3c6f0  game/misc/Main.cpp:6806
 namespace ns_Main_MenuRootCamera3D {
 class NiCamera;
-extern "C" void* Main_sp3DMenuRoot;
+class SceneGraph;
+extern "C" SceneGraph* Main_sp3DMenuRoot;
 struct Obj {
     char m_pad_0[0x140];
     void* m_v;
@@ -3034,7 +3043,8 @@ extern uint32_t uGridsToLoad_uValue_str;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern TES* tes_2;
 extern PlayerCharacter* pPlayer;
-extern void* pIOManager;
+class IOManager;
+extern IOManager* pIOManager;
 
 BGSDefaultObjectManager& BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void TES_LoadInterior(TES* tes, TESObjectCELL* cell, const NiPoint3* pos);

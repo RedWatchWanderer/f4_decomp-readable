@@ -745,7 +745,7 @@ public:
 };
 
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern uint8_t * tes;
+extern TES* tes;
 extern float fBS2HkScaleSC_Actor;
 extern uint8_t NiPoint3_ZERO;
 extern __declspec(thread) char TESDataHandler_bSaveLoad;
@@ -1460,7 +1460,7 @@ void Update(Actor&, float);
 
 extern "C" {
 extern PlayerCharacter* pPlayer;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -5811,7 +5811,7 @@ public:
 };
 
 
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern ReferenceVTable **pPlayer;
 
 extern const float NI_HALF_PI_Actor;
@@ -6481,7 +6481,7 @@ protected:
 extern __declspec(align(16)) const float hkVector4fComparison_maskToComparison_16_Actor[4];
 extern float fHk2BSScaleSC_Actor, fHardLandingDamageThreshold_uValue_str, fFallLegDamageMult_uValue_str;
 extern unsigned iFallLegDamageChance_uValue_str;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 class BSSoundHandle {
 public:
   unsigned iSoundID;

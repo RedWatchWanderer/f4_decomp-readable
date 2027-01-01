@@ -2993,9 +2993,11 @@ void Actor::ClearCached3DData()
 // src: PC_PDB_2019 0x140d6fdc0
 
 
-extern void* BGSBodyPartData_pPlayerBodyPartData;
-extern void* TESObjectREFR_pPlayerRefr;
-extern void* BGSBodyPartData_pDefaultBodyPartData;
+extern BGSBodyPartData* BGSBodyPartData_pPlayerBodyPartData;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class BGSBodyPartData;
+extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 
 void* TESRace_GetBodyPartData(void* p);
 
@@ -4149,7 +4151,7 @@ public:
     TESRace* pRace;                   // 0x418
 };
 
-extern Actor* TESObjectREFR_pPlayerRefr;   // the player
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player
 
 // The actor's rotation: the heading, plus the character controller's pitch and roll where they apply.
 // src: PC_PDB_2019 0x140d70650
@@ -5213,7 +5215,7 @@ namespace PowerArmor {
 bool IsLimbCoveredByPowerArmor(const Actor&, const BGSBodyPartDefs::LIMB_ENUM&);
 }
 
-extern "C" Actor* TESObjectREFR_pPlayerRefr;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" BGSBodyPartData* BGSBodyPartData_pPlayerBodyPartData; // Player's body part data override.
 extern "C" BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData; // Default body part data.
 extern "C" uint32_t iPartialCrippleAV_uValue_str; // Nonzero limb actor value cutoff.
@@ -6113,7 +6115,8 @@ bool Actor_GetEssential_Object::Actor_GetEssential(bool alsoSecond) const
 namespace ns_Actor_CanKillMe {
 // src: PC_PDB_2019 0x140d71fd0
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 class Actor;
 
@@ -7723,7 +7726,8 @@ struct Actor {
 };
 
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 Worker* AIProcess_GetCharController(void* subObject);
 void bhkCharacterController_SetNoSim(Worker* worker, bool enabled);
@@ -7913,8 +7917,10 @@ unsigned char Actor_IsTalking(const Actor* apThis)
 }   // namespace ns_Actor_IsTalking
 
 // @f4 0x140d73d80  game/ai/Actor.cpp:35246
-extern "C" void* TESObjectREFR_pPlayerRefr;
-extern "C" void* TaskQueueInterface_pInstance;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueDisableReference(void* self, void* obj);
 
 extern "C" void Actor_Disable(Actor* self)
@@ -9762,7 +9768,8 @@ struct Actor
     unsigned int uiFlags; // +0x43c
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void TESObjectREFR_SaveGameTest(void*);
 void Actor_Kill(void*, int, float, unsigned char, unsigned char);
 void Actor_StartCombat(void*, void*, int);
@@ -11462,7 +11469,7 @@ class ModelLoader { public: void QueueReference(TESObjectREFR*, IO_TASK_PRIORITY
 namespace BGSAnimationSystemUtils { bool InitializeActorInstant(Actor&, bool); }
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TES* tes;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
@@ -12509,7 +12516,7 @@ public:
     }
 };
 
-extern Actor* TESObjectREFR_pPlayerRefr;                    // the player as an actor
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;                    // the player as an actor
 extern PlayerCharacter* pPlayer;          // the player
 extern TaskQueueInterface* TaskQueueInterface_pInstance;       // the task queue
 
@@ -13122,7 +13129,8 @@ struct TESObjectCELL
 
 bool TESObjectCELL_IsPointInCellExterior(TESObjectCELL* target, const NiPoint3* position);
 
-extern void* TaskQueueInterface_pInstance; // the manager
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance; // the manager
 
 // src: reasoned
 struct Actor
@@ -13193,9 +13201,11 @@ struct Actor {
     void HandleSkyCellLoadedAreaChange();
 };
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern "C" {
-extern void* tes;
+class TES;
+extern TES* tes;
 }
 
 extern "C" bool TES_IsCoordInLoadedArea(void* manager, NiPoint3* point);
@@ -17863,7 +17873,8 @@ void Actor::SetFlag8(bool abFlag)
 
 // @f4 0x140d87870  game/ai/Actor.cpp:35872
 namespace ns_Actor_SetAngryAtPlayer {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void Actor_ClearCachedFactionFightReaction_bool(void* self, bool flag);
 
 struct Actor {
@@ -20595,7 +20606,8 @@ extern "C" void TaskQueueInterface_QueueCharacterReset3D(void* manager, void* se
 extern "C" void Actor_DoReset3D(void* self, uint8_t arg2, uint32_t arg3, uint32_t arg5);
 
 // The global manager used by the first route.  src: reasoned name
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 // The object; only the sub-object pointer at +0x300 is read.  src: reasoned name
 
@@ -20955,7 +20967,8 @@ void Actor::UpdateCommandState()
 
 // @f4 0x140d8bd20  game/ai/Actor.cpp:32097
 namespace ns_Actor_ComputenewRangeDistance {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" float fAIMaxRangeOverrideMod_uValue_str;
 extern "C" float fAIMinRangeOverrideMod_uValue_str;
 extern "C" float TESObjectREFR_GetDistanceFromReference(void* self, void* obj, int a3, int a4);
@@ -20981,7 +20994,8 @@ extern "C" void Actor_ComputenewRangeDistance(Actor* self)
 // @f4 0x140d8bd80  game/ai/Actor.cpp:33302
 namespace ns_Actor_CalculateBribeSuccess {
 class Actor;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" uint32_t TESObjectREFR_GetGoldAmount(void* self);
 extern "C" uint32_t Actor_CalculateBribeAmount(void* self);
 
@@ -21159,8 +21173,8 @@ public:
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern uint8_t * tes;
-extern uint8_t * pPlayer;
+extern TES* tes;
+extern PlayerCharacter* pPlayer;
 
 inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 inline bool bit_13(uint32_t f) { return (f >> 13) & 1; }
@@ -21351,8 +21365,10 @@ void Actor::GetMissedPacks(BSScrapArray<TESPackage *> &arMissedA) const
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140d8cd20  game/ai/Actor.cpp:2957
-extern "C" void* TESObjectREFR_pPlayerRefr;
-extern "C" void* pPlayer;
+class TESObjectREFR;
+extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
 extern "C" int PlayerCharacter_GetDifficultyLevel(void* self);
 extern "C" float GamePlayFormulas_GetDifficultyMultiplier(int a, void* b, uint32_t c);
@@ -26984,7 +27000,7 @@ public:
     NiCamera* pCamera;   // 140
 };
 
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern bool bHealthBarShowing_uValue_str;               // whether health bars show
 extern PlayerCamera* Main_spWorldRoot;
 extern Actor* pPlayer_2;            // the player
@@ -27685,7 +27701,7 @@ class Actor : public TESObjectREFR {
 public:
     void ExplodeLimb(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex, NiAVObject* apOldLimb, const NiTransform& aTrans);
 };
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern BGSBodyPartData* BGSBodyPartData_pPlayerBodyPartData;
 extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
 
@@ -28031,9 +28047,11 @@ struct NiNode {
 
 extern unsigned char FixedStrings_strLimbNodeName[];
 extern unsigned char BSDismembermentLimbExtraData_sTag[];
-extern void* TESObjectREFR_pPlayerRefr;
-extern void* BGSBodyPartData_pDefaultBodyPartData;
-extern void* BGSBodyPartData_pPlayerBodyPartData;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class BGSBodyPartData;
+extern BGSBodyPartData* BGSBodyPartData_pDefaultBodyPartData;
+extern BGSBodyPartData* BGSBodyPartData_pPlayerBodyPartData;
 __int64 ExtraDataList_GetDismembermentExtra(__int64);
 void BipedAnim_AttachToSkeleton(__int64, __int64, int, int);
 __int64 TESObjectREFR_Get3D();
@@ -28949,7 +28967,8 @@ extern "C" void Actor_OnArchetypeChanged(Actor_OnArchetypeChanged_Object* rcx, v
 }
 
 // @f4 0x140da2350  game/ai/Actor.cpp:17963
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueActorTriggerPain(void*, void*, uint32_t, uint32_t);
 
@@ -29186,7 +29205,7 @@ public:
   Actor *GetAssumedIdentity() const;
   int GetRelationshipValue(Actor *) throw();
 };
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer;
 class BGSRelationship {
 public:
@@ -29747,7 +29766,8 @@ struct BSSimpleList_Crime_ptr {
     BSSimpleList_Crime_ptr* m_pkNext;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 BSSimpleList_Crime_ptr* ExtraDataList_GetPlayerCrimeList(void* arg);
 void TESFaction_SetPCAnEnemy(void* p, uint32_t a, uint32_t b);

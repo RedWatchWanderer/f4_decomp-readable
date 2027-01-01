@@ -227,7 +227,8 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 extern __declspec(thread) int32_t etMemContextS;
 
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern NiPoint3 NiPoint3_ZERO;

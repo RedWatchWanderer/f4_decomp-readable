@@ -9471,7 +9471,8 @@ int* BSNavmesh::GetVertex(unsigned short asVertexIndex)
 
 // @f4 0x140023aa0  game/misc/Main.h:228
 // Global pointer this accessor returns.
-extern void* Main_spWorldRoot;
+class SceneGraph;
+extern SceneGraph* Main_spWorldRoot;
 
 // Returns the global pointer.
 void* Main_GetWorldSceneGraph()
@@ -10039,7 +10040,8 @@ void* BSTArrayHeapAllocator::QBuffer()
 }   // namespace ns_BSTArrayHeapAllocator_QBuffer_BGSProcedureRange
 
 // @f4 0x140024900  bsmain/Setting.h:1131
-extern void* SettingT_GameSettingCollection_pCollection;
+class GameSettingCollection;
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
 void SettingT_GameSettingCollection_InitCollection();
 
 void* SettingT_GameSettingCollection_QCollection()
@@ -10050,7 +10052,8 @@ void* SettingT_GameSettingCollection_QCollection()
 
 // @f4 0x140024920  bsmain/Setting.h:1131
 namespace ns_SettingT_INISettingCollection_QCollection {
-extern void* SettingT_INISettingCollection_pCollection;
+class INISettingCollection;
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
 void SettingT_INISettingCollection_InitCollection();
 
 void* SettingT_INISettingCollection_QCollection()

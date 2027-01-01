@@ -1189,7 +1189,8 @@ void Scaleform_HashSet_dtor_ushort_FixedSizeHash(Scaleform_HashSet* object)
 // @f4 0x142424e70  Scaleform/kernel/sf_hash.h:919
 namespace ns_Scaleform_HashSet_dtor_FontCompactor_ContourKeyType {
 extern "C" {
-extern void* Scaleform_Memory_pGlobalHeap;
+namespace Scaleform { class MemoryHeap; }
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 }
 
 struct AllocVtbl {
@@ -1505,7 +1506,7 @@ public:
 };
 
 extern const char Scaleform_GFx_FontCompactor_vftable;
-extern "C" void* Scaleform_Memory_pGlobalHeap;
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct Scaleform_HashSetBase_TableType
 {
@@ -3845,7 +3846,8 @@ extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt16fixlen(void* self, unsi
 extern "C" void Scaleform_GFx_PathDataEncoder_WriteUInt32fixlen(void* self, unsigned v);         // WriteUInt32fixlen
 extern "C" void Scaleform_ArrayPagedBase_allocatePage_uchar(void* self, unsigned long long nb); // allocatePage
 
-extern "C" void* Scaleform_Memory_pGlobalHeap;  // global heap object
+namespace Scaleform { class MemoryHeap; }
+extern "C" Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;  // global heap object
 
 namespace Scaleform { namespace GFx {
 
@@ -4617,7 +4619,7 @@ struct MemoryHeap
     virtual void* Realloc(void* ptr, size_t bytes) = 0;                // src: PDB 1.10.155
 };
 
-extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 // Layout of the paged array object.
 struct Scaleform_ArrayPagedBase

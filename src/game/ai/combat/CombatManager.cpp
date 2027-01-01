@@ -1709,7 +1709,8 @@ int CombatManager_lambda_92949aaf_operator_call(void* unused, void* apMember)
 // @f4 0x1410875b0  game/ai/combat/CombatManager.cpp:1157
 namespace ns_CombatManager_lambda_92949aaf_helper_func_cdecl {
 // The engine's global player object.  src: reasoned name
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 
 // Queries the player for the argument.  src: reasoned name
 extern "C" int Actor_RequestDetectionLevel(void* aPlayer, void* aArg, int aMode);

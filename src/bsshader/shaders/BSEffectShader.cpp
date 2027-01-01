@@ -18,7 +18,7 @@ class BSEffectShader;
 extern "C" void BSShader_ctor(void* self, const char* name);
 extern "C" void* BSEffectShader_vftable_NiRefObject;
 extern "C" void* BSEffectShader_vftable_BSReloadShaderI;
-extern "C" void* BSEffectShader_pInstance;
+extern "C" BSEffectShader* BSEffectShader_pInstance;
 
 extern "C" void* BSEffectShader_ctor(BSEffectShader* self)
 {
@@ -784,7 +784,7 @@ struct BSEffectShader {
 extern const void* const BSEffectShader_vftable_NiRefObject[];
 // src: RTTI vtable ??_7BSEffectShader@@6BBSReloadShaderI@@@
 extern const void* const BSEffectShader_vftable_BSReloadShaderI[];
-extern void* BSEffectShader_pInstance;
+extern BSEffectShader* BSEffectShader_pInstance;
 void BSShader_dtor(void* object);
 
 // src: RTTI (scalar deleting destructor, slot 0 of the BSEffectShader vtable)

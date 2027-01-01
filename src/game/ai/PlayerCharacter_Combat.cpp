@@ -2158,7 +2158,8 @@ extern "C" bool CheckLineOfFire(void* arLocation, void* arVector)
 extern "C" void Actor_GetCurrentWeapon(void* a, void** out, uint32_t c);
 extern "C" void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(void* a, uint8_t b);
 extern "C" uint32_t BGSEquipIndex_DEFAULT;
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void* PlayerCoverSoundWeaponAKeyword_pForm;
 extern "C" uint8_t PlayerCoverSoundWeaponAIn;
 extern "C" uint8_t PlayerCoverSoundWeaponAOut;
@@ -2987,7 +2988,8 @@ struct PairHolder
     __int64 copy;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void PlayerEvaluateCombatFunctor_operator_call_Actor(void*, void*);
 bool CombatGroup_IsTarget(void*, void*);

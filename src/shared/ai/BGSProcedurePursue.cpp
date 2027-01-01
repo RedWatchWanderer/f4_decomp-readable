@@ -1478,9 +1478,10 @@ extern void* kProcedurePursueParamTypes_0_pTypeCheck;
 extern void* kProcedurePursueParamTypes_1_pTypeCheck;
 extern void* kProcedurePursueParamTypes_2_pTypeCheck;
 extern void* kProcedurePursueParamTypes_3_pTypeCheck;
-extern void* pTypeCheckTarget;
-extern void* pTypeCheckLocation;
-extern void* pTypeCheckBool;
+extern IPackageDataTypeCheck* pTypeCheckTarget;
+extern IPackageDataTypeCheck* pTypeCheckLocation;
+class IPackageDataTypeCheck;
+extern IPackageDataTypeCheck* pTypeCheckBool;
 
 void* init_kProcedurePursueParamTypes()
 {

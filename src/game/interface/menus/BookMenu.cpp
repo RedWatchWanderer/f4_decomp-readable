@@ -285,8 +285,10 @@ extern const MenuVTable BookMenu_vftable_BSTEventSink;
 extern const MenuVTable BSTEventSink_BSAnimationGraphEvent_vftable;
 
 extern BookMenu* pBookMenu;
-extern void* BookMenu_pTextExtra;
-extern void* BookMenu_pBookExtraDataList;
+class ExtraTextDisplayData;
+extern ExtraTextDisplayData* BookMenu_pTextExtra;
+class ExtraDataList;
+extern ExtraDataList* BookMenu_pBookExtraDataList;
 extern BSString BookMenu_strBookText;
 extern TESObjectREFR* BookMenu_spBookREFR;
 extern AnimationManager* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;

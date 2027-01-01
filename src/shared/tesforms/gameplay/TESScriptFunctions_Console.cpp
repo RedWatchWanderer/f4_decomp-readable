@@ -259,7 +259,8 @@ struct FormList
 };
 
 extern FormList* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Actor_AddSpell(void* player, SpellItem* form);
@@ -3562,7 +3563,8 @@ extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern unsigned __int64 pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const void* handle, void* out);
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const void* handle, void* out);
@@ -5762,7 +5764,8 @@ bool Script_OutputFixedStringTable()
 }
 
 // @f4 0x14051fc70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9971
-extern void* pSaveLoadGame;
+class BGSSaveLoadGame;
+extern BGSSaveLoadGame* pSaveLoadGame;
 
 void BGSSaveLoadGame_RevertCurrentChanges(void*, int, int);
 
@@ -5864,7 +5867,8 @@ struct SCRIPT_PARAMETER;  // src: PDB 1.10.155
 extern "C" unsigned char TESObjectREFR_RTTI_Type_Descriptor[];   // RTTI type descriptor of the reference's class
 extern "C" unsigned char Actor_RTTI_Type_Descriptor[];   // RTTI type descriptor of the actor class
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;             // g_console
-extern "C" void* pPlayer;             // pPlayer.m_pObject
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;             // pPlayer.m_pObject
 extern __declspec(thread) unsigned char Script_m_bSystemOutput;  // console output enabled
 
 typedef void (__fastcall* SetRefractionFn)(void* pObject, bool bOn, float amount);
@@ -8129,7 +8133,7 @@ public:
 };
 
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern uint8_t * pSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 
 uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
@@ -8563,7 +8567,8 @@ bool Script_TestAllCellsFunction()
 
 // @f4 0x1405247f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9832
 namespace ns_Script_RenderTestCellFunction {
-extern "C" void* pPlayer;
+class PlayerCharacter;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern "C" void TESObjectCELL_RenderTestCell(void* self, uint32_t a, uint32_t b);
 extern "C" void ConsoleLog_PrintLine(void* self, const char* msg);
@@ -9583,7 +9588,8 @@ struct QuestTargetArray
 	uint32_t iSize;
 };
 
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 bool Script_ParseParameters(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj, void* containingObj,
@@ -10880,7 +10886,8 @@ struct SCRIPT_PARAMETER {
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void ProcessLists_IterateMobs(void* list, MobIterOperator* functor);
 extern "C" void PlayerCharacter_ResetPlayerGreetFlag(void* player);
@@ -16475,7 +16482,7 @@ struct DisableContext
     ~DisableContext() throw() {}
 };
 
-extern void* tes_2;
+extern TES* tes_2;
 bool Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, void*);
 int TESObjectCELL_ForEachReference_lambda_0b13e2fc(void*, void*);
 void** GridCellArray_Get(void*, uint32_t, uint32_t);
@@ -16487,7 +16494,7 @@ bool Script_DisableDistanceReferencesFunction(void* apParameters, void* apCompil
     if (apRefObject && Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fdistance))
     {
         DisableContext ctx;
-        TES* tes = (TES*)tes_2;
+        TES* tes = tes_2;
         TESObjectCELL* currentCell = tes->pInteriorCell;
         ctx.ref = (&apRefObject);
         (&ctx.distance)[0] = &fdistance;

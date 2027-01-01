@@ -134,7 +134,8 @@ namespace ns_BGSSaveLoadGlobalData_SaveGlobalData_BGSSaveGameBuffer {
 
 class BGSSaveFormBuffer;
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -146,7 +147,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-extern void* appMain;
+class Main;
+extern Main* appMain;
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 
 void BGSSaveLoadGlobalData_SaveLocationData(BGSSaveFormBuffer* buffer);
@@ -421,7 +423,8 @@ namespace ns_BGSSaveLoadGlobalData_LoadGlobalData_BGSLoadGameBuffer {
 
 class BGSLoadFormBuffer;
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
@@ -433,7 +436,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSSceneFillerSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSRangeFormationsSingleton;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-extern void* appMain;
+class Main;
+extern Main* appMain;
 extern void* BSTSingletonSDMBase_pinstanceS_Explosion;
 
 void BGSSaveLoadGlobalData_LoadLocationData(BGSLoadFormBuffer* buffer);
@@ -610,7 +614,8 @@ void MenuTopicManager_FinishLoadGame(void* system, StepContext* context);
 void ProcessLists_FinishLoadTempEffects(void* system, StepContext* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -675,7 +680,8 @@ void MenuTopicManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
 void ProcessLists_FinishLoadTempEffects(void* system, BGSLoadGameBuffer* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -739,7 +745,8 @@ void MenuTopicManager_FinishLoadGame(void* system, StepContext* context);
 void ProcessLists_FinishLoadTempEffects(void* system, StepContext* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
@@ -822,7 +829,8 @@ void MenuTopicManager_FinishLoadGame(void* system, BGSLoadGameBuffer* context);
 void ProcessLists_FinishLoadTempEffects(void* system, BGSLoadGameBuffer* context);
 void SaveGameWarning_char(const char* format, ...);
 
-extern void* tes;
+class TES;
+extern TES* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationObjects;

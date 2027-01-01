@@ -5299,7 +5299,8 @@ struct Actor
 
 struct Ragdoll;
 
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 Ragdoll* Actor_GetRoot3D(Actor* ref);
 void TaskQueueInterface_QueueHavokRemove(void* manager, Ragdoll* ragdoll);
@@ -5615,7 +5616,8 @@ bool ExecuteHandler(NPCDetachHandler* handler, Actor& arActor, const BSFixedStri
 
 // @f4 0x140f6dea0  game/ai/animation/AnimationEventHandlers.cpp:2925
 namespace ns_EnableCharacterBumperHandler_executeHandler {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueCharConBumperState(void* manager, void* argument, bool flag);
 
 bool EnableCharacterBumperHandler_executeHandler(void* unused, void* arActor)
@@ -6051,7 +6053,8 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& acto
 
 // @f4 0x140f6e250  game/ai/animation/AnimationEventHandlers.cpp:3094
 namespace ns_AnimatedCameraStartHandler_executeHandler {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueStartAnimatedCamera(void*, void*, int);
 
@@ -6064,7 +6067,8 @@ bool AnimatedCameraStartHandler_executeHandler(void*, void*, void* arPayload)
 
 // @f4 0x140f6e280  game/ai/animation/AnimationEventHandlers.cpp:3103
 namespace ns_AnimatedCameraDeltaStartHandler_executeHandler {
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 void TaskQueueInterface_QueueStartAnimatedCamera(void*, void*, bool);
 
@@ -7551,8 +7555,10 @@ bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler
 
 // @f4 0x140f6eac0  game/ai/animation/AnimationEventHandlers.cpp:3432
 namespace ns_LoopingActivateHandler_executeHandler {
-extern void* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 void PlayerCharacter_DoLoopingActivate(void*);
 

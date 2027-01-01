@@ -2828,7 +2828,8 @@ struct Actor {
 uint32_t TES_GetCellPriority(void* manager, void* source, int flags);
 bool BGSAnimationSystemUtils_IsAnimationSubGraphLoaded(Actor* owner, BSTSmallArray_SubgraphHandle_2* list, uint32_t* value);
 
-extern void* tes;
+class TES;
+extern TES* tes;
 
 // Looks up a value for the owner's source and hands it, with the list, to the next stage; false when the list is empty.
 bool IsSubgraphFinishedLoading(Actor* owner, BSTSmallArray_SubgraphHandle_2* arLoadingSubgraphC)
@@ -7377,7 +7378,8 @@ namespace BGSAnimationSystemUtils
     void ReleaseSubGraph(Actor const& arActor, BSTSmallArray<SubgraphHandle, 2>& arSubGraphHandle, bool abFlag);
 }
 
-extern void* TESObjectREFR_pPlayerRefr;
+class TESObjectREFR;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern TES*  tes;
 
 bool RequestLoadSubgraphChange(Actor const& arActor,
@@ -10429,7 +10431,8 @@ int StandardDetectionListener_DetectionUpdated(void* context, ActorKnowledge* ap
 }   // namespace ns_StandardDetectionListener_DetectionUpdated
 
 // @f4 0x140e6c590  game/ai/AIProcess_High.cpp:7520
-extern void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueActorHeadPostLoad(void*, void*);
 
 void AIProcess_PendingActorHeadData_DoOnTaskFinished(void* apArg1)

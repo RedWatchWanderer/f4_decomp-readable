@@ -713,7 +713,7 @@ public:
 };
 extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
 extern TESObjectREFR *pPlayer;
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 class BGSProcedureEscort : public BGSProcedureBase {
   IPackageData *Param(const BGSProcessContext &context, unsigned index) const

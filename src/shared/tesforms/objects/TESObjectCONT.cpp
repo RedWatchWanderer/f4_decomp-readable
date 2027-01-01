@@ -849,7 +849,7 @@ uint64_t TESObjectCONT_HandleCloseStart(uint64_t self, uint64_t apItemActivated,
 namespace ns_TESObjectCONT_HandleOpenFinish {
 class TESObjectCONT;
 class TESObjectREFR;
-extern void* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 void BGSOpenCloseForm_AutoCloseRef(void* object);
 
 void TESObjectCONT_HandleOpenFinish(TESObjectCONT* unused, TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef)

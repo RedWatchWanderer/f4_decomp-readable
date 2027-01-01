@@ -202,7 +202,8 @@ namespace ns_GameScript_TimerEventHandler_Update {
 extern __declspec(thread) uint32_t etMemContextS;
 extern void* sOnTimerEventC;
 extern void* sOnTimerGameTimeEventC;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 int GameVM_GetCurrentVMTime(void* p);
 int GameVM_GetCurrentVMMenuModeTime(void* p);

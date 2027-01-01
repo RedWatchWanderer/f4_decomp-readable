@@ -7304,7 +7304,8 @@ void VatsEffectTarget_CreateOcclusionQueries(Inner* inner);
 void TaskQueueInterface_QueueVATSOcclusionQuery(void* owner, Inner** slot);
 void VATSMenuPrivate_PartInfo_IssueRaycast(VATSMenuPrivate_PartInfo* elem);
 
-extern "C" void* TaskQueueInterface_pInstance;
+class TaskQueueInterface;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 static VATSMenuPrivate_PartInfo* Begin(Container* self)
 {
@@ -12643,7 +12644,8 @@ extern float real_3f800000;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 extern void* VATSGlassOccludeMaterial_pForm;
-extern void* pPlayer;
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer;
 
 struct Collector
 {
