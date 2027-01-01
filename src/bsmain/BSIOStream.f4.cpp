@@ -436,7 +436,7 @@ struct BSIOStreamTraits {
 
     BSIOStreamTraits(const char* path, BSResource::Location* location)
         : good(false), name(path) {
-        if (BSResource::GetOrCreateStream(path, stream, true, location) == BSResource::kSuccess)
+        if (BSResource::GetOrCreateStream(path, stream, true, location) == ::BSResource::EC_NONE)
             good = stream->OpenForWrite() == BSResource::kSuccess;
     }
 };

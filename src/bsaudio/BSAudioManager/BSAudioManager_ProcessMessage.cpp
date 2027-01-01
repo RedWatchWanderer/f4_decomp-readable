@@ -569,8 +569,8 @@ public:
 enum SOUND_MSG
 {
     MSG_INIT = 1,
-    MSG_SHUTDOWN = 2,
-    MSG_RELEASE = 4,
+    MTERMINATE_THREAD = 2,
+    MCATEGORY_FREQUENCY_MULT = 4,
     MSG_MUTE = 6,
     MSG_UNMUTE = 7,
     MSG_PLAY = 8,
@@ -582,22 +582,22 @@ enum SOUND_MSG
     MSG_FADE_VOLUME = 14,
     MSG_SET_FREQUENCY = 15,
     MSG_SET_FREQUENCY_VARIANCE = 16,
-    MSG_REFRESH_VOLUMES = 17,
+    MVOLUME_LEVELS_CHANGED = 17,
     MSG_FADE = 18,
     MSG_SET_POSITION = 19,
     MSG_SET_BEAM_END = 20,
     MSG_SET_ATTENUATION = 21,
-    MSG_CACHE = 22,
-    MSG_PREPARED = 23,
+    MADD_SOUND_TO_LIST = 22,
+    MADD_SYNCED_PLAYBACK_SOUND = 23,
     MSG_RELEASE_NOW = 24,
     MSG_RELEASE_FADED = 25,
     MSG_KILL_ALL = 26,
-    MSG_DESTROY = 27,
-    MSG_FOLLOW = 28,
-    MSG_UNFOLLOW = 29,
+    MRELEASE_GAMESOUND = 27,
+    MREGISTER_MOVING_SOUND = 28,
+    MUNREGISTER_MOVING_SOUND = 29,
     MSG_STOP_FOLLOWERS = 30,
-    MSG_REPLACE_FOLLOWED = 31,
-    MSG_QUIT = 32,
+    MSWAP_MOVING_SOUND_TARGET = 31,
+    MSUSPEND_THREAD = 32,
     MSG_LISTENER_POSITION = 33,
     MSG_LISTENER_FRONT = 34,
     MSG_LISTENER_TOP = 35,
@@ -1028,8 +1028,8 @@ bool IsPossibleMultiMessage(SOUND_MSG aeMsg)
     case MSG_SET_BEAM_END:
     case MSG_SET_ATTENUATION:
     case MSG_RELEASE_NOW:
-    case MSG_FOLLOW:
-    case MSG_UNFOLLOW:
+    case MREGISTER_MOVING_SOUND:
+    case MUNREGISTER_MOVING_SOUND:
     case MSG_SEEK:
     case MSG_SET_LOOPING:
     case MSG_SET_PRIORITY:
@@ -1281,7 +1281,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         if (void** psemaphore = static_cast<void**>(apMsg->pData)) ReleaseSemaphore(*psemaphore, 1, 0);
         break;
 
-    case MSG_CACHE:
+    case MADD_SOUND_TO_LIST:
         ptmpSound = static_cast<BSGameSound*>(apMsg->pData);
         if (ptmpSound) {
             BSGameSound* pcached;
@@ -1319,7 +1319,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_PREPARED:
+    case MADD_SYNCED_PLAYBACK_SOUND:
         ptmpSound = static_cast<BSGameSound*>(apMsg->pData);
         if (ptmpSound) {
             BSGameSound* pold;
@@ -1365,7 +1365,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         SoundMap.ForEach(SoundKiller());
         break;
 
-    case MSG_DESTROY:
+    case MRELEASE_GAMESOUND:
         if (BSGameSound* psound = static_cast<BSGameSound*>(apMsg->pData)) tPlatformInstanceS->DestroySound(psound);
         break;
 
@@ -1385,17 +1385,17 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_FOLLOW: {
+    case MREGISTER_MOVING_SOUND: {
         HandleRegisterMovingSound(apMsg->uiID, apMsg->spData);
         apMsg->SetSPData(NiPointer<NiAVObject>());
         break;
     }
 
-    case MSG_UNFOLLOW:
+    case MUNREGISTER_MOVING_SOUND:
         HandleUnRegisterMovingSound(apMsg->uiID);
         break;
 
-    case MSG_REPLACE_FOLLOWED:
+    case MSWAP_MOVING_SOUND_TARGET:
         if (apMsg->pData) {
             NiPointer<NiAVObject> spnewTarget;
             spnewTarget = apMsg->spData;
@@ -1510,7 +1510,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
     }
 
-    case MSG_REFRESH_VOLUMES:
+    case MVOLUME_LEVELS_CHANGED:
         SoundMap.ForEach([](const uint32_t&, BSGameSound* const& apSound) -> BSContainer::ForEachResult {
             apSound->SetVolume(apSound->fCurrentVolume);
             return BSContainer::CONTINUE;
@@ -1566,7 +1566,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_RELEASE:
+    case MCATEGORY_FREQUENCY_MULT:
         if (!DropOrDeferMessage(*apMsg, ptmpSound, eresult)) ptmpSound->StateFlags.Set(0x8000);
         break;
 
@@ -1599,7 +1599,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         HandleStopMovingSoundOnTarget(apMsg);
         break;
 
-    case MSG_SHUTDOWN:
+    case MTERMINATE_THREAD:
         if (GetCurrentThreadId() == uiAudioThreadID && pUpdateThread) {
             if (tPlatformInstanceS) {
                 uiStateFlags &= ~8;
@@ -1614,7 +1614,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         }
         break;
 
-    case MSG_QUIT:
+    case MSUSPEND_THREAD:
         pGarbageMessages->Push(apMsg);
         pUpdateThread->Suspend();
         eresult = AUDIO_MESSAGE_STOP;

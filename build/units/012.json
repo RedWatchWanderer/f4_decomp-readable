@@ -52852,8 +52852,6 @@
 }
 ],
 "symbols":{
-"?xmm_3f8000003f8000003f8000003f800000@@3VhkVector4f@@A":"0x142c5b760",
-"?hknpQueryAabbNmpUtil_calcTIMWithNmp@@YA?AVhkSimdFloat32@@AEBVhkAabb@@0@Z":"0x1417c46a0",
 "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z":"0x1414d7140",
 "?allocateAndAccessNewBlock@Writer@hkBlockStreamBase@@IEAAPEAXXZ":"0x14175e7b0",
 "?allocateFromNewSlab@hkLifoAllocator@@IEAAPEAXH@Z":"0x141506f20",
@@ -52868,6 +52866,7 @@
 "?getMaximumLinearTim@hknpConvexCompositeCollisionDetector@@SAGPEBUhknpSolverInfo@@PEBUhknpCdBody@@1@Z":"0x141782da0",
 "?hkSse_floatHalf@hkMath@@3QBHB":"0x142db9eb0",
 "?hkSse_floatThree@hkMath@@3QBHB":"0x142db9ea0",
+"?hknpQueryAabbNmpUtil_calcTIMWithNmp@@YA?AVhkSimdFloat32@@AEBVhkAabb@@0@Z":"0x1417c46a0",
 "?isApproximatelyEqualSimd@hkMatrix3f@@QEBA_NAEBV1@AEBVhkSimdFloat32@@@Z":"0x14169c4c0",
 "?queryAabbWithNmp@hknpConvexCompositeCollisionDetector@@SAHPEAUhknpCollisionQueryContext@@AEBUhknpAabbQuery@@AEBUhknpShapeQueryInfo@@AEBVhknpShape@@2AEBUhknpQueryFilterData@@PEAV?$hkArray@IUhkContainerHeapAllocator@@@@PEIAVhkAabb@@PEIAUhknpQueryAabbTimers@@@Z":"0x141782e50",
 "?reuseConvexWithComposite@hknpConvexCompositeCollisionDetector@@SAXAEBVhknpSimulationThreadContext@@AEBVhknpInternalCollideSharedData@@AEBUhknpCdBody@@PEIAU4@HPEIAVhknpCollisionCacheConsumer@@PEIAVhknpCollisionCacheWriter@@PEIAUhknpJacobianConsumer@@PEIAUhknpCsContactJacInjector@@PEIAUhknpReuseContactCacheTimers@@@Z":"0x141784880",
@@ -52876,6 +52875,7 @@
 "?setMulInverseMul@hkTransformf@@QEAAXAEBV1@0@Z":"0x141507bd0",
 "?setToRange@Consumer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@1PEBVRange@2@@Z":"0x14175e860",
 "?slowBlockFree@hkLifoAllocator@@IEAAXPEAXH@Z":"0x141507190",
+"?xmm_3f8000003f8000003f8000003f800000@@3VhkVector4f@@A":"0x142c5b760",
 "__chkstk":"0x142936cc0",
 "__imp_TlsGetValue":"0x142c175d0",
 "__xmm@477fff00477fff00477fff00477fff00":"0x142dba620"

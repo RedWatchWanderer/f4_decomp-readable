@@ -3619,7 +3619,7 @@ struct ScatterTableMapStorage {
 };
 
 enum ENUM_FORM_ID {
-    kFormTypeScroll = 0x1a,
+    SCRL_ID = 0x1a,
     kFormTypeArmor = 0x1d,
     kFormTypeBook = 0x1e,
     kFormTypeIngredient = 0x21,
@@ -3880,7 +3880,7 @@ void PipboyInventoryData::ClearAllItems()
     ClearAllItemsOnSection(kFormTypeAlchemy);
     ClearAllItemsOnSection(kFormTypeIngredient);
     ClearAllItemsOnSection(kFormTypeBook);
-    ClearAllItemsOnSection(kFormTypeScroll);
+    ClearAllItemsOnSection(SCRL_ID);
     ClearAllItemsOnSection(kFormTypeKey);
     ClearAllItemsOnSection(kFormTypeMisc);
 }

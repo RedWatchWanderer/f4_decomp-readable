@@ -21926,7 +21926,7 @@ int hknpMxContactSolver_getContactSolverType()
 namespace ns_hknpStreamContactSolver_getContactSolverType {
 struct hknpContactSolverType
 {
-    enum Enum { kUnknown = 0 };
+    enum Enum { STREAM = 0 };
 };
 
 class hknpStreamContactSolver
@@ -21938,7 +21938,7 @@ public:
 // src: PC_PDB_2019 0x1414d4100
 hknpContactSolverType::Enum hknpStreamContactSolver::getContactSolverType()
 {
-    return hknpContactSolverType::kUnknown;
+    return hknpContactSolverType::STREAM;
 }
 }   // namespace ns_hknpStreamContactSolver_getContactSolverType
 

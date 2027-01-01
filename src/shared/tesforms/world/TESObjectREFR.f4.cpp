@@ -108,6 +108,8 @@
 #include "enums/BSResource.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/RESET_3D_FLAGS.h"
+#include "AIProcess.h"
+#include "enums/COMMAND_TYPE.h"
 
 // @f4 0x1403eb950  shared/tesforms/world/TESObjectREFR.cpp:634
 namespace ns_TESObjectREFR_Predestroy {
@@ -7898,7 +7900,7 @@ void TESObjectREFR::InitHavok() {
             } else if (TESForm* form = baseObject) {
                 switch (form->GetFormType()) {
                 case kStatic:
-                case kMovableStatic:
+                case MSTT_ID:
                     if (form->QHasCurrents())
                         InitHavokForWaterfall();
                     break;
@@ -7917,7 +7919,7 @@ void TESObjectREFR::InitHavok() {
         bhkNPCollisionObject* pcolNP = bhkUtilFunctions::FindFirstCollisionObject(object);
         if (world && pcolNP) {
             ScopedPhysicsWorldLock lock(world);
-            if (extraList->HasExtra(kDeferredCollision) && !extraList->HasExtra(kSavedPhysicsState) &&
+            if (extraList->HasExtra(EXTRA_LEVELED_ITEM_BASE) && !extraList->HasExtra(kSavedPhysicsState) &&
                 !pSaveLoadGame->HasChange(this, BGSChangeFlags::kHavokMoved)) {
                 BSVisit_TraverseScenegraphNPCollision_lambda_65fa405f(object, DeferredCollisionVisitor());
             }
@@ -7948,7 +7950,7 @@ void TESObjectREFR::InitHavok() {
 
                 switch (baseObject->GetFormType()) {
                 case kStatic:
-                case kStaticCollection:
+                case SCOL_ID:
                     bhkWorld::SetMotion(object, hknpMotionPropertiesId::kStatic, true, false, true);
                     break;
                 default:
@@ -10262,7 +10264,7 @@ ashPileDone:
     bscriptactivate = false;
     if (deferredResult == kPending && apActionRef && AsActor(*apActionRef)) {
         AIProcess* process = static_cast<Actor*>(apActionRef)->process;
-        if (process && process->GetFadeState() == AIProcess::kSuppressActivationEvents)
+        if (process && process->GetFadeState() == ::AIProcess::FADE_TELEPORT_OUT)
             activatorFading = true;
     }
 
@@ -10359,7 +10361,7 @@ ashPileDone:
 
         if (!(actor && actor == pPlayer_2->GetActorDoingPlayerCommand() &&
               !pPlayer_2->ObjectCloseEnoughToPickUp(this) && actor->process &&
-              actor->process->QCommandType() == kPickUpObject) && IsActivationBlocked()) {
+              actor->process->QCommandType() == COMMAND_RETRIEVE) && IsActivationBlocked()) {
             deferredResult = kFailed;
             goto finish;
         }

@@ -451,7 +451,7 @@ public:
     enum RebuildCachesMode
     {
         REBUILD_DELAYED = 0,
-        REBUILD_NOW = 1
+        KEEP_COLLISION_CACHES = 1
     };
     void enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags flags, RebuildCachesMode rebuildCachesMode);
 };
@@ -1501,7 +1501,7 @@ bool PlayerCharacter::CreateMouseSpring(TESObjectREFR* apObject, GrabbingType ae
             {
                 WorldWriteLocker kLocker(pworldNP);
                 hknpBSWorld_getActionManager(pworldNP)->addAction(paction);
-                pworldNP->enableBodyFlags(springCinfo.m_bodyId, 0x8000000, hknpWorld::REBUILD_NOW);
+                pworldNP->enableBodyFlags(springCinfo.m_bodyId, 0x8000000, hknpWorld::KEEP_COLLISION_CACHES);
             }
             fGrabObjectWeight = fmassTotal;
             GrabUserRotation = NiPoint3::ZERO;

@@ -1018,8 +1018,8 @@ enum COL_LAYER
 {
     COL_LAYER_UNIDENTIFIED = 0,
     COL_LAYER_TRANSPARENT_WALL = 8,
-    COL_LAYER_DEADBIP = 0x1e,
-    COL_LAYER_CHARCONTROLLER = 0x21
+    L_CHARCONTROLLER = 0x1e,
+    L_BIPED_NO_CC = 0x21
 };
 
 // stand-in: the world's Havok worlds at 0x60 and 0x148
@@ -1503,7 +1503,7 @@ void Actor::MoveHavok(bool abForceRec)
         if (!bsitSleepNormal)
         {
             CFilter filter = pcharController->GetCollisionFilterInfo();
-            if (filter.GetLayer() == COL_LAYER_DEADBIP)
+            if (filter.GetLayer() == L_CHARCONTROLLER)
                 filter.SetNoCollideWithCharController();
             pcharController->SetCollisionFilterInfo(filter);
         }
@@ -1546,7 +1546,7 @@ void Actor::MoveHavok(bool abForceRec)
         if (!bsitSleepNormal)
         {
             CFilter filter = pcharController->GetCollisionFilterInfo();
-            if (filter.GetLayer() == COL_LAYER_DEADBIP)
+            if (filter.GetLayer() == L_CHARCONTROLLER)
                 filter.SetNoCollideWithCharController();
             pcharController->SetCollisionFilterInfo(filter);
             bhkWorld::SetMotion(pav, hknpMotionPropertiesId::KEYFRAMED, true, true, true);
@@ -1581,7 +1581,7 @@ void Actor::MoveHavok(bool abForceRec)
             }
             NiPointer<Actor> spmount;
             if (GetMount(spmount))
-                bhkUtilFunctions::SetLayerAndGroup(pav, COL_LAYER_CHARCONTROLLER, GetCharControllerFilter(spmount).GetSystemGroup());
+                bhkUtilFunctions::SetLayerAndGroup(pav, L_BIPED_NO_CC, GetCharControllerFilter(spmount).GetSystemGroup());
             if (!(IsDead(true) && bragdoll) && pCurrentProcess && pCurrentProcess->GetPoseBound())
                 pCurrentProcess->GetPoseBound()->VSlot046(pworld);
         }

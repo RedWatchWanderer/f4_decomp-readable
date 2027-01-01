@@ -2007,7 +2007,7 @@ enum DIALOGUE_TYPE
 
 enum DIALOGUE_SUBTYPE
 {
-    DIALOGUE_SUBTYPE_PLAYER_GREETING = 0x58,   // names assumed
+    DST_MISC_HELLO = 0x58,   // names assumed
     DIALOGUE_SUBTYPE_GREETING = 0x76,
 };
 
@@ -2175,7 +2175,7 @@ TESTopicInfo* TESObjectREFR::GetTopicInfoForPlayerGreeting()
         if (pgreetinfo && (!pplayergreetinfo || pplayergreetinfo->pParentTopic->pOwnerQuest->ucPriority <= pgreetinfo->pParentTopic->pOwnerQuest->ucPriority))
             pInfo = pgreetinfo;
         else
-            pInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_PLAYER_GREETING, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
+            pInfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_HELLO, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
     }
     else
     {

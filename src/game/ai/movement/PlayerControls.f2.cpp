@@ -52,6 +52,7 @@
 #include "types/ActionInput.h"
 #include "types/BGSEntryPoint.h"
 #include "enums/UserEvents.h"
+#include "enums/AttackBlockHandler_POWER_ATTACK_STATE.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -557,8 +558,8 @@ class PlayerControls
 public:
     enum LERP_GRAPH
     {
-        LG_WALK = 0,
-        LG_RUN = 1
+        LG_MOVEMENT_THIRD = 0,
+        LG_MOVEMENT_FIRST = 1
     };
     float GetLerpGraphValue(LERP_GRAPH aeGraph, float afValue) const;
     void CalculateScreenSpaceMovement(const Actor& arActor, PlayerControlsMovementData& arNormalizedOutputData);
@@ -637,7 +638,7 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
         fLength = 0.0f;
 
     bool bRun = bForceFirstPersonLerpGraph_G_uValue_str || (&arActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->UseWalkGraph());
-    float fSpeed = GetLerpGraphValue(bRun ? LG_RUN : LG_WALK, fLength);
+    float fSpeed = GetLerpGraphValue(bRun ? LG_MOVEMENT_FIRST : LG_MOVEMENT_THIRD, fLength);
     const float speedScale = (!BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && !UsingGamepadSpeed())
         ? real_3f800000 : 2.0f;
     arNormalizedOutputData.fMovementSpeed = speedScale * fSpeed;
@@ -1537,12 +1538,12 @@ void AttackBlockHandler::HandleDualAttackEvent(const ButtonEvent &arEvent) {
       pInitialDelay = &fInitialPowerBashDelay_G;
       pSubsequentDelay = &fSubsequentPowerBashDelay_G;
     }
-  } else if (eCheckForPowerAttack == kCheck && arEvent.QHeldDown(0.0f)) {
+  } else if (eCheckForPowerAttack == AttackBlockHandler_POWER_ATTACK_STATE::PAS_DUAL && arEvent.QHeldDown(0.0f)) {
     HandlePowerAttacks(arEvent.heldDownSecs);
   } else if (arEvent.QReleased()) {
     BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(static_cast<DEFAULT_OBJECT>(0x2a),
                             static_cast<ActionInput::ACTIONPRIORITY>(::ActionInput::AP_TRY));
-    if (eCheckForPowerAttack == kCheck) {
+    if (eCheckForPowerAttack == AttackBlockHandler_POWER_ATTACK_STATE::PAS_DUAL) {
       eCheckForPowerAttack = kNone;
       uiNumPowerAttacks = 0;
     }
@@ -2813,7 +2814,7 @@ class HeldStateHandler {
 
 struct AttackBlockHandler : HeldStateHandler {
 protected:
-    enum POWER_ATTACK_STATE { kPowerAttackInactive, kPowerAttackPending };
+    enum POWER_ATTACK_STATE { kPowerAttackInactive };
 
     uint64_t uiDualAttackStartTime;
     BSFixedString strDebounceEvent;
@@ -2877,7 +2878,7 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
         return;
     }
 
-    if (eCheckForPowerAttack == kPowerAttackPending && (arEvent.fValue != 0.0f)) {
+    if (eCheckForPowerAttack == AttackBlockHandler_POWER_ATTACK_STATE::PAS_LEFT && (arEvent.fValue != 0.0f)) {
         const float heldSeconds = arEvent.fHeldDownSecs;
         if (heldSeconds >= 0.0f) {
             HandlePowerAttacks(heldSeconds);
@@ -2897,7 +2898,7 @@ void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
         } else {
             BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kLeftReleaseAction, ActionInput::kReleasePriority);
         }
-        if (eCheckForPowerAttack == kPowerAttackPending) {
+        if (eCheckForPowerAttack == AttackBlockHandler_POWER_ATTACK_STATE::PAS_LEFT) {
             eCheckForPowerAttack = kPowerAttackInactive;
             uiNumPowerAttacks = 0;
         }

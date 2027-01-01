@@ -109,7 +109,7 @@ struct Unk200 {
 class NavMeshObstacleManager {
 public:
     enum OBSTACLE_MANAGER_BACKGROUND_STATE {
-        kIdle
+        OBSTACLE_MANAGER_BACKGROUND_STATE_PROCESSING_OBSTACLES
     };
 
     void ForceUpdateAllObstacles();
@@ -185,7 +185,7 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles()
         BSPathManager::QInstance()->Resume();
         bRequestedPathManagerPause = false;
     }
-    eState = kIdle;
+    eState = OBSTACLE_MANAGER_BACKGROUND_STATE_PROCESSING_OBSTACLES;
     fTimeToNextSwap = 0.5f;
     BSPathManager::QInstance()->Resume();
 }

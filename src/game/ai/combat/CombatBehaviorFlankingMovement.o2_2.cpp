@@ -117,9 +117,9 @@ void FlankCombatPath::CombatPathT_UpdateDestination_CombatSharedPathT_CombatPath
 {
     switch (CombatPathDestinationRef_Update(&request, this))
     {
-    case kFlankBlocked:
+    case CombatPathDestination::FAILED:
         return CombatPath_SetState(this, CombatPath::FAILED);
-    case kFlankComplete:
+    case CombatPathDestination::UPDATED:
         return CombatPath_Restart(this);
     }
 }
@@ -236,9 +236,9 @@ void FlankCombatPath::CombatPathT_UpdateDestination_CombatCoveredPath_CombatPath
 {
     switch (CombatPathDestinationRef_Update(&request, this))
     {
-    case kFlankBlocked:
+    case CombatPathDestination::FAILED:
         return CombatPath_SetState(this, CombatPath::FAILED);
-    case kFlankComplete:
+    case CombatPathDestination::UPDATED:
         return CombatPath_Restart(this);
     }
 }

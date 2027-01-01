@@ -658,7 +658,7 @@ public:
   void Flush();
   void ResetState();
 };
-enum SetRenderTargetMode { Default = 0 };
+enum SetRenderTargetMode { SRTM_CLEAR = 0 };
 class RenderTargetManager {
 public:
   void SetCurrentRenderTarget(int, int, SetRenderTargetMode);
@@ -742,7 +742,7 @@ void LoadingMenu::Render() {
   if (BSShaderManager_St)
     BSShaderManager_St->fWorldWetnessLevel = 0.0f;
   if (!BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->bInitialized) {
-    BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0, BSGraphics::Default);
+    BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0, BSGraphics::SRTM_CLEAR);
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->ScreenSpace_SetRenderTarget();
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
     BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->Initialize();
@@ -763,7 +763,7 @@ void LoadingMenu::Render() {
     return;
   }
   BSGraphics_gRenderer.SetClearColor(0, 0, 0, 1);
-  BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 2, BSGraphics::Default);
+  BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 2, BSGraphics::SRTM_CLEAR);
   BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
   BSGraphics_gRenderer.Flush();
   BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->BeginRender();
@@ -812,7 +812,7 @@ void LoadingMenu::Render() {
     }
   }
   BSGraphics_gRenderer.SetClearColor(0, 0, 0, 1);
-  BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 32, BSGraphics::Default);
+  BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 32, BSGraphics::SRTM_CLEAR);
   BSGraphics_gRenderer.Flush();
   Interface3D_Renderer_RenderPostAA(0);
   BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->ScreenSpace_RenderMenus();

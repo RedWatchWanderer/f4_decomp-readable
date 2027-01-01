@@ -427,7 +427,7 @@ public:
     enum RebuildCachesMode
     {
         REBUILD_DELAYED = 0,
-        REBUILD_NOW = 1
+        KEEP_COLLISION_CACHES = 1
     };
 
     void enableBodyFlags(hknpBodyId bodyId, hknpCollisionFlags flags, RebuildCachesMode mode);
@@ -1240,7 +1240,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
                     bumpedBodyMapIter = BumpedBodyIdExpirationM.RemoveAt(bumpedBodyMapIter);
                     if (pWorldNP->isBodyAdded(bodyId))
                     {
-                        pWorldNP->disableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::REBUILD_NOW);
+                        pWorldNP->disableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::KEEP_COLLISION_CACHES);
                     }
                     continue;
                 }
@@ -1248,7 +1248,7 @@ MOVE_RESULTS bhkCharacterController::Move(MoveData& arData)
             bumpedBodyMapIter.SetValue(expirationTime);
             if (pWorldNP->isBodyAdded(bodyId))
             {
-                pWorldNP->enableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::REBUILD_NOW);
+                pWorldNP->enableBodyFlags(bodyId, hknpCollisionFlags(0x8000000), hknpWorld::KEEP_COLLISION_CACHES);
             }
             bumpedBodyMapIter.Advance();
         }

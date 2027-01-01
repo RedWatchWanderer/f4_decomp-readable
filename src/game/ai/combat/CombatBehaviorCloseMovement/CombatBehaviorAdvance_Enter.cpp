@@ -307,7 +307,7 @@ __forceinline CombatPath *CreateCombatPath(Actor *actor, const Goal &goal,
 
 class CombatAimController : public NiRefObject {
 public:
-  enum PRIORITY { kAdvancePriority = 2 };
+  enum PRIORITY { LOW = 2 };
   char command[0x24];
   unsigned Flags;
 };
@@ -394,7 +394,7 @@ void CombatBehaviorAdvance::Enter() {
   aim->Flags |= 2;
   CombatAimController_ClearAim(aim);
   spAimController = new CombatTrackTargetAimController(
-      controller, CombatAimController::kAdvancePriority, fCombatCloseRangeTrackTargetDistance_uValue_str, false);
+      controller, CombatAimController::LOW, fCombatCloseRangeTrackTargetDistance_uValue_str, false);
   if (AITimer_fTimer - spAimController->startTime >= spAimController->interval &&
       spAimController->flags.IsClear(1))
     spAimController->Update();

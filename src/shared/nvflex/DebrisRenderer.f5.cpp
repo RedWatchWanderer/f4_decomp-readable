@@ -12,6 +12,7 @@
 #include "shared/NiTObjectArray.h"
 #include "types/NiCamera.h"
 #include "shared/NiQuaternion.h"
+#include "enums/BSResource.h"
 
 // @f4 0x140266340  shared/nvflex/DebrisRenderer.cpp:74
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -423,7 +424,7 @@ NiPointer<NiAVObject> DebrisRenderer::AddDebris(TESObjectCELL* cell, const NiPoi
 
     NiPointer<NiNode> model;
     BSModelDB::DBTraits::ArgsType argstype;
-    if (BSModelDB::Demand(debris.path, model, argstype) != BSResource::RC_OK || !model)
+    if (BSModelDB::Demand(debris.path, model, argstype) != ::BSResource::EC_NONE || !model)
         return 0;
 
     NiCloningProcess cloneProcess;

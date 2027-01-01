@@ -164,7 +164,7 @@ struct ShaderDesc
 {
     enum ShaderType
     {
-        ST_Copyback = 3 // src: Reasoned from the copyback shader selection.
+        ST_BatchTexTG = 3 // src: Reasoned from the copyback shader selection.
     };
 };
 class VertexShader;
@@ -361,7 +361,7 @@ void ShaderHAL<D3D1x::ShaderManager, D3D1x::ShaderInterface>::DrawableCopyback(
     ScopedRenderEvent event(GetEvent(Event_DrawableCopyback), String("HAL::DrawableCopyback"));
 
     D3D1x::ShaderInterface& shaderData = ShaderData;
-    shaderData.SetStaticShader(D3D1x::ShaderDesc::ST_Copyback, MappedXY16iAlphaTexture[1]);
+    shaderData.SetStaticShader(D3D1x::ShaderDesc::ST_BatchTexTG, MappedXY16iAlphaTexture[1]);
     shaderData.BeginPrimitive();
 
     Matrix2x4Data<float> mvp = {{

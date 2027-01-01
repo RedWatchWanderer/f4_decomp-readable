@@ -67,7 +67,7 @@ enum HUDColorTypes
     HUDCT_NONE,
     HUDCT_1,
     HUDCT_2,
-    HUDCT_3
+    PLAYER_SET_COLOR
 };
 
 class BSGFxShaderFXTarget
@@ -193,7 +193,7 @@ FaderMenu::FaderMenu(const UIMessage&)
     BSGFxObject::make_unique_ptr(filterHolder, uiMovieClip);
     BSGFxObject::make_unique_ptr(FadeRect_mc, uiMovieClip, "FadeRect_mc");
     BSGFxObject::make_unique_ptr(LoadingIcon, uiMovieClip, "SpinnerIcon_mc");
-    LoadingIcon->CreateAndSetFiltersToHUD(HUDCT_3, 1.0f);
+    LoadingIcon->CreateAndSetFiltersToHUD(PLAYER_SET_COLOR, 1.0f);
 
     BSGFxShaderFXTarget* pLoadingIcon = LoadingIcon.get();
     ShaderFXObjects.push_back(pLoadingIcon);

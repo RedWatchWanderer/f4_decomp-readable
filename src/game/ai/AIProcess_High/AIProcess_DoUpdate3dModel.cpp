@@ -119,7 +119,7 @@ namespace MagicUtilities { void SendSwitchRaceComplete(Actor&); }
 class BSShaderProperty
 {
 public:
-    enum EShaderPropertyFlag { kModelFlag = 28, kNoFilter = 54 };
+    enum EShaderPropertyFlag { BSSP_FLAG_CHARACTER_LIGHT = 28, BSSP_FLAG_SKEW_SPECULAR_ALPHA = 54 };
     static bool SetFlagRecurse(NiAVObject*, EShaderPropertyFlag, bool, bool, EShaderPropertyFlag);
 };
 
@@ -259,8 +259,8 @@ inline const BipedPointer& GetBiped(Actor* actor, bool firstPerson)
 }
 
 // src: PC_PDB_2019 0x140e60860
-enum IO_TASK_PRIORITY { kDefaultPriority, kImmediate = 7 };
-enum SIT_SLEEP_STATE { kClearState = 9 };
+enum IO_TASK_PRIORITY { kDefaultPriority, IO_TASK_PRIORITY_INVALID = 7 };
+enum SIT_SLEEP_STATE { SIT_SLEEP_COUNT = 9 };
 unsigned short AIProcess_GetAll3DUpdateFlags(const AIProcess*); // GetAll3DUpdateFlags
 bool AIProcess_QUpdateEditorDeadActorModel(const AIProcess*); // QUpdateEditorDeadActorModel
 void AIProcess_ClearAll3DUpdateFlags(AIProcess*); // ClearAll3DUpdateFlags
@@ -364,7 +364,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
                 NiPointer<TESObjectREFR> spfurniture;
                 RefHandles::GetSmartPointer(preload->hFurniture, spfurniture);
                 if (spfurniture)
-                    AIProcess_ClearFurniture(process, *apActor, kClearState);
+                    AIProcess_ClearFurniture(process, *apActor, SIT_SLEEP_COUNT);
 
                 GraphPointer spgraphManager;
                 IAnimationGraphManagerHolder* holder = preload;
@@ -380,7 +380,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
 
             if (usedPreload)
             {
-                if (AIProcess_AreInitialSubGraphsLoaded(process, *apActor, kImmediate))
+                if (AIProcess_AreInitialSubGraphsLoaded(process, *apActor, IO_TASK_PRIORITY_INVALID))
                 {
                     NiPointer<TESObjectREFR> spfurniture;
                     RefHandles::GetSmartPointer(preload->hFurniture, spfurniture);
@@ -479,7 +479,7 @@ void DoUpdate3dModel(AIProcess* process, Actor* apActor, unsigned short ausUpdat
             spRoot = Get3D(apActor);
             if (spRoot)
                 spRoot->flags &= ~(uint64_t(1) << 30);
-            BSShaderProperty::SetFlagRecurse(Get3D(apActor, false), BSShaderProperty::kModelFlag, true, false, BSShaderProperty::kNoFilter);
+            BSShaderProperty::SetFlagRecurse(Get3D(apActor, false), BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
         }
     }
     AIProcess_ClearAll3DUpdateFlags(process);

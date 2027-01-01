@@ -108,7 +108,7 @@ namespace ByteCode {
 class Argument {
 public:
     enum Type {
-        kTypeEmpty = 0,
+        None = 0,
         kTypeString = 1,
         kTypeInteger = 2,
         kTypeFloat = 3,
@@ -116,7 +116,7 @@ public:
         kTypeIdentifier = 5,
         kTypeLocalVar = 6,
         kTypeMemberVar = 7,
-        kTypeVar = 8
+        TypeName = 8
     };
 
     union ValUnion {
@@ -132,14 +132,14 @@ public:
 
     void Init()
     {
-        kType = kTypeEmpty;
+        kType = None;
         val.lo = 0;
         memset(&val, 0, sizeof(val));
     }
 
     void Destroy()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 

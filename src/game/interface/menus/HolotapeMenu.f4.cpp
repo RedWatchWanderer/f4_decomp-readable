@@ -1692,7 +1692,7 @@ public:
 }
 }
 
-enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_TERMINAL = 12 };
+enum UI_MESSAGE_TYPE { UIMT_CHATTER_EVENT = 12 };
 
 class BSFixedString
 {
@@ -1753,13 +1753,13 @@ void TerminalHolotapeMenu::ProcessChatterImpl(const Scaleform::GFx::FunctionHand
 {
     if (arParams.ArgCount == 1)
     {
-        BSUIMessageData::SendUIStringMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_TYPE_TERMINAL, BSFixedString(arParams.pArgs[0].GetString()));
+        BSUIMessageData::SendUIStringMessage(InterfaceStrings::QTerminalMenu(), UIMT_CHATTER_EVENT, BSFixedString(arParams.pArgs[0].GetString()));
     }
     else if (arParams.ArgCount == 2 && arParams.pArgs[1].IsNumber())
     {
         const char* name = arParams.pArgs[0].GetString();
         float value = (float)arParams.pArgs[1].GetNumber();
-        BSUIMessageData::SendUIStringFloatMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_TYPE_TERMINAL, BSFixedString(name), value);
+        BSUIMessageData::SendUIStringFloatMessage(InterfaceStrings::QTerminalMenu(), UIMT_CHATTER_EVENT, BSFixedString(name), value);
     }
 }
 }   // namespace ns_TerminalHolotapeMenu_ProcessChatterImpl

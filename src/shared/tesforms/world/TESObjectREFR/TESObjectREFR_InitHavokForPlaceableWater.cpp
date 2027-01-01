@@ -91,7 +91,7 @@ namespace BSCurrent {
 class ActionArray;
 class Action {
 public:
-  enum TYPE { Velocity };
+  enum TYPE { NONE };
   __m128 linear, angular;
 };
 } // namespace BSCurrent
@@ -232,7 +232,7 @@ void InitHavokForPlaceableWater(TESObjectREFR *self) {
           actions = ExtraDataList_GetWaterCurrentActionArray(self->pParentCell->GetExtraList(), true, 6);
           BSCurrent_ActionArray_Add(actions, linear, angular);
         } else {
-          Action *paction = BSCurrent_ActionArray_GetFirstActionOfType(actions, Action::Velocity, 0);
+          Action *paction = BSCurrent_ActionArray_GetFirstActionOfType(actions, Action::NONE, 0);
           if (paction) {
             __m128 lastAngular = paction->angular;
             const __m128 zero = _mm_setzero_ps();

@@ -952,7 +952,7 @@ class CombatAimController : public CombatObject
 public:
 	enum PRIORITY
 	{
-		PRIORITY_5 = 5
+		VERY_HIGH = 5
 	};
 
 	virtual void GetObjectType();
@@ -1196,7 +1196,7 @@ void CombatBehaviorFleeToAlly::Enter()
 			spPath->GetRequest()->SetFlag2(spattacker.pPointer->DoesSwim());
 			CombatBehaviorContextFlee::AddFleeAvoidNodes(spPath, FLT_MAX);
 			spPath->Start();
-			spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
+			spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::VERY_HIGH, CombatFlagsT<int>());
 			if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
 				spAimController->Update();
 		}
@@ -1870,7 +1870,7 @@ class CombatAimController : public CombatObject
 public:
 	enum PRIORITY
 	{
-		PRIORITY_5 = 5
+		VERY_HIGH = 5
 	};
 
 	virtual void GetObjectType();
@@ -1950,7 +1950,7 @@ void CombatBehaviorFleeToCover::Update()
 		spCoverSearchResult = 0;
 		spPath->AddPathController(new CombatEnterCoverPathController(spCoverLocation, -FLT_MAX, -FLT_MAX, -FLT_MAX, -FLT_MAX));
 		spPath->Start();
-		spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_5, CombatFlagsT<int>());
+		spAimController = new CombatDisableAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::VERY_HIGH, CombatFlagsT<int>());
 		if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
 			spAimController->Update();
 	}

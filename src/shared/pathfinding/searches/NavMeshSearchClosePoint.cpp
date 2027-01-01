@@ -3135,7 +3135,6 @@ BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* apNavmesh);   // the navmesh's 
 
 enum EDGE_EXTRA_INFO_TYPE
 {
-    EDGE_EXTRA_INFO_TYPE_NONE = -1,
     EDGE_EXTRA_INFO_TYPE_PORTAL = 0,
     EDGE_EXTRA_INFO_TYPE_LEDGE_UP = 1,
     EDGE_EXTRA_INFO_TYPE_LEDGE_DOWN = 2,
@@ -3214,7 +3213,7 @@ public:
     {
         switch (BSNavmesh::GetEdgeType(arTraversalData.hFromTriAndEdge))
         {
-        case EDGE_EXTRA_INFO_TYPE_NONE:
+        case EIT_INVALID:
         case EDGE_EXTRA_INFO_TYPE_PORTAL:
         case EDGE_EXTRA_INFO_TYPE_LEDGE_DOWN:
             return true;

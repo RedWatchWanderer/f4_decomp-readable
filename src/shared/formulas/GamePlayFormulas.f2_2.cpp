@@ -100,7 +100,6 @@ class PlayerCharacter;
 class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
-    enum { kComponent = 8 };
 
     TESFileArray* SourceFiles;
     unsigned int iFormFlags;
@@ -130,7 +129,7 @@ unsigned int GetAdjustedScrapCount(const TESForm& arRewardItem, unsigned int aOr
     aOriginalCount = static_cast<unsigned int>(aOriginalCount * multiplier);
     if (!aMiscItem) {
         const TESForm* form = &arRewardItem;
-        if (form && form->cFormType == TESForm::kComponent) {
+        if (form && form->cFormType == CMPO_ID) {
             const BGSComponent* component = static_cast<const BGSComponent*>(form);
             aOriginalCount = static_cast<unsigned int>(floorf(aOriginalCount * component->GetModScrapItemScalar()));
         }

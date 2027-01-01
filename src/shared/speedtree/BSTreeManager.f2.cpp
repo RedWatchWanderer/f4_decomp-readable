@@ -161,7 +161,7 @@ public:
 };
 
 
-enum etWindType { BranchNoise = 2 };
+enum etWindType { WIND_TYPE_TURBULENT = 2 };
 extern float GetWindNoise(float, etWindType);
 extern NiPoint3 RotWindDir;
 extern NiPoint3 unitZ;
@@ -235,8 +235,8 @@ void UpdateBranchAnimations_Impl(BSTreeNode *apTreeNode, const OBJ_TREE &arData,
     const float time =
         (apTreeNode->fRunningTime + s_fCosTableA[static_cast<int>((512.0f / NI_TWO_PI_BSTreeManager) * phase) & 511]) *
         afWindStrength;
-    const float side = GetWindNoise(time * arData.fSideFrequency, BranchNoise);
-    const float bend = GetWindNoise(time * speed, BranchNoise);
+    const float side = GetWindNoise(time * arData.fSideFrequency, WIND_TYPE_TURBULENT);
+    const float bend = GetWindNoise(time * speed, WIND_TYPE_TURBULENT);
     NiQuaternion quatFrontAndBack(bend * amplitude, branchWindTangent);
     NiQuaternion quatSide(side * fSideAmplitude, trunkAxis);
     NiQuaternion finalQuat;

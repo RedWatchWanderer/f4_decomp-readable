@@ -719,7 +719,7 @@ public:
     virtual bool DoIt();
 };
 namespace Rumble {
-    enum RUMBLE_TYPE { Hit, Block };
+    enum RUMBLE_TYPE { BIG_MOTOR, SMALL_MOTOR };
     void AddDiscreteRumble(RUMBLE_TYPE, float, float);
 }
 namespace BSRandom {
@@ -1050,9 +1050,9 @@ void Actor::DoHitMe(const HitData& arData)
                 if (!BSTSingletonSDMBase_pinstanceS_VATS->mode)
                     ImageSpaceModifierInstanceForm::Trigger(TESImageSpaceModifier::GetGetHit(), fGetHitPainMult_uValue_str, 0);
                 if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0))
-                    Rumble::AddDiscreteRumble(Rumble::Block, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
+                    Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
             } else if (arData.hAggressor.iBits == hPlayer_2.iBits && !spsourceRef && !(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0)) {
-                Rumble::AddDiscreteRumble(Rumble::Block, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
+                Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, fRumbleBlockStrength_uValue_str, fRumbleBlockTime_uValue_str);
             }
         } else {
             if (!bsuppressReactions) {
@@ -1176,7 +1176,7 @@ void Actor::DoHitMe(const HitData& arData)
                         fduration *= BSTimer_fGlobalTimeMultiplier;
                 }
                 if (!(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->blockingMenuCount > 0))
-                    Rumble::AddDiscreteRumble(Rumble::Hit, fstrength, fduration);
+                    Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, fstrength, fduration);
             }
         }
 

@@ -218,7 +218,7 @@ public:
 class BGSTerrainNode {
 public:
     enum CONTENT_TYPE {
-        CONTENT_TERRAIN = 1,
+        LAND = 1,
         CONTENT_OBJECTS = 2
     };
 
@@ -493,7 +493,7 @@ public:
 class BGSTerrainNode {
 public:
     enum CONTENT_TYPE {
-        CONTENT_TERRAIN = 1
+        LAND = 1
     };
 
     bool UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVisibleStrict, bool abNodeVisibleLoose);
@@ -545,12 +545,12 @@ bool BGSTerrainNode::UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVis
     if (!abNodeVisibleLoose) {
         if (GetStateBit(2) || GetStateBit(3)) {
             if (!GetStateBit(0)) {
-                UnloadData(CONTENT_TERRAIN);
+                UnloadData(LAND);
             }
             for (int i = 0; i < 4; ++i) {
                 BGSTerrainNode* pChild = GetChild(i);
                 if (pChild) {
-                    pChild->UnloadDataRecurse(CONTENT_TERRAIN);
+                    pChild->UnloadDataRecurse(LAND);
                 }
             }
         }
@@ -560,7 +560,7 @@ bool BGSTerrainNode::UpdateTerrain(const NiPoint3& aViewPosition, bool abNodeVis
     if (GetStateBit(0) || ShouldSplitTerrain(aViewPosition)) {
         bSplit = true;
     } else if (uiLevel <= 32 && !ChunkHandle.pEntry) {
-        BGSTerrainManager_pUpdateManager->RequestExistence(this, CONTENT_TERRAIN);
+        BGSTerrainManager_pUpdateManager->RequestExistence(this, LAND);
     }
 
     if (GetStateBit(2)) {
@@ -656,7 +656,7 @@ public:
 class BGSTerrainNode {
 public:
     enum CONTENT_TYPE {
-        CONTENT_TERRAIN = 1,
+        LAND = 1,
         CONTENT_OBJECTS = 2
     };
 

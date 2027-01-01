@@ -20,6 +20,7 @@
 #include "types/TBO_InstanceData.h"
 #include "types/BGSCameraShot.h"
 #include "enums/PACKAGE_OBJECT_TYPE.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x1406d1c60  shared/ai/BGSProcedureFind.cpp:278
 namespace ns_BGSProcedureFind_Process {
@@ -838,7 +839,6 @@ TESFaction* TESObjectREFR_GetOwnerAsFaction(TESObjectREFR* apRef);
 
 enum PACK_TARG_TYPE {
     PACK_TARG_SPECIFIC_OBJECT = 1,
-    PACK_TARG_OBJECT_TYPE = 2,
     PACK_TARG_KEYWORD = 7
 };
 enum PACKAGE_OBJECT_TYPE { PACKAGE_OBJECT_NONE = 0 };
@@ -911,7 +911,7 @@ bool ValidateAndAddToObjectListFunctor::ValidateAndAddToObjectList(TESBoundObjec
             bValid = true;
         }
         break;
-    case PACK_TARG_OBJECT_TYPE: {
+    case PTT_TYPE: {
         PACKAGE_OBJECT_TYPE etargetObjType = rPackTarget.GetTargObjectType();
         if (etargetObjType == PACKAGE_OBJECT_NONE || TESPackage::FormMatchesPackageObjectType(apObj, etargetObjType)) {
             bValid = true;

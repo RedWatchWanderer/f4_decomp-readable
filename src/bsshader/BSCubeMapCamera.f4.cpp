@@ -54,7 +54,7 @@ public:
     BSTArrayBase_ctor(&this->size);
   }
 };
-enum BATCHRENDERER_CREATION_MODE { BCM_DEFAULT = 0x63 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 0x63 };
 class BSShaderAccumulator : public NiRefObject {
 public:
   BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
@@ -94,8 +94,8 @@ BSCubeMapCamera::BSCubeMapCamera() {
   kfrustum.m_fNear = 1.0f;
   kfrustum.m_fFar = 2048.0f;
   m_kViewFrustum = kfrustum;
-  spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
-  spAccumulatorBackground = new BSShaderAccumulator(BCM_DEFAULT);
+  spAccumulator = new BSShaderAccumulator(BRCM_NORMAL);
+  spAccumulatorBackground = new BSShaderAccumulator(BRCM_NORMAL);
   spCameraBackground = new NiCamera;
 }
 }   // namespace ns_BSCubeMapCamera_ctor

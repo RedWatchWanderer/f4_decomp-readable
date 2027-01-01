@@ -19,6 +19,7 @@
 #include "types/ImageSpaceBaseData.h"
 #include "types/ImageSpaceLUTData.h"
 #include "enums/BSGraphics.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 
 // @f4 0x1427d9ab0  bsshader/ImageSpaceManager.cpp:170
 namespace ns_ImageSpaceManager_Initialize {
@@ -408,7 +409,7 @@ public:
 namespace BSResource
 {
     struct EntryBase;
-    enum RequestAction { RA_NONE = 0, RA_CREATE = 1 };
+    enum RequestAction { RA_NONE = 0 };
     struct EntryDBBaseUtil
     {
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
@@ -442,7 +443,7 @@ struct TextureEntryDB
 bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_f7114b51(const BSResource::TextureHandle& arHandle, const TextureCreateLambda& arCreate)
 {
     bool bResult = false;
-    if (arHandle.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction((BSResource::EntryBase*)arHandle.pEntry) == BSResource::RA_CREATE)
+    if (arHandle.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction((BSResource::EntryBase*)arHandle.pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD)
     {
         NiPointer<NiRefObject> data;
         arCreate(data);

@@ -1669,7 +1669,7 @@ public:
     virtual bool IsStackable();
 };
 
-enum LeveledListAllBelowForce { LLABF_None = 0 };
+enum LeveledListAllBelowForce { DEFAULT = 0 };
 
 template <class T>
 class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
@@ -2265,7 +2265,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                 calcobjA.InitialReserve(
                     BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&calcobjA), 0x10, 0x58);
                 static_cast<TESBoundObject*>(apObject)->leveledList.CalculateCurrentFormList(
-                    icalclevel, (unsigned short)aiCount, calcobjA, LLABF_None, true, 0, 0);
+                    icalclevel, (unsigned short)aiCount, calcobjA, DEFAULT, true, 0, 0);
                 for (unsigned int index = 0; index < calcobjA.size; ++index) {
                     if (calcobjA[index].object && calcobjA[index].count > 0) {
                         do {

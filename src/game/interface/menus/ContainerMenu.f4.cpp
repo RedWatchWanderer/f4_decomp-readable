@@ -3482,7 +3482,7 @@ public:
     enum TRANSFER_RESULT {
         kTransferFailed = 0,
         kTransferDone = 1,
-        kTransferTooHeavy = 2,
+        PICKPOCKET_ALARM = 2,
         kTransferStolen = 4,
     };
     // src: PC_PDB_2019 (bound name)
@@ -3525,7 +3525,7 @@ void ContainerMenu::DoItemTransfer(unsigned int auiItemIndex, unsigned int auiAm
             SendHUDMessage::ShowHUDMessage(message, 0, true, true);
         } else {
             TRANSFER_RESULT transResult = TransferItem(entry, uiamount, abFromContainer);
-            if (transResult == kTransferTooHeavy) {
+            if (transResult == PICKPOCKET_ALARM) {
                 UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QContainerMenu(), kHide);
             } else if (transResult == kTransferStolen) {
                 PlayerInv.QueueListUpdate();

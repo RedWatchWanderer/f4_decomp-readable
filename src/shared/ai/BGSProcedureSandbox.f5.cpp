@@ -34,6 +34,7 @@
 #include "types/Calendar.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "types/BSPathingNode.h"
+#include "enums/BGSSandbox.h"
 
 // @f4 0x1406f46d0  shared/ai/BGSProcedureSandbox.cpp:2911
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -1307,12 +1308,12 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
             unsigned int eSitState = pActor->GetSitSleepState();
             switch (eState)
             {
-            case BGSSandbox::STATE_START:
+            case ::BGSSandbox::STATE_MOVING_TO_SANDBOX_AREA:
                 if (!pActor->IsPathing() || !(RemainingTime(AtLocationLongEnough.fTimeStamp) > 0.0f))
                     eState = BGSSandbox::STATE_CHOOSE;
                 break;
 
-            case BGSSandbox::STATE_CHOOSE:
+            case ::BGSSandbox::STATE_GETTING_UP:
                 fLastTimeChanged = BSTSingletonSDMBase_pinstanceS_Calendar->GetHour();
                 if ((eProcedure == BGSSandbox::PROCEDURE_EAT || eProcedure == BGSSandbox::PROCEDURE_IDLE) && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                 {
@@ -1325,7 +1326,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     eState = BGSSandbox::STATE_APPROACH;
                 }
                 // fall through: the approach checks run at once
-            case BGSSandbox::STATE_APPROACH:
+            case ::BGSSandbox::STATE_MOVING:
                 switch (eProcedure)
                 {
                 case BGSSandbox::PROCEDURE_SIT:
@@ -1364,7 +1365,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                     break;
                 }
                 // fall through: the active state runs at once
-            case BGSSandbox::STATE_ACTIVE:
+            case ::BGSSandbox::STATE_DOINGSTUFF:
                 if (eProcedure == BGSSandbox::PROCEDURE_IDLE && eSitState == 3 && hCurrentTargetObject == pActor->pCurrentProcess->GetOccupiedFurniture())
                 {
                     SetProcedureAndTarget(arContext, BGSSandbox::PROCEDURE_EAT, hCurrentTargetObject);
@@ -1467,7 +1468,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(BGSProcessContext& arContext)
                             BGSProcessContext useIdleMarkerContext(arContext.rParams, *pUseIdleMarker, false);
                             pUseIdleMarker->Process(useIdleMarkerContext);
                             pActor->GetCurrentPathingRequest(spPathRequest);
-                            if (eState == BGSSandbox::STATE_APPROACH && pActor->IsPathingComplete())
+                            if (eState == ::BGSSandbox::STATE_MOVING && pActor->IsPathingComplete())
                             {
                                 float fDelay = fProcedureDuration < fSandBoxDelayEvalSeconds_uValue_str ? fProcedureDuration : fSandBoxDelayEvalSeconds_uValue_str;
                                 eState = BGSSandbox::STATE_ACTIVE;

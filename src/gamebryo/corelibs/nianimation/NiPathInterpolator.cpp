@@ -1139,7 +1139,6 @@ public:
     enum
     {
         kFloatKeys = 0,
-        kPositionKeys = 1,
         kNoKeys = 6
     };
 
@@ -1150,8 +1149,8 @@ public:
 uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyContent(uint16_t usChannel) const
 {
     if (usChannel == 0)
-        return kPositionKeys;
-    return usChannel == 1 ? kFloatKeys : kNoKeys;
+        return NiAnimationKey::POSKEY;
+    return usChannel == 1 ? kFloatKeys : NiAnimationKey::NUMKEYCONTENTS;
 }
 }   // namespace ns_NiPathInterpolator_GetKeyContent
 

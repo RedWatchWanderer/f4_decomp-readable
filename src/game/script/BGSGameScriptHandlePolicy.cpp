@@ -170,17 +170,12 @@ public:
 
 enum ScriptFormType {
     keyword = 4,
-    locationRefType = 5,
     activator = 0x1b,
-    talkingActivator = 0x1c,
     flora = 0x29,
     furniture = 0x2a,
     miscItem = 0x23,
     key = 0x2f,
-    constructibleObject = 0x8f,
-    soulGem = 0x36,
     staticObject = 0x24,
-    movableStatic = 0x26,
     reference = 0x40,
     baseAlias = 0xa0,
     refAlias = 0xa1,
@@ -223,10 +218,10 @@ bool GameScript::HandlePolicy::HandleIsType(unsigned auiType, unsigned __int64 a
                             bretVal = static_cast<unsigned>(eformType) == auiType;
                             if (!bretVal) {
                                 switch (auiType) {
-                                case keyword: bretVal = eformType == locationRefType; break;
-                                case activator: bretVal = eformType == talkingActivator || eformType == flora || eformType == furniture; break;
-                                case miscItem: bretVal = eformType == key || eformType == constructibleObject || eformType == soulGem; break;
-                                case staticObject: bretVal = eformType == movableStatic; break;
+                                case keyword: bretVal = eformType == LCRT_ID; break;
+                                case activator: bretVal = eformType == TACT_ID || eformType == flora || eformType == furniture; break;
+                                case miscItem: bretVal = eformType == key || eformType == COBJ_ID || eformType == SLGM_ID; break;
+                                case staticObject: bretVal = eformType == MSTT_ID; break;
                                 case reference: bretVal = TESObjectREFR_IsReferenceFormType(eformType); break;
                                 }
                             }
@@ -1534,7 +1529,7 @@ namespace GameScript
     // src: PC_PDB_2019 0x1412e4850
     bool DataFileHandleReaderWriter::WriteFormID(BSStorage& arkStorage, unsigned int auiFormID) const
     {
-        return arkStorage.Write(auiFormID) == BSStorageDefs::kSuccess;
+        return arkStorage.Write(auiFormID) == ::BSStorageDefs::NONE;
     }
 }
 }   // namespace ns_GameScript_DataFileHandleReaderWriter_WriteFormID

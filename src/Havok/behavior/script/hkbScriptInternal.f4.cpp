@@ -3,6 +3,7 @@
 #include <new>
 #include <string.h>
 #include "enums/hkbInternal_hks.h"
+#include "types/hkbInternal_hks_Debugger.h"
 
 // @f4 0x141a12390  Havok/script/vm/debugger/Debugger.cpp:350
 namespace ns_hkbInternal_hks_Debugger_Register {
@@ -176,7 +177,7 @@ class Debugger
 // src: PC_PDB_2019 0x141a12b60
 int Debugger::OnCFunctionCall(DebugInstance* instance, const cclosure* callee)
 {
-    if (m_runMode != Stopped)
+    if (m_runMode != ::hkbInternal::hks::Debugger::RUN_CONTINUE)
     {
         lua_State* state = instance->m_activeState;
         EntryPCGuard entryPC;

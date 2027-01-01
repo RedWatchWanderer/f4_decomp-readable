@@ -50,6 +50,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "shared/CombatBehaviorStack.h"
 #include "types/CombatAimController.h"
+#include "enums/MagicSystem.h"
 
 // @f4 0x14115e800  game/ai/combat/CombatBehaviorMagic.cpp:93
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
@@ -1277,7 +1278,7 @@ bool CombatBehaviorContextMagic::CheckStartCast() const
     bool bResult = false;
     const MagicSystem::CastingSource esource = pMagicCaster->GetCastingSource();
     if (!pMagicCaster->pUnknown28 && spattacker->CanCast(esource)
-        && (esource != MagicSystem::CASTING_SOURCE_1 || !spattacker->GetIsDualCasting())) {
+        && (esource != ::MagicSystem::RIGHT_HAND || !spattacker->GetIsDualCasting())) {
         bResult = spCaster->CheckStartCast(CombatBehaviorController::GetCurrentCombatController());
     }
     return bResult;
@@ -3094,7 +3095,7 @@ void CombatBehaviorPrepareDualCast::Enter()
         {
             CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
             MagicCaster* pCaster = spattacker.pPointer->GetMagicCaster(MagicSystem::kRightHand);
-            if (pCaster->pCurrentSpell && pCaster->eState != MagicCaster::kConcentrating)
+            if (pCaster->pCurrentSpell && pCaster->eState != ::MagicCaster::FIND_TARGETS)
                 bReady = false;
         }
         if (bReady)

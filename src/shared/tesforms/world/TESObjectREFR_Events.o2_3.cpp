@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "shared/FixedString.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x140454110  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESTopicInfoEvent {
@@ -15312,7 +15313,7 @@ namespace BSStorageDefs
 	enum ErrorCode
 	{
 		kSuccess = 0,
-		kNoSpace = 1,
+		FAILED = 1,
 	};
 
 	struct StreamBuffer
@@ -15366,8 +15367,8 @@ BSStorageDefs::ErrorCode BSStorage::PrepareStreamBuffer(unsigned __int64 aSize)
 	if (upStreamBuffer->Remaining() < aSize)
 	{
 		result = FlushStreamBuffer();
-		if (result == BSStorageDefs::kSuccess && upStreamBuffer->Remaining() < aSize)
-			result = BSStorageDefs::kNoSpace;
+		if (result == ::BSStorageDefs::NONE && upStreamBuffer->Remaining() < aSize)
+			result = BSStorageDefs::FAILED;
 	}
 	return result;
 }

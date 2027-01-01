@@ -1088,7 +1088,7 @@ public:
 };
 } // namespace Json
 namespace BGSJSONUtil {
-enum DataType { kBool = 1, kString = 3, kForm = 7 };
+enum DataType { kBool = 1, kString = 3 };
 DataType GetTypeFromHelpData(Json::Value &arHelpData);
 } // namespace BGSJSONUtil
 
@@ -1157,7 +1157,7 @@ bool GetPropertyEnabledHelper(const char *apPropertyName, Json::Value &arMetadat
             bResult = bInvert == (rValue.asUInt() == 0);
             break;
           case BGSJSONUtil::kString:
-          case BGSJSONUtil::kForm: {
+          case ::BGSJSONUtil::DATATYPE_FILENAME: {
             const char *pValue = rValue.asCString();
             const int empty = !pValue || !*pValue;
             bResult = static_cast<unsigned char>(bInvert) == static_cast<unsigned char>(empty);

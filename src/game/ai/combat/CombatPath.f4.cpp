@@ -970,7 +970,7 @@ public:
 // src: PC_PDB_2019 0x1411d9e00
 bool CombatPath::GetPathDistance(float &arfPathDistance) const {
   bool success = false;
-  if (eState == kQueuedPath) {
+  if (eState == ::CombatPath::BUILT) {
     BSTSmartPointer<BSPathingSolution> sppath(0);
     bool found;
     {
@@ -1635,7 +1635,7 @@ public:
 // src: PC_PDB_2019 0x1411da220
 bool CombatPath::CalculatePathLocation(float afDistance, NiPoint3& arPathLocation) const {
   bool success = false;
-  if (eState == kQueuedPath) {
+  if (eState == ::CombatPath::BUILT) {
     BSTSmartPointer<BSPathingSolution> sppath(0);
     bool found;
     {

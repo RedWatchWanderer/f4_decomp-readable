@@ -31,6 +31,7 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "BSScrapArray.h"
 #include "enums/BSContainer.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x14111a9d0  game/ai/combat/CombatBehaviorFlankingMovement.cpp:274
 namespace ns_CombatFlankingSearchData_Setup {
@@ -7394,7 +7395,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSearchPolicyFlan
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {

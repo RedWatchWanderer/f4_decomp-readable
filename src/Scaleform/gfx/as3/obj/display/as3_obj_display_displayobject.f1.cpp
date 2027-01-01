@@ -100,9 +100,9 @@ public:
     virtual void Output(int, const char *);
   } *pUI;
   enum ErrorID {
-    UnsupportedTransparency = 2077,
+    eIllegalOperationError = 2077,
     NullArgument = 2007,
-    InvalidBitmap = 2015,
+    eArgumentError = 2015,
     InvalidArgument = 1508
   };
   class Error {
@@ -186,7 +186,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
   Render::DrawableImage *dst = getDrawableImageFromBitmapData(this);
   if (!dst) {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::InvalidBitmap, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eArgumentError, vm));
     return;
   }
   Render::DrawableImage *src = getDrawableImageFromBitmapData(sourceBitmapData);
@@ -211,7 +211,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
     case ::Scaleform::Render::Filter_Bevel:
       if (!transparent) {
         VM &vm = GetVM();
-        vm.ThrowArgumentError(VM::Error(VM::UnsupportedTransparency, vm));
+        vm.ThrowArgumentError(VM::Error(VM::eIllegalOperationError, vm));
         return;
       }
       break;
@@ -220,7 +220,7 @@ void BitmapData::applyFilter(const Value &, BitmapData *sourceBitmapData,
       sourceBitmapData->transparentGet(sourceTransparent);
       if (sourceTransparent != transparent) {
         VM &vm = GetVM();
-        vm.ThrowArgumentError(VM::Error(VM::UnsupportedTransparency, vm));
+        vm.ThrowArgumentError(VM::Error(VM::eIllegalOperationError, vm));
         return;
       }
       break;
@@ -2323,7 +2323,7 @@ class VM {
 public:
   enum ErrorID {
     NullArgument = 2007,
-    InvalidBitmap = 2015,
+    eArgumentError = 2015,
     InvalidArgument = 1508
   };
   class Error {
@@ -2436,7 +2436,7 @@ void BitmapData::paletteMap(Value &result, unsigned argc,
     dst->PaletteMap(src, bounds, dest, channels);
   } else {
     VM &vm = GetVM();
-    vm.ThrowArgumentError(VM::Error(VM::InvalidBitmap, vm));
+    vm.ThrowArgumentError(VM::Error(VM::eArgumentError, vm));
   }
 }
 } // namespace fl_display

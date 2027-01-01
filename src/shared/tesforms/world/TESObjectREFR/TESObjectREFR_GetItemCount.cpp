@@ -54,10 +54,7 @@ template<class T0, class T1, template<class, class> class T2> class BSTHashMap;
 
 // the form types this function tells apart (src: reasoned from the compares: 'KYWD' 4, 'CMPO' 8, 'LVLI' 0x38, 'FLST' 0x5e)
 enum {
-    FORM_TYPE_KEYWORD = 4,
-    FORM_TYPE_COMPONENT = 8,
-    FORM_TYPE_LEVELED_ITEM = 0x38,
-    FORM_TYPE_FORM_LIST = 0x5e
+    FORM_TYPE_LEVELED_ITEM = 0x38
 };
 
 class TESBoundObject : public TESForm {};
@@ -211,13 +208,13 @@ bool TESObjectREFR::GetItemCount(unsigned int& arRetVal, TESForm* apItem, bool a
 {
     bool bResult = true;   // Q14: single exit (with an early return false the form type goes to eax and the game's reloads of this vanish)
     if (apItem) {
-        if (apItem->cFormType == FORM_TYPE_KEYWORD) {
+        if (apItem->cFormType == KYWD_ID) {
             arRetVal = GetKeywordItemCount(static_cast<BGSKeyword*>(apItem), ENUM_FORM_ID(0), false, 0);
-        } else if (apItem->cFormType == FORM_TYPE_COMPONENT) {
+        } else if (apItem->cFormType == CMPO_ID) {
             arRetVal = GetComponentItemCount(static_cast<BGSComponent*>(apItem), abCountComponents);
         } else if (apItem->IsBoundObject()) {
             arRetVal = GetInventoryObjectCount(static_cast<TESBoundObject*>(apItem));
-        } else if (apItem->cFormType == FORM_TYPE_FORM_LIST) {
+        } else if (apItem->cFormType == FLST_ID) {
             unsigned int uicount = 0;
             const lambda_254f362c49dba66913343643f266571f kFunctor = { uicount, this, abCountComponents };
             BGSListForm_ForEachInList_lambda_254f362c(static_cast<BGSListForm*>(apItem), kFunctor);

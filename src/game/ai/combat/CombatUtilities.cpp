@@ -100,6 +100,7 @@
 #include "enums/BSContainer.h"
 #include "enums/DETECTION_PRIORITY.h"
 #include "types/hknpCollisionQueryType.h"
+#include "enums/COL_LAYER.h"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -4810,7 +4811,7 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
     switch (item->GetFormType()) {
     case kEnchantment:
     case kSpell:
-    case kScroll:
+    case SCRL_ID:
         isOffensive = static_cast<const MagicItem*>(item)->hostileCount > 0;
         break;
     case kWeapon: {
@@ -10310,12 +10311,11 @@ void ProjectileLOSCollector::addHit(const hknpCollisionResult& arHit)
         {
             LayerMask = 0x7f,
             Clutter = 4,
-            Debris = 29,
             IgnoredLayer = 64
         };
 
         const uint32_t elayer = arHit.m_hitBodyInfo.m_collisionFilterInfo & LayerMask;
-        if ((elayer == Clutter || elayer == Debris) && !(0.0f >= fProjectileForce))
+        if ((elayer == Clutter || elayer == L_CLUTTER_LARGE) && !(0.0f >= fProjectileForce))
         {
             const hknpBody& body = pWorld->getBody(arHit.m_hitBodyInfo.m_bodyId);
             if (!(body.m_flags & (hknpBody::STATIC | hknpBody::KEYFRAMED)))

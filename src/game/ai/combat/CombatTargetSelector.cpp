@@ -625,7 +625,7 @@ public:
 class CombatPositionMap {
 public:
     enum POSITION {
-        kDestination // src: Reasoned name for the reserved movement destination.
+        PRIMARY // src: Reasoned name for the reserved movement destination.
     };
 
     bool GetReservedPosition(Actor* actor, NiPoint3& position, POSITION type) const;
@@ -681,7 +681,7 @@ bool CombatTargetSelectorStandard::CheckAcquiringTargetDetection(Actor& arAttack
         };
         if (distances.attackerSquared > distances.radiusSquared) {
             NiPoint3 destination = NiPoint3::ZERO;
-            if (BSTSingletonSDMBase_pinstanceS_CombatPositionMap->GetReservedPosition(&arAttacker, destination, CombatPositionMap::kDestination)) {
+            if (BSTSingletonSDMBase_pinstanceS_CombatPositionMap->GetReservedPosition(&arAttacker, destination, CombatPositionMap::PRIMARY)) {
                 const NiPoint3 offset = destination - targetLocation;
                 if (offset.Dot(offset) < distances.radiusSquared) {
                     bresult = true;

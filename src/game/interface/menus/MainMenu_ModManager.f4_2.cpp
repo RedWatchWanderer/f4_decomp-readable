@@ -784,7 +784,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 // src: f4decomp_symbols.json (PluginsFile members)
 namespace PluginsFile {
 enum BackupRestoreType {
-    BRT_DEFAULT
+    Forced
 };
 
 bool WriteOut(const BSTArray<TESFile*, BSTArrayHeapAllocator>& arPlugins);
@@ -829,7 +829,7 @@ void ModManager::SetLoadedPlugins(bool abRefreshData)
     }
     PluginsFile::WriteOut(modfileA);
     if (PluginsFile::SupportsBackup()) {
-        PluginsFile::Backup(PluginsFile::BRT_DEFAULT);
+        PluginsFile::Backup(PluginsFile::Forced);
     }
     BSTSingletonSDMBase_pinstanceS_TESDataHandler->SortAndLoadPluginsFromPluginsFile(true);
     if (!abRefreshData) {

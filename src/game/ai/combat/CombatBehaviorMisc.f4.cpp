@@ -435,7 +435,7 @@ inline MemoryManager& GetMemoryManager()
 class CombatAimController
 {
 public:
-	enum PRIORITY { PRIORITY_2 = 2 };
+	enum PRIORITY { LOW = 2 };
 	void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
 	void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 	CombatAimController(CombatController* apController, PRIORITY aePriority);
@@ -480,7 +480,7 @@ public:
 // src: PC_PDB_2019 0x14116d0c0
 CombatBehaviorFaceAngle::CombatBehaviorFaceAngle(float afAngle, bool abRelative)
 {
-	spAimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_2);
+	spAimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::LOW);
 	fAngle = afAngle;
 	if (abRelative)
 	{

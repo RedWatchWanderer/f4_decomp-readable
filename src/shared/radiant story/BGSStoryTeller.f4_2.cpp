@@ -177,9 +177,9 @@ enum DIALOGUE_TYPE
 enum DIALOGUE_SUBTYPE
 {
     DIALOGUE_SUBTYPE_HELLO = 0x58,
-    DIALOGUE_SUBTYPE_GOODBYE = 0x68,
+    DST_MISC_IDLE = 0x68,
     DIALOGUE_SUBTYPE_GREETING = 0x76,
-    DIALOGUE_SUBTYPE_NONE = 0x7d
+    DST_COUNT = 0x7d
 };
 
 class TESTopic;
@@ -283,7 +283,7 @@ public:
             pUnk20 = 0;
             bUnk28 = false;
             eType = DIALOGUE_TYPE_NONE;
-            eSubtype = DIALOGUE_SUBTYPE_NONE;
+            eSubtype = DST_COUNT;
             pBranch = apBranch;
             pKeyword = 0;
             bUnk48 = false;
@@ -424,7 +424,7 @@ TESTopicInfo* BGSStoryTeller::GetRunningQuestTopicInfo(
     }
     else if (pGoodbyeKw && apKeyword == pGoodbyeKw)
     {
-        dos.Functor.eSubtype = DIALOGUE_SUBTYPE_GOODBYE;
+        dos.Functor.eSubtype = DST_MISC_IDLE;
         dos.Functor.eType = DIALOGUE_TYPE_MISC;
         dos.Functor.pKeyword = 0;
     }

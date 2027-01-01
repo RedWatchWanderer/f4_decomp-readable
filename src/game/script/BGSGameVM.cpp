@@ -4351,7 +4351,7 @@ bool GameVM::SaveDelayFunctorQueue(
     CountFunctor kCounter;
     apQueue->ForEach(kCounter);
 
-    bool bSuccess = (arkStorage.Write(kCounter.uiCount) == BSStorageDefs::kSuccess);
+    bool bSuccess = (arkStorage.Write(kCounter.uiCount) == ::BSStorageDefs::NONE);
     if (bSuccess)
     {
         SaveDelayedFunctorsFunctor kSaver(arkStorage);
@@ -11806,7 +11806,7 @@ public:
         const unsigned int uiLength = apString ? static_cast<unsigned int>(strlen(apString)) : 0;
         if (UseStreamBuffer && upStreamBuffer)
         {
-            if (PrepareStreamBuffer(uiLength + sizeof(unsigned int)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(uiLength + sizeof(unsigned int)) != ::BSStorageDefs::NONE)
                 return false;
             upStreamBuffer->WriteString(apString);
             return true;

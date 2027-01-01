@@ -5480,7 +5480,7 @@ ResourceResult BSResource_EntryDB_BSModelDB_DBTraits_Request_ID(ResourceManager*
 {
     const ResourceResult eresult = BSResource_EntryDBBase_Request_BSModelDB_char(&manager->GetTable(), 0, arNameID, arResult, abCreateIfNotExist,
                                                aPriority, aArgs);
-    if (eresult == kReportFailure)
+    if (eresult == BSResource::EC_BUSY)
     {
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     }

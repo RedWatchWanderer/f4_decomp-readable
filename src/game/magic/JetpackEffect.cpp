@@ -16,6 +16,7 @@
 #include "types/MenuModeChangeEvent.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/EffectArchetypes.h"
+#include "types/hknpCharacterState.h"
 
 // @f4 0x140c60640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JetpackEffect_lambda_3917b636_operator_call {
@@ -266,7 +267,7 @@ public:
 
 class hknpCharacterState {
 public:
-    enum hknpCharacterStateType { kStateOnGround, kStateJetpack = 6 };
+    enum hknpCharacterStateType { kStateOnGround };
 };
 class hknpCharacterContext {
 public:
@@ -327,7 +328,7 @@ void JetpackEffect::JetpackStop()
     if (ptarget) {
         bhkCharacterController* pcon = ptarget->GetCharController();
         if (pcon) {
-            if (pcon->Context.getState() == hknpCharacterState::kStateJetpack) {
+            if (pcon->Context.getState() == ::hknpCharacterState::HK_CHARACTER_USER_STATE_1) {
                 NiPoint3 vpos;
                 pcon->GetPosition(vpos);
                 pcon->eWantState = hknpCharacterState::hknpCharacterStateType(2);

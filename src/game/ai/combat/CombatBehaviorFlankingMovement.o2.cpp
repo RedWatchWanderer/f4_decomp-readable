@@ -70,6 +70,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x14112aff0  game/ai/combat/CombatPathBuilder.inl:229
 namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel {
@@ -10889,7 +10890,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyT
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -11148,7 +11149,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyDistract, CombatPathingSearchPolicyD
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -11405,7 +11406,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPol
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -11653,7 +11654,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFlankDistant, CombatPathingSearchPol
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {

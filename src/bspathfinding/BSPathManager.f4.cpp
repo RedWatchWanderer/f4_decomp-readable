@@ -1159,7 +1159,7 @@ struct BSRayCastPathRequest {
   BSTArray<class BSNavmeshEdgeLocation> Edges;
   BSRayCastPathRequest() : spInitialPathRequest(0) {}
 };
-enum RAYCASTPATH_RESULT { Pending, Success, Failure };
+enum RAYCASTPATH_RESULT { RCP_NONE, Success, Failure };
 struct BSRayCastPath {
   int eType;
   RAYCASTPATH_RESULT eResult;
@@ -1205,7 +1205,7 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
       BSRayCastPath *p = RayCastPaths[i];
       RAYCASTPATH_RESULT result = p->eResult;
       switch (result) {
-      case Pending:
+      case RCP_NONE:
         bYielding = true;
         break;
       case Success:
@@ -1235,12 +1235,12 @@ PathingTaskData::GetRayCastPath(const BSPathingLocation &aStartLocation,
   req->eType = RCRT_NOMESH;
   BSRayCastPath *path = allocatePathObject<BSRayCastPath>();
   path->eType = req->eType;
-  path->eResult = Pending;
+  path->eResult = RCP_NONE;
   RayCastRequests.add(req);
   RayCastPaths.add(path);
   RayCastLock.Unlock();
   bWaitingForRayCasts = true;
-  return Pending;
+  return RCP_NONE;
 }
 }   // namespace ns_PathingTaskData_GetRayCastPath
 
@@ -1295,7 +1295,7 @@ struct BSRayCastPathRequest {
   BSTArray<struct BSNavmeshEdgeLocation> Edges;
   BSRayCastPathRequest() : spInitialPathRequest(0) {}
 };
-enum RAYCASTPATH_RESULT : int { Pending, Success, Failure };
+enum RAYCASTPATH_RESULT : int { RCP_NONE, Success, Failure };
 struct BSRayCastPath {
   int eType;
   RAYCASTPATH_RESULT eResult;
@@ -1343,7 +1343,7 @@ PathingTaskData::GetRayCastPathToNavmesh(
       BSRayCastPath *p = RayCastPaths[i];
       RAYCASTPATH_RESULT result = p->eResult;
       switch (result) {
-      case Pending:
+      case RCP_NONE:
         bYielding = true;
         break;
       case Success:
@@ -1373,12 +1373,12 @@ PathingTaskData::GetRayCastPathToNavmesh(
   req->eType = abStart ? RCRT_START : RCRT_GOAL;
   BSRayCastPath *path = allocatePathObject<BSRayCastPath>();
   path->eType = req->eType;
-  path->eResult = Pending;
+  path->eResult = RCP_NONE;
   RayCastRequests.add(req);
   RayCastPaths.add(path);
   RayCastLock.Unlock();
   bWaitingForRayCasts = true;
-  return Pending;
+  return RCP_NONE;
 }
 }   // namespace ns_PathingTaskData_GetRayCastPathToNavmesh
 
@@ -1972,7 +1972,7 @@ void PathManagerImpl::Update(BSJobs::JobList* apPhysicsPathingJobList)
         } else {
             ++iPauseRetryCount;
         }
-    case kRunning:
+    case PathManagerImpl_PATH_MANAGER_STATE::PATH_MANAGER_STATE_IDLE:
         if (eState != kPaused) {
             BSAutoReadLock readLock(RequestDataMapLock);
             if (apPhysicsPathingJobList) {

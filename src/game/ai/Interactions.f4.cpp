@@ -1039,7 +1039,7 @@ public:
 
 enum COL_LAYER
 {
-    COL_LAYER_33 = 0x21   // enumerator name unknown
+    L_BIPED_NO_CC = 0x21   // enumerator name unknown
 };
 
 namespace bhkUtilFunctions
@@ -1154,7 +1154,7 @@ void MountInteraction::FinishLoadGameImpl()
 
     NiAVObject* p3D = spactor->Get3D(false);
     if (p3D && uiGroup)
-        bhkUtilFunctions::SetLayerAndGroup(p3D, COL_LAYER_33, uiGroup);
+        bhkUtilFunctions::SetLayerAndGroup(p3D, L_BIPED_NO_CC, uiGroup);
 }
 }   // namespace ns_MountInteraction_FinishLoadGameImpl
 
@@ -1175,7 +1175,7 @@ class ExtraDataList;
 class BSAnimationGraphManager;
 class RefrInteraction;
 
-enum COL_LAYER { COL_LAYER_33 = 33 };
+enum COL_LAYER { L_BIPED_NO_CC = 33 };
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* p) { _InterlockedIncrement((long*)&p->uiRefCount); }
@@ -1470,7 +1470,7 @@ SyncQueueObj::SYNC_STATUS MountInteraction::SyncWithMount(const NiPointer<Actor>
             unsigned int uiGroup = arspMount->GetCollisionFilter().usGroup;
             arspMount->pExtraList->SetInteraction(BSTSmartPointer<RefrInteraction>(this));
             if (uiGroup)
-                bhkUtilFunctions::SetLayerAndGroup(pActor3D, COL_LAYER_33, uiGroup);
+                bhkUtilFunctions::SetLayerAndGroup(pActor3D, L_BIPED_NO_CC, uiGroup);
             NiAVObject* pSaddle = BSUtilities::GetObjectByName(pMount3D, FixedStrings_strHorseSaddleNode, true, true);
             if (pSaddle && TESObjectREFRSync::Add(arspActor, arspMount, pSaddle, NiTransform_IDENTITY, false))
                 eStatus = CopyGraphs(arspActor, arspMount);

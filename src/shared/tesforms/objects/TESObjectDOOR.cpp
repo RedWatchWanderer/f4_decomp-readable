@@ -1111,7 +1111,7 @@ class Actor;
 class TESBoundObject;
 class ActorValueInfo;
 enum LOCK_LEVEL : int { KeyRequired = 4 };
-enum PACKAGE_OBJECT_TYPE : int { AnyPackageObject };
+enum PACKAGE_OBJECT_TYPE : int { POTYPE_NONE };
 enum COMMAND_REFUSAL_TYPE : int { CommandAccepted, RefuseTeleport, CannotUseDoor, RefuseCrime };
 struct REFR_LOCK;
 class TESObjectREFR {
@@ -1127,7 +1127,7 @@ struct REFR_LOCK {
     LOCK_LEVEL GetLockLevel(TESObjectREFR*) const;
     int GetLevel(TESObjectREFR*) const;
 };
-enum DIALOGUE_TYPE { CommandDialogue = 4 };
+enum DIALOGUE_TYPE { DT_FAVORS = 4 };
 enum DIALOGUE_SUBTYPE { RefuseAction = 20, RefuseOwned = 22 };
 class AIProcess {
 public:
@@ -1183,16 +1183,16 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
         eUseItem = CannotUseDoor;
     } else if (pLock && (pLock->cFlags & 1)) {
         if (abOwned && afMoralityMult > 2.0f) {
-            apActor->pCurrentProcess->ProcessGreet(apActor, CommandDialogue, RefuseOwned, pPlayer_2, 0, false, false, true, false);
+            apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseOwned, pPlayer_2, 0, false, false, true, false);
             eUseItem = RefuseCrime;
             goto done;
         }
-        PACKAGE_OBJECT_TYPE matchId = AnyPackageObject;
-        if (!pLock->pKey || apActor->HasObjects(pLock->pKey, AnyPackageObject, 1, 0, matchId) ||
+        PACKAGE_OBJECT_TYPE matchId = POTYPE_NONE;
+        if (!pLock->pKey || apActor->HasObjects(pLock->pKey, POTYPE_NONE, 1, 0, matchId) ||
             pLock->GetLockLevel(apItemActivated) != KeyRequired) {
             if (apItemActivated->IsAnOwner(apActor, true, true))
                 goto done;
-            if (apActor->HasObjects(pLockpick, AnyPackageObject, 1, 0, matchId)) {
+            if (apActor->HasObjects(pLockpick, POTYPE_NONE, 1, 0, matchId)) {
                 const ActorValueInfo& lockpicking = *BSTSingletonImplicit<ActorValue>::QInstance().pLOCKPICKING;
                 float skill = apActor->values.GetActorValue(lockpicking);
                 if (skill >= pLock->GetLevel(apItemActivated))
@@ -1200,11 +1200,11 @@ COMMAND_REFUSAL_TYPE TESObjectDOOR::CalculateDoFavor(Actor* apActor, bool abOwne
             }
         }
         eUseItem = CannotUseDoor;
-        apActor->pCurrentProcess->ProcessGreet(apActor, CommandDialogue, RefuseAction, pPlayer_2, 0, false, false, true, false);
+        apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
     } else if (teleport) {
         eUseItem = RefuseTeleport;
-        apActor->pCurrentProcess->ProcessGreet(apActor, CommandDialogue, RefuseAction, pPlayer_2, 0, false, false, true, false);
+        apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
     }
 done:

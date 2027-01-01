@@ -294,7 +294,7 @@ private:
 
 namespace MagicSystem {
 enum CastingSource {
-    kOther = 4
+    CASTING_SOURCE_COUNT = 4
 };
 }
 
@@ -380,7 +380,7 @@ ActiveEffect::ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEf
     pSpell = apSpell;
     pEffect = apEffect;
     eConditionStatus = kConditionNotChecked;
-    eCastingSource = MagicSystem::kOther;
+    eCastingSource = MagicSystem::CASTING_SOURCE_COUNT;
     HitEffectController.effect = this;
 
     fMagnitude = apEffect->GetMagnitude();

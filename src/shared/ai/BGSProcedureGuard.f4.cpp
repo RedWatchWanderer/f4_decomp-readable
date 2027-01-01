@@ -157,9 +157,9 @@ public:
 // src: PC_PDB_2019 0x140729520 and 0x140729550. Enumerator names reflect the target checks.
 enum PACK_TARG_TYPE
 {
-    kTargetNone = -1,
+    PTT_NONE = -1,
     kTargetObject = 1,
-    kTargetObjectType = 2,
+    PTT_TYPE = 2,
     kTargetLinkedReference = 3
 };
 
@@ -315,9 +315,9 @@ void BGSProcedureGuardExecState::ProcessHigh(BGSProcessContext& arContext) const
     PackageTarget* pmodifiedSuspicion = pSuspiciousOf;
     if (pmodifiedSuspicion) {
         const PACK_TARG_TYPE etype = pmodifiedSuspicion->GetTargType();
-        if (etype == kTargetNone ||
+        if (etype == PTT_NONE ||
             (etype == kTargetObject && !PackageTarget_GetTargObject(pSuspiciousOf)) ||
-            (etype == kTargetObjectType && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
+            (etype == PTT_TYPE && pSuspiciousOf->GetTargObjectType() == kObjectTypeNone) ||
             (etype == kTargetLinkedReference && !HasLinkedTarget(&arContext.rParams.rActor, pSuspiciousOf))) {
             pmodifiedSuspicion = nullptr;
         }

@@ -143,11 +143,11 @@ class hkTrackerTypeTreeNode
 public:
 	enum Type
 	{
-		TYPE_STRUCT = 3,
+		TYPE_CLASS_TEMPLATE = 3,
 		TYPE_NAMED_CLASS = 16,
 		TYPE_NAMED_ENUM = 17,
 		TYPE_NAMED_STRUCT = 18,
-		TYPE_DIMENSION = 20,
+		TYPE_INT_VALUE = 20,
 	};
 
 	void dumpType(hkOstream& os) const;
@@ -252,7 +252,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 		const hkTrackerTypeTreeNode* node;
 		if (token + 1 < end && token[1].m_type == 8)
 		{
-			hkTrackerTypeTreeNode* structNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_STRUCT);
+			hkTrackerTypeTreeNode* structNode = cache.newNode(hkTrackerTypeTreeNode::TYPE_CLASS_TEMPLATE);
 			node = structNode;
 			hkStringBuf name(prefix);
 			name.append(token->m_string.m_start, token->m_string.length());
@@ -267,7 +267,7 @@ const hkTrackerTypeTreeNode* hkTrackerTypeTreeParser::_parseTerminalType(TokenRa
 				hkTrackerTypeTreeNode* child;
 				if (range.m_start < range.m_end && range.m_start->m_type == 14)
 				{
-					child = cache.newNode(hkTrackerTypeTreeNode::TYPE_DIMENSION);
+					child = cache.newNode(hkTrackerTypeTreeNode::TYPE_INT_VALUE);
 					child->m_dimension = range.m_start->m_string.getInt();
 					++range.m_start;
 				}

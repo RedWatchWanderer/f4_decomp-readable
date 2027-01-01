@@ -157,7 +157,7 @@ struct MovementPlannerUpdateDataLargeDelta {
 };
 
 class MovementAgentPathFollowerVirtual {
-  enum PATH_FOLLOWER_STATE { kFollowingPath = 1, kGoalReached = 2, kFailed = 3 };
+  enum PATH_FOLLOWER_STATE { kFollowingPath = 1, PATH_FOLLOWER_STATE_PATH_COMPLETE = 2, PATH_FOLLOWER_STATE_PATH_INTERRUPTED = 3 };
   enum PROCESS_STATE_RESULT { kContinue, kStateChanged };
   char agentBase[0x10];
   IMovementState *pMovementState;
@@ -180,7 +180,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
     Methods(pMovementState).GetPathingLocation(pMovementState, actorLoc);
     if (((spRequest->Goal.Location.uiFlags & 2u) > 0) ||
         BSPathingLocation_IsCloseTo(&actorLoc, spRequest->Goal.Location, spRequest->Goal.fGoalRadius)) {
-      eState = kGoalReached;
+      eState = PATH_FOLLOWER_STATE_PATH_COMPLETE;
       eResult = kStateChanged;
     } else {
       ScopedPathingLocation closestPointLoc;
@@ -284,7 +284,7 @@ MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(const MovementPlan
           }
         }
       } else {
-        eState = kFailed;
+        eState = PATH_FOLLOWER_STATE_PATH_INTERRUPTED;
         eResult = kContinue;
       }
     }

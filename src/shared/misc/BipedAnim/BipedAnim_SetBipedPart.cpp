@@ -42,7 +42,7 @@ public:
 
 enum SEX { kMale, kFemale };
 enum BIPED_OBJECT { kSlotCount = 32 };
-enum FormType { kArmor = 0x1d, kLight = 0x22, kArmorAddon = 0x69 };
+enum FormType { kArmor = 0x1d, kLight = 0x22 };
 
 
 class BGSObjectInstance {
@@ -214,7 +214,7 @@ void BipedAnim::SetBipedPart(const BGSObjectInstanceT<TESObjectARMO>& arArmor, T
             BIPED_OBJECT slot = static_cast<BIPED_OBJECT>(i);
             if (!apArma->HasPart(slot) || (firstPerson && !npc->raceForm.pFormRace->firstPersonParts.HasPart(slot)))
                 continue;
-            if (object[i].Parent.object && (object[i].Parent.object->cFormType == kArmorAddon || assignedArmor) &&
+            if (object[i].Parent.object && (object[i].Parent.object->cFormType == ARMA_ID || assignedArmor) &&
                 object[i].pArmorAddon->GetPriority(npc->GetSex()) > apArma->GetPriority(sex))
                 continue;
             // A priority tie queries texture set zero even when the NPC uses the other priority.

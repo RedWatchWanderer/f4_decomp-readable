@@ -20,6 +20,13 @@ class BSFixedString;
 class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance
 {
 public:
+    // src: PC_PDB_2019
+    enum STATE
+    {
+        FULL_AVOIDANCE,
+        ADD_AVOID_NODES_ONLY,
+    };
+
     virtual ~MovementAgentActorAvoider();
     virtual void Init(BSPathingStreamRead &);
     virtual void PathManagerUpdate(const MovementPathManagerUpdateData &, MovementPathManagerAgentReturnData &);

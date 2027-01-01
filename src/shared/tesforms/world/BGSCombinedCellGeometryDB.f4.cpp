@@ -30,6 +30,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/NiTriStrips.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 
 // @f4 0x14035c4d0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:790
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_dtor {
@@ -3039,7 +3040,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -3047,7 +3048,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BGSCombinedCellGeometryDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;

@@ -281,7 +281,7 @@ public:
 };
 class PatrolActorPackageData {
 public:
-  enum PATROL_STATE { kNone = 0, kTravelToRef = 1, kTravelingToNextRef = 2, kAtRef = 3 };
+  enum PATROL_STATE { kTravelToRef = 1, kTravelingToNextRef = 2, kAtRef = 3 };
   void *vtbl;
   PATROL_STATE eState;
   ObjectRefHandle GetCurrentReference();
@@ -424,7 +424,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
       rexecState->spCurrentRequest = spactorCurrentRequest.pPtr;
     }
   } else {
-    if (ppatrolData->eState == PatrolActorPackageData::kNone) {
+    if (ppatrolData->eState == ::PatrolActorPackageData::PATROL_STATE_INIT) {
       StartProcedure(arContext);
       if (rexecState->pPatrolData->QHasPatrolPoints())
         ppatrolData->eState = PatrolActorPackageData::kTravelToRef;
@@ -433,7 +433,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
         !(ppatrolData->GetCurrentReference() == pproc->GetCurrentFurniture())) {
       ractor->InitiateGetUpPackage();
     } else if (!(rexecState->spCurrentRequest && Actor_IsPathing(ractor) && !Actor_IsPathValid(ractor))) {
-      if (ppatrolData->eState != PatrolActorPackageData::kTravelToRef) {
+      if (ppatrolData->eState != ::PatrolActorPackageData::PATROL_STATE_ATTACH_TO_PATH) {
         BSTSmartPointer<PathingRequest> spactorCurrentRequest;
         Actor_GetCurrentPathingRequest(ractor, spactorCurrentRequest);
         if (!spactorCurrentRequest || spactorCurrentRequest != rexecState->spCurrentRequest)
@@ -462,7 +462,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
       }
       if (rexecState->pPatrolData->QHasPatrolPoints()) {
         switch (ppatrolData->eState) {
-        case PatrolActorPackageData::kTravelToRef: {
+        case ::PatrolActorPackageData::PATROL_STATE_ATTACH_TO_PATH: {
           BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref =
               ppatrolData->GetCurrentReference().getSmartPointer();
           bool brepeatableC = GetParamBool(arContext, 2);

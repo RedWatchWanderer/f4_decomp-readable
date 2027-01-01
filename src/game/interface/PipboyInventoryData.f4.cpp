@@ -136,9 +136,9 @@ struct InventoryEntry {
 };
 
 enum EQUIP_TYPE {
-    kNotEquipped,
+    ET_NONE,
     kEquipped,
-    kAlternateWeaponSlot,
+    ET_LEFT_HAND_EQUIP,
     kPrimaryWeaponSlot,
     kBothWeaponSlots,
     kEquippedArmor
@@ -157,7 +157,7 @@ namespace PipboyInventoryUtils {
 EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInventoryItem::Stack* apStack)
 {
     if (!apStack)
-        return kNotEquipped;
+        return ET_NONE;
 
     InventoryEntry equippedItemData;
     equippedItemData.instance = BGSObjectInstance(apInventoryItem->object, apStack->extraData->GetInstanceData());
@@ -172,13 +172,13 @@ EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInven
     if (formType != TESForm::kArmor) {
         if (formType == TESForm::kWeapon) {
             if (!equippedItemData.equipSlots)
-                return kNotEquipped;
+                return ET_NONE;
 
             if (CountEquippedSlots(equippedItemData.equipSlots) > 1)
                 return kBothWeaponSlots;
             // The slot mask occupies the low byte of the inventory entry's equip flags.
             if (!(reinterpret_cast<const uint8_t&>(equippedItemData.equipSlots) & InventoryEntry::kPrimarySlotMask))
-                return kAlternateWeaponSlot;
+                return ET_LEFT_HAND_EQUIP;
 
             const BGSEquipType* pequipType = BGSEquipType::GetFormAsEquipType(object);
             const BGSEquipSlot* pequipSlot = pequipType ? pequipType->GetEquipSlot(equippedItemData.instance.instanceData) : 0;
@@ -186,7 +186,7 @@ EQUIP_TYPE GetEquipState(const BGSInventoryItem* apInventoryItem, const BGSInven
                 const bool hasMultipleSlots = pequipSlot->HasMultipleSlots();
                 return static_cast<EQUIP_TYPE>(kPrimaryWeaponSlot + (hasMultipleSlots ? 1 : 0));
             }
-            return kNotEquipped;
+            return ET_NONE;
         }
     } else {
         const bool armorEquipped = (flags & BGSInventoryItem::Stack::kEquippedArmor) != 0;

@@ -32,7 +32,7 @@ public:
             m_internalInputs, m_checkForDegeneratedMassProperties, m_ensurePlaneEnclosing;
         BuildConfig();
     };
-    enum Inputs { ORIGINAL };
+    enum Inputs { SOURCE_VERTICES };
     hkgpConvexHull();
     virtual ~hkgpConvexHull();
     int build(const hkStridedVertices &, const BuildConfig &);
@@ -65,7 +65,7 @@ void hkGeometryUtils::createSphere(const hkVector4f &center, float radius, int n
     }
     hkgpConvexHull hull;
     hull.build(hkStridedVertices(vertices.begin(), vertices.getSize()), hkgpConvexHull::BuildConfig());
-    hull.generateGeometry(hkgpConvexHull::ORIGINAL, *geomOut, material, true);
+    hull.generateGeometry(hkgpConvexHull::SOURCE_VERTICES, *geomOut, material, true);
 }
 }   // namespace ns_hkGeometryUtils_createSphere
 

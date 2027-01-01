@@ -11,6 +11,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/AStarSearchBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x14077cb60  shared/pathfinding/pathing/TeleportDoorSearch.cpp:126
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -241,8 +242,8 @@ extern bool TeleportDoorSearch_lambda_61c32295_operator_call(const CanOpenLock *
 extern const float fMinimalUsePathingCostSC_uValue_str;
 
 namespace BSPathing {
-enum TELEPORT_DOOR_PATH_RESTRICTION { AnySpace, SameWorld, InteriorOnly };
-enum DOOR_LOCK_DISPOSITION { CheckLocks, IgnoreLocks, PenalizeLocks, IgnoreAll };
+enum TELEPORT_DOOR_PATH_RESTRICTION { AnySpace, TELEPORT_DOOR_PATH_START_SPACE_ONLY, InteriorOnly };
+enum DOOR_LOCK_DISPOSITION { CheckLocks, IgnoreLocks, PenalizeLocks, DOOR_LOCK_DISPOSITION_RADIO };
 }
 
 class TeleportDoorSearch : public AStarSearch<ParentSpaceNode, TeleportLink, 1> {
@@ -276,7 +277,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
       cell->BuildTeleportDoorList(doorList);
   }
 
-  if (DoorLockDisposition == BSPathing::IgnoreLocks || DoorLockDisposition == BSPathing::IgnoreAll || pLockData) {
+  if (DoorLockDisposition == BSPathing::IgnoreLocks || DoorLockDisposition == BSPathing::DOOR_LOCK_DISPOSITION_RADIO || pLockData) {
     for (TESObjectREFR *door : doorList) {
       if (static_cast<unsigned char>(door->iFormFlags >> 11) & 1)
         continue;
@@ -284,7 +285,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
       TESWorldSpace *world = teleport->GetTeleportWorldSpace();
       TESObjectCELL *cell = world ? 0 : teleport->GetTeleportCell();
       switch (Restrictions) {
-      case BSPathing::SameWorld:
+      case BSPathing::TELEPORT_DOOR_PATH_START_SPACE_ONLY:
         if (world && world != StartNode.pWorldSpace)
           continue;
         break;
@@ -309,7 +310,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
           break;
         }
       }
-      if (DoorLockDisposition != BSPathing::IgnoreAll && TESObjectREFR_GetMinUseDoor(door))
+      if (DoorLockDisposition != BSPathing::DOOR_LOCK_DISPOSITION_RADIO && TESObjectREFR_GetMinUseDoor(door))
         penalty = fMinimalUsePathingCostSC_uValue_str;
       float cost = apNode->fCost + TESObjectREFR_GetDistanceFromPoint(door, startPt) + penalty;
       unsigned __int64 key = world ? reinterpret_cast<unsigned __int64>(world) : reinterpret_cast<unsigned __int64>(cell);
@@ -327,7 +328,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         }
         pnode->fHeuristic = 1.0f;
         // Both new and cheaper connections use this door.
-      case Improved:
+      case ASTAR_MUST_SET_LINKDATA:
         pnode->ParentLink.pDoor = door;
         {
           NiPoint3 &position = pnode->ParentLink.Position;
@@ -335,7 +336,7 @@ bool TeleportDoorSearch::GetNodeConnections(const Node *apNode, Connections &aRe
         }
         aRetNodes.Add(pnode);
         break;
-      case Unchanged:
+      case ASTAR_OLD_COST_IS_BETTER:
         break;
       }
     }

@@ -264,7 +264,7 @@ extern SettingT<INISettingCollection> fSprintAngleToPathThresholdSC;
 
 class MovementHandlerAgentSprintActionTrigger : public MovementHandlerAgent, public IMovementSetSprinting {
 public:
-    enum SPRINT_AGENT_STATE { SPRINT_AGENT_STATE_ACTIVE = 0 };
+    enum SPRINT_AGENT_STATE { SEND_EVENTS = 0 };
 
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData);
 
@@ -283,7 +283,7 @@ public:
 // src: PC_PDB_2019 0x140f398f0
 void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta& arUpdateData)
 {
-    if (eState == SPRINT_AGENT_STATE_ACTIVE) {
+    if (eState == SEND_EVENTS) {
         MovementHandlerAgentSprintActionTrigger* pThis = this;
         NiPointer<Actor> spactor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hActor, spactor);

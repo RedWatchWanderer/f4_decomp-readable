@@ -17958,7 +17958,6 @@ public:
         kNamespace = 12,
         kFunction = 13,
         kClass = 14,
-        kInstance = 15,
         kThunkClosure = 16,
         kVtableClosure = 17
     };
@@ -18030,7 +18029,7 @@ public:
                 case kNamespace:
                 case kFunction:
                 case kClass:
-                case kInstance:
+                case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
                     if (value._1.VObj)
                     {
                         value._1.VObj->AddRef();

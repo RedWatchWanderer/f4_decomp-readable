@@ -18,6 +18,7 @@
 #include <utility>
 #include "shared/BSBitReader.h"
 #include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_ByteCode_Argument_Type.h"
 
 // @f4 0x14276e380  bsscript/BSScriptInternalCodeTasklet.cpp:403
 namespace ns_BSScript_Internal_CodeTasklet_GetFunctionCallInfo {
@@ -78,7 +79,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == Identifier || kType == String || kType == Property)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -2106,7 +2107,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == Identifier || kType == String || kType == Property)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -2539,7 +2540,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == Identifier || kType == String || kType == Property)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -3443,7 +3444,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -3916,7 +3917,7 @@ public:
 
     void Destroy()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -4222,7 +4223,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -4469,7 +4470,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -4716,7 +4717,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -4963,7 +4964,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -5774,7 +5775,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -6177,7 +6178,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == Identifier || kType == String || kType == Property)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       reinterpret_cast<BSFixedString __unaligned *>(cValBuffer)
           ->~BSFixedString();
   }
@@ -6379,7 +6380,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
       }
       break;
     }
-  } else if (akArg.kType == ByteCode::Argument::Identifier) {
+  } else if (akArg.kType == ::BSScript::ByteCode::Argument_Type::Var) {
     BSFixedString svarName;
     BSScript_ByteCode_Argument_GetVarName(&akArg, svarName);
     char serror[1024], serrorText[1024];
@@ -7611,7 +7612,7 @@ bool CodeTasklet::GetVarForArgument(const ByteCode::Argument &akArg,
       }
       break;
     }
-  } else if (akArg.kType == ByteCode::Argument::Identifier) {
+  } else if (akArg.kType == ::BSScript::ByteCode::Argument_Type::Var) {
     BSFixedString svarName;
     BSScript_ByteCode_Argument_GetVarName(&akArg, svarName);
     char serror[1024], serrorText[1024];

@@ -2799,7 +2799,7 @@ public:
 
 class BSShaderProperty {
 public:
-    enum EShaderPropertyFlag { kFaceFlag = 0x1c, kDetailFlag = 0x36 };
+    enum EShaderPropertyFlag { BSSP_FLAG_CHARACTER_LIGHT = 0x1c, BSSP_FLAG_SKEW_SPECULAR_ALPHA = 0x36 };
     static bool SetFlagRecurse(NiAVObject* object, EShaderPropertyFlag flag, bool on, bool recurse, EShaderPropertyFlag other);
 };
 
@@ -2843,7 +2843,7 @@ void QueuedCharacter::AttachHeadParts()
     if (npc && !npc->GetEditorDead()) {
         REFRVTable* vt = *reinterpret_cast<REFRVTable**>(npc);
         NiAVObject* propNode = vt->get3d(npc, 0);
-        BSShaderProperty::SetFlagRecurse(propNode, BSShaderProperty::kFaceFlag, true, false, BSShaderProperty::kDetailFlag);
+        BSShaderProperty::SetFlagRecurse(propNode, BSShaderProperty::BSSP_FLAG_CHARACTER_LIGHT, true, false, BSShaderProperty::BSSP_FLAG_SKEW_SPECULAR_ALPHA);
     }
 
     RefCounted* ref = &refr->refCounted;

@@ -92,7 +92,7 @@ class NiTexture;
 class BSLight : public NiRefObject {
 public:
     virtual ~BSLight();
-    enum eShape { DIRECTIONAL=1 };
+    enum eShape { BSL_SHAPE_SCREENQUAD=1 };
     void SetShape(eShape,float,float,float,float,float,float);
     virtual void SetLight(NiLight*);
     virtual bool IsShadowLight();
@@ -237,7 +237,7 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
     spFullFrustumCamera=storage ? new(storage) NiCamera : 0;
     shadowDepthBias=fShadowBiasScale_uValue_str*60.0f;
     bClipSpacePlanesReady=false;
-    SetShape(DIRECTIONAL,0,0,0,1,1,1);
+    SetShape(BSL_SHAPE_SCREENQUAD,0,0,0,1,1,1);
 }
 
 }   // namespace ns_BSShadowDirectionalLight_ctor

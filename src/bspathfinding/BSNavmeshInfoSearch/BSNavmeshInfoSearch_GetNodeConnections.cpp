@@ -12,6 +12,7 @@
 #include <new>
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/AStarSearchBase.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 template <class T, template <class> class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
   public:
@@ -353,7 +354,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
             else
                 pnode->fHeuristic = 1.0f;
         // Fall through to clear the incoming door.
-        case Improved:
+        case ASTAR_MUST_SET_LINKDATA:
             pnode->ParentLink.reset();
             aRetNodes.Add(pnode);
             break;
@@ -409,7 +410,7 @@ bool BSNavmeshInfoSearch::GetNodeConnections(const Node *apNode, Connections &aR
                     else
                         pnode->fHeuristic = 1.0f;
                 // Fall through to attach the door.
-                case Improved:
+                case ASTAR_MUST_SET_LINKDATA:
                     pnode->ParentLink = spdoorToCheck;
                     aRetNodes.Add(pnode);
                     break;

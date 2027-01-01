@@ -5,7 +5,7 @@
 #include "BSScript_ICachedErrorMessage.h"
 
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess = 0 };
+enum ErrorCode { NONE = 0 };
 struct StreamBuffer {
     char* pBuffer;     // +0x00
     char* pEnd;        // +0x08
@@ -28,7 +28,7 @@ public:
         BSStorageDefs::ErrorCode eResult;
         if (UseStreamBuffer && upStreamBuffer) {
             eResult = PrepareStreamBuffer(sizeof(T));
-            if (eResult == BSStorageDefs::kSuccess) {
+            if (eResult == BSStorageDefs::NONE) {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
                 *reinterpret_cast<T*>(pBuffer->pPos) = aValue;
                 pBuffer->pPos += sizeof(T);
@@ -283,14 +283,14 @@ struct SaveEntryFunctor {
 // src: PC_PDB_2019 0x142744590
 bool VirtualMachine::SaveObjectTable(BSStorage& akStorage, const IHandleReaderWriter& akHandleReaderWriter) const
 {
-    bool bSuccess = akStorage.Write(uiSaveObjectCount) == BSStorageDefs::kSuccess;
+    bool bSuccess = akStorage.Write(uiSaveObjectCount) == BSStorageDefs::NONE;
     bool bOk;
     if (bSuccess) {
         SaveEntryFunctor kEntry = { bOk, akStorage, akHandleReaderWriter, rkHandlePolicy, *this, *this };
         bOk = true;
         kAttachedScripts.ForEach(kEntry);
     }
-    if (bSuccess && bOk && akStorage.Write(kDetachedScripts.uiSize) == BSStorageDefs::kSuccess) {
+    if (bSuccess && bOk && akStorage.Write(kDetachedScripts.uiSize) == BSStorageDefs::NONE) {
         WriteDetachedObjectTableFunctor kwriteFunctor(akStorage, *this, *this);
         kDetachedScripts.ForEach(kwriteFunctor);
         bSuccess = kwriteFunctor.bSuccess;

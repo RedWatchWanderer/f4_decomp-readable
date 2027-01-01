@@ -1077,7 +1077,7 @@ public:
 
 enum DEFAULT_OBJECT { kActionPipboyOpen = 0x7d };
 namespace ActionInput {
-enum ACTIONPRIORITY { kActionPriorityTry = 1 };
+enum ACTIONPRIORITY { AP_QUEUE = 1 };
 }
 
 class PlayerControls {
@@ -1130,7 +1130,7 @@ void PipboyManager::OnPipboyOpened()
     }
 
     if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad() && BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->BSInputDeviceManager_QGamepad()->IsRemoteController() && !PipboyManager_bPipboyZoomedIn) {
-        PipboyManager_bPipboyZoomedIn = BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionPipboyOpen, ActionInput::kActionPriorityTry) && !PipboyManager_bPipboyZoomedIn;
+        PipboyManager_bPipboyZoomedIn = BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kActionPipboyOpen, ActionInput::AP_QUEUE) && !PipboyManager_bPipboyZoomedIn;
     }
 }
 }   // namespace ns_PipboyManager_OnPipboyOpened

@@ -467,7 +467,7 @@ extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 namespace ModManager {
     // What a pending request was for.  src: PC_PDB_2019 (enum name)
     enum ASYNC_REQUEST_TYPE {
-        kInstallMod = 0xb,
+        ART_DOWNLOAD = 0xb,
     };
 
     // Closes the menu when the user answers yes.  src: PC_PDB_2019 (class name); layout src: reasoned (0x10 bytes)
@@ -491,7 +491,7 @@ namespace ModManager {
 // src: PC_PDB_2019 0x140b748c0
 void ModManager::ConfirmCloseManager()
 {
-    if (WaitingOnAsyncTask(kInstallMod)) {
+    if (WaitingOnAsyncTask(ART_DOWNLOAD)) {
         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", "$CloseModManager_Confirm", new CloseModManager_ConfirmCallback(),
                                           kWarning_ModManager, true, false);
     } else {

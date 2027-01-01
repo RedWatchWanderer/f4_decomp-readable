@@ -73,6 +73,7 @@
 #include "enums/BSContainer.h"
 #include "types/TESNPC.h"
 #include "enums/BGSCharacterTint.h"
+#include "enums/BGSCharacterTint_EntryType.h"
 
 // @f4 0x140caaed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ChargenUtils_lambda_3917b636_operator_call {
@@ -4760,7 +4761,7 @@ namespace ns_BGSChargenUtils_SetFacePartCustomizationEntryValue {
 
 namespace BGSCharacterTint {
 
-enum EntryType { EntryType_Unknown = 0, EntryType_Value = 1 };
+enum EntryType { EntryType_Unknown = 0 };
 enum EntrySlot { EntrySlot_Unknown = 0 };
 
 class Entry {
@@ -4858,7 +4859,7 @@ void BGSChargenUtils::SetFacePartCustomizationEntryValue(unsigned int auiGroupIn
         tintEntry = 0;
 
     unsigned int uicolor = 0xffffffff;
-    if (BGSCharacterTint::GetEntryType(entry->slot) == BGSCharacterTint::EntryType_Value
+    if (BGSCharacterTint::GetEntryType(entry->slot) == ::BGSCharacterTint::Type_Palette
         && afValue > 0.0f) {
         if (tintEntry)
             uicolor = tintEntry->value;
@@ -6562,12 +6563,7 @@ class BGSChargenUtils {
 public:
     enum UndoType {
         kWeightType = 0,
-        kTransformType = 1,
         kHairColorType = 2,
-        kHeadPart3 = 3,
-        kHeadPart4 = 4,
-        kTintType = 5,
-        kSkinToneType = 6,
         kMorphSlidersType = 7
     };
 
@@ -6615,7 +6611,7 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
         flag516 = 1;
         break;
     }
-    case kTransformType: {
+    case ::BGSChargenUtils::UNDO_SCULPT: {
         Transform ktransform;
         ktransform.values[7] = NiPoint3_ZERO_y;
         ktransform.values[8] = NiPoint3_ZERO_z;
@@ -6647,13 +6643,13 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
     case kHairColorType:
         BGSChargenUtils_SetHairColor(this, arData.uiFeatureIndex);
         break;
-    case kHeadPart3:
+    case ::BGSChargenUtils::UNDO_HAIRSTYLE:
         BGSChargenUtils_SetHeadPart(this, BGSHeadPart::HeadPartHair, arData.uiFeatureIndex);
         break;
-    case kHeadPart4:
+    case ::BGSChargenUtils::UNDO_BEARD:
         BGSChargenUtils_SetHeadPart(this, BGSHeadPart::HeadPartFacialHair, arData.uiFeatureIndex);
         break;
-    case kTintType: {
+    case ::BGSChargenUtils::UNDO_DETAILS: {
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->lock.Lock();
         TESNPC_FreeTintingData(pTargetNPC, 0);
         if (&rTargetActor == TESObjectREFR_pPlayerRefr) {
@@ -6674,7 +6670,7 @@ void BGSChargenUtils::RestorePoint(BGSChargenUtils::UndoData& arData)
         flag514 = 1;
         break;
     }
-    case kSkinToneType:
+    case ::BGSChargenUtils::UNDO_COLOR:
         if (arData.uiTargetID == BGSChargenUtils_GetFacialRegionFromHeadPartType(this, BGSHeadPart::HeadPartEyes)) {
             BGSChargenUtils_SetHeadPart(this, BGSHeadPart::HeadPartEyes, arData.uiFeatureIndex);
         } else {

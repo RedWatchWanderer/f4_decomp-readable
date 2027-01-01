@@ -118,7 +118,7 @@ namespace Scaleform
                 enum ErrorID
                 {
                     eNullArgumentError = 2007,
-                    eInvalidBitmapData = 2015,
+                    eArgumentError = 2015,
                     eEOFError = 2030
                 };
 
@@ -215,7 +215,7 @@ namespace Scaleform
                         Render::DrawableImage* dst = getDrawableImageFromBitmapData(this);
                         Render::DrawableImage* src = getDrawableImageFromBitmapData(sourceBitmapData);
                         if (!src || !dst)
-                            return GetVM().ThrowArgumentError(VM::Error(VM::eInvalidBitmapData, GetVM()));
+                            return GetVM().ThrowArgumentError(VM::Error(VM::eArgumentError, GetVM()));
                         unsigned long multipliers[4];
                         for (unsigned i = 0; i < 4; ++i)
                             argv[i + 3].Convert2UInt32(multipliers[i]);

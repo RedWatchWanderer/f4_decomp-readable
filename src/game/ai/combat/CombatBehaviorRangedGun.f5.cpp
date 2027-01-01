@@ -358,7 +358,7 @@ public:
 class CombatPath : public NiRefObject {
 public:
   enum SPEED { ShuffleSpeed = 3 };
-  enum DIRECTION { PositiveSide = 2, NegativeSide = 3 };
+  enum DIRECTION { LEFT = 2, RIGHT = 3 };
   static float CalculateSpeed(Actor *, SPEED, DIRECTION);
   virtual unsigned GetClassType() const;
   virtual void SaveGame();
@@ -429,7 +429,7 @@ struct ClipArray : BSScrapArrayAllocator, BSTArrayBase {
 
 class CombatAnimation {
 public:
-  enum ANIM { CoverAction = 26, Shuffle = 29 };
+  enum ANIM { RELOAD = 26, Shuffle = 29 };
   BGSActionData ActionData;
   ClipArray ClipData;
   unsigned eState;
@@ -478,7 +478,7 @@ void CombatBehaviorGunReloadBehindCover::Update() {
       CombatBehaviorController_pCurrentThread->Ascend();
     else if (spPath.ptr->status == 6 ||
              (spPath.ptr->GetClassType() == CombatAnimatedPath::GetClassType() &&
-              !CombatAnimation::Execute(attacker, CombatAnimation::CoverAction, 0.0f)))
+              !CombatAnimation::Execute(attacker, CombatAnimation::RELOAD, 0.0f)))
       CombatBehaviorAccessors::Fail();
     spPath = 0;
   } else if (attacker->nGunState != 4) {
@@ -492,7 +492,7 @@ void CombatBehaviorGunReloadBehindCover::Update() {
     float side = movement.x * lateral.x + movement.y * lateral.y + movement.z * lateral.z;
     float fspeed =
         CombatPath::CalculateSpeed(attacker, CombatPath::ShuffleSpeed,
-                                   side > 0.0f ? CombatPath::PositiveSide : CombatPath::NegativeSide);
+                                   side > 0.0f ? CombatPath::LEFT : CombatPath::RIGHT);
     if (CombatBehaviorController_pCurrentThread->pController->pCombatController->CheckStraightPath(StartLocation, fspeed, -1.0f,
                                                                          5)) {
       const NiPoint3 &start = StartLocation;

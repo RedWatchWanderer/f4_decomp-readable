@@ -20,6 +20,7 @@
 #include "BSTEventSink.h"
 #include "types/BSThread.h"
 #include "types/IRendererResourceManager.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 
 // @f4 0x141cb0360  bsmain/BSTextureStreamer.cpp:1881
 namespace ns_BSTextureStreamer_lambda_b91db845_operator_call {
@@ -196,7 +197,7 @@ namespace BSResource
 
     struct EntryDBBaseUtil
     {
-        enum RequestAction { kNone = 0, kCreate = 1 };
+        enum RequestAction { kNone = 0 };
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
         static void PostDemandEntryAction(EntryBase* apEntry);
     };
@@ -245,7 +246,7 @@ template <class F>
 bool BSResource::EntryDB<Traits>::DemandUserCreate(const RHandleType<EntryType>& arHandle, const F& arCreate)
 {
     bool bResult = false;
-    if (arHandle.pEntry && EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) == EntryDBBaseUtil::kCreate) {
+    if (arHandle.pEntry && EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
         NiPointer<NiTexture> spData;
         {
             MemoryContextScope kScope(0x2a);
@@ -345,7 +346,7 @@ struct TextureEntryDB
 bool TextureEntryDB::BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b977ca9a(const BSResource::TextureHandle& arHandle, const TextureCreateLambda& arCreate)
 {
     bool bResult = false;
-    if (arHandle.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction((BSResource::EntryBase*)arHandle.pEntry) == BSResource::RA_CREATE)
+    if (arHandle.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction((BSResource::EntryBase*)arHandle.pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD)
     {
         NiPointer<NiRefObject> data;
         arCreate(data);
@@ -3126,7 +3127,7 @@ unsigned int BSTextureStreamer::Manager::ThreadProc()
                     }
                     break;
                 case TextureRequest::RT_LOAD:
-                    if (preq->Handle && BSResource::EntryDBBaseUtil::DemandUserCreateAction(preq->Handle) == BSResource::EntryDBBaseUtil::RA_CREATE)
+                    if (preq->Handle && BSResource::EntryDBBaseUtil::DemandUserCreateAction(preq->Handle) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD)
                     {
                         NiPointer<NiTexture> spTexture(0);
                         {

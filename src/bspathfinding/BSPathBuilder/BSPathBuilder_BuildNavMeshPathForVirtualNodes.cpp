@@ -223,7 +223,7 @@ public:
 extern BSPathing *BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 
-enum RAYCASTPATH_RESULT { RAYCAST_PENDING, RAYCAST_SUCCESS, RAYCAST_FAILURE };
+enum RAYCASTPATH_RESULT { RCP_NONE, RAYCAST_SUCCESS, RAYCAST_FAILURE };
 
 
 class BSPathBuilder : public IPathBuilder {
@@ -280,7 +280,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
   BSScrapArray<BSNavmeshEdgeLocation> endEdges;
   PathNodes endNodes;
   RAYCASTPATH_RESULT eEndResult = BSPathBuilder_BuildPathFromNavMeshSearchGoal(this, aiLastVirtualNodeIndex, endNodes, endEdges);
-  if (eStartResult == RAYCAST_PENDING || eEndResult == RAYCAST_PENDING) {
+  if (eStartResult == RCP_NONE || eEndResult == RCP_NONE) {
     spSolution->bIncompletePath = false;
     return false;
   }
@@ -294,7 +294,7 @@ bool BSPathBuilder::BuildNavMeshPathForVirtualNodes(unsigned int aiFirstVirtualN
     PathNodes rayCastPath;
     switch (BSPathBuilder_BuildStraightPathUsingRayCasts(this, spSolution->GetVirtualNode(first)->Location,
                           spSolution->GetVirtualNode(last)->Location, rayCastPath)) {
-    case RAYCAST_PENDING:
+    case RCP_NONE:
       spSolution->bIncompletePath = false;
       return false;
     case RAYCAST_SUCCESS: {

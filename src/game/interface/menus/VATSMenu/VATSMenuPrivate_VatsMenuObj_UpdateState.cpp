@@ -877,7 +877,7 @@ namespace VATSMenuPrivate
     enum MenuStateIndex
     {
         MENU_STATE_PART_SELECT = 3,
-        MENU_STATE_TARGET_SELECT = 4,
+        STATE_FREE_LOOK = 4,
         MENU_STATE_PLAYBACK = 5
     };
     struct MenuStateInfo
@@ -1132,7 +1132,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         }
         if (bWantFreeLook)
         {
-            SetMenuState(MENU_STATE_TARGET_SELECT);
+            SetMenuState(STATE_FREE_LOOK);
             break;
         }
         UpdateTargets(afTimeDelta);
@@ -1220,7 +1220,7 @@ void VATSMenuPrivate::VatsMenuObj::UpdateState(float afTimeDelta)
         }
         break;
     }
-    case MENU_STATE_TARGET_SELECT:
+    case STATE_FREE_LOOK:
     {
         if (CanShowMenu())
         {

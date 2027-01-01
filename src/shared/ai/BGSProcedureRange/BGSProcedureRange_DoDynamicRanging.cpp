@@ -297,9 +297,9 @@ public:
     void SetAllowSwimming(bool abAllow)
     {
         if (abAllow)
-            SearchParameters.uiFlags |= MOVE_MODE_SWIMMING;
+            SearchParameters.uiFlags |= BSPathingSearchParameters::RESOLVE_GOAL_TO_CLOSEST;
         else
-            SearchParameters.uiFlags &= ~MOVE_MODE_SWIMMING;
+            SearchParameters.uiFlags &= ~BSPathingSearchParameters::RESOLVE_GOAL_TO_CLOSEST;
     }
     void SetMovementParameters(const BSTSmartPointer<IMovementParameters>& arspParameters) { spDefaultParameters = arspParameters; }
 
@@ -750,16 +750,16 @@ class BGSProcedureRangeExecState : public IProcedureTreeExecState
 public:
     enum RANGE_STATE
     {
-        RM_UPDATE_GOAL = 0,
+        RANGE_STATE_RANGING = 0,
         RM_WAIT_FOR_PATH = 1,
         RM_WAIT_FOR_LEADER_PATH = 2,
-        RM_SEEK_LEADER_SPACE = 3,
-        RM_WAIT_FOR_DIALOGUE = 5
+        RANGE_STATE_FOLLOW = 3,
+        RANGE_STATE_STAND = 5
     };
     enum DESTINATION_MODE
     {
-        IB_NONE = 0,
-        IB_MOVE_TO_IDLE_POINT = 1,
+        DESTINATION_MODE_OUT_AHEAD = 0,
+        DESTINATION_MODE_WANDER = 1,
         IB_IDLE_AT_POINT = 2,
         IB_FACE_LEADER = 3,
         IB_APPROACH_LEADER = 4,
@@ -991,9 +991,9 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
         const float fGoalRadius = QFloatParam(arContext, PARAM_GOAL_RADIUS, fDefaultGoalRadius);
 
         const bool bSameSpace = TESObjectREFR_Util::ExistInSameSpace(pActor, spLeader, true);
-        if (!bSameSpace && rState.eState != BGSProcedureRangeExecState::RM_SEEK_LEADER_SPACE)
+        if (!bSameSpace && rState.eState != BGSProcedureRangeExecState::RANGE_STATE_FOLLOW)
         {
-            rState.eState = BGSProcedureRangeExecState::RM_SEEK_LEADER_SPACE;
+            rState.eState = BGSProcedureRangeExecState::RANGE_STATE_FOLLOW;
             rState.spRequest = 0;
             rState.spSolution = 0;
         }
@@ -1009,22 +1009,22 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
         }
 
         const bool bInDialogue = pLeader == pPlayer_2 && pLeader->GetMovementSpeed() < fDialogueMaxSpeed && IsPlayerInDialogue();
-        const bool bDialogueStarted = bInDialogue && rState.eState != BGSProcedureRangeExecState::RM_WAIT_FOR_DIALOGUE;
+        const bool bDialogueStarted = bInDialogue && rState.eState != BGSProcedureRangeExecState::RANGE_STATE_STAND;
         if (bDialogueStarted)
-            rState.eState = BGSProcedureRangeExecState::RM_WAIT_FOR_DIALOGUE;
+            rState.eState = BGSProcedureRangeExecState::RANGE_STATE_STAND;
 
         switch (rState.eState)
         {
-        case BGSProcedureRangeExecState::RM_WAIT_FOR_DIALOGUE:
+        case BGSProcedureRangeExecState::RANGE_STATE_STAND:
             if (bDialogueStarted)
                 pActor->StopMoving(fStopDeceleration);
             if (!bInDialogue)
             {
-                rState.eState = BGSProcedureRangeExecState::RM_UPDATE_GOAL;
-                rState.eDestination = BGSProcedureRangeExecState::IB_NONE;
+                rState.eState = BGSProcedureRangeExecState::RANGE_STATE_RANGING;
+                rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD;
             }
             break;
-        case BGSProcedureRangeExecState::RM_SEEK_LEADER_SPACE:
+        case BGSProcedureRangeExecState::RANGE_STATE_FOLLOW:
             if (!bSameSpace)
             {
                 if (!rState.spRequest || pActor->IsPathingComplete())
@@ -1042,7 +1042,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             }
             else
             {
-                rState.eState = BGSProcedureRangeExecState::RM_UPDATE_GOAL;
+                rState.eState = BGSProcedureRangeExecState::RANGE_STATE_RANGING;
                 rState.spRequest = 0;
                 rState.spSolution = 0;
             }
@@ -1103,26 +1103,26 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                         else
                             rState.WarpUtil.CheckDistancesWarpRequest(*pActor, *pLeader, true);
                     }
-                    rState.eState = BGSProcedureRangeExecState::RM_UPDATE_GOAL;
+                    rState.eState = BGSProcedureRangeExecState::RANGE_STATE_RANGING;
                     break;
                 }
             }
             break;
         }
-        case BGSProcedureRangeExecState::RM_UPDATE_GOAL:
+        case BGSProcedureRangeExecState::RANGE_STATE_RANGING:
         {
             NiPoint3 idealLocation;
             BSPathingLocation leaderLoc;
             pLeader->GetPathingLocation(leaderLoc);
 
             if (!rState.ShouldIdle())
-                rState.eDestination = BGSProcedureRangeExecState::IB_NONE;
+                rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD;
             else
             {
                 bool bPickPoint = false;
                 switch (rState.eDestination)
                 {
-                case BGSProcedureRangeExecState::IB_NONE:
+                case BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD:
                     if (QBoolParam(arContext, PARAM_ALLOW_PAUSE, true))
                     {
                         if (GetTimeLeft(rState.GoToLeaderCooldown) > 0.0f)
@@ -1153,7 +1153,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 case BGSProcedureRangeExecState::IB_IDLE_NEAR_LEADER:
                     bPickPoint = GetTimeLeft(rState.MovementTimer) < 0.0f;
                     break;
-                case BGSProcedureRangeExecState::IB_MOVE_TO_IDLE_POINT:
+                case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
                     if (rState.spSolution && pActor->IsPathingComplete())
                     {
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
@@ -1176,7 +1176,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                     kOffset *= RandomFloat(fMinRadius, fMaxRadius);
                     kOffset += leaderLoc.Location;
                     rState.IdleWanderPoint = kOffset;
-                    rState.eDestination = BGSProcedureRangeExecState::IB_MOVE_TO_IDLE_POINT;
+                    rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_WANDER;
                     rState.RequiresDirectPathFromLeader = true;
                     rState.spRequest = 0;
                     rState.spSolution = 0;
@@ -1185,7 +1185,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
 
             switch (rState.eDestination)
             {
-            case BGSProcedureRangeExecState::IB_NONE:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD:
             {
                 NiMatrix3 leaderCCRotation;
                 pLeader->GetCCRotation(leaderCCRotation);
@@ -1241,7 +1241,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 idealLocation = pLeader->GetLocation();
                 pActor->pCurrentProcess->SetProcedureHeadTrackTarget(pActor, pLeader);
                 break;
-            case BGSProcedureRangeExecState::IB_MOVE_TO_IDLE_POINT:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
             case BGSProcedureRangeExecState::IB_IDLE_AT_POINT:
                 idealLocation = rState.IdleWanderPoint;
                 break;
@@ -1250,8 +1250,8 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
             const float fSqrGoalDistance = GetOffset(idealLocation, pActor->GetLocation()).SqrLength();
             switch (rState.eDestination)
             {
-            case BGSProcedureRangeExecState::IB_NONE:
-            case BGSProcedureRangeExecState::IB_MOVE_TO_IDLE_POINT:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD:
+            case BGSProcedureRangeExecState::DESTINATION_MODE_WANDER:
             case BGSProcedureRangeExecState::IB_APPROACH_LEADER:
             {
                 const float fSqrGoalRadius = fGoalRadius * fGoalRadius;
@@ -1276,9 +1276,9 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                         rState.RequiresDirectPathFromLeader = false;
                     }
 
-                    if (rState.eDestination == BGSProcedureRangeExecState::IB_MOVE_TO_IDLE_POINT && targetLocation.usTriangle == 0xffff)
+                    if (rState.eDestination == BGSProcedureRangeExecState::DESTINATION_MODE_WANDER && targetLocation.usTriangle == 0xffff)
                     {
-                        rState.eDestination = BGSProcedureRangeExecState::IB_NONE;
+                        rState.eDestination = BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD;
                         rState.spSolution = 0;
                         rState.spRequest = 0;
                     }
@@ -1295,7 +1295,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                 {
                     BSPathingRequestPtr spcurrRequest;
                     pActor->GetCurrentPathingRequest(spcurrRequest);
-                    if ((!rState.spRequest || spcurrRequest != rState.spRequest) && rState.eDestination == BGSProcedureRangeExecState::IB_MOVE_TO_IDLE_POINT)
+                    if ((!rState.spRequest || spcurrRequest != rState.spRequest) && rState.eDestination == BGSProcedureRangeExecState::DESTINATION_MODE_WANDER)
                     {
                         SetDelay(rState.MovementTimer, RandomFloat(fMinIdleTime, fMaxIdleTime));
                         rState.eDestination = BGSProcedureRangeExecState::IB_IDLE_AT_POINT;
@@ -1369,7 +1369,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
                                 rState.spRequest->SetUseStartHeading(true);
                                 rState.spRequest->SetStartHeading(pActor->GetMovementHeading());
                             }
-                            if (rState.eDestination == BGSProcedureRangeExecState::IB_NONE && pLeader->RequestedMoving())
+                            if (rState.eDestination == BGSProcedureRangeExecState::DESTINATION_MODE_OUT_AHEAD && pLeader->RequestedMoving())
                                 rState.spRequest->SetActorAvoidanceParametersIgnoreOneActor(pLeader->iFormID);
 
                             if (fGoalDistance < fMaxArcDistance && QBoolParam(arContext, PARAM_USE_ARCS, true))
@@ -1476,7 +1476,7 @@ void BGSProcedureRange::DoDynamicRanging(BGSProcessContext& arContext) const
 
                     if (bFailed)
                     {
-                        rState.eState = BGSProcedureRangeExecState::RM_UPDATE_GOAL;
+                        rState.eState = BGSProcedureRangeExecState::RANGE_STATE_RANGING;
                         rState.spRequest = 0;
                         rState.spSolution = 0;
                     }

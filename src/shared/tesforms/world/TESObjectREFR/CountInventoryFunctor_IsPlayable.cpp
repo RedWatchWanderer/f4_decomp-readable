@@ -55,7 +55,6 @@ public:
 };
 
 enum {
-    kFormType_ARMO = 0x22,
     kFormType_WEAP = 0x2b,
     kFormType_AMMO = 0x2c
 };
@@ -76,7 +75,7 @@ bool CountInventoryFunctor::IsPlayable(TESBoundObject* apObj, const TBO_Instance
             if (!static_cast<TESAmmo*>(apObj)->QPlayable())
                 bplayable = false;
             break;
-        case kFormType_ARMO:
+        case LIGH_ID:
             if (!static_cast<TESObjectARMO*>(apObj)->QPlayable())
                 bplayable = false;
             break;

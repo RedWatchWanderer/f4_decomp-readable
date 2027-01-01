@@ -54,6 +54,7 @@
 #include "types/BSScript_StructTypeInfo.h"
 #include "enums/BSStorageDefs.h"
 #include "types/BSScript_IFunction.h"
+#include "enums/BSScript_Internal.h"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -351,7 +352,7 @@ bool ReadableStringTable::ReadString(const BSStorage& aInput, BSFixedString& arS
     uint32_t index = 0;
     bool success = true;
     switch (IndexSize) {
-    case Index16: {
+    case ::BSScript::Internal::Small: {
         uint16_t value;
         const int status = aInput.Read(sizeof(value), &value);
         uint16_t shortIndex = static_cast<uint16_t>(index);
@@ -361,7 +362,7 @@ bool ReadableStringTable::ReadString(const BSStorage& aInput, BSFixedString& arS
         success = status == 0;
         break;
     }
-    case Index32: {
+    case ::BSScript::Internal::Large: {
         uint32_t value;
         const int status = aInput.Read(index + sizeof(value), &value);
         if (status == 0)
@@ -492,14 +493,14 @@ namespace BSScript
             bool retVal = true;
             switch (IndexSize)
             {
-            case kIndexSize16:
+            case ::BSScript::Internal::Small:
             {
                 uint16_t shortVal = 0;
                 retVal = (aInput.Read(shortVal) == BSStorageDefs::NONE);
                 arValue = shortVal;
                 break;
             }
-            case kIndexSize32:
+            case ::BSScript::Internal::Large:
                 retVal = (aInput.Read(arValue) == BSStorageDefs::NONE);
                 break;
             }

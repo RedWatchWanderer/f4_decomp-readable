@@ -20,7 +20,7 @@ namespace BSCurrent
     class Action
     {
     public:
-        enum TYPE { TYPE_0 };
+        enum TYPE { NONE };
         uint8_t pad00[0x10];
         __m128 velocity;            // 0x10
     };
@@ -52,7 +52,7 @@ void ExtraDataList::SetWaterCurrentAngularVelocity(const NiPoint3& arVelocity)
     BSCurrent::ActionArray* parray = GetWaterCurrentActionArray(NiPoint3_ZERO != arVelocity, 0x400);
     if (parray)
     {
-        BSCurrent::Action* pglobalAction = parray->GetFirstActionOfType(BSCurrent::Action::TYPE_0, 0);
+        BSCurrent::Action* pglobalAction = parray->GetFirstActionOfType(BSCurrent::Action::NONE, 0);
         __m128 vang;
         vang.m128_f32[0] = arVelocity.x;
         vang.m128_f32[1] = arVelocity.y;

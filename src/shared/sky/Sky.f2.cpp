@@ -1761,8 +1761,8 @@ public:
 class BSShaderProperty {
 public:
     enum EShaderPropertyFlag {
-        kSkinned = 0x1f,
-        kTempRefraction = 0x20,
+        BSSP_FLAG_ZBUFFER_TEST = 0x1f,
+        BSSP_FLAG_ZBUFFER_WRITE = 0x20,
         kZBufferTest = 0x2d,
         kNone = 0x40
     };
@@ -1942,8 +1942,8 @@ void Sky::UpdateAurora()
                     pAurora->IncRefCount();
                     spAuroraRoot = pAurora;
                     spRoot->AttachChild(spAuroraRoot, true);
-                    BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::kSkinned, true, false, BSShaderProperty::kNone);
-                    BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::kTempRefraction, false, false, BSShaderProperty::kNone);
+                    BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::BSSP_FLAG_ZBUFFER_TEST, true, false, BSShaderProperty::kNone);
+                    BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::BSSP_FLAG_ZBUFFER_WRITE, false, false, BSShaderProperty::kNone);
                     BSShaderProperty::SetFlagRecurse(pAurora, BSShaderProperty::kZBufferTest, true, false, BSShaderProperty::kNone);
                     BSEffectShaderProperty::SetBaseColorAlphaRecurse(spAuroraRoot, fOpacity);
                     hAurora3d = 0;

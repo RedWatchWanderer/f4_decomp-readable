@@ -29171,7 +29171,7 @@ extern Actor *TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter *pPlayer_2;
 class BGSRelationship {
 public:
-  enum RELATIONSHIP_LEVEL { AllyThreshold = 2, FriendThreshold = 4, EnemyThreshold = 6 };
+  enum RELATIONSHIP_LEVEL { CONFIDANT = 2, ACQUAINTANCE = 4, FOE = 6 };
   static int GetRelationshipLevelValue(const TESNPC *, const TESNPC *) throw();
   static int GetRelationshipValue(RELATIONSHIP_LEVEL) throw();
 };
@@ -29210,13 +29210,13 @@ FIGHT_REACTION Actor::CalculateFactionFightReaction(Actor *apActor, bool abIgnor
           apActor == player
               ? player->GetRelationshipValue(this)
               : BGSRelationship::GetRelationshipLevelValue(GetActorBase(), apActor->GetActorBase());
-      if (irelationshipvalue >= BGSRelationship::GetRelationshipValue(BGSRelationship::AllyThreshold))
+      if (irelationshipvalue >= BGSRelationship::GetRelationshipValue(BGSRelationship::CONFIDANT))
         return FIGHT_REACTION_ALLY;
 
-      if (irelationshipvalue > BGSRelationship::GetRelationshipValue(BGSRelationship::FriendThreshold))
+      if (irelationshipvalue > BGSRelationship::GetRelationshipValue(BGSRelationship::ACQUAINTANCE))
         result = FIGHT_REACTION_FRIEND;
       else if (irelationshipvalue <
-               BGSRelationship::GetRelationshipValue(BGSRelationship::EnemyThreshold))
+               BGSRelationship::GetRelationshipValue(BGSRelationship::FOE))
         result = FIGHT_REACTION_ENEMY;
       FactionArray hisfactionsArray;
       apActor->IntegrateFactionArrays(hisfactionsArray);

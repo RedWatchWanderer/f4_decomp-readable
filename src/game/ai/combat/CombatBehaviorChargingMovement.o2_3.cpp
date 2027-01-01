@@ -47,6 +47,7 @@
 #include "BSFixedString.h"
 #include "shared/CombatPathDestination.h"
 #include "types/CombatPath.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x14087b390  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAdvance_SaveGame {
@@ -1247,7 +1248,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyT
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -1472,7 +1473,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyW
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {

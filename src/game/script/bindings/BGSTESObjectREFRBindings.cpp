@@ -1414,7 +1414,7 @@ public:
 	{
 		if (UseStreamBuffer && upStreamBuffer)
 		{
-			if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+			if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
 				return false;
 			BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer.get();
 			*(T*)pBuffer->pCurrent = aData;
@@ -1644,7 +1644,7 @@ bool MoveToBaseFunctor::SaveBaseData(BSStorage& arStorage)
 {
     if (GameScript::WriteFormIDToSave(arStorage, RefOrContainer)) {
         uint16_t value = UniqueID;
-        if (arStorage.Write(value) == BSStorageDefs::kSuccess) {
+        if (arStorage.Write(value) == ::BSStorageDefs::NONE) {
             return true;
         }
     }
@@ -2200,7 +2200,7 @@ namespace
         {
             float fStoredDamage = fDamage;
 
-            if (arStorage.Write(fStoredDamage) == BSStorageDefs::kSuccess)
+            if (arStorage.Write(fStoredDamage) == ::BSStorageDefs::NONE)
                 return true;
         }
 
@@ -2807,13 +2807,13 @@ bool SetPositionFunctor::SaveImpl(BSStorage& arStorage) const
     if (GameScript_MoveToBaseFunctor_SaveBaseData(arStorage))
     {
         float fValue = fPositionX;
-        if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+        if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
         {
             fValue = fPositionY;
-            if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+            if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
             {
                 fValue = fPositionZ;
-                if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+                if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
                     bResult = true;
             }
         }
@@ -3051,13 +3051,13 @@ bool SetAngleFunctor::SaveImpl(BSStorage& arStorage) const
     if (GameScript_MoveToBaseFunctor_SaveBaseData(arStorage))
     {
         float fValue = fAngleX;
-        if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+        if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
         {
             fValue = fAngleY;
-            if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+            if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
             {
                 fValue = fAngleZ;
-                if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+                if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
                     bResult = true;
             }
         }
@@ -3598,16 +3598,16 @@ bool ApplyHavokImpulseFunctor::SaveImpl(BSStorage& arStorage) const
     if (SaveObjectReferenceHandle(arStorage, hTarget))
     {
         float fValue = fDirectionX;
-        if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+        if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
         {
             fValue = fDirectionY;
-            if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+            if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
             {
                 fValue = fDirectionZ;
-                if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+                if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
                 {
                     fValue = fMagnitude;
-                    if (arStorage.Write(fValue) == BSStorageDefs::kSuccess)
+                    if (arStorage.Write(fValue) == ::BSStorageDefs::NONE)
                         bResult = true;
                 }
             }
@@ -11159,7 +11159,7 @@ public:
     {
         if (bUseStreamBuffer && pStreamBuffer)
         {
-            if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
                 return false;
             T*& rpCur = (T*&)pStreamBuffer->pCurrent;
             *rpCur++ = aValue;
@@ -20416,7 +20416,7 @@ BSStorageDefs::ErrorCode BSStorage::Write(float akValue)
     if (UseStreamBuffer && upStreamBuffer)
     {
         BSStorageDefs::ErrorCode result = PrepareStreamBuffer(sizeof(float));
-        if (result == BSStorageDefs::kSuccess)
+        if (result == ::BSStorageDefs::NONE)
         {
             BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
             float fValue = akValue;

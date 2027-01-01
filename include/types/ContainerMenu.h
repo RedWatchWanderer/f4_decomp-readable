@@ -13,6 +13,16 @@ class UIMessage;
 class ContainerMenu : public ContainerMenuBase
 {
 public:
+    // src: PC_PDB_2019
+    enum TRANSFER_RESULT
+    {
+        INVALID_CONTAINER,
+        INVALID_ITEM,
+        PICKPOCKET_ALARM,
+        QUEST_OBJECT,
+        SUCCESS,
+    };
+
     virtual ~ContainerMenu();
     virtual int ProcessMessage(UIMessage &);
     virtual bool OnButtonEventRelease(const BSFixedString &);

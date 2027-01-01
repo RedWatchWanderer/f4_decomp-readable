@@ -414,7 +414,7 @@ public:
 };
 }
 
-enum BATCHRENDERER_CREATION_MODE { BCM_DEFAULT = 99 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 99 };
 namespace BSShaderManager { enum etRenderMode { ShadowMapMode = 16 }; }
 
 struct FadeNodeList : PointerList { void* pFence; };
@@ -1090,7 +1090,7 @@ bool BSShadowDirectionalLight::UpdateCamerasI(const NiCamera* apViewCamera)
         if (!NiPointer_BSShaderAccumulator_operator_cast_BSShaderAccumulator(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator))
         {
             AutoMemContext tempMemContext24(ShadowContext, true, "BSShadowDirectionalLight.cpp", 862);
-            NiPointer_BSShaderAccumulator_operator_assign(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator, new BSShaderAccumulator(BCM_DEFAULT));
+            NiPointer_BSShaderAccumulator_operator_assign(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator, new BSShaderAccumulator(BRCM_NORMAL));
             NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator)->SetRenderMode(BSShaderManager::ShadowMapMode);
             BSShaderAccumulator_SetDepthPassIndex(NiPointer_BSShaderAccumulator_operator_arrow(&BSTArray_operator_index_BSShadowLight(&lShadowMapData, i).spAccumulator), i);
         }

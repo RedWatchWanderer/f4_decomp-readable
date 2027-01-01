@@ -79,7 +79,7 @@ class MenuValue : public Value {
 
 class Event {
   public:
-    enum EventType { MouseDown = 2, MouseUp = 3, KeyDown = 5, Type8 = 8, Type9 = 9, CharEvent = 0x1d };
+    enum EventType { MouseDown = 2, MouseUp = 3, KeyDown = 5, SetFocus = 8, KillFocus = 9, CharEvent = 0x1d };
     Event(EventType aeType) {
         Modifiers = 0;
         Type = aeType;
@@ -518,7 +518,7 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
                                                   ? ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull)
                                                   : ObjectRefHandle(GetConsolePickRef(Console_iCurrentPickIndex))));
             } else {
-                if (pevent->Type != Scaleform::GFx::Event::Type8 && pevent->Type != Scaleform::GFx::Event::Type9 &&
+                if (pevent->Type != Scaleform::GFx::Event::SetFocus && pevent->Type != Scaleform::GFx::Event::KillFocus &&
                     pevent->Type != Scaleform::GFx::Event::MouseUp)
                     uiMovie->HandleEvent(*pevent);
             }

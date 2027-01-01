@@ -29,6 +29,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "types/PackageTarget.h"
 #include "enums/BSContainer.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x1406a2100  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAIGuardUtils_lambda_3917b636_operator_call {
@@ -421,14 +422,7 @@ class TESQuest;
 class PackageTarget;
 
 enum PACK_TARG_TYPE {
-    PACK_TARG_TYPE_NONE = 0,
     PACK_TARG_TYPE_OBJECT = 1,
-    PACK_TARG_TYPE_ACTOR = 2,
-    PACK_TARG_TYPE_LOCATION = 3,
-    PACK_TARG_TYPE_UNKNOWN4 = 4,
-    PACK_TARG_TYPE_UNKNOWN5 = 5,
-    PACK_TARG_TYPE_UNKNOWN6 = 6,
-    PACK_TARG_TYPE_UNKNOWN7 = 7,
     PACK_TARG_TYPE_UNKNOWN8 = 8
 };
 
@@ -524,11 +518,11 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
     PackageTarget* pTarget = pSuspiciousOf;
     if (pTarget) {
         switch (pTarget->GetTargType()) {
-        case PACK_TARG_TYPE_NONE:
-        case PACK_TARG_TYPE_LOCATION:
-        case PACK_TARG_TYPE_UNKNOWN4:
-        case PACK_TARG_TYPE_UNKNOWN6:
-        case PACK_TARG_TYPE_UNKNOWN8:
+        case PTT_REFERENCE:
+        case PTT_LINKEDREF:
+        case PTT_REF_ALIAS:
+        case PTT_SELF:
+        case PTT_REF_COLLECTION:
             {
                 AITargetContext targContext;
                 targContext.pActor = pActorLocal;
@@ -545,14 +539,14 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
             bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(pTarget), *apSuspect);
             break;
 
-        case PACK_TARG_TYPE_ACTOR:
+        case PTT_TYPE:
             break;
 
-        case PACK_TARG_TYPE_UNKNOWN5:
+        case PTT_INTERRUPT_DATA:
             bResult = false;
             break;
 
-        case PACK_TARG_TYPE_UNKNOWN7:
+        case PTT_KEYWORD:
             bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(pTarget), *apSuspect);
             break;
 

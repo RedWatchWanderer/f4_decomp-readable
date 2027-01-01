@@ -2353,16 +2353,12 @@ public:
 };
 
 
-enum
-{
-    FORM_TYPE_KEYWORD = 4,   // 'KYWD'
-};
 
 
 // The keyword as a form of that type, or null.
 inline BGSKeyword* AsKeyword(TESForm* apForm)
 {
-    return apForm && apForm->cFormType == FORM_TYPE_KEYWORD ? static_cast<BGSKeyword*>(apForm) : 0;
+    return apForm && apForm->cFormType == KYWD_ID ? static_cast<BGSKeyword*>(apForm) : 0;
 }
 
 // The list of keywords that gives the display order (its forms at 0x20).  src: offsets this function reads

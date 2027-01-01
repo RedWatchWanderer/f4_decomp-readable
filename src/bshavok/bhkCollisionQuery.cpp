@@ -278,7 +278,7 @@ namespace bhkCollisionQuery
 {
     enum ResultsState : uint32_t
     {
-        RESULTS_NONE = 0,
+        RS_INVALID = 0,
         RESULTS_READY = 1,
         RESULTS_PENDING = 2,
         RESULTS_INVALID = 3
@@ -366,7 +366,7 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
         return eState;
     }
 
-    return RESULTS_NONE;
+    return RS_INVALID;
 }
 }   // namespace ns_bhkCollisionQuery_GetResults
 

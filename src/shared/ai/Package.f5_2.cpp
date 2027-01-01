@@ -10,6 +10,7 @@
 #include "types/BGSKeyword.h"
 #include "types/LOADED_REF_DATA.h"
 #include "types/BGSIdleCollection.h"
+#include "enums/PTYPE.h"
 
 // @f4 0x14071c510  shared/ai/Package.cpp:7158
 namespace ns_TESPackage_IsTargetAtSecondLocation {
@@ -484,7 +485,6 @@ enum PACKAGE_TYPE
     PACKAGE_TYPE_TRAVEL = 6,
     PACKAGE_TYPE_SANDBOX = 12,
     PACKAGE_TYPE_PATROL = 13,
-    PACKAGE_TYPE_PACKAGE = 18,
     PACKAGE_TYPE_PACKAGE_TEMPLATE = 19
 };
 
@@ -626,7 +626,7 @@ bool TESPackage::QualifyAsCurrentPackage(Actor* apActor)
                 retVal = true;
                 // A package of the package or package template type whose data names a template package must
                 // pass the conditions of that package as well.
-                if (PackData.cPackType == PACKAGE_TYPE_PACKAGE ||
+                if (PackData.cPackType == PTYPE_CUSTOM ||
                     PackData.cPackType == PACKAGE_TYPE_PACKAGE_TEMPLATE) {
                     TESCustomPackageData* pCustomData = static_cast<TESCustomPackageData*>(pPackData);
                     if (pCustomData && pCustomData->pTemplateParent) {

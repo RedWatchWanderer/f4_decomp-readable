@@ -815,7 +815,7 @@ namespace ns_BShkbHkxDB_Request_char {
 class BSAnimationDBData;
 
 namespace BSResource {
-enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 1, RC_PENDING = 6 };
+enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 1 };
 
 const char* PrepareName(char* apBuffer, unsigned int auiSize, const char* apName, const char* apExtension);
 
@@ -879,7 +879,7 @@ BSResource::ErrorCode BShkbHkxDB::Request(const char* apNameText, HandleType& ar
         eresult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(ctx.pName, arResult, abCreateIfNotExist, auiPriority, arArgs);
         if (eresult == BSResource::RC_NOT_FOUND)
             eresult = BSTSingletonSDMBase_pinstanceS_BShkbHkxDB->Request(apNameText, arResult, abCreateIfNotExist, auiPriority, arArgs);
-        if (eresult != BSResource::RC_OK && eresult != BSResource::RC_PENDING)
+        if (eresult != ::BSResource::EC_NONE && eresult != ::BSResource::EC_BUSY)
             arResult = 0;
     }
     return eresult;

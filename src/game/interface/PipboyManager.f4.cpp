@@ -35,7 +35,7 @@ inline const BSFixedString& BSShaderDataEmptyPath()
 // src: PDB 1.10.155 (enum UI_MESSAGE_TYPE)
 enum UI_MESSAGE_TYPE
 {
-    UI_MESSAGE_SHOW = 0
+    UIMT_UPDATE = 0
 };
 
 // src: PDB 1.10.155 (namespace InterfaceStrings: QSitWaitMenu)
@@ -165,7 +165,7 @@ void PipboyManager::OnPipboyClosed()
     PipboyClosing() = false;
 
     UIMessageQueue& messages = *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    messages.AddMessage(InterfaceStrings::QSitWaitMenu(), UI_MESSAGE_SHOW);
+    messages.AddMessage(InterfaceStrings::QSitWaitMenu(), UIMT_UPDATE);
 
     if (AutoSaveOnClose())
     {
@@ -233,7 +233,7 @@ const BSFixedString& QPipboyMenu();
 
 namespace Interface3D {
 enum ScreenMode {
-    kRenderOnGeometry = 1
+    SM_WORLD_ATTACHED = 1
 };
 
 class Renderer {
@@ -264,7 +264,7 @@ void PipboyManager::RefreshPipboyRenderSurface() {
     const BSFixedString screenGeomName(isInvisible && stealthSurfaceFound ? stealthScreenGeomName : standardScreenGeomName);
     const char* surface = screenGeomName.QString();
     Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
-    renderer->Offscreen_SetDisplayMode(Interface3D::kRenderOnGeometry, surface, nullptr);
+    renderer->Offscreen_SetDisplayMode(Interface3D::SM_WORLD_ATTACHED, surface, nullptr);
 
     if (isInvisible)
         ImageSpaceModifierInstanceForm::Stop(strPipboyIMod);

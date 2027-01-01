@@ -13,6 +13,7 @@
 #include "types/NiNode.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/ModelReferenceEffect.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140c74a20  game/magic/ModelReferenceEffect.cpp:90
 namespace ns_ModelReferenceEffect_dtor {
@@ -893,7 +894,6 @@ class BSPointerHandle : private Handle {};
 
 class TESForm {
 public:
-    enum FormType { kActor = 0x41 };
     uint8_t GetFormType() const { return formType; }
 
 protected:
@@ -1066,7 +1066,7 @@ bool ModelReferenceEffect::CreateAnimationChannels(BSScrapArray<BSTSmartPointer<
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
 
     if (TESObjectREFR* target = sptarget.get()) {
-        Actor* actor = target->GetFormType() == TESForm::kActor ? static_cast<Actor*>(target) : nullptr;
+        Actor* actor = target->GetFormType() == ACHR_ID ? static_cast<Actor*>(target) : nullptr;
         if (actor)
             arChannelA.Add(new WardHealthChannel(FixedStrings_strWardStrengthC, actor, 0.0f));
     }

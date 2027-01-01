@@ -4699,7 +4699,7 @@ public:
         unsigned int uiFrame;           // 08
     };
 
-    enum STATUS { STATUS_ZERO = 0, STATUS_ONE = 1 };
+    enum STATUS { STATUS_ZERO = 0, FAILED = 1 };
 
     void Descend(unsigned int auiChild);
 
@@ -4737,7 +4737,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::EnterConte
 {
     apThread->Stack.Push(apThread->ContextPtr);
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->uiFrameCount - 1);
-    if (apThread->eStatus != CombatBehaviorThread::STATUS_ONE)
+    if (apThread->eStatus != CombatBehaviorThread::FAILED)
         apThread->Descend(0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_EnterContext_CombatBehaviorContextMagic

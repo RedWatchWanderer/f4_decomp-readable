@@ -731,7 +731,7 @@ class CombatAimController : public CombatObject
 public:
     enum PRIORITY
     {
-        kPriorityFlip = 6
+        CRITICAL = 6
     };
 };
 
@@ -1413,7 +1413,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
                                                                     DEG_1_CombatBehaviorChargingMovement * fCombatAngleTolerance_uValue_str);
                     spPath->Start();
                     spAimController = new CombatDisableAimController(
-                        CombatBehaviorAccessors::GetActorContext(), CombatAimController::kPriorityFlip);
+                        CombatBehaviorAccessors::GetActorContext(), CombatAimController::CRITICAL);
 
                     bNotPlaced = false;
                 }

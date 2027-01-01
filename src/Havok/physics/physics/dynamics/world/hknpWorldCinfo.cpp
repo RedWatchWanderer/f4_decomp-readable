@@ -65,7 +65,7 @@ class hknpCollisionFilter : public hkReferencedObject {
 // The contact solvers.  src: PC_PDB_2019 (struct name)
 struct hknpContactSolverType {
     // src: reasoned
-    enum Enum { DEFAULT = 0 };
+    enum Enum { STREAM = 0 };
 };
 
 // The settings a physics world is made from.  src: PC_PDB_2019 (class name, field names and types of 0x1416a3c70)
@@ -165,7 +165,7 @@ hknpWorldCinfo::hknpWorldCinfo()
     m_enableWeldingForDefaultObjects = false;
     m_enableWeldingForCriticalObjects = false;
     m_enableSolverDynamicScheduling = false;
-    m_contactSolverType = hknpContactSolverType::DEFAULT;
+    m_contactSolverType = hknpContactSolverType::STREAM;
     m_collisionFilter = 0;
     m_shapeTagCodec = 0;
     m_persistentStreamAllocator = 0;

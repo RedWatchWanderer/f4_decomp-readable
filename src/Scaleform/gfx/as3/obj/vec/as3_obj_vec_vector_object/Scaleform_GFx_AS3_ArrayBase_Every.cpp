@@ -14,7 +14,7 @@ struct ASStringNode {
 };
 class VM {
 public:
-  enum ErrorID { NotCallable = 1034 };
+  enum ErrorID { eCheckTypeFailedError = 1034 };
   class Error {
     unsigned id;
     ASStringNode *message;
@@ -98,7 +98,7 @@ bool ArrayBase::Every(const Value &callback, const Value &thisObject,
   int kind = callback.kind();
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
     VM &machine = *vm;
-    machine.ThrowUninitializedError(VM::Error(VM::NotCallable, machine));
+    machine.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, machine));
     return false;
   }
   unsigned i = 0;

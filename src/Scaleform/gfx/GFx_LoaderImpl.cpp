@@ -2326,17 +2326,17 @@ namespace Scaleform {
 namespace Render {
 enum ImageFileFormat {
     IFF_Unknown = 0,
-    IFF_1 = 1,
-    IFF_2 = 2,
-    IFF_3 = 3,
-    IFF_4 = 4,
-    IFF_5 = 5,
-    IFF_6 = 6,
-    IFF_7 = 7,
-    IFF_8 = 8,
+    ImageFile_Unknown = 1,
+    ImageFile_JPEG = 2,
+    ImageFile_DDS = 3,
+    ImageFile_PNG = 4,
+    ImageFile_TGA = 5,
+    ImageFile_PVR = 6,
+    ImageFile_KTX = 7,
+    ImageFile_GXT = 8,
     IFF_9 = 9,
     IFF_10 = 10,
-    IFF_11 = 11
+    ImageFile_SIF = 11
 };
 }
 
@@ -2369,25 +2369,25 @@ Render::ImageFileFormat GFx::LoaderImpl::FileFormat2RenderImageFile(
 {
     switch (format)
     {
-    case GFx::FileTypeConstants::FFT_13: return Render::IFF_5;
-    case GFx::FileTypeConstants::FFT_14: return Render::IFF_3;
-    case GFx::FileTypeConstants::FFT_10: return Render::IFF_2;
-    case GFx::FileTypeConstants::FFT_11: return Render::IFF_4;
-    case GFx::FileTypeConstants::FFT_23: return Render::IFF_11;
-    case GFx::FileTypeConstants::FFT_24: return Render::IFF_8;
-    case GFx::FileTypeConstants::FFT_21: return Render::IFF_6;
-    case GFx::FileTypeConstants::FFT_27: return Render::IFF_7;
-    case GFx::FileTypeConstants::FFT_12: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_15: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_16: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_17: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_18: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_19: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_20: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_22: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_25: return Render::IFF_1;
-    case GFx::FileTypeConstants::FFT_26: return Render::IFF_1;
-    default: return Render::IFF_1;
+    case GFx::FileTypeConstants::FFT_13: return Render::ImageFile_TGA;
+    case GFx::FileTypeConstants::FFT_14: return Render::ImageFile_DDS;
+    case GFx::FileTypeConstants::FFT_10: return Render::ImageFile_JPEG;
+    case GFx::FileTypeConstants::FFT_11: return Render::ImageFile_PNG;
+    case GFx::FileTypeConstants::FFT_23: return Render::ImageFile_SIF;
+    case GFx::FileTypeConstants::FFT_24: return Render::ImageFile_GXT;
+    case GFx::FileTypeConstants::FFT_21: return Render::ImageFile_PVR;
+    case GFx::FileTypeConstants::FFT_27: return Render::ImageFile_KTX;
+    case GFx::FileTypeConstants::FFT_12: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_15: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_16: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_17: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_18: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_19: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_20: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_22: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_25: return Render::ImageFile_Unknown;
+    case GFx::FileTypeConstants::FFT_26: return Render::ImageFile_Unknown;
+    default: return Render::ImageFile_Unknown;
     }
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_FileFormat2RenderImageFile

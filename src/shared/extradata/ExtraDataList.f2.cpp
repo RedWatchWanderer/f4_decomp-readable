@@ -868,7 +868,7 @@ namespace BSCurrent {
     public:
         enum TYPE
         {
-            LINEAR = 0
+            NONE = 0
         };
 
         void SetLinearVelocity(const __m128& arVel) { SetVel(arVel, vLinear); }
@@ -896,7 +896,7 @@ void ExtraDataList::SetWaterCurrentLinearVelocity(const NiPoint3& arVelocity)
     BSCurrent::ActionArray* parray = GetWaterCurrentActionArray(!(NiPoint3_ZERO == arVelocity), 0x400);
     if (parray)
     {
-        BSCurrent::Action* pglobalAction = parray->GetFirstActionOfType(BSCurrent::Action::LINEAR, 0);
+        BSCurrent::Action* pglobalAction = parray->GetFirstActionOfType(BSCurrent::Action::NONE, 0);
         __m128 vlin;
         vlin.m128_f32[0] = arVelocity.x;
         vlin.m128_f32[1] = arVelocity.y;

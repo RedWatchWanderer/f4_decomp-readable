@@ -20,6 +20,7 @@
 #include "shared/CombatBehaviorContextChild.h"
 #include "types/TESObjectCELL.h"
 #include "types/CombatBehaviorContextFlee.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x14113c060  game/ai/combat/CombatBehaviorFlee.cpp:530
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -223,7 +224,6 @@ struct CommandOptions {
 
 class CombatDisableAimController : public NiRefObject {
 public:
-  enum PRIORITY { FleePriority = 5 };
   virtual void GetObjectType();
   virtual void SaveGame();
   virtual void LoadGame();
@@ -290,7 +290,7 @@ void CombatBehaviorFlee::Enter() {
       movement->movementFlags &= ~2;
     spPath.ptr->Start();
     spAim = new CombatDisableAimController(
-        CurrentController(), CombatDisableAimController::FleePriority,
+        CurrentController(), CombatAimController::VERY_HIGH,
         CommandFlag(0));
     CombatDisableAimController *aim = spAim.ptr;
     if (AITimer_fTimer - aim->UpdateTimer.fStartTime >=

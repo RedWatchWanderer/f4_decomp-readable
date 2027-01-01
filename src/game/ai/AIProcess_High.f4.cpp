@@ -4393,17 +4393,17 @@ namespace TESObjectREFR_Events
 
 enum DEFAULT_OBJECT
 {
-    DEFAULT_OBJECT_35 = 0x35,
+    DO_ACTION_IDLE = 0x35,
 };
 
 enum DIALOGUE_TYPE
 {
-    DIALOGUE_TYPE_4 = 4,
+    DT_FAVORS = 4,
 };
 
 enum DIALOGUE_SUBTYPE
 {
-    DIALOGUE_SUBTYPE_18 = 0x18,
+    DST_FAVOR_PATHING_REJECT = 0x18,
 };
 
 class HighProcessData
@@ -4469,7 +4469,7 @@ void AIProcess::PackageDone(Actor* apActor, TESPackage* apPack)
         bqueue = true;
         if (apPack->pOnEndIdle)
         {
-            SetupSpecialIdle(*apActor, DEFAULT_OBJECT_35, apPack->pOnEndIdle, bqueue, 0);
+            SetupSpecialIdle(*apActor, DO_ACTION_IDLE, apPack->pOnEndIdle, bqueue, 0);
             if (apPack->GetFlag2() && bqueue)
                 AIProcess_SetEndIdlesPlayed(bqueue);
         }
@@ -4508,7 +4508,7 @@ void AIProcess::PackageDone(Actor* apActor, TESPackage* apPack)
         {
             apActor->StopCurrentDialogue(false);
             if (apActor->DidPathingFail())
-                ProcessGreet(apActor, DIALOGUE_TYPE_4, DIALOGUE_SUBTYPE_18, pPlayer_2, 0, false, false, true, false);
+                ProcessGreet(apActor, DT_FAVORS, DST_FAVOR_PATHING_REJECT, pPlayer_2, 0, false, false, true, false);
             SetCommandPackage(0);
             SetCommandType(0);
             apActor->ClearPath();

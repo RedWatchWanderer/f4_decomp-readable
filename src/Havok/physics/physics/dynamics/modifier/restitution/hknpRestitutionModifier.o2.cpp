@@ -15,7 +15,7 @@ namespace ns_hknpRestitutionModifier_postContactJacobianSetup {
 #define g_vectorfConstants g_vectorfConstants_2
 
 namespace hknpContactSolverType {
-enum Enum { SOLVER_DEFAULT = 0 };
+enum Enum { STREAM = 0 };
 }
 struct hknpSimulationThreadContext {
   const void *m_world, *m_qualities;
@@ -174,9 +174,9 @@ void hknpRestitutionModifier::postContactJacobianSetup(
             .store<1>(rhs);
       } else {
         float *rhs =
-            hknpContactJacobianUtil_accessPointRhs(hknpContactSolverType::SOLVER_DEFAULT, jac, i);
+            hknpContactJacobianUtil_accessPointRhs(hknpContactSolverType::STREAM, jac, i);
         effMass.setFromFloat(
-            *hknpContactJacobianUtil_accessPointEffectiveMass(hknpContactSolverType::SOLVER_DEFAULT, jac, i));
+            *hknpContactJacobianUtil_accessPointEffectiveMass(hknpContactSolverType::STREAM, jac, i));
         restitution.load<1>(&cache->m_restitution);
         invDamping.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(
             solverInfo.m_damping);
@@ -201,7 +201,7 @@ void hknpRestitutionModifier::postContactJacobianSetup(
   if (bounced) {
     if (!g_preHNP523Fix)
       hknpContactJacobianUtil::enableStickiness(
-          hknpContactSolverType::SOLVER_DEFAULT, jac, false);
+          hknpContactSolverType::STREAM, jac, false);
     data->m_velocities = hkVector4f::getZero();
     hknpContactJacobianUtil::scaleFriction(tl.m_contactSolverType, jac, 0.25f,
                                            0);

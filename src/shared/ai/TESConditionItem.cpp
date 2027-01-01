@@ -15,6 +15,7 @@
 #include "types/SCRIPT_FUNCTION.h"
 #include "enums/BSContainer.h"
 #include "ENUM_FORM_ID.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x14072bac0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESConditionItem_lambda_3917b636_operator_call {
@@ -272,7 +273,6 @@ namespace ns_TESConditionItem_Load {
 
 // The chunk ids this function reads.  src: chunk names in the plugin format
 enum CHUNK_ID {
-    CHUNK_CTDA = 0x41445443,
     CHUNK_CIS1 = 0x31534943,
     CHUNK_CIS2 = 0x32534943
 };
@@ -363,7 +363,7 @@ public:
 void TESConditionItem::Load(TESFile* apFile)
 {
     if (!apFile) return;
-    if (apFile->GetTESChunk() != CHUNK_CTDA) return;
+    if (apFile->GetTESChunk() != CIDA_ID) return;
 
     CONDITION_ITEM_SAVE_DATA saveData;
     apFile->GetChunkData(&saveData, sizeof(saveData));

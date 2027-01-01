@@ -382,8 +382,8 @@ class BSSystemFile
 public:
     enum ErrorCode
     {
-        BSSF_ERROR_NONE = 0,
-        BSSF_ERROR_GENERIC = 6
+        EC_NONE = 0,
+        EC_FAILED = 6
     };
 
     uint32_t uiFlags;
@@ -417,12 +417,12 @@ namespace BSSystemFileStreamer
                                         uint64_t* apRead)
     {
         Streamer& instance = BSTSingletonImplicit<Streamer>::QInstance();
-        BSSystemFile::ErrorCode eresult = BSSystemFile::BSSF_ERROR_GENERIC;
+        BSSystemFile::ErrorCode eresult = BSSystemFile::EC_FAILED;
         if (instance.bEnabled)
         {
             if (instance.ReadAtAsync(apFile, arID, apBuffer, aSize, aOffset, aPriority, apSignal, arSignalCount, apRead,
                                      abCache, apEventFlag))
-                eresult = BSSystemFile::BSSF_ERROR_NONE;
+                eresult = BSSystemFile::EC_NONE;
         }
         return eresult;
     }

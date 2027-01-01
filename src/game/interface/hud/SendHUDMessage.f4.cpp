@@ -318,7 +318,7 @@ namespace InterfaceStrings {
 }
 
 enum UI_MESSAGE_TYPE {
-    kUIMessage_0 = 0
+    UIMT_UPDATE = 0
 };
 
 class HUDData {
@@ -365,7 +365,7 @@ void GenerateHUDMessage(
         pRaw->uiValue = auiValue;
         pRaw->uiValue2 = auiValue2;
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        pQueue->AddMessage(InterfaceStrings::QHUDMenu(), kUIMessage_0, phudData);
+        pQueue->AddMessage(InterfaceStrings::QHUDMenu(), UIMT_UPDATE, phudData);
     }
 }
 

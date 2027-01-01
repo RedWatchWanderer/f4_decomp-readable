@@ -19,6 +19,7 @@
 #include "types/TESObjectCELL.h"
 #include "NiPoint3A.h"
 #include "types/PatrolActorPackageData.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x1406ecdc0  shared/ai/BGSProcedurePatrol.cpp:838
 namespace ns_BGSProcedurePatrol_StartTravelToRef {
@@ -137,7 +138,7 @@ public:
   enum FlyState { Landed, TakingOff, Cruising, Hovering, Landing, Perching };
   FlyState GetFlyState() const { return static_cast<FlyState>(nFlyState); }
   bool IsFlying() const {
-    return GetFlyState() != Landed && GetFlyState() != Perching;
+    return GetFlyState() != FLY_STATE_NONE && GetFlyState() != Perching;
   }
   bool IsCruising() const { return GetFlyState() == Cruising; }
 };

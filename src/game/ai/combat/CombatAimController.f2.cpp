@@ -893,7 +893,7 @@ bool CombatProjectileAimController::CheckProjectileAim(Actor *apAttacker, TESObj
             hitActor = phitRef->cFormType == kActorReference ? static_cast<Actor *>(phitRef) : 0;
         Actor *ptargetActor = 0;
         if (apTarget)
-            ptargetActor = apTarget->cFormType == kActorReference ? static_cast<Actor *>(apTarget) : 0;
+            ptargetActor = apTarget->cFormType == ACHR_ID ? static_cast<Actor *>(apTarget) : 0;
         if (phitRef && (phitRef == apTarget ||
                         (HasFlag(2) && ptargetActor && hitActor && Actor_IsInCombatWithActor(apAttacker, hitActor)))) {
             bresult = true;

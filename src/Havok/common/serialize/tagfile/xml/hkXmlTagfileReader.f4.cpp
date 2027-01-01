@@ -13,6 +13,7 @@
 #include "types/hkXmlLexAnalyzer.h"
 #include "types/hkDataWorld.h"
 #include "types/hkStridedBasicArray.h"
+#include "types/hkXmlStreamParser.h"
 
 // @f4 0x1417ed050  Havok/common/serialize/tagfile/xml/hkXmlTagfileReader.cpp:142
 namespace ns_Reader_dtor_hkXmlTagfileReader {
@@ -160,7 +161,7 @@ private:
 hkResult Reader::readHeader(hkXmlTagfile::Header& out)
 {
     parser.advance();
-    if (parser._skipWhiteSpace() == hkXmlStreamParser::ProcessingInstruction)
+    if (parser._skipWhiteSpace() == ::hkXmlStreamParser::TOKEN_QBLOCK)
         parser.advance();
 
     if (parser._skipWhiteSpace() != hkXmlStreamParser::StartElement ||

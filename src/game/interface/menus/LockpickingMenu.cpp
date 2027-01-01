@@ -762,7 +762,7 @@ void LockpickingMenu::PlayAnimation(NiControllerManager* apAnimManager, NiContro
 // @f4 0x14129ddd0  game/interface/menus/LockpickingMenu.cpp:553
 namespace ns_LockpickingMenu_OnAnimationFinished {
 
-enum DEFAULT_OBJECT { kTutorialPad = 0x118, kTutorialKbd = 0x117 };
+enum DEFAULT_OBJECT { DO_HELP_LOCKPICKING_XBOX = 0x118, DO_HELP_LOCKPICKING_PC = 0x117 };
 
 class TutorialMenu
 {
@@ -795,9 +795,9 @@ void LockpickingMenu::OnAnimationFinished(NiControllerSequence* apAnimComplete)
     {
         pSeqA->Activate(0, true, 1.0f, 0.0f, 0, false);
         if (BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QUsingGamepad())
-            TutorialMenu::OpenTutorialMenu(kTutorialPad);
+            TutorialMenu::OpenTutorialMenu(DO_HELP_LOCKPICKING_XBOX);
         else
-            TutorialMenu::OpenTutorialMenu(kTutorialKbd);
+            TutorialMenu::OpenTutorialMenu(DO_HELP_LOCKPICKING_PC);
         bTutorialShown = true;
     }
     else if (apAnimComplete == pAnimB)

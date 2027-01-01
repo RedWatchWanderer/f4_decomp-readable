@@ -114,6 +114,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -13907,7 +13908,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyTu
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -14164,7 +14165,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicyCo
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -14417,7 +14418,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyCovered, CombatPathingSearchPolicySt
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -14658,7 +14659,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyT
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -14904,7 +14905,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyStandard, CombatPathingSearchPolicyS
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {

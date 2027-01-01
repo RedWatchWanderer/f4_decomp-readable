@@ -350,14 +350,14 @@ public:
 bool Object::SaveEmptyObject(BSStorage& arkStorage, const IVMSaveLoadInterface& akSaveLoadInterface)
 {
     bool bResult = false;
-    if (arkStorage.Write(false) == BSStorageDefs::kSuccess) {
+    if (arkStorage.Write(false) == ::BSStorageDefs::NONE) {
         if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         unsigned int uiZero = 0;
-        if (akSaveLoadInterface.GetWritableStringTable()->WriteString(arkStorage, BSFixedString_QEmptyString_empty) && arkStorage.Write(uiZero) == BSStorageDefs::kSuccess && arkStorage.Write(uiZero) == BSStorageDefs::kSuccess && arkStorage.Write(uiZero) == BSStorageDefs::kSuccess)
+        if (akSaveLoadInterface.GetWritableStringTable()->WriteString(arkStorage, BSFixedString_QEmptyString_empty) && arkStorage.Write(uiZero) == ::BSStorageDefs::NONE && arkStorage.Write(uiZero) == ::BSStorageDefs::NONE && arkStorage.Write(uiZero) == ::BSStorageDefs::NONE)
             bResult = true;
     }
     return bResult;

@@ -228,7 +228,7 @@ public:
 
 class CombatAimController : public CombatObject {
 public:
-  enum PRIORITY { PRIORITY_1 = 1 };
+  enum PRIORITY { VERY_LOW = 1 };
   CombatAimController(CombatController *apController, PRIORITY aePriority);
   void SetAim(const NiPoint3 &arAimLocation);
   static void *operator new(size_t s) { return MemoryManager::Instance().Allocate(s, 0, false); }
@@ -555,7 +555,7 @@ void CombatBehaviorDodgeThreat::Enter() {
           }
           if (spPath) {
             spAimController = new CombatAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController,
-                                                      CombatAimController::PRIORITY_1);
+                                                      CombatAimController::VERY_LOW);
             const NiPoint3 &aimTarget = context->spThreat->location;
             spAimController->SetAim(aimTarget);
             if (context->spThreat->GetClassType() == GetCombatThreatProjectileType()) {

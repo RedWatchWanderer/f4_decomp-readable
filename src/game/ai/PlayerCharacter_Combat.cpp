@@ -620,7 +620,7 @@ public:
 enum ACTOR_COMBAT_STATE { ACTOR_COMBAT_STATE_NONE };
 class CombatPositionMap {
 public:
-  enum POSITION { POSITION_0, POSITION_1, POSITION_2 };
+  enum POSITION { PRIMARY, POSITION_1, POSITION_2 };
   void UnreservePosition(BSPointerHandle<Actor> ahActor, POSITION aePosition);
   void ReservePosition(Actor *apActor, const NiPoint3 &arLocation, POSITION aePosition);
 };
@@ -707,7 +707,7 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
       PickRefStateChangedEvent functor = {true, true};
       GetPickRefEventSource()->kSource.Notify(functor);
     }
-    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(this, location, CombatPositionMap::POSITION_0);
+    BSTSingletonSDMBase_pinstanceS_CombatPositionMap->ReservePosition(this, location, CombatPositionMap::PRIMARY);
     bPositionReserved = true;
   } else {
     if (bPositionReserved && currentProcess) {
@@ -815,11 +815,6 @@ extern float fPlayerCoverPeekTime_uValue_str;
 
 struct PlayerCoverData  // src: PDB 1.10.155
 {
-    enum PEEK_STATE
-    {
-        PEEK_UP = 0,
-        PEEK_DOWN
-    };
 
     NiPoint3 CoverLocation;  // 0x00
     NiPoint3 PeekLocation;   // 0x0C
@@ -877,7 +872,7 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
                 return;
             }
 
-            bool peekUp = player->CoverData.ePeekState == PlayerCoverData::PEEK_UP;
+            bool peekUp = player->CoverData.ePeekState == ::PlayerCoverData::NONE;
             float newTimer = peekTimer + afDelta;
             player->CoverData.fPeekTimer = newTimer;
             NiPoint3* moveLocation = &player->CoverData.PeekLocation;

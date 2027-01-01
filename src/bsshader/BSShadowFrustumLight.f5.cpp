@@ -219,7 +219,7 @@ class BSShadowLight : public BSLight {
 };
 
 enum ShadowRenderMode { kDirectionalShadowMap = 0x10 };
-enum BATCHRENDERER_CREATION_MODE { SHADOW_BATCH = 0x63 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 0x63 };
 class BSShaderAccumulator : public NiRefObject {
   public:
     BSShaderAccumulator(BATCHRENDERER_CREATION_MODE mode);
@@ -344,7 +344,7 @@ void BSShadowFrustumLight::UpdateCameraFocused(const NiPoint3& aLightDirection, 
     if (!shadowMapData->accumulator.m_pObject) {
         ShadowMemoryContext memory;
         void* storage = MemoryManager::Instance().Allocate(0x590, 0, false);
-        shadowMapData->accumulator = storage ? new (storage) BSShaderAccumulator(SHADOW_BATCH) : 0;
+        shadowMapData->accumulator = storage ? new (storage) BSShaderAccumulator(BRCM_NORMAL) : 0;
         shadowMapData->accumulator->renderMode = kDirectionalShadowMap;
         shadowMapData->accumulator->depthPassIndex = 0;
     }

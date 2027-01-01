@@ -261,7 +261,6 @@ enum CHUNK_ID {
   CHUNK_PT2A = 0x41325450,
   CHUNK_POBA = 0x41424f50,
   CHUNK_POCA = 0x41434f50,
-  CHUNK_CTDA = 0x41445443,
   CHUNK_PTDA = 0x41445450,
   CHUNK_POEA = 0x41454f50,
   CHUNK_IDLA = 0x414c4449,
@@ -740,7 +739,7 @@ bool TESPackage::Load(TESFile *apFile) {
       packSched.Copy(&packSchedule);
       break;
     }
-    case CHUNK_CTDA:
+    case CIDA_ID:
       packConditions.Load(apFile);
       break;
     case CHUNK_IDLF:
@@ -1159,7 +1158,7 @@ TESWorldSpace* TESPackage::GetLocationWorld(Actor* apActor)
             }
             break;
         case PACK_LOC_OBJECT_ID:
-        case PACK_LOC_OBJECT_TYPE:
+        case PLT_TYPE:
             // While the actor runs this package: the worldspace of the object its process picked as the
             // location, else the worldspace the actor is in.
             if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2() == this) {
@@ -1578,7 +1577,7 @@ TESWorldSpace* TESPackage::GetSecondLocationWorld(Actor* apActor)
             }
             break;
         case PACK_LOC_OBJECT_ID:
-        case PACK_LOC_OBJECT_TYPE:
+        case PLT_TYPE:
             if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->AIProcess_GetPackageThatIsRunning_2() == this) {
                 // While the actor runs this package: the worldspace of the object its process picked as the
                 // second location, else the worldspace the actor is in.

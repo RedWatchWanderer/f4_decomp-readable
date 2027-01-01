@@ -4663,7 +4663,7 @@ namespace BSResource
 {
     enum ResourceState
     {
-        kStateMissing = 0x60000000
+        RS_NOT_SEEN = 0x60000000
     };
 
     struct FileID
@@ -4768,7 +4768,7 @@ BSResource::ResourceState BSResource_REntryCache_PollStateImpl(const void* cache
             }
         }
     }
-    return BSResource::kStateMissing;
+    return BSResource::RS_NOT_SEEN;
 }
 }   // namespace ns_BSResource_REntryCache_PollStateImpl
 
@@ -5247,7 +5247,7 @@ LoadResult BSResource_EntryDB_BSTextureDB_DBTraits_Request_ID(ResourceManager* m
 {
     ResourceLoader* loader = reinterpret_cast<ResourceLoader*>(reinterpret_cast<char*>(manager) + 0x100);
     LoadResult eresult = BSResource_EntryDBBase_Request_BSTextureDB_char(loader, 0, arNameID, arResult, abCreateIfNotExist, aPriority, aArgs);
-    if (eresult == LoadRequiresNotification)
+    if (eresult == BSResource::EC_BUSY)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
     return eresult;
 }

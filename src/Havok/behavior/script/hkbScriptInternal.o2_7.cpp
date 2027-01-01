@@ -175,7 +175,7 @@ namespace hks
 {
 enum AllocTypes
 {
-    instructionProperties = 34
+    Alloc_Bytecode_Optimizer = 34
 };
 class MemoryManager
 {
@@ -320,7 +320,7 @@ void specialize_instruction_sequence(lua_State* s, HksObject* consts, unsigned* 
     }
 
     const size_t bytes = sizeof(unsigned) * numInstructions;
-    unsigned* properties = static_cast<unsigned*>(getMemoryNoHeader(s, bytes, instructionProperties));
+    unsigned* properties = static_cast<unsigned*>(getMemoryNoHeader(s, bytes, Alloc_Bytecode_Optimizer));
     hkbInternal_hks_identifyLeaders(numInstructions, instructions, properties);
 
     for (unsigned i = 0; int(i) < numInstructions; ++i)
@@ -343,7 +343,7 @@ void specialize_instruction_sequence(lua_State* s, HksObject* consts, unsigned* 
             (info.inputMode == 2 && (((operandB(word) ^ static_cast<unsigned short>(producer)) & 255) == 0)))
             word = SET_INSN_OPCODE(word, info.opcode);
     }
-    s->m_global->m_memory.release(properties, bytes, instructionProperties);
+    s->m_global->m_memory.release(properties, bytes, Alloc_Bytecode_Optimizer);
 }
 }
 }

@@ -193,7 +193,7 @@ public:
   char cacheState[0x178 - 0xb8];
   Actor *spCachedAttacker, *spCachedTarget;
 };
-enum ACTOR_LOS_LOCATION { kTargetAim = 2 };
+enum ACTOR_LOS_LOCATION { ACTOR_LOS_LOCATION_HEAD = 2 };
 class CombatUtilities {
 public:
   static NiPoint3 GetTargetAttackOffset(TESObjectREFR *apTarget, ACTOR_LOS_LOCATION aeLOSLocation);
@@ -368,7 +368,7 @@ CombatCoverSearchData::CombatCoverSearchData(CombatController *apCombatControlle
     const float aimX = ThreatAimLocation.x;
     if (ThreatAimLocation == NiPoint3::ZERO || NiAbs(aimX - ThreatLocation.x) >= fCombatCoverLastVisibleLocationDistance_uValue_str ||
         NiAbs(ThreatAimLocation.y - ThreatLocation.y) >= fCombatCoverLastVisibleLocationDistance_uValue_str)
-      ThreatAimLocation = ThreatLocation + CombatUtilities::GetTargetAttackOffset(sptarget.actor, kTargetAim);
+      ThreatAimLocation = ThreatLocation + CombatUtilities::GetTargetAttackOffset(sptarget.actor, ACTOR_LOS_LOCATION_HEAD);
   }
 }
 }   // namespace ns_CombatCoverSearchData_ctor_CombatController

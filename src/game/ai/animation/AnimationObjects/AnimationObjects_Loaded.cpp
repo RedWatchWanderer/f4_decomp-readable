@@ -237,7 +237,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut != 0;
 }
 
-namespace BSResource { enum ErrorCode { RC_OK = 0 }; }
+namespace BSResource { enum ErrorCode { EC_NONE = 0 }; }
 namespace BSModelDB {
     namespace DBTraits {
         struct ArgsType {
@@ -446,7 +446,7 @@ bool AnimationObjects::Loaded(QueuedAnimationObject* apQueuedAnimObj, bool abFin
             NiExtraData* pParentExtra = 0;
             NiExtraData* pExtraData = 0;
             BipedAnimPtr spbipedAnim(spref->GetBiped());
-            if (BSModelDB::Demand(pmodelfilename, spparentNode, argstype) == BSResource::RC_OK) {
+            if (BSModelDB::Demand(pmodelfilename, spparentNode, argstype) == BSResource::EC_NONE) {
                 pParentExtra = BipedAnim::FindParentExtra(spparentNode);
                 pExtraData = spparentNode->GetExtraData(BSBehaviorGraphExtraData_TagS);
             }

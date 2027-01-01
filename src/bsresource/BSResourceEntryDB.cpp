@@ -774,7 +774,7 @@ ErrorCode EntryDBBaseUtil::DemandEntryAction(const char* apNameText, EntryBase* 
                     arResult = Load;
                     finished = true;
                 } else if (abSearchIfNoStream && GetOrCreateEntryStream(apEntry, apNameText,
-                        pRootLocation, arspStream) == Success) {
+                        pRootLocation, arspStream) == ::BSResource::EC_NONE) {
                     eresult = Success;
                     arResult = Load;
                     finished = true;
@@ -1003,7 +1003,7 @@ EntryDBBaseUtil::LoadFromQueueAction EntryDBBaseUtil::LoadEntryFromQueueAction(
                     arspStream = apEntry->pStream;
                     action = Load;
                     finished = true;
-                } else if (GetOrCreateEntryStream(apEntry, apNameText, pRootLocation, arspStream) == Success) {
+                } else if (GetOrCreateEntryStream(apEntry, apNameText, pRootLocation, arspStream) == ::BSResource::EC_NONE) {
                     action = Load;
                     finished = true;
                 } else {
@@ -1292,7 +1292,7 @@ struct EntryBase
 enum RequestAction
 {
     REQUEST_NONE = 0,
-    REQUEST_ONE = 1
+    RA_LOAD = 1
 };
 
 struct EntryDBBaseUtil
@@ -1317,7 +1317,7 @@ RequestAction EntryDBBaseUtil::DemandUserCreateAction(EntryBase* apEntry)
             witness = apEntry->uiCtrl.CompareExchange(uiExpected, (uiExpected & 0x7FFFFFFu) | 0xA0000000u);
             if (witness == uiExpected)
             {
-                eresult = REQUEST_ONE;
+                eresult = RA_LOAD;
                 bdone = true;
             }
         }
@@ -1396,8 +1396,8 @@ struct EntryBase
 };
 enum TryFailAction
 {
-    TRYFAIL_NONE = 0,
-    TRYFAIL_ONE = 1
+    TFA_NONE = 0,
+    TFA_RELEASE = 1
 };
 
 struct EntryDBBaseUtil
@@ -1410,7 +1410,7 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
 {
     BSSafeSleep sleeper;
     bool bDone = false;
-    TryFailAction eresult = TRYFAIL_NONE;
+    TryFailAction eresult = TFA_NONE;
     unsigned int oldCtrl = apEntry->uiCtrl.value & 0x7FFFFFFFu;
     unsigned int witness = oldCtrl;
     unsigned int state = oldCtrl & 0x70000000u;
@@ -1421,7 +1421,7 @@ TryFailAction EntryDBBaseUtil::TryFailEntryAction(EntryBase* apEntry)
             witness = apEntry->uiCtrl.CompareExchange(oldCtrl, 0x40000000u);
             if (witness == oldCtrl)
             {
-                eresult = TRYFAIL_ONE;
+                eresult = TFA_RELEASE;
                 bDone = true;
             }
         }

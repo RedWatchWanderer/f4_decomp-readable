@@ -72,7 +72,7 @@ class UIMessage;
 class HUDModeType;
 struct BSTSmartPointerIntrusiveRefCount;
 enum UI_MESSAGE_TYPE { UMT_HIDE = 3 };
-enum HUDColorTypes { HCT_BUTTON_BAR = 2 };
+enum HUDColorTypes { GAMEPLAY_HUD_COLOR = 2 };
 
 // src: PC_PDB_2019 BSFixedString
 class BSFixedString
@@ -645,7 +645,7 @@ WorkshopMenu::WorkshopMenu(const UIMessage& arMessage)
 
     BSGFxObject_make_unique_ptr_WorkshopMenu(pWorkshopMenuBase, MenuObj);
     ShaderFXObjectsA.Add(reinterpret_cast<BSGFxShaderFXTarget*>(pWorkshopMenuBase.get()));
-    SetUpButtonBar(*reinterpret_cast<BSGFxShaderFXTarget*>(pWorkshopMenuBase.get()), "ButtonBackground_mc", HCT_BUTTON_BAR);
+    SetUpButtonBar(*reinterpret_cast<BSGFxShaderFXTarget*>(pWorkshopMenuBase.get()), "ButtonBackground_mc", GAMEPLAY_HUD_COLOR);
 
     spDisplayGeometry = new WorkshopMenuGeometry;
 
@@ -2680,7 +2680,7 @@ const BSFixedString& QWorkshopMenu();  // src: PC_PDB_2019 0x14204ca50
 
 // What a menu message asks for; the value names are not known (3 closes the menu).
 enum UI_MESSAGE_TYPE {
-    UI_MESSAGE_TYPE_3 = 3
+    UIMT_HIDE = 3
 };
 
 // The queue of menu messages.  src: PC_PDB_2019 (UIMessageQueue)
@@ -2712,7 +2712,7 @@ BSEventNotifyControl WorkshopMenu::ProcessEvent(const UserEventEnabledEvent& arE
     if (arEvent.eSenderID != UserEvents::SENDER_ID_2 && !(arEvent.iNewUserEventFlag & 1) && (arEvent.iOldUserEventFlag & 1)) {
         Unknown_ContextScope scope(0x42);
         UIMessageQueue* pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-        pQueue->AddMessage(InterfaceStrings::QWorkshopMenu(), UI_MESSAGE_TYPE_3);
+        pQueue->AddMessage(InterfaceStrings::QWorkshopMenu(), UIMT_HIDE);
     }
     return BSEventNotify_Continue;
 }

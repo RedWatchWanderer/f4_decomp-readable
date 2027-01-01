@@ -1663,7 +1663,7 @@ enum BIPED_OBJECT {
 };
 
 enum ENUM_FORM_ID {
-    kNONE = 0,
+    NO_FORM = 0,
     kARMO = 0x1d
 };
 
@@ -1805,7 +1805,7 @@ ItemChangeComparator::ItemChangeComparator() {
     for (uint32_t slot = 0; slot < BIPED_OBJECT_COUNT; ++slot) {
         BIPOBJECT* object = &(*pPlayer_2->vtable->GetBiped(pPlayer_2, false))->object[slot];
         if (object && object->parent && object->parent->formType == kARMO) {
-            TESBoundObject* equippedItem = pPlayer_2->GetEquippedObject(static_cast<BIPED_OBJECT>(slot), kNONE).object;
+            TESBoundObject* equippedItem = pPlayer_2->GetEquippedObject(static_cast<BIPED_OBJECT>(slot), NO_FORM).object;
             InventoryInterface::Handle hequippedItem;
             InventoryInterface_Handle_ctor_TESBoundObject(&hequippedItem, hPlayer_2, equippedItem);
             const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hequippedItem.id);

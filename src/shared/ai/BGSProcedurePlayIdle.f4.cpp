@@ -220,7 +220,7 @@ class ActionInput
 {
 public:
     virtual ~ActionInput();
-    enum ACTIONPRIORITY { kDefault = 0 };
+    enum ACTIONPRIORITY { AP_IMPERATIVE = 0 };
     struct Data
     {
         float value;
@@ -254,7 +254,7 @@ protected:
 };
 
 // src: PC_PDB_2019 0x140013bf0
-BGSActionData::BGSActionData() : ActionInput(kDefault, 0, 0, 0, Data()), uiFlags(0)
+BGSActionData::BGSActionData() : ActionInput(AP_IMPERATIVE, 0, 0, 0, Data()), uiFlags(0)
 {
 }
 }   // namespace ns_BGSActionData_ctor_BGSProcedurePlayIdle

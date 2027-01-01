@@ -941,7 +941,7 @@ public:
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultFailed = 0x142,
+        BNET_INTERNAL = 0x142,
         kResultPending = 0x145,
     };
 
@@ -1003,7 +1003,7 @@ void CreationClub::SteamAuthLoginCallback(int result)
                 return;
             }
         }
-        ReturnToLoginAfterFailure(BSPlatform::kResultFailed, kLoginSteam);
+        ReturnToLoginAfterFailure(BSPlatform::BNET_INTERNAL, kLoginSteam);
     } else {
         DoStandardLogin(false);
     }
@@ -1736,8 +1736,8 @@ namespace CreationClub {
     // one makes)
     enum ASYNC_REQUEST_TYPE : unsigned int {
         kRequest6 = 6,
-        kRequest7 = 7,
-        kRequest8 = 8,
+        ART_GET_CREATION_CATEGORIES = 7,
+        ART_UPDATE_WALLET = 8,
         kCategorySearch = 9,
         kRequest10 = 10,
         kRequest11 = 11,
@@ -1869,7 +1869,7 @@ inline CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUES
     case kRequest19:
         request = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest8:
+    case ART_UPDATE_WALLET:
     case kRequest16:
     case kRequest20:
         request = new GetIntRequest(aType, aID, aAffectedContent);
@@ -1897,8 +1897,8 @@ void CreationClub::onLoginSuccess()
 {
     ShowSpinnerText("$Waiting for data...");
     CreationClub_ManagerObj.Invoke("OnLoginSuccess", 0, 0, 0);
-    AddAsyncRequest(kRequest7, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreationClubCategoriesListAsync(BnetStringListCallbackFn), 0);
-    AddAsyncRequest(kRequest8, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
+    AddAsyncRequest(ART_GET_CREATION_CATEGORIES, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetCreationClubCategoriesListAsync(BnetStringListCallbackFn), 0);
+    AddAsyncRequest(ART_UPDATE_WALLET, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
 }
 }   // namespace ns_CreationClub_onLoginSuccess
 #pragma pop_macro("SF_INLINE")
@@ -3728,7 +3728,7 @@ namespace CreationClub {
     public:
         // How the texture is used.  src: PC_PDB_2019 (enum name); value src: reasoned
         enum USAGE {
-            kInUse = 1,
+            U_LOADING = 1,
         };
         uint8_t pad00[0x18];
         USAGE _Usage;               // +18
@@ -3757,7 +3757,7 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
             && (texture = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
             ++texture->_UserCount;
-            texture->_Usage = DownloadedTextureData::kInUse;
+            texture->_Usage = DownloadedTextureData::U_LOADING;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
             DownloadImageRequest* pnewImageReq = new DownloadImageRequest(contentIdVal.GetString());
@@ -4011,7 +4011,7 @@ namespace CreationClub {
     public:
         // How the texture is used.  src: PC_PDB_2019 (enum name); value src: reasoned
         enum USAGE {
-            kInUse = 1,
+            U_LOADING = 1,
         };
         uint8_t pad00[0x18];
         USAGE _Usage;               // +18
@@ -4038,7 +4038,7 @@ void CreationClub::LoadGalleryImage(Scaleform::GFx::Value& arDataObj, const char
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
             && (psearchThumb = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
             ++psearchThumb->_UserCount;
-            psearchThumb->_Usage = DownloadedTextureData::kInUse;
+            psearchThumb->_Usage = DownloadedTextureData::U_LOADING;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2.0));
         } else {
             DownloadImageRequest* request = new DownloadImageRequest(kDownloadGalleryImage, astrContentId);
@@ -4472,8 +4472,8 @@ namespace CreationClub {
     // one makes)
     enum ASYNC_REQUEST_TYPE : unsigned int {
         kRequest6 = 6,
-        kRequest7 = 7,
-        kRequest8 = 8,
+        ART_GET_CREATION_CATEGORIES = 7,
+        ART_UPDATE_WALLET = 8,
         kCategorySearch = 9,
         kRequest10 = 10,
         kRequest11 = 11,
@@ -4609,7 +4609,7 @@ inline CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUES
     case kRequest19:
         request = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest8:
+    case ART_UPDATE_WALLET:
     case kRequest16:
     case kRequest20:
         request = new GetIntRequest(aType, aID, aAffectedContent);
@@ -4640,7 +4640,7 @@ void CreationClub::PollStoreDialog()
         if (CreationClub_fSteamPollIntervalTimer >= fSteamPollInterval_uValue_str) {
             CreationClub_fSteamPollDurationTimer += CreationClub_fSteamPollIntervalTimer;
             CreationClub_fSteamPollIntervalTimer = 0.0f;
-            AddAsyncRequest(kRequest8, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
+            AddAsyncRequest(ART_UPDATE_WALLET, BSTSingletonSDMBase_pinstanceS_BSPlatform->GetWalletBalanceAsync(BnetInt32CallbackFn), 0);
         }
     }
 }
@@ -5835,8 +5835,8 @@ namespace CreationClub {
     // one makes)
     enum ASYNC_REQUEST_TYPE : unsigned int {
         kRequest6 = 6,
-        kRequest7 = 7,
-        kRequest8 = 8,
+        ART_GET_CREATION_CATEGORIES = 7,
+        ART_UPDATE_WALLET = 8,
         kCategorySearch = 9,
         kRequest10 = 10,
         kRequest11 = 11,
@@ -5958,7 +5958,7 @@ CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUEST_TYPE 
     case kRequest19:
         request = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
-    case kRequest8:
+    case ART_UPDATE_WALLET:
     case kRequest16:
     case kRequest20:
         request = new GetIntRequest(aType, aID, aAffectedContent);

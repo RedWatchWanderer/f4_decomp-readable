@@ -84,8 +84,8 @@ public:
 enum PACK_TARG_TYPE : int {
   TargetReference,
   TargetObject,
-  TargetType,
-  TargetAlias
+  PTT_TYPE,
+  PTT_LINKEDREF
 };
 enum PACKAGE_OBJECT_TYPE : int;
 class PackageTarget {
@@ -164,7 +164,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
     if (target) {
       switch (target->GetTargType()) {
       case TargetReference:
-      case TargetAlias: {
+      case PTT_LINKEDREF: {
         // The lookup releases its temporary before reading the borrowed
         // reference.
         if (TESObjectREFR *ref =
@@ -178,7 +178,7 @@ TESBoundObject *GetObjectBeingEscorted(Actor *actor, unsigned *apuiRefID) {
         if (PackageTarget_GetTargObject(target) && PackageTarget_GetTargObject(target)->IsBoundObject())
           result = PackageTarget_GetTargObject(target);
         break;
-      case TargetType:
+      case PTT_TYPE:
         if (actor->pInventoryList) {
           GetObjectbyPackObjTypeFunctor func = {target->GetTargObjectType(), 0,
                                                 0};

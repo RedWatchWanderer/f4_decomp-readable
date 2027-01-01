@@ -386,12 +386,12 @@ public:
 void BGSAttachParentArray::Load(TESFile* apFile, TESForm* apOwner)
 {
     switch (apFile->GetTESChunk()) {
-    case kAttachParentChunk:
-    case kParentChunk:
+    case APPR_ID:
+    case PNAM_ID:
         LoadData(apFile, apOwner);
         break;
-    case kGroupChunk:
-    case kAttachParentGroupChunk: {
+    case GNAM_ID:
+    case APGD_ID: {
         uint32_t size = apFile->actualChunkSize;
         MemoryManager::AutoScrapBuffer buff(size, 8);
         uint32_t* data = static_cast<uint32_t*>(buff.GetPtr());

@@ -1133,11 +1133,7 @@ struct BSPathingLocation
 
 enum STATE
 {
-    kStateNone = 0,
-    kStateRetry = 1,
-    kStateSearching = 2,
-    kStateFailed = 3,
-    kStateDone = 4
+    kStateFailed = 3
 };
 
 
@@ -1162,31 +1158,31 @@ bool CombatPathBuilder::BuildPath()
 {
     if (spRequest && spSolution && !((StartLocation.ucFlags & 2) > 0u))
     {
-        if (eState == kStateFailed)
-            eState = kStateRetry;
+        if (eState == ::CombatPathBuilder::WAITING)
+            eState = ::CombatPathBuilder::RESUMING;
 
         while (eState < kStateFailed)
         {
             Advance();
-            if (eState == kStateNone || eState == kStateRetry)
+            if (eState == ::CombatPathBuilder::NORMAL || eState == ::CombatPathBuilder::RESUMING)
             {
                 ++uiStage;
-                eState = kStateNone;
+                eState = ::CombatPathBuilder::NORMAL;
             }
-            else if (eState == kStateSearching)
+            else if (eState == ::CombatPathBuilder::RETRYING)
             {
-                eState = kStateNone;
+                eState = ::CombatPathBuilder::NORMAL;
             }
         }
 
-        if (eState == kStateDone)
+        if (eState == ::CombatPathBuilder::SUCCESS)
             Finish();
 
-        if (eState != kStateFailed)
+        if (eState != ::CombatPathBuilder::WAITING)
             spRequest->FinishedBuilding(this);
     }
 
-    return eState == kStateDone;
+    return eState == ::CombatPathBuilder::SUCCESS;
 }
 }   // namespace ns_CombatPathBuilder_BuildPath
 

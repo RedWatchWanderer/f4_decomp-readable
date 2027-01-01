@@ -1704,10 +1704,6 @@ public:
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;      // GameVM::pinstanceS
 extern TESForm* pAshPile1;     // the default ash pile form (meaning taken from the log messages)
 
-enum
-{
-    kFormTypeLevItem = 0x38   // name is a guess; the leveled item form type
-};
 
 namespace GameScript
 {
@@ -1749,7 +1745,7 @@ namespace GameScript
                                  BSScript::ErrorLogger::kWarning);
                     pAshPile = pAshPile1;
                 }
-            } else if (arg1->cFormType == kFormTypeLevItem) {
+            } else if (arg1->cFormType == LVLI_ID) {
                 BSScrapArray<CALCED_OBJECT> calcobjA(16);
                 static_cast<TESLevItem*>(arg1)->CalculateCurrentFormList(apSelf->GetCalcLevel(false), 1, calcobjA,
                                                                         kAllBelowDefault, true, 0, 0);
@@ -2910,7 +2906,7 @@ enum LIMB_ENUM
 };
 enum CAUSE_OF_DEATH
 {
-    COD_NONE
+    CAUSE_OF_DEATH_EXPLOSION
 };
 }
 
@@ -3284,7 +3280,7 @@ void KillHelper(Actor* apSelf, Actor* apKiller, bool abSendEvent, BSScript::IVir
             apSelf->avOwner.ModActorValue(ACTOR_VALUE_MODIFIER_DAMAGE, *pActorValue, apSelf->avOwner.GetActorValue(*pActorValue));
             hitData.uiFlags |= HitData_Flag::HD_EXPLODE_LIMB;
             hitData.iDamageLimb = 0;
-            apSelf->DismemberLimbs(hitData, source, BGSBodyPartDefs::COD_NONE, false, false, false);
+            apSelf->DismemberLimbs(hitData, source, BGSBodyPartDefs::CAUSE_OF_DEATH_EXPLOSION, false, false, false);
         }
     }
 }

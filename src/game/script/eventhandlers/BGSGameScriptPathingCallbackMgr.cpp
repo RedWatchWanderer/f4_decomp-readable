@@ -451,7 +451,7 @@ bool PathingCallbackMgr::SaveGame(BSStorage& arkStorage) const
         BSSpinLock* heldLock;
     };
     SaveLock lock(kLatentCallsLock);
-    bool bResult = arkStorage.Write(LatentCalls.size()) == BSStorageDefs::kSuccess;
+    bool bResult = arkStorage.Write(LatentCalls.size()) == ::BSStorageDefs::NONE;
     if (bResult) {
         SaveCallFunctor kFunctor = { true, arkStorage };
         LatentCalls.ForEach(kFunctor);
@@ -1035,7 +1035,7 @@ public:
     {
         if (bUseStreamBuffer && pStreamBuffer)
         {
-            if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
                 return false;
             T*& rpCur = (T*&)pStreamBuffer->pCurrent;
             *rpCur++ = aValue;

@@ -106,7 +106,7 @@ class BSGFxDisplayObjectScopedUpdate {
     __declspec(align(16)) char displayInfo[464];
 
   public:
-    enum VERTICAL_ALIGNMENT { Top };
+    enum VERTICAL_ALIGNMENT { VA_BOTTOM };
     BSGFxDisplayObjectScopedUpdate(BSGFxDisplayObject &);
     ~BSGFxDisplayObjectScopedUpdate();
     void ScaleToHeight(float);
@@ -193,7 +193,7 @@ void HUDCompassMarker::SetCompassMarkerData(const HUDMarkerData &arMarkerData) {
         }
         {
             BSGFxDisplayObjectScopedUpdate displayInfo(*spLocationIcon_mc);
-            displayInfo.AlignVertical(BSGFxDisplayObjectScopedUpdate::Top, fCompMarkerY_uValue_str);
+            displayInfo.AlignVertical(BSGFxDisplayObjectScopedUpdate::VA_BOTTOM, fCompMarkerY_uValue_str);
         }
     }
     if (bupdateMarkerDistance && marker.eMarkerIconType >= MIT_MARKER_QUEST && marker.eMarkerIconType <= MIT_MARKER_PLAYERSET) {

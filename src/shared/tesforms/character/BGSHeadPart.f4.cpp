@@ -386,7 +386,7 @@ public:
 };
 // src: PC_PDB_2019 0x1405663a0
 bool BGSHeadPart::Load(TESFile *apFile) {
-  if (apFile->GetTESForm() != kHeadPart)
+  if (apFile->GetTESForm() != HDPT_ID)
     return false;
   LoadForm(apFile);
   unsigned uimodelIndex = 0;

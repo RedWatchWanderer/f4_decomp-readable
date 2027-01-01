@@ -40,6 +40,7 @@
 #include "enums/BSScript_Internal.h"
 #include "types/BSScript_IStore.h"
 #include "BSScript_ErrorLogger.h"
+#include "enums/BSScript_ByteCode_Argument_Type.h"
 
 // @f4 0x14271d990  bsscript/BSScriptCompiledScriptLoader.cpp:34
 namespace ns_BSScript_CompiledScriptLoader_ctor {
@@ -5377,8 +5378,8 @@ Argument::Argument(const Argument& arOther)
     memset(cValBuffer, 0, sizeof(cValBuffer));
     switch (kType)
     {
-    case kString:
-    case kIdentifier:
+    case ::BSScript::ByteCode::Argument_Type::Var:
+    case ::BSScript::ByteCode::Argument_Type::StringLit:
     case kVarName:
         new (cValBuffer) BSFixedString(*(const BSFixedString*)arOther.cValBuffer);
         break;
@@ -5387,7 +5388,7 @@ Argument::Argument(const Argument& arOther)
     case kFloat:
     case kBool:
     case kLocal:
-    case kNull:
+    case ::BSScript::ByteCode::Argument_Type::MemberVar:
         iVal() = arOther.iVal();
         break;
     }

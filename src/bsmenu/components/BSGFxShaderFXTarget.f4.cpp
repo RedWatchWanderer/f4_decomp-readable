@@ -124,7 +124,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
+enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -148,7 +148,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObj
     : BSGFxDisplayObject(), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
-        EnableShadedBackground(kShadedBackground, 1.0f);
+        EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
@@ -274,7 +274,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
+enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -298,7 +298,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Value& arFlashObj
     : BSGFxDisplayObject(arFlashObject, pMemberName), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
-        EnableShadedBackground(kShadedBackground, 1.0f);
+        EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
@@ -424,7 +424,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
+enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -448,7 +448,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(const Scaleform::GFx::Movie& arParentMo
     : BSGFxDisplayObject(arParentMovie, apPathToObject), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
-        EnableShadedBackground(kShadedBackground, 1.0f);
+        EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;
@@ -574,7 +574,7 @@ extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>* BSTSingletonSDMBase_p
 extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_ApplyColorUpdateEvent[];
 
 enum HUDColorTypes { kNoHUDColor };
-enum BackgroundColorTypes { kNoBackgroundColor, kShadedBackground };
+enum BackgroundColorTypes { kNoBackgroundColor, GAMEPLAY_HUD_COLOR };
 
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
@@ -598,7 +598,7 @@ BSGFxShaderFXTarget::BSGFxShaderFXTarget(BSGFxDisplayObject& arParentObject, con
     : BSGFxDisplayObject(arParentObject, arObjectInit), eHUDColorType(kNoHUDColor), eBackgroundColorType(kNoBackgroundColor) {
     if (FlashObject.IsDisplayObject() && FlashObject.HasMember("bUseShadedBackground") &&
         FlashObject.GetMemberBool("bUseShadedBackground")) {
-        EnableShadedBackground(kShadedBackground, 1.0f);
+        EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
     }
 
     typedef BSTGlobalEvent::EventSource<ApplyColorUpdateEvent> ColorUpdateSource;

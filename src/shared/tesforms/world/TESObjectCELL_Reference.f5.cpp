@@ -834,13 +834,13 @@ class TESObjectCELL : public TESForm
 public:
     enum CELLNODE
     {
-        kCellNode_1 = 1,
-        kCellNode_3 = 3,
-        kCellNode_4 = 4,
-        kCellNode_5 = 5,
-        kCellNode_6 = 6,
-        kCellNode_8 = 8,
-        kCellNode_9 = 9
+        CN_MARKER = 1,
+        CN_STATIC = 3,
+        CN_DYNAMIC = 4,
+        CN_OCCLUSION_PLANE = 5,
+        CN_PORTAL = 6,
+        CN_COLLISION = 8,
+        CN_SMALL_OBJECTS = 9
     };
 
     NiNode* Get3D() const;
@@ -1171,7 +1171,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 GetPortalGraph()->AddRoom(pRoom);
             }
         }
-        spattach = GetChildNode(kCellNode_1);
+        spattach = GetChildNode(CN_MARKER);
     }
     else if (apRef->pObjectReference == pPortalMarker && !apRef->GetFormFlag14())
     {
@@ -1231,11 +1231,11 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 }
             }
         }
-        spattach = GetChildNode(kCellNode_6);
+        spattach = GetChildNode(CN_PORTAL);
     }
     else if (apRef->pObjectReference == pPlaneMarker)
     {
-        spattach = GetChildNode(kCellNode_5);
+        spattach = GetChildNode(CN_OCCLUSION_PLANE);
         if (!apRef->pExtraList->GetOcclusionShape())
         {
             if (apRef->pExtraList->GetPrimitive()->eType == 3)
@@ -1269,7 +1269,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     }
     else if (apRef->pObjectReference == pCollisionMarker)
     {
-        spattach = GetChildNode(kCellNode_8);
+        spattach = GetChildNode(CN_COLLISION);
     }
     else if (apRef->IsMarker() && apRef->pObjectReference->cFormType == LIGH_ID)
     {
@@ -1280,7 +1280,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     else if (apRef->IsMarker() || apRef->pExtraList->GetPrimitive())
     {
         if (apRef->pObjectReference->cFormType != ASPC_ID)
-            spattach = GetChildNode(kCellNode_1);
+            spattach = GetChildNode(CN_MARKER);
         else
             spattach = SoundMarkerNode();
     }
@@ -1292,7 +1292,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
     {
         if (apRef->IsProjectile())
         {
-            spattach = GetChildNode(kCellNode_4);
+            spattach = GetChildNode(CN_DYNAMIC);
         }
         else
         {
@@ -1385,9 +1385,9 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
                 if (!spattach)
                 {
                     if ((sCellFlags & 1) == 0 && apRef->Get3D()->fRadius < fSmallObjectSize_uValue_str)
-                        spattach = GetChildNode(kCellNode_9);
+                        spattach = GetChildNode(CN_SMALL_OBJECTS);
                     else
-                        spattach = GetChildNode(kCellNode_3);
+                        spattach = GetChildNode(CN_STATIC);
                 }
             }
         }

@@ -739,7 +739,7 @@ class CombatAimController : public CombatAimControllerBase
 public:
     enum PRIORITY
     {
-        kPriorityDisable = 6
+        CRITICAL = 6
     };
 
     CombatController* pCombatController;
@@ -837,7 +837,7 @@ void CombatBehaviorWithdraw::Initialize()
     {
         spAimController = new CombatDisableAimController(
             CombatBehaviorController_pCurrentThread->pBehaviorController->pCombatController,
-            CombatAimController::kPriorityDisable, 0);
+            CombatAimController::CRITICAL, 0);
     }
 }
 }   // namespace ns_CombatBehaviorWithdraw_Initialize

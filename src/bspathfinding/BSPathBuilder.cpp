@@ -439,7 +439,7 @@ void IPathBuilderTracker_Message(IPathBuilderTracker*, const char*, ...) throw()
 void BSTArray_BSPathingNode_BSTArrayHeapAllocator_Remove(void* self, unsigned aiIndex, unsigned aiHowMany) throw();
 
 namespace BSPathing {
-enum UPDATE_DETAILED_PATH_RESULT { UDPR_FAILED = -1, UDPR_NO_CHANGE = 0, UDPR_CLEARED = 1, UDPR_BUILT = 2 };
+enum UPDATE_DETAILED_PATH_RESULT { UDPR_FAILED = -1, UDPR_NO_CHANGE = 0, UDPR_CLEARED = 1, CREATED_DETAILED_PATH = 2 };
 }
 
 class BSPathBuilder : public IPathBuilder {
@@ -486,7 +486,7 @@ BSPathing::UPDATE_DETAILED_PATH_RESULT BSPathBuilder::UpdateDetailedPath(unsigne
     }
     else if (!BuildDetailedPath(aiCurrentVirtualNodeIndex))
         return BSPathing::UDPR_FAILED;
-    return BSPathing::UDPR_BUILT;
+    return BSPathing::CREATED_DETAILED_PATH;
 }
 }   // namespace ns_BSPathBuilder_UpdateDetailedPath
 

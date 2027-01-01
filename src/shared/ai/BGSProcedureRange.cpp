@@ -1679,7 +1679,7 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
         }
         if (!BSPathManager_QInstance_instance.BuildPath(spRequestFromLeaderToLocation, spMessageQueue, true))
             eState = kIdle;
-    } else if (eState == kMoving) {
+    } else if (eState == ::BGSProcedureRangeExecState::RANGE_STATE_WAITING_FOR_PATH) {
         eState = kIdle;
         spRequest = 0;
         spSolution = 0;

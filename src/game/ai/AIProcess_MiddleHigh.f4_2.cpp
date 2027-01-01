@@ -28,6 +28,7 @@
 #include "enums/PACKAGE_PROCEDURE_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
 #include "enums/PTYPE.h"
+#include "enums/PACKAGE_OBJECT_TYPE.h"
 
 // @f4 0x140e6eaf0  game/ai/AIProcess_MiddleHigh.cpp:703
 namespace ns_EquippedWeaponData_ctor_Actor {
@@ -818,7 +819,7 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
         NiPointer<TESObjectREFR> sptarget;
         ObjectRefHandleManager::GetSmartPointer(this->hTarget, sptarget);
         if (pPack->PackData.cPackType == PTYPE_EXPLORE && pPackTarg != nullptr
-            && pPackTarg->GetTargObjectType() == PACKAGE_OBJECT_WORN_ITEMS)
+            && pPackTarg->GetTargObjectType() == POTYPE_WEAR)
         {
             ProcessActivate_MiddleHigh(apActor, true);
             if (GetProcedureIndexRunning() > 1)

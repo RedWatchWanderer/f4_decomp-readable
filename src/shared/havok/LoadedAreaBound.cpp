@@ -511,7 +511,7 @@ struct hknpEventSignal : public hkSignal {};
 
 struct hknpEventType
 {
-    enum Enum { TYPE_0 = 0, TYPE_12 = 12 };
+    enum Enum { TRIGGER = 0, BODY_EXITED_BROAD_PHASE = 12 };
 };
 
 class hknpWorld
@@ -549,9 +549,9 @@ void LoadedAreaBound::ClearBound(unsigned int aiIndex)
     bhkNPCollisionObject*& slot = LoadedAreaBound_pBoundCollisionsAS[aiIndex];
     if (slot)
     {
-        hknpEventSignal& rtriggerSignal = pWorld->getEventSignal(hknpEventType::TYPE_0, slot->GetBodyId());
+        hknpEventSignal& rtriggerSignal = pWorld->getEventSignal(hknpEventType::TRIGGER, slot->GetBodyId());
         rtriggerSignal.unsubscribe(0, &LoadedAreaBound::ContactEvent);
-        hknpEventSignal& rbroadPhaseExtSignal = pWorld->getEventSignal(hknpEventType::TYPE_12);
+        hknpEventSignal& rbroadPhaseExtSignal = pWorld->getEventSignal(hknpEventType::BODY_EXITED_BROAD_PHASE);
         rbroadPhaseExtSignal.unsubscribe(0, &LoadedAreaBound_BroadphaseExit);
         slot->RemoveFromWorld();
         delete slot;

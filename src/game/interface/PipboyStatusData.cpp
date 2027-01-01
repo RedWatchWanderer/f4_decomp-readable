@@ -30,6 +30,7 @@
 #include "types/UserEventEnabledEvent.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/BGSInventoryListEvent.h"
 
 // @f4 0x140c442d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyStatusData_lambda_3917b636_operator_call {
@@ -1663,9 +1664,9 @@ private:
 // src: PC_PDB_2019 0x140c458c0
 BSEventNotifyControl PipboyStatusData::ProcessEvent(const BGSInventoryListEvent::Event& arEvent, BSTEventSource<BGSInventoryListEvent::Event>*)
 {
-    if (arEvent.ChangeType == BGSInventoryListEvent::Type_4) {
+    if (arEvent.ChangeType == ::BGSInventoryListEvent::Clear) {
         UpdatePipboyNotEquipped();
-    } else if (arEvent.ChangeType == BGSInventoryListEvent::Type_2 || arEvent.ChangeType == BGSInventoryListEvent::Type_3) {
+    } else if (arEvent.ChangeType == ::BGSInventoryListEvent::AddNewItem || arEvent.ChangeType == ::BGSInventoryListEvent::RemoveItem) {
         TESBoundObject* pObject = arEvent.pObjAffected;
         BIPED_OBJECT eSlot = pPlayer_2->TESObjectREFR_GetPipboyObject();
         if (pObject->cFormType == ARMO_ID && pObject->bipedObjectForm.FillsBipedSlot(eSlot) && pObject->iFormID != PipboyDusty_pForm->iFormID) {

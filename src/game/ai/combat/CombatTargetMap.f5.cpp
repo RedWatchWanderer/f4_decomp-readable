@@ -519,7 +519,7 @@ public:
 
 class CombatTargetLocationSearch : public CombatObject {
 public:
-    enum STATE { STATE_SEARCHING, STATE_FAILED, STATE_NO_LOCATIONS, STATE_RESERVED };
+    enum STATE { NONE, STATE_FAILED, FULL, STATE_RESERVED };
     bool CalculateGoalLocations(const CombatNavmeshSearch* apSearch);
     bool ReserveGoalLocation(unsigned int auiIndex);
 
@@ -541,7 +541,7 @@ public:
 bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearch* apSearch) {
     GoalTriangleKeyArray.clear();
     GoalLocationArray.clear();
-    eState = STATE_SEARCHING;
+    eState = NONE;
     PathingLocation targetPathingLocation(apSearch->spRequest->Goal.Location);
     TargetLocation = targetPathingLocation.Location;
     CombatHandlePtr<Actor> spactor(hActor);
@@ -666,7 +666,7 @@ bool CombatTargetLocationSearch::CalculateGoalLocations(const CombatNavmeshSearc
                     }
                 }
             }
-            eState = GoalLocationArray.empty() ? STATE_NO_LOCATIONS : STATE_SEARCHING;
+            eState = GoalLocationArray.empty() ? FULL : NONE;
         } else {
             eState = STATE_FAILED;
         }

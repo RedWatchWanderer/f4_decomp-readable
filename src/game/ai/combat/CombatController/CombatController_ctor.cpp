@@ -345,7 +345,7 @@ class CombatAnimation
 public:
     enum ANIM
     {
-        ANIM_36 = 0x24
+        TUNNEL = 0x24
     };
 
     static bool CanExecute(Actor* apActor, ANIM aeAnim);
@@ -438,7 +438,7 @@ class CombatTargetSelector : public CombatObject
 public:
     enum PRIORITY
     {
-        PRIORITY_1 = 1
+        LOW = 1
     };
 };
 
@@ -455,8 +455,8 @@ class CombatViewController : public CombatObject
 public:
     enum PRIORITY
     {
-        PRIORITY_1 = 1,
-        PRIORITY_3 = 3
+        LOW = 1,
+        HIGH = 3
     };
 };
 
@@ -670,18 +670,18 @@ CombatController::CombatController(Actor* apAttacker, CombatGroup* apCombatGroup
         if (pPackage && !pPackage->QNoCombatAlertClear() && pCombatGroup->GetMaxTargetDetectionLevel() <= 0)
             SetInactive(true);
 
-        spDefaultTargetSelector = new CombatTargetSelectorStandard(this, CombatTargetSelector::PRIORITY_1);
+        spDefaultTargetSelector = new CombatTargetSelectorStandard(this, CombatTargetSelector::LOW);
         AddCombatArea(new CombatAreaStandard(this, apAttacker->GetWorldLocation()));
 
         if (apAttacker->pRace->QUsesHeadTrackAnims())
         {
-            AddCombatObject(new CombatViewControllerStandard(this, CombatViewController::PRIORITY_1));
+            AddCombatObject(new CombatViewControllerStandard(this, CombatViewController::LOW));
             if (apAttacker->DoesStrafe())
-                AddCombatObject(new CombatViewControllerPath(this, CombatViewController::PRIORITY_3));
+                AddCombatObject(new CombatViewControllerPath(this, CombatViewController::HIGH));
         }
         AddCombatObject(new CombatPositionTracker(this));
 
-        if (CombatAnimation::CanExecute(apAttacker, CombatAnimation::ANIM_36))
+        if (CombatAnimation::CanExecute(apAttacker, CombatAnimation::TUNNEL))
         {
             const TBO_InstanceData* pInstanceData = apAttacker->spExtraList.pPtr->GetInstanceData();
             if (!apAttacker->HasKeyword(KeywordDisableTunneling_DO_pForm, pInstanceData))

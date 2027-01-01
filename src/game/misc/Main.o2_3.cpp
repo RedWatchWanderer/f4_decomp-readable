@@ -69,8 +69,8 @@ struct IniSettingFile {
     virtual void Remove();
     virtual void WriteSetting();
     virtual void ReadSetting();
-    virtual bool Open(int mode);
-    virtual void Close();
+    virtual bool UIMT_SHOW(int mode);
+    virtual void UIMT_HIDE();
     virtual void ReadSettingsFromProfile();
     virtual void WriteSettings();
     virtual void Load();
@@ -80,9 +80,9 @@ struct IniSettingFile {
         if (path != fileName) {
             strcpy_s(fileName, 0x104, path);
         }
-        if (Open(0)) {
+        if (UIMT_SHOW(0)) {
             Load();
-            Close();
+            UIMT_HIDE();
         }
         ctx.Restore();
     }
@@ -708,7 +708,7 @@ bool Main_StartUp()
 
 // @f4 0x140d36d50  game/misc/Main.cpp:10627
 namespace ns_Main_Run {
-class BSSystemMonitor { public: enum TIMER { T0 = 0 }; static void StartTimer(TIMER t); static void StopTimer(TIMER t); };
+class BSSystemMonitor { public: enum TIMER { TIMER_FRAME_DURATION = 0 }; static void StartTimer(TIMER t); static void StopTimer(TIMER t); };
 class BSShaderAccumulator { public: void ClearSunQueries(); };
 class BSGeometryListCullingProcess : public BSShaderAccumulator { };
 namespace DrawWorld { BSGeometryListCullingProcess* QGeometryListCullingProcess(); }
@@ -739,7 +739,7 @@ void Main::Run()
     bool blostFocus = false;
     do
     {
-        BSSystemMonitor::StartTimer(BSSystemMonitor::T0);
+        BSSystemMonitor::StartTimer(BSSystemMonitor::TIMER_FRAME_DURATION);
         appMain->Run_WindowsMessageLoop();
         HWND hActive = appMain->hwnd;
         if (GetActiveWindow() != hActive
@@ -768,7 +768,7 @@ void Main::Run()
             break;
         if (appMain->bGameReset && Main_bGameDataLoaded)
             appMain->PerformGameReset();
-        BSSystemMonitor::StopTimer(BSSystemMonitor::T0);
+        BSSystemMonitor::StopTimer(BSSystemMonitor::TIMER_FRAME_DURATION);
     } while (true);
 }
 }   // namespace ns_Main_Run
@@ -3329,7 +3329,7 @@ namespace InterfaceStrings {
     const BSFixedString &QLoadingMenu();
 }
 class UI {public: bool GetMenuOpen(const BSFixedString &);};
-enum UI_MESSAGE_TYPE { Open=1, Close=3, UpdateMenu=6 };
+enum UI_MESSAGE_TYPE { UIMT_SHOW=1, UIMT_HIDE=3, UIMT_USER_EVENT=6 };
 class UIMessageQueue { public: void AddMessage(const BSFixedString &,UI_MESSAGE_TYPE); };
 class BSUIMessageData {
 public:
@@ -3409,19 +3409,19 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
     case BSSystemUtility::UserChanged: {
         UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         if (ui->GetMenuOpen(InterfaceStrings::QMainMenu())) {
-            BSUIMessageData::SendUIStringBoolMessage(InterfaceStrings::QMainMenu(),UpdateMenu,MainMenu_UserSignEventFS,
+            BSUIMessageData::SendUIStringBoolMessage(InterfaceStrings::QMainMenu(),UIMT_USER_EVENT,MainMenu_UserSignEventFS,
                                                      BSSystemUtility::QInstance().GetUserSignedIn());
         } else if (BSSystemUtility::QInstance().IsEngagedUserSignedOut()) {
-            BSUIMessageData::SendUIBoolMessage(InterfaceStrings::QPauseMenu(),UpdateMenu,false);
+            BSUIMessageData::SendUIBoolMessage(InterfaceStrings::QPauseMenu(),UIMT_USER_EVENT,false);
         }
         break;
     }
     case BSSystemUtility::NativeUIOpen:
-        if (UIMessageQueue *queue=BSTSingletonSDMBase_pinstanceS_UIMessageQueue) queue->AddMessage(InterfaceStrings::QConsoleNativeUIMenu(),Open);
+        if (UIMessageQueue *queue=BSTSingletonSDMBase_pinstanceS_UIMessageQueue) queue->AddMessage(InterfaceStrings::QConsoleNativeUIMenu(),UIMT_SHOW);
         break;
     case BSSystemUtility::NativeUIClosed:
         if (!Main_bSaveDataMenuPauseActive) {
-            if (UIMessageQueue *queue=BSTSingletonSDMBase_pinstanceS_UIMessageQueue) queue->AddMessage(InterfaceStrings::QConsoleNativeUIMenu(),Close);
+            if (UIMessageQueue *queue=BSTSingletonSDMBase_pinstanceS_UIMessageQueue) queue->AddMessage(InterfaceStrings::QConsoleNativeUIMenu(),UIMT_HIDE);
         }
         break;
     case BSSystemUtility::Shutdown:
@@ -3451,7 +3451,7 @@ void SystemUtilityEventNotificationCallback(BSSystemUtility::EVENT_NOTIFICATION 
         if (BSSystemUtility::QInstance().GetUserSignedIn()) {
             UI *ui = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
             if (ui->GetMenuOpen(InterfaceStrings::QMainMenu()))
-                BSUIMessageData::SendUIStringMessage(InterfaceStrings::QMainMenu(),UpdateMenu,MainMenu_RefreshUserNameAndIconFS);
+                BSUIMessageData::SendUIStringMessage(InterfaceStrings::QMainMenu(),UIMT_USER_EVENT,MainMenu_RefreshUserNameAndIconFS);
             if (bPauseOnAltTab_uValue_str) BSTSingletonSDMBase_pinstanceS_MenuControls->ForceResumeGame();
             BSTSingletonSDMBase_pinstanceS_BSPlatform->HandleAppConstrained(false);
         }

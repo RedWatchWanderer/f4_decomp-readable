@@ -184,7 +184,7 @@ public:
     {
         CT_TERRAIN = 0,
         CT_OBJECTS = 1,
-        CT_BLOCK = 2
+        OBJECTS = 2
     };
 
     void StartFade(NodeState aeFadeState);
@@ -228,11 +228,11 @@ void BGSTerrainNode::StartFade(NodeState aeFadeState)
     }
     else if (aeFadeState == NS_FADE_OUT)
     {
-        UnloadData(CT_BLOCK);
+        UnloadData(OBJECTS);
     }
     else if (aeFadeState == NS_FADE_OUT_UNLOAD)
     {
-        UnloadData(CT_BLOCK);
+        UnloadData(OBJECTS);
         uiNodeState &= 0xfffffe5f;
         uiNodeState |= 0x40;
     }

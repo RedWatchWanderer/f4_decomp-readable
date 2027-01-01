@@ -264,7 +264,6 @@ public:
         STATE_NONE = 0,
         STATE_MOVING_FIRST = 1,
         STATE_WAITING = 4,
-        STATE_RETRY = 6,
         STATE_PATHING = 7,
         STATE_FAILED = 9,
     };
@@ -357,7 +356,7 @@ void CombatPath::Update()
     else if (eCurrentState == STATE_PATHING)
     {
         const STATE enewState = BSTSingletonSDMBase_pinstanceS_CombatPathManager->UpdatePath(this);
-        if (enewState == STATE_RETRY)
+        if (enewState == ::CombatPath::FAILED)
             RetryPath();
         else
             SetState(enewState);
@@ -1569,7 +1568,7 @@ BSPathingLocation* BSPathingLocation_operator_assign(BSPathingLocation* apThis, 
 bool CombatPath::GetPathDestination(BSPathingLocation& arDestination) const
 {
     bool bResult = false;
-    if (eState == DONE)
+    if (eState == ::CombatPath::BUILT)
     {
         BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> sppath;
         sppath.pPtr = nullptr;

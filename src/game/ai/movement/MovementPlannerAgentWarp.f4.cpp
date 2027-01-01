@@ -18,6 +18,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BSActorPathingMessage.h"
 #include "types/MovementAgent.h"
+#include "types/MovementPlannerAgentWarp.h"
 
 // @f4 0x140f3d7e0  game/ai/movement/MovementPlannerAgentWarp.cpp:507
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -254,7 +255,7 @@ public:
     virtual void ResetStateToIdle();
 
 private:
-    enum STATE { Idle = 0, State1 = 1, State2 = 2, State3 = 3, State4 = 4 }; // names other than Idle unknown
+    enum STATE { Idle = 0, State1 = 1, State2 = 2, State3 = 3 }; // names other than Idle unknown
 
     bool BuildBackwardRequest(BSTSmartPointer<BSPathingRequest>& aspOutRequest,
                               const BSPathingRequest& arPreviousRequest,
@@ -292,13 +293,13 @@ void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingReque
             eState = State1;
             uiPathFailureCount = 0;
             break;
-        case State1:
+        case ::MovementPlannerAgentWarp::COUNTING_FAILURES:
             break;
-        case State2:
+        case ::MovementPlannerAgentWarp::WAITING_FOR_PATHS:
             return;
-        case State3:
+        case ::MovementPlannerAgentWarp::WAITING_TO_WARP:
             return;
-        case State4:
+        case ::MovementPlannerAgentWarp::PAUSED_WAITING_TO_WARP:
             eState = State3;
             return;
         default:

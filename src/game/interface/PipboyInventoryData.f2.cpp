@@ -30,33 +30,33 @@ extern float fItemCompare_Better1Ratio_uValue_str; // 1.0
 
 namespace PipboyInventoryUtils
 {
-enum COMPARISON_DIFF { V_m3 = -3, V_m2 = -2, V_m1 = -1, V0 = 0, V1 = 1, V2 = 2, V3 = 3 };
+enum COMPARISON_DIFF { CD_WORSE_3 = -3, CD_WORSE_2 = -2, CD_WORSE_1 = -1, CD_EQUAL = 0, CD_BETTER_1 = 1, CD_BETTER_2 = 2, CD_BETTER_3 = 3 };
 COMPARISON_DIFF GetComparisonDiff(float aItemVal, float aCompareVal);
 }
 
 PipboyInventoryUtils::COMPARISON_DIFF PipboyInventoryUtils::GetComparisonDiff(float aItemVal, float aCompareVal)
 {
-    COMPARISON_DIFF result = V0;
+    COMPARISON_DIFF result = CD_EQUAL;
     if (aCompareVal == 0.0f)
     {
         if (aItemVal != 0.0f)
-            result = V3;
+            result = CD_BETTER_3;
     }
     else
     {
         float fRatio = aItemVal / aCompareVal;
         if (fRatio < fItemCompare_Worse3Ratio_uValue_str)
-            result = V_m3;
+            result = CD_WORSE_3;
         else if (fRatio < fItemCompare_Worse2Ratio_uValue_str)
-            result = V_m2;
+            result = CD_WORSE_2;
         else if (fRatio < fItemCompare_Worse1Ratio_uValue_str)
-            result = V_m1;
+            result = CD_WORSE_1;
         else if (fRatio > fItemCompare_Better3Ratio_uValue_str)
-            result = V3;
+            result = CD_BETTER_3;
         else if (fRatio > fItemCompare_Better2Ratio_uValue_str)
-            result = V2;
+            result = CD_BETTER_2;
         else if (fRatio > fItemCompare_Better1Ratio_uValue_str)
-            result = V1;
+            result = CD_BETTER_1;
     }
     return result;
 }

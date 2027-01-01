@@ -2438,7 +2438,7 @@ public:
 
     enum DIRECTION
     {
-        DIRECTION_NONE = 0,
+        FORWARD = 0,
         DIRECTION_BACK = 1
     };
 
@@ -2834,7 +2834,7 @@ void CombatBehaviorAdjustRange::Enter()
 
                     const float fspeed = CombatPath::CalculateSpeed(
                         spattacker, CombatPath::SPEED_JOG,
-                        bcloseIn ? CombatPath::DIRECTION_NONE : CombatPath::DIRECTION_BACK);
+                        bcloseIn ? CombatPath::FORWARD : CombatPath::DIRECTION_BACK);
 
                     const int iflags = bflag ? 0x2b : 0x23;
 

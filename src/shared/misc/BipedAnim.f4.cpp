@@ -5647,7 +5647,7 @@ public:
     {
         kRead = 0,
         kWrite = 1,
-        kNone = 2
+        Empty = 2
     };
 
     void Mark()
@@ -5674,7 +5674,7 @@ public:
         else
         {
             pWorld = 0;
-            eMark = kNone;
+            eMark = Empty;
         }
     }
 

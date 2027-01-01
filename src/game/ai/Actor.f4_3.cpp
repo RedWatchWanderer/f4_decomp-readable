@@ -363,9 +363,9 @@ private:
 };
 
 enum SCENE_ACTOR_FLAG {
-    kIgnoreOutsideActions = 1,
+    SAF_OPTIONAL = 1,
     kSceneActorFlag2 = 2,
-    kSceneActorFlag3 = 3
+    SAF_NOCOMMANDSTATE = 3
 };
 
 enum ACTOR_ACTION_TYPE {
@@ -578,7 +578,7 @@ void Actor::SetCurrentScene(BGSScene* apScene)
     } else {
         if (apScene->ComputeSceneActorFlagValue(this, kSceneActorFlag2))
             uiMoreFlags |= kSceneScheduleFlag2;
-        if (apScene->ComputeSceneActorFlagValue(this, kSceneActorFlag3))
+        if (apScene->ComputeSceneActorFlagValue(this, SAF_NOCOMMANDSTATE))
             uiMoreFlags |= kSceneScheduleFlag3;
 
         if (apScene->UsesPlayerDialogue()) {
@@ -587,15 +587,15 @@ void Actor::SetCurrentScene(BGSScene* apScene)
         }
 
         if (IsInCombat() && !IsIgnoringCombat() && GetCurrentProcessLevel() == AIProcess::kHighProcess &&
-            !apScene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
+            !apScene->ComputeSceneActorFlagValue(this, SAF_OPTIONAL)) {
             apScene->EvaluateOutsideActorAction(this, kCombatAction, false);
         } else if (HasSceneDialogue() && !apScene->UsesPlayerDialogue() &&
-                   !apScene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions)) {
+                   !apScene->ComputeSceneActorFlagValue(this, SAF_OPTIONAL)) {
             apScene->EvaluateOutsideActorAction(this, kDialogueAction, false);
         } else if (pCurrentProcess) {
             const TESPackage* package = AIProcess_GetPackageThatIsRunning_2(pCurrentProcess);
             if (package && package->GetType() == TESPackage::kSceneInterruptPackage &&
-                !apScene->ComputeSceneActorFlagValue(this, kIgnoreOutsideActions))
+                !apScene->ComputeSceneActorFlagValue(this, SAF_OPTIONAL))
                 apScene->EvaluateOutsideActorAction(this, kPackageAction, false);
         }
 

@@ -157,7 +157,7 @@ extern float AITimer_fTimer;
 class CombatController;
 class CombatAimController : public NiRefObject {
 public:
-  enum PRIORITY { kPriority0, kPriority1, kPriority2 };
+  enum PRIORITY { kPriority0, kPriority1, LOW };
   CombatAimController(CombatController *apCombatController, PRIORITY aePriority, const NiPoint3 &arAimLocation);
   virtual void GetObjectType();
   virtual void SaveGame();
@@ -236,7 +236,7 @@ public:
 
 class BSPathingAvoidNode {
 public:
-  enum AVOID_NODE_TYPE { kPoint };
+  enum AVOID_NODE_TYPE { AVOID_NODE_SPHERE };
   NiPoint3 Point1, Point2;
   float fRadius, fCost;
   AVOID_NODE_TYPE eType;
@@ -246,7 +246,7 @@ public:
     Point1.z = arPoint.z;
     fRadius = afRadius;
     fCost = afCost;
-    eType = kPoint;
+    eType = AVOID_NODE_SPHERE;
   }
 };
 class CombatPathingRequest {
@@ -410,7 +410,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, sptarget.actor->GetRadius() + fAvoidRadius, fAvoidCost));
     spPath->Start();
     spAimController = new CombatAimController(
-        CurrentController(), CombatAimController::kPriority2,
+        CurrentController(), CombatAimController::LOW,
         NiPoint3(targetLocation.x, targetLocation.y, spattacker.actor->DoGetLookingHeight() + targetLocation.z));
     spAimController->CheckUpdate();
     float fInterval = fCombatFindAttackLocationCheckLOSInitialTime.uValue.f;

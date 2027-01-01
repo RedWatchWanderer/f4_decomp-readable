@@ -106,7 +106,7 @@ class ExtraDataList
     enum CLEAR_FOR
     {
         CLEAR_FOR_NONE,
-        CLEAR_FOR_INVENTORY
+        CF_REFERENCE
     };
     void CopyList(const ExtraDataList* apSource);
     void ClearListFor(CLEAR_FOR aeFor);
@@ -394,7 +394,7 @@ void Inventory3DManager::LoadInventoryItem(TESForm* apItemBase, const ExtraDataL
             if (apExtraData)
             {
                 pTempRef->spExtraList->CopyList(apExtraData);
-                pTempRef->spExtraList->ClearListFor(ExtraDataList::CLEAR_FOR_INVENTORY);
+                pTempRef->spExtraList->ClearListFor(ExtraDataList::CF_REFERENCE);
             }
             pTempRef->spExtraList->SetCount(static_cast<short>(aCount));
             pTempRef->SetObjectReference(bound);

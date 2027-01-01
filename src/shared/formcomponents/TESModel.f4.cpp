@@ -18,7 +18,6 @@ enum CHUNK_ID
 {
     CHUNK_MODL = 0x4c444f4d,
     CHUNK_MODD = 0x44444f4d,
-    CHUNK_MODS = 0x44534f4d,
     CHUNK_MODT = 0x54444f4d,
     CHUNK_PNAM = 0x4d414e50
 };
@@ -82,7 +81,7 @@ void TESModel::LoadModelChunk(TESModel* apModel, TESFile* apFile)
     switch (apFile->GetTESChunk())
     {
     case CHUNK_MODD:
-    case CHUNK_MODS:
+    case MOSD_ID:
     {
         unsigned char flags;
         apFile->GetChunkData(&flags, 1);

@@ -350,12 +350,12 @@ class CombatPathBuilder : public IPathBuilder
 public:
     enum STATE
     {
-        STATE_0 = 0,
-        STATE_1,
+        NORMAL = 0,
+        FINISHED,
         STATE_2,
         STATE_3,
-        STATE_4,
-        STATE_5
+        SUCCESS,
+        FAILURE
     };
 
     virtual bool BuildPath();
@@ -396,8 +396,8 @@ class CombatNavmeshSearch
 public:
     enum STATE
     {
-        STATE_0 = 0,
-        STATE_1
+        NORMAL = 0,
+        FINISHED
     };
 
     virtual ~CombatNavmeshSearch();
@@ -721,7 +721,7 @@ void CombatPathBuilderCovered::BuildPathStep()
 
     for (unsigned int i = 1; i < pathLocationArray.size; fLengthSoFar += pathSegmentArray[i - 1].second, ++i)
     {
-        if (eState != STATE_0)
+        if (eState != NORMAL)
             break;
 
         if (pathSegmentArray[i - 1].first.x == 0.0f && pathSegmentArray[i - 1].first.y == 0.0f)
@@ -731,7 +731,7 @@ void CombatPathBuilderCovered::BuildPathStep()
             !pathLocationArray[i - 1].GetFastNavMeshTriLocation(startLocation) || !pathLocationArray[i].GetFastNavMeshTriLocation(endLocation))
         {
             if (uiFirstIndex < (unsigned int)-1)
-                eState = STATE_5;
+                eState = FAILURE;
             continue;
         }
 
@@ -857,7 +857,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                 if (pRequest->Parameters_uiCoverKey != 0)
                     pRequest->spCoverSearch_m_pObject->AddCoverKey(pRequest->Parameters_uiCoverKey);
 
-                if (navmeshSearch.Search() == CombatNavmeshSearch::STATE_1)
+                if (navmeshSearch.Search() == CombatNavmeshSearch::FINISHED)
                 {
                     pathNodeArray.PrependTo<CombatNavmeshSearchNode, BSTArrayHeapAllocator>(navmeshSearch.NodeArray);
                     pathLinkArray.PrependTo<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>(navmeshSearch.LinkArray);
@@ -872,7 +872,7 @@ void CombatPathBuilderCovered::BuildPathStep()
                         unsigned short usShapeId = usCoveredPathShapeIDConst;
                         pRequest->uiPathNode = i;
                         pRequest->RemoveSearchAreas(usShapeId);
-                        eState = STATE_4;
+                        eState = SUCCESS;
                     }
                     else
                     {
@@ -885,7 +885,7 @@ void CombatPathBuilderCovered::BuildPathStep()
         }
         else
         {
-            eState = STATE_5;
+            eState = FAILURE;
         }
 
         segmentNodeArray.AppendTo<CombatNavmeshSearchNode, BSScrapArrayAllocator>(pathNodeArray);
@@ -895,5 +895,5 @@ void CombatPathBuilderCovered::BuildPathStep()
     pRequest->spCoverSearch_m_pObject->ClearDebugData();
     pRequest->spCoverSearch_m_pObject->FinishedSearch();
     pRequest->spCoverSearch_m_pObject->FinishedPath();
-    eState = spSolution.pPtr->CurrentPathingNodes.size > 0 ? STATE_4 : STATE_5;
+    eState = spSolution.pPtr->CurrentPathingNodes.size > 0 ? SUCCESS : FAILURE;
 }

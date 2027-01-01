@@ -161,7 +161,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern void *MemoryManager_Allocate(MemoryManager *, unsigned __int64, unsigned, bool);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
-enum CHUNK_ID { CHUNK_CTDA = 0x41445443, CHUNK_EFID = 0x44494645 };
+enum CHUNK_ID { CHUNK_EFID = 0x44494645 };
 
 class TESFile {
 public:
@@ -230,7 +230,7 @@ void MagicItem::LoadEffectItemList(TESFile *apFile, const char *apSpellName) {
     }
     break;
   }
-  case CHUNK_CTDA:
+  case CIDA_ID:
     if (plasteffect) {
       plasteffect->Load(apFile, apSpellName);
       if (plasteffect->IsHostile())

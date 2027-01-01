@@ -107,7 +107,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class TerminalMenu {
 public:
-  enum Mode { MODE_0, MODE_1, MODE_2, MODE_3, MODE_4, MODE_5, MODE_6, MODE_7 };
+  enum Mode { MODE_0, TMM_HACK, TMM_LOGIN, TMM_LIST, TMM_TEXT, TMM_IMAGE, MODE_6, TMM_WAITING_FOR_PAPYRUS };
   char base[0x20];
   Value menuObj;
   char pad40[0x1d0 - 0x40];
@@ -137,15 +137,15 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
     }
   } else if (arEventName == QCancel()) {
     if (bActive) {
-      if (eMode == MODE_4) {
+      if (eMode == TMM_TEXT) {
         menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
-        SetMode(MODE_3);
+        SetMode(TMM_LIST);
         bhandled = true;
       } else if (stack.size == 0) {
         UIMessageQueue *pQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         pQueue->AddMessage(InterfaceStrings::QTerminalMenu(), UI_MESSAGE_HIDE);
         bhandled = true;
-      } else if (eMode == MODE_3) {
+      } else if (eMode == TMM_LIST) {
         TerminalMenuUtils_pTerminalObj = stack.back();
         --stack.size;
         UpdateBackButtonText();
@@ -153,29 +153,29 @@ bool TerminalMenu::OnButtonEventRelease(const BSFixedString &arEventName) {
         bhandled = true;
       }
     }
-  } else if (eMode != MODE_7) {
+  } else if (eMode != TMM_WAITING_FOR_PAPYRUS) {
     if (arEventName == UserEvents::QAccept() || arEventName == UserEvents::QActivate()) {
-      if (eMode == MODE_1) {
+      if (eMode == TMM_HACK) {
         if (IsTextAnimating()) {
           menuObj.Invoke("FinishAnimatingText", 0, 0, 0);
           bhandled = true;
-        } else if (eMode == MODE_1) {
+        } else if (eMode == TMM_HACK) {
           if ((HackingGame_ucFlags & 1) && !(HackingGame_ucFlags & 4)) {
             HackingGame::MakeSelection();
             UIUtils::PlayMenuSound("UITerminalCharEnter");
             bhandled = true;
           }
         }
-      } else if (eMode == MODE_2 || eMode == MODE_4) {
+      } else if (eMode == TMM_LOGIN || eMode == TMM_TEXT) {
         Value isDone;
         menuObj.Invoke("IsDisplayTextDone", &isDone, 0, 0);
         if (isDone.GetBool())
-          SetMode(MODE_3);
+          SetMode(TMM_LIST);
         else
           menuObj.Invoke("DisplayTextNextPage", 0, 0, 0);
         bhandled = true;
-      } else if (eMode == MODE_5) {
-        SetMode(MODE_3);
+      } else if (eMode == TMM_IMAGE) {
+        SetMode(TMM_LIST);
         bhandled = true;
       }
     } else if (arEventName == UserEvents::QXButton()) {

@@ -110,6 +110,7 @@
 #include "enums/BSContainer.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "enums/SIT_SLEEP_STATE.h"
+#include "enums/PACK_TARG_TYPE.h"
 
 // @f4 0x140e6e8c0  game/ai/AIProcess_MiddleHigh.cpp:677
 namespace ns_EquippedItem_LoadGame {
@@ -6880,7 +6881,7 @@ private:
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return GetFormType() == kActor ? static_cast<Actor*>(this) : nullptr;
+    return GetFormType() == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 // GetSmartPointer writes a retained reference into this ABI output slot.
@@ -8370,7 +8371,6 @@ enum PACK_TARG_TYPE
 {
     PACK_TARG_TYPE_REF = 0,
     PACK_TARG_TYPE_OBJECT = 1,
-    PACK_TARG_TYPE_OBJECT_TYPE = 2,
     PACK_TARG_TYPE_ALIAS = 3,
 };
 
@@ -8444,7 +8444,7 @@ bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
         switch (etype)
         {
         case PACK_TARG_TYPE_REF:
-        case PACK_TARG_TYPE_ALIAS:
+        case PTT_LINKEDREF:
         {
             BSPointerHandle<TESObjectREFR> hRef = hTarget;
             NiPointer<TESObjectREFR> spref;
@@ -8456,7 +8456,7 @@ bool AIProcess::CheckIfHasObject_LowOrMiddleHigh(Actor* apActor, int ainumb)
         case PACK_TARG_TYPE_OBJECT:
             bResult = apActor->HasObjects(PackageTarget_GetTargObject(pTarget), PACKAGE_OBJECT_TYPE_NONE, ainumb, 0, reFoundType);
             break;
-        case PACK_TARG_TYPE_OBJECT_TYPE:
+        case PTT_TYPE:
             bResult = apActor->HasObjects(0, pTarget->GetTargObjectType(), ainumb, 0, reFoundType);
             break;
         }

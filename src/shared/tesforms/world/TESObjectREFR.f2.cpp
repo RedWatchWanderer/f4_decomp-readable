@@ -2475,7 +2475,7 @@ public:
     virtual ~IKeywordFormBase();
     virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const;
 };
-enum DIALOGUE_TYPE { CommandDialogue = 4 };
+enum DIALOGUE_TYPE { DT_FAVORS = 4 };
 enum DIALOGUE_SUBTYPE { RefuseAction = 20 };
 enum COMMAND_TYPE : int;
 enum FIGHT_REACTION : int;
@@ -2542,7 +2542,7 @@ COMMAND_REFUSAL_TYPE TESObjectREFR::CalculateWouldDoFavor(Actor* apActor) {
             goto done;
         int reaction = apActor->GetFactionFightReaction(target);
         if (reaction > 1) {
-            apActor->pCurrentProcess->ProcessGreet(apActor, CommandDialogue, RefuseAction, pPlayer_2, 0, false, false, true, false);
+            apActor->pCurrentProcess->ProcessGreet(apActor, DT_FAVORS, RefuseAction, pPlayer_2, 0, false, false, true, false);
             result = RefuseCommand;
             apActor->pCurrentProcess->SetPCapLineFired(false);
             goto checkCarry;

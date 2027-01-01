@@ -10,7 +10,7 @@ void BSFixedString_ctor(BSFixedString* apThis);                 // BSFixedString
 const char* BSFixedString_QString(const BSFixedString* apThis);    // BSFixedString::QString
 
 namespace BSCRC32 {
-enum ForceCaseMode { FCM_NONE = 0, FCM_UPPER = 1, FCM_LOWER = 2 };
+enum ForceCaseMode { FCM_NONE = 0, FCM_UPPER = 1, FORCE_CASE_UPPER = 2 };
 uint32_t GenerateCRC(uint32_t& arCRC, const char* __restrict apString, ForceCaseMode aeMode, uint32_t auiSeed);
 }
 
@@ -94,7 +94,7 @@ StackIndexMap::StackIndexMap(const VDescTable& arDesc) : pkSlots(0)
         for (uint32_t i = 0; i < arDesc.usTotalEntries; ++i)
         {
             uint32_t uiHash;
-            BSCRC32::GenerateCRC(uiHash, BSFixedString_QString(&arDesc.GetEntry(i).kName), BSCRC32::FCM_LOWER, 0);
+            BSCRC32::GenerateCRC(uiHash, BSFixedString_QString(&arDesc.GetEntry(i).kName), BSCRC32::FORCE_CASE_UPPER, 0);
             uiHash &= uiMask;
             uint32_t uiIndex = uiHash;
             Slot* pSlot = &pkSlots[uiIndex];

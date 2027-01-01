@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include "shared/NiBinaryStream.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141b93840  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:96
 namespace ns_BSResourceNiBinaryStream_ctor_BSTSmartPointer {
@@ -110,7 +111,7 @@ BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResou
         BSResource::Stream* pStream = arpStream.pPtr;
         pStream->SetFlags(8);
         eLastError = pStream->DoOpen();
-        if (eLastError == BSResource::RE_NONE) {
+        if (eLastError == ::BSResource::EC_NONE) {
             uint32_t uiSize;
             if (!(arpStream.pPtr->uiFlags & 1)) {
                 if (abFullReadHint)

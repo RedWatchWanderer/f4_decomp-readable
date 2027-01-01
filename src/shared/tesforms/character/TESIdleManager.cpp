@@ -224,9 +224,6 @@ public:
     BSTArray<TESIdleForm*> LoadedIdleArray;
 };
 
-enum {
-    FORM_TYPE_ACTION = 6
-};
 
 // Records a loaded idle; an idle whose parent is an action is filed under that action.
 // src: PC_PDB_2019 0x1405aa220
@@ -236,7 +233,7 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* apIdle) {
         uint32_t uiparent = (uint32_t)(uintptr_t)apIdle->pParentIdle;
         TESForm::AddCompileIndex(uiparent, apIdle->GetFile(-1));
         TESForm* pParent = TESForm::GetFormByNumericID(uiparent);
-        if (pParent && pParent->GetFormType() == FORM_TYPE_ACTION) {
+        if (pParent && pParent->GetFormType() == AACT_ID) {
             AddIdleForAction(apIdle, static_cast<BGSAction*>(pParent),
                              AddIdleAnimRoot(apIdle->BehaviorGraphName.QString()));
             apIdle->pParentIdle = nullptr;

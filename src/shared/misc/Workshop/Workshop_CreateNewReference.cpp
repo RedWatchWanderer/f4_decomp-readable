@@ -30,7 +30,7 @@ public:
     BSReadWriteLock lock;
 };
 
-enum ITEM_REMOVE_REASON : int { kRemoveItem = 0 };
+enum ITEM_REMOVE_REASON : int { IRR_NONE = 0 };
 
 // Q14: Call member functions not declared on the shared TESObjectREFR/Actor headers using the x64 calling convention.
 extern "C" int TESObjectREFR_GetInventoryCount_(const TESObjectREFR* reference, bool includeQuestItems, bool includeEquipped);
@@ -351,7 +351,7 @@ void Workshop::CreateNewReference(const ContextData& arContext, bool abWire) {
         Actor_SetGhost_(actor, true);
         Actor_SetUnconscious_(actor, true);
     } else if (TESObjectREFR_GetInventoryCount_(spref, true, false) > 0) {
-        TESObjectREFR_RemoveAllItems_(spref, nullptr, kRemoveItem);
+        TESObjectREFR_RemoveAllItems_(spref, nullptr, IRR_NONE);
     }
 
     if (placingWire) {

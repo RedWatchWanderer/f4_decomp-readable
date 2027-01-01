@@ -8366,7 +8366,7 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphAVObjects_lambda_ff083842(NiAV
         if (pNode != nullptr) {
             unsigned int icount = pNode->m_kChildren.m_usSize;
             for (unsigned int i = 0; i < icount; ++i) {
-                if (econtrol == BSVisit::BSVC_Abort)
+                if (econtrol == ::BSVisit::Stop)
                     break;
                 NiChildPointer* pChildren = pNode->m_kChildren.m_pBase;
                 NiAVObject* pChild = pChildren[i].m_pObject;

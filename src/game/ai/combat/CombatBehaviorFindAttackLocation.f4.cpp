@@ -687,7 +687,7 @@ extern float AITimer_fTimer;
 class CombatController;
 class CombatAimController : public NiRefObject {
 public:
-  enum PRIORITY { kPriority0, kPriority1, kPriority2 };
+  enum PRIORITY { kPriority0, kPriority1, LOW };
   CombatAimController(CombatController *apCombatController, PRIORITY aePriority,
                       const NiPoint3 &arAimLocation);
   virtual void GetObjectType();
@@ -838,7 +838,7 @@ void CombatBehaviorFindLateralAttackLocation::Enter() {
             spPath = CombatPathUtilities_CreateStraightPath(spattacker.actor, newLocation, CombatPath_SMALL_RADIUS, 2);
             spPath->Start();
             spAimController = new CombatAimController(
-                CurrentController(), CombatAimController::kPriority2,
+                CurrentController(), CombatAimController::LOW,
                 NiPoint3(aim.x, aim.y, spattacker.actor->DoGetLookingHeight() + aim.z));
             spAimController->CheckUpdate();
             const float interval = fCombatFindAttackLocationCheckLOSInitialTime.uValue.f;

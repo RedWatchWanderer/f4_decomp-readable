@@ -52,6 +52,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "enums/HUDColorTypes.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "enums/CreationClub_DownloadedTextureData_USAGE.h"
 
 // @f4 0x140b46030  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CreationClubMenu_lambda_3917b636_operator_call {
@@ -4350,7 +4351,7 @@ CreationClub::DownloadedTextureData* CreationClub::GetFreeDownloadedTexture()
     uint32_t oldest = 0;
     for (uint32_t thumbIdx = 0; thumbIdx < 125; ++thumbIdx) {
         preturnVal = DownloadedTextureData::GetBestDataToUse(preturnVal, &textures[thumbIdx]);
-        if (preturnVal && preturnVal->_Usage == DownloadedTextureData::kFreed) {
+        if (preturnVal && preturnVal->_Usage == ::CreationClub::DownloadedTextureData_USAGE::U_NOT_IN_USE) {
             break;
         }
         if (textures[oldest]._Usage == DownloadedTextureData::kUnused && textures[oldest]._CurrAge > textures[thumbIdx]._CurrAge) {

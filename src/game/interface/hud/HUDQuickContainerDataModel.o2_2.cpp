@@ -623,12 +623,12 @@ bool IsWorkshopActi(const TESObjectREFR&);
 }
 
 enum QuickContainerMode {
-    kContainer = 0,
+    LOOT = 0,
     kTeammate = 1,
-    kOwnedFurnitureContainer = 2,
-    kFurniture = 3,
+    POWER_ARMOR = 2,
+    TURRET = 3,
     kWorkshop = 4,
-    kWorkbench = 5,
+    CRAFTING = 5,
     kSteal = 6,
     kStealFurniture = 7
 };
@@ -639,7 +639,7 @@ class HUDQuickContainerDataModel {
 
 // src: PC_PDB_2019 0x140a91cd0
 QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR& arContainer) const {
-    QuickContainerMode outMode = kContainer;
+    QuickContainerMode outMode = LOOT;
     const Actor* pactor = GetAsActor_TESForm_2(&arContainer);
     if (Workshop::IsWorkshopActi(arContainer)) {
         outMode = kWorkshop;
@@ -647,10 +647,10 @@ QuickContainerMode HUDQuickContainerDataModel::CalculateMode(const TESObjectREFR
         const TESFurniture* pfurn = static_cast<const TESFurniture*>(arContainer.data.objectReference);
         if (pfurn->HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)) {
             const bool owns = arContainer.IsAnOwner(pPlayer_2, true, false);
-            outMode = !owns ? kStealFurniture : kOwnedFurnitureContainer;
+            outMode = !owns ? kStealFurniture : POWER_ARMOR;
         } else {
             outMode = (pfurn->IsWorkbench(nullptr) || pfurn->workbenchType == TESFurniture::kPowerArmor)
-                ? kWorkbench : kFurniture;
+                ? CRAFTING : TURRET;
         }
     } else if (pactor) {
         if (pactor->IsPlayerTeammate())

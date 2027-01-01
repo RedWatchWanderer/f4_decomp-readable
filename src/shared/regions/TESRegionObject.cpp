@@ -517,7 +517,7 @@ public:
     enum REGION_OBJECT_VALID
     {
         VALID = 0,
-        NULL_FORM = 1,
+        ROV_INVALID_GENERAL = 1,
         DELETED = 2,
         NOT_BOUND_OBJECT = 5,
         NO_MODEL = 6,
@@ -531,7 +531,7 @@ public:
 TESRegionObject::REGION_OBJECT_VALID TESRegionObject::ValidObject(TESForm* apForm)
 {
     if (!apForm)
-        return NULL_FORM;
+        return ROV_INVALID_GENERAL;
     if (apForm->IsDeleted())
         return DELETED;
     if (apForm->cFormType != LTEX_ID) {

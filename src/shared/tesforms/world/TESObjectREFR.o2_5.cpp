@@ -15,7 +15,7 @@ class TESBoundObject;
 class TESContainer;
 
 enum ENUM_FORM_ID {
-    kFORM_ID_MISC = 0x1d
+    ARMO_ID = 0x1d
 };
 
 template <class T> class BSScrapArray;
@@ -648,7 +648,7 @@ bool TESObjectREFR::InitInventoryIfRequired(bool abIgnoreContainerExtraData)
         }
 
         if (pActor && pActor->GetNPC() && pActor->GetNPC()->pPowerArmorFurniture) {
-            if (!GetKeywordItemCount(PowerArmor_GetFrameKeyword(), kFORM_ID_MISC, true, 0) &&
+            if (!GetKeywordItemCount(PowerArmor_GetFrameKeyword(), ARMO_ID, true, 0) &&
                 !spExtraList->GetLinkedRef(PowerArmor_GetLinkedFurnitureKeyword(), true))
                 PowerArmor::SwitchToPowerArmor(*pActor, 0, false);
         }

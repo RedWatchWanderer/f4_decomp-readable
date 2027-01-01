@@ -272,7 +272,7 @@ public:
     char strTextures[128];
     float fAngleFadeStart, fAngleFadeEnd, fAngleShadowEarlyFade, fSpeed, fZOffset;
     unsigned iSize;
-    enum UpdateStatus { ShadowTextureLoaded = 2 };
+    enum UpdateStatus { US_INITIALIZE = 2 };
     UpdateStatus eUpdateMoonTexture;
     void RecreateGeometry();
 };
@@ -367,7 +367,7 @@ void Moon::RecreateGeometry() {
         if (tex)
             sp->spTexture = tex;
         spShadowMesh->SetHasTexture(tex != 0);
-        eUpdateMoonTexture = ShadowTextureLoaded;
+        eUpdateMoonTexture = US_INITIALIZE;
     }
     spMoonNode->DetachAllChildren();
     spShadowNode->DetachAllChildren();

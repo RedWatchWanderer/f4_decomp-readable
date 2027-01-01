@@ -158,7 +158,7 @@ struct CombatPathData {
 class CombatPath {
 public:
   enum SPEED { SPEED_5 = 5 };
-  enum DIRECTION { DIRECTION_2 = 2, DIRECTION_3 = 3 };
+  enum DIRECTION { LEFT = 2, RIGHT = 3 };
   virtual ~CombatPath();
   virtual void DeleteThis();
   virtual void GetObjectType();
@@ -208,7 +208,7 @@ public:
 };
 class CombatAimController {
 public:
-  enum PRIORITY { PRIORITY_1 = 1 };
+  enum PRIORITY { VERY_LOW = 1 };
   CombatAimController(CombatController *apController, PRIORITY aePriority);
   void SetAim(const NiPoint3 &arAimLocation);
   static void *operator new(size_t s) { return operator_new(s); }
@@ -439,7 +439,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                     else
                       fTime = vec.Length() /
                               CombatPath::CalculateSpeed(attacker, CombatPath::SPEED_5,
-                                                         iIndex == 1 ? CombatPath::DIRECTION_2 : CombatPath::DIRECTION_3);
+                                                         iIndex == 1 ? CombatPath::LEFT : CombatPath::RIGHT);
                     CombatMathUtilities::SweptShape<CombatMathUtilities::Capsule> movingActorCapsule;
                     CombatMathUtilities::CreateMovingCapsule(attacker, vec, movingActorCapsule);
                     float fScore = BSTSingletonSDMBase_pinstanceS_CombatThreatMap->CalculateThreatScore(
@@ -468,7 +468,7 @@ void CombatBehaviorEvadeThreat::Enter() {
                   }
                   if (spPath) {
                     NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(&spAimController, new CombatAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController,
-                                                              CombatAimController::PRIORITY_1));
+                                                              CombatAimController::VERY_LOW));
                     spAimController->SetAim(context->spThreat->location);
                     spInterruptedPath = spcurrentPath;
                   }

@@ -7834,9 +7834,9 @@ public:
 BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const PositionPlayerEvent& arEvent, BSTEventSource<PositionPlayerEvent>*)
 {
     Unknown_ContextScope scope(0x47);
-    if (arEvent.eType == PositionPlayerEvent::EVENT_TYPE_0) {
+    if (arEvent.eType == ::PositionPlayerEvent::PRE_POSITION_PLAYER) {
         BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = false;
-    } else if (arEvent.eType == PositionPlayerEvent::EVENT_TYPE_3) {
+    } else if (arEvent.eType == ::PositionPlayerEvent::POST_POSITION_PLAYER) {
         BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = true;
     }
     return BSEventNotify_Continue;

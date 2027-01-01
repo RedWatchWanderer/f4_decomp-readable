@@ -396,7 +396,6 @@ class MovementAgentPathFollowerStandard : public MovementAgent,
         PFS_PLAY_IDLE = 2,
         PFS_PLAY_IDLE_TURN = 6,
         PFS_NO_PATH = 11,
-        PFS_PLAY_IDLE_START = 13,
         PFS_PLAY_IDLE_END = 14
     };
     enum CANNED_TURN_STATE
@@ -490,7 +489,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
             LastPointOnPath = spPath->VirtualPathingNodes[0].Location.Location;
         }
 
-        if (eState == PFS_PLAY_IDLE || eState == PFS_PLAY_IDLE_TURN || eState == PFS_PLAY_IDLE_START ||
+        if (eState == PFS_PLAY_IDLE || eState == PFS_PLAY_IDLE_TURN || eState == ::MovementAgentPathFollowerStandard::FOLLOWING_PATH_SECOND_HALF ||
             eState == PFS_PLAY_IDLE_END)
         {
             if (pRegisterInterface)

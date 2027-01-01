@@ -40,7 +40,7 @@ public:
 };
 // The actor receives an output object as its second argument and returns that address.
 extern CFilter* Actor_GetCollisionFilter(const Actor*, CFilter*);
-enum COL_LAYER { COL_LAYER_PASSENGER = 0x21 };
+enum COL_LAYER { L_BIPED_NO_CC = 0x21 };
 class TaskQueueInterface {
 public:
     void QueueHavokCollisionLayerGroupChange(NiAVObject* __restrict, COL_LAYER, unsigned int);
@@ -84,7 +84,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction::SyncWithMount(const NiPointer<Ac
             CFilter filter;
             unsigned int group = Actor_GetCollisionFilter(arspMount, &filter)->GetSystemGroup();
             if (group && IsHavokLoaded(*arspActor))
-                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(actorModel, COL_LAYER_PASSENGER, group);
+                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(actorModel, L_BIPED_NO_CC, group);
 
             if (!pSeatKeyword) {
                 BGSKeyword* seat = DetermineSeatKeyword(*arspActor, *arspMount);

@@ -239,7 +239,7 @@ namespace GameScript
         // src: PC_PDB_2019 0x1412c9100
         bool AnimationEventCallback::Save(const BSScript::IVMSaveLoadInterface& akSaveLoadInterface, BSStorage& arkStorage) const
         {
-            return arkStorage.Write(akSaveLoadInterface.GetSaveHandleForObject(object.get())) == BSStorageDefs::kSuccess;
+            return arkStorage.Write(akSaveLoadInterface.GetSaveHandleForObject(object.get())) == ::BSStorageDefs::NONE;
         }
     }
 }
@@ -474,7 +474,7 @@ bool GameScript::Internal::CallbackList::Save(const BSScript::IVMSaveLoadInterfa
             streamBuffer.Write(length);
             streamBuffer.WriteBytes(eventName, length);
         } else {
-            if (arkStorage.Write(eventNameLength) != BSStorageDefs::kSuccess) {
+            if (arkStorage.Write(eventNameLength) != ::BSStorageDefs::NONE) {
                 goto writeFailed;
             }
             if (eventNameLength != 0 &&
@@ -509,7 +509,7 @@ bool GameScript::Internal::CallbackList::Save(const BSScript::IVMSaveLoadInterfa
             }
         }
 
-        if (arkStorage.Write(kEventCallbacks.table.GetSize()) != BSStorageDefs::kSuccess) {
+        if (arkStorage.Write(kEventCallbacks.table.GetSize()) != ::BSStorageDefs::NONE) {
             goto writeFailed;
         }
 

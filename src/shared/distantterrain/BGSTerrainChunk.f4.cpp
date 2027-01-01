@@ -12,6 +12,8 @@
 #include "types/BGSTerrainNode.h"
 #include "types/BGSTerrainChunk.h"
 #include "types/BSMultiBound.h"
+#include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1407b8e10  shared/distantterrain/BGSTerrainChunk.cpp:639
 namespace ns_BGSBtrDB_Request {
@@ -937,8 +939,7 @@ public:
 class EntryDBBaseUtil {
 public:
     enum TryFailAction {
-        kAction0 = 0,
-        kAction1 = 1
+        kAction0 = 0
     };
     static TryFailAction TryFailEntryAction(EntryBase* pEntry);
 };
@@ -971,7 +972,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtrDB::DBTraits, BSRes
     typedef EntryDBTraits<BGSBtrDB::DBTraits, EntryDB<BGSBtrDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
     while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == ::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             loadQueue.Push(pentry);
         }
     }
@@ -1291,7 +1292,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -1299,7 +1300,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BGSBtrDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;

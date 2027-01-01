@@ -179,7 +179,7 @@ extern void GameScript_AttachRefHelper(TESObjectREFR &arAttachParent, TESObjectR
 extern void TESLeveledList_CalculateCurrentFormList(TESLeveledList *, unsigned short, unsigned short, BSScrapArray<CALCED_OBJECT> &,
                           int, bool, INSTANCE_FILTER *, const char *);
 extern void *operator_new(size_t size);
-enum { kAmmo = 0x2c, kLeveledActor = 0x2e, kLeveledItem = 0x38 };
+enum { kAmmo = 0x2c, kLeveledItem = 0x38 };
 
 namespace GameScript {
 namespace {
@@ -191,7 +191,7 @@ TESObjectREFR *PlaceAtMeHelper(const NiPoint3 &aPos, const NiPoint3 &aRot, TESOb
     TESObjectREFR *pplacedRef = 0;
     RefHandle handle;
     handle.iBits = BSUntypedPointerHandle_21_5_hNull;
-    if (arObject.cFormType == kLeveledActor || arObject.cFormType == kLeveledItem) {
+    if (arObject.cFormType == LVLN_ID || arObject.cFormType == LVLI_ID) {
         BSScrapArray<CALCED_OBJECT> calcobjA(16);
         TESLeveledList_CalculateCurrentFormList(&static_cast<LeveledObject &>(arObject).list, ausCalcLevel,
                       static_cast<unsigned short>(auiCount), calcobjA, DEFAULT, true, 0, 0);

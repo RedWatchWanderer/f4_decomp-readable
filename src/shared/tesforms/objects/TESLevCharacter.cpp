@@ -11,6 +11,7 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "CHUNK_ID.h"
 
 // @f4 0x14031b6a0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -331,7 +332,6 @@ enum SubrecordType {
     kLLCT = 0x54434c4c,
     kLVLO = 0x4f4c564c,
     kCOED = 0x44454f43,
-    kCTDA = 0x41445443,
     kLLOF = 0x464f4c4c
 };
 
@@ -411,7 +411,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
         case kLVLM: TESFile_GetChunkData_uint(apFile,&list.maxCount,1); break;
         case kLVLG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); list.global=id; break; }
         case kLVSG: { unsigned id=0; TESFile_GetChunkData_uint(apFile,&id,4); TESLeveledList_SetSpecialGlobal(&list,id); break; }
-        case kLLCT: case kLVLO: case kCOED: case kCTDA: case kLLOF:
+        case kLLCT: case kLVLO: case kCOED: case CIDA_ID: case kLLOF:
             switch(TESFile_GetTESChunk(apFile)) {
             case kLLCT: { unsigned char count=0; TESFile_GetChunkData_uint(apFile,&count,1); TESLeveledList_AllocateNewLeveledListArray(&list,count); break; }
             case kLVLO: {

@@ -519,7 +519,7 @@ public:
     {
         PRIORITY_DEFAULT = 0,
         PRIORITY_LOW = 1,
-        PRIORITY_HIGH = 2
+        LOW = 2
     };
 
     virtual void UpdateTarget();
@@ -823,7 +823,7 @@ void CombatBehaviorHover::Enter()
             CombatController* const pAimCombatController =
                 CombatBehaviorAccessors::GetCombatController();
             pAimController = new (pStorage) CombatTrackTargetAimController(
-                pAimCombatController, CombatAimController::PRIORITY_HIGH, FLT_MAX, true);
+                pAimCombatController, CombatAimController::LOW, FLT_MAX, true);
         }
         else
         {

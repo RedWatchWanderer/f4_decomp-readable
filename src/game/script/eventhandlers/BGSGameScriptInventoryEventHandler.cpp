@@ -470,8 +470,6 @@ typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayH
 
 enum ENUM_FORM_ID
 {
-    kKeywordType = 4,
-    kComponentType = 8,
     kMiscObjectType = 0x23
 };
 
@@ -549,7 +547,7 @@ bool SimpleFormPassesFilter(const TESForm& aBaseObjectToCheck, const TESObjectRE
             bretVal = false;
             switch (apFormToCheckAgainst->GetFormType())
             {
-            case kKeywordType:
+            case KYWD_ID:
                 if (apRefrToCheck)
                 {
                     bretVal = apRefrToCheck->keywordBase.HasKeyword(static_cast<const BGSKeyword*>(apFormToCheckAgainst), 0);
@@ -563,7 +561,7 @@ bool SimpleFormPassesFilter(const TESForm& aBaseObjectToCheck, const TESObjectRE
                     }
                 }
                 break;
-            case kComponentType:
+            case CMPO_ID:
                 if (aBaseObjectToCheck.GetFormType() == kMiscObjectType)
                 {
                     bretVal = BGSTypedFormValuePair::GetFormValue(static_cast<const TESObjectMISC&>(aBaseObjectToCheck).pFormValues, apFormToCheckAgainst) != 0;

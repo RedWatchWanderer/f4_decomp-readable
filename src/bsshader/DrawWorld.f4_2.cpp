@@ -40,8 +40,8 @@ public:
 
 enum BATCHRENDERER_CREATION_MODE
 {
-    MODE_99 = 0x63,
-    MODE_100 = 0x64
+    BRCM_NORMAL = 0x63,
+    BRCM_NO_GROUPS = 0x64
 };
 
 class BSShaderAccumulator : public NiRefObject
@@ -139,12 +139,12 @@ void DrawWorld::Init()
 {
     AutoMemContextScope memScope(0x18);
 
-    DrawWorld_spDrawWorldAccum = new BSShaderAccumulator(MODE_99);
+    DrawWorld_spDrawWorldAccum = new BSShaderAccumulator(BRCM_NORMAL);
     DrawWorld_spDrawWorldAccum->uiDword560 = 0x18;
-    DrawWorld_spDraw1stPersonAccum = new BSShaderAccumulator(MODE_99);
+    DrawWorld_spDraw1stPersonAccum = new BSShaderAccumulator(BRCM_NORMAL);
     DrawWorld_spDraw1stPersonAccum->uiDword560 = 0x18;
     DrawWorld_spDraw1stPersonAccum->bByteB0 = true;
-    DrawWorld_spScreenSplatterAccum = new BSShaderAccumulator(MODE_100);
+    DrawWorld_spScreenSplatterAccum = new BSShaderAccumulator(BRCM_NO_GROUPS);
     DrawWorld_spScreenSplatterAccum->uiDword560 = 0x14;
 
     DrawWorld_pDrawWorldGeomListCullProc0 = new BSGeometryListCullingProcess(0);

@@ -56,6 +56,7 @@
 #include "enums/UserEvents.h"
 #include "types/ActionInput.h"
 #include "types/PlayerControls.h"
+#include "enums/AttackBlockHandler_POWER_ATTACK_STATE.h"
 
 // @f4 0x140f421e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
@@ -4820,13 +4821,13 @@ void AttackBlockHandler::HandlePowerAttacks(float afHeldSecs)
         DEFAULT_OBJECT eAction = ACTION_POWER_ATTACK;
         switch (eCheckForPowerAttack)
         {
-        case POWER_ATTACK_STATE_1:
+        case AttackBlockHandler_POWER_ATTACK_STATE::PAS_LEFT:
             eAction = ACTION_POWER_ATTACK_1;
             break;
-        case POWER_ATTACK_STATE_2:
+        case AttackBlockHandler_POWER_ATTACK_STATE::PAS_RIGHT:
             eAction = ACTION_POWER_ATTACK_2;
             break;
-        case POWER_ATTACK_STATE_3:
+        case AttackBlockHandler_POWER_ATTACK_STATE::PAS_DUAL:
             eAction = ACTION_POWER_ATTACK_3;
             break;
         }

@@ -22461,7 +22461,7 @@ struct hknpCollisionQueryType
 {
     enum Enum
     {
-        kUnknown0 = 0  // name is a guess
+        UNDEFINED = 0  // name is a guess
     };
 };
 
@@ -22484,7 +22484,7 @@ struct hknpCollisionResult
     {
         m_position.setZero();
         m_normal.setZero();
-        m_queryType = hknpCollisionQueryType::kUnknown0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_fraction = 3.40282e38f;
         m_queryBodyInfo.uiUnknown00 = hknpBodyId::invalid();

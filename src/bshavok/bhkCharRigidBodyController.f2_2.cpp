@@ -335,7 +335,7 @@ struct bhkICharOrientationController {
 };
 class hknpCharacterState {
 public:
-    enum hknpCharacterStateType { NoState = 11 };
+    enum hknpCharacterStateType { HK_CHARACTER_MAX_STATE_ID = 11 };
     virtual ~hknpCharacterState();
     virtual void stateType();
     virtual void change();
@@ -592,7 +592,7 @@ void bhkCharRigidBodyController::PostCollide(hknpCharacterRigidBody* apCharacter
     hknpCharacterStateManager_getState(manager, hknpCharacterContext_getState(&Context))->postCollide(this);
     hkMonitorStream::mark("Et");
     bhkCharacterController_IntegrateStep(this, apDeferredReleaseColObjs);
-    eWantState = hknpCharacterState::NoState;
+    eWantState = hknpCharacterState::HK_CHARACTER_MAX_STATE_ID;
     character->StairContactA.setSizeUnchecked(0);
 }
 }   // namespace ns_bhkCharRigidBodyController_PostCollide

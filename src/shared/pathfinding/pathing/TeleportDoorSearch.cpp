@@ -24,6 +24,7 @@
 #include "types/TeleportLink.h"
 #include "BSPathingLocation.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "enums/BSPathing_TELEPORT_DOOR_PATH_RESTRICTION.h"
 
 // @f4 0x14077c8a0  shared/pathfinding/pathing/TeleportDoorSearch.cpp:32
 namespace ns_TeleportDoorSearch_ctor {
@@ -115,8 +116,7 @@ public:
 
 enum TELEPORT_DOOR_PATH_RESTRICTION {
     kRestrictionNone = 0,
-    kRestrictionInteriorOnly = 2,
-    kRestrictionStartOnly = 3
+    kRestrictionInteriorOnly = 2
 };
 
 enum DOOR_LOCK_DISPOSITION {
@@ -173,7 +173,7 @@ bool TeleportDoorSearch::BuildNodePath(const BSPathingLocation& arStartLocation,
     }
     fMaxDist = afMaxDist;
     DoorLockDisposition = aDisposition;
-    if (Restrictions != kRestrictionStartOnly) {
+    if (Restrictions != BSPathing_TELEPORT_DOOR_PATH_RESTRICTION::TELEPORT_DOOR_PATH_FIND_FIRST_WORLDSPACE) {
         if (arGoalLocation.GetCell()->GetWorldSpace()) {
             GoalNode.pWorld = arGoalLocation.GetCell()->GetWorldSpace();
             GoalNode.bIsWorld = true;
@@ -2081,7 +2081,7 @@ struct LocalAStarSearch {
     AStarNode* pStartNode;
 };
 
-enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_EXISTING = 1, CAR_FAILED = 2 };
+enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_FAILED = 2 };
 
 extern "C" CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstructNodeHelper(LocalAStarSearch*, unsigned long long, float, const CopyConstructNodeHelper&, AStarNode*&);
 extern "C" void AStarQueue_ParentSpaceNode_TeleportLink_AddNode(void*, AStarNode*);
@@ -2099,10 +2099,10 @@ AStarNode* AStarSearch_ParentSpaceNode_TeleportLink_1_AddStartNode_TeleportDoorS
         AStarQueue_ParentSpaceNode_TeleportLink_AddNode(self->kQueue, pNode);
         pResult = pNode;
         break;
-    case CAR_EXISTING:
+    case ASTAR_MUST_SET_LINKDATA:
         pResult = pNode;
         break;
-    case CAR_FAILED:
+    case ASTAR_OLD_COST_IS_BETTER:
         pResult = 0;
         break;
     default:

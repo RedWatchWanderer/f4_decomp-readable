@@ -81,7 +81,7 @@ class ExtraRefrPath : public BSExtraData {
 public:
     NiPoint3 StartPos, StartTangent, StartEuler, GoalPos, GoalTangent, GoalEuler;
     float fSpeed, fMaxRotSpeed, fCurrentParameter;
-    enum PATH_TYPE { InterpolateRotation, FollowTangent };
+    enum PATH_TYPE { TRANSLATION, SPLINE };
     PATH_TYPE eType;
     bool ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime, NiPoint3 &arOutPosition,
                              NiPoint3 &arOutEuler, bool &arbOutSendAlmostDoneEvent);
@@ -117,7 +117,7 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
         thisFrameEuler = GoalEuler;
     } else {
         switch (eType) {
-        case FollowTangent: {
+        case SPLINE: {
             NiPoint3 tangent = NiPoint3::ZERO;
             spline.FindTangentOnSpline(fCurrentParameter, tangent);
             tangent.Unitize();
@@ -140,7 +140,7 @@ bool ExtraRefrPath::ComputeNextPosition(const NiPoint3 &arCurEuler, float afTime
                 goalYFrameEuler.y * eulerSpline.fraction + (1.f - eulerSpline.fraction) * StartEuler.y;
             break;
         }
-        case InterpolateRotation: {
+        case TRANSLATION: {
             BSSpline curve;
             EulerSpline eulerSpline(curve, fCurrentParameter);
             eulerSpline.Sample(StartEuler, GoalEuler, thisFrameEuler);

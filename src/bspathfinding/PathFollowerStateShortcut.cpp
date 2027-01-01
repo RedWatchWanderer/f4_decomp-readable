@@ -230,8 +230,8 @@ namespace bhkCollisionQuery {
 enum ResultsState {
     kResultsPending,
     kResultsReady,
-    kResultsWaiting,
-    kResultsInvalid
+    RS_PENDING,
+    RS_EXPIRED
 };
 
 ResultsState GetResults(const bhkCollisionQueryResultHandle& aHandle, bhkCollisionQueryResult& aResult, bhkCollisionQueryRequest* apRequest);
@@ -266,10 +266,10 @@ PathFollowerStateShortcut::TraceResult PathFollowerStateShortcut::CheckTraceResu
             eResult = result.HasHit() ? kTraceBlocked : kTraceClear;
             m_hTrace.m_uiHandle = 0xFFFFFFFFFFFFFFFF;
             break;
-        case bhkCollisionQuery::kResultsWaiting:
+        case bhkCollisionQuery::RS_PENDING:
             eResult = kTraceNone;
             break;
-        case bhkCollisionQuery::kResultsInvalid:
+        case bhkCollisionQuery::RS_EXPIRED:
             m_hTrace.m_uiHandle = 0xFFFFFFFFFFFFFFFF;
             eResult = kTraceNone;
             break;

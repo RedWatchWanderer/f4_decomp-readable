@@ -437,7 +437,7 @@ class CombatAimController : public CombatAimControllerBase
 public:
     enum PRIORITY
     {
-        PRIORITY_DEFAULT = 0
+        NONE = 0
     };
 
     virtual void UpdateTarget();
@@ -709,7 +709,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
                 CombatBehaviorAccessors::GetCombatController();
             pAimController = new (pStorage) CombatProjectileAimController(pAimCombatController,
                 pprojectile, Weapon, 0, apEquippedItem->GetMaxRange(),
-                CombatAimController::PRIORITY_DEFAULT);
+                CombatAimController::NONE);
         }
         else
         {

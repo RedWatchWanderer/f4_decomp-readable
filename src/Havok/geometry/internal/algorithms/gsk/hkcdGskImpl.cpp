@@ -6,6 +6,7 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 #include "hknpCollisionTypes.h"
+#include "enums/hkcdWingedEdge_WingedEdgeStatus.h"
 
 // @f4 0x1417fd4d0  Havok/geometry/internal/algorithms/gsk/hkcdGskImpl.cpp:34
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -1354,7 +1355,7 @@ public:
 	{
 		enum TriangleState
 		{
-			TRIANGLE_STATE_NONE = 0
+			HKCD_NOT_VISITED = 0
 		};
 
 		hkVector4f m_normal;
@@ -1387,7 +1388,7 @@ protected:
 	{
 		for (int i = 0; i < m_numTriangles; i++)
 		{
-			m_triangles[i].m_state = Triangle::TRIANGLE_STATE_NONE;
+			m_triangles[i].m_state = Triangle::HKCD_NOT_VISITED;
 		}
 		for (int i = 0; i < m_numVertices; i++)
 		{
@@ -1489,7 +1490,7 @@ public:
 	{
 		enum TriangleState
 		{
-			TRIANGLE_STATE_NONE = 0
+			HKCD_NOT_VISITED = 0
 		};
 
 		hkVector4f m_normal;
@@ -1584,7 +1585,7 @@ public:
 	{
 		for (int i = 0; i < m_numTriangles; i++)
 		{
-			m_triangles[i].m_state = Triangle::TRIANGLE_STATE_NONE;
+			m_triangles[i].m_state = Triangle::HKCD_NOT_VISITED;
 		}
 		for (int i = 0; i < m_numVertices; i++)
 		{
@@ -1838,7 +1839,7 @@ hkResult hkcdConvexPenetrationUtil::tryToExpandPolytope(
   hkPadSpu<int> chainLength(0);
   if (we.findVisibilityBoundaryEdges(nearestTriangle, newVertex->m_position,
                                      chainLength,
-                                     edgeChain) != hkcdWingedEdge::Valid) {
+                                     edgeChain) != hkcdWingedEdge_WingedEdgeStatus::HKCD_WINGED_EDGE_OK) {
     failureReason = hkcdGsk::InvalidBoundary;
     return HK_FAILURE;
   }
@@ -1867,7 +1868,7 @@ hkResult hkcdConvexPenetrationUtil::tryToExpandPolytope(
     newTriangles[used++] = &we.m_triangles[index];
   }
   if (we.initializePolytopeExpansion(newTriangles, chainLength, edgeChain,
-                                     newVertex) != hkcdWingedEdge::Valid) {
+                                     newVertex) != hkcdWingedEdge_WingedEdgeStatus::HKCD_WINGED_EDGE_OK) {
     failureReason = hkcdGsk::InvalidBoundary;
     return HK_FAILURE;
   }

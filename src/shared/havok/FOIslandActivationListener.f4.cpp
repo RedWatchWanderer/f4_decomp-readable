@@ -309,7 +309,6 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    enum FormType { kActorCharacter = 0x41 };
     unsigned char GetFormType() const { return formType; }
 
 private:
@@ -337,7 +336,7 @@ class Actor : public TESObjectREFR {};
 
 inline Actor* TESObjectREFR::AsActor()
 {
-    return GetFormType() == kActorCharacter ? static_cast<Actor*>(this) : nullptr;
+    return GetFormType() == ACHR_ID ? static_cast<Actor*>(this) : nullptr;
 }
 
 template <class T>

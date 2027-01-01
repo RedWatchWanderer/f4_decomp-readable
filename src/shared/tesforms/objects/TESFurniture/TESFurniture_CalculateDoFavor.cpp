@@ -69,7 +69,7 @@ enum COMMAND_REFUSAL_TYPE
 
 enum DIALOGUE_TYPE
 {
-    kDialogue_Misc = 4
+    DT_FAVORS = 4
 };
 
 enum DIALOGUE_SUBTYPE
@@ -263,7 +263,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (abOwned && (uiFurnFlags & 0x80000000u) > 0)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, kDialogue_Misc, kSubtype_RefuseOwned, pPlayer_2, 0, false, false, true, false);
+            apActor, DT_FAVORS, kSubtype_RefuseOwned, pPlayer_2, 0, false, false, true, false);
     }
     else if (TESObjectACTI::GetCanInteract(*apActor, *apItemActivated) && apItemActivated->HasFreeMarker(true))
     {
@@ -291,7 +291,7 @@ COMMAND_REFUSAL_TYPE TESFurniture::CalculateDoFavor(Actor* apActor, bool abOwned
     if (bRefused)
     {
         apActor->pCurrentProcess->ProcessGreet(
-            apActor, kDialogue_Misc, kSubtype_Refuse, pPlayer_2, 0, false, false, true, false);
+            apActor, DT_FAVORS, kSubtype_Refuse, pPlayer_2, 0, false, false, true, false);
         apActor->pCurrentProcess->SetPCapLineFired(false);
         eResult = kRefusal_Impossible;
     }

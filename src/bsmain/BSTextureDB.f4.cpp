@@ -10,6 +10,8 @@
 #include <new>
 #include "NiPointer.h"
 #include "shared/BSTAtomicValue.h"
+#include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141c95ac0  bsmain/BSTextureDB.cpp:88
 namespace ns_BSTextureDB_DBTraits_Create {
@@ -696,7 +698,7 @@ ErrorCode Request(const ID &arID, TextureHandle &arResult, bool abIsCubeMap,
     args.bIsSRGB = abIsSRGB;
     eresult = requestEntry(arID, arResult, args, auiPriority);
   }
-  if (eresult != Success && eresult != Busy)
+  if (eresult != ::BSResource::EC_NONE && eresult != Busy)
     arResult = 0;
   return eresult;
 }
@@ -1799,8 +1801,7 @@ public:
 class EntryDBBaseUtil {
 public:
     enum TryFailAction {
-        kAction0 = 0,
-        kAction1 = 1
+        kAction0 = 0
     };
     static TryFailAction TryFailEntryAction(EntryBase* pEntry);
 };
@@ -1833,7 +1834,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSTextureDB::DBTraits, BS
     typedef EntryDBTraits<BSTextureDB::DBTraits, EntryDB<BSTextureDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
     while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == ::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             loadQueue.Push(pentry);
         }
     }

@@ -130,7 +130,7 @@ public:
 
 struct hknpCollisionQueryType
 {
-    enum Enum { QUERY_NONE = 0 };
+    enum Enum { UNDEFINED = 0 };
 };
 
 // src: PC_PDB_2019 (hknpCollisionResult)
@@ -157,7 +157,7 @@ struct hknpCollisionResult
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e38f;
-        m_queryType = hknpCollisionQueryType::QUERY_NONE;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_queryBodyInfo = BodyInfo();
         m_hitBodyInfo = BodyInfo();

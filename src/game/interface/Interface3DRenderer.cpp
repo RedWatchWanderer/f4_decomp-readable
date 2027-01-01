@@ -46,6 +46,7 @@
 #include "enums/BSGraphics.h"
 #include "enums/BSVisit.h"
 #include "types/NiPick.h"
+#include "enums/Interface3D.h"
 
 // @f4 0x140ae5890  game/interface/Interface3DRenderer.cpp:225
 namespace ns_Interface3D_Renderer_KillSDM {
@@ -1577,8 +1578,8 @@ namespace Interface3D
             pcam = UseLongRangeCamera ? spCamera_NativeAspect_LongRange : spCamera_NativeAspect;
         }
 
-        float fWidth = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth);
-        float fscreenHeight = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
+        float fWidth = static_cast<float>(omsize == ::Interface3D::OM_PIPBOY ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth);
+        float fscreenHeight = static_cast<float>(omsize == ::Interface3D::OM_PIPBOY ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
 
         NiPoint3 arOrig;
         NiPoint3 arDir;

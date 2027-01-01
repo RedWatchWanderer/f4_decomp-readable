@@ -3325,7 +3325,7 @@ bool BSScript_NativeFunction3_StubHandler_CallStub_StaticFunctionTag_BSFixedStri
     BSScript::Variable var;
     var.VarType = ti;
     var.uiValue = 0;
-    unsigned __int64 result = (var.VarType.GetRawType() == BSScript::TypeInfo::RT_Int)
+    unsigned __int64 result = (var.VarType.GetRawType() == ::BSScript::TypeInfo_RawType::BOOL)
                             ? (b ? 1 : 0) : var.uiValue;
     unsigned __int64 oldType = arRetValue.VarType.raw;
     arRetValue.VarType.raw = var.VarType.raw;

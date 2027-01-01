@@ -45,6 +45,7 @@
 #include "types/BSGeometry.h"
 #include "enums/BSContainer.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 
 // @f4 0x1400f4420  shared/fileio/TES.cpp:10464
 namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell {
@@ -1400,7 +1401,7 @@ enum UI_MESSAGE_TYPE
 {
     UI_MESSAGE_SHOW = 1,
     UI_MESSAGE_HIDE = 3,
-    UI_MESSAGE_FORCE_HIDE = 10
+    UIMT_RESUME_CACHING = 10
 };
 
 // src: PC_PDB_2019 (UIMessageQueue)
@@ -1649,7 +1650,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
             {
                 BSTSingletonSDMBase_pinstanceS_PipboyDataManager->Clear();
             }
-            UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QMainMenu(), UI_MESSAGE_FORCE_HIDE);
+            UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QMainMenu(), UIMT_RESUME_CACHING);
         }
         else if (tes_2->bRunningCellTests || tes_2->bRunningCellTests2)
         {
@@ -4389,7 +4390,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -4397,7 +4398,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BSMaterialDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;

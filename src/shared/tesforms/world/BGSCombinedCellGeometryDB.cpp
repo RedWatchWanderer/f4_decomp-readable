@@ -12448,7 +12448,7 @@ class LoadTask{protected:virtual void DoOnCanceled();
 };
 // src: PC_PDB_2019 0x14036a100
 void LoadTask::DoOnCanceled(){CombinedEntry* entry=DataHandle().pEntry;CombinedDBABI* database=BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
- if(entry){if(BSResource::EntryDBBaseUtil::TryFailEntryAction(entry)==BSResource::EntryDBBaseUtil::QueueFailure)database->FailureQueue.Push(entry);DataHandle()=0;}
+ if(entry){if(BSResource::EntryDBBaseUtil::TryFailEntryAction(entry)==::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE)database->FailureQueue.Push(entry);DataHandle()=0;}
  unsigned int spins=0;while(QueuedTasks().Value!=0){if(spins<10000){++spins;Sleep(0);}else Sleep(1);}
 }
 }

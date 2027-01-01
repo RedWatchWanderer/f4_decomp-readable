@@ -464,7 +464,7 @@ void hknpCollisionCacheSorter::sortCaches(const hknpSimulationThreadContext& thr
                     }
                     cacheWriter.advance(numBytes);
 
-                    if (world->getSimulationType() == 0 && cache->m_type == hknpCollisionCacheType::CONVEX_CONVEX &&
+                    if (world->getSimulationType() == 0 && cache->m_type == ::hknpCollisionCacheType::GSK &&
                         cache->m_sizeInQuads > 2)
                     {
                         if (newCache->m_jacobian && (newCache->m_manifoldFlags & 0x400))

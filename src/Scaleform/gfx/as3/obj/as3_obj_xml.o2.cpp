@@ -19842,7 +19842,7 @@ namespace fl {
 class Date {
 public:
     enum TimeEntry {
-        unknown1 = 1
+        Time_Minute = 1
     };
     void applyTimeArgs(class Value& value, unsigned int count, class Value const* const source, enum TimeEntry entry, double seconds);
 };
@@ -19854,7 +19854,7 @@ public:
 
 void Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCMinutes(Scaleform::GFx::AS3::Instances::fl::Date* object, Scaleform::GFx::AS3::Value& result, unsigned int argc, Scaleform::GFx::AS3::Value const* const argv)
 {
-    object->applyTimeArgs(result, argc, argv, Scaleform::GFx::AS3::Instances::fl::Date::unknown1, 0.0);
+    object->applyTimeArgs(result, argc, argv, Scaleform::GFx::AS3::Instances::fl::Date::Time_Minute, 0.0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_AS3setUTCMinutes
 

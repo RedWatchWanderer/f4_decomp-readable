@@ -158,7 +158,7 @@ inline void hkcdRay_setEndPoints(hkcdRay& ray, hkVector4fParameter start, hkVect
 class bhkPickData
 {
 public:
-    enum COLLECTOR_TYPE { CT_ALL = 0, CT_CLOSEST = 3 };
+    enum COLLECTOR_TYPE { CT_ALL = 0, INVALID = 3 };
     __forceinline bhkPickData(CFilter arFilter)
     {
         npCastQuery.m_filterData.m_materialId = 0xffff;
@@ -177,7 +177,7 @@ public:
         spCastWorld.setAndDontIncrementRefCount(0);
         CustomCollideLayers = 0;
         pnpCollector = 0;
-        eCollectorType = CT_CLOSEST;
+        eCollectorType = INVALID;
         IncrementPickTime = true;
         AllowFailedPicks = true;
         bPickFailed = false;

@@ -12838,7 +12838,7 @@ namespace Render
 
 enum class DICommandType
 {
-    Scroll = 0x14,
+    DICommandType_PerlinNoise = 0x14,
 };
 
 class DICommand_Scroll
@@ -12852,7 +12852,7 @@ public:
 
 Scaleform::Render::DICommandType Scaleform::Render::DICommand_Scroll::GetType() const
 {
-    return Scaleform::Render::DICommandType::Scroll;
+    return Scaleform::Render::DICommandType::DICommandType_PerlinNoise;
 }
 }   // namespace ns_Scaleform_Render_DICommand_PerlinNoise_GetType
 

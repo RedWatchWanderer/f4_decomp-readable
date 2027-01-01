@@ -1095,7 +1095,7 @@ inline MemoryManager& GetMemoryManager()
 
 class CombatAimController : public NiRefObject {
 public:
-    enum PRIORITY { kMatchTargetPriority = 3 };
+    enum PRIORITY { MEDIUM = 3 };
 
     bool CanUpdate() const { return bUpdateDisabled == 0; }
 
@@ -1204,7 +1204,7 @@ void CombatFollowTargetPathController::Start(CombatPath* apPath)
     if (spactor.get()) {
         if (spactor->pCombatController && !Flags.Test(kSkipAimController)) {
             spAimController = new CombatMatchTargetAimController(spactor->pCombatController, hTarget,
-                CombatAimController::kMatchTargetPriority);
+                CombatAimController::MEDIUM);
             spAimController->Start();
             Flags.Set(kStartedAimController);
         }

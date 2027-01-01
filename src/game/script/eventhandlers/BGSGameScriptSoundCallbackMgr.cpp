@@ -12,6 +12,7 @@
 #include "shared/PoolState.h"
 #include "BSTArray_inst.h"
 #include "shared/ScatterEntry.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141355b00  game/script/eventhandlers/BGSGameScriptSoundCallbackMgr.cpp:151
 namespace ns_GameScript_SoundCallbackMgr_ctor {
@@ -1056,7 +1057,7 @@ public:
     {
         if (bUseStreamBuffer && pStreamBuffer)
         {
-            if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
                 return false;
             StreamBuffer* pBuffer = pStreamBuffer;
             *(T*)pBuffer->pCurrent = aData;

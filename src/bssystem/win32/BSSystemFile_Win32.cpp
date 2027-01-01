@@ -291,7 +291,7 @@ BSSystemFile::ErrorCode BSSystemFile::DoOpen(const char* apcPath, AccessMode aeA
         hFile = CreateFileA(apcPath, dwDesiredAccess, FILE_SHARE_READ, NULL, CREATE_ALWAYS, dwFlagsAndAttributes, NULL);
 
     ErrorCode eResult = hFile == INVALID_HANDLE_VALUE ? BSTranslateFileError(GetLastError()) : kSuccess;
-    if (eResult == kSuccess && aeOpenMode == kAppend && !(uiFlags & 0x80000000))
+    if (eResult == ::BSSystemFile::EC_NONE && aeOpenMode == kAppend && !(uiFlags & 0x80000000))
     {
         LARGE_INTEGER position;
         position.QuadPart = 0;

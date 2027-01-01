@@ -151,7 +151,7 @@ class CombatPath : public CombatObject
 {
 public:
     // src: reasoned names (numbered stand-ins: the PDB names of the path states are not known)
-    enum STATE { STATE_0 = 0, STATE_1 = 1, STATE_2 = 2, STATE_5 = 5 };
+    enum STATE { STATE_0 = 0, BUILDING = 1, FOLLOWING = 2, COMPLETED = 5 };
     enum SPEED {};
     virtual void UnknownVirtual10();
     virtual void UnknownVirtual18();
@@ -215,12 +215,12 @@ void CombatPath::UpdatePathState()
     {
         // Q14: the flag read as a shifted byte gives the game's shr/test al,1 (a mask test is 22 rows)
         const unsigned char ucFlags = static_cast<unsigned char>(static_cast<unsigned int>(Flags.Flags) >> 3);
-        SetState((ucFlags & 1) != 0 ? STATE_2 : STATE_5);
+        SetState((ucFlags & 1) != 0 ? FOLLOWING : COMPLETED);
     }
     else if (eResult == Query::RESULT_1)
     {
         STATE eOldState = eState;
-        if (eOldState != STATE_1)
+        if (eOldState != BUILDING)
         {
             eState = static_cast<STATE>(eResult);
             CombatHandlePtr<Actor> spActor(hActor);
@@ -234,9 +234,9 @@ void CombatPath::UpdatePathState()
             }
         }
     }
-    else if (eState == STATE_1)
+    else if (eState == BUILDING)
     {
-        eState = STATE_2;
+        eState = FOLLOWING;
         RetryTimer.fStartTime = -FLT_MAX;
         CombatHandlePtr<Actor> spActor(hActor);
         if (spActor)
@@ -245,7 +245,7 @@ void CombatPath::UpdatePathState()
             // Q14: shifted-byte flag test (shr/test al,1), as above
             if (pActor->pCombatController && (static_cast<unsigned char>(static_cast<unsigned int>(Flags.Flags) >> 4) & 1) == 0)
                 pActor->pCombatController->NotifyInternal<const CombatPathStateChangeEvent>(
-                    CombatPathStateChangeEvent(pActor, this, STATE_1, eState));
+                    CombatPathStateChangeEvent(pActor, this, BUILDING, eState));
         }
     }
 }

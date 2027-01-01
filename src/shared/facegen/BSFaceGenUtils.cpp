@@ -62,6 +62,7 @@
 #include "Actor.h"
 #include "NiAVObject.h"
 #include "types/BSFaceGenNiNode.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 
 // @f4 0x1406877b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenUtils_lambda_3917b636_operator_call {
@@ -2328,7 +2329,7 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESRace* DefaultRace_pForm;
 
 enum GeneticParent { kFirstParent = 1, kSecondParent };
-enum FormType { kHeadPartForm = 15 };
+enum FormType { HDPT_ID = 15 };
 
 struct FindInheritedHair {
     FindInheritedHair(TESNPC& actor, const BGSHeadPart* const& parentHair, BGSHeadPart*& inheritedHair)
@@ -2397,7 +2398,7 @@ namespace BSFaceGenUtils {
             if (parentHair) {
                 BGSHeadPart* previousHair = actor.GetHeadPart(BGSHeadPart::kHair);
                 BGSHeadPart* inheritedHair = nullptr;
-                TESDataHandler_ForEachFormOfType_lambda_aa13ca36(BSTSingletonSDMBase_pinstanceS_TESDataHandler, kHeadPartForm, FindInheritedHair(actor, parentHair, inheritedHair));
+                TESDataHandler_ForEachFormOfType_lambda_aa13ca36(BSTSingletonSDMBase_pinstanceS_TESDataHandler, HDPT_ID, FindInheritedHair(actor, parentHair, inheritedHair));
                 if (inheritedHair)
                     BSFaceGenUtils_lambda_d30e6137_operator_call(replaceHair, previousHair, inheritedHair);
             }
@@ -5542,8 +5543,7 @@ namespace BSResource {
 
     struct EntryDBBaseUtil {
         enum RequestAction {
-            eNone = 0,
-            eCreate = 1
+            eNone = 0
         };
 
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
@@ -5602,7 +5602,7 @@ bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_2cbd58e2(
 {
     bool bResult = false;
     if (arHandle.pEntry) {
-        if (BSResource::EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) == BSResource::EntryDBBaseUtil::eCreate) {
+        if (BSResource::EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
             NiPointer<NiNode> spData;
             arCreate(spData);
             arHandle.pEntry->data = spData;

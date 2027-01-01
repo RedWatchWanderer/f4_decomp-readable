@@ -17,6 +17,7 @@
 #include "enums/Scaleform_GFx.h"
 #include "enums/Scaleform_GFx_AS3_MovieRoot_ActionLevel.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
+#include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
 // @f4 0x142256680  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:646
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
@@ -9519,12 +9520,12 @@ public:
 class Value
 {
 public:
-    enum { Kind_Mask = 0x1F, Kind_Undefined = 0, Kind_Null = 10, Kind_FirstObject = 12, Kind_LastObject = 15 };
+    enum { Kind_Mask = 0x1F, Kind_Undefined = 0, Kind_FirstObject = 12, Kind_LastObject = 15 };
 
     uint32_t GetKind() const { return flags & Kind_Mask; }
     bool IsObject() const { return GetKind() >= Kind_FirstObject && GetKind() <= Kind_LastObject; }
     bool IsUndefined() const { return GetKind() == Kind_Undefined; }
-    bool IsNull() const { return (IsObject() || GetKind() == Kind_Null) && !pObject; }
+    bool IsNull() const { return (IsObject() || GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kString) && !pObject; }
     bool IsNullOrUndefined() const { return IsNull() || IsUndefined(); }
 
     uint32_t flags;

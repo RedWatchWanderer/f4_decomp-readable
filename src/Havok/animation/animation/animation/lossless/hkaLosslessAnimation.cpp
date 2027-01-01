@@ -599,7 +599,7 @@ public:
     enum LosslessTrackType
     {
         LOSSLESS_STATIC = 0,
-        LOSSLESS_REFERENCE = 1,
+        TRACK_TYPE_STATIC = 1,
         LOSSLESS_DYNAMIC = 2
     };
 
@@ -615,7 +615,7 @@ hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation
     if (!hkMath::notEqual(currentFrame(comp), referenceFrame(comp), tolerance))
         return LOSSLESS_STATIC;
     if (!hkMath::notEqual(currentFrame(comp), firstFrame(comp), tolerance))
-        return LOSSLESS_REFERENCE;
+        return TRACK_TYPE_STATIC;
     return LOSSLESS_DYNAMIC;
 }
 }   // namespace ns_hkaLosslessCompressedAnimation_compare_hkVector4f

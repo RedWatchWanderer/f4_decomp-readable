@@ -16,6 +16,7 @@
 #include "types/TESContainer.h"
 #include "enums/MiscStatManager.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "enums/NOTE_TYPE.h"
 
 template <> class NiPointer<TESObjectREFR> {
 public:
@@ -50,7 +51,7 @@ public:
 };
 class TerminalMenu : public GameMenuBase {
 public:
-  enum Mode { Hacking = 1, Login = 2, Browse = 3, PlayHolotape = 6 };
+  enum Mode { Hacking = 1, Login = 2, TMM_LIST = 3, PlayHolotape = 6 };
   Scaleform::GFx::Value gfxMenuElements[6];
   struct ListItem;
   BSTArray<ListItem, BSTArrayHeapAllocator> MenuItemList;
@@ -146,7 +147,7 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
       } else if (!uiLoginTextTimeout)
         uiLoginTextTimeout = appTimer_uiLastTime + 100;
     } else if (uiLoginTextTimeout && appTimer_uiLastTime > uiLoginTextTimeout)
-      TerminalMenu_SetMode(this, Browse);
+      TerminalMenu_SetMode(this, TMM_LIST);
   } else if (uiResponseTextTimeout && appTimer_uiLastTime >= uiResponseTextTimeout &&
              (AutoLoadHolotape || !TerminalMenu_IsTextAnimating(this))) {
     TerminalMenu_SetResponseText(this, 0, 5000);
@@ -154,10 +155,10 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
       BGSNote *note = currentHolotape();
       if (note)
         switch (note->cType) {
-        case BGSNote::Sound:
+        case NT_VOICE:
           PlayerCharacter_PlayHolotape(pPlayer_2, note);
           BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler, sStopTape_uValue_str);
-          TerminalMenu_SetMode(this, Browse);
+          TerminalMenu_SetMode(this, TMM_LIST);
           break;
         case BGSNote::Program: {
           if (FutureRetroHolotapes_DO_pForm && BGSListForm_GetItemIndex(FutureRetroHolotapes_DO_pForm, note) >= 0) {
@@ -176,20 +177,20 @@ void TerminalMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
           TerminalMenuUtils_pTerminalObj = BGSNote_GetNoteTerminal(note);
           if (!TerminalMenuUtils_pTerminalObj)
             TerminalMenuUtils_pTerminalObj = TerminalMenuUtils_GetTopLevel();
-          TerminalMenu_SetMode(this, Browse);
+          TerminalMenu_SetMode(this, TMM_LIST);
         }
     }
   }
   if (spTerminalRunResultsCallback->uiTimeout && appTimer_uiLastTime >= spTerminalRunResultsCallback->uiTimeout)
     TerminalRunResultsCallback_Run(spTerminalRunResultsCallback);
-  if (eMode == Browse && TerminalMenuUtils_pTerminalObj == topLevel()) {
+  if (eMode == TMM_LIST && TerminalMenuUtils_pTerminalObj == topLevel()) {
     BGSNote *note = currentHolotape();
     if (note && !PlayerCharacter_IsHolotapePlaying(pPlayer_2, note) && BGSLocalizedString_GetEquals_char(&TerminalMenuUtils_holotapeMenuItemHandler, sStopTape_uValue_str)) {
       BGSLocalizedString_SetString(&TerminalMenuUtils_holotapeMenuItemHandler, sPlayTape_uValue_str);
       TerminalMenu_PopulateList(this);
     }
   }
-  bool showButton = TerminalMenuUtils_spTerminalRef && TESFurniture_GetContainer(GetBaseObject(TerminalMenuUtils_spTerminalRef.get())) && eMode == Browse &&
+  bool showButton = TerminalMenuUtils_spTerminalRef && TESFurniture_GetContainer(GetBaseObject(TerminalMenuUtils_spTerminalRef.get())) && eMode == TMM_LIST &&
                     TerminalMenuUtils_CurrentlyAtTopLevel() && !TerminalMenu_IsTextAnimating(this);
   if (showButton ^ TerminalMenuUtils_bHolotapeButtonEnabled) {
     if (!(S34_TerminalMenu & 1)) {

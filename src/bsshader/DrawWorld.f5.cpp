@@ -438,7 +438,7 @@ struct ImageSpaceEffectTable {
 
 class ImageSpaceManager {
 public:
-    enum ImageSpaceEffectEnum { kVolumetricLight = 0xac };
+    enum ImageSpaceEffectEnum { EFFECT_SHADER_VLS_SLICE_STENCIL = 0xac };
     void RenderEffect(ImageSpaceEffectEnum, int, ImageSpaceEffectParam*);
 
     unsigned char managerData[0x18];
@@ -1176,7 +1176,7 @@ void DeferredLightsImpl() {
                     }
                     static_cast<ImageSpaceVLSEffect*>(ImageSpaceManager_pInstance->effects->effects[0xab])->scatteringLight = shadow;
                     static_cast<ImageSpaceVLSEffect*>(ImageSpaceManager_pInstance->effects->effects[0xac])->scatteringLight = shadow;
-                    ImageSpaceManager_pInstance->RenderEffect(ImageSpaceManager::kVolumetricLight, 0, nullptr);
+                    ImageSpaceManager_pInstance->RenderEffect(ImageSpaceManager::EFFECT_SHADER_VLS_SLICE_STENCIL, 0, nullptr);
                     static_cast<ImageSpaceVLSEffect*>(ImageSpaceManager_pInstance->effects->effects[0xad])->scatteringLight = shadow;
                     static_cast<ImageSpaceVLSEffect*>(ImageSpaceManager_pInstance->effects->effects[0xaf])->scatteringLight = shadow;
                     ImageSpaceEffectVLS::SetEnabled(true);

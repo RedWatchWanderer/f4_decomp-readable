@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "types/BGSTerrainNode.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407c8ee0  shared/distantterrain/BGSTerrainUpdateManager.cpp:566
 namespace ns_BGSQueuedObjectDowngrade_ctor {
@@ -51,8 +52,7 @@ namespace BGSBtoDB {
 
 namespace BSResource {
     enum ErrorCode {
-        RC_OK = 0,
-        RC_FAILED = 1
+        RC_OK = 0
     };
 
     struct EntryBase;
@@ -310,7 +310,7 @@ bool BGSTerrainUpdateManager::RequestObjectExistence(BGSTerrainNode* apNode) {
                 PendingUpdates.Add(new BGSQueuedObjectUpgrade(pLoaded));
         } else {
             BtoHandle newBlock;
-            if (BGSBtoDB::Request(newBlock, apNode, apNode->GetLOD(), apNode->sBaseCellX, apNode->sBaseCellY) == BSResource::RC_FAILED) {
+            if (BGSBtoDB::Request(newBlock, apNode, apNode->GetLOD(), apNode->sBaseCellX, apNode->sBaseCellY) == ::BSResource::EC_NOT_EXIST) {
                 bResult = false;
             } else {
                 BGSQueuedObjectInitialLoad* pLoad = new BGSQueuedObjectInitialLoad(apNode);

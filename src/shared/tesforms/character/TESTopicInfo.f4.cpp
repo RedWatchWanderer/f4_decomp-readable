@@ -1946,7 +1946,7 @@ bool BGSScene_QPlayerDialogueScene(BGSScene* apScene);
 
 enum SCENE_ACTOR_FLAG
 {
-    SCENE_ACTOR_FLAG_1 = 1
+    SAF_OPTIONAL = 1
 };
 
 enum ACTOR_ACTION_TYPE
@@ -2047,7 +2047,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     BGSScene* pcurrentscene = apRef->GetCurrentScene();
     if (pcurrentscene && pcurrentscene != pscene)
     {
-        if (pTopicSubtypeData_0_eType[pParentTopic->usSubtype].iCategory == 2 || (!pcurrentscene->QFlag6() && pcurrentscene->QFlag5()) || !pcurrentscene->ComputeSceneActorFlagValue(apRef, SCENE_ACTOR_FLAG_1))
+        if (pTopicSubtypeData_0_eType[pParentTopic->usSubtype].iCategory == 2 || (!pcurrentscene->QFlag6() && pcurrentscene->QFlag5()) || !pcurrentscene->ComputeSceneActorFlagValue(apRef, SAF_OPTIONAL))
         {
             if (pcurrentscene->QFlag5() && pscene->QFlag5())
                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bSceneStarting = true;

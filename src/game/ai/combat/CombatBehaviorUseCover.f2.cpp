@@ -2983,7 +2983,7 @@ class CombatAnimation
 public:
     enum ANIM
     {
-        ANIM_BlindFire = 0x16
+        EXIT_IRONSIGHTS = 0x16
     };
 
     // src: PC_PDB_2019 0x140ffa0d0
@@ -3113,10 +3113,10 @@ void CombatBehaviorAttackFromCover::ProcessEvent(const CombatActorHitEvent&)
                 if (BSRandom::Float0To1() <= fBlindFireChance && GetContext()->CanBlindFire())
                 {
                     if ((reinterpret_cast<uintptr_t>(this) & 1) != 0)
-                        CombatAnimation::Execute(pAttacker, CombatAnimation::ANIM_BlindFire,
+                        CombatAnimation::Execute(pAttacker, CombatAnimation::EXIT_IRONSIGHTS,
                                                  ActionInput::Data(0));
                     else
-                        CombatAnimation::Execute(pAttacker, CombatAnimation::ANIM_BlindFire,
+                        CombatAnimation::Execute(pAttacker, CombatAnimation::EXIT_IRONSIGHTS,
                                                  ActionInput::Data(0));
                     AttackTimer.fTargetTime =
                         BSRandom::Float(fCombatCoverAttackStopBlindFireTimeMin.uValue.f,

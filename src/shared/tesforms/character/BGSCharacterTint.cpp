@@ -1787,8 +1787,7 @@ enum CHUNK_ID
 {
     CHUNK_TTGP = 0x50475454,
     CHUNK_TTEB = 0x42455454,
-    CHUNK_TTEF = 0x46455454,
-    CHUNK_CTDA = 0x41445443
+    CHUNK_TTEF = 0x46455454
 };
 
 class TESFile;
@@ -1865,7 +1864,7 @@ void BGSCharacterTint::Template::Entry::Load(TESFile* apFile)
             return;
     }
 
-    while (apFile->GetTESChunk() == CHUNK_CTDA)
+    while (apFile->GetTESChunk() == CIDA_ID)
     {
         condition.Load(apFile);
         if (!apFile->NextChunk())

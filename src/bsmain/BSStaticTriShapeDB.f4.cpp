@@ -16,6 +16,8 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "shared/BSSystemFile.h"
 
 // @f4 0x141c815d0  bsmain/BSStaticTriShapeDB.cpp:126
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
@@ -586,7 +588,7 @@ namespace BSResource {
     };
 
     struct EntryDBBaseUtil {
-        enum RequestAction { kNoAction = 0, kUserCreate = 1 };
+        enum RequestAction { kNoAction = 0 };
         static ErrorCode RequestUserCreateAction(EntryBase* apEntry);
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
         static void PostDemandEntryAction(EntryBase* apEntry);
@@ -885,14 +887,14 @@ BSResource::ErrorCode BSStaticTriShapeDB::Demand(const ShapeID& aID, CpuBuffer*&
             args.uiVertexCount = rdr.kEntry.uiVertexCount;
             args.uiIndexCount = rdr.kEntry.uiIndexCount;
             args.bCreateSRV = abCreateSRV;
-            if (pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(pEntry) == BSResource::EntryDBBaseUtil::kUserCreate) {
+            if (pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
                 CpuBuffer* pBuffer;
                 DBTraits::Create(rdr.kEntry.spStream, 0, args, pBuffer);
                 pEntry->pData = pBuffer;
                 BSResource::EntryDBBaseUtil::PostDemandEntryAction(pEntry);
             }
         } else {
-            if (pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(pEntry) == BSResource::EntryDBBaseUtil::kUserCreate) {
+            if (pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(pEntry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
                 unsigned int uiVertexBytes = static_cast<unsigned int>((aVertexDesc << 2) & 0x3c) * aVertexCount;
                 unsigned int uiIndexBytes = aIndexCount * 2;
                 CpuBuffer* pBuffer = CreateCpuBuffer(aVertexDesc, uiVertexBytes, uiIndexBytes);
@@ -1860,7 +1862,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
     }
 
     FileHeader kHeader;
-    if (amSourceFile.Read(&kHeader, sizeof(kHeader), nread) != BSSystemFile::kErrNone) {
+    if (amSourceFile.Read(&kHeader, sizeof(kHeader), nread) != ::BSSystemFile::EC_NONE) {
         return;
     }
     if (kHeader.uiMagic != 0x67737062u) {
@@ -1879,7 +1881,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
         if (!amSourceFile.IsGood()) {
             break;
         }
-        if (amSourceFile.Read(b.pPtr, static_cast<uint64_t>(uiBatch) * sizeof(FileRecord), nread) == BSSystemFile::kErrNone) {
+        if (amSourceFile.Read(b.pPtr, static_cast<uint64_t>(uiBatch) * sizeof(FileRecord), nread) == ::BSSystemFile::EC_NONE) {
             FileRecord* pRecs = static_cast<FileRecord*>(b.pPtr);
             for (uint32_t i = 0; i < uiBatch; ++i) {
                 uint32_t uiDataSize = pRecs[i].uiNumIndices * 2u;
@@ -1899,7 +1901,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
 
     if (amSourceFile.IsGood()) {
         for (DataListElem* pElem = phead; phead != 0; pElem = phead) {
-            if (amSourceFile.Read(pElem + 1, pElem->uiDataSize, nread) != BSSystemFile::kErrNone) {
+            if (amSourceFile.Read(pElem + 1, pElem->uiDataSize, nread) != ::BSSystemFile::EC_NONE) {
                 break;
             }
             BSSHA1::Value key(pElem + 1, pElem->uiDataSize);
@@ -3408,8 +3410,7 @@ public:
 class EntryDBBaseUtil {
 public:
     enum TryFailAction {
-        kAction0 = 0,
-        kAction1 = 1
+        kAction0 = 0
     };
     static TryFailAction TryFailEntryAction(EntryBase* pEntry);
 };
@@ -3442,7 +3443,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSStaticTriShapeDB::DBTra
     typedef EntryDBTraits<BSStaticTriShapeDB::DBTraits, EntryDB<BSStaticTriShapeDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
     while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == ::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             loadQueue.Push(pentry);
         }
     }

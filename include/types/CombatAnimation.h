@@ -12,6 +12,14 @@ class CombatAnimation
 {
 public:
     // src: PC_PDB_2019
+    enum STATE
+    {
+        UNLOADED,
+        LOADED,
+        FAILED,
+    };
+
+    // src: PC_PDB_2019
     enum ANIM
     {
         MELEE_ATTACK,

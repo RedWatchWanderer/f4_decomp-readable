@@ -18181,7 +18181,7 @@ struct ID3D11DeviceContext;
 struct ID3D11Resource {};
 struct ID3D11Texture2D : ID3D11Resource {};
 struct _GUID;
-enum DXGI_FORMAT { RGBA8 = 28, BGRA8 = 87, BGRX8 = 88 };
+enum DXGI_FORMAT { RGBA8 = 28, DXGI_FORMAT_B8G8R8A8_UNORM = 87, DXGI_FORMAT_B8G8R8X8_UNORM = 88 };
 namespace DirectX {
 struct Image {
   size_t width, height;
@@ -18251,7 +18251,7 @@ void SaveD3D11TextureToFile(ID3D11Texture2D *apTexture, const char *apFilename,
   }
   ScratchImage converted;
   if (!abNoConversion || eFormat != Dds) {
-    Convert(*image, abSaveAlphaChannel ? BGRA8 : BGRX8, 0, 0.0f, converted);
+    Convert(*image, abSaveAlphaChannel ? DXGI_FORMAT_B8G8R8A8_UNORM : DXGI_FORMAT_B8G8R8X8_UNORM, 0, 0.0f, converted);
     image = converted.GetImage(0, 0, 0);
   }
   switch (eFormat) {

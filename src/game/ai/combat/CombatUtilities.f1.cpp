@@ -29,10 +29,6 @@ enum ACTOR_LOS_LOCATION
     ACTOR_LOS_LOCATION_HEAD = 2
 };
 
-enum
-{
-    kFormType_Actor = 0x41
-};
 
 class LOSActor : public Actor
 {
@@ -41,7 +37,7 @@ public:
 __forceinline NiPoint3 GetLOSOffset(TESObjectREFR* apRef)
 {
     LOSActor* pRef = static_cast<LOSActor*>(apRef);
-    LOSActor* pActor = pRef->cFormType == kFormType_Actor ? pRef : 0;
+    LOSActor* pActor = pRef->cFormType == ACHR_ID ? pRef : 0;
     NiPoint3 aimPoint;
     if (pActor)
         aimPoint = pActor->CalculateLOSLocation(ACTOR_LOS_LOCATION_HEAD);

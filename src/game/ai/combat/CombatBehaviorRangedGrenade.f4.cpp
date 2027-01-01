@@ -181,7 +181,7 @@ public:
 };
 class CombatAimController : public NiRefObject {
 public:
-  enum PRIORITY { kNormal = 0 };
+  enum PRIORITY { NONE = 0 };
   char targetingState[0x20];
   unsigned uiOwnerID, Flags;
   void SetOwnerID(const BGSObjectInstance &item, BGSEquipIndex equip) {
@@ -295,7 +295,7 @@ CombatBehaviorContextGrenade::CombatBehaviorContextGrenade(const CombatInventory
     if (memory) {
       CombatController* owner = CombatBehaviorController_pCurrentThread->pController->pCombatController;
       float range = apEquippedItem->methods->GetMaxRange(apEquippedItem);
-      aim = new (memory) CombatProjectileAimController(owner, pprojectile, Weapon, 0, range, CombatAimController::kNormal);
+      aim = new (memory) CombatProjectileAimController(owner, pprojectile, Weapon, 0, range, CombatAimController::NONE);
     } else {
       aim = 0;
     }

@@ -664,7 +664,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T, template <class> class Policy> class BSTSmartPointer;
 
 namespace BSResource {
-enum class ErrorCode : unsigned { Success = 0 };
+enum class ErrorCode : unsigned { EC_NONE = 0 };
 enum class SeekMode : unsigned;
 struct Info;
 class StreamBase {
@@ -690,10 +690,10 @@ class Stream : public StreamBase {
         do {
             before = flags;
         } while (_InterlockedCompareExchange(&flags, before | mode, before) != before);
-        return DoOpen() == ErrorCode::Success;
+        return DoOpen() == ErrorCode::EC_NONE;
     }
     bool Read(void *destination, size_t length, size_t &actual) {
-        return !(flags & 1) && DoRead(destination, length, actual) == ErrorCode::Success && actual == length;
+        return !(flags & 1) && DoRead(destination, length, actual) == ErrorCode::EC_NONE && actual == length;
     }
     void Close() {
         long before;
@@ -872,7 +872,7 @@ PersistentStringInfo::PersistentStringInfo(const char *apFilename, const char *a
     unsigned uinumEntries = 0, uistringBlockSize = 0;
     size_t ui64read = 0;
     BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spstream;
-    if (BSResource::GetOrCreateStream(stringsFilePath, spstream, false, 0) == BSResource::ErrorCode::Success &&
+    if (BSResource::GetOrCreateStream(stringsFilePath, spstream, false, 0) == BSResource::ErrorCode::EC_NONE &&
         spstream.stream->Open(true) && spstream.stream->Read(&uinumEntries, sizeof(uinumEntries), ui64read))
         spstream.stream->Read(&uistringBlockSize, sizeof(uistringBlockSize), ui64read);
     strings.BSTScatterTableBase_ReserveImpl_BSFixedStringCS(uinumEntries);
@@ -953,7 +953,7 @@ ScrapStringBuffer ErrorScrapString();
 
 // src: PDB 1.10.155
 namespace BSResource {
-enum ErrorCode { Success };
+enum ErrorCode { EC_NONE };
 enum SeekMode { SM_SET };
 struct Info;
 struct Stream;
@@ -1062,10 +1062,10 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                 bool success;
                 BSResource::Stream* const seekStream = spStream.pPtr;
                 const unsigned offset = uiStringBlockOffset + pEntryArray[index].uiOffset;
-                if (seekStream->DoSeek(offset, BSResource::SM_SET, &ui64read) == BSResource::Success) {
+                if (seekStream->DoSeek(offset, BSResource::SM_SET, &ui64read) == BSResource::EC_NONE) {
                     BSResource::Stream* stream = spStream.pPtr;
                     success = !(stream->uiFlags & 1) &&
-                              stream->DoRead(&uistrSize, sizeof(uistrSize), &ui64read) == BSResource::Success &&
+                              stream->DoRead(&uistrSize, sizeof(uistrSize), &ui64read) == BSResource::EC_NONE &&
                               ui64read == sizeof(uistrSize);
                 } else {
                     success = false;
@@ -1085,7 +1085,7 @@ ScrapStringBuffer StringFileInfo::ResolveID(unsigned auiID)
                     if (success) {
                         BSResource::Stream* stream = spStream.pPtr;
                         success = !(stream->uiFlags & 1) &&
-                                  stream->DoRead(text, size, &ui64read) == BSResource::Success &&
+                                  stream->DoRead(text, size, &ui64read) == BSResource::EC_NONE &&
                                   ui64read == size;
                     }
                 } else {

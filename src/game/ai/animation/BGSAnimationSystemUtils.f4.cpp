@@ -1791,8 +1791,8 @@ extern PlayerCharacter* pPlayer_2;
 class BGSKeyword {
 public:
     enum KeywordType {
-        kKeywordType_Furniture = 7,
-        kKeywordType_Weapon = 13
+        AnimArchetype = 7,
+        AnimFlavor = 13
     };
 };
 
@@ -1871,9 +1871,9 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
                                                                 : BSFixedString::QEmptyString());
             BSStringT<char, 260, FixedLengthMemoryManagementPol> animOutPath(animFilePath.QString());
             const BGSKeyword* pKeyword1 =
-                ActorUtils::GetKeywordForType(arActor, BGSKeyword::kKeywordType_Furniture);
+                ActorUtils::GetKeywordForType(arActor, BGSKeyword::AnimArchetype);
             const BGSKeyword* pKeyword2 =
-                ActorUtils::GetKeywordForType(arActor, BGSKeyword::kKeywordType_Weapon);
+                ActorUtils::GetKeywordForType(arActor, BGSKeyword::AnimFlavor);
             BSScrapArray<BSFixedString> animationPathA;
             GetDynamicIdleFullFilePath(
                 animFilePath,

@@ -608,7 +608,7 @@ namespace BSPathing
     };
     enum DOOR_LOCK_DISPOSITION
     {
-        DLD_DEFAULT = 0
+        DOOR_LOCK_DISPOSITION_NORMAL = 0
     };
 }
 
@@ -874,7 +874,7 @@ void PipboyMapMenu::UpdateTravelLocationMarkers(Value& arMarkerArray, Movie* apM
                 Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
                 pPathing->BuildTeleportDoorPath(pPathing->MakePathingLocation(spLinkedMarker),
                                                 pPathing->MakePathingLocation(pUnlinkedMarker), &retPath, BSPathing::TDPR_NONE, 0.0f,
-                                                &playerLockData, BSPathing::DLD_DEFAULT);
+                                                &playerLockData, BSPathing::DOOR_LOCK_DISPOSITION_NORMAL);
 
                 bool bFound = false;
                 bool matchingParents = false;

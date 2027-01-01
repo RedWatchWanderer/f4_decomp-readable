@@ -340,7 +340,7 @@ enum DEFAULT_OBJECT { DEFAULT_OBJECT_SNEAK = 0x30 };
 
 struct ActionInput
 {
-    enum ACTIONPRIORITY { kPriority2 = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
 };
 
 class PlayerCharacterState
@@ -465,7 +465,7 @@ void SneakHandler::HandleEvent(const ButtonEvent* apEvent)
 {
     if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
     {
-        if (BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_SNEAK, ActionInput::kPriority2))
+        if (BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DEFAULT_OBJECT_SNEAK, ActionInput::AP_TRY))
         {
             BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kTutorialEventSource.Notify(TutorialEvent(BSFixedString(pPlayer_2->IsSneaking() ? "SneakModeExited" : "SneakModeEntered")));
         }

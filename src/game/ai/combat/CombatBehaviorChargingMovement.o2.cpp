@@ -10049,7 +10049,7 @@ inline void AcquirePartnerLock::Release() throw() { AcquirePartnerLock_dtor(this
 class CombatPath : public NiRefObject {
 public:
   ActorHandle hActor;
-  enum STATE { RUNNING = 2, FAILED = 6, STOPPING = 7, STOPPED = 8 };
+  enum STATE { FOLLOWING = 2, FAILED = 6, STOPPING = 7, BUILT = 8 };
   STATE eState;
   char requestData[0x40 - 0x18];
 
@@ -10091,19 +10091,19 @@ protected:
 template <>
 // src: PC_PDB_2019 0x14086a9b0
 void CombatSharedPathT<CombatCoveredPath>::BeginPath() {
-  if (!spMovementRequest && eInternalState != RUNNING && testFlag(2)) {
+  if (!spMovementRequest && eInternalState != FOLLOWING && testFlag(2)) {
     SetState(FAILED);
     eInternalState = FAILED;
     return;
   }
   if (eState == STOPPING) {
-    SetState(STOPPED);
-    eInternalState = STOPPED;
+    SetState(BUILT);
+    eInternalState = BUILT;
     return;
   }
-  if (spMovementRequest && eInternalState != RUNNING) {
-    SetState(RUNNING);
-    eInternalState = STOPPED;
+  if (spMovementRequest && eInternalState != FOLLOWING) {
+    SetState(FOLLOWING);
+    eInternalState = BUILT;
     AcquirePartnerLock partnerLock(hActor, partner());
     bool valid = partnerLock.spActor.actor && partnerLock.spPartner.actor &&
                  partnerLock.spActor.actor->pCombatController &&

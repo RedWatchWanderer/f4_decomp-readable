@@ -19,6 +19,7 @@
 #include "types/BSAudioInit.h"
 #include "types/BSAudioManager.h"
 #include "enums/BSResource.h"
+#include "enums/BSXAudio2DataSrc_AsyncOpenState.h"
 
 // @f4 0x141af5810  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:719
 namespace ns_BSXAudio2DataSrc_ReleaseStreamPacket {
@@ -577,7 +578,7 @@ bool BSXAudio2DataSrc::DoQueuedSyncOpen(const BSResource::ID& arFileID)
                 }
             }
             if (uiSize < spstream->uiTotalSize) {
-                if (spstream->DoCreateAsync(spAsyncStream) == BSResource::RC_OK && spAsyncStream->Open() == BSResource::RC_OK) {
+                if (spstream->DoCreateAsync(spAsyncStream) == BSResource::RC_OK && spAsyncStream->Open() == ::BSResource::EC_NONE) {
                     iFlags &= ~0x1000000;
                     iFlags |= 0x2000000;
                 }
@@ -1119,7 +1120,7 @@ bool BSXAudio2DataSrc::DoTestAsyncOpenReady() {
         }
         }
     }
-    return eAsyncState == Ready;
+    return eAsyncState == BSXAudio2DataSrc_AsyncOpenState::AOS_FINISHED;
 }
 }   // namespace ns_BSXAudio2DataSrc_DoTestAsyncOpenReady
 

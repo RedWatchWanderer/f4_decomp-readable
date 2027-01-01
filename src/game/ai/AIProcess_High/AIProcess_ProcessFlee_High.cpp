@@ -1525,8 +1525,8 @@ struct HighProcessData
     uint32_t unk574;
 };
 
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_3 = 3 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_29 = 0x1d };
+enum DIALOGUE_TYPE { DT_COMBAT = 3 };
+enum DIALOGUE_SUBTYPE { DST_COMBAT_FLEE = 0x1d };
 
 struct MiddleLowProcessData;
 struct MiddleHighProcessData;
@@ -1723,7 +1723,7 @@ void AIProcess::ProcessFlee_High(Actor* apActor)
 
         if (pHigh->fGreetTimer <= 0.0f && !pPlayer->IsImportantConversationRunning() && !(pPlayer->ucPlayerFlagsDFD & 0x10))
         {
-            ProcessGreet(apActor, DIALOGUE_TYPE_3, DIALOGUE_SUBTYPE_29, pPlayer, 0, false, false, true, false);
+            ProcessGreet(apActor, DT_COMBAT, DST_COMBAT_FLEE, pPlayer, 0, false, false, true, false);
             pHigh->fGreetTimer = CalcRandomIdleChatterTime(apActor);
         }
         else

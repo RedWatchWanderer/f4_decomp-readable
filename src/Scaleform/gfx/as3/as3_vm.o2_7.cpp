@@ -6681,7 +6681,7 @@ namespace TR
     public:
         enum EType
         {
-            tNormal = 0
+            tUnknown = 0
         };
     };
 }
@@ -6738,7 +6738,7 @@ namespace TR
             return PushNewOpCodeArg0(Orig2newPosMap[new_bcp] - GetNewCodePos() + base);
         }
 
-        AddBlock(st, new_bcp, TR::Block::tNormal, true);
+        AddBlock(st, new_bcp, TR::Block::tUnknown, true);
         PushNewOpCodeArg0(new_bcp);
         PosToRecalculate.PushBack(Recalculate(GetNewCodePos() - 1, base));
     }
@@ -24465,7 +24465,7 @@ public:
         case FirstObjectKind:
         case FirstObjectKind + 1:
         case FirstObjectKind + 2:
-        case LastObjectKind:
+        case ::Scaleform::GFx::AS3::Value_KindType::kThunkFunction:
             return true;
         default:
             return false;

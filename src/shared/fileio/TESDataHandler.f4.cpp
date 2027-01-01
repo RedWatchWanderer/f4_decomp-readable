@@ -2092,7 +2092,7 @@ extern "C" TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* reference); /
 
 inline Actor* AsActor(TESObjectREFR* reference)
 {
-    return reference->GetFormType() == kActorReference ? static_cast<Actor*>(reference) : nullptr;
+    return reference->GetFormType() == ACHR_ID ? static_cast<Actor*>(reference) : nullptr;
 }
 
 // src: shared game symbol, WorldToCellCoord.
@@ -2169,7 +2169,7 @@ ObjectRefHandle TESDataHandler::CreateReferenceAtLocation(NEW_REFR_DATA& arData)
             }
             case kProjectile:
                 return CreateProjectileAtLocation(arData.baseObject, arData.position, arData.rotation, arData.cell, arData.worldSpace);
-            case kHazard:
+            case HAZD_ID:
                 return CreateHazardAtLocation(arData.baseObject, arData.position, arData.cell, arData.worldSpace, arData.forcePersistent);
             case kExplosion:
                 return CreateExplosionAtLocation(arData.baseObject, arData.position, arData.rotation, arData.cell, arData.worldSpace);

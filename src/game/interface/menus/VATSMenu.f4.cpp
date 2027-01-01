@@ -428,7 +428,7 @@ enum DEFAULT_OBJECT {
 namespace ActionInput {
     // src: PC_PDB_2019 (enum name)
     enum ACTIONPRIORITY {
-        kPriority_Queue = 2,              // src: reasoned
+        AP_TRY = 2,              // src: reasoned
     };
 }
 
@@ -463,8 +463,8 @@ namespace VATSMenuPrivate {
 
     // The menu's states.  src: PC_PDB_2019 (enum name)
     enum MenuStateIndex {
-        kState_Open = 0,      // src: reasoned
-        kState_Close = 6,     // src: reasoned
+        STATE_INTRO_DELAY = 0,      // src: reasoned
+        STATE_TO_EXIT = 6,     // src: reasoned
         kState_CloseFromTarget = 7,  // src: reasoned
     };
 
@@ -542,7 +542,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
         int state = pVatsMenuObj->currentState;
         if (MenuStates[state].kind != 8) {
             pVatsMenuObj->SetMenuState(state == 5 ? VATSMenuPrivate::kState_CloseFromTarget
-                                                  : VATSMenuPrivate::kState_Close);
+                                                  : VATSMenuPrivate::STATE_TO_EXIT);
             result = kMessageResult_Ignore;
         } else if (state != 8) {
             result = kMessageResult_Ignore;
@@ -556,7 +556,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
                         ? static_cast<bool>((static_cast<TESObjectWEAP::InstanceData*>(playerWeap.instanceData.pointer)->flags >> 3) & 1)
                         : static_cast<bool>((playerWeap.object->flags >> 3) & 1))
                 && !TESAmmo::GetReloadsWithAmmoRef(pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT))) {
-                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kDefaultObject_ActionReload, ActionInput::kPriority_Queue);
+                BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kDefaultObject_ActionReload, ActionInput::AP_TRY);
             }
         }
         break;
@@ -570,7 +570,7 @@ UI_MESSAGE_RESULTS VATSMenu::ProcessMessage(UIMessage& arMessage)
             VATSMenuPrivate_PotentialTargets.Clear(true);
         } else {
             pVatsMenuObj->unknown15CC = IsTargetMessage(arMessage);
-            pVatsMenuObj->SetMenuState(VATSMenuPrivate::kState_Open);
+            pVatsMenuObj->SetMenuState(VATSMenuPrivate::STATE_INTRO_DELAY);
         }
         break;
     }

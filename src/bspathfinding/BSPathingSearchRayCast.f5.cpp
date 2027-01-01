@@ -22,6 +22,7 @@
 #include "shared/BSPrecisionTimer.h"
 #include "types/BSPathingNode.h"
 #include "types/MovementMessage.h"
+#include "enums/RAYCAST_REQUEST_TYPE.h"
 
 // @f4 0x142555720  bspathfinding/BSPathingSearchRayCast.cpp:68
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -38,8 +39,8 @@ namespace ns_BSPathingSearchRayCast_BuildPath {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 extern float fFloatMaxStepMultC, fFloatMaxDropMultC;
-enum RAYCAST_REQUEST_TYPE { FromGoal, ToGoal, Direct };
-enum RAYCASTPATH_RESULT { Pending, Success, Failure };
+enum RAYCAST_REQUEST_TYPE { FromGoal, ToGoal };
+enum RAYCASTPATH_RESULT { RCP_NONE, Success, Failure };
 
 class BSPathingRequest : public BSIntrusiveRefCounted {
 public:
@@ -252,7 +253,7 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
     fMaxDrop = (spRequest.pPtr->ActorAttributes.ucTraversalFlags & BSPathingActorAttributes::CAN_FLOAT) ? fFloatMaxDropMultC * spRequest.pPtr->ActorAttributes.fFloatHeight : fMaxDrop;
 
     switch (aRequest.eType) {
-    case FromGoal:
+    case RCRT_START:
         BSPathingLocation_operator_assign(&GoalLocation,aRequest.GoalLocation);
         ComputeBounds(aRequest.Edges);
         break;
@@ -260,7 +261,7 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
         BSPathingLocation_operator_assign(&GoalLocation,aRequest.GoalLocation);
         ComputeBounds(aRequest.Edges);
         break;
-    case Direct:
+    case RCRT_NOMESH:
     {
         BSPathingLocation_operator_assign(&GoalLocation,aRequest.GoalLocation);
         BSPathingLocation_operator_assign(&StartLocation,aRequest.StartLocation);
@@ -301,13 +302,13 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
         while (aRequest.Edges.size) {
             if (UpdateTimer.Check()) break;
             NodeArray pathNodeArray;
-            if (eType == FromGoal
+            if (eType == RCRT_START
                     ? RayCastRecurse(GoalLocation,aRequest.first().Location,pathNodeArray)
                     : RayCastRecurse(LocalLocation().init(aRequest.first().Location,GoalLocation),GoalLocation.Location,pathNodeArray)) {
                 BSNavmeshEdgeLocation edge = aRequest.first();
                 MeshPtr spmesh;
                 if (edge.pNavMeshInfo->GetNavMesh(spmesh) && edge.usTriangle < spmesh.pPtr->Triangles.size) {
-                    if (eType != FromGoal) pathNodeArray.Reverse();
+                    if (eType != RCRT_START) pathNodeArray.Reverse();
                     BSTArray_CopyTo_BSPathingNode_576(&pathNodeArray,aRetPath.Nodes);
                     NiPoint3 pointOnEdge = edge.Location;
                     NiPoint3 center = spmesh.pPtr->Center(edge.usTriangle);
@@ -328,7 +329,7 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
                 aRetPath.eResult = Failure;
                 break;
             }
-            aRetPath.eResult = Pending;
+            aRetPath.eResult = RCP_NONE;
         }
         CleanUpRayCasts();
     } else aRetPath.eResult = Failure;

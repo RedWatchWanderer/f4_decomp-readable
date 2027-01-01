@@ -254,7 +254,7 @@ enum DEFAULT_OBJECT {
 };
 class ActionInput {
 public:
-  enum ACTIONPRIORITY { Normal = 2 };
+  enum ACTIONPRIORITY { AP_TRY = 2 };
   struct Data {
     union {
       float fData;
@@ -510,9 +510,9 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
           unsigned uicurrentAmmoCount = Actor_GetCurrentAmmoCount(spControllingActor, weaponEquipIndex);
           if (ammo) {
             if (!uicurrentAmmoCount)
-              DoAction(Reload, ActionInput::Normal);
+              DoAction(Reload, ActionInput::AP_TRY);
           } else {
-            DoAction(FireEmpty, ActionInput::Normal);
+            DoAction(FireEmpty, ActionInput::AP_TRY);
             BGSAudio_PlayOneShot_BGSSoundDescriptorForm(weapon.instanceData() ? weapon.instanceData()->pAttackFailSound
                                                 : weapon.object()->WeaponData.pAttackFailSound,
                           0, 0, 0);

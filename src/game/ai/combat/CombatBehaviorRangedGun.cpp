@@ -383,8 +383,8 @@ public:
 	enum ATTACK_TYPE
 	{
 		ATTACK_TYPE_0 = 0,
-		ATTACK_TYPE_1 = 1,
-		ATTACK_TYPE_2 = 2
+		BURST_FIRE = 1,
+		FIRE_CHARGE = 2
 	};
 
 	ATTACK_TYPE GetAttackType() const;
@@ -403,11 +403,11 @@ CombatBehaviorContextGun::ATTACK_TYPE CombatBehaviorContextGun::GetAttackType() 
 {
 	if (Weapon.IsFlag15())
 	{
-		return ATTACK_TYPE_1;
+		return BURST_FIRE;
 	}
 	if (Weapon.IsFlag11())
 	{
-		return ATTACK_TYPE_2;
+		return FIRE_CHARGE;
 	}
 	return ATTACK_TYPE_0;
 }
@@ -788,7 +788,7 @@ void CombatBehaviorContextGun::StopFiring()
     CombatTargetPtr spattacker(CombatBehaviorController_pCurrentThread->pContext->pCombatController->GetAttacker());
     if (spattacker.pActor)
     {
-        if (GetAttackType() != ATTACK_TYPE_NONE)
+        if (GetAttackType() != ::CombatBehaviorContextGun::FIRE)
             CombatAnimation::Execute(spattacker.pActor, CombatAnimation::ANIM_STOP_FIRING, EquipIndex);
         if (pCurrentAimController)
             pCurrentAimController->StopFiring();

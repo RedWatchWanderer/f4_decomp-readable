@@ -21,8 +21,8 @@ enum CONDITIONITEMOBJECT
     kObject_LinkedRef,
     kObject_AliasRef,
     kObject_PackDataRef,
-    kObject_EventRef,
-    kObject_PlayerRef,
+    CIO_EVENTDATA,
+    CIO_COMMANDTARGET,
     kObject_CameraRef,
     kObject_KillerRef
 };
@@ -433,7 +433,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         }
         break;
     }
-    case kObject_EventRef:
+    case CIO_EVENTDATA:
     {
         pSubjectRef = nullptr;
         pTargetRef = nullptr;
@@ -450,7 +450,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         }
         break;
     }
-    case kObject_PlayerRef:
+    case CIO_COMMANDTARGET:
         pSubjectRef = pPlayer_2->unknown0d28;
         break;
     case kObject_KillerRef:

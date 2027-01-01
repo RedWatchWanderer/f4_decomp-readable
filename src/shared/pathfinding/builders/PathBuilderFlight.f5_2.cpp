@@ -88,7 +88,7 @@ struct Vec3 {
 
 class BGSAnimationSubGraphDataSingleton {
 public:
-    enum Role { ROLE_0 = 0 };
+    enum Role { SGR_MT = 0 };
 };
 
 namespace AnimationSystemUtils {
@@ -146,10 +146,10 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
     if (pActor) {
         if (apTargetRef) {
             TESRace* pRace = pActor->pRace;
-            InteractionUtils::CollectInteractionData(*pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::ROLE_0, aeAction, pRef, *apTargetRef, 0, actionIdlesA);
+            InteractionUtils::CollectInteractionData(*pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, *apTargetRef, 0, actionIdlesA);
         } else {
             TESRace* pRace = pActor->pRace;
-            InteractionUtils::CollectInteractionData(*pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::ROLE_0, aeAction, pRef, (const IKeywordFormBase*)0, 0, actionIdlesA);
+            InteractionUtils::CollectInteractionData(*pRace, pActor->GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, aeAction, pRef, (const IKeywordFormBase*)0, 0, actionIdlesA);
         }
     }
     for (uint32_t i = 0; i < actionIdlesA.size; ++i) {

@@ -6193,12 +6193,12 @@ struct hkgpAbstractMeshDefinitions
 {
     enum Error
     {
-        TOPOLOGY_OK,
+        VALID,
         UNUSED_VERTEX,
         VERTEX_NOT_IN_MESH,
         TRIANGLE_NOT_IN_MESH,
         DUPLICATE_TRIANGLE,
-        EDGE_VERTEX_MISMATCH,
+        INVALID_BIND,
         SELF_LINKED_TRIANGLE,
         DEGENERATE_EDGE
     };
@@ -6324,7 +6324,7 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
                     tmap.insert(linked.m_triangle, linked.m_triangle);
                 }
                 if (edge.start() != linked.end() || linked.start() != edge.end()) {
-                    return EDGE_VERTEX_MISMATCH;
+                    return INVALID_BIND;
                 }
                 if (edge.apex() == linked.apex()) {
                     return DUPLICATE_TRIANGLE;
@@ -6335,7 +6335,7 @@ hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangl
     if (checkForOrphanVertices && vmap.getSize() != m_vertices.m_size) {
         return UNUSED_VERTEX;
     }
-    return TOPOLOGY_OK;
+    return VALID;
 }
 }   // namespace ns_hkgpAbstractMesh_checkTopology
 

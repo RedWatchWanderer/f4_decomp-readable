@@ -205,7 +205,7 @@ public:
 
     template <class T> bool WriteBuffered(const T& value)
     {
-        if (PrepareStreamBuffer(sizeof(value)) != BSStorageDefs::kSuccess) {
+        if (PrepareStreamBuffer(sizeof(value)) != ::BSStorageDefs::NONE) {
             return false;
         }
         streamBuffer->Write(value);

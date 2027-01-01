@@ -9,7 +9,7 @@ namespace BSStorageDefs
 {
     enum ErrorCode
     {
-        kSuccess = 0
+        NONE = 0
     };
 }
 
@@ -37,7 +37,7 @@ public:
         if (UseStreamBuffer && upStreamBuffer)
         {
             eResult = PrepareStreamBuffer(sizeof(T));
-            if (eResult == BSStorageDefs::kSuccess)
+            if (eResult == BSStorageDefs::NONE)
             {
                 StreamBuffer* pBuffer = upStreamBuffer;
                 *reinterpret_cast<T*>(pBuffer->pPos) = aValue;
@@ -183,14 +183,14 @@ bool BSScript::Internal::VirtualMachine::SaveSuspendQueues(BSStorage& akStorage)
 {
     WriteSuspendedStackFunctor kwriteFunctor(akStorage, this);
     bool bResult;
-    bool bOk = akStorage.Write(pStacksToSuspend->GetCount() + pStacksToSuspendOverflow->size) == BSStorageDefs::kSuccess;
+    bool bOk = akStorage.Write(pStacksToSuspend->GetCount() + pStacksToSuspendOverflow->size) == BSStorageDefs::NONE;
     if (!bOk)
         kwriteFunctor.bSuccess = false;
     if (bOk)
     {
         BSTCommonStaticMessageQueue_ForEach_WriteSuspendedStackFunctor(pStacksToSuspend, kwriteFunctor);
         WriteOverflow(*pStacksToSuspendOverflow, kwriteFunctor);
-        if (kwriteFunctor.bSuccess && akStorage.Write(pStacksToResume->GetCount() + pStacksToResumeOverflow->size) == BSStorageDefs::kSuccess)
+        if (kwriteFunctor.bSuccess && akStorage.Write(pStacksToResume->GetCount() + pStacksToResumeOverflow->size) == BSStorageDefs::NONE)
         {
             BSTCommonStaticMessageQueue_ForEach_WriteSuspendedStackFunctor(pStacksToResume, kwriteFunctor);
             WriteOverflow(*pStacksToResumeOverflow, kwriteFunctor);

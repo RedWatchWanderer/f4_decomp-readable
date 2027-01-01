@@ -16,6 +16,14 @@ class BGSSaveFormBuffer;
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun>
 {
 public:
+    // src: PC_PDB_2019
+    enum ATTACK_TYPE
+    {
+        FIRE,
+        BURST_FIRE,
+        FIRE_CHARGE,
+    };
+
     void Update();
     void Exit();
     int GetAttackType() const;

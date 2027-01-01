@@ -5590,7 +5590,7 @@ inline unsigned char GetWeaponProjectileCount(const TESObjectWEAP::InstanceData*
 void Projectile::InitializeFromLaunch(const ProjectileLaunchData& arData)
 {
     Actor* actor = 0;
-    if (arData.pShooter && arData.pShooter->cFormType == TESForm::kActorReference) {
+    if (arData.pShooter && arData.pShooter->cFormType == ACHR_ID) {
         actor = static_cast<Actor*>(arData.pShooter);
     }
     SetLocationOnReference(arData.Origin);

@@ -158,7 +158,7 @@ public:
 
 class Stack : public BSIntrusiveRefCounted {
 public:
-    enum StackType { kDefault = 0 };
+    enum StackType { TYPE_NORMAL = 0 };
     ~Stack();
     static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
@@ -288,7 +288,7 @@ bool VirtualMachine::DispatchMethodCallImpl(const BSTSmartPointer<Object> &aspSe
                     BSTSmartPointer<Stack> spstack;
                     {
                         BSTSmartPointer<Stack> result;
-                        CreateStack(Stack::kDefault, aspCallback,
+                        CreateStack(Stack::TYPE_NORMAL, aspCallback,
                                     aUnbindSelfAfterCall ? aspSelf : BSTSmartPointer<Object>(), result);
                         std::swap(spstack.ptr, result.ptr);
                     }

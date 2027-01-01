@@ -41,6 +41,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "enums/BSVisit.h"
 #include "enums/BIPED_PART.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -757,11 +758,10 @@ namespace TESHavokUtilities
 // src: PC_PDB_2019 0x14063bdc0
 bool Should3DRagDoll(const TESObjectREFR* apRef, NiAVObject* ap3D)
 {
-    enum { FORM_TYPE_ACTOR = 0x41 };
     bool bretval = false;
     const Actor* pactor = 0;
     if (apRef)
-        pactor = apRef->cFormType == FORM_TYPE_ACTOR ? static_cast<const Actor*>(apRef) : 0;
+        pactor = apRef->cFormType == ACHR_ID ? static_cast<const Actor*>(apRef) : 0;
     if (pactor)
     {
         if (apRef->IsDead(false) || pactor->IsKnockedOut())

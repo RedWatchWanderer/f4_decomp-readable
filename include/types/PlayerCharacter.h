@@ -10,6 +10,14 @@ class PlayerCharacter : public Actor
 {
 public:
     // src: PC_PDB_2019
+    enum CHAR_GEN_DISABLE_FLAGS
+    {
+        CGDF_DISABLE_SAVE = 1,
+        CGDF_DISABLE_WAIT,
+        CGDF_SHOW_CONTROLS_DISABLED_MESSAGE = 4,
+    };
+
+    // src: PC_PDB_2019
     enum GrabbingType
     {
         GRAB_NONE,

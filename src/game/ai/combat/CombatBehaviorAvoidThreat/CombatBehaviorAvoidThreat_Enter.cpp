@@ -216,7 +216,7 @@ struct CombatBehaviorContextAvoidThreat {
 };
 class CombatPath : public NiRefObject {
 public:
-  enum SPEED { kAvoidThreat = 5 };
+  enum SPEED { SPEED_RUN = 5 };
   virtual void GetObjectType();
   virtual void SaveGame();
   virtual void LoadGame();
@@ -280,7 +280,7 @@ extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyA
 
 class CombatViewController : public CombatObject {
 public:
-  enum PRIORITY { kGlance = 4 };
+  enum PRIORITY { VERY_HIGH = 4 };
   char viewState[0x20];
 };
 class CombatViewControllerGlance : public CombatViewController {
@@ -359,7 +359,7 @@ void CombatBehaviorAvoidThreat::Enter() {
         Actor_StopMoving(spattacker.actor, 1.0f);
       void *mem = CombatViewControllerGlance::operator new(sizeof(CombatViewControllerGlance));
       CombatViewControllerGlance *glance =
-          mem ? CombatViewControllerGlance_ctor(mem, CurrentController(), CombatViewController::kGlance,
+          mem ? CombatViewControllerGlance_ctor(mem, CurrentController(), CombatViewController::VERY_HIGH,
                               RefHandle(context->pThreat->hThreatRef), 0.0f, fCombatAvoidThreatGlanceTime_uValue_str)
               : 0;
       CombatController_AddCombatObject(CurrentController(), glance);
@@ -398,7 +398,7 @@ void CombatBehaviorAvoidThreat::Enter() {
       const float extra = fCombatAvoidThreatStraightPathBufferDistance_uValue_str;
       float total = Actor_GetRadius(spattacker.actor) + clearance + extra;
       NiPoint3 endLocation = ToPoint(Add(spattacker.actor->data.Location, SimdPoint(diff * total)));
-      float fspeed = CombatPath_CalculateSpeed_Actor(spattacker.actor, CombatPath::kAvoidThreat);
+      float fspeed = CombatPath_CalculateSpeed_Actor(spattacker.actor, CombatPath::SPEED_RUN);
       if (CombatUtilities_CheckStraightPath(spattacker.actor, spattacker.actor->data.Location, endLocation, fspeed,
                         clearance) &&
           SaferDestination(spattacker.actor, endLocation, context->pThreat, fThreatScore,

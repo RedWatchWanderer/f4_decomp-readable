@@ -91,7 +91,7 @@ public:
     enum RebuildCachesMode
     {
         REBUILD_DELAYED,
-        REBUILD_NOW
+        KEEP_COLLISION_CACHES
     };
 
     hkUint8 m_pad0[0x20];
@@ -260,7 +260,7 @@ void hknpBSMouseSpringAction::applyAction(hknpWorld* apWorld, float aDeltaTime, 
         apWorld->applyBodyLinearImpulse(m_body, impulse);
 
         if (m_collisionFlags.m_storage)
-            apWorld->enableBodyFlags(m_body, m_collisionFlags, hknpWorld::REBUILD_NOW);
+            apWorld->enableBodyFlags(m_body, m_collisionFlags, hknpWorld::KEEP_COLLISION_CACHES);
 
         if (aCacheDiff)
             m_previousDiff = diff;

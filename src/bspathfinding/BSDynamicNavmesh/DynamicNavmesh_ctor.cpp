@@ -35,7 +35,7 @@ class BSThread
 public:
     enum StackSize
     {
-        kStackSize_64KB = 0x10000
+        SS_64K = 0x10000
     };
 
     bool Initialize(StackSize stackSize, const char* name);
@@ -160,5 +160,5 @@ DynamicNavmesh::DynamicNavmesh()
 
     BuildThread* pThread = new BuildThread();
     pBuildThread = pThread;
-    pThread->Initialize(BSThread::kStackSize_64KB, "DynamicNavmeshBuildThread");
+    pThread->Initialize(BSThread::SS_64K, "DynamicNavmeshBuildThread");
 }

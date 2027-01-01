@@ -29,6 +29,7 @@
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSPathSmootherPOV.h"
 #include "types/GenerateNodeForArcParameters.h"
+#include "enums/ANGLE_DIRECTION.h"
 
 // @f4 0x142557b50  bspathfinding/BSPathingNodeGenerator.cpp:506
 namespace ns_GroundPathRayValidator_ctor {
@@ -1194,7 +1195,7 @@ bool IterateOverArc<NodeAndTangentFunctor<GroundNodeAndTangentModifyFunctor> >(
     if (fangleDelta > afStepAngle) {
         uint32_t uiSteps = (uint32_t)(fangleDelta / afStepAngle);
         float fStep;
-        if (arArc.Dir == ANGLE_DIRECTION_LEFT)
+        if (arArc.Dir == AD_CCW)
             fStep = fangleDelta / (uiSteps + 1);
         else
             fStep = -(fangleDelta / (uiSteps + 1));
@@ -1364,7 +1365,7 @@ bool IterateOverArc(Functor& arFunctor, const BSPathSmootherPOV& arPOV,
     if (fangleDelta > afStepAngle)
     {
         unsigned int stepCount = static_cast<unsigned int>(fangleDelta / afStepAngle);
-        float stepAngle = arArc.Dir == COUNTERCLOCKWISE
+        float stepAngle = arArc.Dir == AD_CCW
                               ? fangleDelta / static_cast<float>(stepCount + 1)
                               : -(fangleDelta / static_cast<float>(stepCount + 1));
         float cosine = cosf(stepAngle);

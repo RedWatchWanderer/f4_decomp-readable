@@ -94,7 +94,7 @@ public:
   char tail[0x1a0 - 0x194];
 };
 
-enum BATCHRENDERER_CREATION_MODE { BCM_DEFAULT = 0x63 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 0x63 };
 class BSShaderAccumulator : public NiRefObject {
 public:
   BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
@@ -163,7 +163,7 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
   // The partial base class omits virtual slots. The original calls this directly.
   BSShadowLight::SetShadowMapCount(abOmni ? 2 : 1);
   Map(0).spCamera = new NiCamera;
-  Map(0).spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
+  Map(0).spAccumulator = new BSShaderAccumulator(BRCM_NORMAL);
   Map(0).spAccumulator->eRenderMode = 0x11;
   unsigned size = BSShadowLight_uiPrimaryResolution;
   Map(0).kShadowMapRect.left = 0;
@@ -181,7 +181,7 @@ BSShadowParabolicLight::BSShadowParabolicLight(bool abOmni) {
     Map(1).iShadowMap = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(&BSGraphics_gRenderTargetManager);
     Map(1).iShadowMapIndex = 1;
     Map(1).spCamera = new NiCamera;
-    Map(1).spAccumulator = new BSShaderAccumulator(BCM_DEFAULT);
+    Map(1).spAccumulator = new BSShaderAccumulator(BRCM_NORMAL);
     Map(1).spAccumulator->eRenderMode = 0x11;
     Map(1).spAccumulator->uiDepthPassIndex = 1;
     Map(1).bClearRenderTarget = false;

@@ -200,23 +200,23 @@ bool BGSScenePhase::Load(TESFile* apFile)
     while (!done && bsuccess) {
         apFile->NextChunk();
         switch (apFile->GetTESChunk()) {
-        case kPhaseEndChunk:
+        case HNAM_ID:
             done = true;
             break;
         case NO_CHUNK:
             bsuccess = false;
             break;
-        case kConditionChunk:
+        case CIDA_ID:
             if (iconditions) {
                 completeConditions.Load(apFile);
             } else {
                 startConditions.Load(apFile);
             }
             break;
-        case kFlagsChunk:
+        case FNAM_ID:
             apFile->GetChunkData(&flags, 2);
             break;
-        case kQuestStagesChunk: {
+        case SCQS_ID: {
             SCENE_QUESTSTAGEDATA kdata;
             apFile->GetChunkData(&kdata, 4);
             SetQuestStages(kdata.startStage, kdata.completeStage);

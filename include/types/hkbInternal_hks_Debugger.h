@@ -10,6 +10,15 @@ namespace hkbInternal { namespace hks {
 class Debugger
 {
 public:
+    // src: PC_PDB_2019
+    enum RunMode
+    {
+        RUN_CONTINUE,
+        RUN_STEP_IN,
+        RUN_STEP_OUT,
+        RUN_STEP_OVER,
+    };
+
     virtual void OnRegisterCallBack(hkbInternal::hks::DebugInstance *);
     virtual void OnUnRegisterCallBack(hkbInternal::hks::DebugInstance *);
     virtual bool OnPollCallback(hkbInternal::hks::DebugInstance *);

@@ -571,7 +571,7 @@ extern bool gbInitializing;   // gbInitializing
 
 enum LeveledListAllBelowForce
 {
-    LLABF_NONE = 0
+    DEFAULT = 0
 };
 
 
@@ -928,7 +928,7 @@ void TESObjectREFR::InitLeveledItems()
             if (!findIt.pObject)
             {
                 BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                static_cast<TESLevItem*>(pObj)->LeveledList.CalculateCurrentFormList(icalclevel, (unsigned short)abs(pEntry->iCount), calcobjA, LLABF_NONE, true, 0, 0);
+                static_cast<TESLevItem*>(pObj)->LeveledList.CalculateCurrentFormList(icalclevel, (unsigned short)abs(pEntry->iCount), calcobjA, DEFAULT, true, 0, 0);
                 if (pEntry->pItemData && pEntry->pItemData->fHealthPerc != 1.0f)
                 {
                     for (uint32_t j = 0; j < calcobjA.size; ++j)

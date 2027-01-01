@@ -170,7 +170,7 @@ struct hknpRayCastQuery
 
 struct hknpCollisionQueryType
 {
-    enum Enum { Unknown0 = 0 };
+    enum Enum { UNDEFINED = 0 };
 };
 
 struct hknpCollisionResult
@@ -197,7 +197,7 @@ struct hknpCollisionResult
 
     void clear()
     {
-        m_queryType = hknpCollisionQueryType::Unknown0;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_position.setZero();
         m_normal.setZero();
         m_fraction = 3.40282e+38f;

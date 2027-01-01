@@ -1808,7 +1808,7 @@ public:
     enum AnimState {
         INACTIVE,
         ANIMATING,
-        EASINGIN,
+        EASEIN,
         EASINGOUT,
         TRANSSOURCE,
         TRANSDEST,
@@ -1896,7 +1896,7 @@ bool NiControllerSequence::Activate(char cPriority, bool bStartOver, float fWeig
         if (bTransition) {
             SetState(TRANSDEST);
         } else {
-            SetState(EASINGIN);
+            SetState(EASEIN);
         }
         m_fStartTime = -3.402823466e+38f;
         m_fEndTime = fEaseInTime;

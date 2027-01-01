@@ -16,6 +16,7 @@
 #include "types/BSPathingLOSMap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x14078aed0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -331,13 +332,13 @@ bool NavMeshSearchLOS::GetNodeConnections(const Node *apNode,
     switch (GetOrCreateAStarNode(key, cost, pnode)) {
     case Created:
       SetNodeData(pnode, potherMesh, usotherTri);
-    case Improved:
+    case ASTAR_MUST_SET_LINKDATA:
       pnode->ParentLink.pNavMesh = apNode->NodeData.pNavMesh;
       pnode->ParentLink.usTriangle = apNode->NodeData.usTriangle;
       pnode->ParentLink.iEdgeIndex = i;
       aRetNodes.Add(pnode);
       break;
-    case Unchanged:
+    case ASTAR_OLD_COST_IS_BETTER:
       break;
     }
   }

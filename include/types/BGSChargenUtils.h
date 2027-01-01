@@ -21,6 +21,15 @@ class BGSChargenUtils : public BSTEventSource<ChargenCharacterUpdateEvent>
 {
 public:
     // src: PC_PDB_2019
+    enum EditMode
+    {
+        Mode_Chargen,
+        Mode_Remake,
+        Mode_Haircut,
+        Mode_BodyMod,
+    };
+
+    // src: PC_PDB_2019
     enum UndoType
     {
         UNDO_WEIGHT,

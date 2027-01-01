@@ -23,6 +23,7 @@
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSNavmeshVertex.h"
 #include "types/PathingRequestClosePoint.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x140780c10  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:107
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -605,11 +606,11 @@ bool NavMeshSearchClosePoint::GetNodeConnections(const Node *apNode,
                   BSFastNavmeshTriLocation(traversalData.hToTri,
                                            traversalData.ToNodeCenter),
                   traversalData.pToTriangle);
-    case Improved:
+    case ASTAR_MUST_SET_LINKDATA:
       pnode->ParentLink = traversalData.hFromTriAndEdge;
       BSTArray_Add_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(&arRetNodes, pnode);
       break;
-    case Unchanged:
+    case ASTAR_OLD_COST_IS_BETTER:
       break;
     }
   }

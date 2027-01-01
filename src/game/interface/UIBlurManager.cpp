@@ -9,6 +9,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/BlurEvent_BlurEventType.h"
 
 // @f4 0x1412b82e0  game/interface/UIBlurManager.cpp:28
 namespace ns_UIBlurManager_dtor {
@@ -98,12 +99,12 @@ private:
 BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEventSource<BlurEvent>*)
 {
     switch (arEvent.eEventType) {
-    case BlurEvent::kStart:
+    case BlurEvent_BlurEventType::Increment:
         if (uiBlurCount == 0)
             ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, 1.0f, nullptr);
         ++uiBlurCount;
         break;
-    case BlurEvent::kStop:
+    case BlurEvent_BlurEventType::Decrement:
         if (uiBlurCount != 0 && --uiBlurCount == 0)
             ImageSpaceModifierInstanceForm::Stop(pBlurEffect);
         break;

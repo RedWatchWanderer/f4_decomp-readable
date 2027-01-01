@@ -541,7 +541,7 @@ namespace VATSMenuPrivate {
 enum MenuStateIndex {
   MS_NONE = 0,
   MS_WAIT_WEAPON_SIGHTED = 1,
-  MS_ENTER = 2,
+  STATE_TO_TARGET_SELECT = 2,
   MS_TARGET_SELECT = 3,
   MS_FREE_LOOK = 4,
   MS_PLAYBACK = 5,
@@ -737,7 +737,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
     return;
   MemoryContextScope context(0x42);
   switch (GetMenuState()) {
-  case MS_ENTER:
+  case STATE_TO_TARGET_SELECT:
     GetGameState().ChangeState(MS_TARGET_SELECT);
     break;
   case MS_FREE_LOOK:
@@ -762,7 +762,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
   SetTransitionDuration(rstateData.GetDuration());
   fTransitionElapsedSec = 0.0f;
   bCameraFocusedOnPart = false;
-  if (static_cast<unsigned>(aeState - MS_ENTER) > MS_FREE_LOOK - MS_ENTER) {
+  if (static_cast<unsigned>(aeState - STATE_TO_TARGET_SELECT) > MS_FREE_LOOK - STATE_TO_TARGET_SELECT) {
     TESObjectREFR_Events_UnregisterForContainerChanged(this);
     TESObjectWEAP_UnregisterWeaponFiredEvent(this);
   } else {
@@ -777,9 +777,9 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
         !IsPlayerCoverPeeking())
       PlayerCharacter::GetSingleton()->PerformAction(0x6f, 0);
     else
-      SetMenuState(MS_ENTER);
+      SetMenuState(STATE_TO_TARGET_SELECT);
     break;
-  case MS_ENTER: {
+  case STATE_TO_TARGET_SELECT: {
     spMenuImagespace = ImageSpaceModifierInstanceForm::TriggerCrossFade(VATSMenuImageSpaceModifier_pForm, GetTransitionDuration());
     if (spMenuImagespace)
       spMenuImagespace->SetFlag(8);
@@ -808,7 +808,7 @@ void VatsMenuObj::SetMenuState(MenuStateIndex aeState) {
       SelectTarget(TargetsByHeadingA.Find(prioritizedTargets[0]));
     }
     GetGameState().Capture();
-    GetGameState().ChangeState(MS_ENTER);
+    GetGameState().ChangeState(STATE_TO_TARGET_SELECT);
     UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QVignetteMenu(), UI_MESSAGE_SHOW);
     UIUtils::PlayMenuSound("UIVATSEnter");
     break;

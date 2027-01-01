@@ -17,6 +17,7 @@
 #include "types/BSPathingDoor.h"
 #include "types/ScrapHeap.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x1424fba90  bspathfinding/BSNavmeshInfoSearch.cpp:52
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -2006,7 +2007,7 @@ struct LocalAStarSearch {
     AStarNode* pStartNode;
 };
 
-enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_EXISTING = 1, CAR_FAILED = 2 };
+enum CREATE_ASTARNODE_RESULT { CAR_CREATED = 0, CAR_FAILED = 2 };
 
 extern "C" CREATE_ASTARNODE_RESULT AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(LocalAStarSearch*, unsigned long long, float, const CopyConstructNodeHelper&, AStarNode*&);
 extern "C" void AStarQueue_AddNode(void*, AStarNode*);
@@ -2024,10 +2025,10 @@ AStarNode* AStarSearch_AddStartNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_
         AStarQueue_AddNode(self->kQueue, pNode);
         pResult = pNode;
         break;
-    case CAR_EXISTING:
+    case ASTAR_MUST_SET_LINKDATA:
         pResult = pNode;
         break;
-    case CAR_FAILED:
+    case ASTAR_OLD_COST_IS_BETTER:
         pResult = 0;
         break;
     default:

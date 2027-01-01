@@ -880,7 +880,7 @@ class MagicCaster
 public:
     enum State
     {
-        kState_None = 0
+        NO_SPELL = 0
     };
 
     virtual ~MagicCaster();
@@ -946,10 +946,10 @@ void MagicCaster::FinishCast()
     fNextTargetUpdate = 0.0f;
     fCastingTimer = 0.0f;
     fCurrentSpellCost = 1.0f;
-    eState = kState_None;
-    SetCurrentState(kState_None);
+    eState = NO_SPELL;
+    SetCurrentState(NO_SPELL);
     hDesiredTarget = BSUntypedPointerHandle_21_5_hNull;
-    eState = kState_None;
+    eState = NO_SPELL;
     SetDualCasting(false);
 }
 }   // namespace ns_MagicCaster_FinishCast

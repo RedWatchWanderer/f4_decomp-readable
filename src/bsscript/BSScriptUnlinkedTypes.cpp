@@ -25,6 +25,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BSScript_ByteCode.h"
 #include "BSScript_ErrorLogger.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -1902,7 +1903,7 @@ public:
         bool bWritten = true;
         if (UseStreamBuffer && upStreamBuffer)
         {
-            if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
                 bWritten = false;
             else
             {

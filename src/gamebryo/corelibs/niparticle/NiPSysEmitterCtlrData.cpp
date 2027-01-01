@@ -333,7 +333,7 @@ class NiAnimationKey
 public:
     enum KeyType
     {
-        NOKEY = 0,
+        NOINTERP = 0,
         LINEAR,
         BEZIER,
         HERMITE,
@@ -385,7 +385,7 @@ void NiPSysEmitterCtlrData::ReplaceBirthRateKeys(NiFloatKey* pkKeys, unsigned in
     {
         m_uiNumBirthRateKeys = 0;
         m_pkBirthRateKeys = 0;
-        m_eBirthRateKeyType = NiAnimationKey::NOKEY;
+        m_eBirthRateKeyType = NiAnimationKey::NOINTERP;
         m_ucBirthRateSize = 0;
     }
 }

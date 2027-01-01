@@ -502,7 +502,6 @@ enum OP {
   LessEqual,
   Greater,
   GreaterEqual,
-  Range,
   End = 255
 };
 union TypeUnion {
@@ -623,14 +622,14 @@ bool Tester::Run() {
     advance:
       ++resultStack.uiCount;
       break;
-    case Range:
+    case ::BGSMod::Filter::OP_WITHIN:
       items[2] = valueStack.Pop();
-    case Equal:
-    case NotEqual:
-    case Less:
+    case ::BGSMod::Filter::OP_EQ:
+    case ::BGSMod::Filter::OP_NE:
+    case ::BGSMod::Filter::OP_LT:
     case LessEqual:
-    case Greater:
-    case GreaterEqual: {
+    case ::BGSMod::Filter::OP_GT:
+    case ::BGSMod::Filter::OP_GE: {
       items[1] = v;
       items[0] = valueStack.Pop();
       Value property = valueStack.Pop();
@@ -652,7 +651,7 @@ bool Tester::Run() {
     default:
     invalid:
       resultStack.Push(false);
-    case End:
+    case ::BGSMod::Filter::OP_NONE:
       done = true;
       break;
     }

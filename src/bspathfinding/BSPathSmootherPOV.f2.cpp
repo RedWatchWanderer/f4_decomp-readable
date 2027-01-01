@@ -24,6 +24,9 @@
 #include "types/IPathingNodeGenerator.h"
 #include "types/IPathSmootherTracker.h"
 #include "types/BSFastNavmeshEdgeLocation.h"
+#include "enums/ANGLE_DIRECTION.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "types/BSNavmeshMath.h"
 
 // @f4 0x1424cca70  bspathfinding/BSPathSmootherPOV.cpp:114
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -131,9 +134,9 @@ public:
     case created:
       stored->fHeuristic = heuristic;
       Queue.AddNode(stored);
-    case found:
+    case ASTAR_MUST_SET_LINKDATA:
       return stored;
-    case failed:
+    case ASTAR_OLD_COST_IS_BETTER:
       return 0;
     }
     return 0;
@@ -318,7 +321,7 @@ class BSNavmeshMath
 {
 public:
     // Enum values named here by the cases that consume them.
-    enum CIRCLE_SEGMENT_INTERSECTION { NoContact, StartInside, EndInside, Tangent, TwoHits, BothInside };
+    enum CIRCLE_SEGMENT_INTERSECTION { NoContact, StartInside, EndInside, Tangent, TwoHits };
     enum CIRCLE_SEGMENT_INTERSECTION_TYPE { Unclassified, Interior, Endpoint };
 
     struct CSIResult
@@ -371,7 +374,7 @@ struct AngleSinCosArc
     {
         AngleSinCos diff = End - Start;
         float fAngle = atan2f(diff.fSin, diff.fCos);
-        if (Dir == Counterclockwise)
+        if (Dir == AD_CCW)
         {
             if (fAngle < 0.0f)
                 fAngle += TWOPI_BSPathSmootherPOV;
@@ -537,10 +540,10 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
             const float fUnit = real_3f800000;
             switch (result.eType)
             {
-            case BSNavmeshMath::NoContact:
+            case ::BSNavmeshMath::CSI_NONE:
             case BSNavmeshMath::Tangent:
                 continue;
-            case BSNavmeshMath::BothInside:
+            case ::BSNavmeshMath::CSI_CONTAINED:
             {
                 // Q14: bind one temporary for both directions. Subtract the first center in place.
                 NiPoint3&& dir = NiPoint3(arStart.x, arStart.y, 0.0f);
@@ -598,7 +601,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
                 segPoint1 = arcPoint1;
                 segPoint2 = arcPoint2;
                 break;
-            case BSNavmeshMath::StartInside:
+            case ::BSNavmeshMath::CSI_ONEPOINT_LOWER:
             {
                 point1Angle.SetDirection(
                     NiPoint3(arStart.x - pAvoidNode->SphereData.Center.x,
@@ -615,7 +618,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(const BSPathSmoother
                 segPoint2 = arcPoint2;
                 break;
             }
-            case BSNavmeshMath::EndInside:
+            case ::BSNavmeshMath::CSI_ONEPOINT_UPPER:
             {
                 point1Angle = result.Results[0].CircleParam;
                 point2Angle.SetDirection(
@@ -860,7 +863,6 @@ struct AngleSinCos
 // src: PC_PDB_2019 (layout)
 enum ANGLE_DIRECTION
 {
-    ANGLE_DIRECTION_INCREASING = 0,
     ANGLE_DIRECTION_DECREASING = 1
 };
 
@@ -881,7 +883,7 @@ float AngleSinCosArc::GetAngleLength() const
 {
     const float fAngle = (End - Start).GetAngle();
     float fResult;
-    if (Dir == ANGLE_DIRECTION_INCREASING)
+    if (Dir == AD_CCW)
         fResult = fAngle >= 0.0f ? fAngle : TWOPI_BSPathSmootherPOV + fAngle;
     else
         fResult = fAngle < 0.0f ? -fAngle : TWOPI_BSPathSmootherPOV - fAngle;

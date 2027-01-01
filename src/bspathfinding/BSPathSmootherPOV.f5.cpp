@@ -18,6 +18,7 @@
 #include "types/Segment.h"
 #include "types/BSNavmesh.h"
 #include "types/BSPathSmootherPOV.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x1424cf7a0  bspathfinding/BSPathSmootherPOV.cpp:1137
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -403,7 +404,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(const POVAStarNode *apNo
                                 pnode->fHeuristic = (arPOV.Bound.Center - goal).Length() * 0.1f;
                             }
                             // Fall through to update the link for either result.
-                            case found:
+                            case ASTAR_MUST_SET_LINKDATA:
                                 pnode->LinkData.ExitLocation = exitLocation;
                                 pnode->LinkData.EntryLocation = entryLocation;
                                 pnode->LinkData.ExitAngle = exitAngle;

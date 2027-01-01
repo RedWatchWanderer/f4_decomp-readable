@@ -5019,7 +5019,7 @@ bool BSScript::Internal::VirtualMachine::SavePendingLatentReturns(BSStorage& arS
             ++nonNullReturns;
     }
 
-    bool retVal = arStorage.Write(nonNullReturns) == BSStorageDefs::kSuccess;
+    bool retVal = arStorage.Write(nonNullReturns) == ::BSStorageDefs::NONE;
     if (retVal && nonNullReturns)
     {
         const lambda_7749ac3992c77a9bda53d67a638dc77c kSave = { retVal, arStorage, this };

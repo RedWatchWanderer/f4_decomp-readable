@@ -10,6 +10,7 @@
 #include <Windows.h>
 #include <cstring>
 #include <string.h>
+#include "enums/BSResource.h"
 
 // @f4 0x141b887e0  bsresource/BSResourceCacheDrive.cpp:688
 namespace ns_BSResource_CacheDrive_RegisterTask {
@@ -323,7 +324,7 @@ extern const char str_Copy_error_s[], str_OnComplete_s[];
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *, unsigned long);
 namespace BSResource {
-enum ErrorCode { Success, CopyFailed = 3 };
+enum ErrorCode { Success, EC_FILE_ERROR = 3 };
 struct Info {
   _FILETIME modifyTime, createTime;
   ByteCount size;
@@ -589,7 +590,7 @@ ErrorCode BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(Cache
       } else {
         CacheDrive::VMessage(str_Copy_error_s, arspOp->Path.QString());
         arspOp->OnError(arCtx.rCacheDrive);
-        result = CopyFailed;
+        result = EC_FILE_ERROR;
         if (!self->bInitialCachingCompleted)
           self->ReportProgress(remaining);
       }
@@ -613,7 +614,7 @@ extern void BSResource_CacheDrive_Task_OnValid(const OpPtr &, CacheDrive &);
 void CacheDrive::Task::Cache(CacheContext &arCtx) {
   BSTSmartPointer<AsyncStream> spdestAsync;
   BSTSmartPointer<Stream> spdest;
-  ErrorCode eerrorcode = CopyFailed;
+  ErrorCode eerrorcode = EC_FILE_ERROR;
   if (!bInitialCachingCompleted)
     BeginInitialCaching();
   for (OpPtr &op : Ops) {
@@ -636,7 +637,7 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
         name = op->Path.QString();
         if (op->pDestLocation->CreateStream(name, spdest)) {
           eerrorcode = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
-          if (eerrorcode == Success) {
+          if (eerrorcode == ::BSResource::EC_NONE) {
             VMessage(">>>>>>>- Begin StandardCopy: '%s'\r\n", op->Path.QString());
             eerrorcode =
                 BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
@@ -647,18 +648,18 @@ void CacheDrive::Task::Cache(CacheContext &arCtx) {
       name = op->Path.QString();
       if (op->pDestLocation->CreateStream(name, spdest)) {
         eerrorcode = BSResource_CacheDrive_Task_SetDestStreamSize(spdest, op->uiFileSize);
-        if (op->spAsyncSource && eerrorcode == Success) {
+        if (op->spAsyncSource && eerrorcode == ::BSResource::EC_NONE) {
           VMessage(">>>>>>>- Begin StandardCopy: '%s'\r\n", op->Path.QString());
           eerrorcode =
               BSResource_CacheDrive_Task_CopyStream_BSResource_AsyncFunctor(this, arCtx, spdest, AsyncFunctor(op->spAsyncSource, op->uiFileSize), op);
         }
-        if (op->spSource && eerrorcode == Success) {
+        if (op->spSource && eerrorcode == ::BSResource::EC_NONE) {
           VMessage(">>>>>>>- Begin StandardCopy: '%s'\r\n", op->Path.QString());
           eerrorcode = BSResource_CacheDrive_Task_CopyStream_BSResource_StandardFunctor(this, arCtx, spdest, StandardFunctor(op->spSource, op->uiFileSize), op);
         }
       }
     }
-    if (eerrorcode == Success) {
+    if (eerrorcode == ::BSResource::EC_NONE) {
       Info sourceInfo;
       StreamBase *src = op->spAsyncSource;
       if (!src)

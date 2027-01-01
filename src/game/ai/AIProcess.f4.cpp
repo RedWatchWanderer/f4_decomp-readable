@@ -2966,7 +2966,6 @@ public:
 };
 
 enum PACK_LOC_TYPE {
-    kNearSelf = 2,
     kAtEditorLocation = 3,
     kLinkedReference = 6
 };
@@ -3006,7 +3005,7 @@ public:
 class GuardActorPackageData {
 public:
     enum GUARD_STATE {
-        kTraveling = 1
+        GUARD_STATE_WAIT_TO_ATTACK = 1
     };
 
     char precedingState[8];
@@ -3082,7 +3081,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
             world = apActor->GetEditorLocationWorld();
         } else {
             if (ploc) {
-                if (ploc->GetLocType() == kNearSelf) {
+                if (ploc->GetLocType() == PLT_CURRLOC) {
                     target = apActor;
                 } else if (ploc->GetLocType() == kLinkedReference) {
                     target = apActor->GetLinkedRef(0);
@@ -3123,7 +3122,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
             rFlags.useExactGoal = false;
             rFlags.allowPartialPath = true;
             apActor->SetPathfindingGoal(request.get());
-            apData->eState = GuardActorPackageData::kTraveling;
+            apData->eState = GuardActorPackageData::GUARD_STATE_WAIT_TO_ATTACK;
         } else if (cell || world) {
             MemoryContextScope context(0x4a);
             BSTSmartPointer<PathingRequest> request(new PathingRequest);
@@ -3132,10 +3131,10 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
             rFlags.useExactGoal = false;
             rFlags.allowPartialPath = true;
             apActor->SetPathfindingGoal(request.get());
-            apData->eState = GuardActorPackageData::kTraveling;
+            apData->eState = GuardActorPackageData::GUARD_STATE_WAIT_TO_ATTACK;
         }
     } else {
-        apData->eState = GuardActorPackageData::kTraveling;
+        apData->eState = GuardActorPackageData::GUARD_STATE_WAIT_TO_ATTACK;
     }
 }
 }   // namespace ns_AIProcess_ProcessGuardStartTravelToLocation

@@ -94,7 +94,7 @@ public:
     virtual void PathSlot20();
     virtual void PathSlot21();
     virtual void UpdateActivePath();
-    enum STATE { ActiveFirst = 1, ActiveLast = 4, Arrived, Failed, Queued = 8 };
+    enum STATE { ActiveFirst = 1, ActiveLast = 4, Arrived, Failed, BUILT = 8 };
     ActorHandle hActor;
     STATE eState, eLastState;
     int eSpeed;
@@ -171,7 +171,7 @@ static inline CombatController* GetCombatController(const Actor* actor) {
 // src: SYMBOL_MAP 0x1408ac010
 void CombatCoveredPath::UpdateCoveredPath() {
     spCoveredPath->Update();
-    if (spCoveredPath->GetState() == Queued && eState != Queued) {
+    if (spCoveredPath->GetState() == BUILT && eState != BUILT) {
         if (!RequestSuppressiveFire(spSuppressiveFireBehavior) || spSuppressiveFireBehavior->CheckReady())
             BeginPath();
     } else if (spCoveredPath->GetState() == Failed) {

@@ -1166,7 +1166,7 @@ public:
 };
 class hclConstraintStiffnessModelUtil {
 public:
-    enum Type { STANDARD, LEGACY, SLOW_MOTION };
+    enum Type { STANDARD, LEGACY, DEFAULT };
     static void setStiffnessModel(hclClothInstance *, Type, float, float);
 };
 struct hclOperatorExecutionData {
@@ -1254,7 +1254,7 @@ void bhkWorld::InitializeClothJobs(unsigned auiThreadCount) {
         if (spClothWorld) {
             const hkArray<hclClothInstance *> &instances = spClothWorld->m_clothInstances;
             for (hclClothInstance *cloth : instances) {
-                hclConstraintStiffnessModelUtil::setStiffnessModel(cloth, hclConstraintStiffnessModelUtil::SLOW_MOTION, slowMotion, 1.0f);
+                hclConstraintStiffnessModelUtil::setStiffnessModel(cloth, hclConstraintStiffnessModelUtil::DEFAULT, slowMotion, 1.0f);
                 if (cloth->m_transformSets.getSize() > 0) {
                     BSClothUtils::BSTransformSet *first = cloth->m_transformSets[0];
                     auto& root = first->GetRootTransform();
@@ -2395,7 +2395,7 @@ public:
 class hknpRagdollData;
 class hknpPhysicsSystem {
 public:
-    enum Flags { ADD_TO_WORLD_AND_ACTIVATE = 5 };
+    enum Flags { DEFAULT_FLAGS = 5 };
 };
 
 class hknpRagdoll {
@@ -2439,7 +2439,7 @@ hknpRagdoll* bhkWorld::CreateRagdollInstance(hknpRagdollData& arPhysicsSystem, c
     if (hknpRagdoll* storage = hknpRagdoll::Allocate()) {
         result = ::new (storage) hknpRagdoll(&arPhysicsSystem, GetWorldNP(), arInitialTransf,
                                              hknpWorld::ADD_BODY_NOW, hknpWorld::NO_ADDITION_FLAGS,
-                                             hknpPhysicsSystem::ADD_TO_WORLD_AND_ACTIVATE);
+                                             hknpPhysicsSystem::DEFAULT_FLAGS);
     }
     if (world) {
         if (lockMode == kRead)

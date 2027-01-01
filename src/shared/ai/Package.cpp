@@ -3622,7 +3622,7 @@ const NiPoint3 TESPackage::GetLocationCoord(Actor* apActor)
                 result = apActor->GetStartingLocation();
             break;
         case PACK_LOC_OBJECT_ID:
-        case PACK_LOC_OBJECT_TYPE:
+        case PLT_TYPE:
             // While the actor runs this package: the position of the object its process picked as the
             // location, else the actor's own position.
             if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->GetPackageThatIsRunning() == this) {
@@ -4131,7 +4131,7 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
                 result = apActor->GetStartingLocation();
             break;
         case PACK_LOC_OBJECT_ID:
-        case PACK_LOC_OBJECT_TYPE:
+        case PLT_TYPE:
             if (apActor && apActor->pCurrentProcess && apActor->pCurrentProcess->GetPackageThatIsRunning() == this) {
                 // While the actor runs this package: the position of the object its process picked as the second
                 // location, else the actor's own position.

@@ -1403,7 +1403,7 @@ public:
 class CombatAimController : public CombatObjectBase {
 public:
     enum PRIORITY {
-        kPriorityDisable = 6
+        CRITICAL = 6
     };
 };
 
@@ -1596,7 +1596,7 @@ void CombatBehaviorFindCover::StartPath() {
         spPath->SetSpeed(7);
         CombatDisableAimController* disableAim = new CombatDisableAimController(
             CombatBehaviorController_pCurrentThread->GetCombatController(),
-            CombatAimController::kPriorityDisable,
+            CombatAimController::CRITICAL,
             CombatFlagsT<int>(static_cast<int>(0x80000000u)));
         penterCoverController->SetDisableAimController(disableAim);
     }

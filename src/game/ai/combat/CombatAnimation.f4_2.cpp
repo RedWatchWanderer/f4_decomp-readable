@@ -23,6 +23,7 @@
 #include "types/BGSActionData.h"
 #include "types/TESActionData.h"
 #include "types/ScrapHeap.h"
+#include "types/CombatAnimation.h"
 
 // @f4 0x140ffa4a0  game/ai/combat/CombatAnimation.cpp:435
 namespace ns_CombatAnimation_CalculateEventTime {
@@ -320,7 +321,7 @@ public:
 
 bool CombatAnimation::LoadClipData()
 {
-    if (eState == STATE_NONE) {
+    if (eState == ::CombatAnimation::UNLOADED) {
         AnimationSystemUtils::UtilsClipData utilClipData;
         const TESObjectREFR& ref = *ActionData.spRef;
         eState = AnimationSystemUtils::GetClipInfoFromEvent(ref, ActionData.AnimEvent, utilClipData) ? STATE_LOADED : STATE_FAILED;

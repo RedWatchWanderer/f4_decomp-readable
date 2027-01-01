@@ -34,6 +34,9 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/NiShadeProperty.h"
 #include "types/BGSDistantObjectBlock.h"
+#include "ENUM_FORM_ID.h"
+#include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x1407a7010  shared/distantterrain/BGSDistantObjectBlock.cpp:586
 namespace ns_BGSBtoDB_DBTraits_Create {
@@ -854,7 +857,7 @@ class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
-    enum { kReference = 0x40, kInitiallyDisabled = 1 << 11 };
+    enum { kInitiallyDisabled = 1 << 11 };
     static TESForm* GetFormByNumericID(unsigned int formID);
     unsigned char GetFormType() const { return formType; }
     bool IsDisabled() const { return (formFlags & kInitiallyDisabled) != 0; }
@@ -904,7 +907,7 @@ void BGSDistantObjectBlock::UpdateToggles()
                 const unsigned int formID = static_cast<NiIntegerExtraData*>(extra)->GetValue();
                 TESForm* pform = TESForm::GetFormByNumericID(formID);
                 if (pform) {
-                    if (pform->GetFormType() == TESForm::kReference) {
+                    if (pform->GetFormType() == REFR_ID) {
                         const bool disabled = pform->IsDisabled();
                         mesh->SetAppCulled(disabled);
                     } else {
@@ -1374,8 +1377,7 @@ public:
 class EntryDBBaseUtil {
 public:
     enum TryFailAction {
-        kAction0 = 0,
-        kAction1 = 1
+        kAction0 = 0
     };
     static TryFailAction TryFailEntryAction(EntryBase* pEntry);
 };
@@ -1408,7 +1410,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSRes
     typedef EntryDBTraits<BGSBtoDB::DBTraits, EntryDB<BGSBtoDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
     while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == ::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             loadQueue.Push(pentry);
         }
     }
@@ -1730,7 +1732,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -1738,7 +1740,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BGSBtoDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;

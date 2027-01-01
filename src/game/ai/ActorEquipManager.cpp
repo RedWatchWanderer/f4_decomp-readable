@@ -980,7 +980,7 @@ class Actor;
 
 enum DEFAULT_OBJECT
 {
-    DEFAULT_OBJECT_IDLE_USE_ITEM = 0x2b
+    DO_ACTION_ACTIVATE = 0x2b
 };
 
 class AIProcess
@@ -1060,7 +1060,7 @@ bool ActorEquipManager::UseObject(Actor* apActor, const BGSObjectInstanceT<TESBo
             {
                 AIProcess* pProcess = apActor->pCurrentProcess;
                 if (pProcess)
-                    bUsed = pProcess->FindSpecialIdletoPlay(*apActor, DEFAULT_OBJECT_IDLE_USE_ITEM, (TESBoundObject*)arObject.pObject, 0);
+                    bUsed = pProcess->FindSpecialIdletoPlay(*apActor, DO_ACTION_ACTIVATE, (TESBoundObject*)arObject.pObject, 0);
             }
 
             if (bUsed && apActor == TESObjectREFR_pPlayerRefr)

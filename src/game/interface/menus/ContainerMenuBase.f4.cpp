@@ -523,7 +523,7 @@ enum HUDColorTypes {
 
 enum BackgroundColorTypes {
     BCT_NONE,
-    BCT_NORMAL
+    GAMEPLAY_HUD_COLOR
 };
 
 enum UI_DEPTH_PRIORITY {
@@ -695,7 +695,7 @@ enum BackgroundMode {
 
 enum OffscreenMenuSize {
     OMS_FULLSCREEN,
-    OMS_HALF
+    OM_FULL_FRAME
 };
 
 enum ScreenMode {
@@ -984,8 +984,8 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
     BSGFxObject::make_unique_ptr(pContainerList_mc, filterHolder, "Menu_mc.ContainerList_mc");
 
     pContainerList_mc->CreateAndSetFiltersToHUD(HUDCT_PLAYER_SET, 1.0f);
-    pPlayerBracketBackground_mc->EnableShadedBackground(BCT_NORMAL, 1.0f);
-    pContainerBracketBackground_mc->EnableShadedBackground(BCT_NORMAL, 1.0f);
+    pPlayerBracketBackground_mc->EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
+    pContainerBracketBackground_mc->EnableShadedBackground(GAMEPLAY_HUD_COLOR, 1.0f);
     pPlayerInventory_mc->CreateAndSetFiltersToHUD(HUDCT_PLAYER_SET, 1.0f);
     pContainerInventory_mc->CreateAndSetFiltersToHUD(HUDCT_PLAYER_SET, 1.0f);
     pItemCard_mc->CreateAndSetFiltersToHUD(HUDCT_PLAYER_SET, 1.0f);
@@ -1015,7 +1015,7 @@ ContainerMenuBase::ContainerMenuBase(const char* apMovieName) : eMode(CMM_LOOT),
         prenderer->MainScreen_SetBackgroundMode(Interface3D::BM_LIVE);
         prenderer->MainScreen_SetScreenAttached3D(spglass);
         prenderer->MainScreen_RegisterGeometryRequiringFullViewport(spglass);
-        prenderer->Offscreen_SetRenderTargetSize(Interface3D::OMS_HALF);
+        prenderer->Offscreen_SetRenderTargetSize(Interface3D::OM_FULL_FRAME);
         prenderer->Offscreen_SetDisplayMode(Interface3D::SM_SCREEN, 0, sFlatModelMaterial_uValue_str);
         prenderer->MainScreen_EnableScreenAttached3DMasking(sHUDGlassMesh_Shadow_uValue_str, 0);
         prenderer->Offscreen_SetPostEffect(Interface3D::PE_PIPBOY);

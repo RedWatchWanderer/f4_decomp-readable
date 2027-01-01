@@ -54,6 +54,10 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/BSAnimationGraphManager.h"
 #include "IAnimationGraphManagerHolder.h"
+#include "enums/COL_LAYER.h"
+#include "enums/PACK_INTERRUPT_LOCATION.h"
+#include "enums/PACK_INTERRUPT_OVERRIDES.h"
+#include "enums/PACK_INTERRUPT_TARGET.h"
 
 // @f4 0x140e6e770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AIProcess_MiddleHigh_lambda_3917b636_operator_call {
@@ -13287,9 +13291,6 @@ class TESPackage;
 class AIProcess;
 
 // The two interrupt slots of a package's interrupt data list.
-enum PACK_INTERRUPT_SLOT {
-    kInterruptSlot_Reference = 4
-};
 
 // A typed reference handle: the raw number handed out by the handle manager.
 struct BSPointerHandle {
@@ -13348,13 +13349,13 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor& arActor, TESPackage& arPackage,
                                                                  TESObjectREFR* apTarget)
 {
-    if (TESPackage_QInterruptOverrideType(&arPackage) != kInterruptSlot_Reference)
-        TESPackage_SetInterruptOverrideType(&arPackage, kInterruptSlot_Reference);
+    if (TESPackage_QInterruptOverrideType(&arPackage) != PIO_COMBAT)
+        TESPackage_SetInterruptOverrideType(&arPackage, PIO_COMBAT);
     arActor.uiFlags &= ~1u;
     Actor_EndInterruptPackage(&arActor, false);
 
-    if (TESPackage_QInterruptOverrideType(&arPackage) != kInterruptSlot_Reference)
-        TESPackage_SetInterruptOverrideType(&arPackage, kInterruptSlot_Reference);
+    if (TESPackage_QInterruptOverrideType(&arPackage) != PIO_COMBAT)
+        TESPackage_SetInterruptOverrideType(&arPackage, PIO_COMBAT);
     arActor.uiFlags &= ~1u;
     Actor_EndInterruptPackage(&arActor, false);
 
@@ -13379,8 +13380,8 @@ void AIProcess::InitiateCombatInterruptOverridePackage_MiddleHigh(Actor& arActor
                     iBits = htarget.iBits;
                 }
                 htarget.iBits = iBits;
-                BGSPackageDataList_RemapInterruptData(&pData->m_interruptData, kInterruptSlot_Reference,
-                              kInterruptSlot_Reference, &htarget);
+                BGSPackageDataList_RemapInterruptData(&pData->m_interruptData, PIT_COMBAT_TARGETREF,
+                              PIL_COMBAT_TARGETREF, &htarget);
             }
         }
     }
@@ -13394,7 +13395,7 @@ class bhkWorld;
 class TESObjectCELL;
 class MiddleHighProcessData;
 
-enum COL_LAYER { COL_LAYER_30 = 30, COL_LAYER_33 = 33 };
+enum COL_LAYER { L_BIPED_NO_CC = 33 };
 
 class CFilter {
 public:
@@ -13412,7 +13413,7 @@ public:
 struct hknpMotionPropertiesId {
     enum Preset { STATIC, DYNAMIC, KEYFRAMED };
 };
-enum BIPED_PART { BIPED_PART_20 = 20 };
+enum BIPED_PART { P_WEAPON = 20 };
 
 class TaskQueueInterface {
 public:
@@ -13534,12 +13535,12 @@ void AIProcess::SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREF
             bhkNPCollisionObject *pColObj = pMiddleHigh ? pMiddleHigh->pCharController : 0;
             if (pColObj) {
                 CFilter filter = pColObj->GetCollisionFilterInfo();
-                if (filter.GetLayer() == COL_LAYER_30)
+                if (filter.GetLayer() == L_CHARCONTROLLER)
                     filter.uiFilter |= 0x8000;
                 TaskQueueInterface_pInstance->QueueHavokCollisionFilterChange(pColObj, filter.uiFilter);
             }
-            TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, COL_LAYER_33, uiGroup);
-            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, 0, BIPED_PART_20);
+            TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, L_BIPED_NO_CC, uiGroup);
+            TaskQueueInterface_pInstance->QueueHavokAdd(p3D, pw, 0, P_WEAPON);
         }
     }
 }

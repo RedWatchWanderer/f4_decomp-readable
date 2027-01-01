@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/BSAnimationDBData.h"
+#include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 
 // @f4 0x140003b90  bsresource/bsresourcestreamer.h:380
 namespace ns_BSResource_Streamer_ConsumeToSchedule_BSStaticTriShapeDB {
@@ -463,7 +464,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -471,7 +472,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BSStaticTriShapeDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;
@@ -673,7 +674,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -681,7 +682,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BShkbHkxDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data, apEntry->UserFlags);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;

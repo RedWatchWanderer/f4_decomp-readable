@@ -276,7 +276,7 @@ struct CALCED_OBJECT {
 
 // The leveled list types.  src: PC_PDB_2019 LeveledListAllBelowForce
 enum LeveledListAllBelowForce {
-    LLABF_NONE = 0
+    DEFAULT = 0
 };
 
 // A leveled list.  src: PC_PDB_2019 TESLeveledList
@@ -380,7 +380,7 @@ void GameScript_AddNonRefItem(TESObjectREFR* apTarget, TESForm* apItem, uint32_t
     BSScrapArray<CALCED_OBJECT> calcobjA(16);
     switch (apItem->GetFormType()) {
     case LVLI_ID:
-        static_cast<TESLevItem*>(apItem)->leveledList.CalculateCurrentFormList(uscalcLevel, static_cast<uint16_t>(auiCount), calcobjA, LLABF_NONE, true, nullptr, nullptr);
+        static_cast<TESLevItem*>(apItem)->leveledList.CalculateCurrentFormList(uscalcLevel, static_cast<uint16_t>(auiCount), calcobjA, DEFAULT, true, nullptr, nullptr);
         break;
     case FLST_ID:
         if (auiCount > 0) {

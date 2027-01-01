@@ -14218,7 +14218,7 @@ bool SaveMap(const BSTHashMap<Key, BSTSmartPointer<Value, BSTSmartPointerIntrusi
              BSStorage& arStorage)
 {
     unsigned int uiSize = aMapToSave.size();
-    bool bretVal = arStorage.Write(uiSize) == BSStorageDefs::kSuccess;
+    bool bretVal = arStorage.Write(uiSize) == ::BSStorageDefs::NONE;
     if (bretVal) {
         lambda_afa2e97053b4a3b8869ee8086519c9d1 saveFunctor = { &bretVal, &aSaveKeyFunctor, &aSaveLoadInterface,
                                                                 &aHandleReaderWriter, &arStorage };
@@ -14424,7 +14424,7 @@ bool SaveMap(const BSTHashMap<Key, BSTSmartPointer<Value, BSTSmartPointerIntrusi
              BSStorage& arStorage)
 {
     unsigned int uiSize = aMapToSave.size();
-    bool bretVal = arStorage.Write(uiSize) == BSStorageDefs::kSuccess;
+    bool bretVal = arStorage.Write(uiSize) == ::BSStorageDefs::NONE;
     if (bretVal) {
         lambda_8f48773a360e6f58f280288c18a1620c saveFunctor = { &bretVal, &aSaveKeyFunctor, &aSaveLoadInterface,
                                                                 &aHandleReaderWriter, &arStorage };

@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "NiPointer.h"
 #include "types/NiNode.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14082e300  shared/camera/CameraShake.cpp:37
 namespace ns_ShakeData_ctor {
@@ -127,7 +128,7 @@ namespace
         char filename[260];
         BSsprintf(filename, 260, sCameraShakeFilename_G_uValue_str, "Meshes");
         BSModelDB::DBTraits::ArgsType args;
-        if (BSModelDB::Demand(filename, hShake, args) == BSResource::RC_OK)
+        if (BSModelDB::Demand(filename, hShake, args) == ::BSResource::EC_NONE)
         {
             spShakeNode = hShake->data;
             NiNode* pNode = spShakeNode;

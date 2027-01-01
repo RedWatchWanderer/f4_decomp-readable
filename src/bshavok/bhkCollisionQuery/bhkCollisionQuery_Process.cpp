@@ -107,7 +107,7 @@ public:
     bool IgnoreNoCollisionFlag;
 };
 
-struct hknpCollisionQueryType { enum Enum { UNKNOWN = 0 }; };
+struct hknpCollisionQueryType { enum Enum { UNDEFINED = 0 }; };
 struct hknpCollisionResult {
     struct BodyInfo {
         hknpBodyId m_bodyId;
@@ -133,7 +133,7 @@ struct hknpCollisionResult {
     hkPadSpu<uint32_t> m_hitResult;
 
     void Reset() {
-        m_queryType = hknpCollisionQueryType::UNKNOWN;
+        m_queryType = hknpCollisionQueryType::UNDEFINED;
         m_hitResult = 0;
         m_position.setZero();
         m_normal.setZero();
@@ -265,7 +265,7 @@ public:
     uint32_t uiFlags;
     uint32_t uiResultIdx;
 
-    enum QueryType { RAY_CAST, SHAPE_CAST, CLOSEST_POINTS, CANCELLED = 7 };
+    enum QueryType { RAY_CAST, SHAPE_CAST, CLOSEST_POINTS };
     QueryType GetQueryType() const { return static_cast<QueryType>(uiFlags & 7); }
     void SetResultIndex(uint32_t index) { uiResultIdx = index; }
     uint32_t GetResultCount() const { return (uiFlags >> 8) & 0xff; }
@@ -296,6 +296,7 @@ private:
 };
 
 #include <new>
+#include "enums/bhkCollisionQueryType.h"
 
 // The shared shape layouts omit the constructors. These adapters add no fields.
 // Q14: Inline the shape and vertex setup separately. Initialize properties first
@@ -890,7 +891,7 @@ void Process(bhkWorld& arWorld)
     ullRayCastRequestedBegin[1].processedEnd = ullRayCastRequestedBegin[1].ProcessedEnd(shapeProcessed);
     if (shapeCastQueryA.getSize() != 0) {
         for (uint64_t k = shapeBegin; k < ullRayCastRequestedBegin[1].processedEnd; ++k) {
-            if (ShapeCastRequestA[static_cast<uint8_t>(k)].GetQueryType() != bhkCollisionQueryRequest::CANCELLED) {
+            if (ShapeCastRequestA[static_cast<uint8_t>(k)].GetQueryType() != QT_INVALID) {
                 ShapeCastRequestA[static_cast<uint8_t>(k)].spShape = (const hknpShape*)0;
             }
         }
@@ -902,7 +903,7 @@ void Process(bhkWorld& arWorld)
     ullRayCastRequestedBegin[2].processedEnd = first + closestProcessed;
     if (closestPointsQueryA.getSize() != 0) {
         for (uint64_t k = first; k < ullRayCastRequestedBegin[2].processedEnd; ++k) {
-            if (ClosestRequestA[static_cast<uint8_t>(k)].GetQueryType() != bhkCollisionQueryRequest::CANCELLED) {
+            if (ClosestRequestA[static_cast<uint8_t>(k)].GetQueryType() != QT_INVALID) {
                 ClosestRequestA[static_cast<uint8_t>(k)].spShape = (const hknpShape*)0;
             }
         }

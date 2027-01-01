@@ -302,7 +302,7 @@ void TypedValue::assign(void* a_data, int a_count, int a_type) {
 
 // src: reasoned names for the key category and interpolation type.
 enum class KeyContent : uint32_t {
-    Rotation = 1
+    POSKEY = 1
 };
 
 enum class KeyType : uint32_t;
@@ -325,7 +325,7 @@ private:
 void NiRotData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime) {
     if (keyCount > 0) {
         NiAnimationKey* pkKeys = keys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, pkKeys, keyCount, fStartTime, fEndTime);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::POSKEY, keyType, pkKeys, keyCount, fStartTime, fEndTime);
         keys = reinterpret_cast<NiRotKey*>(pkKeys);
     }
 }

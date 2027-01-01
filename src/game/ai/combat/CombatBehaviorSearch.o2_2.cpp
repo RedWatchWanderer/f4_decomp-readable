@@ -42,6 +42,7 @@
 #include "NiRefObject.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x1411b6760  game/ai/combat/CombatBehaviorTreeNode.inl:59
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSearchCenter_SaveGame {
@@ -1243,7 +1244,7 @@ public:
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     enum STATE {
-        STATE_SEARCHING = 0,
+        NONE = 0,
         STATE_SUCCESS = 1,
         STATE_FAILED = 2,
     };
@@ -1301,13 +1302,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
                 eresult = STATE_SUCCESS;
             } else {
-                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : NONE;
                 if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -1333,7 +1334,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING) {
+    if (eState != NONE) {
         if (!spRequest->FinishSearch(this)) {
             eState = STATE_FAILED;
         }
@@ -1504,7 +1505,7 @@ public:
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     enum STATE {
-        STATE_SEARCHING = 0,
+        NONE = 0,
         STATE_SUCCESS = 1,
         STATE_FAILED = 2,
     };
@@ -1561,13 +1562,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
                 eresult = STATE_SUCCESS;
             } else {
-                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : NONE;
                 if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -1593,7 +1594,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING) {
+    if (eState != NONE) {
         if (!spRequest->FinishSearch(this)) {
             eState = STATE_FAILED;
         }
@@ -1754,7 +1755,7 @@ public:
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     enum STATE {
-        STATE_SEARCHING = 0,
+        NONE = 0,
         STATE_SUCCESS = 1,
         STATE_FAILED = 2,
     };
@@ -1809,13 +1810,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyTun
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
                 eresult = STATE_SUCCESS;
             } else {
-                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : NONE;
                 if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -1839,7 +1840,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyTun
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
+    if (eState != NONE && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -1997,7 +1998,7 @@ public:
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     enum STATE {
-        STATE_SEARCHING = 0,
+        NONE = 0,
         STATE_SUCCESS = 1,
         STATE_FAILED = 2,
     };
@@ -2051,13 +2052,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicySta
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
                 eresult = STATE_SUCCESS;
             } else {
-                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : NONE;
                 if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -2081,7 +2082,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicySta
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
+    if (eState != NONE && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -2224,7 +2225,7 @@ public:
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     enum STATE {
-        STATE_SEARCHING = 0,
+        NONE = 0,
         STATE_SUCCESS = 1,
         STATE_FAILED = 2,
     };
@@ -2275,13 +2276,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
                 eresult = STATE_SUCCESS;
             } else {
-                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : NONE;
                 if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -2307,7 +2308,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
+    if (eState != NONE && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;
@@ -2450,7 +2451,7 @@ public:
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     enum STATE {
-        STATE_SEARCHING = 0,
+        NONE = 0,
         STATE_SUCCESS = 1,
         STATE_FAILED = 2,
     };
@@ -2500,13 +2501,13 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
                     NodeArray, LinkArray, (spRequest->ucSearchFlags & 1) != 0)) {
                 eresult = STATE_SUCCESS;
             } else {
-                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : STATE_SEARCHING;
+                eresult = (pLastSearchedNode == 0) ? STATE_FAILED : NONE;
                 if (eresult == STATE_FAILED && pAlternateGoalNode) {
                     GetPathToNode(pAlternateGoalNode, NodeArray, LinkArray);
                     eresult = STATE_SUCCESS;
                 }
             }
-            if (eresult == STATE_SUCCESS && NodeArray.size != 0) {
+            if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size != 0) {
                 uint32_t nodeCount = NodeArray.size;
                 if (nodeCount == 2) {
                     if (NodeArray[0].GetHandle() == NodeArray.Back().GetHandle()) {
@@ -2532,7 +2533,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
         eState = eresult;
     }
 
-    if (eState != STATE_SEARCHING && !spRequest->FinishSearch(this)) {
+    if (eState != NONE && !spRequest->FinishSearch(this)) {
         eState = STATE_FAILED;
     }
     return eState;

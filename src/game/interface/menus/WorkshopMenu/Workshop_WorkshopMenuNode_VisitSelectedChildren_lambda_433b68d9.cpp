@@ -167,7 +167,7 @@ void VisitSelectedChildren(WorkshopMenuNode *owner, SelectItem &arForEachFunc, u
                                   ChildAt(owner, uiindex)->uiRow, ChildAt(owner, uiindex)->uiColumn,
                                   ChildAt(owner, uiindex)->uiUniqueID, abVisible);
                     ++uicolumn;
-                } else if (pform->cFormType == ActorForm) {
+                } else if (pform->cFormType == NPC__ID) {
                     ActorArtVisitor visit = {pnode,   &pform,    biconSpecialCase, arForEachFunc, owner,
                                              uiindex, abVisible, uicolumn,         auiRow,        bfound};
                     ForEachForm(ArtObjectForm, visit);

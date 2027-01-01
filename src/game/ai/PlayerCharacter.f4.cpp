@@ -100,6 +100,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WEAPON_TYPE.h"
 #include "types/TESObjectCELL.h"
+#include "enums/FLY_STATE.h"
 
 // @f4 0x140e99540  game/ai/PlayerCharacter.cpp:4944
 namespace ns_PlayerCharacter_Sleep {
@@ -2189,7 +2190,7 @@ void Host::Remove(uint64_t apQuest) {
 
 // @f4 0x140ea54f0  game/ai/PlayerCharacter.cpp:7657
 namespace ns_PlayerCharacter_GetTotalDistanceToTarget {
-namespace BSPathing { enum DOOR_LOCK_DISPOSITION { DLD_NONE = 0 }; }
+namespace BSPathing { enum DOOR_LOCK_DISPOSITION { DOOR_LOCK_DISPOSITION_NORMAL = 0 }; }
 class BSPathingLocation;
 void BSPathingLocation_dtor(BSPathingLocation*);
 class BSPathingLocation {
@@ -2216,7 +2217,7 @@ float PlayerCharacter::GetTotalDistanceToTarget(TESObjectREFR* apTargetRef)
         Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
         BSPathingLocation t, a;
         BSPathingLocation* pt = pPathing->MakePathingLocation(&t, apTargetRef);
-        float r = pPathing->ComputeTeleportDoorPathLength(pPathing->MakePathingLocation(&a, this), pt, 0.0f, 0, BSPathing::DLD_NONE);
+        float r = pPathing->ComputeTeleportDoorPathLength(pPathing->MakePathingLocation(&a, this), pt, 0.0f, 0, BSPathing::DOOR_LOCK_DISPOSITION_NORMAL);
         return r;
     }
     return FLT_MAX;
@@ -8574,7 +8575,7 @@ class TESObjectREFR;
 class TESBoundObject;
 
 enum COMMAND_TYPE { kCommandHeal = 9 };
-enum DEFAULT_OBJECT { kHealTeammateIdle = 0x2b };
+enum DEFAULT_OBJECT { DO_ACTION_ACTIVATE = 0x2b };
 enum ITEM_REMOVE_REASON { kRemove = 0 };
 
 class BSTSmallArrayHeapAllocatorCore {
@@ -8717,7 +8718,7 @@ void PlayerCharacter::StartCommandHealTarget(Actor& arActor)
     arActor.AddObjecttoContainer(healObject, BSTSmartPointer<ExtraDataList>(), 1, nullptr, kRemove);
     SetActorDoingPlayerCommand(&arActor);
     SayCommand();
-    if (!currentProcess->FindSpecialIdletoPlay(*this, kHealTeammateIdle, arActor.GetObjectReference(), &arActor))
+    if (!currentProcess->FindSpecialIdletoPlay(*this, DO_ACTION_ACTIVATE, arActor.GetObjectReference(), &arActor))
         FinishCommandHealTarget();
     TESObjectREFR_Events::SendOnPlayerHealTeammate(NiPointer<TESObjectREFR>(&arActor));
 }
@@ -9769,7 +9770,7 @@ public:
 
     bool GetMount(NiPointer<Actor>& mount) const;
     bool MountIsOnGroundOrAbsent(NiPointer<Actor>& mount) const {
-        return !GetMount(mount) || mount->GetFlyState() == kNotFlying || mount->GetFlyState() == kLanded;
+        return !GetMount(mount) || mount->GetFlyState() == kNotFlying || mount->GetFlyState() == FLY_STATE_PERCHING;
     }
     const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& QMovementControllerNPC() const;
     void HandleFailedInteractionPackage();
@@ -9859,7 +9860,7 @@ public:
     bool returnToMainMenu;
 };
 
-enum WARNING_TYPES { kReloadAfterDeath = 0x1a };
+enum WARNING_TYPES { WARN_INGAME_MESSAGE = 0x1a };
 
 class IMessageBoxCallback {
 public:
@@ -10069,7 +10070,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float afDelta) {
         DetachCharController();
         if (pSaveLoadManager->HasMostRecentSaveGame()) {
             DefaultMessageBoxCallback* callback = new DefaultMessageBoxCallback(PlayerCharacter_DeathMenu);
-            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", sMiscPlayerDeadMessage.uValue.str, callback, kReloadAfterDeath,
+            BSTSingletonSDMBase_pinstanceS_MessageMenuManager->Create("", sMiscPlayerDeadMessage.uValue.str, callback, WARN_INGAME_MESSAGE,
                                   sMiscPlayerDeadLoadOption.uValue.str, sMiscPlayerDeadMenuOption.uValue.str, 0, 0,
                                   false);
         } else if (!pSaveLoadManager->HasMostRecentSaveGame()) {

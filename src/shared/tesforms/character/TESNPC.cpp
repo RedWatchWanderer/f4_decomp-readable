@@ -5284,7 +5284,7 @@ public:
   char raceData[0x60];
   TESObjectARMO *pSkin;
 };
-enum ENUM_FORM_ID { kNONE = 0, kALCH = 0x2b };
+enum ENUM_FORM_ID { kNONE = 0, WEAP_ID = 0x2b };
 enum RESET_3D_FLAGS { RESET_3D_MODEL = 1, RESET_3D_HEAD = 0x800 };
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM { LIMB_TORSO, LIMB_HEAD1 };
@@ -5585,7 +5585,7 @@ void TESNPC::InitParts(TESObjectREFR *apRef, const BipedAnimPtr &aspBipedAnim,
     aspBipedAnim->InitNaked(pRace, GetSkin(), GetSex());
   apRef->InitWorn(aspBipedAnim);
   if (apRef == TESObjectREFR_pPlayerRefr && !bDisableGearedUp_uValue_str)
-    apRef->InitFavorites(aspBipedAnim, kALCH);
+    apRef->InitFavorites(aspBipedAnim, WEAP_ID);
   if (pprocess && pprocess->Get3DUpdateFlag(RESET_3D_HEAD)) {
     ExtraDismemberedLimbs *plimbs = pactor->extraList->GetDismembermentExtra();
     if (plimbs && plimbs->GetDismemberedLimb(BGSBodyPartDefs::LIMB_HEAD1))
@@ -9574,7 +9574,7 @@ inline void DestroyArrayItem(CALCED_OBJECT& item) {
 }
 
 enum LeveledListAllBelowForce {
-    LEVELED_LIST_ALL_BELOW_FORCE_NONE
+    DEFAULT
 };
 
 class TESLeveledList {
@@ -9674,7 +9674,7 @@ void ModForcedInventory(TESNPC::InstanceData& arData, const BGSMod::Property::Mo
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
                     const uint16_t level = pPlayer_2->GetLevel();
                     static_cast<TESLevItem*>(form)->CalculateCurrentFormList(
-                        level, 1, calcobjA, LEVELED_LIST_ALL_BELOW_FORCE_NONE, true, nullptr, nullptr);
+                        level, 1, calcobjA, DEFAULT, true, nullptr, nullptr);
                     for (const auto& calced : calcobjA) {
                         arData.pForcedInventory->Add(calced.pForm);
                     }

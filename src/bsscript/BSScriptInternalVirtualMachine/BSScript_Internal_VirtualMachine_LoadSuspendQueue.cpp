@@ -37,7 +37,7 @@ namespace BSStorageDefs
 {
     enum ErrorCode
     {
-        kSuccess = 0
+        NONE = 0
     };
 }
 
@@ -59,7 +59,7 @@ public:
     {
         __declspec(align(8)) unsigned char ucbytes[sizeof(T)];
         BSStorageDefs::ErrorCode eResult = Read(sizeof(T), ucbytes);
-        if (eResult == BSStorageDefs::kSuccess)
+        if (eResult == BSStorageDefs::NONE)
             memcpy(&arkValue, ucbytes, sizeof(T));
         return eResult;
     }
@@ -529,10 +529,10 @@ namespace BSScript
         bool SuspendedStack::ReadStack(const BSStorage& akStorage, const IVMSaveLoadInterface& akSaveLoad, IVirtualMachine& akVM, bool& arbValid)
         {
             unsigned int uiStackID = 0;
-            bool bResult = akStorage.Read(uiStackID) == BSStorageDefs::kSuccess;
+            bool bResult = akStorage.Read(uiStackID) == BSStorageDefs::NONE;
             arbValid = akSaveLoad.GetStackByID(uiStackID, spStack) && spStack.pPtr && arbValid;
             bool bHasQuery = false;
-            bResult = bResult && akStorage.Read(bHasQuery) == BSStorageDefs::kSuccess;
+            bResult = bResult && akStorage.Read(bHasQuery) == BSStorageDefs::NONE;
             if (bResult && bHasQuery)
                 bResult = IFuncCallQuery::ReadQuery(akStorage, akSaveLoad, akVM, arbValid, spFuncCallQuery);
             else
@@ -584,7 +584,7 @@ namespace BSScript
         {
             MemoryContextScope kContext(0x12);
             unsigned int uiCount = 0;
-            bool bResult = akStorage.Read(uiCount) == BSStorageDefs::kSuccess;
+            bool bResult = akStorage.Read(uiCount) == BSStorageDefs::NONE;
             SuspendedStack ksuspendedStack;
             BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32> kinvalidStacks;
             for (unsigned int i = 0; i < uiCount && bResult; ++i)

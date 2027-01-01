@@ -82,7 +82,7 @@ namespace Scaleform
                 enum ErrorID
                 {
                     eNullArgumentError = 2007,
-                    eInvalidBitmapData = 2015
+                    eArgumentError = 2015
                 };
 
                 class Error
@@ -159,7 +159,7 @@ namespace Scaleform
                         }
                         Render::DrawableImage* image = getDrawableImageFromBitmapData(this);
                         if (!image)
-                            return GetVM().ThrowArgumentError(VM::Error(VM::eInvalidBitmapData, GetVM()));
+                            return GetVM().ThrowArgumentError(VM::Error(VM::eArgumentError, GetVM()));
                         image->FillRect(Render::Rect<long>((long)rect->x, (long)rect->y, (long)(rect->x + rect->width), (long)(rect->y + rect->height)), color);
                     }
                 }

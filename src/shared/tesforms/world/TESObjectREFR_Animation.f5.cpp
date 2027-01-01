@@ -8,6 +8,7 @@
 #include <string.h>
 #include "types/NiTextKey.h"
 #include "types/NiControllerManager.h"
+#include "types/NiControllerSequence.h"
 
 // @f4 0x140431d00  shared/tesforms/world/TESObjectREFR_Animation.cpp:302
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -35,7 +36,6 @@ class NiTimeController
 public:
     enum CycleType
     {
-        CYCLE_NONE = 0,
         CYCLE_LOOP = 1,
         CYCLE_REVERSE = 2,
         CYCLE_CLAMP = 3
@@ -48,8 +48,7 @@ class NiControllerSequence
 public:
     enum AnimState
     {
-        INACTIVE = 0,
-        ACTIVE = 1
+        INACTIVE = 0
     };
 
     unsigned char pad_0000[0x38];
@@ -337,7 +336,7 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
     bool bDone = false;
     bool bReverse = false;
 
-    if (apSeq != nullptr && apSeq->m_eState == NiControllerSequence::ACTIVE)
+    if (apSeq != nullptr && apSeq->m_eState == ::NiControllerSequence::ANIMATING)
     {
         NiAVObject* pkObject = apRef != nullptr ? apRef->Get3D() : nullptr;
         float fStartTime = apSeq->m_fStartTime;
@@ -419,7 +418,7 @@ bool PlaySequenceSounds(NiControllerSequence* apSeq, TESObjectREFR* apRef)
             }
         }
 
-        if (apSeq->m_eCycleType != NiTimeController::CYCLE_NONE)
+        if (apSeq->m_eCycleType != ::NiTimeController::LOOP)
         {
             bDone = true;
             if (fInvalidTime == apSeq->m_fOffset)

@@ -19,7 +19,7 @@ inline const BSFixedString& BSFixedString::QEmptyString() {
     return BSShaderDataEmptyPath();
 }
 namespace BSStorageDefs {
-enum ErrorCode { kSuccess };
+enum ErrorCode { NONE };
 enum SeekMode { kBeginning, kCurrent, kEnd };
 }
 class BSStorage {
@@ -34,7 +34,7 @@ public:
     BSStorageDefs::ErrorCode Read(T& arkValue) const {
         __declspec(align(8)) unsigned char ucbytes[sizeof(T)];
         BSStorageDefs::ErrorCode eError = Read(sizeof(T), ucbytes);
-        if (eError == BSStorageDefs::kSuccess) {
+        if (eError == BSStorageDefs::NONE) {
             arkValue = *reinterpret_cast<T*>(ucbytes);
         }
         return eError;
@@ -365,11 +365,11 @@ inline const void* DuplicateRecord<BSScript::UnlinkedTypes::StructOrderInfo>::Vt
 bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& arUnlinkedClass,
                                                       const BSFixedString& asObjectName) {
     using namespace UnlinkedTypes;
-    using BSStorageDefs::kSuccess;
+    using BSStorageDefs::NONE;
     bool success = true;
     uint8_t present = 0;
     uint8_t byte;
-    if (pScriptStore->Read(byte) == kSuccess) {
+    if (pScriptStore->Read(byte) == NONE) {
         present = byte;
     } else {
         arUnlinkedClass.bHasDebugInfo = false;
@@ -384,7 +384,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
     if (success && present) {
       {
           int64_t timestamp;
-          if (pScriptStore->Read(timestamp) == kSuccess) {
+          if (pScriptStore->Read(timestamp) == NONE) {
               debug.SourceModificationTime = timestamp;
           } else {
               rErrorHandler.PostError("Error reading debug source modification time from store.",
@@ -395,7 +395,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
       uint16_t functionCount = 0;
       uint16_t word;
       if (success) {
-          if (pScriptStore->Read(word) == kSuccess)
+          if (pScriptStore->Read(word) == NONE)
               functionCount = word;
           else {
               rErrorHandler.PostError("Error reading debug function count from store.",
@@ -431,7 +431,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
                                           ErrorLogger::kFatal);
           }
           if (success) {
-              success = pScriptStore->Read(byte) == kSuccess && byte < FunctionDebugInfo::kTotal;
+              success = pScriptStore->Read(byte) == NONE && byte < FunctionDebugInfo::kTotal;
               if (success)
                   newFunc.eType = static_cast<FunctionDebugInfo::Type>(byte);
               else
@@ -440,7 +440,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           }
           uint16_t instructionCount = 0;
           if (success) {
-              if ((pScriptStore->Read(word)) == kSuccess)
+              if ((pScriptStore->Read(word)) == NONE)
                   instructionCount = word;
               else {
                   rErrorHandler.PostError("Error reading debug function instruction count from store.",
@@ -454,7 +454,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
           for (unsigned int i = 0; success && i < instructionCount; i += 1) {
               uint16_t lineNumber = 0;
               uint16_t line;
-              if (pScriptStore->Read(line) == kSuccess)
+              if (pScriptStore->Read(line) == NONE)
                   lineNumber = line;
               else {
                   rErrorHandler.PostLiteral("Error reading debug instruction line number from store.",
@@ -472,7 +472,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
       }
       if (success && !VersionOlderThan(3, 4)) {
           uint16_t groupCount = 0;
-          if (pScriptStore->Read(word) == kSuccess)
+          if (pScriptStore->Read(word) == NONE)
               groupCount = word;
           else {
               rErrorHandler.PostError("Error reading property group count from store.",
@@ -510,7 +510,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               }
               if (success) {
                   uint32_t flags;
-                  if (pScriptStore->Read(flags) == kSuccess)
+                  if (pScriptStore->Read(flags) == NONE)
                       newGroupInfo.uiUserFlags = flags;
                   else {
                       rErrorHandler.PostLiteral("Error reading property group user-flags from store.",
@@ -521,7 +521,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               uint16_t propertyCount = 0;
               uint16_t propertyWord;
               if (success) {
-                  if (pScriptStore->Read(propertyWord) == kSuccess)
+                  if (pScriptStore->Read(propertyWord) == NONE)
                       propertyCount = propertyWord;
                   else {
                       rErrorHandler.PostLiteral("Error reading property group property count from store.",
@@ -565,7 +565,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
       }
       if (success && !VersionOlderThan(3, 7)) {
           uint16_t structCount = 0;
-          if (pScriptStore->Read(structCount) != kSuccess) {
+          if (pScriptStore->Read(structCount) != NONE) {
               rErrorHandler.PostLiteral("Error reading struct order count from store.", pScriptStore->GetName(),
                                         ErrorLogger::kFatal);
               success = false;
@@ -594,7 +594,7 @@ bool BSScript::CompiledScriptLoader::ReadDebuggingInfo(UnlinkedTypes::Object& ar
               }
               uint16_t variableCount = 0;
               if (success) {
-                  if (pScriptStore->Read(variableCount) != kSuccess) {
+                  if (pScriptStore->Read(variableCount) != NONE) {
                       rErrorHandler.PostLiteral("Error reading struct order var count from store.",
                                                 pScriptStore->GetName(), ErrorLogger::kFatal);
                       success = false;

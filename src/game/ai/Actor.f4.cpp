@@ -84,6 +84,7 @@
 #include "enums/WEAPON_CULL_TYPE.h"
 #include "enums/WEAPON_TYPE.h"
 #include "types/ActionInput.h"
+#include "types/MovementMessageFreezeDirection.h"
 
 // @f4 0x140d6ddb0  game/ai/Actor.cpp:1262
 namespace ns_WeaponHandlerHelper_WeaponSheatheHandler {
@@ -4626,7 +4627,7 @@ void AIProcess_SetLastGreeting(AIProcess* process, TESTopicInfo* info);
 void AIProcess_SetGreetingTimer(AIProcess* process, float seconds);
 bool BGSScene_QPlayerDialogueScene(const BGSScene* scene);
 
-enum ACTOR_ACTION_TYPE { kGreeting = 2 };
+enum ACTOR_ACTION_TYPE { ACTOR_ACTION_PLAYER_DIALOGUE = 2 };
 
 class BGSScene {
     uint8_t sceneData[0x28];
@@ -4753,7 +4754,7 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
                     proximityGreeting = !abActivated;
                 BGSScene* activeScene = GetCurrentScene();
                 if (activeScene && apTopicInfo->GetScene() && apTopicInfo->GetScene()->InterruptsOnGreeting())
-                    activeScene->EvaluateOutsideActorAction(this, kGreeting, false);
+                    activeScene->EvaluateOutsideActorAction(this, ACTOR_ACTION_PLAYER_DIALOGUE, false);
 
                 if (proximityGreeting) {
                     const ResolvedReference pickedReference(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef().GetNativeHandle());
@@ -7221,8 +7222,8 @@ public:
 
 enum PTYPE { PTYPE_GUARD_WARN = 0xe, PTYPE_ALARM = 0x12 };
 enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };
-enum PACK_INTERRUPT_TARGET { PACK_INTERRUPT_TARGET_TARGET = 2, PACK_INTERRUPT_TARGET_ACTOR = 3 };
-enum PACK_INTERRUPT_LOCATION { PACK_INTERRUPT_LOCATION_TARGET = 2, PACK_INTERRUPT_LOCATION_ACTOR = 3 };
+enum PACK_INTERRUPT_TARGET { PIT_GUARDWARN_GUARDEDREF = 2, PIT_GUARDWARN_TRESPASSERREF = 3 };
+enum PACK_INTERRUPT_LOCATION { PIL_GUARDWARN_GUARDEDREF = 2, PIL_GUARDWARN_TRESPASSERREF = 3 };
 
 class PackageTarget {
 public:
@@ -7587,9 +7588,9 @@ void Actor::InitiateImmediateWarningGuardPackage(BSPointerHandle<Actor> ahActorT
         pCurrentProcess->SetCurrentPackage(pOverride, this);
         if (pOverride->ePackType == PTYPE_ALARM && pCurrentProcess->CurrentPackage.pData) {
             BGSPackageDataList& list = pCurrentProcess->CurrentPackage.pData->DataList;
-            list.RemapInterruptData(PACK_INTERRUPT_TARGET_ACTOR, PACK_INTERRUPT_LOCATION_ACTOR, ahActorToWarn);
+            list.RemapInterruptData(PIT_GUARDWARN_TRESPASSERREF, PIL_GUARDWARN_TRESPASSERREF, ahActorToWarn);
             NiPointer<TESObjectREFR> sptarget = GetRefSmartPointer(ahOptionalTargetRef);
-            list.RemapInterruptData(PACK_INTERRUPT_TARGET_TARGET, PACK_INTERRUPT_LOCATION_TARGET, sptarget ? ahOptionalTargetRef : GetHandle());
+            list.RemapInterruptData(PIT_GUARDWARN_GUARDEDREF, PIL_GUARDWARN_GUARDEDREF, sptarget ? ahOptionalTargetRef : GetHandle());
         }
         return;
     }
@@ -7856,7 +7857,7 @@ class TESIdleForm;
 
 enum PTYPE { PTYPE_BUMP_REACTION = 0x20 };
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_BUMP = 0x6c };
+enum DIALOGUE_SUBTYPE { DST_MISC_ACTOR_COLLIDE_WITH_ACTOR = 0x6c };
 enum PACK_TARG_TYPE { PACK_TARG_REFERENCE = 0 };
 enum DEFAULT_OBJECT { DEFAULT_OBJECT_BUMP_IDLE = 0x51 };
 enum PLAYER_ACTION { PLAYER_ACTION_NONE = 0 };
@@ -8254,9 +8255,9 @@ void Actor::InitiateBumpReactionPackage(TESObjectREFR* apRef, bool abBigBump, bo
                 pCurrentProcess->SetPickNewIdle(true);
                 pCurrentProcess->SetupSpecialIdle(*this, DEFAULT_OBJECT_BUMP_IDLE, 0, true, 0);
             }
-            if (!abWorkBench && BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_BUMP, this, apRef, 0, 0, 0)) {
+            if (!abWorkBench && BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_ACTOR_COLLIDE_WITH_ACTOR, this, apRef, 0, 0, 0)) {
                 StopCurrentDialogue(false);
-                pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_BUMP, apRef, 0, false, false, false, false);
+                pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DST_MISC_ACTOR_COLLIDE_WITH_ACTOR, apRef, 0, false, false, false, false);
             }
             pCurrentProcess->SetPlayerActionReactionType(PLAYER_ACTION_NONE);
         }
@@ -8304,7 +8305,7 @@ class BGSDialogueBranch;
 
 enum PTYPE { PTYPE_MOVEMENT_BLOCKED = 0x24, PTYPE_COMMAND = 0x18 };
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 4 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_MOVEMENT_BLOCKED = 0x18 };
+enum DIALOGUE_SUBTYPE { DST_FAVOR_PATHING_REJECT = 0x18 };
 enum COMMAND_TYPE { COMMAND_TYPE_NONE = 0 };
 
 class TESPackage
@@ -8640,7 +8641,7 @@ void Actor::InitiateMovementBlockedPackage()
     if (pPlayer_2->GetActorDoingPlayerCommand() == this && currentProcess->QCommandType() && currentProcess->GetCommandPackage() && currentProcess->AIProcess_GetTarget() != hPlayer_2)
     {
         StopCurrentDialogue(false);
-        currentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_MOVEMENT_BLOCKED, pPlayer_2, 0, false, false, true, false);
+        currentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DST_FAVOR_PATHING_REJECT, pPlayer_2, 0, false, false, true, false);
         currentProcess->SetCommandType(COMMAND_TYPE_NONE);
         EvaluatePackage(false, false);
     }
@@ -29771,8 +29772,6 @@ public:
     enum FreezeMessageType
     {
         kFreeze = 0,         // names are guesses
-        kTypeTwo = 2,
-        kTypeFour = 4,
         kNone = -1
     };
 
@@ -29900,7 +29899,7 @@ BSContainer::ForEachResult Actor::OnFreezeDirection(const MovementMessageFreezeD
     }
 
     // default objects 95, 94 and 53 are the freeze, blend and directional actions (names are guesses)
-    if (arFreezeDirectionMessage.eFreeze == MovementMessageFreezeDirection::kTypeTwo)
+    if (arFreezeDirectionMessage.eFreeze == ::MovementMessageFreezeDirection::MMFD_MOVESTOP)
     {
         BGSDefaultObjectManager& rDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
         TESActionData actionData(ActionInput::ACTIONPRIORITY(2), this, static_cast<BGSAction*>(rDefaults.objects[95]), 0, 0.0f);
@@ -29908,13 +29907,13 @@ BSContainer::ForEachResult Actor::OnFreezeDirection(const MovementMessageFreezeD
         if (pCurrentProcess)
             pCurrentProcess->FreezeGraphLocomotionEvents(false);
     }
-    else if (arFreezeDirectionMessage.eFreeze == MovementMessageFreezeDirection::kTypeFour)
+    else if (arFreezeDirectionMessage.eFreeze == ::MovementMessageFreezeDirection::MMFD_MOVESTART)
     {
         BGSDefaultObjectManager& rDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
         TESActionData actionData(ActionInput::ACTIONPRIORITY(2), this, static_cast<BGSAction*>(rDefaults.objects[94]), 0, 0.0f);
         actionData.DoIt();
     }
-    else if (arFreezeDirectionMessage.eFreeze != MovementMessageFreezeDirection::kNone)
+    else if (arFreezeDirectionMessage.eFreeze != ::MovementMessageFreezeDirection::MMFD_INVALID)
     {
         BGSDefaultObjectManager& rDefaults = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
         TESActionData actionData(ActionInput::ACTIONPRIORITY(2), this, static_cast<BGSAction*>(rDefaults.objects[53]), 0, 0.0f);
@@ -30284,7 +30283,7 @@ void Actor::FindHorsetoRideOnLoad()
         }
     }
 
-    Actor* pHorse = sphorse->cFormType == FORM_TYPE_ACTOR ? static_cast<Actor*>(sphorse.m_pObject) : 0;
+    Actor* pHorse = sphorse->cFormType == ACHR_ID ? static_cast<Actor*>(sphorse.m_pObject) : 0;
     if (pHorse && IsMountable(pHorse, true))
     {
         BSTSmartPointer<RefrInteraction> spinteraction;

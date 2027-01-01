@@ -38,6 +38,7 @@
 #include "types/IUIMessageData.h"
 #include "types/BSUIMessageData.h"
 #include "Scaleform_GFx_Value.h"
+#include "enums/UI_MESSAGE_TYPE.h"
 
 // @f4 0x14126f6c0  game/interface/menus/FavoritesMenu.cpp:91
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -2153,8 +2154,7 @@ enum UI_MESSAGE_TYPE {
     UI_MESSAGE_UPDATE = 0,
     UI_MESSAGE_SHOW = 1,
     UI_MESSAGE_RESET = 2,
-    UI_MESSAGE_HIDE = 3,
-    UI_MESSAGE_USER_EVENT = 7
+    UI_MESSAGE_HIDE = 3
 };
 
 // How a menu handled a message.  src: PC_PDB_2019 UI_MESSAGE_RESULTS
@@ -2278,7 +2278,7 @@ UI_MESSAGE_RESULTS FavoritesMenu::ProcessMessage(UIMessage& arMessage)
     case UI_MESSAGE_HIDE:
         UIUtils::PlayMenuSound("UIPipBoyFavoriteMenuDown");
         break;
-    case UI_MESSAGE_USER_EVENT:
+    case UIMT_INVENTORY_UPDATE:
         if (arMessage.QData() && static_cast<Unknown_EventData*>(arMessage.QData())->uiEventID == hPlayer_2) {
             PopulateFavorites();
         }

@@ -12,6 +12,7 @@
 #include "types/BSNavmesh.h"
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/BSPathingSpace.h"
+#include "enums/CREATE_ASTARNODE_RESULT.h"
 
 // @f4 0x1424fc480  bspathfinding/BSNavmeshInfoSearch.cpp:289
 namespace ns_BSNavmeshInfoSearch_Pathfind {
@@ -149,7 +150,7 @@ public:
         case NodeCreated:
             node->fHeuristic = heuristic;
             SearchQueue.AddNode(node);
-        case CostImproved:
+        case ASTAR_MUST_SET_LINKDATA:
             return node;
         case CostUnchanged:
             return 0;

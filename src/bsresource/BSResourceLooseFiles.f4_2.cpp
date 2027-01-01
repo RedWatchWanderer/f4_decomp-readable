@@ -10,13 +10,13 @@ namespace ns_BSResource_LooseFileStreamBase_OpenFile {
 class BSSystemFile {
 public:
     enum AccessMode {
-        ACCESS_READ = 0,
-        ACCESS_WRITE = 1
+        AM_RDONLY = 0,
+        AM_RDWR = 1
     };
 
     enum OpenMode {
-        OPEN_EXISTING = 0,
-        CREATE_ALWAYS = 1
+        OM_NONE = 0,
+        OM_APPEND = 1
     };
 
     enum ErrorCode {
@@ -82,11 +82,11 @@ BSSystemFile::ErrorCode LooseFileStreamBase::OpenFile(bool abWriteable, bool abA
     }
 
     if (abWriteable) {
-        file = BSSystemFile(path, BSSystemFile::ACCESS_WRITE, BSSystemFile::CREATE_ALWAYS, abAsync, 0, false);
+        file = BSSystemFile(path, BSSystemFile::AM_RDWR, BSSystemFile::OM_APPEND, abAsync, 0, false);
         streamerId = BSSystemFileStreamer::ID();
     } else {
         bool bstreamerEnabled = BSSystemFileStreamer::QEnabled();
-        file = BSSystemFile(path, BSSystemFile::ACCESS_READ, BSSystemFile::OPEN_EXISTING, bstreamerEnabled | abAsync, 0, bstreamerEnabled);
+        file = BSSystemFile(path, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, bstreamerEnabled | abAsync, 0, bstreamerEnabled);
         if (file.error == 0) {
             BSSystemFileStreamer::GetIDForPath(streamerId, path);
         }

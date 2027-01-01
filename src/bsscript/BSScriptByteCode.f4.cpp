@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include <string.h>
+#include "enums/BSScript_ByteCode_Argument_Type.h"
 
 // @f4 0x142789120  bsscript/BSScriptByteCode.cpp:314
 namespace ns_BSScript_ByteCode_Argument_ReadBitStream {
@@ -188,7 +189,7 @@ namespace BSScript
             }
             ~Argument()
             {
-                if (kType == kIdentifier || kType == kString || kType == kStackSelf)
+                if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == kString || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
                     reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
             }
 

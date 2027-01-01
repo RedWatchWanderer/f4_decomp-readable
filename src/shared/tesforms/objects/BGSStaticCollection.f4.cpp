@@ -33,6 +33,7 @@
 #include "types/ScrapHeap.h"
 #include "types/hkLocalFrame.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 
 // @f4 0x1402fce40  shared/tesforms/objects/BGSStaticCollection.cpp:264
 namespace ns_BGSStaticCollection_InitItemImpl {
@@ -1283,8 +1284,7 @@ namespace BSResource {
 
     struct EntryDBBaseUtil {
         enum RequestAction {
-            kAction_None = 0,
-            kAction_Create = 1
+            kAction_None = 0
         };
 
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
@@ -1346,7 +1346,7 @@ bool BSResource_EntryDB_BSModelDB_DBTraits_DemandUserCreate_lambda_fc72efbd(
     bool bResult = false;
     if (arHandle.pEntry) {
         if (BSResource::EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) ==
-            BSResource::EntryDBBaseUtil::kAction_Create) {
+            ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
             NiPointer<NiNode> spObject;
             arCreate(spObject);
             arHandle.pEntry->data = spObject;

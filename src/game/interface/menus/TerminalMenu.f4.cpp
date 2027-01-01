@@ -1599,7 +1599,7 @@ public:
         kModeCount = 8
     };
 
-    enum Element { kHeader = 0, kWelcome = 1, kBody = 2 };
+    enum Element { kHeader = 0, kWelcome = 1, TME_DISPLAY_TEXT = 2 };
 
     void SetMode(Mode nextMode);
     unsigned int GetSelectedIndex() const;
@@ -1746,7 +1746,7 @@ void TerminalMenu::SetMode(Mode nextMode)
                 UIUtils::PlayMenuSound("UITerminalHolotapeProgramLoad");
                 SetElementVisibility(kHeader, false);
                 SetElementVisibility(kWelcome, false);
-                SetElementVisibility(kBody, false);
+                SetElementVisibility(TME_DISPLAY_TEXT, false);
                 ActivateList(false);
                 SetResponseText(sPleaseWaitHolotape_uValue_str, skipProgramLoadDelay ? 0 : 2000);
                 TESObjectREFR* tapeRef = hcurrentHolotapeOriginalRef.Acquire();

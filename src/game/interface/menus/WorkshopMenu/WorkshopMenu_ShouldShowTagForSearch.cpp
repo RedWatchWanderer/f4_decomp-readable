@@ -150,7 +150,7 @@ unsigned int WorkshopMenu::ShouldShowTagForSearch()
                 if (form->IsBoundObject())
                     availableCount = TESObjectREFR_GetInventoryObjectCount(sharedContainer,
                                                   reinterpret_cast<TESBoundObject*>(form));
-                if (form->cFormType == kComponentFormType)
+                if (form->cFormType == CMPO_ID)
                     availableCount += TESObjectREFR_GetComponentItemCount(sharedContainer,
                                                    reinterpret_cast<BGSComponent*>(form), true);
             }

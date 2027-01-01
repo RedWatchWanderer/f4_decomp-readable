@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include <stddef.h>
 #include "types/BSShaderData.h"
+#include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 
 // @f4 0x141c9c950  bsmain/BSMaterialDB.cpp:46
 namespace ns_BSMaterialDB_DBTraits_Create {
@@ -559,8 +560,7 @@ public:
 class EntryDBBaseUtil {
 public:
     enum TryFailAction {
-        kAction0 = 0,
-        kAction1 = 1
+        kAction0 = 0
     };
     static TryFailAction TryFailEntryAction(EntryBase* pEntry);
 };
@@ -593,7 +593,7 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BSMaterialDB::DBTraits, B
     typedef EntryDBTraits<BSMaterialDB::DBTraits, EntryDB<BSMaterialDB::DBTraits>>::CArgs ArgsT;
     ArgsT cargs;
     while (EntryT* pentry = streamer.PopBestRequest(cargs)) {
-        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == EntryDBBaseUtil::kAction1) {
+        if (EntryDBBaseUtil::TryFailEntryAction(pentry) == ::BSResource::EntryDBBaseUtil_TryFailAction::TFA_RELEASE) {
             loadQueue.Push(pentry);
         }
     }

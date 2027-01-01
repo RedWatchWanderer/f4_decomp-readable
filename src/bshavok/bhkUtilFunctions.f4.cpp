@@ -1647,7 +1647,7 @@ public:
     {
         kRead = 0,
         kWrite = 1,
-        kNone = 2
+        Empty = 2
     };
 
     bhkAutoWorldMark(hknpBSWorld* apWorld, MarkType aeMark) : pWorld(apWorld), eMark(aeMark)
@@ -1660,7 +1660,7 @@ public:
         else
         {
             pWorld = 0;
-            eMark = kNone;
+            eMark = Empty;
         }
     }
 
@@ -1678,12 +1678,12 @@ public:
             {
                 Unmark();
                 pWorld = 0;
-                eMark = kNone;
+                eMark = Empty;
             }
             pWorld = arRhs.pWorld;
             eMark = arRhs.eMark;
             arRhs.pWorld = 0;
-            arRhs.eMark = kNone;
+            arRhs.eMark = Empty;
         }
         return *this;
     }

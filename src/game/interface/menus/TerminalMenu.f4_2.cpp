@@ -38,6 +38,7 @@
 #include "types/BGSStoryEventManager.h"
 #include "enums/BSResource.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "enums/LOCK_LEVEL.h"
 
 // @f4 0x140bc94d0  game/interface/menus/TerminalMenu.cpp:2141
 #pragma push_macro("SF_INLINE")
@@ -260,7 +261,7 @@ namespace ns_TerminalMenu_UpdateBackButtonText {
 
 enum UI_MESSAGE_TYPE
 {
-    MESSAGE_TYPE_6 = 6
+    UIMT_USER_EVENT = 6
 };
 
 class BSFixedString
@@ -300,7 +301,7 @@ void TerminalMenu::UpdateBackButtonText()
         value = true;
 
     BSUIMessageData::SendUIStringBoolMessage(BSFixedString("TerminalMenuButtons"),
-                                             MESSAGE_TYPE_6,
+                                             UIMT_USER_EVENT,
                                              BSFixedString("SetExitButtonText"),
                                              value);
 }
@@ -2767,7 +2768,7 @@ public:
   void LockOutOfTerminal(ObjectRefHandle ahTerminal);
 };
 
-enum LOCK_LEVEL { LOCK_LEVEL_VERY_EASY = 0, LOCK_LEVEL_EASY = 1, LOCK_LEVEL_AVERAGE = 2, LOCK_LEVEL_HARD = 3 };
+enum LOCK_LEVEL { LOCK_LEVEL_VERY_EASY = 0, LOCK_LEVEL_HARD = 3 };
 enum DifficultyLevel { DIFFICULTY_VERY_EASY = 0, DIFFICULTY_EASY = 1, DIFFICULTY_NORMAL = 2, DIFFICULTY_HARD = 3, DIFFICULTY_VERY_HARD = 4 };
 
 class BGSTerminal {
@@ -2791,7 +2792,7 @@ unsigned int UnsignedInt(unsigned int aMax);
 
 class TerminalMenu {
 public:
-  enum Mode { MODE_HACKING_SUCCESS = 3 };
+  enum Mode { TMM_LIST = 3 };
   void SetResponseText(const char *apText, unsigned int auiHowLongMS);
   void PushResponseLog(const char *apText, bool abPushResponseText);
   void SetMode(Mode aeNewMode);
@@ -2938,10 +2939,10 @@ void HackingGame::MakeSelection() {
       case LOCK_LEVEL_VERY_EASY:
         edifficulty = DIFFICULTY_EASY;
         break;
-      case LOCK_LEVEL_EASY:
+      case LL_AVERAGE:
         edifficulty = DIFFICULTY_NORMAL;
         break;
-      case LOCK_LEVEL_AVERAGE:
+      case LL_HARD:
         edifficulty = DIFFICULTY_HARD;
         break;
       case LOCK_LEVEL_HARD:
@@ -2954,7 +2955,7 @@ void HackingGame::MakeSelection() {
       UIUtils::PlayMenuSound("UITerminalPasswordGood");
       TESObjectREFR_UnLock(TerminalMenuUtils_spTerminalRef);
       SetHighlight(-1, 0, -1, 0);
-      HackingGame_pmenu->SetMode(TerminalMenu::MODE_HACKING_SUCCESS);
+      HackingGame_pmenu->SetMode(TerminalMenu::TMM_LIST);
       BGSHackTerminal hackevent(TerminalMenuUtils_spTerminalRef, 1);
       BGSStoryEventManager_AddEvent(&BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSHackTerminal_uiIndex, &hackevent);
       TerminalHacked::NotifyOfTerminalHacked(TerminalMenuUtils_spTerminalRef->GetHandle());

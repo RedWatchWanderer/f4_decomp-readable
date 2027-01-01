@@ -1275,8 +1275,8 @@ struct RenderPass {
 };
 
 enum GEOMETRY_GROUP_ENUM {
-    GROUP_INVALID = -1,
-    GROUP_9 = 9
+    GG_NONE = -1,
+    GG_LOW_ANISO = 9
 };
 
 struct BSBatchRenderer {
@@ -1388,9 +1388,9 @@ bool BSShaderAccumulator::RegisterObject_OcclusionMap(
 
     for (RenderPass* pass = ppasslist->first; pass; pass = pass->next) {
         if (pass->group == 0xb)
-            BSBatchRenderer_RegisterPassGeometryGroup(&apAccumulator->BatchRenderer, pass, GROUP_9, false);
+            BSBatchRenderer_RegisterPassGeometryGroup(&apAccumulator->BatchRenderer, pass, GG_LOW_ANISO, false);
         else
-            BSBatchRenderer_RegisterPassGeometryGroup(&apAccumulator->BatchRenderer, pass, GROUP_INVALID, false);
+            BSBatchRenderer_RegisterPassGeometryGroup(&apAccumulator->BatchRenderer, pass, GG_NONE, false);
     }
 
     return true;

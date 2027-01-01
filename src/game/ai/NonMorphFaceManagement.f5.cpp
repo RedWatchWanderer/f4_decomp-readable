@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include <new>
+#include "enums/BSFaceGenAnimationUtils_UpdateFromLipResult.h"
 
 // @f4 0x1409c4630  game/ai/NonMorphFaceManagement.cpp:248
 namespace ns_NonMorphFaceManagement_Update {
@@ -155,7 +156,7 @@ namespace NonMorphFaceManagement
             UpdateChannelsFromLipFile update(data->lip, data->sound, data->channels,
                 data->channelCount, data->time);
             FaceEmotionalIdles::InstanceData unusedEmotional;
-            bool changed = UpdateChannelsFromLip(update, afDeltaTime, unusedEmotional) == kUpdated;
+            bool changed = UpdateChannelsFromLip(update, afDeltaTime, unusedEmotional) == ::BSFaceGenAnimationUtils::ChannelsChanged;
             if (!changed)
             {
                 for (unsigned i = 0; i < data->channelCount; ++i)

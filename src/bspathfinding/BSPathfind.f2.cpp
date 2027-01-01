@@ -1146,7 +1146,7 @@ struct AngleSinCos
 // src: PC_PDB_2019 (layout)
 enum ANGLE_DIRECTION
 {
-    ANGLE_DIRECTION_INCREASING = 0,
+    AD_CCW = 0,
     ANGLE_DIRECTION_DECREASING = 1
 };
 
@@ -1163,8 +1163,8 @@ struct AngleSinCosArc
 // src: PC_PDB_2019 0x14249c1c0
 bool AngleSinCosArc::WithinRange(const AngleSinCos& arAngle) const
 {
-    const AngleSinCos& ccwStart = Dir == ANGLE_DIRECTION_INCREASING ? Start : End;
-    const AngleSinCos& ccwEnd = Dir == ANGLE_DIRECTION_INCREASING ? End : Start;
+    const AngleSinCos& ccwStart = Dir == AD_CCW ? Start : End;
+    const AngleSinCos& ccwEnd = Dir == AD_CCW ? End : Start;
     const AngleSinCos Delta = ccwEnd - ccwStart;
     const AngleSinCos relativeAngle = arAngle - ccwStart;
     const int iAngleQuadrant = relativeAngle.GetQuadrant();

@@ -26,6 +26,8 @@
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "enums/BSScript_ByteCode_Argument_Type.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14276e230  bsscript/BSScriptInternalCodeTasklet.cpp:76
 namespace ns_BSScript_Internal_CodeTasklet_ctor {
@@ -210,7 +212,7 @@ namespace BSScript
         bool CodeTasklet::LoadTasklet(const BSStorage& akStorage, IVirtualMachine&)
         {
             unsigned char ucresume = 0;
-            bool bretVal = akStorage.Read(ucresume) == BSStorageDefs::kSuccess && ucresume < kStateCount;
+            bool bretVal = akStorage.Read(ucresume) == ::BSStorageDefs::NONE && ucresume < kStateCount;
             state = static_cast<State>(ucresume);
             return bretVal;
         }
@@ -1102,7 +1104,7 @@ public:
 
     void Destroy()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -1386,7 +1388,7 @@ public:
 
     void Destroy()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 
@@ -1549,8 +1551,7 @@ public:
     Float,
     Boolean,
     Local,
-    Member,
-    Property
+    Member
   };
   Type kType;
   __declspec(align(4)) unsigned char cValBuffer[8];
@@ -1561,7 +1562,7 @@ public:
     ::new (cValBuffer) int(0);
   }
   ~Argument() {
-    if (kType == Identifier || kType == String || kType == Property)
+    if (kType == ::BSScript::ByteCode::Argument_Type::Var || kType == String || kType == ::BSScript::ByteCode::Argument_Type::TypeName)
       BSFixedString_dtor(reinterpret_cast<BSFixedString __unaligned *>(cValBuffer));
   }
 };

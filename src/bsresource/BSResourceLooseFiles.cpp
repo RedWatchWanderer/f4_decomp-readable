@@ -2790,7 +2790,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoRead(void* apBuffer, uint64
         unsigned int invalidID = BSSystemFileStreamer::ID().value;
         result = kSuccess;
         if (streamID != invalidID && BSSystemFileStreamer::ReadAt(&file, id, apBuffer, auiBytes, uiPosition,
-                auiRead, 0, true, 0) == BSSystemFile::kSuccess) {
+                auiRead, 0, true, 0) == ::BSSystemFile::EC_NONE) {
             auiRead = auiRead < auiBytes ? auiRead : auiBytes;
         } else {
             BSSystemFile::ErrorCode error = file.DoRead(apBuffer, auiBytes, auiRead);
@@ -2889,7 +2889,7 @@ BSResource::ErrorCode BSResource::LooseFileStream::DoReadAt(void* apBuffer, uint
         unsigned int invalidID = BSSystemFileStreamer::ID().uiID;
         result = kSuccess;
         if (streamID == invalidID || BSSystemFileStreamer::ReadAt(&file, id, apBuffer,
-                auiBytes, auiPos, auiRead, 0, true, 0) != BSSystemFile::kSuccess) {
+                auiBytes, auiPos, auiRead, 0, true, 0) != ::BSSystemFile::EC_NONE) {
             BSSystemFile::ErrorCode error = file.DoReadAt(apBuffer, auiBytes, auiPos, auiRead);
             file.uiFlags = (file.uiFlags & 0x80000000u) | error;
             error = static_cast<BSSystemFile::ErrorCode>(file.uiFlags & 0x3fffffffu);

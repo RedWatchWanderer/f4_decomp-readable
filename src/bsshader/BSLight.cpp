@@ -2715,7 +2715,7 @@ extern NiColorA NiColorA_WHITE;
 
 class BSLight {
 public:
-    enum eShape { None, Screen, Sphere, Hemisphere, Custom, Box, Cone };
+    enum eShape { None, Screen, Sphere, Hemisphere, BSL_SHAPE_OVOID, Box, Cone };
     char transforms[0xa0];
     float fCenterAndHalfExtents[6];
     NiLight* spLight;
@@ -2762,7 +2762,7 @@ void BSLight::SetShape(eShape aShape, float afParamX, float afParamY, float afPa
         }
         bStencilVolume = true;
         break;
-    case Custom: break;
+    case BSL_SHAPE_OVOID: break;
     default:
         BSGeometry* previous = spGeometry;
         if (previous) {

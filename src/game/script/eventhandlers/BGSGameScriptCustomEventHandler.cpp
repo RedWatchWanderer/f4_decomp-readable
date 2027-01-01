@@ -34,6 +34,7 @@
 #include "enums/BSContainer.h"
 #include "BSScript_IVirtualMachine.h"
 #include "types/BSScript_IVMSaveLoadInterface.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x1413129c0  game/script/eventhandlers/BGSGameScriptCustomEventHandler.cpp:479
 namespace ns_GameScript_CustomEventHandler_ctor {
@@ -2292,7 +2293,7 @@ public:
     {
         if (bUseStreamBuffer && pStreamBuffer)
         {
-            if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
                 return false;
             StreamBuffer* pBuffer = pStreamBuffer;
             *(T*)pBuffer->pCurrent = aData;

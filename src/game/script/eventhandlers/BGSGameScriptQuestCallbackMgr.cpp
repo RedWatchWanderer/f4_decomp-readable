@@ -412,7 +412,7 @@ namespace GameScript
                 {
                     SaveItemsDoneFunctor kfunctor(arkStorage);
                     ItemsDone.ForEach(kfunctor);
-                    if (!kfunctor.bSuccess || arkStorage.Write(uiStage) != BSStorageDefs::kSuccess)
+                    if (!kfunctor.bSuccess || arkStorage.Write(uiStage) != ::BSStorageDefs::NONE)
                         return false;
                     return true;
                 }
@@ -514,7 +514,7 @@ namespace GameScript
             unsigned int uicount = 0;
             unsigned int uistageNum;
             bool bSuccess;
-            if (GameScript_LoadSuspendedScriptArray(akStorage, kScripts) && akStorage.Read(uicount) == BSStorageDefs::kSuccess)
+            if (GameScript_LoadSuspendedScriptArray(akStorage, kScripts) && akStorage.Read(uicount) == ::BSStorageDefs::NONE)
                 bSuccess = true;
             else
                 bSuccess = false;
@@ -529,7 +529,7 @@ namespace GameScript
                     kItemsDone.SetAt(uistageNum, uiKey, bItemDone);
             }
 
-            if (bSuccess && akStorage.Read(uiItemsLeft) == BSStorageDefs::kSuccess)
+            if (bSuccess && akStorage.Read(uiItemsLeft) == ::BSStorageDefs::NONE)
                 return true;
             return false;
         }

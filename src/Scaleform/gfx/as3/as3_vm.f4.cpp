@@ -137060,7 +137060,7 @@ void VM::exec_hasnext2(unsigned long object_reg, unsigned long index_reg) {
     }
     RegisterFile[indexSlot] = Value(next.Index);
     OpStack.Push(next.Index > 0);
-  } else if (v.GetKind() == Value::Ns) {
+  } else if (v.GetKind() == ::Scaleform::GFx::AS3::Value_KindType::kNamespace) {
     GlobalSlotIndex next(v.value.ns->GetNextPropIndex(ind));
     RegisterFile[indexSlot] = Value(next.Index);
     OpStack.Push(next.Index > 0);

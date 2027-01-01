@@ -844,8 +844,8 @@ namespace Rumble
 {
     enum RUMBLE_TYPE
     {
-        RUMBLE_TYPE_LIGHT = 0,
-        RUMBLE_TYPE_HEAVY = 1,
+        BIG_MOTOR = 0,
+        SMALL_MOTOR = 1,
         RUMBLE_TYPE_COUNT
     };
 
@@ -913,10 +913,10 @@ void TESShout::Rumble(VariationID aeVariation)
     fsmallMotorFrequency = (fsmallMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fsmallMotorFrequency) ? fsmallMotorFrequency : 0.0f);
 
     if (fbigMotorFrequency > 0.0f && fbigMotorDuration > 0.0f)
-        Rumble::AddDiscreteRumble(Rumble::RUMBLE_TYPE_LIGHT, fbigMotorFrequency, fbigMotorDuration);
+        Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, fbigMotorFrequency, fbigMotorDuration);
 
     if (fsmallMotorFrequency > 0.0f && fsmallMotorDuration > 0.0f)
-        Rumble::AddDiscreteRumble(Rumble::RUMBLE_TYPE_HEAVY, fsmallMotorFrequency, fsmallMotorDuration);
+        Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, fsmallMotorFrequency, fsmallMotorDuration);
 }
 }   // namespace ns_TESShout_Rumble
 

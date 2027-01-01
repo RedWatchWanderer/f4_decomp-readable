@@ -217,7 +217,7 @@ public:
 
 namespace DecalCaster
 {
-    enum CUSTOM_PICK { kDefault };
+    enum CUSTOM_PICK { CUSTOM_PICK_ACTORS };
     uint64_t GenerateDecalLayerCollisions(CUSTOM_PICK, bool);
 }
 
@@ -337,7 +337,7 @@ void TESObjectREFR::ApplyDecal()
                     if (!(S51_TESObjectREFR & 1))
                     {
                         S51_TESObjectREFR |= 1;
-                        customDecalLayerCollision_TESObjectREFR = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::kDefault, true);
+                        customDecalLayerCollision_TESObjectREFR = DecalCaster::GenerateDecalLayerCollisions(DecalCaster::CUSTOM_PICK_ACTORS, true);
                     }
 
                     CFilter filter = { 0x60000 };

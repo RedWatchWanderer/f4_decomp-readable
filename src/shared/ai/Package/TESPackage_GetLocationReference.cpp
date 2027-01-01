@@ -9,11 +9,11 @@ enum PACK_LOC_TYPE {
   nearCurrentLocation = 2,
   nearEditorLocation = 3,
   objectID = 4,
-  objectType = 5,
+  PLT_TYPE = 5,
   linkedReference = 6,
   referenceAlias = 8,
   locationAlias = 9,
-  nearSelf = 13,
+  PLT_EDITOR_CELL = 13,
   collectionAlias = 14
 };
 class PackageLocation {
@@ -139,12 +139,12 @@ TESObjectREFR *TESPackage::GetLocationReference(Actor *apActor) {
         result = apActor->GetLinkedRef(0);
       break;
     case nearEditorLocation:
-    case nearSelf:
+    case PLT_EDITOR_CELL:
       if (apActor)
         result = apActor;
       break;
     case objectID:
-    case objectType:
+    case PLT_TYPE:
       if (apActor && apActor->pCurrentProcess &&
           AIProcess_GetPackageThatIsRunning_2(apActor->pCurrentProcess) == this) {
         SmartPtr spref(

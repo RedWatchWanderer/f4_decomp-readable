@@ -8,6 +8,7 @@
 #include "shared/MemoryHeap.h"
 #include "types/Scaleform_GFx_Clipboard.h"
 #include "types/Scaleform_GFx_CharacterDef.h"
+#include "enums/Scaleform_GFx_ResourceHandle_HandleType.h"
 
 // @f4 0x1422f7150  Scaleform/kernel/sf_alg.h:564
 extern void Scaleform_Alg_LowerBoundSliced_Array_GFx_TextKeyMap_KeyMapEntry_2_ArrayDefaultPolicy_uint(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1914,7 +1915,7 @@ public:
 template <typename T>
 void ResourcePtr<T>::SetFromHandle(const ResourceHandle& src)
 {
-    if (src.HType == HT_None)
+    if (src.HType == ::Scaleform::GFx::ResourceHandle_HandleType::RH_Pointer)
     {
         if (src.pResource)
             src.pResource->AddRef();

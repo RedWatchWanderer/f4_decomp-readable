@@ -711,12 +711,12 @@ enum ACTOR_SOUND_HANDLE
 
 enum DIALOGUE_TYPE
 {
-    DIALOGUE_TYPE_7 = 7
+    DT_MISCELLANEOUS = 7
 };
 
 enum DIALOGUE_SUBTYPE
 {
-    DIALOGUE_SUBTYPE_75 = 0x75
+    DST_MISC_WAITING_PLAYER_INPUT = 0x75
 };
 
 namespace BSStringPool
@@ -1298,7 +1298,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                             }
                             else
                             {
-                                pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_7, DIALOGUE_SUBTYPE_75, pPlayer_2, 0, false, false, false, false);
+                                pCurrentProcess->ProcessGreet(this, DT_MISCELLANEOUS, DST_MISC_WAITING_PLAYER_INPUT, pPlayer_2, 0, false, false, false, false);
                                 pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->Initialize(this, false, 0, false);
                                 BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bShowhelpbutton = true;
@@ -1344,7 +1344,7 @@ bool Actor::UpdateInDialogue(DialogueResponse* apResponse, bool __formal)
                 if (pPlayerProcess->GetAwarePlayerTimer() < 0.0f)
                 {
                     if (pCurrentProcess)
-                        pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_7, DIALOGUE_SUBTYPE_75, pPlayer_2, 0, false, false, false, false);
+                        pCurrentProcess->ProcessGreet(this, DT_MISCELLANEOUS, DST_MISC_WAITING_PLAYER_INPUT, pPlayer_2, 0, false, false, false, false);
                     pPlayer_2->pCurrentProcess->SetAwarePlayerTimer(fAICommentWaitingForPlayerInput.Float());
                 }
             }
@@ -1576,7 +1576,7 @@ extern bool AIProcess_GetCommandState(const AIProcess* self);                   
 extern bool AIProcess_IsDoingCommand(const AIProcess* self);                                      // IsDoingCommand
 extern void AIProcess_SetDoingCommand(AIProcess* self, bool abLineFired);                          // SetPCapLineFired
 enum COMMAND_TYPE : int;
-enum DIALOGUE_TYPE { kCommand = 4 };
+enum DIALOGUE_TYPE { DT_FAVORS = 4 };
 enum DIALOGUE_SUBTYPE : int;
 extern bool AIProcess_ProcessGreet_DIALOGUE_TYPE(AIProcess* self, Actor* apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubtype, TESObjectREFR* apTarget,
                           BGSDialogueBranch* apBranch, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack); // ProcessGreet
@@ -1797,19 +1797,19 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                     if (command.ShouldRespond()) {
                         if (!AIProcess_GetCommandState(pcommanded->pCurrentProcess)) {
                             if (!IsInCombat())
-                                AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, kCommand, DIALOGUE_SUBTYPE(0x15), pPlayer_2, 0, false, false,
+                                AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x15), pPlayer_2, 0, false, false,
                                               true, false);
                             PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
                         } else {
                             PlayerCharacter::GetSingleton()->bSayCommandResponse = false;
-                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, kCommand, DIALOGUE_SUBTYPE(0x12), pPlayer_2, 0, false, false, true,
+                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x12), pPlayer_2, 0, false, false, true,
                                           false);
                         }
                     }
                     TESObjectREFR_Events_SendCommandModeGiveCommand(spactor, target, ecommand);
                     if (target) {
                         if (TestBit(target->sInGameFormFlags, 4)) {
-                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, kCommand, DIALOGUE_SUBTYPE(0x14), pPlayer_2, 0, false, false, true,
+                            AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x14), pPlayer_2, 0, false, false, true,
                                           false);
                             AIProcess_SetDoingCommand(pcommanded->pCurrentProcess, false);
                         } else if (TESObjectREFR_CalculateWouldDoFavor(target, pcommanded) == COMMAND_REFUSAL_NONE) {
@@ -1822,7 +1822,7 @@ void ActorSound::UpdateSoundCallBack(bool abEndSceneAction)
                         TESObjectREFR_SetActionRef(this, pcommanded);
                     }
                     if (AIProcess_IsDoingCommand(pcommanded->pCurrentProcess))
-                        AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, kCommand, DIALOGUE_SUBTYPE(0x13), pPlayer_2, 0, false, false, true,
+                        AIProcess_ProcessGreet_DIALOGUE_TYPE(pcommanded->pCurrentProcess, pcommanded, DT_FAVORS, DIALOGUE_SUBTYPE(0x13), pPlayer_2, 0, false, false, true,
                                       false);
                 }
             }

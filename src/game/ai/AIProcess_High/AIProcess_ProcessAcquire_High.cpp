@@ -92,14 +92,14 @@ public:
 
 class TESBoundObject : public TESForm {};
 
-enum FormType { kLight = 0x22, kActorReference = 0x41 };
+enum FormType { kLight = 0x22 };
 
 static inline bool IsDeleted(const TESForm* form) { return (form->iFormFlags & (1u << 5)) != 0; }
 static inline bool IsDisabled(const TESForm* form) { return (form->iFormFlags & (1u << 11)) != 0; }
 
 static inline Actor* AsActor(TESObjectREFR* ref)
 {
-    return ref->cFormType == kActorReference ? static_cast<Actor*>(ref) : 0;
+    return ref->cFormType == ACHR_ID ? static_cast<Actor*>(ref) : 0;
 }
 
 static inline void InitiateGetUpPackage(Actor* actor)
@@ -181,7 +181,7 @@ enum PACKAGE_OBJECT_TYPE {
     kFurnitureObject = 10,
     kWeaponObject = 11,
     kFirstEquipmentObject = 16,
-    kDefaultWornObject = 17,
+    POTYPE_WEAR = 17,
     kEquipmentObject18 = 18,
     kLastEquipmentObject = 20,
     kSpellObject = 21,
@@ -310,7 +310,7 @@ void AIProcess::ProcessAcquire_High(Actor* apActor)
                 if (GetProcedureIndexRunning() > 1) {
                     if (IsListEmpty(this->ObjectList)) {
                         AddToProcedureIndexRunning(apActor, 1);
-                        if (target->GetTargObjectType() == kDefaultWornObject) {
+                        if (target->GetTargObjectType() == POTYPE_WEAR) {
                             bool equipDefaultItems = true;
                             ActorPackage* pactorPack = GetCurrentActorPackage(this);
                             if (this->CurrentPackage.pPackage && pactorPack && KeepsEquipment(pactorPack))

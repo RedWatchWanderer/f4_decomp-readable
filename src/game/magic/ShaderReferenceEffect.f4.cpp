@@ -1606,7 +1606,7 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect) const
     SmartPtr sptarget;
     ResolveHandle(&targetHandle.value, sptarget);
     const Actor* actor = sptarget.object
-        ? (sptarget.object->GetFormType() == TESForm::kActorReference ? static_cast<Actor*>(sptarget.object) : 0)
+        ? (sptarget.object->GetFormType() == ACHR_ID ? static_cast<Actor*>(sptarget.object) : 0)
         : 0;
     const TESRace* prace = actor ? actor->GetRace() : 0;
     if (prace && prace->BlocksShaderStacking())

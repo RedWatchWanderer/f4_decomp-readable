@@ -3143,7 +3143,7 @@ typedef struct {
     enum Orientation {
         ORIENTATION_ON_PLANE = 0,
         ORIENTATION_FRONT = 1,
-        ORIENTATION_BACK = 2
+        BEHIND = 2
     };
 
     static Orientation approximateOrientation(hkVector4d const& p, hkcdPlanarGeometryPrimitives::Plane const& plane);
@@ -3161,7 +3161,7 @@ hkcdPlanarGeometryPredicates::Orientation hkcdPlanarGeometryPredicates::approxim
     __m128d sum = _mm_add_pd(r1, r0);
     hkSimdDouble64 d = _mm_add_pd(_mm_shuffle_pd(sum, sum, 1), sum);
     __m128d zero = _mm_setzero_pd();
-    if (_mm_ucomilt_sd(d.m_real, zero)) return ORIENTATION_BACK;
+    if (_mm_ucomilt_sd(d.m_real, zero)) return BEHIND;
     if (_mm_ucomineq_sd(d.m_real, zero)) return ORIENTATION_FRONT;
     return ORIENTATION_ON_PLANE;
 }

@@ -18,7 +18,7 @@ struct ASStringNode {
 namespace AS3 {
 class VM {
 public:
-  enum ErrorID { NotCallable = 1034 };
+  enum ErrorID { eCheckTypeFailedError = 1034 };
   class Error {
     unsigned id;
     ASStringNode *message;
@@ -192,7 +192,7 @@ void VectorBase<Scaleform::GFx::ASStringNode *>::Filter<CurrentVector>(
   int kind = callback.flags & 31;
   if (kind <= 4 || static_cast<unsigned>(kind - 8) <= 3) {
     VM &machine = *vm;
-    machine.ThrowUninitializedError(VM::Error(VM::NotCallable, machine));
+    machine.ThrowUninitializedError(VM::Error(VM::eCheckTypeFailedError, machine));
     return;
   }
   {

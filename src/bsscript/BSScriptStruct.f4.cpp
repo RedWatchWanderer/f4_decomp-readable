@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <functional>
 #include "shared/FixedLengthMemoryManagementPol.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14271b860  bsscript/BSScriptStruct.cpp:45
 namespace ns_BSScript_Struct_CastToString {
@@ -343,10 +344,10 @@ bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveL
     if (valid) {
         flags |= 2;
     }
-    bool success = arStorage.Write(flags) == BSStorageDefs::kSuccess;
+    bool success = arStorage.Write(flags) == ::BSStorageDefs::NONE;
     if (constructed) {
         uint32_t uivarCount = type->variablesSize;
-        success = success && arStorage.Write(uivarCount) == BSStorageDefs::kSuccess;
+        success = success && arStorage.Write(uivarCount) == ::BSStorageDefs::NONE;
         for (uint32_t uicurVar = 0; success && uicurVar < uivarCount; ++uicurVar) {
             success = success && variables[uicurVar].WriteVariable(arStorage, aSaveLoadInterface);
             if (!success) {
@@ -359,7 +360,7 @@ bool Struct::SaveStruct(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveL
             }
         }
     } else {
-        success = success && arStorage.Write(0) == BSStorageDefs::kSuccess;
+        success = success && arStorage.Write(0) == ::BSStorageDefs::NONE;
     }
     return success;
 }

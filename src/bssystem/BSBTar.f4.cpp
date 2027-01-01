@@ -34,7 +34,7 @@ public:
 template <class T> class BSScrapArray;
 
 namespace BTar {
-enum Result { kSuccess = 0, kBadFormat = 1, kEmpty = 2, kReadError = 3 };
+enum Result { kSuccess = 0, kBadFormat = 1, NO_FILES = 2, kReadError = 3 };
 Result Extract(const BSStorage &aSource, const char *apDestinationFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
 }
 extern int ExtractFile(const BSStorage &aBTarFile, const BSFixedString &aFolder, const BSScrapArray<BSFixedString> *apExtensionBlacklist, BSStorage *apFileManifest);
@@ -81,7 +81,7 @@ BTar::Result BTar::Extract(const BSStorage &aSource, const char *apDestinationFo
   Result result = ReadHeader(aSource, fileCount);
   if (result == kSuccess) {
     if (fileCount == 0)
-      return kEmpty;
+      return NO_FILES;
     BSFixedString folderWithSlash;
   if (apDestinationFolder && *apDestinationFolder) {
     char last = apDestinationFolder[strlen(apDestinationFolder) - 1];

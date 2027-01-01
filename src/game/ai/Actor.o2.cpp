@@ -2684,7 +2684,7 @@ public:
       : sLevel(asLevel), sMaxLevel(asMaxLevel) {}
 };
 enum DETECTION_TYPE { DETECTION_TYPE_0 = 0 };
-enum ACTOR_LOS_LOCATION { NoLOS, Eyes, Torso, Head, Feet };
+enum ACTOR_LOS_LOCATION { NoLOS, Eyes, ACTOR_LOS_LOCATION_HEAD, Head, Feet };
 
 struct AITimeStamp {
   float fTime;
@@ -3028,9 +3028,9 @@ void Actor::ForceDetect(Actor *apTarget, bool abForceLOS, float afTime) {
       NiPoint3 visible;
       pdetectionState->SetDetectionData(DetectionLevels(100, 100), DETECTION_TYPE_0,
                                pdetectionState->GetLOS() || abForceLOS,
-                               pdetectionState->Get360LOS() || abForceLOS, Torso,
+                               pdetectionState->Get360LOS() || abForceLOS, ACTOR_LOS_LOCATION_HEAD,
                                apTarget->data_location, apTarget->data_location,
-                               apTarget->CalculateLOSLocation(visible, Torso));
+                               apTarget->CalculateLOSLocation(visible, ACTOR_LOS_LOCATION_HEAD));
       pdetectionState->fDetectionTime = (afTime >= 0 ? afTime : fDetectionForceDetectTime_uValue_str) + AITimer_fTimer;
       pknowledge->SetDetectionState(pdetectionState);
     }

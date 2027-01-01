@@ -225,7 +225,7 @@ public:
 
 enum COL_LAYER
 {
-    COL_LAYER_PASSENGER = 0x21,
+    L_BIPED_NO_CC = 0x21,
 };
 
 // src: PC_PDB_2019 (TaskQueueInterface::QueueHavokCollisionLayerGroupChange)
@@ -274,7 +274,7 @@ void PassengerInteraction::InitHavok()
         {
             const unsigned int uiGroup = spmount->GetCollisionFilter().GetSystemGroup();
             if (uiGroup)
-                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, COL_LAYER_PASSENGER, uiGroup);
+                TaskQueueInterface_pInstance->QueueHavokCollisionLayerGroupChange(p3D, L_BIPED_NO_CC, uiGroup);
         }
         bhkCharacterController* pController = spactor->GetCharController();
         if (pController)
@@ -1059,7 +1059,7 @@ protected:
 };
 
 class hknpBSWorld;
-enum COL_LAYER { COL_LAYER_PASSENGER = 0x21 };
+enum COL_LAYER { L_BIPED_NO_CC = 0x21 };
 namespace bhkUtilFunctions {
     bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* apObject);
     void SetLayerAndGroup(NiAVObject* apObject, COL_LAYER aeLayer, unsigned int aiGroup);
@@ -1109,7 +1109,7 @@ void PassengerInteraction::FinishLoadGameImpl()
         if (p3D && uiGroup) {
             bhkNPCollisionObject* pcolObj = bhkUtilFunctions::FindFirstCollisionObject(p3D);
             WorldLock lock(pcolObj ? bhkNPCollisionObject_GetWorld(pcolObj) : 0);
-            bhkUtilFunctions::SetLayerAndGroup(p3D, COL_LAYER_PASSENGER, uiGroup);
+            bhkUtilFunctions::SetLayerAndGroup(p3D, L_BIPED_NO_CC, uiGroup);
         }
         bhkCharacterController* pcon = spactor->GetCharController();
         if (pcon)

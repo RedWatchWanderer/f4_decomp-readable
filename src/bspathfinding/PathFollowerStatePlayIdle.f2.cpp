@@ -105,7 +105,7 @@ struct PathFollowerStateUpdateData {
 
 class PathFollowerStatePlayIdle : public IPathFollowerState {
 public:
-  enum STATE { STATE_0, STATE_PLAYING, STATE_DONE, STATE_3, STATE_STARTING };
+  enum STATE { STATE_0, STATE_PLAYING, STATE_DONE, STATE_3, STATE_PLAYING_THIS_FRAME };
   BSTSmartPointer<PathIdleData> spIdleData;
   STATE eState;
   void Init(const PathFollowerStateUpdateData &arData, const BSTSmartPointer<PathIdleData> &aspIdleData,
@@ -140,11 +140,11 @@ void PathFollowerStatePlayIdle::Init(const PathFollowerStateUpdateData &arData,
       if (fDX * fDX + fDY * fDY < afGoalRadius * afGoalRadius)
         spIdleData.pPtr->correction.SetTargetLocation(untweenedAnimEndPoint);
     }
-    eState = STATE_STARTING;
+    eState = STATE_PLAYING_THIS_FRAME;
     pPlayIdle->StartIdle();
     PathIdleData *pIdle = spIdleData.pPtr;
     pPlayIdle->PlayIdle(pIdle->uiIdleID, pIdle->idleInfo, &pIdle->correction, aspIdleResult);
-    if (eState == STATE_STARTING)
+    if (eState == STATE_PLAYING_THIS_FRAME)
       eState = STATE_PLAYING;
   } else {
     spIdleData.reset();

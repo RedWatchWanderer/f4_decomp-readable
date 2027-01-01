@@ -1040,7 +1040,6 @@ private:
         kActorDialogue = 1u << 4,
         kRadioScene = 1u << 8,
         kActorDialogueState = 1u << 5,
-        kQuestFormType = 0x50,
         kActorDialogueEvent = 0x41494441,
         kDialogueProgressionAction = 2,
         kActorActionCount = 4,
@@ -1136,7 +1135,7 @@ void BGSScene::InitItemImpl()
         AddCompileIndex(iid, GetFile(-1));
         TESForm* parent = GetFormByNumericID(iid);
         TESQuest* quest;
-        if (parent && parent->GetFormType() == kQuestFormType) {
+        if (parent && parent->GetFormType() == QUST_ID) {
             quest = static_cast<TESQuest*>(parent);
             pParentQuest = quest;
             quest->AddScene(this);

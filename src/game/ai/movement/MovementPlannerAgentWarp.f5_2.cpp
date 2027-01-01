@@ -258,7 +258,7 @@ public:
     BSActorPathingMessageQueue* spBackwardPathQueue;
     BSActorPathingMessageQueue* spForwardPathQueue;
     IMovementControllerRegisterInterface* pRegisterInterface;
-    enum STATE { Idle, Waiting, CheckPaths, WaitForWarp, Cooldown };
+    enum STATE { Idle, COUNTING_FAILURES, CheckPaths, WaitForWarp, PAUSED_WAITING_TO_WARP };
     STATE eState;
     unsigned uiPathFailureCount;
     BSSpinLock Lock;
@@ -279,7 +279,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
     switch (eState) {
     case Idle:
         return;
-    case Waiting:
+    case COUNTING_FAILURES:
         return;
     case CheckPaths: {
         BSActorPathingMessage backwardMsg;
@@ -395,7 +395,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(const MovementPlannerUpdateDataS
         }
         break;
     }
-    case Cooldown:
+    case PAUSED_WAITING_TO_WARP:
         if (fWarpTimer > 0.0f)
             fWarpTimer -= arUpdateData.fDelta;
         break;

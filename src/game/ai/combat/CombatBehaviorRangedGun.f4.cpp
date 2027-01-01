@@ -54,6 +54,7 @@
 #include "types/TBO_InstanceData.h"
 #include "shared/CombatBehaviorStack.h"
 #include "types/BGSMessageIcon.h"
+#include "types/CombatBehaviorThread.h"
 
 // @f4 0x14088f6e0  game/ai/combat/CombatBehaviorRangedGun.cpp:318
 namespace ns_CombatBehaviorContextGun_CheckAmmo {
@@ -2743,7 +2744,7 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::Enter(Combat
     apThread->ContextPtr = CombatBehaviorThread::ObjectPtr(apThread, apThread->StackFrameArray.Base.size - 1);
 
     reinterpret_cast<CombatBehaviorContextGun*>(stack.pBuffer + contextOffset)->Update();
-    if (apThread->eStatus != CombatBehaviorThread::kStopTraversal)
+    if (apThread->eStatus != ::CombatBehaviorThread::FAILED)
         apThread->Descend(0);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextGun_Enter

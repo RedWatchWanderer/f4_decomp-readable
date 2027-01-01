@@ -15,7 +15,7 @@ public:
   unsigned uiCoverKey;
   unsigned short usCoverEdgeIndexArray[2];
 };
-enum ACTOR_STANCE { kCrouching = 1 };
+enum ACTOR_STANCE { STANCE_SNEAKING = 1 };
 class CombatCoverLocation : public NiRefObject {
 public:
   CombatCoverEdge CoverEdge;
@@ -64,7 +64,7 @@ extern unsigned char StartEnteringCoverLocation(Actor *, const CombatCoverLocati
 extern bool CombatCoverLocation_QHasAttackLocation(CombatCoverLocation *);
 class CombatAnimation {
 public:
-  enum ANIM { kEnterCrouch = 12, kLowerWeapon = 22 };
+  enum ANIM { SNEAK = 12, EXIT_IRONSIGHTS = 22 };
   static bool Execute(Actor *, ANIM, ActionInput::Data);
 };
 
@@ -81,7 +81,7 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
     return false;
   if (apCoverLocation->IsAttackStance()) {
     if (apActor->nGunState == 6 || apActor->nGunState == 8) {
-      CombatAnimation::Execute(apActor, CombatAnimation::kLowerWeapon, 0.0f);
+      CombatAnimation::Execute(apActor, CombatAnimation::EXIT_IRONSIGHTS, 0.0f);
     }
     ACTOR_STANCE stance = apCoverLocation->eActorStance;
     const CombatCoverEdge &edge = apCoverLocation->CoverEdge;
@@ -94,7 +94,7 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
       apActor->uiFlags |= 1u << 20;
       reinterpret_cast<unsigned &>(apActor->m_uFlags) |= 1u << 4;
     }
-  } else if (apCoverLocation->eActorStance == kCrouching) {
+  } else if (apCoverLocation->eActorStance == STANCE_SNEAKING) {
     ACTOR_STANCE stance = apCoverLocation->eActorStance;
     const CombatCoverEdge &edge = apCoverLocation->CoverEdge;
     const NiPoint3 &location = apCoverLocation->GetPosition();
@@ -108,7 +108,7 @@ bool EnterCoverLocation(Actor *apActor, CombatCoverLocation *apCoverLocation) {
         reinterpret_cast<unsigned &>(apActor->m_uFlags) &= ~16u;
     } else if (apActor->nStance != 1) {
       entered =
-          CombatAnimation::Execute(apActor, CombatAnimation::kEnterCrouch, 0.0f);
+          CombatAnimation::Execute(apActor, CombatAnimation::SNEAK, 0.0f);
     } else {
       entered = true;
     }

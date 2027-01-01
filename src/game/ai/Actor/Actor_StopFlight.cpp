@@ -181,7 +181,7 @@ public:
       BSTSmartPointer<BSPathingRequest> &aspRetPathingRequest) const;
 };
 
-enum FLY_STATE { Grounded = 0, Landing = 4 };
+enum FLY_STATE { FLY_STATE_NONE = 0, Landing = 4 };
 // The shared classes expose the fields. These calls pass the object in their
 // first argument.
 extern bool Actor_SetFlyState(Actor *, FLY_STATE);
@@ -199,7 +199,7 @@ extern void VertibirdMenu_OnEndFastTravel();
 void StopFlight(Actor *actor, bool abImmediate) {
   Actor &self = *actor;
   ObjectHandle handle;
-  Actor_SetFlyState(&self, abImmediate ? Grounded : Landing);
+  Actor_SetFlyState(&self, abImmediate ? FLY_STATE_NONE : Landing);
   BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   TESActionData actionData(ActionInput::Immediate, &self, defaults.objects[78],
                            0, ActionInput::Data(0.0f));

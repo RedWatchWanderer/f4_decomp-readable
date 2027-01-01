@@ -5,6 +5,7 @@
 #include "NiPointer.h"
 #include "types/BGSTerrainVisibilityData.h"
 #include "enums/BSResource.h"
+#include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 
 // @f4 0x1407cbac0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:49
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Create {
@@ -602,7 +603,7 @@ bool BSResource::EntryDBBase<
     const char* pName = arArgs.NameText.QString();
     bool bLoaded = false;
     LoadFromQueueAction eaction = LoadEntryFromQueueAction(pName, apEntry, pcurr, abSkipIfBusy);
-    if (eaction == kRequeue) {
+    if (eaction == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
         LoadQueue.Push(apEntry);
     } else if (eaction == kLoad) {
         BSFixedString streamName;
@@ -610,7 +611,7 @@ bool BSResource::EntryDBBase<
             pName = streamName.QString();
         }
         BGSTerrainVisibilityDataDB::DBTraits::Create(pcurr, pName, arArgs.UserArgs, apEntry->Data);
-        if (PostLoadEntryFromQueueAction(apEntry) == kRequeue) {
+        if (PostLoadEntryFromQueueAction(apEntry) == ::BSResource::EntryDBBaseUtil_LoadFromQueueAction::LFQA_RELEASE) {
             LoadQueue.Push(apEntry);
         }
         bLoaded = true;

@@ -15991,7 +15991,7 @@ public:
 
 namespace TESObjectREFRTranslationEvent {
 enum REFR_TRANSLATION_EVENT_TYPE {
-    EVENT_STOP = 0
+    REFR_TRANSLATION_FAIL = 0
 };
 }
 
@@ -16103,7 +16103,7 @@ void mem_ObjectReference_StopTranslation(BSScript::IVirtualMachine* apVM, unsign
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hself, spself);
             apSelf->RemoveExtra(0xA1);
             TESObjectCELL::QueueMovingRefOperation(apSelf, false);
-            TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::EVENT_STOP);
+            TESObjectREFR_Events::SendTranslationEvent(spself, TESObjectREFRTranslationEvent::REFR_TRANSLATION_FAIL);
         }
     } else {
         BSScript::Internal::CachedErrorMessageImpl<const char*> msg("Failed to stop moving reference because it has no parent cell");

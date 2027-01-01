@@ -88,7 +88,7 @@ extern void IPathBuilderTracker_Warning(IPathBuilderTracker *, const char *, ...
 
 class BSPathing {
 public:
-  enum FIND_CLOSEST_EDGES_RESULT { NoEdges, OnNavmesh, EdgesFound };
+  enum FIND_CLOSEST_EDGES_RESULT { NoEdges, FIND_CLOSEST_EDGES_ONTRI, EdgesFound };
   FIND_CLOSEST_EDGES_RESULT
   FindClosestEdges(BSPathingLocation &, unsigned char, unsigned,
                    BSScrapArray<BSNavmeshEdgeLocation> &);
@@ -114,7 +114,7 @@ class BSPathBuilder : public IPathBuilder {
     switch (BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->FindClosestEdges(
         node.Location, spRequest->ActorAttributes.ucTraversalFlags, 10,
         aRetEdges)) {
-    case BSPathing::OnNavmesh:
+    case BSPathing::FIND_CLOSEST_EDGES_ONTRI:
       BSPathingLocation goalCopy;
       BSTArray_BSPathingNode_BSScrapArrayAllocator_Add_BSPathingLocation(&aRetPath, BSPathingLocation_ctor_2(&goalCopy, node.Location));
       break;

@@ -3406,7 +3406,7 @@ class TESAmmo;
 
 namespace MagicSystem
 {
-    enum CastingSource { kOther = 4 };
+    enum CastingSource { CASTING_SOURCE_COUNT = 4 };
 }
 
 class Projectile : public TESObjectREFR
@@ -3485,7 +3485,7 @@ void Projectile::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
     kFollowOffset.MakeIdentity();
 
     pSpell = nullptr;
-    eCastingSource = MagicSystem::kOther;
+    eCastingSource = MagicSystem::CASTING_SOURCE_COUNT;
     pExplosion = nullptr;
     pAVEffect = nullptr;
     if (pParticles)

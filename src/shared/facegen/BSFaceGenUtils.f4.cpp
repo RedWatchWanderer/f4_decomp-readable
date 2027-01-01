@@ -2248,7 +2248,7 @@ public:
 };
 class BGSTextureSet {
 public:
-    enum TexType { Diffuse = 0 };
+    enum TexType { TEXTYPE_BASE = 0 };
     TESTexture *GetTESTexture(TexType);
     char formAndBounds[0x78];
     BSFixedString cMaterialName;
@@ -2474,17 +2474,17 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
                 if (apHeadPart->eType == ::BGSHeadPart::HeadPartFace && apNPC) {
                     set = apNPC->GetFaceDetails();
                     if (set)
-                        tex = set->GetTESTexture(BGSTextureSet::Diffuse);
+                        tex = set->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
                 }
                 if (apHeadPart->HasFlag(5) && apNPC) {
                     set = apNPC->GetBodyTextureSet();
                     if (set)
-                        tex = set->GetTESTexture(BGSTextureSet::Diffuse);
+                        tex = set->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
                 }
                 if (!set || !tex) {
                     set = apHeadPart->pTextureSet;
                     if (set)
-                        tex = set->GetTESTexture(BGSTextureSet::Diffuse);
+                        tex = set->GetTESTexture(BGSTextureSet::TEXTYPE_BASE);
                 }
                 if (set) {
                     if (tex && tex->TextureName.QLength()) {

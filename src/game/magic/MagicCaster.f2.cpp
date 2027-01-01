@@ -16,6 +16,7 @@
 #include "types/BGSAttackData.h"
 #include "MagicTarget.h"
 #include "types/ActiveEffect.h"
+#include "types/MagicCaster.h"
 
 // @f4 0x140c62ef0  game/magic/MagicCaster.cpp:306
 namespace ns_MagicCaster_Update {
@@ -147,7 +148,7 @@ public:
 
 class MagicCaster {
 public:
-    enum State { STATE_NONE = 0, STATE_START = 1, STATE_CHARGING = 2, STATE_READY = 3, STATE_RELEASE = 4, STATE_STOP = 5, STATE_CONCENTRATING = 6 };
+    enum State { STATE_NONE = 0, STATE_START = 1, STATE_CHARGING = 2, STATE_READY = 3, STATE_RELEASE = 4, STATE_STOP = 5 };
 
     virtual void VCaster000();
     virtual void VCaster001();
@@ -194,7 +195,7 @@ void MagicCaster::Update(float afDelta) {
                 PlaySound(MagicSystem::SOUND_READY);
         }
         break;
-    case STATE_CONCENTRATING: {
+    case ::MagicCaster::FIND_TARGETS: {
         MagicItem* pcurrentSpell = pCurrentSpell;
         if (pcurrentSpell) {
             fCastingTimer += afDelta;

@@ -23,7 +23,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > Reference
 class PlayerCharacter;
 enum DIALOGUE_TYPE : int;
 enum DIALOGUE_SUBTYPE : int;
-enum PACKAGE_OBJECT_TYPE { kNoObjectType = 0 };
+enum PACKAGE_OBJECT_TYPE { POTYPE_NONE = 0 };
 enum ContainerMenuMode : int;
 enum ITEM_REMOVE_REASON : int;
 
@@ -182,7 +182,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     Actor* actor = apActionRef
         ? (apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0)
         : 0;
-    PACKAGE_OBJECT_TYPE eUseItem = kNoObjectType;
+    PACKAGE_OBJECT_TYPE eUseItem = POTYPE_NONE;
     if (actor) {
         bool owner = false;
         if (apActionRef != TESObjectREFR_pPlayerRefr) {
@@ -195,7 +195,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
         REFR_LOCK* lock = TESObjectREFR_GetLock(apItemActivated);
         ExtraLock* pextralock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated);
         if (lock && (lock->cFlags & 1) && !owner) {
-            if (lock->pKey && Actor_HasObjects(actor, lock->pKey, kNoObjectType, 1, 0, eUseItem)) {
+            if (lock->pKey && Actor_HasObjects(actor, lock->pKey, POTYPE_NONE, 1, 0, eUseItem)) {
                 if (actor == TESObjectREFR_pPlayerRefr) {
                     if (pextralock) {
                         REFR_LOCK_SetLocked(pextralock->pLock, false);

@@ -800,7 +800,7 @@ void BGSMusicType::InitItemImpl() {
             BGSMusicTrackFormWrapper* track = entry->unresolvedTrack;
             tmpID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(track));
             if ((!tmpID || (track = ResolveTrack(tmpID))) &&
-                track->GetFormType() == kMusicTrackForm) {
+                track->GetFormType() == MUST_ID) {
                 tracks[retained].track = track;
                 ++retained;
             } else {

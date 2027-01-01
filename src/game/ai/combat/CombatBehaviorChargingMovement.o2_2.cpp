@@ -7686,7 +7686,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyCharge::IsGoal(
                       : RESULT_NONE;
     }
 
-    if (eresult == RESULT_DONE)
+    if (eresult == ::CombatPathingGoalPolicy::GOAL)
     {
         spSearchData->uiChargeState = spSearch->pLastSearchedNode->uiFlags & 0xF;
     }

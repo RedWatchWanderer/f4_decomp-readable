@@ -419,7 +419,7 @@ public:
     {
         kRead = 0,
         kWrite = 1,
-        kNone = 2
+        Empty = 2
     };
 
     void Mark()
@@ -454,7 +454,7 @@ public:
         else
         {
             pWorld = 0;
-            eMark = kNone;
+            eMark = Empty;
         }
     }
 
@@ -472,12 +472,12 @@ public:
             {
                 Unmark();
                 pWorld = 0;
-                eMark = kNone;
+                eMark = Empty;
             }
             pWorld = arRhs.pWorld;
             eMark = arRhs.eMark;
             arRhs.pWorld = 0;
-            arRhs.eMark = kNone;
+            arRhs.eMark = Empty;
         }
         return *this;
     }

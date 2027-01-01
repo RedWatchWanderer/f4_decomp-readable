@@ -848,10 +848,6 @@ struct BSPathSmootherPOV
 {
     enum POV_TYPE
     {
-        kStart = 0,
-        kSphere = 1,
-        kCorner = 2,
-        kPortal = 3,
         kStartCorner = 8,
         kGoalPortal = 9
     };
@@ -859,13 +855,13 @@ struct BSPathSmootherPOV
     // src: reasoned from the point types requiring an entry turn test
     bool IsCircle() const
     {
-        return eType == kStart || eType == kSphere;
+        return eType == ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX || eType == ::BSPathSmootherPOV::POV_TYPE_RIGHT_VERTEX;
     }
 
     // src: reasoned from the direct corner traversal
     bool IsCorner() const
     {
-        return eType == kCorner;
+        return eType == ::BSPathSmootherPOV::POV_TYPE_START;
     }
 
     POV_TYPE eType;
@@ -952,7 +948,7 @@ namespace
         unsigned int iretCount = 0;
         if ((arParentPOVNode.rPOV.IsCorner() ||
                 arParentPOVNode.rPOV.eType == BSPathSmootherPOV::kStartCorner) &&
-            (arThisPOV.eType == BSPathSmootherPOV::kPortal ||
+            (arThisPOV.eType == ::BSPathSmootherPOV::POV_TYPE_GOAL ||
                 arThisPOV.eType == BSPathSmootherPOV::kGoalPortal))
         {
             iretCount = 1;

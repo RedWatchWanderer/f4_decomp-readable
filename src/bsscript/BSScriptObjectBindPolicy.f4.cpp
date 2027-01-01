@@ -4635,7 +4635,7 @@ __declspec(thread) char DAT_tls_pad[0x9c0];
 namespace BSScript {
 class BoundScript {
 public:
-    enum class DiffType { One = 1, Two = 2, Three = 3 };
+    enum class DiffType { One = 1, Two = 2, DIFF_DELETE = 3 };
 };
 class MergedBoundScript : public BoundScript {
 public:
@@ -4666,7 +4666,7 @@ struct TlsGuard {
 
 int BSScript_ConvertScriptMapToList_operator_call(Context* self, void* arg2, BSScript::MergedBoundScript* akScript) {
     TlsGuard guard;
-    if (akScript->GetDiffType() != BSScript::BoundScript::DiffType::Three || self->flag) {
+    if (akScript->GetDiffType() != BSScript::BoundScript::DiffType::DIFF_DELETE || self->flag) {
         ((BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>*)self->array)->Add(*akScript);
     }
     return BSContainer::Continue;

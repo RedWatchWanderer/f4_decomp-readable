@@ -456,7 +456,7 @@ namespace Scaleform
                     kUndefined = 0,
                     kString = 10,
                     kObject = 12,
-                    kLastObject = 15,
+                    kThunkFunction = 15,
                     kLastClosure = 17,
                     kKindMask = 0x1f,
                     kWeakRef = 0x200
@@ -558,7 +558,7 @@ namespace Scaleform
                     case kObject:
                     case 13:
                     case 14:
-                    case kLastObject:
+                    case kThunkFunction:
                         if (value.VS._1.VObj)
                             value.VS._1.VObj->AddRef();
                         break;
@@ -796,7 +796,7 @@ void AS3::Value::ReleaseInternal()
         if (value.VS._1.VObj)
             value.VS._1.VObj->Release();
         break;
-    case kLastObject:
+    case kThunkFunction:
         if (value.VS._1.VObj)
             value.VS._1.VObj->Release();
         break;

@@ -45,6 +45,7 @@
 #include "types/_D3DVECTOR.h"
 #include "enums/BSContainer.h"
 #include "shared/BSIAudioEffectParameters.h"
+#include "enums/BSXAudio2StreamEvent_EventType.h"
 
 // @f4 0x141afab40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:83
 namespace ns_BSXAudio2GameSound_ctor {
@@ -1033,13 +1034,13 @@ BSEventNotifyControl BSXAudio2GameSound::ProcessEvent(const BSXAudio2StreamEvent
 {
     BSEventNotifyControl result = BSEventNotify_Continue;
     switch (arEvent.eType) {
-    case BSXAudio2StreamEvent::EVENT_TYPE_1:
+    case BSXAudio2StreamEvent_EventType::ET_PACKET_DATA_READY:
         if (iSeekSampleOffset != -1) {
             result = BSEventNotify_Stop;
         }
         SubmitStreamPacket(arEvent.rPacket);
         break;
-    case BSXAudio2StreamEvent::EVENT_TYPE_2:
+    case BSXAudio2StreamEvent_EventType::ET_PACKET_RELEASED:
         if (arEvent.rPacket.uiFlags & 1) {
             uiStateFlags &= ~0x1080u;
         } else {

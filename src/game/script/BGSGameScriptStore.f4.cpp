@@ -360,7 +360,7 @@ namespace GameScript
 
             char sfilename[260];
             FormatTextBuffer(sfilename, sizeof(sfilename), "%s%s%s", "Scripts/", sobjectName.QString(), ".pex");
-            if (BSResource::GetOrCreateStream(sfilename, spStream, false, 0) == BSResource::RC_OK)
+            if (BSResource::GetOrCreateStream(sfilename, spStream, false, 0) == ::BSResource::EC_NONE)
             {
                 if (spStream->Open() == BSResource::RC_OK)
                 {

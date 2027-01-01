@@ -12,8 +12,8 @@ namespace MemoryManagement
     {
         enum Stage
         {
-            kStage_Begin = 0,
-            kStage_End = 1
+            Started = 0,
+            Finished = 1
         };
 
         PMPEvent(Stage aeStage);
@@ -49,7 +49,7 @@ extern __declspec(thread) unsigned int uipassNumber;   // memory pass reached on
 unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* apManager, IMemoryHeap* apHeap, int aiMemoryPass, bool* apbAllowSystemAllocs, unsigned __int64 aDesiredSize)
 {
     int iPass;
-    BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance().Notify(MemoryManagement::PMPEvent(MemoryManagement::PMPEvent::kStage_Begin));
+    BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance().Notify(MemoryManagement::PMPEvent(MemoryManagement::PMPEvent::Started));
     uiinPMPCount++;
     if (uiinPMPCount == 1)
         iPass = aiMemoryPass;
@@ -57,6 +57,6 @@ unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* apManager, IMemor
         iPass = uipassNumber;
     uipassNumber = MemoryManager_ProcessMemoryProblemImpl(apManager, apHeap, iPass, apbAllowSystemAllocs);
     uiinPMPCount--;
-    BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance().Notify(MemoryManagement::PMPEvent(MemoryManagement::PMPEvent::kStage_End));
+    BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance().Notify(MemoryManagement::PMPEvent(MemoryManagement::PMPEvent::Finished));
     return uipassNumber;
 }

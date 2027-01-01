@@ -2143,7 +2143,7 @@ public:
 // src: PC_PDB_2019 (PlayerCamera)
 enum CameraStates
 {
-    kCameraState_Animated = 5
+    CS_PCTRANSITION = 5
 };
 
 class PlayerCamera : public TESCamera
@@ -2202,7 +2202,7 @@ void PlayerCamera::StartAnimatedMode(const BSFixedString& arAnimatedBone, bool a
                 ptransitionState->bUpdateStartState = false;
                 ptransitionState->bUpdateEndState = true;
                 pThirdPerson->Begin();
-                PushState(kCameraState_Animated);
+                PushState(CS_PCTRANSITION);
             }
             bAllowAutoVanityMode = false;
         }
@@ -2928,7 +2928,7 @@ public:
 };
 
 namespace UserEvents {
-enum INPUT_CONTEXT_ID { kLooksMenu = 10 };
+enum INPUT_CONTEXT_ID { ICI_TFC = 10 };
 }
 
 class ControlMap {
@@ -2986,7 +2986,7 @@ private:
 // src: PC_PDB_2019 0x14124d6f0
 void PlayerCamera::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   if (QCameraEquals(3))
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kLooksMenu);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::ICI_TFC);
 
   bool bFirstPopped = QCameraEquals(1);
   bool bFirstPoppedAlt = QCameraEquals(6);
@@ -3059,7 +3059,7 @@ void PlayerCamera::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
   }
 
   if (QCameraEquals(3))
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kLooksMenu);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICI_TFC);
 }
 }   // namespace ns_PlayerCamera_SaveGame
 

@@ -14,6 +14,18 @@ class BSNavmeshMath
 {
 public:
     // src: PC_PDB_2019
+    enum CIRCLE_SEGMENT_INTERSECTION
+    {
+        CSI_NONE,
+        CSI_ONEPOINT_LOWER,
+        CSI_ONEPOINT_UPPER,
+        CSI_TANGENT,
+        CSI_TWOPOINTS,
+        CSI_CONTAINED,
+        CSI_COUNT,
+    };
+
+    // src: PC_PDB_2019
     enum CIRCLE_CIRCLE_TANGENT
     {
         CCT_NONE,

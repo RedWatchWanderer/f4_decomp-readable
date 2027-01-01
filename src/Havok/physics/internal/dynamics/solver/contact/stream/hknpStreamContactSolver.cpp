@@ -12903,7 +12903,7 @@ struct hknpEventType
 {
     enum Enum
     {
-        MOTION_WELD_TOI = 3
+        CONTACT_IMPULSE = 3
     };
 };
 
@@ -12946,7 +12946,7 @@ struct hknpMotionWeldTOICommand : public hknpContactSolverEvent
 
 // src: PC_PDB_2019 0x1416d1670
 hknpMotionWeldTOICommand::hknpMotionWeldTOICommand(hknpBodyId idA, hknpBodyId idB)
-    : hknpContactSolverEvent(hknpEventType::MOTION_WELD_TOI, sizeof(hknpMotionWeldTOICommand), idA, idB)
+    : hknpContactSolverEvent(hknpEventType::CONTACT_IMPULSE, sizeof(hknpMotionWeldTOICommand), idA, idB)
 {
 }
 }   // namespace ns_hknpMotionWeldTOICommand_ctor

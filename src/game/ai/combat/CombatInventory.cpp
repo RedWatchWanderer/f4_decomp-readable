@@ -2391,7 +2391,7 @@ class TESAmmo;
 class TESForm {
 public:
   enum {
-    Spell = 25, Scroll = 26, Armor = 29, Light = 34, Weapon = 43, Ammo = 44,
+    Spell = 25, Armor = 29, Light = 34, Weapon = 43, Ammo = 44,
     Alchemy = 48
   };
   char header[0x1a];
@@ -2510,7 +2510,7 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
   case TESForm::Spell:
     added = AddSpell(reinterpret_cast<SpellItem *>(arItem.pObject));
     break;
-  case TESForm::Scroll:
+  case SCRL_ID:
     added = AddScroll(reinterpret_cast<ScrollItem *>(arItem.pObject));
     break;
   }
@@ -3603,7 +3603,7 @@ class CombatInventoryItem
 public:
     enum CATEGORY
     {
-        CATEGORY_0 = 0
+        OFFENSIVE = 0
     };
 
     char cData[0x24];
@@ -3643,7 +3643,7 @@ void CombatInventory::SetupItemRestrictions()
     }
     else if (spattacker->IsInvisible())
     {
-        CombatInventoryItem* pitem = GetItem(CombatInventoryItem::CATEGORY_0, 0);
+        CombatInventoryItem* pitem = GetItem(CombatInventoryItem::OFFENSIVE, 0);
         if (pitem && pitem->eCategory == 1)
             uiItemRestrictions |= 0x1d4;
     }

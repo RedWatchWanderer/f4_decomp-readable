@@ -1241,7 +1241,6 @@ public:
     enum PACKAGE_LOCATION_TYPE
     {
         PL_NEAR_REFERENCE = 0,
-        PL_GENERIC_A = 4,
         PL_GENERIC_B = 5
     };
 
@@ -1256,8 +1255,8 @@ bool PackageLocation::IsLocationGeneric()
     bool bGeneric = false;
     switch (GetLocType())
     {
-    case PL_GENERIC_A:
-    case PL_GENERIC_B:
+    case PLT_OBJECT:
+    case PLT_TYPE:
         bGeneric = true;
         break;
     }
@@ -1648,7 +1647,6 @@ enum PACK_LOC_TYPE
     PACK_LOC_NEAR_PACKAGE_START = 2,
     PACK_LOC_NEAR_EDITOR_LOCATION = 3,
     PACK_LOC_OBJECT_ID = 4,
-    PACK_LOC_OBJECT_TYPE = 5,
     PACK_LOC_NEAR_LINKED_REFERENCE = 6,
     PACK_LOC_AT_PACKAGE_LOCATION = 7,
     PACK_LOC_ALIAS_REFERENCE = 8,
@@ -1728,7 +1726,7 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
             pRef = apActor;
             break;
         case PACK_LOC_OBJECT_ID:
-        case PACK_LOC_OBJECT_TYPE: {
+        case PLT_TYPE: {
             // The object the process of the actor picked as the location, else the actor itself.
             BSScopedHandleRef<TESObjectREFR> spref(apActor->pCurrentProcess->GetGenericLocation());
             if (spref)

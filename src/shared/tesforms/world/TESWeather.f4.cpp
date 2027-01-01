@@ -333,7 +333,7 @@ public:
 
 // src: PC_PDB_2019 0x14048c2f0
 bool TESWeather::Load(TESFile *apFile) {
-  if (static_cast<unsigned char>(apFile->GetTESForm()) != WEATHER_ID)
+  if (static_cast<unsigned char>(apFile->GetTESForm()) != WTHR_ID)
     return false;
   LoadForm(apFile);
   SetInitialized(false);

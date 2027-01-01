@@ -41,6 +41,7 @@
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
 #include "enums/WARNING_TYPES.h"
+#include "types/BGSHeadPart.h"
 
 // @f4 0x140b3c330  game/interface/menus/LooksMenu.cpp:328
 #pragma push_macro("NEW_APPEARANCE_EDITOR")
@@ -3576,7 +3577,7 @@ void LooksMenu::InitializeBoneRegions()
                 }
 
                 const BGSHeadPart::HeadPartType etype = chargen->GetHeadPartTypeFromFacialRegion(regionID);
-                if (etype != BGSHeadPart::kTotal)
+                if (etype != ::BGSHeadPart::HeadPartCount)
                     newObj.SetMember("headPart", Value(static_cast<unsigned>(etype)));
                 tmpArray.PushBack(newObj);
             }

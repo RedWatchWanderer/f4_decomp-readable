@@ -3,6 +3,7 @@
 #include "SCRIPT_PARAMETER.h"
 #include "TESObjectREFR.h"
 #include "ScriptLocals.h"
+#include "enums/Setting_SETTING_TYPE.h"
 
 class Script {
 public:
@@ -72,7 +73,7 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
   }
   if (setting != &iDifficultySetting_G && setting != &bStroud && setting) {
     switch (Setting::DataType(setting->pKey)) {
-    case Setting::kBoolean:
+    case Setting_SETTING_TYPE::ST_BINARY:
       setting->uValue.c = atoi(settingValue) != 0;
       SettingHandlerMap::SettingUpdated(*setting);
       if (Script_m_bSystemOutput)
@@ -121,7 +122,7 @@ bool Script::SetINISettingFunction(const SCRIPT_PARAMETER *apParameters,
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> %08x", settingName,
                                  setting->uValue.u);
       break;
-    case Setting::kUnsigned: {
+    case Setting_SETTING_TYPE::ST_UINT: {
       int itemp = atoi(settingValue);
       if (itemp < 0)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("INISetting %s >> Invalid Value", settingName);

@@ -91,7 +91,7 @@ namespace Scaleform
                 enum ErrorID
                 {
                     eNullArgumentError = 2007,
-                    eInvalidBitmapData = 2015,
+                    eArgumentError = 2015,
                     eRangeError = 1506
                 };
 
@@ -213,7 +213,7 @@ namespace Scaleform
                         VectorUIntPixelProvider pixelProvider(*inputVector);
                         Render::DrawableImage* image = getDrawableImageFromBitmapData(this);
                         if (!image)
-                            return GetVM().ThrowArgumentError(VM::Error(VM::eInvalidBitmapData, GetVM()));
+                            return GetVM().ThrowArgumentError(VM::Error(VM::eArgumentError, GetVM()));
                         if (!image->SetPixels(RectangleToRect(*rect), pixelProvider))
                         {
                             if (inputVector->GetLength() < pixelProvider.GetVector().GetLength())

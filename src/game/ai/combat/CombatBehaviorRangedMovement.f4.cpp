@@ -172,7 +172,7 @@ public:
     enum PRIORITY {
         PRIORITY_0,
         PRIORITY_1,
-        PRIORITY_2
+        LOW
     };
 
     virtual void VirtualSlot02();
@@ -224,7 +224,7 @@ public:
 void CombatBehaviorContextRangedMovement::Enter()
 {
     spAimController = new CombatTrackTargetAimController(CombatBehaviorController::GetCurrentCombatController(),
-                                                         CombatAimController::PRIORITY_2, FLT_MAX, true);
+                                                         CombatAimController::LOW, FLT_MAX, true);
     spAimController->Start();
 }
 }   // namespace ns_CombatBehaviorContextRangedMovement_Enter

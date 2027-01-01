@@ -1085,10 +1085,6 @@ public:
     unsigned char cFormType;          // +1A
 };
 
-enum FORM_TYPE
-{
-    FORM_TYPE_ACTOR = 0x41  // ACHR
-};
 
 // The base classes below are declared so that the fields this function reads are at their real offsets.
 // The pack's PC_PDB_2019 layouts cover TESObjectACTI, TESObjectREFR and TESBoundObject only. The TESForm
@@ -1293,7 +1289,7 @@ bool TESObjectACTI::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apAc
     Actor* pActor = 0;
     if (apActionRef)
     {
-        pActor = apActionRef->cFormType == FORM_TYPE_ACTOR ? static_cast<Actor*>(apActionRef) : 0;
+        pActor = apActionRef->cFormType == ACHR_ID ? static_cast<Actor*>(apActionRef) : 0;
     }
     if (pActor && pActor == TESObjectREFR_pPlayerRefr)
     {

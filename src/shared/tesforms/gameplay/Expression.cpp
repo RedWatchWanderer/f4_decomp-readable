@@ -115,7 +115,7 @@ template <class T, unsigned Capacity> struct Stack {
   void push(T value) { items[++top] = value; }
 };
 
-enum EXPRESSION_ERROR { Success = 0, StackOverflow = 2, MismatchedGroups = 5 };
+enum EXPRESSION_ERROR { ERROR_EXPRESSION_NOERROR = 0, StackOverflow = 2, ERROR_EXPRESSION_SYNTAX = 5 };
 
 class CExpression {
 public:
@@ -134,7 +134,7 @@ extern unsigned int CExpression_GetNextToken(CExpression *self, char **appInput,
 char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
   m_charStack.clear();
   m_operandStack.clear();
-  m_ExpressionError = Success;
+  m_ExpressionError = ERROR_EXPRESSION_NOERROR;
   char *start = m_Infix;
   *start = '(';
   char *input = start + 1;
@@ -166,7 +166,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
           break;
         case CloseGroup: {
           if (m_charStack.empty()) {
-            m_ExpressionError = MismatchedGroups;
+            m_ExpressionError = ERROR_EXPRESSION_SYNTAX;
             return 0;
           }
           EXPRESSION_OPERATORS eOperator = m_charStack.pop();
@@ -223,7 +223,7 @@ char *CExpression::InfixToPostfix(char *apInfix, unsigned &auiSize) {
   } while (count);
   *output = 0;
   if (!m_charStack.empty()) {
-    m_ExpressionError = MismatchedGroups;
+    m_ExpressionError = ERROR_EXPRESSION_SYNTAX;
     return 0;
   }
   auiSize = static_cast<unsigned>(output - m_Postfix);

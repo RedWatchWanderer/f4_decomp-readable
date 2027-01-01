@@ -137,7 +137,7 @@ public:
 class PlayerCameraTransitionState : public TESCameraState {
 public:
     enum InterpolationType {
-        kInterp_0 = 0
+        LINEAR = 0
     };
     void SetTargets(
         const BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>& spFrom,
@@ -283,7 +283,7 @@ void PlayerCamera::StopMountMode() {
 
     if (pPlayer_2->nKnockState == 0) {
         PlayerCameraTransitionState* pTrans = static_cast<PlayerCameraTransitionState*>(CameraStatesA[5].pPtr);
-        pTrans->SetTargets(spCurrentState, spLastSaved, static_cast<unsigned int>(iHorseTransitionMillis_G.uValue.i), PlayerCameraTransitionState::kInterp_0);
+        pTrans->SetTargets(spCurrentState, spLastSaved, static_cast<unsigned int>(iHorseTransitionMillis_G.uValue.i), PlayerCameraTransitionState::LINEAR);
         SetState(pTrans);
     } else {
         SetState(pThird);

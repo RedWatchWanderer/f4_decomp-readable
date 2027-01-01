@@ -3840,7 +3840,7 @@ namespace ScaleformFile {
 
 namespace BSResource {
     struct ID { unsigned char data[12]; };
-    enum ErrorCode { kError_None = 0, kError_Missing = 1 };
+    enum ErrorCode { kError_None = 0, EC_NOT_EXIST = 1 };
     template<class T> class EntryDB;
     template<class Traits, class DB> struct EntryDBTraits { struct CArgs {}; };
     template<class Data, class Args> class Entry { public: Data* data; };
@@ -3899,7 +3899,7 @@ ErrorCode EntryDBBase<Traits>::Demand(char const* apNameText, ID const& arNameID
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(reader.cursor);
         }
     }
-    if (!entry) return kError_Missing;
+    if (!entry) return EC_NOT_EXIST;
     if (arResult.handle == entry)
         BSResource_RHandleType_operator_assign_ScaleformFile(&arResult, nullptr);
     return BSResource_EntryDBBase_DemandEntry_ScaleformFile(this, apNameText, entry, &arResult, arUserArgs, abCreateIfNotExist);

@@ -132,7 +132,6 @@ enum SIT_SLEEP_STATE
 // The form types this function tells apart
 enum FORM_TYPE
 {
-    FORM_TYPE_IDLE_MARKER = 0x31,
     FORM_TYPE_ACTOR = 0x41
 };
 
@@ -2180,7 +2179,7 @@ void AIProcess::ProcessTravel_High(Actor* apActor, bool abNewpackage, bool abInt
                         TESForm* pBaseForm = pRef->GetBaseForm();
                         if (pBaseForm->IsHeadingMarker())
                             spRequest->SetGoalAngleToFace(pRef->data.Angle.z, FLT_MIN);
-                        else if (pBaseForm->cFormType == FORM_TYPE_IDLE_MARKER)
+                        else if (pBaseForm->cFormType == IDLM_ID)
                             spRequest->SetGoalAngleToFace(pRef->data.Angle.z, fIdleMarkerAngleTolerance_uValue_str * DEG_TO_RAD_AIProcess_High);
                     }
                     spRequest->SetGoalLoose();

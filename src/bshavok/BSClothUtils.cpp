@@ -1118,7 +1118,7 @@ class hclConstraintStiffnessModelUtil
 public:
     enum Type
     {
-        Type2 = 2
+        DEFAULT = 2
     };
 
     static void setStiffnessModel(hclClothInstance* clothInstance, Type type, float firstValue, float secondValue);
@@ -1378,7 +1378,7 @@ hkResult BSClothUtils::BSTransformSet::notifyBeginAccess(const hclTransformSetUs
 
         if (buseDefaultStiffness)
         {
-            hclConstraintStiffnessModelUtil::setStiffnessModel(pCloth, hclConstraintStiffnessModelUtil::Type2, 1.0f, 1.0f);
+            hclConstraintStiffnessModelUtil::setStiffnessModel(pCloth, hclConstraintStiffnessModelUtil::DEFAULT, 1.0f, 1.0f);
         }
     }
 

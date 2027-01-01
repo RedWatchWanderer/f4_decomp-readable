@@ -2489,7 +2489,7 @@ public:
 class IMovementQueryPathFollowing
 {
 public:
-    enum PATH_FOLLOWER_TURN_IN_PLACE_RESULT { kNone, kOne, kTwo, kThree, kFour };
+    enum PATH_FOLLOWER_TURN_IN_PLACE_RESULT { kNone, TIPR_TURNING_TO_START_PATH, TIPR_TURNING_WHILE_ON_PATH, TIPR_TURNING_TO_END_PATH, TIPR_TURNING_TO_FACE_TARGET };
     virtual ~IMovementQueryPathFollowing();
     virtual void QLastGoalReached() const;
     virtual void QLastPathInterrupted() const;
@@ -2517,19 +2517,19 @@ IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT MovementAgentPat
         switch (eState)
         {
         case 3:
-            return kOne;
+            return TIPR_TURNING_TO_START_PATH;
         case 7:
-            return kThree;
+            return TIPR_TURNING_TO_END_PATH;
         case 16:
         case 17:
-            return kTwo;
+            return TIPR_TURNING_WHILE_ON_PATH;
         }
     }
     else if (pRegisterInterface)
     {
         IMovementQueryState* pqueryState = pRegisterInterface->GetInterface(&IMovementQueryState_TypeString);
         if (pqueryState && pqueryState->Get()->HasFaceTarget() && !IMovementState_RequestedMoving(pController))
-            return kFour;
+            return TIPR_TURNING_TO_FACE_TARGET;
     }
     return kNone;
 }

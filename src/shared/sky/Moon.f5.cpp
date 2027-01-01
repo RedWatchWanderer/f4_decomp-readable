@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "shared/NiColor.h"
 #include "types/NiBillboardNode.h"
+#include "enums/Moon_UpdateStatus.h"
 
 // @f4 0x140647ce0  shared/sky/Moon.cpp:304
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -281,9 +282,8 @@ class Moon : public SkyObject
 public:
     enum UpdateStatus
     {
-        US_NONE = 0,
-        US_WHEN_HIDDEN = 1,
-        US_NOW = 2
+        US_NOT_REQUIRED = 0,
+        US_WHEN_HIDDEN = 1
     };
 
     virtual void Update(Sky* apSky, float afSecondsPassed);
@@ -385,7 +385,7 @@ fadeDone:
     if (fMoonAlpha >= apSky->pStars->fBlend)
         fShadowAlpha = apSky->pStars->fBlend;
 
-    bool bUpdateMoonTexture = eUpdateMoonTexture == US_NOW;
+    bool bUpdateMoonTexture = eUpdateMoonTexture == Moon_UpdateStatus::US_INITIALIZE;
     bUpdateMoonTexture |= eUpdateMoonTexture == US_WHEN_HIDDEN && !(fMoonAlpha > 0.0f) && !(fShadowAlpha > 0.0f);
     if (bUpdateMoonTexture)
     {
@@ -399,7 +399,7 @@ fadeDone:
         BSTriShape* mesh = spMoonMesh;
         if (tex) mesh->m_uFlags |= 0x20;
         else mesh->m_uFlags &= ~0x20ULL;
-        eUpdateMoonTexture = US_NONE;
+        eUpdateMoonTexture = US_NOT_REQUIRED;
     }
 
     if (!(((fMoonAlpha > 0.0f) || (fShadowAlpha > 0.0f)) &&

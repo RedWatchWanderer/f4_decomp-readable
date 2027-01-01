@@ -59,6 +59,7 @@
 #include "types/CombatObjectSharedSaveLoadManager.h"
 #include "types/CombatBehaviorTree.h"
 #include "types/CombatAnimation.h"
+#include "enums/ATTACK_STATE_ENUM.h"
 
 // @f4 0x1411649e0  game/ai/combat/CombatBehaviorMelee.cpp:176
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -377,7 +378,7 @@ class CombatAimController : public CombatObject
 public:
 	enum PRIORITY
 	{
-		PRIORITY_3 = 3
+		MEDIUM = 3
 	};
 
 	virtual void GetObjectType();
@@ -535,7 +536,7 @@ CombatBehaviorContextMelee::CombatBehaviorContextMelee(const CombatInventoryItem
 	fSpeedMult = (eType != ATTACK_TYPE_1 && (fSpeed = CombatFormulas::CalcWeaponAnimationSpeed(spattacker.pPointer, weapon, EquipIndex)) > 0.0f) ? 1.0f / fSpeed : 1.0f;
 	if (eType != ATTACK_TYPE_1)
 	{
-		spAimController = new CombatMeleeAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_3, fReach + fCombatMeleeTrackTargetDistanceMin_uValue_str, fReach + fCombatMeleeTrackTargetDistanceMax_uValue_str);
+		spAimController = new CombatMeleeAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::MEDIUM, fReach + fCombatMeleeTrackTargetDistanceMin_uValue_str, fReach + fCombatMeleeTrackTargetDistanceMax_uValue_str);
 		if (spAimController->Timer.IsExpired() && spAimController->IsNotFlag1())
 			spAimController->Update();
 	}
@@ -679,7 +680,7 @@ public:
 
 	enum STATE
 	{
-		STATE_0 = 0
+		UNLOADED = 0
 	};
 
 	CombatAnimation(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
@@ -689,7 +690,7 @@ public:
 	{
 		ActionData.strActionName = arEvent;
 		ClipData.Clear();
-		eState = STATE_0;
+		eState = UNLOADED;
 	}
 	bool Execute();
 
@@ -1923,7 +1924,7 @@ class CombatAnimation
 public:
 	enum ANIM
 	{
-		ANIM_3 = 3
+		SPECIAL_ATTACK_RIGHT = 3
 	};
 	static bool Execute(Actor* apActor, TESObjectREFR* apTarget, ANIM aeAnim, ActionInput::Data aData);
 };
@@ -2224,7 +2225,7 @@ public:
 	enum ANIM
 	{
 		ANIM_4 = 4,
-		ANIM_5 = 5
+		INTERRUPT_ATTACK = 5
 	};
 	static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aData);
 };
@@ -2309,7 +2310,7 @@ void CombatBehaviorAttack::Update()
 			}
 			else if (!spattacker.pPointer->IsPointInHeadingCone(sptarget.pPointer->kLocation, DEG_180_CombatBehaviorMelee))
 			{
-				CombatAnimation::Execute(spattacker.pPointer, CombatAnimation::ANIM_5, ActionInput::Data());
+				CombatAnimation::Execute(spattacker.pPointer, CombatAnimation::INTERRUPT_ATTACK, ActionInput::Data());
 				Timer.Stop();
 			}
 			else
@@ -3272,7 +3273,7 @@ class CombatAnimation
 public:
 	enum ANIM
 	{
-		ANIM_3 = 3
+		SPECIAL_ATTACK_RIGHT = 3
 	};
 	static bool Execute(Actor* apActor, TESObjectREFR* apTarget, ANIM aeAnim, ActionInput::Data aData);
 };
@@ -3324,7 +3325,7 @@ void CombatBehaviorSpecialAttack::Enter()
 		if (spattacker.pPointer->CanMeleeAttack() && CombatBehaviorController_pCurrentThread->pTree->pController->pState->bFlag22 && pContext->CheckAttackRange())
 		{
 			ActorSmartPtr<Actor> sptarget(CombatBehaviorController_pCurrentThread->pTree->pController->GetTarget());
-			if (CombatAnimation::Execute(spattacker.pPointer, sptarget.pPointer, CombatAnimation::ANIM_3, ActionInput::Data(pContext->EquipIndex)))
+			if (CombatAnimation::Execute(spattacker.pPointer, sptarget.pPointer, CombatAnimation::SPECIAL_ATTACK_RIGHT, ActionInput::Data(pContext->EquipIndex)))
 			{
 				spattacker.pPointer->SetAttackState(pContext->EquipIndex, ATTACK_STATE_2);
 				bSuccess = true;
@@ -3453,8 +3454,7 @@ public:
 // The attack state; the enumerator names are guesses.
 enum ATTACK_STATE_ENUM
 {
-    kNone = 0,
-    kState4 = 4  // meaning unknown
+    kNone = 0  // meaning unknown
 };
 
 class ActorState
@@ -3866,7 +3866,7 @@ void CombatBehaviorSpecialAttack::Update()
 {
     CombatHandlePtr<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
     ATTACK_STATE_ENUM eattackState = spattacker.pPointer->GetAttackState();
-    if (eattackState == kNone || eattackState == kState4)
+    if (eattackState == kNone || eattackState == ATTACK_STATE_NEXT_ATTACK)
     {
         CombatBehaviorContextMelee* pContext = GetContext();
         pContext->FinishedAttack(0);

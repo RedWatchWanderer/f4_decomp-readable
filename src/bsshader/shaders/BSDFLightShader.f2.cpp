@@ -25,6 +25,7 @@
 #include "types/ID3D11PixelShader.h"
 #include "types/ID3D11Buffer.h"
 #include "types/ImageSpaceModData.h"
+#include "types/BSLight.h"
 
 // @f4 0x1428c0780  bsshader/shaders/BSDFLightShader.cpp:272
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -161,7 +162,7 @@ struct BSLight : NiRefObject {
     bool bPointLight, bAmbientLight, bDynamicLight, bPortalStrict;
     bool bShowDebugTexture, bAffectLand, bAffectWater, bLODFade;
     bool bSpecular, bAttenuationOnly, bIgnoreRoughness, bIgnoreRim, bOccluded, bStencilVolume, bTemporary;
-    enum eShape { Point = 2, Hemisphere = 3, Box = 5, Cone = 6 };
+    enum eShape { Hemisphere = 3, Box = 5, Cone = 6 };
     eShape kShape;
     BSLensFlareRenderData* pLensFlare;
 };
@@ -954,7 +955,7 @@ void BSDFLightShader::SetupGeometry(BSRenderPass *apCurrentPass) {
         const XMVECTOR radius = XMVectorReplicate(lightRadius);
         {
             XMMATRIX kworld;
-            if (sceneLight->kShape == BSLight::Point) {
+            if (sceneLight->kShape == ::BSLight::BSL_SHAPE_SPHERE) {
                 SetSphereMatrix(kworld, position, radius);
             } else if (sceneLight->kShape == BSLight::Hemisphere) {
                 // Q14: copy the hemisphere transform separately before replacing its scale with the radius.

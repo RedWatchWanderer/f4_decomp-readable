@@ -20,6 +20,7 @@
 #include "types/NiNode.h"
 #include "types/TESContainer.h"
 #include "types/ControlMap.h"
+#include "enums/UserEvents.h"
 
 // @f4 0x140bea0e0  game/interface/menus/WorkbenchMenuBase.cpp:112
 namespace ns_WorkbenchMenuBase_ctor {
@@ -261,8 +262,6 @@ namespace Rumble {
 namespace UserEvents {
     // The input contexts.  src: PC_PDB_2019 (enum name); values src: reasoned
     enum INPUT_CONTEXT_ID {
-        kContext_Gameplay = 1,
-        kContext_Console = 2,
         kContext_Menu = 3,
     };
 }
@@ -348,8 +347,8 @@ WorkbenchMenuBase::WorkbenchMenuBase(HighlightMode aeHighlightMode)
     SetMenuCanBeVisible(false);
     bReverseSort = false;
     uiMenuFlags |= 0x8040000;
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Gameplay);
-    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Console);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(::UserEvents::ICI_BASIC_MENU_NAV);
+    BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(::UserEvents::ICI_THUMB_NAV);
     BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContext_Menu);
     UIUtils::PlayMenuSound("UIModsMenuEnter");
     SendHUDMessage_PushHudMode(HUDMode::QInspectMode());

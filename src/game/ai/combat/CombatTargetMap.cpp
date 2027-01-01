@@ -96,6 +96,7 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/CombatNavmeshSearch.h"
 
 // @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -633,7 +634,7 @@ inline uint32_t FindFirstGreaterEqualSorted(Array& array, Value& value, Compare&
 // src: PC_PDB_2019 0x1410925f0
 bool CombatTargetLocationSearch::FindGoal(const BSFastNavmeshTriLocation& arTriangleLocation,
                                           const CombatNavmeshSearch* apSearch) {
-    if (eState == kSearching) {
+    if (eState == ::CombatTargetLocationSearch::NONE) {
         uint32_t triangleKey = (arTriangleLocation.pNavMesh->QNavmeshID() << 16) |
                                      arTriangleLocation.usTriangle;
         bool exact;
@@ -672,7 +673,7 @@ bool CombatTargetLocationSearch::FindGoal(const BSFastNavmeshTriLocation& arTria
             LocationIndexDistanceArray.Clear();
         }
     }
-    return eState != kSearching;
+    return eState != ::CombatTargetLocationSearch::NONE;
 }
 }   // namespace ns_CombatTargetLocationSearch_FindGoal
 
@@ -14051,7 +14052,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
         AStarSearch_GetPathToNode_CombatNavmeshSearchNode(this, pAlternateGoalNode, NodeArray, LinkArray);
         eresult = Success;
       }
-      if (eresult == Success && NodeArray.size) {
+      if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size) {
         if (NodeArray.size == 2 && Triangle(NodeArray[0].triangle) ==
                                        Triangle(NodeArray.back().triangle))
           LinkArray.Clear();
@@ -14256,7 +14257,7 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFindTargetLocation,
         AStarSearch_GetPathToNode_CombatNavmeshSearchNode(this, pAlternateGoalNode, NodeArray, LinkArray);
         eresult = Success;
       }
-      if (eresult == Success && NodeArray.size) {
+      if (eresult == ::CombatNavmeshSearch::FINISHED && NodeArray.size) {
         if (NodeArray.size == 2 && Triangle(NodeArray[0].triangle) ==
                                        Triangle(NodeArray.back().triangle))
           LinkArray.Clear();

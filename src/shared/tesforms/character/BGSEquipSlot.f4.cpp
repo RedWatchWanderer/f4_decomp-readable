@@ -359,7 +359,7 @@ bool BGSEquipSlot::Load(TESFile* apFile)
 {
     Unknown_ContextScope scope(0x62);
     bool bResult = false;
-    if (apFile && apFile->GetTESForm() == Unknown_EquipSlotFormType) {
+    if (apFile && apFile->GetTESForm() == EQUP_ID) {
         LoadForm(apFile);
         for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
             switch (eChunk) {

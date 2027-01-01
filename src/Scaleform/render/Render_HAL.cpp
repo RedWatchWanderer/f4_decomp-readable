@@ -2766,8 +2766,8 @@ class RenderQueueProcessor
 public:
     enum QueueProcessMode
     {
-        Mode0,
-        Mode1
+        QPM_Any,
+        QPM_One
     };
 
     // src: PC_PDB_2019 0x14232fa60
@@ -2812,12 +2812,12 @@ void HAL::Draw(RenderQueueItem const& item)
         RenderQueueItem* queueItem = Queue.ReserveHead();
         if (!queueItem)
         {
-            processor.ProcessQueue(RenderQueueProcessor::Mode1);
+            processor.ProcessQueue(RenderQueueProcessor::QPM_One);
             queueItem = Queue.ReserveHead();
         }
         *queueItem = item;
         Queue.AdvanceHead();
-        processor.ProcessQueue(RenderQueueProcessor::Mode0);
+        processor.ProcessQueue(RenderQueueProcessor::QPM_Any);
     }
 }
 

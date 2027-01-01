@@ -700,7 +700,7 @@ public:
 
 // src: Reasoned names for render target setup arguments.
 enum SetRenderTargetMode {
-    PreserveTarget = 0,
+    SRTM_CLEAR = 0,
     ClearTarget = 3
 };
 
@@ -782,9 +782,9 @@ void UI::ScreenSpace_SetRenderTarget()
     BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(0, BSGraphics::ClearTarget, 0, false);
     if (BSGraphics_gRenderTargetManager.QCurrentRenderTarget() == -1) {
         if (ImageSpaceManager_pInstance->alternateTarget)
-            BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 1, BSGraphics::PreserveTarget);
+            BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 1, BSGraphics::SRTM_CLEAR);
         else
-            BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0, BSGraphics::PreserveTarget);
+            BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, 0, BSGraphics::SRTM_CLEAR);
     }
     BSGraphics_gRenderTargetManager.SetCurrentViewportForceToRenderTargetDimensions();
 

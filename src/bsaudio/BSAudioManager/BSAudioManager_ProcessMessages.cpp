@@ -21,7 +21,7 @@ public:
 };
 
 class BSSoundMessage;
-enum PROCESS_AUDIO_MESSAGE_RESULT { RecycleMessage, KeepMessage, StopProcessing };
+enum PROCESS_AUDIO_MESSAGE_RESULT { PAMR_PROCESSED, KeepMessage, StopProcessing };
 class SoundMessageList {
 public:
   BSSoundMessage *pHead, *pTail;
@@ -131,7 +131,7 @@ void BSAudioManager::ProcessMessages() {
     DeferredMessages.SwapContents(localDeferredMessages);
     while (localDeferredMessages.pHead || localDeferredMessages.pTail) {
       pmsg = localDeferredMessages.RemoveHead();
-      if (ProcessMessage(pmsg) == RecycleMessage)
+      if (ProcessMessage(pmsg) == PAMR_PROCESSED)
         pGarbageMessages->Push(pmsg);
     }
   }
@@ -140,7 +140,7 @@ void BSAudioManager::ProcessMessages() {
       pmsg = messages->RemoveHead();
       PROCESS_AUDIO_MESSAGE_RESULT result = ProcessMessage(pmsg);
       stop = result == StopProcessing;
-      if (result == RecycleMessage)
+      if (result == PAMR_PROCESSED)
         pGarbageMessages->Push(pmsg);
     }
     if (!stop) {

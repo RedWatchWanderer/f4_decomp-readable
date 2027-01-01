@@ -149,7 +149,7 @@ enum UI_MESSAGE_RESULTS
 
 enum UI_MESSAGE_TYPE
 {
-    UI_MESSAGE_TYPE_SCALEFORM = 6,
+    UIMT_USER_EVENT = 6,
     UI_MESSAGE_TYPE_UPDATE_CONTROLS = 11
 };
 
@@ -210,7 +210,7 @@ UI_MESSAGE_RESULTS TerminalMenuButtons::ProcessMessage(UIMessage& arMessage)
     {
         eResult = GameMenuBase::ProcessMessage(arMessage);
     }
-    else if (TerminalMenuUtils_spTerminalRef && arMessage.eType == UI_MESSAGE_TYPE_SCALEFORM && arMessage.QData())
+    else if (TerminalMenuUtils_spTerminalRef && arMessage.eType == UIMT_USER_EVENT && arMessage.QData())
     {
         const BSUIMessageData* pmessage = static_cast<const BSUIMessageData*>(arMessage.QData());
         if (pmessage)

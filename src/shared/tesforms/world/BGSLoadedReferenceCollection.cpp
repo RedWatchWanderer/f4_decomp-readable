@@ -782,7 +782,7 @@ void BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_RemoveReference(
         if (TESObjectREFR_GetTeleport(apRef))
             LoadedReferenceMap_RemoveReference(&TeleportDoorMap, apRef);
     }
-    else if (eformType == kFormType_MovableStatic)
+    else if (eformType == MSTT_ID)
     {
         LoadedReferenceMap_RemoveReference(&MovableStaticsMap, apRef);
     }

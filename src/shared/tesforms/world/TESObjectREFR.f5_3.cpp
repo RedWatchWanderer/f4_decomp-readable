@@ -60,7 +60,7 @@ namespace BSCurrent
     public:
         enum TYPE
         {
-            kType3 = 3
+            PLANE = 3
         };
     };
 
@@ -607,7 +607,7 @@ void TESObjectREFR::InitHavokForWaterfall()
                 v1.m128_f32[1] = kDirection.v.y;
                 v1.m128_f32[2] = kDirection.v.z;
                 v1.m128_f32[3] = ScaleToHavok(pTriShape->GetWorldBound().GetRadius());
-                pActionArray->Add(linear4, angular4, v0, v1, BSCurrent::Action::kType3);
+                pActionArray->Add(linear4, angular4, v0, v1, BSCurrent::Action::PLANE);
             }
         }
     }

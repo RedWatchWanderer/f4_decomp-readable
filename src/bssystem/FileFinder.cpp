@@ -397,7 +397,7 @@ public:
     enum FILE_LOCATION
     {
         kNotFound = 0,      // guess
-        kOnDisk = 1,        // guess
+        HARDDRIVE = 1,        // guess
         kInArchive = 2      // guess
     };
 
@@ -419,7 +419,7 @@ FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int
         aiFlags = 0;
 
     if (SearchCWD(aiFlags, aiArchiveType) && _access(apFilePath, 0) != -1)
-        return kOnDisk;
+        return HARDDRIVE;
 
     if (SearchAlternateSubdirectories(aiFlags, aiArchiveType))
     {
@@ -435,7 +435,7 @@ FileFinder::FILE_LOCATION FileFinder::LookForFile(char* apFilePath, unsigned int
                 if (_access(pname, 0) != -1)
                 {
                     strcpy_s(apFilePath, sizeof(pname), pname);
-                    return kOnDisk;
+                    return HARDDRIVE;
                 }
             }
         }

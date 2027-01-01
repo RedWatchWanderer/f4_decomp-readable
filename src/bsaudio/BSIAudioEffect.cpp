@@ -433,14 +433,14 @@ namespace BSAudioEffects
     bool BSOverdriveParams::Deserialize(const BSStorage& arBuffer)
     {
         unsigned int uiversion = 0;
-        bool readVersion = arBuffer.Read(uiversion) == BSStorageDefs::kSuccess;
+        bool readVersion = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
         if (readVersion) {
             switch (uiversion) {
             case 1:
-                readVersion = arBuffer.Read(inputGain) == BSStorageDefs::kSuccess &&
-                    arBuffer.Read(drive) == BSStorageDefs::kSuccess &&
-                    arBuffer.Read(mix) == BSStorageDefs::kSuccess &&
-                    arBuffer.Read(outputGain) == BSStorageDefs::kSuccess &&
+                readVersion = arBuffer.Read(inputGain) == ::BSStorageDefs::NONE &&
+                    arBuffer.Read(drive) == ::BSStorageDefs::NONE &&
+                    arBuffer.Read(mix) == ::BSStorageDefs::NONE &&
+                    arBuffer.Read(outputGain) == ::BSStorageDefs::NONE &&
                     arBuffer.GetPosition() == arBuffer.GetSize();
                 break;
             default:

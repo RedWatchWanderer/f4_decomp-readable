@@ -666,7 +666,7 @@ public:
 
 class hknpWeldingUtil {
 public:
-    enum motionWeldSetupResult { READY, PENETRATING, SEPARATING, BEYOND_CAST };
+    enum motionWeldSetupResult { SUCCESS, PENETRATING, VELOCITY_TOO_LOW, BEYOND_CAST };
     static motionWeldSetupResult setupMotionWeldConfigBodyB(const hknpCdBody&, const hknpCdBodyBase&,
         const hknpManifold&, const hkSimdFloat32&, hkcdWeldingUtil::MotionWeldConfig*, hkcdVertex*, hknpShapeCollector*);
 };
@@ -682,7 +682,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
         return PENETRATING;
     const hkSimdFloat32 projection = -config->m_velocityDirection.dot<3>(manifold.m_normal);
     if ((config->m_relLinearVelocity * projection).isLess(config->m_allowedApproachingVelocity))
-        return SEPARATING;
+        return VELOCITY_TOO_LOW;
     hkSimdFloat32 inverse;
     inverse.setReciprocal<HK_ACC_12_BIT, HK_DIV_IGNORE>(projection);
     if ((gskDistance * inverse + tolerance).isGreater(config->m_maxAllowedTotalCastDistance))
@@ -744,7 +744,7 @@ hknpWeldingUtil::motionWeldSetupResult hknpWeldingUtil::setupMotionWeldConfigBod
     config->m_extraConvexRadius.setMax(hkSimdFloat32::getConstant<HK_QUADREAL_0>(), radiusSum - remaining);
     config->m_allowedPenetration = remaining;
     config->m_gskDistance = gskDistance;
-    return READY;
+    return SUCCESS;
 }
 }   // namespace ns_hknpWeldingUtil_setupMotionWeldConfigBodyB
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")

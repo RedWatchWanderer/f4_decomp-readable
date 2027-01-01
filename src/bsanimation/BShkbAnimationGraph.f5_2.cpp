@@ -164,7 +164,7 @@ extern float fminDynamicMotionLinVelSqrSC;
 extern hkVector4f minDynamicMotionLinVelSC;
 
 class bhkAutoWorldMark {
-    enum MarkType { Read, Write, None };
+    enum MarkType { Read, Write, Empty };
     mutable const hknpBSWorld* pWorld;
     mutable MarkType eMark;
     void UnmarkWorld() {
@@ -172,11 +172,11 @@ class bhkAutoWorldMark {
             if (eMark == Read) hknpBSWorld_unmarkForRead(pWorld);
             else hknpBSWorld_unmarkForWrite(pWorld);
             pWorld = 0;
-            eMark = None;
+            eMark = Empty;
         }
     }
 public:
-    bhkAutoWorldMark() : pWorld(0), eMark(None) {}
+    bhkAutoWorldMark() : pWorld(0), eMark(Empty) {}
     bhkAutoWorldMark(const hknpBSWorld* apWorld, MarkType aeMark = Write) : pWorld(apWorld), eMark(aeMark) {
         if (!bhkAutoWorldMark_UseEmptyMarks) {
             if (pWorld) {
@@ -185,7 +185,7 @@ public:
             }
         } else {
             pWorld = 0;
-            eMark = None;
+            eMark = Empty;
         }
     }
     ~bhkAutoWorldMark() { UnmarkWorld(); }
@@ -195,7 +195,7 @@ public:
             pWorld = rhs.pWorld;
             eMark = rhs.eMark;
             rhs.pWorld = 0;
-            rhs.eMark = None;
+            rhs.eMark = Empty;
         }
         return *this;
     }

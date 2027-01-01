@@ -506,7 +506,7 @@ extern BSFixedString PArrayPoint_TagS;
 
 class BSPSysArrayEmitter {
 public:
-    enum PARTICLEARRAYTYPE { kGeometry = 0, kExtraData = 1, kNode = 2 };
+    enum PARTICLEARRAYTYPE { kNode = 2 };
 
     NiNode* Add(NiAVObject* apObject);
 
@@ -527,10 +527,10 @@ NiNode* BSPSysArrayEmitter::Add(NiAVObject* apObject) {
             return 0;
         bool bValid;
         switch (eType) {
-        case kGeometry:
+        case ::BSPSysArrayEmitter::PAT_VERTICES:
             bValid = apObject->IsGeometry() || apObject->IsParticlesGeom();
             break;
-        case kExtraData:
+        case ::BSPSysArrayEmitter::PAT_SPECIFICOBJS:
             bValid = apObject->GetExtraData(PArrayPoint_TagS) != 0;
             break;
         default:

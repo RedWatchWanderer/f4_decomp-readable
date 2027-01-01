@@ -62,7 +62,7 @@ struct hknpCollisionCacheDestructReason
 {
     enum Enum
     {
-        REASON_0 = 0
+        AABBS_DONT_OVERLAP = 0
     };
 };
 
@@ -1465,7 +1465,7 @@ void hknpCompositeCompositeCollisionDetector::collideWithChildren(
                     if (manifoldCache->m_sizeDiv16 > 2)
                     {
                         manifoldCache->fireManifoldDestroyed(tl, sharedData, *cdBodyA, *cdBodyB,
-                                                             hknpCollisionCacheDestructReason::REASON_0);
+                                                             hknpCollisionCacheDestructReason::AABBS_DONT_OVERLAP);
                         if (manifoldCache->m_contactJacobianBlock)
                         {
                             jacobianConsumer->consume(manifoldCache->m_contactJacobianBlock,

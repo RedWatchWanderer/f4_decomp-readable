@@ -109,6 +109,7 @@
 #include "enums/SIT_SLEEP_STATE.h"
 #include "types/ActionInput.h"
 #include "types/hknpCharacterState.h"
+#include "types/BGSAwakeSoundData.h"
 
 // @f4 0x140d6e4c0  game/ai/Actor.cpp:35810
 namespace ns_ActorSounds_FadeAwakeSound {
@@ -156,7 +157,7 @@ void ActorSounds::FadeAwakeSound(Actor& arActor,float afVolume,unsigned short au
     if(arActor.spExtraList->GetCreatureAwakeSound(localData) || afVolume<1.0f) {
         localData.fVolume=afVolume;
         if(afVolume<1.0f) arActor.AddChange(0x80000000u);
-        if(localData.eState==BGSAwakeSoundData::NORMAL) localData.hSound.FadeVolume(afVolume,auiFadeMS,0,0);
+        if(localData.eState==::BGSAwakeSoundData::ASD_PLAYING) localData.hSound.FadeVolume(afVolume,auiFadeMS,0,0);
         arActor.spExtraList->SetCreatureAwakeSound(&localData);
     }
 }
@@ -2945,7 +2946,7 @@ float Actor::GetNormalizedAngleAcceleration()
 
 // @f4 0x140d888c0  game/ai/Actor.cpp:11797
 namespace ns_Actor_ShouldTalkTo {
-enum FALLOUT_BEHAVIORS { kTalk = 1 };
+enum FALLOUT_BEHAVIORS { FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS = 1 };
 enum SIT_SLEEP_STATE { kNormal = 0, kSitting = 3 };
 
 class ActorState
@@ -3038,7 +3039,7 @@ bool Actor::ShouldTalkTo(TESObjectREFR* apRef)
         TESObjectCELL* cell = GetParentCell();
         if (cell && !(cell->IsInterior() && fabsf(GetPositionZ() - apRef->GetPositionZ()) >= 90.0f)) {
             TESPackage* pcurrent = pCurrentProcess->GetProcessPackage();
-            if (pcurrent && !ShouldSkipFallOutBehavior(kTalk)) {
+            if (pcurrent && !ShouldSkipFallOutBehavior(FALLOUT_BEHAVIORS_RANDOM_CONVERSATIONS)) {
                 const SIT_SLEEP_STATE esitSleepState = actorState.GetSitSleepState();
                 if ((esitSleepState == kSitting || esitSleepState == kNormal) &&
                     (pcurrent->IsDialoguePackage() || !pcurrent->IsInterruptPackage()) &&

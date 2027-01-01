@@ -85,12 +85,12 @@ enum MarkerIconTypes {
 
 enum RelativeMarkerHeight {
     kRelativeHeightBelow = 1,
-    kRelativeHeightSame = 2,
+    LEVEL_WITH_PLAYER = 2,
     kRelativeHeightAbove = 3
 };
 
 enum MapMarkerSubCategories {
-    kMapMarkerSubCatNone = 0,
+    ENUM_INVALID = 0,
     kMapMarkerSubCatUndiscovered = 1,
     kMapMarkerSubCatDiscovered = 2
 };
@@ -251,8 +251,8 @@ HUDMarkerData::HUDMarkerData(
     fDistanceToPlayerSqr = 0.0f;
     fMarkerDisplayDistance = 0.0f;
     eMarkerIconType = aeMarkerFrame;
-    eRelativeMarkerHeight = kRelativeHeightSame;
-    eMapMarkerSubCategories = kMapMarkerSubCatNone;
+    eRelativeMarkerHeight = LEVEL_WITH_PLAYER;
+    eMapMarkerSubCategories = ENUM_INVALID;
     eMapMarkerType = kMarkerTypeInvalid;
     bShowFloatingQuestMarker = abShowFloatingQuestMarker;
     bHostile = abHostile;

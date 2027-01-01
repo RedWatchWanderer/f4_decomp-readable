@@ -1043,7 +1043,7 @@ private:
 
 class ObjectTypeInfo {
 public:
-    enum ParentTraversalOrder { ThisTypeOnly = 2 };
+    enum ParentTraversalOrder { PARENTS_LAST = 2 };
     virtual ~ObjectTypeInfo();
     // ForEachStateFunction specialized for the parent-check visitor.
     int ForEachStateFunction(const BSFixedString&, ParentFunctionCheck&, ParentTraversalOrder) const;
@@ -1088,7 +1088,7 @@ bool BSScript::LinkerProcessor::TypeCheckParents(const ObjectTypeInfo& aObjectTy
     ParentTypeRef pparent(aObjectType.pParentTypeInfo);
     if (pparent.get()) {
         ParentFunctionCheck check = { this, pparent, aObjectType, bsuccess };
-        aObjectType.ForEachStateFunction(sEmptyStateNameC_BSScriptLinkerProcessor, check, ObjectTypeInfo::ThisTypeOnly);
+        aObjectType.ForEachStateFunction(sEmptyStateNameC_BSScriptLinkerProcessor, check, ObjectTypeInfo::PARENTS_LAST);
     }
     return bsuccess;
 }

@@ -516,7 +516,7 @@ public:
     {
         PRIORITY_DEFAULT = 0,
         PRIORITY_SUPPRESS = 3,
-        PRIORITY_FIRE = 4
+        HIGH = 4
     };
 
     virtual bool CheckAim(const ActorStance& arStance, const NiPoint3& arLocation,
@@ -817,7 +817,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
             pAimController = new (pStorage) CombatProjectileAimController(
                 CombatBehaviorAccessors::GetCombatController(), pprojectile, Weapon,
                 spattacker.pActor->GetFireNode(kEquipIndex), apEquippedItem->GetMaxRange(),
-                CombatAimController::PRIORITY_FIRE);
+                CombatAimController::HIGH);
         }
         else
         {

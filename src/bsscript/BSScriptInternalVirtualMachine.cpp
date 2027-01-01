@@ -25,6 +25,7 @@
 #include "enums/BSContainer.h"
 #include "types/BSScript_ObjectTypeInfo.h"
 #include "BSScript_ErrorLogger.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x14275a040  bsscript/BSScriptInternalVirtualMachine.h:126
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -4433,7 +4434,7 @@ public:
     {
         if (bUseStreamBuffer && pStreamBuffer)
         {
-            if (PrepareStreamBuffer(sizeof(T)) != BSStorageDefs::kSuccess)
+            if (PrepareStreamBuffer(sizeof(T)) != ::BSStorageDefs::NONE)
                 return false;
             StreamBuffer* pBuffer = pStreamBuffer;
             *(T*)pBuffer->pCurrent = aData;

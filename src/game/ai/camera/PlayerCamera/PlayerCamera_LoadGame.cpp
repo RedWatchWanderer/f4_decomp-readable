@@ -151,7 +151,7 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
 namespace UserEvents {
     enum INPUT_CONTEXT_ID {
-        kVATS = 10
+        ICI_TFC = 10
     };
 }
 
@@ -244,7 +244,7 @@ void PlayerCamera::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     }
 
     if (spCurrentState && spCurrentState == CameraStatesA[3]) {
-        BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kVATS);
+        BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::ICI_TFC);
     }
 
     if (IsInThirdPerson()) {

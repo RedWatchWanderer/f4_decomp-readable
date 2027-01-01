@@ -4843,7 +4843,7 @@ class BSShaderProperty {
 public:
     enum EShaderPropertyFlag {
         kVATSTargetDrawAll = 0x3b,
-        kVATSTarget = 0x40
+        BSSP_FLAG_COUNT = 0x40
     };
 
     static bool SetFlagRecurse(NiAVObject* apObject, EShaderPropertyFlag aeFlag, bool abSet, bool abRecurse, EShaderPropertyFlag aeExtraFlag);
@@ -5072,7 +5072,7 @@ void ExamineMenu::HighlightWeaponPart()
     if (spWorkbenchRef.m_pObject) {
         Scaleform::GFx::Value shouldHighlight;
         if (MenuObj.GetMember("shouldHighlight", &shouldHighlight) && shouldHighlight.IsBool() && shouldHighlight.GetBool()) {
-            BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::kVATSTarget);
+            BSShaderProperty::SetFlagRecurse(GetCurrent3D(), BSShaderProperty::kVATSTargetDrawAll, true, true, BSShaderProperty::BSSP_FLAG_COUNT);
             VatsEffectControl::ClearTargets();
             VatsEffectControl::Disable(true);
             NiNode* pSelected;

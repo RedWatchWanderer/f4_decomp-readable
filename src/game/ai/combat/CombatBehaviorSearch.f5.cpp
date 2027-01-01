@@ -786,7 +786,7 @@ public:
 class CombatAimController : public NiRefObject
 {
 public:
-    enum PRIORITY { PRIORITY_NORMAL = 2 };
+    enum PRIORITY { LOW = 2 };
     CombatAimController(CombatController* apCombatController, PRIORITY aePriority, const NiPoint3& arLocation);
     void Start();
     uint64_t pCombatController;
@@ -1265,7 +1265,7 @@ void CombatBehaviorSearchLocation::Update()
                     pRequest->bUseGoalDistance = false;
                     pRequest->bGoalDistanceSet = true;
                 }
-                spAimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::PRIORITY_NORMAL, SearchLocation.WorldLoc.Point);
+                spAimController = new CombatAimController(CombatBehaviorController_pCurrentThread->GetCombatController(), CombatAimController::LOW, SearchLocation.WorldLoc.Point);
                 spAimController->Start();
             }
             if (spPath->eState == ::CombatPath::BUILT)

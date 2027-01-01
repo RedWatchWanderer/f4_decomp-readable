@@ -93274,9 +93274,9 @@
 ],
 "symbols":{
 "?Add@ActionArray@BSCurrent@@QEAAPEAVAction@2@AEBT__m128@@0@Z":"0x141ca9a90",
-"?NiPoint3_ZERO@@3UNiPoint3@@A":"0x145c08da0",
 "?GetFirstActionOfType@ActionArray@BSCurrent@@QEBAPEAVAction@2@W4TYPE@32@PEAV32@@Z":"0x141ca9d80",
 "?GetWaterCurrentActionArray@ExtraDataList@@QEAAPEAVActionArray@BSCurrent@@_NI@Z":"0x14009a1a0",
+"?NiPoint3_ZERO@@3UNiPoint3@@A":"0x145c08da0",
 "?SetVel@Velocities@BSCurrent@@KAXAEBT__m128@@AEAT3@@Z":"0x141ca8de0"
 }
 },
@@ -304489,9 +304489,9 @@
 "??0BGSObjectInstance@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@@@Z":"0x1402f7b50",
 "??1BipedAnim@@QEAA@XZ":"0x1401bdc10",
 "??4BGSObjectInstance@@QEAAAEAV0@AEBV0@@Z":"0x1402f7c20",
+"?BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAPEAVTESObjectREFR@@@Z":"0x14000ab60",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?GetSex@TESNPC@@QEAA?AW4SEX@@XZ":"0x1405a2560",
-"?BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAPEAVTESObjectREFR@@@Z":"0x14000ab60",
 "?GetTextureCount@TESObjectARMA@@QEBAIW4SEX@@@Z":"0x14032f910",
 "?Is1stPersonBiped@PlayerCharacter@@QEAA_NAEBV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@@Z":"0x140ea0ca0",
 "?RemovePart@BipedAnim@@QEAAXPEAUBIPOBJECT@@_N@Z":"0x1401bdf50",

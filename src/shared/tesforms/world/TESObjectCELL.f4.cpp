@@ -9343,7 +9343,7 @@ struct hknpCollisionFlags : hkFlags<void, int> {
 };
 class hknpModifierManager {
 public:
-  enum Priority { Normal = 1 };
+  enum Priority { PRIORITY_LOWER = 1 };
   void addModifier(hknpCollisionFlags, hknpModifier *, Priority);
 };
 template <class T>
@@ -9391,11 +9391,11 @@ bhkWorld *TESObjectCELL::CreateWorld(NiPoint3 &arCenter,
                 &FOCollisionListener::OnContactImpulseEvent, "FOCollision");
   FOIslandActivationListener_AddToWorld(world);
   world->spWorldNP->m_modifierManager->addModifier(0x20000, BSTSingletonSDMBase_pinstanceS_RagdollFurnitureModifier,
-                                                   hknpModifierManager::Normal);
+                                                   hknpModifierManager::PRIORITY_LOWER);
   world->spWorldNP->m_modifierManager->addModifier(0x8000000, BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier,
-                                                   hknpModifierManager::Normal);
+                                                   hknpModifierManager::PRIORITY_LOWER);
   world->spWorldNP->m_modifierManager->addModifier(2, BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier,
-                                                   hknpModifierManager::Normal);
+                                                   hknpModifierManager::PRIORITY_LOWER);
   world->AddTrapListener(new TESTrapListener);
   BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager->SubscribeToBodyRemoval(*world);
   NiPoint3 havokOrigin(arCenter.x, arCenter.y, binterior ? arCenter.z : 0);

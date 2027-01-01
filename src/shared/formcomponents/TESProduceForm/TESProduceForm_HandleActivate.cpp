@@ -369,7 +369,7 @@ public:
     BGSSoundTagComponent soundTagComponent;
 };
 
-enum LeveledListAllBelowForce { LLABF_NONE };
+enum LeveledListAllBelowForce { DEFAULT };
 
 class TESLeveledList : public BaseFormComponent {
 public:
@@ -503,7 +503,7 @@ bool TESProduceForm::HandleActivate(TESObjectREFR* apItemActivated, TESObjectREF
                 unsigned short harvestCount = static_cast<unsigned short>(wholeCount + (fharvestCount - static_cast<float>(wholeCount) >= 0.5f));
                 if (produceItem->cFormType == LVLI_ID) {
                     BSScrapArray<CALCED_OBJECT> calcobjA(16);
-                    static_cast<TESLevItem*>(produceItem)->CalculateCurrentFormList(PlayerCharacter::GetSingleton()->GetLevel(), harvestCount, calcobjA, LLABF_NONE,
+                    static_cast<TESLevItem*>(produceItem)->CalculateCurrentFormList(PlayerCharacter::GetSingleton()->GetLevel(), harvestCount, calcobjA, DEFAULT,
                                                                                      true, nullptr, nullptr);
                     actor->AddCalcedObjectsToInventory(calcobjA, true, nullptr);
                     if (isPlayer) {

@@ -58,7 +58,7 @@ public:
 	enum ErrorCode
 	{
 		kErrorNone = 0,
-		kErrorInvalidOffset = 6
+		EC_FAILED = 6
 	};
 
 	ErrorCode ReadAt(void* apDest, unsigned __int64 auiSize, unsigned __int64 auiOffset, unsigned __int64& arRead) const
@@ -98,7 +98,7 @@ namespace BSBTreeFile
 		const unsigned __int64 uioffset = auiPageIndex << uiPageShift;
 		if (uioffset && uioffset < uiPhysicalSize)
 			return File.ReadAt(apDest, uiPageSize, uioffset, ult);
-		return BSSystemFile::kErrorInvalidOffset;
+		return BSSystemFile::EC_FAILED;
 	}
 }
 }   // namespace ns_BSBTreeFile_PageFile_Read

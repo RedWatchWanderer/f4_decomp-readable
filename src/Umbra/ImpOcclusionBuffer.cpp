@@ -170,7 +170,7 @@ namespace ns_Umbra_ImpOcclusionBuffer_dumpFloat {
 namespace Umbra {
 class OcclusionBuffer {
   public:
-    enum ErrorCode { Success = 0, DepthUnavailable = 4 };
+    enum ErrorCode { ERROR_OK = 0, DepthUnavailable = 4 };
     enum Format : int;
     struct BufferDesc {
         int width, height, stride;
@@ -241,7 +241,7 @@ OcclusionBuffer::ErrorCode ImpOcclusionBuffer::dumpFloat(float *output,
         }
         band += 64;
     }
-    return OcclusionBuffer::Success;
+    return OcclusionBuffer::ERROR_OK;
 }
 } // namespace Umbra
 }   // namespace ns_Umbra_ImpOcclusionBuffer_dumpFloat

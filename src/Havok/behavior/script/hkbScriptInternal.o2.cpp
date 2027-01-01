@@ -28,6 +28,8 @@
 #include "types/hkbInternal_hks_SimpleCompilerState.h"
 #include "enums/hkbInternal_hks_CodeGenerator_ExpressionKind.h"
 #include "enums/hkbInternal_lua_State_Status.h"
+#include "enums/hkbInternal_hks_Preprocessor_ActionType.h"
+#include "enums/hkbInternal_hks_Preprocessor_StrippableAssertMatcher_State.h"
 
 // @f4 0x141a23ec0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1114
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
@@ -4699,10 +4701,6 @@ public:
 
     enum ExpressionKind {
         EXPR_INVALID = 0,
-        EXPR_ANY = 1,
-        EXPR_NUMBER = 2,
-        EXPR_STRING = 3,
-        EXPR_TABLE = 4,
         EXPR_ARRAY = 5
     };
 
@@ -4754,20 +4752,20 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkSlotAssign(
     HksObjectType type = HKS_NONE;
 
     switch (val.m_kind) {
-    case EXPR_ANY:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VNIL:
         return ASSIGN_OK;
-    case EXPR_NUMBER:
-    case EXPR_STRING:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VTRUE:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VFALSE:
         type = HKS_NUMBER;
         break;
-    case EXPR_TABLE: {
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VK: {
         const HksObject obj = getTopFun().m_objects[val.m_data.m_index];
         type = static_cast<HksObjectType>(obj.m_typeBits & 0xf);
         if (type == HKS_TABLE)
             proto = *reinterpret_cast<const StructProto* const*>(reinterpret_cast<const unsigned char*>(obj.m_value) + 0x18);
         break;
     }
-    case EXPR_ARRAY:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VKNUM:
         type = static_cast<HksObjectType>(3);
         break;
     default:
@@ -4779,7 +4777,7 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkSlotAssign(
     if (type == HKS_NONE)
         return ASSIGN_OK;
 
-    if (chain.m_resultType == HKS_INVALID)
+    if (chain.m_resultType == ::hkbInternal::TNONE)
         return ASSIGN_POSSIBLE;
 
     if (type == HKS_INVALID)
@@ -4861,7 +4859,7 @@ class CodeGenerator : public CompilerParseAcceptor, BinOperatorEnum, UnOperatorE
     HksCompilerSettings m_settings;
 protected:
     enum StructAssignmentType { UnresolvedAssignment = 3, DynamicAssignment = 4 };
-    enum ExpressionKind { NilLiteral = 1, TrueLiteral, FalseLiteral, Constant, NumberLiteral, Call = 12, VarArg };
+    enum ExpressionKind { NilLiteral = 1, TrueLiteral, FalseLiteral, Constant, Call = 12, VarArg };
     class ExpDescription {
     public:
         ExpressionKind m_kind;
@@ -4929,14 +4927,14 @@ CodeGenerator::StructAssignmentType CodeGenerator::checkStructSlotConstruct(
     }
     case TrueLiteral:
     case FalseLiteral:
-    case NumberLiteral:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VKNUM:
         if (proto->m_hasBacking)
             return DynamicAssignment;
         signalError("Attempt to assign to number indexes on instances of structure '%s' is not allowed.", proto->m_name);
         break;
-    case Call:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VRELOCABLE:
     case VarArg:
-        if (indexExp.m_inferredType != String && indexExp.m_inferredType != Unknown) {
+        if (indexExp.m_inferredType != String && indexExp.m_inferredType != ::hkbInternal::TNONE) {
             if (proto->m_hasBacking)
                 return DynamicAssignment;
             signalError("Attempt to assign to non-string indexes on instances of structure '%s' is not allowed.", proto->m_name);
@@ -5574,7 +5572,7 @@ CodeGenerator::resolveStructWrite(const StructProto *proto,
     const StructProto *fieldProto = 0;
     if (type == Struct)
       fieldProto = StructUtil::findProto(m_state, slot->m_protoIndex);
-    if (chain.m_resultType != Unknown &&
+    if (chain.m_resultType != ::hkbInternal::TNONE &&
         (chain.m_resultType != type || chain.m_resultProto != fieldProto))
       return Dynamic;
     chain.m_resultProto = fieldProto;
@@ -7357,15 +7355,12 @@ class CodeGenerator {
     // Expression kind names are inferred from the corresponding operations.
     enum ExpressionKind {
         EXP_LOCAL = 6,
-        EXP_UPVALUE = 7,
         EXP_GLOBAL = 8,
-        EXP_INDEXED_STRUCT = 9,
         EXP_INDEXED = 10,
         EXP_JUMP = 11,
         EXP_RELOCATABLE = 12,
         EXP_REGISTER = 13,
         EXP_CALL = 14,
-        EXP_CALL_SECOND = 15,
         EXP_VARARG = 16
     };
     enum StructChainResult { CHAIN_RESOLVED = 0, CHAIN_FALLBACK = 1, CHAIN_UNREADABLE = 2 };
@@ -7433,7 +7428,7 @@ void CodeGenerator::transformToRegister(ExpDescription &exp) {
     case EXP_LOCAL:
         exp.m_kind = EXP_REGISTER;
         break;
-    case EXP_UPVALUE:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VUPVAL:
         exp.m_data.instruction = appendCodeABC(OP_GETUPVAL, 0, exp.m_data.registerIndex, 0);
         exp.m_kind = EXP_RELOCATABLE;
         break;
@@ -7448,7 +7443,7 @@ void CodeGenerator::transformToRegister(ExpDescription &exp) {
         }
         exp.m_kind = EXP_RELOCATABLE;
         break;
-    case EXP_INDEXED_STRUCT: {
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VSLOT: {
         freeTempRegister(exp.m_data.indexed.tableRegister);
         freeTempRegister(exp.m_data.indexed.keyRegister);
         HksObject index = exp.getStructIndex();
@@ -7503,8 +7498,8 @@ void CodeGenerator::transformToRegister(ExpDescription &exp) {
         exp.m_kind = EXP_RELOCATABLE;
         break;
     case EXP_CALL:
-    case EXP_CALL_SECOND:
-    case EXP_VARARG:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VVARARG:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VINTRINSIC:
         setOneReturn(exp);
         break;
     default:
@@ -8426,13 +8421,13 @@ void CodeGenerator::emithArithmethics(Opcode op, ExpDescription& e1, ExpDescript
     switch (op) {
     case OP_ADD: case OP_SUB: case OP_MUL: case OP_DIV: case OP_MOD: case OP_POW: case OP_UNM:
         if (e1.m_inferredType != e2.m_inferredType || e1.m_inferredType != TYPE_NUMBER)
-            e1.m_inferredType = TYPE_UNKNOWN;
+            e1.m_inferredType = ::hkbInternal::TNONE;
         break;
     case OP_CONCAT:
-        e1.m_inferredType = ((unsigned)(e1.m_inferredType - 3) <= 1 && (unsigned)(e2.m_inferredType - 3) <= 1) ? TYPE_STRING : TYPE_UNKNOWN;
+        e1.m_inferredType = ((unsigned)(e1.m_inferredType - 3) <= 1 && (unsigned)(e2.m_inferredType - 3) <= 1) ? TYPE_STRING : ::hkbInternal::TNONE;
         break;
     case OP_LEN:
-        e1.m_inferredType = ((e1.m_inferredType - 4 & ~9) == 0 && e1.m_inferredType != TYPE_ANY) ? TYPE_NUMBER : TYPE_UNKNOWN;
+        e1.m_inferredType = ((e1.m_inferredType - 4 & ~9) == 0 && e1.m_inferredType != TYPE_ANY) ? TYPE_NUMBER : ::hkbInternal::TNONE;
         break;
     default:
         break;
@@ -8855,7 +8850,6 @@ namespace hkbInternal
             {
                 EXP_VOID = 0,
                 EXP_LOCAL = 6,
-                EXP_STRUCT_INDEXED = 9,
                 EXP_INDEXED = 10
             };
 
@@ -8919,7 +8913,7 @@ namespace hkbInternal
                         conflict = 1;
                     }
                 }
-                else if (lh->m_kind == EXP_STRUCT_INDEXED)
+                else if (lh->m_kind == ::hkbInternal::hks::CodeGenerator_ExpressionKind::VSLOT)
                 {
                     if (lh->m_data.m_s.m_info == v.m_data.m_s.m_info)
                     {
@@ -9724,8 +9718,7 @@ public:
         enum Kind {
             KIND_NIL = 1,
             KIND_TRUE = 2,
-            KIND_FALSE = 3,
-            KIND_JUMP = 11
+            KIND_FALSE = 3
         };
 
         Kind m_kind;                // 00
@@ -9762,7 +9755,7 @@ void CodeGenerator::emitGoIfFalse(ExpDescription& exp)
     case ExpDescription::KIND_TRUE:
         jump = appendCodeJump();
         break;
-    case ExpDescription::KIND_JUMP:
+    case ::hkbInternal::hks::CodeGenerator_ExpressionKind::VJMP:
         jump = exp.m_info;
         break;
     default:
@@ -12291,12 +12284,11 @@ namespace Preprocessor
 enum MatchStatus
 {
     NoMatch,
-    Incomplete,
+    MAYBE_MATCH,
     Matched
 };
 enum ActionType
 {
-    NameToken = 74,
     OpenToken = 79,
     CloseToken = 80,
     EndToken = 128
@@ -12336,11 +12328,11 @@ MatchStatus StrippableAssertMatcher::match(Statement *stmt, InternString **strip
     Buffer &buffer = stmt->m_buffer;
     switch (m_state)
     {
-    case Initial: {
+    case ::hkbInternal::hks::Preprocessor_StrippableAssertMatcher_State::STATE_START: {
         if (buffer.m_size < 6)
-            return Incomplete;
+            return MAYBE_MATCH;
         const Action &name = hkbInternal_hks_HksDynamicVector_operator_index_Action(&buffer, 3);
-        if (name.m_type != NameToken)
+        if (name.m_type != ::hkbInternal::hks::Preprocessor_ActionType::E_onPrefixIdent)
         {
             m_state = Failed;
             return NoMatch;
@@ -12361,7 +12353,7 @@ MatchStatus StrippableAssertMatcher::match(Statement *stmt, InternString **strip
         }
         m_state = CheckPrefix;
     }
-    case CheckPrefix:
+    case ::hkbInternal::hks::Preprocessor_StrippableAssertMatcher_State::STATE_FOUND_IDENT:
         for (unsigned __int64 i = 0; i < 6; ++i)
         {
             if (buffer[static_cast<unsigned>(i)].m_type != hkbInternal_hks_Preprocessor_StrippableAssertMatcher_s_matchAssertPrefix[i])
@@ -12371,9 +12363,9 @@ MatchStatus StrippableAssertMatcher::match(Statement *stmt, InternString **strip
             }
         }
         m_state = CheckBody;
-    case CheckBody: {
+    case ::hkbInternal::hks::Preprocessor_StrippableAssertMatcher_State::STATE_MATCHED_PREFIX: {
         if (buffer.m_bufferCurrentPlace->m_type != EndToken)
-            return Incomplete;
+            return MAYBE_MATCH;
         Buffer::iterator it = buffer.begin();
         while (it.index() != 5)
             ++it;
@@ -12382,7 +12374,7 @@ MatchStatus StrippableAssertMatcher::match(Statement *stmt, InternString **strip
         while (depth)
         {
             if (!it.m_iterPos)
-                return Incomplete;
+                return MAYBE_MATCH;
             if (it.m_iterPos->m_type == OpenToken)
                 ++depth;
             else if (it.m_iterPos->m_type == CloseToken)
@@ -12405,9 +12397,9 @@ MatchStatus StrippableAssertMatcher::match(Statement *stmt, InternString **strip
         m_state = Complete;
         return Matched;
     }
-    case Failed:
+    case ::hkbInternal::hks::Preprocessor_StrippableAssertMatcher_State::STATE_NO_MATCH:
         return NoMatch;
-    case Complete:
+    case ::hkbInternal::hks::Preprocessor_StrippableAssertMatcher_State::STATE_MATCH:
         return Matched;
     default:
         return NoMatch;

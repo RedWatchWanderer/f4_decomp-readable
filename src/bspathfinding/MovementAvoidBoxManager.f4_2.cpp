@@ -150,8 +150,8 @@ public:
     // src: PDB 1.10.155 (the nested result's member names; the enumerator names are ours)
     enum RESULT_TYPE
     {
-        RESULT_TYPE_0 = 0,
-        RESULT_TYPE_1 = 1
+        RESULT_FAIL = 0,
+        RESULT_PASS = 1
     };
 
     class Result
@@ -583,7 +583,7 @@ private:
 // src: PC_PDB_2019 0x142530f70
 bool MovementAvoidBoxManager::CheckAvoidBox(const MovementAvoidBoxQuery& arQuery, MovementAvoidBoxResultSignal::Result& arRetResult)
 {
-    arRetResult.eType = MovementAvoidBoxResultSignal::RESULT_TYPE_1;
+    arRetResult.eType = MovementAvoidBoxResultSignal::RESULT_PASS;
     arRetResult.spDoor = 0;
 
     bhkWorld* pBhkWorld = arQuery.Location.GetCell().pPtr->GetBhkWorld();
@@ -674,7 +674,7 @@ bool MovementAvoidBoxManager::CheckAvoidBox(const MovementAvoidBoxQuery& arQuery
     }
 
     if (bFoundNonStairs)
-        arRetResult.eType = MovementAvoidBoxResultSignal::RESULT_TYPE_0;
+        arRetResult.eType = MovementAvoidBoxResultSignal::RESULT_FAIL;
     }
 
     }

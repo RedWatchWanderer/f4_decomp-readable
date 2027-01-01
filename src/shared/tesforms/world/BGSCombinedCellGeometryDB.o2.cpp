@@ -598,7 +598,7 @@ namespace BSResource
         enum RequestAction
         {
             REQUEST_ACTION_0 = 0,
-            REQUEST_ACTION_CREATE = 1
+            RA_LOAD = 1
         };
 
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
@@ -706,7 +706,7 @@ bool BGSCombinedCellGeometryDB::LoadTask::TryFinish()
             {
                 if (iUnknownC0 != 0)
                 {
-                    if (hData.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(hData.pEntry) == BSResource::EntryDBBaseUtil::REQUEST_ACTION_CREATE)
+                    if (hData.pEntry && BSResource::EntryDBBaseUtil::DemandUserCreateAction(hData.pEntry) == BSResource::EntryDBBaseUtil::RA_LOAD)
                     {
                         hData.pEntry->Value = CreateData();
                         BSResource::EntryDBBaseUtil::PostDemandEntryAction(hData.pEntry);

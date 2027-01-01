@@ -242,7 +242,7 @@ namespace BSPathing
 {
     enum DOOR_LOCK_DISPOSITION
     {
-        DLD_NONE = 0
+        DOOR_LOCK_DISPOSITION_NORMAL = 0
     };
 }
 
@@ -342,7 +342,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
                 BSScrapNavmeshInfoPath infoPath;
                 BSNavmeshInfoSearch infoSearch;
                 infoSearch.bAllowLockedDoors = ((uint32_t)pRequest->iFlags >> 23) & 1;
-                if (infoSearch.Pathfind(pRequest->GetLockData(), StartLocation.Location, pstartInfo, GoalLocation.Location, pgoalInfo, infoPath, BSPathing::DLD_NONE, false)
+                if (infoSearch.Pathfind(pRequest->GetLockData(), StartLocation.Location, pstartInfo, GoalLocation.Location, pgoalInfo, infoPath, BSPathing::DOOR_LOCK_DISPOSITION_NORMAL, false)
                     && ConstructVirtualPath(infoPath, GoalLocation)) {
                     bfound = true;
                 } else {
@@ -353,7 +353,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath()
                             if (CheckPathingDistance(edgeArray[i].Location, GoalLocation.Location, fradius)) {
                                 infoSearch.ClearSearchData();
                                 BSPathingLockData* plockData = pRequest->GetLockData();
-                                if (infoSearch.Pathfind(plockData, StartLocation.Location, pstartInfo, edgeArray[i].Location, edgeArray[i].pNavmeshInfo, infoPath, BSPathing::DLD_NONE, false)
+                                if (infoSearch.Pathfind(plockData, StartLocation.Location, pstartInfo, edgeArray[i].Location, edgeArray[i].pNavmeshInfo, infoPath, BSPathing::DOOR_LOCK_DISPOSITION_NORMAL, false)
                                     && ConstructVirtualPath(infoPath, GoalLocation)) {
                                     GoalLocation = BSPathingLocation(edgeArray[i].Location, edgeArray[i].pNavmeshInfo, edgeArray[i].usTriangle);
                                     bfound = true;

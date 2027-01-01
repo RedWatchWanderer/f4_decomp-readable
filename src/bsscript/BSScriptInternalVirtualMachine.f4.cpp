@@ -7485,7 +7485,7 @@ class Stack : public BSIntrusiveRefCounted
 public:
     enum StackType
     {
-        kStackType1 = 1
+        TYPE_PROPERTY_INIT = 1
     };
 
     Stack(void* pPagePolicy, void* pHandlePolicy, uint32_t uiStackID, StackType eStackType, const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& rCallback, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& rObj);
@@ -7832,7 +7832,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                     akArgs[0] = kpropValue;
                     BSTSmartPointer<Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> prawQueryInfo(new Internal::RawFuncCallQuery(pobjType, spropName, kvarSelf, akArgs));
                     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> pstack;
-                    CreateStack(Stack::kStackType1, BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>(0), BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>(0), pstack);
+                    CreateStack(Stack::TYPE_PROPERTY_INIT, BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>(0), BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>(0), pstack);
                     if (!pstack || !QueueFunctionCall(pstack.pPtr, prawQueryInfo))
                     {
                         char swarningText[1024];
@@ -16135,12 +16135,12 @@ private:
 bool VirtualMachine::LoadQueuedUnbindArray(const BSStorage& akStorage, bool& arbDataValid) {
     MemoryContextScope kContext(0x16);
     uint32_t uiCount = 0;
-    bool bResult = akStorage.Read(uiCount) == BSStorageDefs::kSuccess;
+    bool bResult = akStorage.Read(uiCount) == ::BSStorageDefs::NONE;
     uint64_t uiobjHandle = 0;
     uint32_t uiData = 0;
     BSTSmartPointer<Object> pobj;
     for (uint32_t i = 0; i < uiCount && bResult; ++i) {
-        bResult = akStorage.Read(uiobjHandle) == BSStorageDefs::kSuccess && akStorage.Read(uiData) == BSStorageDefs::kSuccess;
+        bResult = akStorage.Read(uiobjHandle) == ::BSStorageDefs::NONE && akStorage.Read(uiData) == ::BSStorageDefs::NONE;
         arbDataValid = GetObjectBySaveHandle(uiobjHandle, pobj) && arbDataValid;
         if (bResult && pobj.get()) {
             kQueuedUnbinds.Add(QueuedUnbind(pobj, uiData));

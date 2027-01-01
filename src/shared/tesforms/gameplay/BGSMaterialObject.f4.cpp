@@ -808,7 +808,7 @@ void BGSMaterialObject::ReleaseAllProperties()
     for (; current != end; ++current)
     {
         TESForm* form = *current;
-        if (form && form->cFormType == kMaterialObject)
+        if (form && form->cFormType == MATO_ID)
             static_cast<BGSMaterialObject*>(form)->properties.Clear(true);
     }
 }

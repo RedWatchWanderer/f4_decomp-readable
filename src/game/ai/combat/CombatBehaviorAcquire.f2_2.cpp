@@ -476,7 +476,7 @@ public:
 };
 class CombatAimController {
 public:
-  enum PRIORITY { DisableAim = 6 };
+  enum PRIORITY { CRITICAL = 6 };
   char data[0x40];
 };
 class CombatDisableAimController : public CombatAimController {
@@ -649,7 +649,7 @@ void CombatBehaviorAcquireFurniture::Update() {
       if (!spAimController.ptr) {
         NiPointer_CombatAimController_operator_assign_CombatBehaviorChargingMovement(&spAimController, new CombatDisableAimController(
                                             GetCombatController(),
-                                            CombatAimController::DisableAim,
+                                            CombatAimController::CRITICAL,
                                             CommandFlag(0x80000000)));
         CombatController *pController = GetCombatController();
         ActorRef spattacker(ActorSource(pController->spCachedAttacker,

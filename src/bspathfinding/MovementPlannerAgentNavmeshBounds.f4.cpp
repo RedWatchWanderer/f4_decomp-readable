@@ -15,6 +15,7 @@
 #include "types/BSNavmesh.h"
 #include "types/MovementPathManagerUpdateData.h"
 #include "shared/IMovementPlannerAgent.h"
+#include "types/MovementPlannerAgentNavmeshBounds.h"
 
 // @f4 0x142549480  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:224
 namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate {
@@ -69,7 +70,7 @@ struct BSWriteLockPolicy {
 struct MovementPathManagerAgentReturnData {
     enum AGENT_RESULT {
         kContinue = 0,
-        kBlocked = 3
+        SHOULD_REPATH = 3
     };
 
     AGENT_RESULT eResult;
@@ -196,8 +197,6 @@ public:
 
 private:
     enum OBSTACLE_STATE {
-        kNoObstacles = -1,
-        kWaitingForObstacles = 0,
         kHaveObstacles = 1
     };
 
@@ -242,10 +241,10 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
                                                        fdistanceToStop);
 
         switch (eState) {
-        case kNoObstacles:
+        case ::MovementPlannerAgentNavmeshBounds::OS_INVALID:
             RequestObstacleSet(currentLoc, fdistanceToStop);
             break;
-        case kHaveObstacles: {
+        case ::MovementPlannerAgentNavmeshBounds::OS_TESTING: {
             const NiPoint3 movementSinceRequest = spPendingObstacles->origin.position - currentLoc.position;
             if (fdesiredSpeed > 0.0f &&
                 (movementSinceRequest.SqrLength() > fdistanceToStop * fdistanceToStop * 0.25f ||
@@ -253,7 +252,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
                 RequestObstacleSet(currentLoc, fdistanceToStop);
             break;
         }
-        case kWaitingForObstacles:
+        case ::MovementPlannerAgentNavmeshBounds::OS_BUILDING:
             switch (spPendingObstacles->result) {
             case NavmeshBoundsBuildObstacleOperation::kComplete:
                 CurrentObstacles.Adopt(spPendingObstacles->obstacles);
@@ -270,7 +269,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(
         pMovementState->GetDirectionVector(movementVector, true);
         movementVector *= fdesiredSpeed;
         if (!CheckVelocity(currentLoc, movementVector, fdeceleration, fdistanceToStop, fNavmeshBoundsMinTimeOfImpactSC_uValue_str))
-            arReturnData.eResult = MovementPathManagerAgentReturnData::kBlocked;
+            arReturnData.eResult = MovementPathManagerAgentReturnData::SHOULD_REPATH;
     }
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_PathManagerUpdate

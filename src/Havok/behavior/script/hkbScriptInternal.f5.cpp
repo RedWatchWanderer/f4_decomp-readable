@@ -6,6 +6,7 @@
 #include <ctype.h>
 #include <math.h>
 #include <xmmintrin.h>
+#include "enums/hkbInternal_hks_state_type.h"
 
 // @f4 0x141a10f10  Havok/script/vm/debugger/Breakpoint.cpp:43
 namespace ns_hkbInternal_hks_Breakpoint_SameFileAs {
@@ -4468,7 +4469,7 @@ int match(rg_state *start, const char *p, size_t index, size_t len,
         return -1;
       match_stack &state = ms[depth - 1];
       rg_state *saved = state.repeat;
-      if (saved->op == Greedy || saved->op == GreedyPlus) {
+      if (saved->op == ::hkbInternal::hks::STAR || saved->op == GreedyPlus) {
         index = state.index + saved->value - 1;
         rg_state *next = saved->out0;
         op = next->op;
@@ -4480,7 +4481,7 @@ int match(rg_state *start, const char *p, size_t index, size_t len,
         item = next;
         break;
       }
-      if (saved->op == Minimal) {
+      if (saved->op == ::hkbInternal::hks::MINUS) {
         if (retryMinimal) {
           retryMinimal = false;
           saved->value = 0;

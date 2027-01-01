@@ -32,6 +32,7 @@
 #include "types/IMovementMotionDrivenControl.h"
 #include "types/MovementMessage.h"
 #include "types/IMovementControllerDataTracker.h"
+#include "types/MovementControllerNPC.h"
 
 // @f4 0x140f27f00  game/ai/movement/MovementControllerNPC.cpp:803
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -150,7 +151,7 @@ public:
 class TESIdleForm;
 class ActionInput {
 public:
-    enum ACTIONPRIORITY { kNormal = 2 };
+    enum ACTIONPRIORITY { AP_TRY = 2 };
     struct Data { float fData; Data(float value) : fData(value) {} };
 protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
@@ -175,7 +176,7 @@ public:
 class BGSActionData : public ActionInput, public ActionOutput {
 public:
     BGSActionData(TESObjectREFR* ref, BGSAction* action, const Data& data)
-        : ActionInput(kNormal, ref, action, 0, data), uiFlags(0) {}
+        : ActionInput(AP_TRY, ref, action, 0, data), uiFlags(0) {}
     virtual ~BGSActionData() {}
     unsigned int uiFlags;
 };
@@ -896,7 +897,7 @@ void MovementControllerNPC::LoadGame(BGSLoadFormBuffer &arStream) {
       spIdleMessage.pPointer->Read(loadStream);
     }
   }
-  if (eMovementType == MOTION_DRIVEN) {
+  if (eMovementType == ::MovementControllerNPC::MT_CONTROLS) {
     IMovementMotionDrivenControl *control =
         static_cast<IMovementMotionDrivenControl *>(
             GetInterface(IMovementSetTweener_TypeString));

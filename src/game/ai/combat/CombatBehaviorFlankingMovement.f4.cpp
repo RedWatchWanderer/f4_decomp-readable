@@ -64,6 +64,7 @@
 #include "types/CombatBehaviorContextFlankingMovement.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "types/CombatAimController.h"
 
 // @f4 0x141117180  game/ai/combat/CombatBehaviorFlankingMovement.cpp:118
 namespace ns_CombatBehaviorContextFlankingMovement_CheckShouldStalk {
@@ -1818,7 +1819,7 @@ void CombatBehaviorFlankDistant::Enter() {
                 BSPathingAvoidNode(sptarget.actor->data.Location, distance));
   spPath->Start();
   spAimController = new CombatDisableAimController(
-      CurrentController(), CombatDisableAimController::FlankPriority,
+      CurrentController(), CombatAimController::VERY_HIGH,
       CommandFlag(0));
   CombatDisableAimController *aim = spAimController;
   if (AITimer_fTimer - aim->UpdateTimer.fStartTime >=
@@ -2144,7 +2145,7 @@ public:
   virtual void GetTargetLocation();
   virtual void Update();
 
-  enum PRIORITY { kDistract = 2 };
+  enum PRIORITY { LOW = 2 };
   CombatController *pCombatController;
   NiPoint3 AimLocation;
   unsigned hTarget;
@@ -2197,7 +2198,7 @@ void CombatBehaviorDistract::Enter() {
         CombatPathUtilities::CreateActorAvoidNode(*sptarget.actor, -FLT_MAX));
     spPath.ptr->Start();
     spAimController =
-        new CombatDisableAimController(CurrentController(), CombatAimController::kDistract, 0);
+        new CombatDisableAimController(CurrentController(), CombatAimController::LOW, 0);
     CombatDisableAimController *aim = spAimController.ptr;
     if (AITimer_fTimer - aim->UpdateTimer.fStartTime >= aim->UpdateTimer.fTargetTime &&
         aim->IsClear(1))

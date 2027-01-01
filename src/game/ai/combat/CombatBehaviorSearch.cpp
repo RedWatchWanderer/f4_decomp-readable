@@ -2140,8 +2140,8 @@ public:
     // src: reasoned names
     enum RESULT
     {
-        RESULT_REJECT = 0,
-        RESULT_CONTINUE = 1,
+        NONE = 0,
+        GOAL = 1,
         RESULT_GOAL = 2,
     };
 
@@ -2178,12 +2178,12 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicySearchWander::IsGoal(cons
                 if (!pSearch->pGoalNode)
                     return RESULT_GOAL;
             } else {
-                return RESULT_CONTINUE;
+                return GOAL;
             }
         }
-        return RESULT_REJECT;
+        return NONE;
     }
-    return RESULT_REJECT;
+    return NONE;
 }
 }   // namespace ns_CombatPathingGoalPolicySearchWander_IsGoal
 

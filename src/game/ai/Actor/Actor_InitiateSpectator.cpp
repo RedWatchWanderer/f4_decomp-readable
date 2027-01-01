@@ -1009,12 +1009,12 @@ typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREF
 
 enum PACK_INTERRUPT_TARGET
 {
-    PACK_INTERRUPT_TARGET_DEFAULT = 0
+    PIT_SPECTATOR_THREATREF = 0
 };
 
 enum PACK_INTERRUPT_LOCATION
 {
-    PACK_INTERRUPT_LOCATION_DEFAULT = 0
+    PIL_SPECTATOR_THREATREF = 0
 };
 
 enum ACTOR_ACTION_TYPE
@@ -1178,7 +1178,7 @@ void Actor::InitiateSpectator(Actor* apCombatant)
             {
                 ActorPackageData* pdata = pCurrentProcess->CurrentPackage.pData;
                 if (pdata)
-                    pdata->DataList.RemapInterruptData(PACK_INTERRUPT_TARGET_DEFAULT, PACK_INTERRUPT_LOCATION_DEFAULT, apCombatant->GetHandle());
+                    pdata->DataList.RemapInterruptData(PIT_SPECTATOR_THREATREF, PIL_SPECTATOR_THREATREF, apCombatant->GetHandle());
             }
             return;
         }

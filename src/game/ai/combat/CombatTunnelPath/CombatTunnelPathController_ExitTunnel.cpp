@@ -244,7 +244,7 @@ public:
 class CombatAnimation
 {
 public:
-    enum ANIM { ANIM_036 = 0x24 };
+    enum ANIM { TUNNEL = 0x24 };
     static bool Execute(Actor*, ANIM, ActionInput::Data);
 };
 
@@ -356,7 +356,7 @@ void CombatTunnelPathController::ExitTunnel(Actor* apActor, CombatPath* apPath)
             ++pathIndex;
     }
 
-    if (CombatAnimation::Execute(apActor, CombatAnimation::ANIM_036, 0) && apPath)
+    if (CombatAnimation::Execute(apActor, CombatAnimation::TUNNEL, 0) && apPath)
     {
         CombatPathingRequest* request = apPath->GetRequest();
         request->uiFlags &= 0x3fffffff;

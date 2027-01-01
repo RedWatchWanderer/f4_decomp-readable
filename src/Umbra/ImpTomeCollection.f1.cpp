@@ -30,7 +30,7 @@ public:
         StreamError = 6,
         OlderVersion = 7,
         NewerVersion = 8,
-        InvalidFile = 9,
+        ERROR_CORRUPTED = 9,
         BadEndian = 11,
         InvalidTomes = 12
     };
@@ -130,7 +130,7 @@ Umbra::TomeCollection::ErrorCode Umbra::ImpTomeCollection::deserialize(InputStre
             unsigned swap = (((magic << 16) | (magic & 0xff00)) << 8) | (((magic >> 16) | (magic & 0xff0000)) >> 8);
             if ((swap >> 16) == 0xe700)
                 return TomeCollection::BadEndian;
-            return TomeCollection::InvalidFile;
+            return TomeCollection::ERROR_CORRUPTED;
         }
         unsigned version = header.revision;
         if (version < 1)

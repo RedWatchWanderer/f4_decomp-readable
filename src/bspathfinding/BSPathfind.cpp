@@ -2218,7 +2218,7 @@ bool BSNavmeshRaycast_Cast_EdgeTraversal3FunctorWrapper(BSNavmeshRaycast& arRay,
             if (!bSuccess)
                 break;
 
-            if (edgeType != EDGE_EXTRA_INFO_NONE)
+            if (edgeType != EIT_INVALID)
             {
                 NiPoint3 edgeVert0;
                 NiPoint3 edgeVert1;

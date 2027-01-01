@@ -121,7 +121,7 @@ public:
 };
 class BSSystemFile {
 public:
-    enum AccessMode { Write = 2 };
+    enum AccessMode { AM_WRONLY = 2 };
     enum OpenMode { Create = 2 };
     unsigned uiFlags;
     void *hFile;
@@ -191,7 +191,7 @@ void BSLog::CycleLog() {
     } else {
         MakeLogFilename(sLogPath.QString(), sLogName.QString(), 0, sdestFileAndPath);
     }
-    kLog = BSSystemFile(sdestFileAndPath.QString(), BSSystemFile::Write, BSSystemFile::Create, false, 0, false);
+    kLog = BSSystemFile(sdestFileAndPath.QString(), BSSystemFile::AM_WRONLY, BSSystemFile::Create, false, 0, false);
     if (!(kLog.uiFlags & 0x3fffffff)) {
         bFileOpen = true;
         char smsg[260];

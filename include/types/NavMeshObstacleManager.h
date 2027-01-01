@@ -28,6 +28,15 @@ class hknpWorld;
 class NavMeshObstacleManager : public BSTSingletonSDM<NavMeshObstacleManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
+    // src: PC_PDB_2019
+    enum OBSTACLE_MANAGER_BACKGROUND_STATE
+    {
+        OBSTACLE_MANAGER_BACKGROUND_STATE_PROCESSING_OBSTACLES,
+        OBSTACLE_MANAGER_BACKGROUND_STATE_WAITING_FOR_PATH_MANAGER_PAUSE,
+        OBSTACLE_MANAGER_BACKGROUND_STATE_PAUSE_REQUESTED,
+        OBSTACLE_MANAGER_BACKGROUND_STATE_PAUSED,
+    };
+
     void ClearAllObstacles();
     void AddObstacleForReference(TESObjectREFR *);
     void RemoveObstacleForReference(TESObjectREFR *);

@@ -95,6 +95,7 @@
 #include "enums/SHAPE_TYPES.h"
 #include "types/BSShaderProperty.h"
 #include "types/TESObjectCELL.h"
+#include "types/PlayerCharacter.h"
 
 // @f4 0x1405179d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESScriptFunctions_Console_lambda_3917b636_operator_call {
@@ -160,7 +161,7 @@ class ScriptLocals;
 
 namespace Rumble
 {
-enum RUMBLE_TYPE { RUMBLE_LEFT = 0, RUMBLE_RIGHT = 1 };
+enum RUMBLE_TYPE { BIG_MOTOR = 0, SMALL_MOTOR = 1 };
 void AddDiscreteRumble(RUMBLE_TYPE type, float strength, float time) throw();
 }
 
@@ -188,8 +189,8 @@ bool Script::RumbleManager(const SCRIPT_PARAMETER* apParameters, const char* apC
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
                          apScriptLocals, &fleftStrength, &fleftTime, &frightStrength, &frightTime))
         return false;
-    Rumble::AddDiscreteRumble(Rumble::RUMBLE_RIGHT, fleftStrength, fleftTime);
-    Rumble::AddDiscreteRumble(Rumble::RUMBLE_LEFT, frightStrength, frightTime);
+    Rumble::AddDiscreteRumble(Rumble::SMALL_MOTOR, fleftStrength, fleftTime);
+    Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, frightStrength, frightTime);
     return true;
 }
 }   // namespace ns_Script_RumbleManager
@@ -9724,7 +9725,6 @@ class PlayerCharacter {
 public:
     enum {
         CHARGEN_WAITING_DISABLED = 1,
-        CHARGEN_ACTIVATION_MESSAGE = 2,
         CHARGEN_SAVING_DISABLED = 4
     };
 
@@ -9736,9 +9736,9 @@ public:
             byCharGenFlag &= ~CHARGEN_WAITING_DISABLED;
         }
         if (abActivationMessageEnabled) {
-            byCharGenFlag |= CHARGEN_ACTIVATION_MESSAGE;
+            byCharGenFlag |= ::PlayerCharacter::CGDF_DISABLE_WAIT;
         } else {
-            byCharGenFlag &= ~CHARGEN_ACTIVATION_MESSAGE;
+            byCharGenFlag &= ~::PlayerCharacter::CGDF_DISABLE_WAIT;
         }
         if (abSavingDisabled) {
             byCharGenFlag |= CHARGEN_SAVING_DISABLED;
@@ -13536,7 +13536,7 @@ class BGSKeyword
 public:
     unsigned char pad0[0x1a];
     unsigned char formType;
-    enum KeywordType { kType7 = 7, kType15 = 15 };
+    enum KeywordType { AnimArchetype = 7, AnimFaceArchetype = 15 };
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
 };
 
@@ -13667,8 +13667,8 @@ bool Script::ChangeAnimationArchetype(const SCRIPT_PARAMETER* apParameters, cons
         if (strlen(archetype) != 0)
         {
             kw = AsKeyword(TESForm_GetFormByEditorID_char(archetype));
-            bValid = (BGSKeyword::GetIndexForTypedKeyword(kw, BGSKeyword::kType7) != 0xffff ||
-                      BGSKeyword::GetIndexForTypedKeyword(kw, BGSKeyword::kType15) != 0xffff);
+            bValid = (BGSKeyword::GetIndexForTypedKeyword(kw, BGSKeyword::AnimArchetype) != 0xffff ||
+                      BGSKeyword::GetIndexForTypedKeyword(kw, BGSKeyword::AnimFaceArchetype) != 0xffff);
         }
 
         if (bValid)
@@ -13707,7 +13707,7 @@ class BGSKeyword
 public:
     unsigned char pad0[0x1a];
     unsigned char formType;
-    enum KeywordType { kType7 = 7, kType13 = 13, kType15 = 15 };
+    enum KeywordType { AnimArchetype = 7, AnimFlavor = 13, AnimFaceArchetype = 15 };
     static unsigned short GetIndexForTypedKeyword(const BGSKeyword* apKeyword, KeywordType aeType);
 };
 
@@ -13838,7 +13838,7 @@ bool Script::ChangeAnimationFlavor(const SCRIPT_PARAMETER* apParameters, const c
         if (strlen(flavortype) != 0)
         {
             kw = AsKeyword(TESForm_GetFormByEditorID_char(flavortype));
-            bValid = BGSKeyword::GetIndexForTypedKeyword(kw, BGSKeyword::kType13) != 0xffff;
+            bValid = BGSKeyword::GetIndexForTypedKeyword(kw, BGSKeyword::AnimFlavor) != 0xffff;
         }
 
         if (bValid)

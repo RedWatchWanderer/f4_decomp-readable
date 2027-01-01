@@ -1026,9 +1026,8 @@ class Actor : public TESObjectREFR {
 public:
     static const Actor* FromReference(const TESObjectREFR* ref)
     {
-        enum { ActorForm = 0x41 };
         // Q14: Select the form address before converting it to the actor type.
-        const void* actor = ref->cFormType == ActorForm ? ref : 0;
+        const void* actor = ref->cFormType == ACHR_ID ? ref : 0;
         return static_cast<const Actor*>(actor);
     }
 

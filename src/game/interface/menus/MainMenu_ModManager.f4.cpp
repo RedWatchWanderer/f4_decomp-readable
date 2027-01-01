@@ -5695,7 +5695,7 @@ namespace ModManager {
     public:
         // How the texture is used.  src: PC_PDB_2019 (enum name); value src: reasoned
         enum USAGE {
-            kInUse = 1,
+            U_LOADING = 1,
         };
         uint8_t pad00[0x18];
         USAGE _Usage;               // +18
@@ -5722,7 +5722,7 @@ void ModManager::LoadDetailedImage(Scaleform::GFx::Value& arDataObj, const char*
         if (arDataObj.GetMember("imageTextureName", &imageNameVal)
             && (psearchThumb = GetDownloadedTexture(imageNameVal.GetString())) != 0) {
             ++psearchThumb->_UserCount;
-            psearchThumb->_Usage = DownloadedTextureData::kInUse;
+            psearchThumb->_Usage = DownloadedTextureData::U_LOADING;
             arDataObj.SetMember("imageLoadState", Scaleform::GFx::Value(2u));
         } else {
             DownloadImageRequest* request = new DownloadImageRequest(kDownloadDetailedImage, astrContentId);
@@ -7203,7 +7203,7 @@ public:
 namespace BSPlatform {
     // The result of a Bethesda.net request.  src: PC_PDB_2019 (enum name)
     enum BNetResult {
-        kResultFailed = 0x142,
+        BNET_INTERNAL = 0x142,
         kResultPending = 0x145,
     };
 
@@ -7265,7 +7265,7 @@ void ModManager::SteamAuthLoginCallback(int result)
                 return;
             }
         }
-        ReturnToLoginAfterFailure(BSPlatform::kResultFailed, kLoginSteam);
+        ReturnToLoginAfterFailure(BSPlatform::BNET_INTERNAL, kLoginSteam);
     } else {
         DoStandardLogin(false);
     }

@@ -2046,7 +2046,7 @@ class EffectSetting
 public:
     enum EffectFlag
     {
-        kBoundItem = 0x40000
+        USE_ASSOCIATED_WEAPON = 0x40000
     };
 };
 
@@ -2277,7 +2277,7 @@ bool Actor::CanCastWornEnchantment(EnchantmentItem* apEnchantment)
 {
     bool bCanCast = true;
     if (apEnchantment && apEnchantment->GetCastingType() == MagicSystem::kConstantEffect
-        && apEnchantment->HasEffect(EffectSetting::kBoundItem))
+        && apEnchantment->HasEffect(EffectSetting::USE_ASSOCIATED_WEAPON))
     {
         for (unsigned int i = 0; i < apEnchantment->QEffectCount() && bCanCast; ++i)
         {

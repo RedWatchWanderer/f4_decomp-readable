@@ -1209,7 +1209,7 @@ public:
 };
 
 namespace TESAudio {
-    enum CategoryDuckingType { kDucking = 1 };
+    enum CategoryDuckingType { HOLOTAPE_SCENE = 1 };
     namespace DuckingMgmt {
         void AddRemoveCategoryDucking(CategoryDuckingType type, bool add);
     }
@@ -1272,9 +1272,9 @@ void UpdateCategoryDucking() // src: PC_PDB_2019 0x140c8df00
 
     if (holo) {
         if (!bDuckingOn)
-            DuckingMgmt::AddRemoveCategoryDucking(kDucking, true);
+            DuckingMgmt::AddRemoveCategoryDucking(HOLOTAPE_SCENE, true);
     } else if (bDuckingOn) {
-        DuckingMgmt::AddRemoveCategoryDucking(kDucking, false);
+        DuckingMgmt::AddRemoveCategoryDucking(HOLOTAPE_SCENE, false);
     }
 }
 

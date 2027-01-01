@@ -90,7 +90,7 @@ public:
   char tail[8];
 };
 
-enum BATCHRENDERER_CREATION_MODE { BCM_DEFAULT = 0x63 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 0x63 };
 class BSShaderAccumulator : public NiRefObject {
 public:
   BSShaderAccumulator(BATCHRENDERER_CREATION_MODE aeMode);
@@ -175,7 +175,7 @@ void UI3DSceneManager::CreateUICamera() {
   NiAVObject_Update(camera, UpdateData2);
   spUICamera->m_fLODAdjust = 0;
   p3dInterfaceCullingProcess = new BSCullingProcess(0);
-  sp3dInterfaceAccum = new BSShaderAccumulator(BCM_DEFAULT);
+  sp3dInterfaceAccum = new BSShaderAccumulator(BRCM_NORMAL);
   BSCullingProcess_SetAccumulator(p3dInterfaceCullingProcess, sp3dInterfaceAccum.ptr);
   p3dInterfaceCullingProcess->pCamera = spUICamera.ptr;
   sp3dInterfaceAccum->eRenderMode = BSShaderManager::BSSM_RENDER_DEFERRED_GBUFFER;

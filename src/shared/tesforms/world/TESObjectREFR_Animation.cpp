@@ -3134,7 +3134,7 @@ namespace BSAnimGraphVisit
     enum BSVisitControl
     {
         kContinue = 0,
-        kSkip = 1
+        Stop = 1
     };
 }
 
@@ -3161,7 +3161,7 @@ BSAnimGraphVisit::BSVisitControl InactiveGraphCheckVisitor_Visit(InactiveGraphCh
             }
         }
     }
-    return self->m_bInactive ? BSAnimGraphVisit::kContinue : BSAnimGraphVisit::kSkip;
+    return self->m_bInactive ? BSAnimGraphVisit::kContinue : BSAnimGraphVisit::Stop;
 }
 
 // @f4 0x140433f20  bscore/BSTArray.inl:286

@@ -195,7 +195,7 @@ public:
 class BGSChargenUtils
 {
 public:
-    enum EditMode { EDIT_MODE_0 = 0, EDIT_MODE_1 = 1 };
+    enum EditMode { EDIT_MODE_0 = 0, Mode_Remake = 1 };
 
     void ChangeSex(SEX aeSex);
     void Initialize(TESObjectREFR* ref, EditMode mode) throw();
@@ -218,7 +218,7 @@ void BGSChargenUtils::ChangeSex(SEX aeSex)
         pTargetNPC->CopyHeadPartsFrom(defaultPartsA);
         pTargetNPC->ReplaceInvalidFacePresets(false);
         bNeedsFullUpdate = true;
-        Initialize(0, EDIT_MODE_1);
+        Initialize(0, Mode_Remake);
         pTargetNPC->AddChange(0x800);
         pTargetNPC->AddChange(0x4000);
         if (pTargetNPC->formFlags & 0x1000000)

@@ -6,6 +6,7 @@
 #include "types/BSNavmesh.h"
 #include "types/IPathSmootherRayCast.h"
 #include "types/BSFastNavmeshEdgeLocation.h"
+#include "enums/ANGLE_DIRECTION.h"
 
 // @f4 0x14252a4f0  bspathfinding/BSPathSmootherRayCast.cpp:422
 namespace ns_PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh {
@@ -58,7 +59,6 @@ static inline NiPoint2 operator*(float afScale, const AngleSinCos& arAngle) {
 }
 
 enum ANGLE_DIRECTION {
-    ANGLE_DIRECTION_CW = 0,
     ANGLE_DIRECTION_CCW = 1
 };
 
@@ -169,7 +169,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
     BSFastNavmeshEdgeLocation startLoc(arEntryLocation.pNavmesh, arEntryLocation.usTriangle, -1, arEntryLocation.Location);
     const float frayCastRadius = fRadius;
 
-    float fLeftRadius = (arArc.Dir == ANGLE_DIRECTION_CW)
+    float fLeftRadius = (arArc.Dir == AD_CCW)
         ? (arSphere.fRadius - frayCastRadius)
         : (frayCastRadius + arSphere.fRadius);
     NiPoint2 leftOff = fLeftRadius * arArc.Start;
@@ -184,7 +184,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(
             bLeftOk = CheckArcAgainstNavMesh_PathSmootherActorWidthCast_ArcCastFunctor(ArcCastFunctor(this), leftLoc, leftSphere, arArc, dummyLeftEnd);
         }
         if (bLeftOk) {
-            float fRightRadius = (arArc.Dir == ANGLE_DIRECTION_CW)
+            float fRightRadius = (arArc.Dir == AD_CCW)
                 ? (frayCastRadius + arSphere.fRadius)
                 : (arSphere.fRadius - frayCastRadius);
             NiPoint2 rightOff = fRightRadius * arArc.Start;

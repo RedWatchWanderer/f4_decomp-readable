@@ -466,7 +466,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
 
 class Actor;
-enum DIALOGUE_TYPE { DIALOGUE_TYPE_COMBAT = 7 };
+enum DIALOGUE_TYPE { DT_MISCELLANEOUS = 7 };
 enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_OBSERVE_COMBAT = 0x54 };
 
 class AIProcess {
@@ -554,7 +554,7 @@ void SpectatorPackage::MakeCombatComment(Actor* apActor, bool bflag)
                 if (apActor->currentProcess && !apActor->currentProcess->GetGreetingFlag()
                     && !((float)rnone >= fAISocialchanceForConversation_uValue_str) && fConversationTimer <= 0.0f) {
                     apActor->dialogueItemTarget = GetHandle(ptarget);
-                    apActor->currentProcess->ProcessGreet(apActor, DIALOGUE_TYPE_COMBAT, DIALOGUE_SUBTYPE_OBSERVE_COMBAT, sptarget, 0, false, false, true, false);
+                    apActor->currentProcess->ProcessGreet(apActor, DT_MISCELLANEOUS, DIALOGUE_SUBTYPE_OBSERVE_COMBAT, sptarget, 0, false, false, true, false);
                     fConversationTimer = fAISpectatorCommentTimer_uValue_str;
                 }
                 fConversationTimer -= appTimer_fDelta;

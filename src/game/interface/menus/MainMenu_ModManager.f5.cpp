@@ -648,7 +648,7 @@ void GetPluginFilesFromManifest(const BSSystemFileStorage& manifest, BSScrapArra
 namespace ModManager {
 enum ASYNC_REQUEST_TYPE : unsigned {
     NoRequest, Login, CreateAccount, LinkedLogin, StandardLogin, Subscribe, Unsubscribe, Follow, Unfollow, Rate,
-    Report, Download, Link, Unlink, QuickAccount, SearchCategory, FetchSubscribed, FetchDetails,
+    Report, Download, Link, Unlink, QuickAccount, SearchCategory, ART_GET_DOWNLOADED_MOD_INFO, FetchDetails,
     FetchDependency, Thumbnail, DetailedImage, GetEULA, FetchLegalDocument, FetchBlacklist, FetchEmail
 };
 struct AsyncModRequest {
@@ -1071,7 +1071,7 @@ void ModManager::HandleAsyncCallbackResults() {
                     }
                     break;
                 }
-                case FetchSubscribed: {
+                case ART_GET_DOWNLOADED_MOD_INFO: {
                     auto* details = static_cast<GetDetailsRequest*>(request);
                     Value categoryObj;
                     ModManager_ModsCategoryArray.GetElement(2, &categoryObj);
@@ -1373,7 +1373,7 @@ void ModManager::HandleAsyncCallbackResults() {
     }
     ModManager_PendingRequests.Clear();
 
-    if (ModManager_ModDataInitState == 1 && !WaitingOnAsyncTask(FetchSubscribed) && !WaitingOnAsyncTask(SearchCategory)
+    if (ModManager_ModDataInitState == 1 && !WaitingOnAsyncTask(ART_GET_DOWNLOADED_MOD_INFO) && !WaitingOnAsyncTask(SearchCategory)
             && !WaitingOnAsyncTask(FetchBlacklist)) {
         PopulateLibraryPluginList();
         Value minimalModeVal;

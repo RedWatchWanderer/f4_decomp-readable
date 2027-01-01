@@ -310,7 +310,7 @@ public:
 
 class CombatMovementRequest : public NiRefObject {
 public:
-    enum PRIORITY { Follow = 1 };
+    enum PRIORITY { MEDIUM = 1 };
     void SetFollowMode() {
         flags &= 0x1fffffff;
         flags |= 0x80000000;
@@ -389,7 +389,7 @@ template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
                 void* storage = ::operator new(sizeof(CombatMovementRequestFollowActor));
                 spMovementRequest = storage ? CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(storage,
                     ActorHandle(PartnerArray.size ? *static_cast<const ActorHandle*>(PartnerArray.data) : BSUntypedPointerHandle_21_5_hNull),
-                    ActorHandle(hActor), fCombatSharedPathPartnerFollowDistance_uValue_str, CombatMovementRequest::Follow) : 0;
+                    ActorHandle(hActor), fCombatSharedPathPartnerFollowDistance_uValue_str, CombatMovementRequest::MEDIUM) : 0;
                 spMovementRequest->SetFollowMode();
                 BeginPath();
             } else {
@@ -495,7 +495,7 @@ template<> void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch()
                         sizeof(CombatMovementRequestFollowActor));
                     spMovementRequest = storage ? CombatMovementRequestFollowActor_ctor_CombatBehaviorMovementRequest(storage,
                         ActorHandle(PartnerArray.size ? *static_cast<const ActorHandle*>(PartnerArray.data) : BSUntypedPointerHandle_21_5_hNull),
-                        ActorHandle(hActor), fCombatSharedPathPartnerFollowDistance_uValue_str, CombatMovementRequest::Follow) : 0;
+                        ActorHandle(hActor), fCombatSharedPathPartnerFollowDistance_uValue_str, CombatMovementRequest::MEDIUM) : 0;
                     spMovementRequest->SetFollowMode();
 
                     SolutionPtr spmeetPath(new BSPathingSolution(*spPath));

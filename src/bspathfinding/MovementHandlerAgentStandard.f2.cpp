@@ -12,6 +12,7 @@
 #include "IMovementState.h"
 #include "types/MovementHandlerUpdateDataSmallDelta.h"
 #include "types/MovementAgent.h"
+#include "enums/MovementHandlerAgentStandard_STATE.h"
 
 // @f4 0x142552c30  bspathfinding/MovementHandlerAgentStandard.cpp:714
 namespace ns_MovementHandlerAgentStandard_UpdateCurrentState {
@@ -139,7 +140,7 @@ public:
 void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgentUpdateDataSmallDelta& arUpdateDataC, float afCurrentRequestedSpeedC, float afCurrentAnimationSpeedC, float aMaxSpeedOnPathC, bool abMotionDrivenC, bool abAllowRotationC, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequestC)
 {
     bool bCancelController = false;
-    if (State.eState == kControllerActive)
+    if (State.eState == MovementHandlerAgentStandard_STATE::WAITING_FOR_ANIM)
     {
         IMovementSelectIdle* pselectIdle = pRegisterInterface ? pRegisterInterface->GetInterface(&IMovementSelectIdle_TypeString) : 0;
         if (pselectIdle)
@@ -162,7 +163,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
             State.eState = kNone;
         }
     }
-    else if (State.eState == kWaitingForController)
+    else if (State.eState == MovementHandlerAgentStandard_STATE::PLAYING_ANIM)
     {
         if (abMotionDrivenC)
         {
@@ -170,7 +171,7 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
             bCancelController = true;
         }
     }
-    else if (State.eState == kRotating && abMotionDrivenC)
+    else if (State.eState == MovementHandlerAgentStandard_STATE::PLAYING_OTHER_ANIM && abMotionDrivenC)
     {
         State.eState = kNone;
     }
@@ -219,10 +220,10 @@ void MovementHandlerAgentStandard::UpdateCurrentState(const MovementHandlerAgent
         }
         if (!(fMinDistance >  distanceNeededToAdjustSpeed * 1.333f ))
             State.eState = kAdjustingSpeed;
-        else if (State.eState == kAdjustingSpeed)
+        else if (State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL)
             State.eState = kNone;
     }
-    else if ((State.eState == kAdjustingSpeed && (!bSpeedOverride || fabsf(aMaxSpeedOnPathC - fTargetSpeed) < real_40a00000)) ||
+    else if ((State.eState == MovementHandlerAgentStandard_STATE::SMOOTHING_LOOKING_TO_ACTION_OR_GOAL && (!bSpeedOverride || fabsf(aMaxSpeedOnPathC - fTargetSpeed) < real_40a00000)) ||
              (State.eState == kStopping && afCurrentRequestedSpeedC < real_40a00000 && afCurrentAnimationSpeedC < real_40a00000))
     {
         State.eState = kNone;

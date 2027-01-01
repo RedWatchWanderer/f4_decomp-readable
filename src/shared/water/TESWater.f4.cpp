@@ -41,6 +41,7 @@
 #include "types/BSWaterShaderMaterial.h"
 #include "types/BSTempEffect.h"
 #include "types/TESWaterObject.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1407db7b0  shared/water/TESWater.cpp:2540
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -201,7 +202,7 @@ TESWaterReflections::TESWaterReflections(const NiPlane& arPlane, BSWaterShaderMa
     bActiveThisFrame = false;
     if (GetFlag(1)) {
         NiPointer<NiTexture> sptex;
-        if (BSTextureDB::Demand(apReflectionTexture, sptex, true, true, 0, false, false, true) == BSResource::RC_OK) {
+        if (BSTextureDB::Demand(apReflectionTexture, sptex, true, true, 0, false, false, true) == ::BSResource::EC_NONE) {
             spWaterMaterial->spStaticReflectionMap = sptex;
             if (!spWaterMaterial->spStaticReflectionMap) {
                 uint32_t uiFlags = usFlags & ~::TESWaterReflections::REFLECTION_FLAG_STATIC_CUBEMAP;

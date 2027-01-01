@@ -44,6 +44,7 @@
 #include "types/NiCollisionObject.h"
 #include "enums/BSContainer.h"
 #include "enums/TEMP_EFFECT_TYPE.h"
+#include "enums/BS_TASK_STATE.h"
 
 // @f4 0x140734370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectParticle_lambda_3917b636_operator_call {
@@ -1022,10 +1023,6 @@ public:
 class BGSParticleObjectCloneTask : public IOTask
 {
 public:
-    enum
-    {
-        STATE_DONE = 5
-    };
 
     unsigned char         pad_38[0x8];
     ModelDBHandle         hModel;     // 0x40
@@ -1089,7 +1086,7 @@ bool BSTempEffectParticle::CheckAttachParticleObject()
                 BSTSingletonSDMBase_pinstanceS_ModelLoader->pBackgroundThread->AddTask(spCloneTask);
             }
         }
-        else if (spCloneTask->eState == BGSParticleObjectCloneTask::STATE_DONE)
+        else if (spCloneTask->eState == BS_TASK_STATE_COMPLETED)
         {
             spParticleObject = spCloneTask->spClone;
             Init();

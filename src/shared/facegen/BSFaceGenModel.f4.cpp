@@ -23,6 +23,7 @@
 #include "NiObject.h"
 #include "NiObjectNET.h"
 #include "types/BSFaceGenModelMeshData.h"
+#include "enums/BSResource.h"
 
 // @f4 0x14067e8b0  shared/facegen/BSFaceGenModel.cpp:70
 namespace ns_BSFaceGenModelMeshData_dtor {
@@ -774,7 +775,7 @@ bool BSFaceGenModel::LoadModelMesh(const char* apNIFFilename, const char* apTRIF
         if (apNIFFilename)
         {
             NiPointer<NiNode> pn;
-            if (BSModelDB::Demand(apNIFFilename, pn, BSModelDB::DBTraits::ArgsType()) == BSResource::RC_OK)
+            if (BSModelDB::Demand(apNIFFilename, pn, BSModelDB::DBTraits::ArgsType()) == ::BSResource::EC_NONE)
             {
                 BSCloningProcess cloneProc;
         cloneProc.m_kCloneMap.uiSize = 0;
@@ -840,7 +841,7 @@ bool BSFaceGenModel::LoadModelMesh(const char* apNIFFilename, const char* apTRIF
         {
             BSFaceGenDB::TRI::DBTraits::ArgsType args(apWrinkleMapPath, spMeshData->spModel->VertexCount, abHair, abHasWrinkleData);
             BSFaceGenDB::TRI::HandleType htri;
-            if (BSFaceGenDB::TRI::Demand(apTRIFilename, htri, args) == BSResource::RC_OK)
+            if (BSFaceGenDB::TRI::Demand(apTRIFilename, htri, args) == ::BSResource::EC_NONE)
                 spMeshData->hTri = htri;
         }
     }

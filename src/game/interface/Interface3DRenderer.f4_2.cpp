@@ -52,7 +52,7 @@ public:
 class NiAVObject : public NiObjectNET {};
 class NiCamera : public NiAVObject {};
 class NiDirectionalLight;
-enum BATCHRENDERER_CREATION_MODE { InterfaceMode = 99 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL = 99 };
 class BSShaderAccumulator : public NiRefObject {
 public:
     char batching[0x590-sizeof(NiRefObject)];
@@ -181,7 +181,7 @@ Renderer::Renderer(const BSFixedString &astrName, float aFOV, bool aAlwaysRender
     Reset();
     etMemContextS = 66;
     void *memory = Allocate(sizeof(BSShaderAccumulator), 0);
-    spAccum = memory ? new (memory) BSShaderAccumulator(InterfaceMode) : 0;
+    spAccum = memory ? new (memory) BSShaderAccumulator(BRCM_NORMAL) : 0;
     float aspect = static_cast<float>(BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiWidth) / BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiHeight;
     float nativeAspect = static_cast<float>(BSGraphics_gRenderTargetManager) / BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight;
     spCamera_PipboyAspect = SetupCamera(aFOV > 0.0f ? aFOV : fDefaultFOV_uValue_str, aspect, fUICameraNearDistance_uValue_str, fUICameraFarDistance_uValue_str);

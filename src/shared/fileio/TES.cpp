@@ -38,6 +38,7 @@
 #include "enums/ENUM_LOD_MULT.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "shared/GridArray.h"
+#include "enums/BSResource.h"
 
 // @f4 0x1400f52e0  shared/fileio/TES.cpp:942
 namespace ns_TES_InitVars {
@@ -4492,10 +4493,6 @@ struct DBTraitsArgsType
     unsigned char flags;
 };
 
-enum BSResourceErrorCode
-{
-    BSRESOURCE_ERROR_OK = 0
-};
 
 struct RefObject
 {
@@ -4556,7 +4553,7 @@ void TES::SetupTemporaryParticleCache()
     {
         context.spparticle.ptr = 0;
         context.flags = (context.flags & 0xed) | 0x2d;
-        if (BSModelDB_Demand((const char*)*entries, found, context) == BSRESOURCE_ERROR_OK)
+        if (BSModelDB_Demand((const char*)*entries, found, context) == BSResource::EC_NONE)
             TES_AddTemporaryParticleObjectToCache(this, (NiAVObject*)found);
         ++entries;
     }

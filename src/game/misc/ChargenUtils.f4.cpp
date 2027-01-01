@@ -25,6 +25,8 @@
 #include "shared/TESCondition.h"
 #include "types/BSFixedStringCS.h"
 #include "enums/BGSCharacterTint.h"
+#include "enums/BGSCharacterTint_EntryType.h"
+#include "enums/BSResource_EntryDBBaseUtil_RequestAction.h"
 
 // @f4 0x140cab620  game/misc/ChargenUtils.cpp:1991
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -281,7 +283,7 @@ public:
 // ---- tints
 namespace BGSCharacterTint
 {
-enum EntryType { kTypeNone = 0, kTypePalette = 1 };
+enum EntryType { kTypePalette = 1 };
 enum EntrySlot { kSlotFirstExtra = 7, kSlotSkinTone = 12, kSlotFacePart = 23, kSlotLastExtra = 24 };
 EntryType GetEntryType(EntrySlot aeSlot);
 class Entries
@@ -906,7 +908,7 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
             for (ConstIterator<BGSCharacterTint::Template::Entry*> it = rentries.cbegin(), last = rentries.cend(); it != last; ++it) {
                 BGSCharacterTint::Template::Entry* const pentry = *it;
                 BGSCharacterTint::EntrySlot eslot = pentry->eSlot;
-                bool valid = BGSCharacterTint::GetEntryType(eslot) != BGSCharacterTint::kTypeNone;
+                bool valid = BGSCharacterTint::GetEntryType(eslot) != ::BGSCharacterTint::Type_Mask;
                 if (valid && aMode > kEditFace) {
                     valid = false;
                     if (pentry->IsFaceExtra())
@@ -1109,8 +1111,7 @@ namespace BSResource {
 
     struct EntryDBBaseUtil {
         enum RequestAction {
-            kRequestAction_None = 0,
-            kRequestAction_Create = 1
+            kRequestAction_None = 0
         };
 
         static RequestAction DemandUserCreateAction(EntryBase* apEntry);
@@ -1163,7 +1164,7 @@ bool BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_baecf9f4(
     bool bResult = false;
     if (arHandle.pEntry) {
         if (BSResource::EntryDBBaseUtil::DemandUserCreateAction(arHandle.pEntry) ==
-            BSResource::EntryDBBaseUtil::kRequestAction_Create) {
+            ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD) {
             NiPointer<NiTexture> spData;
             spData = new BSTextureArray::StaticTextureIndexed(uiMaxNumberFaceGenDetailsTextures_uValue_str, 1, arCreate.iType == 1);
             arHandle.pEntry->data = spData;

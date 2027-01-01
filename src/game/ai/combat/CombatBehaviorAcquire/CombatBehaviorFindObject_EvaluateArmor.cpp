@@ -195,9 +195,9 @@ struct CombatRange
 
 enum ACQUIRE_RESULT
 {
-    kRejected = 0,
+    ACQUIRE_RESULT_DESTROYED = 0,
     kNeedsBattery = 10,
-    kAvailable = 13
+    ACQUIRE_RESULT_VALID = 13
 };
 
 class CombatPath;
@@ -494,7 +494,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
 {
     CombatAcquireObject batteryItem;
     BGSWorldLocation armorLocation;
-    if (arSearchData.CheckLocation(TESObjectREFR_GetWorldLocation(apArmorRef, armorLocation), afDistanceSquared) != kAvailable ||
+    if (arSearchData.CheckLocation(TESObjectREFR_GetWorldLocation(apArmorRef, armorLocation), afDistanceSquared) != ACQUIRE_RESULT_VALID ||
         !TESObjectREFR_IsAnOwner(apArmorRef, arSearchData.pAttacker, true, UsesRestrictedOwnership(*arSearchData.pAttacker)))
         return;
 
@@ -535,7 +535,7 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
                         const ReferencePtr retained(pBatteryRef);
                         BGSWorldLocation batteryLocation;
                         if (arSearchData.CheckLocation(TESObjectREFR_GetWorldLocation(pBatteryRef, batteryLocation),
-                                batteryIterator.Objects.QBuffer()[uiIndex].fDistanceSquared) != kRejected)
+                                batteryIterator.Objects.QBuffer()[uiIndex].fDistanceSquared) != ACQUIRE_RESULT_DESTROYED)
                         {
                             const FindObjectIterator::ObjectData* pBatteryList = batteryIterator.Objects.QBuffer();
                             float fRadius = TESObjectREFR_GetModelBoundXYSize(pBatteryRef);
@@ -546,9 +546,9 @@ void CombatBehaviorFindObject::EvaluateArmor(TESObjectREFR* apArmorRef, float af
                     }
                 }
             }
-            eResult = batteryItem.hObject.iBits ? kAvailable : kNeedsBattery;
+            eResult = batteryItem.hObject.iBits ? ACQUIRE_RESULT_VALID : kNeedsBattery;
         }
-        if (eResult != kAvailable)
+        if (eResult != ACQUIRE_RESULT_VALID)
             return;
     }
 

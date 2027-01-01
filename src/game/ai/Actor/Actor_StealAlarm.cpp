@@ -40,7 +40,7 @@ namespace PackageNS {
 
 enum DETECTION_PRIORITY { kDetectionPriority3 = 3 };
 enum PLAYER_ACTION { kPlayerAction4 = 4 };
-enum DIALOGUE_SUBTYPE { kDialogueSubtype2E = 0x2e, kDialogueSubtype37 = 0x37 };
+enum DIALOGUE_SUBTYPE { kDialogueSubtype2E = 0x2e, DST_COMBAT_STEAL_NC = 0x37 };
 enum COMMAND_TYPE { kCommandType6 = 6 };
 
 template<int V0, int V1> class BSUntypedPointerHandle;
@@ -449,7 +449,7 @@ void Actor::StealAlarm(TESObjectREFR* apRef, BGSObjectInstance* apObj, int ainum
         !(uiValue & 1 ? TargetHasIgnoreKeyword(pTargetActor) : TargetHasIgnoreKeyword(pTargetActor)) &&
         pTargetActor->GetIgnoreCrime(PackageNS::kCrimeSteal, this, apRef, uiValue))
     {
-        pTargetActor->SayCrimeDialogue(PackageNS::kCrimeSteal, this, apRef, kDialogueSubtype37);
+        pTargetActor->SayCrimeDialogue(PackageNS::kCrimeSteal, this, apRef, DST_COMBAT_STEAL_NC);
         return;
     }
 

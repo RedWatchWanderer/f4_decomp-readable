@@ -193,7 +193,7 @@ public:
         kTypeIdentifier = 5,
         kTypeLocalVar = 6,
         kTypeMemberVar = 7,
-        kTypeVar = 8
+        TypeName = 8
     };
 
     union ValUnion {
@@ -213,7 +213,7 @@ public:
 
     ~Argument()
     {
-        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == kTypeVar)
+        if ((unsigned int)(kType - kTypeString) <= (unsigned int)(kTypeInteger - kTypeString) || kType == TypeName)
             reinterpret_cast<BSFixedString*>(&val)->~BSFixedString();
     }
 

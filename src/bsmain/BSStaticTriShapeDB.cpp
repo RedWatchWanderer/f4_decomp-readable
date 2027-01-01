@@ -2835,7 +2835,7 @@ namespace BSResource
     bool EntryDB<Traits>::DemandUserCreate(const Handle& arHandle,
         const lambda_7d859c205962a797b160cc5ad868fb3f& arCreate)
     {
-        if (arHandle.entry && EntryDBBaseUtil::DemandUserCreateAction(arHandle.entry) == EntryDBBaseUtil::kCreate)
+        if (arHandle.entry && EntryDBBaseUtil::DemandUserCreateAction(arHandle.entry) == ::BSResource::EntryDBBaseUtil_RequestAction::RA_LOAD)
         {
             unsigned vertexBytes = unsigned((arCreate.descriptor << 2) & 0x3C) * arCreate.vertexCount;
             unsigned indexBytes = arCreate.indexCount * sizeof(uint16_t);

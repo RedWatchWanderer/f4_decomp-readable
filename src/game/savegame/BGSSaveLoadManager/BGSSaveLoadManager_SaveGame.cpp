@@ -98,7 +98,7 @@ class BGSSaveLoadFileEntry;
 class SPECIALMenuEvent { public: struct NameChangedEvent; };
 class BGSSaveLoadManager : public BSTEventSink<SPECIALMenuEvent::NameChangedEvent> {
 public:
-    enum SAVEFILE_CATEGORY { DefaultCategory };
+    enum SAVEFILE_CATEGORY { SAVEFILE_USER };
     BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator> SaveGameListA;
     bool bIsSaveListBuilt;
     unsigned iSaveGameCount, iCurrentSaveGameNumber;
@@ -161,7 +161,7 @@ bool BGSSaveLoadManager::SaveGame(const char* apFileName, int aiDeviceID, unsign
     if (IsSavingAllowed()) {
         char pgeneratedFileName[260];
         if (!apFileName) {
-            GenerateSaveFileName(pgeneratedFileName, false, DefaultCategory);
+            GenerateSaveFileName(pgeneratedFileName, false, SAVEFILE_USER);
             apFileName = pgeneratedFileName;
         }
         BGSSaveLoadFile* pfile = pSaveLoadFile ? pSaveLoadFile : OpenSaveFile(apFileName, true, DefaultBuffer, aiDeviceID);

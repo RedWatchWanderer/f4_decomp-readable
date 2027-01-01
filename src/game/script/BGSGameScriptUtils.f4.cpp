@@ -30,6 +30,7 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSKeyword.h"
+#include "enums/BSStorageDefs.h"
 
 // @f4 0x141358f50  game/script/BGSGameScriptUtils.cpp:402
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -191,11 +192,11 @@ bool GameScript::LoadSuspendedScriptArray(const BSStorage& akStorage, BSTArray<S
 {
     arkSuspendedScripts.Clear();
     unsigned int uiCount = 0;
-    bool bSuccess = akStorage.Read(uiCount) == BSStorageDefs::kSuccess;
+    bool bSuccess = akStorage.Read(uiCount) == ::BSStorageDefs::NONE;
     for (unsigned int i = 0; i < uiCount && bSuccess; ++i)
     {
         SuspendedScript kscript;
-        bSuccess = akStorage.Read(kscript.uiStackID) == BSStorageDefs::kSuccess;
+        bSuccess = akStorage.Read(kscript.uiStackID) == ::BSStorageDefs::NONE;
         if (bSuccess)
             arkSuspendedScripts.Add(kscript);
     }

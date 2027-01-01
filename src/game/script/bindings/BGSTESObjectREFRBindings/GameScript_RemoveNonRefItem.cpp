@@ -38,13 +38,13 @@ enum ITEM_REMOVE_REASON {};
 
 enum ENUM_FORM_ID
 {
-    kAnyForm = 0,
-    kKeyword = 4,
-    kComponent = 8,
+    NO_FORM = 0,
+    KYWD_ID = 4,
+    CMPO_ID = 8,
     kMisc = 0x23,
-    kLeveledItem = 0x38,
-    kActorReference = 0x41,
-    kFormList = 0x5e
+    LVLI_ID = 0x38,
+    ACHR_ID = 0x41,
+    FLST_ID = 0x5e
 };
 
 template <class First, class Second>
@@ -713,7 +713,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
     {
         pBoundObj = static_cast<TESBoundObject*>(apItem);
     }
-    else if (apItem->cFormType == kLeveledItem && apContainer)
+    else if (apItem->cFormType == LVLI_ID && apContainer)
     {
         TESObjectREFR::FindLeveledItemObjectFunctor findIt;
         findIt.pFoundObj = 0;
@@ -744,7 +744,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
         pBoundObj = findIt.pFoundObj;
     }
 
-    if (apItem->cFormType == kComponent)
+    if (apItem->cFormType == CMPO_ID)
     {
         if (apContainer)
         {
@@ -757,12 +757,12 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
     {
         scrapRemoveA.Add(pBoundObj);
     }
-    else if (apItem->cFormType == kKeyword)
+    else if (apItem->cFormType == KYWD_ID)
     {
         if (apContainer)
-            apContainer->GetKeywordItemCount(static_cast<const BGSKeyword*>(apItem), kAnyForm, false, &scrapRemoveA);
+            apContainer->GetKeywordItemCount(static_cast<const BGSKeyword*>(apItem), NO_FORM, false, &scrapRemoveA);
     }
-    else if (apItem->cFormType == kFormList)
+    else if (apItem->cFormType == FLST_ID)
     {
         BGSListForm* pList = static_cast<BGSListForm*>(apItem);
         bool bFound = false;
@@ -770,13 +770,13 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
         {
             if (apForm)
             {
-                if (apForm->cFormType == kKeyword)
+                if (apForm->cFormType == KYWD_ID)
                 {
                     if (apContainer)
-                        apContainer->GetKeywordItemCount(static_cast<const BGSKeyword*>(apForm), kAnyForm, false, &scrapRemoveA);
+                        apContainer->GetKeywordItemCount(static_cast<const BGSKeyword*>(apForm), NO_FORM, false, &scrapRemoveA);
                     bFound = true;
                 }
-                else if (apForm->cFormType == kComponent)
+                else if (apForm->cFormType == CMPO_ID)
                 {
                     if (apContainer)
                     {
@@ -804,7 +804,7 @@ void RemoveNonRefItem(TESObjectREFR* apContainer, TESForm* apItem,
 
     unsigned int uiRemaining = auiCount;
     BSScrapArray<TESForm*>::iterator it = scrapRemoveA.begin();
-    Actor* pActor = apContainer ? ((apContainer->cFormType == kActorReference) ? static_cast<Actor*>(apContainer) : 0) : 0;
+    Actor* pActor = apContainer ? ((apContainer->cFormType == ACHR_ID) ? static_cast<Actor*>(apContainer) : 0) : 0;
 
     while (it != scrapRemoveA.end() && uiRemaining)
     {

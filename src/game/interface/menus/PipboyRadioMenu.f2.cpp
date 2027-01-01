@@ -25,7 +25,7 @@ enum DEFAULT_OBJECT {
 
 namespace ActionInput {
 enum ACTIONPRIORITY {
-    kPriorityMedium = 2
+    AP_TRY = 2
 };
 }
 
@@ -88,9 +88,9 @@ void PipboyRadioMenu::ToggleRadioMode()
     scope.Enter(0x42);
 
     if (bRadioModeOn) {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOn, ActionInput::kPriorityMedium);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOn, ActionInput::AP_TRY);
     } else {
-        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOff, ActionInput::kPriorityMedium);
+        BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(kRadioModeOff, ActionInput::AP_TRY);
         if (RadioManager::QCurrentPlayerFreq() == RadioManager::QInvalidStation()) {
             PipboyRadioController& controller = BSTSingletonSDMBase_pinstanceS_PipboyManager->radioController;
             float offset = (BGSAudio_QPipboyRadioMaxFrequency() - BGSAudio_QPipboyRadioMinFrequency()) * 0.5f;

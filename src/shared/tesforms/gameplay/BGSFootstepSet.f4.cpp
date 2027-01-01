@@ -249,7 +249,7 @@ public:
 bool BGSFootstepSet::Load(TESFile* apFile)
 {
     uint32_t uistepCountsA[5] = {0};
-    if (apFile && apFile->GetTESForm() == Unknown_FootstepSetFormType) {
+    if (apFile && apFile->GetTESForm() == FSTS_ID) {
         LoadForm(apFile);
         for (CHUNK_ID eChunk = apFile->GetTESChunk(); eChunk; eChunk = apFile->GetTESChunk()) {
             switch (eChunk) {

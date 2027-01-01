@@ -907,7 +907,7 @@ public:
 enum UI_DEPTH_PRIORITY
 {
     kUIDepthDefault = 0,
-    kUIDepthPowerArmorHUD = 6
+    UIDP_STANDARD = 6
 };
 
 namespace Interface3D
@@ -921,16 +921,16 @@ namespace Interface3D
     enum PostEffect
     {
         kPostEffectDefault = 0,
-        kPostEffectPowerArmor = 2
+        PE_HUD_GLASS = 2
     };
     enum BackgroundMode
     {
-        kBackgroundModeSolid = 0
+        BG_LIVE = 0
     };
     enum OffscreenMenuSize
     {
         kOffscreenMenuSizeDefault = 0,
-        kOffscreenMenuSizePowerArmor = 1
+        OM_FULL_FRAME = 1
     };
 
     class Renderer
@@ -1054,7 +1054,7 @@ void PowerArmorGeometry::InitializePAHUDGeom()
 
     Interface3D::Renderer* renderer = Interface3D::Renderer::GetByName(PowerArmorRendererStr);
     if (!renderer)
-        renderer = Interface3D::Renderer::Create(PowerArmorRendererStr, kUIDepthPowerArmorHUD, 0.0f, false);
+        renderer = Interface3D::Renderer::Create(PowerArmorRendererStr, UIDP_STANDARD, 0.0f, false);
 
     renderer->MainScreen_SetScreenAttached3D(spPADashDials);
 
@@ -1098,11 +1098,11 @@ void PowerArmorGeometry::InitializePAHUDGeom()
 
     renderer->Offscreen_SetDisplayMode(Interface3D::kScreenModePowerArmor, nullptr, sFlatModelMaterial_uValue_str);
     renderer->MainScreen_EnableScreenAttached3DMasking(sFlatModelMesh_Shadow_uValue_str, sFlatModelMaterial_Shadow_uValue_str);
-    renderer->Offscreen_SetPostEffect(Interface3D::kPostEffectPowerArmor);
+    renderer->Offscreen_SetPostEffect(Interface3D::PE_HUD_GLASS);
     renderer->unk53 = true;
-    renderer->MainScreen_SetBackgroundMode(Interface3D::kBackgroundModeSolid);
+    renderer->MainScreen_SetBackgroundMode(Interface3D::BG_LIVE);
     renderer->unk48 = fHUDOpacity_uValue_str;
-    renderer->Offscreen_SetRenderTargetSize(Interface3D::kOffscreenMenuSizePowerArmor);
+    renderer->Offscreen_SetRenderTargetSize(Interface3D::OM_FULL_FRAME);
 
     NiAVObject* pmarker = spPADashDials->GetObjectByName(BSFixedString("LocMarker"));
     if (pmarker)

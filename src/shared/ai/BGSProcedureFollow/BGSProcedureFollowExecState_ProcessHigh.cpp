@@ -16,6 +16,7 @@
 #include <DirectXMath.h>
 #include <xmmintrin.h>
 #include "shared/HandleManager.h"
+#include "ENUM_FORM_ID.h"
 
 class Actor;
 class AIProcess;
@@ -629,7 +630,6 @@ class TESFileArray;
 class TESForm
 {
 public:
-    enum { FORM_ACTOR = 0x41 };
     virtual ~TESForm();
     virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void V028(); virtual void V030(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
     virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
@@ -975,7 +975,7 @@ public:
 };
 
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_MISC = 7 };
-enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_TRESPASS = 0x56 };
+enum DIALOGUE_SUBTYPE { DST_MISC_TIME_TO_GO = 0x56 };
 class BGSStoryTeller;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;                // BGSStoryTeller::pInstanceS
 class BGSStoryTeller
@@ -1062,7 +1062,7 @@ inline ActorHandle GetHandle(Actor* apActor)
 }
 
 // Whether a form is an actor
-inline bool IsActor(const TESForm* apForm) { return apForm->GetFormType() == TESForm::FORM_ACTOR; }
+inline bool IsActor(const TESForm* apForm) { return apForm->GetFormType() == ACHR_ID; }
 // The reference as an actor, or null when it is not one
 inline Actor* AsActor(TESObjectREFR* apRef) { return IsActor(apRef) ? static_cast<Actor*>(apRef) : 0; }
 
@@ -2005,7 +2005,7 @@ void BGSProcedureFollowExecState::ProcessHigh(BGSProcessContext& arContext, bool
         if (bWarnToLeave && pPlayer->QWarnToLeave() && spTargetActor && pActor->IsPathingComplete()
             && (spTargetActor != pPlayer || pActor->RequestLOS(pPlayer, DETECTION_PRIORITY_NORMAL)))
         {
-            TESTopicInfo* pTopicInfo = BGSStoryTeller::QInstance()->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DIALOGUE_SUBTYPE_TRESPASS, pActor, spTargetActor, 0, 0, 0);
+            TESTopicInfo* pTopicInfo = BGSStoryTeller::QInstance()->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_TIME_TO_GO, pActor, spTargetActor, 0, 0, 0);
             pActor->hGreetTarget = GetHandle(spTargetActor);
             if ((pTopicInfo || pProcess->GetGreetingFlag()) && !BSRandom::Int(0, 4))
             {

@@ -7762,7 +7762,7 @@ public:
     T X, Y;
 };
 
-namespace DrawableImage { enum ChannelBits { CH_0 = 0, CH_1 = 1 }; }
+namespace DrawableImage { enum ChannelBits { CH_0 = 0, Channel_Red = 1 }; }
 
 class Color {
 public:
@@ -7807,8 +7807,8 @@ DisplacementMapFilter::DisplacementMapFilter(InstanceTraits::Traits& t)
         Scaleform::Render::Color col;
         newFilter = new (mem) Scaleform::Render::DisplacementMapFilter(
             (Scaleform::Render::Image*)0, pt,
-            Scaleform::Render::DrawableImage::CH_1,
-            Scaleform::Render::DrawableImage::CH_1,
+            Scaleform::Render::DrawableImage::Channel_Red,
+            Scaleform::Render::DrawableImage::Channel_Red,
             Scaleform::Render::DisplacementMapFilter::DM_WRAP, 0.0f, 0.0f, col);
     }
 

@@ -327,7 +327,7 @@ public:
  ImageSpaceShaderParam();virtual ~ImageSpaceShaderParam();void ResizeConstantGroup(int,int);
 };
 class ShadowSceneNode;
-enum BATCHRENDERER_CREATION_MODE { BATCH_LOCAL_MAP=99 };
+enum BATCHRENDERER_CREATION_MODE { BRCM_NORMAL=99 };
 class BSShaderAccumulator : public NiAccumulator {
 public:
  BSShaderAccumulator(BATCHRENDERER_CREATION_MODE);
@@ -364,7 +364,7 @@ LocalMapRenderer::LocalMapRenderer(bool abIsCompanionMap):Culler(0)
 {
  spFogOfWarOverlay.pObject=0;
  void* memory=MemoryManager::GetInstance()->Allocate(1424,0,false);
- spAccumulator=memory ? new(memory) BSShaderAccumulator(BATCH_LOCAL_MAP) : 0;
+ spAccumulator=memory ? new(memory) BSShaderAccumulator(BRCM_NORMAL) : 0;
  spAccumulator->ZPrePass()=true;
  spAccumulator->ActiveShadowScene()=BSShaderManager_St;
  spAccumulator->SilhouetteColor()=NiColorA(BackgroundColor,1.0f);
@@ -809,7 +809,7 @@ struct RenderTargetProperties {
 };
 namespace BSGraphics {
 class Texture;
-enum SetRenderTargetMode { Mode0, Mode1, Mode2, Mode3 };
+enum SetRenderTargetMode { SRTM_CLEAR, Mode1, Mode2, Mode3 };
 enum Usage { DefaultUsage };
 class RenderTargetManager {
 public:
@@ -1207,12 +1207,12 @@ NiTexture* LocalMapRenderer::Render(bool aSaveToTexture) {
     BSGraphics::RenderTargetManager::GetSingleton().AcquireRenderTarget(iAlbedoTarget);
     RenderLocalMapScene(pCamera, GetAccumulator(), iAlbedoTarget, normalRenderTarget, depthStencil);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(0, 2, BSGraphics::Mode3);
-    BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(1, -1, BSGraphics::Mode0);
+    BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(1, -1, BSGraphics::SRTM_CLEAR);
     BSGraphics::RenderTargetManager::GetSingleton().SetCurrentDepthStencilTarget(1, BSGraphics::Mode3, 0,
                                                                                  false);
     if (DrawFogOfWar()) {
         BSGraphics::RenderTargetManager::GetSingleton().SetCurrentRenderTarget(0, iAlbedoTarget,
-                                                                               BSGraphics::Mode0);
+                                                                               BSGraphics::SRTM_CLEAR);
         BSGraphics::RenderTargetManager::GetSingleton().SetCurrentDepthStencilTarget(0, BSGraphics::Mode3, 0,
                                                                                      false);
         BSGraphics::Renderer::GetSingleton().SetClearColor(1.0f, 1.0f, 1.0f, 0.0f);

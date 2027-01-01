@@ -10338,7 +10338,7 @@ protected:
     explicit GestureEvent(InstanceTraits::Traits& t);
 
 private:
-    enum PhaseType { kAll, kBegin };
+    enum PhaseType { kAll, Phase_All };
 
     bool AltKey;
     bool CtrlKey;
@@ -10362,7 +10362,7 @@ GestureEvent::GestureEvent(InstanceTraits::Traits& t) : GestureEventTable(t)
     LocalX = 0.0;
     StageY = 0.0;
     StageX = 0.0;
-    Phase = kBegin;
+    Phase = Phase_All;
     LocalInitialized = false;
 }
 

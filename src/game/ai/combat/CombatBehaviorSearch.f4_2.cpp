@@ -593,7 +593,7 @@ public:
     enum STATE
     {
         FINISHED = 1,
-        BUILT = 2
+        FAILED = 2
     };
 
     uint8_t unk00[0x1c8];   // 00
@@ -640,7 +640,7 @@ void CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearch* apSearch)
         spLOSMap = new BSPathingLOSMap(spLOSGridMap->Center.Location, spLOSGridMap->GetRadius());
         spLOSGridMap->SetLOSMapFromSeenTriangles(spLOSMap);
     } else {
-        pSearch->eState = CombatNavmeshSearch::BUILT;
+        pSearch->eState = CombatNavmeshSearch::FAILED;
     }
 }
 }   // namespace ns_CombatPathingGoalPolicySearch_Setup

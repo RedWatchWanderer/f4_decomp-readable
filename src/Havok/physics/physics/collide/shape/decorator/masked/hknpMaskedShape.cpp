@@ -1163,7 +1163,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 class hknpCharacterState {
 public:
     enum hknpCharacterStateType {
-        STATE_CLIMBING = 12
+        MASKED = 12
     };
 };
 
@@ -1174,5 +1174,5 @@ public:
 
 hknpCharacterState::hknpCharacterStateType bhkCharacterStateClimbing::getType() const
 {
-    return hknpCharacterState::STATE_CLIMBING;
+    return hknpCharacterState::MASKED;
 }

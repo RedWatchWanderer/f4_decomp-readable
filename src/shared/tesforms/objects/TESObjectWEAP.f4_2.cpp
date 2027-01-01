@@ -86,7 +86,7 @@ public:
 
 namespace BGSAnimationSubGraphDataSingleton
 {
-    enum Role { ROLE_0, ROLE_1 };
+    enum Role { SGR_MT, SGR_WEAPON };
 }
 class BGSAnimationSubGraphDataSingleton_Holder;
 
@@ -146,10 +146,10 @@ float WeaponUtils::CalculateWeaponAnimationTime(TESNPC& arNPC, TESObjectREFR* ap
         if (!arWeapon.IsMelee()) {
             EVENT_COLLECT_FILTER filter;
             BSScrapArray<InteractionUtils::InteractionData> exitData(9);
-            if (!InteractionUtils::CollectInteractionData(*prace, arNPC.GetSex(), false, BGSAnimationSubGraphDataSingleton::ROLE_1, aeAction, apActor,
+            if (!InteractionUtils::CollectInteractionData(*prace, arNPC.GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_WEAPON, aeAction, apActor,
                                                           apWeaponKeywords ? apWeaponKeywords : &arWeapon.Keywords, &filter, exitData)
                 && aeAction == 0x76) {
-                InteractionUtils::CollectInteractionData(*prace, arNPC.GetSex(), false, BGSAnimationSubGraphDataSingleton::ROLE_0, 0x76, apActor,
+                InteractionUtils::CollectInteractionData(*prace, arNPC.GetSex(), false, BGSAnimationSubGraphDataSingleton::SGR_MT, 0x76, apActor,
                                                          apWeaponKeywords ? apWeaponKeywords : &arWeapon.Keywords, &filter, exitData);
             }
             if (exitData.QSize()) {

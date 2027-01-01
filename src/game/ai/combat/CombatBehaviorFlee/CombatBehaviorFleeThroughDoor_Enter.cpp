@@ -13,6 +13,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/CombatBlackboard.h"
 #include "types/BGSEncounterZone.h"
+#include "types/CombatAimController.h"
 
 template <class T> class NiPointer {
 public:
@@ -266,7 +267,6 @@ struct CommandOptions {
 
 class CombatDisableAimController : public NiRefObject {
 public:
-  enum PRIORITY { FleePriority = 5 };
   virtual void GetObjectType();
   virtual void SaveGame();
   virtual void LoadGame();
@@ -375,7 +375,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         movement->movementFlags &= ~2;
       CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath.ptr, FLT_MAX);
       spPath.ptr->Start();
-      spAim = new CombatDisableAimController(CurrentController(), CombatDisableAimController::FleePriority,
+      spAim = new CombatDisableAimController(CurrentController(), CombatAimController::VERY_HIGH,
                                              CommandFlag(0));
       CombatDisableAimController *aim = spAim.ptr;
       if (AITimer_fTimer - aim->UpdateTimer.fStartTime >= aim->UpdateTimer.fTargetTime && aim->IsClear(1))

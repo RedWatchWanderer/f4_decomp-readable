@@ -52,6 +52,7 @@
 #include "types/TESFullName.h"
 #include "enums/BSContainer.h"
 #include "enums/BSEventNotifyControl.h"
+#include "enums/BGSInventoryListEvent.h"
 
 // @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -540,7 +541,7 @@ enum BSEventNotifyControl { kContinue = 0, kStop = 1 };
 
 namespace BGSInventoryListEvent
 {
-    enum Type { kAdd = 0, kChange = 1, kRemove = 2 };
+    enum Type { kAdd = 0, kChange = 1 };
     struct Event
     {
         uint16_t ChangeType;
@@ -599,7 +600,7 @@ BSEventNotifyControl FavoritesManager::ProcessEvent(const BGSInventoryListEvent:
     {
         if (!(pSaveLoadGame && pSaveLoadGame->QFlag1()))
         {
-            if (arEvent.ChangeType == BGSInventoryListEvent::kRemove)
+            if (arEvent.ChangeType == ::BGSInventoryListEvent::AddNewItem)
             {
                 uint32_t uiQuickkey = GetQuickkeyIndex(arEvent.pObjAffected);
                 if (uiQuickkey != 12 && !GetQuickkeyInvEntry(uiQuickkey))

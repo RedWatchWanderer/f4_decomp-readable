@@ -786,7 +786,7 @@ namespace BSResource
 {
     enum ErrorCode
     {
-        kSuccess = 0
+        EC_NONE = 0
     };
 }
 
@@ -933,7 +933,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
     pnewGeometry->spProperties[1] = pprop;
 
     BSShaderData shaderData;
-    if (BSMaterialDB::Demand(MaterialName.QString(), shaderData, false) == BSResource::kSuccess)
+    if (BSMaterialDB::Demand(MaterialName.QString(), shaderData, false) == BSResource::EC_NONE)
         shaderData.ApplyMaterialData(pnewGeometry, false);
 
     BSParticleShaderEmitter::EMITTER_TYPE eType;

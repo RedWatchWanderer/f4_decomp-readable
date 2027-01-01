@@ -22,7 +22,7 @@ public:
 
 enum UI_MESSAGE_TYPE
 {
-    UI_MESSAGE_TYPE_ZERO = 0
+    UIMT_UPDATE = 0
 };
 
 // The memory manager and its allocation entry point; the manager initialises
@@ -131,7 +131,7 @@ void GenerateHUDMessage(const BSFixedString& arType, bool abFlag,
         phudData->strText = arFixedString;
 
         UIMessageQueue::GetSingleton()->AddMessage(
-            InterfaceStrings::QHUDMenu(), UI_MESSAGE_TYPE_ZERO,
+            InterfaceStrings::QHUDMenu(), UIMT_UPDATE,
             std::move(spHudData));
     }
 }

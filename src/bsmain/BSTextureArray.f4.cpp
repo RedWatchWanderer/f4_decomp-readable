@@ -15,6 +15,7 @@
 #include "BSTArray_inst.h"
 #include "BSTSingletonSDM.h"
 #include "MemoryManager.h"
+#include "enums/BSResource.h"
 
 // @f4 0x141ce6100  bsmain/BSTextureArray.cpp:1264
 namespace ns_BSTextureArray_StaticTexture_ctor {
@@ -241,9 +242,9 @@ unsigned BSTextureArray::StaticTexture::StartLoadSlices(LoadDesc *apToLoadA, uns
     bool looseLoaded = false;
     {
       StreamPtr spstream;
-      if (BSResource::GetStream(arToLoad.ID, spstream) == BSResource::Success) {
+      if (BSResource::GetStream(arToLoad.ID, spstream) == ::BSResource::EC_NONE) {
         BSResourceNiBinaryStream stream(spstream, true, false);
-        if (stream.eLastError == BSResource::Success) {
+        if (stream.eLastError == ::BSResource::EC_NONE) {
           if (!pRendererTexture) {
             BSGraphics_gRenderer.SetTextureLoadLevel(0);
             BSGraphics::Texture *source = BSGraphics_gRenderer.CreateTextureFromStream(
@@ -450,9 +451,9 @@ protected:
 bool BSTextureArray::StaticTexture::LoadSliceFromDesc(LoadDesc &arToLoad) {
   bool looseLoaded = false;
   StreamPtr spstream;
-  if (BSResource::GetStream(arToLoad.ID, spstream) == BSResource::Success) {
+  if (BSResource::GetStream(arToLoad.ID, spstream) == ::BSResource::EC_NONE) {
     BSResourceNiBinaryStream stream(spstream, true, false);
-    if (stream.eLastError == BSResource::Success) {
+    if (stream.eLastError == ::BSResource::EC_NONE) {
       if (!pRendererTexture) {
         BSGraphics_gRenderer.SetTextureLoadLevel(0);
         BSGraphics::Texture *pfirstTex = BSGraphics_gRenderer.CreateTextureFromStream(

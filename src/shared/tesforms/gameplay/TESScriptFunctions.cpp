@@ -1742,7 +1742,6 @@ class Setting
 public:
     enum Type
     {
-        kType_Bool = 0,
         kType_Char = 1,
         kType_UChar = 2,
         kType_Int = 3,
@@ -1871,7 +1870,7 @@ bool Script_SetGameSettingFunction(void* apParameters, void* apCompiledParams, T
         if (Script_m_bSystemOutput)
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GameSetting %s >> %08x", setting->name, setting->value.u);
         return true;
-    case Setting::kType_Bool:
+    case Setting_SETTING_TYPE::ST_BINARY:
         setting->value.b = atoi(settingValue) != 0;
         SettingHandlerMap_SettingUpdated(setting);
         if (Script_m_bSystemOutput)
@@ -1944,7 +1943,7 @@ bool GetINISetting(const ScriptParameter* apParameters, const void* apCompiledPa
     case Setting::String:
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> '%s'", settingName, setting->value.string);
         break;
-    case Setting::Boolean:
+    case Setting_SETTING_TYPE::ST_BINARY:
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "INISetting %s >> %i", settingName, setting->value.boolean ? 1 : 0);
         *afReturnValue = static_cast<float>(setting->value.boolean);
         break;

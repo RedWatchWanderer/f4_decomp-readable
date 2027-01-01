@@ -976,8 +976,8 @@ struct CombatMember {
 
 struct CombatSearchLocation {
     enum TYPE {
-        kUnconfirmedLocation,
-        kKnownLocation,
+        ALERT_TARGET,
+        LOST_TARGET,
         kDetectionEvent,
         kAttackLocation
     };
@@ -1079,7 +1079,7 @@ void CombatGroup::StartSearch()
             } else if (GetElapsed(target.lastKnownLocationTime) < fCombatSearchStartKnownLocationTimeLimit.uValue.f) {
                 int detected = (IsValidTimeStamp(target.lastDetectedTime, invalidTime) || IsValidTimeStamp(target.lastAttackTime, invalidTime)) ? 1 : 0;
                 AddSearchLocation(actor, target.lastKnownLocation,
-                                  static_cast<uint8_t>(detected) != 0 ? CombatSearchLocation::kKnownLocation : CombatSearchLocation::kUnconfirmedLocation,
+                                  static_cast<uint8_t>(detected) != 0 ? CombatSearchLocation::LOST_TARGET : CombatSearchLocation::ALERT_TARGET,
                                   0.0f, invalidTime);
             }
 

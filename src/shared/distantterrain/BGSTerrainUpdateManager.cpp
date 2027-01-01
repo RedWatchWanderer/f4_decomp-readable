@@ -775,7 +775,7 @@ public:
     enum NodeState
     {
         NODE_STATE_8000  = 0x8000,
-        NODE_STATE_20000 = 0x20000
+        FADE_OUT_SPLIT = 0x20000
     };
 
     void StartFade(NodeState aeState);
@@ -823,7 +823,7 @@ void BGSQueuedObjectUpgrade::Perform()
             pChild->StartFade(BGSTerrainNode::NODE_STATE_8000);
         }
     }
-    pNode->StartFade(BGSTerrainNode::NODE_STATE_20000);
+    pNode->StartFade(BGSTerrainNode::FADE_OUT_SPLIT);
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_Perform
 

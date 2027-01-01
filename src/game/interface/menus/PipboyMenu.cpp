@@ -1470,14 +1470,14 @@ void PipboyMenu::RefreshCursor()
         if (shouldEnableCursor)
         {
             if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
-                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(UserEvents::kContextPipboy);
+                BSTSingletonSDMBase_pinstanceS_ControlMap->PushInputContext(::UserEvents::ICI_LTHUMB_CURSOR);
             uiMenuFlags |= 4;
         }
         else
         {
             uiMenuFlags &= ~4u;
             if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))
-                BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContextPipboy);
+                BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(::UserEvents::ICI_LTHUMB_CURSOR);
         }
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->RefreshCursor();
         if (PipboyCursorEnabled && BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager))

@@ -1937,7 +1937,7 @@ public:
                              const NiPoint3& to, int collisionFilter);
 };
 
-enum LANDING_TYPE { kPerch };
+enum LANDING_TYPE { LANDING_TYPE_DEFAULT };
 
 template <class T>
 class CombatFlagsT {
@@ -2001,7 +2001,7 @@ BSContainer::ForEachResult CombatBehaviorFlight_lambda_f9eeca40_operator_call(co
 
         actor = search->flightContext->actor;
         CombatFlagsT<int64_t> landingFlags = {5};
-        CombatPath* path = CombatPathUtilities_CreateLandingPath(actor, aspPerch.pointer, kPerch, landingFlags);
+        CombatPath* path = CombatPathUtilities_CreateLandingPath(actor, aspPerch.pointer, LANDING_TYPE_DEFAULT, landingFlags);
         NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(&search->behavior->landingPath, path);
 
         CombatPath* landingPath = search->behavior->landingPath.pointer;
