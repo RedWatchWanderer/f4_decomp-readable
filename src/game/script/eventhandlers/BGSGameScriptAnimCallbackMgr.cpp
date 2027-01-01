@@ -60,6 +60,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1412c8d80  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:274
 namespace ns_GameScript_Internal_LatentAnimationCallback_Load {
@@ -4429,35 +4430,8 @@ void* BSTArray_ctor_LatentAnimationCallback(void* array)
 }
 
 // @f4 0x1412cf380  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_GameScript {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_GameScript(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_GameScript
+namespace GameScript { namespace Internal { class AnimationCallbacks; } }
+template BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1412cf490  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_CallbackList {
@@ -7220,23 +7194,12 @@ namespace GameScript { namespace Internal { class CallbackList; } }
 template void BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSFixedString&, const BSTSmartPointer<GameScript::Internal::CallbackList, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1412d2d00  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_GameScript(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+namespace GameScript { namespace Internal { class AnimationCallbacks; } }
+template const char* BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1412d2d10  bscore/BSTObjectArena.h:157
-struct Self {
-    void* pScrapHeap; void* pHead; void* ppTail; void* pCurr; void* pAvail;
-    void* pCurrAddPos; void* pCurrHeadPos;
-    unsigned int Size;
-};
-
-// src: reasoned — true when the dword field at 0x38 is zero
-bool BSTObjectArena_QEmpty_GameScript(Self* self)
-{
-    return !self->Size;
-}
+namespace GameScript { namespace Internal { class AnimationCallbacks; } }
+template bool BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x1412d2d20  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.h:168
 // An object with two 32-bit values at +0x1C and +0x20.
@@ -7383,24 +7346,8 @@ namespace GameScript { namespace Internal { class CallbackList; } }
 template unsigned int BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x1412d2e30  bscore/BSTObjectArena.h:154
-// Stand-in view of the object whose dword at 0x38 this reads.
-struct ObjectFields38
-{
-    uint64_t pScrapHeap;
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pCurr;
-    uint64_t pAvail;
-    uint64_t pCurrAddPos;
-    uint64_t pCurrHeadPos;
-    int32_t Size;
-};
-
-// Reads the value at 0x38.
-int32_t BSTObjectArena_QSize_GameScript(const ObjectFields38* holder)
-{
-    return holder->Size;
-}
+namespace GameScript { namespace Internal { class AnimationCallbacks; } }
+template unsigned int BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x1412d2e40  bscore/BSTScatterTable.h:1243
 namespace GameScript { namespace Internal { class AnimationCallbacks; } }
@@ -7773,39 +7720,8 @@ Iterator BSTScatterTableBase::BSTScatterTableBase_RemoveAtImpl_CallbackList(cons
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_CallbackList
 
 // @f4 0x1412d37e0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_GameScript {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_GameScript(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_GameScript
+namespace GameScript { namespace Internal { class AnimationCallbacks; } }
+template void BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1412d3860  bscore/BSTScatterTable.h:1159
 namespace GameScript { namespace Internal { class AnimationCallbacks; } }
@@ -7821,35 +7737,8 @@ namespace GameScript { namespace Internal { class CallbackList; } }
 template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<GameScript::Internal::CallbackList, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(const BSFixedString&);
 
 // @f4 0x1412d3950  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_GameScript {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_Reserve_GameScript(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_Reserve_GameScript
+namespace GameScript { namespace Internal { class AnimationCallbacks; } }
+template void* BSTObjectArena<BSTSmartPointer<GameScript::Internal::AnimationCallbacks, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1412d3a60  bscore/BSTScatterTable.h:1621
 namespace ns_BSTScatterTableDefaultKVStorage_Set_BSFixedString_BSTSmartPointer_GameScript_BGSGameScriptAnimCallbackMgr {

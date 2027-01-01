@@ -1,4 +1,6 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -78,6 +80,7 @@
 #include "layout/NiPointer_NiNode.h"
 #include "types/QueuedReference.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 namespace Scaleform { class SysAllocBase; }
 
@@ -6489,35 +6492,7 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor(void* apArg
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ctor
 
 // @f4 0x1400e9740  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ctor
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::BSTObjectArena();
 
 // @f4 0x1400e9a50  shared/facegen/BSFaceGenDB.h:59
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_ctor_ModelLoader {
@@ -10518,41 +10493,7 @@ Position* PagedBuffer::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Begin
 
 // @f4 0x1400ed580  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin {
-struct Page
-{
-    unsigned char cBuffer[0x30];
-    Page* pNext;
-};
-
-class BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x30 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const;
-
-    uint8_t unknown000[0x8];
-    void* pHead;
-    uint8_t unknown010[0x8];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin(Position* result) const
-{
-    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Begin
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Begin() const;
 
 // @f4 0x1400ed670  bsresource/BSResourceEntryDB.h:615
 namespace ns_BSResource_EntryDBBase_CallFactoryCreate_BSTextureDB {
@@ -10749,82 +10690,7 @@ void ChunkQueue::Clear(bool abFreeMemory) {
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Clear
 
 // @f4 0x1400ed9a0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear {
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page
-{
-    BSFixedString_dtor_* Items() { return (BSFixedString_dtor_*)cBuffer; }
-
-    uint64_t cBuffer[6];              // 0x00
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pNext;          // 0x30
-};
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6
-{
-    void* pScrapHeap;                                // 0x00
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pHead;                      // 0x08
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page** ppTail;                 // 0x10
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pCurr;                      // 0x18
-    BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pAvail;                  // 0x20
-    BSFixedString_dtor_* pCurrAddPos;      // 0x28
-    BSFixedString_dtor_* pCurrHeadPos;       // 0x30
-    uint32_t Size;                             // 0x38
-
-    void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* block);
-
-    void PopBlock(bool freeBlock)
-    {
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* next = pHead->pNext;
-        if (pHead == pCurr)
-        {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        }
-        else
-            pCurrHeadPos = next->Items();
-        if (freeBlock)
-            BSTObjectArenaScrapAlloc_Deallocate(pHead);
-        else
-        {
-            pHead->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool freeBlocks);
-};
-
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear(bool abFreeMemory)
-{
-    while (Size)
-    {
-        pCurrHeadPos->~BSFixedString_dtor_();
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* block = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= (BSFixedString_dtor_*)&block->pNext)
-            PopBlock(abFreeMemory);
-        --Size;
-    }
-    while (pHead)
-        PopBlock(abFreeMemory);
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    if (abFreeMemory)
-    {
-        while (pAvail)
-        {
-            BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Clear
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Clear(bool);
 
 // @f4 0x1400edb70  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront {
@@ -10916,32 +10782,7 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront
 
 // @f4 0x1400edc10  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront {
-// BSFixedString_dtor is a one-instruction thunk to BSStringPool_Entry_Release in the executable.
-extern "C" void BSFixedString_dtor(void* item);
-extern "C" void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage(void* self, bool flag);
-
-// A fixed-size window of eight-byte entries with a move-on helper.
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;   // 0x00
-    uint8_t* pHead;    // 0x08
-    uint64_t ppTail;   // 0x10
-    uint64_t pCurr;   // 0x18
-    uint64_t pAvail;   // 0x20
-    uint64_t pCurrAddPos;   // 0x28
-    uint8_t* pCurrHeadPos;  // 0x30
-    uint32_t Size;   // 0x38
-};
-
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6* self, bool abFreeMemory)
-{
-    BSFixedString_dtor(self->pCurrHeadPos);
-    self->pCurrHeadPos += 8;
-    if (self->pCurrHeadPos >= self->pHead + 0x30)
-        BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage(self, abFreeMemory);
-    --self->Size;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_ClearFront
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::ClearFront(bool);
 
 // @f4 0x1400ee160  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiPointer<QueuedReference>, BSTScatterTableDefaultKVStorage>*) const;
@@ -11249,27 +11090,7 @@ uint64_t BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_End(uint64_t 
 }
 
 // @f4 0x1400ee560  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End {
-uint64_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    const uint64_t pcurrPos = *reinterpret_cast<const uint64_t*>(arg1 + 0x28);
-    if (value1 == 0) {
-        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-        return arg2;
-    }
-    if (pcurrPos < (value1 + 0x30)) {
-        *reinterpret_cast<uint64_t*>(arg2) = pcurrPos;
-        *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-        return arg2;
-    }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>((value1 + 0x30));
-    *reinterpret_cast<uint64_t*>(arg2) = (value3 != 0) ? value3 : pcurrPos;
-    *reinterpret_cast<uint64_t*>(arg2 + 0x8) = 0;
-    return arg2;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_End
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::End() const;
 
 // @f4 0x1400ee590  bscore/BSTScatterTable.h:1354
 namespace ns_BSTScatterTableBase_EndImpl_ModelLoader {
@@ -12507,21 +12328,7 @@ Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd(Obj* apPa
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEnd
 
 // @f4 0x1400eff20  bscore/BSTObjectArena.h:66
-struct OffsetObjectB
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* pNext;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObjectB* apPage)
-{
-    return &apPage->pNext;
-}
+template const char* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::PageEnd(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Page*);
 
 // @f4 0x1400eff30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT {
@@ -12530,23 +12337,7 @@ Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* apP
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT
 
 // @f4 0x1400eff40  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT {
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* pNext;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Page* apPage)
-{
-    return &apPage->pNext;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEndT
+template const BSFixedString* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::PageEndT(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Page*);
 
 // @f4 0x1400eff50  bsresource/bsresourceentryqueue.h:71
 namespace ns_BSResource_EntryQueue_Pop_NiNode {
@@ -15266,46 +15057,7 @@ void BlockQueue::BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Remov
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_RemoveHeadPage
 
 // @f4 0x1400f2a90  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* queue, void* page);
-
-struct Page {
-    uint8_t cBuffer[0x30];
-    Page* pNext;
-};
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// src: reasoned name
-void PopFrontPage(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6* queue, bool abFreeMemory) {
-    Page* cur = queue->pHead;
-    Page* next = cur->pNext;
-    if (cur == queue->pCurr) {
-        queue->ppTail = &queue->pHead;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    } else {
-        queue->pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(queue, cur);
-    } else {
-        cur->pNext = queue->pAvail;
-        queue->pAvail = queue->pHead;
-    }
-    queue->pHead = next;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_RemoveHeadPage
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::RemoveHeadPage(bool);
 
 // @f4 0x1400f2b00  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_QueuedReference {
@@ -15643,49 +15395,7 @@ void* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve(Queue* q
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_Reserve
 
 // @f4 0x1400f3000  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(void* heap, size_t size);
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6 {
-    void* pScrapHeap;
-    uint64_t pHead;
-    uint8_t** ppTail;
-    uint8_t* pCurr;
-    uint8_t* pAvail;
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-    int32_t Size;
-
-    uint8_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve();
-};
-
-uint8_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve()
-{
-    if (!pCurr || pCurrAddPos == pCurr + 0x30) {
-        uint8_t* block = pAvail;
-        if (block) {
-            pAvail = *(uint8_t**)(block + 0x30);
-        } else {
-            block = (uint8_t*)BSTObjectArenaScrapAlloc_Allocate(this, 0x38);
-        }
-        if (block) {
-            uint8_t** link = (uint8_t**)(block + 0x30);
-            *link = 0;
-            *ppTail = block;
-            ppTail = link;
-        }
-        pCurr = block;
-        pCurrAddPos = block;
-        if (!pCurrHeadPos) {
-            pCurrHeadPos = block;
-        }
-    }
-    uint8_t* presult = pCurrAddPos;
-    ++Size;
-    pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve
+template void* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Reserve();
 
 // @f4 0x1400f3080  bscore/BSPrecisionTimer.h:43
 struct BSPrecisionTimer;
@@ -16542,31 +16252,7 @@ uint64_t* BuildChunkIteratorAtBoundaryC00(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1400f3fd0  bscore/BSTObjectArena.h:555
-// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x30) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x30);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::begin() const;
 
 // @f4 0x1400f40b0  Scaleform/src/kernel/sf_sysalloc.h:42
 namespace ns_Scaleform_SysAllocBase_initHeapEngine {

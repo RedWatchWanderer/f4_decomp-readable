@@ -23,7 +23,6 @@
 #include "shared/IBSTCreator.h"
 #include "shared/ManagedObject.h"
 #include "shared/TableEntry.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "BSTArray_inst.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTEventSink.h"
@@ -40,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTSmartPointer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141607a50  bsanimation/BSAnimationGraphManager.cpp:60
 namespace ns_BSAnimationGraphManager_ctor {
@@ -2498,35 +2499,8 @@ struct DependentManagerSmartPtr {
 template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14160cb40  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_Begin_BShkbAnimationGraph(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph
+class BShkbAnimationGraph;
+template BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x14160cbc0  bscore/BSTArray.inl:1188
 struct BSActiveGraphIfInactiveEvent;
@@ -3655,35 +3629,8 @@ bool BSTArray_SetSize_BShkbAnimationGraph(BSTArray* array, uint32_t aiNewSize)
 }   // namespace ns_BSTArray_SetSize_BShkbAnimationGraph
 
 // @f4 0x14160de70  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BShkbAnimationGraph {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_begin_BShkbAnimationGraph(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_BShkbAnimationGraph
+class BShkbAnimationGraph;
+template BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142adfef0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager();

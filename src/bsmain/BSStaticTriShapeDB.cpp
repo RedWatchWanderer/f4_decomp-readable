@@ -22,7 +22,6 @@
 #include "Setting.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTAtomicValue.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/Container.h"
 #include "shared/Ctrl.h"
 #include "shared/Cursor.h"
@@ -53,6 +52,7 @@
 #include "layout/BSTSmartPointer_Stream.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTObjectArena.h"
 
 namespace BSResource { struct ID; }
 
@@ -691,6 +691,13 @@ Builder* BSStaticTriShapeDB_Builder_ctor(Builder* self, const Vector3* aOutFileI
 
 // @f4 0x141c83380  bsmain/BSStaticTriShapeDB.cpp:1288
 namespace ns_BSStaticTriShapeDB_Builder_dtor {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 // BSTObjectArena<DataListElem*,BSTObjectArenaHeapAlloc,1024>::~BSTObjectArena (0x141c87560)
 struct ObjectArena_BSTObjectArena_dtor_Builder
 {
@@ -2171,6 +2178,13 @@ void PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::ClearEach<
 
 // @f4 0x141c84d70  bscore/bsthashmap.h:304
 namespace ns_BSTHashMapBase_ClearEach_BSSHA1 {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 
 struct ClearFunctor
 {
@@ -3078,6 +3092,13 @@ bool BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShape
 
 // @f4 0x141c85940  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSSHA1_Value_BSStaticTriShapeDB_BSStaticTriShapeDB_2 {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 class BSSHA1 {
 public:
     class Value {
@@ -3466,6 +3487,13 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_4336fd2a(Group* se
 
 // @f4 0x141c85fc0  bscore/bstbtree.h:966
 namespace ns_BSTBTreePolicy_Search_BSSHA1 {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 // BSTBTreePolicy<BSSHA1::Value, BSStaticTriShapeDB::Builder::DataList, ...>::Search<ExtractValueFunctor>
 // src: PC_PDB_2019 0x141c85fc0
 namespace BSSHA1 {
@@ -4962,73 +4990,8 @@ namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
 template BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::~BSTEventSource();
 
 // @f4 0x141c87560  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_Builder {
-struct Slot {
-    uint64_t f0;
-};
-
-struct BSTObjectArena_Page {
-    Slot cBuffer[1024];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    Slot* pCurrAddPos;
-    Slot* pCurrHeadPos;
-    uint32_t Size;
-
-    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_Page* blk);
-    void BSTObjectArena_dtor_Builder();
-};
-
-// src: reasoned name (BlockQueue destructor)
-void BSTObjectArena::BSTObjectArena_dtor_Builder() {
-    while (Size != 0) {
-        ++pCurrHeadPos;
-        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
-        if (pCurrHeadPos >= end) {
-            BSTObjectArena_Page* next = *reinterpret_cast<BSTObjectArena_Page**>(end);
-            if (pHead == pCurr) {
-                pCurrAddPos = 0;
-                pCurrHeadPos = 0;
-                ppTail = &pHead;
-                pCurr = 0;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            BSTObjectArenaHeapAlloc_Deallocate(pHead);
-            pHead = next;
-        }
-        --Size;
-    }
-    while (pHead) {
-        BSTObjectArena_Page* next = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaHeapAlloc_Deallocate(pHead);
-        pHead = next;
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    while (pAvail) {
-        BSTObjectArena_Page* next = pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
-        pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_dtor_Builder
+namespace ns_BSTObjectArena_dtor_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template BSTObjectArena<ns_BSTObjectArena_dtor_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::~BSTObjectArena();
 
 // @f4 0x141c87660  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_CpuBuffer {
@@ -6405,18 +6368,8 @@ uint32_t BSTArray::BSTArray_Add_BSStaticTriShapeDB(Unknown_Item& amValue)
 
 // @f4 0x141c88b60  bscore/BSTObjectArena.h:176
 void* BSTObjectArena_Reserve_Builder(void*, void*);
-
-int BSTObjectArena_Add_Builder(void* apArg1, void* arElem)
-{
-    void* result = BSTObjectArena_Reserve_Builder(apArg1, arElem);
-    if (result != 0)
-    {
-        *(void**)result = *(void**)arElem;
-    }
-    int value = *(int*)((uint8_t*)apArg1 + 0x30);
-    value--;
-    return value;
-}
+namespace ns_BSTObjectArena_141c88b60 { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template unsigned int BSTObjectArena<ns_BSTObjectArena_141c88b60::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Add(ns_BSTObjectArena_141c88b60::DataListElem* const&);
 
 // @f4 0x141c88b90  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_CpuBuffer {
@@ -6578,70 +6531,8 @@ namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
 template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141c89300  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_Builder {
-struct BSTObjectArena_Page {
-    uint64_t cBuffer[1024];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    uint64_t* pCurrAddPos;
-    uint64_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* page);
-
-inline void BSTObjectArena::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
-    while (q->Size != 0) {
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 1024) {
-            q->ReleaseHeadPage(abFreeMemory);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(abFreeMemory);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    if (abFreeMemory) {
-        while (q->pAvail != 0) {
-            BSTObjectArena_Page* pnext = q->pAvail->pNext;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_Builder
+namespace ns_BSTObjectArena_Clear_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template void BSTObjectArena<ns_BSTObjectArena_Clear_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Clear(bool);
 
 // @f4 0x141c89430  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_CpuBuffer {
@@ -8939,10 +8830,8 @@ void BSQueuedResourceCollection_OnErrorImpl_BSStaticTriShapeDB()
 }   // namespace ns_BSQueuedResourceCollection_OnErrorImpl_BSStaticTriShapeDB
 
 // @f4 0x141c8b500  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_PageEnd_Builder {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_Builder(Obj* apPage) { return (Obj*)(apPage + 0x2000); }
-}   // namespace ns_BSTObjectArena_PageEnd_Builder
+namespace ns_BSTObjectArena_PageEnd_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template const char* BSTObjectArena<ns_BSTObjectArena_PageEnd_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::PageEnd(const BSTObjectArena<ns_BSTObjectArena_PageEnd_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Page*);
 
 // @f4 0x141c8b510  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_CpuBuffer(void* apPage)
@@ -9236,41 +9125,8 @@ namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
 template void BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141c8c080  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_Builder {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct BSTObjectArena_Page {
-    char cBuffer[0x2000];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-};
-void BSTObjectArena_RemoveHeadPage_Builder(BSTObjectArena* q, bool abFreeMemory) {
-    BSTObjectArena_Page* h = q->pHead;
-    BSTObjectArena_Page* pnext = h->pNext;
-    if (h == q->pCurr) {
-        q->ppTail = &q->pHead;
-        q->pCurrAddPos = 0;
-        q->pCurrHeadPos = 0;
-        q->pCurr = 0;
-    } else {
-        q->pCurrHeadPos = (char*)pnext;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->pHead = pnext;
-    } else {
-        h->pNext = q->pAvail;
-        q->pAvail = q->pHead;
-        q->pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_Builder
+namespace ns_BSTObjectArena_RemoveHeadPage_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template void BSTObjectArena<ns_BSTObjectArena_RemoveHeadPage_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::RemoveHeadPage(bool);
 
 // @f4 0x141c8c100  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_CpuBuffer {
@@ -9841,56 +9697,8 @@ void BSResource_Streamer_Reschedule_BSStaticTriShapeDB(Streamer* queue, unsigned
 }   // namespace ns_BSResource_Streamer_Reschedule_BSStaticTriShapeDB
 
 // @f4 0x141c8ca30  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_Builder {
-struct PointerPage
-{
-    void* entries[1024];
-    PointerPage* next;
-};
-
-struct BSTObjectArena
-{
-    void* pHead;
-    PointerPage** ppTail;
-    PointerPage* pCurr;
-    PointerPage* pAvail;
-    void** pCurrAddPos;
-    PointerPage* pCurrHeadPos;
-    uint32_t Size;
-
-    void** BSTObjectArena_Reserve_Builder();
-};
-
-void* BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena* queue, size_t bytes);
-
-void** BSTObjectArena::BSTObjectArena_Reserve_Builder()
-{
-    if (!pCurr || pCurrAddPos == pCurr->entries + 1024)
-    {
-        PointerPage* page = pAvail;
-        if (page)
-            pAvail = page->next;
-        else
-            page = static_cast<PointerPage*>(BSTObjectArenaHeapAlloc_Allocate(this, sizeof(PointerPage)));
-
-        if (page)
-        {
-            PointerPage** link = &page->next;
-            *link = 0;
-            *ppTail = page;
-            ppTail = link;
-        }
-        pCurr = page;
-        pCurrAddPos = reinterpret_cast<void**>(page);
-        if (!pCurrHeadPos)
-            pCurrHeadPos = page;
-    }
-    void** slot = pCurrAddPos;
-    ++Size;
-    pCurrAddPos = reinterpret_cast<void**>(reinterpret_cast<uintptr_t>(slot) + sizeof(*slot));
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_Reserve_Builder
+namespace ns_BSTObjectArena_Reserve_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template void* BSTObjectArena<ns_BSTObjectArena_Reserve_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Reserve();
 
 // @f4 0x141c8cac0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_CpuBuffer {

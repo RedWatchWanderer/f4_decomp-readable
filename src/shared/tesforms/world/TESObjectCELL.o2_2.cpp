@@ -18,98 +18,23 @@
 #include "types/hkGeometry.h"
 #include "types/hkRefCountedProperties.h"
 #include "layout/hkPtrAndInt_hkSlot.h"
+#include "NiPointer.h"
+#include "types/BSTriShape.h"
+#include "NiAVObject.h"
+#include "TESObjectREFR.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1403df160  bscore/BSTObjectArena.h:551
-namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end {
-struct BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const;
-};
-
-Position BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end() const
-{
-    unsigned char* where = pCurrAddPos;
-    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-        where = pCurr->next->data;
-    return Position(where, 0);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_end
+template BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x1403df1a0  bscore/BSTObjectArena.h:551
-namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end {
-struct BSTObjectArena_Iterator
-{
-    char* pCurrPos;
-    uint64_t pCurrPage;
-};
-
-struct BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32
-{
-    char pad00[0x18];
-    char* pCurr;                 // 0x18
-    char pad20[0x28 - 0x20];
-    char* pCurrAddPos;             // 0x28
-
-    BSTObjectArena_Iterator* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(BSTObjectArena_Iterator* out);
-};
-
-BSTObjectArena_Iterator* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end(BSTObjectArena_Iterator* out)
-{
-    char* result = pCurrAddPos;
-    if (pCurr)
-    {
-        char** slot = (char**)(pCurr + 0x100);
-        if (result >= (char*)slot)
-        {
-            if (*slot)
-                result = *slot;
-        }
-    }
-    out->pCurrPos = result;
-    out->pCurrPage = 0;
-    return out;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_end
+template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x1403df1e0  bscore/BSTObjectArena.h:551
-namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end {
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const;
-};
-
-Position BSTObjectArena::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end() const
-{
-    unsigned char* where = pCurrAddPos;
-    if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-        where = pCurr->next->data;
-    return Position(where, 0);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
+template BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32>::end() const;
 
 // @f4 0x1403df220  bscore/BSTObjectArena.h:551
-// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
-uintptr_t* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
-    const uintptr_t chunk = fields[3];
-    uintptr_t current = fields[5];
-    if (chunk && current >= chunk + 0x200) {
-        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x200);
-        current = next ? next : current;
-    }
-    result[0] = current;
-    result[1] = 0;
-    return result;
-}
+template BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 64>::Iterator BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 64>::end() const;
 
 // @f4 0x1403df260  Havok/common/base/types/hkPtrAndInt.inl:54
 namespace ns_hkPtrAndInt_hkSlot_unsigned_int_3_getInt {

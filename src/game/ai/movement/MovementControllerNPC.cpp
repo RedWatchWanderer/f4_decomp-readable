@@ -61,6 +61,7 @@
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_MovementMessage.h"
 #include "layout/MovementControllerNPC.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x140f27460  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementControllerNPC_lambda_3917b636_operator_call {
@@ -5146,35 +5147,7 @@ Obj* BSTArray_ctor_BSTSmartPointer_MovementMessage(Obj* self)
 }   // namespace ns_BSTArray_ctor_MovementControllerNPC_3
 
 // @f4 0x140f2cc30  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_IdleResultMovementData {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_IdleResultMovementData(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
 
 // @f4 0x140f2ce80
 namespace ns_IdleMovementData_ctor_MovementControllerNPC {
@@ -5500,82 +5473,7 @@ void BSTArray_dtor_BSTSmartPointer_MovementMessage(RefCountedItemArray* array)
 }   // namespace ns_BSTArray_dtor_BSTSmartPointer_MovementMessage
 
 // @f4 0x140f2d3c0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_IdleResultMovementData {
-// src: reasoned name
-extern "C" void BSFixedString_dtor(void* str);
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct FixedStr {
-    void* pData;
-    ~FixedStr() { BSFixedString_dtor(this); }
-};
-
-struct Item {
-    uint8_t pad00[0xd0];
-    FixedStr str;
-    uint8_t padD8[0x8];
-};
-
-struct Page {
-    Item cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena {
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        ScrapHeap_Deallocate(pScrapHeap, cur);
-        pHead = next;
-    }
-
-    void PopFreePage(Page* cur, Page* next) {
-        ScrapHeap_Deallocate(pScrapHeap, cur);
-        pAvail = next;
-    }
-
-    ~BSTObjectArena();
-};
-
-BSTObjectArena::~BSTObjectArena() {
-    while (Size != 0) {
-        pCurrHeadPos->str.~FixedStr();
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if ((uint8_t*)pCurrHeadPos >= (uint8_t*)&cur->pNext) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        PopFreePage(pAvail, pAvail->pNext);
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_dtor_IdleResultMovementData
+template BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena();
 
 // @f4 0x140f2d510  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_MovementMessage {
@@ -6901,133 +6799,10 @@ void BSTArray_Clear_MovementControllerNPC(RefCountedArray* array, bool abFreeMem
 }   // namespace ns_BSTArray_Clear_MovementControllerNPC
 
 // @f4 0x140f2ea10  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_IdleResultMovementData {
-
-// The page allocator of an object arena: aligned pages from the scrap heap.  src: PC_PDB_2019 (class name)
-template <uint32_t ALIGN>
-struct BSTObjectArenaScrapAlignAlloc {
-    void Deallocate(void* block) { heap->Deallocate(block); }
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-
-// Movement data of an idle result (0xe0 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned
-struct IdleResultMovementData {
-    uint8_t pad00[0xd0];
-    BSFixedString unkD0;
-    uint8_t padD8[0x8];
-};
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 0x140f2ea10
-template <>
-void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool abFreeMemory)
-{
-    while (Size) {
-        pCurrHeadPos->~IdleResultMovementData();
-        ++pCurrHeadPos;
-        Page* page = pHead;
-        Page** link = &page->pNext;
-        if (pCurrHeadPos >= reinterpret_cast<IdleResultMovementData*>(link)) {
-            Page* next = *link;
-            if (page == pCurr) {
-                pCurrAddPos = 0;
-                pCurrHeadPos = 0;
-                ppTail = &pHead;
-                pCurr = 0;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            if (abFreeMemory) {
-                this->Deallocate(page);
-                pHead = next;
-            } else {
-                *link = this->pAvail;
-                this->pAvail = pHead;
-                pHead = next;
-            }
-        }
-        --Size;
-    }
-    while (pHead) {
-        Page* next = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (abFreeMemory) {
-            this->Deallocate(pHead);
-        } else {
-            pHead->pNext = this->pAvail;
-            this->pAvail = pHead;
-        }
-        pHead = next;
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (this->pAvail) {
-            Page* pnext = this->pAvail->pNext;
-            this->Deallocate(this->pAvail);
-            this->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_IdleResultMovementData
+template void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
 
 // @f4 0x140f2eb70  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_ClearFront_IdleResultMovementData {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void BSTObjectArena_RemoveHeadPage_IdleResultMovementData(void* self, uint8_t flag);
-
-struct BSTObjectArena {
-    uint8_t unk00[8];
-    void* pHead;
-    uint8_t unk10[0x20];
-    void* pCurrHeadPos;
-    uint32_t Size;
-};
-
-extern "C" void BSTObjectArena_ClearFront_IdleResultMovementData(BSTObjectArena* self, uint8_t abFreeMemory)
-{
-    BSFixedString_dtor(static_cast<uint8_t*>(self->pCurrHeadPos) + 0xd0);
-    uint8_t* limit = static_cast<uint8_t*>(self->pHead) + 0x1c00;
-    self->pCurrHeadPos = static_cast<uint8_t*>(self->pCurrHeadPos) + 0xe0;
-    if (self->pCurrHeadPos >= limit) {
-        BSTObjectArena_RemoveHeadPage_IdleResultMovementData(self, abFreeMemory);
-    }
-    --self->Size;
-}
-}   // namespace ns_BSTObjectArena_ClearFront_IdleResultMovementData
+template void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
 
 // @f4 0x140f2ebd0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_OptWarpToMessage_BSScrapArrayAllocator_ConstructDefaultItems {
@@ -7778,11 +7553,7 @@ void BSTScatterTableKernel_NoOpFunctor_MovementArbiter()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MovementArbiter
 
 // @f4 0x140f2f5e0  bscore/BSTObjectArena.h:66
-// src: reasoned - address of subobject at 0x1c00
-void* BSTObjectArena_PageEnd_IdleResultMovementData(void* apPage)
-{
-    return (char*)apPage + 0x1c00;
-}
+template const char* BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x140f2f5f0  bspathfinding/MovementControllerAI.h:234
 namespace ns_MovementControllerAI_QAgentCount {
@@ -8522,65 +8293,7 @@ void BSTArray_Remove_BSTSmartPointer_MovementMessage(BSTArray* array, uint32_t a
 }   // namespace ns_BSTArray_Remove_BSTSmartPointer_MovementMessage
 
 // @f4 0x140f30040  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_IdleResultMovementData {
-
-// The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-template <uint32_t ALIGN>
-class BSTObjectArenaScrapAlignAlloc {
-public:
-    void Deallocate(void* block) { heap->Deallocate(block); }
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: modding community (Buffout 4 PDB)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void RemoveHeadPage(bool freePage);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
-template <>
-void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
-{
-    Page* page = pHead;
-    Page* next = page->pNext;
-    if (page == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        Deallocate(page);
-        pHead = next;
-    } else {
-        page->pNext = pAvail;
-        pAvail = pHead;
-        pHead = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_IdleResultMovementData
+template void BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140f300c0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_IdleResultMovementData {

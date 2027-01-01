@@ -105,6 +105,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -8898,78 +8899,7 @@ void DestroyScrapArrayStorage(ScrapArrayStorage* array)
 }   // namespace ns_BSTArray_bool_BSScrapArrayAllocator_dtor
 
 // @f4 0x1400d3290  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc {
-struct BSFixedString {
-    const char* data;
-    ~BSFixedString();
-};
-struct QueueElem {
-    BSFixedString name;
-    uint64_t payload[2];
-};
-
-struct BSTObjectArena_Page {
-    QueueElem cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    QueueElem* pCurrAddPos;
-    QueueElem* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* page);
-
-inline void BSTObjectArena::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (destroy BSFixedString-keyed paged queue entries and release all pages)
-void DestroyPagedQueue(BSTObjectArena* q) {
-    while (q->Size != 0) {
-        q->pCurrHeadPos->~QueueElem();
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 32) {
-            q->ReleaseHeadPage(true);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(true);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    while (q->pAvail != 0) {
-        BSTObjectArena_Page* next = q->pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-        q->pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_dtor_BSFixedString_bool_SubgraphIdentifier_BSTObjectArenaHeapAlloc
+template BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1400d33b0  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<BGSMaterialType const*, BSTSmallArray<BSMagicShaderParticles*, 5>*>::TableBase::~BSTScatterTableBase();

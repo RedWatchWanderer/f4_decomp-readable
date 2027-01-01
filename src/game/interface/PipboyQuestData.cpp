@@ -17,7 +17,6 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <intrin.h>
-#include "shared/ArenaPage.h"
 #include "shared/ArrayCount.h"
 #include "shared/BlockPool.h"
 #include "shared/EntryManager.h"
@@ -25,7 +24,6 @@
 #include "shared/HandleRefObject.h"
 #include "shared/ManagedObject.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
@@ -47,6 +45,7 @@
 #include "shared/BSTTuple.h"
 #include "BSScrapArray.inl"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -1779,35 +1778,7 @@ template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::BSTA
 template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c39580  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140c39700  game/interface/PipboyPrimitiveValue.h:72
 namespace ns_PipboyPrimitiveValue_BSFixedString_ctor {
@@ -1837,52 +1808,7 @@ template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::~BST
 template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c39850  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140c39970  game/interface/PipboyPrimitiveValue.h:78
 namespace ns_PipboyPrimitiveValue_BSFixedString_dtor {
@@ -2102,15 +2028,7 @@ template unsigned int BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAll
 
 // @f4 0x140c39e50  bscore/BSTObjectArena.h:176
 void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
+template unsigned int BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Add(PipboyObject* const&);
 
 // @f4 0x140c39e80  bscore/BSTArray.inl:731
 template unsigned int BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
@@ -2125,74 +2043,7 @@ template void BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>:
 template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c39fd0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140c3a120  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2457,33 +2308,13 @@ void PipboyPrimitiveValue_BSFixedString_OnValueChanged(void)
 }
 
 // @f4 0x140c3a560  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const char* BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140c3a570  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template PipboyObject* const* BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140c3a580  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QEmpty
+template bool BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x140c3a590  shared/tesforms/character/BGSInstancedQuestObjective.h:60
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -2508,23 +2339,7 @@ void *BGSInstancedQuestObjective_QObjective(PointerObject *self)
 }
 
 // @f4 0x140c3a5b0  bscore/BSTObjectArena.h:154
-// Stand-in for the object this accessor reads a counter from.
-struct SizedObject
-{
-    void *pScrapHeap;
-    void *pHead;
-    void *ppTail;
-    void *pCurr;
-    void *pAvail;
-    void *unk28;
-    void *pCurrHeadPos;
-    int Size;
-};
-
-int BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_QSize(SizedObject *self)
-{
-    return self->Size;
-}
+template unsigned int BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x140c3a5c0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSInstancedQuestObjective {
@@ -2690,70 +2505,10 @@ uint64_t BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective(layout::BST
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BGSInstancedQuestObjective
 
 // @f4 0x140c3a840  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140c3a8c0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<PipboyObject*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140c3a950  game/interface/PipboyPrimitiveValue.h:216
 namespace ns_PipboyPrimitiveValue_BSFixedString_SerialiseString_BSBinarySerializer {

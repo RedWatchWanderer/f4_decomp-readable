@@ -92,6 +92,8 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSTObjectArena.h"
 
 class RangeLeaderInfo;
 
@@ -4283,36 +4285,7 @@ RecordQueue* RecordQueue::BSTHashMapBase_ctor_Setting(unsigned int auiBaseSize)
 }   // namespace ns_BSTHashMapBase_ctor_Setting
 
 // @f4 0x14001ed30  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BSNavmesh {
-struct Node;
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x8];
-    Node* pHead;
-    Node** ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArena* object);
-
-BSTObjectArena* BSTObjectArena_ctor_BSNavmesh(BSTObjectArena* object)
-{
-    BSTObjectArenaScrapAllocBase_ctor(object);
-    object->pCurr = 0;
-    object->pAvail = 0;
-    object->pHead = 0;
-    object->ppTail = &object->pHead;
-    object->pCurrAddPos = 0;
-    object->pCurrHeadPos = 0;
-    object->Size = 0;
-    return object;
-}
-}   // namespace ns_BSTObjectArena_ctor_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x14001ef00  bsmain/Setting.h:547
 namespace ns_SettingCollectionMap_Setting_ctor {
@@ -7063,37 +7036,7 @@ class RangeLeaderInfo;
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400224a0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BSNavmesh {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-            where = pCurr->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin_BSNavmesh() const;
-
-    unsigned char unknown000[8];
-    void* pHead;
-    unsigned char unknown010[8];
-    Page* pCurr;
-    unsigned char unknown020[8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_Begin_BSNavmesh() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_Begin_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1400225e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSProcedureRangeExecState {
@@ -7557,25 +7500,7 @@ class RangeLeaderInfo;
 template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::ConstIterator BSTHashMap<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::MapBase::End() const;
 
 // @f4 0x140022e00  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_End_BSNavmesh {
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_End_BSNavmesh() const;
-};
-
-Position BSTObjectArena::BSTObjectArena_End_BSNavmesh() const
-{
-    unsigned char* pcurrPos = pCurrAddPos;
-    if (pCurr && pcurrPos >= pCurr->data + 0x100 && pCurr->next)
-        pcurrPos = pCurr->next->data;
-    return Position(pcurrPos, 0);
-}
-}   // namespace ns_BSTObjectArena_End_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x140022e40  bscore/BSTScatterTable.h:1340
 class RangeFollowerInfo;
@@ -8828,36 +8753,10 @@ extern "C" bool SettingCollection_Setting_Open_BGSProcedureRange(SettingCollecti
 }   // namespace ns_SettingCollection_Setting_Open_BGSProcedureRange
 
 // @f4 0x1400248a0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_PageEnd_BSNavmesh {
-struct Owner {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_PageEnd_BSNavmesh();
-};
-
-// Returns the address of the member block at offset 0x100.
-void* Owner::BSTObjectArena_PageEnd_BSNavmesh()
-{
-    return unk100;
-}
-}   // namespace ns_BSTObjectArena_PageEnd_BSNavmesh
+template const char* BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400248b0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_BSNavmesh {
-struct Owner {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_PageEndT_BSNavmesh();
-};
-
-// Returns the address of the member block at offset 0x100.
-void* Owner::BSTObjectArena_PageEndT_BSNavmesh()
-{
-    return unk100;
-}
-}   // namespace ns_BSTObjectArena_PageEndT_BSNavmesh
+template const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>* BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400248c0  bscore/BSTArray.inl:367
 // A read-only word at offset 8.
@@ -9804,39 +9703,7 @@ ActorHandleIterator ActorHandleArray::RemoveFast(ActorHandleIterator aWhere)
 template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140025c40  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSNavmesh(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmesh
+template void BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140025cc0  bscore/bstbtree.h:326
 namespace ns_BSTBTreePolicy_RemoveImpl_Setting {
@@ -10375,34 +10242,4 @@ template BSTArrayConstIterator<ns_BSTArray_begin_BGSProcedureRangeExecState_Wayp
 template BSTArrayIterator<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>> BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140026fe0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSNavmesh {
-// Returns the read position of a paged buffer: at the end of the current page, the start of the next page when
-// there is one; otherwise the current position with its owner.
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->data + 0x100 && pCurr->next)
-            where = pCurr->next->data;
-        return where;
-    }
-
-    Position BSTObjectArena_begin_BSNavmesh() const;
-
-    unsigned char unknown000[8];
-    void* pHead;
-    unsigned char unknown010[8];
-    Page* pCurr;
-    unsigned char unknown020[8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_begin_BSNavmesh() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_BSNavmesh
+template BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::begin() const;

@@ -19,7 +19,6 @@
 #include "shared/NiBinaryStream.h"
 #include "shared/RefCountedBlock.h"
 #include "shared/VirtualObject.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSGeometrySegmentSharedData.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSCRC32.h"
@@ -27,6 +26,7 @@
 #include "layout/BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -2481,6 +2481,14 @@ float RowLookup::BSGeometrySegmentData_GetValidCutOffset(unsigned int a_slot, un
 
 // @f4 0x141b9dc40  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:486
 namespace ns_BSGeometrySegmentData_FindClosestValidCutOffset {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 
 struct QueueChunk;
 
@@ -4686,67 +4694,13 @@ void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BSGeometrySegmentSharedData_scalar_deleting_dtor
 
 // @f4 0x141ba00a0  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData {
-void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void*, void*);
-
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc* apArg1, void* amValue)
-{
-    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(apArg1, amValue);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)amValue;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData
+template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add(unsigned int&&);
 
 // @f4 0x141ba00d0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2 {
-void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(void*, void*);
-
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc* apArg1, void* arElem)
-{
-    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(apArg1, arElem);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)arElem;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Add_BSGeometrySegmentData_2
+template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Add(const unsigned int&);
 
 // @f4 0x141ba0100  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Begin
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Begin() const;
 
 // @f4 0x141ba0330  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:201
 namespace ns_BSGeometrySegmentData_GetRTTI {
@@ -4835,86 +4789,10 @@ template BSTDefaultScatterTable<unsigned int, BSFixedString>::TableBase::Iterato
 template bool BSTDefaultScatterTable<unsigned int, BSFixedString>::TableBase::RemoveAtImpl(const unsigned int&, BSFixedString&);
 
 // @f4 0x141ba05a0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve {
-extern "C" void* ScrapHeap_Allocate(void* allocator, uint32_t size, uint32_t align);
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
-{
-    void* pScrapHeap;
-    uint64_t pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-    uint32_t Size;
-    uint32_t unk3c;
-};
-
-extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* self)
-{
-    void* node = self->pCurr;
-    if (node == nullptr || self->pCurrAddPos == (uint8_t*)node + 0x80)
-    {
-        void* next = self->pAvail;
-        if (next != nullptr)
-        {
-            self->pAvail = *(void**)((uint8_t*)next + 0x80);
-            node = next;
-        }
-        else
-        {
-            node = ScrapHeap_Allocate(self->pScrapHeap, 0x88, 0x10);
-        }
-
-        if (node != nullptr)
-        {
-            void* link = (uint8_t*)node + 0x80;
-            *(void**)link = nullptr;
-            *(void**)(self->ppTail) = node;
-            self->ppTail = link;
-        }
-
-        self->pCurr = node;
-        self->pCurrAddPos = node;
-        if (self->pCurrHeadPos == nullptr)
-        {
-            self->pCurrHeadPos = node;
-        }
-    }
-    void* presult = self->pCurrAddPos;
-    ++self->Size;
-    self->pCurrAddPos = (uint8_t*)presult + 4;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
+template void* BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Reserve();
 
 // @f4 0x141ba0690  bscore/BSTObjectArena.h:555
-// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::begin() const;
 
 // @f4 0x142aeea80  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:23
 namespace ns_init_BSGeometrySegmentFlagData_SegmentBoneDefaultC {

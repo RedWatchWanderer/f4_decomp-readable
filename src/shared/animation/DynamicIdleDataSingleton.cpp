@@ -1,4 +1,5 @@
 // Functions of shared/animation/DynamicIdleDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -41,6 +42,7 @@
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400376e0  bsmain/BSModelDB.h:365
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -1163,35 +1165,7 @@ template BSTArray<ns_BSTArray_ctor_DynamicIdleDataSingletonHelper::FileInfo, BST
 template BSTArray<BSFixedString, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140038c50  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140038e90
 namespace ns_DynamicIdleDataSingletonHelper_FileInfo_ctor {
@@ -2610,39 +2584,7 @@ void BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast(void* self, uint32_
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_RemoveFast_uint
 
 // @f4 0x14003b020  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14003b0a0  bscore/bsstring.h:717
 namespace ns_BSStringT_char_260_FixedLengthMemoryManagementPol_Set {

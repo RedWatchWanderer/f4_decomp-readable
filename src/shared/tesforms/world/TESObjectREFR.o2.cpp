@@ -138,6 +138,8 @@
 #include "Actor.h"
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
+#include "types/HavokBodySaveLoad.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -21351,35 +21353,7 @@ BSTEventSource_Activation_Event* BSTEventSource_Activation_Event_ctor(BSTEventSo
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
 // @f4 0x140425130  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1404252e0  bscore/BSTSmallArray.inl:129
 namespace ns_BSTSmallArray_TBO_InstanceData_64_ctor {

@@ -69,6 +69,7 @@
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -8274,35 +8275,7 @@ BSTHashMapBase* BSTHashMapBase_ctor_ushort_BSTScrapSet(BSTHashMapBase* object)
 template BSTHashMapBase<BSTHashMapTraits<unsigned short, unsigned int, BSTDefaultScrapScatterTable<unsigned short, unsigned int>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x1424bd4d0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BSNavmeshObstacleData {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_BSNavmeshObstacleData(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_BSNavmeshObstacleData
+template BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena();
 
 // @f4 0x1424bd530  bscore/BSTScatterTable.h:1593
 template BSTScatterTable<unsigned short, unsigned short, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
@@ -9274,47 +9247,7 @@ struct DisabledLink {
 template unsigned int BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add_2::DisabledLink, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x1424befe0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_BSNavmeshObstacleData {
-struct NiPointer_BSNavmeshObstacleData
-{
-    void* m_pObject;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x38];
-    uint32_t Size;
-};
-
-struct ResultObject
-{
-    void* unknown000;
-};
-
-struct RefCounted
-{
-    uint8_t unknown000[8];
-    long refCount;
-};
-
-extern "C" long _InterlockedIncrement(long* addend);
-
-extern "C" ResultObject* BSTObjectArena_Reserve_BSNavmeshObstacleData();
-
-uint32_t BSTObjectArena_Add_BSNavmeshObstacleData(BSTObjectArena* object, NiPointer_BSNavmeshObstacleData* arElem)
-{
-    ResultObject* result = BSTObjectArena_Reserve_BSNavmeshObstacleData();
-    if (result != NULL)
-    {
-        result->unknown000 = arElem->m_pObject;
-        RefCounted* value = (RefCounted*)arElem->m_pObject;
-        if (value != NULL)
-            _InterlockedIncrement(&value->refCount);
-        result->unknown000 = value;
-    }
-    return object->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BSNavmeshObstacleData
+template unsigned int BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::Add(const NiPointer<BSNavmeshObstacleData>&);
 
 // @f4 0x1424bf040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshEdge_BSTArrayHeapAllocator_AddUninitialized {
@@ -9352,134 +9285,10 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_ushort_BSTScrapSet(NameEntry* outp
 template BSTScatterTableEntry<unsigned short, unsigned short, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x1424bf290  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_BSNavmeshObstacleData {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-
-struct NiRefObject {
-    virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
-    long m_uiRefCount;
-
-    uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) {
-            ReleaseThis();
-        }
-        return r;
-    }
-};
-
-struct Item {
-    NiRefObject* ptr;
-
-    ~Item() {
-        NiRefObject* p = ptr;
-        if (p) {
-            p->DecRef();
-        }
-    }
-};
-
-struct Page {
-    Item cBuffer[128];
-    Page* pNext;
-};
-
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (freePages) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        } else {
-            cur->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Releases remaining smart-pointer items and clears or frees backing queue pages.
-// src: PDB 1.10.155 (name)
-void BSTObjectArena::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        pCurrHeadPos->~Item();
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[128]) {
-            PopFrontPage(cur, cur->pNext, abFreeMemory);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (pAvail != NULL) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_BSNavmeshObstacleData
+template void BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::Clear(bool);
 
 // @f4 0x1424bf3f0  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_ClearFront_BSNavmeshObstacleData {
-
-struct BSTObjectArena;
-void BSTObjectArena_RemoveHeadPage_BSNavmeshObstacleData(BSTObjectArena* a_queue, bool a_flag);
-
-// A queue of smart pointers kept in blocks of 128 entries; the read cursor at +0x30, the count at +0x38.
-struct BSTObjectArena
-{
-	void* pScrapHeap;
-	NiRefObject** pHead;
-	void* ppTail;
-	void* pCurr;
-	void* pAvail;
-	void* pCurrAddPos;
-	NiRefObject** pCurrHeadPos;
-	int Size;
-
-	void BSTObjectArena_ClearFront_BSNavmeshObstacleData(bool a_flag);
-};
-
-// Pops the front entry: releases the object it holds, advances the cursor (moving to the next block when this one is
-// used up) and lowers the count.
-void BSTObjectArena::BSTObjectArena_ClearFront_BSNavmeshObstacleData(bool abFreeMemory)
-{
-	NiRefObject* object = *pCurrHeadPos;
-	if (object)
-		object->DecRefCount();
-
-	++pCurrHeadPos;
-	if (pCurrHeadPos >= pHead + 128)
-		BSTObjectArena_RemoveHeadPage_BSNavmeshObstacleData(this, abFreeMemory);
-	--Size;
-}
-}   // namespace ns_BSTObjectArena_ClearFront_BSNavmeshObstacleData
+template void BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 
 // @f4 0x1424bf450  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_ushort_BSTScrapSet {
@@ -9866,16 +9675,10 @@ void BSTScatterTableKernel_NoOpFunctor_ushort_BSNavmeshObstacleData()
 template void BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::NoOpFunctor(const unsigned short&, const NiPointer<BSNavmeshObstacleData>&);
 
 // @f4 0x1424c0210  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSNavmeshObstacleData(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x400);
-}
+template const char* BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::PageEnd(const BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::Page*);
 
 // @f4 0x1424c0220  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSNavmeshObstacleData(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x400);
-}
+template const NiPointer<BSNavmeshObstacleData>* BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::PageEndT(const BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::Page*);
 
 // @f4 0x1424c0230  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_ushort_BSTScrapSet {
@@ -10582,60 +10385,7 @@ void PointerArray::BSTArray_RemoveFast_BSNavmeshObstacleUndoData(uint32_t aiInde
 }   // namespace ns_BSTArray_RemoveFast_BSNavmeshObstacleUndoData
 
 // @f4 0x1424c0fa0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmeshObstacleData {
-struct QueueBlock
-{
-    void* entries[128];
-    QueueBlock* next;
-};
-
-struct QueueBlockPool;
-
-struct BSTObjectArena
-{
-    QueueBlockPool* pScrapHeap;
-    QueueBlock* pHead;
-    QueueBlock** ppTail;
-    QueueBlock* pCurr;
-    QueueBlock* pAvail;
-    QueueBlock* pCurrAddPos;
-    QueueBlock* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* queue, QueueBlock* block);
-
-void BSTObjectArena_RemoveHeadPage_BSNavmeshObstacleData(BSTObjectArena* queue, bool abFreeMemory)
-{
-    QueueBlock*& head = queue->pHead;
-    QueueBlock* block = head;
-    QueueBlock* next = block->next;
-
-    if (block == queue->pCurr)
-    {
-        queue->ppTail = &head;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    }
-    else
-    {
-        queue->pCurrHeadPos = next;
-    }
-
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(queue, block);
-        head = next;
-    }
-    else
-    {
-        block->next = queue->pAvail;
-        QueueBlock* removed = next;
-        std::swap(head, removed);
-        queue->pAvail = removed;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSNavmeshObstacleData
+template void BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::RemoveHeadPage(bool);
 
 // @f4 0x1424c1020  bscore/BSTScatterTable.h:1159
 template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::RemoveImpl(const unsigned short&);
@@ -10647,45 +10397,7 @@ template bool BSTSet<unsigned short>::TableBase::RemoveImpl(const unsigned short
 template bool BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x1424c1110  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSNavmeshObstacleData {
-struct BSTObjectArena {
-    char pad[0x10];
-    SlotBlock** ppTail;
-    SlotBlock* pCurr;
-    SlotBlock* pAvail;
-    void** pCurrAddPos;
-    SlotBlock* pCurrHeadPos;
-    unsigned int Size;
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* queue, unsigned long long size);
-
-void** BSTObjectArena_Reserve_BSNavmeshObstacleData(BSTObjectArena* queue)
-{
-    if (queue->pCurr == 0 || queue->pCurrAddPos == queue->pCurr->slots + 128) {
-        SlotBlock* block = queue->pAvail;
-        if (block != 0) {
-            queue->pAvail = block->next;
-        } else {
-            block = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(queue, sizeof(SlotBlock)));
-        }
-        if (block != 0) {
-            block->next = 0;
-            *queue->ppTail = block;
-            queue->ppTail = &block->next;
-        }
-        queue->pCurr = block;
-        queue->pCurrAddPos = block->slots;
-        if (queue->pCurrHeadPos == 0) {
-            queue->pCurrHeadPos = block;
-        }
-    }
-    void** slot = queue->pCurrAddPos;
-    ++queue->Size;
-    queue->pCurrAddPos = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSNavmeshObstacleData
+template void* BSTObjectArena<NiPointer<BSNavmeshObstacleData>, BSTObjectArenaScrapAlloc, 128>::Reserve();
 
 // @f4 0x1424c1230  bscore/BSTArray.inl:451
 template bool BSTArray<int, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

@@ -47,6 +47,7 @@
 #include "enums/BSISoundCategoryUtils.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 class BSMultisound;
 class BSSoundInfo;
@@ -4032,36 +4033,8 @@ void BSTArray_PendingAudioIO_BSTArrayHeapAllocator_RemoveFast_uint(BSTArray* sel
 
 // @f4 0x141ae8600  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
+class BSGameSound;
+template void BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141ae8680  bscore/BSTScatterTable.h:1159
 class BSGameSound;
@@ -4149,35 +4122,8 @@ extern "C" void BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast(BSTList_BSGa
 }   // namespace ns_BSTList_BSGameSound_BSTListHeapAllocator_RemoveLast
 
 // @f4 0x141ae8870  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_Reserve
+class BSGameSound;
+template void* BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141ae8940  bsaudio/BSAudioManager.cpp:370
 struct Target
@@ -5513,60 +5459,11 @@ namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
 template void BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>::UnregisterSink(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*);
 
 // @f4 0x141aeb6f0  bscore/BSTObjectArena.h:555
-// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x141aeb760  bscore/BSTObjectArena.h:555
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSGameSound_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+class BSGameSound;
+template BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSGameSound*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142aeb2e0  bsaudio/BSAudioManager.cpp:724
 extern uint32_t CacheSpinLock_uiLockCount;

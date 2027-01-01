@@ -104,6 +104,7 @@
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 namespace BSConnectPoint { class ChildOrigin; }
 
@@ -5318,56 +5319,10 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSTArrayHeapAllocator_Add_std_nullptr_t(
 }
 
 // @f4 0x1409ee5d0  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_NiPointer_BSFadeNode {
-
-// src: reasoned name. A container whose item count is at +0x38.
-struct BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32 {
-    char unk00[0x38];
-    uint32_t Size;  // 38
-};
-
-BSFadeNode** BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32* container);  // makes room for one more item
-
-// src: reasoned name (one instance of a push template). Appends a counted reference to the object and returns the
-// new item's index.
-uint32_t BSTObjectArena_Add_NiPointer_BSFadeNode(BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32* container, BSFadeNode* aP0)
-{
-    BSFadeNode** slot = BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve(container);
-    if (slot) {
-        *slot = aP0;
-        if (aP0) {
-            _InterlockedIncrement(&aP0->m_uiRefCount);
-        }
-    }
-    return container->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_NiPointer_BSFadeNode
+template unsigned int BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Add<BSFadeNode*>(BSFadeNode*);
 
 // @f4 0x1409ee610  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_BSGeometry {
-
-// src: reasoned name. A container whose item count is at +0x38.
-struct BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32 {
-    char unk00[0x38];
-    uint32_t Size;  // 38
-};
-
-BSGeometry** BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32* container);  // makes room for one more item
-
-// src: reasoned name (one instance of a push template). Appends a counted reference to the object and returns the
-// new item's index.
-uint32_t BSTObjectArena_Add_BSGeometry(BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32* container, BSGeometry* aP0)
-{
-    BSGeometry** slot = BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve(container);
-    if (slot) {
-        *slot = aP0;
-        if (aP0) {
-            _InterlockedIncrement(&aP0->m_uiRefCount);
-        }
-    }
-    return container->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BSGeometry
+template unsigned int BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Add<BSGeometry*>(BSGeometry*);
 
 // @f4 0x1409ee650  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_BGSMod {
@@ -9788,128 +9743,18 @@ uint8_t* InitializeHeapArrayFor10ByteEntries(uint8_t* fields, uint32_t aiReserve
 }   // namespace ns_BSTArray_ctor_BSTTuple_BGSMod_Attachment_Mod_uchar_uint
 
 // @f4 0x1409f1e80  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BSConnectPoint {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* pHead;
-    void* ppTail;
-    void* field3;
-    void* field4;
-    void* pCurrAddPos;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_BSConnectPoint(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->pHead = nullptr;
-    obj->ppTail = (uint8_t*)apArg1 + 8;
-    obj->pCurrAddPos = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1409f1ec0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_Mod {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* pHead;
-    void* ppTail;
-    void* field3;
-    void* field4;
-    void* pCurrAddPos;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_Mod(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->pHead = nullptr;
-    obj->ppTail = (uint8_t*)apArg1 + 8;
-    obj->pCurrAddPos = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1409f1f00  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1409f1f40  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1409f24d0  game/interface/BuildABot.h:115
 namespace ns_BuildABot_ModTreeNode_ctor {
@@ -10079,7 +9924,6 @@ void BSTTupleBGSMod_Attachment_ModUcharArray::BSTArray_dtor_BuildABot()
 // @f4 0x1409f2740  bscore/BSTObjectArena.h:149
 void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
 void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
 inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
 {
     if (page == arena->current) {
@@ -10093,8 +9937,6 @@ inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
     BSTObjectArenaScrapAlloc_Deallocate(arena, page);
     arena->head = next;
 }
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
 void BSTObjectArena_dtor_BSConnectPoint(ObjectArena* arena)
 {
     while (arena->count) {
@@ -10121,75 +9963,12 @@ void BSTObjectArena_dtor_BSConnectPoint(ObjectArena* arena)
     }
     BSTObjectArenaScrapAllocBase_dtor(arena);
 }
+namespace BSConnectPoint { class ChildOrigin; }
+template BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1409f2860  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_Mod {
-typedef uint64_t ArenaSlot[2];
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->pHead = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_Mod(BSTObjectArena* arena)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_dtor_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1409f2980  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_dtor {
@@ -10817,46 +10596,12 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>&);
 
 // @f4 0x1409f3c90  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_BSConnectPoint {
-void** BSTObjectArena_Reserve_BSConnectPoint(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_Add_BSConnectPoint(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_Reserve_BSConnectPoint(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template unsigned int BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Add(const BSConnectPoint::ChildOrigin* const&);
 
 // @f4 0x1409f3cc0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_Mod {
-// src: reasoned name. A word and a byte.
-struct BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char {
-    void* First;    // 00
-    uint8_t Second;  // 08
-};
-
-// src: reasoned name. A table with a count at +0x38.
-struct BSTObjectArena {
-    char unk00[0x38];
-    int32_t Size;  // 38
-};
-
-BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char* BSTObjectArena_Reserve_Mod(BSTObjectArena* table);  // the slot to fill (null when none)
-
-// src: reasoned name. Copies the value into the table's slot, if any; returns the last index.
-int32_t BSTObjectArena_Add_Mod(BSTObjectArena* table, const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char* arElem)
-{
-    BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char* slot = BSTObjectArena_Reserve_Mod(table);
-    if (slot) {
-        slot->First = arElem->First;
-        slot->Second = arElem->Second;
-    }
-    return table->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Add(const BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>&);
 
 // @f4 0x1409f3d30  bscore/BSTArray.inl:731
 namespace BuildABot { class ModTreeNode; }
@@ -10898,228 +10643,18 @@ template BSTScatterTableEntry<BGSMod::Attachment::Mod const*, BGSMod::Attachment
 template BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<BSGeometry>, NiPointer<BSGeometry>, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x1409f3fb0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BSConnectPoint {
-// src: reasoned name. A block of a chunked queue: 0x100 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x100];    // 000
-    BSTObjectArena_Page* pNext;  // 100
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x100-byte blocks.
-struct ChunkedQueue100 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueReader : public ChunkedQueue100 {
-public:
-    QueuePosition BSTObjectArena_Begin_BSConnectPoint();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueueReader::BSTObjectArena_Begin_BSConnectPoint()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_Begin_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1409f4020  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_Mod {
-// src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x200];    // 000
-    BSTObjectArena_Page* pNext;  // 200
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition200 {
-    QueuePosition200(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x200-byte blocks.
-struct ChunkedQueue200 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue200Reader : public ChunkedQueue200 {
-public:
-    QueuePosition200 BSTObjectArena_Begin_Mod();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition200 ChunkedQueue200Reader::BSTObjectArena_Begin_Mod()
-{
-    return writePosition == readPosition ? QueuePosition200(ReadStart(), 0)
-                                         : QueuePosition200(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_Begin_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1409f4090  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Begin {
-// src: reasoned name. A block of a chunked queue: 0x100 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x100];    // 000
-    BSTObjectArena_Page* pNext;  // 100
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x100-byte blocks.
-struct ChunkedQueue100 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueReader : public ChunkedQueue100 {
-public:
-    QueuePosition BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueueReader::BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Begin()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1409f4100  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Begin {
-// src: reasoned name. A block of a chunked queue: 0x100 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x100];    // 000
-    BSTObjectArena_Page* pNext;  // 100
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x100-byte blocks.
-struct ChunkedQueue100 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueReader : public ChunkedQueue100 {
-public:
-    QueuePosition BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueueReader::BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Begin()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1409f4230  bscore/BSTArray.inl:1188
 namespace BuildABot { class ModTreeNode; }
@@ -11138,336 +10673,18 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1409f42f0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_BSConnectPoint {
-struct BSTObjectArena_Page {
-    void* cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* list, BSTObjectArena_Page* block);
-
-inline void DiscardBlock(BSTObjectArena* list, BSTObjectArena_Page* block, BSTObjectArena_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_Clear_BSConnectPoint(BSTObjectArena* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template void BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1409f4440  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_Mod {
-typedef uint64_t ArenaSlot[2];
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->pNext = arena->pAvail;
-        arena->pAvail = arena->pHead;
-    }
-    arena->pHead = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_Mod(BSTObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    if (abFreeMemory) {
-    while (arena->pAvail) {
-        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1409f4590  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Clear {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-
-struct NiRefObject {
-    virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
-    volatile long refCount;
-
-    uint32_t DecRef() {
-        uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
-        if (r == 0) {
-            ReleaseThis();
-        }
-        return r;
-    }
-};
-
-struct Item {
-    NiRefObject* ptr;
-
-    ~Item() {
-        NiRefObject* p = ptr;
-        if (p) {
-            p->DecRef();
-        }
-    }
-};
-
-struct Page {
-    Item cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (freePages) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        } else {
-            cur->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Releases queued reference-counted entries and optionally frees active and free-list pages.
-// src: reasoned name
-void BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        pCurrHeadPos->~Item();
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext, abFreeMemory);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (pAvail != NULL) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1409f46f0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Clear {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-
-struct NiRefObject {
-    virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
-    long m_uiRefCount;
-
-    uint32_t DecRef() {
-        uint32_t r = _InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) {
-            ReleaseThis();
-        }
-        return r;
-    }
-};
-
-struct Item {
-    NiRefObject* ptr;
-
-    ~Item() {
-        NiRefObject* p = ptr;
-        if (p) {
-            p->DecRef();
-        }
-    }
-};
-
-struct Page {
-    Item cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (freePages) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        } else {
-            cur->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Releases remaining smart-pointer items and clears or frees backing queue pages.
-// src: reasoned name
-void BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        pCurrHeadPos->~Item();
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext, abFreeMemory);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (pAvail != NULL) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1409f4890  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_BSConnectPoint {
@@ -11601,76 +10818,10 @@ void BSTObjectArena<BSTTupleBGSMod_Attachment_ModUcharItem, BSTObjectArenaScrapA
 }   // namespace ns_BSTObjectArena_ClearFront_Mod
 
 // @f4 0x1409f49b0  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_ClearFront_BSFadeNode {
-
-struct BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32;
-void BSTObjectArena_RemoveHeadPage_BSFadeNode(BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32* a_queue, bool a_flag);
-
-// A queue of smart pointers kept in blocks of 32 entries; the read cursor at +0x30, the count at +0x38.
-struct BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32
-{
-	void* pScrapHeap;
-	NiRefObject** pHead;
-	void* ppTail;
-	void* pCurr;
-	void* pAvail;
-	void* pCurrAddPos;
-	NiRefObject** pCurrHeadPos;
-	int Size;
-
-	void BSTObjectArena_ClearFront_BSFadeNode(bool a_flag);
-};
-
-// Pops the front entry: releases the object it holds, advances the cursor (moving to the next block when this one is
-// used up) and lowers the count.
-void BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32::BSTObjectArena_ClearFront_BSFadeNode(bool abFreeMemory)
-{
-	NiRefObject* object = *pCurrHeadPos;
-	if (object)
-		object->DecRefCount();
-
-	++pCurrHeadPos;
-	if (pCurrHeadPos >= pHead + 32)
-		BSTObjectArena_RemoveHeadPage_BSFadeNode(this, abFreeMemory);
-	--Size;
-}
-}   // namespace ns_BSTObjectArena_ClearFront_BSFadeNode
+template void BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 
 // @f4 0x1409f4a10  bscore/BSTObjectArena.h:346
-namespace ns_BSTObjectArena_ClearFront_BSGeometry {
-
-struct BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32;
-void BSTObjectArena_RemoveHeadPage_BSGeometry(BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32* a_queue, bool a_flag);
-
-// A queue of smart pointers kept in blocks of 32 entries; the read cursor at +0x30, the count at +0x38.
-struct BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32
-{
-	void* pScrapHeap;
-	NiRefObject** pHead;
-	void* ppTail;
-	void* pCurr;
-	void* pAvail;
-	void* pCurrAddPos;
-	NiRefObject** pCurrHeadPos;
-	int Size;
-
-	void BSTObjectArena_ClearFront_BSGeometry(bool a_flag);
-};
-
-// Pops the front entry: releases the object it holds, advances the cursor (moving to the next block when this one is
-// used up) and lowers the count.
-void BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32::BSTObjectArena_ClearFront_BSGeometry(bool abFreeMemory)
-{
-	NiRefObject* object = *pCurrHeadPos;
-	if (object)
-		object->DecRefCount();
-
-	++pCurrHeadPos;
-	if (pCurrHeadPos >= pHead + 32)
-		BSTObjectArena_RemoveHeadPage_BSGeometry(this, abFreeMemory);
-	--Size;
-}
-}   // namespace ns_BSTObjectArena_ClearFront_BSGeometry
+template void BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 
 // @f4 0x1409f4b20  bscore/BSTScatterTable.h:1666
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, unsigned char, BSTScatterTableDefaultKVStorage>*) const;
@@ -11691,98 +10842,18 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1409f4cb0  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_End_BSConnectPoint {
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_End_BSConnectPoint() const;
-};
-
-Position BSTObjectArena::BSTObjectArena_End_BSConnectPoint() const
-{
-    unsigned char* pcurrPos = pCurrAddPos;
-    if (pCurr && pcurrPos >= pCurr->data + 0x100 && pCurr->next)
-        pcurrPos = pCurr->next->data;
-    return Position(pcurrPos, 0);
-}
-}   // namespace ns_BSTObjectArena_End_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x1409f4cf0  bscore/BSTObjectArena.h:535
-// src: PDB 1.10.155 name BSTObjectArena::End; description (ours): builds the current iterator state, following the next chunk when needed.
-uintptr_t* BSTObjectArena_BSTTuple_Mod_ptr_BSTObjectArenaScrapAlloc_End(const uintptr_t* fields, uintptr_t* result) {
-    const uintptr_t chunk = fields[3];
-    uintptr_t pcurrPos = fields[5];
-    if (chunk && pcurrPos >= chunk + 0x200) {
-        const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x200);
-        pcurrPos = next ? next : pcurrPos;
-    }
-    result[0] = pcurrPos;
-    result[1] = 0;
-    return result;
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x1409f4d30  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End {
-struct BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unknown000[0x18];
-    Page* pCurr;
-    uint8_t unknown020[0x8];
-    unsigned char* pCurrAddPos;
-
-    Position BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End() const;
-};
-
-Position BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End() const
-{
-    unsigned char* pcurrPos = pCurrAddPos;
-    if (pCurr && pcurrPos >= pCurr->data + 0x100 && pCurr->next)
-        pcurrPos = pCurr->next->data;
-    return Position(pcurrPos, 0);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_End
+template BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x1409f4d70  bscore/BSTObjectArena.h:535
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_End {
-struct Page
-{
-    uint8_t unk000[0x100];
-    void**  pNext; // 0x100
-};
-
-struct Position
-{
-    Position(void** item, void* owner) : item(item), owner(owner) {}
-
-    void** item;  // 0x00
-    void*  owner; // 0x08
-};
-
-struct BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32
-{
-    Position BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_End();
-
-    uint8_t         unk00[0x18];
-    Page* pCurr;  // 0x18
-    uint64_t        pAvail;
-    void**          pCurrAddPos; // 0x28
-};
-
-// Returns the position of the start of the storage in use, with no owner.
-Position BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32::BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_End()
-{
-    void** pcurrPos = pCurrAddPos;
-    if (pCurr && pcurrPos >= reinterpret_cast<void**>(&pCurr->pNext) && pCurr->pNext)
-    {
-        pcurrPos = pCurr->pNext;
-    }
-    return Position(pcurrPos, NULL);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_End
+template BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::End() const;
 
 // @f4 0x1409f4db0  bscore/BSTScatterTable.h:1340
 template BSTSet<BGSKeyword const*>::TableBase::ConstIterator BSTSet<BGSKeyword const*>::TableBase::EndImpl() const;
@@ -11941,124 +11012,32 @@ template void BSTSet<BGSMod::Attachment::Mod const*>::TableKernel::NoOpFunctor(c
 template void BSTSet<NiPointer<BSGeometry>>::TableKernel::NoOpFunctor(const NiPointer<BSGeometry>&, const NiPointer<BSGeometry>&);
 
 // @f4 0x1409f5840  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_PageEnd_BSConnectPoint {
-// src: reasoned name. An owner with an embedded member at +0x100.
-struct MemberOwner100 {
-    char unk00[0x100];
-    char member[1];  // 100
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEnd_BSConnectPoint(MemberOwner100* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_PageEnd_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template const char* BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f5850  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_PageEnd_BGSMod {
-// src: reasoned name. An owner with an embedded member at +0x200.
-struct MemberOwner200 {
-    char unk00[0x200];
-    char member[1];  // 200
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEnd_BGSMod(MemberOwner200* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_PageEnd_BGSMod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template const char* BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f5860  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_PageEnd {
-// src: reasoned name. An owner with an embedded member at +0x100.
-struct MemberOwner100 {
-    char unk00[0x100];
-    char member[1];  // 100
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_PageEnd(MemberOwner100* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_PageEnd
+template const char* BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f5870  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_PageEnd {
-// src: reasoned name. An owner with an embedded member at +0x100.
-struct MemberOwner100 {
-    char unk00[0x100];
-    char member[1];  // 100
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_PageEnd(MemberOwner100* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_PageEnd
+template const char* BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f5880  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_BSConnectPoint {
-// src: reasoned name. An owner with an embedded member at +0x100.
-struct MemberOwner100 {
-    char unk00[0x100];
-    char member[1];  // 100
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEndT_BSConnectPoint(MemberOwner100* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_PageEndT_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template const BSConnectPoint::ChildOrigin* const* BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f5890  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_BGSMod {
-// src: reasoned name. An owner with an embedded member at +0x200.
-struct MemberOwner200 {
-    char unk00[0x200];
-    char member[1];  // 200
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEndT_BGSMod(MemberOwner200* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_PageEndT_BGSMod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template const BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>* BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f58a0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_PageEndT {
-// src: reasoned name. An owner with an embedded member at +0x100.
-struct MemberOwner100 {
-    char unk00[0x100];
-    char member[1];  // 100
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_PageEndT(MemberOwner100* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_PageEndT
+template const NiPointer<BSFadeNode>* BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f58b0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_PageEndT {
-// src: reasoned name. An owner with an embedded member at +0x100.
-struct MemberOwner100 {
-    char unk00[0x100];
-    char member[1];  // 100
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_PageEndT(MemberOwner100* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_PageEndT
+template const NiPointer<BSGeometry>* BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1409f58c0  bsdevices/BSInputEvent.h:420
 namespace ns_BSInputEventSingleUser_PerformInputProcessing {
@@ -12342,380 +11321,32 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1409f6510  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSConnectPoint {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSConnectPoint(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template void BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1409f6590  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_Mod {
-struct Node
-{
-    uint8_t unknown000[0x200];
-    Node* pNext;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    void* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_Mod(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node* node = object->pHead;
-    Node* next = node->pNext;
-    if (node == object->pCurr)
-    {
-        object->ppTail = &object->pHead;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->pHead = next;
-    }
-    else
-    {
-        node->pNext = object->pAvail;
-        Node* previousHead = object->pHead;
-        object->pHead = next;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1409f6610  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSFadeNode {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSFadeNode(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSFadeNode
+template void BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1409f6690  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSGeometry {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_BSGeometry(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSGeometry
+template void BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1409f6710  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSConnectPoint {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap {
-public:
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    void* pScrapHeap;  // 00
-};
-
-// src: reasoned name. One pool block: 32 items of 8 bytes, then the link to the next block.
-struct PoolBlock8 {
-    char items[0x100];  // 000
-    PoolBlock8* next;   // 100
-};
-
-// src: reasoned name. A pool of 8-byte items carved out of linked blocks.
-struct BSTObjectArena {
-    EmbeddedPoolHeap heap;    // 00
-    void* pHead;              // 08
-    PoolBlock8** ppTail;        // 10  link field of the last block
-    PoolBlock8* pCurr;      // 18  block items are taken from
-    PoolBlock8* pAvail;   // 20  blocks to reuse
-    char* pCurrAddPos;             // 28  next free item in the current block
-    PoolBlock8* pCurrHeadPos;        // 30
-    uint32_t Size;           // 38
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_Reserve_BSConnectPoint(BSTObjectArena* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0x100) {
-        PoolBlock8* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock8*>(pool->heap.BSTObjectArenaScrapAlloc_Allocate(sizeof(PoolBlock8)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template void* BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1409f67a0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_Mod {
-void* BSTObjectArenaScrapAlloc_Allocate(void* self, uint64_t size);
-
-struct Chunk
-{
-    uint8_t items[0x200];
-    Chunk* next;      // 0x200
-};
-
-struct BSTObjectArena
-{
-    void* BSTObjectArena_Reserve_Mod();
-
-    uint8_t pad[0x10];
-    Chunk** ppTail; // 0x10
-    Chunk* pCurr;     // 0x18
-    Chunk* pAvail;  // 0x20
-    uint8_t* pCurrAddPos;            // 0x28
-    Chunk* pCurrHeadPos;     // 0x30
-    uint32_t Size;             // 0x38
-};
-
-void* BSTObjectArena::BSTObjectArena_Reserve_Mod()
-{
-    if (!pCurr || pCurrAddPos == pCurr->items + 0x200) {
-        Chunk* newChunk = pAvail;
-        if (newChunk) {
-            pAvail = newChunk->next;
-        } else {
-            newChunk = (Chunk*)BSTObjectArenaScrapAlloc_Allocate(this, sizeof(Chunk));
-        }
-        if (newChunk) {
-            newChunk->next = 0;
-            *ppTail = newChunk;
-            ppTail = &newChunk->next;
-        }
-        pCurr = newChunk;
-        pCurrAddPos = newChunk->items;
-        if (!pCurrHeadPos)
-            pCurrHeadPos = newChunk;
-    }
-    uint8_t* presult = pCurrAddPos;
-    ++Size;
-    pCurrAddPos = presult + 0x10;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void* BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1409f6830  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap {
-public:
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    void* pScrapHeap;  // 00
-};
-
-// src: reasoned name. One pool block: 32 items of 8 bytes, then the link to the next block.
-struct PoolBlock8 {
-    char items[0x100];  // 000
-    PoolBlock8* next;   // 100
-};
-
-// src: reasoned name. A pool of 8-byte items carved out of linked blocks.
-struct BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32 {
-    EmbeddedPoolHeap heap;    // 00
-    void* pHead;              // 08
-    PoolBlock8** ppTail;        // 10  link field of the last block
-    PoolBlock8* pCurr;      // 18  block items are taken from
-    PoolBlock8* pAvail;   // 20  blocks to reuse
-    char* pCurrAddPos;             // 28  next free item in the current block
-    PoolBlock8* pCurrHeadPos;        // 30
-    uint32_t Size;           // 38
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0x100) {
-        PoolBlock8* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock8*>(pool->heap.BSTObjectArenaScrapAlloc_Allocate(sizeof(PoolBlock8)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1409f68c0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap {
-public:
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    void* pScrapHeap;  // 00
-};
-
-// src: reasoned name. One pool block: 32 items of 8 bytes, then the link to the next block.
-struct PoolBlock8 {
-    char items[0x100];  // 000
-    PoolBlock8* next;   // 100
-};
-
-// src: reasoned name. A pool of 8-byte items carved out of linked blocks.
-struct BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32 {
-    EmbeddedPoolHeap heap;    // 00
-    void* pHead;              // 08
-    PoolBlock8** ppTail;        // 10  link field of the last block
-    PoolBlock8* pCurr;      // 18  block items are taken from
-    PoolBlock8* pAvail;   // 20  blocks to reuse
-    char* pCurrAddPos;             // 28  next free item in the current block
-    PoolBlock8* pCurrHeadPos;        // 30
-    uint32_t Size;           // 38
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0x100) {
-        PoolBlock8* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock8*>(pool->heap.BSTObjectArenaScrapAlloc_Allocate(sizeof(PoolBlock8)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1409f6970  bscore/BSTArray.inl:451
 namespace BGSMod { namespace Attachment { class Mod; } }
@@ -12799,228 +11430,18 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1409f7460  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSConnectPoint {
-// src: reasoned name. A block of a chunked queue: 0x100 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x100];    // 000
-    BSTObjectArena_Page* pNext;  // 100
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x100-byte blocks.
-struct ChunkedQueue100 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueReader : public ChunkedQueue100 {
-public:
-    QueuePosition BSTObjectArena_begin_BSConnectPoint();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueueReader::BSTObjectArena_begin_BSConnectPoint()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_begin_BSConnectPoint
+namespace BSConnectPoint { class ChildOrigin; }
+template BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSConnectPoint::ChildOrigin const*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1409f74d0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BGSMod {
-// src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x200];    // 000
-    BSTObjectArena_Page* pNext;  // 200
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition200 {
-    QueuePosition200(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x200-byte blocks.
-struct ChunkedQueue200 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue200Reader : public ChunkedQueue200 {
-public:
-    QueuePosition200 BSTObjectArena_begin_BGSMod();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition200 ChunkedQueue200Reader::BSTObjectArena_begin_BGSMod()
-{
-    return writePosition == readPosition ? QueuePosition200(ReadStart(), 0)
-                                         : QueuePosition200(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_begin_BGSMod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BGSMod::Attachment::Mod const*, unsigned char>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1409f7540  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_begin {
-// src: reasoned name. A block of a chunked queue: 0x100 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x100];    // 000
-    BSTObjectArena_Page* pNext;  // 100
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x100-byte blocks.
-struct ChunkedQueue100 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueReader : public ChunkedQueue100 {
-public:
-    QueuePosition BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueueReader::BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_begin()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSFadeNode_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSFadeNode>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1409f75b0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_begin {
-// src: reasoned name. A block of a chunked queue: 0x100 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x100];    // 000
-    BSTObjectArena_Page* pNext;  // 100
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x100-byte blocks.
-struct ChunkedQueue100 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueueReader : public ChunkedQueue100 {
-public:
-    QueuePosition BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueueReader::BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_begin()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<BSGeometry>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142a75830  game/interface/BuildABot.cpp:565
 namespace ns_init_BuildABot_AnimLoadFormBuffer {

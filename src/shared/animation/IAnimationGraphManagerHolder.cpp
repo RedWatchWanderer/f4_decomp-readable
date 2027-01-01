@@ -22,7 +22,6 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "shared/BSStaticStringT.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "NiAVObject.h"
 #include "shared/NiQuaternion.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
@@ -33,6 +32,8 @@
 #include "types/BShkbAnimationGraph.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14081cd10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_IAnimationGraphManagerHolder_lambda_3917b636_operator_call {
@@ -3073,35 +3074,7 @@ ScrapArray8* BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPoint
 }   // namespace ns_BSTArray_ctor_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator
 
 // @f4 0x140820260  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BShkbAnimationGraph {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_BShkbAnimationGraph(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_BShkbAnimationGraph
+template BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140820330  shared/animation/AnimationSystemUtils.h:208
 namespace ns_AnimationSystemUtils_SetGraphVariableFunctor_int_ctor {
@@ -4008,8 +3981,6 @@ bool ScrapPointerArray::BSTArray_InitialReserve_BSTSmartPointer_BSAnimationGraph
 
 // @f4 0x140820f60  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
 void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveRefCount(NodeQueue* queue, bool release)
 {
 	QueueNode* node = queue->head;
@@ -4038,63 +4009,10 @@ void BSTObjectArena_RemoveHeadPage_BShkbAnimationGraph_BSTSmartPointerIntrusiveR
 		queue->freeList = reused;
 	}
 }
+template void BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140820fe0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BShkbAnimationGraph {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap {
-public:
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    void* pScrapHeap;  // 00
-};
-
-// src: reasoned name. One pool block: 32 items of 8 bytes, then the link to the next block.
-struct PoolBlock8 {
-    char items[0x100];  // 000
-    PoolBlock8* next;   // 100
-};
-
-// src: reasoned name. A pool of 8-byte items carved out of linked blocks.
-struct BSTObjectArena {
-    EmbeddedPoolHeap heap;    // 00
-    void* pHead;              // 08
-    PoolBlock8** ppTail;        // 10  link field of the last block
-    PoolBlock8* pCurr;      // 18  block items are taken from
-    PoolBlock8* pAvail;   // 20  blocks to reuse
-    char* pCurrAddPos;             // 28  next free item in the current block
-    PoolBlock8* pCurrHeadPos;        // 30
-    uint32_t Size;           // 38
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_Reserve_BShkbAnimationGraph(BSTObjectArena* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0x100) {
-        PoolBlock8* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock8*>(pool->heap.BSTObjectArenaScrapAlloc_Allocate(sizeof(PoolBlock8)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BShkbAnimationGraph
+template void* BSTObjectArena<BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x142a6ca50  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IAnimationGraphManagerHolder {

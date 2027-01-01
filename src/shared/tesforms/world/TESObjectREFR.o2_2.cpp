@@ -90,6 +90,8 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/HavokBodySaveLoad.h"
+#include "BSTObjectArena.h"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -548,71 +550,7 @@ void BSTEventSource_Activation_Event::BSTEventSource_Activation_Event_dtor()
 }   // namespace ns_BSTEventSource_Activation_Event_dtor
 
 // @f4 0x1404269d0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_dtor {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Item {
-    uint8_t data[56];
-};
-
-struct Page {
-    Item cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Item* pCurrAddPos;
-    Item* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        pHead = next;
-    }
-
-    ~BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32();
-};
-
-// Drains remaining 56-byte items and releases active and free-list pages.
-// src: reasoned name
-BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32() {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        Page* next = pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-        pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140426b10  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<unsigned short, bool>::TableBase::~BSTScatterTableBase();
@@ -3834,18 +3772,7 @@ uint32_t BSTArray_Add_BipedAnim(BipedAnimScrapArray* array, const BSTSmartPointe
 }   // namespace ns_BSTArray_Add_BipedAnim
 
 // @f4 0x1404297d0  bscore/BSTObjectArena.h:185
-namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR {
-void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR(PointerBlockPool* pool, void* const* amValue)
-{
-    void** slot = BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *amValue;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Add_TESObjectREFR
+template unsigned int BSTObjectArena<bhkNPCollisionObject*, BSTObjectArenaScrapAlloc, 32>::Add(bhkNPCollisionObject*&&);
 
 // @f4 0x140429800  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Add {
@@ -4754,91 +4681,7 @@ void SharedDataArray::BSTArray_Clear_BipedAnim(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BipedAnim
 
 // @f4 0x14042a3c0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Clear {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* arena, void* page);
-
-// BSTObjectArena<T>::Clear  // src: modding community
-class BSTObjectArena {
-public:
-    struct Elem {
-        uint8_t data[56];
-    };
-
-    struct Page {
-        Elem cBuffer[32];
-        Page* pNext;
-    };
-
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    Elem* pCurrAddPos;
-    Elem* pCurrHeadPos;
-    uint32_t Size;
-
-    void Clear(bool freePages);
-};
-
-void BSTObjectArena::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        ++pCurrHeadPos;
-        Page* h = pHead;
-        if (pCurrHeadPos >= h->cBuffer + 32) {
-            Page* nextPage = h->pNext;
-            if (h == pCurr) {
-                pCurrAddPos = nullptr;
-                pCurrHeadPos = nullptr;
-                ppTail = &pHead;
-                pCurr = nullptr;
-            } else {
-                pCurrHeadPos = nextPage->cBuffer;
-            }
-            if (abFreeMemory) {
-                BSTObjectArenaScrapAlloc_Deallocate(this, h);
-            } else {
-                h->pNext = pAvail;
-                pAvail = pHead;
-            }
-            pHead = nextPage;
-        }
-        --Size;
-    }
-
-    while (pHead != nullptr) {
-        Page* nextPage = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = nullptr;
-            pCurrHeadPos = nullptr;
-            ppTail = &pHead;
-            pCurr = nullptr;
-        } else {
-            pCurrHeadPos = nextPage->cBuffer;
-        }
-        if (abFreeMemory) {
-            BSTObjectArenaScrapAlloc_Deallocate(this, pHead);
-        } else {
-            pHead->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = nextPage;
-    }
-
-    pCurr = nullptr;
-    pCurrAddPos = nullptr;
-    pCurrHeadPos = nullptr;
-    ppTail = &pHead;
-
-    if (abFreeMemory) {
-        while (pAvail != nullptr) {
-            Page* pnext = pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x14042a510  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -8999,47 +8842,7 @@ uint64_t NiTPointerListBase_RemoveHead_BSPortal(NiTPointerListBase* object)
 }   // namespace ns_NiTPointerListBase_RemoveHead_BSPortal
 
 // @f4 0x14042e320  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32 {
-struct Block {
-    uint64_t raw[0x700 / 8];
-    Block* next;
-};
-
-struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    Block* pHead;
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    uint64_t pCurrAddPos;
-    Block* pCurrHeadPos;
-
-    void BSTObjectArenaScrapAlloc_Deallocate(Block* blk);
-    void BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32(bool freeBlock);
-};
-
-// src: reasoned name (pop head block from queue and free or recycle)
-void BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32::BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32(bool abFreeMemory) {
-    Block* blk = pHead;
-    Block* next = blk->next;
-    if (blk == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaScrapAlloc_Deallocate(blk);
-        pHead = next;
-        return;
-    }
-    blk->next = pAvail;
-    pAvail = pHead;
-    pHead = next;
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_HavokBodySaveLoad_32
+template void BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14042e3a0  bscore/BSTScatterTable.h:1159
 namespace RefrAudioUtils { class RefrLoopingSoundEntry; }
@@ -9183,48 +8986,7 @@ void* NiTPointerListBase_RemoveTail_BSPortal(NiTPointerListBase* self)
 }   // namespace ns_NiTPointerListBase_RemoveTail_BSPortal
 
 // @f4 0x14042e540  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Reserve {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x700];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x700) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x708);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x38;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x14042e5d0  shared/ai/ActorValueOwner.h:54
 namespace ns_ActorValueOwner_RestoreActorValue {

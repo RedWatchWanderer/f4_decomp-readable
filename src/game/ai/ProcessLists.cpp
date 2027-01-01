@@ -1,4 +1,6 @@
 // Functions of game/ai/ProcessLists in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -91,6 +93,7 @@
 #include "layout/ProcessLists.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -11415,35 +11418,7 @@ Obj* BSTArray_ctor_SyncQueueObj(Obj* self)
 }   // namespace ns_BSTArray_ctor_SyncQueueObj
 
 // @f4 0x140f17e70  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BSPointerHandle {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_BSPointerHandle(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_BSPointerHandle
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140f18070
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_Actor {
@@ -11937,73 +11912,7 @@ void Array::BSTArray_dtor_SyncQueueObj()
 }   // namespace ns_BSTArray_dtor_SyncQueueObj
 
 // @f4 0x140f18ae0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->pHead = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_BSPointerHandle(BSTObjectArena* arena)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140f18c70
 namespace ns_ChangeProcessLevelFunctor_dtor {
@@ -13008,19 +12917,7 @@ uint32_t BSTArray_Add_SyncQueueObj(CountedArray* array, Counted** aValue) {
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Add(const NiPointer<BSTempEffect>&);
 
 // @f4 0x140f19e90  bscore/BSTObjectArena.h:185
-void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
-
-int BSTObjectArena_Add_ProcessLists(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc* apArg1, void* amValue)
-{
-    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, amValue);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)amValue;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
+template unsigned int BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Add(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&&);
 
 // @f4 0x140f19ec0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_Actor {
@@ -13436,33 +13333,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_Actor(BSTLocklessQueue_ObjQue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_Actor
 
 // @f4 0x140f1a460  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BSPointerHandle_TESObjectREFR {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_Begin_BSPointerHandle_TESObjectREFR
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140f1a4d0  game/ai/ProcessLists.cpp:769
 namespace ns_LowListIndex_CheckTime {
@@ -13629,78 +13500,7 @@ void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool freeMemory)
 }
 
 // @f4 0x140f1a6f0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->pNext = arena->pAvail;
-        arena->pAvail = arena->pHead;
-    }
-    arena->pHead = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR(BSTObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    if (abFreeMemory) {
-    while (arena->pAvail) {
-        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140f1a840  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_Actor {
@@ -14148,18 +13948,10 @@ bool LowListIndex_Next(uint32_t& arIndex)
 }   // namespace ns_LowListIndex_Next
 
 // @f4 0x140f1b0c0  bscore/BSTObjectArena.h:66
-// src: reasoned - address of subobject at 0x80
-void* BSTObjectArena_PageEnd_BSPointerHandle(void* apPage)
-{
-    return (char*)apPage + 0x80;
-}
+template const char* BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140f1b0d0  bscore/BSTObjectArena.h:68
-// src: reasoned - address of subobject at 0x80
-void* BSTObjectArena_PageEndT_BSPointerHandle(void* apPage)
-{
-    return (char*)apPage + 0x80;
-}
+template const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>* BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140f1b0e0  game/ai/ProcessLists.cpp:1412
 namespace ns_ProcessListJobs_ActorProcessData_Process {
@@ -15155,111 +14947,10 @@ void BSSimpleList<BSPointerHandle<Actor> >::RemoveHead(DeallocateFunction apDeal
 }   // namespace ns_BSSimpleList_RemoveHead_Actor
 
 // @f4 0x140f1bda0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-struct Node
-{
-    uint8_t unknown000[0x80];
-    Node* parent;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    Node* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node** headLink = &object->pHead;
-    Node* head = *headLink;
-    Node* parent = head->parent;
-    if (head == object->pCurr)
-    {
-        object->ppTail = headLink;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = parent;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, head);
-        *headLink = parent;
-    }
-    else
-    {
-        Node* stored = object->pAvail;
-        head->parent = stored;
-        Node* previousHead = *headLink;
-        *headLink = parent;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140f1be20  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-// One 32-entry block of a ChunkedQueue.
-struct ChunkedQueueBlock {
-    uint32_t items[32];
-    ChunkedQueueBlock* next;
-};
-
-// The block allocator at the start of the queue.
-struct ChunkedQueueAllocator {
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    char unknown00[0x10];
-};
-
-// A queue of 4-byte entries stored in linked fixed-size blocks, with a free list of recycled blocks.
-struct BSTObjectArena {
-    ChunkedQueueAllocator allocator;
-    ChunkedQueueBlock** ppTail;
-    ChunkedQueueBlock* pCurr;
-    ChunkedQueueBlock* pAvail;
-    uint32_t* pCurrAddPos;
-    ChunkedQueueBlock* pCurrHeadPos;
-    uint32_t Size;
-
-    uint32_t* AddEntry();
-};
-
-// src: reasoned name (reserves the next entry, starting a new block when the current one is full)
-uint32_t* BSTObjectArena::AddEntry()
-{
-    if (!pCurr || pCurrAddPos == pCurr->items + 32) {
-        ChunkedQueueBlock* block;
-        if (pAvail) {
-            block = pAvail;
-            pAvail = block->next;
-        } else {
-            block = static_cast<ChunkedQueueBlock*>(allocator.BSTObjectArenaScrapAlloc_Allocate(sizeof(ChunkedQueueBlock)));
-        }
-        if (block) {
-            block->next = 0;
-            *ppTail = block;
-            ppTail = &block->next;
-        }
-        pCurr = block;
-        pCurrAddPos = block->items;
-        if (!pCurrHeadPos)
-            pCurrHeadPos = block;
-    }
-    ++Size;
-    return pCurrAddPos++;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template void* BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140f1bed0  game/ai/ProcessLists.cpp:728
 namespace ns_LowListIndex_Reset {
@@ -15350,79 +15041,10 @@ void BSTArrayInternal_SwapItems_BSTTuple_Actor_float_16_Swap(Arg* apItem1, Arg* 
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_Actor_float_16_Swap
 
 // @f4 0x140f1c2b0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSPointerHandle_Actor {
-struct ChunkedQueueOwner;
-
-// Position in a chunked queue; a position without an owner is a raw chunk cursor.
-struct ChunkedQueueCursor {
-    explicit ChunkedQueueCursor(uint8_t* position) : position(position), owner(nullptr) {}
-    ChunkedQueueCursor(uint8_t* position, ChunkedQueueOwner* owner) : position(owner ? position : nullptr), owner(owner) {}
-    ChunkedQueueCursor(const ChunkedQueueCursor& other) : position(other.position), owner(other.owner) {}
-
-    uint8_t* position;
-    ChunkedQueueOwner* owner;
-};
-
-struct BSTObjectArena {
-    ChunkedQueueCursor Begin();
-
-    // The read position; at the end of the first chunk it moves on to the linked chunk.
-    uint8_t* HeadPosition() const
-    {
-        uint8_t* position = pCurrAddPos;
-        if (pCurr) {
-            uint8_t** link = reinterpret_cast<uint8_t**>(pCurr + 0x80);
-            if (position >= reinterpret_cast<uint8_t*>(link) && *link) {
-                position = *link;
-            }
-        }
-        return position;
-    }
-
-    uint8_t unknown00[0x8];
-    ChunkedQueueOwner* pHead;
-    uint8_t unknown10[0x8];
-    uint8_t* pCurr;
-    uint8_t unknown20[0x8];
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-};
-
-// src: reasoned name (cursor at the queue's current position; when empty, steps past a full first chunk)
-ChunkedQueueCursor BSTObjectArena::Begin()
-{
-    return pCurrHeadPos == pCurrAddPos ? ChunkedQueueCursor(HeadPosition()) : ChunkedQueueCursor(pCurrHeadPos, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_BSPointerHandle_Actor
+template BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x140f1c320  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSPointerHandle_TESObjectREFR {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_BSPointerHandle_TESObjectREFR
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142aad120  game/ai/ProcessLists.cpp:803
 namespace ns_init_LowListIndex_EndEvent {

@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbSaveLoadUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
@@ -16,6 +17,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
 #include "BSFixedString.h"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14172faa0  bsanimation/BShkbSaveLoadUtils.cpp:1099
 namespace ns_ValidateTransitionIndex {
@@ -1507,42 +1510,7 @@ bool SaveDataRestoreFunctor::operator()(const hkbContext& context, float, hkbCli
 }   // namespace ns_SaveDataRestoreFunctor_operator_call_float
 
 // @f4 0x141733850  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_BShkbSaveLoadUtils {
-// src: PC_PDB_2019 0x141733850
-// BSTObjectArena<BSTTuple<BSFixedString, float>>::Add: reserves a slot, copy-constructs the element into it and
-// returns the new element's index.
-
-
-template <class T1, class T2>
-struct BSTTuple
-{
-    T1 First;
-    T2 Second;
-};
-
-
-template <class T, class Alloc, unsigned int N>
-class BSTObjectArena
-{
-public:
-    unsigned int Add(const T& arElem);
-
-private:
-    void* Reserve();
-
-    uint8_t unk00[0x38];
-    unsigned int Size;
-};
-
-template <>
-unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add(
-    const BSTTuple<BSFixedString, float>& arElem)
-{
-    void* pSlot = Reserve();
-    new (pSlot) BSTTuple<BSFixedString, float>(arElem);
-    return Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BShkbSaveLoadUtils
+template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Add(const BSTTuple<BSFixedString, float>&);
 
 // @f4 0x1417338a0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_ClipGeneratorSaveData {
@@ -1711,46 +1679,4 @@ unsigned int BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedPoseMatchin
 }   // namespace ns_BSTObjectArena_Add_SavedPoseMatchingGenData
 
 // @f4 0x141733ab0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_BSFixedString_bool {
-
-template <class K, class V>
-struct BSTTuple
-{
-    K First;
-    V Second;
-};
-
-
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        char data[N * sizeof(T)];
-        Page* pNext;
-    };
-
-    unsigned int Add(const T& arElem);
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-
-private:
-    void* Reserve();
-};
-
-// src: PC_PDB_2019 0x141733ab0
-template <>
-unsigned int BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Add(const BSTTuple<BSFixedString, bool>& arElem)
-{
-    typedef BSTTuple<BSFixedString, bool> T;
-    new (Reserve()) T(arElem);
-    return Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BSFixedString_bool
+template unsigned int BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Add(const BSTTuple<BSFixedString, bool>&);

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -74,6 +75,7 @@
 #include "layout/HackingGame_WordMapping.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace HackingGame { class WordBucket; }
@@ -4843,35 +4845,7 @@ Obj* BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_ctor(Obj* self)
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_ctor
 
 // @f4 0x140bd0cb0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140bd0db0  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_TerminalRunResultsCallback {
@@ -5800,33 +5774,7 @@ template unsigned int BSTArray<ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAl
 template BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140bd2090  bscore/BSTObjectArena.h:554
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140bd2100  game/interface/menus/TerminalMenu.cpp:110
 namespace ns_HolotapeMenuItemHandler_CheckActivateOptionText {
@@ -6528,22 +6476,10 @@ void TerminalRunResultsCallback_Load(char* self)
 template void BSTDefaultScatterTable<void*, unsigned int>::TableKernel::NoOpFunctor(void* const&, const unsigned int&);
 
 // @f4 0x140bd2d20  bscore/BSTObjectArena.h:66
-struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object {
-    uint8_t cBuffer[0x100];
-    uint8_t member[1];
-};
-
-// Returns the address of the embedded member at offset 0x100.
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object* apPage)
-{
-    return apPage->member;
-}
+template const char* BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140bd2d30  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const BSFixedStringCS* BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140bd2d40  game/interface/menus/TerminalMenu.cpp:136
 namespace ns_TerminalRunResultsCallback_QActive {
@@ -6593,21 +6529,7 @@ void* MenuItem::QConditions() {
 }   // namespace ns_BGSTerminal_MenuItem_QConditions
 
 // @f4 0x140bd2d80  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QEmpty
+template bool BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x140bd2d90  game/interface/menus/TerminalMenu.cpp:137
 namespace ns_TerminalRunResultsCallback_QExpired {
@@ -6745,24 +6667,7 @@ void* MenuItem::QResponseText() {
 }   // namespace ns_BGSTerminal_MenuItem_QResponseText
 
 // @f4 0x140bd2e80  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize {
-// Stand-in for the object whose 32-bit field at 0x38 is read.
-struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    uint64_t pHead;
-    uint64_t ppTail;
-    uint64_t pCurr;
-    uint64_t pAvail;
-    uint64_t pCurrAddPos;
-    uint64_t pCurrHeadPos;
-    uint32_t Size;
-};
-
-uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize(BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32* self)
-{
-    return self->Size;
-}
-}   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_QSize
+template unsigned int BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x140bd2e90  bscore/bsstring.h:698
 namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString {

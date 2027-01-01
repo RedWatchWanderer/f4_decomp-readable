@@ -71,6 +71,7 @@
 #include "BSTEventSource.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 class hkbCharacter;
 template <class L, class R> struct ArrayEqualFunctor;
@@ -4453,35 +4454,7 @@ void* BSTObjectArena_ctor_BGSSynchronizedAnimationManager_SceneEventData(void* a
 }   // namespace ns_BSTObjectArena_ctor_BGSSynchronizedAnimationManager_SceneEventData
 
 // @f4 0x140816770  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_ctor
+template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
 
 // @f4 0x1408168c0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSSynchronizedAnimationManager {
@@ -6453,60 +6426,7 @@ QueueIterator BSTObjectArena::BSTObjectArena_Begin_BSTObjectArenaHeapAlignAlloc(
 }   // namespace ns_BSTObjectArena_Begin_BSTObjectArenaHeapAlignAlloc
 
 // @f4 0x140818fa0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin {
-// src: reasoned name. A block of a chunked queue: 0x2a00 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x2a00];    // 000
-    BSTObjectArena_Page* pNext;  // 2a00
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition2A00 {
-    QueuePosition2A00(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x2a00-byte blocks.
-struct ChunkedQueue2A00 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue2A00Reader : public ChunkedQueue2A00 {
-public:
-    QueuePosition2A00 BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition2A00 ChunkedQueue2A00Reader::BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin()
-{
-    return writePosition == readPosition ? QueuePosition2A00(ReadStart(), 0)
-                                         : QueuePosition2A00(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin
+template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Begin() const;
 
 // @f4 0x140819010  bscore/BSTArray.inl:1188
 template void BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Clear(bool);
@@ -7651,19 +7571,7 @@ void* BSTObjectArena_PageEnd_BSFixedString_BGSSynchronizedAnimationManager(Membe
 }   // namespace ns_BSTObjectArena_PageEnd_BSFixedString_BGSSynchronizedAnimationManager
 
 // @f4 0x14081a5f0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
-// src: reasoned name. An owner with an embedded member at +0x2a00.
-struct MemberOwner2a00 {
-    char unk00[0x2a00];
-    char member[1];  // 2a00
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(MemberOwner2a00* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
+template const char* BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(const BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x14081a600  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_SubgraphIdentifier {
@@ -7711,19 +7619,7 @@ void* BSTObjectArena_PageEndT_BSFixedString_BGSSynchronizedAnimationManager(Memb
 }   // namespace ns_BSTObjectArena_PageEndT_BSFixedString_BGSSynchronizedAnimationManager
 
 // @f4 0x14081a630  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_CharacterData {
-// src: reasoned name. An owner with an embedded member at +0x2a00.
-struct MemberOwner2a00 {
-    char unk00[0x2a00];
-    char member[1];  // 2a00
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEndT_CharacterData(MemberOwner2a00* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_PageEndT_CharacterData
+template const CharacterData* BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEndT(const BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x14081a640  bsanimation/AnimationClipDataSingleton.h:347
 // src: reasoned name. An owner with an embedded member at +0x28.
@@ -8253,65 +8149,7 @@ void BSTObjectArena<BSTTupleBSFixedStringBGSSynchronizedAnimationManager_SceneEv
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BGSSynchronizedAnimationManager
 
 // @f4 0x14081b2b0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_CharacterData {
-
-// The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-template <uint32_t ALIGN>
-class BSTObjectArenaScrapAlignAlloc {
-public:
-    void Deallocate(void* block) { heap->Deallocate(block); }
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: modding community (Buffout 4 PDB)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void RemoveHeadPage(bool freePage);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
-template <>
-void BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
-{
-    Page* page = pHead;
-    Page* next = page->pNext;
-    if (page == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        Deallocate(page);
-        pHead = next;
-    } else {
-        page->pNext = pAvail;
-        pAvail = pHead;
-        pHead = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_CharacterData
+template void BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14081b330  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_SubgraphIdentifier_BGSSynchronizedAnimationManager {
@@ -8485,108 +8323,7 @@ void* BSTObjectArena_Reserve_BGSSynchronizedAnimationManager_SceneEventData(BSTO
 }   // namespace ns_BSTObjectArena_Reserve_BGSSynchronizedAnimationManager_SceneEventData
 
 // @f4 0x14081b510  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve {
-struct BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32;
-struct Object2;
-struct BSTObjectArena_Page;
-struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
-
-struct BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32
-{
-    void* pScrapHeap; // +0x0
-    uint8_t pad8[0x8];
-    Object6* ppTail; // +0x10
-    Object2* pCurr; // +0x18
-    BSTObjectArena_Page* pAvail; // +0x20
-    Object7* pCurrAddPos; // +0x28
-    void* pCurrHeadPos; // +0x30
-    int Size; // +0x38
-};
-
-struct Object2
-{
-    uint8_t pad0[0x2a00];
-    void* pNext; // +0x2a00
-};
-
-struct BSTObjectArena_Page
-{
-    uint8_t pad0[0x2a00];
-    void* pNext; // +0x2a00
-};
-
-struct Object4
-{
-    uint8_t pad0[0x2a00];
-    unsigned char m2a00; // +0x2a00
-};
-
-struct Object5
-{
-    void* m0; // +0x0
-};
-
-struct Object6
-{
-    void* m0; // +0x0
-};
-
-struct Object7
-{
-    uint8_t pad0[0x150];
-    unsigned char m150; // +0x150
-};
-
-void* ScrapHeap_Allocate(void*, int, int);
-
-void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32* apArg1)
-{
-    void* value;
-    void* result;
-    Object5* sub;
-    void* value6;
-    Object7* value8;
-    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
-    {
-        Object4* value3;
-        void* value4;
-        if (apArg1->pAvail != 0)
-        {
-            value = apArg1->pAvail;
-            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-            value3 = (Object4*)value;
-            value4 = apArg1->pAvail->pNext;
-        }
-        else
-        {
-            result = ScrapHeap_Allocate(apArg1->pScrapHeap, 0x2a08, 0x10);
-            value3 = (Object4*)result;
-            value4 = result;
-        }
-        if (value3 != 0)
-        {
-            sub = (Object5*)&value3->m2a00;
-            sub->m0 = 0;
-            value6 = apArg1->ppTail;
-            apArg1->ppTail->m0 = value3;
-            apArg1->ppTail = (Object6*)sub;
-        }
-        apArg1->pCurr = (Object2*)value3;
-        apArg1->pCurrAddPos = (Object7*)value3;
-        if (apArg1->pCurrHeadPos == 0)
-        {
-            apArg1->pCurrHeadPos = value3;
-        }
-    }
-    value8 = apArg1->pCurrAddPos;
-    ++apArg1->Size;
-    apArg1->pCurrAddPos = (Object7*)&value8->m150;
-    return value8;
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
+template void* BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Reserve();
 
 // @f4 0x14081b5b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSSynchronizedAnimationInstance {
@@ -8706,60 +8443,7 @@ void BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2(HashMap* ma
 template void BSTEventSource<BSTransformDeltaEvent>::UnregisterSink(BSTEventSink<BSTransformDeltaEvent>*);
 
 // @f4 0x14081c080  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin {
-// src: reasoned name. A block of a chunked queue: 0x2a00 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x2a00];    // 000
-    BSTObjectArena_Page* pNext;  // 2a00
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition2A00 {
-    QueuePosition2A00(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x2a00-byte blocks.
-struct ChunkedQueue2A00 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue2A00Reader : public ChunkedQueue2A00 {
-public:
-    QueuePosition2A00 BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition2A00 ChunkedQueue2A00Reader::BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin()
-{
-    return writePosition == readPosition ? QueuePosition2A00(ReadStart(), 0)
-                                         : QueuePosition2A00(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin
+template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::begin() const;
 
 // @f4 0x142a6c580  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSynchronizedAnimationManager {

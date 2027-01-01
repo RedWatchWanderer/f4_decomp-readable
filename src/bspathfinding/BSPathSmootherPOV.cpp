@@ -18,7 +18,6 @@
 #include <type_traits>
 #include "shared/AngleSinCos.h"
 #include "shared/ArrayCount.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/LookupKey.h"
 #include "shared/SortList.h"
 #include "shared/Sorter.h"
@@ -49,6 +48,7 @@
 #include "layout/BSPathSmootherPOVNode.h"
 #include "layout/BSPrecisionTimer.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -534,6 +534,13 @@ void BSPathSmootherPOVSearch::AddGoalPOV()
 
 // @f4 0x1424cf300  bspathfinding/BSPathSmootherPOV.cpp:963
 namespace ns_BSPathSmootherPOVSearch_CreatePathingNodes {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 struct AngleSinCos {
     AngleSinCos(const AngleSinCos& angle) : fCos(angle.fCos), fSin(angle.fSin) {}
 
@@ -2333,6 +2340,13 @@ char* AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_ctor(layout::AStarQ
 // @f4 0x1424d3030  bspathfinding/astarsearch.h:281
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_ctor {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 // The shared header's own switch: it declares the array base's constructor, which the game's code calls.
 #define BSTARRAY_SPECIAL_MEMBERS
 
@@ -4278,6 +4292,13 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearImpl_BSPathSmootherPOVNode(bool abFreeM
 
 // @f4 0x1424d5190  bspathfinding/astarsearch.h:695
 namespace ns_CopyConstructNodeHelper_Create_BSPathSmootherPOVNode {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 // src: PC_PDB_2019 0x1424d5190
 
 
@@ -4697,26 +4718,7 @@ float AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QCost(AStarNode_BSPa
 }   // namespace ns_AStarNode_BSPathSmootherPOVNode_BSPathSmootherPOVLink_QCost
 
 // @f4 0x1424d5a40  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_QEmpty_AStarNode {
-// BSTObjectArena_QEmpty_AStarNode: whether the 32-bit value at +0x30 is zero.
-// src: reasoned (name unknown)
-struct BSTObjectArena {
-    uint64_t pHead;  // 00
-    uint64_t ppTail;  // 08
-    uint64_t pCurr;  // 10
-    uint64_t pAvail;  // 18
-    uint64_t pCurrAddPos;  // 20
-    uint64_t pCurrHeadPos;  // 28
-    uint32_t Size;  // 30
-
-    bool BSTObjectArena_QEmpty_AStarNode();
-};
-
-bool BSTObjectArena::BSTObjectArena_QEmpty_AStarNode()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_QEmpty_AStarNode
+template bool BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjectArenaHeapAlloc, 512>::QEmpty() const;
 
 // @f4 0x1424d5a50  bspathfinding/AStarNode.h:221
 // Returns the sum of the two floats at the start of the object (the second plus the first).

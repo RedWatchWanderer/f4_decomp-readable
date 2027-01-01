@@ -40,7 +40,6 @@
 #include "shared/PointerEntry.h"
 #include "Actor.h"
 #include "NiAVObject.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "fields/ExtraMissingRefIDs.h"
@@ -95,6 +94,7 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -8187,34 +8187,10 @@ ILinkedReferenceFunctor::ILinkedReferenceFunctor()
 }
 
 // @f4 0x1400aa450  bscore/BSTObjectArena.h:526
-namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_Page {
-// Private stand-in (Q5 debt): a two-pointer record.
-struct BSTObjectArena_Iterator {
-    void* pCurrPos;
-    void* pCurrPage;
-};
-
-// Initializes the record from the two arguments and returns it.
-BSTObjectArena_Iterator* BSTObjectArena_Iterator_ctor_NiAVObject_Page(BSTObjectArena_Iterator* self, void* apCurrPos, void* apCurrPage)
-{
-    self->pCurrPos = apCurrPos;
-    self->pCurrPage = apCurrPage;
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_ctor_NiAVObject_Page
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(NiAVObject**, BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400aa460  bscore/BSTObjectArena.h:474
-struct Pair16 {
-    uint64_t pCurrPos;
-    uint64_t pCurrPage;
-};
-
-Pair16* BSTObjectArena_Iterator_ctor_NiAVObject_32(Pair16* self, const Pair16* aRhs)
-{
-    self->pCurrPos = aRhs->pCurrPos;
-    self->pCurrPage = aRhs->pCurrPage;
-    return self;
-}
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator&);
 
 // @f4 0x1400aa480
 namespace ns_ExtraLinkedRefChildren_LinkedRefChild_ctor_ExtraDataList {
@@ -11022,19 +10998,7 @@ bool BSSoundHandle_operator_ne(const BSSoundHandle* left, const BSSoundHandle* a
 }
 
 // @f4 0x1400ad1f0  bscore/BSTObjectArena.h:488
-namespace ns_BSTObjectArena_Iterator_operator_ne_NiAVObject {
-class BSTObjectArena_Iterator {
-public:
-    bool BSTObjectArena_Iterator_operator_ne_NiAVObject(const BSTObjectArena_Iterator* other);
-
-    void* pCurrPos;
-};
-
-bool BSTObjectArena_Iterator::BSTObjectArena_Iterator_operator_ne_NiAVObject(const BSTObjectArena_Iterator* aRhs)
-{
-    return pCurrPos != aRhs->pCurrPos;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_ne_NiAVObject
+template bool BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator::operator!=(const BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Iterator&) const;
 
 // @f4 0x1400ad230  bscore/BSTArray.inl:462
 template float& BSTArray<float, BSTArrayHeapAllocator>::operator[](unsigned int);

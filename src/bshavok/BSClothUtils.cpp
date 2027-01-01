@@ -57,6 +57,7 @@
 #include "enums/BSVisit.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x141daae30  bshavok/BSClothUtils.cpp:2445
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -2305,60 +2306,7 @@ void hkBitFieldImpl_inplaceBitwiseOp_BSClothUtils(hkBitFieldStorage& ret, const 
 }   // namespace ns_hkBitFieldImpl_inplaceBitwiseOp_BSClothUtils
 
 // @f4 0x141db05f0  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_NiAVObject_NiPointer {
-struct Object;
-struct Object2;
-struct Object3;
-struct NiRefObject;
-
-struct Object
-{
-    NiRefObject* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-struct Object3
-{
-    uint8_t pad0[0x38];
-    unsigned int Size; // +0x38
-};
-
-struct NiRefObject
-{
-    virtual void vf0();
-    virtual void DeleteThis();
-    int m_uiRefCount; // +0x8
-};
-
-
-Object2* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
-
-int BSTObjectArena_Add_NiAVObject_NiPointer(Object3* aP0, Object* apArg1)
-{
-    Object2* result = (Object2*)(BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(aP0, apArg1));
-    if (0 != result)
-    {
-        result->m0 = apArg1->m0;
-    }
-    int value5 = aP0->Size - 1;
-    if (apArg1->m0 != 0)
-    {
-        int value2 = aP0->Size - 1;
-        NiRefObject* value3 = apArg1->m0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
-        if (count0 == 0)
-        {
-            value3->DeleteThis();
-            value5 = value2;
-        }
-    }
-    return value5;
-}
-}   // namespace ns_BSTObjectArena_Add_NiAVObject_NiPointer
+template unsigned int BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 32>::Add<NiPointer<NiAVObject>>(NiPointer<NiAVObject>);
 
 // @f4 0x141db06b0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ConstructItems_NiPoint3 {

@@ -60,6 +60,8 @@
 #include "layout/TESObjectARMO_InstanceData.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -2407,26 +2409,7 @@ uint32_t ActorUtils_lambda_cc3b6c6f_operator_call(Functor* self, Form** arEquipp
 }   // namespace ns_ActorUtils_lambda_cc3b6c6f_operator_call
 
 // @f4 0x140ca7f30  bscore/BSTObjectArena.h:207
-namespace ns_BSTObjectArena_Add_ActorValueInfo {
-struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
-
-extern "C" void* BSTObjectArena_Reserve_ActorValueInfo(void* self);
-
-struct Node {
-    void* unk00;
-    float unk08;
-};
-
-extern "C" uint32_t BSTObjectArena_Add_ActorValueInfo(BSTObjectArena* self, void* aP0, float aP1)
-{
-    Node* node = static_cast<Node*>(BSTObjectArena_Reserve_ActorValueInfo(self));
-    if (node != nullptr) {
-        node->unk08 = aP1;
-        node->unk00 = aP0;
-    }
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_ActorValueInfo
+template unsigned int BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Add<ActorValueInfo const&, float>(const ActorValueInfo&, float);
 
 // @f4 0x140ca7f70  bscore/BSCRC32.h:107
 extern "C" {
@@ -3811,35 +3794,7 @@ InitObject* BSTHashMapBase_ctor_BGSDamageType(InitObject* self)
 }   // namespace ns_BSTHashMapBase_ctor_BGSDamageType
 
 // @f4 0x140ca9440  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_ActorValueInfo {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* pHead;
-    void* ppTail;
-    void* field3;
-    void* field4;
-    void* pCurrAddPos;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_ActorValueInfo(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->pHead = nullptr;
-    obj->ppTail = (uint8_t*)apArg1 + 8;
-    obj->pCurrAddPos = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_ActorValueInfo
+template BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140ca9480  bscore/BSTScatterTable.h:1004
 namespace ns_BSTScatterTableBase_ctor_BGSDamageType {
@@ -3935,73 +3890,7 @@ char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arA
 }   // namespace ns_DamageResistanceCollector_ctor
 
 // @f4 0x140ca9780  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_ActorValueInfo {
-typedef uint64_t ArenaSlot[2];
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->pHead = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_ActorValueInfo(BSTObjectArena* arena)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_dtor_ActorValueInfo
+template BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140ca98a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSDamageType {
@@ -4299,78 +4188,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint3
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType
 
 // @f4 0x140ca9db0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_ActorValueInfo {
-typedef uint64_t ArenaSlot[2];
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->pNext = arena->pAvail;
-        arena->pAvail = arena->pHead;
-    }
-    arena->pHead = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_ActorValueInfo(BSTObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    if (abFreeMemory) {
-    while (arena->pAvail) {
-        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_ActorValueInfo
+template void BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140ca9f00  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ActorValueInfo {
@@ -4748,18 +4566,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSDamageType(const BGSDamageType* const&
 }
 
 // @f4 0x140caa4b0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_ActorValueInfo(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
+template const char* BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140caa4c0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_ActorValueInfo {
-void* BSTObjectArena_PageEndT_ActorValueInfo(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
-}   // namespace ns_BSTObjectArena_PageEndT_ActorValueInfo
+template const BSTTuple<ActorValueInfo const&, float>* BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140caa4d0  game/misc/ActorUtils.h:112
 namespace ns_ActorUtils_ArmorRatingVisitorBase_PostProcess {
@@ -4791,21 +4601,7 @@ int32_t BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize(BSTArray_Equipped
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize
 
 // @f4 0x140caa4f0  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_QEmpty_ActorValueInfo {
-class NiAVObject {
-public:
-    bool BSTObjectArena_QEmpty_ActorValueInfo();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_QEmpty_ActorValueInfo()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_QEmpty_ActorValueInfo
+template bool BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x140caa500  shared/ai/ActorValue.h:323
 namespace ns_ActorValue_QIGNORE_PLAYER_WHILE_FRENZIED {
@@ -4881,99 +4677,10 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSDamageType()
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSDamageType
 
 // @f4 0x140caa660  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo {
-struct Node
-{
-    uint8_t unknown000[0x200];
-    Node* pNext;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    void* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_ActorValueInfo(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node* node = object->pHead;
-    Node* next = node->pNext;
-    if (node == object->pCurr)
-    {
-        object->ppTail = &object->pHead;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->pHead = next;
-    }
-    else
-    {
-        node->pNext = object->pAvail;
-        Node* previousHead = object->pHead;
-        object->pHead = next;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo
+template void BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140caa6e0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_ActorValueInfo {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x200];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_Reserve_ActorValueInfo(BSTObjectArena* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x200) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x10;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_ActorValueInfo
+template void* BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140caa770  bscore/BSTArray.inl:451
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize {

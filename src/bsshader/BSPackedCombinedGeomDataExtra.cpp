@@ -37,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -3090,40 +3091,8 @@ namespace BSGraphics { class TriShape; }
 template BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142849460  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_Builder {
-struct Page
-{
-    unsigned char cBuffer[0x2000];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x2000 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position* BSTObjectArena_Begin_Builder(Position* result) const;
-
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position* BSTObjectArena::BSTObjectArena_Begin_Builder(Position* result) const
-{
-    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_Begin_Builder
+namespace ns_BSTObjectArena_Begin_Builder { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template BSTObjectArena<ns_BSTObjectArena_Begin_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Iterator BSTObjectArena<ns_BSTObjectArena_Begin_Builder::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Begin() const;
 
 // @f4 0x142849550  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_GeomData {
@@ -3245,40 +3214,8 @@ namespace BSGraphics { class TriShape; }
 template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::SetAtImpl(BSGraphics::TriShape* const&, const unsigned int&);
 
 // @f4 0x14284a2e0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB {
-struct Page
-{
-    unsigned char cBuffer[0x2000];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x2000 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position* BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const;
-
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position* BSTObjectArena::BSTObjectArena_begin_BSStaticTriShapeDB(Position* result) const
-{
-    *result = pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB
+namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB { struct DataListElem; }   // BSStaticTriShapeDB::Builder::DataListElem
+template BSTObjectArena<ns_BSTObjectArena_begin_BSStaticTriShapeDB::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::Iterator BSTObjectArena<ns_BSTObjectArena_begin_BSStaticTriShapeDB::DataListElem*, BSTObjectArenaHeapAlloc, 1024>::begin() const;
 
 // @f4 0x142b4bf50  bsshader/BSPackedCombinedGeomDataExtra.cpp:37
 namespace ns_init_BSPackedCombinedGeomDataExtra_TagS {

@@ -122,6 +122,8 @@
 #include "layout/NiPointer_QueuedFile.h"
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
+#include "types/SubGraphData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400b7040  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExtraDataObjects_lambda_3917b636_operator_call {
@@ -16639,68 +16641,4 @@ namespace ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds { class Sound
 template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableHeapAllocator_Allocate_ExtraAnimSounds::SoundData, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400d8a00  bscore/BSTObjectArena.h:554
-// Two-pointer value handed back by the cursor walk below.
-struct PointerPair {
-    void* pCurrPos;
-    void* pCurrPage;
-
-    PointerPair() {}
-    PointerPair(const PointerPair& other)
-    {
-        pCurrPos = other.pCurrPos;
-        pCurrPage = other.pCurrPage;
-    }
-};
-
-// Cursor storage: seven pointer slots, of which the walk reads the four at
-// 0x08, 0x18, 0x28 and 0x30.
-struct UnkCursor {
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    void* pCurrAddPos;
-    void* pCurrHeadPos;
-};
-
-// The two markers are equal, so the walk stays on the current block: report
-// the block's position, or the link stored at the end of the block when the
-// position has reached it.
-static PointerPair AtEnd(UnkCursor* cursor)
-{
-    PointerPair pair;
-    void* position = cursor->pCurrAddPos;
-
-    if (cursor->pCurr) {
-        char* blockEnd = (char*)cursor->pCurr + 0xe00;
-        if (position >= blockEnd) {
-            void* link = *(void**)blockEnd;
-            if (link)
-                position = link;
-        }
-    }
-    pair.pCurrPos = position;
-    pair.pCurrPage = 0;
-    return pair;
-}
-
-// The two markers differ, so the walk reports the element marker together
-// with the pointer the cursor holds at 0x08; a null element yields a null
-// position.
-static PointerPair AtElement(UnkCursor* cursor)
-{
-    PointerPair pair;
-    void* element = cursor->pHead;
-
-    pair.pCurrPage = element;
-    pair.pCurrPos = element ? cursor->pCurrHeadPos : 0;
-    return pair;
-}
-
-// Writes the current cursor position to out and returns out.
-PointerPair* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_Begin(UnkCursor* cursor, PointerPair* out)
-{
-    *out = (cursor->pCurrHeadPos == cursor->pCurrAddPos) ? AtEnd(cursor) : AtElement(cursor);
-    return out;
-}
+template BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>::Begin() const;

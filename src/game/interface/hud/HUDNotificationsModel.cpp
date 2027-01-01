@@ -14,7 +14,6 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSTValueEventSourceSingleton.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/BSTValueState.h"
@@ -46,6 +45,8 @@
 #include "layout/BSTOptional_XPChangeData.h"
 #include "layout/HUDNotificationEvent.h"
 #include "BSTArray.inl"
+#include "types/ExperienceModelData.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct HUDNotificationEvent;
@@ -56,6 +57,13 @@ class HUDExperienceUpdateEvent;
 
 // @f4 0x140a64d70  game/interface/hud/HUDNotificationsModel.cpp:84
 namespace ns_HUDNotificationsModel_ctor {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
 struct HUDModeEvent;
@@ -713,6 +721,13 @@ bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& arData
 
 // @f4 0x140a66ab0  game/interface/hud/HUDNotificationsModel.cpp:600
 namespace ns_HUDNotificationsModel_OnExperienceRollupComplete {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 struct XPChangeData {
     XPChangeData(unsigned level, float previousExperience, float experienceDelta, bool syncWithNotification);
 
@@ -6902,85 +6917,7 @@ void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEven
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_dtor
 
 // @f4 0x140a6d020  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor {
-// Block allocator release (MemoryManager free of one block).
-void BSTObjectArenaHeapAlloc_Deallocate(void* allocator, void* block);
-
-// One queued entry: 0x28 bytes, contents not touched here.
-struct QueueEntry
-{
-    void* data[5];
-};
-
-// Entries live in fixed blocks of 32, chained through 'next'.
-struct BSTObjectArena_Page
-{
-    QueueEntry cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-// src: reasoned name (FIFO of fixed-size blocks; Clear pops every entry,
-// then frees the remaining used and spare blocks)
-class BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32
-{
-public:
-    void Clear();
-
-private:
-    void ReleaseHead(BSTObjectArena_Page* block, BSTObjectArena_Page* next)
-    {
-        if (block == pCurr)
-        {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        }
-        else
-        {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaHeapAlloc_Deallocate(this, block);
-        pHead = next;
-    }
-
-    BSTObjectArena_Page* pHead;        // 00
-    BSTObjectArena_Page** ppTail;   // 08
-    BSTObjectArena_Page* pCurr;        // 10
-    BSTObjectArena_Page* pAvail; // 18
-    QueueEntry* pCurrAddPos;    // 20
-    QueueEntry* pCurrHeadPos;     // 28
-    uint32_t Size;          // 30
-};
-
-void BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32::Clear()
-{
-    while (Size)
-    {
-        BSTObjectArena_Page* block = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= block->cBuffer + 32)
-        {
-            ReleaseHead(block, block->pNext);
-        }
-        --Size;
-    }
-    while (pHead)
-    {
-        ReleaseHead(pHead, pHead->pNext);
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    while (pAvail)
-    {
-        BSTObjectArena_Page* next = pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
-        pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor
+template BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140a6d120  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDNotificationDisplayData_dtor {
@@ -9540,74 +9477,7 @@ void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear(BSTArray_nsHU
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a700f0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Clear {
-struct QueueElem {
-    uint64_t payload[5];
-};
-
-struct BSTObjectArena_Page {
-    QueueElem cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    QueueElem* pCurrAddPos;
-    QueueElem* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* queue, BSTObjectArena_Page* page);
-
-inline void BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory) {
-    while (q->Size != 0) {
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 32) {
-            q->ReleaseHeadPage(abFreeMemory);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(abFreeMemory);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    if (abFreeMemory) {
-        while (q->pAvail != 0) {
-            BSTObjectArena_Page* pnext = q->pAvail->pNext;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Clear
+template void BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::Clear(bool);
 
 // @f4 0x140a70220  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_ClearFront {

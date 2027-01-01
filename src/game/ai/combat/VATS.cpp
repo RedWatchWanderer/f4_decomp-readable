@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -40,7 +41,6 @@
 #include "NiAVObject.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "shared/FindTriangleForLocationFilter.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/ArrayEqualFunctor.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTEventSource.h"
@@ -88,6 +88,7 @@
 #include "layout/VATS.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTObjectArena.h"
 
 namespace VATSEvents { struct ModeChange; }
 
@@ -6573,19 +6574,7 @@ uint32_t VATSCommandPtrArray::Add(const VATSCommandPtr& aValue)
 }   // namespace ns_BSTArray_Add_VATS_2
 
 // @f4 0x140feba00  bscore/BSTObjectArena.h:176
-void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
-
-int BSTObjectArena_Add_VATS(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc* apArg1, layout::BSPointerHandle_TESObjectREFR* arElem)
-{
-    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, arElem);
-    if (result != 0)
-    {
-        *(int*)result = arElem->iBits;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
+template unsigned int BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Add(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x140feba30  bscore/BSTArray.inl:731
 namespace VATSEvents { struct ModeChange; }

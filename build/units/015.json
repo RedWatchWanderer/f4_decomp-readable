@@ -209257,7 +209257,7 @@
 },
 {
 "address":"0x14001ed30",
-"symbol":"?BSTObjectArena_ctor_BSNavmesh@ns_BSTObjectArena_ctor_BSNavmesh@@YAPEAUBSTObjectArena@1@PEAU21@@Z",
+"symbol":"??0?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ",
 "size":55
 },
 {
@@ -209852,7 +209852,7 @@
 },
 {
 "address":"0x1400224a0",
-"symbol":"?BSTObjectArena_Begin_BSNavmesh@BSTObjectArena@ns_BSTObjectArena_Begin_BSNavmesh@@QEBA?AUPosition@@XZ",
+"symbol":"?Begin@?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEBA?AUIterator@1@XZ",
 "size":108
 },
 {
@@ -209987,7 +209987,7 @@
 },
 {
 "address":"0x140022e00",
-"symbol":"?BSTObjectArena_End_BSNavmesh@BSTObjectArena@ns_BSTObjectArena_End_BSNavmesh@@QEBA?AUPosition@@XZ",
+"symbol":"?End@?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEBA?AUIterator@1@XZ",
 "size":49
 },
 {
@@ -210302,12 +210302,12 @@
 },
 {
 "address":"0x1400248a0",
-"symbol":"?BSTObjectArena_PageEnd_BSNavmesh@Owner@ns_BSTObjectArena_PageEnd_BSNavmesh@@QEAAPEAXXZ",
+"symbol":"?PageEnd@?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@CAPEBDPEBUPage@1@@Z",
 "size":8
 },
 {
 "address":"0x1400248b0",
-"symbol":"?BSTObjectArena_PageEndT_BSNavmesh@Owner@ns_BSTObjectArena_PageEndT_BSNavmesh@@QEAAPEAXXZ",
+"symbol":"?PageEndT@?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@CAPEBV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@PEBUPage@1@@Z",
 "size":8
 },
 {
@@ -210597,7 +210597,7 @@
 },
 {
 "address":"0x140025c40",
-"symbol":"?BSTObjectArena_RemoveHeadPage_BSNavmesh@ns_BSTObjectArena_RemoveHeadPage_BSNavmesh@@YAXPEAUNodeQueue@@_N@Z",
+"symbol":"?RemoveHeadPage@?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAX_N@Z",
 "size":113
 },
 {
@@ -210752,7 +210752,7 @@
 },
 {
 "address":"0x140026fe0",
-"symbol":"?BSTObjectArena_begin_BSNavmesh@BSTObjectArena@ns_BSTObjectArena_begin_BSNavmesh@@QEBA?AUPosition@@XZ",
+"symbol":"?begin@?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEBA?AUIterator@1@XZ",
 "size":108
 }
 ],
@@ -210760,6 +210760,7 @@
 "??$Find@UWaypointRecord@BGSProcedureRangeExecState@ns_BGSProcedureRangeExecState_AddInvalidWaypoint@@U?$ArrayEqualFunctor@UWaypointRecord@BGSProcedureRangeExecState@ns_BGSProcedureRangeExecState_AddInvalidWaypoint@@U123@@3@VBSTArrayHeapAllocator@@U123@@ns_BGSProcedureRangeExecState_AddInvalidWaypoint@@YAIAEBV?$BSTArray@UWaypointRecord@BGSProcedureRangeExecState@ns_BGSProcedureRangeExecState_AddInvalidWaypoint@@VBSTArrayHeapAllocator@@@0@AEBUWaypointRecord@BGSProcedureRangeExecState@0@IAEBU?$ArrayEqualFunctor@UWaypointRecord@BGSProcedureRangeExecState@ns_BGSProcedureRangeExecState_AddInvalidWaypoint@@U123@@0@@Z":"0x14001cf90",
 "??0BSTArrayBase@@QEAA@XZ":"0x141b10d00",
 "??0BSTArrayHeapAllocator@@QEAA@XZ":"0x141b10fd0",
+"??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??0FindTriangleForLocationTraversableFilter@ns_BGSProcedureRangeExecState_InitLoadGame@@QEAA@EMM@Z":"0x14248c5c0",
 "??1BSPathingLocation@ns_BGSProcedureRangeExecState_dtor@@QEAA@XZ":"0x1424891c0",
 "??1BSPathingSolution@ns_BGSProcedureRangeExecState_InitLoadGame@@QEAA@XZ":"0x14249c4f0",
@@ -211009,12 +211010,10 @@
 "?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTBTreePolicy_DeleteNode_Setting@@YAXPEAX@Z":"0x141b137e0",
 "?BSTObjectArenaHeapAlloc_Deallocate@ns_BSTBTreePolicy_dtor_Setting@@YAXPEAUBSTBTreePolicy@1@PEAX@Z":"0x141b137e0",
 "?BSTObjectArenaScrapAllocBase_ctor@ns_BSTObjectArenaScrapAlloc_ctor@@YAXPEAX@Z":"0x141b13830",
-"?BSTObjectArenaScrapAllocBase_ctor@ns_BSTObjectArena_ctor_BSNavmesh@@YAXPEAUBSTObjectArena@1@@Z":"0x141b13830",
 "?BSTObjectArenaScrapAllocBase_dtor@ns_BSTObjectArenaScrapAlloc_dtor@@YAXXZ":"0x141b13890",
 "?BSTObjectArenaScrapAllocBase_dtor@ns_BSTObjectArena_dtor_BSNavmesh@@YAXPEAVBSTObjectArena@1@@Z":"0x141b13890",
 "?BSTObjectArenaScrapAlloc_Deallocate@BlockDeque@@QEAAXPEAUDequeBlock@@@Z":"0x141b138c0",
 "?BSTObjectArenaScrapAlloc_Deallocate@BlockDeque@ns_BSTObjectArena_Clear_BSNavmesh@@QEAAXPEAUDequeBlock@2@@Z":"0x141b138c0",
-"?BSTObjectArenaScrapAlloc_Deallocate@ns_BSTObjectArena_RemoveHeadPage_BSNavmesh@@YAXPEAUNodeQueue@@PEAUQueueNode@@@Z":"0x141b138c0",
 "?BSTObjectArenaScrapAlloc_Deallocate@ns_BSTObjectArena_dtor_BSNavmesh@@YAXPEAVBSTObjectArena@1@PEAPEAX@Z":"0x141b138c0",
 "?BSTScatterTableBase_GetAtImpl_RangeFollowerInfo@ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo@@YAXPEAXAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAPEAVRangeFollowerInfo@@@Z":"0x1400230e0",
 "?BSTScatterTableBase_GetAtImpl_RangeLeaderInfo@ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeLeaderInfo@@YAXPEAXAEBV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAPEAVRangeLeaderInfo@@@Z":"0x140023190",
@@ -211064,6 +211063,7 @@
 "?ComputeTriangleZForLocation@BSNavmesh@ns_BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor@@QEAA_NGAEAVNiPoint3@@AEAM@Z":"0x1424b3360",
 "?CopyTo@ActionInput@ns_BGSActionData_CopyTo@@IEBAXAEAV12@@Z":"0x14016a9e0",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@BSTObjectArenaScrapAlloc@@QEBAXPEAX@Z":"0x141b138c0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Deallocate@MemoryManager@ns_NiPointer_NiAVObject_vector_deleting_dtor@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?DefaultRotationSpeedMultS_BGSProcedureRange@ns_BGSProcedureRange_ProcessLow@@3MA":"0x1436cc2c8",

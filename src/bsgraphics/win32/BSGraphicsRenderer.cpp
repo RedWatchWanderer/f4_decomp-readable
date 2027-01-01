@@ -40,7 +40,6 @@
 #include "BSNonReentrantSpinLock.h"
 #include "shared/BSEventFlag.h"
 #include "shared/BSTAtomicValue.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/VirtualObject.h"
 #include "shared/Texture.h"
 #include "shared/NiColorA.h"
@@ -63,6 +62,7 @@
 #include "layout/BSGraphics_Texture.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141d097b0  bsgraphics/win32/BSGraphicsRenderer.cpp:4431
 namespace ns_BSGraphics_WaitBufferUntilReady_bool {
@@ -626,6 +626,13 @@ void BSGraphics_Renderer_ClearResources()
 
 // @f4 0x141d0a380  bsgraphics/win32/BSGraphicsRenderer.cpp:2315
 namespace ns_BSGraphics_Renderer_Shutdown {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* window);
 extern "C" __declspec(dllimport) int __stdcall UnregisterClassA(const char* className, void* instance);
 
@@ -6708,6 +6715,13 @@ void BSGraphics::Renderer::PSSetStructuredBufferSR(unsigned int auiSlot, Structu
 
 // @f4 0x141d0e370  bsgraphics/win32/BSGraphicsRenderer.cpp:4836
 namespace ns_BSGraphics_Renderer_MarkStructuredBufferForReadBack {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 class BSEventFlag
 {
 public:
@@ -21411,73 +21425,8 @@ extern "C" com_error* com_error_ctor(com_error* self, uint32_t hr, void* perrinf
 }   // namespace ns_com_error_ctor
 
 // @f4 0x141d1d9f0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_BSGraphics {
-struct Slot {
-    uint64_t f0;
-};
-
-struct BSTObjectArena_Page {
-    Slot cBuffer[128];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    Slot* pCurrAddPos;
-    Slot* pCurrHeadPos;
-    uint32_t Size;
-
-    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_Page* blk);
-    void BSTObjectArena_dtor_BSGraphics();
-};
-
-// src: reasoned name (BlockQueue destructor)
-void BSTObjectArena::BSTObjectArena_dtor_BSGraphics() {
-    while (Size != 0) {
-        ++pCurrHeadPos;
-        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
-        if (pCurrHeadPos >= end) {
-            BSTObjectArena_Page* next = *reinterpret_cast<BSTObjectArena_Page**>(end);
-            if (pHead == pCurr) {
-                pCurrAddPos = 0;
-                pCurrHeadPos = 0;
-                ppTail = &pHead;
-                pCurr = 0;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            BSTObjectArenaHeapAlloc_Deallocate(pHead);
-            pHead = next;
-        }
-        --Size;
-    }
-    while (pHead) {
-        BSTObjectArena_Page* next = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaHeapAlloc_Deallocate(pHead);
-        pHead = next;
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    while (pAvail) {
-        BSTObjectArena_Page* next = pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
-        pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_dtor_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::~BSTObjectArena();
 
 // @f4 0x141d1db00  bscore/BSTScatterTable.h:1024
 struct ID3D11InputLayout;
@@ -21530,34 +21479,12 @@ unsigned __int64 BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint64(unsig
 }   // namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_operator_shr_uint64
 
 // @f4 0x141d1dd30  bscore/BSTObjectArena.h:485
-namespace ns_BSTObjectArena_Iterator_operator_eq_BSGraphics {
-class BSTObjectArena_Iterator {
-public:
-    bool BSTObjectArena_Iterator_operator_eq_BSGraphics(const BSTObjectArena_Iterator* other);
-
-    void* pCurrPos;
-};
-
-bool BSTObjectArena_Iterator::BSTObjectArena_Iterator_operator_eq_BSGraphics(const BSTObjectArena_Iterator* aRhs)
-{
-    return pCurrPos == aRhs->pCurrPos;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_eq_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template bool BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator::operator==(const BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator&) const;
 
 // @f4 0x141d1dd40  bscore/BSTObjectArena.h:488
-namespace ns_BSTObjectArena_Iterator_operator_ne_BSGraphics {
-class BSTObjectArena_Iterator {
-public:
-    bool BSTObjectArena_Iterator_operator_ne_BSGraphics(const BSTObjectArena_Iterator* other);
-
-    void* pCurrPos;
-};
-
-bool BSTObjectArena_Iterator::BSTObjectArena_Iterator_operator_ne_BSGraphics(const BSTObjectArena_Iterator* aRhs)
-{
-    return pCurrPos != aRhs->pCurrPos;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_ne_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template bool BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator::operator!=(const BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator&) const;
 
 // @f4 0x141d1dd50  bscore/BSTArray.inl:471
 namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_operator_index {
@@ -21577,33 +21504,12 @@ uint64_t* BSTArray_BSGraphics_TriShape_ptr_BSScrapArrayAllocator::BSTArray_BSGra
 }   // namespace ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_operator_index
 
 // @f4 0x141d1dd60  bscore/BSTObjectArena.h:517
-namespace ns_BSTObjectArena_Iterator_operator_mul_BSGraphics {
-struct Object
-{
-    uint64_t pCurrPos; // 0x00
-};
-
-// Returns the 64-bit field at offset 0x0.
-uint64_t BSTObjectArena_Iterator_operator_mul_BSGraphics(const Object* object)
-{
-    return object->pCurrPos;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template BSGraphics::StructuredBuffer*& BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator::operator*();
 
 // @f4 0x141d1dd70  bscore/BSTObjectArena.h:491
-// src: REASONED advances the iterator and follows the next chunk when the current one ends.
-uintptr_t* AdvanceChunkIteratorBy8ToBoundary400(uintptr_t* fields) {
-    const uintptr_t chunk = fields[1];
-    fields[0] += 0x8;
-    const uintptr_t end = chunk + 0x400;
-    if (fields[0] >= end) {
-        fields[1] = *reinterpret_cast<const uintptr_t*>(end);
-        if (fields[1]) {
-            fields[0] = fields[1];
-        }
-    }
-    return fields;
-}
+namespace BSGraphics { class StructuredBuffer; }
+template BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator& BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator::operator++();
 
 // @f4 0x141d1dda0  bsgraphics/win32/BSGraphicsRenderer.cpp:118
 class Arg2;
@@ -21807,23 +21713,8 @@ _com_error* _com_error::com_error_scalar_deleting_dtor(uint32_t deletionFlags)
 }   // namespace ns_com_error_scalar_deleting_dtor
 
 // @f4 0x141d1e070  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_Add_BSGraphics {
-struct BSTObjectArena { char pad00[0x30]; unsigned int Size; };   // the members used here
-
-void* BSTObjectArena_Reserve_BSGraphics(void*, void*);
-
-int BSTObjectArena_Add_BSGraphics(BSTObjectArena* apArg1, void* arElem)
-{
-    void* result = BSTObjectArena_Reserve_BSGraphics(apArg1, arElem);
-    if (result != 0)
-    {
-        *(void**)result = *(void**)arElem;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
-}   // namespace ns_BSTObjectArena_Add_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template unsigned int BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Add(BSGraphics::StructuredBuffer* const&);
 
 // @f4 0x141d1e0a0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add {
@@ -22932,39 +22823,8 @@ extern "C" void* BSCreateWindow(
 }   // namespace ns_BSCreateWindow
 
 // @f4 0x141d1eb40  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BSGraphics {
-struct Page
-{
-    unsigned char cBuffer[0x400];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x400 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position BSTObjectArena_Begin_BSGraphics() const;
-
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_Begin_BSGraphics() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_Begin_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Begin() const;
 
 // @f4 0x141d1ebb0  bsgraphics/win32/BSGraphicsRenderer.cpp:348
 // Does nothing (an empty override or callback).
@@ -22984,70 +22844,8 @@ void BSGraphics_RendererShadowState_Clean(layout::BSGraphics_RendererShadowState
 }
 
 // @f4 0x141d1ebd0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_BSGraphics {
-struct BSTObjectArena_Page {
-    uint64_t cBuffer[128];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    uint64_t* pCurrAddPos;
-    uint64_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, BSTObjectArena_Page* page);
-
-inline void BSTObjectArena::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(BSTObjectArena* q, bool abFreeMemory) {
-    while (q->Size != 0) {
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 128) {
-            q->ReleaseHeadPage(abFreeMemory);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(abFreeMemory);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    if (abFreeMemory) {
-        while (q->pAvail != 0) {
-            BSTObjectArena_Page* pnext = q->pAvail->pNext;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template void BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Clear(bool);
 
 // @f4 0x141d1ed30  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_unsigned_int_256_0_Clear {
@@ -24690,16 +24488,12 @@ struct ID3D11InputLayout;
 template void BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableKernel::NoOpFunctor(const unsigned __int64&, ID3D11InputLayout* const&);
 
 // @f4 0x141d20490  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_BSGraphics(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x400);
-}
+namespace BSGraphics { class StructuredBuffer; }
+template const char* BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::PageEnd(const BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Page*);
 
 // @f4 0x141d204a0  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_PageEndT_BSGraphics(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x400);
-}
+namespace BSGraphics { class StructuredBuffer; }
+template BSGraphics::StructuredBuffer* const* BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::PageEndT(const BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Page*);
 
 // @f4 0x141d204b0  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_4_2 {
@@ -24794,26 +24588,8 @@ BSDynamicTriShape* BSDynamicTriShape::QDynamicDrawData() { return (BSDynamicTriS
 }   // namespace ns_BSDynamicTriShape_QDynamicDrawData
 
 // @f4 0x141d20520  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_QEmpty_BSGraphics {
-// BSTObjectArena_QEmpty_BSGraphics: whether the 32-bit value at +0x30 is zero.
-// src: reasoned (name unknown)
-struct BSTObjectArena {
-    uint64_t pHead;  // 00
-    uint64_t ppTail;  // 08
-    uint64_t pCurr;  // 10
-    uint64_t pAvail;  // 18
-    uint64_t pCurrAddPos;  // 20
-    uint64_t pCurrHeadPos;  // 28
-    uint32_t Size;  // 30
-
-    bool BSTObjectArena_QEmpty_BSGraphics();
-};
-
-bool BSTObjectArena::BSTObjectArena_QEmpty_BSGraphics()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_QEmpty_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template bool BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::QEmpty() const;
 
 // @f4 0x141d20530  bscore/BSTScatterTable.h:1615
 struct ID3D11InputLayout;
@@ -25006,109 +24782,12 @@ struct ID3D11InputLayout;
 template void BSTDefaultScatterTable<unsigned __int64, ID3D11InputLayout*>::TableBase::Rehash();
 
 // @f4 0x141d20a40  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSGraphics {
-struct Page { char pad00[0x400]; Page* pNext; };   // the members used here
-struct BSTObjectArena   // the members used here
-{
-    Page* pHead;   // 0x00
-    Page** ppTail;   // 0x08
-    Page* pCurr;   // 0x10
-    Page* pAvail;   // 0x18
-    char* pCurrAddPos;   // 0x20
-    char* pCurrHeadPos;   // 0x28
-};
-
-uint64_t BSTObjectArenaHeapAlloc_Deallocate(uint64_t, void*);
-
-uint64_t BSTObjectArena_RemoveHeadPage_BSGraphics(BSTObjectArena* self, uint64_t abFreeMemory)
-{
-    uint64_t result;
-    Page* value131 = self->pHead;
-    Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
-        self->ppTail = reinterpret_cast<Page**>(self);
-        self->pCurrAddPos = nullptr;
-        self->pCurrHeadPos = nullptr;
-        self->pCurr = nullptr;
-    } else {
-        self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
-    }
-    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
-        const uint64_t callResult631 = BSTObjectArenaHeapAlloc_Deallocate(reinterpret_cast<uint64_t>(self), value131);
-        self->pHead = pnext;
-        result = callResult631;
-    } else {
-        Page* value821 = self->pAvail;
-        value131->pNext = value821;
-        Page* value931 = self->pHead;
-        self->pHead = pnext;
-        self->pAvail = value931;
-        result = reinterpret_cast<uint64_t>(value931);
-    }
-    return result;
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template void BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::RemoveHeadPage(bool);
 
 // @f4 0x141d20ac0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSGraphics {
-struct BSTObjectArena;
-
-extern "C" void* BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena* pool, unsigned int size);
-
-struct Block
-{
-    unsigned char data[0x400];
-    Block* next;
-};
-
-struct BSTObjectArena
-{
-    unsigned char pad_0[0x8];
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    unsigned char* pCurrAddPos;
-    Block* pCurrHeadPos;
-    unsigned int Size;
-};
-
-// src: reasoned name
-void* PoolAlloc(BSTObjectArena* pool)
-{
-    Block* block = pool->pCurr;
-    if (block == 0 || pool->pCurrAddPos == block->data + 0x400)
-    {
-        Block* fresh = pool->pAvail;
-        if (fresh != 0)
-        {
-            pool->pAvail = fresh->next;
-        }
-        else
-        {
-            fresh = (Block*)BSTObjectArenaHeapAlloc_Allocate(pool, 0x408);
-        }
-        if (fresh != 0)
-        {
-            Block** link = &fresh->next;
-            *link = 0;
-            Block** oldTail = pool->ppTail;
-            *oldTail = fresh;
-            pool->ppTail = link;
-        }
-        pool->pCurr = fresh;
-        pool->pCurrAddPos = fresh->data;
-        if (pool->pCurrHeadPos == 0)
-        {
-            pool->pCurrHeadPos = fresh;
-        }
-    }
-    unsigned char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template void* BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Reserve();
 
 // @f4 0x141d20b50  bsgraphics/win32/directxtex/directxtex.inl:214
 namespace ns_DirectX_SaveToDDSFile_BSGraphicsRenderer {
@@ -25334,39 +25013,8 @@ bool BSCriticalSection_TryLock(CRITICAL_SECTION* section)
 }
 
 // @f4 0x141d21160  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSGraphics {
-struct Page
-{
-    unsigned char cBuffer[0x400];
-    Page* pNext;
-};
-
-class BSTObjectArena
-{
-public:
-    unsigned char* StartPosition() const
-    {
-        unsigned char* where = pCurrAddPos;
-        if (pCurr && where >= pCurr->cBuffer + 0x400 && pCurr->pNext)
-            where = pCurr->pNext->cBuffer;
-        return where;
-    }
-
-    Position BSTObjectArena_begin_BSGraphics() const;
-
-    void* pHead;
-    uint8_t unknown008[0x8];
-    Page* pCurr;
-    uint8_t unknown018[0x8];
-    unsigned char* pCurrAddPos;
-    unsigned char* pCurrHeadPos;
-};
-
-Position BSTObjectArena::BSTObjectArena_begin_BSGraphics() const
-{
-    return pCurrHeadPos == pCurrAddPos ? Position(StartPosition(), 0) : Position(pHead ? pCurrHeadPos : 0, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_BSGraphics
+namespace BSGraphics { class StructuredBuffer; }
+template BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::Iterator BSTObjectArena<BSGraphics::StructuredBuffer*, BSTObjectArenaHeapAlloc, 128>::begin() const;
 
 // @f4 0x142af5b00  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSGraphicsRenderer {

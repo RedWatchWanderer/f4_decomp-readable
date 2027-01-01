@@ -49,6 +49,7 @@
 #include "MemoryManager.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5977,17 +5978,7 @@ template unsigned int BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::Add(bh
 
 // @f4 0x141d93ea0  bscore/BSTObjectArena.h:185
 extern uint64_t BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve(void);
-
-int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_t *amValue)
-{
-  uint64_t *value1;
-
-  value1 = (uint64_t *)BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve();
-  if (value1 != (uint64_t *)0x0) {
-    *value1 = *amValue;
-  }
-  return *(int *)(self + 0x38) + -1;
-}
+template unsigned int BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::Add(const hknpBody*&&);
 
 // @f4 0x141d949a0  bscore/BSTArray.inl:731
 template unsigned int BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::AddUninitialized();
@@ -6559,20 +6550,7 @@ unsigned int BSTHashMapBase_QSize_MaterialData(const Record* record)
 }   // namespace ns_BSTHashMapBase_QSize_MaterialData
 
 // @f4 0x141d950a0  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize {
-// src: PC_PDB_2019 0x141d950a0
-struct BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t pad0[0x38];   // 0x00
-    int Size;                // 0x38
-    int get() const;
-};
-
-int BSTObjectArena_hknpBody_ptr_BSTObjectArenaScrapAlloc_32::get() const
-{
-    return Size;
-}
-}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_QSize
+template unsigned int BSTObjectArena<hknpBody const*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x141d950b0  bscore/bstscrapset.h:78
 namespace ns_BSTScrapSet_unsigned_int_QSize {

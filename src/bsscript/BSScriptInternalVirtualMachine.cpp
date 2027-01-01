@@ -40,6 +40,7 @@
 #include "BSTHashMap.h"
 #include "BSTScrapHashMap.h"
 #include "BSTSet.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14275a040  bsscript/BSScriptInternalVirtualMachine.h:126
 namespace ns_BSScript_Internal_AttachedScript_ctor_BSTSmartPointer {
@@ -8022,19 +8023,7 @@ uint32_t BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add(Obj* self, void* a
 }   // namespace ns_BSTArray_BSScript_Variable_BSTArrayHeapAllocator_Add_BSScriptInternalVirtualMachine
 
 // @f4 0x142761e40  bscore/BSTObjectArena.h:185
-void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(void*, void*);
-
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Add_BSScriptInternalVirtualMachine(layout::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc* apArg1, void* amValue)
-{
-    void* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg1, amValue);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)amValue;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
+template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlloc, 32>::Add(unsigned int&&);
 
 // @f4 0x142761e70  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_FunctionMessage {

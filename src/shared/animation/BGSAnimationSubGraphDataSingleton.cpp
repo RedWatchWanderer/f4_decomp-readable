@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSAnimationSubGraphDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -37,6 +38,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 
@@ -3468,18 +3470,7 @@ void* BSTArrayIterator_RaceSubGraphData_operator_mul(FirstPointer* self)
 }
 
 // @f4 0x140035440  bscore/BSTObjectArena.h:517
-namespace ns_BSTObjectArena_Iterator_operator_mul_BSFixedString_32 {
-// A pointer at offset 0 (distinct from the FirstPointer type already in this unit).
-struct BSTObjectArena_Iterator
-{
-    void* pCurrPos;   // 00
-};
-
-void* BSTObjectArena_Iterator_operator_mul_BSFixedString_32(BSTObjectArena_Iterator* self)
-{
-    return self->pCurrPos;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_mul_BSFixedString_32
+template BSFixedString& BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 
 // @f4 0x140035450  bscore/BSTArray.inl:1627
 // Iterator over an array of 8-byte entries: the first member is the current position.
@@ -3537,27 +3528,7 @@ Object* BSTArrayIterator_RaceSubGraphData_operator_inc(Object* apThis)
 }   // namespace ns_BSTArrayIterator_RaceSubGraphData_operator_inc
 
 // @f4 0x1400354a0  bscore/BSTObjectArena.h:491
-namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32 {
-struct Page { char pad00[0x100]; Page* pNext; };   // the members used here
-struct Iterator { BSFixedString* pCurrPos; Page* pCurrPage; };   // the members used here
-
-Iterator* BSTObjectArena_Iterator_operator_inc_BSFixedString_32(Iterator* self)
-{
-    Page* value1 = self->pCurrPage;
-    self->pCurrPos = reinterpret_cast<BSFixedString*>(reinterpret_cast<uint64_t>(self->pCurrPos) + 8);
-    BSFixedString* value3 = self->pCurrPos;
-    if (reinterpret_cast<uint64_t>(value3) < (reinterpret_cast<uint64_t>(value1) + 0x100)) {
-        return self;
-    }
-    Page* value4 = value1->pNext;
-    self->pCurrPage = value4;
-    if (value4 == 0) {
-        return self;
-    }
-    self->pCurrPos = reinterpret_cast<BSFixedString*>(value4);
-    return self;
-}
-}   // namespace ns_BSTObjectArena_Iterator_operator_inc_BSFixedString_32
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator& BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 
 // @f4 0x1400354d0  bscore/bstarrayalg.h:184
 struct Self {
@@ -3787,16 +3758,7 @@ uint32_t BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDa
 }   // namespace ns_BSTArray_BSFixedString_BSScrapArrayAllocator_Add_BGSAnimationSubGraphDataSingleton
 
 // @f4 0x1400357a0  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add {
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 { char pad[0x38]; uint32_t Size; };
-extern "C" void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* self);
-extern "C" void BSFixedString_ctor_2(void* p, void* arg);
-uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* self, void* arElem) {
-    void* p = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(self);
-    if (p) BSFixedString_ctor_2(p, arElem);
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Add(const BSFixedString&);
 
 // @f4 0x140035890  bscore/BSTArray.inl:731
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_AddUninitialized {
@@ -3842,35 +3804,7 @@ template unsigned int BSTArray<ns_BSTArray_RaceSubGraphData_BSTArrayHeapAllocato
 template BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140035a20  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140035aa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_8_Clear {
@@ -4184,28 +4118,10 @@ template void BSTArray<SubGraphData, BSTArrayHeapAllocator>::MoveItems(unsigned 
 template void BSTDefaultScatterTable<unsigned int, unsigned int>::TableKernel::NoOpFunctor(const unsigned int&, const unsigned int&);
 
 // @f4 0x1400362c0  bscore/BSTObjectArena.h:66
-// Addresses the table area sitting behind the block header.
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEnd(char* apPage)
-{
-    return apPage + 0x100;
-}
+template const char* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400362d0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEndT {
-// Object with an embedded member block at +0x100.
-struct Owner {
-    uint8_t unk000[0x100];
-    uint8_t member100[8];
-
-    void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEndT();
-};
-
-// Returns the address of the embedded member at +0x100.
-void* Owner::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEndT()
-{
-    return member100;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_PageEndT
+template const BSFixedString* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1400362e0  bscore/BSTArray.inl:367
 unsigned int BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_QAllocSize(const unsigned int* value)
@@ -4295,23 +4211,7 @@ uint32_t GetFirstIndex(const void* self)
 }   // namespace ns_RaceSubGraphData_QOwnedRace
 
 // @f4 0x140036390  bscore/BSTObjectArena.h:154
-// A read-only word at offset 0x38.
-struct DwordAt38
-{
-    uint64_t pScrapHeap;   // 00
-    uint64_t pHead;   // 08
-    uint64_t ppTail;   // 10
-    uint64_t pCurr;   // 18
-    uint64_t pAvail;   // 20
-    uint64_t pCurrAddPos;   // 28
-    uint64_t pCurrHeadPos;   // 30
-    uint32_t Size;   // 38
-};
-
-uint32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_QSize(DwordAt38* self)
-{
-    return self->Size;
-}
+template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x1400363a0  bscore/BSTScatterTable.h:163
 template BSTDefaultScatterTable<unsigned int, unsigned int>::TableEntry* BSTDefaultScatterTable<unsigned int, unsigned int>::TableKernel::QTerminatorAddr();
@@ -4536,55 +4436,7 @@ void BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(void* array, uint32_
 }   // namespace ns_BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x140036a00  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve {
-// BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve: hands out the next free slot of a pool that keeps its slots in linked blocks of 32, taking a block
-// from the free list or the allocator when the current one is full. The pool is a private stand-in.
-
-struct SlotBlock
-{
-    void* slots[32];
-    SlotBlock* next;
-};
-
-struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
-{
-    void** BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve();
-
-    uint8_t unknown000[0x10];
-    SlotBlock** ppTail;
-    SlotBlock* pCurr;
-    SlotBlock* pAvail;
-    void** pCurrAddPos;
-    SlotBlock* pCurrHeadPos;
-    uint32_t Size;
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* pool, uint32_t size);
-
-void** BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve()
-{
-    if (!pCurr || pCurrAddPos == pCurr->slots + 32)
-    {
-        SlotBlock* pallocAddr = pAvail;
-        if (pallocAddr)
-            pAvail = pallocAddr->next;
-        else
-            pallocAddr = static_cast<SlotBlock*>(BSTObjectArenaScrapAlloc_Allocate(this, sizeof(SlotBlock)));
-        if (pallocAddr)
-        {
-            pallocAddr->next = 0;
-            *ppTail = pallocAddr;
-            ppTail = &pallocAddr->next;
-        }
-        pCurr = pallocAddr;
-        pCurrAddPos = pallocAddr->slots;
-        if (!pCurrHeadPos)
-            pCurrHeadPos = pallocAddr;
-    }
-    ++Size;
-    return pCurrAddPos++;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140036a90  bscore/BSTArray.inl:451
 template bool BSTArray<unsigned int, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
@@ -4714,19 +4566,12 @@ inline Cursor EmptyCursor(Container* container)
     }
     return Cursor(begin, 0);
 }
-
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
     return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1429a2260  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAnimationSubGraphDataSingleton {

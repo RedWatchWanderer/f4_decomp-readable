@@ -127,6 +127,7 @@
 #include "layout/BSTTuple_BGSLocationRefType.h"
 #include "layout/TESQuest.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace QuestStatus { struct Event; }
@@ -21407,32 +21408,4 @@ BlockPool* BlockPool::BSTHashMapBase_ctor_BSPointerHandle_TESQuest(unsigned int 
 }   // namespace ns_BSTHashMapBase_ctor_BSPointerHandle_TESQuest
 
 // @f4 0x1405edaf0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor
+template BSTObjectArena<BGSRefAlias*, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena();

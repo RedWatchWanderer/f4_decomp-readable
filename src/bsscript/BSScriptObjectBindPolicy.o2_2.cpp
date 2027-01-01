@@ -34,6 +34,7 @@
 #include "types/ScrapHeap.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1426ea270  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript {
@@ -620,16 +621,10 @@ void BSTScatterTableKernel_NoOpFunctor_MergedBoundScript()
 }
 
 // @f4 0x1426eaa50  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const char* BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1426eaa60  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template const unsigned __int64* BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x1426eaa70  bsscript/BSScriptObjectBindPolicy.cpp:97
 struct ScriptIsDeletedFunctor {
@@ -656,19 +651,7 @@ int32_t BoundScript::QDiffType()
 }
 
 // @f4 0x1426eaa90  bscore/BSTObjectArena.h:157
-class NiAVObject {
-public:
-    bool BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
+template bool BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x1426eaaa0  bsscript/BSScriptObjectBindPolicy.cpp:426
 namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnChildFunctor_QFound {
@@ -758,18 +741,7 @@ int BSTHashMapBase_QSize_SimpleValue(const int* bounds)
 }
 
 // @f4 0x1426eab50  bscore/BSTObjectArena.h:154
-// An object with a dword field at 0x38.
-struct DwordOwner
-{
-    uint64_t pScrapHeap, pHead, ppTail, pCurr, pAvail, unk28, pCurrHeadPos;
-    uint32_t Size;   // 0x38
-};
-
-// Reads the dword at 0x38.
-uint32_t BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_QSize(DwordOwner* owner)
-{
-    return owner->Size;
-}
+template unsigned int BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x1426eab60  bscore/bstsmallsharedarray.h:152
 // Stand-in for the owner class until include/ defines it.
@@ -1227,37 +1199,7 @@ void Table::BSTScatterTableBase_RemoveAtImpl_BoundScript(void* const& aKey, void
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BoundScript
 
 // @f4 0x1426eb110  bscore/BSTObjectArena.h:105
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
+template void BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1426eb190  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_BSTSmallSharedArray_BoundScript {
@@ -1274,33 +1216,7 @@ bool BSTScatterTableBase_RemoveImpl_BSTSmallSharedArray_BoundScript(HashMap* a_m
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BSTSmallSharedArray_BoundScript
 
 // @f4 0x1426eb1e0  bscore/BSTObjectArena.h:72
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
+template void* BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1426eb300  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize {

@@ -26981,7 +26981,7 @@
 },
 {
 "address":"0x1412cf380",
-"symbol":"?BSTObjectArena_ctor_GameScript@ns_BSTObjectArena_ctor_GameScript@@YAPEAXPEAX@Z",
+"symbol":"??0?$BSTObjectArena@V?$BSTSmartPointer@VAnimationCallbacks@Internal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ",
 "size":55
 },
 {
@@ -27501,12 +27501,12 @@
 },
 {
 "address":"0x1412d2d00",
-"symbol":"?BSTObjectArena_PageEnd_GameScript@@YAPEAXPEAX@Z",
+"symbol":"?PageEnd@?$BSTObjectArena@V?$BSTSmartPointer@VAnimationCallbacks@Internal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@CAPEBDPEBUPage@1@@Z",
 "size":8
 },
 {
 "address":"0x1412d2d10",
-"symbol":"?BSTObjectArena_QEmpty_GameScript@@YA_NPEAUSelf@@@Z",
+"symbol":"?QEmpty@?$BSTObjectArena@V?$BSTSmartPointer@VAnimationCallbacks@Internal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEBA_NXZ",
 "size":9
 },
 {
@@ -27591,7 +27591,7 @@
 },
 {
 "address":"0x1412d2e30",
-"symbol":"?BSTObjectArena_QSize_GameScript@@YAHPEBUObjectFields38@@@Z",
+"symbol":"?QSize@?$BSTObjectArena@V?$BSTSmartPointer@VAnimationCallbacks@Internal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEBAIXZ",
 "size":4
 },
 {
@@ -27741,7 +27741,7 @@
 },
 {
 "address":"0x1412d37e0",
-"symbol":"?BSTObjectArena_RemoveHeadPage_GameScript@ns_BSTObjectArena_RemoveHeadPage_GameScript@@YAXPEAUNodeQueue@@_N@Z",
+"symbol":"?RemoveHeadPage@?$BSTObjectArena@V?$BSTSmartPointer@VAnimationCallbacks@Internal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAX_N@Z",
 "size":113
 },
 {
@@ -27761,7 +27761,7 @@
 },
 {
 "address":"0x1412d3950",
-"symbol":"?BSTObjectArena_Reserve_GameScript@ns_BSTObjectArena_Reserve_GameScript@@YAPEAPEAXPEAUBlockPool@@@Z",
+"symbol":"?Reserve@?$BSTObjectArena@V?$BSTSmartPointer@VAnimationCallbacks@Internal@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAPEAXXZ",
 "size":135
 },
 {
@@ -27959,6 +27959,7 @@
 "??0BSFixedString@@QEAA@AEBV0@@Z":"0x141b41d70",
 "??0BSFixedString@ns_BSTArray_ConstructItems_GameScript@@QEAA@AEBV01@@Z":"0x141b41d70",
 "??0BSFixedString@ns_GameScript_Internal_CallbackList_ctor_BGSGameScriptAnimCallbackMgr@@QEAA@XZ":"0x141b41ca0",
+"??0BSTObjectArenaScrapAllocBase@@QEAA@XZ":"0x141b13830",
 "??1BSFixedString@ns_BSTArray_DestructItems_AnimCallbackMgr@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_dtor@@QEAA@XZ":"0x141b41e60",
 "??1Object@BSScript@ns_BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks@@QEAA@XZ":"0x1426ebfa0",
@@ -28298,13 +28299,9 @@
 "?BSTEventSource_BSAnimationGraphEvent_RegisterSink@ns_BGSGameScriptAnimCallbackMgr_lambda_8a637895_operator_call@@YAXPEAD0@Z":"0x1404338f0",
 "?BSTEventSource_BSAnimationGraphEvent_RegisterSink@ns_BSTArray_ForEach_lambda_5a78c154@@YAXPEAUElement@1@PEAX@Z":"0x1404338f0",
 "?BSTEventSource_BSAnimationGraphEvent_UnregisterSink@ns_BGSGameScriptAnimCallbackMgr_lambda_b2911cc2_operator_call@@YAXPEAD0@Z":"0x140433d30",
-"?BSTObjectArenaScrapAllocBase_ctor@ns_BSTObjectArena_ctor_GameScript@@YAXPEAX@Z":"0x141b13830",
 "?BSTObjectArenaScrapAllocBase_ctor@ns_GameScript_CleanupCallbacksFunctor_ctor@@YAXXZ":"0x141b13830",
 "?BSTObjectArenaScrapAllocBase_dtor@ns_BSTObjectArena_dtor_GameScript@@YAXPEAVBSTObjectArena@1@@Z":"0x141b13890",
-"?BSTObjectArenaScrapAlloc_Allocate@ns_BSTObjectArena_Reserve_GameScript@@YAPEAXPEAUBlockPool@@_K@Z":"0x141b138a0",
-"?BSTObjectArenaScrapAlloc_Allocate@ns_BSTScatterTableBase_ForEachImpl_lambda_ebcbc740@@YAPEAXPEAUBSTObjectArenaScrapAlloc@1@I@Z":"0x141b138a0",
 "?BSTObjectArenaScrapAlloc_Allocate@ns_BSTScatterTableBase_ForEachImpl_lambda_ebcbc740@@YAPEAXPEAUBSTObjectArenaScrapAlloc@@I@Z":"0x141b138a0",
-"?BSTObjectArenaScrapAlloc_Deallocate@ns_BSTObjectArena_RemoveHeadPage_GameScript@@YAXPEAUNodeQueue@@PEAUQueueNode@@@Z":"0x141b138c0",
 "?BSTObjectArenaScrapAlloc_Deallocate@ns_BSTObjectArena_dtor_GameScript@@YAXPEAVBSTObjectArena@1@PEAPEAX@Z":"0x141b138c0",
 "?BSTObjectArena_RemoveHeadPage_GameScript@ns_BSTObjectArena_ClearFront_GameScript@@YAXPEAUBSTObjectArena@1@_N@Z":"0x1412d37e0",
 "?BSTObjectArena_Reserve_GameScript@ns_BGSGameScriptAnimCallbackMgr_lambda_ebcbc740_operator_call@@YAPEADPEAVBSTObjectArena@1@@Z":"0x1412d3950",
@@ -28366,6 +28363,7 @@
 "?DEG_TO_RAD_BGSGameScriptFragmentEventHandler@ns_init_DEG_1_BGSGameScriptFragmentEventHandler@@3MA":"0x14380c530",
 "?DEG_TO_RAD_BGSGameScriptHandlePolicy@ns_init_DEG_1_BGSGameScriptHandlePolicy@@3MA":"0x14380b268",
 "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ":"0x141b111f0",
+"?Deallocate@BSTObjectArenaScrapAlloc@@QEBAXPEAX@Z":"0x141b138c0",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?Deallocate@MemoryManager@ns_BSTArray_Clear_LatentAnimationCallback@@QEAAXPEAX_N@Z":"0x141b0f2e0",
 "?DecRef@Object@BSScript@ns_BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks@@QEAAIXZ":"0x1426ed210",

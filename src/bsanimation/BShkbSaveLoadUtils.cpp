@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbSaveLoadUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "hkPlanarPrelude.h"
@@ -31,6 +32,8 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSTObjectArena_SavedActiveTransitionInfo.h"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14172d000  bsanimation/BShkbSaveLoadUtils.cpp:129
 namespace ns_BShkbUtils_SavedStateMachineData_ctor_char {
@@ -626,7 +629,6 @@ struct BSTScatterTableDefaultHashPolicy<BSFixedString>
     }
 };
 
-inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -3258,66 +3260,7 @@ void BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData(BSTScatterTa
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SavedManualSelectorGeneratorData
 
 // @f4 0x141733f00  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_short {
-// src: PC_PDB_2019 0x141733f00
-
-class BSTObjectArenaScrapAlloc
-{
-public:
-    void* Allocate(uint32_t bytes) const;
-    uint8_t pad0[0x10];
-    void* ppTail;        // +0x10
-    void* pCurr;          // +0x18
-    void* pAvail;        // +0x20
-    void* pCurrAddPos;          // +0x28
-    void* pCurrHeadPos;        // +0x30
-    uint32_t Size;     // +0x38
-};
-
-void* BSTObjectArena_Reserve_short(BSTObjectArenaScrapAlloc* self)
-{{
-    const uint32_t stride = 0x200;
-    const uint32_t elem = 0x10;
-    bool needBlock = true;
-    void* cur = self->pCurr;
-    if (cur)
-    {{
-        char* expected = (char*)cur + stride;
-        if (self->pCurrAddPos == expected)
-            needBlock = true;
-        else
-            needBlock = false;
-    }}
-    void* block = nullptr;
-    if (needBlock)
-    {{
-        block = self->pAvail;
-        if (block)
-        {{
-            self->pAvail = *(void**)((char*)block + stride);
-        }}
-        else
-        {{
-            block = self->Allocate(stride + 8);
-        }}
-        if (block)
-        {{
-            char* end = (char*)block + stride;
-            *(void**)end = nullptr;
-            *(void**)self->ppTail = block;
-            self->ppTail = end;
-        }}
-        self->pCurr = block;
-        self->pCurrAddPos = block;
-        if (!self->pCurrHeadPos)
-            self->pCurrHeadPos = block;
-    }}
-    void* presult = self->pCurrAddPos;
-    ++self->Size;
-    self->pCurrAddPos = (char*)presult + elem;
-    return presult;
-}}
-}   // namespace ns_BSTObjectArena_Reserve_short
+template void* BSTObjectArena<BSTTuple<BSFixedString, short>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141733f90  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_ClipGeneratorSaveData {
@@ -3841,60 +3784,7 @@ void* BSTObjectArena_Reserve_SavedTweenerModifierData(BSTObjectArenaScrapAlloc* 
 }   // namespace ns_BSTObjectArena_Reserve_SavedTweenerModifierData
 
 // @f4 0x141734410  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSFixedString_bool {
-struct ArenaItem {
-    BSFixedString first;
-    bool second;
-};
-
-struct ArenaPage {
-    ArenaItem items[32];
-    ArenaPage* next;
-};
-
-struct BSTObjectArenaScrapAlloc {
-    uint8_t allocData[0x10];
-};
-
-extern void* BSTObjectArenaScrapAlloc_Allocate(const BSTObjectArenaScrapAlloc* alloc, uint32_t size);
-
-struct BSTObjectArena : BSTObjectArenaScrapAlloc {
-    ArenaPage** ppTail;
-    ArenaPage* pCurr;
-    ArenaPage* pAvail;
-    ArenaItem* pCurrAddPos;
-    ArenaPage* pCurrHeadPos;
-    uint32_t Size;
-
-    void* BSTObjectArena_Reserve_BSFixedString_bool();
-};
-
-void* BSTObjectArena::BSTObjectArena_Reserve_BSFixedString_bool()
-{
-    if (!pCurr || pCurrAddPos == pCurr->items + 32) {
-        ArenaPage* pallocAddr = pAvail;
-        if (pallocAddr) {
-            pAvail = pallocAddr->next;
-        } else {
-            pallocAddr = static_cast<ArenaPage*>(BSTObjectArenaScrapAlloc_Allocate(this, sizeof(ArenaPage)));
-        }
-        if (pallocAddr) {
-            pallocAddr->next = 0;
-            *ppTail = pallocAddr;
-            ppTail = &pallocAddr->next;
-        }
-        pCurr = pallocAddr;
-        pCurrAddPos = pallocAddr->items;
-        if (!pCurrHeadPos) {
-            pCurrHeadPos = pallocAddr;
-        }
-    }
-    ArenaItem* presult = pCurrAddPos;
-    ++Size;
-    pCurrAddPos = presult + 1;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSFixedString_bool
+template void* BSTObjectArena<BSTTuple<BSFixedString, bool>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x1417344a0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_SavedActiveTransitionInfo {

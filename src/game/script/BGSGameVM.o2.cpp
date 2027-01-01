@@ -22,41 +22,12 @@
 #include "layout/std_unique_ptr_BSTObjectArena_StringTableScrapPage.h"
 #include "BSFixedString.h"
 #include "BSTScatterTable.h"
+#include "BSTSmartPointer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1413838c0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_Object {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_RemoveHeadPage_Object(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_Object
+namespace BSScript { class Object; }
+template void BSTObjectArena<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141383940  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_ReadableStringTable {
@@ -105,57 +76,8 @@ namespace BSScript { class ErrorLogger; }
 template bool BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger*>::TableBase::RemoveImpl(const BSFixedString&);
 
 // @f4 0x141383a10  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_Object {
-// A block of 32 eight-byte slots followed by the link to the next block.
-struct SlotBlock
-{
-    uint64_t slots[32];
-    SlotBlock* next;  // 0x100
-};
-
-// Grows in fixed blocks; freed blocks are kept on a list for reuse.
-struct BSTObjectArena
-{
-    uint8_t unk00[0x10];
-    SlotBlock** ppTail;    // 0x10
-    SlotBlock* pCurr;      // 0x18
-    SlotBlock* pAvail;   // 0x20
-    uint64_t* pCurrAddPos;        // 0x28
-    SlotBlock* pCurrHeadPos;   // 0x30
-    uint32_t Size;          // 0x38
-
-    uint64_t* BSTObjectArena_Reserve_Object();
-};
-
-SlotBlock* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArena* allocator, size_t size);
-
-// Hands out the next slot, starting a new (reused or freshly allocated) block when the current one is full.
-uint64_t* BSTObjectArena::BSTObjectArena_Reserve_Object()
-{
-    if (!pCurr || pCurrAddPos == pCurr->slots + 32)
-    {
-        SlotBlock* block = pAvail;
-        if (block)
-            pAvail = block->next;
-        else
-            block = BSTObjectArenaScrapAlloc_Allocate(this, sizeof(SlotBlock));
-        if (block)
-        {
-            block->next = 0;
-            *ppTail = block;
-            ppTail = &block->next;
-        }
-        pCurr = block;
-        pCurrAddPos = block->slots;
-        if (!pCurrHeadPos)
-            pCurrHeadPos = block;
-    }
-    uint64_t* presult = pCurrAddPos;
-    ++Size;
-    pCurrAddPos = presult + 1;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_Object
+namespace BSScript { class Object; }
+template void* BSTObjectArena<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141383ab0  bscore/BSTScatterTable.h:370
 namespace BSScript { class ErrorLogger; }
@@ -831,35 +753,8 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_f3f42e8e
 
 // @f4 0x1413844b0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_Object {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_begin_BSScript(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_Object
+namespace BSScript { class Object; }
+template BSTObjectArena<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x141384520  bscore/bstscrapstlallocator.h:114
 namespace ns_BSTThreadScrapSTLAllocator_deallocate_lambda_6d02d13e {

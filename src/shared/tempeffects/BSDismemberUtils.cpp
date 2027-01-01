@@ -55,6 +55,7 @@
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "BSTArray.inl"
+#include "BSTObjectArena.h"
 
 // @f4 0x1402991b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -3565,35 +3566,7 @@ BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator* BSTArray_BSDismember_
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_ctor
 
 // @f4 0x14029f830  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_ctor
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
 
 // @f4 0x14029f870  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSSubIndexTriShape {
@@ -3659,12 +3632,7 @@ void* BSTObjectArena_ctor_BSDismember(void* apArg1)
 
 // @f4 0x14029f8f0  bscore/BSTObjectArena.h:632
 void BSTObjectArenaScrapAllocBase_ctor(void* apThis);
-
-void* BSTObjectArenaScrapAlignAlloc_16_ctor(void* apThis)
-{
-	BSTObjectArenaScrapAllocBase_ctor(apThis);
-	return apThis;
-}
+template BSTObjectArenaScrapAlignAlloc<16>::BSTObjectArenaScrapAlignAlloc();
 
 // @f4 0x14029f920  gamebryo/corelibs/nimain/nismartpointer.h:106
 namespace ns_NiPointer_BSSubIndexTriShape_ctor {
@@ -4273,67 +4241,7 @@ void BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator::BSTArray_BSDisme
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_dtor
 
 // @f4 0x1402a0070  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_dtor {
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Page {
-    uint32_t cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint32_t* pCurrAddPos;
-    uint32_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        ScrapHeap_Deallocate(pScrapHeap, cur);
-        pHead = next;
-    }
-
-    ~BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32();
-};
-
-// Drains remaining uint32 items and returns pages via the queue allocator.
-// src: reasoned name
-BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::~BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32() {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        Page* next = pAvail->pNext;
-        ScrapHeap_Deallocate(pScrapHeap, pAvail);
-        pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_dtor
+template BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::~BSTObjectArena();
 
 // @f4 0x1402a0190  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_BSSubIndexTriShape {
@@ -5187,72 +5095,7 @@ struct SortedBoneData {
 template void BSTArray<ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear::SortedBoneData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402a0cf0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Clear {
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* page);
-
-struct Page {
-    uint32_t cBuffer[32];
-    Page* pNext;
-};
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
-    void* pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint32_t* pCurrAddPos;
-    uint32_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next, bool freePages) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        if (freePages) {
-            ScrapHeap_Deallocate(pScrapHeap, cur);
-        } else {
-            cur->pNext = pAvail;
-            pAvail = pHead;
-        }
-        pHead = next;
-    }
-
-    void Clear(bool freePages);
-};
-
-// Clears queued 32-bit items and optionally frees active and free-list pages.
-// src: reasoned name
-void BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32::Clear(bool abFreeMemory) {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[32]) {
-            PopFrontPage(cur, cur->pNext, abFreeMemory);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext, abFreeMemory);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    if (abFreeMemory) {
-        while (pAvail != NULL) {
-            Page* pnext = pAvail->pNext;
-            ScrapHeap_Deallocate(pScrapHeap, pAvail);
-            pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Clear
+template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
 
 // @f4 0x1402a0e40  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSSubIndexTriShape {
@@ -5643,14 +5486,7 @@ void BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom(BSStringT_char_
 }   // namespace ns_BSStringT_char_4096_FixedLengthMemoryManagementPol_CopyFrom
 
 // @f4 0x1402a13c0  bscore/BSTObjectArena.h:641
-namespace ns_BSTObjectArenaScrapAlignAlloc_16_Deallocate {
-void ScrapHeap_Deallocate(void*);
-
-void BSTObjectArenaScrapAlignAlloc_16_Deallocate(void* apArg1)
-{
-    ScrapHeap_Deallocate(*(void**)apArg1);
-}
-}   // namespace ns_BSTObjectArenaScrapAlignAlloc_16_Deallocate
+template void BSTObjectArenaScrapAlignAlloc<16>::Deallocate(void*) const;
 
 // @f4 0x1402a13d0  bscore/bsstring.h:939
 namespace ns_FixedLengthMemoryManagementPol_char_4096_Deallocate {
@@ -5838,10 +5674,7 @@ __m128 NiMatrix3ApplyToV4(LocalM3* arM, V4a* aV)
 }   // namespace ns_NiMatrix3ApplyToV4
 
 // @f4 0x1402a1850  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x80); }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
+template const char* BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(const BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x1402a1860  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* apPage)
@@ -5856,10 +5689,7 @@ Obj* BSTObjectArena_PageEnd_BSDismember(Obj* apPage) { return (Obj*)(apPage + 0x
 }   // namespace ns_BSTObjectArena_PageEnd_BSDismember
 
 // @f4 0x1402a1880  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT {
-struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x80); }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT
+template const unsigned int* BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEndT(const BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x1402a1890  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_BSSubIndexTriShape {
@@ -5934,21 +5764,7 @@ int FindLoopFunctor::QConnected() { return Connected; }
 }   // namespace ns_BSDismember_FindLoopFunctor_QConnected
 
 // @f4 0x1402a1910  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty {
-class NiAVObject {
-public:
-    bool BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QEmpty
+template bool BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::QEmpty() const;
 
 // @f4 0x1402a1920  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSSubIndexTriShape {
@@ -6112,16 +5928,7 @@ void* Instance::QRootParent() {
 }   // namespace ns_BSSkin_Instance_QRootParent
 
 // @f4 0x1402a19e0  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize {
-// Stand-in for the pointed-to type until include/ defines it.
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32 {
-    uint8_t unknown0[56];
-    int Size;
-};
-
-// Reads the value through argument 1.
-int BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* p) { return p->Size; }
-}   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_QSize
+template unsigned int BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::QSize() const;
 
 // @f4 0x1402a19f0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_QSize_BSSubIndexTriShape {
@@ -6201,58 +6008,7 @@ void NiPointer_BSSubIndexTriShape_Release(void* self, BSSubIndexTriShape* apObje
 }   // namespace ns_NiPointer_BSSubIndexTriShape_Release
 
 // @f4 0x1402a1a80  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc {
-struct Pool;
-struct Block
-{
-    Block*& Next()
-    {
-        const size_t nextOffset = 0x80;
-        return *reinterpret_cast<Block**>(reinterpret_cast<unsigned char*>(this) + nextOffset);
-    }
-};
-
-struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
-{
-    Pool* pScrapHeap;
-    Block* pHead;
-    Block** ppTail;
-    Block* pCurr;
-    Block* pAvail;
-    Block* pCurrAddPos;
-    Block* pCurrHeadPos;
-};
-
-void ScrapHeap_Deallocate(Pool* pool, Block* block);
-
-void BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32* queue, bool abFreeMemory)
-{
-    Block*& head = queue->pHead;
-    Block* removed = head;
-    Block* next = removed->Next();
-    if (removed == queue->pCurr)
-    {
-        queue->ppTail = &head;
-        queue->pCurrAddPos = 0;
-        queue->pCurrHeadPos = 0;
-        queue->pCurr = 0;
-    }
-    else
-        queue->pCurrHeadPos = next;
-
-    if (abFreeMemory)
-    {
-        ScrapHeap_Deallocate(queue->pScrapHeap, removed);
-        head = next;
-    }
-    else
-    {
-        removed->Next() = queue->pAvail;
-        std::swap(head, next);
-        queue->pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_uint_BSTObjectArenaScrapAlignAlloc
+template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 
 // @f4 0x1402a1b00  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSSubIndexTriShape {

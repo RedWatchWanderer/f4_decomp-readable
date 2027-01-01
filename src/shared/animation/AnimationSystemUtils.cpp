@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -30,7 +31,6 @@
 #include "Setting.h"
 #include "NiPoint4.h"
 #include "shared/TESObjectWEAP.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "Actor.h"
 #include "TESForm.h"
 #include "shared/Filter.h"
@@ -49,6 +49,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -1732,6 +1734,14 @@ void KillSDM()
 
 // @f4 0x140803440  shared/animation/AnimationSystemUtils.cpp:1522
 namespace ns_AnimationSystemUtils_PreloadAnimationData {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -4001,58 +4011,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(S
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x140806280  bscore/BSTObjectArena.h:554
-// src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
-struct QueueBlock200 {
-    char cBuffer[0x200];    // 000
-    QueueBlock200* pNext;  // 200
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, QueueBlock200* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    QueueBlock200* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x200-byte blocks.
-struct ChunkedQueue200 {
-    void* unk00;           // 00
-    QueueBlock200* first;  // 08
-    void* unk10;           // 10
-    QueueBlock200* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue200Reader : public ChunkedQueue200 {
-public:
-    QueuePosition BSTObjectArena_Begin_BSFixedString_float();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSFixedString_float()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
+template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1408062f0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_AnimationGraphData {

@@ -46,6 +46,7 @@
 #include "BSTSmartPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4591,108 +4592,13 @@ template bool BSTHashMap<SubgraphHandle, NiPointer<BSSubBehaviorGraphSingletonDa
 template bool BSTDefaultScatterTable<SubgraphHandle, NiPointer<BSSubBehaviorGraphSingletonData>>::TableKernel::Remove(BSTDefaultScatterTable<SubgraphHandle, NiPointer<BSSubBehaviorGraphSingletonData>>::TableEntry*, unsigned int, const SubgraphHandle&);
 
 // @f4 0x141716ec0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSSubBehaviorGraphSingletonData {
-struct QueuePage2048 {
-    void* entries[256];
-    QueuePage2048* next;
-};
-
-struct BSTObjectArena {
-    QueuePage2048* pHead;
-    QueuePage2048** ppTail;
-    QueuePage2048* pCurr;
-    QueuePage2048* pAvail;
-    void** pCurrAddPos;
-    QueuePage2048* pCurrHeadPos;
-};
-
-void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena* queue, QueuePage2048* page);
-
-// src: reasoned name from unlinking the first page and freeing or recycling it.
-void DiscardFrontQueuePage2048(BSTObjectArena* queue, bool abFreeMemory)
-{
-    QueuePage2048* page = queue->pHead;
-    QueuePage2048* pnext = page->next;
-    if (page == queue->pCurr) {
-        queue->ppTail = &queue->pHead;
-        queue->pCurrAddPos = nullptr;
-        queue->pCurrHeadPos = nullptr;
-        queue->pCurr = nullptr;
-    } else {
-        queue->pCurrHeadPos = pnext;
-    }
-
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(queue, page);
-        queue->pHead = pnext;
-    } else {
-        page->next = queue->pAvail;
-        QueuePage2048* recycledPage = queue->pHead;
-        queue->pHead = pnext;
-        queue->pAvail = recycledPage;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSSubBehaviorGraphSingletonData
+template void BSTObjectArena<NiPointer<BSSubBehaviorGraphSingletonData>, BSTObjectArenaHeapAlloc, 256>::RemoveHeadPage(bool);
 
 // @f4 0x141716f40  bscore/BSTScatterTable.h:1159
 template bool BSTDefaultScatterTable<SubgraphHandle, NiPointer<BSSubBehaviorGraphSingletonData>>::TableBase::RemoveImpl(const SubgraphHandle&);
 
 // @f4 0x1417171b0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData {
-// BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData: hands out the next 8-byte slot from a chain of 2 KB blocks, taking a block
-// from the free list (or allocating one) and linking it in when the current block is full.
-
-struct SlotBlock
-{
-    char slots[0x800];
-    SlotBlock* next;
-};
-
-struct BSTObjectArena;
-
-SlotBlock* BSTObjectArenaHeapAlloc_Allocate(BSTObjectArena* a_pool, unsigned int a_size);
-
-struct BSTObjectArena
-{
-    void* BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData();
-
-    void* pHead;
-    SlotBlock** ppTail;
-    SlotBlock* pCurr;
-    SlotBlock* pAvail;
-    char* pCurrAddPos;
-    SlotBlock* pCurrHeadPos;
-    unsigned int Size;
-};
-
-void* BSTObjectArena::BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData()
-{
-    SlotBlock* block = pCurr;
-    if (!block || pCurrAddPos == block->slots + 0x800) {
-        SlotBlock* pallocAddr = pAvail;
-        if (pallocAddr) {
-            pAvail = pallocAddr->next;
-        } else {
-            pallocAddr = BSTObjectArenaHeapAlloc_Allocate(this, 0x808);
-        }
-        if (pallocAddr) {
-            SlotBlock** link = &pallocAddr->next;
-            *link = 0;
-            *ppTail = pallocAddr;
-            ppTail = link;
-        }
-        pCurr = pallocAddr;
-        pCurrAddPos = pallocAddr->slots;
-        if (!pCurrHeadPos) {
-            pCurrHeadPos = pallocAddr;
-        }
-    }
-    ++Size;
-    char* presult = pCurrAddPos;
-    pCurrAddPos = presult + 8;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSSubBehaviorGraphSingletonData
+template void* BSTObjectArena<NiPointer<BSSubBehaviorGraphSingletonData>, BSTObjectArenaHeapAlloc, 256>::Reserve();
 
 // @f4 0x141717270  bsanimation/BSSubBehaviorGraphSingleton.cpp:204
 namespace ns_BSSubBehaviorGraphSingletonData_Run {

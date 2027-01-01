@@ -108,6 +108,8 @@
 #include "layout/NiPointer_NiNode.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/TESObjectCELL.h"
+#include "types/BSTriShape.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -20941,89 +20943,13 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_helper_func_cdecl()
 }   // namespace ns_TESObjectCELL_lambda_d3d174a3_helper_func_cdecl
 
 // @f4 0x1403cd180  bscore/BSTObjectArena.h:195
-// The reference-counted value that is installed.  src: reasoned name
-struct RefValue
-{
-    void* m_pVtable;           // +0x00
-    char pad08[0x20];
-    volatile long m_uiRefCount;  // +0x28
-};
-
-// The owner of the slot.  src: reasoned name
-struct SlotOwner
-{
-    char pad0[0x38];
-    int Size;  // +0x38
-};
-
-RefValue** BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Reserve(SlotOwner* aOwner, RefValue* aValue);
-
-// Installs the value in the owner's slot.  src: reasoned name
-int BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Add_Actor(SlotOwner* self, RefValue* aValue)
-{
-    RefValue** slot = BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_64_Reserve(self, aValue);
-    if (slot)
-    {
-        *slot = aValue;
-        if (aValue)
-            _InterlockedIncrement(&aValue->m_uiRefCount);
-    }
-    return self->Size - 1;
-}
+template unsigned int BSTObjectArena<NiPointer<Actor>, BSTObjectArenaScrapAlloc, 64>::Add<Actor*>(Actor*);
 
 // @f4 0x1403cd1c0  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_BSLeafAnimNode {
-extern "C" void* BSTObjectArena_Reserve_BSLeafAnimNode(void* self);
-
-struct BSTObjectArena {
-    uint8_t unk00[0x38];
-    uint32_t Size;
-};
-
-struct BSTObjectArena_Add_BSSubIndexTriShape_Ref {
-    void* unk00;
-    volatile long refCount;
-};
-
-extern "C" uint32_t BSTObjectArena_Add_BSLeafAnimNode(BSTObjectArena* self, void* aP0)
-{
-    void** slot = reinterpret_cast<void**>(BSTObjectArena_Reserve_BSLeafAnimNode(self));
-    if (slot != nullptr) {
-        *slot = aP0;
-        if (aP0 != nullptr) {
-            _InterlockedIncrement(&reinterpret_cast<BSTObjectArena_Add_BSSubIndexTriShape_Ref*>(aP0)->refCount);
-        }
-    }
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BSLeafAnimNode
+template unsigned int BSTObjectArena<NiPointer<BSLeafAnimNode>, BSTObjectArenaScrapAlloc, 32>::Add<BSLeafAnimNode*>(BSLeafAnimNode*);
 
 // @f4 0x1403cd200  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_BSTriShape {
-extern "C" void* BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
-
-struct BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32 {
-    uint8_t unk00[0x38];
-    uint32_t Size;
-};
-
-struct BSTObjectArena_Add_BSSubIndexTriShape_Ref {
-    void* unk00;
-    volatile long refCount;
-};
-
-extern "C" uint32_t BSTObjectArena_Add_BSTriShape(BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32* self, void* aP0)
-{
-    void** slot = reinterpret_cast<void**>(BSTObjectArena_NiPointer_BSTriShape_BSTObjectArenaScrapAlloc_32_Reserve(self));
-    if (slot != nullptr) {
-        *slot = aP0;
-        if (aP0 != nullptr) {
-            _InterlockedIncrement(&reinterpret_cast<BSTObjectArena_Add_BSSubIndexTriShape_Ref*>(aP0)->refCount);
-        }
-    }
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_BSTriShape
+template unsigned int BSTObjectArena<NiPointer<BSTriShape>, BSTObjectArenaScrapAlloc, 32>::Add<BSTriShape*>(BSTriShape*);
 
 // @f4 0x1403cd240  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode {
@@ -21056,28 +20982,7 @@ unsigned int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode(RefArray
 }   // namespace ns_BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_Add_NiNode
 
 // @f4 0x1403cd2b0  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_TESObjectREFR_64 {
-struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
-
-uint64_t BSTObjectArena_Reserve_TESObjectREFR_64();
-struct InterlockedWord4At28 {
-    uint8_t precedingFields[40];
-    volatile long value;
-};
-
-uint32_t BSTObjectArena_Add_TESObjectREFR_64(BSTObjectArena* self, uint64_t aP0)
-{
-    const uint64_t callResult161 = BSTObjectArena_Reserve_TESObjectREFR_64();
-    if (!(callResult161 == 0)) {
-        *reinterpret_cast<uint64_t*>(callResult161) = aP0;
-        if (!(aP0 == 0)) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(aP0)->value);
-        }
-    }
-    const uint32_t value381 = self->Size;
-    return (value381 - 1);
-}
-}   // namespace ns_BSTObjectArena_Add_TESObjectREFR_64
+template unsigned int BSTObjectArena<NiPointer<TESObjectREFR>, BSTObjectArenaScrapAlloc, 64>::Add<TESObjectREFR*>(TESObjectREFR*);
 
 // @f4 0x1403cd2f0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_NiPointer_TESObjectREFR_BSScrapArrayAllocator {
@@ -21215,40 +21120,7 @@ uint32_t BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREF
 }   // namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add_NiPointer_TESObjectREFR
 
 // @f4 0x1403cd540  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_TESObjectREFR_NiPointer {
-extern "C" void* BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(void* self);
-
-struct BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint8_t unk00[0x38];
-    uint32_t Size;
-};
-
-struct RefCounted {
-    void* vtable;
-    volatile long refCount;
-};
-
-extern "C" uint32_t BSTObjectArena_Add_TESObjectREFR_NiPointer(BSTObjectArena_TESObjectREFR_ptr_BSTObjectArenaScrapAlloc_32* self, layout::NiPointer_TESObjectREFR* aP0)
-{
-    void* rax = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(self);
-    if (rax != nullptr) {
-        *static_cast<void**>(rax) = aP0->m_pObject;
-    }
-    uint32_t ebx = self->Size - 1;
-    RefCounted* rcx = reinterpret_cast<RefCounted*>(aP0->m_pObject);
-    if (rcx != nullptr) {
-        rcx = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx) + 0x20);
-        long edx = _InterlockedExchangeAdd(&rcx->refCount, -1);
-        if (((edx - 1) & 0x3ff) == 0) {
-            void** vt = static_cast<void**>(rcx->vtable);
-            typedef void (*Fn)(RefCounted*);
-            Fn fn = reinterpret_cast<Fn>(vt[1]);
-            fn(rcx);
-        }
-    }
-    return ebx;
-}
-}   // namespace ns_BSTObjectArena_Add_TESObjectREFR_NiPointer
+template unsigned int BSTObjectArena<TESObjectREFR*, BSTObjectArenaScrapAlloc, 32>::Add<NiPointer<TESObjectREFR>>(NiPointer<TESObjectREFR>);
 
 // @f4 0x1403cd600  bscore/BSCRC32.h:107
 extern "C" {

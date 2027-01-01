@@ -51,6 +51,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -5100,35 +5101,8 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32
 template BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407469d0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin
+class TESObjectCELL;
+template BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140746b00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Clear {
@@ -6743,35 +6717,8 @@ struct BSNavmeshCoverEdge {
 template bool BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140749500  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin
+class TESObjectCELL;
+template BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESObjectCELL*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142a64680  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh {

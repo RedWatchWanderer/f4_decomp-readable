@@ -115,6 +115,7 @@
 #include "layout/TESNPC.h"
 #include "TESObjectREFR.h"
 #include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class MenuOpenCloseEvent;
@@ -12347,60 +12348,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStream
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3
 
 // @f4 0x1405c43c0  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_Add_NiAVObject_6 {
-struct Object;
-struct Object2;
-struct Object3;
-struct NiRefObject;
-
-struct Object
-{
-    NiRefObject* m0; // +0x0
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-};
-
-struct Object3
-{
-    uint8_t pad0[0x38];
-    unsigned int Size; // +0x38
-};
-
-struct NiRefObject
-{
-    virtual void vf0();
-    virtual void DeleteThis();
-    int m_uiRefCount; // +0x8
-};
-
-
-Object2* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(void*, void*);
-
-int BSTObjectArena_Add_NiAVObject_6(Object3* aP0, Object* apArg1)
-{
-    Object2* result = (Object2*)(BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(aP0, apArg1));
-    if (0 != result)
-    {
-        result->m0 = apArg1->m0;
-    }
-    int value5 = aP0->Size - 1;
-    if (apArg1->m0 != 0)
-    {
-        int value2 = aP0->Size - 1;
-        NiRefObject* value3 = apArg1->m0;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
-        if (count0 == 0)
-        {
-            value3->DeleteThis();
-            value5 = value2;
-        }
-    }
-    return value5;
-}
-}   // namespace ns_BSTObjectArena_Add_NiAVObject_6
+template unsigned int BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::Add<NiPointer<NiAVObject>>(NiPointer<NiAVObject>);
 
 // @f4 0x1405c4410  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_BGSHeadPart_BSScrapArrayAllocator {
@@ -18042,35 +17990,7 @@ BlockTree* BSTHashMapBase_ctor_BGSCharacterMorph(BlockTree* tree)
 }   // namespace ns_BSTHashMapBase_ctor_BGSCharacterMorph
 
 // @f4 0x1405caf20  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_ctor
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::BSTObjectArena();
 
 // @f4 0x1405cb190  bscore/BSTScatterTable.h:1611
 template BSTScatterTableDefaultKVStorage<BSFixedString, BGSCharacterMorph::BODY_MORPH_REGION>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const BGSCharacterMorph::BODY_MORPH_REGION&);
@@ -18414,67 +18334,7 @@ void BSTBTreePolicy::BSTBTreePolicy_dtor_BGSCharacterMorph() {
 }   // namespace ns_BSTBTreePolicy_dtor_BGSCharacterMorph
 
 // @f4 0x1405cbec0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor {
-extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
-extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
-
-struct Page {
-    uint64_t cBuffer[6];
-    Page* pNext;
-};
-
-struct BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6 {
-    uint64_t pScrapHeap;
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    uint64_t* pCurrAddPos;
-    uint64_t* pCurrHeadPos;
-    uint32_t Size;
-
-    void PopFrontPage(Page* cur, Page* next) {
-        if (cur == pCurr) {
-            pCurrAddPos = NULL;
-            pCurrHeadPos = NULL;
-            ppTail = &pHead;
-            pCurr = NULL;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaScrapAlloc_Deallocate(this, cur);
-        pHead = next;
-    }
-
-    ~BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6();
-};
-
-// Drains remaining uint64 items and releases active and free-list pages.
-// src: reasoned name
-BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6::~BSTObjectArena_NiAVObject_ptr_BSTObjectArenaScrapAlloc_6() {
-    while (Size != 0) {
-        Page* cur = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= &cur->cBuffer[6]) {
-            PopFrontPage(cur, cur->pNext);
-        }
-        --Size;
-    }
-    while (pHead != NULL) {
-        PopFrontPage(pHead, pHead->pNext);
-    }
-    pCurr = NULL;
-    pCurrAddPos = NULL;
-    pCurrHeadPos = NULL;
-    ppTail = &pHead;
-    while (pAvail != NULL) {
-        Page* next = pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(this, pAvail);
-        pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(this);
-}
-}   // namespace ns_BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor
+template BSTObjectArena<NiAVObject*, BSTObjectArenaScrapAlloc, 6>::~BSTObjectArena();
 
 // @f4 0x1405cc030  bscore/BSTScatterTable.h:1024
 template BSTDefaultScatterTable<unsigned int, float>::TableBase::~BSTScatterTableBase();
