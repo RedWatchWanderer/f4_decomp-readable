@@ -726,7 +726,7 @@ struct NiAVObject
 struct TESObjectREFR
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void GetFormComponentType();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -861,7 +861,7 @@ struct TESObjectREFR
     virtual void vf133();
     virtual void vf134();
     virtual void vf135();
-    virtual void* vf136(int, unsigned char);
+    virtual void* Set3D(int, unsigned char);
 };
 
 struct Object5
@@ -924,7 +924,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
                 }
                 value8 = (TESObjectREFR*)spref;
             }
-            value8->vf136(0, 1);
+            value8->Set3D(0, 1);
             value10 = (Object5*)value8;
         }
         if (value10->mb8 != 0)
@@ -6886,7 +6886,7 @@ struct HashMap
     uint32_t unk00;
     uint32_t count;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiLastFree;
     uint32_t unk10;
     uint32_t unk14;
     void* allocator;
@@ -6922,11 +6922,11 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     } else {
         map->count = 0;
         map->unk08 = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_QueuedReference
@@ -9355,7 +9355,7 @@ struct TESObjectREFR
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -9383,7 +9383,7 @@ void* CancelRefData_scalar_deleting_dtor(CancelRefData* apArg1, int apArg2)
         long result = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value4 = result;
     }
@@ -10862,7 +10862,7 @@ struct Object4
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -10896,7 +10896,7 @@ void BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_ClearFront(Object
         long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
         if (((result2) & 0x3ff) == 0)
         {
-            sub->vf1();
+            sub->DeleteThis();
         }
         value8 = result2;
     }

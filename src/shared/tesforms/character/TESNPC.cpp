@@ -4372,7 +4372,7 @@ struct TESNPC
 
 struct HeadRelatedData
 {
-	unsigned __int64 u0;
+	unsigned __int64 pHairColor;
 };
 
 struct Result1
@@ -4415,7 +4415,7 @@ HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
 	HeadRelatedData* p2482 = pHeadRelatedData;
 	if (p2482)
 	{
-	p2482->u0 = apCol;
+	p2482->pHairColor = apCol;
 	}
 	return p2482;
 }
@@ -12359,7 +12359,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    unsigned int Size; // +0x38
 };
 
 struct NiRefObject
@@ -12379,10 +12379,10 @@ int BSTObjectArena_Add_NiAVObject_6(Object3* aP0, Object* apArg1)
     {
         result->m0 = apArg1->m0;
     }
-    int value5 = aP0->m38 - 1;
+    int value5 = aP0->Size - 1;
     if (apArg1->m0 != 0)
     {
-        int value2 = aP0->m38 - 1;
+        int value2 = aP0->Size - 1;
         NiRefObject* value3 = apArg1->m0;
         long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
         if (count0 == 0)

@@ -4516,10 +4516,10 @@ FlaggedObject* Setting_operator_assign_bool(FlaggedObject* self, bool abValue)
 
 // @f4 0x140302f80
 namespace ns_hknpBodyCinfo_operator_assign {
-struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
+struct hkReferencedObject { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void deleteThisReferencedObject();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
- void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}
+ void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)deleteThisReferencedObject();}}
 };
 
 struct Name{const char* m_stringAndFlag;void hkStringPtr_operator_assign(const Name&);};

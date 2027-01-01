@@ -160,7 +160,7 @@ struct Arg1
 {
 	char pad00[0x140];
 	Member140_Arg1 k140;
-	unsigned int u170;
+	unsigned int fMinHideDistance;
 };
 
 void BSPathingRequest_CopyTo();
@@ -171,7 +171,7 @@ void PathingRequestHide_CopyTo(PathingRequestHide* apThis, Arg1* apDest)
 	BSPathingRequest_CopyTo();
 	BSPathingLocation_operator_assign(&apDest->k140, &apThis->ThreatLocation);
 	unsigned int u1702 = apThis->fMinHideDistance;
-	apDest->u170 = u1702;
+	apDest->fMinHideDistance = u1702;
 }
 }   // namespace ns_PathingRequestHide_CopyTo
 

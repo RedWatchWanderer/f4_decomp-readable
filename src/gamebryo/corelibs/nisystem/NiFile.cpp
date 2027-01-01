@@ -181,13 +181,13 @@ public:
     virtual void GetBufferInfo();
     virtual void DoRead();
     virtual void DoWrite();
-    virtual void* Slot07(void* value, unsigned int flags);
+    virtual void* Seek(void* value, unsigned int flags);
 };
 
 // src: reasoned; vtable slot 7 with the value and the global default flags. Name unknown.
 void* NiFile_Seek(NiFile* target, void* iNumBytes)
 {
-    return target->Slot07(iNumBytes, NiFile_ms_iSeekCur);
+    return target->Seek(iNumBytes, NiFile_ms_iSeekCur);
 }
 }   // namespace ns_NiFile_Seek
 

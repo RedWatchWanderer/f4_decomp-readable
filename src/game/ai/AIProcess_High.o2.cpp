@@ -131,6 +131,7 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/NonMorphFaceManagement_InstanceData.h"
 #include "layout/TESRace.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -2777,7 +2778,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     uint64_t *spmanager;
 
     spmanager = (uint64_t *)0x0;
-    v2 = (*(char (**)(int64_t, uint64_t * *))(*(int64_t *)(arActorC + 0x48) + 0x20))(arActorC + 0x48,&spmanager);
+    v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {

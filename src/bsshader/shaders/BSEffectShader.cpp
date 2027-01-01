@@ -165,6 +165,8 @@ struct RenderPassState {
     unsigned int blendMode;
     unsigned int blendOptions;
     unsigned int writeMode;
+    void DepthStencilStateSetDepthMode(unsigned int aeMode) { if (depthMode != aeMode) { dirty |= 0x4; depthMode = aeMode; } }
+    void AlphaBlendStateSetMode(unsigned int aeMode) { if (blendMode != aeMode) { dirty |= 0x10; blendMode = aeMode; } }
 };
 
 struct RenderPassContext {
@@ -192,17 +194,11 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
     const BSShaderProperty* material = apCurrentPass->pShaderProperty;
     if (((material->ulFlags & (1ULL << 32)) <= 0) && apCurrentPass->eAccumulationHint != 3) {
         RenderPassState& depth = GetRendererShadowState();
-        if (depth.depthMode != 3) {
-            depth.dirty |= 4;
-            depth.depthMode = 3;
-        }
+        depth.DepthStencilStateSetDepthMode(3);
     }
     if (((material->ulFlags & (1ULL << 31)) <= 0)) {
         RenderPassState& depth = GetRendererShadowState();
-        if (depth.depthMode != 3) {
-            depth.dirty |= 4;
-            depth.depthMode = 3;
-        }
+        depth.DepthStencilStateSetDepthMode(3);
     }
     if ((material->ulFlags & (1ULL << 48)) > 0) {
         RenderPassState& raster = GetRendererShadowState();
@@ -213,20 +209,14 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
     }
     if (shader->uiCurrentTechniqueID & (1u << 9)) {
         RenderPassState& blend = GetRendererShadowState();
-        if (blend.blendMode != 0) {
-            blend.dirty |= 16;
-            blend.blendMode = 0;
-        }
+        blend.AlphaBlendStateSetMode(0);
         RenderPassState& raster = GetRendererShadowState();
         if (raster.depthBias != 0) {
             raster.dirty |= 8;
             raster.depthBias = 0;
         }
         RenderPassState& depth = GetRendererShadowState();
-        if (depth.depthMode != 3) {
-            depth.dirty |= 4;
-            depth.depthMode = 3;
-        }
+        depth.DepthStencilStateSetDepthMode(3);
     }
     if ((apCurrentPass->pShaderProperty->ulFlags & (1ULL << 45)) > 0) {
         RenderPassState& raster = GetRendererShadowState();
@@ -235,24 +225,15 @@ void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* apCurr
             raster.depthBias = 0;
         }
         RenderPassState& blend = GetRendererShadowState();
-        if (blend.blendMode != 0) {
-            blend.dirty |= 16;
-            blend.blendMode = 0;
-        }
+        blend.AlphaBlendStateSetMode(0);
     }
     if (shader->uiCurrentTechniqueID & (1u << 30)) {
         RenderPassState& blend = GetRendererShadowState();
-        if (blend.blendMode != 0) {
-            blend.dirty |= 16;
-            blend.blendMode = 0;
-        }
+        blend.AlphaBlendStateSetMode(0);
     }
     if (shader->uiCurrentTechniqueID & (3u << 24)) {
         RenderPassState& blend = GetRendererShadowState();
-        if (blend.blendMode != 0) {
-            blend.dirty |= 16;
-            blend.blendMode = 0;
-        }
+        blend.AlphaBlendStateSetMode(0);
         RenderPassState& raster = GetRendererShadowState();
         if (raster.cullMode != 1) {
             raster.dirty |= 8;

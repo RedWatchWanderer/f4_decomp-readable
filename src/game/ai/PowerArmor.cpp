@@ -15837,7 +15837,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 class NiRefObject {
 public:
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -15857,7 +15857,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pow
         --slot;
         NiRefObject* object = slot->object;
         if (object && (_InterlockedDecrement((long*)&object->m_uiRefCount) & 0x3ff) == 0) {
-            object->Destroy();
+            object->DeleteThis();
         }
     } while (--index >= 0);
 }

@@ -2319,6 +2319,24 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
 
 // @f4 0x1412c2a80  game/interface/UIUtils.cpp:799
 namespace ns_InitSpecialActorValuePointers_UIUtils {
+struct ActorValue
+{
+    char pad0[0x18];
+    void* pAGILITY; // +0x18
+    char pad20[0x68];
+    void* pCHARISMA; // +0x88
+    char pad90[0x30];
+    void* pENDURANCE; // +0xC0
+    char padC8[0x38];
+    void* pINTELLIGENCE; // +0x100
+    char pad108[0x38];
+    void* pLUCK; // +0x140
+    char pad148[0x28];
+    void* pPERCEPTION; // +0x170
+    char pad178[0xD0];
+    void* pSTRENGTH; // +0x248
+};
+
 extern void* pSPECIAL_ActorValues;
 extern void* pSPECIAL_ActorValues_1;
 extern void* pSPECIAL_ActorValues_2;
@@ -2331,19 +2349,19 @@ void* BSTSingletonImplicit_ActorValue_QInstance();
 void InitSpecialActorValuePointers_UIUtils()
 {
     void* ptr1 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues = *(void**)((uint8_t*)ptr1 + 0x248);
+    pSPECIAL_ActorValues = ((ActorValue*)ptr1)->pSTRENGTH;
     void* ptr2 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_1 = *(void**)((uint8_t*)ptr2 + 0x170);
+    pSPECIAL_ActorValues_1 = ((ActorValue*)ptr2)->pPERCEPTION;
     void* ptr3 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_2 = *(void**)((uint8_t*)ptr3 + 0xc0);
+    pSPECIAL_ActorValues_2 = ((ActorValue*)ptr3)->pENDURANCE;
     void* ptr4 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_3 = *(void**)((uint8_t*)ptr4 + 0x88);
+    pSPECIAL_ActorValues_3 = ((ActorValue*)ptr4)->pCHARISMA;
     void* ptr5 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_4 = *(void**)((uint8_t*)ptr5 + 0x100);
+    pSPECIAL_ActorValues_4 = ((ActorValue*)ptr5)->pINTELLIGENCE;
     void* ptr6 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_5 = *(void**)((uint8_t*)ptr6 + 0x18);
+    pSPECIAL_ActorValues_5 = ((ActorValue*)ptr6)->pAGILITY;
     void* ptr7 = BSTSingletonImplicit_ActorValue_QInstance();
-    pSPECIAL_ActorValues_6 = *(void**)((uint8_t*)ptr7 + 0x140);
+    pSPECIAL_ActorValues_6 = ((ActorValue*)ptr7)->pLUCK;
 }
 }   // namespace ns_InitSpecialActorValuePointers_UIUtils
 
@@ -3559,15 +3577,15 @@ struct Object
 {
 	volatile unsigned char u0;
 	char pad01[0xf];
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
+	volatile unsigned __int64 _Mysize;
+	volatile unsigned __int64 _Myres;
 };
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Object* apThis);
 
 Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_basic_string_uint64(Object* apThis)
 {
-	apThis->u18 = 0xf;
-	apThis->u10 = 0;
+	apThis->_Myres = 0xf;
+	apThis->_Mysize = 0;
 	apThis->u0 = 0;
 	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(apThis);
 	return apThis;
@@ -4027,7 +4045,7 @@ typedef volatile long AtomicLong;
 // A node held by the array: its reference-count sub-object sits at +0x20.
 struct NiRefObject {
     virtual void unkVirtual();
-    virtual void Release();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;  // 0x08
 };
 
@@ -4056,7 +4074,7 @@ void BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_Clear(BSTArray_NiPointer_Act
             if (node != nullptr) {
                 NiRefObject* ref = &node->ref;
                 if ((_InterlockedDecrement((AtomicLong*)&ref->m_uiRefCount) & 0x3ff) == 0) {
-                    ref->Release();
+                    ref->DeleteThis();
                 }
             }
             ++elements;

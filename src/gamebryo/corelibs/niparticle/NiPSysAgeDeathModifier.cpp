@@ -8,6 +8,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c69ee0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:104
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
@@ -108,6 +109,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -121,7 +128,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -238,7 +245,7 @@ void SavedNode::NiPSysAgeDeathModifier_SaveBinary(SaveContext* context) {
     {
         uint8_t value = m_bSpawnOnDeath;
         OutputStream* stream = context->m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&value, 1);
+        reinterpret_cast<NiBinaryStream*>(stream)->Write(&value, 1);
     }
     context->SaveLinkID(m_pkSpawnModifier);
 }

@@ -583,7 +583,7 @@ struct Scaleform_GFx_AS3_PtrReleaseProxy_328
     uint64_t unk00;
     uint64_t unk08;
     void* Data;
-    void* field18;
+    void* Data2;
     void* pNext;
 };
 
@@ -597,12 +597,12 @@ void Scaleform_GFx_AS3_PtrReleaseProxy_328_dtor(Scaleform_GFx_AS3_PtrReleaseProx
     if (self->pNext != 0)
         Scaleform_RefCountImpl_Release(self->pNext);
 
-    void* field18 = self->field18;
+    void* field18 = self->Data2;
     if (field18 != 0)
     {
         if (((uintptr_t)field18 & 1) != 0)
         {
-            self->field18 = (void*)((uintptr_t)field18 - 1);
+            self->Data2 = (void*)((uintptr_t)field18 - 1);
         }
         else
         {
@@ -10343,7 +10343,7 @@ struct Scaleform_GFx_DisplayObject
 struct Object6
 {
     uint8_t pad0[0x48];
-    void* m48; // +0x48
+    void* SpriteObj; // +0x48
 };
 
 struct Scaleform_StringDataPtr
@@ -10376,11 +10376,11 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_CreateFakeScene(Scaleform
         value7 = value5;
         value8 = (Object6*)value6;
     }
-    if (value8->m48 != 0)
+    if (value8->SpriteObj != 0)
     {
-        Scaleform_RefCountNTSImpl_Release(value8->m48);
+        Scaleform_RefCountNTSImpl_Release(value8->SpriteObj);
     }
-    value8->m48 = value7;
+    value8->SpriteObj = value7;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_CreateFakeScene

@@ -773,6 +773,20 @@ void GatherOpenEdges_BSTSmartPointer(const BSTSmartPointer_NavMesh& arspNavmesh,
 
 // @f4 0x1424df6b0  bspathfinding/BSDynamicNavmesh.cpp:335
 namespace ns_PartitionNavmeshInCells {
+struct TES
+{
+    char pad0[0x18];
+    __int64 pGridCellA; // +0x18
+    char pad20[0x38];
+    __int64 pInteriorCell; // +0x58
+};
+
+struct GridCellArray
+{
+    char pad0[0x10];
+    unsigned int iDimension; // +0x10
+};
+
 struct BSScrapArray { char pad00[0x8]; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -898,7 +912,7 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
             threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1063));
             v1077 = (__int64)((__int64)(*(__int64*)tes));
             new ((HeapPair*)((char*)&lframe + 80)) HeapPair((void*)threadScrapHeap);
-            v1078 = (__int64)(*(__int64*)((char*)(v1077) + 88));
+            v1078 = (__int64)(((TES*)v1077)->pInteriorCell);
             v1079 = (__int64)((__int64)&pparentCell);
             *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1079);
             v1080 = (__int64)((__int64)&lframe + (__int64)48);
@@ -909,8 +923,8 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
                 v1081 = (__int64)((__int64)&lframe + (__int64)16);
                 BSDynamicNavmesh_lambda_0ac9e295_operator_call((__int64)(v1081), (__int64)(v1078));
             } else {
-                v1095 = (__int64)(*(__int64*)((char*)(v1077) + 24));
-                v1096 = (unsigned int)(*(int*)((char*)(v1095) + 16));
+                v1095 = (__int64)(((TES*)v1077)->pGridCellA);
+                v1096 = (unsigned int)(((GridCellArray*)v1095)->iDimension);
                 v1097 = (unsigned int)((int)1);
                 v1098 = (unsigned int)((unsigned int)0);
                 if (v1096 != (unsigned int)0) {
@@ -933,10 +947,10 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
                                     }
                                 }
                                 v1099 = (unsigned int)(v1099 + (unsigned int)1);
-                                if (v1099 < (unsigned int)*(int*)((char*)(v1095) + 16)) goto LocalL;
+                                if (v1099 < (unsigned int)((GridCellArray*)v1095)->iDimension) goto LocalL;
                             }
                         }
-                        v1096 = (unsigned int)(*(int*)((char*)(v1095) + 16));
+                        v1096 = (unsigned int)(((GridCellArray*)v1095)->iDimension);
                         v1098 = (unsigned int)(v1098 + (unsigned int)1);
                     } while (v1098 < v1096);
                     if (v1097 != (unsigned int)1) goto LCopy;

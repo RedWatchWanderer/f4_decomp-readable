@@ -290,10 +290,10 @@ struct Object2;
 struct ImageSpaceEffectGetHit
 {
     uint8_t pad0[0x48];
-    Object2* m48;
+    Object2* pTextures_m_pBase;
     uint8_t pad50[0x2];
-    unsigned short m52;
-    unsigned short m54;
+    unsigned short pTextures_m_usSize;
+    unsigned short pTextures_m_usESize;
     uint8_t pad56[0x62];
     unsigned char mb8;
     uint8_t padb9[0x27];
@@ -315,52 +315,52 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     void* value2;
     void* value3;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->mb8, 0x46);
-    if (2 >= apArg1->m52)
+    if (2 >= apArg1->pTextures_m_usSize)
     {
-        apArg1->m52 = 2 + 1;
+        apArg1->pTextures_m_usSize = 2 + 1;
         if (&apArg1->mb8 != 0)
         {
-            ++apArg1->m54;
+            ++apArg1->pTextures_m_usESize;
         }
     }
     else
     if (&apArg1->mb8 != 0)
     {
-        if (apArg1->m48->m10 == 0)
+        if (apArg1->pTextures_m_pBase->m10 == 0)
         {
-            value = apArg1->m48;
-            ++apArg1->m54;
+            value = apArg1->pTextures_m_pBase;
+            ++apArg1->pTextures_m_usESize;
         }
     }
     else
-    if (apArg1->m48->m10 != 0)
+    if (apArg1->pTextures_m_pBase->m10 != 0)
     {
-        value2 = apArg1->m48;
-        apArg1->m54 += 0xffff;
+        value2 = apArg1->pTextures_m_pBase;
+        apArg1->pTextures_m_usESize += 0xffff;
     }
-    value3 = apArg1->m48;
-    (&apArg1->m48->m10)[0] = &apArg1->mb8;
+    value3 = apArg1->pTextures_m_pBase;
+    (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
-    if (((unsigned short)(2 + 1)) >= apArg1->m52)
+    if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)
     {
-        apArg1->m52 = 4;
+        apArg1->pTextures_m_usSize = 4;
         if (&apArg1->me0 != 0)
         {
-            ++apArg1->m54;
+            ++apArg1->pTextures_m_usESize;
         }
     }
     else if (&apArg1->me0 != 0)
     {
-        if (apArg1->m48->m18 == 0)
+        if (apArg1->pTextures_m_pBase->m18 == 0)
         {
-            ++apArg1->m54;
+            ++apArg1->pTextures_m_usESize;
         }
     }
-    else if (apArg1->m48->m18 != 0)
+    else if (apArg1->pTextures_m_pBase->m18 != 0)
     {
-        apArg1->m54 += 0xffff;
+        apArg1->pTextures_m_usESize += 0xffff;
     }
-    (&apArg1->m48->m18)[0] = &apArg1->me0;
+    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->me0;
 }
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 

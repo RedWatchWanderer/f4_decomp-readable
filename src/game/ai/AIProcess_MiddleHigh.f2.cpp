@@ -633,6 +633,13 @@ bool AIProcess::AIProcess_CheckRangeWaypointIdleTimer()
 // @f4 0x140e7a670  game/ai/AIProcess_MiddleHigh.cpp:6501
 // src: PC_PDB_2019 0x140e7a670 (declaration types; members are read and written at byte offsets)
 
+struct MiddleHighProcessData
+{
+    char pad0[0x458];
+    float fKillMoveTimer; // +0x458
+    float fStaggerTimer; // +0x45C
+};
+
 void AIProcess_UpdateHitReactionTimer(uint8_t*, float);
 void AIProcess_EndDeferredKill(uint8_t*, bool, uint8_t*);
 void AIProcess_UpdateMountDismountTimer(uint8_t*, uint8_t*, float);
@@ -664,12 +671,12 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
     }
     t0 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
     if ((t0 != (uint64_t)0)) {
-        t1 = *(float*)((uint8_t*)(uint8_t*)t0 + 0x458);
+        t1 = ((MiddleHighProcessData*)t0)->fKillMoveTimer;
         if (!(t1 <= 0.0f)) {
-            *(float*)((uint8_t*)(uint8_t*)t0 + 0x458) = (t1 - afDelta);
+            ((MiddleHighProcessData*)t0)->fKillMoveTimer = (t1 - afDelta);
             t2 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
-            if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)t2 + 0x458))) {
-                *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x458) = 0;
+            if (!(0.0f < ((MiddleHighProcessData*)t2)->fKillMoveTimer)) {
+                ((MiddleHighProcessData*)t2)->fKillMoveTimer = 0;
                 *(uint32_t*)(arActor + 0x43c) = (*(uint32_t*)(arActor + 0x43c) & 0xffffbfffu);
             }
             v0 = (t1 - afDelta);
@@ -682,12 +689,12 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
     }
     t3 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
     if ((t3 != (uint64_t)0)) {
-        t4 = *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c);
+        t4 = ((MiddleHighProcessData*)t3)->fStaggerTimer;
         if (!(t4 <= 0.0f)) {
-            *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c) = (t4 - afDelta);
+            ((MiddleHighProcessData*)t3)->fStaggerTimer = (t4 - afDelta);
             t5 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
-            if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)t5 + 0x45c))) {
-                *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x45c) = 0;
+            if (!(0.0f < ((MiddleHighProcessData*)t5)->fStaggerTimer)) {
+                ((MiddleHighProcessData*)t5)->fStaggerTimer = 0;
                 *(uint32_t*)(arActor + 0x134) = (*(uint32_t*)(arActor + 0x134) & 0xfffffdffu);
             }
             v2 = (t4 - afDelta);

@@ -296,14 +296,14 @@ struct hkbnpRagdollInterface;
 struct hkbnpRagdollInterface
 {
     uint8_t pad0[0x18];
-    void* m18; // +0x18
+    void* m_ragdoll; // +0x18
 };
 
 void hknpRagdoll_setPoseWorldSpace(void*);
 
 void hkbnpRagdollInterface_setPoseWorldSpace(hkbnpRagdollInterface* apArg1)
 {
-    hknpRagdoll_setPoseWorldSpace(apArg1->m18);
+    hknpRagdoll_setPoseWorldSpace(apArg1->m_ragdoll);
 }
 }   // namespace ns_hkbnpRagdollInterface_setPoseWorldSpace
 
@@ -2061,7 +2061,7 @@ struct hkReferencedObject {
     virtual void Unk00();
     virtual void Unk08();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     uint16_t refCount;
     uint16_t unk0A;
@@ -2100,7 +2100,7 @@ void hkArray_clearAndDeallocate_hkReferencedObject(hkArray_hkRefPtr_hkReferenced
                 newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
             } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
             if ((uint16_t)newValue == 0) {
-                object->DeleteThis();
+                object->deleteThisReferencedObject();
             }
         }
         slot = 0;

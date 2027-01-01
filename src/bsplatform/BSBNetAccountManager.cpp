@@ -12949,9 +12949,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 eresult;
+	unsigned __int64 arEmailAddressOut;
+	unsigned __int64 arCountryCodeOut;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_fb41d256[];
@@ -12968,9 +12968,9 @@ Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_fb41d256;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->eresult = apThis->eresult;
+	pObject->arEmailAddressOut = apThis->arEmailAddressOut;
+	pObject->arCountryCodeOut = apThis->arCountryCodeOut;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_fb41d256
@@ -12988,11 +12988,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_BSEntitlement[];
@@ -13009,10 +13009,10 @@ Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSEntitlement;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSEntitlement
@@ -13030,11 +13030,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument[];
@@ -13051,10 +13051,10 @@ Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, 
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument
@@ -13072,10 +13072,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	char pad18[0x10];
-	unsigned __int64 u28;
+	unsigned __int64 _Myfirst;
 	char pad30[0x8];
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager[];
@@ -13092,9 +13092,9 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u28 = apThis->u28;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager
@@ -13298,9 +13298,9 @@ extern "C" bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char* 
 struct LambdaStorage
 {
     char pad00[8];
-    int* _Callee__Object_eresult;
-    BSStringT_char* _Callee__Object_arEmailAddressOut;
-    BSStringT_char* _Callee__Object_arCountryCodeOut;
+    int* eresult;
+    BSStringT_char* arEmailAddressOut;
+    BSStringT_char* arCountryCodeOut;
 };
 
 // src: PC_PDB_2019 0x1425c1a80
@@ -13308,13 +13308,13 @@ void std_Func_impl_Do_call_lambda_fb41d256(LambdaStorage* obj, BSPlatform::BNetR
 {
     const char* third = *_V2;
     BSPlatform::BNetResult value = *_V0;
-    obj->_Callee__Object_eresult;
+    obj->eresult;
     const char* fourth = *_V3;
-    *obj->_Callee__Object_eresult = (int)value;
+    *obj->eresult = (int)value;
     if (value == BSPlatform::BNET_SUCCESS)
     {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(obj->_Callee__Object_arEmailAddressOut, third, 0);
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(obj->_Callee__Object_arCountryCodeOut, fourth, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(obj->arEmailAddressOut, third, 0);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(obj->arCountryCodeOut, fourth, 0);
     }
 }
 }   // namespace ns_std_Func_impl_Do_call_lambda_fb41d256
@@ -13323,7 +13323,7 @@ void std_Func_impl_Do_call_lambda_fb41d256(LambdaStorage* obj, BSPlatform::BNetR
 namespace ns_std_Func_impl_Do_call_BSEntitlement {
 struct std__Func_impl {
     uint8_t unknown000[8];
-    void (*_Callee__Object__Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
+    void (*_Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
     uint64_t unknown010;
     uint64_t unknown018;
     uint8_t unknown020[0x18];
@@ -13332,7 +13332,7 @@ struct std__Func_impl {
 
 void std_Func_impl_Do_call_BSEntitlement(std__Func_impl* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->_Callee__Object__Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
+    object->_Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSEntitlement
 
@@ -13340,7 +13340,7 @@ void std_Func_impl_Do_call_BSEntitlement(std__Func_impl* object, const uint32_t&
 namespace ns_std_Func_impl_Do_call_BSBNetAccountManager_BSLegalDocument {
 struct std__Func_impl {
     uint8_t unknown000[8];
-    void (*_Callee__Object__Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
+    void (*_Myfun)(void*, uint32_t, void*, void*, uint64_t, uint64_t);
     uint64_t unknown010;
     uint64_t unknown018;
     uint8_t unknown020[0x18];
@@ -13349,7 +13349,7 @@ struct std__Func_impl {
 
 void std_Func_impl_Do_call_BSBNetAccountManager_BSLegalDocument(std__Func_impl* object, const uint32_t& _V0, void* const& _V1, void* _V2)
 {
-    object->_Callee__Object__Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
+    object->_Myfun(object->unknown038, _V0, _V1, _V2, object->unknown018, object->unknown010);
 }
 }   // namespace ns_std_Func_impl_Do_call_BSBNetAccountManager_BSLegalDocument
 
@@ -13843,9 +13843,9 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
+	unsigned __int64 eresult;
+	unsigned __int64 arEmailAddressOut;
+	unsigned __int64 arCountryCodeOut;
 	char pad20[0x8];
 };
 extern void* std_Func_impl_vftable_lambda_fb41d256[];
@@ -13862,9 +13862,9 @@ Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_lambda_fb41d256;
-	pObject->u8 = apThis->u8;
-	pObject->u10 = apThis->u10;
-	pObject->u18 = apThis->u18;
+	pObject->eresult = apThis->eresult;
+	pObject->arEmailAddressOut = apThis->arEmailAddressOut;
+	pObject->arCountryCodeOut = apThis->arCountryCodeOut;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_fb41d256
@@ -13882,11 +13882,11 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	unsigned __int64 u18;
 	char pad20[0x18];
-	unsigned __int64 u38;
+	unsigned __int64 _Myfirst;
 	char pad40[0x8];
 };
 extern void* std_Func_impl_vftable_BSEntitlement[];
@@ -13903,10 +13903,10 @@ Object* std_Func_impl_Move_BSEntitlement(Object* apThis, void* _Where)
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_BSEntitlement;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
 	pObject->u18 = apThis->u18;
-	pObject->u38 = apThis->u38;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_BSEntitlement
@@ -13929,13 +13929,13 @@ void* MemoryManager_Allocate(void* a, uint32_t size, uint32_t b, uint32_t c);
 
 struct FuncImpl {
     void* vtable;
-    uint64_t f08;
+    uint64_t _Myfun;
     uint64_t f10;
     uint64_t f18;
     uint64_t f20;
     uint64_t f28;
     uint64_t f30;
-    uint64_t f38;
+    uint64_t _Myfirst;
     uint64_t f40;
 };
 
@@ -13948,10 +13948,10 @@ FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self
         if (!_Where) std::_Xbad_alloc();
     }
     _Where->vtable = &std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-    _Where->f08 = self->f08;
+    _Where->_Myfun = self->_Myfun;
     _Where->f10 = self->f10;
     _Where->f18 = self->f18;
-    _Where->f38 = self->f38;
+    _Where->_Myfirst = self->_Myfirst;
     return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument
@@ -13969,10 +13969,10 @@ namespace std
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Myfun;
 	unsigned __int64 u10;
 	char pad18[0x10];
-	unsigned __int64 u28;
+	unsigned __int64 _Myfirst;
 	char pad30[0x8];
 };
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager[];
@@ -13989,9 +13989,9 @@ Object* std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 	}
 	Object* pObject = static_cast<Object*>(_Where);
 	pObject->pVtable = std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-	pObject->u8 = apThis->u8;
+	pObject->_Myfun = apThis->_Myfun;
 	pObject->u10 = apThis->u10;
-	pObject->u28 = apThis->u28;
+	pObject->_Myfirst = apThis->_Myfirst;
 	return pObject;
 }
 }   // namespace ns_std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager
@@ -14303,9 +14303,9 @@ void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  //
 
 struct Item {
     uint64_t unk00;  // 00
-    uint64_t _Callee__Object_eresult;  // 08
-    uint64_t _Callee__Object_arEmailAddressOut;  // 10
-    uint64_t _Callee__Object_arCountryCodeOut;  // 18
+    uint64_t eresult;  // 08
+    uint64_t arEmailAddressOut;  // 10
+    uint64_t arCountryCodeOut;  // 18
     uint64_t unk20;  // 20
 };
 

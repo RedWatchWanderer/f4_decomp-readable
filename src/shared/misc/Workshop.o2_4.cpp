@@ -5724,16 +5724,16 @@ void PowerUtils_SetInitialState_Workshop(uint64_t arRefr)
     if (!(value101 == 0)) {
         if (!(value171 == 0)) {
             const uint64_t value371 = *reinterpret_cast<const uint64_t*>(arRefr + 0x50);
-            const uint64_t callResult531 = (*reinterpret_cast<const MemberCallback_35*>(value371 + 0x8))((arRefr + 0x50), value171, 0);
+            const uint64_t callResult531 = reinterpret_cast<IKeywordFormBase*>((arRefr + 0x50))->HasKeyword(reinterpret_cast<const BGSKeyword *>(value171), 0);
             if (!(static_cast<uint8_t>(callResult531) == 0)) {
                 const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arRefr + 0x48);
                 const uint64_t callResult1051 = (*reinterpret_cast<const MemberCallback_69*>(value971 + 0x8))(arRefr + 0x48, reinterpret_cast<uintptr_t>(SendPoweredOnC));
             } else {
                 const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arRefr + 0x50);
-                const uint64_t callResult831 = (*reinterpret_cast<const MemberCallback_53*>(value691 + 0x8))(arRefr + 0x50, value101, 0);
+                const uint64_t callResult831 = reinterpret_cast<IKeywordFormBase*>(arRefr + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword *>(value101), 0);
                 if (!(static_cast<uint8_t>(callResult831) == 0)) {
                     const uint64_t value971 = *reinterpret_cast<const uint64_t*>(arRefr + 0x48);
-                    const uint64_t callResult1051 = (*reinterpret_cast<const MemberCallback_69*>(value971 + 0x8))(arRefr + 0x48, reinterpret_cast<uintptr_t>(SendPoweredOffC));
+                    const uint64_t callResult1051 = reinterpret_cast<IAnimationGraphManagerHolder*>(arRefr + 0x48)->NotifyAnimationGraphImpl(*reinterpret_cast<BSFixedString const*>(reinterpret_cast<uintptr_t>(SendPoweredOffC)));
                 }
             }
         }
@@ -8227,7 +8227,7 @@ void* TerminalUtils_GetTerminalLinkKeyword(TESObjectREFR& arRefr)
     BSTArrayBase_ctor(&keywordA.iSize);
 
     void** vtable = *(void***)&arRefr.keywordSource;
-    ((void(__fastcall*)(void*, void*, int))vtable[2])(&arRefr.keywordSource, &keywordA, 0);
+    reinterpret_cast<IKeywordFormBase*>(&arRefr.keywordSource)->CollectAllKeywords(&keywordA, 0);
 
     Keyword** begin = (Keyword**)keywordA.pBuffer;
     if (keywordA.iSize == 0)
@@ -10537,7 +10537,7 @@ class NiRefObject
 {
 public:
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;      // 0x08
 };
@@ -10562,7 +10562,7 @@ struct BSPointerHandleSmartPointer
         {
             NiRefObject* object = &m_pObject->object;
             if (((_InterlockedExchangeAdd((long*)&object->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-                object->Destroy();
+                object->DeleteThis();
         }
     }
     Entry* m_pObject;

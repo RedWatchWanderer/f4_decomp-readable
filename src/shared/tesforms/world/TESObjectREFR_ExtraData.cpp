@@ -5665,7 +5665,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
     void AttachAllChildRef3D();
     uint8_t pad8[0xe8];
     LOADED_REF_DATA* pLoadedData;
@@ -5678,7 +5678,7 @@ void TESObjectREFR::AttachAllChildRef3D()
     BSSimpleList<uint32_t>* result = ExtraDataList_GetAttachRefChildren(this->spExtraList_pPtr);
     if (result && (result->m_pkNext || result->m_item))
     {
-        NiObject* result3 = BSUtilities_GetObjectByName(this->vf140(), FixedStrings_strRefAttachNode, 1, true);
+        NiObject* result3 = BSUtilities_GetObjectByName(this->Get3D(), FixedStrings_strRefAttachNode, 1, true);
         if (result3)
         {
             void* pattachnode = result3->IsNode();
@@ -5729,7 +5729,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                     }
                     result = pkNext;
                 } while (result != 0);
-                void* result14 = this->vf140();
+                void* result14 = this->Get3D();
                 NiUpdateData ud;
                 ud.pCamera = 0;
                 ud.fTime = 0.0f;
@@ -8665,6 +8665,12 @@ bool FormFlagTable::BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterT
 
 // @f4 0x140486670  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1837
 namespace ns_GetLinkedDoorFromTeleportData {
+struct DoorTeleportData
+{
+    char pad0[0x8];
+    uint32_t hLinkedDoor; // +0x8
+};
+
 class DoorTeleportData;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
 
@@ -8676,7 +8682,7 @@ struct Obj {
 extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arDoor)
 {
     if (self != nullptr) {
-        uint32_t handle = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
+        uint32_t handle = self->hLinkedDoor;
         void* resolved = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &resolved);
         void* old = arDoor->m_pObject;

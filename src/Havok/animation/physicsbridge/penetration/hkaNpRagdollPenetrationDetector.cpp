@@ -338,8 +338,8 @@ template struct hkArrayBase<Elem>;
 struct Object
 {
     __m128 unk00;
-    __m128 unk10;
-    __m128 unk20;
+    __m128 m_penetrationPoint;
+    __m128 m_penetrationNormal;
 };
 
 struct EntryArray
@@ -360,8 +360,8 @@ void hkArrayBase_hkaNpRagdollPenetrationDetector_BonePenetration_pushBack(EntryA
     if (slot != 0)
     {
         slot->unk00 = entry->unk00;
-        slot->unk10 = entry->unk10;
-        slot->unk20 = entry->unk20;
+        slot->m_penetrationPoint = entry->m_penetrationPoint;
+        slot->m_penetrationNormal = entry->m_penetrationNormal;
     }
 
     array->m_size++;

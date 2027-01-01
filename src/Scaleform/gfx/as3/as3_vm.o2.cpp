@@ -1356,7 +1356,7 @@ struct Traits
     uint8_t pad24[0x4];
     void* FirstOwnSlotNum; // +0x28
     void* Parent; // +0x30
-    void* m38; // +0x38
+    void* VArray_Data_Data; // +0x38
     void* VArray_Data_Size; // +0x40
     void* VArray_Data_Policy; // +0x48
     void* Set; // +0x50
@@ -1390,7 +1390,7 @@ Traits* Scaleform_GFx_AS3_ClassTraits_Traits_ctor_AS3_All(Traits* apArg1, VM* vm
     apArg1->m8 = value;
     apArg1->FirstOwnSlotNum = 0;
     apArg1->Parent = 0;
-    (&apArg1->m38)[0] = 0;
+    (&apArg1->VArray_Data_Data)[0] = 0;
     apArg1->VArray_Data_Size = 0;
     apArg1->VArray_Data_Policy = 0;
     apArg1->Set = 0;
@@ -2441,10 +2441,10 @@ struct Target
 {
     uint32_t flags;
     uint32_t unk04;
-    uint64_t unk08;
+    uint64_t Bonus;
     uint32_t unk10;
     uint32_t unk14;
-    void* unk18;
+    void* value_2;
     uint32_t unk20;
 };
 
@@ -2460,8 +2460,8 @@ struct Object
 Target* Scaleform_GFx_AS3_Value_ctor_long(Target* target, Object* p, long ind, bool super)
 {
     target->flags = 0x11;
-    target->unk08 = 0;
-    target->unk18 = p;
+    target->Bonus = 0;
+    target->value_2 = p;
     target->unk10 = ind;
 
     if (p != 0)
@@ -2629,7 +2629,7 @@ struct Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub {
     uint64_t unk70;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pConstructor;
 };
 
 struct Void {
@@ -2721,10 +2721,10 @@ extern "C" void* Scaleform_GFx_AS3_InstanceTraits_Void_ctor(Void* self, VM* vm)
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(self, vm, &Scaleform_GFx_AS3_InstanceTraits_Void_CInfo);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Prototype_vftable;
     Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub* sub = *(Scaleform_GFx_AS3_InstanceTraits_Anonimous_ctor_Sub**)(vm->TraitsObject + 0xc8);
-    if (sub->unk88 == 0) {
+    if (sub->pConstructor == 0) {
         ((Scaleform::GFx::AS3::InstanceTraits::Traits *)sub)->InitOnDemand();
     }
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr((uint8_t*)self + 0x88, (void*)sub->unk88);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr((uint8_t*)self + 0x88, (void*)sub->pConstructor);
     self->unk00 = (uint64_t)&Scaleform_GFx_AS3_InstanceTraits_Void_vftable;
     return self;
 }
@@ -12670,7 +12670,7 @@ public:
     uint32_t unk10 : 22;
     WeakProxy* Bonus;
     uint64_t value_VNumber;
-    uint64_t value_VS__2;
+    uint64_t value_2;
 };
 
 // Lets go of what the value holds. Simple kinds hold nothing; a weak reference drops its proxy and becomes
@@ -12685,7 +12685,7 @@ void Value::Scaleform_GFx_AS3_Value_dtor() throw()
             }
             Bonus = 0;
             value_VNumber = 0;
-            value_VS__2 = 0;
+            value_2 = 0;
             weakRef = 0;
             kind = 0;
         } else {
@@ -12741,7 +12741,7 @@ struct ValueRegisterFile
 struct Object4
 {
     uint8_t pad0[0x10];
-    Object2* m10;
+    Object2* pNext;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -12752,7 +12752,7 @@ void Scaleform_GFx_AS3_ValueRegisterFile_dtor(ValueRegisterFile* apThis)
     while (apThis->pReserved != 0)
     {
         Object4* reserved = (Object4*)apThis->pReserved;
-        apThis->pReserved = reserved->m10;
+        apThis->pReserved = reserved->pNext;
         Scaleform_Memory_pGlobalHeap->Free(reserved);
     }
 
@@ -13101,8 +13101,8 @@ typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
 struct Scaleform_AutoPtr_operator_assign_Accelerometer_Struct
 {
-    void* unk00;
-    uint8_t unk08;
+    void* pObject;
+    bool Owner;
     uint32_t unk_field_1;
     uint16_t unk_field_2;
     uint8_t unk_field_3;
@@ -13110,11 +13110,11 @@ struct Scaleform_AutoPtr_operator_assign_Accelerometer_Struct
 
 extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_AutoPtr_operator_assign_Accelerometer(Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* self, void* p)
 {
-    void* rsi = self->unk00;
+    void* rsi = self->pObject;
     void* rdi = p;
     if (rsi != rdi) {
-        if (rsi != nullptr && self->unk08 != 0) {
-            self->unk08 = 0;
+        if (rsi != nullptr && self->Owner != 0) {
+            self->Owner = 0;
             void* obj = Scaleform_Memory_pGlobalHeap;
             void* vtable = *reinterpret_cast<void**>(obj);
             FUN_VTABLE_FUNC func = reinterpret_cast<FUN_VTABLE_FUNC>(
@@ -13126,9 +13126,9 @@ extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_Aut
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable2) + 0x60));
             func2(obj2, rsi);
         }
-        self->unk00 = rdi;
+        self->pObject = rdi;
     }
-    self->unk08 = (rdi != nullptr) ? 1 : 0;
+    self->Owner = (rdi != nullptr) ? 1 : 0;
     return self;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_Accelerometer
@@ -13142,8 +13142,8 @@ typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
 struct Scaleform_AutoPtr_operator_assign_Accelerometer_Struct
 {
-    void* unk00;
-    uint8_t unk08;
+    void* pObject;
+    bool Owner;
     uint32_t unk_field_1;
     uint16_t unk_field_2;
     uint8_t unk_field_3;
@@ -13151,11 +13151,11 @@ struct Scaleform_AutoPtr_operator_assign_Accelerometer_Struct
 
 extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_AutoPtr_operator_assign_fl_external(Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* self, void* p)
 {
-    void* rsi = self->unk00;
+    void* rsi = self->pObject;
     void* rdi = p;
     if (rsi != rdi) {
-        if (rsi != nullptr && self->unk08 != 0) {
-            self->unk08 = 0;
+        if (rsi != nullptr && self->Owner != 0) {
+            self->Owner = 0;
             void* obj = Scaleform_Memory_pGlobalHeap;
             void* vtable = *reinterpret_cast<void**>(obj);
             FUN_VTABLE_FUNC func = reinterpret_cast<FUN_VTABLE_FUNC>(
@@ -13167,9 +13167,9 @@ extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_Aut
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable2) + 0x60));
             func2(obj2, rsi);
         }
-        self->unk00 = rdi;
+        self->pObject = rdi;
     }
-    self->unk08 = (rdi != nullptr) ? 1 : 0;
+    self->Owner = (rdi != nullptr) ? 1 : 0;
     return self;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_fl_external
@@ -13183,8 +13183,8 @@ typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
 struct Scaleform_AutoPtr_operator_assign_Accelerometer_Struct
 {
-    void* unk00;
-    uint8_t unk08;
+    void* pObject;
+    bool Owner;
     uint32_t unk_field_1;
     uint16_t unk_field_2;
     uint8_t unk_field_3;
@@ -13192,11 +13192,11 @@ struct Scaleform_AutoPtr_operator_assign_Accelerometer_Struct
 
 extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_AutoPtr_operator_assign_Geolocation(Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* self, void* p)
 {
-    void* rsi = self->unk00;
+    void* rsi = self->pObject;
     void* rdi = p;
     if (rsi != rdi) {
-        if (rsi != nullptr && self->unk08 != 0) {
-            self->unk08 = 0;
+        if (rsi != nullptr && self->Owner != 0) {
+            self->Owner = 0;
             void* obj = Scaleform_Memory_pGlobalHeap;
             void* vtable = *reinterpret_cast<void**>(obj);
             FUN_VTABLE_FUNC func = reinterpret_cast<FUN_VTABLE_FUNC>(
@@ -13208,9 +13208,9 @@ extern "C" Scaleform_AutoPtr_operator_assign_Accelerometer_Struct* Scaleform_Aut
                 *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable2) + 0x60));
             func2(obj2, rsi);
         }
-        self->unk00 = rdi;
+        self->pObject = rdi;
     }
-    self->unk08 = (rdi != nullptr) ? 1 : 0;
+    self->Owner = (rdi != nullptr) ? 1 : 0;
     return self;
 }
 }   // namespace ns_Scaleform_AutoPtr_operator_assign_Geolocation

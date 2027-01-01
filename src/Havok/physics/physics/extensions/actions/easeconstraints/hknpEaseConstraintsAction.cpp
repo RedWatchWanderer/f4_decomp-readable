@@ -12,6 +12,7 @@
 #include "havok_base.h"
 #include "hknpCollisionTypes.h"
 #include "types/hknpAction.h"
+#include "types/hkpConstraintData.h"
 
 // @f4 0x141884710  Havok/physics/physics/extensions/actions/easeconstraints/hknpEaseConstraintsAction.cpp:172
 namespace ns_hknpEaseConstraintsAction_loosenConstraints {
@@ -239,7 +240,7 @@ int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& a
 {
     Object* constraint = apArg1.m_data;
     Object3* vtable = (Object3*)*(void**)constraint;
-    int type = ((int (*)(Object*))*(void**)((uint8_t*)vtable + 0x20))(constraint);
+    int type = reinterpret_cast<hkpConstraintData*>(constraint)->getType();
     if (type != 2)
     {
         if (type != 7)

@@ -3226,11 +3226,17 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(uint64_t apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_int(NiBinaryStream* is, uint64_t apValue, uint32_t auiNumEls)
 {
-    is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, (uint64_t)auiNumEls << 2);
+    is->Read(apValue, (uint64_t)auiNumEls << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_int
 
@@ -3245,11 +3251,17 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiBinaryStreamLoad_bool(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, auiNumEls);
+	is->Read(apValue, auiNumEls);
 }
 }   // namespace ns_NiBinaryStreamLoad_bool
 
@@ -3262,14 +3274,20 @@ struct NiBinaryStream
 	virtual void Seek();
 	virtual void GetPosition();
 	virtual void GetBufferInfo();
-	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
+	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 void NiStreamLoadBinary_int_NiBinaryStream(NiBinaryStream* binstream, void* value)
 {
-	binstream->m_uiAbsoluteCurrentPos += binstream->Read(value, 4);
+	binstream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_int_NiBinaryStream
 

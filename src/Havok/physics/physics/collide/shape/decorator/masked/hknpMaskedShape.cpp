@@ -1014,7 +1014,7 @@ struct hknpShapeKeyMask;
 struct MaskWrapper
 {
     uint8_t pad0[0x8];
-    hknpMaskedShape* m8; // +0x8
+    hknpMaskedShape* m_maskedShape; // +0x8
 };
 
 struct hknpMaskedShape
@@ -1035,7 +1035,7 @@ struct hknpShapeKeyMask
 
 void hknpMaskedShape_MaskWrapper_isShapeKeyEnabled(MaskWrapper* apArg1)
 {
-    apArg1->m8->m_mask->isShapeKeyEnabled();
+    apArg1->m_maskedShape->m_mask->isShapeKeyEnabled();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_isShapeKeyEnabled
 

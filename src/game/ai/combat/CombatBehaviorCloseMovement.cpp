@@ -235,8 +235,8 @@ namespace ns_CombatBehaviorContextCloseMovement_ctor {
 void CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement(void* object);
 
 struct Object {
-    uint64_t field00;
-    uint64_t field08;
+    uint64_t spAimController;
+    uint64_t spTargetLocation;
     uint64_t field10;
 };
 
@@ -244,8 +244,8 @@ struct Object {
 // the two leading pointer-sized fields and returns the object.
 Object* CombatBehaviorContextCloseMovement_ctor(Object* self) {
     CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement(self);
-    self->field00 = 0;
-    self->field08 = 0;
+    self->spAimController = 0;
+    self->spTargetLocation = 0;
     return self;
 }
 }   // namespace ns_CombatBehaviorContextCloseMovement_ctor
@@ -7347,6 +7347,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // current thread's context
+struct CombatBehaviorAccessors
+{
+    static void* GetNode() { return CombatBehaviorController_pCurrentThread->pCurrentNode; }
+};
 
 int ConditionalChildSelector_SelectChild(const char* name, void* table, int length);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* context, int index);
@@ -7357,7 +7361,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 // name falls back to the default entry.
 void CombatBehaviorChildSelector_ConditionalChildSelector_Enter(const char* prefixedName)
 {
-    void* table = CombatBehaviorController_pCurrentThread->pCurrentNode;
+    void* table = CombatBehaviorAccessors::GetNode();
     int uichildIndex = ConditionalChildSelector_SelectChild(prefixedName + 1, table, -1);
     if (uichildIndex != -1) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
@@ -9347,7 +9351,7 @@ class NiRefObject
 {
 public:
     virtual void Slot0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;         // 0x08
 };
 
@@ -9387,7 +9391,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_LoadGame(vo
             _InterlockedIncrement(&object->m_uiRefCount);
         frame->target = object;
         if (old && AtomicDecrement(&old->m_uiRefCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     AITimer_LoadGame(frame->next, apLoadGameBuffer);
 }

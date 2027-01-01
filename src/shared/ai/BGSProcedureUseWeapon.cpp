@@ -1051,7 +1051,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
     if (value4 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback2*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -1071,7 +1071,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
     if (value4 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback4*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(value4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
 
     }
 
@@ -1091,7 +1091,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
     if (value4 != (int64_t *)0x0) {
 
-      (*reinterpret_cast<const StoredCallback6*>((*value4 + 0x10)))((uint64_t)(value4), (uint64_t)(value1));
+      reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(value4)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value1));
 
     }
 
@@ -2159,7 +2159,7 @@ struct Object
 {
     uint8_t pad0[0x8];
     void* m8;
-    int m10;
+    unsigned int uiAllocSize;
     uint8_t pad14[0x4];
     unsigned char m18;
 };
@@ -2196,7 +2196,7 @@ int BSTArray_Add_NiPointer_BGSAttackData(Object* aP0, Object2* aP1, float apArg1
     StackObj20 tmp;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = aP0;
-    int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->m10, 0x10);
+    int iindex = BSTArrayBase_AddUninitialized(&aP0->m18, &tmp, aP0->uiAllocSize, 0x10);
     if (iindex != -1)
     {
         NiRefObject* value4 = aP1->m0;
@@ -2840,7 +2840,7 @@ inline long AtomicDecrement(volatile long* value)
 
 struct NiRefObject {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2869,7 +2869,7 @@ void ScrapArray::BSTArray_dtor_BGSAttackData()
                 NiRefObject* p = e->ptr;
                 if (p) {
                     if (AtomicDecrement(&p->m_uiRefCount) == 0)
-                        p->Destroy();
+                        p->DeleteThis();
                 }
                 ++e;
                 --i;

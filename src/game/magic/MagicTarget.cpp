@@ -12106,7 +12106,7 @@ public:
     virtual void IsCausingHealthDamage(); virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame();
     virtual void LoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare();
     virtual void HandleEvent(); virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath();
-    virtual bool CheckSlot20();         // 0xa0
+    virtual bool GetAllowMultipleCastingSourceStacking();         // 0xa0
 
     bool IsCaster(const Actor* caster) const;
     EffectSetting* QEffectSetting() const;
@@ -12165,7 +12165,7 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_ca
     ActiveEffect* effect = arspEffect.get();
     if (effect && !effect->IsFlag18() && effect->pSpell == rData->pSpell)
     {
-        if (arspEffect->CheckSlot20())
+        if (arspEffect->GetAllowMultipleCastingSourceStacking())
         {
             if (rData->eCastingSource != arspEffect->eCastingSource || rData->pSource != arspEffect->pSource)
                 return BSContainer::Continue;

@@ -3309,7 +3309,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
-    virtual const hkClass* GetClassType() const;
+    virtual const hkClass* getClassType() const;
     virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {
@@ -3352,7 +3352,7 @@ class hkReferencedObject {
 public:
     virtual ~hkReferencedObject();
     virtual void ReservedVirtual();
-    virtual const hkClass* GetClassType() const;
+    virtual const hkClass* getClassType() const;
     virtual void deleteThisReferencedObject();
 
     struct ReferenceFields {

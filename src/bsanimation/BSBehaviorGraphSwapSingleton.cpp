@@ -1202,21 +1202,21 @@ struct Type1_8;
 struct Object
 {
 	char pad00[0x8];
-	Type1_8* p8;
+	Type1_8* pSharedData;
 };
 
 struct Type1_8
 {
 	char pad00[0xc0];
-	unsigned __int64 uc0;
+	unsigned __int64 pRootSubGraph;
 };
 
 unsigned char CompareBehaviorGraphSwapDataToSubBehaviorRoot(Object* arGraphSwapData, unsigned __int64 apSubBehaviorRoot)
 {
-	Type1_8* v0 = arGraphSwapData->p8;
+	Type1_8* v0 = arGraphSwapData->pSharedData;
 	if (v0)
 	{
-	if (v0->uc0 == apSubBehaviorRoot)
+	if (v0->pRootSubGraph == apSubBehaviorRoot)
 	{
 	return 1;
 	}

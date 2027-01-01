@@ -143,9 +143,15 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* destination, uint32_t size);
+    virtual uint64_t DoWrite(void* destination, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -170,11 +176,11 @@ void NiTCBRotKey_SaveToStream(NiStream& loader, Record* pkKeys, uint32_t uiNumKe
         Record* record = &pkKeys[i];
         NiRotKey_SaveBinary(&loader, record);
         NiBinaryStream* stream = loader.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
+        stream->Write(&record->first, 4);
         stream = loader.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->second, 4);
+        stream->Write(&record->second, 4);
         stream = loader.m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->Read(&record->third, 4);
+        stream->Write(&record->third, 4);
     }
 }
 }   // namespace ns_NiTCBRotKey_SaveToStream

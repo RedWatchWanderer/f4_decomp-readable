@@ -23,6 +23,12 @@ struct NiBinaryStream
     virtual int64_t DoRead(void*, int);
 
     int64_t m_uiAbsoluteCurrentPos;
+    int64_t Read(void* apBuffer, int auiBytes)
+    {
+        const int64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStringPalette
@@ -47,19 +53,16 @@ void NiStringPalette::LoadBinary(NiStream& stream)
 
     NiObject_LoadBinary(this, &stream);
     entry = stream.m_pkIstr;
-    value = entry->DoRead(&this->m_uiAllocatedSize, 4);
-    entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
+    value = entry->Read(&this->m_uiAllocatedSize, 4);
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
         this->m_pcBuffer = object;
         entry = stream.m_pkIstr;
-        value = entry->DoRead(object, this->m_uiAllocatedSize);
-        entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
+        value = entry->Read(object, this->m_uiAllocatedSize);
     }
     entry = stream.m_pkIstr;
-    value = entry->DoRead(this->unknown01c, 4);
-    entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
+    entry->Read(this->unknown01c, 4);
 }
 
 // @f4 0x141c464a0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:64

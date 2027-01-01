@@ -19,6 +19,14 @@
 // @f4 0x141d025e0  bsmain/BSDistantObjectInstanceDataBlock.cpp:15
 namespace ns_BSDistantObjectInstanceDataBlock_ctor_uint {
 // src: PC_PDB_2019 0x141d025e0 (declaration types; members are read and written at byte offsets)
+struct BSDistantObjectInstanceDataBlock
+{
+    char pad0[0x10];
+    uint64_t pData; // +0x10
+    char pad18[0xC];
+    uint32_t uiObject; // +0x24
+};
+
 
 extern uint8_t BSDistantObjectInstanceDataBlock_vftable[];
 extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -52,11 +60,11 @@ uint64_t BSDistantObjectInstanceDataBlock_ctor_uint(uint64_t self, uint32_t auiO
     uint8_t* r0;
     uint8_t* r1;
     NiObject_ctor((uint8_t*)self);
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x24) = auiObject;
+    ((BSDistantObjectInstanceDataBlock*)self)->uiObject = auiObject;
     *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSDistantObjectInstanceDataBlock_vftable;
     *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x20) = auiInstanceCount;
     r0 = (uint8_t*)new Slot32[auiInstanceCount];
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x10) = (uint64_t)r0;
+    ((BSDistantObjectInstanceDataBlock*)self)->pData = (uint64_t)r0;
     r1 = (uint8_t*)new Slot4[auiInstanceCount];
     *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x18) = (uint64_t)r1;
     return self;
@@ -371,6 +379,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -496,7 +510,7 @@ struct NiStream {
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
     NiBinaryStream* writer = stream->m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(buffer, size);
+    writer->Write(buffer, size);
 }
 
 template <typename T>
@@ -504,7 +518,7 @@ static inline void WriteArray(NiStream* stream, BSDistantObjectInstanceDataBlock
 {
     NiBinaryStream* writer = stream->m_pkOstr;
     uint64_t count = record->uiInstanceCount;
-    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(data, static_cast<uint32_t>(count * sizeof(T)));
+    writer->Write(data, static_cast<uint32_t>(count * sizeof(T)));
 }
 
 void NiObject_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream* stream);

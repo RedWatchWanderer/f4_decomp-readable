@@ -819,6 +819,7 @@ struct RenderPassState {
     unsigned int blendMode;
     unsigned int blendOptions;
     unsigned int writeMode;
+    void DepthStencilStateSetDepthMode(unsigned int aeMode) { if (depthMode != aeMode) { dirty |= 0x4; depthMode = aeMode; } }
 };
 
 struct RenderPassContext {
@@ -853,10 +854,7 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* ap
     }
     if (property->uiCurrentTechniqueID & (1u << 9)) {
         RenderPassState& state = GetRendererShadowState();
-        if (state.depthMode != 3) {
-            state.dirty |= 4;
-            state.depthMode = 3;
-        }
+        state.DepthStencilStateSetDepthMode(3);
     }
     if (property->uiCurrentTechniqueID & (1u << 24)) {
         RenderPassState& state = GetRendererShadowState();
@@ -872,10 +870,7 @@ void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* ap
             raster.depthBias = 0;
         }
         RenderPassState& depth = GetRendererShadowState();
-        if (depth.depthMode != 3) {
-            depth.dirty |= 4;
-            depth.depthMode = 3;
-        }
+        depth.DepthStencilStateSetDepthMode(3);
         RenderPassState& blend = GetRendererShadowState();
         if (blend.writeMode != 1) {
             blend.dirty |= 16;

@@ -8682,7 +8682,7 @@ NAVMESH_PORTAL *NAVMESH_PORTAL_ctor(NAVMESH_PORTAL *destination, const NAVMESH_P
 namespace ns_NAVMESH_PORTAL_ctor_ExtraDataList {
 // src: REASONED initializes the selected object fields to their observed default values.
 NAVMESH_PORTAL* InitializeFields0And8(NAVMESH_PORTAL* fields) {
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(fields) + 0) = 0;
+    fields->pNavMesh = 0;
     fields->iTriIndex = 0;
     return fields;
 }
@@ -9685,7 +9685,7 @@ struct HashMap
     uint32_t unk00;                 // 0x00
     uint32_t count;                 // 0x04
     uint32_t unk08;                 // 0x08
-    uint32_t unk0c;                 // 0x0c
+    uint32_t uiLastFree;                 // 0x0c
     uint32_t unk10;                 // 0x10
     uint32_t unk14;                 // 0x14
     void* allocator;                // 0x18
@@ -9718,11 +9718,11 @@ void BSTScatterTableBase_dtor_BSFixedString_NiPoint3(HashMap* map)
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     } else {
         map->count = 0;
         map->unk08 = 0;
-        map->unk0c = 0;
+        map->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_NiPoint3
@@ -9735,11 +9735,11 @@ extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 extern "C" void BSFixedString_dtor(void*);
 struct ExtraAnimSounds_SoundData { volatile long uiRefCount; };
-struct S { char pad0[8]; ExtraAnimSounds_SoundData* field8; void* field10; };
+struct S { char pad0[8]; ExtraAnimSounds_SoundData* Value; void* field10; };
 
 void BSTScatterTableDefaultKVStorage_dtor_ExtraAnimSounds(S* self)
 {
-        ExtraAnimSounds_SoundData* p = self->field8;
+        ExtraAnimSounds_SoundData* p = self->Value;
     if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
         BSFixedString_dtor((char*)p + 8);
         if (MemoryManager_Instance_uiinitFence != 2)

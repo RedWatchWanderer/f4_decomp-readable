@@ -2230,7 +2230,7 @@ namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue {
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee;
 };
 
 struct Source
@@ -2243,7 +2243,7 @@ extern void* std_Func_impl_vftable_Actor[];
 Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = _Val->u0;
+	apThis->_Callee = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue
@@ -2299,7 +2299,7 @@ namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2 {
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee;
 };
 
 struct Source
@@ -2312,7 +2312,7 @@ extern void* std_Func_impl_vftable_Actor[];
 Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = _Val->u0;
+	apThis->_Callee = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_2
@@ -2347,7 +2347,7 @@ namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3 {
 struct Object
 {
 	void** pVtable;
-	unsigned __int64 u8;
+	unsigned __int64 _Callee;
 };
 
 struct Source
@@ -2360,7 +2360,7 @@ extern void* std_Func_impl_vftable_Actor[];
 Object* std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3(Object* apThis, Source* _Val)
 {
 	apThis->pVtable = std_Func_impl_vftable_Actor;
-	apThis->u8 = _Val->u0;
+	apThis->_Callee = _Val->u0;
 	return apThis;
 }
 }   // namespace ns_std_Func_impl_ctor_Callable_fun_Actor_ActorValueInfo_ActorValue_3

@@ -1430,6 +1430,7 @@ struct BSGraphicsRendererShadowState
     int uiDirty;                              // 0000
     char pad_0004[0xCC];
     BSGraphics::AlphaBlendWriteMode eAlphaBlendWriteMode;  // 00D0  // src: PDB 1.10.155
+    void AlphaBlendStateSetWriteMode(BSGraphics::AlphaBlendWriteMode aeMode) { if (eAlphaBlendWriteMode != aeMode) { uiDirty |= 0x10; eAlphaBlendWriteMode = aeMode; } }
 };
 
 // BSGraphics::Renderer  // src: PDB 1.10.155
@@ -1455,11 +1456,7 @@ void BSImagespaceShaderMap::PostRender()
     else
         shadowState = &((BSGraphicsRenderer*)BSGraphics_pDefaultContext)->shadowState;
 
-    if (shadowState->eAlphaBlendWriteMode != BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB)
-    {
-        shadowState->uiDirty |= 0x10;
-        shadowState->eAlphaBlendWriteMode = BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB;
-    }
+    shadowState->AlphaBlendStateSetWriteMode(BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB);
 }
 }   // namespace ns_BSImagespaceShaderMap_PostRender
 
@@ -1491,6 +1488,7 @@ struct BSGraphicsRendererShadowState
     int uiDirty;                              // 0000
     char pad_0004[0xCC];
     BSGraphics::AlphaBlendWriteMode eAlphaBlendWriteMode;  // 00D0  // src: PDB 1.10.155
+    void AlphaBlendStateSetWriteMode(BSGraphics::AlphaBlendWriteMode aeMode) { if (eAlphaBlendWriteMode != aeMode) { uiDirty |= 0x10; eAlphaBlendWriteMode = aeMode; } }
 };
 
 // BSGraphics::Renderer  // src: PDB 1.10.155
@@ -1510,11 +1508,7 @@ void BSImagespaceShaderNoiseNormalmap_PostRender(BSImagespaceShaderNoiseNormalma
     else
         shadowState = &((BSGraphicsRenderer*)BSGraphics_pDefaultContext)->shadowState;
 
-    if (shadowState->eAlphaBlendWriteMode != BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB)
-    {
-        shadowState->uiDirty |= 0x10;
-        shadowState->eAlphaBlendWriteMode = BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB;
-    }
+    shadowState->AlphaBlendStateSetWriteMode(BSGraphics::ALPHA_BLEND_WRITE_MODE_RGB);
 }
 }   // namespace ns_BSImagespaceShaderNoiseNormalmap_PostRender
 
@@ -1523,13 +1517,13 @@ namespace ns_BSImagespaceShaderNoiseScrollAndBlend_PostRender {
 struct ShaderSamplerState {
     uint32_t dirtyFlags;
     char unknown[0xcc];
-    uint32_t samplerMode;
+    uint32_t writeMode;
 
-    void SetSamplerMode(uint32_t mode)
+    void AlphaBlendStateSetWriteMode(uint32_t mode)
     {
-        if (samplerMode != mode) {
+        if (writeMode != mode) {
             dirtyFlags |= 0x10;
-            samplerMode = mode;
+            writeMode = mode;
         }
     }
 };
@@ -1550,7 +1544,7 @@ void BSImagespaceShaderNoiseScrollAndBlend::PostRender()
 {
     ShaderRenderContext* local = BSGraphics_pCurContext;
     ShaderSamplerState& state = local ? local->samplerState : BSGraphics_pDefaultContext->samplerState;
-    state.SetSamplerMode(1);
+    state.AlphaBlendStateSetWriteMode(1);
 }
 }   // namespace ns_BSImagespaceShaderNoiseScrollAndBlend_PostRender
 
@@ -1600,13 +1594,13 @@ namespace ns_BSImagespaceShaderMap_PreRender {
 struct ShaderSamplerState {
     uint32_t dirtyFlags;
     char unknown[0xcc];
-    uint32_t samplerMode;
+    uint32_t writeMode;
 
-    void SetSamplerMode(uint32_t mode)
+    void AlphaBlendStateSetWriteMode(uint32_t mode)
     {
-        if (samplerMode != mode) {
+        if (writeMode != mode) {
             dirtyFlags |= 0x10;
-            samplerMode = mode;
+            writeMode = mode;
         }
     }
 };
@@ -1627,7 +1621,7 @@ void BSImagespaceShaderMap::PreRender()
 {
     ShaderRenderContext* local = BSGraphics_pCurContext;
     ShaderSamplerState& state = local ? local->samplerState : BSGraphics_pDefaultContext->samplerState;
-    state.SetSamplerMode(2);
+    state.AlphaBlendStateSetWriteMode(2);
 }
 }   // namespace ns_BSImagespaceShaderMap_PreRender
 
@@ -1637,7 +1631,8 @@ struct ImageSpacePreRenderStateBlock
 {
     uint32_t flags;
     char pad04[0xcc];
-    uint32_t mode;
+    uint32_t writeMode;
+    void AlphaBlendStateSetWriteMode(unsigned int aeMode) { if (writeMode != aeMode) { flags |= 0x10; writeMode = aeMode; } }
 };
 
 struct ImageSpacePreRenderContext
@@ -1665,10 +1660,7 @@ void BSImagespaceShaderNoiseNormalmap::PreRender()
         state = &context->state;
     else
         state = &BSGraphics_pDefaultContext->state;
-    if (state->mode != 2) {
-        state->flags |= 0x10;
-        state->mode = 2;
-    }
+    state->AlphaBlendStateSetWriteMode(2);
 }
 }   // namespace ns_BSImagespaceShaderNoiseNormalmap_PreRender
 
@@ -1678,7 +1670,8 @@ struct ImageSpaceStateBlock
 {
     uint32_t dirtyFlags;
     char pad04[0xcc];
-    uint32_t blendMode;
+    uint32_t writeMode;
+    void AlphaBlendStateSetWriteMode(unsigned int aeMode) { if (writeMode != aeMode) { dirtyFlags |= 0x10; writeMode = aeMode; } }
 };
 
 struct ImageSpaceContext
@@ -1705,10 +1698,7 @@ void BSImagespaceShaderNoiseScrollAndBlend::PreRender()
         state = &context->state;
     else
         state = &BSGraphics_pDefaultContext->state;
-    if (state->blendMode != 2) {
-        state->dirtyFlags |= 0x10;
-        state->blendMode = 2;
-    }
+    state->AlphaBlendStateSetWriteMode(2);
 }
 }   // namespace ns_BSImagespaceShaderNoiseScrollAndBlend_PreRender
 
@@ -5044,7 +5034,8 @@ namespace ns_BSImagespaceShaderDownsampleDepth_SetupTechnique {
 struct ShaderState {
     unsigned dirtyFlags;
     char unknown[0xcc];
-    unsigned samplerMode;
+    unsigned writeMode;
+    void AlphaBlendStateSetWriteMode(unsigned int aeMode) { if (writeMode != aeMode) { dirtyFlags |= 0x10; writeMode = aeMode; } }
 };
 
 struct ShaderContext {
@@ -5068,10 +5059,7 @@ bool BSImagespaceShaderDownsampleDepth::SetupTechnique()
     if (bok) {
         ShaderState& state = BSGraphics_pCurContext ? BSGraphics_pCurContext->state : BSGraphics_pDefaultContext->state;
         const unsigned mode = BSImagespaceShader_kAlphaBlendWriteMode;
-        if (state.samplerMode != mode) {
-            state.dirtyFlags |= 0x10;
-            state.samplerMode = mode;
-        }
+        state.AlphaBlendStateSetWriteMode(mode);
     }
     return bok;
 }

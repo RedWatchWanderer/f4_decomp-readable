@@ -1920,16 +1920,16 @@ public:
     virtual void Unknown18();
     virtual void Unknown20();
     virtual void Unknown28();
-    virtual void Read(uint16_t* value);     // 0x30
+    virtual void DoRead(uint16_t* value);     // 0x30
 
     bool BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle(uint16_t* values);
 };
 
 bool BSPathingStreamRead::BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle(uint16_t* arRetVal)
 {
-    Read(arRetVal);
-    Read(arRetVal + 1);
-    Read(arRetVal + 2);
+    DoRead(arRetVal);
+    DoRead(arRetVal + 1);
+    DoRead(arRetVal + 2);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_BSNavmeshBounds_NavMeshBoundsTriangle
@@ -1945,16 +1945,16 @@ struct BSPathingStreamWrite {
     virtual void Unused3();
     virtual void Unused4();
     virtual void Unused5();
-    virtual void WriteUInt16(uint16_t value);
+    virtual void DoWrite(uint16_t value);
     bool Write(const NavMeshBoundsTriangle* values);
 };
 
 // Writes the three 16-bit values to the stream (its seventh virtual function); answers true.
 bool BSPathingStreamWrite::Write(const NavMeshBoundsTriangle* arVal)
 {
-    WriteUInt16(arVal->Vertices[0]);
-    WriteUInt16(arVal->Vertices[1]);
-    WriteUInt16(arVal->Vertices[2]);
+    DoWrite(arVal->Vertices[0]);
+    DoWrite(arVal->Vertices[1]);
+    DoWrite(arVal->Vertices[2]);
     return true;
 }
 }   // namespace ns_BSPathingStreamWrite_Write_BSNavmeshBounds_NavMeshBoundsTriangle

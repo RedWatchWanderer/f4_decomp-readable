@@ -110,14 +110,14 @@ void hkbScriptAssetLoader::clearEntries()
         _Var2 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(this_00,v1);
         *(uint32_t *)(_Var2 + 0x10) = 0;
         if ((int)*(uint32_t *)(_Var2 + 0x14) >= 0) {
-            (*(void (**)(uint8_t * *, uint64_t, uint32_t))(hkContainerHeapAllocator_s_alloc + 0x20))(&hkContainerHeapAllocator_s_alloc,*(uint64_t *)(_Var2 + 8), *(uint32_t *)(_Var2 + 0x14) & 0x3fffffff);
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(reinterpret_cast<void *>(*(uint64_t *)(_Var2 + 8)), *(uint32_t *)(_Var2 + 0x14) & 0x3fffffff);
         }
         *(uint64_t *)(_Var2 + 8) = 0;
         *(uint32_t *)(_Var2 + 0x14) = 0x80000000;
         hkStringPtr_dtor((uint8_t *)(_Var2 + 0x18));
         *(uint32_t *)(_Var2 + 0x10) = 0;
         if ((int)*(uint32_t *)(_Var2 + 0x14) >= 0) {
-            (*(void (**)(uint8_t * *, uint64_t, uint32_t))(hkContainerHeapAllocator_s_alloc + 0x20))(&hkContainerHeapAllocator_s_alloc,*(uint64_t *)(_Var2 + 8), *(uint32_t *)(_Var2 + 0x14) & 0x3fffffff);
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(reinterpret_cast<void *>(*(uint64_t *)(_Var2 + 8)), *(uint32_t *)(_Var2 + 0x14) & 0x3fffffff);
         }
         *(uint64_t *)(_Var2 + 8) = 0;
         *(uint32_t *)(_Var2 + 0x14) = 0x80000000;

@@ -1615,6 +1615,7 @@ bool TESObjectLAND::FreeLowUseTextures(unsigned char acBlock, float afMinUsage)
 
 // @f4 0x1403a06b0  shared/tesforms/world/TESLand.cpp:694
 namespace ns_TESObjectLAND_GetWorldCellXY {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 extern "C" void TESObjectCELL_GetDataXandY(void* a, void* b, void* c);
 
 struct TESObjectLAND {
@@ -1646,8 +1647,8 @@ extern "C" void TESObjectLAND_GetWorldCellXY(const TESObjectLAND* self, float* o
             ecx = eax;
         }
     }
-    *outX = static_cast<float>(eax << 12);
-    *arY = static_cast<float>(ecx << 12);
+    *outX = CellToWorldCoord(eax);
+    *arY = CellToWorldCoord(ecx);
 }
 }   // namespace ns_TESObjectLAND_GetWorldCellXY
 
@@ -2500,6 +2501,7 @@ struct Cell
     unsigned char flags;
     char gap2[0x87];
     void* worldSpace;
+    void* GetWorldSpace() const { return (flags & 1) ? 0 : worldSpace; }
 };
 
 struct LoadedLandData
@@ -2534,7 +2536,7 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
         {
             height = real_c5000000;
             Cell* cell = pParentCell;
-            if (cell && !(cell->flags & 1) && cell->worldSpace)
+            if (cell && cell->GetWorldSpace())
                 height = TESWorldSpace_GetDefaultLandHeight(cell->worldSpace);
         }
         else
@@ -2796,6 +2798,7 @@ bool TESObjectLAND::TESObjectLAND_GetLandNormal_TESLand(void* aCoord, void* aNor
 
 // @f4 0x1403a5e10  shared/tesforms/world/TESLand.cpp:4952
 namespace ns_TESObjectLAND_VertexInRect {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 // addr: 0x1403a5e10
 // src: reasoned, PC_PDB_2019 0x1403a5e10
 // TESObjectLAND VertexInRect, tests a cell relative vertex against a world rectangle
@@ -2834,8 +2837,8 @@ bool TESObjectLAND::TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3& 
         cellX = 0;
         if (pLoadedData) cellX = pLoadedData->iCellX;
         else if (pParentCell) cellX = pParentCell->TESObjectCELL_GetDataX();
-        float fX = (float)(cellX << 12) + 2048.0f + aPoint.x;
-        float fY = (float)(cellY << 12) + 2048.0f + aPoint.y;
+        float fX = CellToWorldCoord(cellX) + 2048.0f + aPoint.x;
+        float fY = CellToWorldCoord(cellY) + 2048.0f + aPoint.y;
         if (fX > (float)apRect->right || fY > (float)apRect->top || !(fX >= (float)apRect->left) || !(fY >= (float)apRect->bottom)) return false;
     }
     return true;
@@ -3006,6 +3009,7 @@ void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc
 
 // @f4 0x1403a60e0  shared/tesforms/world/TESLand.cpp:1307
 namespace ns_TESObjectLAND_GetWorldOffsetForBlock {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 extern "C" int TESObjectCELL_GetDataX(void* self);
 extern "C" int TESObjectCELL_GetDataY(void* self);
 
@@ -3031,7 +3035,7 @@ extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(TESObjectLAND* self, floa
             x = 0;
         }
     }
-    out[0] = static_cast<float>(x << 12) + 2048.0f;
+    out[0] = CellToWorldCoord(x) + 2048.0f;
 
     void* p2 = self->pLoadedData;
     int y;
@@ -3045,7 +3049,7 @@ extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(TESObjectLAND* self, floa
             y = 0;
         }
     }
-    out[1] = static_cast<float>(y << 12) + 2048.0f;
+    out[1] = CellToWorldCoord(y) + 2048.0f;
 
     void* p3 = self->pLoadedData;
     float z;
@@ -3149,6 +3153,7 @@ void MergeLandTextureLayers(const LandTexture *apDefText, LandTexture **apTextA,
 
 // @f4 0x1403a6a60  shared/tesforms/world/TESLand.cpp:3002
 namespace ns_TESObjectLAND_CreateCellHfCollision {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 class NiNode;
 class NiNode {
 public:
@@ -3245,7 +3250,7 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
         width_TESLand.y = real_45000000;
     }
     const NiPoint2& halfCell = width_TESLand;
-    const NiPoint2 center = {float(ix * 4096) + halfCell.x, float(iy * 4096) + halfCell.y};
+    const NiPoint2 center = {CellToWorldCoord(ix) + halfCell.x, CellToWorldCoord(iy) + halfCell.y};
     cdata.Translation.x = center.x;
     cdata.Translation.y = center.y;
     cdata.Translation.z = 0.0f;
@@ -3288,6 +3293,7 @@ struct TESObjectCELL
     uint8_t flags40;
     char pad41[0xc8 - 0x41];
     void* pWorldSpace;
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 struct LoadedLandData
@@ -3314,7 +3320,7 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
     {
         TESObjectCELL* cell = pParentCell;
         float height = -2048.0f;
-        if (cell && !(cell->flags40 & 1) && cell->pWorldSpace)
+        if (cell && cell->GetWorldSpace())
             height = TESWorldSpace_GetDefaultLandHeight(cell->pWorldSpace);
         vert.z = height;
         vert.x = 0.0f;

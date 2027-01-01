@@ -309,7 +309,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
 struct NiRefObject
 {
     virtual void Dummy0();
-    virtual void Destroy() throw();
+    virtual void DeleteThis() throw();
     volatile long m_uiRefCount;
 };
 
@@ -362,7 +362,7 @@ FindUnloadedUniqueNPCRefsForAliasVisitor* FindUnloadedUniqueNPCRefsForAliasVisit
         {
             NiRefObject* h = &old->holder;
             if (((_InterlockedExchangeAdd(&h->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
-                h->Destroy();
+                h->DeleteThis();
         }
     }
     ExtraDataList_SetLocation(self->spTestRef->spExtraList, self->pThisLoc);

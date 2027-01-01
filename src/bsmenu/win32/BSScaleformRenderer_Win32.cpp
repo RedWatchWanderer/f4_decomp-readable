@@ -867,8 +867,8 @@ struct MappedTexture
     void* m18; // +0x18
     int m20; // +0x20
     uint8_t pad24[0x4];
-    void* m28; // +0x28
-    void* m30; // +0x30
+    void* Data_pPlanes; // +0x28
+    void* Data_pPalette; // +0x30
     unsigned char m38; // +0x38
     uint8_t pad39[0x1f];
     void* m58; // +0x58
@@ -903,10 +903,10 @@ MappedTexture* Scaleform_Render_D3D1x_MappedTexture_ctor(MappedTexture* apArg1)
 {
     apArg1->m8 = 0;
     apArg1->m10 = 0;
-    (&apArg1->m28)[0] = &apArg1->m38;
+    (&apArg1->Data_pPlanes)[0] = &apArg1->m38;
     apArg1->m18 = 0;
     apArg1->m20 = 0x10000;
-    apArg1->m30 = 0;
+    apArg1->Data_pPalette = 0;
     Object2* sub = (Object2*)&apArg1->m38;
     sub->m0 = 0;
     sub->m8 = 0;

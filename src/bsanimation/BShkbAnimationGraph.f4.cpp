@@ -2506,7 +2506,7 @@ class IAnimationStreamRead
 {
 public:
     virtual ~IAnimationStreamRead();
-    virtual unsigned char ReadByte();
+    virtual unsigned char DoGetVersion();
     virtual void ReadHandle(SubgraphIdentifier&);
     virtual bool ReadTransform(void*);
     virtual void ReadUnknown20();
@@ -3660,7 +3660,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             BSFixedString readTwMName;
             arReadFrom.ReadString(readTwMName);
             hkQsTransform currentTransform;
-            if (arReadFrom.ReadByte() >= 0x2a)
+            if (arReadFrom.DoGetVersion() >= 0x2a)
                 arReadFrom.ReadTransform(&currentTransform);
             else
                 currentTransform.setIdentity();
@@ -3813,7 +3813,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
             hkVector4 vecRead;
             arReadFrom.ReadVector(&vecRead);
             memcpy_s(&loadedDirectAtModifierData.SourceBoneDirWS, sizeof(SavedHavokVectorData), &vecRead, sizeof(SavedHavokVectorData));
-            if (arReadFrom.ReadByte() >= 0x2b)
+            if (arReadFrom.DoGetVersion() >= 0x2b)
                 arReadFrom.ReadFlag(loadedDirectAtModifierData.SnapToTarget);
             unsigned uiCRC1 = HashKey(readDAMName);
             SavedDirectAtModifierData oldDAM;
@@ -3827,7 +3827,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 13. layerGeneratorData
     unsigned numLayerGeneratorInfos = 0;
-    if (arReadFrom.ReadByte() >= 0x27)
+    if (arReadFrom.DoGetVersion() >= 0x27)
         arReadFrom.ReadCount(numLayerGeneratorInfos);
     TableHolderT<BSTScatterTableBase_dtor_SavedLayerGeneratorData> layerGeneratorData;
     BSTDefaultScrapScatterTable_ctor_SavedLayerGeneratorData(&layerGeneratorData.t);
@@ -3848,7 +3848,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
 
     // 14. layerDataA
     unsigned numLayerInfos = 0;
-    if (arReadFrom.ReadByte() >= 0x27)
+    if (arReadFrom.DoGetVersion() >= 0x27)
         arReadFrom.ReadCount(numLayerInfos);
     LoadedRecords<SavedLayerData> layerDataA(numLayerInfos);
     for (unsigned ui = 0; ui < numLayerInfos; ++ui)
@@ -3919,7 +3919,7 @@ bool BShkbAnimationGraph::LoadImpl(IAnimationStreamRead& arReadFrom)
         loadData.rLayerData = &layerDataA;
         loadData.rLimbCycleData = &limbCycleDataA;
         loadData.rManualSelectorData = &manualSelectorGeneratorDataA;
-        unsigned char bLastChar = arReadFrom.ReadByte();
+        unsigned char bLastChar = arReadFrom.DoGetVersion();
         BShkbUtils::RestoreSaveInformation(CharacterInstance, loadData,
             *reinterpret_cast<const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable>*>(GetEventMap()), bLastChar);
         hkbPhysicsInterface* physics = pPhysicsWorld ? pPhysicsWorld->spBehaviorInterface.val() : nullptr;

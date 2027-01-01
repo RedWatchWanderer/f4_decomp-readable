@@ -68,9 +68,9 @@ struct hknpMaterialLibrary
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* m_materialAddedSignal; // +0x10
+    void* m_materialModifiedSignal; // +0x18
+    void* m_materialRemovedSignal; // +0x20
 };
 
 extern unsigned char hknpMaterialLibrary_vftable[];
@@ -78,9 +78,9 @@ extern unsigned char hknpMaterialLibrary_vftable[];
 hknpMaterialLibrary* hknpMaterialLibrary_ctor(hknpMaterialLibrary* apArg1)
 {
     apArg1->m0 = hknpMaterialLibrary_vftable;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
+    apArg1->m_materialAddedSignal = 0;
+    apArg1->m_materialModifiedSignal = 0;
+    apArg1->m_materialRemovedSignal = 0;
     return apArg1;
 }
 }   // namespace ns_hknpMaterialLibrary_ctor_hkFinishLoadedObjectFlag

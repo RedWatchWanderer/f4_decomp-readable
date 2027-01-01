@@ -284,7 +284,7 @@ struct Object
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -313,7 +313,7 @@ void CELLJobs_Clear(bool abFreeMemory)
                     long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);
@@ -7183,7 +7183,7 @@ struct TESObjectCELL {
     void* spExtraList;
     uint8_t unk50[0xc0 - 0x50];
     BSSpinLock kSpinLock;
-    void* unkC8;
+    void* pWorldSpace;
     LOADED_CELL_DATA* pLoadedData;
 };
 
@@ -7212,8 +7212,8 @@ void* __fastcall LocalTarget(TESObjectCELL* self) {
         p = ExtraDataList_GetLocation(self->spExtraList);
     }
     if (!p) {
-        if (!(self->flags40 & 1) && self->unkC8) {
-            p = TESWorldSpace_GetLocation(self->unkC8);
+        if (!(self->flags40 & 1) && self->pWorldSpace) {
+            p = TESWorldSpace_GetLocation(self->pWorldSpace);
         }
     }
     if (p) {
@@ -7227,8 +7227,8 @@ void* __fastcall LocalTarget(TESObjectCELL* self) {
         if (presultType) {
             return presultType;
         }
-        if (self->unkC8) {
-            presultType = TESWorldSpace_GetMusicType(self->unkC8);
+        if (self->pWorldSpace) {
+            presultType = TESWorldSpace_GetMusicType(self->pWorldSpace);
         }
     }
     return presultType;
@@ -11157,7 +11157,7 @@ public:
 	virtual void V38();
 	virtual void V39();
 	virtual void V40();
-	virtual unsigned int V41(unsigned char);
+	virtual unsigned int SetAltered(unsigned char);
 };
 
 void TESForm_SetAltered();
@@ -11175,7 +11175,7 @@ unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 	TESWorldSpace* pWorld = apThis->pWorldSpace;
 	if (pWorld)
 	{
-	return pWorld->V41(1);
+	return pWorld->SetAltered(1);
 
 	}
 	}
@@ -14987,7 +14987,7 @@ struct Object
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -15017,7 +15017,7 @@ void TESObjectCELL_KillSDM()
                     long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x18);

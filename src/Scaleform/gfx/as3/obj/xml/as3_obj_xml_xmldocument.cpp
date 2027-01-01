@@ -493,10 +493,10 @@ struct XMLNode
     uint8_t pad8[0x20]; // +0x8
     Object2* m28; // +0x28
     uint8_t pad30[0x10]; // +0x30
-    void* m40; // +0x40
-    void* m48; // +0x48
-    void* m50; // +0x50
-    void* m58; // +0x58
+    void* firstChild; // +0x40
+    void* lastChild; // +0x48
+    void* nextSibling; // +0x50
+    void* nodeName; // +0x58
     int m60; // +0x60
     uint8_t pad64[0x4]; // +0x64
     void* m68; // +0x68
@@ -541,11 +541,11 @@ void* Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLNode* apArg1, void* t, 
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1, t, apArg3, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_vftable;
-    (&apArg1->m40)[0] = 0;
-    apArg1->m48 = 0;
-    (&apArg1->m50)[0] = 0;
+    (&apArg1->firstChild)[0] = 0;
+    apArg1->lastChild = 0;
+    (&apArg1->nextSibling)[0] = 0;
     Object5* nameStr = (Object5*)((uint8_t*)apArg1->m28->m80->m10->m208 + 0x40);
-    apArg1->m58 = nameStr;
+    apArg1->nodeName = nameStr;
     ++((Object6*)nameStr)->m18;
     apArg1->m60 = 0;
     Object5* valueStr = (Object5*)((uint8_t*)apArg1->m28->m80->m10->m208 + 0x40);

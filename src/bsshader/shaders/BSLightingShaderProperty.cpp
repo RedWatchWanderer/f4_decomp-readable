@@ -498,7 +498,7 @@ public:
     // Reads size bytes into buffer and returns the count read.  src: reasoned name
     virtual uint64_t ReadBytes(void* buffer, uint32_t size);
     // Writes size bytes from buffer and returns the count written.  src: reasoned name
-    virtual uint64_t WriteBytes(const void* buffer, uint32_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -507,7 +507,7 @@ public:
 template <class T>
 inline void NiBinaryStreamSave(NiBinaryStream& stream, const T* data, uint32_t count)
 {
-    stream.m_uiAbsoluteCurrentPos += stream.WriteBytes(data, count * sizeof(T));
+    stream.m_uiAbsoluteCurrentPos += stream.DoWrite(data, count * sizeof(T));
 }
 
 // src: PC_PDB_2019 (class name)

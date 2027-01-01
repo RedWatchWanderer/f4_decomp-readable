@@ -353,6 +353,12 @@ void* CreateEffect(void* a, void* b, void* c) {
 
 // @f4 0x140c5b6b0  game/magic/DisguiseEffect.cpp:248
 namespace ns_DisguiseEffect_DetectionChecker_ctor {
+struct DisguiseEffect
+{
+    char pad0[0x58];
+    void* pTarget; // +0x58
+};
+
 class DisguiseEffect;
 extern "C" void DetectionCollector_ctor(void* self, int a);
 extern "C" Actor* MagicTarget_GetTargetAsActor(void* self);
@@ -374,7 +380,7 @@ extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionCheck
     self->vftable = &DisguiseEffect_DetectionChecker_vftable;
     self->hEffectTarget = 0;
     if (apEffect != nullptr) {
-        void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apEffect) + 0x58);
+        void* rcx = apEffect->pTarget;
         if (rcx != nullptr) {
             Actor* rax = MagicTarget_GetTargetAsActor(rcx);
             if (rax != nullptr && (rax->m_uiRefCount & 0x3ff) == 0) {

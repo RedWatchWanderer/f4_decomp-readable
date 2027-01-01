@@ -15,7 +15,7 @@ struct GlyphFitter
     void* m0; // +0x0
     int NominalFontHeight; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* LHeap_pHeap; // +0x10
     __int64 LHeap_Granularity; // +0x18
     uint8_t pad20[0x18];
     void* Contours_pHeap; // +0x38
@@ -23,23 +23,23 @@ struct GlyphFitter
     void* Contours_NumPages; // +0x48
     void* Contours_MaxPages; // +0x50
     void* Contours_Pages; // +0x58
-    void* m60; // +0x60
+    void* Vertices_pHeap; // +0x60
     void* Vertices_Size; // +0x68
     void* Vertices_NumPages; // +0x70
     void* Vertices_MaxPages; // +0x78
     void* Vertices_Pages; // +0x80
-    void* m88; // +0x88
+    void* Events_pHeap; // +0x88
     void* Events_Size; // +0x90
     void* Events_Array; // +0x98
-    void* ma0; // +0xa0
+    void* LerpPairs_pHeap; // +0xa0
     void* LerpPairs_Size; // +0xa8
     void* LerpPairs_NumPages; // +0xb0
     void* LerpPairs_MaxPages; // +0xb8
     void* LerpPairs_Pages; // +0xc0
-    void* mc8; // +0xc8
+    void* LerpRampX_pHeap; // +0xc8
     void* LerpRampX_Size; // +0xd0
     void* LerpRampX_Array; // +0xd8
-    void* me0; // +0xe0
+    void* LerpRampY_pHeap; // +0xe0
     void* LerpRampY_Size; // +0xe8
     void* LerpRampY_Array; // +0xf0
     uint8_t padf8[0x18];
@@ -61,9 +61,9 @@ GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* heap, 
 {
     apArg1->NominalFontHeight = nominalFontHeight;
     apArg1->m0 = Scaleform_Render_GlyphFitter_vftable;
-    (&apArg1->m10)[0] = heap;
+    (&apArg1->LHeap_pHeap)[0] = heap;
     (&apArg1->LHeap_Granularity)[0] = 0x2000;
-    Object2* sub = (Object2*)&apArg1->m10;
+    Object2* sub = (Object2*)&apArg1->LHeap_pHeap;
     sub->m10 = 0;
     sub->pLastPage = 0;
     sub->MaxPages = 0;
@@ -72,23 +72,23 @@ GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* heap, 
     apArg1->Contours_NumPages = 0;
     apArg1->Contours_MaxPages = 0;
     apArg1->Contours_Pages = 0;
-    (&apArg1->m60)[0] = sub;
+    (&apArg1->Vertices_pHeap)[0] = sub;
     apArg1->Vertices_Size = 0;
     apArg1->Vertices_NumPages = 0;
     apArg1->Vertices_MaxPages = 0;
     apArg1->Vertices_Pages = 0;
-    (&apArg1->m88)[0] = sub;
+    (&apArg1->Events_pHeap)[0] = sub;
     apArg1->Events_Size = 0;
     apArg1->Events_Array = 0;
-    (&apArg1->ma0)[0] = sub;
+    (&apArg1->LerpPairs_pHeap)[0] = sub;
     apArg1->LerpPairs_Size = 0;
     apArg1->LerpPairs_NumPages = 0;
     apArg1->LerpPairs_MaxPages = 0;
     apArg1->LerpPairs_Pages = 0;
-    (&apArg1->mc8)[0] = sub;
+    (&apArg1->LerpRampX_pHeap)[0] = sub;
     apArg1->LerpRampX_Size = 0;
     apArg1->LerpRampX_Array = 0;
-    (&apArg1->me0)[0] = sub;
+    (&apArg1->LerpRampY_pHeap)[0] = sub;
     apArg1->LerpRampY_Size = 0;
     apArg1->LerpRampY_Array = 0;
     apArg1->m110 = 0;

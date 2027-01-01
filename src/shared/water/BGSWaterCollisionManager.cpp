@@ -1141,6 +1141,12 @@ void BGSWaterCollisionManager_bhkPlaceableWater_dtor(BGSWaterCollisionManager::b
 // @f4 0x1407d8660  shared/water/BGSWaterCollisionManager.cpp:1322
 namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_GetWaterHeight {
 // Returns the node that owns the water plane.  src: traced callee
+struct hknpBody
+{
+    char pad0[0x30];
+    __m128 m_transform_m_translation; // +0x30
+};
+
 extern "C" void* bhkNPCollisionObject_GetBody(void* pObject);
 
 // The component mask for the water plane's third lane.  src: data in the
@@ -1164,7 +1170,7 @@ __m128 BGSWaterCollisionManager_bhkPlaceableWater_GetWaterHeight(bhkPlaceableWat
     void* pNode = bhkNPCollisionObject_GetBody(self->spColObj);
 
     __m128 kMask = _mm_load_ps(hkVector4fComparison_maskToComparison_16_BGSWaterCollisionManager);
-    __m128 kValue = _mm_and_ps(kMask, *(const __m128*)((char*)pNode + 0x30));
+    __m128 kValue = _mm_and_ps(kMask, ((hknpBody*)pNode)->m_transform_m_translation);
 
     __m128 kPairs = _mm_or_ps(kValue, _mm_shuffle_ps(kValue, kValue, 0x4e));
     return _mm_or_ps(kPairs, _mm_shuffle_ps(kPairs, kPairs, 0xb1));

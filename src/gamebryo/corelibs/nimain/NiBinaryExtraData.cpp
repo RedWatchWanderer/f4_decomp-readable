@@ -69,6 +69,12 @@ struct NiBinaryStream
     virtual int64_t DoRead(void*, int);
 
     int64_t m_uiAbsoluteCurrentPos;
+    int64_t Read(void* apBuffer, int auiBytes)
+    {
+        const int64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiBinaryExtraData
@@ -92,15 +98,13 @@ void NiBinaryExtraData::LoadBinary(NiStream& kStream)
 
     NiExtraData_LoadBinary(this, &kStream);
     entry = kStream.m_pkIstr;
-    value = entry->DoRead(&this->m_uiSize, 4);
-    entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
+    value = entry->Read(&this->m_uiSize, 4);
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
         this->m_pcBinaryData = object;
         entry = kStream.m_pkIstr;
-        value = entry->DoRead(object, this->m_uiSize);
-        entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
+        entry->Read(object, this->m_uiSize);
     }
 }
 

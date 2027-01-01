@@ -156,6 +156,12 @@ struct NiBinaryStream {
     virtual void GetBufferInfo() = 0;
     virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream {
@@ -184,7 +190,7 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
 
     NiBinaryStream* reader = stream.m_pkIstr;
     uint32_t uimarks;
-    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&uimarks, 4);
+    reader->Read(&uimarks, 4);
 
     if (uimarks == 0)
         return;
@@ -203,11 +209,11 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& str
         NiPoint3_LoadBinary(&loadedMarker, &stream);
 
         reader = stream.m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&loadedMarker.Heading, 4);
+        reader->Read(&loadedMarker.Heading, 4);
 
         uint32_t skipped = 0;
         reader = stream.m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&skipped, 4);
+        reader->Read(&skipped, 4);
 
         BSFurnitureMarker* dest = &self->MarkersA_pBuffer[ui];
         dest->Position_x = loadedMarker.Position_x;
@@ -248,9 +254,15 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Write(const void* buffer, uint32_t size);
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: RTTI
@@ -307,7 +319,7 @@ public:
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
     NiBinaryStream* writer = stream->m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->Write(buffer, size);
+    writer->Write(buffer, size);
 }
 
 static inline void WriteValue(NiStream* stream, uint32_t value)

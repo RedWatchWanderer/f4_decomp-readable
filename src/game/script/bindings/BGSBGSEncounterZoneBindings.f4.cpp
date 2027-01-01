@@ -257,13 +257,13 @@ struct NativeFn {
 };
 
 struct IVirtualMachine {
-    virtual void Pad0() = 0; virtual void Pad1() = 0; virtual void Pad2() = 0; virtual void Pad3() = 0;
-    virtual void Pad4() = 0; virtual void Pad5() = 0; virtual void Pad6() = 0; virtual void Pad7() = 0;
+    virtual void Pad0() = 0; virtual void SetLoader() = 0; virtual void SetLinkedCallback() = 0; virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0; virtual void SetOverstressed() = 0; virtual void IsCompletelyFrozen() = 0; virtual void RegisterObjectType() = 0;
     virtual void Pad8() = 0; virtual void Pad9() = 0; virtual void Pad10() = 0; virtual void Pad11() = 0;
-    virtual void Pad12() = 0; virtual void Pad13() = 0; virtual void Pad14() = 0; virtual void Pad15() = 0;
-    virtual void Pad16() = 0; virtual void Pad17() = 0; virtual void Pad18() = 0; virtual void Pad19() = 0;
-    virtual void Pad20() = 0; virtual void Pad21() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
-    virtual void Pad24() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
+    virtual void GetTypeIDForScriptObject() = 0; virtual void GetScriptObjectsWithATypeID() = 0; virtual void GetParentNativeType() = 0; virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0; virtual void TasksToJobs() = 0; virtual void CalculateFullReloadList() = 0; virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0; virtual void GetChildStructTypes() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
+    virtual void CreateStruct() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
     virtual bool BindNativeMethod(NativeFn* fn) = 0;
     virtual void Pad28() = 0;
     virtual void SetFunctionFlag(const char* clsName, const char* fnName, bool flag) = 0;
@@ -1159,27 +1159,27 @@ struct Variable {
 struct IObjectHandlePolicy {
     virtual void v0(); virtual void HandleIsType(); virtual void GetHandleType(); virtual void IsHandleLoaded();
     virtual void IsHandleObjectAvailable(); virtual void ShouldAttemptToCleanHandle(); virtual void EmptyHandle();
-    virtual void* GetHandle(uint32_t kind, void* obj);
+    virtual void* GetHandleForObject(uint32_t kind, void* obj);
 };
 
 struct IVirtualMachine {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v0(); virtual void SetLoader(); virtual void SetLinkedCallback(); virtual void Update();
+    virtual void UpdateTasklets(); virtual void SetOverstressed(); virtual void IsCompletelyFrozen(); virtual void RegisterObjectType();
     virtual void v8();
     virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+    virtual void v10(); virtual void v11(); virtual void GetTypeIDForScriptObject(); virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType(); virtual void TasksToJobs();
+    virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes();
     virtual void v22();
     virtual bool CreateObject(void* namePtr, void** outObj);
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void CreateStruct(); virtual void v25(); virtual void v26(); virtual void BindNativeMethod();
+    virtual void v28(); virtual void v29(); virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, const char* name, uint32_t a, void** outObj, bool b);
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50();
+    virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
+    virtual void GetPropertyValue(); virtual void v37(); virtual void v38(); virtual void HandleImplementsEvent();
+    virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
+    virtual void DispatchStaticCall(); virtual void v45(); virtual void v46(); virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -1255,7 +1255,7 @@ Variable* BindScriptObject(Variable* out, void* obj, IVirtualMachine* arVM) {
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         ObjPtr objPtr;
-        void* handle = arVM->GetObjectHandlePolicy()->GetHandle(0x41, obj);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x41, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!arVM->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (arVM->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
@@ -1452,13 +1452,13 @@ public:
 class IVirtualMachine : public BSIntrusiveRefCounted {
 public:
     virtual ~IVirtualMachine();
-    virtual void VSlot01();
-    virtual void VSlot02();
-    virtual void VSlot03();
-    virtual void VSlot04();
-    virtual void VSlot05();
-    virtual void VSlot06();
-    virtual void VSlot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void VSlot08();
     virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& outType) = 0;
 };

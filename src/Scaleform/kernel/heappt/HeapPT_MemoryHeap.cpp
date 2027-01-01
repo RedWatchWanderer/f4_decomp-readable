@@ -681,7 +681,7 @@ struct Object;
 struct Object
 {
 	char pad00[0xc8];
-	unsigned __int64 uc8;
+	unsigned __int64 pEngine;
 };
 
 void Scaleform_HeapPT_AllocEngine_Alloc(unsigned __int64, unsigned __int64, unsigned __int64);
@@ -689,7 +689,7 @@ void Scaleform_HeapPT_AllocEngine_Alloc(unsigned __int64, unsigned __int64, unsi
 void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap(Object* apThis, void*, unsigned __int64 size, unsigned __int64 align,
     const Scaleform::AllocInfo* info)
 {
-	Scaleform_HeapPT_AllocEngine_Alloc(apThis->uc8, size, align);
+	Scaleform_HeapPT_AllocEngine_Alloc(apThis->pEngine, size, align);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap
 
@@ -700,14 +700,14 @@ struct Object;
 struct Object
 {
 	char pad00[0xc8];
-	unsigned __int64 uc8;
+	unsigned __int64 pEngine;
 };
 
 void Scaleform_HeapPT_AllocEngine_Alloc_2(unsigned __int64, unsigned __int64);
 
 void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2(Object* apThis, void*, unsigned __int64 size, const Scaleform::AllocInfo* info)
 {
-	Scaleform_HeapPT_AllocEngine_Alloc_2(apThis->uc8, size);
+	Scaleform_HeapPT_AllocEngine_Alloc_2(apThis->pEngine, size);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_2
 

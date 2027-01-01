@@ -12649,7 +12649,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void getClassType();
-    virtual void DeleteThis();
+    virtual void deleteThisReferencedObject();
 
     void DecRef()
     {
@@ -12660,7 +12660,7 @@ public:
             newValue = ((oldValue - 1) ^ oldValue) & 0xFFFF ^ oldValue;
         } while ((uint32_t)_InterlockedCompareExchange((long*)&refCount, (long)newValue, (long)oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0) {
-            DeleteThis();
+            deleteThisReferencedObject();
         }
     }
 

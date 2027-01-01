@@ -1609,7 +1609,7 @@ struct LoadTaskData
     uint8_t pad0[0x10];
     unsigned char m10;
     uint8_t pad11[0x7];
-    void* m18;
+    void* TagMemAllocator_BytesLeft;
     uint8_t pad20[0xb0];
     unsigned char md0;
 };
@@ -1624,7 +1624,7 @@ struct ASSupport
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void CreateASIMEManager();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -1691,7 +1691,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p, const Scaleform::GFx::
     {
         Object7* value7;
         LoadTaskData* sub2 = p->pLoadData;
-        void* value3 = sub2->m18;
+        void* value3 = sub2->TagMemAllocator_BytesLeft;
         Scaleform_GFx_DataAllocator* sub = (Scaleform_GFx_DataAllocator*)&sub2->m10;
         if ((unsigned __int64)value3 >= 0x18)
         {
@@ -2013,14 +2013,14 @@ struct LoadProcess
     uint8_t unk00[0x18];
     LoadStates* unk18;
     OutParam unk20;
-    LoadTaskData* unk38;
+    LoadTaskData* pLoadData;
     uint8_t unk40[0x10];
     uint8_t unk50[0x368];
     uint32_t unk3b8;
     uint8_t unk3bc[4];
-    TimelineIODef* unk3c0;
+    TimelineIODef* pTimelineDef;
     uint8_t unk3c8[0x50];
-    void* unk418;
+    void* pAltStream;
 };
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2032,9 +2032,9 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* out, void* n
 void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     Handle name;
-    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&name, p->unk38->unk38);
+    Scaleform_StringDH_ctor_MemoryHeap_SF_String(&name, p->pLoadData->unk38);
 
-    void* target = p->unk418;
+    void* target = p->pAltStream;
     if (!target)
         target = &p->unk50;
     Scaleform_GFx_Stream_ReadString(target, &name);
@@ -2042,9 +2042,9 @@ void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::Ta
     LoadStates* holder = p->unk18;
     void* extra = holder->unk18;
     if (p->unk3b8 == 1)
-        p->unk3c0->dispatch(&name, extra);
+        p->pTimelineDef->dispatch(&name, extra);
     else
-        p->unk38->dispatch(&name, extra);
+        p->pLoadData->dispatch(&name, extra);
 
     RefObject* memberOwner = untag(name.object);
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->unk20, "  Frame label: \"%s\"\n", &memberOwner->unk0c);
@@ -2067,10 +2067,10 @@ struct ASSupport;
 struct LoadProcess
 {
     uint8_t pad0[0x18];
-    LoadStates* m18; // +0x18
+    LoadStates* pLoadStates; // +0x18
     unsigned char m20; // +0x20
     uint8_t pad21[0x17];
-    LoadTaskData* m38; // +0x38
+    LoadTaskData* pLoadData; // +0x38
 };
 
 struct LoadTaskData
@@ -2089,7 +2089,7 @@ struct ASSupport
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void CreateASIMEManager();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -2107,14 +2107,14 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(void*, const char*
 // Scaleform::GFx::GFx_DoInitActionLoader in the 2019 PC symbols; placeholder name kept (free function: 2 PDB params vs 3 in source)
 void Scaleform_GFx_GFx_DoInitActionLoader(LoadProcess* p, void* tagInfo, void* apArg3)
 {
-    if ((p->m38->md0 & 8) == 0)
+    if ((p->pLoadData->md0 & 8) == 0)
     {
-        if (p->m18->m48 == 0)
+        if (p->pLoadStates->m48 == 0)
         {
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, "GFx_DoInitActionLoader - AS2 support is not installed. Tag is skipped.", apArg3);
             return;
         }
-        p->m18->m48->DoInitActionLoader(p, tagInfo);
+        p->pLoadStates->m48->DoInitActionLoader(p, tagInfo);
         return;
     }
     Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&p->m20, "GFx_DoInitActionLoader - DoInitAction tag shouldn't appear in AS3 swf. Tag is skipped.", apArg3);
@@ -5495,7 +5495,7 @@ struct Scaleform_HashsetCachedNodeEntry
     uint64_t unk10;
     uint32_t Value_Second_HType;
     uint32_t unk1c;
-    void* unk20;
+    void* Value_Second_pResource;
 };
 
 void Scaleform_GFx_Resource_Release(void* ptr);
@@ -5504,7 +5504,7 @@ void Scaleform_HashsetCachedNodeEntry_Clear_ResourcePtr(Scaleform_HashsetCachedN
 {
     if (object->Value_Second_HType == 0)
     {
-        void* ptr = object->unk20;
+        void* ptr = object->Value_Second_pResource;
         if (ptr != 0)
             Scaleform_GFx_Resource_Release(ptr);
     }
@@ -5775,7 +5775,7 @@ struct Scaleform_HashsetCachedNodeEntry
     uint64_t unk10;
     uint32_t Value_Second_HType;
     uint32_t unk1c;
-    void* unk20;
+    void* Value_Second_pResource;
 };
 
 void Scaleform_GFx_Resource_Release(void* ptr);
@@ -5784,7 +5784,7 @@ void Scaleform_HashsetCachedNodeEntry_Free_ResourcePtr(Scaleform_HashsetCachedNo
 {
     if (object->Value_Second_HType == 0)
     {
-        void* ptr = object->unk20;
+        void* ptr = object->Value_Second_pResource;
         if (ptr != 0)
             Scaleform_GFx_Resource_Release(ptr);
     }
@@ -5898,19 +5898,19 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 
 Object2* Scaleform_GFx_ConstShapeWithStyles_GetBoundsLocal(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->Bound_x1;
-    apArg2->m4 = apArg1->Bound_y1;
-    apArg2->m8 = apArg1->Bound_x2;
-    apArg2->mc = apArg1->Bound_y2;
+    apArg2->x1 = apArg1->Bound_x1;
+    apArg2->y1 = apArg1->Bound_y1;
+    apArg2->x2 = apArg1->Bound_x2;
+    apArg2->y2 = apArg1->Bound_y2;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetBoundsLocal
@@ -6234,19 +6234,19 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
+    int x1; // +0x0
+    int y1; // +0x4
+    int x2; // +0x8
+    int y2; // +0xc
 };
 
 
 Object2* Scaleform_GFx_ConstShapeWithStyles_GetRectBoundsLocal(Object* apArg1, Object2* apArg2)
 {
-    apArg2->m0 = apArg1->RectBound_x1;
-    apArg2->m4 = apArg1->RectBound_y1;
-    apArg2->m8 = apArg1->RectBound_x2;
-    apArg2->mc = apArg1->RectBound_y2;
+    apArg2->x1 = apArg1->RectBound_x1;
+    apArg2->y1 = apArg1->RectBound_y1;
+    apArg2->x2 = apArg1->RectBound_x2;
+    apArg2->y2 = apArg1->RectBound_y2;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ConstShapeWithStyles_GetRectBoundsLocal

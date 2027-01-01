@@ -22,13 +22,13 @@ struct BSPathingStreamWrite {
     virtual void WriteUInt8(uint8_t value);
     virtual void Unused9();
     virtual void Unused10();
-    virtual void WriteUInt32(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 // Writes the record's 32-bit id, 16-bit index and byte (offsets 0, 4 and 6) to the stream.
 void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& arStream)
 {
-    arStream.WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
+    arStream.DoWriteNumericID(*reinterpret_cast<const uint32_t*>(record));
     arStream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
     arStream.WriteUInt8(*(record + 6));
 }

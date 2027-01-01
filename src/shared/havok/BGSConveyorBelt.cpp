@@ -1258,7 +1258,7 @@ struct InitActionI;
 struct ConveyorBelt
 {
     void* m0; // +0x0
-    InitActionI* m8; // +0x8
+    InitActionI* upNext; // +0x8
     void* spSurfVel; // +0x10
     void* Target; // +0x18
 };
@@ -1300,9 +1300,9 @@ void BGSConveyorBelt_ConveyorBelt_dtor(ConveyorBelt* apArg1)
     apArg1->spSurfVel = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     (&apArg1->m0)[0] = InitActionI_vftable;
-    if (apArg1->m8 != 0)
+    if (apArg1->upNext != 0)
     {
-        delete apArg1->m8;
+        delete apArg1->upNext;
         return;
     }
 }

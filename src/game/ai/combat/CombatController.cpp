@@ -3783,7 +3783,7 @@ struct CombatBehaviorTree
 struct NiRefObject
 {
     virtual void Reserved();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -3877,7 +3877,7 @@ void CombatController::StartBehaviorController()
         NiRefObject* ref = (NiRefObject*)((uint8_t*)spattacker + 0x20);
         long previous = _InterlockedExchangeAdd(&ref->m_uiRefCount, -1);
         if (((previous - 1) & 0x3ff) == 0)
-            return ref->Release();
+            return ref->DeleteThis();
     }
 }
 }   // namespace ns_CombatController_StartBehaviorController

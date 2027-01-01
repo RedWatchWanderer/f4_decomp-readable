@@ -6455,7 +6455,7 @@ void BSTScatterTableBase_SetAtImpl_NiAVObject_bool_BSTScatterTableHeapAllocator(
 // @f4 0x141cd3300  bsmain/BSCullingProcess.cpp:1022
 namespace ns_CullingJob_BatchCull_WaitBatch {
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
-struct NiRefObject { virtual void unused0(); virtual void Release(); uint32_t refCount; uint32_t pad0; };
+struct NiRefObject { virtual void unused0(); virtual void DeleteThis(); uint32_t refCount; uint32_t pad0; };
 struct QueueEntry { NiRefObject* object; char payload[0x60]; };
 struct QueueBlock { char header[0x18]; QueueEntry entries[1]; };
 struct BatchCull {
@@ -6486,7 +6486,7 @@ void BatchCull::WaitBatch()
                     if (object) {
                         long left = _InterlockedDecrement((long*)&object->refCount);
                         if (left == 0)
-                            object->Release();
+                            object->DeleteThis();
                     }
                     entry = (QueueEntry*)((char*)entry + 0x68);
                 } while (--remaining);

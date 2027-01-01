@@ -322,7 +322,7 @@ template <class T>
 inline void SplineSaveBinary(SplineStream& stream, const T& value)
 {
     SplineBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiBSplineInterpolator@@); the fields this function streams

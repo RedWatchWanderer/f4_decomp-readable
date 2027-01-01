@@ -115,8 +115,8 @@ struct Member170_Arg1
 struct Arg1
 {
 	char pad00[0x160];
-	unsigned int u160;
-	unsigned int u164;
+	unsigned int HoverLocation_x;
+	unsigned int HoverLocation_y;
 	unsigned int u168;
 	char pad16c[0x4];
 	Member170_Arg1 k170;
@@ -127,8 +127,8 @@ void PathingRequestFly_CopyTo(PathingRequestFlyHover*, Arg1*);
 
 void PathingRequestFlyHover_CopyTo(PathingRequestFlyHover* apThis, Arg1* apDest)
 {
-	apDest->u160 = apThis->HoverLocation_x;
-	apDest->u164 = apThis->HoverLocation_y;
+	apDest->HoverLocation_x = apThis->HoverLocation_x;
+	apDest->HoverLocation_y = apThis->HoverLocation_y;
 	apDest->u168 = apThis->HoverLocation_z;
 	BSTArray_CopyTo_BSPathingGoal(&apThis->ProspectiveGoalsA, &apDest->k170);
 	PathingRequestFly_CopyTo(apThis, apDest);

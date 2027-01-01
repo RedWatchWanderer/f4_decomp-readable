@@ -99,6 +99,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -120,7 +126,7 @@ void NiPSysFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStrea
 inline void StreamRead(NiStream* stream, float* value)
 {
     NiBinaryStream* s = stream->m_pkIstr;
-    s->m_uiAbsoluteCurrentPos += s->DoRead(value, 4);
+    s->Read(value, 4);
 }
 
 void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream& kStream)
@@ -166,6 +172,12 @@ struct NiBinaryStream
     virtual size_t DoWrite(const void* data, size_t size);
 
     size_t m_uiAbsoluteCurrentPos;
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -196,7 +208,7 @@ void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& kStream)
 {
     NiPSysFieldModifier_SaveBinary(this, &kStream);
     NiBinaryStream* output = kStream.Output();
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&Frequency(), sizeof(float));
+    output->Write(&Frequency(), sizeof(float));
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary
 

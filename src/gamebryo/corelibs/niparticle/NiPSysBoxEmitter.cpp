@@ -16,6 +16,7 @@
 #include "types/NiPSysVolumeEmitter.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysBoxEmitter.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c6ca80  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:67
 namespace ns_NiPSysBoxEmitter_CopyMembers {
@@ -34,9 +35,9 @@ struct NiPSysBoxEmitter
 struct Arg1
 {
 	char pad00[0x78];
-	unsigned int u78;
-	unsigned int u7c;
-	unsigned int u80;
+	unsigned int m_fEmitterWidth;
+	unsigned int m_fEmitterHeight;
+	unsigned int m_fEmitterDepth;
 };
 
 void NiPSysVolumeEmitter_CopyMembers();
@@ -44,10 +45,10 @@ void NiPSysVolumeEmitter_CopyMembers();
 void NiPSysBoxEmitter::CopyMembers(Arg1* pkDest)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	pkDest->u78 = u78;
-	pkDest->u7c = u7c;
+	pkDest->m_fEmitterWidth = u78;
+	pkDest->m_fEmitterHeight = u7c;
 	unsigned int u802 = m_fEmitterDepth;
-	pkDest->u80 = u802;
+	pkDest->m_fEmitterDepth = u802;
 }
 }   // namespace ns_NiPSysBoxEmitter_CopyMembers
 
@@ -65,6 +66,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -78,7 +85,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);
@@ -154,7 +161,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysBoxEmitter@@); the fields this function streams

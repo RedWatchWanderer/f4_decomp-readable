@@ -956,6 +956,16 @@ void CombatCoveredPath_SaveGame(CombatCoveredPath* apThis, unsigned __int64 apSa
 
 // @f4 0x1408abd00  game/ai/combat/CombatCoveredPath.cpp:711
 namespace ns_CombatCoveredPath_LoadGame {
+struct CombatCoveredPath
+{
+    char pad0[0x48];
+    __int64 spCoveredPath; // +0x48
+    __int64 spCoverLocation; // +0x50
+    __int64 spCoverSearchResult; // +0x58
+    __int64 spAimController; // +0x60
+    __int64 spSuppressiveFireBehavior; // +0x68
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -1066,14 +1076,14 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     CombatPath_LoadGame();
 
     combatObjectSaveLoadManager = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1033 = (__int64)(*(__int64*)((char*)(self) + 72));
+    v1033 = (__int64)(((CombatCoveredPath*)self)->spCoveredPath);
     v1034 = (unsigned int)((int)(-1));
     if (v1033 != combatObjectSaveLoadManager) {
         if (combatObjectSaveLoadManager != (__int64)0) {
             t4 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager) + 8));
             t6 = (int)_InterlockedIncrement((long*)(t4));
         }
-        *(__int64*)((char*)(self) + 72) = (__int64)(combatObjectSaveLoadManager);
+        ((CombatCoveredPath*)self)->spCoveredPath = (__int64)(combatObjectSaveLoadManager);
         if (v1033 != (__int64)0) {
             t8 = (__int64)((__int64)&*(int*)((char*)(v1033) + 8));
             t10 = (int)_InterlockedDecrement((long*)(t8));
@@ -1085,13 +1095,13 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     }
 
     combatObjectSaveLoadManager2 = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1063 = (__int64)(*(__int64*)((char*)(self) + 80));
+    v1063 = (__int64)(((CombatCoveredPath*)self)->spCoverLocation);
     if (v1063 != combatObjectSaveLoadManager2) {
         if (combatObjectSaveLoadManager2 != (__int64)0) {
             t16 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager2) + 8));
             t18 = (int)_InterlockedIncrement((long*)(t16));
         }
-        *(__int64*)((char*)(self) + 80) = (__int64)(combatObjectSaveLoadManager2);
+        ((CombatCoveredPath*)self)->spCoverLocation = (__int64)(combatObjectSaveLoadManager2);
         if (v1063 != (__int64)0) {
             t20 = (__int64)((__int64)&*(int*)((char*)(v1063) + 8));
             t22 = (int)_InterlockedDecrement((long*)(t20));
@@ -1103,13 +1113,13 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     }
 
     combatObjectSaveLoadManager3 = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1092 = (__int64)(*(__int64*)((char*)(self) + 88));
+    v1092 = (__int64)(((CombatCoveredPath*)self)->spCoverSearchResult);
     if (v1092 != combatObjectSaveLoadManager3) {
         if (combatObjectSaveLoadManager3 != (__int64)0) {
             t28 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager3) + 8));
             t30 = (int)_InterlockedIncrement((long*)(t28));
         }
-        *(__int64*)((char*)(self) + 88) = (__int64)(combatObjectSaveLoadManager3);
+        ((CombatCoveredPath*)self)->spCoverSearchResult = (__int64)(combatObjectSaveLoadManager3);
         if (v1092 != (__int64)0) {
             t32 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
             t34 = (int)_InterlockedDecrement((long*)(t32));
@@ -1121,13 +1131,13 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     }
 
     combatObjectSaveLoadManager4 = (__int64)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1121 = (__int64)(*(__int64*)((char*)(self) + 96));
+    v1121 = (__int64)(((CombatCoveredPath*)self)->spAimController);
     if (v1121 != combatObjectSaveLoadManager4) {
         if (combatObjectSaveLoadManager4 != (__int64)0) {
             t40 = (__int64)((__int64)&*(int*)((char*)(combatObjectSaveLoadManager4) + 8));
             t42 = (int)_InterlockedIncrement((long*)(t40));
         }
-        *(__int64*)((char*)(self) + 96) = (__int64)(combatObjectSaveLoadManager4);
+        ((CombatCoveredPath*)self)->spAimController = (__int64)(combatObjectSaveLoadManager4);
         if (v1121 != (__int64)0) {
             t44 = (__int64)((__int64)&*(int*)((char*)(v1121) + 8));
             t46 = (int)_InterlockedDecrement((long*)(t44));
@@ -1139,13 +1149,13 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     }
 
     combatObjectSharedSaveLoadManager = (__int64)CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager((__int64)(apLoadGameBuffer));
-    v1150 = (__int64)(*(__int64*)((char*)(self) + 104));
+    v1150 = (__int64)(((CombatCoveredPath*)self)->spSuppressiveFireBehavior);
     if (v1150 != combatObjectSharedSaveLoadManager) {
         if (combatObjectSharedSaveLoadManager != (__int64)0) {
             t52 = (__int64)((__int64)&*(int*)((char*)(combatObjectSharedSaveLoadManager) + 8));
             t54 = (int)_InterlockedIncrement((long*)(t52));
         }
-        *(__int64*)((char*)(self) + 104) = (__int64)(combatObjectSharedSaveLoadManager);
+        ((CombatCoveredPath*)self)->spSuppressiveFireBehavior = (__int64)(combatObjectSharedSaveLoadManager);
         if (v1150 != (__int64)0) {
             t56 = (__int64)((__int64)&*(int*)((char*)(v1150) + 8));
             t58 = (int)_InterlockedDecrement((long*)(t56));
@@ -1172,7 +1182,7 @@ void CombatCoveredPath_LoadGame(__int64 self, __int64 apLoadGameBuffer)
     v1213 = (__int64)(*(__int64*)((char*)((__int64)&spactor)));
     if (v1213 != (__int64)0) {
         if ((__int64)*(__int64*)((char*)(v1213) + 808) != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(self) + 80) != (__int64)0) {
+            if ((__int64)((CombatCoveredPath*)self)->spCoverLocation != (__int64)0) {
                 v1214 = (unsigned int)(*(unsigned int*)((char*)(self) + 56));
                 unsigned int v1214b = v1214 >> 13;
                 t72 = (unsigned char)((unsigned char)(v1214b) & (unsigned char)1);
@@ -2355,7 +2365,7 @@ namespace ns_CombatPathingRequestCovered_CopyTo {
 class NiRefObject {
 public:
     virtual void Slot0();
-    virtual void Release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct NiPointer_CombatCoverSearch { NiRefObject* m_pObject; };
@@ -2381,7 +2391,7 @@ void CopyCombatPathingRequest(CombatPathingRequest* self, CombatPathingRequest* 
         if (previous != NULL) {
             long left = _InterlockedDecrement(&previous->m_uiRefCount);
             if (left == 0)
-                previous->Release();
+                previous->DeleteThis();
         }
     }
 

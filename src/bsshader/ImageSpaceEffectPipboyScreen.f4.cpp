@@ -148,20 +148,20 @@ void ImageSpaceEffectPipboyScreen::Setup(ImageSpaceManager *apManager,
   SetEffectCount(1);
   NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&pTextures, 4);
   ImageSpaceEffect_SetTexture(this, 2, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ImageSpaceTexture *ptex = pTextures.data[2];
-  NiPointer<NiTexture> texture;
-  BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyScan.dds", true, texture,
+  ImageSpaceTexture *pscanlines = pTextures.data[2];
+  NiPointer<NiTexture> ptex;
+  BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyScan.dds", true, ptex,
                 false, false, false);
-  spScanlineTexture = texture;
-  ImageSpaceTexture_SetTexture(ptex, spScanlineTexture.m_pObject);
-  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
+  spScanlineTexture = ptex;
+  ImageSpaceTexture_SetTexture(pscanlines, spScanlineTexture.m_pObject);
+  ImageSpaceTexture_SetClampMode(pscanlines, BSGraphics::TEXTURE_ADDRESS_MODE_WRAP_S_WRAP_T);
   ImageSpaceEffect_SetTexture(this, 3, new ImageSpaceTexture, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-  ptex = pTextures.data[3];
-  BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, texture,
+  ImageSpaceTexture *pvscan = pTextures.data[3];
+  BSShaderManager_GetTexture("Textures\\AnimObjects\\Pipboy\\PipboyVScan.dds", true, ptex,
                 false, false, false);
-  spVScanTexture = texture;
-  ImageSpaceTexture_SetTexture(ptex, spVScanTexture.m_pObject);
-  ImageSpaceTexture_SetClampMode(ptex, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
+  spVScanTexture = ptex;
+  ImageSpaceTexture_SetTexture(pvscan, spVScanTexture.m_pObject);
+  ImageSpaceTexture_SetClampMode(pvscan, BSGraphics::TEXTURE_ADDRESS_MODE_CLAMP_S_CLAMP_T);
 
   ImageSpaceShaderParam *pparam = new ImageSpaceShaderParam;
   ImageSpaceShader *pshader =

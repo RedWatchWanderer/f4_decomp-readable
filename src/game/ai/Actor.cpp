@@ -3407,7 +3407,7 @@ struct BSShaderProperty
     virtual void* unk178();
     virtual void* unk180();
     virtual void* unk188();
-    virtual void* unk190(float amount);
+    virtual void* SetMaterialAlpha(float amount);
 };
 
 void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
@@ -3419,7 +3419,7 @@ void Actor_FadeSkins(Actor* target, NiAVObject* apObj, float afAlpha)
         {
             BSShaderProperty* pnlp = *(BSShaderProperty**)((uint8_t*)node + 0x138);
             if (pnlp != nullptr)
-                pnlp->unk190(afAlpha);
+                pnlp->SetMaterialAlpha(afAlpha);
         }
     }
 
@@ -4756,7 +4756,7 @@ TESTopicInfo * Actor::GetForceGreetTopic()
         if (v2 != (uint8_t *)0x0) {
             v7 = v2;
         }
-        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)(*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)v7 + 0x10)))(v7), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
+        if (((v7 != (uint8_t *)0x0) && (v3 = (int64_t *)reinterpret_cast<ActorPackageData*>(v7)->GetProcedureExecState(), v3 != (int64_t *)0x0)) && (this_00 = (uint8_t *)(*(vfunc_t *)(*(vfunc_t **)(*v3 + 0x18)))(v3), this_00 != (uint8_t *)0x0)) {
             home_8 = false;
             v4 = ((uint8_t *)(((BGSTopicSubtypeUnion *)(this_00))->GetTopicInfo((TESObjectREFR *)((uint8_t *)self), (TESObjectREFR *)(pPlayer), *(bool *)(&home_8))));
             if (v4 != (uint8_t *)0x0) {
@@ -5325,7 +5325,7 @@ extern "C" void Actor_ClearWaterEffects(Actor* self)
 {
     void* rax = self->pLoadedData;
     if (rax != nullptr) {
-        rax = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x10);
+        rax = ((LOADED_REF_DATA*)rax)->pCurrentWaterType;
         if (rax != nullptr) {
             goto label34;
         }
@@ -11728,7 +11728,7 @@ unsigned char Actor_RecalcLeveledActor(__int64 self, int auiCurrentTime)
             v1084 = (__int64)(v1022);
             v1085 = (__int64)(v1006);
             ((Actor *)v1085)->SetObjectReference((TESBoundObject *)v1084);
-            uistartID = (unsigned int)(*(int*)((char*)(v1005) + 20));
+            uistartID = (unsigned int)(((TESBoundObject*)v1005)->iFormID);
             v1100 = (unsigned int)((unsigned int)0);
             v1101 = (unsigned int)((unsigned int)0);
             v1102 = (__int64)(v1006);
@@ -13117,6 +13117,7 @@ struct TESObjectCELL
     uint8_t  flags40; // 0x40, bit 0: detached
     uint8_t  unk41[0x87];
     void*    pWorldSpace;   // 0xC8
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 bool TESObjectCELL_IsPointInCellExterior(TESObjectCELL* target, const NiPoint3* position);
@@ -13156,7 +13157,7 @@ void Actor::Actor_CheckForCellChange()
         }
         if (!TESObjectCELL_IsPointInCellExterior(pcurrentcell, &point))
         {
-            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, (pcurrentcell->flags40 & 1) ? NULL : pcurrentcell->pWorldSpace);
+            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, pcurrentcell->GetWorldSpace());
         }
     }
 }
@@ -18229,7 +18230,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
     uint8_t loc[40];
 
     home_10 = apTarget;
-    v2 = (char)((*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x7f0)))(self));
+    v2 = (char)(reinterpret_cast<Actor*>(self)->IsInCombat());
     if (v2 == '\0') {
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->SetRunOncePackage((TESPackage *)((uint8_t *)0x0), (Actor *)(self));
         ((AIProcess *)(*(uint8_t * *)&((fields::Actor *)self)->pCurrentProcess))->ClearActionHeadTrackTarget((Actor *)(self), false);

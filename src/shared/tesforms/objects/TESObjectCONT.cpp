@@ -755,8 +755,8 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
                  !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer, apItemActivated) && !blocked &&
                  !bstealFrom;
   TESForm *powner = TESObjectREFR_GetOwnerRawForm(apItemActivated);
-  const char *ptargetString = TESObjectREFR_GetDisplayFullName(apItemActivated);
-  char buffer[260] = {0};
+  const char *pcontname = TESObjectREFR_GetDisplayFullName(apItemActivated);
+  char ptargetString[260] = {0};
   if (powner &&
       (static_cast<unsigned char>(static_cast<unsigned>(Data.cFlags) >> 2) &
        1)) {
@@ -768,28 +768,28 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
          size_t(psourcePos - sContainerActivate_uValue_str) < isourceLen;) {
       if (psourcePos == pownerTagPos) {
         const char *preplacementText = TESFullName_GetFullName_TESForm(powner);
-        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, preplacementText);
+        strcpy_s(ptargetString + itargetIdx, 260 - itargetIdx, preplacementText);
         itargetIdx += static_cast<unsigned>(strlen(preplacementText));
         psourcePos += 8;
       } else if (psourcePos == pcontTagPos) {
         const char *preplacementText = TESObjectREFR_GetDisplayFullName(apItemActivated);
-        strcpy_s(buffer + itargetIdx, 260 - itargetIdx, preplacementText);
+        strcpy_s(ptargetString + itargetIdx, 260 - itargetIdx, preplacementText);
         itargetIdx += static_cast<unsigned>(strlen(preplacementText));
         psourcePos += 12;
       } else
-        buffer[itargetIdx++] = *psourcePos++;
+        ptargetString[itargetIdx++] = *psourcePos++;
     }
-    buffer[itargetIdx] = '\0';
-    ptargetString = buffer;
+    ptargetString[itargetIdx] = '\0';
+    pcontname = ptargetString;
   }
   if (command)
-    arstrResultString.SPrintF("%s\n%s", ptargetString, sTakeAll_uValue_str);
+    arstrResultString.SPrintF("%s\n%s", pcontname, sTakeAll_uValue_str);
   else if (bstealFrom)
-    arstrResultString.SPrintF("%s\n%s", ptargetString, sStealFrom_uValue_str);
+    arstrResultString.SPrintF("%s\n%s", pcontname, sStealFrom_uValue_str);
   else if (blocked)
-    arstrResultString.SPrintF("%s\n%s", ptargetString, sUnlock_uValue_str);
+    arstrResultString.SPrintF("%s\n%s", pcontname, sUnlock_uValue_str);
   else
-    arstrResultString.SPrintF("%s\n%s", ptargetString, sSearch_uValue_str);
+    arstrResultString.SPrintF("%s\n%s", pcontname, sSearch_uValue_str);
   if (bempty)
     arstrResultString.SPrintF("%s\n%s", arstrResultString.c_str(),
                               sEmpty_uValue_str);

@@ -298,13 +298,13 @@ template class hkArrayBase<FlagByte>;
 
 struct Buffer {
     void* data;
-    uint32_t field08;
+    int m_size;
     int32_t count;
 };
 
 void hkArrayBase_hknpVehicleData_WheelComponentParams_clearAndDeallocate(Buffer* buffer, hkMemoryAllocator* allocator)
 {
-    buffer->field08 = 0;
+    buffer->m_size = 0;
     int32_t count = buffer->count;
     if (count >= 0)
     {

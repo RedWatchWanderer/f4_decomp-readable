@@ -11,6 +11,7 @@
 #include "shared/ObjectSlot.h"
 #include "types/Scaleform_MemoryHeap.h"
 #include "enums/Scaleform_Render_RenderQueueItem_QIPrepareResult.h"
+#include "types/Scaleform_Render_HAL.h"
 
 // @f4 0x142477900  Scaleform/kernel/sf_allocator.h:80
 namespace ns_Scaleform_ConstructAlt_Ptr {
@@ -198,7 +199,7 @@ struct TextPrimitiveBundle
     uint8_t pad31[0x3];
     int FrameId; // +0x34
     void* m38; // +0x38
-    void* m40; // +0x40
+    void* Layers_Size; // +0x40
     uint8_t pad48[0x10];
     void* pMaskPrimitive; // +0x58
 };
@@ -221,7 +222,7 @@ TextPrimitiveBundle* Scaleform_Render_TextPrimitiveBundle_ctor(TextPrimitiveBund
     apArg1->NeedUpdate = 1;
     (&apArg1->m0)[0] = Scaleform_Render_TextPrimitiveBundle_vftable_Bundle;
     apArg1->m38 = Scaleform_Render_TextPrimitiveBundle_vftable_RenderQueueItem;
-    (&apArg1->m40)[0] = 0;
+    (&apArg1->Layers_Size)[0] = 0;
     apArg1->pMaskPrimitive = 0;
     return apArg1;
 }
@@ -326,7 +327,7 @@ struct TextPrimitiveBundle
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* Entries_Data_Data; // +0x10
     uint8_t pad18[0x20];
     void* m38; // +0x38
     unsigned char m40; // +0x40
@@ -371,7 +372,7 @@ void Scaleform_Render_TextPrimitiveBundle_dtor(TextPrimitiveBundle* apArg1)
     Scaleform_Render_ArrayReserveLH_Mov_dtor(&apArg1->m40);
     apArg1->m38 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->Free((&apArg1->m10)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apArg1->Entries_Data_Data)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_Render_TextPrimitiveBundle_dtor
@@ -871,11 +872,11 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPr
             if (kind >= 11) {
                 if (kind == 11) {
                     if (state->MaskStatus == 0 && container->pMaskPrimitive != 0) {
-                        ((CallbackStartMethod)hal->vtbl[0x24])(hal, container->pMaskPrimitive);
+                        reinterpret_cast<Scaleform::Render::HAL*>(hal)->PushMask_BeginSubmit(reinterpret_cast<Scaleform::Render::MaskPrimitive *>(container->pMaskPrimitive));
                         state->MaskStatus = 1;
                     }
                 } else if (state->MaskStatus == 1) {
-                    ((CallbackMethod)hal->vtbl[0x25])(hal);
+                    reinterpret_cast<Scaleform::Render::HAL*>(hal)->EndMaskSubmit();
                     state->MaskStatus = 2;
                 }
             }
@@ -886,7 +887,7 @@ void Scaleform_Render_TextEmitBuffer_EmitPrimitive(TextEmitBuffer* state, TextPr
 
     if (finished) {
         if (state->MaskStatus != 0) {
-            ((CallbackMethod)hal->vtbl[0x26])(hal);
+            reinterpret_cast<Scaleform::Render::HAL*>(hal)->PopMask();
             state->MaskStatus = 0;
         }
         state->pItem = 0;

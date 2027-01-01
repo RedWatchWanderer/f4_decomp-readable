@@ -794,7 +794,7 @@ struct hkDataWorldDict;
 struct Object
 {
 	char pad00[0x10];
-	StructArrayImplementation* p10;
+	StructArrayImplementation* m_impl;
 };
 
 struct StructArrayImplementation
@@ -819,7 +819,7 @@ void hkDataWorldDict_ObjectTracker_intern(unsigned __int64);
 
 unsigned __int64 StructArrayImplementation_Object_intern(Object* apThis, unsigned __int64 auiArg1)
 {
-	hkDataWorldDict_ObjectTracker_intern(apThis->p10->p20->p10->u10);
+	hkDataWorldDict_ObjectTracker_intern(apThis->m_impl->p20->p10->u10);
 	return auiArg1;
 }
 }   // namespace ns_StructArrayImplementation_Object_intern

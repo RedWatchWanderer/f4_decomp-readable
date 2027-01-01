@@ -52,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x140cff3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -878,8 +879,7 @@ void BGSSaveLoadStatsMap::WriteFile(const char* apString)
     if (stream == NULL)
         return;
     size_t length = strlen(apString);
-    uint64_t written = stream->DoWrite(apString, (uint32_t)length);
-    stream->m_uiAbsoluteCurrentPos += written;
+    reinterpret_cast<NiBinaryStream*>(stream)->Write(apString, (uint32_t)length);
 }
 }   // namespace ns_BGSSaveLoadStatsMap_WriteFile
 

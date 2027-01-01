@@ -42,7 +42,7 @@ extern BSNavmeshInfoMap *BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pIns
 // Only the stream slots used by the path reader have typed arguments here.
 class BSPathingStreamRead {
   public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void ReadFloat(float &arValue);
     virtual void Slot2();
     virtual void Slot3();
@@ -54,10 +54,10 @@ class BSPathingStreamRead {
     virtual void Slot9();
     virtual void Slot10();
     virtual void Slot11();
-    virtual void ReadFormID(unsigned &arValue);
+    virtual void DoReadNumericID(unsigned &arValue);
     // These calls receive the addresses of the two intrusive pointer slots.
-    virtual void ReadRequest(CombatPathingRequest *&arValue);
-    virtual void ReadSolution(BSPathingSolution *&arValue);
+    virtual void DoReadPathingRequest(CombatPathingRequest *&arValue);
+    virtual void DoReadPathingSolution(BSPathingSolution *&arValue);
 };
 
 class PathingStreamLoadGame : public BSPathingStreamRead {
@@ -92,7 +92,7 @@ typedef BSTTuple<TrianglePair, BSTTuple<unsigned char, unsigned char>> Goal;
 
 static inline void ReadInfo(BSPathingStreamRead &stream, BSNavmeshInfo *&out) {
     unsigned id = 0;
-    stream.ReadFormID(id);
+    stream.DoReadNumericID(id);
     if (id)
         out = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Get(id);
     else
@@ -171,7 +171,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     PathingStreamLoadGame loader(apLoadGameBuffer);
     BSPathingStreamRead &stream = loader;
     RequestPtr sprequest = {0};
-    stream.ReadRequest(sprequest.ptr);
+    stream.DoReadPathingRequest(sprequest.ptr);
     spRequest.Assign(sprequest.ptr);
 
     unsigned count = apLoadGameBuffer->LoadVariableSizedValue();
@@ -213,7 +213,7 @@ void CombatPathingDebugData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
             stream.ReadInt(edge->iEdgeIndex);
         }
 
-        stream.ReadSolution((*ppathData)->spPath);
+        stream.DoReadPathingSolution((*ppathData)->spPath);
     }
 
     CombatFlagsT_int_LoadGame(&Flags, apLoadGameBuffer);

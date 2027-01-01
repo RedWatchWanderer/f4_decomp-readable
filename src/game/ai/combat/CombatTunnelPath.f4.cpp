@@ -1421,7 +1421,7 @@ public:
     virtual void UnknownVirtual70();
     virtual void UnknownVirtual78();
     virtual void UnknownVirtual80();
-    virtual CombatPathingRequest* UnknownVirtual88() const;
+    virtual CombatPathingRequest* GetRequest() const;
     void Fail();
 };
 
@@ -1495,7 +1495,7 @@ void CombatTunnelPathController::EnterTunnel(Actor* apActor, CombatPath* apPath)
         AITimer& rTimer = TunnelTimer;
         rTimer.fStartTime = AITimer_fTimer;
         rTimer.fTargetTime = fTime;
-        apPath->UnknownVirtual88()->Flags.Flags |= 0xc0000000;
+        apPath->GetRequest()->Flags.Flags |= 0xc0000000;
 
         CombatHandlePtr<Actor> sptarget(apActor->hCurrentCombatTarget);
         Actor* pTarget = sptarget.pObject;

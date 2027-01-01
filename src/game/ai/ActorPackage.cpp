@@ -163,6 +163,18 @@ void ActorPackage::ActorPackage_Clear(void* arActor)
 // @f4 0x140e218b0  game/ai/ActorPackage.cpp:74
 namespace ns_ActorPackage_NullOut {
 // src: PC_PDB_2019 0x140e218b0 (declaration types; members are read and written at byte offsets)
+struct PlayerCharacter
+{
+    char pad0[0x9F8];
+    uint64_t pClosestConversation; // +0x9F8
+};
+
+struct TESPackage
+{
+    char pad0[0xC4];
+    long uiRefCount; // +0xC4
+};
+
 
 extern uint64_t pPlayer;
 bool TESPackage_GetIsCreated(uint8_t*);
@@ -182,15 +194,15 @@ void ActorPackage_NullOut(uint8_t* self)
     if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage != (uint64_t)0)) {
         t0 = pPlayer;
         if ((t0 != (uint64_t)0)) {
-            if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8))) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8) = (uint64_t)0;
+            if ((*(uint64_t *)&((fields::ActorPackage *)self)->pPackage == ((PlayerCharacter*)t0)->pClosestConversation)) {
+                ((PlayerCharacter*)t0)->pClosestConversation = (uint64_t)0;
             }
             v0 = t0;
         } else {
             v0 = (uint64_t)0;
         }
         t1 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0xc4));
+        interlockedDecrement = _InterlockedDecrement(&((TESPackage*)t1)->uiRefCount);
         if ((interlockedDecrement == 0)) {
             t3 = *(uint64_t *)&((fields::ActorPackage *)self)->pPackage;
             isCreated = TESPackage_GetIsCreated((uint8_t*)t3);

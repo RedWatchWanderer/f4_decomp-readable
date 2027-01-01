@@ -4719,7 +4719,7 @@ void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
 struct NiRefObject {
     virtual void vslot_0();
-    virtual void vslot_1();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -4747,7 +4747,7 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
                     NiRefObject* ref = &contained->ref;
                     uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->m_uiRefCount), -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
-                        ref->vslot_1();
+                        ref->DeleteThis();
                     }
                 }
             }
@@ -5328,7 +5328,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(ui
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor {
 struct NiRefObject {
     virtual void Vfn0();
-    virtual void Vfn8();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct Elem {
@@ -5348,7 +5348,7 @@ void BSTArray::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandl
         if (obj) {
             NiRefObject* r = &obj->ref;
             if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
-                r->Vfn8();
+                r->DeleteThis();
             }
         }
     }

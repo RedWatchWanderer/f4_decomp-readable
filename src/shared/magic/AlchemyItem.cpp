@@ -316,6 +316,12 @@ const void* AlchemyItem::GetDefaultKeyword() const
 
 // @f4 0x140069df0  shared/magic/AlchemyItem.cpp:205
 namespace ns_AlchemyItem_GetAssociatedSkill {
+struct ActorValue
+{
+    char pad0[0x28];
+    void* pALCHEMY; // +0x28
+};
+
 class AlchemyItem : public TESForm {
 public:
     void* GetAssociatedSkill() const;
@@ -327,7 +333,7 @@ extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
 void* AlchemyItem::GetAssociatedSkill() const
 {
     SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
-    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+    return ((ActorValue*)resources)->pALCHEMY;
 }
 }   // namespace ns_AlchemyItem_GetAssociatedSkill
 

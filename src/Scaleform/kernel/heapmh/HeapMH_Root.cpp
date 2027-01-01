@@ -346,7 +346,7 @@ public:
 	virtual void V1();
 	virtual void V2();
 	virtual void V3();
-	virtual void V4(MemoryHeapMH*, unsigned __int64, unsigned int);
+	virtual void Free(MemoryHeapMH*, unsigned __int64, unsigned int);
 };
 
 void Scaleform_HeapMH_AllocEngineMH_FreeAll(unsigned __int64);
@@ -356,7 +356,7 @@ void RootMH::DestroyHeap(MemoryHeapMH* heap)
 	unsigned __int64 u182 = heap->SelfSize;
 	Scaleform_HeapMH_AllocEngineMH_FreeAll(heap->pEngine);
 	heap->~MemoryHeapMH();
-	pSysAlloc->V4(heap, u182, 8);
+	pSysAlloc->Free(heap, u182, 8);
 }
 }   // namespace ns_Scaleform_HeapMH_RootMH_DestroyHeap
 

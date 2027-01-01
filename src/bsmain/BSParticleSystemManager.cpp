@@ -1237,7 +1237,7 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
         value4 = (__int64)&ptr2;
         value5 = value3;
         ptr2 = 0;
-        ((Callback)*(__int64*)(ptr + 0x1e0))(obj, value5, value4);
+        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value5), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
         ptr3 = ptr2;
         if (ptr3 != 0) {
             interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));

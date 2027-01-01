@@ -5293,7 +5293,7 @@ struct CombinedData
     void* m20;
     uint32_t Geometry_m_triangles_m_size;
     uint32_t Geometry_m_triangles_m_capacityAndFlags;
-    void* m30;
+    void* ConvexShapesA_m_data;
     uint32_t ConvexShapesA_m_size;
     uint32_t ConvexShapesA_m_capacityAndFlags;
     uint32_t m40;
@@ -5327,7 +5327,7 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     (&apArg1->Geometry_m_triangles_m_size)[0] = zero;
     auto t1 = apArg1->Geometry_m_triangles_m_capacityAndFlags;
     (*(decltype(t1)*)(0x2c + (char*)apArg1)) = 0x80000000;
-    (&apArg1->m30)[0] = (void*)zero;
+    (&apArg1->ConvexShapesA_m_data)[0] = (void*)zero;
     (&apArg1->ConvexShapesA_m_size)[0] = zero;
     apArg1->ConvexShapesA_m_capacityAndFlags = 0x80000000;
     (&apArg1->MaterialMap_uiSize)[0] = zero;

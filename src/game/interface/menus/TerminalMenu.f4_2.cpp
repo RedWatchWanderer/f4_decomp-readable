@@ -2496,20 +2496,20 @@ void ParseDictionaryFile() {
   BSResource::GetOrCreateStream(pfilename, spstream, false, 0);
   if (!spstream || spstream->Open() != 0 || !spstream->GetSize())
     return;
-  MemoryManager::AutoScrapBuffer buffer(spstream->GetSize() + 1, 8);
-  char *buff = static_cast<char *>(buffer.pPtr);
-  memset(buff, 0, spstream->GetSize() + 1);
+  MemoryManager::AutoScrapBuffer buff(spstream->GetSize() + 1, 8);
+  char *pcharBuf = static_cast<char *>(buff.pPtr);
+  memset(pcharBuf, 0, spstream->GetSize() + 1);
   size_t uiread = 0;
-  spstream->Read(buff, spstream->GetSize(), uiread);
+  spstream->Read(pcharBuf, spstream->GetSize(), uiread);
   if (uiread != spstream->GetSize())
     return;
   BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_Clear(&HackingGame_AllWordsMap, true);
   BSScrapArray<BSFixedStringCS> allWordsA;
   {
-    unsigned length = static_cast<unsigned>(strlen(buff)) + 1;
+    unsigned length = static_cast<unsigned>(strlen(pcharBuf)) + 1;
     MemoryManager::AutoScrapBuffer copy(length, 8);
     char *text = static_cast<char *>(copy.pPtr);
-    strcpy_s(text, length, buff);
+    strcpy_s(text, length, pcharBuf);
     allWordsA.Clear();
     char *context = 0;
     for (char *word = strtok_s(text, " \r\n", &context); word;

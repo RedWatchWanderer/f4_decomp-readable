@@ -7468,19 +7468,19 @@ int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
 {
     const char* pfilename = strrchr(apFilePath, '/') + 1;
     const char* pext = strrchr(apFilePath, '.');
-    Scaleform::GFx::Value newTextObj;
     Scaleform::GFx::Value newTitleObj;
+    Scaleform::GFx::Value newTextObj;
     if (pext && *pext
         && (!_stricmp(pext, ".ESM") || !_stricmp(pext, ".ESP") || !_stricmp(pext, ".ESL"))
         && !BSstristr(pfilename, pBaseESMName) && !BSGameDataSystemUtility::IsDLCMasterOrCCFile(pfilename))
     {
         TESFile* file = BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetListFile(pfilename);
-        Scaleform_GFx_Movie_CreateObject(CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTextObj, 0, 0, 0);
-        UIUtils::CreateManagedString(*CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTitleObj, pfilename);
-        newTextObj.SetMember("text", newTitleObj);
-        newTextObj.SetMember("filename", newTitleObj);
-        newTextObj.SetMember("fileSizeDisplay", Scaleform::GFx::Value((double)BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(pfilename)));
-        newTextObj.SetMember("checked", Scaleform::GFx::Value(file->GetChecked()));
+        Scaleform_GFx_Movie_CreateObject(CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTitleObj, 0, 0, 0);
+        UIUtils::CreateManagedString(*CreationClub_LibraryPluginArray.pObjectInterface->pMovieRoot, &newTextObj, pfilename);
+        newTitleObj.SetMember("text", newTextObj);
+        newTitleObj.SetMember("filename", newTextObj);
+        newTitleObj.SetMember("fileSizeDisplay", Scaleform::GFx::Value((double)BSTSingletonSDMBase_pinstanceS_TESDataHandler->GetModFileSize(pfilename)));
+        newTitleObj.SetMember("checked", Scaleform::GFx::Value(file->GetChecked()));
         unsigned int sortIndex = 0;
         bool found = false;
         for (BSSimpleList<TESFile*>* entry = (BSSimpleList<TESFile*>*)(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0xfb0); !found && entry;
@@ -7491,10 +7491,10 @@ int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
             else
                 ++sortIndex;
         }
-        newTextObj.SetMember("sortIndex", Scaleform::GFx::Value(sortIndex));
-        CreationClub_LibraryPluginArray.PushBack(newTextObj);
+        newTitleObj.SetMember("sortIndex", Scaleform::GFx::Value(sortIndex));
+        CreationClub_LibraryPluginArray.PushBack(newTitleObj);
     }
-    newTitleObj.SetUndefined();
+    newTextObj.SetUndefined();
     return 1;
 }
 }   // namespace ns_CreationClubMenu_lambda_4cc1b7eb_operator_call

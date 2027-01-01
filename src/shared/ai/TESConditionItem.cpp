@@ -125,7 +125,7 @@ struct FUNCTION_DATA
 
 struct Arg1
 {
-	unsigned __int64 u0;
+	unsigned __int64 pGlobal;
 	unsigned int hRunOnRef;
 	unsigned int uiDataID;
 	FUNCTION_DATA FunctionData;
@@ -153,7 +153,7 @@ void TESParameters_Copy(void*, void*);
 
 void CONDITION_ITEM_DATA::Copy(Arg1* arCopyFrom)
 {
-	u0 = arCopyFrom->u0;
+	u0 = arCopyFrom->pGlobal;
 	hRunOnRef = arCopyFrom->hRunOnRef;
 	uiDataID = arCopyFrom->uiDataID;
 	TESParameters_Copy(&arCopyFrom->FunctionData, &FunctionData);
@@ -597,7 +597,7 @@ struct FUNCTION_DATA
 struct Arg1
 {
 	char pad00[0x8];
-	unsigned __int64 u8;
+	unsigned __int64 Data_pGlobal;
 	unsigned int Data_hRunOnRef;
 	unsigned int Data_uiDataID;
 	FUNCTION_DATA Data_FunctionData;
@@ -630,7 +630,7 @@ unsigned char TESConditionItem::Compare(Arg1* apCompare)
 	{
 	if (Data_iFlags == (unsigned char)apCompare->Data_iFlags)
 	{
-	if (u8 == apCompare->u8)
+	if (u8 == apCompare->Data_pGlobal)
 	{
 	if (Data_eObject == (unsigned char)apCompare->Data_eObject)
 	{

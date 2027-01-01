@@ -8115,7 +8115,7 @@ struct TBO_InstanceData
 struct NiRefObject
 {
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -8161,7 +8161,7 @@ void BSTArray_EquippedItem::BSTArray_EquippedItem_BSTArrayHeapAllocator_Remove(u
                 {
                     NiRefObject* counted = it->counted;
                     if (counted && AtomicDecrement(&counted->refCount) == 0)
-                        counted->Destroy();
+                        counted->DeleteThis();
                     TBO_InstanceData* object = it->object;
                     if (object && AtomicDecrement(&object->refCount) == 0)
                         object->DeleteThis(1);

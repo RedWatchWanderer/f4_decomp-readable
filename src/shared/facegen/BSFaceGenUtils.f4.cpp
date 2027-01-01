@@ -1191,13 +1191,13 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
     unsigned layerCount = 0;
     bool success = true;
     ID layerTexIDA[4], texIDA[4][128];
-    CustomizationBuffer* buffer = static_cast<CustomizationBuffer*>(apCustomizationBuffer);
-    memset(buffer, 0, sizeof(*buffer));
-    unsigned* flags = buffer->flags;
-    CustomizationBuffer::Color* colors = buffer->colors;
-    float* fblendMult = buffer->blend;
+    CustomizationBuffer* customization = static_cast<CustomizationBuffer*>(apCustomizationBuffer);
+    memset(customization, 0, sizeof(*customization));
+    unsigned* flags = customization->flags;
+    CustomizationBuffer::Color* colors = customization->colors;
+    float* fblendMult = customization->blend;
     // Texture indices immediately follow the layer weights.
-    unsigned* uitextureFlags = reinterpret_cast<unsigned*>(fblendMult + _countof(buffer->blend));
+    unsigned* uitextureFlags = reinterpret_cast<unsigned*>(fblendMult + _countof(customization->blend));
     ResetLayer resetLayer = { layerTexIDA, nullID };
     FillLayer fillLayer = { arFaceGenData, layerTexIDA, texIDA, uitextureFlags, layerCount };
     BGSTextureSet* ptexSet = arNPC.pHeadRelatedData ? arNPC.pHeadRelatedData->pFaceDetails : 0;
@@ -1325,8 +1325,8 @@ bool StartFaceCustomizationGenerationForNPC(TESNPC& arNPC,
             }
         }
     }
-    MemoryManager::AutoScrapBuffer scratch(layerCount * sizeof(StaticTexture::LoadDesc), 8);
-    StaticTexture::LoadDesc* loads = static_cast<StaticTexture::LoadDesc*>(scratch.pPtr);
+    MemoryManager::AutoScrapBuffer buffer(layerCount * sizeof(StaticTexture::LoadDesc), 8);
+    StaticTexture::LoadDesc* loads = static_cast<StaticTexture::LoadDesc*>(buffer.pPtr);
     unsigned slices = abForceMaxLayers ? 128 : layerCount;
     for (unsigned uimapIndex = 0; uimapIndex < 4 && success; ++uimapIndex) {
         unsigned count = 0;

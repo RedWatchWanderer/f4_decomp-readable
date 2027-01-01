@@ -307,7 +307,7 @@ struct Texture
     uint8_t pad8[0x38];
     unsigned char TextureFlags;
     uint8_t pad41[0x17];
-    HWTextureDesc* m58;
+    HWTextureDesc* pTextures;
     unsigned char Texture0[0x20];
 };
 
@@ -351,16 +351,16 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pman
     ptexture->AddRef();
     unsigned char* hoist0;
     hoist0 = apArg1->Texture0;
-    apArg1->m58 = (HWTextureDesc*)hoist0;
+    apArg1->pTextures = (HWTextureDesc*)hoist0;
     Object3* sub;
     sub = (Object3*)hoist0;
     (&sub->m8)[0] = ptexture;
-    apArg1->m58->m10 = 0;
-    auto t1 = apArg1->m58;
+    apArg1->pTextures->m10 = 0;
+    auto t1 = apArg1->pTextures;
     int value3 = size->Height;
-    apArg1->m58->m0 = size->Width;
+    apArg1->pTextures->m0 = size->Width;
     (t1)->m4 = value3;
-    (&apArg1->m58->m18)[0] = 0;
+    (&apArg1->pTextures->m18)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_ctor_ID3D11Texture2D
@@ -1728,7 +1728,7 @@ struct TextureManager
     uint8_t pad0[0x48];
     void* pLocks; // +0x48
     uint8_t pad50[0x60];
-    void* mb0; // +0xb0
+    void* pDevice; // +0xb0
 };
 
 struct MemoryHeap
@@ -1756,7 +1756,7 @@ void* Scaleform_Render_D3D1x_DepthStencilSurface_ctor(void*, void*, void*);
 
 int32_t Scaleform_Render_D3D1x_TextureManager_CreateDepthStencilSurface(TextureManager* apArg1, void* size)
 {
-    if (apArg1->mb0 == 0)
+    if (apArg1->pDevice == 0)
     {
         return 0;
     }
@@ -2257,7 +2257,7 @@ struct TextureManagerLocks
 {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    void* pManager;
 };
 
 struct DepthStencilSurface
@@ -2273,7 +2273,7 @@ void* Scaleform_Render_DepthStencilSurface_GetTextureManager(DepthStencilSurface
 {
     TextureManagerLocks* inner = obj->pManagerLocks;
     if (inner != 0)
-        return inner->unk10;
+        return inner->pManager;
     return inner;
 }
 }   // namespace ns_Scaleform_Render_DepthStencilSurface_GetTextureManager
@@ -2592,13 +2592,13 @@ struct Texture;
 struct Texture
 {
     uint8_t pad0[0x58];
-    void* m58; // +0x58
+    void* pTextures; // +0x58
 };
 
 
 bool Scaleform_Render_D3D1x_Texture_IsValid(Texture* apArg1)
 {
-    return (apArg1->m58 != 0);
+    return (apArg1->pTextures != 0);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_IsValid
 

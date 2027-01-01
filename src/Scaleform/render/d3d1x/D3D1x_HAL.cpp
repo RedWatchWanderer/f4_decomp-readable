@@ -1163,7 +1163,7 @@ struct RenderBuffer
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
 };
 
 struct FilterStackEntry
@@ -1208,7 +1208,7 @@ void Scaleform_ArrayDataBase_dtor_FilterStackEntry(Scaleform_ArrayDataBase* cont
     {
         RenderBuffer* ref = element->pRenderTarget;
         if (ref != 0)
-            ref->unk10();
+            ref->Release();
 
         void* ptr = element->pPrimitive;
         if (ptr != 0)
@@ -2446,7 +2446,7 @@ struct MemoryHeap
 struct HAL
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* Matrices;
     void* m30;
     void* m38;
     uint8_t pad40[0x40];
@@ -2521,9 +2521,9 @@ void Scaleform_Render_HAL_dtor(HAL* apArg1)
     Scaleform_Render_RenderQueue_dtor(&apArg1->m80);
     (&apArg1->m30)[0] = &Scaleform_Render_ProfileViews_vftable;
     (&apArg1->m38)[0] = &Scaleform_Render_ProfileModifier_vftable;
-    if (apArg1->m28 != 0)
+    if (apArg1->Matrices != 0)
     {
-        Scaleform_RefCountImpl_Release(apArg1->m28);
+        Scaleform_RefCountImpl_Release(apArg1->Matrices);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -2880,7 +2880,7 @@ Scaleform_Ptr_ID3D11RenderTargetView* Scaleform_Ptr_ID3D11RenderTargetView_opera
 namespace ns_Scaleform_Ptr_Scaleform_Render_DepthStencilBuffer_operator_assign_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -3060,7 +3060,7 @@ void* Scaleform_Ptr_Scaleform_Render_RenderBufferManager_operator_assign(Object2
 namespace ns_Scaleform_Ptr_Scaleform_Render_RenderTarget_operator_assign_D3D1x_HAL {
 struct RenderBuffer {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -3869,7 +3869,7 @@ struct RenderTarget
 struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -4140,7 +4140,7 @@ struct FilterStackEntry
 struct RenderBuffer
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void AddRef();
     virtual void vf2(int);
 };
 
@@ -5246,7 +5246,7 @@ struct Interface;
 struct RenderBuffer
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -11857,7 +11857,7 @@ struct MatrixState;
 struct HAL
 {
     uint8_t pad0[0x28];
-    MatrixState* m28; // +0x28
+    MatrixState* Matrices; // +0x28
 };
 
 struct MatrixState
@@ -11870,7 +11870,7 @@ struct MatrixState
 
 void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL(HAL* apArg1)
 {
-    apArg1->m28->vf2();
+    apArg1->Matrices->vf2();
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL
 
@@ -11882,7 +11882,7 @@ struct MatrixState;
 struct HAL
 {
     uint8_t pad0[0x28];
-    MatrixState* m28; // +0x28
+    MatrixState* Matrices; // +0x28
 };
 
 struct MatrixState
@@ -11896,7 +11896,7 @@ struct MatrixState
 
 void Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2(HAL* apArg1)
 {
-    apArg1->m28->vf3();
+    apArg1->Matrices->vf3();
 }
 }   // namespace ns_Scaleform_Render_HAL_SetUserMatrix_D3D1x_HAL_2
 
@@ -12196,7 +12196,7 @@ struct HAL
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void initMatrices();
     virtual bool shutdownHAL();
     virtual void vf4();
     virtual void vf5();

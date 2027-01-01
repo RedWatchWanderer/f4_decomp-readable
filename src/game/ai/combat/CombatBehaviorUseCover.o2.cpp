@@ -292,6 +292,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // current thread's context
+struct CombatBehaviorAccessors
+{
+    static void* GetNode() { return CombatBehaviorController_pCurrentThread->pCurrentNode; }
+};
 
 int RandomChoiceChildSelector_SelectChild(const char* name, void* table, int length);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* context, int index);
@@ -302,7 +306,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 // name falls back to the default entry.
 void CombatBehaviorChildSelector_RandomChoiceChildSelector_Enter(const char* prefixedName)
 {
-    void* table = CombatBehaviorController_pCurrentThread->pCurrentNode;
+    void* table = CombatBehaviorAccessors::GetNode();
     int uichildIndex = RandomChoiceChildSelector_SelectChild(prefixedName + 1, table, -1);
     if (uichildIndex != -1) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);
@@ -329,6 +333,10 @@ struct CombatBehaviorFallbackSelector_RandomChanceChildSelector {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static void* GetNode() { return CombatBehaviorController_pCurrentThread->pCurrentNode; }
+};
 
 uint32_t RandomChanceChildSelector_SelectChild(void* key, void* data, uint32_t index);
 void CombatBehaviorThread_Descend_uint(void* context, uint32_t index);
@@ -338,7 +346,7 @@ void CombatBehaviorThread_Ascend(void* context);
 void CombatBehaviorFallbackSelector_RandomChanceChildSelector::CombatBehaviorFallbackSelector_RandomChanceChildSelector_Enter()
 {
     uint32_t i = uiCurrentChild;
-    void* data = CombatBehaviorController_pCurrentThread->pCurrentNode;
+    void* data = CombatBehaviorAccessors::GetNode();
     uiCurrentChild = RandomChanceChildSelector_SelectChild(uiSelectedChildren, data, i);
     if (uiCurrentChild != 0xffffffff) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uiCurrentChild);
@@ -2068,7 +2076,7 @@ struct Object;
 struct Object
 {
 	char pad00[0x170];
-	unsigned __int64 u170;
+	unsigned __int64 GoalData_spCoverSearch;
 };
 
 void CombatPathingRequest_FinishedBuilding();
@@ -2077,7 +2085,7 @@ void CombatCoverSearch_FinishedPath(unsigned __int64);
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindFlankCover(Object* apThis)
 {
 	CombatPathingRequest_FinishedBuilding();
-	CombatCoverSearch_FinishedPath(apThis->u170);
+	CombatCoverSearch_FinishedPath(apThis->GoalData_spCoverSearch);
 }
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFindFlankCover
 

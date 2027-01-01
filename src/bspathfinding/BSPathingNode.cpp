@@ -238,7 +238,7 @@ namespace ns_BSPathingNode_Read {
 struct BSPathingStreamRead
 {
     virtual void vf0();
-    virtual void Read(void* data);
+    virtual void DoRead(void* data);
 };
 
 struct NiPoint3
@@ -249,9 +249,9 @@ struct NiPoint3
 
     void Read(BSPathingStreamRead& arStream)
     {
-        arStream.Read(&x);
-        arStream.Read(&y);
-        arStream.Read(&z);
+        arStream.DoRead(&x);
+        arStream.DoRead(&y);
+        arStream.DoRead(&z);
     }
 };
 

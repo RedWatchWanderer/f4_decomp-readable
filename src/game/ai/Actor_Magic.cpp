@@ -4154,6 +4154,12 @@ bool Actor_HasSpell(Actor* self, SpellItem* apSpell)
 
 // @f4 0x140e146f0  game/ai/Actor_Magic.cpp:2992
 namespace ns_Actor_HandleCastingAudioVisuals {
+struct EffectSetting
+{
+    char pad0[0x100];
+    void* data_pCastingArt; // +0x100
+};
+
 extern "C" void* MagicItem_GetAVEffect(void* self);
 extern "C" void ActorMagicCaster_AttachCastingArt_BGSArtObject(void* self, void* arg);
 extern "C" void MagicCaster_PlaySound(void* self, void* arg);
@@ -4194,7 +4200,7 @@ extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int aeSource, bool 
             void* rax = MagicItem_GetAVEffect(pspell);
             if (rax != nullptr) {
                 void* rax2 = MagicItem_GetAVEffect(pspell);
-                ActorMagicCaster_AttachCastingArt_BGSArtObject(pcaster, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax2) + 0x100));
+                ActorMagicCaster_AttachCastingArt_BGSArtObject(pcaster, ((EffectSetting*)rax2)->data_pCastingArt);
             }
             MagicCaster_PlaySound(pcaster, nullptr);
         } else {

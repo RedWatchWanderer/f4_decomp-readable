@@ -78,7 +78,7 @@ struct TESForm
 struct CompareStruct
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" bool MenuGameSettings_IsStimpak(TESForm* arForm, void* unused)
@@ -86,7 +86,7 @@ extern "C" bool MenuGameSettings_IsStimpak(TESForm* arForm, void* unused)
     CompareStruct* comp = (CompareStruct*)StimpakObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == arForm->iFormID)
+        if (comp->iFormID == arForm->iFormID)
         {
             return true;
         }
@@ -108,7 +108,7 @@ struct TESForm
 struct CompareStruct
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
@@ -116,7 +116,7 @@ extern "C" bool MenuGameSettings_IsRepairKit(TESForm* arForm, void* unused)
     CompareStruct* comp = (CompareStruct*)RepairKitObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == arForm->iFormID)
+        if (comp->iFormID == arForm->iFormID)
         {
             return true;
         }

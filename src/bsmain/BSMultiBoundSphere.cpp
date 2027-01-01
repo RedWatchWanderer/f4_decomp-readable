@@ -72,7 +72,7 @@ public:
 	virtual void V47();
 	virtual void SetCenter(void*);
 	char pad08[0x1c];
-	unsigned int u24;
+	unsigned int Radius;
 };
 
 struct Member18_Object
@@ -94,7 +94,7 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 	BSMultiBoundShape_CopyMembers();
 	apArg1->SetCenter(&apThis->k18);
 	unsigned int u242 = apThis->u24;
-	apArg1->u24 = u242;
+	apArg1->Radius = u242;
 }
 
 // @f4 0x141cc7360  bsmain/BSMultiBoundSphere.cpp:74

@@ -4221,7 +4221,7 @@ struct Target {
     void* unk00;
     int unk08;
     int unk0C;
-    AllocNode* unk10;
+    AllocNode* pRoot;
     void* unk18;
 };
 
@@ -4232,12 +4232,12 @@ Target* BSTHashMapBase_ctor_uint_TESObjectCELL(Target* p, unsigned int auiBaseSi
     BSTObjectArenaScrapAllocBase_ctor(p);
     p->unk08 = 0;
     p->unk0C = 8;
-    p->unk10 = 0;
+    p->pRoot = 0;
     p->unk18 = 0;
     AllocNode* node = BSTObjectArenaScrapAlloc_Allocate(p, 0x80);
     node->unk68 = 0;
     node->unk20 = 0;
-    p->unk10 = node;
+    p->pRoot = node;
     return p;
 }
 }   // namespace ns_BSTHashMapBase_ctor_uint_TESObjectCELL
@@ -5571,7 +5571,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -5580,7 +5580,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -5663,11 +5663,11 @@ extern "C" void BSTObjectArenaScrapAllocBase_dtor(void* q);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) ReleaseThis();
+        if (r == 0) DeleteThis();
         return r;
     }
 };
@@ -5806,7 +5806,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -5815,7 +5815,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -9808,7 +9808,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -9817,7 +9817,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -9905,11 +9905,11 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct NiRefObject {
     virtual void Unused() {}
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&m_uiRefCount);
-        if (r == 0) ReleaseThis();
+        if (r == 0) DeleteThis();
         return r;
     }
 };
@@ -9952,13 +9952,13 @@ extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* q, void* page);
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 
     uint32_t DecRef() {
         uint32_t r = (uint32_t)_InterlockedDecrement(&refCount);
         if (r == 0) {
-            ReleaseThis();
+            DeleteThis();
         }
         return r;
     }
@@ -10148,7 +10148,7 @@ struct PadBase {
 
 struct NiRefObject {
     virtual void Unused() = 0;
-    virtual void ReleaseThis() = 0;
+    virtual void DeleteThis() = 0;
     volatile long refCount;
 };
 
@@ -10157,7 +10157,7 @@ struct RefObj : PadBase, NiRefObject {
         NiRefObject* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
-            b->ReleaseThis();
+            b->DeleteThis();
         }
         return r;
     }
@@ -10446,7 +10446,7 @@ namespace ns_BSTObjectArena_ClearFront_BSLeafAnimNode {
 // A reference-counted object; the second virtual slot is its release.  src: reasoned name
 struct NiRefObject {
     virtual void Destroy();
-    virtual void Release();
+    virtual void DeleteThis();
     int32_t m_uiRefCount;  // +0x08
 };
 
@@ -10476,7 +10476,7 @@ void PopEntry(BSTObjectArena* self, bool abFreeMemory)
     if (object != NULL) {
         long count = _InterlockedDecrement((long*)&object->m_uiRefCount);
         if (count == 0)
-            object->Release();
+            object->DeleteThis();
     }
 
     ++self->pCurrHeadPos;
@@ -10992,7 +10992,7 @@ extern "C" long _InterlockedDecrement(volatile long* addend);
 // Refcounted target: vtable pointer at +0, refcount at +8.
 struct NiRefObject {
     virtual void vfn0() = 0;
-    virtual void vfn1() = 0;
+    virtual void DeleteThis() = 0;
     volatile long m_uiRefCount;   // +8
 };
 
@@ -11014,7 +11014,7 @@ void BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_DestructItems(BS
         NiRefObject* p = ploc->sp3D;
         if (p) {
             if (_InterlockedDecrement(&p->m_uiRefCount) == 0)
-                p->vfn1();
+                p->DeleteThis();
         }
         ++ploc;
     }
@@ -14677,9 +14677,9 @@ struct Object
 {
     uint8_t pad0[0x8];
     int m8;
-    int mc;
-    void* m10;
-    Object2* m18;
+    unsigned int uiAllocatedSize;
+    void* pRoot;
+    Object2* pAvailNodes;
 };
 
 struct Object2
@@ -14731,26 +14731,26 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
     StackObj40 tmp2;
     StackObj50 tmp3;
     char tmp;
-    if (arKey->m10 == 0)
+    if (arKey->pRoot == 0)
     {
         Object3* value4;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->ma0;
+            void* value = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->ma0;
             value4 = (Object3*)value;
         }
         else
         {
             void* result = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x100);
-            arKey->mc += 0xa;
+            arKey->uiAllocatedSize += 0xa;
             value4 = (Object3*)result;
         }
         value4->mf8 = 0;
-        arKey->m10 = value4;
+        arKey->pRoot = value4;
         value4->ma0 = 0;
     }
-    void* value5 = arKey->m10;
+    void* value5 = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.Entry_Key = 0;
     tmp3.Entry_pValue = 0;
@@ -14761,16 +14761,16 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
     if (tmp4 != 0)
     {
         Object4* value9;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->ma0;
+            void* value7 = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->ma0;
             value9 = (Object4*)value7;
         }
         else
         {
             void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x100);
-            arKey->mc += 0xa;
+            arKey->uiAllocatedSize += 0xa;
             value9 = (Object4*)result3;
         }
         value9->mf8 = 1;
@@ -14778,7 +14778,7 @@ int BSTBTreePolicy_SetAtImpl_uint_TESObjectCELL(Object* arKey, void* arValue, vo
         value9->m0 = tmp3.Entry_Key;
         value9->m8 = tmp3.Entry_pValue;
         value9->ma8 = tmp3.pNode;
-        arKey->m10 = value9;
+        arKey->pRoot = value9;
     }
     arKey->m8 += tmp2.uiUniqueKey;
     return result2;
@@ -14796,9 +14796,9 @@ struct Object
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
-    int mc; // +0xc
-    void* m10; // +0x10
-    Object2* m18; // +0x18
+    unsigned int uiAllocatedSize; // +0xc
+    void* pRoot; // +0x10
+    Object2* pAvailNodes; // +0x18
 };
 
 struct Object2
@@ -14847,26 +14847,26 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
     int tmp4;
-    if (arKey->m10 == 0)
+    if (arKey->pRoot == 0)
     {
         Object3* value4;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
+            void* value = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
             value4 = (Object3*)value;
         }
         else
         {
             void* result = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
+            arKey->uiAllocatedSize += 8;
             value4 = (Object3*)result;
         }
         value4->m68 = 0;
-        arKey->m10 = value4;
+        arKey->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = arKey->m10;
+    void* value5 = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.Entry = 0;
     tmp3.pNode = 0;
@@ -14876,23 +14876,23 @@ int BSTBTreePolicy_SetAtImpl_TESObjectCELL_2(Object* arKey, void* arValue, void*
     if (tmp4 != 0)
     {
         Object4* value9;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
+            void* value7 = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
             value9 = (Object4*)value7;
         }
         else
         {
             void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
+            arKey->uiAllocatedSize += 8;
             value9 = (Object4*)result3;
         }
         value9->m68 = 1;
         value9->m20 = value5;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
-        arKey->m10 = value9;
+        arKey->pRoot = value9;
     }
     arKey->m8 += tmp2.uiUniqueKey;
     return result2;

@@ -42,7 +42,7 @@ bool REFR_LOCK_IsBroken(const Form* form)
 }
 
 // @f4 0x1400b8810  shared/extradata/ExtraDataObjects.cpp:1148
-struct ExtraCmp8810
+struct ExtraHealth
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -50,12 +50,12 @@ struct ExtraCmp8810
     uint8_t unk12;
     uint8_t unk13;
     uint32_t unk14;
-    float unk18;
+    float fHealth;
 };
 
-bool ExtraHealth_CompareImpl(const ExtraCmp8810* a, const ExtraCmp8810* arCompare)
+bool ExtraHealth_CompareImpl(const ExtraHealth* a, const ExtraHealth* arCompare)
 {
-    return arCompare->unk18 != a->unk18;
+    return arCompare->fHealth != a->fHealth;
 }
 
 // @f4 0x1400b8860  shared/extradata/ExtraDataObjects.cpp:1162
@@ -131,25 +131,25 @@ bool ExtraRadius_CompareImpl(ExtraTimeLeft* a, ExtraTimeLeft* arCompare)
 }
 
 // @f4 0x1400c08d0  shared/extradata/ExtraDataObjects.cpp:4052
-struct FloatCmp_08d0 {
+struct ExtraHeadTrackingWeight {
     char pad[0x18];
-    float field18;
+    float fWeight;
 };
 
-bool ExtraHeadTrackingWeight_CompareImpl(FloatCmp_08d0* a, FloatCmp_08d0* arCompare)
+bool ExtraHeadTrackingWeight_CompareImpl(ExtraHeadTrackingWeight* a, ExtraHeadTrackingWeight* arCompare)
 {
-    return arCompare->field18 != a->field18;
+    return arCompare->fWeight != a->fWeight;
 }
 
 // @f4 0x1400c08f0  shared/extradata/ExtraDataObjects.cpp:4059
-struct FloatCmp_08f0 {
+struct ExtraFavorCost {
     char pad[0x18];
-    float field18;
+    float fCost;
 };
 
-bool ExtraFavorCost_CompareImpl(FloatCmp_08f0* a, FloatCmp_08f0* arCompare)
+bool ExtraFavorCost_CompareImpl(ExtraFavorCost* a, ExtraFavorCost* arCompare)
 {
-    return arCompare->field18 != a->field18;
+    return arCompare->fCost != a->fCost;
 }
 
 // @f4 0x1400c16d0  shared/extradata/ExtraDataObjects.cpp:4135

@@ -3864,7 +3864,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -3884,7 +3884,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -13241,7 +13241,7 @@ struct CombatBehaviorThread
 struct Object
 {
 	char pad00[0x28];
-	unsigned int u28;
+	unsigned int Data1;
 };
 
 struct Blob2
@@ -13265,7 +13265,7 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_Enter(Object* apThis
 	{
 	v2->u0 = 0;
 	v2->u8 = 0;
-	v2->u10 = apThis->u28;
+	v2->u10 = apThis->Data1;
 	}
 	CombatBehaviorFlee_Enter((Blob3*)(apThread->Stack_pBuffer + (unsigned __int64)apThread->uiStackPosition), v2);
 }
@@ -14235,12 +14235,12 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeThroughDoor_Exit
 
 struct NiRefObject {
     virtual void slot0();
-    virtual void Release();  // vtable slot 1
+    virtual void DeleteThis();  // vtable slot 1
     long m_uiRefCount;           // +0x8
     void DecRef() {
         long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0)
-            Release();
+            DeleteThis();
     }
 };
 
@@ -14270,12 +14270,12 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeToAlly_Exit {
 
 struct NiRefObject {
     virtual void slot0();
-    virtual void Release();  // vtable slot 1
+    virtual void DeleteThis();  // vtable slot 1
     long m_uiRefCount;           // +0x8
     void DecRef() {
         long count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0)
-            Release();
+            DeleteThis();
     }
 };
 

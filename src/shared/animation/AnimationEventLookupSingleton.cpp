@@ -67,6 +67,12 @@ void* ImportantEventData_ctor_char(void* self)
 
 // @f4 0x14002ad40  shared/animation/AnimationEventLookupSingleton.cpp:97
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2 {
+struct ImportantEventData
+{
+    char pad0[0x20];
+    bool bMotionDriven; // +0x20
+};
+
 struct ImportantEventData;
 void BSFixedString_ctor_2(void*);
 void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(void*, void*);
@@ -75,7 +81,7 @@ void* ImportantEventData_ctor_AnimationEventLookupSingleton_2(ImportantEventData
 {
     BSFixedString_ctor_2(dst);
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton((char*)dst + 8, (char*)arCopy + 8);
-    *(char *)&((fields::ImportantEventData *)dst)->bMotionDriven = *(char*)((char*)arCopy + 0x20);
+    *(char *)&((fields::ImportantEventData *)dst)->bMotionDriven = ((ImportantEventData*)arCopy)->bMotionDriven;
     return dst;
 }
 }   // namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2

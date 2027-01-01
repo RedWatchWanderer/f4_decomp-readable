@@ -1574,9 +1574,9 @@ struct ActorKnowledge;
 
 struct Object
 {
-    Object3* m0;
+    Object3* HeapArray_pBuffer;
     uint8_t pad8[0x8];
-    int m10;
+    unsigned int HeapArray_iSize;
 };
 
 struct Object2
@@ -1604,11 +1604,11 @@ struct ActorKnowledge
 
 bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
 {
-    if (arElement->m10 == 0)
+    if (arElement->HeapArray_iSize == 0)
     {
         return false;
     }
-    Object3* value3 = arElement->m0;
+    Object3* value3 = arElement->HeapArray_pBuffer;
     if (apArg1->m0 != (void*)value3->m0)
     {
         void* value4 = value3->m0;
@@ -1646,9 +1646,9 @@ struct ActorKnowledge;
 
 struct Object
 {
-    Object3* m0;
+    Object3* HeapArray_pBuffer;
     uint8_t pad8[0x8];
-    int m10;
+    unsigned int HeapArray_iSize;
 };
 
 struct Object2
@@ -1677,11 +1677,11 @@ struct ActorKnowledge
 // BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::PeekImpl in the 2019 PC symbols; placeholder name kept (template: BSTBinaryHeap<NiPointer<ActorKnowledge>,ActorKnowledgeCompare,BSTArrayHeapAllocator>::PeekImpl)
 bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
 {
-    if (arElement->m10 == 0)
+    if (arElement->HeapArray_iSize == 0)
     {
         return false;
     }
-    Object3* value3 = arElement->m0;
+    Object3* value3 = arElement->HeapArray_pBuffer;
     if (apArg1->m0 != (void*)value3->m0)
     {
         void* value4 = value3->m0;
@@ -1910,7 +1910,7 @@ namespace ns_BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_RemoveLast 
 struct NiRefObject
 {
     virtual void Unknown0();  // +0x00
-    virtual void Destroy();   // +0x08
+    virtual void DeleteThis();   // +0x08
     volatile long m_uiRefCount;   // +0x08
 };
 
@@ -1932,7 +1932,7 @@ void PointerArray::Pop()
     if (p)
     {
         if (_InterlockedDecrement(&p->m_uiRefCount) == 0)
-            p->Destroy();
+            p->DeleteThis();
     }
     --m_uiCount;
 }

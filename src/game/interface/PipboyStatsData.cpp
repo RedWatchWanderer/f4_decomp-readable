@@ -990,6 +990,22 @@ uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(PopulateActi
 
 // @f4 0x140c41390  game/interface/PipboyStatsData.cpp:391
 namespace ns_PipboyStatsData_GetKeyByActorValue {
+struct ActorValue
+{
+    char pad0[0xC8];
+    void* pENDURANCE_CONDITION; // +0xC8
+    char padD0[0x48];
+    void* pLEFT_ATTACK_CONDITION; // +0x118
+    char pad120[0x8];
+    void* pLEFT_MOBILITY_CONDITION; // +0x128
+    char pad130[0x48];
+    void* pPERCEPTION_CONDITION; // +0x178
+    char pad180[0x78];
+    void* pRIGHT_ATTACK_CONDITION; // +0x1F8
+    char pad200[0x8];
+    void* pRIGHT_MOBILITY_CONDITION; // +0x208
+};
+
 class PipboyStatsData;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint8_t PipboyStatsData_LArmConditionKeySC;
@@ -1003,27 +1019,27 @@ extern "C" uint8_t PipboyStatsData_DefaultConditionKeySC;
 extern "C" void* PipboyStatsData_GetKeyByActorValue(PipboyStatsData* self, void* arActorValue)
 {
     void* rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x118)) {
+    if (arActorValue == ((ActorValue*)rax)->pLEFT_ATTACK_CONDITION) {
         return &PipboyStatsData_LArmConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x1f8)) {
+    if (arActorValue == ((ActorValue*)rax)->pRIGHT_ATTACK_CONDITION) {
         return &PipboyStatsData_RArmConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x128)) {
+    if (arActorValue == ((ActorValue*)rax)->pLEFT_MOBILITY_CONDITION) {
         return &PipboyStatsData_LLegConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x208)) {
+    if (arActorValue == ((ActorValue*)rax)->pRIGHT_MOBILITY_CONDITION) {
         return &PipboyStatsData_RLegConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x178)) {
+    if (arActorValue == ((ActorValue*)rax)->pPERCEPTION_CONDITION) {
         return &PipboyStatsData_HeadConditionKeySC;
     }
     rax = BSTSingletonImplicit_ActorValue_QInstance();
-    if (arActorValue == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xc8)) {
+    if (arActorValue == ((ActorValue*)rax)->pENDURANCE_CONDITION) {
         return &PipboyStatsData_TorsoConditionKeySC;
     }
     return &PipboyStatsData_DefaultConditionKeySC;

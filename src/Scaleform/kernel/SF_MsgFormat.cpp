@@ -2641,7 +2641,7 @@ struct LocaleProvider {
     virtual void unk00();
     virtual void MakeFormatter();
     virtual void GetLocale();
-    virtual void* unk18();
+    virtual void* GetDefaultRCProvider();
 };
 
 struct MsgFormat {
@@ -2681,7 +2681,7 @@ ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, M
     {
         LocaleProvider* provider = f->pLocaleProvider;
         if (provider != 0)
-            result->pRP = provider->unk18();
+            result->pRP = provider->GetDefaultRCProvider();
     }
     return result;
 }
@@ -2826,7 +2826,7 @@ struct StrFormatter
     void* pParentFmt;
     unsigned char IsConverted;
     uint8_t pad11[0x7];
-    const char* m18;
+    const char* Value_pStr;
     __int64 Value_Size;
 };
 
@@ -2838,7 +2838,7 @@ StrFormatter* Scaleform_StrFormatter_ctor_char(StrFormatter* apThis, const char*
     apThis->pParentFmt = 0;
     apThis->m0 = Scaleform_StrFormatter_vftable;
     apThis->IsConverted = 0;
-    (&apThis->m18)[0] = v;
+    (&apThis->Value_pStr)[0] = v;
     apThis->Value_Size = v ? (__int64)strlen(v) : 0;
     return apThis;
 }

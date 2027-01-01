@@ -390,24 +390,24 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
+	unsigned __int64 pHead;
 	Object* p8;
-	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
-	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned __int64 pCurr;
+	unsigned __int64 pAvail;
+	char* pCurrAddPos;
+	char* pCurrHeadPos;
+	unsigned int Size;
 };
 
 Object* BSTObjectArena_NiPointer_NiRefObject_BSTObjectArenaHeapAlloc_256_ctor(Object* apThis)
 {
 	apThis->p8 = apThis;
-	apThis->u0 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->pHead = 0;
+	apThis->pCurr = 0;
+	apThis->pAvail = 0;
+	apThis->pCurrAddPos = 0;
+	apThis->pCurrHeadPos = 0;
+	apThis->Size = 0;
 	return apThis;
 }
 

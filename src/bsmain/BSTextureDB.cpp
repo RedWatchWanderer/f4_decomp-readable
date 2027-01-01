@@ -2660,7 +2660,7 @@ struct BSQueuedResourceCollection_BSTextureDB {
     uint8_t unk8c[0x34];
     uint32_t queueSize;
     uint32_t unkc4;
-    int32_t unkc8;
+    unsigned int BusyList;
 };
 
 // vtables of the collection and of its PostFlushNotify subobject (src: RTTI)
@@ -2679,7 +2679,7 @@ BSQueuedResourceCollection_BSTextureDB* ConstructBSQueuedResourceCollection_BSTe
     collection->postFlushNotifyVtable = BSQueuedResourceCollection_vftable_BSTextureDB_IEntryDB;
     collection->unk88 = 0x80000000;
     BSTArrayBase_ctor(&collection->queueSize);
-    collection->unkc8 = -1;
+    collection->BusyList = -1;
     return collection;
 }
 }   // namespace ns_BSQueuedResourceCollection_ctor_BSTextureDB_2
@@ -4468,11 +4468,11 @@ struct UnknownRecord
     int unk28;
     int unk2c;
     int unk30;
-    int unk34;
+    unsigned int uiRefCount;
 };
 int BSTextureDB_GetTextureRefCount(const UnknownRecord* apTexture)
 {
-    return apTexture->unk34;
+    return apTexture->uiRefCount;
 }
 }   // namespace ns_BSTextureDB_GetTextureRefCount
 
@@ -4991,7 +4991,7 @@ struct BSFixedString {
 };
 
 struct CArgs {
-    uint32_t f0;
+    uint32_t uiLoadLevel;
     uint8_t b4;
     uint8_t b5;
     uint8_t b6;
@@ -5027,7 +5027,7 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
     BSFixedString* pTmp = BSFixedString_ctor_char(&tmp, apNameText);
 
     CArgs cargs;
-    cargs.f0 = arUserArgs.f0;
+    cargs.uiLoadLevel = arUserArgs.uiLoadLevel;
     cargs.b4 = arUserArgs.b4;
     cargs.b5 = arUserArgs.b5;
     cargs.b6 = arUserArgs.b6;
@@ -5070,7 +5070,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x20];
-    Object5* m20; // +0x20
+    Object5* Data; // +0x20
 };
 
 struct Object3
@@ -5088,7 +5088,7 @@ struct Object5
 {
     virtual void vf0();
     virtual void* vf1(void*);
-    int m8; // +0x8
+    unsigned int m_uiRefCount; // +0x8
 };
 
 
@@ -5100,22 +5100,22 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
 {
     Object2* pentry = (Object2*)(BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1));
     BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, pentry);
-    if ((void*)pentry->m20 != arResult->m0)
+    if ((void*)pentry->Data != arResult->m0)
     {
         void* value5 = arResult->m0;
-        Object5* value6 = pentry->m20;
+        Object5* value6 = pentry->Data;
         if (arResult->m0 != 0)
         {
-            void* value3 = pentry->m20;
+            void* value3 = pentry->Data;
             void* value4 = arResult->m0;
             _InterlockedIncrement((long*)&arResult->m0->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }
-        pentry->m20 = (Object5*)value5;
+        pentry->Data = (Object5*)value5;
         if (value6 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value6->m8);
+            long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
                 value6->vf1(value5);
@@ -5736,13 +5736,13 @@ struct Object;
 struct Object
 {
 	char pad00[0x18];
-	unsigned int u18;
+	unsigned int uiFlags;
 };
 
 void NiTexture_SetWantState(Object* apThis, unsigned int auiState)
 {
-	apThis->u18 = apThis->u18 & 0xfffffff8;
-	apThis->u18 = apThis->u18 | ((unsigned int)auiState & 7);
+	apThis->uiFlags = apThis->uiFlags & 0xfffffff8;
+	apThis->uiFlags = apThis->uiFlags | ((unsigned int)auiState & 7);
 }
 }   // namespace ns_NiTexture_SetWantState
 

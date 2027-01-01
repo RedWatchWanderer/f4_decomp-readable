@@ -13994,9 +13994,9 @@ namespace ns_BSTArray_DestructItems_ProcessListJobs {
 class NiRefObject {
 public:
     virtual void Unk00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
-    void Release() { if ((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1 & 0x3ff) == 0) Destroy(); }
+    void Release() { if ((_InterlockedExchangeAdd(&m_uiRefCount, -1) - 1 & 0x3ff) == 0) DeleteThis(); }
 };
 
 struct Holder {
@@ -14656,7 +14656,7 @@ struct MFJobData { MuzzleFlash* pFlash; float fDeltaTime; bool bRemoved; };   //
 
 struct NiRefObject {
     virtual void s0();
-    virtual __int64 s1();
+    virtual __int64 DeleteThis();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(__int64, __int64);
@@ -14718,7 +14718,7 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
         t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
         if (t11 == (unsigned int)0) {
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->s1();
+            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
         }
     }
     return (__int64)(v1029);

@@ -1670,7 +1670,7 @@ class RefCountVImpl {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual void Release();
 };
 
 // Global dispatch object: 13 slots so Free sits at +0x60.
@@ -1708,7 +1708,7 @@ void Scaleform_ArrayData::Scaleform_ArrayData_dtor_Image()
     for (uint64_t i = n; i != 0; --p, --i) {
         RefCountVImpl* e = *p;
         if (e) {
-            e->Slot2();
+            e->Release();
         }
     }
     Scaleform_Memory_pGlobalHeap->Free(Data);
@@ -2097,7 +2097,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2();
+    virtual void* Release();
 };
 
 struct MemoryHeap
@@ -2156,7 +2156,7 @@ ComplexMesh::~ComplexMesh()
     {
         if (cur->m0 != 0)
         {
-            cur->m0->vf2();
+            cur->m0->Release();
         }
         cur = (Object4*)((uint8_t*)cur - 0x8);
     }

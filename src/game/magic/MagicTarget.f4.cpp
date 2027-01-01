@@ -1528,7 +1528,7 @@ public:
     virtual void vfunc_slot088();
     virtual void vfunc_slot090();
     virtual void vfunc_slot098();
-    virtual bool vfunc_slot0a0();
+    virtual bool GetAllowMultipleCastingSourceStacking();
     unsigned int unknown00c;
     unsigned __int64 unknown010;
     unsigned __int64 HitEffectController_pEffect;
@@ -1690,7 +1690,7 @@ namespace {
     inline BSContainer::ForEachResult ResetElapsedTimeMatchingEffects::operator()(const ActiveEffectPtr& arEffect)
     {
         if (arEffect && ((arEffect->uiFlags >> 18) & 1) == 0 && arEffect->pSpell == pData->pSpell) {
-            if (!arEffect->vfunc_slot0a0() || (pData->eCastingSource == arEffect->eCastingSource && pData->pSource == arEffect->pSource)) {
+            if (!arEffect->GetAllowMultipleCastingSourceStacking() || (pData->eCastingSource == arEffect->eCastingSource && pData->pSource == arEffect->pSource)) {
                 if (!pData->pCaster || arEffect->IsCaster(pData->pCaster)) {
                     if (!pData->pEffectItem->Compare(arEffect->pEffect)) {
                         arEffect->Restart();

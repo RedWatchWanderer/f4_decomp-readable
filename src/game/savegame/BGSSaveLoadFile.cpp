@@ -10,6 +10,7 @@
 #include "shared/BGSSaveLoadManager.h"
 #include "types/NiFile.h"
 #include "types/BSSaveDataSystemUtility.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x140cda2f0  game/savegame/BGSSaveLoadFile.cpp:18
 namespace ns_BGSSaveLoadFile_ctor {
@@ -123,8 +124,7 @@ unsigned __int64 BGSSaveLoadFile::Write(const void* apBuffer, unsigned __int64 a
     }
 
     BSFile* pFile = this->pFile;
-    __int64 iWritten = pFile->DoWrite(apBuffer, aiBytes);
-    pFile->m_uiAbsoluteCurrentPos += iWritten;
+    __int64 iWritten = reinterpret_cast<NiBinaryStream*>(pFile)->Write(apBuffer, aiBytes);
     return iWritten;
 }
 }   // namespace ns_BGSSaveLoadFile_Write

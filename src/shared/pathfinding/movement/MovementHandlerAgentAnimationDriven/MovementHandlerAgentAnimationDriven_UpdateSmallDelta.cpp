@@ -233,7 +233,7 @@ public:
     virtual ~IMovementControllerRegisterInterface();
     virtual void unresolved_vfunc_1();
     virtual void unresolved_vfunc_2();
-    virtual MovementAgent* unresolved_vfunc_3(const BSFixedString& arName);
+    virtual MovementAgent* GetInterface(const BSFixedString& arName);
 };
 
 class MovementHandlerAgentAnimationDriven : public MovementHandlerAgent
@@ -281,7 +281,7 @@ void MovementHandlerAgentAnimationDriven::UpdateSmallDelta(MovementHandlerAgentU
         {
             MovementAgent* pagent = 0;  // Q14: the agent found through the register interface, kept for the bytes (the PDB lists no such local); 1012 B with it, 1029 B with the agent looked up twice
             if (pRegisterInterface)
-                pagent = pRegisterInterface->unresolved_vfunc_3(IMovementMotionDrivenControl_TypeString);
+                pagent = pRegisterInterface->GetInterface(IMovementMotionDrivenControl_TypeString);
             if (pagent)
             {
                 pagent->unresolved_vfunc_8(true);

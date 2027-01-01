@@ -1234,7 +1234,7 @@ struct VATS
 // Takes the candidate reference when none is held yet and its field at +0xe0 is the expected one.
 void VATS::VATS_InitVATSActor(TESObjectREFR* apActor)
 {
-    if (!spStranger.m_pObject && apActor && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apActor) + 0xe0) == VATSMysteriousStranger_pForm)
+    if (!spStranger.m_pObject && apActor && ((Actor*)apActor)->data.pObjectReference == VATSMysteriousStranger_pForm)
         spStranger.NiPointer_Actor_operator_assign_BGSProcedureRange(apActor);
 }
 }   // namespace ns_VATS_InitVATSActor

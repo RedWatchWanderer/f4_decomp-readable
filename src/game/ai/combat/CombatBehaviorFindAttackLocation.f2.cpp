@@ -308,7 +308,7 @@ public:
 	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
-	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
+	virtual bool CheckAim(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
 };
 
 class CombatController
@@ -483,7 +483,7 @@ void CombatBehaviorFindHoldPositionAttackLocation::Enter()
 				BSPointerHandle<Actor> h(CombatBehaviorController_pCurrentThread->pTree->pController->hAttacker);
 				float fTime = fDistance / CombatPath::CalculateSpeed(spattacker.pObject, CombatPath::SPEED_3);
 				if (!CombatThreatMap_CheckLocationForThreats(pThreatMap, h, holdPositionWorldLoc.Point, spattacker.pObject->GetRadius(), fTime)
-					&& pactiveAimController->vf07(ActorStance(0, false, false), holdPositionWorldLoc.Point))
+					&& pactiveAimController->CheckAim(ActorStance(0, false, false), holdPositionWorldLoc.Point))
 				{
 					spPath.NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(CombatPathUtilities::CreatePath(spattacker.pObject, holdPositionWorldLoc, CombatPath_DEFAULT_RADIUS, CombatFlagsT<__int64>(3)));
 					spPath->Start();

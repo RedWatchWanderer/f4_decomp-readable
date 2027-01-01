@@ -923,7 +923,7 @@ void* __fastcall TESForm_GetFormByNumericID(uint32_t id);
 }
 
 struct CtxPair {
-    void* p00;
+    void* __this;
     void* p08;
 };
 struct RemovableArr : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -963,7 +963,7 @@ void RemovableArr::BSTArray_TESForm_BSTArrayHeapAllocator_ConditionalRemove_lamb
     int result = 1;
     while (it != LocalEndIter(this).ptr && result == 1) {
         uint32_t id = static_cast<uint32_t>(*it);
-        void* f = TESForm_GetFile(aFunctor->p00, -1);
+        void* f = TESForm_GetFile(aFunctor->__this, -1);
         TESForm_AddCompileIndex(&id, f);
         void* form = TESForm_GetFormByNumericID(id);
         if (form) {

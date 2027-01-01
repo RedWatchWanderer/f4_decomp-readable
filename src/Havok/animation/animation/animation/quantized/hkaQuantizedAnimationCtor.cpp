@@ -1526,7 +1526,7 @@ struct hkArrayUtilBase {};
 
 struct StaticRotation
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -1545,7 +1545,7 @@ void hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack(hkArrayBas
     StaticRotation* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_value = t->m_value;
         slot->unk10 = t->unk10;
     }
 
@@ -1563,7 +1563,7 @@ struct hkArrayUtilBase {};
 
 struct StaticScalar
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -1582,7 +1582,7 @@ void hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack(hkArrayBase_
     StaticScalar* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
+        slot->m_value = t->m_value;
         slot->unk10 = t->unk10;
     }
 
@@ -1953,7 +1953,7 @@ namespace ns_hkArray_pushBack_StaticRotation {
 
 struct StaticRotation
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -1975,7 +1975,7 @@ void hkArray_pushBack_StaticRotation(hkArray_hkaQuantizedAnimationBuilder_Static
     StaticRotation* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_value = e->m_value;
         slot->unk10 = e->unk10;
     }
 
@@ -1990,7 +1990,7 @@ namespace ns_hkArray_pushBack_StaticScalar {
 
 struct StaticScalar
 {
-    __m128 unk00;
+    __m128 m_value;
     __m128 unk10;
 };
 
@@ -2012,7 +2012,7 @@ void hkArray_pushBack_StaticScalar(hkArray_hkaQuantizedAnimationBuilder_StaticSc
     StaticScalar* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
+        slot->m_value = e->m_value;
         slot->unk10 = e->unk10;
     }
 

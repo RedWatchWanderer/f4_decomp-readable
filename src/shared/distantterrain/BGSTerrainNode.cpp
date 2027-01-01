@@ -2078,6 +2078,7 @@ bool BGSTerrainNode_GetInRangeSq(BGSTerrainNode* a, void* aViewPosition, float a
 
 // @f4 0x1407c8090  shared/distantterrain/BGSTerrainNode.cpp:749
 namespace ns_BGSTerrainNode_GetRangeSq {
+inline float CellToWorldCoord(int aiCell) { return static_cast<float>(aiCell << 12); }
 // src: PC_PDB_2019 0x1407c8090
 // BGSTerrainNode::GetRangeSq: squared 2D distance from the view position to the node's square footprint.
 
@@ -2133,7 +2134,7 @@ float BGSTerrainNode::GetRangeSq(const NiPoint3& aViewPosition)
 {
     NiPoint2 center2D;
     center2D = GetCenter2D(GetCellCount());
-    const float fSize = (float)((int)GetCellCount() << 12);
+    const float fSize = CellToWorldCoord(GetCellCount());
     const float fViewX = aViewPosition.x;
     const float fViewY = aViewPosition.y;
 

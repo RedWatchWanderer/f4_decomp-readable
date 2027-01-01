@@ -1341,7 +1341,7 @@ struct Array {
     void** data;
     uint32_t capacity;
     uint32_t size;
-    uint32_t unk18;
+    uint32_t m_uiESize;
 };
 
 struct CameraPath {
@@ -1378,7 +1378,7 @@ extern "C" void BGSCameraPath_RemoveChildAtIndex(BGSCameraPath* self, uint32_t a
         void* old = a->data[aiIndex];
         a->data[aiIndex] = nullptr;
         if (old != nullptr) {
-            a->unk18--;
+            a->m_uiESize--;
         }
         uint32_t newSize = a->size - 1;
         if (aiIndex == newSize) {

@@ -7722,11 +7722,11 @@ int BarterMenu::ItemBarterData::GetBarterQuantity() const
 struct UnkObject {
     uint64_t pObjectInterface;
     uint64_t unk08;
-    uint8_t unk10;
+    bool mValue_BValue;
 };
 
 unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
-    return self->unk10;
+    return self->mValue_BValue;
 }
 
 // @f4 0x140b039a0  shared/misc/BGSInventoryItem.h:234

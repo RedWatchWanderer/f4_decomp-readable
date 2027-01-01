@@ -2850,7 +2850,7 @@ struct TESQuest
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void unk190();
-    virtual void unk198();
+    virtual void IsReference();
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -2935,7 +2935,7 @@ struct IVirtualMachine
     virtual void RemoveAllEventRelays();
     virtual void SendEvent();
     virtual void DispatchStaticCall();
-    virtual void unk168();
+    virtual void DispatchMethodCall();
     virtual void unk170();
     virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent();
@@ -3133,7 +3133,7 @@ struct IVirtualMachine
     virtual void unk150();
     virtual void unk158();
     virtual void unk160();
-    virtual void unk168();
+    virtual void DispatchMethodCall();
     virtual void unk170();
     virtual void unk178();
     virtual void unk180();
@@ -3372,18 +3372,18 @@ bool CalculateFormFromString(const char* const apString, Script const* const apS
             if (arpOutForm) {
                 retVal = true;
             } else {
-                char* end = 0;
-                unsigned int formID = strtoul(apString, &end, 16);
+                char* pendPos = 0;
+                unsigned int formID = strtoul(apString, &pendPos, 16);
                 arpOutForm = TESForm::GetFormByNumericID(formID);
                 if (arpOutForm) {
                     retVal = true;
                 } else {
                     float oldScriptValue = 0.0f;
                     if (apScript && apScriptLocals) {
-                        unsigned int pendPos = 0;
-                        if (apScript->FindVariable(apString, &pendPos) &&
-                            apScriptLocals->IsReferenceVariable(pendPos) == 1) {
-                            oldScriptValue = apScriptLocals->GetVariable(pendPos, apScript);
+                        unsigned int variableID = 0;
+                        if (apScript->FindVariable(apString, &variableID) &&
+                            apScriptLocals->IsReferenceVariable(variableID) == 1) {
+                            oldScriptValue = apScriptLocals->GetVariable(variableID, apScript);
                             Script_GetNumericIDFromFloat(&formID, &oldScriptValue);
                             arpOutForm = TESForm::GetFormByNumericID(formID);
                             retVal = (arpOutForm != 0);

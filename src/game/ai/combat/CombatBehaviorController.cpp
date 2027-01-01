@@ -1631,7 +1631,7 @@ struct UnkStruct {
     uint64_t unk_field_94;
     uint64_t unk_field_95;
     uint64_t unk_field_96;
-    uint64_t unk300;
+    uint64_t pCurrentProcess;
 };
 
 extern "C" UnkStruct* CombatBehaviorController_GetCurrentAttacker();
@@ -1639,7 +1639,7 @@ extern "C" UnkStruct* CombatBehaviorController_GetCurrentAttacker();
 extern "C" uint64_t CombatBehaviorController_GetCurrentAttackerProcess()
 {
     UnkStruct* ptr = CombatBehaviorController_GetCurrentAttacker();
-    return ptr->unk300;
+    return ptr->pCurrentProcess;
 }
 
 // @f4 0x1410c0d90  game/ai/combat/CombatBehaviorController.cpp:286

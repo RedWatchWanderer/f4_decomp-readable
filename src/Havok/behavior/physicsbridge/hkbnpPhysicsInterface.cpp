@@ -4280,7 +4280,7 @@ struct Object;
 struct Object
 {
     void* m0;
-    void* m8;
+    void* m_next;
     void* m_object;
 };
 
@@ -4291,7 +4291,7 @@ Object* hkSignal2_Slot_ctor_hkHandle(Object* apArg1, void* _slots, void* object,
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;
-    (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
+    (&apArg1->m_next)[0] = (void*)(value & 0xfffffffffffffffc);
     apArg1->m_object = object;
     uintptr_t low = *(uint32_t*)_slots & 3;
     *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
@@ -4307,7 +4307,7 @@ struct Object;
 struct Object
 {
     void* m0;
-    void* m8;
+    void* m_next;
     void* m_object;
 };
 
@@ -4318,7 +4318,7 @@ Object* hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface(Object* apArg1, voi
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;
-    (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
+    (&apArg1->m_next)[0] = (void*)(value & 0xfffffffffffffffc);
     apArg1->m_object = object;
     uintptr_t low = *(uint32_t*)_slots & 3;
     *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
@@ -4334,7 +4334,7 @@ struct Object;
 struct Object
 {
     void* m0;
-    void* m8;
+    void* m_next;
     void* m_object;
 };
 
@@ -4345,7 +4345,7 @@ Object* hkSignal3_Slot_ctor(Object* apArg1, void* _slots, void* object, const ch
 {
     apArg1->m0 = hkSlot_vftable;
     uintptr_t value = *(uintptr_t*)_slots;
-    (&apArg1->m8)[0] = (void*)(value & 0xfffffffffffffffc);
+    (&apArg1->m_next)[0] = (void*)(value & 0xfffffffffffffffc);
     apArg1->m_object = object;
     uintptr_t low = *(uint32_t*)_slots & 3;
     *(uintptr_t*)_slots = low | (uintptr_t)apArg1;
@@ -5361,8 +5361,8 @@ struct Cinfo {
     uint64_t m_shape;
     uint64_t m_world;
     uint64_t unk28;
-    uint8_t unk30[0x10];
-    uint8_t unk40[0x10];
+    uint8_t m_position[0x10];
+    uint8_t m_orientation[0x10];
     float m_mass;
     float m_dynamicFriction;
     float m_staticFriction;
@@ -5371,7 +5371,7 @@ struct Cinfo {
     uint8_t m_additionMode;
     uint8_t m_additionFlags;
     uint8_t unk66[0xa];
-    uint8_t unk70[0x10];
+    uint8_t m_up[0x10];
     float m_maxSlope;
     float m_maxForce;
     float m_maxSpeedForSimplexSolver;
@@ -5388,10 +5388,10 @@ Cinfo* hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface(Cinfo* self, const
     self->m_collisionFilterInfo = src->m_collisionFilterInfo;
     self->m_shape = src->m_shape;
     self->m_world = src->m_world;
-    __m128 v0 = _mm_load_ps((const float*)&src->unk30[0]);
-    _mm_storeu_ps((float*)&self->unk30[0], v0);
-    __m128 v1 = _mm_load_ps((const float*)&src->unk40[0]);
-    _mm_storeu_ps((float*)&self->unk40[0], v1);
+    __m128 v0 = _mm_load_ps((const float*)&src->m_position[0]);
+    _mm_storeu_ps((float*)&self->m_position[0], v0);
+    __m128 v1 = _mm_load_ps((const float*)&src->m_orientation[0]);
+    _mm_storeu_ps((float*)&self->m_orientation[0], v1);
     self->m_mass = src->m_mass;
     self->m_dynamicFriction = src->m_dynamicFriction;
     self->m_staticFriction = src->m_staticFriction;
@@ -5399,8 +5399,8 @@ Cinfo* hknpCharacterRigidBodyCinfo_ctor_hkbnpPhysicsInterface(Cinfo* self, const
     self->m_reservedBodyId = src->m_reservedBodyId;
     self->m_additionMode = src->m_additionMode;
     self->m_additionFlags = src->m_additionFlags;
-    __m128 v2 = _mm_load_ps((const float*)&src->unk70[0]);
-    _mm_storeu_ps((float*)&self->unk70[0], v2);
+    __m128 v2 = _mm_load_ps((const float*)&src->m_up[0]);
+    _mm_storeu_ps((float*)&self->m_up[0], v2);
     self->m_maxSlope = src->m_maxSlope;
     self->m_maxForce = src->m_maxForce;
     self->m_maxSpeedForSimplexSolver = src->m_maxSpeedForSimplexSolver;

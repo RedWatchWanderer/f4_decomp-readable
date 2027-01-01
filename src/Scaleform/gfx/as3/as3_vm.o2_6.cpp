@@ -1889,7 +1889,7 @@ struct FlashUI;
 struct Tracer
 {
     uint8_t pad0[0x20];
-    Object2* m20; // +0x20
+    Object2* CF; // +0x20
 };
 
 struct Object2
@@ -1919,7 +1919,7 @@ struct FlashUI
 
 void Scaleform_GFx_AS3_Tracer_Output(Tracer* apArg1)
 {
-    apArg1->m20->m28->m28->m20->vf1();
+    apArg1->CF->m28->m28->m20->vf1();
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_Output
 
@@ -2794,7 +2794,7 @@ struct Value {
     uint32_t unk04;
     uint32_t* Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
     void Pick(Value** source);
 };
 
@@ -2829,7 +2829,7 @@ void Value::Pick(Value** v)
                 Scaleform_Memory_pGlobalHeap->Free(count);
             Bonus = 0;
             unk10 = 0;
-            unk18 = 0;
+            value_2 = 0;
             this->Flags &= 0xfffffde0;
         } else {
             Scaleform_GFx_AS3_Value_ReleaseInternal(this);
@@ -2839,7 +2839,7 @@ void Value::Pick(Value** v)
     this->Flags = next->Flags;
     Bonus = next->Bonus;
     unk10 = next->unk10;
-    unk18 = next->unk18;
+    value_2 = next->value_2;
     --(*v);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Pick_VSBase
@@ -3003,7 +3003,7 @@ struct Value
     uint8_t pad4[0x4];
     Scaleform_GFx_AS3_WeakProxy* Bonus;
     void* m10;
-    void* m18;
+    void* value_2;
 };
 
 struct Scaleform_GFx_AS3_WeakProxy
@@ -3041,7 +3041,7 @@ struct Scaleform_GFx_AS3_Value
     uint8_t pad4[0x4];
     void* Bonus;
     void* m10;
-    void* m18;
+    void* value_2;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -3062,7 +3062,7 @@ void VM::PickResult(Value* result)
             result->Bonus = 0;
             result->Flags &= -0x220;
             result->m10 = 0;
-            result->m18 = 0;
+            result->value_2 = 0;
         }
         else
         {
@@ -3073,7 +3073,7 @@ void VM::PickResult(Value* result)
     result->Flags = value6->Flags;
     result->Bonus = (Scaleform_GFx_AS3_WeakProxy*)value6->Bonus;
     result->m10 = value6->m10;
-    result->m18 = value6->m18;
+    result->value_2 = value6->value_2;
     (*(__int64*)&OpStack_pCurrent) += -0x20;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_PickResult
@@ -4309,9 +4309,9 @@ struct RefCounted {
 
 struct AvmDisplayObj {
     uint64_t unk00;
-    uint64_t unk08;
+    uint64_t pAS3CollectiblePtr;
     uint64_t pAS3RawPtr;
-    uint64_t unk18;
+    uint64_t pDispObj;
 };
 
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void* target, uint64_t value);
@@ -4325,14 +4325,14 @@ void Scaleform_GFx_AS3_AvmDisplayObj_PropagateEvent(AvmDisplayObj* holder, Event
 
     uint64_t count = holder->pAS3RawPtr;
     if (count == 0)
-        count = holder->unk08;
+        count = holder->pAS3CollectiblePtr;
     if (count & 1)
         --count;
 
     if (count != 0)
     {
         Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((uint8_t*)object + 0x50, count);
-        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(count, object, holder->unk18);
+        Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(count, object, holder->pDispObj);
     }
 
     if (object != 0 && !((uintptr_t)object & 1))
@@ -16865,7 +16865,7 @@ public:
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void Release();
     virtual void vf9();
     virtual void vf10();
     virtual void* Realloc(void* oldPtr, unsigned __int64 newSize);

@@ -890,7 +890,7 @@ struct Stream;
 struct Location
 {
     virtual void Unk000();
-    virtual void Unk008();
+    virtual void DoMount();
     virtual void Unk010();
     // Checks the entry against the caller's data; returns 0 when it matches and fills both outputs.
     virtual int32_t DoCreateStream(void* data, Stream** first, Stream** second, bool flag, void* context);
@@ -920,7 +920,7 @@ struct OwnerState
 struct Op
 {
     virtual void Unk000();
-    virtual void Unk008(struct CacheDrive* source);
+    virtual void OnValid(struct CacheDrive* source);
     virtual void Unk010();
     virtual void Unk018(void* data, Stream** first, Stream** second, bool flag, void* context);
 
@@ -1065,7 +1065,7 @@ void BSResource_CacheDrive_Task_OnValid(BSTSmartPointer_BSResource_CacheDrive_Op
     args.rFileName = &holder->pPtr->state;
     args.rStringValue = &BSFixedString_QEmptyString_empty;
     BSTEventSource_BSResource_CacheEvent_Notify(&BSResource_CacheEventSource, &args);
-    holder->pPtr->Unk008(arCacheDrive);
+    holder->pPtr->OnValid(arCacheDrive);
     if (first != 0)
         first->DecRef();
 }

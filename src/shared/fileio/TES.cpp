@@ -7601,13 +7601,13 @@ void TES_HideUnneededLandPasses(__int64 self)
     if (v2 != 0 && *(unsigned char*)(TESWorldSpace_GetTerrainManager((__int64)v2, 0) + 0x3d) != 0 && uGridsToLoad_uValue_str == 5)
     {
         u64 v3 = *(u64*)(self + 0x18);
-        unsigned int v4 = 0;
+        unsigned int x = 0;
         unsigned int v5 = *(unsigned int*)(v3 + 0x10);
         if (v5 != 0)
         {
             do
             {
-                unsigned int v6 = 0;
+                unsigned int y = 0;
                 if (v5 != 0)
                 {
                     do
@@ -7615,38 +7615,38 @@ void TES_HideUnneededLandPasses(__int64 self)
                         unsigned char bsetting = 0;
                         if (TES_bLODFadeInProgress != 0)
                         {
-                            if (v4 == 2 && v6 == v4)
+                            if (x == 2 && y == x)
                                 bsetting = 1;
                         }
                         else
                         {
-                            bsetting = TES_pLandPassMaskA[5 * (unsigned __int64)v4 + v6];
+                            bsetting = TES_pLandPassMaskA[5 * (unsigned __int64)x + y];
                         }
 
-                        u64 p = (u64)GridCellArray_Get((__int64)v3, (int)v4, (int)v6);
+                        u64 p = (u64)GridCellArray_Get((__int64)v3, (int)x, (int)y);
                         u64* q = (u64*)p;
                         if (p != 0 && *q != 0)
                         {
                             for (int i = 0; i < 4; ++i)
                             {
-                                u64 x = (u64)TESObjectCELL_GetLand((__int64)*q);
-                                u64 y = (u64)TESObjectLAND_GetGeometry_uint((__int64)x, i);
-                                if (y != 0)
+                                u64 pland = (u64)TESObjectCELL_GetLand((__int64)*q);
+                                u64 pgeometry = (u64)TESObjectLAND_GetGeometry_uint((__int64)pland, i);
+                                if (pgeometry != 0)
                                 {
-                                    BSShaderProperty_SetFlag((__int64)*(u64*)(y + 0x138), 0x2e, (char)(bsetting == 0));
+                                    BSShaderProperty_SetFlag((__int64)*(u64*)(pgeometry + 0x138), 0x2e, (char)(bsetting == 0));
                                 }
                             }
                         }
                         v3 = *(u64*)(self + 0x18);
-                        ++v6;
+                        ++y;
                     }
-                    while (v6 < *(unsigned int*)(v3 + 0x10));
+                    while (y < *(unsigned int*)(v3 + 0x10));
                 }
                 v3 = *(u64*)(self + 0x18);
-                ++v4;
+                ++x;
                 v5 = *(unsigned int*)(v3 + 0x10);
             }
-            while (v4 < v5);
+            while (x < v5);
         }
     }
 }
@@ -9650,9 +9650,8 @@ template<> ForEachResult TES::ForEachLoadedCell(const ForEachReferenceFunc<Loade
     if (interior) {
         result = interior->TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(arFunc.arFunc);
     } else {
-        ForEachResult grid = pGridCellA->GridCellArray_ForEachAttachedCell_GatherQueuedRefFunctor(arFunc);
-        result = grid;
-        if (grid == BSContainer::Continue) {
+        result = pGridCellA->GridCellArray_ForEachAttachedCell_GatherQueuedRefFunctor(arFunc);
+        if (result == BSContainer::Continue) {
             TESObjectCELL* pskyCell = pWorldSpace ? pWorldSpace->GetSkyCell() : 0;
             if (pskyCell && pskyCell->cCellState == 8) {
                 result = pskyCell->TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(arFunc.arFunc);

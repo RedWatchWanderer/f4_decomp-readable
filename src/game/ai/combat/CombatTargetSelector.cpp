@@ -1018,11 +1018,17 @@ void CombatTargetSelectorFixed::Update()
 }   // namespace ns_CombatTargetSelectorFixed_Update
 
 // @f4 0x1410a4090  game/ai/combat/CombatTargetSelector.cpp:109
+struct CombatTargetSelectorFixed
+{
+    char pad0[0x18];
+    int hTarget; // +0x18
+};
+
 struct Out { int iBits; };
 
 Out* CombatTargetSelectorFixed_SelectTarget(void* self, Out* out)
 {
-    out->iBits = *(int*)((char*)self + 0x18);
+    out->iBits = ((CombatTargetSelectorFixed*)self)->hTarget;
     return out;
 }
 

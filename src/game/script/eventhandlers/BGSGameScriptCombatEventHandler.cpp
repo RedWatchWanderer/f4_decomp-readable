@@ -475,9 +475,9 @@ namespace BSScript
         virtual bool Unk_05(unsigned __int64 ahHandle);                                          // 05
         virtual unsigned __int64 EmptyHandle() const;                                            // 06
         virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const;   // 07
-        virtual void ClearData();                                                                   // 08
+        virtual void HasParent();                                                                   // 08
         virtual unsigned __int64 GetParentHandle(unsigned __int64 ahHandle) const;              // 09
-        virtual void LoadPartial();                                                                   // 0a
+        virtual void GetHandleScriptsMovedFrom();                                                                   // 0a
         virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 ahHandle) const;        // 0b
         virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 ahHandle) const; // 0c
     };
@@ -954,9 +954,9 @@ namespace BSScript
         virtual bool Slot05();
         virtual uint64_t EmptyHandle();
         virtual void Slot07();
-        virtual void Slot08();
+        virtual void HasParent();
         virtual void Slot09();
-        virtual void Slot10();
+        virtual void GetHandleScriptsMovedFrom();
         virtual void Slot11();
         virtual TESForm* GetObjectForHandle(uint32_t type, uint64_t handle);
     };

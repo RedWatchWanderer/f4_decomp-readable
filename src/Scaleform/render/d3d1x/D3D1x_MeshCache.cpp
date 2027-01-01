@@ -2303,13 +2303,13 @@ struct LinkedNodeB
 {
     void* unk00;  // 0x00
     void* unk08;  // 0x08
-    void* unk10;  // 0x10
+    void* Policy;  // 0x10
     void* unk18;  // 0x18
 };
 
 void* Scaleform_ArrayDataBase_GetCapacity_D3D1x(LinkedNodeB* node)
 {
-    return node->unk10;
+    return node->Policy;
 }
 
 // @f4 0x142338680  Scaleform/kernel/sf_list.h:145

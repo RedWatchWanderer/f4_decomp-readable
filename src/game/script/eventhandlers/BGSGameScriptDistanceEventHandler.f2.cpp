@@ -95,20 +95,20 @@ namespace BSScript {
 
 struct IObjectHandlePolicy {  // src: PDB 1.10.155
     virtual void vf00() = 0;
-    virtual void vf01() = 0;
-    virtual void vf02() = 0;
-    virtual void vf03() = 0;
-    virtual void vf04() = 0;
-    virtual void vf05() = 0;
-    virtual void vf06() = 0;
-    virtual void vf07() = 0;
-    virtual void vf08() = 0;
-    virtual void vf09() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
-    virtual void vf13() = 0;
-    virtual void vf14() = 0;
+    virtual void HandleIsType() = 0;
+    virtual void GetHandleType() = 0;
+    virtual void IsHandleLoaded() = 0;
+    virtual void IsHandleObjectAvailable() = 0;
+    virtual void ShouldAttemptToCleanHandle() = 0;
+    virtual void EmptyHandle() = 0;
+    virtual void GetHandleForObject() = 0;
+    virtual void HasParent() = 0;
+    virtual void GetParentHandle() = 0;
+    virtual void GetHandleScriptsMovedFrom() = 0;
+    virtual void GetSaveRemappedHandle() = 0;
+    virtual void GetObjectForHandle() = 0;
+    virtual void PersistHandle() = 0;
+    virtual void ReleaseHandle() = 0;
     virtual void ConvertHandleToString(unsigned __int64 aHandle, BSFixedString& aOut) const throw() = 0;
 };
 

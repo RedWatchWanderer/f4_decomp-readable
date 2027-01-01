@@ -541,7 +541,7 @@ public:
     virtual void UnknownVirtual20();
     virtual void UnknownVirtual28();
     virtual void UnknownVirtual30();
-    virtual hkResult UnknownVirtual38();
+    virtual hkResult notifyEndAccess();
 
     hclVectorBuffer m_positions;
     hclTriangleBuffer m_triangles;
@@ -557,7 +557,7 @@ class hclTransformSet : public hkReferencedObject
 {
 public:
     virtual void UnknownVirtual20();
-    virtual hkResult UnknownVirtual28();
+    virtual hkResult notifyEndAccess();
 };
 
 class hclClothState : public hkReferencedObject
@@ -653,7 +653,7 @@ void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData
         const int shadowIndex = entry.iShadowIdx;
         if (executionData.m_onTheFlyNotifications)
         {
-            executionData.m_clothInstance->m_buffers[bufferIndex]->UnknownVirtual38();
+            executionData.m_clothInstance->m_buffers[bufferIndex]->notifyEndAccess();
         }
         executionData.m_clothInstance->m_buffers[bufferIndex]->m_currentShadowIndex = bufferIndex;
 
@@ -680,7 +680,7 @@ void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData
         for (int i = 0; i < state->transformSetEntries.getSize(); i++)
         {
             const int transformSetIndex = state->transformSetEntries[i].iTransformSetIdx;
-            executionData.m_clothInstance->m_transformSets[transformSetIndex]->UnknownVirtual28();
+            executionData.m_clothInstance->m_transformSets[transformSetIndex]->notifyEndAccess();
         }
     }
 

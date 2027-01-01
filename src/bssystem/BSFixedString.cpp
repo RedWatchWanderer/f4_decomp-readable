@@ -735,8 +735,8 @@ struct StringEntry
     ChainedEntry* chained;    // 0x10
     char chars[1];                      // 0x18
 
-    bool IsChained() const { return (flags >> 14) & 1; }
-    const char* GetData() { return IsChained() ? ChainedEntry_GetData(chained) : chars; }
+    bool QLengthIsPtr() const { return (flags >> 14) & 1; }
+    const char* GetData() { return QLengthIsPtr() ? ChainedEntry_GetData(chained) : chars; }
 };
 
 // A BSFixedString held in a local; released by BSStringPool_Entry_Release.
@@ -763,7 +763,7 @@ LocalBSFixedString* BSFixedStringW_ctor_BSFixedStringWCS(LocalBSFixedString* sel
     if (string)
     {
         StringEntry* entry = (StringEntry*)string;
-        if (entry->IsChained())
+        if (entry->QLengthIsPtr())
             string = ChainedEntry_GetData(entry->chained);
         else
             string = entry->chars;
@@ -1210,7 +1210,7 @@ struct StringEntry
     StringEntry* target;
     char text[1];
 
-    bool IsIndirect() const
+    bool QLengthIsPtr() const
     {
         return (flags & 0x4000) ? true : false;
     }
@@ -1224,7 +1224,7 @@ struct BSFixedStringCS
 
     const char* Data() const
     {
-        return pData ? (pData->IsIndirect() ? BSStringPool_Entry_GetStringC(pData->target) : pData->text) : 0;
+        return pData ? (pData->QLengthIsPtr() ? BSStringPool_Entry_GetStringC(pData->target) : pData->text) : 0;
     }
 };
 
