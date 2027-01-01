@@ -1157,7 +1157,7 @@ struct TESObjectREFRVtbl {
 };
 class TESObjectREFR {
 public:
-    Actor* IsActor() { return formType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return formType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 public:
   TESObjectREFRVtbl *vtbl;
   char pad08[0x12];
@@ -1268,7 +1268,7 @@ public:
 class TESObjectREFR
 {
 public:
-    const Actor* IsActor() const { return formType == 0x41 ? reinterpret_cast<const Actor*>(this) : 0; }
+    const Actor* IsActor() const { return formType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
 public:
     enum FormType
     {
@@ -1443,7 +1443,7 @@ public:
 class TESObjectREFR
 {
 public:
-    const Actor* IsActor() const { return formType == 0x41 ? reinterpret_cast<const Actor*>(this) : 0; }
+    const Actor* IsActor() const { return formType == ACHR_ID ? reinterpret_cast<const Actor*>(this) : 0; }
 public:
     enum FormType : unsigned char { kActor = 0x41 };
 

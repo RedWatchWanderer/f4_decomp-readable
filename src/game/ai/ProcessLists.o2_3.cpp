@@ -8,6 +8,7 @@
 #include <new>
 #include <Windows.h>
 #include "enums/BSContainer.h"
+#include "ENUM_FORM_ID.h"
 
 // @f4 0x140f19450  game/ai/ProcessLists.cpp:2470
 // Visitor over references: for each actor other than the player that has a process, is not disabled or deleted and
@@ -24,7 +25,7 @@ public:
 class TESObjectREFR  // src: RTTI
 {
 public:
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 public:
 	virtual void Unk000();
 

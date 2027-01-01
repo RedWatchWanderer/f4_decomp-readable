@@ -9355,7 +9355,7 @@ struct TESForm
 
 struct TESObjectREFR
 {
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
     REFRVTable* vtbl;
     char pad0[0x12];
     unsigned char cFormType;
@@ -14568,7 +14568,7 @@ struct NiAVObject {
 // src: modding community (form layout and actor reference type)
 class TESFileArray;
 struct TESForm {
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
     const void* vtable;
     const TESFileArray* SourceFiles;
     uint32_t iFormFlags;

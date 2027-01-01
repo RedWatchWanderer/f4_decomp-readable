@@ -1772,7 +1772,7 @@ struct Owner_140da99e0 {
 };
 
 struct Actor {
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
     virtual void unk00() = 0;
     virtual void GetFormComponentType() = 0;
     virtual void InitializeDataComponent() = 0;

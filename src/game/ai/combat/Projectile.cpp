@@ -4367,7 +4367,7 @@ const unsigned char kFormTypeActor = 0x41;
 class TESObjectREFR
 {
 public:
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 public:
     char cData00[0x1a];
     unsigned char cFormType;        // 0x1a

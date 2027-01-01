@@ -1131,7 +1131,7 @@ struct ReferenceMethods {
   void (*GetLinearVelocity)(const TESObjectREFR *, NiPoint3 &);
 };
 struct TESObjectREFR {
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
   const ReferenceMethods *methods;
   char formData[0x1a - 8];
   unsigned char cFormType;

@@ -425,7 +425,7 @@ struct hknpCollisionResult
 class TESForm
 {
 public:
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 public:
     char pad00[0x1a];
     uint8_t cFormType;                   // 0x1a

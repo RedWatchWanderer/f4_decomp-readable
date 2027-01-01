@@ -774,7 +774,7 @@ public:
 class TESObjectREFR
 {
 public:
-    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
+    Actor* IsActor() { return cFormType == ACHR_ID ? reinterpret_cast<Actor*>(this) : 0; }
 public:
     virtual void V0();
     virtual void GetFormComponentType();
