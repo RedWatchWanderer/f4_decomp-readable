@@ -39,7 +39,7 @@
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {
 struct Object;
 struct Object2;
-struct Object3;
+struct CombatController;
 struct CombatInventory;
 
 struct Object
@@ -51,10 +51,10 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x68];
-    Object3* m68; // +0x68
+    CombatController* m68; // +0x68
 };
 
-struct Object3
+struct CombatController
 {
     uint8_t pad0[0x50];
     CombatInventory* m50; // +0x50
@@ -67,13 +67,17 @@ struct CombatInventory
 };
 
 extern "C" __declspec(thread) Object* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->m158->m68; }
+};
 extern float fCombatRangedDistance_uValue_str;
 unsigned char CombatInventory_CanChangeEquipment(void*);
 
 int CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged()
 {
     unsigned char bresult = 0;
-    CombatInventory* pinventory = CombatBehaviorController_pCurrentThread->m158->m68->m50;
+    CombatInventory* pinventory = CombatBehaviorAccessors::GetCombatController()->m50;
     if (fCombatRangedDistance_uValue_str < pinventory->fOptimalMaxRange)
     {
         if (CombatInventory_CanChangeEquipment(pinventory) != 0)

@@ -6327,6 +6327,7 @@ struct ID
     unsigned int uiFile;
     unsigned int uiExt;
     unsigned int uiDir;
+    bool operator==(const ID& arID) const { return (QFileAndExt() == arID.QFileAndExt()) & (uiDir == arID.uiDir); }
 };
 
 // Common part of every resource entry. // src: PDB 1.10.155
@@ -6349,10 +6350,7 @@ BSResource_Entry* BSResource_REntryCache_AcquireIfExistImpl_BSStaticTriShapeDB(v
     if (pentry == nullptr || (void*)pentry == BSResource_REntryCache_deadbeef_BSStaticTriShapeDB)
         return nullptr;
 
-    bool sameFile = pentry->NameID.QFileAndExt() ==
-                    id->QFileAndExt();
-    bool sameDir = pentry->NameID.uiDir == id->uiDir;
-    if ((sameFile & sameDir) == 0)
+    if (!(pentry->NameID == *id))
         return nullptr;
 
     _InterlockedIncrement(&pentry->Ctrl);

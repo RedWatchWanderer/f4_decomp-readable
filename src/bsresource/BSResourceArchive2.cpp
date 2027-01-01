@@ -10672,21 +10672,18 @@ void BSTSmallIndexScatterTable<NameTraits>::Resize(BSResource::ID* const& arCont
 // @f4 0x141b7b8d0  bssystem/BSTBTreeFile.h:1770
 namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2 {
 struct ID {
-    __forceinline uint64_t Id() const {
+    __forceinline uint64_t QFileAndExt() const {
         return (static_cast<uint64_t>(uiExt) << 32) | uiFile;
     }
 
     uint32_t uiFile;
     uint32_t uiExt;
     uint32_t uiDir;
+    bool operator==(const ID& arID) const { return (QFileAndExt() == arID.QFileAndExt()) & (uiDir == arID.uiDir); }
 };
 
 __forceinline bool KeyGreater(const ID& left, const ID& right) {
-    return (left.Id() > right.Id()) & (left.uiDir == right.uiDir) | (left.uiDir > right.uiDir);
-}
-
-__forceinline bool KeyEqual(const ID& left, const ID& right) {
-    return (left.Id() == right.Id()) & (left.uiDir == right.uiDir);
+    return (left.QFileAndExt() > right.QFileAndExt()) & (left.uiDir == right.uiDir) | (left.uiDir > right.uiDir);
 }
 
 struct BSResource_Archive2_Index_Entry {
@@ -10716,7 +10713,7 @@ bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* 
         }
     }
     *aruiPos = uiright;
-    return uiright < uiactive && KeyEqual(entries[uiright].NameID, arKey);
+    return uiright < uiactive && (entries[uiright].NameID == arKey);
 }
 }   // namespace ns_BSBTreeFile_PGFSEDL_Search_Archive2
 

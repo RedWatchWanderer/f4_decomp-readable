@@ -6588,6 +6588,7 @@ struct TESObjectCELL
     uint64_t WaterSet_pTable;
     uint64_t kSpinLock;
     void* pWorldSpace;
+    void* GetWorldSpace() const { return (flags & 1) ? 0 : pWorldSpace; }
 };
 
 struct GridCell
@@ -6626,9 +6627,9 @@ int GridCellArray::GridCellArray_ForEachAttachedCell_lambda_1b331e43(Request* ar
                     continue;
                 apStartCell = 0;
             }
-            void* a = (pcell->flags & 1) ? 0 : pcell->pWorldSpace;
+            void* a = pcell->GetWorldSpace();
             TESObjectCELL* other = *arFunctor->prefCell;
-            void* b = (other->flags & 1) ? 0 : other->pWorldSpace;
+            void* b = other->GetWorldSpace();
             if (a != b)
                 continue;
             TESObjectCELL_ForEachReference_lambda_3f2169cc(pcell, arFunctor->findNearestWorkshopFunctor);

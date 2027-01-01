@@ -1421,7 +1421,7 @@ struct ValueTable
     void CombatBlackboard_Set_AITimeStamp(const uint32_t& key, const float& value);
 };
 
-struct ProcessLists
+struct CombatController
 {
     uint8_t unk00[0x58];
     ValueTable* LowActorHandleArray_pBuffer;
@@ -1430,7 +1430,7 @@ struct ProcessLists
 struct ProcessManager
 {
     uint8_t unk00[0x68];
-    ProcessLists* unk68;
+    CombatController* unk68;
 };
 
 struct ThreadData
@@ -1442,6 +1442,7 @@ struct ThreadData
 extern __declspec(thread) ThreadData* CombatBehaviorController_pCurrentThread;
 struct CombatBehaviorAccessors
 {
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->unk158->unk68; }
     static ThreadData* GetThread() { return CombatBehaviorController_pCurrentThread; }
 };
 
@@ -1455,7 +1456,7 @@ typedef float (*ValueGetter)();
 
 CallResult CombatBehaviorSetBlackboardData_ctor(const uint32_t& apKey, const ValueGetter& arData)
 {
-    ValueTable* table = CombatBehaviorAccessors::GetThread()->unk158->unk68->LowActorHandleArray_pBuffer;
+    ValueTable* table = CombatBehaviorAccessors::GetCombatController()->LowActorHandleArray_pBuffer;
     table->CombatBlackboard_Set_AITimeStamp(apKey, arData());
     return CallResult();
 }

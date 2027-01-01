@@ -43,6 +43,7 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/hkcdStaticTreeFiltering.h"
 
 // @f4 0x14157aee0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:1415
 namespace ns_hkMath_quadCos_hknpCompressedMeshShape {
@@ -9668,7 +9669,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -9892,7 +9893,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -17706,7 +17707,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -17952,7 +17953,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -18201,7 +18202,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -18449,7 +18450,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -18697,7 +18698,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -18946,7 +18947,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -19193,7 +19194,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -19441,7 +19442,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -25058,7 +25059,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -26117,7 +26118,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -26350,7 +26351,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -26584,7 +26585,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -26818,7 +26819,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -27040,7 +27041,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -27262,7 +27263,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -27484,7 +27485,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -27706,7 +27707,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -27928,7 +27929,7 @@ struct hknpCompressedMeshShapeKeyMask
     __forceinline bool isSectionEnabled(int sectionIndex) const
     {
         const hkUint32* words = m_words + (m_shape->m_data->m_numSections << 3);
-        return (words[sectionIndex / 32] >> (sectionIndex % 32)) & 1;
+        return ::hkcdStaticTree::Filtering<1>::get(words, sectionIndex);
     }
 
     const hknpCompressedMeshShape* m_shape;
@@ -40098,7 +40099,7 @@ struct hknpCompressedMeshShapeKeyMask
 	__forceinline bool isNodeEnabled(int nodeIndex) const
 	{
 		const hkUint32* nodeBits = &m_filter[m_shape->m_data->m_meshTree.m_sections.getSize() << 3];
-		return ((nodeBits[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+		return ::hkcdStaticTree::Filtering<1>::get(nodeBits, nodeIndex) != 0;
 	}
 
 	void* m_vtable;
@@ -40659,7 +40660,7 @@ struct hknpCompressedMeshShapeKeyMask
 	__forceinline bool isNodeEnabled(int nodeIndex) const
 	{
 		const hkUint32* nodeBits = &m_filter[m_shape->m_data->m_meshTree.m_sections.getSize() << 3];
-		return ((nodeBits[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+		return ::hkcdStaticTree::Filtering<1>::get(nodeBits, nodeIndex) != 0;
 	}
 
 	void* m_vtable;
@@ -41216,7 +41217,7 @@ struct hknpCompressedMeshShapeKeyMask
 	__forceinline bool isNodeEnabled(int nodeIndex) const
 	{
 		const hkUint32* nodeBits = &m_filter[m_shape->m_data->m_meshTree.m_sections.getSize() << 3];
-		return ((nodeBits[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+		return ::hkcdStaticTree::Filtering<1>::get(nodeBits, nodeIndex) != 0;
 	}
 
 	void* m_vtable;
@@ -41794,7 +41795,7 @@ struct hknpCompressedMeshShapeKeyMask
 	__forceinline bool isNodeEnabled(int nodeIndex) const
 	{
 		const hkUint32* nodeBits = &m_filter[m_shape->m_data->m_meshTree.m_sections.getSize() << 3];
-		return ((nodeBits[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+		return ::hkcdStaticTree::Filtering<1>::get(nodeBits, nodeIndex) != 0;
 	}
 
 	void* m_vtable;
@@ -42437,7 +42438,7 @@ struct hknpCompressedMeshShapeKeyMask
 	__forceinline bool isNodeEnabled(int nodeIndex) const
 	{
 		const hkUint32* nodeBits = &m_filter[m_shape->m_data->m_meshTree.m_sections.getSize() << 3];
-		return ((nodeBits[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+		return ::hkcdStaticTree::Filtering<1>::get(nodeBits, nodeIndex) != 0;
 	}
 
 	void* m_vtable;
@@ -49127,7 +49128,7 @@ struct hknpCompressedMeshShapeKeyMask
 	__forceinline bool isNodeEnabled(int nodeIndex) const
 	{
 		const hkUint32* nodeBits = &m_filter[m_shape->m_data->m_meshTree.m_sections.getSize() << 3];
-		return ((nodeBits[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+		return ::hkcdStaticTree::Filtering<1>::get(nodeBits, nodeIndex) != 0;
 	}
 
 	void* m_vtable;

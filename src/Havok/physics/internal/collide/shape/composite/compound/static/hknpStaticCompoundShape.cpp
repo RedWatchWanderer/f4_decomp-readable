@@ -2680,6 +2680,14 @@ extern "C" int hkcdTreeQueries_IfProcessChildren_call_AabbOverlapsNoEarlyExitWra
 
 // @f4 0x141547d70  Havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesinternals.inl:123
 namespace ns_hkcdTreeQueries_IfProcessChildren_call_ClosestFromAabbWrapper {
+namespace hkcdStaticTree
+{
+    template <int BITS> struct Filtering;
+    template <> struct Filtering<1>
+    {
+        static int get(const unsigned int* data, int index) { return (data[index / 32] >> (index % 32)) & 1; }
+    };
+}
 struct hknpShapeKeyMask;
 class hknpStaticCompoundShape;
 class hknpStaticCompoundShapeInternals;
@@ -2695,7 +2703,7 @@ struct hknpStaticCompoundShapeKeyMask
 
     __forceinline hkBool32 isNodeEnabled(int nodeIndex) const
     {
-        return ((m_filter[nodeIndex / 32] >> (nodeIndex % 32)) & 1) != 0;
+        return hkcdStaticTree::Filtering<1>::get(m_filter.begin(), nodeIndex) != 0;
     }
 
     static __forceinline hkBool32 isNodeEnabled(const hknpStaticCompoundShapeKeyMask* mask, int nodeIndex)
@@ -7935,22 +7943,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -8551,22 +8545,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -8756,8 +8736,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -13797,22 +13776,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -14812,22 +14777,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -15509,8 +15460,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -16618,8 +16568,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -17179,8 +17128,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -26412,22 +26360,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -26620,8 +26554,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -27190,8 +27123,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -27598,22 +27530,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -27806,8 +27724,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -28768,22 +28685,8 @@ __forceinline void _setTranspose(hkRotationf& out, const hkMatrix3f& s)
 __forceinline void hkTransformedInversePosStandIn(hkVector4f& out, const hkTransformf& a, const hkVector4f& b)
 {
     hkRotationf rotation = a.getRotation();
-    hkVector4f c0 = rotation.getColumn<0>();
-    hkVector4f c1 = rotation.getColumn<1>();
-    hkVector4f c2 = rotation.getColumn<2>();
-    const hkQuadFloat32 tmp = _mm_unpacklo_ps(c0.m_quad, c1.m_quad);
-    const hkQuadFloat32 ctmp = _mm_shuffle_ps(_mm_unpackhi_ps(c0.m_quad, c1.m_quad), c2.m_quad, 0xe4);
-    c0.m_quad = _mm_movelh_ps(tmp, c2.m_quad);
-    c1.m_quad = _mm_shuffle_ps(_mm_movehl_ps(c0.m_quad, tmp), c2.m_quad, 0xd4);
-    c2.m_quad = ctmp;
     hkVector4f t0; t0.setSub(b, a.getTranslation());
-    const hkQuadFloat32 b0 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x00);
-    const hkQuadFloat32 b1 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0x55);
-    const hkQuadFloat32 b2 = _mm_shuffle_ps(t0.m_quad, t0.m_quad, 0xaa);
-    const hkQuadFloat32 r0 = _mm_mul_ps(c0.m_quad, b0);
-    const hkQuadFloat32 r1 = _mm_mul_ps(c1.m_quad, b1);
-    const hkQuadFloat32 r2 = _mm_mul_ps(c2.m_quad, b2);
-    out.m_quad = _mm_add_ps(_mm_add_ps(r0, r1), r2);
+    out._setRotatedInverseDir(rotation, t0);
 }
 
 __forceinline void transformAabbIntoLocalSpace(const hkTransformf& localToWorld, const hkAabb& aabb, hkAabb& aabbOut)
@@ -38190,8 +38093,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
                 nmp = output->m_transformedAabb;
                 nmp.expandBy(dist);
             }
-            nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-            nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+            nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
         }
     }
 }
@@ -39975,8 +39877,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
                 nmp = output->m_transformedAabb;
                 nmp.expandBy(dist);
             }
-            nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-            nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+            nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
         }
     }
 }
@@ -55882,8 +55783,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 
@@ -56452,8 +56352,7 @@ __forceinline void hknpCompoundShapeAabbOverlapsProcessInstance(const hknpCompou
             nmp = output->m_transformedAabb;
             nmp.expandBy(dist);
         }
-        nmpAabbInOut->m_min.setMax(nmp.m_min, nmpAabbInOut->m_min);
-        nmpAabbInOut->m_max.setMin(nmp.m_max, nmpAabbInOut->m_max);
+        nmpAabbInOut->setIntersection(nmp, *nmpAabbInOut);
     }
 }
 

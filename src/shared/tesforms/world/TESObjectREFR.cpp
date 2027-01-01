@@ -23909,6 +23909,7 @@ public:
     uint16_t sCellFlags;          // 40 (bit 0: interior)
     uint8_t unknown042[0x86];
     TESWorldSpace* worldSpace;   // C8
+    TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? 0 : worldSpace; }
 };
 
 // src: RTTI (PlayerCharacter); currentLocation after CommonLibF4 PlayerCharacter.h
@@ -24145,8 +24146,8 @@ BGSLocation* TESObjectREFR::GetCurrentLocation() const
         return TESObjectCELL_GetLocation(pParentCell);
     }
     TESObjectCELL* cell = GetSaveParentCell();
-    if (cell && !(cell->sCellFlags & 1) && cell->worldSpace) {
-        return TESWorldSpace_GetLocationForWorldCoord(cell->worldSpace, data.Location);
+    if (cell && cell->GetWorldSpace()) {
+        return TESWorldSpace_GetLocationForWorldCoord(cell->GetWorldSpace(), data.Location);
     }
     return ExtraDataList_GetLocation(spExtraList);
 }

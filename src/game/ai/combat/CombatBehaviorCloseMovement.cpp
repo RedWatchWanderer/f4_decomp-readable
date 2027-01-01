@@ -7347,6 +7347,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread; // current thread's context
+struct CombatBehaviorAccessors
+{
+    static void* GetNode() { return CombatBehaviorController_pCurrentThread->pCurrentNode; }
+};
 
 int ConditionalChildSelector_SelectChild(const char* name, void* table, int length);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread* context, int index);
@@ -7357,7 +7361,7 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* context);
 // name falls back to the default entry.
 void CombatBehaviorChildSelector_ConditionalChildSelector_Enter(const char* prefixedName)
 {
-    void* table = CombatBehaviorController_pCurrentThread->pCurrentNode;
+    void* table = CombatBehaviorAccessors::GetNode();
     int uichildIndex = ConditionalChildSelector_SelectChild(prefixedName + 1, table, -1);
     if (uichildIndex != -1) {
         CombatBehaviorThread_Descend_uint(CombatBehaviorController_pCurrentThread, uichildIndex);

@@ -245,6 +245,10 @@ struct CombatActor {
 
 
 extern __declspec(thread) CombatActor* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->obj->controller; }
+};
 
 class CombatBehaviorEquipContext {
 public:
@@ -258,7 +262,7 @@ public:
 // src: PC_PDB_2019 0x141105ff0
 bool CombatBehaviorEquipContext::CheckEquipmentChanged()
 {
-    CombatInventory* pcombatInventory = CombatBehaviorController_pCurrentThread->obj->controller->inventory;
+    CombatInventory* pcombatInventory = CombatBehaviorAccessors::GetCombatController()->inventory;
     CombatInventoryItem* pnewItem = pcombatInventory->equipment.GetItem((uint16_t)(1 << uiSlot));
     if (pnewItem == spItem.m_pObject || !pcombatInventory->CanEquip(uiSlot, pnewItem)) {
         if (!bEquipped || !spItem.m_pObject || pcombatInventory->IsItemEquipped(spItem.m_pObject))

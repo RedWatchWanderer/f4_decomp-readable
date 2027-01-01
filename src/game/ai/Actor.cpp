@@ -13125,6 +13125,7 @@ struct TESObjectCELL
     uint8_t  flags40; // 0x40, bit 0: detached
     uint8_t  unk41[0x87];
     void*    pWorldSpace;   // 0xC8
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 bool TESObjectCELL_IsPointInCellExterior(TESObjectCELL* target, const NiPoint3* position);
@@ -13164,7 +13165,7 @@ void Actor::Actor_CheckForCellChange()
         }
         if (!TESObjectCELL_IsPointInCellExterior(pcurrentcell, &point))
         {
-            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, (pcurrentcell->flags40 & 1) ? NULL : pcurrentcell->pWorldSpace);
+            TaskQueueInterface_QueueMoveRefToNewSpace(TaskQueueInterface_pInstance, this, NULL, pcurrentcell->GetWorldSpace());
         }
     }
 }

@@ -2510,6 +2510,7 @@ struct Cell
     unsigned char flags;
     char gap2[0x87];
     void* worldSpace;
+    void* GetWorldSpace() const { return (flags & 1) ? 0 : worldSpace; }
 };
 
 struct LoadedLandData
@@ -2544,8 +2545,8 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
         {
             height = real_c5000000;
             Cell* cell = pParentCell;
-            if (cell && !(cell->flags & 1) && cell->worldSpace)
-                height = TESWorldSpace_GetDefaultLandHeight(cell->worldSpace);
+            if (cell && cell->GetWorldSpace())
+                height = TESWorldSpace_GetDefaultLandHeight(cell->GetWorldSpace());
         }
         else
         {
@@ -3298,6 +3299,7 @@ struct TESObjectCELL
     uint8_t flags40;
     char pad41[0xc8 - 0x41];
     void* pWorldSpace;
+    void* GetWorldSpace() const { return (flags40 & 1) ? 0 : pWorldSpace; }
 };
 
 struct LoadedLandData
@@ -3324,8 +3326,8 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
     {
         TESObjectCELL* cell = pParentCell;
         float height = -2048.0f;
-        if (cell && !(cell->flags40 & 1) && cell->pWorldSpace)
-            height = TESWorldSpace_GetDefaultLandHeight(cell->pWorldSpace);
+        if (cell && cell->GetWorldSpace())
+            height = TESWorldSpace_GetDefaultLandHeight(cell->GetWorldSpace());
         vert.z = height;
         vert.x = 0.0f;
         vert.y = 0.0f;
