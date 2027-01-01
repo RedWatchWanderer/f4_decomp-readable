@@ -2067,7 +2067,7 @@ public:
     virtual void QValid();
     virtual void QAttached();
     virtual void QLoaded();
-    virtual bool CanReach(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& cell);
+    virtual bool IsInSameSpace(const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& cell);
 };
 
 extern float NiPoint3_ZERO;
@@ -2102,7 +2102,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
 
             if (static_cast<uint32_t>(requestLocation->uiFlags & 2) <= 0u &&
                 *reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(requestLocation)) != 0 &&
-                (*reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(&curLoc)))->CanReach(BSPathingLocation_GetCell(requestLocation))) {
+                (*reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(&curLoc)))->IsInSameSpace(BSPathingLocation_GetCell(requestLocation))) {
                 IMovementParameters* speedProvider =
                     *reinterpret_cast<IMovementParameters* const*>(requestBytes + 0x100);
 

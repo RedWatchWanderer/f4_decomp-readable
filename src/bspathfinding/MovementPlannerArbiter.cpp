@@ -762,7 +762,7 @@ struct BSPathingStreamWrite {
     virtual void Unused7();
     virtual void Unused8();
     virtual void Unused9();
-    virtual void WriteFlag(bool value);
+    virtual void DoWrite(bool value);
 };
 
 // src: RTTI (slot 13 of MovementPlannerArbiter's vtable). Writes the flag at +0x24
@@ -770,7 +770,7 @@ struct BSPathingStreamWrite {
 void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPathingStreamWrite& arStream)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
-    arStream.WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
+    arStream.DoWrite(*reinterpret_cast<const bool*>(bytes + 0x24));
     arStream.WriteFloat(*reinterpret_cast<const float*>(bytes + 0x20));
 }
 }   // namespace ns_MovementPlannerArbiter_SaveGame

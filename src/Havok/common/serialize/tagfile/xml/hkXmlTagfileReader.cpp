@@ -1582,7 +1582,7 @@ public:
     virtual void setString();
     virtual void asReal();
     virtual void setReal();
-    virtual void setHandle(const void* handle, void* obj);
+    virtual void assign(const void* handle, void* obj);
 };
 
 // src: PC_PDB_2019 (hkDataObject_Value)
@@ -1591,7 +1591,7 @@ struct hkDataObject_Value
     hkDataArrayImpl* m_impl;
     const void* m_handle;
 
-    void setNull() { m_impl->setHandle(m_handle, 0); }
+    void setNull() { m_impl->assign(m_handle, 0); }
 };
 
 struct ReferenceInfo

@@ -2143,7 +2143,7 @@ struct IVirtualMachine {
     virtual void slot_06();
     virtual void slot_07();
     virtual void slot_08();
-    virtual bool slot_09(uint32_t code, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t code, ObjectTypeInfo** out);
     virtual void slot_0a();
     virtual void slot_0b();
     virtual void slot_0c();
@@ -2157,7 +2157,7 @@ struct IVirtualMachine {
     virtual void slot_14();
     virtual void slot_15();
     virtual void slot_16();
-    virtual bool slot_17(void* key, ObjectTypeInfo** out);
+    virtual bool CreateObject(void* key, ObjectTypeInfo** out);
     virtual void slot_18();
     virtual void slot_19();
     virtual void slot_1a();
@@ -2165,7 +2165,7 @@ struct IVirtualMachine {
     virtual void slot_1c();
     virtual void slot_1d();
     virtual void slot_1e();
-    virtual bool slot_1f(void* handle, void* key, void* arg, ObjectTypeInfo** out, bool flag);
+    virtual bool FindBoundObject(void* handle, void* key, void* arg, ObjectTypeInfo** out, bool flag);
     virtual void slot_20();
     virtual void slot_21();
     virtual void slot_22();
@@ -2185,7 +2185,7 @@ struct IVirtualMachine {
     virtual void slot_30();
     virtual void slot_31();
     virtual void slot_32();
-    virtual IObjectHandlePolicy* slot_33();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2224,7 +2224,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(voi
         TypeDesc buffer;
         TypeDesc one;
         TypeDesc* source;
-        if (arVM->slot_09(0x6b, &owner)) {
+        if (arVM->GetScriptObjectType(0x6b, &owner)) {
             source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
@@ -2235,12 +2235,12 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptUtils(voi
             owner->DecRef();
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         ObjectTypeInfo* pnewObj = 0;
-        void* handle = arVM->slot_33()->slot_07(0x6b, name);
+        void* handle = arVM->GetObjectHandlePolicy()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
-        if (!arVM->slot_1f(handle, key, 0, &pnewObj, false)) {
-            if (arVM->slot_17(&info->field_10, &pnewObj)) {
+        if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
+            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
                 if (pnewObj != 0)
-                    BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(&pnewObj, name, arVM->slot_33(), arVM);
+                    BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptUtils(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (pnewObj != 0) {

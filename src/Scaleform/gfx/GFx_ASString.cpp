@@ -1346,7 +1346,7 @@ struct MemoryHeap
     virtual void unk38();
     virtual void unk40();
     virtual void unk48();
-    virtual void* unk50(uint32_t size, uint32_t alignment);
+    virtual void* Alloc(uint32_t size, uint32_t alignment);
 };
 
 struct Node
@@ -1368,7 +1368,7 @@ struct ASStringManager
 
 void Scaleform_GFx_ASStringManager_AllocateStringNodes(ASStringManager* owner)
 {
-    Node* block = (Node*)owner->pHeap->unk50(0x13e0, 0);
+    Node* block = (Node*)owner->pHeap->Alloc(0x13e0, 0);
     if (block == 0)
         return;
 

@@ -1657,7 +1657,7 @@ struct RemoveObjectTag
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void* vf8(void*);
+    virtual void* Read(void*);
     unsigned short m8;
     uint8_t pada[0x6];
     unsigned short m10;
@@ -1710,7 +1710,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
     }
     if (value9 != 0)
     {
-        value9->vf8(p);
+        value9->Read(p);
         Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(&p->m20, "  RemoveObject(%d, %d)\n", value9->m10, value9->m8);
         Scaleform_GFx_LoadProcess_AddExecuteTag(p, value9);
     }

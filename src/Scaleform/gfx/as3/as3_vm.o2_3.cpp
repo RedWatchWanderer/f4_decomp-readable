@@ -75,7 +75,7 @@ struct MemoryHeap {
     virtual void* unk38();
     virtual void* unk40();
     virtual void* unk48();
-    virtual void* unk50(uint32_t size, uint32_t align);
+    virtual void* Alloc(uint32_t size, uint32_t align);
 };
 
 struct MovieRoot {
@@ -98,7 +98,7 @@ extern const char Scaleform_GFx_Value_ObjectInterface_vftable;
 void Scaleform_GFx_AS3_MovieRoot_CreateObjectInterface(MovieRoot* owner, Scaleform_GFx_MovieImpl* movie)
 {
     MemoryHeap* allocator = owner->pMovieImpl->pHeap;
-    void* block = allocator->unk50(0x10, 0);
+    void* block = allocator->Alloc(0x10, 0);
     if (block != 0) {
         *(void**)((uint8_t*)block + 8) = movie;
         *(const char**)block = &Scaleform_GFx_Value_ObjectInterface_vftable;
@@ -330,7 +330,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual Object3* vf10(int, int);
+    virtual Object3* Alloc(int, int);
 };
 
 struct Object3
@@ -366,7 +366,7 @@ void* Scaleform_Render_ContextImpl_Entry_destroyHelper(void*);
 
 void* Scaleform_GFx_AS3_AvmBitmap_CreateRenderNode(Scaleform_GFx_AS3_AvmBitmap* apArg1, Scaleform_Ptr_Scaleform_Render_TreeNode* apArg2, Scaleform_Render_ContextImpl_Context* context)
 {
-    Object3* result = (Object3*)(context->pHeap->vf10(0xa0, 0));
+    Object3* result = (Object3*)(context->pHeap->Alloc(0xa0, 0));
     if (result != 0)
     {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(result, 0 + 3);

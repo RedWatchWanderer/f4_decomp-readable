@@ -9245,7 +9245,7 @@ struct XMLElement {
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
     virtual void unkc0() = 0;
-    virtual void unkc8(void* arg, uint32_t value, uint32_t extra, uint64_t index) = 0;
+    virtual void ToXMLString(void* arg, uint32_t value, uint32_t extra, uint64_t index) = 0;
     uint8_t unk08Pad[0x80];
     XML** Children_Data_Data;
     uint64_t Children_Data_Size;
@@ -9263,7 +9263,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void
                 child->unkc0(buf, ident);
         }
     } else {
-        object->unkc8(buf, ident, 0, 0);
+        object->ToXMLString(buf, ident, 0, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString

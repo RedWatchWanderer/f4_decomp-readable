@@ -15084,7 +15084,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_3e {
 public:
@@ -15093,7 +15093,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_5b {
 public:
@@ -15102,7 +15102,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_7a {
 public:
@@ -15111,7 +15111,7 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 class DispatchInterface_99 {
 public:
@@ -15120,24 +15120,24 @@ public:
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
 uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
 {
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(arFile)->Invoke(arFormID, 4);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(arFile)->DoRead(arFormID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult1);
     arFile->uiResult = callResult1;
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3e*>(arFile)->Invoke(arBaseObjectID, 4);
+    const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3e*>(arFile)->DoRead(arBaseObjectID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult2);
     arFile->uiResult = callResult2;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arFile)->Invoke(arParentCellID, 4);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5b*>(arFile)->DoRead(arParentCellID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult3);
     arFile->uiResult = callResult3;
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_7a*>(arFile)->Invoke(arWorldSpaceID, 4);
+    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_7a*>(arFile)->DoRead(arWorldSpaceID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult4);
     arFile->uiResult = callResult4;
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_99*>(arFile)->Invoke(arTransform, 0x40);
+    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_99*>(arFile)->DoRead(arTransform, 0x40);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult5);
     return callResult5;
 }

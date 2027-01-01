@@ -362,7 +362,7 @@ public:
     virtual void unresolved_vfunc_2();   // 0x10
     virtual void unresolved_vfunc_3();   // 0x18
     virtual void unresolved_vfunc_4();   // 0x20
-    virtual void ValueChanged();         // 0x28
+    virtual void OnValueChanged();         // 0x28
 
     void* unk08;
     void* unk10;
@@ -518,7 +518,7 @@ void SetPipboyValue(PipboyPrimitiveValue<bool>& arValue, bool abValue)
     if (arValue.value != abValue)
     {
         arValue.value = abValue;
-        arValue.ValueChanged();
+        arValue.OnValueChanged();
     }
 }
 
@@ -528,7 +528,7 @@ void SetPipboyValue(PipboyPrimitiveValue<unsigned int>& arValue, unsigned int au
     if (arValue.value != auiValue)
     {
         arValue.value = auiValue;
-        arValue.ValueChanged();
+        arValue.OnValueChanged();
     }
 }
 

@@ -1014,7 +1014,7 @@ struct hkReferencedObject
     virtual void vf0();
     virtual void vf1();
     virtual void getClassType();
-    virtual void Release();
+    virtual void deleteThisReferencedObject();
     uint32_t m_memSizeAndRefCount;
 };
 
@@ -1042,7 +1042,7 @@ static inline void HkRemoveReference(hkReferencedObject* object)
         } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
         if ((newValue & 0xffff) == 0)
         {
-            object->Release();
+            object->deleteThisReferencedObject();
         }
     }
 }

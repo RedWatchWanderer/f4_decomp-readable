@@ -3282,7 +3282,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* v4();
+    virtual void* IsNode();
 
     int BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* arg2);
 };
@@ -3300,7 +3300,7 @@ int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* visi
                 bhkNPCollisionObject_SetVelocity(next, &g_vectorfConstants_2_m128_f32_0, &g_vectorfConstants_2_m128_f32_0);
             }
         }
-        void* pnode = this->v4();
+        void* pnode = this->IsNode();
         if (pnode) {
             uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
             if (icount != 0) {

@@ -17101,7 +17101,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual Scaleform_GFx_Value_ObjectInterface* vf10(int, int);
+    virtual Scaleform_GFx_Value_ObjectInterface* Alloc(int, int);
 };
 
 struct Scaleform_GFx_Value_ObjectInterface
@@ -17287,7 +17287,7 @@ MovieRoot* MovieRoot::Scaleform_GFx_AS3_MovieRoot_ctor(MemoryContextImpl* memCon
     self.ASFramesToExecute = 0;
     self.pMovieImpl = (MovieImpl*)pmovie;
     Scaleform_GFx_MovieImpl_SetASMovieRoot(pmovie, this);
-    Scaleform_GFx_Value_ObjectInterface* result7 = (Scaleform_GFx_Value_ObjectInterface*)(self.pMovieImpl->pHeap->vf10(0x10, 0));
+    Scaleform_GFx_Value_ObjectInterface* result7 = (Scaleform_GFx_Value_ObjectInterface*)(self.pMovieImpl->pHeap->Alloc(0x10, 0));
     Scaleform_GFx_Value_ObjectInterface* value9;
     if (result7 != 0)
     {

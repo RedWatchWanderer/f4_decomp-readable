@@ -17465,7 +17465,7 @@ struct Object4
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void* vf7(int);
+    virtual void* GetEquipSlot(int);
 };
 
 struct NiAVObject
@@ -17504,7 +17504,7 @@ void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
         if (((ppartdata != 0 && apWeapon != 0) && apWeapon->pEmbeddedWeaponMod != 0) && apRef3D != 0)
         {
             Object4* sub = (Object4*)&apWeapon->mf0;
-            void* result2 = sub->vf7(0);
+            void* result2 = sub->GetEquipSlot(0);
             void* ppart = BGSBodyPartData_GetBodyPart_BGSEquipSlot(ppartdata, result2);
             void* value15 = 0;
             void* value16 = apRef3D;
@@ -21113,7 +21113,7 @@ struct NiControllerSequence
     virtual void vf37();
     virtual void vf38();
     virtual void vf39();
-    virtual void* vf40(float, int);
+    virtual void* Deactivate(float, int);
 };
 
 struct NiUpdateData
@@ -21164,7 +21164,7 @@ void TESObjectREFR::TalkingSequenceStop()
             result3 = NiAVObject_UpdateSelected(value3, &updateData);
         }
         L_a2: ;
-        result4 = psayextra->pTalkingSequence->vf40(0.0f, 0);
+        result4 = psayextra->pTalkingSequence->Deactivate(0.0f, 0);
         psayextra->pTalkingSequence = 0;
     }
 }
@@ -22021,7 +22021,7 @@ struct Object6
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -22109,7 +22109,7 @@ void TESObjectREFR::UpdateMultiBoundPrimitive()
                     long oldCount = _InterlockedDecrement((long*)&oldShape->m_uiRefCount);
                     if (oldCount == 0)
                     {
-                        oldShape->vf1();
+                        oldShape->DeleteThis();
                     }
                 }
             }

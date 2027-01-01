@@ -715,7 +715,7 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
@@ -727,7 +727,7 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
     NiQuaternion_SaveBinary(self + 0x18, arStream);
     NiPoint3_SaveBinary(self + 0x28, arStream);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
-    const uint64_t callResult7 = reinterpret_cast<NiBinaryStream*>(value7)->Invoke(self + 0x34, 4);
+    const uint64_t callResult7 = reinterpret_cast<NiBinaryStream*>(value7)->DoWrite(self + 0x34, 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult7);
     return callResult7;
 }
@@ -1962,9 +1962,9 @@ public:
     virtual void* unknown008() = 0;
     virtual void* unknown010() = 0;
     virtual void* unknown018() = 0;
-    virtual void* unknown020() = 0;
+    virtual void* IsNode() = 0;
     virtual void* unknown028() = 0;
-    virtual void* unknown030() = 0;
+    virtual void* IsFadeNode() = 0;
 };
 
 class Node : public NiObject
@@ -1979,7 +1979,7 @@ void* BSConnectPoint_FindRoot(Node* apObject)
     void* pfn = 0;
     while (apObject != 0)
     {
-        pfn = apObject->unknown030();
+        pfn = apObject->IsFadeNode();
         if (pfn != 0)
             break;
         Node* next = apObject->m_pkParent;
@@ -1988,7 +1988,7 @@ void* BSConnectPoint_FindRoot(Node* apObject)
             apObject = next;
             continue;
         }
-        pfn = apObject->unknown020();
+        pfn = apObject->IsNode();
         if (pfn == 0)
             continue;
         break;

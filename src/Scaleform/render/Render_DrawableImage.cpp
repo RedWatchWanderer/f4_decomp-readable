@@ -13045,7 +13045,7 @@ struct DrawableImage
 {
     virtual void unk00();
     virtual void AddRef();
-    virtual void unk10();
+    virtual void Release();
     virtual void unk18();
     uint8_t unk20[0x48];
     DICommandQueue* pQueue;
@@ -13114,7 +13114,7 @@ void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSee
     DrawableImage* toRelease = context.pImage;
     context.header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);
     if (toRelease != 0)
-        toRelease->unk10();
+        toRelease->Release();
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_Noise
 

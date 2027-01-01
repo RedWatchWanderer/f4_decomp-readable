@@ -3268,7 +3268,7 @@ struct BSPathingRequest
     virtual void vf10();
     virtual void FinishedPath(BSPathingSolution**);
     virtual void vf12();
-    virtual void vf13(int);
+    virtual void FinishedBuilding(int);
     long refCount;
     uint32_t unk_c;
     uint8_t loc1[0x48];
@@ -3332,7 +3332,7 @@ bool CombatPathRequestStraightPath::Build(CombatPath* apPath)
         _InterlockedIncrement((long*)&sppath->refCount);
     }
     this->spRequest->FinishedPath(&sppath);
-    this->spRequest->vf13(0);
+    this->spRequest->FinishedBuilding(0);
     BSPathingRequest* req = this->spRequest;
     if (req)
     {

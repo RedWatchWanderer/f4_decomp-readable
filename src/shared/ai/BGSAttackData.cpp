@@ -481,7 +481,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1() throw();
+    virtual void DeleteThis() throw();
     unsigned int m_uiRefCount;
 };
 
@@ -515,7 +515,7 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
                     count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
                     if (0 == count0)
                     {
-                        value6->vf1();
+                        value6->DeleteThis();
                     }
                 }
                 BSFixedString_dtor(cur);

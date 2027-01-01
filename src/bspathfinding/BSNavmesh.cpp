@@ -13363,7 +13363,7 @@ struct BSPathingStreamWrite
     virtual void unk18() = 0;
     virtual void unk20(uint32_t value) = 0;
     virtual void unk28() = 0;
-    virtual void unk30(uint32_t value) = 0;
+    virtual void DoWrite(uint32_t value) = 0;
 };
 
 bool BSPathingStream_Trait_Write_BSNavmeshWaypoint(BSPathingStreamWrite* arStream, BSTArray_BSNavmeshWaypoint* arVal)
@@ -13377,7 +13377,7 @@ bool BSPathingStream_Trait_Write_BSNavmeshWaypoint(BSPathingStreamWrite* arStrea
         arStream->unk08(vertex->x);
         arStream->unk08(vertex->y);
         arStream->unk08(vertex->z);
-        arStream->unk30(vertex->usTriangleIndex);
+        arStream->DoWrite(vertex->usTriangleIndex);
         arStream->unk20(vertex->uiFlags);
     }
 

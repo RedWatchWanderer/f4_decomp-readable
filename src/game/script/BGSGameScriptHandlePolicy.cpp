@@ -1245,7 +1245,7 @@ struct RecordStream
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual int unk28(uint32_t size, uint16_t* data);
+    virtual int Write(uint32_t size, uint16_t* data);
 
     uint64_t unk08_;
     WriteBuffer* upStreamBuffer;
@@ -1277,7 +1277,7 @@ static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
         ++buffer->pHead;
         return true;
     }
-    if (stream->unk28(2, &word) != 0)
+    if (stream->Write(2, &word) != 0)
         return false;
     return true;
 }

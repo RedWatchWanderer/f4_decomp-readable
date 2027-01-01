@@ -1063,7 +1063,7 @@ struct VObj {
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
+    virtual void OnValueChanged();
 };
 
 // SetComparisonDifference_float: 248 bytes. src: reasoned from disassembly.
@@ -1100,14 +1100,14 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
     float* pu = (float*)((char*)pdifferenceVal + 0x18);
     if (diff != *pu) {
         *pu = diff;
-        reinterpret_cast<VObj*>(pdifferenceVal)->v5();
+        reinterpret_cast<VObj*>(pdifferenceVal)->OnValueChanged();
     }
 
     int rv = PipboyInventoryUtils_GetComparisonDiff(itemVal, xmm6);
     int* pw = (int*)((char*)w + 0x18);
     if (*pw != rv) {
         *pw = rv;
-        reinterpret_cast<VObj*>(w)->v5();
+        reinterpret_cast<VObj*>(w)->OnValueChanged();
     }
 }
 }   // namespace ns_SetComparisonDifference_float

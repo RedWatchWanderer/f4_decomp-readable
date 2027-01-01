@@ -1021,7 +1021,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void v50();
-    virtual TESObjectREFR* GetObjectReference();  // 0x198
+    virtual TESObjectREFR* IsReference();  // 0x198
     virtual void GetRefCount();
     virtual void GetTextForParsedSubTag();
     virtual void Copy();
@@ -1108,8 +1108,8 @@ void BGSObjectInstanceExtra::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         TESForm* ploadform = BGSLoadFormData_GetForm(reinterpret_cast<char*>(apLoadGameBuffer) + 0x28);
         if (ploadform)
         {
-            if (ploadform->GetObjectReference())
-                pForm = reinterpret_cast<TESForm*>(ploadform->GetObjectReference()->data.pObjectReference);
+            if (ploadform->IsReference())
+                pForm = reinterpret_cast<TESForm*>(ploadform->IsReference()->data.pObjectReference);
             else if (ploadform->IsBoundObject())
                 pForm = ploadform;
 

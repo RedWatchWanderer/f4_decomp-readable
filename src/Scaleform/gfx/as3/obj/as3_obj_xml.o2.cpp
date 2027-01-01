@@ -13021,7 +13021,7 @@ struct XML
     virtual void vf20();
     virtual void vf17();
     virtual void vf21() throw();
-    virtual void* vf22(void*) throw();
+    virtual void* AppendChild(void*) throw();
 };
 
 struct Scaleform_GFx_AS3_VM_Error
@@ -13050,7 +13050,7 @@ void XMLList::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild()
         Scaleform_GFx_ASStringNode_ReleaseNode(node);
         return;
     }
-    (&this->m58->m0)[0]->vf22(&tmp2);
+    (&this->m58->m0)[0]->AppendChild(&tmp2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3appendChild_SPtr
 

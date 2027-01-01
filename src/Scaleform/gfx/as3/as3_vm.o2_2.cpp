@@ -8326,7 +8326,7 @@ struct MemoryHeap
     virtual void unk38() = 0;
     virtual void unk40() = 0;
     virtual void unk48() = 0;
-    virtual Block* unk50(uint32_t count, uint32_t itemSize) = 0;
+    virtual Block* Alloc(uint32_t count, uint32_t itemSize) = 0;
 };
 
 struct MovieImpl
@@ -8387,7 +8387,7 @@ void MovieRoot::AddToAccelerometers(uint64_t pAccelerometer)
     Array** arrayPtr = &this->array;
     uint64_t index = 0;
     if (*arrayPtr == 0) {
-        Block* block = pMovieImpl->pHeap->unk50(0x18, 0);
+        Block* block = pMovieImpl->pHeap->Alloc(0x18, 0);
         if (block != 0) {
             block->unk00 = index;
             block->unk08 = index;
@@ -8440,7 +8440,7 @@ struct MemoryHeap {
     virtual void vf7() = 0;
     virtual void vf8() = 0;
     virtual void vf9() = 0;
-    virtual void* Allocate(unsigned int size, unsigned int align) = 0;
+    virtual void* Alloc(unsigned int size, unsigned int align) = 0;
 };
 
 inline int64_t FindArray(ArrayLH* arr, ExtensionContext* value) {
@@ -8455,7 +8455,7 @@ inline int64_t FindArray(ArrayLH* arr, ExtensionContext* value) {
 
 inline ArrayLH* CreateArray(MemoryHeap* heap) {
     uint64_t zero = 0;
-    void* p = heap->Allocate(0x18, 0);
+    void* p = heap->Alloc(0x18, 0);
     if (p) {
         ((uint64_t*)p)[0] = zero;
         ((uint64_t*)p)[1] = zero;
