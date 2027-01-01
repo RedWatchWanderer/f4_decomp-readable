@@ -106,17 +106,17 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 void hkReferencedObject_lockAll(void)
 {
   int64_t value1;
-  int64_t value2;
+  int64_t memoryRouter;
 
   value1 = hkSingleton_hkReferencedObjectLock_s_instance;
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  if (*(int *)(value2 + 0x78) == 0x23df4554) {
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  if (*(int *)(memoryRouter + 0x78) == 0x23df4554) {
     *(int *)(value1 + 0x14) = *(int *)(value1 + 0x14) + 1;
     return;
   }
   EnterCriticalSection((void *)(value1 + 0x28));
   *(uint32_t *)(value1 + 0x14) = 1;
-  *(uint32_t *)(value2 + 0x78) = 0x23df4554;
+  *(uint32_t *)(memoryRouter + 0x78) = 0x23df4554;
   return;
 }
 }   // namespace ns_hkReferencedObject_lockAll
@@ -247,11 +247,11 @@ public:
 void hkReferencedObject::initializeLock()
 {
     hkMemoryRouter* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m_heap->blockAlloc(0x50);
+    void* memory = result->m_heap->blockAlloc(0x50);
     void* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        value5 = hkReferencedObjectLock_ctor(result2);
+        value5 = hkReferencedObjectLock_ctor(memory);
     }
     else
     {

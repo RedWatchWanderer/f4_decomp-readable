@@ -105,11 +105,11 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 void hkbHoldFromBlendingTransitionEffect_deactivate(int64_t self)
 {
   uint64_t heldFromPose;
-  int64_t value2;
+  int64_t memoryRouter;
 
   heldFromPose = *(uint64_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPose;
-  value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value2 + 0x58)), (uint64_t)(heldFromPose));
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(heldFromPose));
   *(uint64_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPose = 0;
   *(uint32_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPoseSize = 0;
   return;

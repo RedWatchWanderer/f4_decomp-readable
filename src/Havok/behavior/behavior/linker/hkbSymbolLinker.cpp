@@ -451,7 +451,7 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*
 unsigned int hkbSymbolLinker::addSymbol()
 {
 	Local8 kLocal8;
-	int v0 = m_idToNameMap_m_size;
+	int idToNameMapSize = m_idToNameMap_m_size;
 	hkStringPtr_ctor_char(&kLocal8);
 	if (m_idToNameMap_m_size == (m_idToNameMap_m_capacityAndFlags & 0x3fffffff))
 	{
@@ -464,7 +464,7 @@ unsigned int hkbSymbolLinker::addSymbol()
 	}
 	++m_idToNameMap_m_size;
 	hkStringPtr_dtor(&kLocal8);
-	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k10, m_idToNameMap_m_data->m_stringAndFlag[v0] & 0xfffffffffffffffe, v0);
-	return (unsigned int)v0;
+	hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(&k10, m_idToNameMap_m_data->m_stringAndFlag[idToNameMapSize] & 0xfffffffffffffffe, idToNameMapSize);
+	return (unsigned int)idToNameMapSize;
 }
 }   // namespace ns_hkbSymbolLinker_addSymbol

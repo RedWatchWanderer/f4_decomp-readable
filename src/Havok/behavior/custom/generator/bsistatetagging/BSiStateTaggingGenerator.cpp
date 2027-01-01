@@ -493,9 +493,9 @@ void BSiStateTaggingStateListener_onEnterImplementation(BSiStateTaggingStateList
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = self->m_iPriority;
-    const uint32_t value4 = self->m_iStateToSetAs;
-    reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerEnterImpl(arContext, arStateMachine, value4, value2);
+    const uint32_t priority = self->m_iPriority;
+    const uint32_t stateToSetAs = self->m_iStateToSetAs;
+    reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerEnterImpl(arContext, arStateMachine, stateToSetAs, priority);
     return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onEnterImplementation
@@ -517,9 +517,9 @@ void BSiStateTaggingStateListener_onExitImplementation(BSiStateTaggingStateListe
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = self->m_iPriority;
-    const uint32_t value4 = self->m_iStateToSetAs;
-    reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerExitImpl(arContext, arStateMachine, value4, value2);
+    const uint32_t priority = self->m_iPriority;
+    const uint32_t stateToSetAs = self->m_iStateToSetAs;
+    reinterpret_cast<IiStateTaggingListenerSingleton*>(value1)->OnStateListenerExitImpl(arContext, arStateMachine, stateToSetAs, priority);
     return;
 }
 }   // namespace ns_BSiStateTaggingStateListener_onExitImplementation
@@ -1408,16 +1408,16 @@ void hkbNode::discardNodeInfo()
     if (m_nodeInfo != 0)
     {
         hkbNodeInfo* value = m_nodeInfo;
-        int value2 = m_nodeInfo->m_activeChildren_m_capacityAndFlags;
+        int activeChildrenCapacityAndFlags = m_nodeInfo->m_activeChildren_m_capacityAndFlags;
         m_nodeInfo->m_activeChildren_m_size = 0;
-        if (value2 >= 0)
+        if (activeChildrenCapacityAndFlags >= 0)
         {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m_activeChildren_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 2) * 8);
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(value->m_activeChildren_m_data, ((activeChildrenCapacityAndFlags & 0x3fffffff) + (activeChildrenCapacityAndFlags & 0x3fffffff) * 2) * 8);
         }
         value->m_activeChildren_m_data = 0;
         value->m_activeChildren_m_capacityAndFlags = 0x80000000;
-        Object4* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(value, 0x40);
+        Object4* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value, 0x40);
         m_nodeInfo = 0;
         return;
     }

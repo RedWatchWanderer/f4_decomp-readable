@@ -19,21 +19,21 @@ extern uint64_t hkbInternal_hks_getMemoryNoHeader(uint64_t, uint64_t, uint64_t);
 
 void hkbInternal_hks_HashTable_growArray(HashTable* self,lua_State* s,uint32_t arraySize)
 {
-  uint32_t value1;
-  HksObject* value2;
+  uint32_t oldArraySize;
+  HksObject* oldArrayPart;
   uint64_t memoryNoHeader;
   int64_t value4;
 
-  value1 = self->m_arraySize;
-  value2 = self->m_arrayPart;
+  oldArraySize = self->m_arraySize;
+  oldArrayPart = self->m_arrayPart;
   memoryNoHeader = hkbInternal_hks_getMemoryNoHeader((uint64_t)(s), (uint64_t)((uint64_t)arraySize << 4), (uint64_t)(2));
   self->m_arrayPart = reinterpret_cast<HksObject*>(memoryNoHeader);
   self->m_arraySize = arraySize;
   memset((void *)(memoryNoHeader), (int)(0), (size_t)((uint64_t)arraySize << 4));
-  value4 = (uint64_t)value1 << 4;
-  memcpy((void *)(self->m_arrayPart), (const void *)(value2), (size_t)(value4));
-  if (value1 != 0) {
-    hkbInternal_hks_MemoryManager_release((uint64_t)(s->m_global), (uint64_t)(value2), (uint64_t)(value4), (uint64_t)(2));
+  value4 = (uint64_t)oldArraySize << 4;
+  memcpy((void *)(self->m_arrayPart), (const void *)(oldArrayPart), (size_t)(value4));
+  if (oldArraySize != 0) {
+    hkbInternal_hks_MemoryManager_release((uint64_t)(s->m_global), (uint64_t)(oldArrayPart), (uint64_t)(value4), (uint64_t)(2));
   }
   return;
 }

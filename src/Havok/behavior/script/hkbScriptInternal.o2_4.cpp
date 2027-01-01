@@ -162,11 +162,11 @@ extern void hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(void);
 
 uint64_t hkbInternal_hks_HksDynamicVector_pop_ExpDescription(int64_t self)
 {
-  uint64_t value1;
+  uint64_t bufferCurrentPlace;
 
-  value1 = *(uint64_t *)(self + 0x3b0);
+  bufferCurrentPlace = *(uint64_t *)(self + 0x3b0);
   hkbInternal_hks_HksDynamicVector_decrement_ExpDescription();
-  return value1;
+  return bufferCurrentPlace;
 }
 }   // namespace ns_hkbInternal_hks_HksDynamicVector_pop_ExpDescription
 

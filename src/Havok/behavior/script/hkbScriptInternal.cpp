@@ -607,16 +607,16 @@ extern uint64_t hkbInternal_hks_dlmalloc_hks_create_mspace_with_base(uint64_t, u
 
 void hkbInternal_hks_fixedheapcreate(uint64_t *settings)
 {
-  uint64_t value1;
+  uint64_t userdata;
   uint64_t value2;
   int64_t base;
 
   value2 = ((Callback4R)(settings[1]))((uint64_t)(settings[2]), (uint64_t)(0), (uint64_t)(0), (uint64_t)(*settings));
   base = hkbInternal_hks_dlmalloc_hks_create_mspace_with_base((uint64_t)(value2), (uint64_t)(*settings), (uint64_t)(0));
   *(uint64_t *)(base + 0x390) = settings[1];
-  value1 = settings[2];
+  userdata = settings[2];
   *(uint64_t *)(base + 0x3a0) = value2;
-  *(uint64_t *)(base + 0x398) = value1;
+  *(uint64_t *)(base + 0x398) = userdata;
   *(uint64_t *)(base + 0x3b8) = settings[3];
   *(uint32_t *)(base + 0x3c0) = *(uint32_t *)(settings + 4);
   *(uint64_t *)(base + 0x3c8) = settings[5];
@@ -1585,11 +1585,11 @@ void hkbInternal_hks_combine(void)
 // @f4 0x141a03670  Havok/script/vm/virtualmachine/vm-core.cpp:563
 uint64_t hkbInternal_hksi_lua_atpanic(layout::hkbInternal_lua_State* s,uint64_t panicf)
 {
-  uint64_t value1;
+  uint64_t oldPanicFunction;
 
-  value1 = *(uint64_t *)(reinterpret_cast<int64_t>(s->m_global) + 0x580);
+  oldPanicFunction = *(uint64_t *)(reinterpret_cast<int64_t>(s->m_global) + 0x580);
   *(uint64_t *)(reinterpret_cast<int64_t>(s->m_global) + 0x580) = panicf;
-  return value1;
+  return oldPanicFunction;
 }
 
 // @f4 0x141a03690  Havok/script/vm/virtualmachine/vm-core.cpp:817
@@ -2366,13 +2366,13 @@ int hksi_lua_gc(lua_State* s, int what, int data)
 // @f4 0x141a03a30  Havok/script/vm/virtualmachine/vm-core.cpp:1512
 uint64_t hkbInternal_hksi_lua_getallocf(layout::hkbInternal_lua_State* s,uint64_t *ud)
 {
-  layout::hks_HksGlobal* value1;
+  layout::hks_HksGlobal* global;
 
-  value1 = s->m_global;
+  global = s->m_global;
   if (ud != (uint64_t *)0x0) {
-    *ud = reinterpret_cast<uint64_t>(value1->m_memory.m_allocatorUd);
+    *ud = reinterpret_cast<uint64_t>(global->m_memory.m_allocatorUd);
   }
-  return *reinterpret_cast<uint64_t*>(value1);
+  return *reinterpret_cast<uint64_t*>(global);
 }
 
 // @f4 0x141a03a50  Havok/script/vm/virtualmachine/vm-core.cpp:1103
@@ -20872,14 +20872,14 @@ extern uint64_t hkbInternal_hks_Breakpoint_SameFileAs(uint64_t, uint64_t);
 
 uint64_t hkbInternal_hks_Breakpoint_containedInMethod(Breakpoint* self,layout::hks_Method* method)
 {
-  int value1;
+  int line;
   layout::Method_DebugInfo* value2;
   char sameFileAs;
   int *value4;
   uint32_t index;
 
   value2 = method->m_debug;
-  value1 = self->m_line;
+  line = self->m_line;
   if (value2 != 0) {
     sameFileAs = (char)hkbInternal_hks_Breakpoint_SameFileAs((uint64_t)(self), (uint64_t)(&value2->source->m_data[0]));
     if (sameFileAs != '\0') {
@@ -20887,7 +20887,7 @@ uint64_t hkbInternal_hks_Breakpoint_containedInMethod(Breakpoint* self,layout::h
       if (value2->lineInfo.size != 0) {
         value4 = reinterpret_cast<int*>(value2->lineInfo.data);
         do {
-          if (*value4 == value1) {
+          if (*value4 == line) {
             return 1;
           }
           index = index + 1;
@@ -21115,7 +21115,7 @@ extern "C" int hkbInternal_hks_Breakpoint_containedInMethod(void*, void*);
 
 int BreakpointList::ValidateContainedBreakpoints(bool setValidity, void* method)
 {
-    int value6 = 0;
+    int result = 0;
     Object2* value5 = (Object2*)m_first;
     while (value5 != 0)
     {
@@ -21125,7 +21125,7 @@ int BreakpointList::ValidateContainedBreakpoints(bool setValidity, void* method)
             {
                 ++value5->m424;
                 m_parent->SendValidateBreakpoint(value5, setValidity);
-                value6 = 1;
+                result = 1;
             }
             else
             {
@@ -21135,18 +21135,18 @@ int BreakpointList::ValidateContainedBreakpoints(bool setValidity, void* method)
                 }
                 if (value5->m424 > 0)
                 {
-                    value6 = 1;
+                    result = 1;
                 }
                 else
                 {
                     m_parent->SendValidateBreakpoint(value5, 0);
-                    value6 = 1;
+                    result = 1;
                 }
             }
         }
         value5 = (Object2*)value5->m408;
     }
-    return value6;
+    return result;
 }
 }   // namespace ns_hkbInternal_hks_BreakpointList_ValidateContainedBreakpoints
 
@@ -21864,7 +21864,7 @@ void hkbInternal_hks_DebugInstance_RestoreStateAfterDebugging(layout::hks_DebugI
 namespace ns_hkbInternal_hks_DebugInstance_SteppingCallHandler {
 void hkbInternal_hks_DebugInstance_SteppingCallHandler(int64_t self,int64_t s)
 {
-  int64_t value1;
+  int64_t owner;
   uint32_t value2;
 
   value2 = (uint32_t)((*(int64_t *)(s + 0x28) - *(int64_t *)(s + 0x18)) / 0x18) &
@@ -21874,9 +21874,9 @@ void hkbInternal_hks_DebugInstance_SteppingCallHandler(int64_t self,int64_t s)
   }
   *(uint32_t *)(*(int64_t *)(self + 0x18) + 0x20 + (int64_t)(int)value2 * 4) = 0;
   if (((*(int *)(self + 0x20) == 0) &&
-      (value1 = *(int64_t *)(self + 0x18), *(int *)(value1 + 0x10) != 0)) &&
-     ((*(int64_t *)(value1 + 0x18) == 0 || (s == *(int64_t *)(value1 + 0x18))))) {
-    *(int *)(value1 + 0x14) = *(int *)(value1 + 0x14) + 1;
+      (owner = *(int64_t *)(self + 0x18), *(int *)(owner + 0x10) != 0)) &&
+     ((*(int64_t *)(owner + 0x18) == 0 || (s == *(int64_t *)(owner + 0x18))))) {
+    *(int *)(owner + 0x14) = *(int *)(owner + 0x14) + 1;
   }
   return;
 }

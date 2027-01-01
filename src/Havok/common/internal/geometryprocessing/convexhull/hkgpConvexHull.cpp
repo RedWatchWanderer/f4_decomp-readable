@@ -226,14 +226,14 @@ extern void hkgpConvexHullImpl_dtor(uint64_t);
 void hkgpConvexHull_dtor(uint64_t *self)
 {
   int64_t value1;
-  int64_t value2;
+  int64_t memoryRouter;
 
   value1 = self[2];
   *self = reinterpret_cast<uint64_t>(hkgpConvexHull_vftable);
   if (value1 != 0) {
     hkgpConvexHullImpl_dtor((uint64_t)(value1));
-    value2 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value2 + 0x58))->blockFree((void *)value1, 0x1f0);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)value1, 0x1f0);
   }
   hkgpConvexHull_deleteUserObject((uint64_t)(self));
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
@@ -327,11 +327,11 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 Object3* hkgpConvexHull::clone() const
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0x28);
+    void* memory = result->m58->blockAlloc(0x28);
     Object3* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        value5 = hkgpConvexHull_ctor(result2);
+        value5 = hkgpConvexHull_ctor(memory);
     }
     else
     {
@@ -342,8 +342,8 @@ Object3* hkgpConvexHull::clone() const
     {
         void* value6 = value5->m_data;
         hkgpConvexHullImpl_dtor(value5->m_data);
-        Object* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(value6, 0x1f0);
+        Object* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value6, 0x1f0);
         value10 = value6;
     }
     value5->m_data = 0;
@@ -7288,10 +7288,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpConvexHullImpl_operator_new(void)
 {
-  int64_t threadData;
+  int64_t memoryRouter;
 
-  threadData = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(threadData + 0x58))->blockAlloc(0x1f0);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x1f0);
   return;
 }
 }   // namespace ns_hkgpConvexHullImpl_operator_new
@@ -7619,8 +7619,8 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpConvexHullImpl(hkgpAbstractMesh*
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(apArg1, value5);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value5);
     }
     return apArg1;
 }
@@ -10929,9 +10929,9 @@ void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hk
                 value6 = (Object4*)value;
                 this->m_allocator->ma08->ma10 = this->m_allocator->ma10;
             } else {
-                void* value3 = this->m_allocator;
+                void* oldAllocator = this->m_allocator;
                 this->m_allocator = (Object2*)this->m_allocator->ma10;
-                value6 = (Object4*)value3;
+                value6 = (Object4*)oldAllocator;
             }
             if (0 != value6->ma10)
             {

@@ -56,13 +56,13 @@ typedef uint64_t (*Callback0R)(void);
 
 int64_t hkMemoryTracker_findClassDefinition_char(int64_t *self)
 {
-  int64_t value1;
+  int64_t result;
 
-  value1 = ((Callback0R)(*(uint64_t *)(*self + 0x40)))();
-  if ((value1 == 0) || (*(char *)(value1 + 0x13) != '\x01')) {
-    value1 = 0;
+  result = ((Callback0R)(*(uint64_t *)(*self + 0x40)))();
+  if ((result == 0) || (*(char *)(result + 0x13) != '\x01')) {
+    result = 0;
   }
-  return value1;
+  return result;
 }
 }   // namespace ns_hkMemoryTracker_findClassDefinition_char
 

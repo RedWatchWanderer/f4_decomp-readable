@@ -259,9 +259,9 @@ void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleto
     hknpRagdoll* value5 = apArg1->m_ragdoll;
     if (skeleton != 0)
     {
-        void* value4 = apArg1->m_ragdoll;
+        void* ragdoll = apArg1->m_ragdoll;
         HkAddReference(skeleton);
-        value5 = (hknpRagdoll*)value4;
+        value5 = (hknpRagdoll*)ragdoll;
     }
     if (value5->m_skeleton != 0)
     {

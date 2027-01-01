@@ -245,9 +245,9 @@ extern Type* BSIAlignBoneModifierSingleton_pInstanceS;
 
 void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned __int64 auiArg8)
 {
-	Type* v0 = BSIAlignBoneModifierSingleton_pInstanceS;
-	if (v0)
+	Type* instanceS = BSIAlignBoneModifierSingleton_pInstanceS;
+	if (instanceS)
 	{
-	v0->GetTargetInfoImpl(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
+	instanceS->GetTargetInfoImpl(auiArg0, (unsigned int)auiArg1, auiArg2, (unsigned char)auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
 	}
 }

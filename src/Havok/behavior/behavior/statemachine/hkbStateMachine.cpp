@@ -7363,15 +7363,15 @@ void hkArrayBase_hkbEventProperty_pushBack(hkArrayBase_hkbEventProperty* apArg1,
     Object3* value7 = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size << 4));
     if (value7 != 0)
     {
-        int value3 = t->m_id;
+        int id = t->m_id;
         (&value7->m8)[0] = 0;
-        (&value7->m0)[0] = value3;
+        (&value7->m0)[0] = id;
         void* value5 = t->m_payload;
         if (t->m_payload != 0)
         {
-            void* value4 = t->m_payload;
+            void* payload = t->m_payload;
             HkAddReference(t->m_payload);
-            value5 = value4;
+            value5 = payload;
         }
         if (value7->m8 != 0)
         {
@@ -7992,14 +7992,14 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
 
 extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* sender, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* obj)
 {
-    uint32_t v0 = value->m_id;
-    uint64_t v8 = value->m_payload;
+    uint32_t id = value->m_id;
+    uint64_t payload = value->m_payload;
     uint8_t local[0x18];
     *reinterpret_cast<void**>(local + 0x10) = sender;
-    *reinterpret_cast<uint32_t*>(local + 0x00) = v0;
-    *reinterpret_cast<uint64_t*>(local + 0x08) = v8;
+    *reinterpret_cast<uint32_t*>(local + 0x00) = id;
+    *reinterpret_cast<uint64_t*>(local + 0x08) = payload;
     if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, v0);
+        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, id);
     }
     hkQueue_hkbEvent_enqueue(self, local);
 }

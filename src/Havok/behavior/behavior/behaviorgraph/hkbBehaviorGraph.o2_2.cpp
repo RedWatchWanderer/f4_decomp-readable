@@ -215,10 +215,10 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_float(uint64_t ptr)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkDeallocate_float

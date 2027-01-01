@@ -404,10 +404,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMemHeapBlockAlloc_char(uint32_t n)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(n);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(n);
   return;
 }
 }   // namespace ns_hkMemHeapBlockAlloc_char

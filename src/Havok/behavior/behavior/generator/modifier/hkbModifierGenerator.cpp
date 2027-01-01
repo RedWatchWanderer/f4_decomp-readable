@@ -477,10 +477,10 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     __int64 tmp;
     void* value;
     Object4* result;
-    void* result2;
+    void* memory;
     void* value5;
-    hkbGeneratorSyncInfo* value6;
-    Object6* result4;
+    hkbGeneratorSyncInfo* syncInfo;
+    Object6* nodeClone;
     void* value16;
     void* value9;
     Object6* result6;
@@ -495,18 +495,18 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
     if (apArg1->m_syncInfo == 0)
     {
         result = (Object4*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2 = result->m58->blockAlloc(0xa8);
-        value5 = result2;
-        if (result2 != 0)
+        memory = result->m58->blockAlloc(0xa8);
+        value5 = memory;
+        if (memory != 0)
         {
-            value5 = hkbGeneratorSyncInfo_ctor(result2);
+            value5 = hkbGeneratorSyncInfo_ctor(memory);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value5;
     }
-    value6 = apArg1->m_syncInfo;
-    result4 = (Object6*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_generator));
-    hkString_memCpy(value6, result4->m78, 0xa8);
-    value6->m_isMirrored = 0;
+    syncInfo = apArg1->m_syncInfo;
+    nodeClone = (Object6*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_generator));
+    hkString_memCpy(syncInfo, nodeClone->m78, 0xa8);
+    syncInfo->m_isMirrored = 0;
     value16 = apArg1;
     if (apArg1->m_modifier != 0)
     {
@@ -528,7 +528,7 @@ void hkbModifierGenerator_updateSync(hkbModifierGenerator* apArg1, hkbContext* c
                     goto L_106;
                 }
             }
-            result6->modifySyncInfo(context, value6);
+            result6->modifySyncInfo(context, syncInfo);
             L_106: ;
             hkStringPtr_dtor(&tmp);
         }
@@ -657,31 +657,31 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, hkA
 {
     __int64 tmp;
     Object5* sub;
-    Object4* value2;
+    Object4* nodeClone;
     void* value9;
     hkbModifier* value3;
     void* result;
     hkbBehaviorGraph* value5;
     unsigned char result2;
     sub = (Object5*)&apArg1->m50;
-    value2 = activeChildren->m_data->m8;
+    nodeClone = activeChildren->m_data->m8;
     sub->m0 = activeChildren->m_data->m8->m50;
-    sub->m4 = value2->m54;
-    sub->m8 = value2->m58;
-    sub->mc = value2->m5c;
-    sub->m10 = value2->m60;
-    sub->m14 = value2->m64;
-    sub->m18 = value2->m68;
-    sub->m1c = value2->m6c;
-    sub->m20 = value2->m70;
-    sub->m24 = value2->m74;
+    sub->m4 = nodeClone->m54;
+    sub->m8 = nodeClone->m58;
+    sub->mc = nodeClone->m5c;
+    sub->m10 = nodeClone->m60;
+    sub->m14 = nodeClone->m64;
+    sub->m18 = nodeClone->m68;
+    sub->m1c = nodeClone->m6c;
+    sub->m20 = nodeClone->m70;
+    sub->m24 = nodeClone->m74;
     if (apArg1->m_modifier != 0)
     {
         value9 = activeChildren->m_data->m20;
         if (activeChildren->m_data->m20->m_enable != 0)
         {
             value3 = activeChildren->m_data->m20;
-            result = hkStringPtr_ctor(&tmp, activeChildren, context, value2);
+            result = hkStringPtr_ctor(&tmp, activeChildren, context, nodeClone);
             value5 = context->m_rootBehavior;
             if (context->m_rootBehavior == 0)
             {

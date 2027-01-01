@@ -94,13 +94,13 @@ struct Allocator {
 
 int64_t * hkMultiMap_ctor_uint64_hkMultiMapOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapOperations_unsigned_int64* self)
 {
-  int64_t value1;
+  int64_t memory;
 
-  value1 = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x100));
+  memory = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x100));
   self->m_numElems = 0;
   self->m_hashMod = 0xf;
-  self->m_elem = reinterpret_cast<Pair*>(value1);
-  if (value1 != 0) {
+  self->m_elem = reinterpret_cast<Pair*>(memory);
+  if (memory != 0) {
     hkMultiMap_clear_hkMultiMapOperations((uint64_t)(self));
   }
   return reinterpret_cast<int64_t*>(self);
@@ -159,13 +159,13 @@ struct Allocator {
 
 int64_t * hkMultiMap_ctor_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations* self)
 {
-  int64_t value1;
+  int64_t memory;
 
-  value1 = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x100));
+  memory = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x100));
   self->m_numElems = 0;
   self->m_hashMod = 0xf;
-  self->m_elem = reinterpret_cast<Pair*>(value1);
-  if (value1 != 0) {
+  self->m_elem = reinterpret_cast<Pair*>(memory);
+  if (memory != 0) {
     hkMultiMap_clear_hkMultiMapIntegralOperations((uint64_t)(self));
   }
   return reinterpret_cast<int64_t*>(self);
@@ -434,19 +434,19 @@ Dummy* hkMultiMap::hkMultiMap_findKey_hkMultiMapOperations(unsigned __int64 key)
 // @f4 0x1419ea680  Havok/common/base/container/pointermultimap/hkMultiMap.cxx:246
 uint64_t hkMultiMap_findKey_hkMultiMapIntegralOperations(layout::hkMultiMap_unsigned_int64_unsigned_int64_hkMultiMapIntegralOperations* self,int64_t key)
 {
-  uint32_t value1;
+  uint32_t hashMod;
   int64_t value2;
   uint32_t value3;
 
-  value1 = self->m_hashMod;
-  value3 = (int)key * -0x61c8864f & value1;
+  hashMod = self->m_hashMod;
+  value3 = (int)key * -0x61c8864f & hashMod;
   value2 = *(int64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
   while( true ) {
     if (value2 == -1) {
-      return (int64_t)(int)(value1 + 1);
+      return (int64_t)(int)(hashMod + 1);
     }
     if (value2 == key) break;
-    value3 = value3 + 1 & value1;
+    value3 = value3 + 1 & hashMod;
     value2 = *(int64_t *)(reinterpret_cast<int64_t>(self->m_elem) + (uint64_t)value3 * 0x10);
   }
   return (uint64_t)value3;

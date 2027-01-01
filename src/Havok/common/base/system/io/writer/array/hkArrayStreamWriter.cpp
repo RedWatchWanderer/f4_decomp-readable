@@ -46,12 +46,12 @@ void hkMemoryTrack_clear(void*);
 void hkMemoryTrack_dtor(hkMemoryTrack* apArg1)
 {
     hkMemoryTrack_clear(apArg1);
-    int value2 = apArg1->m_sectors_m_capacityAndFlags;
+    int oldSectorsCapacityAndFlags = apArg1->m_sectors_m_capacityAndFlags;
     apArg1->m_sectors_m_size = 0;
-    if (value2 >= 0)
+    if (oldSectorsCapacityAndFlags >= 0)
     {
         void* sectors = apArg1->m_sectors_m_data;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(sectors, (value2 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(sectors, (oldSectorsCapacityAndFlags & 0x3fffffff) * 8);
     }
     apArg1->m_sectors_m_capacityAndFlags = 0x80000000;
     (&apArg1->m_sectors_m_data)[0] = 0;
@@ -709,10 +709,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkAllocateChunk_unsigned_char(uint32_t numberOfObjects)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(numberOfObjects);
   return;
 }
 }   // namespace ns_hkAllocateChunk_unsigned_char
@@ -724,10 +724,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDeallocateChunk_unsigned_char(uint64_t ptr,uint32_t numberOfObjects)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)ptr, numberOfObjects);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)ptr, numberOfObjects);
   return;
 }
 }   // namespace ns_hkDeallocateChunk_unsigned_char

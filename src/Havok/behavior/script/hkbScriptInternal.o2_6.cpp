@@ -1407,8 +1407,8 @@ int hkbInternal_hks_netTransportTCPIP_CheckForNewClient(netTransportTCPIP* apArg
     int result2 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(result);
     if (result2 != 0)
     {
-        int result3 = hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(apArg1);
-        if (result3 != 0x2733)
+        int networkErrorCode = hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(apArg1);
+        if (networkErrorCode != 0x2733)
         {
             int result4 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(apArg1->m_sock);
             if (result4 != 0)

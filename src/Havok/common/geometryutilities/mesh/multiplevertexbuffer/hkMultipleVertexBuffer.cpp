@@ -96,9 +96,9 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(hkVertexFormat* format, int numVe
     int value6 = format->m_numElements;
     if (((int)(sub->mc & 0x3fffffff)) < format->m_numElements)
     {
-        int value4 = format->m_numElements;
+        int numElements = format->m_numElements;
         hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub, (format->m_numElements < ((int)((sub->mc & 0x3fffffff) + (sub->mc & 0x3fffffff))) ? (sub->mc & 0x3fffffff) + (sub->mc & 0x3fffffff) : format->m_numElements), 7);
-        value6 = value4;
+        value6 = numElements;
     }
     sub->m8 = value6;
 }
@@ -1222,10 +1222,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMeshVertexBuffer_LockedVertices_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x310);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x310);
   return;
 }
 }   // namespace ns_hkMeshVertexBuffer_LockedVertices_operator_new

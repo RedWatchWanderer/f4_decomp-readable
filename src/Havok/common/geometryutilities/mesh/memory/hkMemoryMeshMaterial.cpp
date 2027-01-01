@@ -172,10 +172,10 @@ extern void hkClass_equals(uint64_t, uint64_t);
 
 void hkMemoryMeshMaterial_isCompatible(uint64_t self,int64_t *buffer)
 {
-  uint64_t value1;
+  uint64_t classType;
 
-  value1 = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
-  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), (uint64_t)(value1));
+  classType = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
+  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), (uint64_t)(classType));
   return;
 }
 }   // namespace ns_hkMemoryMeshMaterial_isCompatible

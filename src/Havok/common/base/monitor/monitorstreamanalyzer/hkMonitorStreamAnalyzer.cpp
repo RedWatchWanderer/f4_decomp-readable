@@ -378,9 +378,9 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     unsigned int value12 = *(int*)(obj + 0x18);
     *(int*)(ptr2 + 0x20) = value12;
     *(int*)(ptr2 + 0x24) = value12 + value4;
-    __int64 value13 = *(int*)(obj + 0x18);
-    __int64 value15 = value13 + *(__int64*)(obj + 0x10);
-    *(int*)(obj + 0x18) = (unsigned int)value13 + value4;
+    __int64 size = *(int*)(obj + 0x18);
+    __int64 value15 = size + *(__int64*)(obj + 0x10);
+    *(int*)(obj + 0x18) = (unsigned int)size + value4;
     hkString_memCpy(value15, monitorStreamBegin, value4);
     *(unsigned char*)obj2 = 1;
     return obj2;
@@ -2470,10 +2470,10 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_int(uint64_t ptr)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkDeallocate_int
@@ -3231,10 +3231,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMonitorStreamAnalyzer_Node_operator_new(void)
 {
-  int64_t threadData;
+  int64_t memoryRouter;
 
-  threadData = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(threadData + 0x58))->blockAlloc(0x98);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x98);
   return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzer_Node_operator_new
@@ -3246,10 +3246,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x60))->blockAlloc(0xb8);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x60))->blockAlloc(0xb8);
   return;
 }
 }   // namespace ns_hkMonitorStreamAnalyzerPrintByTypeInfo_operator_new

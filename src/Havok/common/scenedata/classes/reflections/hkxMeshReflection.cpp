@@ -368,8 +368,8 @@ void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(UserChannelInfo* apArg1, int 
         {
             value4 = apArg1->ma;
         }
-        Object2* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result4->m58->blockFree(apArg1, value4);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value4);
     }
     return apArg1;
 }
@@ -433,8 +433,8 @@ hkxAttribute* hkxAttribute_scalar_deleting_dtor(hkxAttribute* apArg1, int apArg2
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x10);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }

@@ -59,9 +59,9 @@ void BSRandomAlarmModifier::update(hkbContext const & context, float timestep)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&context;
-    int v1;
+    int alarmEventId;
     int64_t *v2;
-    uint64_t v3;
+    uint64_t external;
     uint8_t *this_00;
     float v4;
     struct { int f0 [2]; uint64_t f1; uint8_t *f2; } m_s38;
@@ -71,19 +71,19 @@ void BSRandomAlarmModifier::update(hkbContext const & context, float timestep)
         *(float *)(self + 0x74) = v4;
         return;
     }
-    v1 = *(int *)(self + 0x60);
-    if (v1 != -1) {
+    alarmEventId = *(int *)(self + 0x60);
+    if (alarmEventId != -1) {
         this_00 = *(uint8_t **)(a1 + 0x20);
         v2 = *(int64_t **)(*(int64_t *)(a1 + 0x10) + 0xf0);
         if (this_00 == (uint8_t *)0x0) {
             this_00 = *(uint8_t **)(*(int64_t *)a1 + 0xb8);
         }
         m_s38.f1 = *(uint64_t *)(self + 0x68);
-        m_s38.f0[0] = v1;
+        m_s38.f0[0] = alarmEventId;
         m_s38.f2 = self;
         if (v2 != (int64_t *)0x0) {
-            v3 = ((hkbSymbolIdMap *)v2)->getExternal(v1);
-            m_s38.f0[0] = (int)v3;
+            external = ((hkbSymbolIdMap *)v2)->getExternal(alarmEventId);
+            m_s38.f0[0] = (int)external;
         }
         hkQueue_hkbEvent_enqueue(this_00,(uint8_t *)m_s38.f0);
     }

@@ -595,8 +595,8 @@ void* hkTrackerTypeTreeCache_scalar_deleting_dtor(hkTrackerTypeTreeCache* apArg1
         {
             value6 = apArg1->ma;
         }
-        Object2* result6 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result6->m58->blockFree(apArg1, value6);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value6);
     }
     return apArg1;
 }

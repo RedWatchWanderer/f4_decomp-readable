@@ -659,14 +659,14 @@ int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
   int64_t value1;
   int strCmp;
   int64_t index2;
-  int64_t value4;
+  int64_t eventNamesSize;
   int index;
 
   index = 0;
   value1 = *(int64_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)behavior)->m_data_m_pntr + 0x68);
   index2 = 0;
-  value4 = (int64_t)*(int *)(value1 + 0x18);
-  if (0 < value4) {
+  eventNamesSize = (int64_t)*(int *)(value1 + 0x18);
+  if (0 < eventNamesSize) {
     do {
       strCmp = (int)hkString_strCmp((uint64_t)(name), (uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x10) + index2 * 8) &
                                     0xfffffffffffffffe));
@@ -675,7 +675,7 @@ int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
       }
       index2 = index2 + 1;
       index = index + 1;
-    } while (index2 < value4);
+    } while (index2 < eventNamesSize);
   }
   return -1;
 }

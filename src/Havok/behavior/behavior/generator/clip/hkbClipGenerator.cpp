@@ -2913,9 +2913,9 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger
     void* value3 = trigger.m_event_m_payload;
     if (trigger.m_event_m_payload != 0)
     {
-        void* value2 = trigger.m_event_m_payload;
+        void* payload = trigger.m_event_m_payload;
         HkAddReference(trigger.m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {
@@ -2997,9 +2997,9 @@ hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float localTim
     void* value3 = event.m_payload;
     if (event.m_payload != 0)
     {
-        void* value2 = event.m_payload;
+        void* payload = event.m_payload;
         HkAddReference(event.m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {
@@ -3480,11 +3480,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbClipTrigger_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
   return;
 }
@@ -3683,9 +3683,9 @@ void* hkbClipTrigger_operator_assign(Object2* apArg1, hkbClipTrigger* apArg2)
     void* value3 = apArg2->m_event_m_payload;
     if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
+        void* payload = apArg2->m_event_m_payload;
         HkAddReference(apArg2->m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {

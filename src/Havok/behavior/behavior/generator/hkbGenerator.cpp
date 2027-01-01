@@ -77,21 +77,21 @@ void* hkbGenerator_updateSync(hkbGenerator* apArg1)
     if (apArg1->m_syncInfo == 0)
     {
         Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result2 = result->m58->blockAlloc(0xa8);
-        void* value4 = result2;
-        if (result2 != 0)
+        void* memory = result->m58->blockAlloc(0xa8);
+        void* value4 = memory;
+        if (memory != 0)
         {
-            value4 = hkbGeneratorSyncInfo_ctor(result2);
+            value4 = hkbGeneratorSyncInfo_ctor(memory);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value4;
     }
-    hkbGeneratorSyncInfo* value5 = apArg1->m_syncInfo;
+    hkbGeneratorSyncInfo* syncInfo = apArg1->m_syncInfo;
     apArg1->m_syncInfo->m_numSyncPoints = 0;
-    value5->m80 = 0;
-    value5->m_playbackSpeed = 0x3f800000;
-    value5->m_nativePlaybackSpeed = 0x3f800000;
-    value5->m_activeInterval_m_fraction = 0xbf800000;
-    return value5;
+    syncInfo->m80 = 0;
+    syncInfo->m_playbackSpeed = 0x3f800000;
+    syncInfo->m_nativePlaybackSpeed = 0x3f800000;
+    syncInfo->m_activeInterval_m_fraction = 0xbf800000;
+    return syncInfo;
 }
 }   // namespace ns_hkbGenerator_updateSync
 

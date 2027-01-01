@@ -112,10 +112,10 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkMultiThreadCheck_staticInit(hkMemoryAllocator* memoryAllocator)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0x28);
-    if (result2 != 0)
+    void* memory = result->m58->blockAlloc(0x28);
+    if (memory != 0)
     {
-        hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(result2, 0x3e8);
+        hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(memory, 0x3e8);
     }
     else
     {
@@ -516,10 +516,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkCriticalSection_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
   return;
 }
 }   // namespace ns_hkCriticalSection_operator_new

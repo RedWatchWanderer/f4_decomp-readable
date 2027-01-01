@@ -83,12 +83,12 @@ void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, 
     apArg1->m0 = hkbnpCharacterProxyController_vftable;
     apArg1->m_characterProxy = 0;
     characterProxyCinfo.m_presenceInWorld = 1;
-    Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0x130);
+    Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0x130);
     void* value5 = 0;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        value5 = hknpCharacterProxy_ctor(result3, &characterProxyCinfo);
+        value5 = hknpCharacterProxy_ctor(memory, &characterProxyCinfo);
     }
     if (apArg1->m_characterProxy != 0 && apArg1->m_characterProxy != value5)
     {

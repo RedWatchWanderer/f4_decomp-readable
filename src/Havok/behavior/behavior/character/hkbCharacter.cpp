@@ -438,10 +438,10 @@ void hkbCharacter::deactivate(bool cleanupOutput)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *this_00;
-    uint64_t *v1;
+    uint64_t *oldGeneratorOutput;
     uint8_t *v2;
     uint8_t *listeners;
-    uint8_t * v4;
+    uint8_t * memoryRouter;
     int index;
     int64_t v6;
     uint8_t context[96];
@@ -482,14 +482,14 @@ void hkbCharacter::deactivate(bool cleanupOutput)
     }
     hkReferencedObject_removeReferences(*(uint8_t ***)(self + 0xa8),*(int *)(self + 0xb0),8);
     *(uint32_t *)(self + 0xb0) = 0;
-    if ((cleanupOutput) && (v1 = *(uint64_t **)(self + 0x30), v1 != (uint64_t *)0x0)) {
-        if (*(char *)(v1 + 1) != '\0') {
-            v2 = (uint8_t *)*v1;
-            v4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryRouter_easyFree(*(uint8_t **)((int64_t)v4 + 0x58),v2);
+    if ((cleanupOutput) && (oldGeneratorOutput = *(uint64_t **)(self + 0x30), oldGeneratorOutput != (uint64_t *)0x0)) {
+        if (*(char *)(oldGeneratorOutput + 1) != '\0') {
+            v2 = (uint8_t *)*oldGeneratorOutput;
+            memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            hkMemoryRouter_easyFree(*(uint8_t **)((int64_t)memoryRouter + 0x58),v2);
         }
-        v4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        (*(hkMemoryAllocator **)((int64_t)v4 + 0x58))->blockFree(v1, 0x10);
+        memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        (*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockFree(oldGeneratorOutput, 0x10);
         *(uint64_t *)(self + 0x30) = 0;
     }
     return;
@@ -2082,10 +2082,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbEventQueue_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
   return;
 }
 }   // namespace ns_hkbEventQueue_operator_new

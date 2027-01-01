@@ -227,19 +227,19 @@ void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, const hkbContext&
     if (apArg1->m_syncInfo == 0)
     {
         void* value3 = result->m78;
-        Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result3 = result2->m58->blockAlloc(0xa8);
-        void* value7 = result3;
-        if (result3 != 0)
+        Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void* memory = memoryRouter->m58->blockAlloc(0xa8);
+        void* value7 = memory;
+        if (memory != 0)
         {
-            value7 = hkbGeneratorSyncInfo_ctor(result3);
+            value7 = hkbGeneratorSyncInfo_ctor(memory);
         }
         apArg1->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    hkbGeneratorSyncInfo* value9 = apArg1->m_syncInfo;
+    hkbGeneratorSyncInfo* syncInfo = apArg1->m_syncInfo;
     hkString_memCpy(apArg1->m_syncInfo, value8, 0xa8);
-    value9->m_isMirrored = 0;
+    syncInfo->m_isMirrored = 0;
 }
 }   // namespace ns_hkbScriptGenerator_updateSync
 

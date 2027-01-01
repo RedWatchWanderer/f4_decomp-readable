@@ -257,14 +257,14 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         }
         if (((apArg1->m_bSlot3ActivatedLastFrame == 0 && 0 != apArg1->m_bEnableEvent3) && apArg1->m_bVariableToTest3) && apArg1->m_EventToSend3_m_id != -1)
         {
-            int value12;
-            value12 = apArg1->m_EventToSend3_m_id;
+            int eventToSend3Id;
+            eventToSend3Id = apArg1->m_EventToSend3_m_id;
             tmp.m_id = (&apArg1->m_EventToSend3_m_id)[0];
             tmp.m_sender = apArg1;
             tmp.m_payload = (apArg1->m_EventToSend3_m_payload);
             if (value2 != 0)
             {
-                tmp.m_id = (value2->vf4(value12));
+                tmp.m_id = (value2->vf4(eventToSend3Id));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }

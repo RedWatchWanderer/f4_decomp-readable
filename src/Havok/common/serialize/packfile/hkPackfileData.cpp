@@ -177,12 +177,12 @@ extern uint64_t hkString_strDup(uint64_t);
 
 void hkPackfileData_setName(int64_t self,uint64_t n)
 {
-  int64_t value1;
+  int64_t memoryRouter;
   uint64_t value2;
 
   value2 = *(uint64_t *)&((fields::hkPackfileData *)self)->m_name;
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(value2));
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(value2));
   value2 = hkString_strDup((uint64_t)(n));
   *(uint64_t *)&((fields::hkPackfileData *)self)->m_name = value2;
   return;
@@ -457,10 +457,10 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_void(uint64_t ptr)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(value1 + 0x58)), (uint64_t)(ptr));
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  hkMemoryRouter_easyFree((uint64_t)(*(uint64_t *)(memoryRouter + 0x58)), (uint64_t)(ptr));
   return;
 }
 }   // namespace ns_hkDeallocate_void

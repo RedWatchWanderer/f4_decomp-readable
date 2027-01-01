@@ -263,10 +263,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDataObject_operator_new(void)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(8);
   return;
 }
 }   // namespace ns_hkDataObject_operator_new
@@ -338,11 +338,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkDataObject_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
   return;
 }
@@ -1780,7 +1780,7 @@ extern void Writer_writeString(uint64_t, uint64_t);
 
 void Writer_writeHeader(Writer* self)
 {
-  const Options* value1;
+  const Options* options;
   int index;
   int64_t index2;
 
@@ -1791,16 +1791,16 @@ void Writer_writeHeader(Writer* self)
   Writer_writeString((uint64_t)(self), (uint64_t)("hk_2014.1.0-r1"));
   hkOArchive_write16u((uint64_t)(self), (uint64_t)(0x15));
   hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(self->m_options) + 0x10)));
-  value1 = self->m_options;
+  options = self->m_options;
   index = 0;
-  if (0 < value1->m_truePredicates.m_size) {
+  if (0 < options->m_truePredicates.m_size) {
     index2 = 0;
     do {
-      hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(value1->m_truePredicates.m_data) + index2)));
-      value1 = self->m_options;
+      hkOArchive_write16u((uint64_t)(self), (uint64_t)(*(uint16_t *)(reinterpret_cast<int64_t>(options->m_truePredicates.m_data) + index2)));
+      options = self->m_options;
       index = index + 1;
       index2 = index2 + 2;
-    } while (index < value1->m_truePredicates.m_size);
+    } while (index < options->m_truePredicates.m_size);
   }
   return;
 }

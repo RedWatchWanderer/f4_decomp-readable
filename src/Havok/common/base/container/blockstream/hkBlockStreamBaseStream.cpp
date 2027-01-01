@@ -188,7 +188,7 @@ __declspec(noalias) void hkBlockStreamBase_Stream_blockAlloc(__int64, __int64, _
 
 void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stream* self, __int64 tlAllocator)
 {
-    unsigned int v1006;
+    unsigned int blocksSize;
     __int64 v1007;
     int v1008;
     unsigned int v1009;
@@ -200,14 +200,14 @@ void hkBlockStreamBase_Stream_fixupConsumedBlocks(layout::hkBlockStreamBase_Stre
     __int64 v1015;
     __int64 v1017;
     if ((unsigned char)self->m_partiallyFreed.m_bool != (unsigned char)0) {
-        v1006 = (unsigned int)(self->m_blocks.m_size);
+        blocksSize = (unsigned int)(self->m_blocks.m_size);
         v1007 = (__int64)(self->m_blocks.m_data);
         std::atomic_signal_fence(std::memory_order_seq_cst); v1008 = (unsigned int)((unsigned int)0);
         v1009 = (unsigned int)((unsigned int)0);
         v1010 = (unsigned int)((unsigned int)0);
         v1011 = (__int64)(v1007);
-        if ((int)(v1006) > (int)0) {
-            v1012 = (unsigned int)(v1006);
+        if ((int)(blocksSize) > (int)0) {
+            v1012 = (unsigned int)(blocksSize);
             do {
                 v1013 = (__int64)(*(__int64*)((char*)(v1007)));
                 if (v1013 != (__int64)0) {

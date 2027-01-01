@@ -247,7 +247,7 @@ void hkMemorySnapshot_clear(__int64 self)
 {
     __int64 v1008;
     __int64 v1009;
-    unsigned int v1010;
+    unsigned int oldAllocationsCapacityAndFlags;
     __int64 v1011;
     unsigned int v1012;
 
@@ -263,7 +263,7 @@ void hkMemorySnapshot_clear(__int64 self)
     ;
     __int64 v1035;
     unsigned int v1037;
-    unsigned int v1053;
+    unsigned int providersCapacityAndFlags;
     __int64 v1054;
     __int64 v1056;
     __int64 v1057;
@@ -271,11 +271,11 @@ void hkMemorySnapshot_clear(__int64 self)
     unsigned int v1060;
     v1008 = (__int64)(*(__int64*)((char*)((__int64)(self))));
     v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (unsigned int)(*(int*)((char*)(self) + 20));
+    oldAllocationsCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 20));
     *(int*)((char*)(self) + 16) = (int)((unsigned int)(v1009));
-    if ((int)(v1010) >= (int)0) {
+    if ((int)(oldAllocationsCapacityAndFlags) >= (int)0) {
         v1011 = (__int64)(((VolAt___int64*)((char*)(v1008)))->v);
-        v1012 = (unsigned int)(v1010 & (unsigned int)1073741823);
+        v1012 = (unsigned int)(oldAllocationsCapacityAndFlags & (unsigned int)1073741823);
 
         v1014 = (__int64)(*(__int64*)((char*)(self) + 8));
         v1015 = (unsigned int)(((unsigned int)(v1012 * (unsigned int)3)) << (unsigned char)3);
@@ -304,13 +304,13 @@ void hkMemorySnapshot_clear(__int64 self)
             v1029 = (__int64)(v1029 + (__int64)48);
         } while ((int)(v1028) < (int)*(int*)((char*)(self) + 32));
     }
-    v1053 = (unsigned int)(*(int*)((char*)(self) + 36));
+    providersCapacityAndFlags = (unsigned int)(*(int*)((char*)(self) + 36));
     v1054 = (__int64)(*(__int64*)((char*)(self)));
     *(int*)((char*)(self) + 32) = (int)((unsigned int)(v1009));
-    if ((int)(v1053) >= (int)0) {
+    if ((int)(providersCapacityAndFlags) >= (int)0) {
         v1057 = (__int64)(*(__int64*)((char*)(self) + 24));
         v1056 = (__int64)(((VolAt___int64*)((char*)(v1054)))->v);
-        v1059 = (unsigned int)((unsigned int)(v1053 & (unsigned int)1073741823) * (unsigned int)3);
+        v1059 = (unsigned int)((unsigned int)(providersCapacityAndFlags & (unsigned int)1073741823) * (unsigned int)3);
         v1060 = (unsigned int)(v1059 << (unsigned char)4);
         (*(void(**)(__int64, __int64, int))((char*)(v1056) + 32))(v1054, (__int64)(v1057), (int)((int)(v1060)));
     }
@@ -700,11 +700,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 int64_t hkMemorySnapshot_Provider_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 {
-  int64_t threadData;
+  int64_t memoryRouter;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    threadData = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(threadData + 0x58))->blockFree((void *)argument1, 0x18);
+    memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }

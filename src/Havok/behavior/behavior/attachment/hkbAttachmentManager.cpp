@@ -981,10 +981,10 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentInstance_operator_new(void)
 {
-  int64_t threadData;
+  int64_t memoryRouter;
 
-  threadData = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(threadData + 0x58))->blockAlloc(0x78);
+  memoryRouter = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x78);
   return;
 }
 }   // namespace ns_hkbAttachmentInstance_operator_new
@@ -1163,8 +1163,8 @@ hkbAttachmentInstance* hkbAttachmentInstance_scalar_deleting_dtor(hkbAttachmentI
     hkbAttachmentTargets_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x78);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x78);
     }
     return apArg1;
 }

@@ -4004,8 +4004,8 @@ hkArray_hkGeometryProcessingInternals_HashedEdgeValue* hkArray_scalar_deleting_d
     apArg1->m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x10);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }
@@ -4065,8 +4065,8 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpIndexedMeshDefinitions(hkgpAbstr
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(apArg1, value5);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value5);
     }
     return apArg1;
 }

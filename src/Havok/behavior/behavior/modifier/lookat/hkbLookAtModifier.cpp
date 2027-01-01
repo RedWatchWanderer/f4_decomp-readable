@@ -410,13 +410,13 @@ void hkbLookAtModifier_predictiveModify(hkbLookAtModifier* apArg1, const hkbCont
         result->m8 = (Object2*)&value2->m10;
     }
     hkbLookAtModifierUtils_modifyInternal(apArg1, context.m_character->m_setup_m_pntr->m_animationSkeleton_m_pntr, inOut, timeOffset);
-    Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
-    if (result3->m8 < result3->m18)
+    Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m8 < monitorStream->m18)
     {
-        Object2* value5 = result3->m8;
-        result3->m8->m0 = "Et";
+        Object2* value5 = monitorStream->m8;
+        monitorStream->m8->m0 = "Et";
         value5->m8 = (int)__rdtsc();
-        result3->m8 = (Object2*)&value5->m10;
+        monitorStream->m8 = (Object2*)&value5->m10;
     }
 }
 }   // namespace ns_hkbLookAtModifier_predictiveModify

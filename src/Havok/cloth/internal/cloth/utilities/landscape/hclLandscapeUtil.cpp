@@ -1368,7 +1368,7 @@ void IteratorAB_next(__int64 self)
     unsigned int v1016;
     __int64 v1017;
     __int64 v1018;
-    __int64 v1019;
+    __int64 pb;
     unsigned int v1020;
     unsigned int t2;
     *(__int64*)((char*)((__int64)(self)) + 16) += (__int64)16;
@@ -1409,15 +1409,15 @@ void IteratorAB_next(__int64 self)
             v1018 = (__int64)(v1006 + (__int64)40);
         }
         *(int*)((char*)(v1018)) -= (int)1;
-        v1019 = (__int64)(*(__int64*)((char*)(v1006) + 32));
+        pb = (__int64)(*(__int64*)((char*)(v1006) + 32));
         v1005 = (__int64)(*(__int64*)((char*)(v1006) + 24));
-        v1020 = (unsigned int)(*(unsigned short*)((char*)(v1019)));
+        v1020 = (unsigned int)(*(unsigned short*)((char*)(pb)));
         v1004 = (unsigned char)((unsigned short)*(unsigned short*)((char*)(v1005)) > (unsigned short)(v1020));
         if (v1004 != (unsigned int)0) {
-            v1003 = (__int64)(v1019);
+            v1003 = (__int64)(pb);
         } else {
             v1003 = (__int64)(v1005);
-            v1005 = (__int64)(v1019);
+            v1005 = (__int64)(pb);
         }
         if ((int)*(int*)((char*)(v1006) + 40) <= (int)0) break;
     } while ((int)*(int*)((char*)(v1006) + 44) > (int)0);

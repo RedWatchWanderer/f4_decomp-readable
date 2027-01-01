@@ -67,11 +67,11 @@ void hkaDefaultAnimationControl_dtor(hkaDefaultAnimationControl* apArg1)
     {
         HkRemoveReference(value);
     }
-    int defaultListenersCapacityAndFlags = apArg1->m_defaultListeners_m_capacityAndFlags;
+    int oldDefaultListenersCapacityAndFlags = apArg1->m_defaultListeners_m_capacityAndFlags;
     apArg1->m_defaultListeners_m_size = 0;
-    if (defaultListenersCapacityAndFlags >= 0)
+    if (oldDefaultListenersCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_defaultListeners_m_data, (defaultListenersCapacityAndFlags & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_defaultListeners_m_data, (oldDefaultListenersCapacityAndFlags & 0x3fffffff) * 8);
     }
     apArg1->m_defaultListeners_m_data = 0;
     apArg1->m_defaultListeners_m_capacityAndFlags = 0x80000000;
