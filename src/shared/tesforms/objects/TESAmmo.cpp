@@ -27,6 +27,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14030c560  bsmain/BSModelDB.h:365
 namespace ns_TESAmmo_lambda_3763db3e_ctor {
@@ -1802,21 +1803,13 @@ struct NiCollisionObject
     void* m_pkSceneObject;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void* bhkNPCollisionObject_ctor(void*, int, void*);
 
 int TESAmmo_lambda_ad6e5855_operator_call(Object* apArg1, bhkNPCollisionObject* apColObj)
 {
     if (apColObj->spSystem == apArg1->arData->pOldSystem)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+        void* result2 = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
         if (result2 != 0)
         {
             result2 = bhkNPCollisionObject_ctor(result2, apArg1->uicurrentBodyIdx->m0, apArg1->pnewSystem->m0);
@@ -2309,10 +2302,6 @@ void bhkUtilFunctions_SystemIndexData_dtor(TargetObject* self) {
 // @f4 0x14030e330
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESAmmo_44_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2334,10 +2323,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteFormFactory_TESAmmo_44_scalar_deleting
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2347,10 +2333,6 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteFormFactory_TESAmmo_44_scalar_deleting
 // @f4 0x14030e3a0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESAmmo_44_20_1_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2372,10 +2354,7 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteObjectFormFactory_TESAmmo_44_20_1_scal
 {
     object->ConcreteFormFactory<TESAmmo, 44>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2384,27 +2363,6 @@ ConcreteFormFactory<TESAmmo, 44>* ConcreteObjectFormFactory_TESAmmo_44_20_1_scal
 
 // @f4 0x14030e410
 namespace ns_bhkUtilFunctions_SystemIndexData_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // src: PC_PDB_2019 (class name).  Reasoned layout.
 class BSScrapArrayAllocator {
 public:
@@ -2437,8 +2395,8 @@ namespace bhkUtilFunctions {
 
     // src: PC_PDB_2019 (struct and member names, layout)
     struct SystemIndexData {
-        static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-        static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+        static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
+        static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
         bhkPhysicsSystem* pOldSystem;          // 00
         BSScrapArray<unsigned int> BodyIdxA;   // 08
@@ -2458,13 +2416,8 @@ namespace bhkUtilFunctions {
 // @f4 0x14030e490
 namespace ns_TESAmmo_scalar_deleting_dtor {
 struct TESAmmo;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESAmmo_dtor(TESAmmo* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 TESAmmo* TESAmmo_scalar_deleting_dtor(TESAmmo* object, uint32_t deletionFlags)
 {
@@ -2472,11 +2425,7 @@ TESAmmo* TESAmmo_scalar_deleting_dtor(TESAmmo* object, uint32_t deletionFlags)
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2545,14 +2494,9 @@ void BSTArray_bhkUtilFunctions_SystemIndexData_BSScrapArrayAllocator_Clear(int64
 
 // @f4 0x14030e6f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESAmmo_44_Create {
-class MemoryManager;
 class TESAmmo;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESAmmo* TESAmmo_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2568,12 +2512,9 @@ public:
 TESAmmo* ConcreteFormFactory<TESAmmo, static_cast<ENUM_FORM_ID>(44)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x1b0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESAmmo_ctor(storage);
     }

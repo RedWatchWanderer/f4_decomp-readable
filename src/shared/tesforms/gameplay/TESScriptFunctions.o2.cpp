@@ -1077,11 +1077,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
 class TESQuest;
 class PlayerCharacter;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern PlayerCharacter* pPlayer;  // the player
 
 // A heap-allocated text buffer.
@@ -1152,10 +1147,7 @@ inline void ShowQuestObjectivesFree(BSStringT_char_1& text)
 {
     char* block = text.pString;
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         text.pString = NULL;
     }
 }
@@ -6877,17 +6869,11 @@ namespace ns_Script_ShowQuestStagesFunction {
 class Script;
 
 
-extern void MemoryManager_Deallocate(void* apCbuffer, void* apBlock, bool abAligned);  // MemoryManager::Deallocate
-extern void MemoryManager_UpdateInitState(void* apCbuffer, unsigned int* apuiInitFence);    // MemoryManager::UpdateInitState
-
 // ConsoleLog singleton.
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // Per-thread switch that mirrors script output to the console.
 extern __declspec(thread) char Script_m_bSystemOutput;
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // BSTArray<TESQuestStage*, BSTArrayHeapAllocator>  // src: PDB 1.10.155
 template <class T, class Allocator>
@@ -6939,9 +6925,7 @@ struct BSStringT
         char* pText = pString;
         if (pText != nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pText, false);
+            MemoryManager::Instance().Deallocate(pText, false);
         }
     }
 };

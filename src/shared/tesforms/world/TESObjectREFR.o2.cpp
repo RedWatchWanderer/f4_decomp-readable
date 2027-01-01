@@ -1849,21 +1849,13 @@ unsigned int TESObjectREFR_lambda_cbf364f3_operator_call(const DetachCaptures* a
 
 // @f4 0x140415da0  shared/tesforms/world/TESObjectREFR.cpp:7502
 namespace ns_TESObjectREFR_lambda_4a6cf03d_operator_call {
-struct MemoryManager;
 struct SceneNode;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 SceneNode* BSXFlags_ctor_int(void* storage, uint32_t type);
 
 SceneNode* TESObjectREFR_lambda_4a6cf03d_operator_call()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x20, 0, false);
     if (storage)
         return BSXFlags_ctor_int(storage, 2);
     return 0;
@@ -1873,19 +1865,12 @@ SceneNode* TESObjectREFR_lambda_4a6cf03d_operator_call()
 // @f4 0x140415e00  shared/tesforms/world/TESObjectREFR.cpp:7504
 namespace ns_TESObjectREFR_lambda_4a6cf03d_helper_func_cdecl {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSXFlags_ctor_int(void* object, uint32_t kind);
 
 // Allocates a 0x20-byte object from the memory manager and constructs it with kind 2.
 void* TESObjectREFR_lambda_4a6cf03d_helper_func_cdecl()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+	void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
 	if (memory)
 		return BSXFlags_ctor_int(memory, 2);
 	return NULL;
@@ -5849,48 +5834,30 @@ uint32_t TESObjectREFR_lambda_d1d17f16_operator_call(InventoryVisitor* visitor, 
 
 // @f4 0x140418e80  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectREFR_lambda_be24b7a4_operator_call {
-struct MemoryManager;
 struct BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BSXFlags* BSXFlags_ctor(void* storage);
 
 BSXFlags* TESObjectREFR_lambda_be24b7a4_operator_call()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x20, 0, false);
     return storage ? BSXFlags_ctor(storage) : 0;
 }
 }   // namespace ns_TESObjectREFR_lambda_be24b7a4_operator_call
 
 // @f4 0x140418ee0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectREFR_lambda_be24b7a4_helper_func_cdecl {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* TESObjectREFR_lambda_be24b7a4_helper_func_cdecl()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -9912,26 +9879,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_CountInventoryFunctor(void* arFu
 
 // @f4 0x14041caa0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindFormIDFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -10205,26 +10153,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_TESObjectREFR_FindLeveledItemObj
 
 // @f4 0x14041ccb0  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindOutfitFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -10334,26 +10263,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_FindOutfitFunctor(void* arFuncto
 
 // @f4 0x14041cd90  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindRefFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -10470,26 +10380,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_TESObjectREFR_FindRefFunctor(voi
 
 // @f4 0x14041ce80  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindTextDataFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -11316,26 +11207,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_HasQuestObjectFunctor(void* arFu
 
 // @f4 0x14041d660  bscore/BSTArray.h:688
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_InitWornFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -17363,26 +17235,7 @@ int BGSInventoryItem_ForEachStack_lambda_2deb3095(BGSInventoryItem const* self, 
 
 // @f4 0x1404214a0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_7f190115 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -17469,26 +17322,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 
 // @f4 0x1404216e0  shared/misc/BGSInventoryItem.h:265
 namespace ns_BGSInventoryItem_ForEachStack_lambda_e49b2a42 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -17608,26 +17442,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 
 // @f4 0x140421870  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_CountInventoryFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -18332,11 +18147,6 @@ bool SegmentedPointerArray_Contains(BSTObjectArena_NiPointer_NiAVObject_BSTObjec
 // @f4 0x1404226e0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
 #endif
@@ -18356,10 +18166,7 @@ void BSTScatterTableBase_KillTable_TESObjectREFR(unsigned char* table, void (*aF
         }
         if (abFreeMemory) {
             unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -18374,12 +18181,6 @@ void BSTScatterTableBase_KillTable_TESObjectREFR(unsigned char* table, void (*aF
 
 // @f4 0x1404227a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry {
-void MemoryManager_Deallocate(void*,void*,bool);
-void MemoryManager_UpdateInitState(void*,int*);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 struct RefrLoopingSoundEntry {
     long uiRefCount;
 };
@@ -18420,11 +18221,7 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
                 {
                     if (_InterlockedDecrement(&shared->uiRefCount) == 0)
                     {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, false);
+                        MemoryManager::Instance().Deallocate(shared, false);
                     }
                 }
             }
@@ -18433,11 +18230,7 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
         if (abFreeMemory)
         {
             BSTScatterTableEntry* released = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, false);
+            MemoryManager::Instance().Deallocate(released, false);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -18609,13 +18402,6 @@ bool BSTScatterTableKernel_SetAt_ushort_bool_NoOpPreviousValueFunctor(Table* apT
 
 // @f4 0x140422bd0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
-
-}
-
 struct BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry {
     RefObj* pPtr;
 
@@ -18628,10 +18414,7 @@ struct BSTSmartPointer_RefrAudioUtils_RefrLoopingSoundEntry {
             }
             pPtr = p;
             if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         return *this;
@@ -22422,14 +22205,6 @@ bhkPickData::bhkPickData(CFilter aiFilter, const NiPoint3& arStart, const NiPoin
 
 // @f4 0x140426240  shared/misc/handletypes.h:126
 namespace ns_HandleDetail_AsKeyStorage_dtor_RefrAudioUtils {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Shared heap block whose first field is its reference count.
 struct RefrLoopingSoundEntry
 {
@@ -22451,9 +22226,7 @@ void HandleDetail_AsKeyStorage::HandleDetail_AsKeyStorage_dtor_RefrAudioUtils()
     RefrLoopingSoundEntry* shared = Value;
     if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, false);
+        MemoryManager::Instance().Deallocate(shared, false);
     }
 }
 }   // namespace ns_HandleDetail_AsKeyStorage_dtor_RefrAudioUtils

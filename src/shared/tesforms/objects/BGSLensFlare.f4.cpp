@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
 #include "types/TESTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1402ef830  shared/tesforms/objects/BGSLensFlare.cpp:97
 namespace ns_BGSLensFlare_Load {
@@ -153,16 +154,9 @@ public:
     static void* GlobalAllocate(size_t auiSize);
 };
 
-// The memory manager and its init state.  src: f4decomp_symbols.json
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 namespace BGSMod {

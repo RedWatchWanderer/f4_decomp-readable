@@ -616,15 +616,9 @@ namespace ns_BGSWaterCollisionManager_AutoWater_ctor {
 
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;       // thread is inside a physics step
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
-
 static inline void* AllocateFromManager(unsigned __int64 size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class bhkWorld;
@@ -1176,22 +1170,8 @@ struct RefInWater {
     static void operator delete(void* data);
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    static MemoryManager* Get() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-};
-
 inline void RefInWater::operator delete(void* data) {
-    MemoryManager::Get()->Deallocate(data, false);
+    MemoryManager::Instance().Deallocate(data, false);
 }
 
 struct BSPointerHandleSmartPointer {

@@ -442,7 +442,6 @@ struct ExtraDataList
     int uiRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BSTEventSink_BSAnimationGraphEvent_vftable[];
@@ -457,7 +456,6 @@ extern unsigned char TESObjectREFR_vftable_BGSInventoryListEvent[];
 extern unsigned char TESObjectREFR_vftable_IAnimationGraphManagerHolder[];
 extern unsigned char TESObjectREFR_vftable_IKeywordFormBase[];
 extern unsigned char TESObjectREFR_vftable_ActorValueOwner[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ExtraDataList_dtor(void*);
 void* IKeywordFormBase_dtor(void*);
 void TESForm_dtor(void*);
@@ -467,8 +465,6 @@ void* BSTEventSource_ActorValueEvents_ActorValueChangedEvent_dtor(void*);
 void* TESObjectREFR_Events_SendFormDeleteEvent(uint32_t);
 void* TESObjectREFR_CleanUpNewSpecialRef(void*);
 void* IAnimationGraphManagerHolder_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void TESObjectREFR_dtor(TESObjectREFR* apThis)
 {
@@ -496,11 +492,7 @@ void TESObjectREFR_dtor(TESObjectREFR* apThis)
         if (_InterlockedDecrement((long*)&value9->uiRefCount) == 0)
         {
             ExtraDataList_dtor(value9);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value9, 0);
+            MemoryManager::Instance().Deallocate(value9, false);
         }
     }
     BSTEventSource_ActorValueEvents_ActorValueChangedEvent_dtor(&apThis->m60);
@@ -9224,15 +9216,11 @@ struct DisableFunctor { void* vptr; DisableLambda* lambda; };
 
 extern "C" {
     unsigned int BSInputEnableLayer_DecRef(void* p);
-    void MemoryManager_UpdateInitState(void* a, unsigned int* b);
-    void MemoryManager_Deallocate(void* cbuf, void* p, bool clear);
     void ExtraDataList_GetInputEnableLayer(ExtraDataList* self, void* out);
     void ExtraDataList_SetInputEnableLayer(ExtraDataList* self, void const* in);
     bool BSInputEnableManager_AllocateNewLayerImpl(BSInputEnableManager* self, void* out, void const* fn);
     void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, unsigned int, unsigned int, bool, int);
     extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     extern char BSInputEnableManager_DebugNameFunctor_lambda_9011be17_vftable[];
 }
 
@@ -9243,9 +9231,7 @@ public:
     ~BSTSmartPointer_BSInputEnableLayer() throw() {
         BSInputEnableLayer* p = pPtr;
         if (p && BSInputEnableLayer_DecRef(p) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     operator bool() const throw() { return pPtr != 0; }
@@ -11818,19 +11804,13 @@ namespace ns_TESObjectREFR_AddReferenceItem {
 class ExtraDataList;
 struct ContainerComponent;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;  // 2 once the memory manager is initialised
 extern uint32_t BSUntypedPointerHandle_21_5_hNull; // the invalid reference handle
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void* AllocateDefaultAlignedBytes(size_t size);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Reference-counted extra data attached to a reference or an inventory stack.
@@ -12056,11 +12036,6 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
 // @f4 0x1403f9750  shared/tesforms/world/TESObjectREFR.cpp:11638
 namespace ns_TESObjectREFR_AddBoundObjectItem {
 class TESBoundObject;
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock) throw();
 
 // A reference-counted object with the count first (BSIntrusiveRefCounted) and a non-virtual destructor.
 // src: reasoned name
@@ -12071,9 +12046,7 @@ struct ExtraDataList {
 
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 
     volatile long uiRefCount;
@@ -12414,22 +12387,13 @@ void TESObjectREFR_AddWornOutfitImpl()
 
 // @f4 0x1403faf70  shared/tesforms/world/TESObjectREFR.cpp:11526
 namespace ns_TESObjectREFR_AddWornItem {
-struct MemoryManager;
 struct BoundObject;
 struct InventoryList;
 struct ContainerComponent;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Reference-counted extra data attached to an inventory stack.
@@ -21642,13 +21606,9 @@ void TESObjectREFR_RemoveWeapon()
 // @f4 0x14040a370  shared/tesforms/world/TESObjectREFR.cpp:1237
 namespace ns_TESObjectREFR_CreateInventoryList {
 class TESContainer;
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSUntypedPointerHandle_21_5_hNull;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void*, void*);
 void* BGSInventoryList_ctor(void*, void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void BSTEventSource_BGSInventoryListEvent_Event_RegisterSink(void*, void*);
 
 struct TESObjectREFR;
@@ -21664,11 +21624,7 @@ struct TESObjectREFR
 
 void TESObjectREFR_CreateInventoryList(TESObjectREFR* apArg1, void* apContainer)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x80, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(0x80, 0, false);
     void* value7;
     if (result != 0)
     {
@@ -21749,22 +21705,15 @@ struct TESObjectREFR
     void DestroyInventoryList();
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSTEventSource_BGSInventoryListEvent_Event_UnregisterSink(InventoryEventSource* inventoryEventSource, InventoryEventSink* sink);
 void BGSInventoryList_dtor(InventoryEventSource* inventoryEventSource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void DestroyInventoryEventSource(InventoryEventSource* inventoryEventSource)
 {
     if (inventoryEventSource)
     {
         BGSInventoryList_dtor(inventoryEventSource);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, inventoryEventSource, false);
+        MemoryManager::Instance().Deallocate(inventoryEventSource, false);
     }
 }
 
@@ -26453,12 +26402,8 @@ struct LOADED_REF_DATA
 };
 
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* ExtraDataList_GetSayToExtra(uint8_t*);
 void BSModelDB_HandleListHead_Clear(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void TESObjectREFR_FreeLoadedData(uint8_t* self)
 {
@@ -26474,10 +26419,7 @@ void TESObjectREFR_FreeLoadedData(uint8_t* self)
             ((NiRefObject *)t1)->DecRefCount();
         }
         BSModelDB_HandleListHead_Clear((uint8_t*)t0);
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
         *(uint64_t *)&((fields::TESObjectREFR *)self)->pLoadedData = (uint64_t)0;
         v0 = t0;
     } else {

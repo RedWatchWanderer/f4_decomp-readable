@@ -456,10 +456,6 @@ ConcreteFormFactory<BGSReferenceGroup, 140>::~ConcreteFormFactory()
 // @f4 0x14038e5e0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -481,10 +477,7 @@ ConcreteFormFactory<BGSReferenceGroup, 140>* ConcreteFormFactory_BGSReferenceGro
 {
     object->ConcreteFormFactory<BGSReferenceGroup, 140>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -494,10 +487,6 @@ ConcreteFormFactory<BGSReferenceGroup, 140>* ConcreteFormFactory_BGSReferenceGro
 // @f4 0x14038e650
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSReferenceGroup {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -519,10 +508,7 @@ ConcreteFormFactory<BGSReferenceGroup, 140>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSReferenceGroup, 140>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -531,13 +517,6 @@ ConcreteFormFactory<BGSReferenceGroup, 140>* ConcreteObjectFormFactory_scalar_de
 
 // @f4 0x14038e6c0
 namespace ns_BGSReferenceGroup_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -554,9 +533,7 @@ void* BGSReferenceGroup::BGSReferenceGroup_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSReferenceGroup::~BGSReferenceGroup();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -564,11 +541,7 @@ void* BGSReferenceGroup::BGSReferenceGroup_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x14038e720  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_Create {
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern const void* const BGSReferenceGroup_vftable;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 class TESFileArray;
 struct BGSReferenceGroup
@@ -587,9 +560,7 @@ void TESForm_ctor(BGSReferenceGroup* a_form);
 
 BGSReferenceGroup* ConcreteFormFactory_BGSReferenceGroup_140_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BGSReferenceGroup* form = static_cast<BGSReferenceGroup*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(BGSReferenceGroup), 0, false));
+	BGSReferenceGroup* form = static_cast<BGSReferenceGroup*>(MemoryManager::Instance().Allocate(sizeof(BGSReferenceGroup), 0, false));
 	if (form)
 	{
 		TESForm_ctor(form);

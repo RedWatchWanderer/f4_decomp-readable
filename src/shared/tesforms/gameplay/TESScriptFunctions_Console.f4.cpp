@@ -1422,24 +1422,13 @@ public:
 extern TES *tes;
 extern TESWorldSpace *TES_GetWorldSpace(const TES *);
 
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-static ScrapHeap *currentHeap() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-}
 struct ScrapString {
   char *data;
   ScrapString() {
-    data = static_cast<char *>(currentHeap()->Allocate(512, 8));
+    data = static_cast<char *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(512, 8));
     data[0] = 0;
   }
-  void release() { currentHeap()->Deallocate(data); }
+  void release() { MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(data); }
 };
 
 struct BSSystemFile {
@@ -3059,10 +3048,6 @@ namespace ns_TESScriptFunctions_Console_lambda_37053430_operator_call {
 // inventory stack of the source to the target reference and, when the stack was equipped and there is an actor,
 // equips the item on the actor under the next stack id. Its real name is a compiler-generated lambda name.
 
-extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager::uiinitFence
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton storage (cbuffer)
-void MemoryManager_UpdateInitState(MemoryManager* apBuffer, unsigned int* apFence);   // MemoryManager::UpdateInitState
-
 // src: PC_PDB_2019 (ExtraDataList; BSIntrusiveRefCounted count at +00)
 class ExtraDataList {
 public:
@@ -3070,9 +3055,7 @@ public:
 
     static void operator delete(void* apMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 
     volatile long uiRefCount;   // 00

@@ -522,10 +522,6 @@ ConcreteFormFactory<BGSReferenceEffect, 60>::ConcreteFormFactory(const char* nam
 // @f4 0x14038de20
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -547,10 +543,7 @@ ConcreteFormFactory<BGSReferenceEffect, 60>* ConcreteFormFactory_BGSReferenceEff
 {
     object->ConcreteFormFactory<BGSReferenceEffect, 60>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -560,10 +553,6 @@ ConcreteFormFactory<BGSReferenceEffect, 60>* ConcreteFormFactory_BGSReferenceEff
 // @f4 0x14038de90
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSReferenceEffect {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -585,10 +574,7 @@ ConcreteFormFactory<BGSReferenceEffect, 60>* ConcreteObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<BGSReferenceEffect, 60>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -597,13 +583,6 @@ ConcreteFormFactory<BGSReferenceEffect, 60>* ConcreteObjectFormFactory_scalar_de
 
 // @f4 0x14038df00
 namespace ns_BGSReferenceEffect_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -620,9 +599,7 @@ void* BGSReferenceEffect::BGSReferenceEffect_scalar_deleting_dtor(unsigned int f
 {
 	this->BGSReferenceEffect::~BGSReferenceEffect();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -665,11 +642,6 @@ void BGSReferenceEffect::ClearData()
 
 // @f4 0x14038df70  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSReferenceEffect_60_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
@@ -717,9 +689,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x14038df70
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Form), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
     return new (storage) Form;
 }
 

@@ -468,10 +468,6 @@ BGSTextureSet* TESForm_DefaultFormIDResolver_BGSTextureSet_operator_call(Context
 // @f4 0x1402e72e0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -493,10 +489,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteFormFactory_BGSBendableSplin
 {
     object->ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -506,10 +499,6 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteFormFactory_BGSBendableSplin
 // @f4 0x1402e7350
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSBendableSpline {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -531,10 +520,7 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteObjectFormFactory_scalar_del
 {
     object->ConcreteFormFactory<BGSBendableSpline, 53>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -543,13 +529,6 @@ ConcreteFormFactory<BGSBendableSpline, 53>* ConcreteObjectFormFactory_scalar_del
 
 // @f4 0x1402e73c0
 namespace ns_BGSBendableSpline_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESBoundObject_dtor(void* object);
 
@@ -566,9 +545,7 @@ void* BGSBendableSpline::BGSBendableSpline_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSBendableSpline::~BGSBendableSpline();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -576,14 +553,9 @@ void* BGSBendableSpline::BGSBendableSpline_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x1402e7420  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSBendableSpline_53_Create {
-class MemoryManager;
 class BGSBendableSpline;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSBendableSpline* BGSBendableSpline_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -599,12 +571,9 @@ public:
 BGSBendableSpline* ConcreteFormFactory<BGSBendableSpline, static_cast<ENUM_FORM_ID>(53)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x90;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSBendableSpline_ctor(storage);
     }

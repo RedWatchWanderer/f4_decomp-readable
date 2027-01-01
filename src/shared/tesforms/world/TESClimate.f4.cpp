@@ -110,16 +110,6 @@ TESClimate::TESClimate()
 
 // @f4 0x140398c40  shared/tesforms/world/TESClimate.cpp:193
 namespace ns_TESClimate_MakeDefault {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-
-static inline MemoryManager &GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESForm;
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -151,16 +141,16 @@ struct WeatherEntry {
     TESWeather *pWeather;
     unsigned uiChance;
     TESGlobal *pChanceVar;
-    void *operator new(size_t size) throw() { return GetMemoryManager().Allocate(size, 0, false); }
-    void operator delete(void *ptr) { GetMemoryManager().Deallocate(ptr, false); }
+    void *operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
+    void operator delete(void *ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
     WeatherEntry() : pWeather(0), uiChance(0), pChanceVar(0) {}
 };
 typedef BSSimpleList<WeatherEntry *> WeatherList;
 extern void BSSimpleList_WeatherEntry_RemoveAll(WeatherList *, void *, void *);
 struct WeatherNode : WeatherList {
     ~WeatherNode() { BSSimpleList_WeatherEntry_RemoveAll(this, 0, 0); }
-    void operator delete(void *p) { GetMemoryManager().Deallocate(p, false); }
-    void *operator new(size_t size) throw() { return GetMemoryManager().Allocate(size, 0, false); }
+    void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
+    void *operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
     explicit WeatherNode(WeatherEntry *entry) {
         m_item = entry;
         m_pkNext = 0;

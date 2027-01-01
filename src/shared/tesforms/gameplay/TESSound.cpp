@@ -1022,11 +1022,6 @@ ConcreteFormFactory<TESSound, 18>::~ConcreteFormFactory()
 
 // @f4 0x14055a440
 namespace ns_ConcreteObjectFormFactory_TESSound_18_23_8_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESSound (form type 0x12).
 struct TESSoundFormFactory {
     const void* vtable;
@@ -1043,9 +1038,7 @@ TESSoundFormFactory* ConcreteObjectFormFactory_TESSound_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x12);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1053,13 +1046,6 @@ TESSoundFormFactory* ConcreteObjectFormFactory_TESSound_ScalarDeletingDestructor
 
 // @f4 0x14055a4b0
 namespace ns_TESSound_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESBoundAnimObject_dtor(void* object);
 
@@ -1076,9 +1062,7 @@ void* TESSound::TESSound_scalar_deleting_dtor(unsigned int flags)
 {
 	this->TESSound::~TESSound();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1099,19 +1083,12 @@ struct Result1
 	unsigned char u78;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESSound_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESBoundAnimObject_ctor(Result1*);
 
 Result1* ConcreteFormFactory_TESSound_18_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x80, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x80, 0, false));
 	if (r1)
 	{
 	TESBoundAnimObject_ctor(r1);

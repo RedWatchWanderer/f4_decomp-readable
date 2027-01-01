@@ -82,6 +82,7 @@
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 #include "enums/COMMAND_TYPE.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x1403eebb0  shared/tesforms/world/TESObjectREFR.cpp:14376
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
@@ -3263,18 +3264,12 @@ public:
   NiRow center;
   NiPoint3 halfExtents;
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool) throw();
 class BSMultiBoundOBB : public BSMultiBoundAABB {
 public:
   NiMatrix3 rotation;
   BSMultiBoundOBB() throw();
   static __forceinline void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   static void operator delete(void *) throw();
 };

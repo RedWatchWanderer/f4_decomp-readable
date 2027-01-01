@@ -10,6 +10,7 @@
 #include "enums/TESGrass_GRASS_WATER_STATE.h"
 #include "layout/TESGrass.h"
 #include "layout/TESGrass_GRASS_DATA.h"
+#include "MemoryManager.h"
 
 // @f4 0x14031a7b0  shared/tesforms/objects/TESGrass.cpp:37
 namespace ns_TESGrass_ctor {
@@ -683,10 +684,6 @@ template void InstantiateVtable<TESGrass>();
 // @f4 0x14031ae20
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESGrass_39_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -708,10 +705,7 @@ ConcreteFormFactory<TESGrass, 39>* ConcreteFormFactory_TESGrass_39_scalar_deleti
 {
     object->ConcreteFormFactory<TESGrass, 39>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -721,10 +715,6 @@ ConcreteFormFactory<TESGrass, 39>* ConcreteFormFactory_TESGrass_39_scalar_deleti
 // @f4 0x14031ae90
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -746,10 +736,7 @@ ConcreteFormFactory<TESGrass, 39>* ConcreteObjectFormFactory_TESGrass_39_9_3_sca
 {
     object->ConcreteFormFactory<TESGrass, 39>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -758,11 +745,6 @@ ConcreteFormFactory<TESGrass, 39>* ConcreteObjectFormFactory_TESGrass_39_9_3_sca
 
 // @f4 0x14031af00
 namespace ns_TESGrass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // TESGrass (src: RTTI)
 struct TESGrass {
     const void* const* vtable;
@@ -785,23 +767,16 @@ TESGrass* TESGrass_ScalarDeletingDestructor(TESGrass* object, uint32_t flags)
     TESModel_dtor(&object->vtableTESModel);
     TESBoundObject_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_TESGrass_scalar_deleting_dtor
 
 // @f4 0x14031af80  shared/formcomponents/TESForm.h:210
-class MemoryManager;
 class TESGrass;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESGrass* TESGrass_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -818,12 +793,9 @@ public:
 TESGrass* ConcreteFormFactory<TESGrass, static_cast<ENUM_FORM_ID>(39)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xb8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESGrass_ctor(storage);
     }

@@ -18,6 +18,7 @@
 #include "types/TESLeveledList.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x14031e180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLevSpell_lambda_3917b636_operator_call {
@@ -198,9 +199,7 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
 
                     if (pResult == nullptr)
                     {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        void* pMemory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10, 0, false);
+                        void* pMemory = MemoryManager::Instance().Allocate(0x10, 0, false);
                         if (pMemory != nullptr)
                         {
                             pResult = (BSSimpleList<SpellItem*>*)pMemory;
@@ -296,9 +295,7 @@ BSSimpleList<SpellItem*>* TESLevSpell::GetLeveledSpells(MagicSystem::School aeSc
             SpellItem* pSpell = dynamic_cast<SpellItem*>(pCurrentForm);
             if (pSpell != nullptr)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* pMemory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10, 0, false);
+                void* pMemory = MemoryManager::Instance().Allocate(0x10, 0, false);
                 if (pMemory != nullptr)
                 {
                     pResult = (BSSimpleList<SpellItem*>*)pMemory;
@@ -835,11 +832,6 @@ ConcreteFormFactory<TESLevSpell, 85>::ConcreteFormFactory(const char* name)
 
 // @f4 0x14031f430  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_SpellItem_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_SpellItem_dtor(ListNode* list)
 {
@@ -849,9 +841,7 @@ void BSSimpleList_SpellItem_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_SpellItem_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -886,13 +876,7 @@ ConcreteFormFactory<TESLevSpell, 85>::~ConcreteFormFactory()
 
 // @f4 0x14031f540
 namespace ns_BSSimpleList_SpellItem_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSSimpleList_SpellItem_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSSimpleList_SpellItem_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -900,9 +884,7 @@ void* BSSimpleList_SpellItem_scalar_deleting_dtor(void* object, uint32_t flags)
     BSSimpleList_SpellItem_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -911,10 +893,6 @@ void* BSSimpleList_SpellItem_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x14031f5a0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESLevSpell_85_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -936,10 +914,7 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteFormFactory_TESLevSpell_85_scalar_
 {
     object->ConcreteFormFactory<TESLevSpell, 85>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -949,10 +924,6 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteFormFactory_TESLevSpell_85_scalar_
 // @f4 0x14031f610
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESLevSpell_85_27_2_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -974,10 +945,7 @@ ConcreteFormFactory<TESLevSpell, 85>* ConcreteObjectFormFactory_TESLevSpell_85_2
 {
     object->ConcreteFormFactory<TESLevSpell, 85>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1004,22 +972,13 @@ extern "C" void* TESLevSpell_scalar_deleting_dtor(void* self, uint32_t flags)
     TESLeveledList_dtor(p + 0x68);
     TESBoundObject_dtor(p);
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
     return p;
 }
 
 // @f4 0x14031f710  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_SpellItem_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_SpellItem_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -1036,10 +995,7 @@ void BSSimpleList_SpellItem_AddHead(ValueChainNode* head, void** item, ValueChai
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -1050,14 +1006,10 @@ void BSSimpleList_SpellItem_AddHead(ValueChainNode* head, void** item, ValueChai
 
 // @f4 0x14031f7b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLevSpell_85_Create {
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
 void TESBoundObject_ctor(void* form) throw();
 void TESLeveledList_ctor(void* member) throw();
 void TESForm_SetInitialized(void* form, bool flag) throw();
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char TESLevSpell_vftable_TESLeveledList;
 
 class __declspec(novtable) TESLevSpellBase {
@@ -1095,10 +1047,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void Slot0();

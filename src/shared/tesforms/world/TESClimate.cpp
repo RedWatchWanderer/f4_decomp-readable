@@ -516,12 +516,8 @@ ConcreteFormFactory<TESClimate, 58>::~ConcreteFormFactory()
 // @f4 0x1403991b0
 namespace ns_BSSimpleList_WeatherEntry_scalar_deleting_dtor {
 // Manager object and its lock/state field shared with the allocator used below.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_WeatherEntry_RemoveAll(void* object, void* context, void* callback);
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Releases an object: clears it, then, when the release flag is set, returns the
 // memory to the shared manager allocator and surfaces the object pointer.
@@ -529,9 +525,7 @@ void* BSSimpleList_WeatherEntry_scalar_deleting_dtor(void* object, int flags)
 {
     BSSimpleList_WeatherEntry_RemoveAll(object, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -540,10 +534,6 @@ void* BSSimpleList_WeatherEntry_scalar_deleting_dtor(void* object, int flags)
 // @f4 0x140399210
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESClimate_58_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -565,10 +555,7 @@ ConcreteFormFactory<TESClimate, 58>* ConcreteFormFactory_TESClimate_58_scalar_de
 {
     object->ConcreteFormFactory<TESClimate, 58>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -580,10 +567,6 @@ namespace ns_ConcreteObjectFormFactory_TESClimate_58_56_7_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESClimate_58_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESClimate; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESClimate(void* object, uint32_t flags) {
@@ -591,10 +574,7 @@ void* DeleteConcreteObjectFormFactoryOfTESClimate(void* object, uint32_t flags) 
     IFormFactory_UnregisterFormFactory(58);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -603,25 +583,15 @@ void* DeleteConcreteObjectFormFactoryOfTESClimate(void* object, uint32_t flags) 
 // @f4 0x1403992f0
 namespace ns_TESClimate_scalar_deleting_dtor {
 struct TESClimate;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void TESClimate_dtor(TESClimate* climate);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 TESClimate* TESClimate_scalar_deleting_dtor(TESClimate* climate, uint32_t deleteFlags)
 {
     TESClimate_dtor(climate);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, climate, false);
+        MemoryManager::Instance().Deallocate(climate, false);
     }
     return climate;
 }
@@ -629,12 +599,6 @@ TESClimate* TESClimate_scalar_deleting_dtor(TESClimate* climate, uint32_t delete
 
 // @f4 0x140399350  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_WeatherEntry_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -651,10 +615,7 @@ void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** item, ValueC
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -665,14 +626,9 @@ void BSSimpleList_WeatherEntry_AddHead(ValueChainNode* head, void** item, ValueC
 
 // @f4 0x1403993f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESClimate_58_Create {
-class MemoryManager;
 class TESClimate;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESClimate* TESClimate_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -689,12 +645,9 @@ public:
 TESClimate* ConcreteFormFactory<TESClimate, static_cast<ENUM_FORM_ID>(58)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x88;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESClimate_ctor(storage);
     }
@@ -790,19 +743,9 @@ struct ChainNode
     ChainNode* next;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t flags);
-
 inline void FreeNode(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 void BSSimpleList_WeatherEntry_RemoveAll(ChainNode* chain, NodeVisitor visitor, void* context);

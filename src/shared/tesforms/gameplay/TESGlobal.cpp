@@ -35,11 +35,7 @@ uint64_t * TESGlobal_ctor(uint64_t *self)
 namespace ns_TESGlobal_dtor {
 extern "C" void TESForm_ClearData(void* self);
 extern "C" void TESForm_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* TESGlobal_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct TESGlobal {
     void* vtable;
@@ -55,10 +51,7 @@ extern "C" void TESGlobal_dtor(TESGlobal* self)
     TESForm_ClearData(self);
     void* ptr = self->cFormEditorID_pString;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
         self->cFormEditorID_pString = nullptr;
     }
     TESForm_dtor(self);
@@ -286,24 +279,9 @@ bool TESGlobal::Load(TESFile* apFile)
 
 // @f4 0x1404df220  shared/tesforms/gameplay/TESGlobal.cpp:84
 namespace ns_TESGlobal_GetTextForParsedSubTag {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager &GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-  void Deallocate(void *apMem, bool abAlignmentRequired) throw();
-
-protected:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-};
-
 class DynamicMemoryManagementPol {
 public:
-  static void Deallocate(void *apMem) { MemoryManager::GetSingleton().Deallocate(apMem, false); }
+  static void Deallocate(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 template <class CharT, int N, class Pol> class BSStringT {
 public:
@@ -426,11 +404,6 @@ ConcreteFormFactory<TESGlobal, 11>::~ConcreteFormFactory()
 
 // @f4 0x1404df480
 namespace ns_ConcreteFormFactory_TESGlobal_11_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESGlobal (form type 0xb).
 struct TESGlobalFormFactory {
     const void* vtable;
@@ -447,9 +420,7 @@ TESGlobalFormFactory* TESGlobalFormFactory_DeletingDestructor(TESGlobalFormFacto
     IFormFactory_UnregisterFormFactory(0xb);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -459,10 +430,6 @@ TESGlobalFormFactory* TESGlobalFormFactory_DeletingDestructor(TESGlobalFormFacto
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESGlobal_11_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESGlobal; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESGlobal(void* object, uint32_t flags) {
@@ -470,23 +437,14 @@ void* DeleteConcreteObjectFormFactoryOfTESGlobal(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(11);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1404df560
 namespace ns_TESGlobal_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESGlobal_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESGlobal_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -494,9 +452,7 @@ void* TESGlobal_scalar_deleting_dtor(void* object, uint32_t flags)
     TESGlobal_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -504,11 +460,6 @@ void* TESGlobal_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1404df5c0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESGlobal_11_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
@@ -558,9 +509,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1404df5c0
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Form), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
     return new (storage) Form;
 }
 

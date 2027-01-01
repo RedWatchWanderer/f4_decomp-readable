@@ -1291,23 +1291,7 @@ public:
                            Script*, ScriptLocals*, float&, unsigned int&);
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 // src: PC_PDB_2019 0x141b0f2e0
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 extern void* AllocateDefaultAlignedBytes(size_t size);
 
@@ -1341,7 +1325,7 @@ public:
         T* target = pPtr;
         if (target && _InterlockedDecrement(&target->refCount) == 0) {
             target->~T();
-            MemoryManager::GetSingleton()->Deallocate(target, false);
+            MemoryManager::Instance().Deallocate(target, false);
         }
     }
 
@@ -12487,10 +12471,6 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    ...);
 
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // the process lists, which play effect shaders and art on references
 
 // A terrain effect as used here: slot 0 is its scalar deleting destructor, slot 58 (vtable offset 0x1D0) sets it up
@@ -12558,7 +12538,6 @@ public:
     virtual bool Initialize(const char* modelName, void* target, void* unk);  // 58
 };
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // allocates from the heap
 BSTerrainEffect* BSTerrainEffect_ctor(void* memory);                                    // constructs a terrain effect
 void* TESObjectREFR_GetHandle(TESObjectREFR* ref, void* out);                                        // the reference's target data
 void ProcessLists_AddTempEffect(ProcessLists* processLists, BSTerrainEffect* effect);         // starts a temporary effect
@@ -12576,10 +12555,7 @@ bool Cmd_PlayTerrainEffect_Execute(const SCRIPT_PARAMETER* apParameters, const c
                                       effectNameA);
     if (parsed) {
         if (apRefObject) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0xB8, 0, false);
             BSTerrainEffect* effect = memory ? BSTerrainEffect_ctor(memory) : NULL;
             void* target;
             if (effect->Initialize(effectNameA, TESObjectREFR_GetHandle(apRefObject, &target), NULL)) {
@@ -14155,13 +14131,10 @@ namespace ns_Script_ResetInputEnableLayer {
 struct ObjectReference;
 struct ScriptEventList;
 struct InputLayerManager;
-struct MemoryManager;
 
 
 extern InputLayerManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern Console* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
     uint32_t* offset, ObjectReference* subject, ObjectReference* owner, Script* script,
@@ -14170,8 +14143,6 @@ bool BSInputEnableManager_GetLayer(InputLayerManager* manager, int32_t id, BSInp
 void BSInputEnableManager_ResetLayer(InputLayerManager* manager, int32_t id);
 uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer* layer);
 void ConsoleLog_PrintLine(Console* console, const char* format, ...);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 bool Script_ResetInputEnableLayer(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ObjectReference* apContainer, Script* apScript,
@@ -14197,11 +14168,7 @@ bool Script_ResetInputEnableLayer(const ScriptParameter* apParameters, const uin
     BSInputEnableLayer* acquiredLayer = penableLayer;
     if (acquiredLayer && BSInputEnableLayer_DecRef(acquiredLayer) == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, acquiredLayer, false);
+        MemoryManager::Instance().Deallocate(acquiredLayer, false);
     }
     return true;
 }
@@ -15957,11 +15924,7 @@ namespace ns_Script_PrintAudioDeviceInfo {
 extern "C" void* BSAudioManager_QInstance();
 extern "C" void* BSAudioManager_QPlatformInstance();
 extern "C" void ConsoleLog_PrintLine(void* a, const char* b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSStringT_char_1 {
     void* pString;
@@ -16001,10 +15964,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
     ConsoleLog_PrintLine(rcx, rdx);
     void* rbx = details.pString;
     if (rbx != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        MemoryManager::Instance().Deallocate(rbx, false);
     }
     return true;
 }

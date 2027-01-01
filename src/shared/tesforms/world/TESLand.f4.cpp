@@ -50,26 +50,9 @@
 
 // @f4 0x14039ef40  shared/tesforms/world/TESLand.cpp:6090
 namespace ns_TESObjectLAND_OutputToFile {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const float real_c5000000;
 extern const float pXOffsetBLOCK[];
 extern const float pYOffsetBLOCK[];
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 
 template <class Char, int Capacity, class Policy>
 class BSStringT {
@@ -353,7 +336,7 @@ void TESObjectLAND::OutputToFile(const char* apLabel)
     }
     outFile.Close();
     if (buffer)
-        MemoryManager::GetSingleton()->Deallocate(buffer, false);
+        MemoryManager::Instance().Deallocate(buffer, false);
 }
 }   // namespace ns_TESObjectLAND_OutputToFile
 
@@ -1436,15 +1419,12 @@ struct LoadedLandData {
 };
 
 extern "C" {
-    void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* tlsIdx);
     LoadedLandData* __fastcall TESObjectLAND_LoadedLandData_ctor(void* mem);
 
     extern BSSpinLock LoadedLandDataCacheLock;
     extern LoadedLandData* pLoadedLandDataFreeHead;
     extern uint32_t uiCurrentOutstanding;
     extern uint32_t uiCurrentCacheSize;
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
 }
 
 // src: PC_PDB_2019 0x1403a7ad0
@@ -1463,10 +1443,7 @@ LoadedLandData* __fastcall LoadedLandData_Request() {
     }
     if (!res) {
         TLSAutoTag tag(0x69);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* mem = MemoryManager_Instance_cbuffer.Allocate(0x6578, 0, false);
+        void* mem = MemoryManager::Instance().Allocate(0x6578, 0, false);
         LoadedLandData* created = nullptr;
         if (mem) {
             created = TESObjectLAND_LoadedLandData_ctor(mem);

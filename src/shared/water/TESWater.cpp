@@ -816,26 +816,11 @@ TESWaterNormals::~TESWaterNormals() {
 
 // @f4 0x1407dd080  shared/water/TESWater.cpp:267
 namespace ns_TESWaterSystem_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager &GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-  void Deallocate(void *mem, bool alignmentRequired) throw();
-
-protected:
-  static void UpdateInitState(char *storage, unsigned *state) throw();
-};
-
 class BSFixedString {
 public:
   ~BSFixedString() throw();
   static void operator delete(void *mem) {
-    MemoryManager::GetSingleton().Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
   }
   const char *pData;
 };
@@ -2763,15 +2748,6 @@ void TESWaterSystem::ResetAllStencilBits()
 
 // @f4 0x1407e0b70  shared/water/TESWater.cpp:2099
 namespace ns_TESWaterSystem_CreateDisplacementGeometry {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer,
-                          unsigned *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned auiAlignment,
-                           bool abAlignmentRequired) throw();
-
-
 class NiCloningProcess;
 class NiObject : public NiRefObject {};
 extern NiObject *NiObject_Clone_NiCloningProcess(NiObject *self, NiCloningProcess &kCloning) throw();
@@ -2796,9 +2772,7 @@ public:
   char waterData[0xc0 - 0x78];
   BSWaterShaderProperty() throw();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 
@@ -5604,15 +5578,6 @@ public:
 	long m_uiRefCount;  // 08
 };
 
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct NiPointer_TESWaterDisplacement
 {
 	NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement_scalar_deleting_dtor(uint32_t a_flags);
@@ -5626,9 +5591,7 @@ NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement::NiPointer_TESWat
 	if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
 		held->DeleteThis();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5636,13 +5599,6 @@ NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement::NiPointer_TESWat
 
 // @f4 0x1407e4460
 namespace ns_NiPointer_TESWaterNormals_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct TESWaterNormals {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5663,9 +5619,7 @@ NiPointer_TESWaterNormals* NiPointer_TESWaterNormals_scalar_deleting_dtor(NiPoin
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -5674,13 +5628,6 @@ NiPointer_TESWaterNormals* NiPointer_TESWaterNormals_scalar_deleting_dtor(NiPoin
 
 // @f4 0x1407e44d0
 namespace ns_NiPointer_TESWaterObject_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct TESWaterObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5701,9 +5648,7 @@ NiPointer_TESWaterObject* NiPointer_TESWaterObject_scalar_deleting_dtor(NiPointe
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -5712,13 +5657,6 @@ NiPointer_TESWaterObject* NiPointer_TESWaterObject_scalar_deleting_dtor(NiPointe
 
 // @f4 0x1407e4540
 namespace ns_NiPointer_TESWaterReflections_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct TESWaterReflections {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5739,9 +5677,7 @@ NiPointer_TESWaterReflections* NiPointer_TESWaterReflections_scalar_deleting_dto
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -5765,15 +5701,6 @@ class BSPointerHandle;  // src: RTTI
 template <class T>
 class NiTPointerAllocator;  // src: RTTI
 
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void NiFree_NiMemoryDefines(void* a_memory);  // NiFree
 
 template <class Allocator, class Key, class Value>
@@ -5790,9 +5717,7 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
+		MemoryManager::Instance().Deallocate(a_memory, false);
 	}
 
 	void NiTMapBase_RemoveAll_Actor();  // RemoveAll
@@ -5820,13 +5745,9 @@ struct NiTPointerMap
     void* m_ppkHashTable; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTMapBase_vftable_Actor[];
 extern unsigned char NiTPointerMap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* NiTMapBase_RemoveAll_Actor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 
 void* NiTPointerMap_scalar_deleting_dtor(NiTPointerMap* apArg1, int apArg2)
@@ -5838,11 +5759,7 @@ void* NiTPointerMap_scalar_deleting_dtor(NiTPointerMap* apArg1, int apArg2)
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5850,13 +5767,7 @@ void* NiTPointerMap_scalar_deleting_dtor(NiTPointerMap* apArg1, int apArg2)
 
 // @f4 0x1407e46a0
 namespace ns_BGSWaterAudio_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSWaterAudio_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSWaterAudio_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5864,9 +5775,7 @@ void* BGSWaterAudio_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSWaterAudio_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5874,13 +5783,7 @@ void* BGSWaterAudio_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4700
 namespace ns_TESWaterDisplacement_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterDisplacement_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterDisplacement_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5888,9 +5791,7 @@ void* TESWaterDisplacement_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterDisplacement_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5898,13 +5799,7 @@ void* TESWaterDisplacement_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4760
 namespace ns_TESWaterNormals_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterNormals_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterNormals_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5912,9 +5807,7 @@ void* TESWaterNormals_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterNormals_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5922,13 +5815,7 @@ void* TESWaterNormals_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e47c0
 namespace ns_TESWaterObject_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterObject_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterObject_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5936,9 +5823,7 @@ void* TESWaterObject_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterObject_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5946,13 +5831,7 @@ void* TESWaterObject_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4820
 namespace ns_TESWaterReflections_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterReflections_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterReflections_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5960,9 +5839,7 @@ void* TESWaterReflections_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterReflections_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5970,20 +5847,11 @@ void* TESWaterReflections_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4880
 namespace ns_WadingWaterData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* WadingWaterData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

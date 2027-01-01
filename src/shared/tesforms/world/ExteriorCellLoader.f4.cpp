@@ -23,6 +23,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/TESObjectCELL.h"
 #include "types/CELL_LOAD_DATA.h"
+#include "MemoryManager.h"
 
 // @f4 0x140391390  shared/tesforms/world/ExteriorCellLoader.cpp:81
 namespace ns_CellLoaderTask_ctor_int {
@@ -577,22 +578,6 @@ public:
     T *m_pObject;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager
-{
-public:
-    void *Allocate(size_t, unsigned int, bool);
-    void Deallocate(void *, bool);
-    static MemoryManager &GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 // src: PC_PDB_2019 AutoMemContext
 class AutoMemContext
@@ -618,8 +603,8 @@ public:
     CellLoaderTask(ExteriorCellLoader *, int, int, TESWorldSpace *, bool, IO_TASK_PRIORITY, bool);
     CellLoaderTask(ExteriorCellLoader *, TESObjectCELL *, bool, IO_TASK_PRIORITY);
     virtual ~CellLoaderTask();
-    static void *operator new(size_t bytes) { return MemoryManager::GetSingleton().Allocate(bytes, 0, false); }
-    static void operator delete(void *memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
+    static void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
+    static void operator delete(void *memory) { MemoryManager::Instance().Deallocate(memory, false); }
     CELL_LOAD_DATA CellData;
     ExteriorCellLoader *pLoader;
     NiPointer<QueuedFile> spAuxLoadTask;

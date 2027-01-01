@@ -38,6 +38,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x140338c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -1310,15 +1311,9 @@ ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory()
 // @f4 0x14033aa00
 namespace ns_ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor {
 class TESObjectCONT;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 template <class Form, uint8_t FormType>
 class ConcreteFormFactory
@@ -1338,9 +1333,7 @@ ContainerFormFactory* ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor(
     factory->ContainerFormFactory::~ContainerFormFactory();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -1349,10 +1342,6 @@ ContainerFormFactory* ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor(
 // @f4 0x14033aa70
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1374,10 +1363,7 @@ ConcreteFormFactory<TESObjectCONT, 31>* ConcreteObjectFormFactory_TESObjectCONT_
 {
     object->ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1386,13 +1372,7 @@ ConcreteFormFactory<TESObjectCONT, 31>* ConcreteObjectFormFactory_TESObjectCONT_
 
 // @f4 0x14033aae0
 namespace ns_TESObjectCONT_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectCONT_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1400,9 +1380,7 @@ void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectCONT_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1410,14 +1388,9 @@ void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14033ab40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectCONT_31_Create {
-class MemoryManager;
 class TESObjectCONT;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectCONT* TESObjectCONT_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1434,12 +1407,9 @@ public:
 TESObjectCONT* ConcreteFormFactory<TESObjectCONT, static_cast<ENUM_FORM_ID>(31)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x170;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectCONT_ctor(storage);
     }
