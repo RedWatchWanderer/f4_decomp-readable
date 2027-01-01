@@ -15402,7 +15402,7 @@
 },
 {
 "address":"0x1428d50b0",
-"symbol":"?ImageSpaceEffectMap_IsActive@@YAXPEAUObject@@@Z",
+"symbol":"?ImageSpaceEffectMap_IsActive@@YA_NPEAUObject@@@Z",
 "size":14
 }
 ],
@@ -51619,7 +51619,7 @@
 },
 {
 "address":"0x1427b5e20",
-"symbol":"?eraseEntry@ns_BSTScatterTableBase_RemoveImpl_NiAVObject_BSTSetKeyValuePolicy@@YAXPEAUBSTScatterTableBase@1@PEB_K@Z",
+"symbol":"?eraseEntry@ns_BSTScatterTableBase_RemoveImpl_NiAVObject_BSTSetKeyValuePolicy@@YA_NPEAUBSTScatterTableBase@1@PEB_K@Z",
 "size":73
 },
 {

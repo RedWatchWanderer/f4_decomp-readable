@@ -4974,12 +4974,12 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(BSTScatterTableBase* owner, void* entries, uint32_t hash, const uint64_t* key, const RemoveTag& tag);
 
 // Hashes the key and erases its entry.  src: reasoned name
-void eraseEntry(BSTScatterTableBase* owner, const uint64_t* aKey)
+bool eraseEntry(BSTScatterTableBase* owner, const uint64_t* aKey)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     RemoveTag tag;
-    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(owner, owner->pTable, hash, aKey, tag);
+    return BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(owner, owner->pTable, hash, aKey, tag);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_NiAVObject_BSTSetKeyValuePolicy
 
