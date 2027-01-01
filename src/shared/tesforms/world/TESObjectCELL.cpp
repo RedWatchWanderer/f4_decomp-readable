@@ -19806,6 +19806,16 @@ int lambda_e34f493e14e947691d8305b3f5562f5b::operator()(TESObjectREFR* apRef) co
 
 // @f4 0x1403cad10  shared/tesforms/world/TESObjectCELL.cpp:15269
 namespace ns_TESObjectCELL_lambda_47e2fdd8_operator_call {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 namespace BSContainer
 {
 	enum ForEachResult
@@ -19860,13 +19870,6 @@ public:
 	EXTERIOR_DATA* pCellDataExterior;
 };
 
-inline int FloorToInt(float v)
-{
-	float r = (float)(int)v;
-	if (!(v - r >= 0.0f))
-		r -= 1.0f;
-	return (int)r;
-}
 
 struct InnerLambda;
 BSContainer::ForEachResult TESObjectCELL_lambda_40eac6fc_operator_call(const InnerLambda* lambda, TESObjectREFR* apRef);
@@ -19883,8 +19886,8 @@ BSContainer::ForEachResult TESObjectCELL_lambda_47e2fdd8_operator_call(const Cel
 {
 	if (apRef)
 	{
-		int icellx = FloorToInt(apRef->data_Location_x) >> 12;
-		int icelly = FloorToInt(apRef->data_Location_y) >> 12;
+		int icellx = WorldToCellCoord(apRef->data_Location_x);
+		int icelly = WorldToCellCoord(apRef->data_Location_y);
 		if (icellx == captures->__this->GetDataX() && icelly == captures->__this->GetDataY())
 			TESObjectCELL_lambda_40eac6fc_operator_call(captures->collectrefsfunc, apRef);
 	}

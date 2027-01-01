@@ -2634,6 +2634,16 @@ void TESObjectREFR::SetEncounterZone()
 
 // @f4 0x14047f570  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:4129
 namespace ns_TESObjectREFR_GetCalcLevel_bool {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 class BGSEncounterZone;
 class TESWorldSpace;
 
@@ -2678,13 +2688,6 @@ public:
     unsigned short GetCalcLevel(bool abAllowShift) const;
 };
 
-static inline int FloorToInt(float f)
-{
-    float fInt = (float)(int)f;
-    if (!(f - fInt >= 0.0f))
-        fInt -= 1.0f;
-    return (int)fInt;
-}
 
 // src: PC_PDB_2019 0x14047f570
 unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
@@ -2702,7 +2705,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
     {
         TESWorldSpace* pWorld = TESObjectREFR_GetWorldSpace(const_cast<TESObjectREFR*>(this));
         if (pWorld && pWorld->pLvlDataCellA)
-            usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(FloorToInt(data_Location_x) >> 12, FloorToInt(data_Location_y) >> 12);
+            usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(WorldToCellCoord(data_Location_x), WorldToCellCoord(data_Location_y));
         else
             usLevel = pPlayer_2->GetLevel();
     }

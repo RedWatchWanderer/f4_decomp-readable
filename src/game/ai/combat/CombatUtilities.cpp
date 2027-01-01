@@ -5284,6 +5284,15 @@ bool CombatUtilities::CheckLocationSide(NiPoint3 const& arStartLocation, NiPoint
 
 // @f4 0x1410b8920  game/ai/combat/CombatUtilities.cpp:3418
 namespace ns_CombatUtilities_GetCombatDirection {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
 float fmodf_2(float x, float y);   // fmodf
 
 extern float DEG_45_CombatUtilities;     // bucket width
@@ -5295,10 +5304,7 @@ int CombatUtilities_GetCombatDirection(float afDirection)
     if (!(a >= 0.0f))
         a += DEG_360_CombatUtilities;
     float scaled = a / DEG_45_CombatUtilities;
-    float whole = (float)(int)scaled;
-    if (!(scaled - whole >= 0.0f))
-        whole -= 1.0f;
-    return (int)whole;
+    return FloatToIntFloor(scaled);
 }
 }   // namespace ns_CombatUtilities_GetCombatDirection
 

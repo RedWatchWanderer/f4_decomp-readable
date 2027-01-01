@@ -80,6 +80,16 @@ bool TES_GetLandNormal(TES* context, Position_1400fa0a0* aCoord, NiPoint3& aNorm
 }   // namespace ns_TES_GetLandNormal
 
 // @f4 0x1400fa190  shared/fileio/TES.cpp:7256
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 // addr: 0x1400fa190
 // src: reasoned name (looks up the land color at a world position)
 
@@ -91,25 +101,10 @@ extern "C" bool TESObjectLAND_GetLandColor_NiPoint3(void* rcx, void* rdx, void* 
 bool TES_GetLandColorAtPosition(void* self, NiPoint3* acoord, void* acolor)
 {
     float x = acoord->x;
-    float one = 1.0f;
-    int xi = (int)x;
-    float xf = (float)xi;
-    float frac = x - xf;
-    if (!(frac >= 0.0f)) {
-        xf = xf - one;
-    }
-    int icellX = (int)xf;
-    icellX = icellX >> 12;
+    int icellX = WorldToCellCoord(x);
 
     float y = acoord->y;
-    int yi = (int)y;
-    float yf = (float)yi;
-    float yfrac = y - yf;
-    if (!(yfrac >= 0.0f)) {
-        yf = yf - one;
-    }
-    int icellY = (int)yf;
-    icellY = icellY >> 12;
+    int icellY = WorldToCellCoord(y);
 
     TESObjectCELL* ptestcell = TES_GetGridCellCell(self, icellX, icellY);
     if (ptestcell != 0) {
@@ -125,6 +120,16 @@ bool TES_GetLandColorAtPosition(void* self, NiPoint3* acoord, void* acolor)
 
 // @f4 0x1400fa240  shared/fileio/TES.cpp:7278
 namespace ns_TES_GetLandGeometry {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 struct TESObjectCELL { uint8_t pad[0x44]; uint8_t cCellState; };
 extern "C" TESObjectCELL* TES_GetGridCellCell(void* self, int x, int y);
 extern "C" TESObjectLAND* TESObjectCELL_GetLand(TESObjectCELL* self);
@@ -136,17 +141,9 @@ extern "C" BSGeometry* TESObjectLAND_GetGeometry_NiPoint3(TESObjectLAND* self, c
 BSGeometry* TES::GetLandGeometry(const NiPoint3& acoord)
 {
     float fx = acoord.x;
-    float tx = (float)(int)fx;
-    float fracx = fx - tx;
-    int ix;
-    if (fracx >= 0.0f) ix = (int)tx; else ix = (int)(tx - 1.0f);
-    int cx = ix >> 12;
+    int cx = WorldToCellCoord(fx);
     float fy = acoord.y;
-    float ty = (float)(int)fy;
-    float fracy = fy - ty;
-    int iy;
-    if (fracy >= 0.0f) iy = (int)ty; else iy = (int)(ty - 1.0f);
-    int icellY = iy >> 12;
+    int icellY = WorldToCellCoord(fy);
     TESObjectCELL* ptestcell = TES_GetGridCellCell(this, cx, icellY);
     if (!ptestcell) goto done;
     uint32_t k = ptestcell->cCellState;

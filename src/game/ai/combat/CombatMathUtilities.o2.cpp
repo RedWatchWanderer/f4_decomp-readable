@@ -271,7 +271,7 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Capsule(Object* arShape1,
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 support2;
     CombatMathUtilities_CalculateSupport_Capsule(&support2, arShape2, &negated);
-    Vector3 result = { support1.x - support2.x, support1.y - support2.y, support1.z - support2.z };
+    Vector3 result = support1 - support2;
     return result;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_Capsule
@@ -290,7 +290,7 @@ Vector3 CombatMathUtilities_CalculateSupport_HalfSpace_Cone(Object* arShape1, Ob
     Vector3 negated = { -arDirection.x, -arDirection.y, -arDirection.z };
     Vector3 offset;
     CombatMathUtilities_CalculateSupport_Cone(&offset, arShape2, &negated);
-    Vector3 result = { base.x - offset.x, base.y - offset.y, base.z - offset.z };
+    Vector3 result = base - offset;
     return result;
 }
 

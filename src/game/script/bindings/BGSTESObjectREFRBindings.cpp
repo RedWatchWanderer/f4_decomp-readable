@@ -10166,6 +10166,14 @@ namespace GameScript
 
 // @f4 0x14140c6e0  game/script/bindings/BGSTESObjectREFRBindings.cpp:7563
 namespace ns_GameScript_mem_ObjectReference_PreloadExteriorCell {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
 extern void* tes_2;
 
 struct TESObjectREFR
@@ -10179,20 +10187,13 @@ void* TESObjectREFR_GetWorldSpace(TESObjectREFR* ref) throw();
 void TES_PreloadWorld(void* world, void* cell, int x, int y, bool flag) throw();
 void GameScript_LogFormError_TESForm(TESObjectREFR* ref, const char* text, void* self, uint32_t id, uint32_t level) throw();
 
-static float FloorF(float v)
-{
-    float t = (float)(int)v;
-    if (!(v - t >= 0.0f))
-        t -= 1.0f;
-    return t;
-}
 
 void GameScript_mem_ObjectReference_PreloadExteriorCell(void* apVM, uint32_t auiStackID, TESObjectREFR* apSelf)
 {
     void* pworld = TESObjectREFR_GetWorldSpace(apSelf);
     if (pworld) {
-        float fy = FloorF(apSelf->data_Location_y);
-        float fx = FloorF(apSelf->data_Location_x);
+        float fy = FloatFloor(apSelf->data_Location_y);
+        float fx = FloatFloor(apSelf->data_Location_x);
         TES_PreloadWorld(tes_2, pworld, (int)fx >> 12, (int)fy >> 12, true);
     } else {
         GameScript_LogFormError_TESForm(apSelf, "PreloadExteriorCell called on non-exterior ref.", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);

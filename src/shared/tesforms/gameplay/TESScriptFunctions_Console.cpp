@@ -15546,6 +15546,16 @@ bool Cmd_SetSceneForDebug_Execute(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x14052aff0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9160
 namespace ns_Script_PreloadExterior {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 class TESWorldSpace;
 
 
@@ -15592,11 +15602,6 @@ public:
                                 ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset);
 };
 
-inline int GetCellCoord(float fValue)
-{
-    float fWhole = (float)(int)fValue;
-    return (int)(fValue - fWhole >= 0.0f ? fWhole : fWhole - 1.0f) >> 12;
-}
 
 bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* apCompiledParams,
                              TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
@@ -15610,14 +15615,14 @@ bool Script::PreloadExterior(SCRIPT_PARAMETER const* apParameters, char const* a
         DoorTeleportData* ptel = apRefObject->GetTeleport();
         if (ptel && (pworld = ptel->GetTeleportWorldSpace()) != 0)
         {
-            icellx = GetCellCoord(ptel->GetTeleportPosition().x);
-            icelly = GetCellCoord(ptel->GetTeleportPosition().y);
+            icellx = WorldToCellCoord(ptel->GetTeleportPosition().x);
+            icelly = WorldToCellCoord(ptel->GetTeleportPosition().y);
         }
         else
         {
             pworld = apRefObject->GetWorldspace();
-            icellx = GetCellCoord(apRefObject->data.location.x);
-            icelly = GetCellCoord(apRefObject->data.location.y);
+            icellx = WorldToCellCoord(apRefObject->data.location.x);
+            icelly = WorldToCellCoord(apRefObject->data.location.y);
         }
         if (pworld)
             tes_2->PreloadWorld(pworld, icellx, icelly, false);

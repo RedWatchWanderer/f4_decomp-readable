@@ -1187,24 +1187,26 @@ uint32_t TESDataHandler::GetCellCount()
 
 // @f4 0x140113420  shared/fileio/TESDataHandler.cpp:2269
 namespace ns_TESDataHandler_GetCellFromWorldCoord {
+inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
+inline float FloatFloor(float afVal)
+{
+    float fTrim = FloatTrim(afVal);
+    if (afVal - fTrim >= 0.0f)
+        return fTrim;
+    return fTrim - 1.0f;
+}
+inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
+inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
 struct Obj;
 
 
 void TESDataHandler_GetCellFromCellCoord(Obj* self, int a, int b, uint64_t c, uint8_t flag);
 
-static inline int Cell(float v)
-{
-    int i = (int)v;
-    float f = (float)i;
-    if (!(v - f >= 0.0f))
-        f -= 1.0f;
-    return (int)f >> 12;
-}
 
 void TESDataHandler_GetCellFromWorldCoord(Obj* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
 {
-    int iCellX = Cell(afX);
-    int iCellY = Cell(afY);
+    int iCellX = WorldToCellCoord(afX);
+    int iCellY = WorldToCellCoord(afY);
     TESDataHandler_GetCellFromCellCoord(self, iCellX, iCellY, apWorldSpace, abCreateCell);
 }
 }   // namespace ns_TESDataHandler_GetCellFromWorldCoord
