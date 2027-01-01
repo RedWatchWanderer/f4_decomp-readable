@@ -442,8 +442,8 @@ namespace hkgpIndexedMeshDefinitions
     struct Triangle {
         uint64_t m_next;
         uint64_t m_prev;
-        Vertex* m_vertices[3];  // src: reasoned name
-        uintptr_t m_links[3];   // src: reasoned name (neighbour triangle | neighbour edge index)
+        Vertex* m_vertices[3];  // src: PDB 1.10.155 (name)
+        uintptr_t m_links[3];   // src: PDB 1.10.155 (name) (neighbour triangle | neighbour edge index)
     };
 
     // src: Havok (class name)
@@ -476,8 +476,8 @@ namespace hkgpIndexedMeshDefinitions
             return e;
         }
 
-        Triangle* m_triangle;  // src: reasoned name
-        int m_index;           // src: reasoned name
+        Triangle* m_triangle;  // src: PDB 1.10.155 (name)
+        int m_index;           // src: PDB 1.10.155 (name)
     };
 }
 

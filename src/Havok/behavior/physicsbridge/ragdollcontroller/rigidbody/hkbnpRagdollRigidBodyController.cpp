@@ -418,18 +418,18 @@ public:
         {
         }
 
-        float m_hierarchyGain;              // src: reasoned name
-        float m_velocityDamping;            // src: reasoned name
-        float m_accelerationGain;           // src: reasoned name
-        float m_velocityGain;               // src: reasoned name
-        float m_positionGain;               // src: reasoned name
-        float m_positionMaxLinearVelocity;  // src: reasoned name
-        float m_positionMaxAngularVelocity; // src: reasoned name
-        float m_snapGain;                   // src: reasoned name
-        float m_snapMaxLinearVelocity;      // src: reasoned name
-        float m_snapMaxAngularVelocity;     // src: reasoned name
-        float m_snapMaxLinearDistance;      // src: reasoned name
-        float m_snapMaxAngularDistance;     // src: reasoned name
+        float m_hierarchyGain;              // src: PDB 1.10.155 (name)
+        float m_velocityDamping;            // src: PDB 1.10.155 (name)
+        float m_accelerationGain;           // src: PDB 1.10.155 (name)
+        float m_velocityGain;               // src: PDB 1.10.155 (name)
+        float m_positionGain;               // src: PDB 1.10.155 (name)
+        float m_positionMaxLinearVelocity;  // src: PDB 1.10.155 (name)
+        float m_positionMaxAngularVelocity; // src: PDB 1.10.155 (name)
+        float m_snapGain;                   // src: PDB 1.10.155 (name)
+        float m_snapMaxLinearVelocity;      // src: PDB 1.10.155 (name)
+        float m_snapMaxAngularVelocity;     // src: PDB 1.10.155 (name)
+        float m_snapMaxLinearDistance;      // src: PDB 1.10.155 (name)
+        float m_snapMaxAngularDistance;     // src: PDB 1.10.155 (name)
     };
 };
 }   // namespace ns_hkArrayBase_hknpRagdollKeyFrameHierarchyUtility_ControlData_expandBy

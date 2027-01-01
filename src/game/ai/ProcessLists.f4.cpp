@@ -418,7 +418,7 @@ public:
     uint64_t WaterSet_pTerminator;
     uint64_t unkB0;
     uint64_t WaterSet_pTable;
-    BSSpinLock kSpinLock;                  // src: reasoned name
+    BSSpinLock kSpinLock;                  // src: PDB 1.10.155 (name)
 };
 
 // Resets the animation pose of each actor of a cell.  src: reasoned name
@@ -499,7 +499,7 @@ public:
     uint32_t iCurrentMiddleLowActor;
     uint16_t unk214;
     uint8_t bRunAnimations;
-    bool bUpdateActorsInPlayerCell;         // src: reasoned name
+    bool bUpdateActorsInPlayerCell;         // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140f03ba0

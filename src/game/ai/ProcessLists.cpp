@@ -9978,7 +9978,7 @@ public:
     uint64_t unk20;
     uint64_t unk28;
     uint64_t pController;
-    uint32_t hTarget;  // src: reasoned name
+    uint32_t hTarget;  // src: PDB 1.10.155 (name)
 };
 
 

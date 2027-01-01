@@ -134,13 +134,13 @@ class Crime {
 public:
     void RemoveActorKnowList(BSPointerHandle<Actor> actor);
 
-    uint32_t iRefCount;  // src: reasoned name
+    uint32_t iRefCount;  // src: PDB 1.10.155 (name)
     uint32_t ecrime;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t pObjectStolen;
     uint64_t unk20;
-    BSTArray<BSPointerHandle<Actor> > pActorsknowofCrime;  // src: reasoned name
+    BSTArray<BSPointerHandle<Actor> > pActorsknowofCrime;  // src: PDB 1.10.155 (name)
     uint64_t pOwnership;
     uint64_t unk48;
     uint64_t unk50;
@@ -149,7 +149,7 @@ public:
     uint64_t unk68;
     uint64_t unk70;
     uint32_t iCrimeDay;
-    BSReadWriteLock Lock;  // src: reasoned name
+    BSReadWriteLock Lock;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140f504f0

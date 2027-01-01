@@ -95,13 +95,13 @@ private:
         ImplHandle() : impl(nullptr) {}
     };
 
-    bool bMounted; // src: reasoned name, initially clear location state
+    bool bMounted; // src: PDB 1.10.155 (name), initially clear location state
     ImplHandle spImpl;
-    uint32_t uiMinimumAsyncPacketSize; // src: reasoned name, default cache block size
-    uint64_t pPartitions; // src: reasoned name, initially empty cache
-    uint32_t uiNumPartitions; // src: reasoned name, initially empty cache
-    bool bAsyncSupported; // src: reasoned name, initially clear cache state
-    bool bAvailable; // src: reasoned name, state queried for the drive
+    uint32_t uiMinimumAsyncPacketSize; // src: PDB 1.10.155 (name), default cache block size
+    uint64_t pPartitions; // src: PDB 1.10.155 (name), initially empty cache
+    uint32_t uiNumPartitions; // src: PDB 1.10.155 (name), initially empty cache
+    bool bAsyncSupported; // src: PDB 1.10.155 (name), initially clear cache state
+    bool bAvailable; // src: PDB 1.10.155 (name), state queried for the drive
 };
 
 // src: RTTI class name and constructor initialization

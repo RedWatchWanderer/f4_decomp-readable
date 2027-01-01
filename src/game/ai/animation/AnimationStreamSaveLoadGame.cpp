@@ -606,8 +606,8 @@ namespace BSResource
 {
     struct FileID
     {
-        unsigned int uiFile;   // name guessed: file name hash
-        unsigned int uiExt;    // name guessed: extension
+        unsigned int uiFile;   // src: PDB 1.10.155 (name): file name hash
+        unsigned int uiExt;    // src: PDB 1.10.155 (name): extension
     };
 
     struct ID : public FileID

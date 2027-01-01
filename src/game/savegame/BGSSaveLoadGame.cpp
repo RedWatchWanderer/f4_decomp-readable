@@ -2542,7 +2542,7 @@ public:
     uint64_t SourceFiles;         // meaning unknown
     uint64_t uiUnknown10;        // meaning unknown
     uint16_t sInGameFormFlags;        // meaning unknown
-    uint8_t cFormType;           // name guessed
+    uint8_t cFormType;           // src: PDB 1.10.155 (name)
 };
 
 namespace {

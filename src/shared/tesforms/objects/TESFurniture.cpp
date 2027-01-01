@@ -1058,7 +1058,7 @@ public:
     uint64_t pSoundActivate;
     uint64_t pWaterForm;
     uint64_t unk140;
-    FurnitureEntryPointArray EntryPointDataArray;  // src: reasoned name
+    FurnitureEntryPointArray EntryPointDataArray;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1403154a0

@@ -2441,8 +2441,8 @@ public:
 
         virtual void WriteDataImpl(TESBoundObject& object, Stack& stack);
 
-        StackFlag eFlag; // 10 // src: reasoned name
-        bool bSetting;     // 14 // src: reasoned name
+        StackFlag eFlag; // 10 // src: PDB 1.10.155 (name)
+        bool bSetting;     // 14 // src: PDB 1.10.155 (name)
     };
 
     void SetEquipStateLocked(bool locked);

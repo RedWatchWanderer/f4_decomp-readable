@@ -518,9 +518,9 @@ public:
 class CombatArea : public NiRefObject
 {
 public:
-    CombatController* pCombatController;  // name inferred
-    TESForm* pOwner;                       // name inferred
-    AITimer UpdateTimer;                        // name inferred
+    CombatController* pCombatController;  // src: PDB 1.10.155 (name)
+    TESForm* pOwner;                       // src: PDB 1.10.155 (name)
+    AITimer UpdateTimer;                        // src: PDB 1.10.155 (name)
     unsigned ePriority;       // meaning unknown
     unsigned char bEnabled;  // meaning unknown
     unsigned char bActive;  // meaning unknown
@@ -785,9 +785,9 @@ public:
 class CombatArea : public NiRefObject
 {
 public:
-    CombatController* pCombatController;  // name inferred
-    TESForm* pOwner;                       // name inferred
-    AITimer UpdateTimer;                        // name inferred
+    CombatController* pCombatController;  // src: PDB 1.10.155 (name)
+    TESForm* pOwner;                       // src: PDB 1.10.155 (name)
+    AITimer UpdateTimer;                        // src: PDB 1.10.155 (name)
     unsigned ePriority;       // meaning unknown
     unsigned char bEnabled;  // meaning unknown
     unsigned char bActive;  // meaning unknown
@@ -1562,9 +1562,9 @@ public:
 	AITimeStamp GetUnknownTimeStamp() const { return fLastAttackedTimeStamp; }  // name guessed
 
 	uint8_t pad00[0x27];
-	bool bTarget360LOS;               // 27 name guessed
+	bool bTarget360LOS;               // 27 src: PDB 1.10.155 (name)
 	uint8_t pad28[0x5c - 0x28];
-	AITimeStamp fLastAttackedTimeStamp;  // 5C name guessed
+	AITimeStamp fLastAttackedTimeStamp;  // 5C src: PDB 1.10.155 (name)
 };
 
 class CombatInventory
@@ -1641,7 +1641,7 @@ public:
 	uint8_t pad18[0xe8 - 0x18];
 	Area* HoldAreaArray_pBuffer;                         // E8
 	uint8_t padF0[0x100 - 0xf0];
-	AITimer InvalidateAreaTimer;              // 100 name guessed
+	AITimer InvalidateAreaTimer;              // 100 src: PDB 1.10.155 (name)
 	uint32_t iActiveAreaIndex;                 // 108
 };
 

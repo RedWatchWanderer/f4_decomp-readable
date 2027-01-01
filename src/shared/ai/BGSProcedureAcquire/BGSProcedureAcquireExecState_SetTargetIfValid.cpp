@@ -301,8 +301,8 @@ public:
 
 class BGSPackageDataRef : public IAIWorldLocationHandle, public IPackageData {
 public:
-    uint64_t  NameAndFlags;   // 0x10: name inferred
-    PackageTarget *Pointer;   // 0x18: name inferred
+    uint64_t  NameAndFlags;   // 0x10: src: PDB 1.10.155 (name)
+    PackageTarget *Pointer;   // 0x18: src: PDB 1.10.155 (name)
 };
 
 class PackageLocation;

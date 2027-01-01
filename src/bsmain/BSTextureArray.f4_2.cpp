@@ -149,8 +149,8 @@ namespace BSTextureArray {
         uint64_t unk0E0;
         uint64_t unk0E8;
 
-        BSTArray<MasterTexture*, BSTArrayHeapAllocator> PendingMappingsA;  // src: reasoned name
-        BSSpinLock Lock;                                     // src: reasoned name
+        BSTArray<MasterTexture*, BSTArrayHeapAllocator> PendingMappingsA;  // src: PDB 1.10.155 (name)
+        BSSpinLock Lock;                                     // src: PDB 1.10.155 (name)
     };
 
     // src: PC_PDB_2019 0x141cf0400

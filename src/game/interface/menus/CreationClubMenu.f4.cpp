@@ -680,7 +680,7 @@ public:
     virtual ~BSSystemFileStorage();
     bool IsGood() const;
 
-    BSSystemFile TheFile;   // name guessed
+    BSSystemFile TheFile;   // src: PDB 1.10.155 (name)
     bool ReadSupported;      // meaning unknown
     bool WriteSupported;      // meaning unknown
     bool FileIsGood;      // meaning unknown

@@ -231,8 +231,8 @@ namespace BSStreamer
 
         void* BufferA;
         void* pVoiceSound;
-        mutable const uint8_t* pLoc; // src: reasoned name
-        uint16_t usVersion;               // src: reasoned name
+        mutable const uint8_t* pLoc; // src: PDB 1.10.155 (name)
+        uint16_t usVersion;               // src: PDB 1.10.155 (name)
     };
 }
 
@@ -243,7 +243,7 @@ public:
     // src: PC_PDB_2019 0x140611bc0
     void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
-    BGSKeyword* pAnimFaceArchType; // src: reasoned name
+    BGSKeyword* pAnimFaceArchType; // src: PDB 1.10.155 (name)
     uint64_t pVoiceSound;
     int32_t CameraTargetAliasID;
     int32_t CameraLocationAliasID;

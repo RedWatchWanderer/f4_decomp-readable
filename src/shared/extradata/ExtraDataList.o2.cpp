@@ -1964,7 +1964,7 @@ public:
     uint8_t pad00[0x18];
     uint32_t iChangeFlags;      // 18
     uint8_t pad1c[0x20 - 0x1c];
-    uint16_t usFlags;        // 20 src: reasoned name
+    uint16_t usFlags;        // 20 src: PDB 1.10.155 (name)
     uint8_t pad22[0x28 - 0x22];
 };
 

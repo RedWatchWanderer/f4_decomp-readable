@@ -4732,7 +4732,7 @@ public:
     uint64_t unkC8;
     uint64_t unkD0;
     uint64_t pActiveViewController;
-    BSTArray<NiPointer<CombatAreaHoldPosition>, BSTArrayHeapAllocator> CombatAreaArray;  // E0  src: reasoned name
+    BSTArray<NiPointer<CombatAreaHoldPosition>, BSTArrayHeapAllocator> CombatAreaArray;  // E0  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1408a0c10

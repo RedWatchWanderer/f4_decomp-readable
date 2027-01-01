@@ -4031,10 +4031,10 @@ public:
         uint64_t unk48; // src: reasoned name
         uint64_t unk50; // src: reasoned name
         uint64_t unk58; // src: reasoned name
-        hkArrayBase<Node*> m_children; // src: reasoned name
-        double m_absoluteStartTime; // src: reasoned name
-        uint64_t m_parent; // src: reasoned name
-        uint64_t m_name; // src: reasoned name
+        hkArrayBase<Node*> m_children; // src: PDB 1.10.155 (name)
+        double m_absoluteStartTime; // src: PDB 1.10.155 (name)
+        uint64_t m_parent; // src: PDB 1.10.155 (name)
+        uint64_t m_name; // src: PDB 1.10.155 (name)
         uint64_t unk88; // src: reasoned name
         uint64_t unk90; // src: reasoned name
     };

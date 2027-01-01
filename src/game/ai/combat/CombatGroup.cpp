@@ -5488,11 +5488,11 @@ public:
         apSaveGameBuffer->Write(bReserved);
     }
 
-    ObjectRefHandle hDoor;          // 00 src: reasoned name
-    ObjectRefHandle hLinkedDoor;    // 04 src: reasoned name
-    bool ucFailedAttempts;                 // 08 src: reasoned name
-    bool bInvestigated;           // 09 src: reasoned name
-    bool bReserved;                   // 0a src: reasoned name
+    ObjectRefHandle hDoor;          // 00 src: PDB 1.10.155 (name)
+    ObjectRefHandle hLinkedDoor;    // 04 src: PDB 1.10.155 (name)
+    bool ucFailedAttempts;                 // 08 src: PDB 1.10.155 (name)
+    bool bInvestigated;           // 09 src: PDB 1.10.155 (name)
+    bool bReserved;                   // 0a src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (BSPathingStreamWrite)

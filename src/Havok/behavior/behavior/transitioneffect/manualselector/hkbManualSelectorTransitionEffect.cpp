@@ -208,9 +208,9 @@ public:
     uint64_t unkB8;
     uint64_t m_indexSelector_m_pntr;
     uint64_t unkC8;
-    hkbTransitionEffect* m_currentTransitionEffect;  // src: reasoned name
-    const hkbStateMachine* m_parentStateMachine;                // src: reasoned name
-    const hkbBehaviorGraph* m_referenceBehavior;  // src: reasoned name
+    hkbTransitionEffect* m_currentTransitionEffect;  // src: PDB 1.10.155 (name)
+    const hkbStateMachine* m_parentStateMachine;                // src: PDB 1.10.155 (name)
+    const hkbBehaviorGraph* m_referenceBehavior;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141eee7d0

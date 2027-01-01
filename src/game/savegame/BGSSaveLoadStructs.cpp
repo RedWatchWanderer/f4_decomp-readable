@@ -409,9 +409,9 @@ struct SavedFormData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    TESForm* pForm;  // 18  src: reasoned name
+    TESForm* pForm;  // 18  src: PDB 1.10.155 (name)
     uint8_t cVersion;
-    bool bUnloaded;  // 21  src: reasoned name
+    bool bUnloaded;  // 21  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x140cff900

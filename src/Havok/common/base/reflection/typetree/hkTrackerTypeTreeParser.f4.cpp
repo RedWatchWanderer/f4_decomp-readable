@@ -38,9 +38,9 @@ public:
     uint64_t m_name_m_start;
     uint32_t unk10;
     uint32_t unk14;
-    int m_dimension;                          // src: reasoned name
+    int m_dimension;                          // src: PDB 1.10.155 (name)
     uint32_t unk1c;
-    const hkTrackerTypeTreeNode* m_contains;  // src: reasoned name
+    const hkTrackerTypeTreeNode* m_contains;  // src: PDB 1.10.155 (name)
 };
 
 // src: Havok (class name)
@@ -64,14 +64,14 @@ public:
 
     // src: Havok (class name)
     struct Token {
-        int m_token;            // src: reasoned name
-        hkSubString m_string;   // src: reasoned name
+        int m_token;            // src: PDB 1.10.155 (name)
+        hkSubString m_string;   // src: PDB 1.10.155 (name)
     };
 
     // src: Havok (class name)
     struct TokenRange {
-        Token* m_start;  // src: reasoned name
-        Token* m_end;    // src: reasoned name
+        Token* m_start;  // src: PDB 1.10.155 (name)
+        Token* m_end;    // src: PDB 1.10.155 (name)
     };
 
 protected:

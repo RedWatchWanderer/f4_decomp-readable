@@ -5155,10 +5155,10 @@ public:
         {
         };
 
-        Segment VertexArray;           // 00 src: reasoned name
-        float fHeight;           // 18 src: reasoned name
-        uint32_t uiCoverType;       // 1c src: reasoned name
-        RESULT eResult;         // 20 src: reasoned name
+        Segment VertexArray;           // 00 src: PDB 1.10.155 (name)
+        float fHeight;           // 18 src: PDB 1.10.155 (name)
+        uint32_t uiCoverType;       // 1c src: PDB 1.10.155 (name)
+        RESULT eResult;         // 20 src: PDB 1.10.155 (name)
     };
 
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;

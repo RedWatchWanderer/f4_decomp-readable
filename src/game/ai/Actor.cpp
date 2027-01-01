@@ -1468,7 +1468,7 @@ public:
     BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(0), eState(0) {}
     bool Release(bool stopSound);
 
-    unsigned int iSoundID; // src: reasoned name, invalidated on construction.
+    unsigned int iSoundID; // src: PDB 1.10.155 (name), invalidated on construction.
     unsigned char bAssumeSuccess;
     unsigned char eState;
 };

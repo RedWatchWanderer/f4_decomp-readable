@@ -395,7 +395,7 @@ private:
 
 public:
     uint64_t unk08;                                                  // src: reasoned name
-    hknpRagdoll* m_ragdoll;                                          // src: reasoned name
+    hknpRagdoll* m_ragdoll;                                          // src: PDB 1.10.155 (name)
     uint64_t unk18;                                                  // src: reasoned name
     uint64_t m_desiredPose_m_data;                                                  // src: reasoned name
     uint64_t unk28;                                                  // src: reasoned name
@@ -404,8 +404,8 @@ public:
     uint64_t m_controlDatas_m_data;                                                  // src: reasoned name
     uint64_t unk48;                                                  // src: reasoned name
     hknpRagdollKeyFrameHierarchyUtility::RagdollControl m_control;   // src: reasoned name
-    hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem> m_buffer; // src: reasoned name
-    hkArray<int> m_latestOutput;                                       // src: reasoned name
+    hkArray<hknpRagdollKeyFrameHierarchyUtility::WorkElem> m_buffer; // src: PDB 1.10.155 (name)
+    hkArray<int> m_latestOutput;                                       // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141a76b90

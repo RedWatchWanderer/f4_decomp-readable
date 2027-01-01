@@ -322,10 +322,10 @@ public:
     uint64_t m_cachedBindables_m_data; // src: reasoned name
     uint64_t unk20; // src: reasoned name
     uint64_t unk28; // src: reasoned name
-    uint64_t m_userData; // src: reasoned name
+    uint64_t m_userData; // src: PDB 1.10.155 (name)
     uint64_t m_name_m_stringAndFlag; // src: reasoned name
     uint64_t unk40; // src: reasoned name
-    uint64_t m_nodeInfo; // src: reasoned name
+    uint64_t m_nodeInfo; // src: PDB 1.10.155 (name)
     uint64_t unk50; // src: reasoned name
     uint64_t m_eventSequencedData_m_data; // src: reasoned name
     uint64_t unk60; // src: reasoned name
@@ -336,9 +336,9 @@ public:
     uint64_t m_intVariableSequencedData_m_data; // src: reasoned name
     uint64_t unk90; // src: reasoned name
     uint64_t unk98; // src: reasoned name
-    hkRefPtr<hkbSequenceStringData> m_stringData; // src: reasoned name
+    hkRefPtr<hkbSequenceStringData> m_stringData; // src: PDB 1.10.155 (name)
     uint64_t m_variableIdMap_m_pntr; // src: reasoned name
-    hkRefPtr<hkbSymbolIdMap> m_eventIdMap; // src: reasoned name
+    hkRefPtr<hkbSymbolIdMap> m_eventIdMap; // src: PDB 1.10.155 (name)
 };
 
 class hkbBehaviorLinkingUtils
@@ -490,7 +490,7 @@ public:
     uint64_t m_name_m_stringAndFlag;
     uint16_t m_id;
     uint8_t m_cloneState_m_storage;
-    uint8_t m_type;  // src: reasoned name
+    uint8_t m_type;  // src: PDB 1.10.155 (name)
     uint32_t unk44;
 };
 
@@ -516,13 +516,13 @@ public:
     uint64_t m_mirroredExternalIdMap_m_data;
     uint64_t unkB0;
     uint64_t m_pseudoRandomGenerator;
-    hkbNode* m_rootGenerator;  // src: reasoned name
+    hkbNode* m_rootGenerator;  // src: PDB 1.10.155 (name)
     uint64_t m_data_m_pntr;
     uint64_t m_template_m_pntr;
     uint64_t m_rootGeneratorClone;
     uint64_t m_activeNodes;
     uint64_t m_globalTransitionData_m_pntr;
-    const hkbSymbolIdMap* m_eventIdMap;  // src: reasoned name
+    const hkbSymbolIdMap* m_eventIdMap;  // src: PDB 1.10.155 (name)
 };
 
 // src: reasoned name
@@ -562,10 +562,10 @@ public:
     uint32_t m_userControlledTimeFraction;
     int16_t m_animationInternalId;  // src: reasoned name
     uint8_t m_mode_m_storage;
-    uint8_t m_flags;  // src: reasoned name
+    uint8_t m_flags;  // src: PDB 1.10.155 (name)
     uint64_t m_animDatas_m_data;
     uint64_t unkC8;
-    hkaDefaultAnimationControl* m_binding;  // src: reasoned name
+    hkaDefaultAnimationControl* m_binding;  // src: PDB 1.10.155 (name)
 };
 
 // src: Havok (class name)

@@ -210,8 +210,8 @@ public:
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    hkMeshBody* m_mesh;                                       // src: reasoned name
-    hkArray<char, hkContainerHeapAllocator> m_meshAsTagfile;  // src: reasoned name
+    hkMeshBody* m_mesh;                                       // src: PDB 1.10.155 (name)
+    hkArray<char, hkContainerHeapAllocator> m_meshAsTagfile;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141aaad10

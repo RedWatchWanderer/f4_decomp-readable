@@ -267,7 +267,7 @@ class CombatEquipment
 class CombatInventory
 {
 public:
-    CombatController* pCombatController; // name inferred
+    CombatController* pCombatController; // src: PDB 1.10.155 (name)
     BSTArray<NiPointer<CombatInventoryItem> > InventoryArray[7]; // constructor initializes seven arrays
     BSTArray<BGSObjectInstance> PrimaryItemArray; // meaning unknown
     BSTArray<TESForm*> SecondaryItemArray; // meaning unknown

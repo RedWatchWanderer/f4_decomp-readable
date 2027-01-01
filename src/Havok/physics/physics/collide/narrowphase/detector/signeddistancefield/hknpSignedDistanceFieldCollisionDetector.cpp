@@ -37,9 +37,9 @@ public:
 
     public:
         uint64_t m_currentBlock;
-        const void* m_currentByteLocation;     // src: reasoned name
+        const void* m_currentByteLocation;     // src: PDB 1.10.155 (name)
         uint32_t m_numElementsToReadInOtherBlocks;
-        int32_t m_numElementsToReadInThisBlock;  // src: reasoned name
+        int32_t m_numElementsToReadInThisBlock;  // src: PDB 1.10.155 (name)
     };
 };
 
@@ -55,18 +55,18 @@ struct hknpBody {
     uint64_t unk30;
     uint64_t unk38;
     uint32_t m_flags_m_storage;
-    uint32_t m_collisionFilterInfo;  // src: reasoned name
+    uint32_t m_collisionFilterInfo;  // src: PDB 1.10.155 (name)
     uint64_t m_shape;
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
     uint64_t unk68;
-    uint16_t m_materialId;  // src: reasoned name
+    uint16_t m_materialId;  // src: PDB 1.10.155 (name)
     uint16_t unk72;
     uint32_t unk74;
     uint64_t unk78;
     uint64_t m_motionToBodyRotation_m_vec;
-    uint64_t m_userData;  // src: reasoned name
+    uint64_t m_userData;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -88,12 +88,12 @@ class hknpShape;
 
 // src: PC_PDB_2019 (class name)
 struct hknpCdBodyBase {
-    const hknpBody* m_body;  // src: reasoned name
+    const hknpBody* m_body;  // src: PDB 1.10.155 (name)
     uint64_t m_quality;
     uint64_t m_motion;
-    const hknpShape* m_rootShape;     // src: reasoned name
-    const hknpMaterial* m_material;  // src: reasoned name
-    uint32_t m_shapeKey;             // src: reasoned name
+    const hknpShape* m_rootShape;     // src: PDB 1.10.155 (name)
+    const hknpMaterial* m_material;  // src: PDB 1.10.155 (name)
+    uint32_t m_shapeKey;             // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -124,11 +124,11 @@ public:
     uint64_t m_world_m_storage;
     uint64_t m_qualities_m_storage;
     uint64_t unk10;
-    const hknpMaterial* m_materials;  // src: reasoned name
+    const hknpMaterial* m_materials;  // src: PDB 1.10.155 (name)
     uint64_t unk20;
     uint64_t m_motionProperties_m_storage;
     uint64_t m_modifierManager_m_storage;
-    hknpShapeTagCodec* m_shapeTagCodec;  // src: reasoned name
+    hknpShapeTagCodec* m_shapeTagCodec;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -157,9 +157,9 @@ class hknpCachedVertexReader {
 public:
     void consumeRemaining(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, hknpCdBody* __restrict cdBodyA, hknpCdBody* __restrict cdBodyB, uint16_t shapeTag);
 
-    hknpManifoldCollisionCache* m_currentCache;  // src: reasoned name
-    hkBool m_cacheWasCopied;                   // src: reasoned name
-    hkBlockStreamBase::Consumer* m_srcChildCacheConsumer;  // src: reasoned name
+    hknpManifoldCollisionCache* m_currentCache;  // src: PDB 1.10.155 (name)
+    hkBool m_cacheWasCopied;                   // src: PDB 1.10.155 (name)
+    hkBlockStreamBase::Consumer* m_srcChildCacheConsumer;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141788830

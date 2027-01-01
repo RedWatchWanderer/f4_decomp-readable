@@ -18787,7 +18787,7 @@ public:
     unsigned char m_Data_type;   // meaning unknown
     unsigned short m_Data_iSubtype;    // dialogue subtype (name inferred)
     uint32_t m_uiPriorityAndJournalIndex;        // meaning unknown
-    BGSDialogueBranch* pOwnerBranch;   // name inferred
+    BGSDialogueBranch* pOwnerBranch;   // src: PDB 1.10.155 (name)
 };
 
 typedef BSTArray<TESTopic*, BSTArrayHeapAllocator> TopicArray;
@@ -18805,9 +18805,9 @@ public:
             return pResult == 0 ? BSContainer::Continue : BSContainer::Stop;
         }
 
-        TESTopic* pResult;            // name inferred
-        BGSDialogueBranch* pBranch;  // name inferred
-        unsigned int eSubtype;      // name inferred
+        TESTopic* pResult;            // src: PDB 1.10.155 (name)
+        BGSDialogueBranch* pBranch;  // src: PDB 1.10.155 (name)
+        unsigned int eSubtype;      // src: PDB 1.10.155 (name)
     };
 
     template <class Functor>

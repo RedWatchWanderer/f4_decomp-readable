@@ -1044,10 +1044,10 @@ public:
         {
         };
 
-        CombatAcquireObject Object;         // 00 src: reasoned name
-        CombatAcquireObject SecondaryObject;     // 30 src: reasoned name
-        float fScore;                       // 60 src: reasoned name
-        RESULT eResult;                     // 64 src: reasoned name
+        CombatAcquireObject Object;         // 00 src: PDB 1.10.155 (name)
+        CombatAcquireObject SecondaryObject;     // 30 src: PDB 1.10.155 (name)
+        float fScore;                       // 60 src: PDB 1.10.155 (name)
+        RESULT eResult;                     // 64 src: PDB 1.10.155 (name)
     };
 
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;

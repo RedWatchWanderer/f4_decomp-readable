@@ -955,9 +955,9 @@ struct Segment {
 struct BSGeometrySegmentSharedData {
     uint64_t unk00;
     uint64_t SSFFileName_pData;
-    uint32_t uiNumSegments;  // src: reasoned name
-    uint32_t uiTotalNumSegments;          // src: reasoned name
-    uint32_t* pSegmentStarts;    // src: reasoned name
+    uint32_t uiNumSegments;  // src: PDB 1.10.155 (name)
+    uint32_t uiTotalNumSegments;          // src: PDB 1.10.155 (name)
+    uint32_t* pSegmentStarts;    // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -971,12 +971,12 @@ public:
 
     uint64_t unk00;
     uint64_t unk08;
-    BSGeometrySegmentSharedData* spSharedData;  // src: reasoned name
-    Segment* pSegments;              // src: reasoned name
+    BSGeometrySegmentSharedData* spSharedData;  // src: PDB 1.10.155 (name)
+    Segment* pSegments;              // src: PDB 1.10.155 (name)
     uint64_t pSegmentDrawData;
     uint32_t uiNumDraws;
-    uint32_t uiNumSegments;  // src: reasoned name
-    uint32_t uiTotalNumSegments;          // src: reasoned name
+    uint32_t uiNumSegments;  // src: PDB 1.10.155 (name)
+    uint32_t uiTotalNumSegments;          // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141b9cba0
@@ -2008,8 +2008,8 @@ class BSGeometrySegmentSharedData
 public:
     virtual ~BSGeometrySegmentSharedData();
     uint32_t uiRefCount;
-    uint32_t uiNumSegments;      // not read here; name guessed
-    uint32_t* pSegmentStarts;    // not read here; name guessed
+    uint32_t uiNumSegments;      // not read here; src: PDB 1.10.155 (name)
+    uint32_t* pSegmentStarts;    // not read here; src: PDB 1.10.155 (name)
     uint32_t* pSegmentMap;
 };
 

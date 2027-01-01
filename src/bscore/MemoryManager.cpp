@@ -75,14 +75,14 @@ public:
     // src: PC_PDB_2019 0x1400048a0
     static MemoryManager& Instance();
 
-    bool bInitialized;               // src: reasoned name
-    uint16_t iNumHeaps;             // src: reasoned name
-    uint16_t iNumPhysicalHeaps;        // src: reasoned name
-    Store** ppHeaps;          // src: reasoned name
+    bool bInitialized;               // src: PDB 1.10.155 (name)
+    uint16_t iNumHeaps;             // src: PDB 1.10.155 (name)
+    uint16_t iNumPhysicalHeaps;        // src: PDB 1.10.155 (name)
+    Store** ppHeaps;          // src: PDB 1.10.155 (name)
     void* pAllowOtherContextAllocs;
-    void* pHeapsByContextA[127];             // src: reasoned name
+    void* pHeapsByContextA[127];             // src: PDB 1.10.155 (name)
     uint64_t pThreadScrapHeap;
-    Store** ppPhysicalHeaps;     // src: reasoned name
+    Store** ppPhysicalHeaps;     // src: PDB 1.10.155 (name)
     uint64_t pBigAllocHeap;
     uint64_t pEmergencyHeap;
     Store* pSmallBlockAllocator;

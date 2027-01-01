@@ -1980,8 +1980,8 @@ namespace BSStreamer
 
         void* BufferA;
         void* unk08;
-        mutable const uint8_t* pLoc; // src: reasoned name
-        uint16_t usVersion;               // src: reasoned name
+        mutable const uint8_t* pLoc; // src: PDB 1.10.155 (name)
+        uint16_t usVersion;               // src: PDB 1.10.155 (name)
     };
 }
 
@@ -2000,10 +2000,10 @@ namespace BGSCharacterTint
                 // src: PC_PDB_2019 0x1402a62b0
                 void LoadFrom(const BSStreamer::ScrapStreamer& stream);
 
-                uint64_t pColor;      // src: reasoned name
-                float fValue;         // src: reasoned name
-                uint32_t eBlendOp;    // src: reasoned name
-                uint16_t usSwatchID;      // src: reasoned name
+                uint64_t pColor;      // src: PDB 1.10.155 (name)
+                float fValue;         // src: PDB 1.10.155 (name)
+                uint32_t eBlendOp;    // src: PDB 1.10.155 (name)
+                uint16_t usSwatchID;      // src: PDB 1.10.155 (name)
             };
         };
     }

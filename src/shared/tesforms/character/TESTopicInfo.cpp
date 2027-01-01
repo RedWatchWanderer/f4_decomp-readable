@@ -1480,10 +1480,10 @@ protected:
     uint64_t unk18;
     uint64_t pParentTopic;
     uint64_t pResetGlobal;
-    TESTopicInfo* pDataInfo;       // 30  src: reasoned name
+    TESTopicInfo* pDataInfo;       // 30  src: PDB 1.10.155 (name)
     uint64_t objConditions_pHead;
     uint64_t unk40;
-    ResponseListWrapper m_ListResponses;  // 48  src: reasoned name
+    ResponseListWrapper m_ListResponses;  // 48  src: PDB 1.10.155 (name)
 };
 
 

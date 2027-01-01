@@ -17213,7 +17213,7 @@ namespace BSScript
         virtual ~ObjectTypeInfo();
 
         long uiRefCount;
-        BSFixedString sName;                                // name guessed
+        BSFixedString sName;                                // src: PDB 1.10.155 (name)
         BSTSmartPointer<ObjectTypeInfo> spParentTypeInfo;   // name guessed
     };
 

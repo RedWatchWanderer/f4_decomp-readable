@@ -178,8 +178,8 @@ struct SCENE_QUESTSTAGEDATA {
     // src: PC_PDB_2019 0x14058a540
     SCENE_QUESTSTAGEDATA();
 
-    uint16_t usBeginStageID;     // 00  src: reasoned name
-    uint16_t usEndStageID;  // 02  src: reasoned name
+    uint16_t usBeginStageID;     // 00  src: PDB 1.10.155 (name)
+    uint16_t usEndStageID;  // 02  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -190,9 +190,9 @@ public:
     // src: PC_PDB_2019 0x14059f280
     void SetQuestStages(uint16_t aStartStage, uint16_t aCompleteStage);
 
-    TESCondition StartConditions;     // 00  src: reasoned name
-    TESCondition CompletionConditions;  // 08  src: reasoned name
-    uint16_t iPhaseFlags;                   // 10  src: reasoned name
+    TESCondition StartConditions;     // 00  src: PDB 1.10.155 (name)
+    TESCondition CompletionConditions;  // 08  src: PDB 1.10.155 (name)
+    uint16_t iPhaseFlags;                   // 10  src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x14059edc0

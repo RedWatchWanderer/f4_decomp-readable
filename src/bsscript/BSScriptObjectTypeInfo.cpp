@@ -1843,7 +1843,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t sName;
-    ObjectTypeInfo* pParentTypeInfo;            // src: reasoned name
+    ObjectTypeInfo* pParentTypeInfo;            // src: PDB 1.10.155 (name)
     uint64_t sDocString;
     BSTArrayHeapAllocator propertyGroups;      // src: reasoned name
     BSTArrayBase propertyGroupCount;           // src: reasoned name
