@@ -23,7 +23,7 @@ namespace DirectX
     {
         size_t GetIndex(size_t uOffset) const
         {
-            return (size_t)((data >> (3 * uOffset + 16)) & 0x07);
+            return (data >> (3 * uOffset + 16)) & 0x07;
         }
 
         union
@@ -76,7 +76,7 @@ namespace DirectX
     {
         size_t GetIndex(size_t uOffset) const
         {
-            return (size_t)((data >> (3 * uOffset + 16)) & 0x07);
+            return (data >> (3 * uOffset + 16)) & 0x07;
         }
 
         union

@@ -333,7 +333,7 @@ void BSTextureDB::InitSDM()
     MemoryContextScope ctx0(0x11);
     BSResource::GetLocationRoot(*(BSResource::Location * *)(&proot), false);
     if (BSTSingletonSDMBase_pinstanceS_BSTextureDB == nullptr) {
-        BSTSingletonSDMBase_pinstanceS_BSTextureDB = (uint8_t *)BSResource_EntryDB_BSTextureDB_DBTraits_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB);
+        BSTSingletonSDMBase_pinstanceS_BSTextureDB = (uint8_t *)BSResource_EntryDB_BSTextureDB_DBTraits_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTextureDB);
     }
     *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = proot;
     BSTextureDB::InitNullTextures();
@@ -348,9 +348,9 @@ void BSTextureDB::InitSDM()
     BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(v2));
     if (ITextureDB_pHandler == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        uint64_t *p = (uint64_t *)((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+        uint64_t *p = (uint64_t *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
         if (p != nullptr) {
             *p = (uint64_t)(&BSTextureDB_NiTextureDBForwarded_vftable);
         }

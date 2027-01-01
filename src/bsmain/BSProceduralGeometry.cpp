@@ -251,12 +251,12 @@ struct Object
 
 unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* arParam2)
 {
-	if (apThis->usSubdivisions == (unsigned short)arParam2->usSubdivisions)
+	if (apThis->usSubdivisions == arParam2->usSubdivisions)
 	{
-	if (apThis->usNumBranches == (unsigned short)arParam2->usNumBranches)
+	if (apThis->usNumBranches == arParam2->usNumBranches)
 	{
 	unsigned short v0 = arParam2->usNumBranchesVar;
-	if (apThis->usNumBranchesVar == (unsigned short)v0)
+	if (apThis->usNumBranchesVar == v0)
 	{
 	return 1;
 	}

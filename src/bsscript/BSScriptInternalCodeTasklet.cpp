@@ -3004,7 +3004,7 @@ bool CompareBSScriptVariables(const Variable* arVar, Variable* a2)
     int rawType = 0;
     bool equal = (*(const unsigned char*)arVar->uiValue != 0
                   && ((rawType = BSScript_TypeInfo_GetRawType(compared)) == 0
-                      || (((unsigned int)(compared->VarType.eRawType - 11) <= 6
+                      || (((compared->VarType.eRawType - 11) <= 6
                             || (compared->VarType.eRawType >= 0x12
                                 && (compared->VarType.eRawType & 1) != 0)
                             || rawType == 1
@@ -3857,9 +3857,9 @@ void BSScriptInternalCodeTasklet_lambda_dc3cd416_operator_call(int64_t *self, ui
     BSScript_TypeAsString((uint64_t)(self + 3), (uint64_t)(value3));
     uint64_t string = BSFixedString_QString((uint64_t)(value3));
     uint64_t string2 = BSFixedString_QString((uint64_t)(ssourceType));
-    BSsprintf_char_uint64((uint64_t)(serror), (uint64_t)(0x400), (uint64_t)("Cannot cast from %s to %s"), (uint64_t)(string2), (uint64_t)(string));
-    BSScript_FormatError_Stack((uint64_t)(*(uint64_t *)(*self + 0x10)), (uint64_t)(serror), (uint64_t)(2), (uint64_t)(serrorWithStack), (uint32_t)(0x400));
-    BSFixedString_operator_shl((uint64_t)(arsError), (uint64_t)(serrorWithStack));
+    BSsprintf_char_uint64((uint64_t)(serror), (uint64_t)(0x400), (uint64_t)("Cannot cast from %s to %s"), string2, string);
+    BSScript_FormatError_Stack(*(uint64_t *)(*self + 0x10), (uint64_t)(serror), (uint64_t)(2), (uint64_t)(serrorWithStack), (uint32_t)(0x400));
+    BSFixedString_operator_shl(arsError, (uint64_t)(serrorWithStack));
     BSFixedString_dtor((uint64_t)(value3));
     BSFixedString_dtor((uint64_t)(ssourceType));
 }

@@ -4961,7 +4961,7 @@ void* BSTValueEventSource_PlayerAutoAimActorEvent_QValue(UnkObject* self) {
 // TESObjectCELL_QVisCalcDate: word field getter at far offset 0xec.
 // src: reasoned â€” movzx word of an unknown owner's field; Q4 byte arithmetic.
 unsigned short TESObjectCELL_QVisCalcDate(void* self) {
-    return *(unsigned short *)&((fields::TESObjectCELL *)self)->usVisCalcDate;
+    return *&((fields::TESObjectCELL *)self)->usVisCalcDate;
 }
 
 // @f4 0x140eedcf0  bscore/bstevent.h:131

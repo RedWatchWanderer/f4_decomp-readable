@@ -229,7 +229,7 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
       *self = (uint64_t)value1;
       --value2;
     } while (value2 != 0);
-    memset((void *)(self[2]), (int)(0), (size_t)((uint64_t)auiTableSize << 3));
+    memset((void *)(self[2]), 0, (uint64_t)auiTableSize << 3);
   }
   return self;
 }

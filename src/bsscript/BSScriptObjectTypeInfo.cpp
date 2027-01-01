@@ -4125,7 +4125,7 @@ BSScript_ObjectTypeInfo_VariableInfo* BSScript_ObjectTypeInfo_VariableInfo_opera
 {
 	BSFixedString_operator_assign();
 	apThis->type = apArg1->type;
-	apThis->isConst = (unsigned char)apArg1->isConst;
+	apThis->isConst = apArg1->isConst;
 	return apThis;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_VariableInfo_operator_assign

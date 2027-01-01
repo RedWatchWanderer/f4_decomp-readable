@@ -78,7 +78,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.iHandle = 0;
                 aspObject = 0;
@@ -237,7 +237,6 @@ public:
     bool GetFlag4() const { return (uiFlagsB8 >> 4) & 1; }   // src: reasoned (bit 4 of the flags at +0xB8)
     char padbc[4];
     uint32_t ePROCEDURE_TYPE;
-
 };
 
 class AIProcess

@@ -377,15 +377,15 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     *(uint32_t*)(a0 + 0x8) = 0;
     uint8_t* string = BSFixedStringCS_QString((a2 + 0xe8));
     uint8_t* string2 = BSFixedStringCS_QString((a2 + 0xe0));
-    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), (uint8_t*)(a2 + 0xf8));
+    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), a2 + 0xf8);
     uint16_t t2 = *(uint16_t*)(a2 + 0xd4);
-    if ((uint16_t)0x0 != (uint16_t)((uint16_t)t2 & (uint16_t)0xfff)) {
+    if ((uint16_t)0x0 != (uint16_t)(t2 & (uint16_t)0xfff)) {
         t3 = *(uint64_t*)(a0 + 0x10);
         t4 = *(uint64_t*)(a0);
         setDisplayInfo = Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo((uint8_t*)t4, (uint8_t*)t3, a2);
         v0 = (uint16_t)setDisplayInfo;
     } else {
-        v0 = (uint16_t)((uint16_t)t2 & (uint16_t)0xfff);
+        v0 = (uint16_t)(t2 & (uint16_t)0xfff);
     }
     return a0;
 }
@@ -449,7 +449,7 @@ void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(unsigned __int64, unsi
 
 void BSGFxDisplayObject::GotoAndPlayI(unsigned int frame)
 {
-	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(pObjectInterface, mValue, (unsigned int)frame, 0);
+	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(pObjectInterface, mValue, frame, 0);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlayI
 

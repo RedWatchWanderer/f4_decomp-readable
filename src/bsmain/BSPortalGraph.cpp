@@ -428,7 +428,7 @@ void BSPortalGraphEntry_SetPortalGraph(uint64_t self, uint64_t apPortalGraph)
         return;
     }
     *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }

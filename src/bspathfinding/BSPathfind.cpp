@@ -521,7 +521,6 @@ unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* 
 
 // @f4 0x14248f360  bspathfinding/BSPathfind.cpp:1471
 namespace ns_BSPathing_GetNavmeshNormalForLocation {
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };
@@ -536,7 +535,7 @@ public:
         T* p = pPtr;
         if (p && _InterlockedDecrement((long*)((uint8_t*)p + 8)) == 0)
         {
-            delete (BSNavmesh *)p;
+            delete p;
         }
     }
 
@@ -4915,7 +4914,7 @@ uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     m_s18.f1 = self;
-    uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x18,(uint8_t *)&m_s18.f0, acc_0x10_0(self),0x30);
     if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != nullptr)) {
         *v2 = *(uint64_t *)aValue;
         *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);

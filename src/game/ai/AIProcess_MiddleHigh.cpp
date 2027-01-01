@@ -9215,7 +9215,7 @@ void AIProcess::SetFurniture(Actor& arActor, BSPointerHandle_TESObjectREFR* ahRe
 	if (ahRef->iBits != BSUntypedPointerHandle_21_5_hNull)
 	{
 	unsigned int r0 = arActor.k128.DoGetSitSleepState();
-	if ((unsigned int)r0 != 9)
+	if (r0 != 9)
 	{
 	unsigned int v0 = ahRef->iBits;
 	pMiddleHigh->hCurrentFurniture = v0;
@@ -10924,7 +10924,7 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
         *reinterpret_cast<uint64_t*>(value281 + 0x70) = value371;
     }
     if (value281 != 0) {
-        const uint32_t atomicValue491 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value281 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue491 = reinterpret_cast<std::atomic<uint32_t>*>(value281 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue491 == 0) {
             const uint64_t value551 = spequippedWeaponData;
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value551);
@@ -12856,7 +12856,7 @@ extern float AITimer_fTimer;
 // AIProcess_GetRangeWaypointIdleTimeRemaining: return the offset value, or zero when unbound.
 float AIProcess_GetRangeWaypointIdleTimeRemaining(void* self)
 {
-    void* obj = *(void* *)&((fields::AIProcess *)self)->pMiddleHigh;
+    void* obj = *&((fields::AIProcess *)self)->pMiddleHigh;
     float result = 0.0f;
     if (obj) result = ((MiddleHighProcessData*)obj)->RangeWaypointIdleTimer - AITimer_fTimer;
     return result;
@@ -13128,19 +13128,19 @@ unsigned char AIProcess_SetWeaponBonesCulled(unsigned __int64 auiArg0, unsigned 
 	unsigned __int64 v0;
 	if ((unsigned char)aCullStateToSet)
 	{
-	unsigned __int64 cullWeapons = AIProcess_CullWeapons(auiArg0, (unsigned int)aeWeaponCullType);
+	unsigned __int64 cullWeapons = AIProcess_CullWeapons(auiArg0, aeWeaponCullType);
 	v0 = cullWeapons;
 	}
 	else
 	{
-	unsigned __int64 uncullWeapons = AIProcess_UncullWeapons(auiArg0, (unsigned int)aeWeaponCullType);
+	unsigned __int64 uncullWeapons = AIProcess_UncullWeapons(auiArg0, aeWeaponCullType);
 	v0 = uncullWeapons;
 	}
 	unsigned __int64 v1 = v0;
 	if ((unsigned char)v0)
 	{
-	unsigned char r2 = SetWeaponBonesCulledHelper(arActor, (unsigned char)((unsigned char)aCullStateToSet));
-	if ((unsigned char)r2)
+	unsigned char r2 = SetWeaponBonesCulledHelper(arActor, (unsigned char)aCullStateToSet);
+	if (r2)
 	{
 	return 1;
 	}
@@ -17852,7 +17852,7 @@ unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, 
 	unsigned __int64 r0 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
 	unsigned __int64 v0 = r0;
 	unsigned int etype = MagicSystem_CheckEffectFlares(v0);
-	apThis->uiflags->u0 |= (unsigned int)etype;
+	apThis->uiflags->u0 |= etype;
 	return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_d9fb5679_operator_call
@@ -18643,7 +18643,7 @@ extern "C" void DeferredDeleter_Add_MuzzleFlash(void* self);
 
 extern "C" int AIProcess_MiddleHigh_lambda_9f6bf713_operator_call(lambda_9f6bf713* self, layout::EquippedItem* arEquippedItem)
 {
-    uint8_t* a = reinterpret_cast<uint8_t*>(self->aeFormType);
+    uint8_t* a = self->aeFormType;
     TESForm* b = arEquippedItem->Item.pObject;
     if (b->cFormType == *a) {
         EquippedItemData* obj = arEquippedItem->spData.m_pObject;

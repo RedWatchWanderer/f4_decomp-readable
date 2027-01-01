@@ -74,7 +74,7 @@ extern "C" {
 
 void BSReference_SaveBinary(void* self, void* arStream) {
     NiObject_SaveBinary(self);
-    void* arg_rdx = *(void* *)&((fields::BSReference *)self)->pName;
+    void* arg_rdx = *&((fields::BSReference *)self)->pName;
     NiStream_SaveCString(arStream, arg_rdx);
 }
 

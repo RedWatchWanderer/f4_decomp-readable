@@ -2023,9 +2023,9 @@ unsigned int BSTArray_CommandedActorData_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem2_0* v1 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = 0;

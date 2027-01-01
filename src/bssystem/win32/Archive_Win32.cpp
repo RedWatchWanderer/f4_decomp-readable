@@ -2337,9 +2337,9 @@ void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last)
         if (s->strm->data_type == Z_UNKNOWN)
             s->strm->data_type = detect_data_type(s);
 
-        build_tree(s, (tree_desc *)(&(s->l_desc)));
+        build_tree(s, &(s->l_desc));
 
-        build_tree(s, (tree_desc *)(&(s->d_desc)));
+        build_tree(s, &(s->d_desc));
 
         max_blindex = build_bl_tree(s);
 
@@ -4709,7 +4709,7 @@ int build_bl_tree(deflate_state *s)
     scan_tree_2(s, s->dyn_ltree, s->l_desc.max_code);
     scan_tree_2(s, s->dyn_dtree, s->d_desc.max_code);
 
-    build_tree_2(s, (tree_desc *)(&(s->bl_desc)));
+    build_tree_2(s, &(s->bl_desc));
 
     for (max_blindex = BL_CODES-1; max_blindex >= 3; max_blindex--) {
         if (s->bl_tree[bl_order[max_blindex]].Len != 0) break;

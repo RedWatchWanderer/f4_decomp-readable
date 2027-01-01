@@ -32,8 +32,8 @@ struct vc0 {
 
 void BSSysInfoSystemUtility_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoInitialize();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoInitialize();
 }
 
 // @f4 0x14292cfa0  bssystemutilities/BSSysInfoSystemUtility.cpp:102

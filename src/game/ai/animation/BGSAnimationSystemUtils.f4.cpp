@@ -114,38 +114,38 @@ void BGSAnimationSystemUtils::InitSDM()
 {
     MemoryContextScope ctx(0x73);
     if (BSTSingletonSDMBase_pinstanceS_AnimationGraph == 0) {
-        BSTSingletonSDMBase_pinstanceS_AnimationGraph = AnimationGraph_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_AnimationGraph_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_AnimationGraph = AnimationGraph_ctor(&BSTSingletonSDMOpStaticBuffer_AnimationGraph_QBuffer_cBuffer);
     }
     BSTSingletonSDMBase_InitSDM_IHandlerFunctor();
     AnimationEventHandlers::InitSDM();
     if (BSTSingletonSDMBase_pinstanceS_BSResponse == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSResponse = BSTObjectDictionary_ctor ((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSResponse);
+        BSTSingletonSDMBase_pinstanceS_BSResponse = BSTObjectDictionary_ctor (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSResponse);
     }
     if (BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface = BSDirectAtModifierInterface_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSDirectAtModifierInterface);
+        BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface = BSDirectAtModifierInterface_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSDirectAtModifierInterface);
     }
     BSIDirectAtModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface;
     if (BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface = BSAlignBoneModifierInterface_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSAlignBoneModifierInterface);
+        BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface = BSAlignBoneModifierInterface_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSAlignBoneModifierInterface);
     }
     BSIAlignBoneModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
     if (BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface = BSLookAtModifierInterface_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BSLookAtModifierInterface_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface = BSLookAtModifierInterface_ctor(&BSTSingletonSDMOpStaticBuffer_BSLookAtModifierInterface_QBuffer_cBuffer);
     }
     BSILookAtModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSLookAtModifierInterface;
     if (BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface = BSPassByTargetTriggerModifierInterface_ctor ((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSPassByTargetTriggerModifierInterface);
+        BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface = BSPassByTargetTriggerModifierInterface_ctor (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSPassByTargetTriggerModifierInterface);
     }
     BSIPassByTargetTriggerModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSPassByTargetTriggerModifierInterface;
     if (BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface == 0) {
-        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = BSRagdollContactListenerModifierInterface_ctor ((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_BSRagdollContactListenerModifierInterface);
+        BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = BSRagdollContactListenerModifierInterface_ctor (&BSTSingletonSDMOpStaticBuffer_cBuffer_BSRagdollContactListenerModifierInterface);
     }
     BSIRagdollContactListenerModifierSingleton_pInstanceS = BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface;
     if (BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton == 0) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = AnimationFileManagerSingleton_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileManagerSingleton);
+        BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = AnimationFileManagerSingleton_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_AnimationFileManagerSingleton);
     }
     IAnimationClipLoaderSingleton_pInstance = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
-    BSAnimationGraphVariableCacheNS::InitSDM((BSFixedString const *)((uint8_t *)&AnimationVariableIDNames_BGSAnimationSystemUtils), 0x24);
+    BSAnimationGraphVariableCacheNS::InitSDM((BSFixedString const *)(&AnimationVariableIDNames_BGSAnimationSystemUtils), 0x24);
     if (BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface == nullptr) {
         BSIRagdollDriverSingleton_ctor((uint8_t *)&BSTSingletonSDMOpStaticBuffer_BSRagdollDriverInterface_QBuffer_cBuffer);
         BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface = (uint8_t *)&BSTSingletonSDMOpStaticBuffer_BSRagdollDriverInterface_QBuffer_cBuffer;

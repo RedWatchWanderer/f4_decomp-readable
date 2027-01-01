@@ -610,15 +610,15 @@ void BSResource_BuildLooseFilePath(Object* apDest, unsigned int auiLen, unsigned
 	apDest->u0 = 0;
 	if (apPrefix)
 	{
-	strcat_s((char*)apDest, (unsigned int)auiLen, (const char*)apPrefix);
+	strcat_s((char*)apDest, auiLen, (const char*)apPrefix);
 	}
 	if (apDirName)
 	{
-	strcat_s((char*)apDest, (unsigned __int64)((unsigned int)auiLen), (const char*)apDirName);
+	strcat_s((char*)apDest, (unsigned __int64)(auiLen), (const char*)apDirName);
 	}
 	if (apFileName)
 	{
-	strcat_s((char*)apDest, (unsigned __int64)((unsigned int)auiLen), (const char*)apFileName);
+	strcat_s((char*)apDest, (unsigned __int64)(auiLen), (const char*)apFileName);
 	}
 }
 }   // namespace ns_BSResource_BuildLooseFilePath
@@ -2067,8 +2067,8 @@ struct vc0 {
 
 void BSResource_LocationTraverser_operator_call(__int64 a0)
 {
-    (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->ProcessName();
+    (*(__int64*)((char*)(a0)));
+    ((vc0*)(a0))->ProcessName();
 }
 
 // @f4 0x141b85970

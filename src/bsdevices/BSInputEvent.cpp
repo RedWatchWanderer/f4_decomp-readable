@@ -67,7 +67,7 @@ ButtonEvent* ButtonEvent_ctor_BSInputEvent(ButtonEvent* apThis, Arg1* arCopyEven
 	apThis->fValue = arCopyEvent->fValue;
 	apThis->fHeldDownSecs = arCopyEvent->fHeldDownSecs;
 	BSFixedString_operator_assign(&apThis->strUserEvent, &arCopyEvent->strUserEvent);
-	apThis->bDisabled = (unsigned char)arCopyEvent->bDisabled;
+	apThis->bDisabled = arCopyEvent->bDisabled;
 	return apThis;
 }
 }   // namespace ns_ButtonEvent_ctor_BSInputEvent

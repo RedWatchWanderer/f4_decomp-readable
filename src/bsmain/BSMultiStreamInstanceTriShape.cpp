@@ -623,9 +623,9 @@ unsigned int BSTArray_Add_BSMultiStreamInstanceTriShape(Object* apThis, unsigned
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = aP0;
@@ -701,7 +701,7 @@ void BSTriShape_ctor_uint64(BSInstanceTriShape*, unsigned __int64, unsigned __in
 
 BSInstanceTriShape* BSInstanceTriShape_ctor_uint64(BSInstanceTriShape* apThis, unsigned __int64 apRendererData, unsigned __int64 auiVertexDesc, unsigned __int64 auiVertexCount, unsigned int auiTriangleCount)
 {
-	BSTriShape_ctor_uint64(apThis, apRendererData, auiVertexDesc, auiVertexCount, (unsigned int)auiTriangleCount);
+	BSTriShape_ctor_uint64(apThis, apRendererData, auiVertexDesc, auiVertexCount, auiTriangleCount);
 	apThis->pVtable = BSInstanceTriShape_vftable;
 	return apThis;
 }

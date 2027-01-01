@@ -630,7 +630,7 @@ void Variable::ClearRefVariables()
     int32_t erawType = BSScript_TypeInfo_GetRawType(this);
     uint32_t VarType_uData_eRawType = this->VarType_uData_eRawType;
 
-    if ((uint32_t)(VarType_uData_eRawType - 0xb) <= 6)
+    if ((VarType_uData_eRawType - 0xb) <= 6)
         goto cleanup;
     if (VarType_uData_eRawType >= 0x12 && (VarType_uData_eRawType & 1) != 0)
         goto cleanup;
@@ -2697,7 +2697,7 @@ namespace BSScript
 
         static RawType GetElementType(RawType aeType)
         {
-            return (unsigned int)(aeType - ARRAY_OBJECT) <= ARRAY_STRUCT - ARRAY_OBJECT ? (RawType)(aeType - kArrayOffset) : aeType;
+            return (aeType - ARRAY_OBJECT) <= ARRAY_STRUCT - ARRAY_OBJECT ? (RawType)(aeType - kArrayOffset) : aeType;
         }
 
         RawType GetArrayRawType() const;

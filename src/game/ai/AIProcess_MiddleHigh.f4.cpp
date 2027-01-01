@@ -1204,8 +1204,6 @@ void AIProcess::ClearOccupiedFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState
 
 // @f4 0x140e701e0  game/ai/AIProcess_MiddleHigh.cpp:2379
 namespace ns_AIProcess_SetTarget_MiddleHigh {
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -1295,7 +1293,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+                if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }

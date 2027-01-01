@@ -351,7 +351,7 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
     struct { uint8_t *v; } w_this_00;
     int *v1;
 
-    w_this_00.v = (uint8_t *)(self + 0x68);
+    w_this_00.v = self + 0x68;
     *(uint8_t ***)self = (uint8_t **)(&MovementPathManagerArbiter_vftable_MovementArbiter);
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementSetGoal);
     *(uint8_t ***)(self + 0x20) = (uint8_t **)(&MovementPathManagerArbiter_vftable_IMovementQueryPathingState);
@@ -376,9 +376,9 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
         if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSPathingSolution_dtor(this_02);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
         }
     }
     uint64_t *v3 = *(uint64_t * *)&((fields::MovementPathManagerArbiter *)self)->spRequest_pPtr;
@@ -389,11 +389,11 @@ void MovementPathManagerArbiter_dtor(uint8_t *self)
         }
     }
     if (*(int64_t *)&((fields::MovementPathManagerArbiter *)self)->pAgentsA_pBuffer != 0) {
-        BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x28));
+        BSTArrayHeapAllocator_Deallocate(self + 0x28);
         ((fields::MovementPathManagerArbiter *)self)->pAgentsA_iSize = 0;
     }
-    BSTArrayBase_dtor((uint8_t *)(self + 0x38));
-    BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x28));
+    BSTArrayBase_dtor(self + 0x38);
+    BSTArrayHeapAllocator_dtor(self + 0x28);
     *(uint8_t ***)(self + 0x20) = (uint8_t **)(&IMovementQueryPathingState_vftable);
     IMovementInterface_dtor(self + 0x20);
     *(uint8_t ***)(self + 0x18) = (uint8_t **)(&IMovementSetGoal_vftable);
@@ -2011,7 +2011,6 @@ struct MovementPathManagerArbiter
 
 class IMovementControllerRegisterInterface
 {
-
 public:
 	virtual void V0();
 	virtual void RegisterInterface();
@@ -2021,7 +2020,6 @@ public:
 
 class MovementMessageSetStaticPath
 {
-
 public:
 	virtual void V0(unsigned int);
 	volatile long u8;
@@ -2034,7 +2032,6 @@ struct Local8
 
 class MovementMessage
 {
-
 public:
 	virtual void V0(unsigned int);
 	volatile long u8;
@@ -2042,7 +2039,6 @@ public:
 
 class IMovementMessageInterface
 {
-
 public:
 	virtual void V0();
 	virtual void PostWarpToMessage();
@@ -2072,7 +2068,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	MovementMessageSetStaticPath* v1;
 	if (r2)
 	{
-	MovementMessageSetStaticPath* r3 = MovementMessageSetStaticPath_ctor_bool(r2, (unsigned char)((unsigned char)abState));
+	MovementMessageSetStaticPath* r3 = MovementMessageSetStaticPath_ctor_bool(r2, (unsigned char)abState);
 	if (r3)
 	{
 	_InterlockedIncrement(&r3->u8);

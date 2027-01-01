@@ -67,14 +67,14 @@ void BSTriShape_ctor(uint8_t*);
 uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
 {
     BSTriShape_ctor((uint8_t*)self);
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
     ((BSMultiIndexTriShape*)self)->pAltIndexBuffer = (uint64_t)0;
     ((BSMultiIndexTriShape*)self)->uiAltPrimCount = 0;
     (&((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty)[0] = (uint64_t)0;
     ((BSMultiIndexTriShape*)self)->bUseAdditionalTriList = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1cc) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1d4) = (uint64_t)0;
-    ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x1cc) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x1d4) = (uint64_t)0;
+    ((uint64_t*)((uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
     uint64_t t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
     if (t0 != (uint64_t)0) {
         ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty = (uint64_t)0;
@@ -313,7 +313,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
                 if (result4 == BSLightingShaderProperty_ms_RTTI)
                 {
                     Object4* poriginalprop = m138;
-                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
+                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((m138->m30 & 0x2000000000) > 0));
                     if (poriginalprop->m58->m50 != 0 && pcloneprop->m58->m50 != (void*)poriginalprop->m58->m50)
                     {
                         Object6* value7 = pcloneprop->m58;

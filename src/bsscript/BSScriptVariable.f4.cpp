@@ -102,9 +102,9 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
         }
         else {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            uint8_t *mem = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
+            uint8_t *mem = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
             if (mem != nullptr) {
                 *(uint64_t *)mem = 0;
                 *(uint32_t *)mem = 0;

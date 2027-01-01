@@ -972,7 +972,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -4517,11 +4517,11 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                         interlockedDecrement = _InterlockedDecrement((long *)&*this_00);
                         if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
-                            BSFixedString_dtor((uint8_t *)(this_00 + 8));
+                            BSFixedString_dtor(this_00 + 8);
                             if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                             }
-                            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+                            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
                         }
                         }
                     }
@@ -4532,9 +4532,9 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
         if (abFreeMemory) {
             v4 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

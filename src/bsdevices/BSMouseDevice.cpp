@@ -61,7 +61,7 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
       BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, &stream);
       NiMemStream_dtor(&stream);
     }
-    return (BSMouseDevice*)(self);
+    return self;
 }
 
 // @f4 0x141b323e0

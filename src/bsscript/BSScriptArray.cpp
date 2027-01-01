@@ -209,7 +209,7 @@ int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInt
     bool bretVal = true;
     uicurElement.first = value3;
     again:
-    if (value3 < (unsigned int)obj->ElementsA.iSize) {
+    if (value3 < obj->ElementsA.iSize) {
         if (bretVal &&
                 BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
             bretVal = true;

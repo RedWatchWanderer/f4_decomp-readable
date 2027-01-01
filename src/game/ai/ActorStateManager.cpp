@@ -131,13 +131,13 @@ void ActorStateManger_SetSitSleepState(Object* apThis, unsigned int auiArg1)
 	if (u3002)
 	{
 	unsigned int processLevel = Actor_GetProcessLevel();
-	if ((int)((unsigned int)processLevel) <= 1)
+	if ((int)(processLevel) <= 1)
 	{
-	AIProcess_SetSitSleepState(u3002, apThis, (unsigned int)auiArg1);
+	AIProcess_SetSitSleepState(u3002, apThis, auiArg1);
 	return;
 	}
 	}
-	apThis->k128.DoSetSitSleepState((unsigned int)auiArg1);
+	apThis->k128.DoSetSitSleepState(auiArg1);
 	}
 }
 

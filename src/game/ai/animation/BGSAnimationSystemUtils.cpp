@@ -2005,7 +2005,7 @@ unsigned char BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(void*);
 unsigned int BGSAnimationSystemUtils_lambda_b74c0df3_operator_call(Object* apThis, Arg1* arAnimationGraph)
 {
 	unsigned char k1c82 = BSBehaviorGraphSwapUtils_IsCharacterInReferencePoseState(&arAnimationGraph->k1c8);
-	apThis->bshouldInitialize->u0 = (unsigned char)k1c82;
+	apThis->bshouldInitialize->u0 = k1c82;
 	return BSContainer::Continue;
 }
 }   // namespace ns_BGSAnimationSystemUtils_lambda_b74c0df3_operator_call
@@ -2446,7 +2446,7 @@ void BGSAnimationSystemUtils_AddSubgraphIdleManagerRootsToProcess_BSTObjectArena
   uint64_t value4 = arIdleManagerRoots[5];
   while (value3 != 0) {
     --value3;
-    AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(arMiddleHighProcess), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
+    AIProcess_AddSubGraphIdleManagerRoot(arMiddleHighProcess, value4, (uint64_t)(*(uint8_t *)(value4 + 8)), value4 + 0x10);
     value4 += 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
       value4 = value2;
@@ -2812,7 +2812,7 @@ uint64_t BSTObjectArena_ForEach_SubgraphIdentifier(int64_t self,uint64_t *aFunct
   uint64_t value1 = value2 + 0x300;
   while (uinumObj != 0) {
     --uinumObj;
-    AIProcess_AddSubGraphIdleManagerRoot((uint64_t)(*aFunctor), (uint64_t)(value4), (uint64_t)(*(uint8_t *)(value4 + 8)), (uint64_t)(value4 + 0x10));
+    AIProcess_AddSubGraphIdleManagerRoot(*aFunctor, value4, (uint64_t)(*(uint8_t *)(value4 + 8)), value4 + 0x10);
     value4 += 0x18;
     if ((value4 >= value1) && (value2 = *(uint64_t *)(value2 + 0x300), value2 != 0)) {
       value4 = value2;
@@ -2924,7 +2924,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BSTObjectArena(BSAnimationGra
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2987,7 +2987,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(BSAnimationGrap
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3050,7 +3050,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadingFunctor(BSA
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3113,7 +3113,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSAnimationSystemUtils(BSAni
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3176,7 +3176,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2acaa92(BSAnimationGr
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3239,7 +3239,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2df9635(BSAnimationGr
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -6977,7 +6977,7 @@ void BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(unsign
 
 void BSRagdollDriverInterface_TransformWorldSpacePoseToCharacterWorldSpaceImpl(void*, unsigned __int64 arContext, unsigned __int64 apPose, unsigned int aNumBones)
 {
-	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(arContext, apPose, (unsigned int)aNumBones);
+	BGSAnimationSystemUtils_TransformWorldSpacePoseToCharacterWorldSpace(arContext, apPose, aNumBones);
 }
 
 // @f4 0x140f9a240  bscore/BSTArray.inl:286

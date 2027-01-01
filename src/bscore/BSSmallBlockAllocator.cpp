@@ -1374,9 +1374,9 @@ void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* value) { *se
 void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t* apPage)
 {
     *(uint64_t*)(apPage + 0x1ffff0) = (uint64_t)0;
-    *(uint16_t*)(apPage + 0x1ffff8) = (uint16_t)0xff; *(uint16_t*)((uint8_t*)(apPage + 0x1ffff8) + 2) = (uint16_t)0x0;
-    *(uint8_t*)(apPage + 0x1ffffc) = (uint8_t)0x0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) + 0xff);
+    *(uint16_t*)(apPage + 0x1ffff8) = (uint16_t)0xff; *(uint16_t*)((apPage + 0x1ffff8) + 2) = (uint16_t)0x0;
+    *(apPage + 0x1ffffc) = (uint8_t)0x0;
+    *(uint32_t*)((uint8_t*)*(uint64_t*)(self) + 0x1260) = (*(uint32_t*)((uint8_t*)*(uint64_t*)(self) + 0x1260) + 0xff);
 }
 
 // @f4 0x141b1ce70

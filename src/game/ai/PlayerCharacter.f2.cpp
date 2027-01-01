@@ -1118,8 +1118,8 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     } else {
         AIProcess_SetDetectionModifier((uint8_t*)t4, 0.0f);
     }
-    if ((uint8_t)(*(uint8_t*)(self + 0xdfe) & (uint8_t)0x8) != (uint8_t)0x0) {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x4c) == (uint8_t)0x0) {
+    if ((uint8_t)(*(self + 0xdfe) & (uint8_t)0x8) != (uint8_t)0x0) {
+        if (*((uint8_t*)BSTSingletonSDMBase_pinstanceS_MenuTopicManager + 0x4c) == (uint8_t)0x0) {
             t5 = ((fields::PlayerCharacter *)self)->fChaseTimer;
             if (!(t5 > 0.0f)) {
                 PlayerCharacter_CheckGetAwayFromGuards(self);
@@ -1158,9 +1158,9 @@ void PlayerCharacter_UpdateTimers(uint8_t* self, float afDelta)
     AIProcess_HandleExtraArrow3DUpdate((uint8_t*)t9, self, true);
     PlayerCharacter_UpdateTopicInfoSayOnce(self);
     PlayerCharacter_UpdateRepeatableSpeechChallengeTopicInfo(self);
-    if ((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x1) == (uint8_t)0x0) {
-        if ((uint8_t)(*(uint8_t*)(self + 0xdfd) & (uint8_t)0x80) == (uint8_t)0x0) {
-            if ((uint8_t)((uint8_t)*(uint8_t*)(self + 0xdfe) & (uint8_t)0x2) == (uint8_t)0x0) {
+    if ((uint8_t)(*(self + 0xdfe) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if ((uint8_t)(*(self + 0xdfd) & (uint8_t)0x80) == (uint8_t)0x0) {
+            if ((uint8_t)(*(self + 0xdfe) & (uint8_t)0x2) == (uint8_t)0x0) {
                 AIProcess_UpdateTimers((uint8_t*)*(uint64_t *)&((fields::PlayerCharacter *)self)->pCurrentProcess, self, afDelta);
             }
         }
@@ -1303,7 +1303,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut->m_uiRefCount) >>
+        (spSmartPointerOut->m_uiRefCount >>
          11) != iIndex) {
       aHandle.uiHandle = 0;
       spSmartPointerOut = 0;
@@ -1602,7 +1602,7 @@ void PlayerCharacter::UpdateControllerSprint()
         const bool boriginalWantSprint = spactor->GetWantSprinting();
         PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_PlayerControls;
         const bool canSprint =
-            CanRun() && static_cast<float>(sqrt(controls->Data_MoveInputVec_x * controls->Data_MoveInputVec_x + controls->Data_MoveInputVec_y * controls->Data_MoveInputVec_y)) >
+            CanRun() && sqrt(controls->Data_MoveInputVec_x * controls->Data_MoveInputVec_x + controls->Data_MoveInputVec_y * controls->Data_MoveInputVec_y) >
                             fSprintStopSpeedPercentageThreshold_G.uValue.f;
 
         const float pi = 3.1415927f;
@@ -1621,7 +1621,7 @@ void PlayerCharacter::UpdateControllerSprint()
         const ActorValueInfo& rinfo = GetActionCostActorValue();
         const bool hasActionPoints = actorValueOwner.GetActorValue(rinfo) > 0.0f;
         bSprintToggled = bSprintToggled && canSprint && !spactor->IsOverEncumbered() &&
-                         !(static_cast<float>(fabs(direction)) >=
+                         !(fabs(direction) >=
                            fSprintStopDirectionThresholdDegrees_G.uValue.f * DEG_TO_RAD_PlayerCharacter) &&
                          nStance != 1 && !spactor->IsAttacking(BGSEquipIndex_INVALID) && hasActionPoints;
 

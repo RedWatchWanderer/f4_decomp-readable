@@ -427,7 +427,7 @@ void BSUserContent::RemovePlatform(int aPlatform)
     Object3* cur;
     BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &it);
     void* value3 = it;
-    if (it != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
+    if (it != (BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0)
     {
         value = it;
         cur = (Object3*)value;
@@ -441,7 +441,7 @@ void BSUserContent::RemovePlatform(int aPlatform)
                 return;
             }
             cur = (Object3*)((uint8_t*)cur + 0x4);
-        } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0));
+        } while (((void*)(cur)) != (BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0);
         return;
     }
 }
@@ -3549,7 +3549,7 @@ namespace ns_bnet_UgcContent_GetCategories {
     struct UgcContent { char m_pad[1];
     UgcContent* GetCategories();
 };
-UgcContent* UgcContent::GetCategories() { return (UgcContent*)(this + 0x420); }
+UgcContent* UgcContent::GetCategories() { return this + 0x420; }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
 // @f4 0x142570800  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:54
@@ -5459,12 +5459,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
     if (self->unk10 == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->unk10;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;

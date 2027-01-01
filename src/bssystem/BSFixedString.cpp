@@ -180,9 +180,9 @@ void BSStringPool_KillSDM(void)
       while (value3 != nullptr) {
         value2 = (uint64_t *)*value3;
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value3),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value3),(uint64_t)(0));
         value3 = value2;
       }
       *destination4 = 0;
@@ -854,7 +854,7 @@ struct BSFixedStringW { Entry* entry; BSFixedStringW& operator=(const Rhs& rhs);
 BSFixedStringW& BSFixedStringW::operator=(const Rhs& rhs)
 {
     Entry* e = rhs.entry;
-    const wchar_t* s = e ? (((unsigned char)((uint32_t)e->flags >> 14) & 1)
+    const wchar_t* s = e ? (((unsigned char)(e->flags >> 14) & 1)
         ? BSStringPool_Entry_GetStringW(e->field10)
         : (const wchar_t*)((uint8_t*)e + 0x18)) : 0;
     Entry* old = this->entry;

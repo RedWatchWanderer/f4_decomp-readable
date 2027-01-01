@@ -364,11 +364,11 @@ extern uint64_t BSFixedString_QString(uint64_t);
 void BSSystemMonitor_CreateThreads(int64_t self)
 {
   uint64_t string = BSFixedString_QString((uint64_t)(SocketThreadNameC));
-  BSThread_Initialize((uint64_t)(self + 0x18), (uint64_t)(0x10000), (uint64_t)(string));
-  BSThread_SetThreadPriority((uint64_t)(self + 0x18), (uint32_t)(0xffffffff));
+  BSThread_Initialize((uint64_t)(self + 0x18), (uint64_t)(0x10000), string);
+  BSThread_SetThreadPriority((uint64_t)(self + 0x18), 0xffffffff);
   string = BSFixedString_QString((uint64_t)(MemOpsThreadNameC));
-  BSThread_Initialize((uint64_t)(self + 0x98), (uint64_t)(0x10000), (uint64_t)(string));
-  BSThread_SetThreadPriority((uint64_t)(self + 0x98), (uint32_t)(0xffffffff));
+  BSThread_Initialize((uint64_t)(self + 0x98), (uint64_t)(0x10000), string);
+  BSThread_SetThreadPriority((uint64_t)(self + 0x98), 0xffffffff);
 }
 }   // namespace ns_BSSystemMonitor_CreateThreads
 

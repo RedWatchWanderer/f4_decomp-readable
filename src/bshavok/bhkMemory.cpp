@@ -32,7 +32,7 @@ bhkThreadMemoryRouter_ctor(uint32_t *self,uint64_t arName,uint32_t auiStackSize,
   hkThreadMemory_ctor((uint64_t)(self + 2));
   hkMemoryRouter_ctor((uint64_t)(self + 0x70));
   self[0x90] = aeMemFlags;
-  BSFixedString_ctor_2((uint64_t)(self + 0x92),(uint64_t)(arName));
+  BSFixedString_ctor_2((uint64_t)(self + 0x92),arName);
   self[0x94] = auiStackSize;
   self[0x95] = 0;
   *(uint8_t *)(self + 0x96) = 0;
@@ -348,7 +348,7 @@ unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* aiReqNumInOut)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	unsigned int size = MemoryManager_Size(&MemoryManager_Instance_cbuffer, r1);
-	aiReqNumInOut->u0 = (unsigned int)size;
+	aiReqNumInOut->u0 = size;
 	return r1;
 }
 }   // namespace ns_bhkMemoryAllocator_bufAlloc
@@ -1109,7 +1109,7 @@ void bhkLifoAllocator_getMemoryStatistics()
 
 void* hkMemoryRouter_getUserData(void* self, void* a2)
 {
-    return *(void* *)&((fields::hkMemoryRouter *)self)->m_userData;
+    return *&((fields::hkMemoryRouter *)self)->m_userData;
 }
 
 // @f4 0x141dd6e20  Havok/common/base/memory/router/hkMemoryRouter.h:103
@@ -1117,7 +1117,7 @@ void* hkMemoryRouter_getUserData(void* self, void* a2)
 
 void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
 {
-    *(void* *)&((fields::hkMemoryRouter *)self)->m_debug = a;
+    *&((fields::hkMemoryRouter *)self)->m_debug = a;
 }
 
 // @f4 0x141dd6e30  Havok/common/base/memory/router/hkMemoryRouter.h:98
@@ -1125,7 +1125,7 @@ void hkMemoryRouter_setDebug(void* self, void* a, void* a3, void* a4)
 
 void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
 {
-    *(void* *)&((fields::hkMemoryRouter *)self)->m_heap = a;
+    *&((fields::hkMemoryRouter *)self)->m_heap = a;
 }
 
 // @f4 0x141dd6e40  Havok/common/base/memory/router/hkMemoryRouter.h:108
@@ -1133,7 +1133,7 @@ void hkMemoryRouter_setHeap(void* self, void* a, void* a3, void* a4)
 
 void hkMemoryRouter_setSolver(void* self, void* a, void* a3, void* a4)
 {
-    *(void* *)&((fields::hkMemoryRouter *)self)->m_solver = a;
+    *&((fields::hkMemoryRouter *)self)->m_solver = a;
 }
 
 // @f4 0x141dd6e50  Havok/common/base/memory/router/hkMemoryRouter.h:93

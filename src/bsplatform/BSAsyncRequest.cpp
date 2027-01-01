@@ -303,7 +303,7 @@ typedef bool (*SiftCompare)(void* lhs, void* rhs);
 void std_Pop_heap_0_ConfigurationEntry(void** first, void** last, SiftCompare compare)
 {
     void* pivot = last[-1];
-    int64_t count = (int64_t)((char*)last - (char*)first - 8) >> 3;
+    int64_t count = ((char*)last - (char*)first - 8) >> 3;
     int64_t child = 2;
     int64_t hole = 0;
 

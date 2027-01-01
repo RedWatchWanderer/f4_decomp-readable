@@ -335,9 +335,9 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 	{
 	BSResourceNiBinaryStream_ctor_char(&kLocalm38, auiArg1, 0, 0, 0);
 	unsigned char bsuccess = BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(auiArg0, &kLocalm38);
-	unsigned int v0 = (unsigned char)bsuccess;
+	unsigned int v0 = bsuccess;
 	BSResourceNiBinaryStream_dtor(&kLocalm38);
-	return (unsigned char)(unsigned char)v0;
+	return (unsigned char)v0;
 	}
 	return 0;
 }

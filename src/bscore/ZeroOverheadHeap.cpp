@@ -50,7 +50,7 @@ inline void InitSpinLock(BSSpinLock& aLock)
     aLock.owningThread = 0;
     aLock.lockCount = 0;
     // Q14: the dead read of the whole lock (8 bytes at +0x38) is part of the inlined construction
-    (void)*(BSSpinLock*)&aLock;
+    (void)*&aLock;
 }
 
 // src: PC_PDB_2019 0x141b1aa10

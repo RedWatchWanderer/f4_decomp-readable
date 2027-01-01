@@ -150,7 +150,7 @@ extern "C" void BSWin32TaskletGroupData_ForceProcess(BSWin32TaskletGroupData* se
     uint32_t edx = self->uiAttached;
     while (self->uiCompleted != edx) {
         void* rax = BSPrecisionTimer_GetTimer();
-        int64_t diff = static_cast<int64_t>(reinterpret_cast<uint8_t*>(rax) - reinterpret_cast<uint8_t*>(rdi));
+        int64_t diff = reinterpret_cast<uint8_t*>(rax) - reinterpret_cast<uint8_t*>(rdi);
         if (diff > rsi) {
             break;
         }

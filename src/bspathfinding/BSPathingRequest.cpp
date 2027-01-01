@@ -880,7 +880,7 @@ void BSPathingRequest::BSPathingRequest_SetActorLockData(const NiPointer<NiRefOb
 
 // @f4 0x1424c28a0  bspathfinding/BSPathingRequest.cpp:294
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)(self + 0xe0); }
+Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return self + 0xe0; }
 
 // @f4 0x1424c28b0  bspathfinding/BSPathingRequest.cpp:301
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
@@ -2499,7 +2499,7 @@ public:
 
 Iter NodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(Node));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(Node));
     if (size == 1) {
         if (data) size = 0;
     } else {

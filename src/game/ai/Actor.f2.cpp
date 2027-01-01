@@ -768,8 +768,8 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
     uint8_t *this_00 = *(uint8_t **)(self + 0xb8);
     if (a1 != this_00) {
         if ((!bit_1(pSaveLoadGame->iGlobalFlags)) && (TESDataHandler_bSaveLoad == '\0')) {
-            if ((this_00 != nullptr) && (((uint8_t)this_00[0x40] & 1) != 0 && (v1 = ((TESObjectCELL *)(this_00))->IsLastLockListActorLeaving(*(Actor *)(self)), v1))) {
-                TESObjectCELL_EnumReferencesCloseToPoint (this_00,(uint8_t *)&NiPoint3_ZERO,3.402823466e+38f,(uint8_t *)&NiPoint3_ZERO, 3.402823466e+38f,(vfunc_t (__cdecl *))(AIProcessUtils_LockDoorsatLocation),(int64_t)self);
+            if ((this_00 != nullptr) && ((this_00[0x40] & 1) != 0 && (v1 = ((TESObjectCELL *)(this_00))->IsLastLockListActorLeaving(*(Actor *)(self)), v1))) {
+                TESObjectCELL_EnumReferencesCloseToPoint (this_00,&NiPoint3_ZERO,3.402823466e+38f,&NiPoint3_ZERO, 3.402823466e+38f,(vfunc_t (__cdecl *))(AIProcessUtils_LockDoorsatLocation),(int64_t)self);
                 ((TESObjectCELL *)(this_00))->SetWarnToLeave(false);
             }
             *(uint64_t *)(self + 0x330) = 0;
@@ -779,12 +779,12 @@ void Actor::SetParentCell(TESObjectCELL * apCell)
             if (!((*(uint8_t **)(self + 0x300) == nullptr) || (v3 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCharController())), v3 == nullptr))) {
                 v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight();
                 *(float *)(v3 + 800) = fBS2HkScaleSC_Actor * v5;
-                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)((uint8_t *)(v3 + 0x2a0)))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
+                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)(v3 + 0x2a0))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)(self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
                     if (*(uint8_t **)(self + 0xb8) != nullptr) {
-                        TESObjectCELL_GetWaterHeight(*(uint8_t **)(self + 0xb8),(uint8_t *)(self + 0xd0), (float *)(*(int64_t *)(self + 0xf0) + 0x18), (uint8_t *)0x0);
+                        TESObjectCELL_GetWaterHeight(*(uint8_t **)(self + 0xb8),self + 0xd0, (float *)(*(int64_t *)(self + 0xf0) + 0x18), (uint8_t *)0x0);
                     }
                     else {
-                        v5 = ((TES *)(tes))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)(self + 0xd0)));
+                        v5 = tes->GetWaterHeight(*(NiPoint3 const *)(self + 0xd0));
                         *(float *)(*(int64_t *)(self + 0xf0) + 0x18) = v5;
                     }
                 }
@@ -8427,7 +8427,7 @@ bool FindHorsetoRideFunctor::operator()(BSPointerHandle *ahActor)
 			&& !Actor_IsBeingRidden(m_pObject))
 		{
 			float f = fAIHorseSearchDistance_uValue_str;
-			if (TESObjectREFR_GetDistanceSqFromReference(m_pObject, this->pActor, false, false, true) <= (float)(f * f)
+			if (TESObjectREFR_GetDistanceSqFromReference(m_pObject, this->pActor, false, false, true) <= (f * f)
 				&& (((unsigned char)(m_pObject->uiFlags >> 3)) & 1) == 0
 				&& (this->bSteal || TESObjectREFR_IsAnOwner(m_pObject, this->pActor, true, true)))
 			{

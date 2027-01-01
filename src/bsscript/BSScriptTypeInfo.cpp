@@ -296,7 +296,7 @@ int64_t * BSScript_TypeInfo_GetArrayStructTypeInfo(uint64_t * __restrict self)
 
   uint32_t u1 = (int32_t)*self;
   if (((u1 - 0xb <= 6) || (u1 >= 0x12 && ((u1 & 1) != 0))) && (u1 >= 0x12)) {
-    if (((unsigned int)((unsigned int)*self) - 0xb <= 6) || (pl3 = (int64_t *)*self, 0 != ((uint64_t)pl3 & 1))) {
+    if (((unsigned int)*self - 0xb <= 6) || (pl3 = (int64_t *)*self, 0 != ((uint64_t)pl3 & 1))) {
       pl3 = (int64_t *)(*self & 0xfffffffffffffffe);
     }
     if ((int64_t *)0x0 != pl3) {

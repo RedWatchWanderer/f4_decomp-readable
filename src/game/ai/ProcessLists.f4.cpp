@@ -513,7 +513,6 @@ void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* apCell)
 
 // @f4 0x140f03c70  game/ai/ProcessLists.cpp:2833
 namespace ns_ProcessLists_ChangeProcessLevelTempList {
-
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
 namespace BSContainer
 {
@@ -582,7 +581,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 aspObject = 0;
                 ahHandle.uiHandle = 0;
@@ -1451,7 +1450,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -5691,7 +5690,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
-
       spSmartPointerOut = nullptr;
     }
   } else {
@@ -5754,7 +5752,7 @@ public:
     const unsigned count = size;
     for (unsigned i = 0; i < count && result == ~0u; ++i)
       if (items()[i] == value)
-        result = static_cast<unsigned>(i);
+        result = i;
     return result;
   }
 };
@@ -6240,7 +6238,6 @@ void ProcessLists::MoveFollowersOnToPlayer()
 
 // @f4 0x140f0a200  game/ai/ProcessLists.cpp:4327
 namespace ns_ProcessLists_UpdateFollowersPackages {
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -6298,7 +6295,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -11111,7 +11108,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     HandleTableEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     arOut = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : 0;
     if ((rEntry.uiBits & 0x4000000) != 0 && (rEntry.uiBits & 0x3e00000) == (uiBits & 0x3e00000)
-        && (static_cast<uint32_t>(arOut->m_uiRefCount) >> 11) == uiIndex)
+        && (arOut->m_uiRefCount >> 11) == uiIndex)
         return true;
 
     arHandle.m_uiBits = 0;
@@ -14079,7 +14076,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -14181,7 +14178,6 @@ public:
         for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
@@ -14239,7 +14235,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -14342,7 +14338,6 @@ public:
         for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;

@@ -1452,7 +1452,7 @@ int BSRagdollContactListenerModifierInterfac_lambda_500810f2_operator_call(Objec
             value2->DeleteThis();
         }
     }
-    hknpBodyId* result6 = (hknpBodyId*)(bhkNPCollisionObject_GetBodyId(apArg2, &tmp4));
+    hknpBodyId* result6 = bhkNPCollisionObject_GetBodyId(apArg2, &tmp4);
     void* result7 = bhkNPCollisionObject_AccessWorld(apArg2);
     SubscribeToBodyContact_hknpBodyId_hknpBSWorld(result6->m_value, result7);
     return BSVisit::Continue;

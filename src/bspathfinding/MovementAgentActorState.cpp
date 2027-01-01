@@ -106,7 +106,7 @@ void* MovementAgentActorState::MovementAgentActorState_ctor()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result3 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0));
+    Object2* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
     Object2* value4;
     if (result3 != 0)
     {

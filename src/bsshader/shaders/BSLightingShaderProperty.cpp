@@ -2087,7 +2087,7 @@ float BSLightingShaderProperty_QMaterialAlpha(const BSLightingShaderProperty* se
 // Returns the 8 bytes stored at offset 0x18 of the object passed in rcx.
 void * BSEffectShaderData_QPaletteTexture(void * object)
 {
-    return *(void * *)&((fields::BSEffectShaderData *)object)->spPaletteTexture_m_pObject;
+    return *&((fields::BSEffectShaderData *)object)->spPaletteTexture_m_pObject;
 }
 
 // @f4 0x1427d02b0  bsshader/BSFadeNode.h:298

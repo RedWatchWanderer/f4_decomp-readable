@@ -227,8 +227,8 @@ void BSScaleformFileOpener_ExistsIn(uint64_t apFilePath)
   uint8_t buffer18 [16];
 
   uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ScaleformFile;
-  uint64_t bSResourceID = BSResource_ID_ctor_char_BSResourceID((uint64_t)(buffer18), (uint64_t)(apFilePath));
-  BSResource_IEntryDB_ExistsIn((uint64_t)(value1), (uint64_t)(bSResourceID));
+  uint64_t bSResourceID = BSResource_ID_ctor_char_BSResourceID((uint64_t)(buffer18), apFilePath);
+  BSResource_IEntryDB_ExistsIn(value1, bSResourceID);
 }
 }   // namespace ns_BSScaleformFileOpener_ExistsIn
 
@@ -2266,7 +2266,7 @@ void ScaleformFile_FileData_operator_new(int64_t auiObjectSize,uint32_t auiBuffe
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(auiObjectSize + (uint64_t)auiBufferSize), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), auiObjectSize + (uint64_t)auiBufferSize, (uint64_t)(0), (uint64_t)(0));
 }
 }   // namespace ns_ScaleformFile_FileData_operator_new
 
@@ -4010,7 +4010,7 @@ int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* apNameText, 
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
+            current = _InterlockedCompareExchange(&owned->uiFlags, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -4217,16 +4217,16 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
     uint8_t **createStream [2];
 
     if (abCreateIfNotExist) {
-        v2 = BSResource_REntryCache_Acquire_ScaleformFile_FileData ((uint8_t *)(self + 0x80),arNameID,(vfunc_t (__cdecl *))(BSResource_REntryCache_NoOpFunctor_ScaleformFile));
+        v2 = BSResource_REntryCache_Acquire_ScaleformFile_FileData (self + 0x80,arNameID,(vfunc_t (__cdecl *))(BSResource_REntryCache_NoOpFunctor_ScaleformFile));
     }
     else {
-        v2 = BSResource_REntryCache_AcquireIfExist_ScaleformFile((uint8_t *)(self + 0x80),arNameID);
+        v2 = BSResource_REntryCache_AcquireIfExist_ScaleformFile(self + 0x80,arNameID);
         if (v2 == nullptr) {
             BSResource_SDirectory2_GetReader((uint8_t *)&hr);
             exists = BSResource_SDirectory2_Exists(hr,arNameID);
             if (exists) {
                 createStream[0] = &hr;
-                v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa((uint8_t *)(self + 0x80),arNameID,createStream);
+                v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa(self + 0x80,arNameID,createStream);
             }
             BSResource_SDirectory2_HandlePolicy_ReleaseReader(hr);
         }

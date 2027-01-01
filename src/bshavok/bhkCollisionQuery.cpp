@@ -145,17 +145,17 @@ uint64_t* bhkCollisionQuery_RequestQuery(uint64_t* a1, int64_t arRequest)
   BSReadWriteLock_LockForWrite(RequestBufferALock);
   int i3 = 7;
   uint64_t u1 = 0xffffffffffffffff;
-  if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 0) && (ullRayCastRequestedEnd - ullRayCastRequestedBegin < 0x100)) {
+  if (((*(uint32_t*)(arRequest + 0x44) & 7) == 0) && (ullRayCastRequestedEnd - ullRayCastRequestedBegin < 0x100)) {
     bhkCollisionQueryRequest_operator_assign(RayCastRequestA + (ullRayCastRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullRayCastRequestedEnd++;
     i3 = 0;
   }
-  else if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 1) && (ullShapeCastRequestedEnd - ullShapeCastRequestedBegin < 0x100)) {
+  else if (((*(uint32_t*)(arRequest + 0x44) & 7) == 1) && (ullShapeCastRequestedEnd - ullShapeCastRequestedBegin < 0x100)) {
     bhkCollisionQueryRequest_operator_assign(ShapeCastRequestA + (ullShapeCastRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullShapeCastRequestedEnd++;
     i3 = 1;
   }
-  else if (((uint32_t)(*(uint32_t*)(arRequest + 0x44) & 7) == 2) && (ullClosestRequestedEnd - ullClosestRequestedBegin < 0x100)) {
+  else if (((*(uint32_t*)(arRequest + 0x44) & 7) == 2) && (ullClosestRequestedEnd - ullClosestRequestedBegin < 0x100)) {
     bhkCollisionQueryRequest_operator_assign(ClosestRequestA + (ullClosestRequestedEnd & 0xff) * 0x50, (void*)arRequest);
     u1 = ullClosestRequestedEnd++;
     i3 = 2;

@@ -980,8 +980,8 @@ struct vc0 {
 
 void BSIMusicType_Finish(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoFinish();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoFinish();
 }
 
 // @f4 0x1424881e0  bscore/BSTArray.inl:481

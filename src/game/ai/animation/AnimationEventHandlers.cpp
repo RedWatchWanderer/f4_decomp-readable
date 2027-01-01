@@ -9739,8 +9739,8 @@ bool GetUpEndImpl(uint64_t arActor)
     uint8_t* charController;
     uint8_t* root3D;
     if ((uint8_t)((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0) {
-        if ((*(uint32_t*)((uint8_t*)(uint8_t*)arActor + 0x130) & 0x1e00000) != 0xc00000) {
-            if ((uint8_t)(*(uint8_t*)((uint8_t*)(uint8_t*)arActor + 0x134) & (uint8_t)0x1) == (uint8_t)0x0) {
+        if ((*(uint32_t*)((uint8_t*)arActor + 0x130) & 0x1e00000) != 0xc00000) {
+            if ((uint8_t)(*((uint8_t*)arActor + 0x134) & (uint8_t)0x1) == (uint8_t)0x0) {
                 GetUpStartImpl(arActor);
             }
         }

@@ -599,7 +599,6 @@ class PlayerCharacter;
 
 class PlayerCharacter
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -756,8 +755,8 @@ unsigned char PlayerCharacter_GetBehaviorRootNameOverrides(PlayerCharacter* apTh
 	if (u3002)
 	{
 	unsigned char r0 = apThis->Is3rdPersonVisible();
-	unsigned char subGraphIdleManagerRoots = AIProcess_GetSubGraphIdleManagerRoots(u3002, !(unsigned char)r0, arBehaviorRootA);
-	if ((unsigned char)subGraphIdleManagerRoots)
+	unsigned char subGraphIdleManagerRoots = AIProcess_GetSubGraphIdleManagerRoots(u3002, !r0, arBehaviorRootA);
+	if (subGraphIdleManagerRoots)
 	{
 	return 1;
 	}
@@ -4312,10 +4311,10 @@ void BSTEventSource_FirstThirdPersonSwitch_Event_Notify(unsigned __int64, void*)
 void FirstThirdPersonSwitch_NotifyPerspectiveChange(unsigned int eFrom, unsigned int eTo)
 {
 	FirstThirdPersonSwitch_Event e;
-	if ((unsigned int)eFrom != (unsigned int)eTo)
+	if (eFrom != eTo)
 	{
-	e.eWas = (unsigned int)eFrom;
-	e.eIs = (unsigned int)eTo;
+	e.eWas = eFrom;
+	e.eIs = eTo;
 	unsigned __int64 eventSource = FirstThirdPersonSwitch_QEventSource();
 	BSTEventSource_FirstThirdPersonSwitch_Event_Notify(eventSource, &e);
 	}
@@ -4714,7 +4713,7 @@ void SetZoneAttachDetachTimes(uint8_t *apNewZone)
 
     uint8_t *self = nullptr;
     if (*(uint8_t **)(pPlayer + 0xb8) != nullptr) {
-        self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0((uint8_t *)(pPlayer))))->GetEncounterZone()));
+        self = ((uint8_t *)(((TESObjectCELL *)(acc_0xb8_0(pPlayer)))->GetEncounterZone()));
     }
     else {
         v2 = ((uint8_t *)(((TESObjectREFR *)(pPlayer))->GetWorldSpace()));
@@ -4773,9 +4772,9 @@ uint32_t PlayerCharacter_lambda_247a5d98_operator_call(lambda_247a5d98* self, la
         t1 = t0->spExtraList.pPtr;
         instanceData = ExtraDataList_GetInstanceData((uint8_t*)t1);
         t3 = reinterpret_cast<uint64_t>(self->premoveKeyword);
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x80));
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
+        t4 = *(uint64_t*)((uint8_t*)(v0 + (uint64_t)0x80));
+        t5 = *(uint64_t*)((uint8_t*)t3);
+        r6 = ((uint64_t (*)(uint64_t, uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)t4 + 0x8))((v0 + (uint64_t)0x80), t5, instanceData);
         if ((uint8_t)r6 != (uint8_t)0x0) {
             t7 = arspEffect->pPtr;
             t8 = pPlayer;
@@ -5773,25 +5772,25 @@ unsigned char PerkUtilities_CanHighlightObjects()
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 vATSMenu = InterfaceStrings_QVATSMenu();
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, vATSMenu);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
 	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, examineMenu);
-	if (!(unsigned char)bSFixedString2)
+	if (!bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
 	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, cookingMenu);
-	if (!(unsigned char)bSFixedString3)
+	if (!bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
 	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, powerArmorModMenu);
-	if (!(unsigned char)bSFixedString4)
+	if (!bSFixedString4)
 	{
 	unsigned char enabled = Workshop_QEnabled();
-	if (!(unsigned char)enabled)
+	if (!enabled)
 	{
 	return 1;
 	}
@@ -5839,9 +5838,9 @@ uint64_t PlayerCharacter_lambda_2dc2248e_operator_call(uint64_t self,uint32_t *a
   uint8_t auStackX_20 [8];
   uint32_t value1 [4];
 
-  BSCRC32_GenerateCRC_2((uint64_t)(value1),(uint32_t)(*ahRef),(uint64_t)(0));
-  BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget((uint64_t)(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8)),(uint64_t)(PerkUtilities_HighlightedObjectMap_pTable),(uint32_t)(value1[0]),(uint64_t)(ahRef),(uint64_t)(auStackX_20));
-  VatsEffectControl_RemoveTarget((uint64_t)(arspTarget));
+  BSCRC32_GenerateCRC_2((uint64_t)(value1),*ahRef,(uint64_t)(0));
+  BSTScatterTableKernel_ConditionalRemoveAt_TESObjectREFR_VatsEffectTarget(reinterpret_cast<uintptr_t>(PerkUtilities_HighlightedObjectMap_at_8),PerkUtilities_HighlightedObjectMap_pTable,value1[0],(uint64_t)(ahRef),(uint64_t)(auStackX_20));
+  VatsEffectControl_RemoveTarget(arspTarget);
   return BSContainer::Continue;
 }
 }   // namespace ns_PlayerCharacter_lambda_2dc2248e_operator_call
@@ -11184,7 +11183,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_b3adb1ec(int64_t self,uint64_t
       index2 = 0;
       if (iDimension2 != 0) {
         do {
-          get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
+          get = (int64_t *)GridCellArray_Get((uint64_t)(self),x,index2);
           value1 = *get;
           if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {

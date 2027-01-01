@@ -117,8 +117,8 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 apFilenam
 {
 	apThis->pFilename = apFilename;
 	apThis->pSuffix = apSuffix;
-	apThis->PreferredAudioTrack = (unsigned int)aPreferredAudioTrack;
-	apThis->Options = (unsigned char)aOptions;
+	apThis->PreferredAudioTrack = aPreferredAudioTrack;
+	apThis->Options = aOptions;
 	return apThis;
 }
 
@@ -791,7 +791,6 @@ class MoviePlayer;
 
 class MoviePlayer
 {
-
 public:
 	virtual void V0();
 	virtual void MuteAudio();
@@ -814,7 +813,7 @@ float MoviePlayer::CalculateXOffset(float afScale, unsigned int afWidth, bool ab
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenWidth();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afWidth))) * afScale)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)(r0))) - ((float)((__int64)((unsigned __int64)(afWidth))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
 
@@ -824,7 +823,6 @@ class MoviePlayer;
 
 class MoviePlayer
 {
-
 public:
 	virtual void V0();
 	virtual void MuteAudio();
@@ -848,7 +846,7 @@ float MoviePlayer::CalculateYOffset(float afScale, unsigned int afHeight, bool a
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenHeight();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afHeight))) * afScale)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)(r0))) - ((float)((__int64)((unsigned __int64)(afHeight))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset
 

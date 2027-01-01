@@ -291,7 +291,7 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
     uint64_t t1 = *(uint64_t*)(a1 + 0x28);
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
@@ -305,20 +305,20 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
     uint64_t t4 = *(uint64_t*)(a1 + 0x30);
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x30));
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x30));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x30) = v1;
         if (t3 != (uint64_t)0) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x30));
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t3 + 0x30));
             if (interlockedDecrement2 == 0) {
                 delete (QueuedAnimationObject *)t3;
             }
         }
     }
-    *(uint8_t*)(self + 0x40) = (uint8_t)*(uint8_t*)(a1 + 0x40);
+    *(self + 0x40) = *(a1 + 0x40);
     return self;
 }
 
@@ -396,7 +396,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{

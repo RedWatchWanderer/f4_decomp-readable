@@ -189,9 +189,9 @@ TextureDescHeader* BSTextureStreamer_TextureDescHeader_ctor(TextureDescHeader* a
 	apThis->ID_uiFile = arRhs->ID_uiFile;
 	apThis->ID_uiExt = arRhs->ID_uiExt;
 	apThis->ID_uiDir = arRhs->ID_uiDir;
-	apThis->ucDataFileIndex = (unsigned char)arRhs->ucDataFileIndex;
-	apThis->ucChunkCount = (unsigned char)arRhs->ucChunkCount;
-	apThis->usChunkOffset = (unsigned short)arRhs->usChunkOffset;
+	apThis->ucDataFileIndex = arRhs->ucDataFileIndex;
+	apThis->ucChunkCount = arRhs->ucChunkCount;
+	apThis->usChunkOffset = arRhs->usChunkOffset;
 	return apThis;
 }
 }   // namespace ns_BSTextureStreamer_TextureDescHeader_ctor
@@ -516,7 +516,7 @@ void BSTextureStreamer_Manager_Request(unsigned __int64, unsigned __int64, unsig
 
 void BSTextureStreamer_RequestLoadForHandle(unsigned __int64 arHandle, unsigned __int64 apName, unsigned __int64 arDesc, bool abForceSRGB, unsigned int auiMinLOD, unsigned int auiPriority, bool aAllowDegrade)
 {
-	BSTextureStreamer_Manager_Request(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, arHandle, apName, arDesc, (unsigned char)abForceSRGB, (unsigned int)auiMinLOD, (unsigned int)auiPriority, (unsigned char)((unsigned char)aAllowDegrade));
+	BSTextureStreamer_Manager_Request(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, arHandle, apName, arDesc, (unsigned char)abForceSRGB, auiMinLOD, auiPriority, (unsigned char)aAllowDegrade);
 }
 }   // namespace ns_BSTextureStreamer_RequestLoadForHandle
 
@@ -622,7 +622,7 @@ void BSTextureStreamer_Manager_RequestLoadForArraySlice(unsigned __int64, unsign
 
 void BSTextureStreamer_RequestLoadForArraySlice(unsigned __int64 apTexture, unsigned __int64 arDesc, unsigned int auiSlice, unsigned int auiPriority, unsigned __int64 apTag)
 {
-	BSTextureStreamer_Manager_RequestLoadForArraySlice(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, apTexture, arDesc, (unsigned int)auiSlice, (unsigned int)auiPriority, apTag);
+	BSTextureStreamer_Manager_RequestLoadForArraySlice(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, apTexture, arDesc, auiSlice, auiPriority, apTag);
 }
 }   // namespace ns_BSTextureStreamer_RequestLoadForArraySlice
 
@@ -1944,7 +1944,7 @@ extern "C" bool BSTextureStreamer_DecompressIntoShadowBuffer(Stream* aStream)
     reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj2)->SetAvailableOut(aStream->uiShadowBufferSize);
 
     void* obj3 = aStream->pStreamDetail;
-    reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj3)->SetOutputBuffer(reinterpret_cast<void*>(aStream->pShadowBuffer));
+    reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj3)->SetOutputBuffer(aStream->pShadowBuffer);
 
     void* obj4 = aStream->pStreamDetail;
     bool success = reinterpret_cast<BSTextureStreamer::StreamDetailI*>(obj4)->Inflate();
@@ -5112,7 +5112,7 @@ public:
         {
             uiExpected = uiCurrent;
             uiNew = uiExpected - 0x1000;
-            uiCurrent = (unsigned int)_InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
+            uiCurrent = _InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
         } while (uiCurrent != uiExpected);
         return uiNew & 0xFFFFF000;
     }
@@ -5518,8 +5518,8 @@ void Index::AddDataFile(const SmartPtr* arspStream,
 		ID& dst = DataFileNameIDA[aDataFileIndex];
 		dst.uiDir = aNameID->uiDir;
 		unsigned long long packed = ((unsigned long long)aNameID->unk04 << 32) | aNameID->unk00;
-		*(unsigned int*)&dst.unk00 = (unsigned int)packed;
-		*(unsigned int*)&dst.unk04 = (unsigned int)(packed >> 32);
+		*&dst.unk00 = (unsigned int)packed;
+		*&dst.unk04 = (unsigned int)(packed >> 32);
 	}
 	else
 	{
@@ -7604,7 +7604,7 @@ void BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(unsigned __int64, Arg1*
 
 void BSTextureIndex_Index_CursorInsertAt(unsigned __int64 auiArg0, Arg1* arWriter, unsigned __int64 arEntry, unsigned char abKeyFound)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(auiArg0 + 0xc38, arWriter, arEntry, &arWriter->k148, (unsigned char)((unsigned char)abKeyFound));
+	BSBTreeFile_BPTree_CursorInsertAt_BSTextureStreamer(auiArg0 + 0xc38, arWriter, arEntry, &arWriter->k148, abKeyFound);
 }
 }   // namespace ns_BSTextureIndex_Index_CursorInsertAt
 
@@ -10183,7 +10183,7 @@ unsigned char BSTextureStreamer_zlibStreamDetail_InitStream(zlibStreamDetail* ap
 	etMemContextS = 0x2a;
 	unsigned int inflateInit = inflateInit_2(&apThis->k10, "1.2.7", 0x58);
 	etMemContextS = v0;
-	return !(unsigned int)inflateInit;
+	return !inflateInit;
 }
 }   // namespace ns_BSTextureStreamer_zlibStreamDetail_InitStream
 
@@ -10652,7 +10652,7 @@ void BSBTreeFile_BPTree_NewRoot_BSTextureStreamer(BSBTreeFile_BPTree* apThis, ID
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
-	if ((unsigned char)allocatePage)
+	if (allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
 	Type4_8* v1 = apThis->pRoot;
@@ -11140,7 +11140,7 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
     if (stat != 0) {
         unsigned int uitag = stat->count;
         req = *apReq;
-        ((StatCounter*)(*(void**)(req + 0xd8)))->count = *(uint8_t*)(req + 0x10c) + uitag;
+        ((StatCounter*)(*(void**)(req + 0xd8)))->count = *(req + 0x10c) + uitag;
     }
 
     req = *apReq;
@@ -11171,14 +11171,14 @@ void BSTextureStreamer_Manager_ReleaseRequest(__int64 self, uint8_t** apReq)
     req = *apReq;
     *(uint64_t*)(req + 0xd8) = (uint64_t)zero;
     req = *apReq;
-    *(uint8_t*)(req + 0x10a) = (uint8_t)zero;
+    *(req + 0x10a) = (uint8_t)zero;
     req = *apReq;
-    *(uint8_t*)(req + 0x10c) = 1;
+    *(req + 0x10c) = 1;
     req = *apReq;
-    *(uint8_t*)(req + 0x10d) = (uint8_t)zero;
+    *(req + 0x10d) = (uint8_t)zero;
 
     req = *apReq;
-    if (*(uint8_t*)(req + 0x10b) != (uint8_t)zero) {
+    if (*(req + 0x10b) != (uint8_t)zero) {
         BSTLocklessQueue_PtrMultiProdCons_Add_TextureRequest(self + 0x90280, (__int64)req);
     }
 
@@ -11465,7 +11465,7 @@ unsigned __int64 BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(Object*, un
 void BSBTreeFile_PageBasics_BSResource_ID_4096_RemoveAt(Object* apNode, unsigned int auiPos)
 {
 	unsigned int v0 = apNode->uffc - 1;
-	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, (unsigned int)auiPos - 1, v0);
+	unsigned __int64 shiftLeft = BSBTreeFile_PageBasics_BSResource_ID_4096_ShiftLeft(apNode, auiPos - 1, v0);
 	unsigned __int64 v1 = shiftLeft;
 	apNode->uffc = v0;
 }
@@ -12754,24 +12754,24 @@ bool BSTextureStreamer_Manager_TryAddToBatch(uint8_t* self, uint8_t* arBatch, ui
     if ((uint64_t)apTexture != (uint64_t)0) {
         t0 = *(uint64_t*)(arBatch);
         preq = (uint64_t)((BSTextureStreamer::TextureModifyBatch *)arBatch)->AllocRequest();
-        t2 = *(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x8);
+        t2 = *(uint8_t**)((uint8_t*)t0 + 0x8);
         if (preq != (uint64_t)0) {
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xc8);
+            t3 = *(uint64_t*)((uint8_t*)preq + 0xc8);
             if (t3 != (uint64_t)apTexture) {
                 _InterlockedIncrement((long*)(apTexture + 0x8));
-                *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xc8) = (uint64_t)apTexture;
+                *(uint64_t*)((uint8_t*)preq + 0xc8) = (uint64_t)apTexture;
                 if (t3 != (uint64_t)0) {
                     ((NiRefObject *)t3)->DecRefCount();
                 }
             }
-            *(uint32_t*)((uint8_t*)(uint8_t*)preq + 0x104) = 0;
-            *(uint32_t*)((uint8_t*)(uint8_t*)preq + 0xec) = (aPriorityOffset + 9);
+            *(uint32_t*)((uint8_t*)preq + 0x104) = 0;
+            *(uint32_t*)((uint8_t*)preq + 0xec) = (aPriorityOffset + 9);
             BSFixedString_operator_assign((uint8_t*)(preq + (uint64_t)0xd0), (apTexture + 0x10));
-            *(uint64_t*)((uint8_t*)(uint8_t*)preq + 0xd8) = (uint64_t)apTag;
-            *(uint8_t*)((uint8_t*)(uint8_t*)preq + 0x10c) = (uint8_t)0x1;
-            *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(arBatch + 0x10)) = preq;
+            *(uint64_t*)((uint8_t*)preq + 0xd8) = (uint64_t)apTag;
+            *((uint8_t*)preq + 0x10c) = (uint8_t)0x1;
+            *(uint64_t*)((uint8_t*)*(uint64_t*)(arBatch + 0x10)) = preq;
             *(uint64_t*)(arBatch + 0x10) = (preq + (uint64_t)0xb0);
-            *(uint64_t*)((uint8_t*)(uint8_t*)(preq + (uint64_t)0xb0)) = (uint64_t)0;
+            *(uint64_t*)((uint8_t*)(preq + (uint64_t)0xb0)) = (uint64_t)0;
             return true;
         } else {
             return false;

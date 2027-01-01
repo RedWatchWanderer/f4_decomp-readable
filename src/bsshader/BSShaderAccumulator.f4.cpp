@@ -197,7 +197,7 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     }
     uint8_t *v3 = *(uint8_t **)(self + v4 * 0x18 + 0x68);
     if (v3 == nullptr) {
-        v3 = ((uint8_t *)(((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CreateOcclusionQuery()));
+        v3 = ((uint8_t *)(((BSGraphics::Renderer *)(&BSGraphics_gRenderer))->CreateOcclusionQuery()));
         *(uint8_t **)(self + v4 * 0x18 + 0x68) = v3;
     }
     if (v3 == nullptr) {
@@ -207,7 +207,7 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
         return;
     }
     BSGraphics_Renderer_BeginOcclusionQuery(&BSGraphics_gRenderer,v3);
-    ((BSGraphics::State *)((uint8_t *)&BSGraphics_gState))->SetCameraData((NiCamera const *)(a3), false, 0.0f, 1.0f);
+    ((BSGraphics::State *)(&BSGraphics_gState))->SetCameraData((NiCamera const *)(a3), false, 0.0f, 1.0f);
     BSRenderPass_ctor_BSShader(krenderPass,BSSkyShader_pInstance,*(uint8_t **)(a1 + 0x138),a1,0,'\0', (uint8_t **)0x0);
     BSBatchRenderer::RenderPassImmediately((BSRenderPass *)(krenderPass), 0, false);
     BSBatchRenderer::EndPass();

@@ -1200,7 +1200,7 @@ uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
     if (value2 == 0) {
         return callResult1;
     }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return callResult1;
     }
@@ -1903,8 +1903,8 @@ extern void Scaleform_Render_Renderer2D_Display(uint64_t, uint64_t);
 
 void Scaleform_Render_Renderer2D_Display_ContextImpl(uint64_t self,uint64_t hroot)
 {
-  uint64_t renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry((uint64_t)(hroot));
-  Scaleform_Render_Renderer2D_Display((uint64_t)(self), (uint64_t)(renderEntry));
+  uint64_t renderEntry = Scaleform_Render_ContextImpl_RTHandle_GetRenderEntry(hroot);
+  Scaleform_Render_Renderer2D_Display(self, renderEntry);
 }
 }   // namespace ns_Scaleform_Render_Renderer2D_Display_ContextImpl
 
@@ -2220,7 +2220,7 @@ extern uint64_t Scaleform_Render_TextureManager_mapTexture_uint(uint64_t, uint64
 uint64_t BSScaleformTextureManager_mapTexture(uint64_t self,uint64_t p,uint32_t mipLevel,uint32_t levelCount)
 {
   BSGraphics_Renderer_Lock((uint64_t)(BSGraphics_gRenderer));
-  uint64_t preturnTex = Scaleform_Render_TextureManager_mapTexture_uint((uint64_t)(self), (uint64_t)(p), (uint64_t)(mipLevel), (uint64_t)(levelCount));
+  uint64_t preturnTex = Scaleform_Render_TextureManager_mapTexture_uint(self, p, (uint64_t)(mipLevel), (uint64_t)(levelCount));
   BSGraphics_Renderer_Unlock((uint64_t)(BSGraphics_gRenderer));
   return preturnTex;
 }

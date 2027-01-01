@@ -202,7 +202,7 @@ bool FutBinaryFileC::readHeader(void* data, unsigned int size, unsigned int num)
         message[0] = 0;
         std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(message, (uint8_t*)this + 8, 0, (size_t)-1);
         futSetLastError(FUTERR_FILE_CORRUPT, message);
-        ((FutBinaryFileC *)this)->close();
+        this->close();
         return false;
     }
     return true;
@@ -222,8 +222,8 @@ struct FutBinaryFileC {
 
 void FutBinaryFileC_write(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((FutBinaryFileC*)((__int64)(self)))->writeHeader();
+    (*(__int64*)((char*)(self)));
+    ((FutBinaryFileC*)(self))->writeHeader();
 }
 }   // namespace ns_FutBinaryFileC_write
 
@@ -242,8 +242,8 @@ struct FutBinaryFileC {
 
 void FutBinaryFileC_read(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((FutBinaryFileC*)((__int64)(self)))->readHeader();
+    (*(__int64*)((char*)(self)));
+    ((FutBinaryFileC*)(self))->readHeader();
 }
 }   // namespace ns_FutBinaryFileC_read
 

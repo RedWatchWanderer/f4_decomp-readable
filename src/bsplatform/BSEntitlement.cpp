@@ -9803,64 +9803,64 @@ uint32_t sha1_done(uint64_t a0, uint64_t a1)
     } else {
         v1 = a1;
     }
-    uint32_t t0 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
+    uint32_t t0 = *(uint32_t*)((uint8_t*)v0 + 0x1c);
     if (t0 >= 0x40) {
         return 0x10;
     } else {
-        *(uint64_t*)((uint8_t*)(uint8_t*)v0) = (*(uint64_t*)((uint8_t*)(uint8_t*)v0) + (uint64_t)(t0 * 8));
-        *(uint8_t*)(((uint8_t*)(uint8_t*)t0 + v0) + 0x20) = (uint8_t)0x80;
-        *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + 1);
-        t1 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
+        *(uint64_t*)((uint8_t*)v0) = (*(uint64_t*)((uint8_t*)v0) + (uint64_t)(t0 * 8));
+        *(((uint8_t*)t0 + v0) + 0x20) = (uint8_t)0x80;
+        *(uint32_t*)((uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)v0 + 0x1c) + 1);
+        t1 = *(uint32_t*)((uint8_t*)v0 + 0x1c);
         if (t1 > 0x38) {
             if (t1 < 0x40) {
                 v2 = t1;
                 do {
-                    *(uint8_t*)(((uint8_t*)(uint8_t*)v2 + v0) + 0x20) = (uint8_t)0x0;
-                    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + 1);
-                    v2 = *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c);
+                    *(((uint8_t*)v2 + v0) + 0x20) = (uint8_t)0x0;
+                    *(uint32_t*)((uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)v0 + 0x1c) + 1);
+                    v2 = *(uint32_t*)((uint8_t*)v0 + 0x1c);
                 } while (v2 < 0x40);
                 v3 = v2;
             } else {
                 v3 = t1;
             }
             sha1_compress(v0, (v0 + (uint64_t)0x20));
-            *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = 0;
+            *(uint32_t*)((uint8_t*)v0 + 0x1c) = 0;
         }
-        if (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) < 0x38) {
+        if (*(uint32_t*)((uint8_t*)v0 + 0x1c) < 0x38) {
             do {
-                *(uint8_t*)(((uint8_t*)(uint8_t*)*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + v0) + 0x20) = (uint8_t)0x0;
-                *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) + 1);
-            } while (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x1c) < 0x38);
+                *(((uint8_t*)*(uint32_t*)((uint8_t*)v0 + 0x1c) + v0) + 0x20) = (uint8_t)0x0;
+                *(uint32_t*)((uint8_t*)v0 + 0x1c) = (*(uint32_t*)((uint8_t*)v0 + 0x1c) + 1);
+            } while (*(uint32_t*)((uint8_t*)v0 + 0x1c) < 0x38);
         }
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x58) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x7);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x59) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x6);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5a) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5b) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x4);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5c) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x3);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5d) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x2);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5e) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x1);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x5f) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0);
+        *((uint8_t*)v0 + 0x58) = *((uint8_t*)v0 + 0x7);
+        *((uint8_t*)v0 + 0x59) = *((uint8_t*)v0 + 0x6);
+        *((uint8_t*)v0 + 0x5a) = *((uint8_t*)v0 + 0x5);
+        *((uint8_t*)v0 + 0x5b) = *((uint8_t*)v0 + 0x4);
+        *((uint8_t*)v0 + 0x5c) = *((uint8_t*)v0 + 0x3);
+        *((uint8_t*)v0 + 0x5d) = *((uint8_t*)v0 + 0x2);
+        *((uint8_t*)v0 + 0x5e) = *((uint8_t*)v0 + 0x1);
+        *((uint8_t*)v0 + 0x5f) = *(uint8_t*)v0;
         sha1_compress(v0, (v0 + (uint64_t)0x20));
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0xb);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x1) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0xa);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x2) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x9);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x3) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x8);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x4) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0xf);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x5) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0xe);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x6) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0xd);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x7) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0xc);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x8) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x13);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x9) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x12);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0xa) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x11);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0xb) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0xc) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x17);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0xd) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x16);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0xe) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x15);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0xf) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x14);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x1b);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x11) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x1a);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x12) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x19);
-        *(uint8_t*)((uint8_t*)(uint8_t*)v1 + 0x13) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x18);
+        *(uint8_t*)v1 = *((uint8_t*)v0 + 0xb);
+        *((uint8_t*)v1 + 0x1) = *((uint8_t*)v0 + 0xa);
+        *((uint8_t*)v1 + 0x2) = *((uint8_t*)v0 + 0x9);
+        *((uint8_t*)v1 + 0x3) = *((uint8_t*)v0 + 0x8);
+        *((uint8_t*)v1 + 0x4) = *((uint8_t*)v0 + 0xf);
+        *((uint8_t*)v1 + 0x5) = *((uint8_t*)v0 + 0xe);
+        *((uint8_t*)v1 + 0x6) = *((uint8_t*)v0 + 0xd);
+        *((uint8_t*)v1 + 0x7) = *((uint8_t*)v0 + 0xc);
+        *((uint8_t*)v1 + 0x8) = *((uint8_t*)v0 + 0x13);
+        *((uint8_t*)v1 + 0x9) = *((uint8_t*)v0 + 0x12);
+        *((uint8_t*)v1 + 0xa) = *((uint8_t*)v0 + 0x11);
+        *((uint8_t*)v1 + 0xb) = *((uint8_t*)v0 + 0x10);
+        *((uint8_t*)v1 + 0xc) = *((uint8_t*)v0 + 0x17);
+        *((uint8_t*)v1 + 0xd) = *((uint8_t*)v0 + 0x16);
+        *((uint8_t*)v1 + 0xe) = *((uint8_t*)v0 + 0x15);
+        *((uint8_t*)v1 + 0xf) = *((uint8_t*)v0 + 0x14);
+        *((uint8_t*)v1 + 0x10) = *((uint8_t*)v0 + 0x1b);
+        *((uint8_t*)v1 + 0x11) = *((uint8_t*)v0 + 0x1a);
+        *((uint8_t*)v1 + 0x12) = *((uint8_t*)v0 + 0x19);
+        *((uint8_t*)v1 + 0x13) = *((uint8_t*)v0 + 0x18);
         return 0;
     }
 }

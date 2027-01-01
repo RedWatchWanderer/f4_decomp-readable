@@ -1511,7 +1511,7 @@ uint32_t BSLight_QAffectLand(const BSLight* self)
 
 // @f4 0x1427bccc0  bsshader/BSFadeNode.h:315
 struct Obj { char m_pad[1]; };
-Obj* BSFadeNode_QLightData(Obj* self) { return (Obj*)(self + 0x140); }
+Obj* BSFadeNode_QLightData(Obj* self) { return self + 0x140; }
 
 // @f4 0x1427bccd0  bsshader/BSShaderProperty.h:458
 // src: reasoned name

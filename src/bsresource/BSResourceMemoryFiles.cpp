@@ -159,7 +159,7 @@ uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *apPath
         if (eresult == 0) {
             *arpLocation = self;
             if (apTraverser != nullptr) {
-                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)apTraverser + 8)))(apTraverser,apPath,self);
+                (**(vfunc_t **)(*(int64_t *)apTraverser + 8))(apTraverser,apPath,self);
             }
         }
     }
@@ -266,13 +266,13 @@ uint32_t * BSResource_MkBuffer(unsigned __int64 aiSize,uint64_t arName)
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint32_t *destination1 = (uint32_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(aiSize + 0x18),(uint64_t)(0),(uint64_t)(0));
+  uint32_t *destination1 = (uint32_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),aiSize + 0x18,(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     *destination1 = 0;
     *(int64_t *)(destination1 + 2) = aiSize;
-    BSFixedString_ctor_2((uint64_t)(destination1 + 4),(uint64_t)(arName));
+    BSFixedString_ctor_2((uint64_t)(destination1 + 4),arName);
     return destination1;
   }
   return (uint32_t *)0x0;

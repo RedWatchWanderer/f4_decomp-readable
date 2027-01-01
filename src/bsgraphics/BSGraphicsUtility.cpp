@@ -3913,7 +3913,7 @@ void BSGraphics_Utility_PackVertexData_ProcessAttribute(const void* owner, uint3
         *bits = (*bits & keep) | ((uint64_t)current << (index * 4 + 2));
     }
 
-    *bits |= (uint64_t)0x100000000000ull << (index + uistream * 10);
+    *bits |= 0x100000000000ull << (index + uistream * 10);
     *slot += value;
 }
 
@@ -5743,7 +5743,7 @@ void NiExtraData_ctor();
 NiBinaryExtraData* NiBinaryExtraData_ctor_uint(NiBinaryExtraData* apThis, unsigned int uiSize, unsigned __int64 pcBinaryData)
 {
 	NiExtraData_ctor();
-	apThis->m_uiSize = (unsigned int)uiSize;
+	apThis->m_uiSize = uiSize;
 	apThis->pVtable = NiBinaryExtraData_vftable;
 	apThis->m_pcBinaryData = pcBinaryData;
 	return apThis;
@@ -6404,7 +6404,7 @@ struct Instance
 void Instance::SetBoneMatrixCache(unsigned __int64 apvMatrices, unsigned int auiAllocatedSize)
 {
 	pvBoneMatrices = apvMatrices;
-	uiAllocatedSize = (unsigned int)auiAllocatedSize;
+	uiAllocatedSize = auiAllocatedSize;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixCache
 
@@ -6422,8 +6422,8 @@ struct Instance
 
 void Instance::SetBoneMatrixInfo(unsigned int auiNumMatrices, unsigned int auiNumRegisters)
 {
-	uiNumMatrices = (unsigned int)auiNumMatrices;
-	uiNumRegisters = (unsigned int)auiNumRegisters;
+	uiNumMatrices = auiNumMatrices;
+	uiNumRegisters = auiNumRegisters;
 }
 }   // namespace ns_BSSkin_Instance_SetBoneMatrixInfo
 

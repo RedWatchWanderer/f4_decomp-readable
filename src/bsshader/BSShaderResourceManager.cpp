@@ -49,7 +49,7 @@ void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned 
 
 void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned int auiNumTriangles, unsigned __int64 auiNumVertices, unsigned __int64 apPositions, unsigned __int64 apTexCoords, unsigned __int64 apColors, unsigned __int64 apIndices)
 {
-	BSGraphics_Utility_CreateTriShape((unsigned int)auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
+	BSGraphics_Utility_CreateTriShape(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2
 

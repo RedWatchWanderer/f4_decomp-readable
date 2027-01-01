@@ -150,7 +150,7 @@ DynamicNavmesh::BuildThread::GetOrCreateNavmeshReplacementRecord(
     newReplacementRecord.spOriginalNavmesh.set(spoldNavmesh.pPtr);
     newReplacementRecord.pInfo = arspNavmesh.pPtr->QNavmeshInfo();
     CurrentNavmeshReplacementsA.Add(newReplacementRecord);
-    index = static_cast<unsigned>(count);
+    index = count;
   }
 
   NavmeshReplacementRecord *records =

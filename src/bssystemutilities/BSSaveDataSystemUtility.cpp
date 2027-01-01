@@ -30,8 +30,8 @@ struct vc0 {
 
 void BSSaveDataSystemUtility_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Destroy();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Destroy();
 }
 
 // @f4 0x14292c1a0  bssystemutilities/BSSaveDataSystemUtility.cpp:49

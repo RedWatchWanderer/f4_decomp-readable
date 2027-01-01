@@ -2214,9 +2214,9 @@ unsigned int BSClothUtils_lambda_fbc51225_operator_call(Object* apThis, Arg1* ap
 {
 	unsigned __int64 v0 = apSkeleton->u10 & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apSkeleton->u10);
-	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->ptransformSetName, (const char*)v0, (int)((unsigned int)u102));
+	unsigned int r1 = (unsigned int)strncmp((const char*)apThis->ptransformSetName, (const char*)v0, (int)(u102));
 	Type2_0* v2 = (Type2_0*)r1;
-	if (!(unsigned int)r1)
+	if (!r1)
 	{
 	Type2_0* v1 = apThis->ptransformSetSkel;
 	apThis->ptransformSetSkel->p0 = apSkeleton;
@@ -2262,9 +2262,9 @@ unsigned int BSClothUtils_lambda_0e919126_operator_call(Object* apThis, Arg1* ar
 {
 	unsigned __int64 v0 = apThis->apBufferDefinition->m_name & 0xfffffffffffffffe;
 	unsigned int u102 = hkStringPtr_getLength(&apThis->apBufferDefinition->m_name);
-	unsigned int r1 = (unsigned int)strncmp((const char*)arMesh->u0, (const char*)v0, (int)((unsigned int)u102));
+	unsigned int r1 = (unsigned int)strncmp((const char*)arMesh->u0, (const char*)v0, (int)(u102));
 	Type3_0* v2 = (Type3_0*)r1;
-	if (!(unsigned int)r1)
+	if (!r1)
 	{
 	Type3_0* v1 = apThis->pmesh;
 	apThis->pmesh->p0 = arMesh;
@@ -2335,7 +2335,7 @@ Object2* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(void*, vo
 
 int BSTObjectArena_Add_NiAVObject_NiPointer(Object3* aP0, Object* apArg1)
 {
-    Object2* result = (Object2*)(BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(aP0, apArg1));
+    Object2* result = BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_Reserve(aP0, apArg1);
     if (0 != result)
     {
         result->m0 = apArg1->m0;
@@ -3965,13 +3965,13 @@ BSInstantiationUtil* BSClothUtils_BSInstantiationUtil_scalar_deleting_dtor(BSIns
 {
 	BSTObjectArena_dtor_BSClothUtils(&apThis->k28);
 	apThis->pVtable = hkBaseObject_vftable;
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x68;
-	if ((unsigned short)v0 != 0xffff)
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = v0;
 	}
 	Result1* r1 = (Result1*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r1->p58->blockFree(apThis, v1);
@@ -4068,7 +4068,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 unsigned __int64 hclTransformSetUsage_TransformTracker_scalar_deleting_dtor(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	hclTransformSetUsage_TransformTracker_dtor();
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	if (auiArg0)
 	{
@@ -4114,13 +4114,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 hclInstantiationUtil* hclInstantiationUtil_scalar_deleting_dtor(hclInstantiationUtil* apThis, unsigned char auiArg1)
 {
 	apThis->pVtable = hkBaseObject_vftable;
-	if ((unsigned char)auiArg1 & 1)
+	if (auiArg1 & 1)
 	{
 	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0x20;
-	if ((unsigned short)v0 != 0xffff)
+	if (v0 != 0xffff)
 	{
-	v1 = (unsigned short)v0;
+	v1 = v0;
 	}
 	Result0* r0 = (Result0*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r0->p58->blockFree(apThis, v1);
@@ -4954,11 +4954,11 @@ void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, hclVectorBuffer* arBuf
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate((unsigned __int64)((unsigned int)auiNumElem) << 4, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate((unsigned __int64)(auiNumElem) << 4, 0x10, true);
 	arpTempBuffer->u0 = r1;
 	arBuffer->m_flags = 1;
 	arBuffer->m_stride = 0x10;
-	arBuffer->m_numElements = (unsigned int)auiNumElem;
+	arBuffer->m_numElements = auiNumElem;
 	arBuffer->m_bufferStart = 0;
 }
 }   // namespace ns_BSClothUtils_BSTriShapeBuffer_setupTempBuffer

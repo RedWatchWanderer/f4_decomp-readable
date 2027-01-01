@@ -167,7 +167,7 @@ int BSTextureArray_Texture_AddDataFromTexture(__int64 obj, __int64 apName)
         value = 1;
     }
     BSTextureDB_NameContext_ctor((__int64)&locals.third, (unsigned char)value == 0 ? apName : (__int64)"noname", value);
-    unsigned int item362 = ((BSTextureArray::Texture *)obj)->AddDataFromTexture(*(const BSResource::ID *)BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36));
+    unsigned int item362 = ((BSTextureArray::Texture *)obj)->AddDataFromTexture(*(const BSResource::ID *)BSResource_ID_ctor_char_BSResourceID((__int64)&locals, locals.item36));
     __int64 third2 = (__int64)&locals.third;
     unsigned int result = item362;
     BSTextureDB_NameContext_dtor(third2);
@@ -585,7 +585,7 @@ StaticTextureIndexed* BSTextureArray_StaticTextureIndexed_ctor(StaticTextureInde
 	apThis->pVtable = BSTextureArray_StaticTextureIndexed_vftable;
 	BSTArrayHeapAllocator_ctor(&apThis->k60);
 	BSTArrayBase_ctor(&apThis->k70);
-	BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize(&apThis->k60, (unsigned int)auiSliceCount);
+	BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize(&apThis->k60, auiSliceCount);
 	return apThis;
 }
 }   // namespace ns_BSTextureArray_StaticTextureIndexed_ctor
@@ -7121,7 +7121,7 @@ void BSBTreeFile_BPTree_NewRoot_MasterTextureDB(BSBTreeFile_BPTree* apThis, Info
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
-	if ((unsigned char)allocatePage)
+	if (allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x800, apThis->pRoot, 0x800);
 	Type4_8* v1 = apThis->pRoot;
@@ -7198,7 +7198,7 @@ void BSBTreeFile_BPTree_NewRoot_MasterTexture(BSBTreeFile_BPTree* apThis, ID* ar
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
-	if ((unsigned char)allocatePage)
+	if (allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x800, apThis->pRoot, 0x800);
 	Type4_8* v1 = apThis->pRoot;
@@ -7299,7 +7299,7 @@ void MasterTexture::PrefetchVirtualTextureIndex(uint32_t auiIndex, uint32_t auiP
     BSSpinLock* lock = &this->Lock;
     BSReadWriteLock_LockForRead(lock);
     uint32_t previous = this->VirtualToPhysicalA_pBuffer[auiIndex].uiLastPrefetchFrame;
-    if ((uint32_t)(BSGraphics_gState_uiFrameID - previous) > 4) {
+    if ((BSGraphics_gState_uiFrameID - previous) > 4) {
         this->VirtualToPhysicalA_pBuffer[auiIndex].uiLastPrefetchFrame = BSGraphics_gState_uiFrameID;
         BSTextureStreamer_RequestPrefetch(&this->VirtualToPhysicalA_pBuffer[auiIndex], 0, auiPriority);
     }

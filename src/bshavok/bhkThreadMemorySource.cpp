@@ -90,7 +90,7 @@ struct bhkThreadMemorySource {
 extern "C" void bhkThreadMemorySource_blockFree(bhkThreadMemorySource* self, void* apPtr, int ainBytes)
 {
     if (apPtr >= self->pAllocBase && apPtr < self->pAddressSpaceEnd) {
-        bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(static_cast<int32_t>(ainBytes)));
+        bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(ainBytes));
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -118,7 +118,7 @@ struct bhkThreadMemorySource {
 extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void* apPtr, int aiNumBytes)
 {
     if (apPtr >= self->pAllocBase && apPtr < self->pAddressSpaceEnd) {
-        bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(static_cast<int32_t>(aiNumBytes)));
+        bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(aiNumBytes));
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -146,7 +146,7 @@ struct bhkThreadMemorySource {
 
 extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, void* pold, int32_t oldNumBytes, int& reqNumBytesInOut)
 {
-    void* presult = reinterpret_cast<hkMemoryAllocator*>(self)->bufAlloc(*reinterpret_cast<int*>(&reqNumBytesInOut));
+    void* presult = reinterpret_cast<hkMemoryAllocator*>(self)->bufAlloc(*&reqNumBytesInOut);
     int32_t incopy = reqNumBytesInOut;
     if (oldNumBytes < incopy) {
         incopy = oldNumBytes;
@@ -1449,7 +1449,7 @@ extern "C" void bhkThreadMemorySource_BaseNonRowBlockFree(bhkThreadMemorySource*
         start &= 0xfffffffffffc0000ULL;
         if (end < start) {
             uint64_t regionSize = start - end;
-            reinterpret_cast<VirtualFreeFn>(imp_VirtualFree)(reinterpret_cast<void*>(end), static_cast<size_t>(regionSize), 0x4000);
+            reinterpret_cast<VirtualFreeFn>(imp_VirtualFree)(reinterpret_cast<void*>(end), regionSize, 0x4000);
             base->uiMemSize |= 0x2000000000000000ULL;
         }
     } else {
@@ -1482,7 +1482,7 @@ void bhkThreadMemorySource::BaseRowBlockFree(bhkThreadMemorySource::Row & arRow,
     uint8_t *v2;
 
     uint8_t *v4 = (uint8_t *)(((int64_t)a2 - *(int64_t *)(self + 0x78) & 0xffffffffffe00000U) + *(int64_t *)(self + 0x78));
-    uint8_t *v3 = (uint8_t *)(v4 + ((((int64_t)a2 - (int64_t)v4) >> 0xd) + 0xff00) * 0x20);
+    uint8_t *v3 = v4 + ((((int64_t)a2 - (int64_t)v4) >> 0xd) + 0xff00) * 0x20;
     *(uint64_t *)a2 = *(uint64_t *)(v3 + 0x10);
     ++*(short *)(v3 + 0x1a);
     *(uint8_t **)(v3 + 0x10) = a2;
@@ -2317,7 +2317,7 @@ void bhkThreadMemorySourceRunPMP(unsigned __int64 apHeap, unsigned int auiMemory
 	{
 	MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
-	MemoryManager_ProcessMemoryProblem(MemoryManager_Instance_cbuffer, apHeap, (unsigned int)auiMemoryPass, &ballowSystemAlloc, aDesiredSize);
+	MemoryManager_ProcessMemoryProblem(MemoryManager_Instance_cbuffer, apHeap, auiMemoryPass, &ballowSystemAlloc, aDesiredSize);
 }
 }   // namespace ns_bhkThreadMemorySourceRunPMP
 

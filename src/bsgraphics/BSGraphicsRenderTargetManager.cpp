@@ -7951,8 +7951,8 @@ void BSGraphics_RenderTargetManager_AliasRenderTarget(void* rcx, int aTargetSrc,
     };
 
     ParamStruct* self = static_cast<ParamStruct*>(rcx);
-    int32_t idx_r8 = static_cast<int32_t>(aTargetAlias);
-    int32_t idx_edx = static_cast<int32_t>(aTargetSrc);
+    int32_t idx_r8 = aTargetAlias;
+    int32_t idx_edx = aTargetSrc;
 
     uint32_t val_r8 = self->data[idx_r8];
     uint32_t val_edx = self->data[idx_edx];
@@ -8923,19 +8923,19 @@ unsigned int BSGraphicsRenderTargetManager_lambda_c100f464_operator_call(Object*
 	{
 	if (apHandles->Properties_uiMultiSample == v0->uiMultiSample)
 	{
-	if (apHandles->Properties_bCopyable == (unsigned char)v0->bCopyable)
+	if (apHandles->Properties_bCopyable == v0->bCopyable)
 	{
-	if (apHandles->Properties_bSupportUnorderedAccess == (unsigned char)v0->bSupportUnorderedAccess)
+	if (apHandles->Properties_bSupportUnorderedAccess == v0->bSupportUnorderedAccess)
 	{
-	if (apHandles->Properties_bAllowMipGeneration == (unsigned char)v0->bAllowMipGeneration)
+	if (apHandles->Properties_bAllowMipGeneration == v0->bAllowMipGeneration)
 	{
-	if (apHandles->Properties_bForceLinear == (unsigned char)v0->bForceLinear)
+	if (apHandles->Properties_bForceLinear == v0->bForceLinear)
 	{
 	if (apHandles->Properties_iMipLevel == v0->iMipLevel)
 	{
 	if (apHandles->Properties_uiTextureTarget == v0->uiTextureTarget)
 	{
-	if (apHandles->Properties_bEnableFastClear == (unsigned char)v0->bEnableFastClear)
+	if (apHandles->Properties_bEnableFastClear == v0->bEnableFastClear)
 	{
 	Type3_8* v1 = apThis->aprHandles;
 	apThis->aprHandles->p0 = apHandles;
@@ -9029,13 +9029,13 @@ unsigned int BSGraphicsRenderTargetManager_lambda_ee2d7e17_operator_call(Object*
 	{
 	if (apHandles->Properties_iAlias == v0->iAlias)
 	{
-	if (apHandles->Properties_bSampleable == (unsigned char)v0->bSampleable)
+	if (apHandles->Properties_bSampleable == v0->bSampleable)
 	{
-	if (apHandles->Properties_bHTILE == (unsigned char)v0->bHTILE)
+	if (apHandles->Properties_bHTILE == v0->bHTILE)
 	{
-	if (apHandles->Properties_Stencil == (unsigned char)v0->Stencil)
+	if (apHandles->Properties_Stencil == v0->Stencil)
 	{
-	if (apHandles->Properties_Use16BitsDepth == (unsigned char)v0->Use16BitsDepth)
+	if (apHandles->Properties_Use16BitsDepth == v0->Use16BitsDepth)
 	{
 	Type3_8* v1 = apThis->aprHandles;
 	apThis->aprHandles->p0 = apHandles;
@@ -12623,7 +12623,7 @@ void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,ui
     aeMode = BSGraphics::SRTM_NO_CLEAR;
     value1 = *(int64_t **)
               &BSGraphics_pContext;
-    ((Callback3V)(*(uint64_t *)(*value1 + 0x178)))((uint64_t)(value1), (uint64_t)(*(uint64_t *)(self + 0xa70 + (int64_t)(int)aiTarget * 0x30)), (uint64_t)(*(uint64_t *)(self + 0xa68 + (int64_t)(int)aiTarget * 0x30)));
+    ((Callback3V)(*(uint64_t *)(*value1 + 0x178)))((uint64_t)(value1), *(uint64_t *)(self + 0xa70 + (int64_t)aiTarget * 0x30), *(uint64_t *)(self + 0xa68 + (int64_t)aiTarget * 0x30));
   }
   if (((arShadowState[(uint64_t)auiIndex + 0xb] != aiTarget) ||
       (arShadowState[(uint64_t)auiIndex + 0x17] != aeMode)) || (aeMode != BSGraphics::SRTM_NO_CLEAR)) {

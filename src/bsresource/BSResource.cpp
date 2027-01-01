@@ -1034,13 +1034,13 @@ void BSResource_lambda_b53adc36_operator_call(uint8_t* self, uint64_t apPath)
 {
     uint64_t l28[4];
     uint64_t t0 = *(uint64_t*)(self + 0x8);
-    *(uint64_t*)(l28) = (uint64_t)BSResource_LocationTree_vftable;
+    *l28 = (uint64_t)BSResource_LocationTree_vftable;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = *(uint64_t*)(self);
     *(uint64_t*)((uint8_t*)l28 + 0x18) = BSTSingletonSDMBase_pinstanceS_GlobalPaths;
-    *(uint8_t*)((uint8_t*)l28 + 0x8) = (uint8_t)0x0;
+    *((uint8_t*)l28 + 0x8) = (uint8_t)0x0;
     BSResource_Archive2_Register((uint8_t*)apPath, ((uint8_t*)l28), (uint8_t*)t0);
-    uint8_t t1 = *(uint8_t*)((uint8_t*)l28 + 0x8);
-    *(uint64_t*)(l28) = (uint64_t)BSResource_Location_vftable;
+    uint8_t t1 = *((uint8_t*)l28 + 0x8);
+    *l28 = (uint64_t)BSResource_Location_vftable;
     if (t1 != (uint8_t)0x0) {
         ((void (*)(uint8_t*))lambda_b53adc36_operator_call_data)(((uint8_t*)l28));
     }
@@ -1787,7 +1787,7 @@ unsigned SortedInsert(BSTArray<T, Allocator>& arArray, const T& arValue)
         int high = static_cast<int>(arArray.size) - 1;
         while (low <= high && index == -1) {
             unsigned middle = low + ((high - low) >> 1);
-            const T& element = arArray[static_cast<unsigned>(middle)];
+            const T& element = arArray[middle];
             if (!(arValue > element)) {
                 if (element > arValue)
                     high = middle - 1;
@@ -2914,12 +2914,12 @@ uint64_t BSResource_LocationTree_Traverse_BSResource_TraversePrefixFunctor(Locat
   uint64_t value2 = 0;
 
   if ((value1 != 0) &&
-     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser)), (int)value2 == 0)) {
+     (value2 = (*reinterpret_cast<const StoredCallback1*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), apPath, (uint64_t)(arFunctor->rTraverser)), (int)value2 == 0)) {
     return value2;
   }
   value1 = self->pRhs;
   if (value1 != 0) {
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arFunctor->rTraverser));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), apPath, (uint64_t)(arFunctor->rTraverser));
   }
   return value2;
 }
@@ -3957,7 +3957,7 @@ void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
   uint8_t auStackX_8 [8];
 
   BSFixedString_ctor((uint64_t)(auStackX_8));
-  BSResource_GlobalPaths_MakeName((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(apPath));
+  BSResource_GlobalPaths_MakeName((uint64_t)(self),(uint64_t)(auStackX_8),apPath);
   char bSTArrayHeapAllocator = (char)(IsInSortedArray_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8)));
   if (bSTArrayHeapAllocator == '\0') {
     SortedInsert_BSFixedString_BSTArrayHeapAllocator((uint64_t)(self + 0x18),(uint64_t)(auStackX_8));
@@ -4393,7 +4393,7 @@ uint64_t BSResource_LocationTree_DoGetInfo_Location(LocationTree* self,uint64_t 
   Location* value1 = self->pRhs;
 
   if (value1 != 0) {
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), (uint64_t)(apPath), (uint64_t)(arResult), (uint64_t)(arpLocation));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x30)))((uint64_t)(value1), apPath, arResult, arpLocation);
   }
 
   return value2;
@@ -4545,7 +4545,7 @@ uint64_t BSResource_LocationTree_DoTraversePrefix(LocationTree* self,uint64_t ap
   Location* value1 = self->pRhs;
 
   if (value1 != 0) {
-    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), (uint64_t)(apPrefix), (uint64_t)(arTraverser));
+    value2 = (*reinterpret_cast<const StoredCallback2*>((*reinterpret_cast<int64_t*>(value1) + 0x28)))((uint64_t)(value1), apPrefix, arTraverser);
   }
 
   return value2;

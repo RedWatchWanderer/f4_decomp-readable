@@ -3206,7 +3206,7 @@ unsigned int libpadSetUpdateCounter(unsigned __int64 auiArg0, unsigned int auiAr
 	Result0* v0 = r0;
 	if (v0)
 	{
-	v0->u128 = (unsigned int)auiArg1;
+	v0->u128 = auiArg1;
 	return 0;
 	}
 	return 0x8001002d;

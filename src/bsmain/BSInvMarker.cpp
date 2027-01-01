@@ -486,9 +486,9 @@ struct BSInvMarker
 
 void BSInvMarker::SetMark(const InvMarkerData& arMark)
 {
-	Mark_usXRot = (unsigned short)arMark.usXRot;
-	Mark_usYRot = (unsigned short)arMark.usYRot;
-	Mark_usZRot = (unsigned short)arMark.usZRot;
+	Mark_usXRot = arMark.usXRot;
+	Mark_usYRot = arMark.usYRot;
+	Mark_usZRot = arMark.usZRot;
 	unsigned int v0 = arMark.fScale;
 	Mark_fScale = v0;
 }

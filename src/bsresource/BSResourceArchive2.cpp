@@ -1066,26 +1066,26 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
 {
   uint64_t value1;
 
-  inflateEnd_2((uint64_t)(*(uint64_t *)(self + 0x18)));
+  inflateEnd_2(*(uint64_t *)(self + 0x18));
   if ((*(uint32_t *)(self + 0x3c) >> 10 & 1) != 0) {
-    BSResource_ReadBuffer_Deallocate((uint64_t)(*(uint64_t *)(self + 0x18)));
+    BSResource_ReadBuffer_Deallocate(*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   if ((*(uint32_t *)(self + 0x3c) >> 0xb & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value1),(uint64_t)(*(uint64_t *)(self + 0x18)));
+    value1 = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(value1,*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   value1 = *(uint64_t *)(self + 0x18);
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),value1,(uint64_t)(0));
   *(uint64_t *)(self + 0x18) = 0;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
@@ -4680,7 +4680,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
             expected = old;
             next = old - 0x1000;
         }
-        while ((old = _InterlockedCompareExchange((long*)&object->uiFlags, next, old)) != expected);
+        while ((old = _InterlockedCompareExchange(&object->uiFlags, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
             delete (BSResource::Stream *)object;
@@ -6567,7 +6567,7 @@ void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, CursorWithEntr
 
 void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* arCursor, unsigned __int64 arEntry, bool abKeyFound)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)((unsigned char)abKeyFound));
+	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)abKeyFound);
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsertAt
 

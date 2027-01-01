@@ -165,6 +165,6 @@ struct Arg1
 
 Arg1* hclBSClothParameterizedWindAction_isActive(Object* apThis, Arg1* apArg1)
 {
-	apArg1->m_bool = (unsigned char)apThis->bActive;
+	apArg1->m_bool = apThis->bActive;
 	return apArg1;
 }

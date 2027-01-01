@@ -774,7 +774,7 @@ void BSModelDB_AddModel(const char* apNameText,layout::NiPointer_NiNode* arModel
     struct { char f0 [264]; char *f1; } ctx;
 
     if ((apNameText != nullptr) && (*apNameText != '\0')) {
-        ctx.f1 = ((char *)(BSResource::PrepareName(ctx.f0, 0x104, (char const *)(apNameText), (char const *)("meshes\\"))));
+        ctx.f1 = ((char *)(BSResource::PrepareName(ctx.f0, 0x104, apNameText, "meshes\\")));
         BSResource_ID_ctor_char_BSResourceID(NameID,ctx.f1);
         niNode = BSResource_REntryCache_AcquireFresh_NiNode((uint8_t *)(BSTSingletonSDMBase_pinstanceS_BSModelDB + 0x180),NameID);
         BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(arResult,niNode);
@@ -3076,7 +3076,7 @@ Result1* BSResource_REntryCache_Create_NiNode_BSModelDB_uint(void*, unsigned __i
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
 	if (r1)
 	{
-	BSResource_EntryBase_ctor_uint(r1, arID, (unsigned int)aInitialCtrl);
+	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);
 	r1->u18 = 0;
 	r1->u20 = 0;
 	r1->u28 = 0;
@@ -3293,7 +3293,7 @@ Object2* BSResource_REntryCache_AcquireFresh_NiNode(void*, void*, void*, void*);
 
 int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, Object3* arResult, void* apArg1)
 {
-    Object2* pentry = (Object2*)(BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1));
+    Object2* pentry = BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1);
     BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, pentry);
     if (pentry->Data != (void*)arResult->m0)
     {
@@ -3331,7 +3331,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;

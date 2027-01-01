@@ -1237,7 +1237,7 @@ void bnet_impl_detail_FixedString_ctor_char_1024(void*, unsigned __int64);
 
 ExternalAuthInfo* bnet_ExternalAuthInfo_ctor_FixedString(ExternalAuthInfo* apThis, unsigned int scheme, unsigned __int64 payload)
 {
-	apThis->m_scheme = (unsigned int)scheme;
+	apThis->m_scheme = scheme;
 	apThis->pVtable = bnet_ExternalAuthInfo_vftable;
 	bnet_impl_detail_FixedString_ctor_char_1024(&apThis->k10, payload);
 	return apThis;

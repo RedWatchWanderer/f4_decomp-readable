@@ -3725,7 +3725,7 @@ void BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(unsigned __
 
 void BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
+	BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType
 
@@ -3799,7 +3799,7 @@ int BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void* first, const char* apN
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
+            current = _InterlockedCompareExchange(&owned->refCount, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -4658,7 +4658,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;

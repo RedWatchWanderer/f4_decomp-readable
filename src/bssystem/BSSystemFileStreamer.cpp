@@ -4663,7 +4663,7 @@ void BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(unsigned __int6
 
 void BSSystemFileStreamer_Streamer_Request_AsyncParams(unsigned __int64 auiArg0, unsigned __int64 apFile, unsigned __int64 arID, unsigned __int64 apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, AsyncParams* arParams)
 {
-	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, &arParams->uiSignal, &arParams->uiSignalsToWait, &arParams->uiRead, (unsigned char)arParams->bCache, arParams->pEventFlag);
+	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, &arParams->uiSignal, &arParams->uiSignalsToWait, &arParams->uiRead, arParams->bCache, arParams->pEventFlag);
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams
 
@@ -5964,7 +5964,7 @@ bool BSSystemFileStreamer::Streamer::ServiceRequestFromCache(
         char* pDest = apReq->pDest;
         if (pDest)
         {
-            memcpy_s(pDest, (size_t)uitocopy, (char*)apEntry->pBuffer + off, (size_t)uitocopy);
+            memcpy_s(pDest, uitocopy, (char*)apEntry->pBuffer + off, uitocopy);
             apReq->pDest += uitocopy;
         }
     }
@@ -6457,7 +6457,7 @@ void BSSystemFileStreamer_Streamer_UpdateFileVersion(layout::BSSystemFileStreame
     value1 = reinterpret_cast<int64_t>(&self->FileVersionProtect);
     BSReadWriteLock_LockForRead((uint64_t)(value1));
     value2 = (int64_t *)(reinterpret_cast<int64_t>(self->FileVersionA.pBuffer) + (uint64_t)arFileID->uiID * 8);
-_InterlockedIncrement64((__int64 *)(value2));
+_InterlockedIncrement64(value2);
     if (value1 != 0) {
       BSReadWriteLock_UnlockRead((uint64_t)(value1));
     }

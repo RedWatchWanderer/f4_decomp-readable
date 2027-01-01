@@ -2060,7 +2060,7 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
         }
         loopValue1 = (loopValue1 + 1);
         loopValue2 = (loopValue2 + 8);
-        if (static_cast<int32_t>(loopValue1) <= static_cast<int32_t>(0x15)) {
+        if (static_cast<int32_t>(loopValue1) <= 0x15) {
             continue;
         } else {
             return;
@@ -18351,27 +18351,27 @@ void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32
     } else {
         v0 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) != (uint64_t)0) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) | 1);
-        *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) = (uint64_t)0;
+    if (*(uint64_t*)((uint8_t*)v0 + 0x3e0) != (uint64_t)0) {
+        *(uint32_t*)((uint8_t*)v0 + 0x14) = (*(uint32_t*)((uint8_t*)v0 + 0x14) | 1);
+        *(uint64_t*)((uint8_t*)v0 + 0x3e0) = (uint64_t)0;
     }
     if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v1 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v1 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if (*(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) != 1) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v1) = (*(uint32_t*)((uint8_t*)(uint8_t*)v1) | 0x10);
-        *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) = 1;
+    if (*(uint32_t*)((uint8_t*)v1 + 0xd0) != 1) {
+        *(uint32_t*)((uint8_t*)v1) = (*(uint32_t*)((uint8_t*)v1) | 0x10);
+        *(uint32_t*)((uint8_t*)v1 + 0xd0) = 1;
     }
     if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v2 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v2 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if (*(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) != 3) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v2) = (*(uint32_t*)((uint8_t*)(uint8_t*)v2) | 4);
-        *(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) = 3;
+    if (*(uint32_t*)((uint8_t*)v2 + 0xa8) != 3) {
+        *(uint32_t*)((uint8_t*)v2) = (*(uint32_t*)((uint8_t*)v2) | 4);
+        *(uint32_t*)((uint8_t*)v2 + 0xa8) = 3;
     }
     BSShader_EndTechnique(self);
     BSBatchRenderer_EndPass();

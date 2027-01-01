@@ -2134,9 +2134,9 @@ namespace CompactingStore
                     {
                         unsigned int uiRemaining = uiFreeSize - (static_cast<unsigned int>(uiHeader) & BLOCK_SIZE_MASK);
                         if (uiRemaining <= uiFreeSize && (uiRemaining == 0 || uiRemaining >= sizeof(FreeBlock)) &&
-                            static_cast<unsigned int>(_InterlockedCompareExchange(
+                            _InterlockedCompareExchange(
                                 (&powner->uiAccessFlags),
-                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags))) == uiaccessFlags)
+                                static_cast<long>(uiaccessFlags | ACCESS_LOCKED), static_cast<long>(uiaccessFlags)) == uiaccessFlags)
                         {
                             void* pDest = pMoved + 1;
                             RemoveFreeBlock(pFree, uiFreeSize);
@@ -2434,8 +2434,6 @@ bool Store::CompactingStore_Store_QNextBlockIsValid(BlockHeader* apBlock)
 
 // @f4 0x141b19420  bscore/CompactingStore.cpp:1833
 namespace ns_CompactingStore_Store_ValidateBlocks {
-
-
 struct CompactingStoreBlockHeader {
     uint64_t size;
     uint64_t prev;
@@ -2476,12 +2474,10 @@ struct CompactingStoreStore {
 };
 
 namespace CompactingStore {
-
 class Store {
 public:
     void ValidateBlocks() const;
 };
-
 }
 
 
@@ -2506,7 +2502,7 @@ void CompactingStore::Store::ValidateBlocks() const
             uint64_t base;
             valid = current >= store->pAllocBase
                  && current <= store->pAllocEnd
-                 && ((owner = (uint64_t)current->prev, base = (uint64_t)store->pStoreBlockMin),
+                 && ((owner = current->prev, base = (uint64_t)store->pStoreBlockMin),
                      (((uint8_t)(owner - base)) & 0xf) == 0)
                  && owner >= base
                  && owner < (uint64_t)store->pStoreEnd

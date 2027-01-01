@@ -2979,7 +2979,7 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     ~BSTSmartPointer() {
         BSAnimationGraphManager* p = pPtr;
-        if (p && _InterlockedDecrement((long*)&p->refCount) == 0)
+        if (p && _InterlockedDecrement(&p->refCount) == 0)
             delete p;
     }
 };
@@ -4771,7 +4771,7 @@ bool CheckShouldWarnToLeave(Actor* apOwner, Object2* apTarget)
     if (apOwner->IsInCombat() == 0 && cell == 0)
     {
         cell = apOwner->pParentCell;
-        bool binterior = (cell != 0) ? (unsigned char)(((uint8_t)cell->m40) & 1) : false;
+        bool binterior = (cell != 0) ? (unsigned char)(cell->m40 & 1) : false;
         if ((binterior) != 0) {
                 uint16_t flags16 = *(uint16_t*)&cell->m40;
                 if (((uint8_t)(flags16 >> 9) & 1) != 0)
@@ -5385,7 +5385,7 @@ bool BSTArray_AppendTo_AnimationStateAdjustment(Self const* self, Arena* arDestO
     U const* endPtr = self->end();
     for (; itr.p != endPtr; ++itr.p)
     {
-        unsigned char const* f = (unsigned char const*)&itr.p->flag0;
+        unsigned char const* f = &itr.p->flag0;
         Arena::Page* page = arDestObjectArena->pCurr;
         if (!page || arDestObjectArena->pCurrAddPos == arDestObjectArena->pCurr->cBuffer + 16)
         {

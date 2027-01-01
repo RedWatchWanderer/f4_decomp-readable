@@ -3073,8 +3073,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetReverbSendLevel(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetReverbSendLevel();
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetReverbSendLevel();
 }
 }   // namespace ns_BSISoundOutputModel_GetReverbSendLevel
 
@@ -3090,8 +3090,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSpeakerBias();
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetSpeakerBias();
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
 
@@ -3115,8 +3115,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSupportsMonitor();
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetSupportsMonitor();
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor
 
@@ -3134,8 +3134,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetUseDoppler(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUseDoppler();
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetUseDoppler();
 }
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler
 

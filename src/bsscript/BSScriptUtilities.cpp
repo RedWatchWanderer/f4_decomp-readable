@@ -558,7 +558,7 @@ uint64_t * BSScript_Internal_ReadableStringTable_StringEntry_GetString(StringEnt
     length = (int)(BSFixedString_QLength((uint64_t)(&self->ConvertedString)));
     if (length == 0) {
       value2 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)(self->pOriginalData));
-      BSFixedString_operator_assign_2((uint64_t)(&self->ConvertedString),(uint64_t)(value2));
+      BSFixedString_operator_assign_2((uint64_t)(&self->ConvertedString),value2);
       BSFixedString_dtor((uint64_t)(auStackX_8));
     }
     return reinterpret_cast<uint64_t*>(&self->ConvertedString);
@@ -4170,7 +4170,7 @@ void BSScriptUtilities_lambda_c03fb01d_operator_call(uint64_t *self,uint8_t *ars
     w_v2.v = ((char *)(((BSFixedString *)(self[2]))->QString()));
     char *v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
     char *v4 = "script";
-    BSsprintf(serror, 0x400, (char const *)("Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped."), v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
+    BSsprintf(serror, 0x400, "Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped.", v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
     BSFixedString_operator_shl(arsError,serror);
 }
 }   // namespace ns_BSScriptUtilities_lambda_c03fb01d_operator_call
@@ -4255,7 +4255,7 @@ void BSScriptUtilities_lambda_35d81f77_operator_call(uint64_t *self,uint8_t *ars
     w_v2.v = ((char *)(((BSFixedString *)(self[2]))->QString()));
     char *v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
     char *v4 = "script";
-    BSsprintf(serror, 0x400, (char const *)("Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped."), v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
+    BSsprintf(serror, 0x400, "Variable %s on %s %s has an invalid type %s loaded from save. This variable will be skipped.", v3, (*(char *)self[1] != '\0' ? "struct" : v4), w_v2.v, v1);
     BSFixedString_operator_shl(arsError,serror);
 }
 }   // namespace ns_BSScriptUtilities_lambda_35d81f77_operator_call
@@ -4371,7 +4371,7 @@ int BSScriptUtilities_lambda_d2d5ece5_operator_call(lambda_d2d5ece5* self,uint8_
     uint8_t *v2;
     uint32_t v3;
 
-    *(bool *)self->bsuccess = auiIndex >= *(uint32_t *)self->auiOffset;
+    *self->bsuccess = auiIndex >= *self->auiOffset;
     if (*(char *)self->bsuccess == '\0') goto LocalLAB;
     auiIndex -= *(int *)self->auiOffset;
     if (auiIndex < self->orderedNamesA->iSize) {
@@ -8956,7 +8956,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSScript_StructTypeInfo_BSTScatterTableSc
 // @f4 0x1427170d0  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSScript {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSScript(Obj* apPage) { return (Obj*)(apPage + 0x1010); }
+Obj* BSTObjectArena_PageEnd_BSScript(Obj* apPage) { return apPage + 0x1010; }
 }   // namespace ns_BSTObjectArena_PageEnd_BSScript
 
 // @f4 0x1427170e0  bscore/BSTScatterTable.h:1615

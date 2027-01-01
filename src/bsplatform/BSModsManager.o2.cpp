@@ -3603,7 +3603,7 @@ struct bnet__impl_FixedVector {
 
 void bnet__impl_FixedVector::MigrateToDynamic(size_t newSize) {
     if (static_cast<size_t>(_Myend - _Myfirst) < newSize) {
-        if (newSize > static_cast<size_t>(0x2aaaaaaaaaaaaaaULL)) {
+        if (newSize > 0x2aaaaaaaaaaaaaaULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_64(this, newSize);

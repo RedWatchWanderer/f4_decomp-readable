@@ -233,7 +233,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
     {
         uint64_t value = fileSize;
         uint32_t status;
-        if (aBTarFile.UseStreamBuffer != false && aBTarFile.upStreamBuffer != 0)
+        if (aBTarFile.UseStreamBuffer && aBTarFile.upStreamBuffer != 0)
         {
             status = BSStorage_PrepareStreamBuffer(&aBTarFile, 8);
             if (status == 0)

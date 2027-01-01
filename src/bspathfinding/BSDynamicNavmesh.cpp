@@ -68,7 +68,7 @@ struct Vol_48_uint8_t
 void DynamicNavmesh_Shutdown(uint8_t* self)
 {
     if (*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread != (uint64_t)0) {
-        if ((uint8_t)((Vol_48_uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread))->f != (uint8_t)0x0) {
+        if (((Vol_48_uint8_t*)((uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread))->f != (uint8_t)0x0) {
             DynamicNavmesh_BuildThread_Shutdown((uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
             BSThread_Close((uint8_t*)*(uint64_t *)&((fields::DynamicNavmesh *)self)->pBuildThread);
         }
@@ -399,7 +399,7 @@ void BuildThread::Shutdown(unsigned int auiArg1)
 	ub0 = 1;
 	if (ua8)
 	{
-	WaitForSingleObjectEx((void*)ua0, (unsigned int)auiArg1 | 0xffffffff, 0);
+	WaitForSingleObjectEx((void*)ua0, auiArg1 | 0xffffffff, 0);
 	}
 	if (k50.data)
 	{
@@ -2547,10 +2547,10 @@ unsigned int BSTArray_Add_InjectedNavmeshRecord(Object* apThis, InjectedNavmeshR
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->uiNavmeshID;
@@ -2768,17 +2768,17 @@ unsigned int BSTArray_Add_ConnectExternalPortals(Object* apThis, ValidPortalLink
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x38);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->EdgeA_pNavMesh;
-	v2->u8 = (unsigned short)aValue->EdgeA_usTriangle;
+	v2->u8 = aValue->EdgeA_usTriangle;
 	v2->u10 = aValue->EdgeA_iEdgeIndex;
 	v2->u18 = aValue->EdgeB_pNavMesh;
-	v2->u20 = (unsigned short)aValue->EdgeB_usTriangle;
+	v2->u20 = aValue->EdgeB_usTriangle;
 	v2->u28 = aValue->EdgeB_iEdgeIndex;
 	v2->u30 = aValue->Score;
 	}

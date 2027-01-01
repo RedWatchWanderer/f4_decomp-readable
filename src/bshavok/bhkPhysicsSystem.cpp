@@ -530,7 +530,7 @@ bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
 {
     uint64_t pworld;
     if (*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr != (uint64_t)0) {
-            pworld = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
+            pworld = (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18) != (uint64_t)0) ? ((const Acc6d0_uint64_t*)(*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr + 0x18)))->Get() : (uint64_t)0;
         if (pworld != (uint64_t)0) {
             bhkWorld_RemovePhysicsSystem((uint8_t*)pworld, (uint8_t*)*(uint64_t *)&((fields::bhkPhysicsSystem *)self)->spSystemInstance_m_pntr);
             return true;
@@ -722,7 +722,7 @@ int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? *(int*)(spSyst
 
 void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
 {
-    return *(void* *)&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
+    return *&((fields::bhkPhysicsSystem *)self)->spSystemData_m_pntr;
 }
 
 // @f4 0x141d84f00  bshavok/bhkPhysicsSystem.cpp:208

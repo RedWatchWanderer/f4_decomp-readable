@@ -379,8 +379,8 @@ void BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call(lambda_ad73c806*
   uint64_t string = BSFixedString_QString((uint64_t)(self->newGroupInfo));
   uint64_t string2 = BSFixedString_QString((uint64_t)(&self->newGroupInfo->sGroupName));
   uint64_t string3 = BSFixedString_QString((uint64_t)(self->spropertyName));
-  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group info \"%s\" appears in a different group for object \"%s\". Ignoring second appearance"),(uint64_t)(string3),(uint64_t)(string2),(uint64_t)(string));
-  BSFixedString_operator_shl((uint64_t)(arsWarning),(uint64_t)(swarningText));
+  BSsprintf_char_uint64((uint64_t)(swarningText),(uint64_t)(0x400),(uint64_t)("Warning: Property \"%s\" in group info \"%s\" appears in a different group for object \"%s\". Ignoring second appearance"),string3,string2,string);
+  BSFixedString_operator_shl(arsWarning,(uint64_t)(swarningText));
 }
 }   // namespace ns_BSScriptCompiledScriptLoader_lambda_ad73c806_operator_call
 
@@ -5435,8 +5435,8 @@ void* BSScript_UnlinkedTypes_ObjVariable_ctor_BSScriptCompiledScriptLoader(void*
     BSFixedString_ctor_2(apArg1, apArg2);
     int value = *(int*)((uint8_t*)apArg2 + 8);
     ((BSScript::UnlinkedTypes::ObjVariable*)apArg1)->uiUserFlags = value;
-    uint8_t flag = *(uint8_t*)((uint8_t*)apArg2 + 0xc);
-    *(uint8_t*)((uint8_t*)apArg1 + 0xc) = flag;
+    uint8_t flag = *((uint8_t*)apArg2 + 0xc);
+    *((uint8_t*)apArg1 + 0xc) = flag;
     return apArg1;
 }
 }   // namespace ns_BSScript_UnlinkedTypes_ObjVariable_ctor_BSScriptCompiledScriptLoader

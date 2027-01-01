@@ -376,8 +376,8 @@ DebrisInstanceNode* NVFlex_DebrisInstanceNode_ctor_uint64(DebrisInstanceNode* se
   self->m_data.emissive.g = 0.0f;
   self->m_data.emissive.b = 0.0f;
   self->m_data.emissive.a = 0.0f;
-  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)((uint64_t)"FLEX"));
-  NiObjectNET_SetName_2((uint64_t)(self),(uint64_t)(value1));
+  uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8),(uint64_t)"FLEX");
+  NiObjectNET_SetName_2((uint64_t)(self),value1);
   BSFixedString_dtor((uint64_t)(auStackX_8));
   NVFlex_DebrisInstanceNode_CacheProperties((uint64_t)(self));
   NVFlex_DebrisInstanceNode_CachePreviousWorldTransform((uint64_t)(self));

@@ -5157,12 +5157,12 @@ uint64_t CloseAllMenusFunctor_operator_call(CloseAllMenusFunctor* argument1,BSFi
       (value2 = (int64_t *)InterfaceStrings_QDebugTextMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)) &&
      ((value2 = (int64_t *)InterfaceStrings_QCursorMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2 &&
       (value2 = (int64_t *)InterfaceStrings_QButtonBarMenu(), reinterpret_cast<int64_t>(arMenuName->pData) != *value2)))) {
-    value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(argument1->rMenuStack), (uint64_t)(arEntry)));
-    if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage((uint64_t)(BSTSingletonSDMBase_pinstanceS_UIMessageQueue), (uint64_t)(arMenuName), (uint64_t)(1))), value1 == '\0')) {
+    value1 = (char)(IsInArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Scaleform_Ptr_IMenu((uint64_t)(argument1->rMenuStack), arEntry));
+    if ((value1 == '\0') && (value1 = (char)(UIMessageQueue_HasMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, (uint64_t)(arMenuName), (uint64_t)(1))), value1 == '\0')) {
       return BSContainer::Continue;
     }
     closingAllMenus = InterfaceStrings_QClosingAllMenus();
-    BSUIMessageData_SendUIStringMessage((uint64_t)(arMenuName), (uint64_t)(3), (uint64_t)(closingAllMenus));
+    BSUIMessageData_SendUIStringMessage((uint64_t)(arMenuName), (uint64_t)(3), closingAllMenus);
   }
   return BSContainer::Continue;
 }
@@ -5332,10 +5332,10 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	unsigned __int64 v3 = aValue->pObject;
@@ -5379,10 +5379,10 @@ unsigned int BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Add(Object* apTh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	unsigned __int64 v3 = aValue->pObject;

@@ -1325,7 +1325,7 @@ void Actor_APModifiedCallback(unsigned __int64 apActor, unsigned __int64 arInfo,
 	unsigned __int64 notifyOfActorValueChanged = Actor_NotifyOfActorValueChanged(apActor, arInfo);
 	unsigned __int64 v0 = notifyOfActorValueChanged;
 	unsigned char actorInPowerArmor = PowerArmor_QActorInPowerArmor(apActor);
-	if ((unsigned char)actorInPowerArmor)
+	if (actorInPowerArmor)
 	{
 	unsigned __int64 v1 = actorInPowerArmor;
 	PowerArmor_HandleActionPointsModified(apActor, afOriginalValue, afDelta);
@@ -1522,10 +1522,10 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
                 uint8_t **end = v4->end();
                 if (it != end) {
                     do {
-                        if ((uint8_t *)*it != nullptr) {
-                            layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting((uint8_t *)*it);
+                        if (*it != nullptr) {
+                            layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting(*it);
                             if (effectSetting->data.eArchetype == 0x20) {
-                                uint8_t *this_00 = (uint8_t *)*it;
+                                uint8_t *this_00 = *it;
                                 uint8_t *instance = BSTSingletonImplicit_ActorValue_QInstance();
                                 if (*(int64_t *)(this_00 + 0x98) == *(int64_t *)(instance + 0x270)) {
                                     AccumulatingValueModifierEffect_BeginHold(this_00);

@@ -294,7 +294,7 @@ public:
 template <class T>
 struct BSTAtomicValue {
     explicit BSTAtomicValue(T initial) : value(initial) {}
-    T operator++() { return static_cast<T>(_InterlockedIncrement(&value)); }
+    T operator++() { return _InterlockedIncrement(&value); }
 
     T value;
 };
@@ -756,12 +756,12 @@ void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apTexture, unsigned i
     Object3* __restrict pDeferredTextureCopyInfo = BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics((t1));
     BSGraphics_Renderer_IncRef_Texture(BSGraphics_gRenderer, apTexture);
     pDeferredTextureCopyInfo->m0 = apTexture;
-    pDeferredTextureCopyInfo->m20 = (uint32_t)aDegradeLevel;
+    pDeferredTextureCopyInfo->m20 = aDegradeLevel;
     (&pDeferredTextureCopyInfo->m18)[0] = apSubResourceData;
     pDeferredTextureCopyInfo->m8 = 0;
     pDeferredTextureCopyInfo->m10 = 0;
     (&result2->m18)[0] = pDeferredTextureCopyInfo;
-    int64_t exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, (int)1);
+    int64_t exchangeResult = _InterlockedExchangeAdd64(&CurrentEventFlagIndex, 1);
     void** eventArray = pEventFlagsA;
     void** eventSlot = &eventArray[0xfff & (1 + exchangeResult)];
     ResetEvent(*eventSlot);
@@ -1207,7 +1207,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(char* pool);
 void BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer)
 {
     if (GetCurrentThreadId() != ((fields::BSD3DResourceCreator *)self)->m_ThreadID) {
-        WaitForSingleObject(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
+        WaitForSingleObject(*&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
 
         uint32_t* message = (uint32_t*)BSTLocklessQueue_PtrMultiProdCons_Next_Request(self + 0x48300);
         message[0] = 0xb;
@@ -1216,7 +1216,7 @@ void BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffe
 
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(self + 0x38100, message);
 
-        SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
+        SetEvent(*&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
         return;
     }
 
@@ -8704,14 +8704,14 @@ void* BSTIntrusiveRBTree_RightLeft_QOtherSide_FreeAccess(void* apNode, void* a2)
 namespace ns_TAccess_AddrAccessNode_QParent {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
-    return static_cast<uint64_t>(apBlock[3]) & 0xfffffffffffffffe;
+    return apBlock[3] & 0xfffffffffffffffe;
 }
 }   // namespace ns_TAccess_AddrAccessNode_QParent
 
 // @f4 0x141d4f3a0  bsgraphics/win32/BSD3DResourceCreator.cpp:143
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt38ByFFFFFFFFFFFFFFFE(const uint64_t* apBlock) {
-    return static_cast<uint64_t>(apBlock[7]) & 0xfffffffffffffffe;
+    return apBlock[7] & 0xfffffffffffffffe;
 }
 
 // @f4 0x141d4f3b0  bsgraphics/win32/BSD3DResourceCreator.cpp:89
@@ -8720,7 +8720,7 @@ struct RBTNode { char pad00[0x18]; unsigned __int64 uiParentAndBlack; };   // th
 
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t MaskQwordAt18ByFFFFFFFFFFFFFFFE(const RBTNode* fields) {
-    return static_cast<uint64_t>(fields->uiParentAndBlack) & 0xfffffffffffffffe;
+    return fields->uiParentAndBlack & 0xfffffffffffffffe;
 }
 }   // namespace ns_RBTNode_QParent
 

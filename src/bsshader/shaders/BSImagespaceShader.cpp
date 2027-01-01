@@ -961,7 +961,6 @@ struct Localm18
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -989,7 +988,7 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, aeLevel);
 	unsigned __int64 v0 = pgroup->pBuffer;
 	if (v0)
 	{

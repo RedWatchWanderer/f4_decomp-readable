@@ -403,8 +403,8 @@ struct vc0 {
 
 void BSQueuedResourceCollectionBase_DoOnTaskFinished(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoOnCollectionFinished();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoOnCollectionFinished();
 }
 
 // @f4 0x141ca8b90  bsmain/BSQueuedResourceCollection.cpp:197

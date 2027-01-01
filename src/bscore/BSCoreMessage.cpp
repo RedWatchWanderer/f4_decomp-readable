@@ -539,8 +539,8 @@ char* BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance()
 {
     uint32_t witness = BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier;
     if (witness != 2) {
-        witness = static_cast<uint32_t>(_InterlockedCompareExchange(
-            &BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier, 1, 0));
+        witness = _InterlockedCompareExchange(
+            &BSTSingletonImplicit_BSCoreMessage_MessageSource_QInstance_initBarrier, 1, 0);
         if (witness == 1) {
             uint32_t spins = 0;
             do {

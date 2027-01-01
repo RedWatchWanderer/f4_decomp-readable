@@ -518,7 +518,7 @@ void NVFlex_DebrisInstanceGroupPass_Render_function(DebrisInstanceGroupPass*, vo
 void DebrisInstanceGroupPass::Render(unsigned __int64 apAccumulator, unsigned int aeAccumHint)
 {
 	std_function_void_unsigned_int kLocalm28;
-	if (m_renderPass->eAccumulationHint == (unsigned int)aeAccumHint)
+	if (m_renderPass->eAccumulationHint == aeAccumHint)
 	{
 	kLocalm28.pVtable = std_Func_impl_vftable_lambda_2e935399;
 	kLocalm28.p8 = &apAccumulator;
@@ -730,9 +730,9 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 int64_t std_function_ctor_NVFlex(int64_t self,uint64_t *_Func)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    uint64_t *v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
+    uint64_t *v1 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false))));
     if (v1 == nullptr) {
         std::_Xbad_alloc();
     }

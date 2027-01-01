@@ -346,7 +346,7 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
             ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)(self), (BSGeometry *)(a1), uitechniqueID, '\0', (BSLight **)((uint8_t **)0x0));
         }
         if ((char *)**(uint64_t **)(self + 0xa8) != nullptr) {
-            ((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CleanupCommandBuffer((char *)**(uint64_t **)(self + 0xa8));
+            ((BSGraphics::Renderer *)(&BSGraphics_gRenderer))->CleanupCommandBuffer((char *)**(uint64_t **)(self + 0xa8));
             operator_delete_array((uint8_t *)**(uint64_t **)(self + 0xa8));
         }
         v4 = ((uint8_t *)(((BSUtilityShader *)(BSUtilityShader_pInstance))->CreateCommandBuffer((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))));

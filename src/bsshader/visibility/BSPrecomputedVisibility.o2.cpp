@@ -63,7 +63,7 @@ unsigned char CellVisibilityData::SetUmbraTome(unsigned __int64 apBuffer)
 	{
 	pUmbraTome = apBuffer;
 	unsigned int status = Umbra_Tome_getStatus(apBuffer);
-	return !(unsigned int)status;
+	return !status;
 	}
 	return 0;
 }
@@ -99,17 +99,17 @@ void BSPrecomputedVisibility_TomeCollection_dtor(uint8_t *self)
     etMemContextS = 0x27;
     Umbra_TomeCollection_dtor(*(uint8_t **)(self + 8));
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(*(uint8_t **)(self + 8)), true);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(*(uint8_t **)(self + 8)), true);
     etMemContextS = w_v1.v;
     if (*(int64_t *)(self + 0x10) != 0) {
-        BSTArray_DestructItems_CellVisibilityDataRecord((uint8_t *)(self + 0x10),0,*(uint32_t *)(self + 0x20));
-        BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x10));
+        BSTArray_DestructItems_CellVisibilityDataRecord(self + 0x10,0,*(uint32_t *)(self + 0x20));
+        BSTArrayHeapAllocator_Deallocate(self + 0x10);
         *(uint32_t *)(self + 0x20) = 0;
     }
-    BSTArrayBase_dtor((uint8_t *)(self + 0x20));
-    BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x10));
+    BSTArrayBase_dtor(self + 0x20);
+    BSTArrayHeapAllocator_dtor(self + 0x10);
 }
 }   // namespace ns_BSPrecomputedVisibility_TomeCollection_dtor
 
@@ -215,7 +215,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     int32_t interlockedDecrement2;
     int32_t interlockedDecrement3;
     BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData((uint8_t*)self);
-    uint64_t t0 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x48);
+    uint64_t t0 = *(uint64_t*)((uint8_t*)self + 0x48);
     if (t0 != (uint64_t)0) {
         BSJobs_JobList_dtor((uint8_t*)t0);
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
@@ -226,7 +226,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v0 = (uint64_t)0;
     }
-    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x58);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)self + 0x58);
     if (t1 != (uint64_t)0) {
         BSJobs_JobList_dtor((uint8_t*)t1);
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
@@ -237,28 +237,28 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v1 = (uint64_t)0;
     }
-    uint64_t t2 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xf0);
+    uint64_t t2 = *(uint64_t*)((uint8_t*)self + 0xf0);
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t2, false);
-    uint64_t t3 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xf8);
+    uint64_t t3 = *(uint64_t*)((uint8_t*)self + 0xf8);
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t3, false);
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x108) != (uint64_t)0) {
-        BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x108), 3);
+    if (*(uint64_t*)((uint8_t*)self + 0x108) != (uint64_t)0) {
+        BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(*(uint64_t*)((uint8_t*)self + 0x108), 3);
     }
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x110) != (uint64_t)0) {
-        BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x110), 3);
+    if (*(uint64_t*)((uint8_t*)self + 0x110) != (uint64_t)0) {
+        BSPrecomputedVisibility_BackgroundShadowQuery_vector_deleting_dtor(*(uint64_t*)((uint8_t*)self + 0x110), 3);
     }
-    uint64_t t4 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x118);
+    uint64_t t4 = *(uint64_t*)((uint8_t*)self + 0x118);
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t4, false);
-    uint64_t t5 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xe8);
+    uint64_t t5 = *(uint64_t*)((uint8_t*)self + 0xe8);
     if (t5 != (uint64_t)0) {
         interlockedDecrement = _InterlockedDecrement((long*)(uint8_t*)t5);
         if (interlockedDecrement == 0) {
@@ -272,7 +272,7 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v2 = (uint64_t)0;
     }
-    uint64_t t7 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xe0);
+    uint64_t t7 = *(uint64_t*)((uint8_t*)self + 0xe0);
     if (t7 != (uint64_t)0) {
         interlockedDecrement2 = _InterlockedDecrement((long*)(uint8_t*)t7);
         if (interlockedDecrement2 == 0) {
@@ -286,30 +286,30 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_dtor(uint64_t self)
     } else {
         v3 = (uint64_t)0;
     }
-    uint64_t t9 = *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xd0);
+    uint64_t t9 = *(uint64_t*)((uint8_t*)self + 0xd0);
     if (t9 != (uint64_t)0) {
-        interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x30));
+        interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)t9 + 0x30));
         if (interlockedDecrement3 == 0) {
             delete (IOTask *)t9;
         }
     }
     BSTArray_dtor_MultiCellVisibilityData((uint8_t*)(self + (uint64_t)0xb8));
     BSTScatterTableBase_dtor_NiAVObject_BSTSetKeyValuePolicy((uint8_t*)(self + (uint64_t)0x90));
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x70) != (uint64_t)0) {
-        BSTArray_DestructItems_CellVisibilityDataRecord((uint8_t*)(self + (uint64_t)0x70), 0, *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x80));
+    if (*(uint64_t*)((uint8_t*)self + 0x70) != (uint64_t)0) {
+        BSTArray_DestructItems_CellVisibilityDataRecord((uint8_t*)(self + (uint64_t)0x70), 0, *(uint32_t*)((uint8_t*)self + 0x80));
         BSTArrayHeapAllocator_Deallocate((uint8_t*)(self + (uint64_t)0x70));
-        *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x80) = 0;
+        *(uint32_t*)((uint8_t*)self + 0x80) = 0;
     }
     BSTArrayBase_dtor((uint8_t*)(self + (uint64_t)0x80));
     BSTArrayHeapAllocator_dtor((uint8_t*)(self + (uint64_t)0x70));
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x60) != (uint64_t)0) {
+    if (*(uint64_t*)((uint8_t*)self + 0x60) != (uint64_t)0) {
         if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x60), true);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)*(uint64_t*)((uint8_t*)self + 0x60), true);
     }
-    CloseHandle(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x50));
-    CloseHandle(*(uint64_t*)((uint8_t*)(uint8_t*)self + 0x40));
+    CloseHandle(*(uint64_t*)((uint8_t*)self + 0x50));
+    CloseHandle(*(uint64_t*)((uint8_t*)self + 0x40));
     DeleteCriticalSection((uint8_t*)(self + (uint64_t)8));
     BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData = (uint64_t)0;
 }

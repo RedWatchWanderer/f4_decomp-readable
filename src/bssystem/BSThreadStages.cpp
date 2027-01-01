@@ -217,11 +217,11 @@ void BSThreadStagesManager_ResetThreadStages()
 {
     Object2* __restrict value7;
     auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    value7 = (Object2*)((t1)[(uint32_t)uiThreadStageIndex]);
-    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]))
+    value7 = (Object2*)((t1)[uiThreadStageIndex]);
+    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[uiThreadStageIndex]))
     {
         auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-        Object2* sub = (Object2*)((t3)[(unsigned int)uiThreadStageIndex]);
+        Object2* sub = (Object2*)((t3)[uiThreadStageIndex]);
         for (uint32_t cur = 0; cur < sub->m8; ++cur)
         {
             auto t2 = (void**)sub->m0;
@@ -254,7 +254,7 @@ extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 void BSThreadStagesManager_SetThreadStage(unsigned int auiStage)
 {
     Object2* sub = (Object2*)(((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]);
-    SetEvent(((void**)sub->m0)[(unsigned int)auiStage]);
+    SetEvent(((void**)sub->m0)[auiStage]);
 }
 }   // namespace ns_BSThreadStagesManager_SetThreadStage
 

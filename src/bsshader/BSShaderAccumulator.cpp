@@ -785,13 +785,13 @@ bool BSShaderAccumulator_RegisterObject_ScreenSplatter(int64_t apAccumulator,uin
   int64_t value1;
 
   int64_t *value2 = (int64_t *)
-           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), (uint64_t)(apGeometry), (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
+           (*(uint64_t (**)(uint64_t,uint64_t,uint64_t,uint64_t))(*apShaderProp + 0x158))((uint64_t)(apShaderProp), apGeometry, (uint64_t)(*(uint32_t *)&((fields::BSShaderAccumulator *)apAccumulator)->eRenderMode), (uint64_t)(apAccumulator))
   ;
   if ((value2 != nullptr) && (*value2 != 0)) {
     *(uint32_t *)(apShaderProp + 0xc) = BSShaderManager_St_uiFrameCount;
     for (value1 = *value2; value1 != 0; value1 = *(int64_t *)(value1 + 0x38)) {
       if (*(int *)(value1 + 0x48) != -1) {
-        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), (uint32_t)(0xffffffff), (uint64_t)(0));
+        BSBatchRenderer_RegisterPassGeometryGroup((uint64_t)(apAccumulator + 200), (uint64_t)(value1), 0xffffffff, (uint64_t)(0));
       }
     }
   }
@@ -1964,7 +1964,7 @@ void BSShaderAccumulator_FinishAccumulating_VatsMask(BSShaderAccumulator* apAccu
     void* obj = apAccumulator->unk4a8;
     if (obj)
     {
-        if ((*(uint8_t*)((uint8_t*)obj + 0x20) & 1) > 0u)
+        if ((*((uint8_t*)obj + 0x20) & 1) > 0u)
         {
             BSBatchRenderer_GeometryGroup_Render((FlagObject*)obj, 0);
         }
@@ -3384,7 +3384,7 @@ namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
     struct BSMultiIndexTriShape { char m_pad[1];
     BSMultiIndexTriShape* QAdditionalShaderProperty();
 };
-BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return (BSMultiIndexTriShape*)(this + 0x1c0); }
+BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return this + 0x1c0; }
 }   // namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty
 
 // @f4 0x14282fa60  bsshader/BSBatchRenderer.h:460

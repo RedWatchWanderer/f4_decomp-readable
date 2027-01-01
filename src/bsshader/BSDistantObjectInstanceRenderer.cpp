@@ -1272,17 +1272,17 @@ void BSTArray_dtor_InstancedGeom(BSTArray_BSDistantObjectInstanceRenderer_Instan
             v0 = (t0 + (uint64_t)0x10);
             v1 = (uint64_t)self->iSize;
             do {
-                if (*(uint64_t*)((uint8_t*)(uint8_t*)v0) != (uint64_t)0) {
+                if (*(uint64_t*)((uint8_t*)v0) != (uint64_t)0) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)v0);
-                    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = 0;
+                    *(uint32_t*)((uint8_t*)v0 + 0x10) = 0;
                 }
                 BSTArrayBase_dtor((uint8_t*)(v0 + (uint64_t)0x10));
                 BSTArrayHeapAllocator_dtor((uint8_t*)v0);
-                t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 - 0x8);
+                t1 = *(uint64_t*)((uint8_t*)v0 - 0x8);
                 if (t1 != (uint64_t)0) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+                    interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t1 + 0x8));
                     if (interlockedDecrement == 0) {
-                        ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+                        ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))();
                     }
                 }
                 v0 = (v0 + (uint64_t)0x28);

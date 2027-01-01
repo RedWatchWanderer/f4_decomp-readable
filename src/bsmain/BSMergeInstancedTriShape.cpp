@@ -360,7 +360,7 @@ unsigned __int64 BSGraphics_Renderer_CreateByteBuffer(void*, unsigned int, unsig
 
 void BSMergeInstancedTriShape::SetupShapeIdLookupTable(unsigned __int64 apLookupTableData, unsigned int aDataSize)
 {
-	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, (unsigned int)aDataSize, apLookupTableData);
+	unsigned __int64 createByteBuffer = BSGraphics_Renderer_CreateByteBuffer(BSGraphics_gRenderer, aDataSize, apLookupTableData);
 	unsigned __int64 v0 = createByteBuffer;
 	pLookupTableBuffer = v0;
 }

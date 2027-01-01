@@ -54,7 +54,7 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
     if (value261 != 0) {
         *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
-        const uint32_t atomicValue431 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1);
+        const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1;
         if (atomicValue431 == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value261);
             reinterpret_cast<NiRefObject*>(value261)->DeleteThis();

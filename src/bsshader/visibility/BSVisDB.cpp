@@ -748,7 +748,7 @@ void BSPrecomputedVisibility_BSVisDB_Request_char(unsigned __int64 apNameText, u
 	unsigned __int64 prepareName = BSResource_PrepareName(&ctx, 0x104, apNameText, "vis\\");
 	ctx.u108 = prepareName;
 	BSResource_ID_ctor_char_BSResourceID(&srcID, prepareName);
-	BSPrecomputedVisibility_BSVisDB_Request_ID(&srcID, arResult, (unsigned int)aPriority);
+	BSPrecomputedVisibility_BSVisDB_Request_ID(&srcID, arResult, aPriority);
 }
 }   // namespace ns_BSPrecomputedVisibility_BSVisDB_Request_char
 
@@ -3412,7 +3412,7 @@ void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(unsigned
 
 void BSResource_EntryDB_BSPrecomputedVisibility_BSVisDB_DBTraits_Demand(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
+	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0 + 0x100, 0, arNameID, arResult, abCreateIfNotExist, aArgs);
 }
 
 // @f4 0x1427b9190  bsresource/BSResourceEntryDB.h:914
@@ -3470,7 +3470,7 @@ void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(unsigned
 
 void BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
+	BSResource_EntryDBBase_Demand_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 
 // @f4 0x1427b92d0  bsresource/BSResourceEntryDB.h:723
@@ -3543,7 +3543,7 @@ int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, cons
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->uiFlags, desired, seen));
+            current = _InterlockedCompareExchange(&owned->uiFlags, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -4604,7 +4604,7 @@ void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(unsigne
 
 void BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_BSPrecomputedVisibility_BSVisDB_char(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 
 // @f4 0x1427bab30  bsresource/bsresourcestreamer.h:460
@@ -4674,7 +4674,7 @@ bool BSResource_Streamer_Request_BSPrecomputedVisibility(BSResource_Streamer* re
     if (element != nullptr) {
         BSFixedString_ctor_2(&element->name, &arArgs->NameText);
     }
-    uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(&registry->IDGen, 1)) + 1;
+    uint32_t serial = _InterlockedExchangeAdd(&registry->IDGen, 1) + 1;
     uint64_t result = apEntry->pStream != nullptr ? apEntry->pStream->DoGetKey() : 0;
     uint64_t key = (static_cast<uint64_t>(aPriority) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;

@@ -68,7 +68,6 @@ public:
 
 
 namespace Scaleform {
-
 class RefCountVImpl_Scaleform_RefCountImplCore_dtor
 {
 public:
@@ -77,7 +76,6 @@ public:
 };
 
 namespace GFx {
-
 class Value
 {
 public:
@@ -97,7 +95,7 @@ public:
         Type = 0;
     }
 
-    bool IsManagedValue() const { return ((uint32_t)Type >> 6) & 1; }
+    bool IsManagedValue() const { return (Type >> 6) & 1; }
 
     ObjectInterface* pObjectInterface;  // 0x00
     uint32_t Type;                      // 0x08
@@ -111,7 +109,6 @@ public:
     virtual ~FunctionHandler() throw() {}
     virtual void Call(void* params);
 };
-
 }
 }
 
@@ -285,19 +282,19 @@ uint64_t BSGFxFunctionBase_ctor(uint8_t* self, uint64_t arOwner, uint64_t arFunc
     uint64_t v0;
     *(uint64_t*)(self) = (uint64_t)BSGFxFunctionBase_vftable;
     uint64_t t0 = Scaleform_Memory_pGlobalHeap;
-    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
-    uint8_t* t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x50))(t0, (0 + 0x60), 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x50);
     if (r2 != (uint64_t)0) {
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
-        ((Vol_8_uint32_t*)((uint8_t*)(uint8_t*)r2))->f = 1;
-        ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
-        ((uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x10))[0] = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x18) = 0;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x30) = (uint64_t)0;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x38) = 0;
+        *(uint64_t*)((uint8_t*)r2) = (uint64_t)Scaleform_RefCountImplCore_vftable;
+        ((Vol_8_uint32_t*)((uint8_t*)r2))->f = 1;
+        ((Vol_0_uint64_t*)((uint8_t*)r2))->f = (uint64_t)BSGFxFunctionHandler_vftable;
+        ((uint64_t*)((uint8_t*)r2 + 0x10))[0] = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)r2 + 0x18) = 0;
+        *(uint64_t*)((uint8_t*)r2 + 0x30) = (uint64_t)0;
+        *(uint32_t*)((uint8_t*)r2 + 0x38) = 0;
         BSFixedStringCS_ctor((uint8_t*)(r2 + (uint64_t)0x50));
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2 + 0x58) = (uint64_t)0;
+        *(uint64_t*)((uint8_t*)r2 + 0x58) = (uint64_t)0;
         v0 = r2;
     } else {
         v0 = 0;

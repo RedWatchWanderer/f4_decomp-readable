@@ -311,7 +311,6 @@ class IEntryDB;
 
 class IEntryDB
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -328,7 +327,7 @@ void BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(void*, unsigned int,
 void IEntryDB::MergePrioritiesFromTo(unsigned int auiFrom, unsigned int auiTo)
 {
 	V4();
-	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, (unsigned int)auiFrom, (unsigned int)auiTo);
+	BSResource_EntryBucketQueue_MergeBucketsFromToAbsolute(&k8, auiFrom, auiTo);
 }
 }   // namespace ns_BSResource_IEntryDB_MergePrioritiesFromTo
 
@@ -818,7 +817,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1110,7 +1109,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1170,7 +1169,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1273,7 +1272,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -1379,7 +1378,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;

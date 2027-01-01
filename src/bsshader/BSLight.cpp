@@ -1491,7 +1491,7 @@ uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint
     int32_t interlockedDecrement2;
     uint64_t t0 = *(uint64_t*)(a2);
     if (t0 == *(uint64_t*)(self)) {
-        *(uint64_t*)(a2) = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+        *(uint64_t*)(a2) = *(uint64_t*)((uint8_t*)t0);
         NiTPointerListBase_RemoveHead_NiPointer();
         return a1;
     } else {
@@ -1500,50 +1500,50 @@ uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint
             NiTPointerListBase_RemoveTail_NiPointer();
             return a1;
         } else {
-            t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+            t1 = *(uint64_t*)((uint8_t*)t0 + 0x8);
+            t2 = *(uint64_t*)((uint8_t*)t0);
             *(uint64_t*)(a2) = t2;
             if (t1 != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t1) = t2;
+                *(uint64_t*)((uint8_t*)t1) = t2;
                 v0 = t1;
             } else {
                 v0 = (uint64_t)0;
             }
             if (t2 != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) = v0;
+                *(uint64_t*)((uint8_t*)t2 + 0x8) = v0;
                 v1 = t2;
             } else {
                 v1 = (uint64_t)0;
             }
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
+            t3 = *(uint64_t*)((uint8_t*)t0 + 0x10);
             if (t3 != (uint64_t)0) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
                 v2 = t3;
             } else {
                 v2 = (uint64_t)0;
             }
-            t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
+            t4 = *(uint64_t*)((uint8_t*)t0 + 0x10);
             if (t4 != (uint64_t)0) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (uint64_t)0;
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+                *(uint64_t*)((uint8_t*)t0 + 0x10) = (uint64_t)0;
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t4 + 0x8));
                 if (interlockedDecrement == 0) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))();
+                    ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t4) + 0x8))();
                 }
             }
             BSPointerAllocator_Deallocate((self + 0x10), (uint8_t*)t0);
             *(uint32_t*)(self + 0x10) = (*(uint32_t*)(self + 0x10) - 1);
             *(uint64_t*)(a1) = v2;
             if (v2 != (uint64_t)0) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)v2 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)v2 + 0x8));
                 v3 = v2;
             } else {
                 v3 = (uint64_t)0;
             }
             *(uint64_t*)(a1) = v3;
             if (v3 != (uint64_t)0) {
-                interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)v3 + 0x8));
+                interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)v3 + 0x8));
                 if (interlockedDecrement2 == 0) {
-                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v3) + 0x8))(v3);
+                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)v3) + 0x8))(v3);
                 }
                 v4 = v3;
             } else {

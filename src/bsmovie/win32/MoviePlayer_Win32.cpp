@@ -353,7 +353,7 @@ public:
 };
 
 bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
-    bool bresult = pMoviePlayer->quitting == false;
+    bool bresult = !pMoviePlayer->quitting;
     if (bresult) {
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
         bool bframeReady = BinkWait(pBink) == 0;
@@ -373,7 +373,7 @@ bool Movie::Movie_Update(bool abLoop, bool abLetterBoxed) {
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 1, BSGraphics::SRTM_CLEAR, 0, false);
             BSGraphics_RenderTargetManager_SetCurrentViewportForceToRenderTargetDimensions(&BSGraphics_gRenderTargetManager);
             BSGraphics_Renderer_Flush(&BSGraphics_gRenderer);
-            bool bnewFrame = pMoviePlayer->IsRendererInsideFrame() == false;
+            bool bnewFrame = !pMoviePlayer->IsRendererInsideFrame();
             if (bnewFrame)
                 BSGraphics_Renderer_Begin(&BSGraphics_gRenderer, 0);
             Blit_RAD_3D_image_pow2(pTextureSet);

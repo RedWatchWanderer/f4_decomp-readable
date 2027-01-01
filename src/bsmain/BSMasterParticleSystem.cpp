@@ -55,7 +55,7 @@ void BSMasterParticleSystem::CopyMembers(Arg1* apDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u17a2 = usMaxEmitterObj;
-	apDest->usMaxEmitterObj = (unsigned short)u17a2;
+	apDest->usMaxEmitterObj = u17a2;
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 

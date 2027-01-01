@@ -951,7 +951,7 @@ void* Stack::QOwningTasklet() { return pOwningTasklet; }
 // @f4 0x142768490  bssystem/bstpointerandflags.h:46
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t BSTPointerAndFlags_QPtr(const uint64_t* fields) {
-    return static_cast<uint64_t>(fields[0]) & 0xfffffffffffffffe;
+    return fields[0] & 0xfffffffffffffffe;
 }
 
 // @f4 0x1427684a0  bscore/bstsmallsharedarray.h:228

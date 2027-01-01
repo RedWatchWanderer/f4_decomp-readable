@@ -392,8 +392,8 @@ struct vc0 {
 
 void BSPathingStreamSimpleBufferRead_DoReadNumericID_bool(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoReadNumericID();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoReadNumericID();
 }
 
 // @f4 0x1424f95e0  bspathfinding/BSPathingStreamSimpleBuffer.cpp:214

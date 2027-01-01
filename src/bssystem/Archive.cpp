@@ -259,17 +259,17 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
     }
     strcpy_s(pnewPath2,0x104,pnewPath);
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    uint8_t *v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
+    uint8_t *v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x260, 0, false)));
     v2 = v2 != 0 ? (uint8_t *)Archive_ctor(v2,pnewPath2,0x40000,false,abInvalidateOtherArchives) : 0;
     if (v2 != nullptr) {
-        if ((v2[0x4c] != (uint8_t)0x0) && (((uint8_t)v2[0x238] & 1) == 0)) {
+        if ((v2[0x4c] != (uint8_t)0x0) && ((v2[0x238] & 1) == 0)) {
             if (ArchiveManager_pArchiveList == nullptr) {
                 self = ((uint8_t *)(AllocateDefaultAlignedBytes(0x18)));
                 if (self != nullptr) {
                     BSTArrayHeapAllocator_ctor(self);
-                    BSTArrayBase_ctor((uint8_t *)(self + 0x10));
+                    BSTArrayBase_ctor(self + 0x10);
                     ArchiveManager_pArchiveList = self;
                 }
                 else {
@@ -316,11 +316,11 @@ unsigned char ArchiveManager_CloseArchive(unsigned __int64 apArchiveName)
 	if (v0)
 	{
 	unsigned int exist = FileFinder_Exist(v0, apArchiveName, &pnewPath, 1, 0xffffffff);
-	if ((unsigned int)exist)
+	if (exist)
 	{
 	unsigned __int64 archive = ArchiveManager_GetArchive(&pnewPath);
 	unsigned char bresult = ArchiveManager_RemoveArchive(archive);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	}
 	}
@@ -923,10 +923,10 @@ unsigned char Archive_FindFile(unsigned __int64 auiArg0, unsigned __int64 arDire
 {
 	unsigned char directory = Archive_FindDirectory(auiArg0, arDirectoryHash, aruiDirectoryIndex, apFileName);
 	unsigned __int64 v0 = directory;
-	if ((unsigned char)directory)
+	if (directory)
 	{
 	unsigned char fileInDirectory = Archive_FindFileInDirectory(auiArg0, aruiDirectoryIndex->u0, arFileNameHash, aruiFileIndex, apFileName, 0);
-	if ((unsigned char)fileInDirectory)
+	if (fileInDirectory)
 	{
 	return 1;
 	}

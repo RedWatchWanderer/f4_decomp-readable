@@ -172,15 +172,15 @@ bool BSScript_Internal_VirtualMachine_GetObjectTypeImpl(uint8_t *self,uint8_t *a
             delete (BSScript::ObjectTypeInfo *)v2;
         }
     }
-    BSCRC32::GenerateCRC(*(unsigned int *)(&home_8), *(uint64_t *)aName, 0);
-    bool bSScriptInternalVirtualMachine = BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_8,aName,arspObjectType);
+    BSCRC32::GenerateCRC(*&home_8, *(uint64_t *)aName, 0);
+    bool bSScriptInternalVirtualMachine = BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine (self + 0x170, *(uint8_t **)(self + 400),home_8,aName,arspObjectType);
     bool result = false;
     if (((!bSScriptInternalVirtualMachine) || (*(int64_t *)arspObjectType == 0)) || (!IsState2Or3(*(int64_t *)arspObjectType))) {
         *(bool *)(self + 0xf0) = false;
         v4 = ((BSScript::LinkerProcessor *)(self + 200))->Process(*(const BSFixedString *)aName);
         if (v4 == '\0') goto LAB;
-        BSCRC32::GenerateCRC(*(unsigned int *)(&home_18), *(uint64_t *)aName, 0);
-        BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine ((uint8_t *)(self + 0x170), *(uint8_t **)(self + 400),home_18,aName,arspObjectType);
+        BSCRC32::GenerateCRC(*&home_18, *(uint64_t *)aName, 0);
+        BSTScatterTableKernel_GetAt_BSScriptInternalVirtualMachine (self + 0x170, *(uint8_t **)(self + 400),home_18,aName,arspObjectType);
     }
     {
         int64_t task = *(int64_t *)arspObjectType;

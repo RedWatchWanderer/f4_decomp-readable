@@ -245,18 +245,18 @@ void BSCuller::Process(bool abUsePreviousResults)
 	if (uiSize > 0)
 	{
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)enabled || bIgnorePrecull)
+	if (!enabled || bIgnorePrecull)
 	{
 	BSCompoundFrustum* p3a602 = pCompoundFrustum;
 	if (p3a602)
 	{
 	if (p3a602->iFreeOp)
 	{
-	BSCuller_ProcessCompoundFrustum(this, (unsigned char)((unsigned char)abUsePreviousResults));
+	BSCuller_ProcessCompoundFrustum(this, (unsigned char)abUsePreviousResults);
 	return;
 	}
 	}
-	BSCuller_ProcessVectorFrustum(this, (unsigned char)((unsigned char)abUsePreviousResults));
+	BSCuller_ProcessVectorFrustum(this, (unsigned char)abUsePreviousResults);
 	}
 	}
 }
@@ -1180,7 +1180,7 @@ void BSCullingGroup::Cleanup(bool abCleanP1, bool abCleanP2)
 	pCurN = 0;
 	BSTObjectArena_Clear_CullingJob(&kP1SubGroupA, 1);
 	}
-	if ((unsigned char)((unsigned char)abCleanP2))
+	if ((unsigned char)abCleanP2)
 	{
 	BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(&kP2GeomCuller, 1);
 	pCurP2 = 0;
@@ -3777,8 +3777,8 @@ void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool a
                 }
             }
         }
-        *(uint8_t *)((uint8_t *)pu4 + 0x65) = abFirstStageOnly;
-        *(uint8_t *)((uint8_t *)pu4 + 0x64) = abUseExistingVis;
+        *((uint8_t *)pu4 + 0x65) = abFirstStageOnly;
+        *((uint8_t *)pu4 + 0x64) = abUseExistingVis;
     }
 }
 }   // namespace ns_CullingJob_BatchCull_AddGroupToBatch
@@ -5571,7 +5571,7 @@ void* BSTObjectArena_PageEnd_CullingJob(void* apPage)
 // @f4 0x141cd2b10  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* apPage) { return apPage + 0x3a70; }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
 // @f4 0x141cd2b20  bscore/BSTObjectArena.h:68
@@ -5583,13 +5583,13 @@ void* BSTObjectArena_PageEndT_CullingJob(void* apPage)
 // @f4 0x141cd2b30  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* apPage) { return apPage + 0x3a70; }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT
 
 // @f4 0x141cd2b40  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* apPage) { return apPage + 0x3a70; }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT
 
 // @f4 0x141cd2b50  bscore/BSTArray.inl:367
@@ -5707,7 +5707,7 @@ namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {
     struct NiCullingProcess { char m_pad[1];
     NiCullingProcess* QCustomCullPlanes();
 };
-NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
+NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return this + 0xac; }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess
 
 // @f4 0x141cd2be0  bscore/BSTObjectArena.h:157
@@ -6075,7 +6075,7 @@ namespace ns_BSCombinedTriShape_QWorldDatas {
     struct BSCombinedTriShape { char m_pad[1];
     BSCombinedTriShape* QWorldDatas();
 };
-BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return (BSCombinedTriShape*)(this + 0x1c0); }
+BSCombinedTriShape* BSCombinedTriShape::QWorldDatas() { return this + 0x1c0; }
 }   // namespace ns_BSCombinedTriShape_QWorldDatas
 
 // @f4 0x141cd2d90  bscore/BSTScatterTable.h:916

@@ -285,7 +285,7 @@ void ActorEquipManager_UnequipItem(unsigned __int64 auiArg0, unsigned __int64 ap
 	return;
 	}
 	unsigned __int64 u103 = arEquippedItem->pEquipSlot;
-	ActorEquipManager_UnequipObject(auiArg0, apActor, arEquippedItem, (unsigned int)abQueueEquip | 0xffffffff, arEquippedItem->pEquipSlot, 0xffffffff, (unsigned char)abQueueEquip, 1, 0, 0, 0);
+	ActorEquipManager_UnequipObject(auiArg0, apActor, arEquippedItem, abQueueEquip | 0xffffffff, arEquippedItem->pEquipSlot, 0xffffffff, (unsigned char)abQueueEquip, 1, 0, 0, 0);
 	}
 }
 }   // namespace ns_ActorEquipManager_UnequipItem
@@ -353,7 +353,7 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Actor* apActor
 	v1 = desiredEquipSlot;
 	}
 	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(apActor, v1);
-	if (apActor->a3e8[(int)((unsigned int)esource)] != apSpell)
+	if (apActor->a3e8[(int)(esource)] != apSpell)
 	{
 	unsigned __int64 selectedSpellPower = Actor_GetSelectedSpellPower(apActor);
 	if (selectedSpellPower != apSpell)
@@ -1376,7 +1376,7 @@ unsigned int ActorEquipManager_lambda_919b325d_operator_call(Object* apThis)
 {
 	Type2_28* p282 = apThis->p28;
 	unsigned __int64 r0 = BGSEquipSlot_GetBaseSlot(apThis->p20->u0);
-	ActorEquipManager_UnequipObject(apThis->u0, apThis->p8->u0, apThis->u10, apThis->p18->u0, r0, 0xffffffff, (unsigned char)p282->u0, 0, 1, 0, 0);
+	ActorEquipManager_UnequipObject(apThis->u0, apThis->p8->u0, apThis->u10, apThis->p18->u0, r0, 0xffffffff, p282->u0, 0, 1, 0, 0);
 	return BSContainer::Continue;
 }
 }   // namespace ns_ActorEquipManager_lambda_919b325d_operator_call
@@ -1416,7 +1416,6 @@ struct Local10
 
 class TBO_InstanceData
 {
-
 public:
 	virtual ~TBO_InstanceData();
 	volatile long uiRefCount;
@@ -1448,7 +1447,7 @@ void ActorEquipManager_DoEquip(void*, unsigned __int64 auiArg1, BGSObjectInstanc
 	if (v0)
 	{
 	unsigned int esource = Actor_GetMagicCastingSource_BGSEquipSlot(auiArg1, v0);
-	Actor_SetSelectedSpell(auiArg1, (unsigned int)esource, aObject->pObject);
+	Actor_SetSelectedSpell(auiArg1, esource, aObject->pObject);
 	}
 	}
 	Type2_0* v1 = aObject->pObject;
@@ -2278,7 +2277,6 @@ ForEachResult LocalBSTArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach
 
 // @f4 0x140e1f2d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_3a54c598 {
-
 struct EquippedItem
 {
     void* Item_pObject;
@@ -2334,7 +2332,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator::BSTArray_EquippedItem_BSScrapAr
         if (spell != 0)
         {
             void* object = it->Item_pObject;
-            if (*(uint8_t*)((uint8_t*)object + 0x1a) == 0x19)
+            if (*((uint8_t*)object + 0x1a) == 0x19)
             {
                 ActorEquipManager_UnequipSpell_BGSEquipSlot(actor, spell, object, it->pEquipSlot);
             }

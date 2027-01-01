@@ -2064,15 +2064,15 @@ bool bhkWorld_SetCollisionGroup(NiAVObject* apObject, unsigned int aiGroup, bool
         if (abForce == 0)
         {
             Flags* pFlags = (Flags*)BSXFlags_Find();
-            unsigned int af1 = (pFlags) ? (unsigned int)((QLoad(pFlags->m_iValue)) & 2) : 0;
+            unsigned int af1 = (pFlags) ? ((QLoad(pFlags->m_iValue)) & 2) : 0;
             if ((af1) == 0) goto done;
         }
         {
-          __int64 zero = (unsigned int)((unsigned int)0);
-          *(__int64*)((char*)((__int64)&recData)) = (__int64)(zero);
-          *(unsigned char*)((char*)((__int64)&recData) + 0x38) = (unsigned char)((unsigned char)(abRecurse));
-          *(int*)((char*)((__int64)&recData) + 0x8) = (int)((int)6);
-          *(int*)((char*)((__int64)&recData) + 0x10) = (int)((unsigned int)(aiGroup));
+          __int64 zero = (unsigned int)0;
+          *(__int64*)((char*)((__int64)&recData)) = zero;
+          *(unsigned char*)((char*)((__int64)&recData) + 0x38) = (unsigned char)(abRecurse);
+          *(int*)((char*)((__int64)&recData) + 0x8) = 6;
+          *(int*)((char*)((__int64)&recData) + 0x10) = (int)(aiGroup);
         }
         if (*(void**)bhkWorld_pRecFunctionA_6 != nullptr)
         {
@@ -2327,14 +2327,14 @@ bool bhkWorld_IsActive(NiAVObject* apObject, bool abRecurse, bool abForce)
         if (abForce == 0)
         {
             Flags* pFlags = (Flags*)BSXFlags_Find();
-            unsigned int af1 = (pFlags) ? (unsigned int)((QLoad(pFlags->m_iValue)) & 2) : 0;
+            unsigned int af1 = (pFlags) ? ((QLoad(pFlags->m_iValue)) & 2) : 0;
             if ((af1) == 0) goto done;
         }
         {
-          __int64 zero = (unsigned int)((unsigned int)0);
-          *(unsigned char*)((char*)((__int64)&recData) + 0x38) = (unsigned char)((unsigned char)(abRecurse));
-          *(__int64*)((char*)((__int64)&recData)) = (__int64)(zero);
-          *(int*)((char*)((__int64)&recData) + 0x8) = (int)((int)7);
+          __int64 zero = (unsigned int)0;
+          *(unsigned char*)((char*)((__int64)&recData) + 0x38) = (unsigned char)(abRecurse);
+          *(__int64*)((char*)((__int64)&recData)) = zero;
+          *(int*)((char*)((__int64)&recData) + 0x8) = 7;
           *(int*)((char*)((__int64)&recData) + 0x10) = (int)((unsigned int)(zero));
         }
         if (*(void**)bhkWorld_pRecFunctionA_7 != nullptr)
@@ -2906,7 +2906,7 @@ namespace ns_bhkWorld_NI2HKObject {
 // Sets bit 0x40 of the 16-bit flag word at +0x18 of the object.
 void bhkWorld_NI2HKObject(void *apCollision, bhkWorldNS::ObjectRecData&)
 {
-    *(unsigned short *)&((fields::bhkNPCollisionObject *)apCollision)->m_uFlags_Flags |= 0x40;
+    *&((fields::bhkNPCollisionObject *)apCollision)->m_uFlags_Flags |= 0x40;
 }
 }   // namespace ns_bhkWorld_NI2HKObject
 
@@ -11170,13 +11170,13 @@ Object* bhkBlockStreamAllocator_2048_scalar_deleting_dtor(Object* apThis, unsign
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	hkMemoryRouter_alignedFree(r2->u58, u182);
 	apThis->pVtable = hkBaseObject_vftable;
-	if ((unsigned char)((unsigned int)auiArg1) & 1)
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	unsigned short v2 = apThis->ua;
 	unsigned int v3 = 0x38;
-	if ((unsigned short)v2 != 0xffff)
+	if (v2 != 0xffff)
 	{
-	v3 = (unsigned short)v2;
+	v3 = v2;
 	}
 	Result4* r4 = (Result4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r4->p58->blockFree(apThis, v3);
@@ -11663,7 +11663,7 @@ uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument
   BSTSingletonSDMBase_pinstanceS_hknpBackfaceCollisionModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -13521,7 +13521,6 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore
 extern void* bhkTaskSchedule_TasksAvailSema;     // bhkTaskSchedule::TasksAvailSema
 
 namespace {
-
 class bhkTaskSchedule
 {
 public:
@@ -13561,13 +13560,12 @@ void bhkTaskSchedule::OnTaskFinish(const TaskDesc& arTask)
     for (uint16_t us = arTask.firstLink; us != 0xffff; us = links[us].next)
     {
         Node& node = nodes[links[us].node];
-        if (_InterlockedDecrement((long*)&node.pendingCount) == 0)
+        if (_InterlockedDecrement(&node.pendingCount) == 0)
             tasksAdded += node.readyCount;
     }
     if (workerCount != 0 && tasksAdded != 0)
         ReleaseSemaphore(bhkTaskSchedule_TasksAvailSema, tasksAdded, 0);
 }
-
 }
 }   // namespace ns_bhkTaskSchedule_OnTaskFinish
 

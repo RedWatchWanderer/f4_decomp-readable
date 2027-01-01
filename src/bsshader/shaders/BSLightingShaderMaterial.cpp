@@ -4724,9 +4724,9 @@ uint64_t * BSLightingShaderMaterialParallaxOcc_Create(void)
   int64_t value1;
 
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination2 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination2 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
   if (destination2 != nullptr) {
     BSLightingShaderMaterialBase_ctor((uint64_t)(destination2));
     *destination2 = (uint64_t)BSLightingShaderMaterialParallaxOcc_vftable;
@@ -7104,7 +7104,7 @@ void BSLightingShaderMaterialFace_OnLoadTextureSet(uint8_t* self, uint8_t* apTex
         t1 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if (t0 != t1) {
             if (t1 != (uint64_t)0) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
                 v0 = t1;
             } else {
                 v0 = (uint64_t)0;
@@ -7439,9 +7439,9 @@ uint64_t * BSLightingShaderMaterialHairTint_Create(void)
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     BSLightingShaderMaterialBase_ctor((uint64_t)(destination1));
     *destination1 = (uint64_t)BSLightingShaderMaterialHairTint_vftable;

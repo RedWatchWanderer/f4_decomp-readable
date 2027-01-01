@@ -7387,7 +7387,7 @@ void BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(unsigned __int64, Curs
 
 void BSStaticTriShapeDB_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* arCursor, unsigned __int64 arEntry, bool abKeyFound)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(auiArg0, arCursor, arEntry, &arCursor->E, (unsigned char)((unsigned char)abKeyFound));
+	BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(auiArg0, arCursor, arEntry, &arCursor->E, (unsigned char)abKeyFound);
 }
 }   // namespace ns_BSStaticTriShapeDB_Index_CursorInsertAt
 
@@ -8702,9 +8702,9 @@ void BSTBTreePolicy_MoveToNode_BSSHA1(int64_t apDestNode,uint32_t auiDestIndex,i
 
 {
   if (auiCount != 0) {
-    memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 0x28), (size_t)((uint64_t)auiCount * 0x28), (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 0x28), (size_t)((uint64_t)auiCount * 0x28));
+    memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 0x28), (uint64_t)auiCount * 0x28, (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 0x28), (uint64_t)auiCount * 0x28);
 
-    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x65) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 0x65) * 8), (size_t)((uint64_t)auiCount * 8));
+    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x65) * 8), (uint64_t)auiCount * 8, (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 0x65) * 8), (uint64_t)auiCount * 8);
   }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_BSSHA1
@@ -8810,7 +8810,7 @@ void BSBTreeFile_BPTree_NewRoot_BSStaticTriShapeDB(BSBTreeFile_BPTree* apThis, I
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char allocatePage = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
-	if ((unsigned char)allocatePage)
+	if (allocatePage)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
 	Type4_8* v1 = apThis->pRoot;
@@ -8932,7 +8932,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSStaticTriShapeDB()
 // @f4 0x141c8b500  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_Builder {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_Builder(Obj* apPage) { return (Obj*)(apPage + 0x2000); }
+Obj* BSTObjectArena_PageEnd_Builder(Obj* apPage) { return apPage + 0x2000; }
 }   // namespace ns_BSTObjectArena_PageEnd_Builder
 
 // @f4 0x141c8b510  bscore/BSTObjectArena.h:66

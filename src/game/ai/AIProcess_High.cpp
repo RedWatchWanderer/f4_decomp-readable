@@ -2114,16 +2114,16 @@ void AIProcess_SetPreloadedInitialSubgraphs(int64_t self,uint64_t arActorC,int64
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
     value2 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
     if (*(int *)(value2 + 0x18) != 0) {
-      BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(value2),(uint8_t)(1));
+      BGSAnimationSystemUtils_ReleaseSubGraph(arActorC,(uint64_t)(value2),(uint8_t)(1));
     }
-    BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(value1),(uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8)));
+    BSTArray_CopyTo_SubgraphHandle_16(value1,*(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0xf0),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2d0));
   }
   value2 = *(int64_t *)(arPreloadExtra + 0x30);
   if (*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh != 0) {
     value3 = *(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8);
     if (*(int *)(value3 + 0x58) != 0) {
-      BGSAnimationSystemUtils_ReleaseSubGraph((uint64_t)(arActorC),(uint64_t)(value3 + 0x40),(uint8_t)(1));
+      BGSAnimationSystemUtils_ReleaseSubGraph(arActorC,(uint64_t)(value3 + 0x40),(uint8_t)(1));
     }
     BSTArray_CopyTo_SubgraphHandle_16((uint64_t)(value2 + 0x40),(uint64_t)(*(int64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x2b8) + 0x40));
     BSTArray_CopyTo_SubgraphIdentifier((uint64_t)(arPreloadExtra + 0x110),(uint64_t)(*(int64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x310));
@@ -2170,9 +2170,9 @@ unsigned char AIProcess::LoadInitialSubGraphs(Actor* arActorC, unsigned __int64 
 	{
 	unsigned int cellPriority = TES_GetCellPriority(tes, arActorC->pParentCell, 0);
 	unsigned __int64 v0 = pMiddleHigh;
-	epriority.u0 = (unsigned int)cellPriority;
+	epriority.u0 = cellPriority;
 	unsigned char bresult = LoadInitialSubgraphsHelper(arActorC, arAnimationGraphManagerC, &epriority, v0);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 0;
 }
@@ -3260,7 +3260,7 @@ extern "C" {
 
 extern "C" void AIProcess_QueueAnimationAction(void* rcx)
 {
-    void* unk10 = *(void* *)&((fields::AIProcess *)rcx)->pHigh;
+    void* unk10 = *&((fields::AIProcess *)rcx)->pHigh;
 
     if (unk10 != nullptr)
     {
@@ -3301,7 +3301,7 @@ extern "C" {
 
 extern "C" void AIProcess_GetLastQueuedAnimationGraphAdjustments(void* rcx)
 {
-    void* unk10 = *(void* *)&((fields::AIProcess *)rcx)->pHigh;
+    void* unk10 = *&((fields::AIProcess *)rcx)->pHigh;
 
     if (unk10 != nullptr)
     {
@@ -4348,7 +4348,7 @@ unsigned char AIProcess::IsActorInSpokenList(unsigned __int64 apActor)
 	{
 	unsigned __int64 handle = TESObjectREFR_GetHandle(apActor, &kLocal8);
 	unsigned char tESObjectREFR = IsInArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_TESObjectREFR(&pHigh->LastSpokenToArray, handle);
-	if ((unsigned char)tESObjectREFR)
+	if (tESObjectREFR)
 	{
 	return 1;
 	}
@@ -5028,9 +5028,9 @@ void AIProcess_CleanUpGreetingInfo(int64_t self)
     if (value1 != 0) {
       DialogueItem_dtor((uint64_t)(value1));
       if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+        MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
       }
-      MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+      MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     }
     *(uint64_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x438) = 0;
     *(uint32_t *)(*(int64_t *)&((fields::AIProcess *)self)->pHigh + 0x440) = 0;
@@ -8741,13 +8741,13 @@ void AIProcess::StopSoundHandle(int aeType)
 {
     if (pHigh != 0)
     {
-        if ((BSSoundHandle_IsValid((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8), aeType)) != 0)
+        if ((BSSoundHandle_IsValid(pHigh->SoundHandle + ((__int64)aeType * 8), aeType)) != 0)
         {
-            if ((BSSoundHandle_IsPlaying((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8))) != 0)
+            if ((BSSoundHandle_IsPlaying(pHigh->SoundHandle + ((__int64)aeType * 8))) != 0)
             {
-                BSSoundHandle_Stop((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8));
+                BSSoundHandle_Stop(pHigh->SoundHandle + ((__int64)aeType * 8));
             }
-            BSSoundHandle_Release((uint8_t*)pHigh->SoundHandle + ((__int64)aeType * 8), 1);
+            BSSoundHandle_Release(pHigh->SoundHandle + ((__int64)aeType * 8), 1);
             (*(void**)((uint8_t*)pHigh + ((__int64)aeType * 8) + 0x3cc)) = BSSoundHandle_NullHandle;
         }
     }
@@ -12660,8 +12660,8 @@ void AIProcess_SetDefaultHeadTrackTarget(int64_t self,uint64_t apForActor,uint64
   uint64_t faceAnimationData;
 
   if (*(int64_t *)&((fields::AIProcess *)self)->pHigh != 0) {
-    faceAnimationData = AIProcess_GetFaceAnimationData((uint64_t)(self), (uint64_t)(apForActor));
-    SetHeadTrackTargetUtil((uint64_t)(*(uint64_t *)&((fields::AIProcess *)self)->pHigh), (uint64_t)(*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh), (uint64_t)(apForActor), (uint64_t)(0), (uint64_t)(apRef), (uint64_t)(faceAnimationData));
+    faceAnimationData = AIProcess_GetFaceAnimationData((uint64_t)(self), apForActor);
+    SetHeadTrackTargetUtil(*(uint64_t *)&((fields::AIProcess *)self)->pHigh, *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh, apForActor, (uint64_t)(0), apRef, faceAnimationData);
   }
 }
 }   // namespace ns_AIProcess_SetDefaultHeadTrackTarget
@@ -16957,7 +16957,7 @@ extern "C" {
 
 extern "C" void AIProcess_SetCachedMovementType(void* rcx)
 {
-    void* unk10 = *(void* *)&((fields::AIProcess *)rcx)->pHigh;
+    void* unk10 = *&((fields::AIProcess *)rcx)->pHigh;
 
     if (unk10 != nullptr)
     {

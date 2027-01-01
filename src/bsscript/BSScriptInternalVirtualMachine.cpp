@@ -613,7 +613,7 @@ void BSTArray_dtor_ScriptNode(BSTArray* self)
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
+        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(*value1);
         ++value1;
         --value2;
       } while (value2 != 0);
@@ -1055,9 +1055,9 @@ void BSTScatterTableDefaultKVStorage_dtor_ScriptNode(BlockHolder* holder)
             BSScript_Internal_ScriptNode_dtor(object);
 
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState((uint64_t*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            MemoryManager_Deallocate((uint64_t*)&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, false);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (TriggerEnterEventSink*)object, false);
         }
     }
 
@@ -7532,8 +7532,8 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	BSScript_Internal_FunctionMessage* ploc = (BSScript_Internal_FunctionMessage*)&((BSScript_Internal_FunctionMessage*)apThis->k0.data)[(unsigned __int64)(v1)];
+	unsigned int v1 = iindex;
+	BSScript_Internal_FunctionMessage* ploc = &((BSScript_Internal_FunctionMessage*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (ploc)
 	{
 	ploc->eType = amValue->eType;
@@ -7642,8 +7642,8 @@ unsigned int BSTArray_Add_QueuedUnbindRefs(Object* apThis, QueuedUnbindRefs* amV
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	unsigned int v2 = (unsigned int)r0;
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->u0 = amValue->pObj;
@@ -7700,10 +7700,10 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSScrapArrayAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->pStack;
@@ -7766,8 +7766,8 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	BSScript_Internal_SuspendedStack* ploc = (BSScript_Internal_SuspendedStack*)&((BSScript_Internal_SuspendedStack*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	unsigned int v2 = (unsigned int)r0;
+	BSScript_Internal_SuspendedStack* ploc = &((BSScript_Internal_SuspendedStack*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->pStack = amValue->pStack;
@@ -9013,7 +9013,7 @@ void BSTArray_Clear_ScriptNode(BSTArray* self,char abFreeMemory)
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release((uint64_t)(*value1));
+        BSTSmartPointerIntrusiveRefCount_BSScript_Internal_ScriptNode_Release(*value1);
         ++value1;
         --value2;
       } while (value2 != 0);
@@ -12661,7 +12661,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg(Object
     if (!((*&BSFixedString_QEmptyString_local_static_guard) & 1))
     {
         (*&BSFixedString_QEmptyString_local_static_guard) |= 1;
-        BSFixedString_ctor_char((LocalObject*)(&BSFixedString_QEmptyString_empty), text);
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, text);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
     }
 

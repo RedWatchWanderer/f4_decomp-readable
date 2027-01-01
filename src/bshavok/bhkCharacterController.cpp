@@ -7774,7 +7774,7 @@ uint64_t * hknpBSMoveLimitModifier_scalar_deleting_dtor(uint64_t *argument1,uint
   BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
@@ -7828,7 +7828,7 @@ void BSTScatterTableHeapAllocator_Allocate_DamageImpactData(uint64_t self,uint32
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)auiCount * 0x18, (uint64_t)(0), (uint64_t)(0));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData
 

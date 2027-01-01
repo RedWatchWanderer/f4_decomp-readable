@@ -956,7 +956,7 @@ void Parents::BSConnectPoint_Parents_LinkObject(NiStream& arStream)
     Parent** end = pParentA.end();
     while (current != end)
     {
-        if ((unsigned int)(arStream.m_BSStreamHeader_uiVersion - 0x6a) <= 8)
+        if ((arStream.m_BSStreamHeader_uiVersion - 0x6a) <= 8)
         {
             NiStream_GetObjectFromLinkID(&arStream);
         }
@@ -1270,7 +1270,7 @@ unsigned int BSConnectPoint_lambda_aef4d95e_operator_call(Object* apThis, NiAVOb
 {
 	unsigned __int64 v0 = apThis->newName;
 	unsigned char newName = BSConnectPoint_GetNewName(&apObject->m_kName, apThis->apSuffix->u0, v0);
-	if ((unsigned char)newName)
+	if (newName)
 	{
 	unsigned __int64 v1 = newName;
 	NiObjectNET_SetName(apObject, apThis->newName);
@@ -1322,7 +1322,7 @@ extern "C" int BSConnectPoint_lambda_d0ce573f_operator_call(Cls* self, NiAVObjec
         }
         NiNode* pparent = obj->m_pkParent;
         if (pparent != nullptr) {
-            pparent->DetachChild(reinterpret_cast<NiAVObject*>(obj));
+            pparent->DetachChild(obj);
         }
     }
     return BSContainer::Continue;
@@ -2274,7 +2274,6 @@ struct Object
 
 class NiObject
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2312,7 +2311,7 @@ unsigned int BSConnectPoint_lambda_a7b8fb39_operator_call(Object* apThis, NiObje
 	if (apThis->newData->pParent)
 	{
 	unsigned char u102 = BSConnectPoint_ConnectToParent(v1, apThis->arChildren);
-	apThis->bres->u0 = (unsigned char)u102;
+	apThis->bres->u0 = u102;
 	}
 	return !apThis->bres->u0;
 }
@@ -5394,7 +5393,7 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t self)
     if (value1 == 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return BSTScatterTableBase_dtor_BSFlattenedBoneRef(self + 0x8);
     }

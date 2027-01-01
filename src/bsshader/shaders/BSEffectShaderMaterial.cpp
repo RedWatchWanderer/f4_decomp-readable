@@ -313,7 +313,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     uint64_t t1 = *(uint64_t*)(apSource + 0x58);
     if (t0 != t1) {
         if (t1 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
@@ -327,7 +327,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     uint64_t t4 = *(uint64_t*)(apSource + 0x60);
     if (t3 != t4) {
         if (t4 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
@@ -341,7 +341,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     uint64_t t7 = *(uint64_t*)(apSource + 0x68);
     if (t6 != t7) {
         if (t7 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t7 + 0x8));
             v2 = t7;
         } else {
             v2 = (uint64_t)0;
@@ -355,7 +355,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     uint64_t t10 = *(uint64_t*)(apSource + 0x70);
     if (t9 != t10) {
         if (t10 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t10 + 0x8));
             v3 = t10;
         } else {
             v3 = (uint64_t)0;
@@ -369,7 +369,7 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     uint64_t t13 = *(uint64_t*)(apSource + 0x78);
     if (t12 != t13) {
         if (t13 != (uint64_t)0) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
+            _InterlockedIncrement((long*)((uint8_t*)t13 + 0x8));
             v4 = t13;
         } else {
             v4 = (uint64_t)0;
@@ -394,9 +394,9 @@ void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* apSource)
     BSFixedString_operator_assign((self + 0x98), (apSource + 0x98));
     BSFixedString_operator_assign((self + 0xa8), (apSource + 0xa8));
     BSFixedString_operator_assign((self + 0xa0), (apSource + 0xa0));
-    ((fields::BSEffectShaderMaterial *)self)->ucTextureClampMode = (uint8_t)*(uint8_t*)(apSource + 0xb4);
-    ((fields::BSEffectShaderMaterial *)self)->ucLightingInfluence = (uint8_t)*(uint8_t*)(apSource + 0xb5);
-    ((fields::BSEffectShaderMaterial *)self)->ucEnvmapMinLOD = (uint8_t)*(uint8_t*)(apSource + 0xb6);
+    ((fields::BSEffectShaderMaterial *)self)->ucTextureClampMode = *(apSource + 0xb4);
+    ((fields::BSEffectShaderMaterial *)self)->ucLightingInfluence = *(apSource + 0xb5);
+    ((fields::BSEffectShaderMaterial *)self)->ucEnvmapMinLOD = *(apSource + 0xb6);
     *(uint32_t *)&((fields::BSEffectShaderMaterial *)self)->fEnvmapScale = *(uint32_t*)(apSource + 0xb0);
 }
 

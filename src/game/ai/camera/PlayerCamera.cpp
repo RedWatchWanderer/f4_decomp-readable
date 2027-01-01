@@ -2498,7 +2498,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
 {
     unsigned char currCameraRot[16];
     NiPoint3 currCameraPos;
-    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8)
+    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == mf8)
     {
         void* result = PlayerCamera_PopState(this);
         TESCamera_SetState(this, result);
@@ -2509,7 +2509,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
         Object3* value11;
         void* value5 = mf8;
-        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)m110)
+        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == m110)
         {
             BSTArray_Add_PlayerCamera(&m68, value5);
             value11 = (Object3*)value5;

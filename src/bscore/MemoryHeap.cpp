@@ -26,7 +26,7 @@ void AbstractHeap_InitHeap(MemoryHeap*);
 
 MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName, bool abSupportsSwapping, bool abAllowDecommits)
 {
-	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)((unsigned char)abSupportsSwapping), (unsigned char)((unsigned char)abAllowDecommits));
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)abSupportsSwapping, (unsigned char)abAllowDecommits);
 	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);
@@ -352,7 +352,7 @@ void AbstractHeap_InitHeap(UnitTestMemoryHeap*);
 
 UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName, bool abSupportsSwapping, bool abAllowDecommits)
 {
-	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)((unsigned char)abSupportsSwapping), (unsigned char)((unsigned char)abAllowDecommits));
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)abSupportsSwapping, (unsigned char)abAllowDecommits);
 	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);

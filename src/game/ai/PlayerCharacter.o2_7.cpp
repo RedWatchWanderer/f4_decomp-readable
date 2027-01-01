@@ -71,9 +71,9 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
     bool v6 = false;
     if (spMapMarker[0] == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
+        v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
         if (v2 != nullptr) {
             v3 = (uint8_t *)TESObjectREFR_ctor(v2);
             if (v3 != nullptr) {
@@ -134,7 +134,7 @@ void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg1*, 
 unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* arEquippedItem)
 {
 	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->__this, arEquippedItem, arEquippedItem->pEquipSlot);
-	if ((unsigned char)u102)
+	if (u102)
 	{
 	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->__this, arEquippedItem, 1, arEquippedItem->pEquipSlot, 0xffffffff, 1, 0, 1, 0, 0);
 	}
@@ -151,12 +151,12 @@ void BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uint64_t *pfaction,CrimeGoldStruct* crimegoldData)
 {
-  BGSSaveGameBuffer_SaveFormID_TESForm((uint64_t)(*(uint64_t *)self->apSaveGameBuffer), (uint64_t)(*pfaction), (uint64_t)(0));
+  BGSSaveGameBuffer_SaveFormID_TESForm(*(uint64_t *)self->apSaveGameBuffer, *pfaction, (uint64_t)(0));
   uint32_t value1 = crimegoldData->iViolent;
   int64_t value2 = *(int64_t *)self->apSaveGameBuffer;
   uint32_t value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -164,7 +164,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   value1 = crimegoldData->iNonViolent;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -172,7 +172,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   value1 = crimegoldData->iTotalNonViolentAccumulated;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -180,7 +180,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   value1 = crimegoldData->iTotalViolentAccumulated;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;

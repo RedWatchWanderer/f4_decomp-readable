@@ -399,7 +399,7 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             pbsgtex->pTexture2D = (void*)nil;
             pbsgtex->uiMinLOD = (unsigned char)nil;
             device = (D3DDevice*)BSGraphics_pDevice;
-            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, (void**)&pbsgtex->pSRView);
+            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, &pbsgtex->pSRView);
             ((Unknown*)pD3DTex3D)->vtbl->Release(pD3DTex3D);
 
             if (MemoryManager_Instance_uiinitFence != 2)

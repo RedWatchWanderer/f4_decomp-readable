@@ -1889,8 +1889,8 @@ struct vc0 {
 
 void RefrInteraction_BeginInteractionFinalizeImpl(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->SyncImpl();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->SyncImpl();
 }
 
 // @f4 0x140f1dbe0  game/ai/RefrInteraction.cpp:590

@@ -224,7 +224,7 @@ namespace ns_BSNavmesh_QParentCell {
     struct BSNavmesh { char m_pad[1];
     BSNavmesh* QParentCell();
 };
-BSNavmesh* BSNavmesh::QParentCell() { return (BSNavmesh*)(this + 0x1e0); }
+BSNavmesh* BSNavmesh::QParentCell() { return this + 0x1e0; }
 }   // namespace ns_BSNavmesh_QParentCell
 
 // @f4 0x1424acdf0  bspathfinding/BSNavmesh.cpp:163
@@ -3822,7 +3822,7 @@ void BSNavmesh::GetObstacleForTriangle(unsigned short ausTriangle, unsigned __in
 {
 	Local8 kLocal8;
 	Member8_Type1_118* t = &pTriangleToObstacleMap->k8;
-	BSCRC32_GenerateCRC_2(&kLocal8, (unsigned short)ausTriangle, 0);
+	BSCRC32_GenerateCRC_2(&kLocal8, ausTriangle, 0);
 	BSTScatterTableKernel_GetAt_ushort_BSNavmeshObstacleData(t, t->u20, kLocal8.u0, &ausTriangle, spRetObstacle);
 }
 }   // namespace ns_BSNavmesh_GetObstacleForTriangle
@@ -3858,11 +3858,11 @@ struct BSNavmesh
 unsigned __int64 BSNavmesh::GetTrianglesForGridCell(unsigned int aiGridCellIndex)
 {
 	unsigned int ud02 = MeshGrid_iGridSize * MeshGrid_iGridSize;
-	if ((unsigned int)aiGridCellIndex >= (ud02))
+	if (aiGridCellIndex >= (ud02))
 	{
 	return 0;
 	}
-	return MeshGrid_GridData + (((unsigned __int64)((unsigned int)aiGridCellIndex) * 3) * 8);
+	return MeshGrid_GridData + (((unsigned __int64)(aiGridCellIndex) * 3) * 8);
 }
 }   // namespace ns_BSNavmesh_GetTrianglesForGridCell
 
@@ -5672,7 +5672,7 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshEdgeExtraInfo(
     value2 = (uint64_t)arInOutArray->iSize;
     index = 0;
     do {
-      BSNavmeshEdgeExtraInfo_FixupNumericID((uint64_t)(reinterpret_cast<int64_t>(arInOutArray->pBuffer) + index),(uint64_t)(arVisitor));
+      BSNavmeshEdgeExtraInfo_FixupNumericID((uint64_t)(reinterpret_cast<int64_t>(arInOutArray->pBuffer) + index),arVisitor);
       index += 0xc;
       --value2;
     } while (value2 != 0);
@@ -5696,7 +5696,7 @@ void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSNavmeshTriangleDoorPo
     value2 = (uint64_t)arInOutArray->iSize;
     index = 0;
     do {
-      BSNavmeshTriangleDoorPortal_FixupNumericID((uint64_t)(reinterpret_cast<int64_t>(arInOutArray->pBuffer) + index),(uint64_t)(arVisitor));
+      BSNavmeshTriangleDoorPortal_FixupNumericID((uint64_t)(reinterpret_cast<int64_t>(arInOutArray->pBuffer) + index),arVisitor);
       index += 0x10;
       --value2;
     } while (value2 != 0);
@@ -5893,12 +5893,12 @@ unsigned int BSTArray_int_BSScrapArrayAllocator_Add_unsigned_short(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned short)((unsigned short)aP0);
+	v1->u0 = aP0;
 	}
 	}
 	return iindex;
@@ -11315,9 +11315,9 @@ void BSTBTreePolicy_MoveToNode_ushort_BSTScrapSet(int64_t apDestNode,uint32_t au
 
 {
   if (auiCount != 0) {
-    memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 2), (size_t)((uint64_t)auiCount * 2), (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 2), (size_t)((uint64_t)auiCount * 2));
+    memcpy_s((void*)(apDestNode + (uint64_t)auiDestIndex * 2), (uint64_t)auiCount * 2, (const void*)(apSourceNode + (auiSourceIndex & 0xffffffff) * 2), (uint64_t)auiCount * 2);
 
-    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 4) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 4) * 8), (size_t)((uint64_t)auiCount * 8));
+    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 4) * 8), (uint64_t)auiCount * 8, (const void*)(apSourceNode + ((auiSourceIndex & 0xffffffff) + 4) * 8), (uint64_t)auiCount * 8);
   }
 }
 

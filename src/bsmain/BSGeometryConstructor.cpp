@@ -888,7 +888,7 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
   uint64_t value2;
   int64_t index;
 
-  BSTArray_NiColorA_BSScrapArrayAllocator_SetSize((uint64_t)(arColorArray),(uint32_t)(auiColorCount));
+  BSTArray_NiColorA_BSScrapArrayAllocator_SetSize((uint64_t)(arColorArray),auiColorCount);
   if (auiColorCount != 0) {
     index = 0;
     value2 = (uint64_t)auiColorCount;

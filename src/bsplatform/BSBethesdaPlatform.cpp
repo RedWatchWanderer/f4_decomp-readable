@@ -509,7 +509,7 @@ void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, B
 
 void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg1, void* apArg3, void* apArg4)
 {
-    BSPlatform_BSTerminatedCallback* result = (BSPlatform_BSTerminatedCallback*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
+    BSPlatform_BSTerminatedCallback* result = bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0);
     BSPlatform_BSTerminatedCallback* value4;
     if (0 != result) {
         void* value2 = (&arg1->m0)[0];
@@ -1201,7 +1201,7 @@ std_pair* std_Tree_insert_uint64(unsigned __int64 auiArg0, std_pair* apArg1, uns
 	std__Tree_node* uint = std_Tree_buy_Buynode_uint64(auiArg0, _Val);
 	Result1* uint2 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &uint->k20, uint);
 	unsigned __int64 v0 = uint2->first;
-	apArg1->second = (unsigned char)uint2->second;
+	apArg1->second = uint2->second;
 	apArg1->first = v0;
 	return apArg1;
 }

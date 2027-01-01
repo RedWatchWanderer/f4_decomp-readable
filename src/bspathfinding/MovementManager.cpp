@@ -104,7 +104,6 @@ struct BSPathingSolution
 
 class IMovementPlayIdleResult
 {
-
 public:
 	virtual ~IMovementPlayIdleResult();
 	virtual void OnPlayIdleResult();
@@ -114,7 +113,6 @@ public:
 
 class MovementMessageBlocked
 {
-
 public:
 	virtual ~MovementMessageBlocked();
 	volatile long uiRefCount;
@@ -122,7 +120,6 @@ public:
 
 class MovementArbitrationMaxWeightParameters
 {
-
 public:
 	virtual ~MovementArbitrationMaxWeightParameters();
 	volatile long uiRefCount;
@@ -130,7 +127,6 @@ public:
 
 class MovementArbitrationMaxWeightPoint
 {
-
 public:
 	virtual ~MovementArbitrationMaxWeightPoint();
 	volatile long uiRefCount;
@@ -138,7 +134,6 @@ public:
 
 class MovementArbitrationAverageFloat
 {
-
 public:
 	virtual ~MovementArbitrationAverageFloat();
 	volatile long uiRefCount;
@@ -146,7 +141,6 @@ public:
 
 class MovementArbitrationVectorAdd
 {
-
 public:
 	virtual ~MovementArbitrationVectorAdd();
 	volatile long uiRefCount;
@@ -177,7 +171,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	if (p282)
 	{
 	unsigned int r3 = p282->SelectIdleResultDecRef();
-	if (!(unsigned int)r3)
+	if (!r3)
 	{
 	delete p282;
 	}

@@ -283,11 +283,10 @@ unsigned char MultiCellVisibilityData::IsCellVisibilityActive(unsigned int aCell
 	if (ue02)
 	{
 	return BSPrecomputedVisibility_TomeCollection_UsesCellVisibilityData(ue02);
-
 	}
 	if (ActiveCellVisibilityDataA_iSize == 1)
 	{
-	return ActiveCellVisibilityDataA_pBuffer->CellID == (unsigned int)aCellID;
+	return ActiveCellVisibilityDataA_pBuffer->CellID == aCellID;
 	}
 	return 0;
 }
@@ -370,13 +369,13 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Occlus
 void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
-	BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(&DynamicObjectsA, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(&DynamicObjectsA, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer
@@ -404,13 +403,13 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_Shadow
 void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 apCamera, unsigned __int64 apUmbraObject, bool abUpdateFadeNodes, unsigned __int64 apOUTVisibleObjects, unsigned __int64 apOUTDynamicObjectBoundsA)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
-	BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(&k88, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(&k88, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, apCamera, apUmbraObject, (unsigned char)((unsigned char)abUpdateFadeNodes), apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, apCamera, apUmbraObject, (unsigned char)abUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt
@@ -2409,7 +2408,7 @@ void BSPrecomputedVisibility_BackgroundShadowQuery_PrepareForQuery_Umbra_Tome(ui
     uint64_t r2;
     Umbra_Query_init_Tome();
     int32_t newObjectCount = Umbra_Tome_getObjectCount(apTome);
-    if ((int32_t)newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030)) {
+    if (newObjectCount > (int32_t)*(uint32_t*)(self + 0x19030)) {
         if (*(uint64_t*)(self + 0x19028) != (uint64_t)0) {
             if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -3269,20 +3268,20 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
     struct { uint8_t *v; } w_v1;
 
     if (*(int64_t *)(self + 0x50) != 0) {
-        BSTArray_DestructItems_CellVisibilityDataRecord((uint8_t *)(self + 0x50),0,*(uint32_t *)(self + 0x60));
-        BSTArrayHeapAllocator_Deallocate((uint8_t *)(self + 0x50));
+        BSTArray_DestructItems_CellVisibilityDataRecord(self + 0x50,0,*(uint32_t *)(self + 0x60));
+        BSTArrayHeapAllocator_Deallocate(self + 0x50);
         *(uint32_t *)(self + 0x60) = 0;
     }
-    BSTArrayBase_dtor((uint8_t *)(self + 0x60));
-    BSTArrayHeapAllocator_dtor((uint8_t *)(self + 0x50));
+    BSTArrayBase_dtor(self + 0x60);
+    BSTArrayHeapAllocator_dtor(self + 0x50);
     w_v1.v = *(uint8_t **)(self + 0x48);
     if (w_v1.v != nullptr) {
         if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
         }
     }
     w_v1.v = *(uint8_t **)(self + 0x40);
@@ -3290,9 +3289,9 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_TomeCollectionBuildTask_dto
         if (_InterlockedDecrement((long *)&*w_v1.v) == 0) {
             BSPrecomputedVisibility_TomeCollection_dtor(w_v1.v);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v1.v), false);
         }
     }
     IOTask_dtor(self);
@@ -3731,10 +3730,10 @@ unsigned int BSTArray_Add_CellVisibilityDataRecord(Object* apThis, CellVisibilit
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->spVisData;
@@ -3823,10 +3822,10 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->spObj;
@@ -3836,7 +3835,7 @@ unsigned int BSTArray_Add_MultiCellVisibilityData(Object* apThis, PendingDynamic
 	_InterlockedIncrement(&v3->m_uiRefCount);
 	}
 	v2->p0 = v3;
-	v2->u8 = (unsigned char)aValue->bIsRemoval;
+	v2->u8 = aValue->bIsRemoval;
 	}
 	}
 	return v1;
@@ -4516,7 +4515,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy()
 // @f4 0x1427b5930  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_BSPreCulledObjects {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSPreCulledObjects(Obj* apPage) { return (Obj*)(apPage + 0x2000); }
+Obj* BSTObjectArena_PageEnd_BSPreCulledObjects(Obj* apPage) { return apPage + 0x2000; }
 }   // namespace ns_BSTObjectArena_PageEnd_BSPreCulledObjects
 
 // @f4 0x1427b5940  bsshader/visibility/BSPrecomputedVisibility.cpp:1052

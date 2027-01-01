@@ -825,7 +825,7 @@ void ControlMap_ClearControlMap(int64_t self)
     ++value5;
     --value3;
   } while (value3 != 0);
-  memset((void *)((int64_t *)(self + 8)), (int)(0), (size_t)(0x108));
+  memset((void *)((int64_t *)(self + 8)), 0, (size_t)(0x108));
 }
 
 // @f4 0x141b29a90  bsdevices/ControlMap.cpp:776
@@ -1982,9 +1982,9 @@ ControlMap_UserEventMapping* ControlMap_UserEventMapping_operator_assign(Control
 {
 	BSFixedString_operator_assign();
 	apThis->iInputKey = apArg1->iInputKey;
-	apThis->byIndexInContext = (unsigned char)apArg1->byIndexInContext;
-	apThis->bRemappable = (unsigned char)apArg1->bRemappable;
-	apThis->bLinked = (unsigned char)apArg1->bLinked;
+	apThis->byIndexInContext = apArg1->byIndexInContext;
+	apThis->bRemappable = apArg1->bRemappable;
+	apThis->bLinked = apArg1->bLinked;
 	apThis->eUserEventGroupFlag = apArg1->eUserEventGroupFlag;
 	return apThis;
 }

@@ -1077,7 +1077,7 @@ void BSCompanionConnection::Receive() // src: PC_PDB_2019 0x141b0b610
 
     float timeout = fKeepAliveReceiveTimeoutMs_uValue_str;
     KeepAliveReceiveTimer_iStartTime = BSPrecisionTimer_GetTimer();
-    KeepAliveReceiveTimer_iTargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
+    KeepAliveReceiveTimer_iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * timeout);
 
     if (messageType == 0)
         return;

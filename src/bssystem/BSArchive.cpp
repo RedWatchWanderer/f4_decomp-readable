@@ -1226,7 +1226,7 @@ int ZLIB_INTERNAL inflate_table(codetype type, unsigned short FAR *lens, unsigne
             next += min;
 
             curr = len - drop;
-            left = (int)(1 << curr);
+            left = 1 << curr;
             while (curr + drop < max) {
                 left -= count[curr + drop];
                 if (left <= 0) break;

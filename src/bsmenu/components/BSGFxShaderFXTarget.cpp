@@ -293,7 +293,7 @@ void BSGFxShaderFXTarget_EnableColorMultipliers(BSGFxShaderFXTarget*, void*, flo
 void BSGFxShaderFXTarget::CreateAndSetFiltersToHUD(unsigned int aeColorType, float aBrightness)
 {
 	Localm28 clipColor;
-	eHUDColorType = (unsigned int)aeColorType;
+	eHUDColorType = aeColorType;
 	BSGFxShaderFXTarget_GetColorMultipliersFromType(this, &clipColor);
 	BSGFxShaderFXTarget_EnableColorMultipliers(this, &clipColor, aBrightness);
 }
@@ -675,7 +675,7 @@ extern const unsigned int BSGFxShaderFXTarget_GameColors_HUDAltWarningColor_b;
 Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(BSGFxShaderFXTarget* self, Result* out)
 {
     out->x = 0; out->y = 0; out->z = 0;
-    switch ((int)self->eHUDColorType) {
+    switch (self->eHUDColorType) {
     case 0: out->x = out->x; break;
     case 1: out->x=NiColor_WHITE; out->y=NiColor_WHITE_g; out->z=NiColor_WHITE_b; break;
     case 2: out->xy=BSGFxShaderFXTarget_GameColors.xy; out->z=BSGFxShaderFXTarget_GameColors_GameplayHUDColor_b; break;

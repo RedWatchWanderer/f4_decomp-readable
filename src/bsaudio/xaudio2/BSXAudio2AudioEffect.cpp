@@ -2059,7 +2059,7 @@ void init_BSDelayEffect_XAPO_RegPropC()
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_0 = t0;
     t3 = init_BSOverdrive_XAPO_RegPropC_data_2;
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_8 = t1;
-    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_46 = (uint16_t)t2;
+    BSDelayEffect_XAPO_RegPropC_CopyrightInfo_46 = t2;
     t4 = init_BSOverdrive_XAPO_RegPropC_data_3;
     BSDelayEffect_XAPO_RegPropC_CopyrightInfo_16 = t3;
     t5 = init_BSOverdrive_XAPO_RegPropC_data_4;

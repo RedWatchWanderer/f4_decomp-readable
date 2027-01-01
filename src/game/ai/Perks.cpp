@@ -91,9 +91,9 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pTemporaryPerksA;
   if ((value1 != nullptr) && (*value1 != 0)) {
@@ -109,9 +109,9 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   value1 = (int64_t *)self->pPermanentPerksA;
   if ((value1 != nullptr) && (*value1 != 0)) {
@@ -127,9 +127,9 @@ void Perks_dtor(Perks* self)
     BSTArrayBase_dtor((uint64_t)(value1 + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
 }
 }   // namespace ns_Perks_dtor
@@ -1208,9 +1208,9 @@ unsigned int BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_Add_BGSPerk(Obj
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->u0 = auiArg1;
@@ -1237,8 +1237,7 @@ unsigned __int64 CheckAllocArray_PerkRankData(unsigned __int64 auiArg0, unsigned
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
 	if (r1)
 	{
-	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, (unsigned int)auiArg1);
-
+	return BSTArray_PerkRankData_BSTArrayHeapAllocator_ctor(r1, auiArg1);
 	}
 	return r1;
 	}
@@ -1286,8 +1285,7 @@ unsigned __int64 CheckAllocArray_ReferenceCountedPerk(unsigned __int64 auiArg0, 
 	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
 	if (r1)
 	{
-	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, (unsigned int)auiArg1);
-
+	return BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_ctor(r1, auiArg1);
 	}
 	return r1;
 	}

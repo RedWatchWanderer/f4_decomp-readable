@@ -162,11 +162,11 @@ uint64_t BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData(uint64_t arParent,uin
 {
   uint8_t value3 [48];
 
-  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(TYPE_UNSIGNED_JSON_VALUE));
-  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(BGSJSONUtil_TYPE_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),TYPE_UNSIGNED_JSON_VALUE);
+  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arParent,BGSJSONUtil_TYPE_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
   Json_Value_ctor_ValueType((uint64_t)(value3),(uint64_t)(0));
-  CreateRangeT_unsigned_int_JSONMetaData((uint64_t)(arParent),(uint64_t)(value3),(uint64_t)(auiMin),(uint64_t)(auiFlags));
+  CreateRangeT_unsigned_int_JSONMetaData(arParent,(uint64_t)(value3),(uint64_t)(auiMin),(uint64_t)(auiFlags));
   Json_Value_dtor((uint64_t)(value3));
   return arParent;
 }
@@ -389,13 +389,13 @@ uint64_t BGSJSONUtil_CreateFilenameType(uint64_t arValue,int64_t apExt)
 {
   uint8_t value3 [48];
 
-  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(TYPE_FILENAME_JSON_VALUE));
-  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TYPE_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),TYPE_FILENAME_JSON_VALUE);
+  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TYPE_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
   if (apExt != 0) {
     jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(apExt));
-    jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(FILEEXT_JSON_NAME));
-    Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,FILEEXT_JSON_NAME);
+    Json_Value_operator_assign(jsoncpp2,jsoncpp);
   }
   return arValue;
 }
@@ -545,12 +545,12 @@ uint64_t BGSJSONUtil_AddDependency(uint64_t arParent,uint64_t apDependencyName,b
   uint8_t value3 [48];
 
   uint64_t value1 = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3));
-  uint64_t jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(DEPENDENCY_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
-  if (abInverse != '\0') {
+  uint64_t jsoncpp = Json_Value_operator_index_char_jsoncpp(arParent,DEPENDENCY_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp,value1);
+  if (abInverse) {
     value1 = Json_Value_ctor_bool((uint64_t)(value3),(uint8_t)(1));
-    jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(DEPENDENCY_INVERSE_JSON_NAME));
-    Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
+    jsoncpp = Json_Value_operator_index_char_jsoncpp(arParent,DEPENDENCY_INVERSE_JSON_NAME);
+    Json_Value_operator_assign(jsoncpp,value1);
   }
   return arParent;
 }
@@ -571,12 +571,12 @@ uint64_t BGSJSONUtil_CreateFloatArrayType(uint64_t arValue)
 {
   uint8_t value3 [48];
 
-  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(BGSJSONUtil_TYPE_ARRAY_JSON_VALUE));
-  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TYPE_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
-  jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(TYPE_FLOAT_JSON_VALUE));
-  jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),BGSJSONUtil_TYPE_ARRAY_JSON_VALUE);
+  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TYPE_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
+  jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),TYPE_FLOAT_JSON_VALUE);
+  jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
   return arValue;
 }
 }   // namespace ns_BGSJSONUtil_CreateFloatArrayType
@@ -664,18 +664,18 @@ uint64_t BGSJSONUtil_CreateTupleArrayType(uint64_t arValue,uint64_t arFirst,uint
 {
   uint8_t value3 [48];
 
-  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(BGSJSONUtil_TYPE_ARRAY_JSON_VALUE));
-  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TYPE_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
-  jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),(uint64_t)(TYPE_TUPLE_JSON_VALUE));
-  jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
-  jsoncpp = Json_Value_ctor_jsoncpp((uint64_t)(value3),(uint64_t)(arFirst));
-  jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TUPLE_FIRST_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
-  jsoncpp = Json_Value_ctor_jsoncpp((uint64_t)(value3),(uint64_t)(arSecond));
-  jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arValue),(uint64_t)(BGSJSONUtil_TUPLE_SECOND_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),BGSJSONUtil_TYPE_ARRAY_JSON_VALUE);
+  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TYPE_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
+  jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value3),TYPE_TUPLE_JSON_VALUE);
+  jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TYPE_ARRAYTYPE_JSON_VALUE);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
+  jsoncpp = Json_Value_ctor_jsoncpp((uint64_t)(value3),arFirst);
+  jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TUPLE_FIRST_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
+  jsoncpp = Json_Value_ctor_jsoncpp((uint64_t)(value3),arSecond);
+  jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arValue,BGSJSONUtil_TUPLE_SECOND_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
   return arValue;
 }
 }   // namespace ns_BGSJSONUtil_CreateTupleArrayType
@@ -827,24 +827,24 @@ uint64_t BGSJSONUtil_CreateEnumeratedType(uint64_t arParent,uint64_t *appValues,
   uint8_t value4 [40];
   uint8_t value5 [40];
 
-  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value5),(uint64_t)(BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE));
-  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(BGSJSONUtil_TYPE_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+  uint64_t jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value5),BGSJSONUtil_TYPE_ENUMERATION_JSON_VALUE);
+  uint64_t jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arParent,BGSJSONUtil_TYPE_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
   Json_Value_ctor_ValueType((uint64_t)(value4),(uint64_t)(6));
   Json_Value_resize((uint64_t)(value4),(uint64_t)(auiCount));
   uint32_t i = 0;
   if (auiCount != 0) {
     do {
-      jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value5),(uint64_t)(*appValues));
+      jsoncpp = Json_Value_ctor_char_jsoncpp_2((uint64_t)(value5),*appValues);
       jsoncpp2 = Json_Value_operator_index_uint_jsoncpp((uint64_t)(value4),(uint64_t)(i));
-      Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+      Json_Value_operator_assign(jsoncpp2,jsoncpp);
       ++i;
       ++appValues;
     } while (i < auiCount);
   }
   jsoncpp = Json_Value_ctor_jsoncpp((uint64_t)(value5),(uint64_t)(value4));
-  jsoncpp2 = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(BGSJSONUtil_ENUMERATION_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp2),(uint64_t)(jsoncpp));
+  jsoncpp2 = Json_Value_operator_index_char_jsoncpp(arParent,BGSJSONUtil_ENUMERATION_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp2,jsoncpp);
   Json_Value_dtor((uint64_t)(value4));
   return arParent;
 }
@@ -1290,20 +1290,20 @@ CreateRangeT_unsigned_int_JSONMetaData_2(uint64_t arParent,uint64_t arRange,uint
   uint8_t value3 [48];
 
   uint64_t value1 = Json_Value_ctor_bool((uint64_t)(value3),(uint8_t)((uint8_t)auiFlags & 1));
-  uint64_t jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arRange),(uint64_t)(INCLUSIVE_MINIMUM_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
-  value1 = Json_Value_ctor_uint((uint64_t)(value3),(uint32_t)(avMin));
-  jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arRange),(uint64_t)(MIN_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
+  uint64_t jsoncpp = Json_Value_operator_index_char_jsoncpp(arRange,INCLUSIVE_MINIMUM_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp,value1);
+  value1 = Json_Value_ctor_uint((uint64_t)(value3),avMin);
+  jsoncpp = Json_Value_operator_index_char_jsoncpp(arRange,MIN_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp,value1);
   value1 = Json_Value_ctor_bool((uint64_t)(value3),(uint8_t)((uint8_t)(auiFlags >> 1) & 1));
-  jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arRange),(uint64_t)(INCLUSIVE_MAXIMUM_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
-  value1 = Json_Value_ctor_uint((uint64_t)(value3),(uint32_t)(avMax));
-  jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arRange),(uint64_t)(MAX_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
-  value1 = Json_Value_ctor_jsoncpp((uint64_t)(value3),(uint64_t)(arRange));
-  jsoncpp = Json_Value_operator_index_char_jsoncpp((uint64_t)(arParent),(uint64_t)(RANGE_JSON_NAME));
-  Json_Value_operator_assign((uint64_t)(jsoncpp),(uint64_t)(value1));
+  jsoncpp = Json_Value_operator_index_char_jsoncpp(arRange,INCLUSIVE_MAXIMUM_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp,value1);
+  value1 = Json_Value_ctor_uint((uint64_t)(value3),avMax);
+  jsoncpp = Json_Value_operator_index_char_jsoncpp(arRange,MAX_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp,value1);
+  value1 = Json_Value_ctor_jsoncpp((uint64_t)(value3),arRange);
+  jsoncpp = Json_Value_operator_index_char_jsoncpp(arParent,RANGE_JSON_NAME);
+  Json_Value_operator_assign(jsoncpp,value1);
   return arParent;
 }
 }   // namespace ns_CreateRangeT_unsigned_int_JSONMetaData_2
@@ -1418,7 +1418,7 @@ unsigned __int64 CreateRangedTypeT_unsigned_int_JSONMetaData_2(unsigned __int64 
 {
 	Localm38 range;
 	Json_Value_ctor_ValueType(&range, Json::nullValue);
-	CreateRangeT_unsigned_int_JSONMetaData_2(arParent, &range, (unsigned int)avMin, (unsigned int)avMax, (unsigned int)auiFlags);
+	CreateRangeT_unsigned_int_JSONMetaData_2(arParent, &range, avMin, avMax, auiFlags);
 	Json_Value_dtor(&range);
 	return arParent;
 }
@@ -1441,7 +1441,7 @@ unsigned __int64 CreateRangedTypeT_float_JSONMetaData(unsigned __int64 arParent,
 {
 	Localm48 range;
 	Json_Value_ctor_ValueType(&range, Json::nullValue);
-	CreateRangeT_float_JSONMetaData(arParent, &range, avMin, (unsigned int)auiFlags);
+	CreateRangeT_float_JSONMetaData(arParent, &range, avMin, auiFlags);
 	Json_Value_dtor(&range);
 	return arParent;
 }

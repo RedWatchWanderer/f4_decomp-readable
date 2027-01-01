@@ -270,7 +270,7 @@ void BSScript_Struct_Reset(Struct* self)
   int64_t value2;
   uint64_t value3;
 
-  if (static_cast<char>(self->bConstructed) != '\0') {
+  if (self->bConstructed) {
     value1 = self->pType.pPtr->VariablesA.iSize;
     if (value1 != 0) {
       value3 = (uint64_t)value1;

@@ -2785,11 +2785,11 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCache
     ++BSResource_PauseBlockMutex_uiCount;
     *(uint32_t **)(self + 0x48) = &arPauseFlags;
     WaitForSingleObject(*(uint8_t * *)(self + 0x40),0xffffffff);
-    ((BSFixedString *)((uint8_t *)&AllocNameC_BSResourceCacheDrive))->QString();
+    ((BSFixedString *)(&AllocNameC_BSResourceCacheDrive))->QString();
     uint8_t * v4 = VirtualAlloc((uint8_t *)0x0,(uint64_t)*(uint32_t *)(self + 0x18),0x2000,4);
     *(uint8_t * *)(self + 0x10) = v4;
     if (v4 != nullptr) {
-        ((BSFixedString *)((uint8_t *)&AllocNameC_BSResourceCacheDrive))->QString();
+        ((BSFixedString *)(&AllocNameC_BSResourceCacheDrive))->QString();
         v4 = VirtualAlloc(*(uint8_t * *)(self + 0x10),(uint64_t)*(uint32_t *)(self + 0x18),0x1000,4);
         if (v4 != nullptr) {
             ((BSResource::CacheDrive::Task *)(*(uint8_t **)(self + 0x20)))->Cache(*(BSResource::CacheDrive::CacheContext *)(self));

@@ -3141,7 +3141,7 @@ unsigned char CombatGroup_IsTarget(CombatGroup*, unsigned __int64);
 unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(PlayerEvaluateCombatFunctor* apThis, CombatGroup* apCombatGroup)
 {
 	unsigned char target = CombatGroup_IsTarget(apCombatGroup, pPlayer);
-	if ((unsigned char)target)
+	if (target)
 	{
 	unsigned int u302 = apCombatGroup->MemberArray_iSize;
 	apThis->uiTotalCombatantCount += u302;

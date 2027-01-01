@@ -1461,7 +1461,7 @@ bool BSInputEnableManager_lambda_614d467d_operator_call(Object* apArg1)
 {
     if (apArg1->auiLayerID->m0 < apArg1->__this->kLayerWrappers_iSize)
     {
-        Object4* sub = (Object4*)((uint8_t*)apArg1->__this->kLayerWrappers_pBuffer + ((unsigned __int64)(unsigned int)apArg1->auiLayerID->m0) * 8);
+        Object4* sub = (Object4*)((uint8_t*)apArg1->__this->kLayerWrappers_pBuffer + ((unsigned __int64)apArg1->auiLayerID->m0) * 8);
         bool value11 = (sub->m0->m4 <= 1);
         if (sub->m0 != apArg1->arpNewLayer->pPtr)
         {

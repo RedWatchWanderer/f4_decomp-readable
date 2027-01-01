@@ -1648,23 +1648,23 @@ void SetAllowedNavmeshArray(short aiPass,int64_t arOutAllowedMeshesA,uint64_t ar
   int64_t value3;
 
   if (aiPass == 0) {
-    AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(arPathSoFar), (uint32_t)(auiFirstLoadedVirtualNode), (uint32_t)(auiLastLoadedVirtualNode), (uint64_t)(aspLoadedNavmeshes));
+    AddLoadedPathMeshes((uint64_t)(arOutAllowedMeshesA), arPathSoFar, auiFirstLoadedVirtualNode, auiLastLoadedVirtualNode, aspLoadedNavmeshes);
     value1 = *(uint32_t *)(arOutAllowedMeshesA + 0x18);
     if (value1 == 0) {
-      UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
+      UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), aspLoadedNavmeshes);
       return;
     }
     if (value1 <= uSmallNavmeshInfoPathSC_uValue_str) {
       value2 = **(int64_t **)(arOutAllowedMeshesA + 8);
       value3 = (*(int64_t **)(arOutAllowedMeshesA + 8))[value1 - 1];
       if ((value2 != 0) && (value3 != 0)) {
-        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), (uint64_t)(arStartLocation), (uint64_t)(aspLoadedNavmeshes));
-        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), (uint64_t)(arEndLocation), (uint64_t)(aspLoadedNavmeshes));
+        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value2), arStartLocation, aspLoadedNavmeshes);
+        AddConnectedPreferredMeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(value3), arEndLocation, aspLoadedNavmeshes);
       }
     }
   }
   else if (aiPass == 1) {
-    UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), (uint64_t)(aspLoadedNavmeshes));
+    UseAllLoadedNavmeshes((uint64_t)(arOutAllowedMeshesA), aspLoadedNavmeshes);
     return;
   }
 }
@@ -1839,13 +1839,13 @@ void BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocati
     value2 = (uint64_t)aiCount;
     do {
       if (value1 != 0) {
-        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), (uint64_t)(aP0), (uint64_t)(NiPoint3_ZERO));
+        BSPathingNode_ctor_BSPathingLocation_NiPoint3((uint64_t)(value1), aP0, (uint64_t)(NiPoint3_ZERO));
       }
       value1 += 0x48;
       --value2;
     } while (value2 != 0);
   }
-  BSPathingLocation_dtor((uint64_t)(aP0));
+  BSPathingLocation_dtor(aP0);
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingNode_BSScrapArrayAllocator_BSPathingLocation
 
@@ -3605,7 +3605,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmesh()
 
 // @f4 0x142529d70  bspathfinding/BSPathingRequest.h:268
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAttributes(Obj* self) { return (Obj*)(self + 0xc0); }
+Obj* BSPathingRequest_QActorAttributes(Obj* self) { return self + 0xc0; }
 
 // @f4 0x142529d80  bspathfinding/BSPathingRequest.h:116
 namespace ns_BSPathingRequest_QAllowUnattachedCell {

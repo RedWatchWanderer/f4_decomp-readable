@@ -511,7 +511,7 @@ void BSPathManager::GetRayCastPathToNavMesh(unsigned __int64 aspRequest, unsigne
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;
-	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, aspRequest, aEdges, aGoalLocation, aRetPath, (unsigned char)((unsigned char)abStart));
+	PathManagerImpl_GetRayCastPathToNavmesh(pImpl, aspRequest, aEdges, aGoalLocation, aRetPath, (unsigned char)abStart);
 	etMemContextS = v0;
 }
 }   // namespace ns_BSPathManager_GetRayCastPathToNavMesh
@@ -2904,7 +2904,7 @@ void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_dtor(BSTArray_PathManager
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*value1));
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(*value1);
         value1 += 2;
         --value2;
       } while (value2 != 0);
@@ -2939,15 +2939,15 @@ void BSTScatterTableBase_dtor_PathingTaskData(int64_t self)
       if (*(int64_t *)(value2 + 0x10) != 0) {
         BSTScatterTableKernel_NoOpFunctor_PathingTaskData((uint64_t)(value2),(uint64_t)(value2 + 8));
         *(uint64_t *)(value2 + 0x10) = 0;
-        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release((uint64_t)(*(uint64_t *)(value2 + 8)));
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(*(uint64_t *)(value2 + 8));
       }
       value2 += 0x18;
     }
     value1 = *(uint64_t *)(self + 0x20);
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),value1,(uint64_t)(0));
     *(uint64_t *)(self + 4) = 0;
     *(uint64_t *)(self + 0x20) = 0;
     *(uint32_t *)(self + 0xc) = 0;

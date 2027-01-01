@@ -2313,7 +2313,7 @@ uint32_t BSTArray_BSScript_StructTypeInfo_StructVar_BSTArrayHeapAllocator_Add(Ar
     functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     auto t1 = a->capacity;
     uint32_t iindex = BSTArrayBase_AddUninitialized(&a->size, &functor, t1, 0x28);
-    Functor* dead = (Functor*)&functor;
+    Functor* dead = &functor;
     dead->vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     StructVar* __restrict ploc = (StructVar*)((uint8_t*)a->data + (uint64_t)iindex * 40);
     if (ploc)

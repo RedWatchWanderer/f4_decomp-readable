@@ -1494,7 +1494,7 @@ public:
     BSTArray<BSNavmeshExternalConnection> ExternalConnectionsA; // +0x40 (NavMesh +0x68)
 
     void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
-    uint32_t DecRefCount() { return static_cast<uint32_t>(_InterlockedDecrement(&uiRefCount)); }
+    uint32_t DecRefCount() { return _InterlockedDecrement(&uiRefCount); }
     BSNavmeshInfo* QNavmeshInfo() { return BSNavmesh_QNavmeshInfo(this); }
 };
 

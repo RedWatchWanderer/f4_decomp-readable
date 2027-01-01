@@ -361,5 +361,5 @@ extern "C" void BSScaleformExternalTexture_GetTextureName(void* rcx)
 
 void* BSScaleformManager_QImageLoader(void* self, void* a2)
 {
-    return *(void* *)&((fields::BSScaleformManager *)self)->spImageLoader_pObject;
+    return *&((fields::BSScaleformManager *)self)->spImageLoader_pObject;
 }

@@ -105,7 +105,7 @@ void ShadowSceneNode::PreOnVisible(BSCullingProcess& arCuller)
 	BSCullingProcess_ClearSharedMap(&arCuller);
 	unsigned char u2242 = cSceneGraphIndex;
 	unsigned __int64 u182 = arCuller.m_pkCamera;
-	BSShaderManager_St_cSceneGraph = (unsigned char)u2242;
+	BSShaderManager_St_cSceneGraph = u2242;
 	BSShaderManager_spCamera = u182;
 }
 }   // namespace ns_ShadowSceneNode_PreOnVisible
@@ -1231,7 +1231,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
                     ((BSLight *)(a1))->AddObject((NiAVObject *)(v2), (BSCullingProcess *)((uint8_t *)0x0), false);
                 }
                 ++index;
-                v3 = ((BSPortalGraph *)(acc_0x238_2((uint8_t *)(self))))->GetAlwaysRenderArrayCount();
+                v3 = ((BSPortalGraph *)(acc_0x238_2(self)))->GetAlwaysRenderArrayCount();
             } while (index < v3);
         }
     }
@@ -1466,7 +1466,7 @@ void ShadowSceneNode_SetLocalSunLight(ShadowSceneNode* self, uint8_t* apLight)
     uint8_t* allocate;
     uint8_t* r1;
     if (self->pLocalSunLight != (uint64_t)0) {
-        delete (BSLight *)(self->pLocalSunLight);
+        delete self->pLocalSunLight;
         self->pLocalSunLight = nullptr;
     }
     if ((uint64_t)apLight != (uint64_t)0) {
@@ -3052,13 +3052,13 @@ uint32_t BSTArrayBase_AddUninitialized(uint8_t*, uint8_t*, uint32_t, uint32_t);
 void AddToAccumArray(uint64_t apAccumA, uint64_t apNode)
 {
     uint64_t l18[2];
-    uint32_t t0 = *(uint32_t*)((uint8_t*)(uint8_t*)apAccumA + 0x8);
+    uint32_t t0 = *(uint32_t*)((uint8_t*)apAccumA + 0x8);
     *(uint64_t*)((uint8_t*)l18 + 0x8) = apAccumA;
-    *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     uint32_t addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(apAccumA + (uint64_t)0x10), ((uint8_t*)l18), t0, 8);
     if (addUninitialized != 0xffffffffu) {
-        if ((*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(*(uint64_t*)((uint8_t*)(uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8))) = apNode;
+        if ((*(uint64_t*)((uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
+            *(uint64_t*)((uint8_t*)(*(uint64_t*)((uint8_t*)apAccumA) + ((uint64_t)addUninitialized * (uint64_t)8))) = apNode;
             if (apNode != (uint64_t)0) {
                 _InterlockedIncrement(&((NiAVObject*)apNode)->m_uiRefCount);
                 return;
@@ -4136,7 +4136,7 @@ namespace ns_NiDirectionalLight_GetWorldDirection {
     struct NiDirectionalLight { char m_pad[1];
     NiDirectionalLight* GetWorldDirection();
 };
-NiDirectionalLight* NiDirectionalLight::GetWorldDirection() { return (NiDirectionalLight*)(this + 0x170); }
+NiDirectionalLight* NiDirectionalLight::GetWorldDirection() { return this + 0x170; }
 }   // namespace ns_NiDirectionalLight_GetWorldDirection
 
 // @f4 0x142817820  gamebryo/corelibs/nimain/NiPointLight.inl:49
@@ -4144,7 +4144,7 @@ namespace ns_NiPointLight_GetWorldLocation {
     struct NiPointLight { char m_pad[1];
     NiPointLight* GetWorldLocation();
 };
-NiPointLight* NiPointLight::GetWorldLocation() { return (NiPointLight*)(this + 0xa0); }
+NiPointLight* NiPointLight::GetWorldLocation() { return this + 0xa0; }
 }   // namespace ns_NiPointLight_GetWorldLocation
 
 // @f4 0x142817830  bscore/BSTArray.inl:1486

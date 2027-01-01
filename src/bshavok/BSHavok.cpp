@@ -293,7 +293,7 @@ bool BSTScatterTableKernel_GetAt_BSThread(BSTScatterTableKernel* table, BSTScatt
     bool result = found != 0;
     if (result) {
         ValueSlot* slot = (ValueSlot*)&found->unk08;
-        if (slot != (ValueSlot*)(aValue + 0)) {
+        if (slot != (aValue + 0)) {
             BSTSmartPointer_operator_assign_BSHavok(aValue, slot);
             aValue->Second = slot->Second;
         }
@@ -1295,11 +1295,11 @@ void BSTScatterTableBase_RemoveAtImpl_BSThread(int64_t self,uint64_t *aKey,uint6
 {
   uint32_t auStackX_8 [2];
 
-  BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),(uint64_t)(*aKey),(uint64_t)(0));
+  BSCRC32_GenerateCRC_uint64((uint64_t)(auStackX_8),*aKey,(uint64_t)(0));
 
   uint64_t uStackX_18 = aValue;
 
-  BSTScatterTableKernel_ConditionalRemoveAt_BSThread((uint64_t)(self),(uint64_t)(*(uint64_t *)(self + 0x1018)),(uint64_t)(auStackX_8[0]),(uint64_t)(aKey),(uint64_t)(&uStackX_18));
+  BSTScatterTableKernel_ConditionalRemoveAt_BSThread((uint64_t)(self),*(uint64_t *)(self + 0x1018),(uint64_t)(auStackX_8[0]),(uint64_t)(aKey),(uint64_t)(&uStackX_18));
 }
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSThread
 

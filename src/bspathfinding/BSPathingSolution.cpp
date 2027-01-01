@@ -964,8 +964,8 @@ void BSPathingSolution::CopyTo(Arg1* apDest)
 	etMemContextS = 0x4a;
 	apDest->iFirstLoadedVirtualNodeIndex = iFirstLoadedVirtualNodeIndex;
 	apDest->iLastLoadedVirtualNodeIndex = iLastLoadedVirtualNodeIndex;
-	apDest->bIncompletePath = (unsigned char)bIncompletePath;
-	apDest->bRequestGoalUnused = (unsigned char)bRequestGoalUnused;
+	apDest->bIncompletePath = bIncompletePath;
+	apDest->bRequestGoalUnused = bRequestGoalUnused;
 	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apDest->VirtualPathingNodes);
 	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&CurrentPathingNodes, &apDest->k90);
 	etMemContextS = v0;

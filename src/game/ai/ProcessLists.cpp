@@ -1011,7 +1011,7 @@ void ProcessLists_UpdateLowList(uint64_t self, uint64_t arg2)
     }
     _InterlockedIncrement(&LowListIndex_Active);
     const uint64_t value3 = LowListIndex_StartEvent;
-    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), static_cast<BOOL>(0)));
+    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), 0));
     ProcessLists_UpdateMiddleLowList(self, 0);
     ProcessLists_DoUpdateLowList(self, 0);
     _InterlockedDecrement(&LowListIndex_Active);
@@ -5598,7 +5598,7 @@ BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(Actor*);
 
 void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned int aID, IMovementControllerFunctor& arFunctor)
 {
-    Actor* result = (Actor*)(TESForm_GetFormByNumericID(aID, aID, &arFunctor));
+    Actor* result = TESForm_GetFormByNumericID(aID, aID, &arFunctor);
     if (result != 0 && result->cFormType == 0x41)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
@@ -7328,19 +7328,19 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     if ((uint32_t)r2 == 4) {
         t3 = *(uint64_t*)(peffect);
         if (t3 != (uint64_t)0) {
-            if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self))) {
-                if (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0) {
-                    ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30), (uint8_t)0x1);
+            if (*(uint64_t*)((uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)self))) {
+                if (*(uint64_t*)((uint8_t*)t3 + 0x30) != (uint64_t)0) {
+                    ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)t3 + 0x30), (uint8_t)0x1);
                 }
-                *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = (uint64_t)0;
+                *(uint64_t*)((uint8_t*)t3 + 0x18) = (uint64_t)0;
                 h20 = t3;
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
                 DeferredDeleter_Add_BSTempEffect((uint8_t*)&h20);
                 t4 = h20;
                 if (t4 != (uint64_t)0) {
                     ((NiRefObject *)t4)->DecRefCount();
                 }
-                *(uint8_t*)((uint8_t*)(uint8_t*)abRemove) = (uint8_t)0x1;
+                *(uint8_t*)abRemove = (uint8_t)0x1;
             }
             v0 = t3;
         } else {
@@ -7364,12 +7364,12 @@ uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(BSTA
 uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layout::NiPointer_BSTempEffect* aspTempEffect)
 {
     BSTempEffect* value131 = aspTempEffect->m_pObject;
-    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetType();
+    const uint64_t callResult221 = value131->GetType();
     if (static_cast<uint32_t>(callResult221) == 5) {
         BSTempEffect* value331 = aspTempEffect->m_pObject;
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
         if (value361 != 0) {
-            const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
+            const uint64_t callResult451 = reinterpret_cast<uint64_t>(value331->Get3D());
             if (callResult451 != 0) {
                 BSTArray* value561 = self->ar1stPersonObjects;
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
@@ -11499,9 +11499,9 @@ ChangeProcessLevelFunctor* ChangeProcessLevelFunctor_ctor(ChangeProcessLevelFunc
 	apThis->ActorForTempchange_pBuffer = 0;
 	apThis->ActorForTempchange_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k18);
-	apThis->bForceLastTimeSeen = (unsigned char)((unsigned char)abForceLastSeenTime);
+	apThis->bForceLastTimeSeen = (unsigned char)abForceLastSeenTime;
 	apThis->bStartOver = 0;
-	apThis->bChangeLevel = (unsigned char)((unsigned char)abChangeLevel);
+	apThis->bChangeLevel = (unsigned char)abChangeLevel;
 	return apThis;
 }
 }   // namespace ns_ChangeProcessLevelFunctor_ctor
@@ -11537,7 +11537,7 @@ char* LowListIndex_ctor_float(char* thisPtr, float aTimeout, float aHour, bool a
     LowListIndex_Timer_uiUpdateCount = 0;
     LowListIndex_Timer_bStopped = 0;
     LowListIndex_Timer = BSPrecisionTimer_GetTimer();
-    LowListIndex_Timer_iTargetTime = (__int64)(float)(BSPrecisionTimer_fFrequencyMS * aTimeout);
+    LowListIndex_Timer_iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * aTimeout);
     _InterlockedIncrement(&LowListIndex_Active);
 
     unsigned int start = LowListIndex_Wrapper_Start;
@@ -12262,7 +12262,6 @@ struct NiPointer_BSTempEffect
 
 class BSTempEffect
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -12320,7 +12319,7 @@ struct Object
 unsigned int CountSavedTempEffectsVisitor_operator_call(Object* apThis, NiPointer_BSTempEffect* arItem)
 {
 	unsigned char r0 = arItem->m_pObject->GetManagerHandlesSaveLoad();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	++apThis->uiCount;
 	}
@@ -12458,7 +12457,7 @@ uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* ar
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
         if (static_cast<uint8_t>(callResult271) != 0) {
             BSTempEffect* value401 = arg1->pEffect;
-            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(value401));
+            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(value401);
             if (static_cast<uint8_t>(callResult461) != 0) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
@@ -12481,7 +12480,7 @@ uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout
 {
     uint32_t outputValue1;
     BSTempEffect* value131 = arg2->m_pObject;
-    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetManagerHandlesSaveLoad();
+    const uint64_t callResult221 = value131->GetManagerHandlesSaveLoad();
     if (static_cast<uint8_t>(callResult221) != 0) {
         BSTempEffect* value321 = arg2->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
@@ -14168,7 +14167,6 @@ struct ActorProcessData
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -14351,14 +14349,13 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 	{
 	if (bRunMovement)
 	{
-	AIProcess_SetBumped(u3002, (unsigned int)auiArg1 | 0xffffffff);
+	AIProcess_SetBumped(u3002, auiArg1 | 0xffffffff);
 	Actor_UpdateMovement(spActor, fDelta);
 	}
 	spActor->UpdateAnimation(fDelta);
 	Actor_UpdatePickNodes(spActor);
 	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, spActor, 0, 0.0f);
 	return Actor_UpdateMagic(spActor, 0.0f);
-
 	}
 	}
 	return v0;

@@ -2216,7 +2216,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     uint8_t *this_00;
     uint8_t *this_01;
 
-    if (((a1 != nullptr) && (v1 = *(uint8_t **)(a1 + 0x138), v1 != nullptr)) && (v3 = ((BSFixedString *)((uint8_t *)(v1 + 0x10)))->QLength(), v3 != 0)) {
+    if (((a1 != nullptr) && (v1 = *(uint8_t **)(a1 + 0x138), v1 != nullptr)) && (v3 = ((BSFixedString *)(v1 + 0x10))->QLength(), v3 != 0)) {
         v4 = ((BSShaderProperty *)v1)->QShader();
         this_00 = nullptr;
         if (v4 == 8) {
@@ -2256,7 +2256,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 self[0x78] = (uint8_t)0x0;
             }
             if ((self[0x84] == (uint8_t)0x0) && (self[0x78] == (uint8_t)0x0)) {
-                if ((v6 != nullptr) && (((uint8_t)v6[0x28] & 1) == 0)) {
+                if ((v6 != nullptr) && ((v6[0x28] & 1) == 0)) {
                     ((NiAVObject *)a1)->AttachProperty(nullptr);
                 }
             }

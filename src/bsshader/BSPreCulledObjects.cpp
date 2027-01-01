@@ -469,7 +469,7 @@ void BeginFrame()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
     if (result2 != 0)
     {
         BSTObjectArenaScrapAllocBase_ctor(result2);
@@ -491,7 +491,7 @@ void BeginFrame()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result5 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+    Object* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
     if (result5 != 0)
     {
         BSTObjectArenaScrapAllocBase_ctor(result5);
@@ -513,7 +513,7 @@ void BeginFrame()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result8 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+    Object* result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
     if (result8 != 0)
     {
         BSTObjectArenaScrapAllocBase_ctor(result8);
@@ -595,48 +595,48 @@ void BSPreCulledObjects_ClearPreCulledData(bool abFreeMemory)
 
 {
   if (BSPreCulledObjects_PreCulledIDA != 0) {
-    if (abFreeMemory != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledIDA)));
+    if (abFreeMemory) {
+      BSTArrayHeapAllocator_Deallocate(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledIDA));
     }
     BSPreCulledObjects_PreCulledIDA_iSize = 0;
   }
   int64_t value1 = BSPreCulledObjects_pPreCulledDynamicObjectsA;
   if (BSPreCulledObjects_pPreCulledDynamicObjectsA != 0) {
-    BSTObjectArena_dtor_BSPreCulledObjects((uint64_t)(BSPreCulledObjects_pPreCulledDynamicObjectsA));
+    BSTObjectArena_dtor_BSPreCulledObjects(BSPreCulledObjects_pPreCulledDynamicObjectsA);
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   BSPreCulledObjects_pPreCulledDynamicObjectsA = 0;
   if (BSPreCulledObjects_PreCulledShadowIDA != 0) {
-    if (abFreeMemory != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledShadowIDA)));
+    if (abFreeMemory) {
+      BSTArrayHeapAllocator_Deallocate(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledShadowIDA));
     }
     BSPreCulledObjects_PreCulledShadowIDA_iSize = 0;
   }
   value1 = BSPreCulledObjects_pPreCulledDynamicShadowObjectsA;
   if (BSPreCulledObjects_pPreCulledDynamicShadowObjectsA != 0) {
-    BSTObjectArena_dtor_BSPreCulledObjects((uint64_t)(BSPreCulledObjects_pPreCulledDynamicShadowObjectsA));
+    BSTObjectArena_dtor_BSPreCulledObjects(BSPreCulledObjects_pPreCulledDynamicShadowObjectsA);
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   BSPreCulledObjects_pPreCulledDynamicShadowObjectsA = 0;
   if (BSPreCulledObjects_PreCulledRainIDA != 0) {
-    if (abFreeMemory != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledRainIDA)));
+    if (abFreeMemory) {
+      BSTArrayHeapAllocator_Deallocate(reinterpret_cast<uintptr_t>(&BSPreCulledObjects_PreCulledRainIDA));
     }
     BSPreCulledObjects_PreCulledRainIDA_iSize = 0;
   }
   value1 = BSPreCulledObjects_pPreCulledDynamicRainObjectsA;
   if (BSPreCulledObjects_pPreCulledDynamicRainObjectsA != 0) {
-    BSTObjectArena_dtor_BSPreCulledObjects((uint64_t)(BSPreCulledObjects_pPreCulledDynamicRainObjectsA));
+    BSTObjectArena_dtor_BSPreCulledObjects(BSPreCulledObjects_pPreCulledDynamicRainObjectsA);
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
   }
   BSPreCulledObjects_pPreCulledDynamicRainObjectsA = 0;
 }
@@ -1759,10 +1759,10 @@ void BSPreCulledObjects_TrackVisibility_uint(uint32_t id);
 void BSPreCulledObjects_lambda_2ba89ec2_operator_call(Capture* capture, uint32_t auiID)
 {
     NiObject* p3D = (NiObject*)BSPreCulledObjects_Get3DForID(auiID);
-    if (p3D != 0 && (*(uint8_t*)((uint8_t*)p3D + 0x108) & 1) == 0)
+    if (p3D != 0 && (*((uint8_t*)p3D + 0x108) & 1) == 0)
     {
         uint64_t state = p3D->m_uFlags;
-        if ((~(uint64_t)(state >> 0x28) & 1) != 0)
+        if ((~(state >> 0x28) & 1) != 0)
         {
             BSCullingGroup_Add(capture->arCullingGroup, p3D, &p3D->bound, 0);
         }
@@ -3624,7 +3624,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTTuple()
 
 // @f4 0x14280d040  bscore/BSTObjectArena.h:68
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_BSPreCulledObjects(Obj* apPage) { return (Obj*)(apPage + 0x2000); }
+Obj* BSTObjectArena_PageEndT_BSPreCulledObjects(Obj* apPage) { return apPage + 0x2000; }
 
 // @f4 0x14280d050  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_BSTTuple_bool {

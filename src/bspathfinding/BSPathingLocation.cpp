@@ -507,7 +507,7 @@ layout::BSPathingLocation* BSPathingLocation_ctor_NiPoint3(layout::BSPathingLoca
   self->pNavMeshes = nullptr;
   self->spCell.pPtr = nullptr;
   reinterpret_cast<uint32_t*>(self)[10] = 0xffff;
-  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8));
+  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),arHintLoc,BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8);
   return self;
 }
 
@@ -523,7 +523,7 @@ layout::BSPathingLocation* BSPathingLocation_ctor_FindTriangleForLocationFilter(
   self->pNavMeshes = nullptr;
   self->spCell.pPtr = nullptr;
   reinterpret_cast<uint32_t*>(self)[10] = 0xffff;
-  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(arFilter));
+  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),arHintLoc,arFilter);
   return self;
 }
 
@@ -1047,7 +1047,7 @@ void BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(void* se
 // src: reasoned - sets field +0x28 to 0xffff then tail-calls BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter
 void BSPathingLocation_ForceResolveNavMeshInfo(void* self)
 {
-    *(unsigned short *)&((fields::BSPathingLocation *)self)->usTriangle = 0xffff;
+    *&((fields::BSPathingLocation *)self)->usTriangle = 0xffff;
     BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(self);
 }
 
@@ -1396,7 +1396,7 @@ public:
         T* old = pPtr;
         pPtr = v;
         if (old) {
-            if (_InterlockedDecrement((long*)&old->refs) == 0) {
+            if (_InterlockedDecrement(&old->refs) == 0) {
                 delete (::BSNavmesh *)old;
             }
         }
@@ -1426,7 +1426,7 @@ float BSPathingLocation::GetNavMeshHeightOffset() {
     __m128 resultVec = _mm_load_ss(&fresult);
     if (spnavmesh.pPtr) {
         BSNavmesh* old = spnavmesh.pPtr;
-        if (_InterlockedDecrement((long*)&old->refs) == 0) {
+        if (_InterlockedDecrement(&old->refs) == 0) {
             void** vt = *(void***)old;
             ((void (__fastcall *)(BSNavmesh*, int))vt[0])(old, 1);
         }

@@ -2801,7 +2801,7 @@ int64_t BSScript_StackFrame_GetVariable(Tail** self, uint32_t auiVarIndex, uint3
     Tail* tail = (Tail*)((char*)value1 - 0x10);
     uint32_t value3 = 0;
     uint32_t value4 = auiPageHint;
-    BSScript_Stack_CalculateVariablePosition((uint64_t)value1, (uint64_t)self, (uint32_t)auiVarIndex, (uint64_t)&value4, (uint64_t)&value3);
+    BSScript_Stack_CalculateVariablePosition((uint64_t)value1, (uint64_t)self, auiVarIndex, (uint64_t)&value4, (uint64_t)&value3);
     int64_t value2 = (int64_t)value1 + 0x20;
     if ((tail->flags & 0x80000000) == 0)
         value2 = (int64_t)tail->data;

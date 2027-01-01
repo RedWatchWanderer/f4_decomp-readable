@@ -214,7 +214,7 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
     if ((this->iGridSize * this->iGridSize) != 0)
     {
         int32_t r14 = 0;
-        unsigned __int64 r15 = (unsigned int)(this->iGridSize * this->iGridSize);
+        unsigned __int64 r15 = this->iGridSize * this->iGridSize;
         void* rbp;
         do
         {
@@ -225,7 +225,7 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
             if (esi)
             {
                 uint64_t rbx = 0;
-                unsigned __int64 rsi = (unsigned int)esi;
+                unsigned __int64 rsi = esi;
                 do
                 {
                     arStream->vf6((*(uint16_t*)((uint8_t*)(*(void**)((uint8_t*)rbp + r14)) + rbx)));

@@ -8013,7 +8013,7 @@ unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 arRef
 	unsigned __int64 deathItem = BGSRefAlias_GetDeathItem(arRefAlias);
 	unsigned __int64 v0 = deathItem;
 	unsigned char r1 = AddLevItemToActor(v0, apThis->rActor);
-	apThis->bAdded |= (unsigned char)r1;
+	apThis->bAdded |= r1;
 	return BSContainer::Continue;
 }
 }   // namespace ns_DeathItemAdder_operator_call
@@ -9974,7 +9974,6 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingRequest(BSTTuple* a_this, unsig
 
 // @f4 0x140de76b0
 namespace ns_BSTTuple_scalar_deleting_dtor_BSPathingSolution {
-
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -9996,8 +9995,8 @@ void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 static inline void freeObject(void* object)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
 }
 
 BSTTuple* BSTTuple_scalar_deleting_dtor_BSPathingSolution(BSTTuple* object, uint32_t flags)
@@ -13694,7 +13693,7 @@ extern "C" {
 }
 
 void Actor_GetActorLevel(Actor* rcx) {
-    void* rcx_ptr = *(void* *)&((fields::Actor *)rcx)->data_pObjectReference;
+    void* rcx_ptr = *&((fields::Actor *)rcx)->data_pObjectReference;
     void* target_rcx = (void*)((uintptr_t)rcx_ptr + 0x68);
 
     TESActorBaseData_GetLevel(target_rcx);

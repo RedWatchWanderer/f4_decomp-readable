@@ -227,6 +227,6 @@ void BSPCMouseDevice::PerFrameReset()
 	sWheelDelta = 0;
 	u74 = 0;
 	unsigned char u712 = byCurrButtonFlags;
-	byPrevButtonFlags = (unsigned char)u712;
+	byPrevButtonFlags = u712;
 }
 }   // namespace ns_BSPCMouseDevice_PerFrameReset

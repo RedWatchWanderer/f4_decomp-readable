@@ -11,7 +11,6 @@ extern const float DirectX_OptimizeAlpha_0_pC6[6];
 extern const float DirectX_OptimizeAlpha_0_pD6[6];
 
 namespace DirectX {
-
 static const size_t NUM_PIXELS_PER_BLOCK = 16;
 
 template <bool bRange>
@@ -67,7 +66,7 @@ __forceinline void OptimizeAlpha6(float *pX, float *pY, const float *theTexelsU,
       else
         iStep = static_cast<int>(fDot + 0.5f);
 
-      if (static_cast<size_t>(iStep) < cSteps) {
+      if (iStep < cSteps) {
         float fDiff = pSteps[iStep] - theTexelsU[iPoint];
 
         dX += pC[iStep] * fDiff;
@@ -127,7 +126,6 @@ void FindEndPointsBC4U(const float theTexelsU[], uint8_t &endpointU_0, uint8_t &
     endpointU_1 = iEnd; endpointU_0 = iStart;
   }
 }
-
 } // namespace DirectX
 }   // namespace ns_DirectX_FindEndPointsBC4U
 
@@ -205,7 +203,7 @@ __forceinline void OptimizeAlpha6(float *pX, float *pY, const float *theTexelsU,
       else
         iStep = static_cast<int>(fDot + 0.5f);
 
-      if (static_cast<size_t>(iStep) < cSteps) {
+      if (iStep < cSteps) {
         float fDiff = pSteps[iStep] - theTexelsU[iPoint];
 
         dX += pC[iStep] * fDiff;

@@ -602,7 +602,7 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStre
     pl1[1] += l2;
     pl1 = *(int64_t**)(arStream + 0x3a0);
     uint32_t n = ((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
-    void* buf = *(void* *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
+    void* buf = *&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(buf, n * 8));
     pl1[1] += l2;
     inner.a = (void*)self;
@@ -1747,10 +1747,10 @@ BSTArray_bool_BSScrapArrayAllocator* BSTArray_bool_BSScrapArrayAllocator_ctor_BS
 	BSTArrayBase_ctor(&apThis->k18);
 	kLocalm18.p8 = apThis;
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-	unsigned char initialReserve = BSTArrayBase_InitialReserve(&apThis->k18, &kLocalm18, (unsigned int)aiReserveSize, 1);
-	if ((unsigned char)initialReserve)
+	unsigned char initialReserve = BSTArrayBase_InitialReserve(&apThis->k18, &kLocalm18, aiReserveSize, 1);
+	if (initialReserve)
 	{
-	BSTArray_bool_BSScrapArrayAllocator_AddN(apThis, &aP0, (unsigned int)aiInitialSize);
+	BSTArray_bool_BSScrapArrayAllocator_AddN(apThis, &aP0, aiInitialSize);
 	}
 	return apThis;
 }

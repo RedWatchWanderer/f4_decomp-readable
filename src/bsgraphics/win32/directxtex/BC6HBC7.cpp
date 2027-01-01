@@ -17,7 +17,6 @@ namespace ns_DirectX_D3DX_BC6H_Decode {
 // src: DirectXTex (MIT, Microsoft) BC6HBC7.cpp, 2012 release: D3DX_BC6H::Decode
 
 namespace DirectX {
-
 typedef uint16_t HALF;
 
 namespace PackedVector {
@@ -66,7 +65,7 @@ private:
     } else {
       out = (uint16_t)input;
     }
-    *((uint16_t*)&h) = out;
+    *(&h) = out;
     return h;
   }
 };
@@ -187,7 +186,6 @@ inline int D3DX_BC6H::FinishUnquantize(int comp, bool bSigned)
 
 void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
 {
-
     size_t uStartBit = 0;
     uint8_t uMode = GetBits(uStartBit, 2);
     if(uMode != 0x00 && uMode != 0x01)
@@ -307,7 +305,6 @@ void D3DX_BC6H::Decode(bool bSigned, HDRColorA* pOut) const
         FillWithErrorColors( pOut );
     }
 }
-
 }
 }   // namespace ns_DirectX_D3DX_BC6H_Decode
 

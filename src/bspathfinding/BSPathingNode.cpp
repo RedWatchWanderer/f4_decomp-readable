@@ -499,7 +499,7 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
         Object4* value7 = (Object4*)result5;
         if (result5 != 0)
         {
-            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, aspDoor));
+            Object4* result6 = MovementMessageActivateDoor_ctor(result5, aspDoor);
             value7 = result6;
         }
         if (value7 != (void*)spActionAtNode)

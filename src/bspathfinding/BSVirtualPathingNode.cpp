@@ -412,7 +412,7 @@ Object2* BSVirtualPathingNode::Copy()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* pretNode = (Object2*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    Object2* pretNode = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (pretNode != 0)
     {
         BSPathingLocation_ctor_2(pretNode, this);

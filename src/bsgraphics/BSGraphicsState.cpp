@@ -284,7 +284,7 @@ void BSGraphics_State_CacheCameraData(State* self,uint64_t apCamera,bool aAddJit
     add = (uint32_t)(BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add((uint64_t)(&self->kCameraDataCacheA)));
     value2 = (uint64_t)add * 0x250 + reinterpret_cast<int64_t>(self->kCameraDataCacheA.pBuffer);
   }
-  BSGraphics_State_BuildCameraStateData((uint64_t)(self), (uint64_t)(value2), (uint64_t)(apCamera), (uint64_t)(aAddJitter));
+  BSGraphics_State_BuildCameraStateData((uint64_t)(self), (uint64_t)(value2), apCamera, (uint64_t)(aAddJitter));
 }
 }   // namespace ns_BSGraphics_State_CacheCameraData
 

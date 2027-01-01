@@ -4046,7 +4046,7 @@ void BSTObjectArena_ClearFront_ObstaclePolygon(BSTObjectArena* apThis, unsigned 
 	apThis->pCurrHeadPos += 0xa8;
 	if (apThis->pCurrHeadPos >= (v0 + 0x1500))
 	{
-	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, (unsigned char)((unsigned char)abFreeMemory));
+	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, abFreeMemory);
 	}
 	--apThis->Size;
 }

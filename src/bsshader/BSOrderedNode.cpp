@@ -52,7 +52,7 @@ void BSOrderedNode::CopyMembers(Arg1* apDest)
 	apDest->StaticBound_m_kCenter_z = StaticBound_m_kCenter_z;
 	apDest->f14c = f14c2;
 	unsigned char u1502 = bHasStaticBound;
-	apDest->bHasStaticBound = (unsigned char)u1502;
+	apDest->bHasStaticBound = u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
 

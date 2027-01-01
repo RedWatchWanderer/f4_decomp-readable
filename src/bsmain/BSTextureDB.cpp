@@ -776,14 +776,14 @@ unsigned char BSTextureDB_ExistsIn(unsigned __int64 arID)
 {
 	Local10 kLocal10;
 	unsigned char existsIn = BSTextureStreamer_ExistsIn();
-	if (!(unsigned char)existsIn)
+	if (!existsIn)
 	{
 	unsigned int pollState = BSResource_REntryCache_PollState(&BSTSingletonSDMBase_pinstanceS_BSTextureDB->k180, arID);
-	if ((unsigned int)pollState == 0x60000000)
+	if (pollState == 0x60000000)
 	{
 	Result2* reader = BSResource_SDirectory2_GetReader(&kLocal10);
 	unsigned char exists = BSResource_SDirectory2_Exists(reader->u0, arID);
-	unsigned int v0 = (unsigned char)exists;
+	unsigned int v0 = exists;
 	BSResource_SDirectory2_HandlePolicy_ReleaseReader(kLocal10.u0);
 	if (!(unsigned char)v0)
 	{
@@ -1165,7 +1165,7 @@ int BSTextureDB_CreateNullTexture(void* apNameText, NiPointer_NiTexture* apArg2)
 {
     __int64 tmp;
     void* result = BSFixedString_ctor_char(&tmp + 1, apNameText);
-    NiTexture* result2 = (NiTexture*)(NiTexture_Create(result, 0, 1));
+    NiTexture* result2 = NiTexture_Create(result, 0, 1);
     if (apArg2->m_pObject != (void*)result2)
     {
         NiRefObject* value4 = apArg2->m_pObject;
@@ -1221,7 +1221,7 @@ void BSTextureDB_GetTextureFromHandle(NiPointer_NiTexture* arspTexture, RHandleT
         ((NiRefObject *)t0)->DecRefCount();
     }
     if (arHandle->pEntry != (uint64_t)0) {
-        uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)(uint8_t*)arHandle->pEntry))->f & 0x70000000;
+        uint32_t tt = ((Vol_c_uint32_t*)((uint8_t*)arHandle->pEntry))->f & 0x70000000;
         if (((tt - 0x30000000) & 0xefffffff) == 0) {
             t2 = arHandle->pEntry;
             t3 = arspTexture->m_pObject;
@@ -4098,7 +4098,7 @@ Result1* BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint(void*, unsigne
 	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
 	if (r1)
 	{
-	BSResource_EntryBase_ctor_uint(r1, arID, (unsigned int)aInitialCtrl);
+	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);
 	r1->u18 = 0;
 	r1->u20 = 0;
 	r1->u28 = 0;
@@ -4114,7 +4114,7 @@ void BSResource_EntryDBBase_Demand_BSTextureDB_char(unsigned __int64, unsigned i
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_Demand_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 aArgs)
 {
-	BSResource_EntryDBBase_Demand_BSTextureDB_char(auiArg0 + 0x100, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, aArgs);
+	BSResource_EntryDBBase_Demand_BSTextureDB_char(auiArg0 + 0x100, 0, arNameID, arResult, abCreateIfNotExist, aArgs);
 }
 }   // namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_Demand_ID
 
@@ -4201,7 +4201,7 @@ void BSResource_EntryDBBase_Demand_BSTextureDB_char(unsigned __int64, unsigned i
 
 void BSResource_EntryDBBase_Demand_BSTextureDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_BSTextureDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
+	BSResource_EntryDBBase_Demand_BSTextureDB_char(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSTextureDB_ID
 
@@ -5094,7 +5094,7 @@ Object2* BSResource_REntryCache_AcquireFresh_NiTexture(void*, void*, void*, void
 
 int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData, Object3* arResult, void* apArg1)
 {
-    Object2* pentry = (Object2*)(BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1));
+    Object2* pentry = BSResource_REntryCache_AcquireFresh_NiTexture(&arNameID->m80, arData, arResult, apArg1);
     BSResource_RHandleType_operator_assign_TESDataHandler(apArg1, pentry);
     if ((void*)pentry->Data != arResult->m0)
     {
@@ -5132,7 +5132,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -5335,7 +5335,7 @@ void BSResource_EntryDBBase_Request_BSTextureDB_char(unsigned __int64, unsigned 
 
 void BSResource_EntryDBBase_Request_BSTextureDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BSTextureDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_BSTextureDB_char(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BSTextureDB_ID
 
@@ -5738,7 +5738,7 @@ struct Object
 void NiTexture_SetWantState(Object* apThis, unsigned int auiState)
 {
 	apThis->uiFlags &= 0xfffffff8;
-	apThis->uiFlags |= ((unsigned int)auiState & 7);
+	apThis->uiFlags |= (auiState & 7);
 }
 }   // namespace ns_NiTexture_SetWantState
 
@@ -5792,7 +5792,7 @@ uint32_t BSResource_EntryDB_BSTextureDB_DBTraits_WaitFor(int64_t argument1, layo
   int64_t pentry = reinterpret_cast<int64_t>(arHandle->pEntry);
   eresult = BSResource::EC_NOT_EXIST;
   if (pentry != 0) {
-    BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB((uint64_t)(argument1 + 0x100), (uint64_t)pentry, (uint64_t)abFlush, (uint64_t)auiMaxPriority, (uint64_t)argument1);
+    BSResource_EntryDBBase_OnWaitForEntry_BSTextureDB((uint64_t)(argument1 + 0x100), (uint64_t)pentry, abFlush, auiMaxPriority, (uint64_t)argument1);
     uint32_t state = *(uint32_t *)(pentry + 0xc) & 0x70000000;
     if (state == 0x30000000 || state == 0x40000000) {
       eresult = BSResource::EC_NONE;

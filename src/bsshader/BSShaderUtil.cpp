@@ -5022,7 +5022,7 @@ BSVisit::BSVisitControl DoSetAlphaTestRef::operator()(NiAVObject* apAVObject)
         NiAVObject* pprop = *(NiAVObject**)((uint8_t*)pgeom + 0x130);
         if (pprop && fpGeometryTest(pgeom) && (!BlendedGeomOnly || (*(uint16_t*)((uint8_t*)pprop + 0x28) & 1))) {
             *(uint16_t*)((uint8_t*)pprop + 0x28) |= 0x200;
-            *(uint8_t*)((uint8_t*)pprop + 0x2a) = uiRef;
+            *((uint8_t*)pprop + 0x2a) = uiRef;
         }
     }
     return BSVisit::BSVisitControl_Continue;
@@ -5468,7 +5468,7 @@ void BSTObjectArena_ClearFront_BSShaderUtil(BSTObjectArena* self, bool abFreeMem
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + (uint64_t)0x1008);
     Page* t0 = self->pHead;
     if (reinterpret_cast<uint64_t>(self->pCurrHeadPos) >= (reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100));
+        t1 = *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100));
         if (t0 == self->pCurr) {
             self->ppTail = reinterpret_cast<Page**>(reinterpret_cast<uint8_t*>(self) + 0x8);
             self->pCurrAddPos = nullptr;
@@ -5477,10 +5477,10 @@ void BSTObjectArena_ClearFront_BSShaderUtil(BSTObjectArena* self, bool abFreeMem
         } else {
             self->pCurrHeadPos = reinterpret_cast<char*>(t1);
         }
-        if ((uint8_t)(uint8_t)abFreeMemory != (uint8_t)0x0) {
+        if ((uint8_t)abFreeMemory != (uint8_t)0x0) {
             BSTObjectArenaScrapAlloc_Deallocate(reinterpret_cast<uint8_t*>(self), (uint8_t*)t0);
         } else {
-            *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) = reinterpret_cast<uint64_t>(self->pAvail);
+            *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x20100)) = reinterpret_cast<uint64_t>(self->pAvail);
             self->pAvail = self->pHead;
         }
         self->pHead = reinterpret_cast<Page*>(t1);
@@ -5681,7 +5681,7 @@ template bool BSTArray<ns_BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_Ini
     struct NiCullingProcess { char m_pad[1];
     NiCullingProcess* QCustomCullPlanes();
 };
-NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return (NiCullingProcess*)(this + 0xac); }
+NiCullingProcess* NiCullingProcess::QCustomCullPlanes() { return this + 0xac; }
 
 // @f4 0x142824cd0  bscore/BSTObjectArena.h:157
 namespace ns_BSTObjectArena_QEmpty_BSShaderUtil {

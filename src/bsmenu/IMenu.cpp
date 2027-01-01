@@ -40,12 +40,12 @@ void IMenu_dtor(uint8_t* self)
     *(uint64_t*)(self) = (uint64_t)IMenu_vftable_SWFToCodeFunctionHandler;
     *(uint64_t*)(self + 0x10) = (uint64_t)IMenu_vftable_BSInputEventUser;
     if (t0 != (uint64_t)0) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+        t1 = *(uint64_t*)((uint8_t*)t0);
         currentThreadId = Scaleform_GetCurrentThreadId();
-        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0xd8))(t0, currentThreadId);
+        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)t1 + 0xd8))(t0, currentThreadId);
         t3 = *(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject;
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        r5 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x180))(t3);
+        t4 = *(uint64_t*)((uint8_t*)t3);
+        r5 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)t4 + 0x180))(t3);
         Scaleform_MemoryHeap_AssignToCurrentThread((uint8_t*)r5);
         v0 = t0;
     } else {
@@ -218,7 +218,6 @@ void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 
 // @f4 0x14210f0d0  bsmenu/IMenu.cpp:413
 namespace ns_IMenu_OnSetSafeRect {
-
 struct Scaleform_Render_Rect_float
 {
     float x1;
@@ -291,7 +290,7 @@ void IMenu::OnSetSafeRect()
     movie->vtable->GetSafeRect(movie, &safeRect);
 
     unsigned int menuType = MenuObj.Type & 0x8f;
-    if ((unsigned int)(menuType - 8) > 3)
+    if ((menuType - 8) > 3)
         return;
 
     if (!Scaleform_GFx_Value_ObjectInterface_HasMember(MenuObj.pObjectInterface, MenuObj.mValue.pObject, "SetSafeRect", menuType == 10))
@@ -555,7 +554,7 @@ struct Movie {
 
 extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 {
-    void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
+    void* obj = *&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
         Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);

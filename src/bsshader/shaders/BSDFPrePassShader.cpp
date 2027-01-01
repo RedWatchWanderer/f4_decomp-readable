@@ -952,7 +952,6 @@ class ID3D11DeviceContext;
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1029,7 +1028,7 @@ void BSGraphics_CheckCurrentThread();
 void BSGraphics_Renderer_ApplyConstantGroupDS(void*, unsigned __int64 apConstantGroup, unsigned int aeLevel)
 {
 	BSGraphics_CheckCurrentThread();
-	BSGraphics_pContext->DSSetConstantBuffers((unsigned int)aeLevel, 1, apConstantGroup);
+	BSGraphics_pContext->DSSetConstantBuffers(aeLevel, 1, apConstantGroup);
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupDS
 
@@ -1039,7 +1038,6 @@ class ID3D11DeviceContext;
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1112,7 +1110,7 @@ void BSGraphics_CheckCurrentThread();
 void BSGraphics_Renderer_ApplyConstantGroupHS(void*, unsigned __int64 apConstantGroup, unsigned int aeLevel)
 {
 	BSGraphics_CheckCurrentThread();
-	BSGraphics_pContext->HSSetConstantBuffers((unsigned int)aeLevel, 1, apConstantGroup);
+	BSGraphics_pContext->HSSetConstantBuffers(aeLevel, 1, apConstantGroup);
 }
 }   // namespace ns_BSGraphics_Renderer_ApplyConstantGroupHS
 
@@ -1130,7 +1128,6 @@ struct ConstantGroup
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1216,10 +1213,10 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_DomainShader(void*, un
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_DomainShader(BSGraphics_pCurContext, apShader, aeLevel);
 	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->DSSetConstantBuffers((unsigned int)aeLevel, 1, pgroup);
+	BSGraphics_pContext->DSSetConstantBuffers(aeLevel, 1, pgroup);
 	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}
@@ -1241,7 +1238,6 @@ struct ConstantGroup
 
 class ID3D11DeviceContext
 {
-
 public:
 	virtual void QueryInterface();
 	virtual void AddRef();
@@ -1323,10 +1319,10 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_HullShader(void*, unsi
 {
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
-	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
+	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_HullShader(BSGraphics_pCurContext, apShader, aeLevel);
 	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->HSSetConstantBuffers((unsigned int)aeLevel, 1, pgroup);
+	BSGraphics_pContext->HSSetConstantBuffers(aeLevel, 1, pgroup);
 	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}

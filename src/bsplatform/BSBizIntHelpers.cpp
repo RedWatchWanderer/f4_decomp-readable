@@ -769,10 +769,10 @@ void GetPersistentUuid(void* obj)
         return GenerateUuid(obj, true);
 
     uint32_t part7 = (uint16_t)uPersistentUuidData2_uValue_str;
-    uint32_t part6 = (uint16_t)uPersistentUuidData2_at_a;
+    uint32_t part6 = uPersistentUuidData2_at_a;
     uint32_t part8 = uPersistentUuidData3_uValue_str;
     uint32_t part5 = (uint16_t)uPersistentUuidData1_uValue_str;
-    uint32_t part4 = (uint16_t)uPersistentUuidData1_at_a;
+    uint32_t part4 = uPersistentUuidData1_at_a;
     return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, "%08x-%04hx-%04hx-%04hx-%04hx%08x", formattedId, part4, part5, part6, part7, part8);
 }
 
@@ -897,7 +897,7 @@ struct BSEventLogInfo
 
 BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int aeEventType, __int64 aiTimestamp)
 {
-	apThis->eEventType = (unsigned int)aeEventType;
+	apThis->eEventType = aeEventType;
 	apThis->iTimestamp = aiTimestamp;
 	apThis->sSessionId_pString = 0;
 	apThis->u18 = 0;

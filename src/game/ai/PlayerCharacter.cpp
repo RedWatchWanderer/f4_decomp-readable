@@ -6129,7 +6129,7 @@ extern "C" void PlayerCharacter_GetCurrentBiped(void* self)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(self);
     void** vtable = *reinterpret_cast<void***>(obj);
-    bool result = (bool)reinterpret_cast<TESObjectREFR*>(obj)->Is3rdPersonVisible();
+    bool result = reinterpret_cast<TESObjectREFR*>(obj)->Is3rdPersonVisible();
     typedef void (*Func508)(void*, uint8_t);
     reinterpret_cast<Func508>(vtable[0x508 / 8])(obj, result ? 0 : 1);
 }
@@ -6497,7 +6497,7 @@ unsigned char Actor_IsEquipReady();
 unsigned char PlayerCharacter_ShouldHandleEquipNow()
 {
 	unsigned char equipReady = Actor_IsEquipReady();
-	if ((unsigned char)equipReady)
+	if (equipReady)
 	{
 	Type_1458d0898* v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->u1e0 <= 0)
@@ -6690,8 +6690,8 @@ void PlayerCharacter::PlayerSleep()
     ((ProcessLists *)(v2))->SetSystemTimeClock(v4 + v3);
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateLowProcessStaticGameTimeValues();
     ((Calendar *)(BSTSingletonSDMBase_pinstanceS_Calendar))->Update(v3);
-    if (((uint8_t)self[0xdff] & 0x10) == 0) {
-        if (((uint8_t)self[0xcf2] & 2) == 0) {
+    if ((self[0xdff] & 0x10) == 0) {
+        if ((self[0xcf2] & 2) == 0) {
             v2 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             if (v2[0x214] != (uint8_t)0x0) {
                 ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateLowProcessStaticGameTimeValues();
@@ -6706,12 +6706,12 @@ void PlayerCharacter::PlayerSleep()
             }
         }
         else {
-            ((MagicTarget *)((uint8_t *)(self + 0x110)))->UpdateTarget(v3);
+            ((MagicTarget *)(self + 0x110))->UpdateTarget(v3);
         }
         ((Actor *)(self))->RestoreHealth(v3);
         ((Actor *)(self))->RestoreCondition(v3);
     }
-    ((Sky *)(tes->pSky))->Update(appTimer_fDelta);
+    tes->pSky->Update(appTimer_fDelta);
     ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->UpdateTheCrimeList();
     ((Actor *)(self))->UpdateMagic(v3);
     ((Main *)(appMain))->HandlePlayerWaitSleep(v3);
@@ -10262,7 +10262,7 @@ bool PlayerCharacter_Get1stPersonSkeletonModelName(uint8_t *self,uint8_t *arSkel
                     stricmp = _stricmp(v6,v3);
                     if (stricmp == 0) {
 LAB:
-                        if (v1 != false) {
+                        if (v1) {
                             v3 = "";
                             if (modelName.f1 != nullptr) {
                                 v3 = modelName.f1;
@@ -10297,7 +10297,7 @@ LAB:
                 else {
                     if (graphRootPath.f1 == nullptr) goto LAB;
                 }
-                if (v1 == false) break;
+                if (!v1) break;
                 v3 = "";
                 if (thirdModelName.f1 != nullptr) {
                     v3 = thirdModelName.f1;
@@ -10401,7 +10401,6 @@ void PlayerCharacter_ModPlayerGreetTimer(layout::PlayerCharacter* self)
 
 // @f4 0x140ea6a00  game/ai/PlayerCharacter.cpp:13873
 namespace ns_PlayerCharacter_GetCanForceGreet {
-
 namespace InterfaceStrings
 {
     const BSFixedString& QVATSMenu() throw();
@@ -10697,7 +10696,7 @@ bool PlayerCharacter::GetCanForceGreet()
          && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsCraftingMenuOpen()
          && !GetVampireFeed()
          && !GetCannibal()
-         && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen == false)
+         && !BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen)
         || ((bool)((flags2d0 >> 30) & 1) && IsAlarmed()))
     {
         result = true;
@@ -11095,8 +11094,8 @@ void PlayerCharacter::EnablePowerArmorInteriorSounds()
     }
     int64_t interiorHumSound = PowerArmor_GetInteriorHumSound();
     if (interiorHumSound != 0) {
-        BSAudioManager_GetSoundHandle(((uint8_t *)BSAudioManager_QInstance()),(uint8_t *)(self + 0xda8),(uint8_t *)(interiorHumSound + 0x20),0.0f, 0x10,(uint8_t *)0x0);
-        ((BSSoundHandle *)((uint8_t *)(self + 0xda8)))->Play();
+        BSAudioManager_GetSoundHandle(((uint8_t *)BSAudioManager_QInstance()),self + 0xda8,(uint8_t *)(interiorHumSound + 0x20),0.0f, 0x10,(uint8_t *)0x0);
+        ((BSSoundHandle *)(self + 0xda8))->Play();
     }
 }
 }   // namespace ns_PlayerCharacter_EnablePowerArmorInteriorSounds
@@ -13544,7 +13543,7 @@ uint32_t PlayerCharacter::PlayerCharacter_GetNumberOfFollowers() {
 // @f4 0x140eb19a0  game/ai/PlayerCharacter.cpp:10530
 extern "C" void PlayerCharacter_ResetInsufficientChargeMessage(void* rcx, uint8_t r8)
 {
-    uint8_t* target = (uint8_t*)((uint8_t*)rcx + 0xdfe);
+    uint8_t* target = (uint8_t*)rcx + 0xdfe;
 
     if ((r8 & 1) != 0)
     {
@@ -14234,9 +14233,9 @@ void TESFaction_SetUpResistArrestTimeStamp(unsigned __int64);
 void PlayerCharacter::YieldRequest(bool abYield)
 {
 	unsigned char r0 = IsInCombat();
-	if ((unsigned char)r0)
+	if (r0)
 	{
-	if ((unsigned char)((unsigned char)abYield))
+	if ((unsigned char)abYield)
 	{
 	PlayerCharacter_AttemptYield(this, 0);
 	return;
@@ -17787,7 +17786,7 @@ void PlayerCharacter::ServePrisonTime()
         DaysJailed_QEventSource()->Notify(ev);
         PassTime(iJailSentence * 24, true);
         GoToOutsidePrisonMarker();
-        ((AIProcess*)*(AIProcess**)((char*)pPlayer + 0x300))->SetEndAlarm(false);
+        (*(AIProcess**)((char*)pPlayer + 0x300))->SetEndAlarm(false);
     }
 }
 }   // namespace ns_PlayerCharacter_ServePrisonTime
@@ -18384,8 +18383,8 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
             v4 = sAddCrimeGold_uValue_str;
             v2 = *(int64_t *)(self + 0xa28);
             v1 = *(uint16_t *)(v2 + 0xa0);
-            v5 = (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)(v2 + 0x20) + 0x40)))(v2 + 0x20);
-            BSsprintf(strTemp, 0x104, (char const *)("%u %s %s"), (uint64_t)v1, v4, v5);
+            v5 = (**(vfunc_t **)(*(int64_t *)(v2 + 0x20) + 0x40))(v2 + 0x20);
+            BSsprintf(strTemp, 0x104, "%u %s %s", (uint64_t)v1, v4, v5);
             BGSEscapeJailEvent_ctor(escapeJailevent,*(uint8_t **)(self + 0xcc8),*(uint8_t **)(self + 0xa28));
             this_00 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
             ((BGSStoryEventManager *)(this_00))->AddEvent(BGSEscapeJailEvent_uiIndex, (void const *)(escapeJailevent));
@@ -18401,11 +18400,11 @@ void PlayerCharacter::SetEscaping(bool abFlag, bool abEscaped)
             BSTEventSource_JailEscape_Event_Notify(this_01,home_8);
             ((ProcessLists *)(BSTSingletonSDMBase_pinstanceS_ProcessLists))->MoveActorsToJailMarker((TESObjectREFR *)((uint8_t *)0x0), (TESObjectREFR *)(v3), false);
         }
-        self[0xdfc] = (uint8_t)((uint8_t)self[0xdfc] & 0x7f);
-        self[0xdfc] = (uint8_t)((uint8_t)self[0xdfc] | abFlag << 7);
+        self[0xdfc] = (uint8_t)(self[0xdfc] & 0x7f);
+        self[0xdfc] = (uint8_t)(self[0xdfc] | abFlag << 7);
         return;
     }
-    self[0xdfc] = (uint8_t)((uint8_t)self[0xdfc] & 0x7f);
+    self[0xdfc] = (uint8_t)(self[0xdfc] & 0x7f);
 }
 }   // namespace ns_PlayerCharacter_SetEscaping
 
@@ -20679,18 +20678,18 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
     if ((uint8_t)((uint8_t)(pSaveLoadGame->iGlobalFlags >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0) {
         instance = BSTSingletonImplicit_ActorValue_QInstance();
         if ((uint64_t)arInfo == *(uint64_t*)(instance + 0xd8)) {
-            if ((uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0) {
+            if ((uint8_t)(*(self + 0xdff) & (uint8_t)0x40) == (uint8_t)0x0) {
                 r1 = HandleShowTutorialMenu(arInfo, afPercentage, fLowHealthTutorialPercentage_uValue_str, DO_HELP_LOW_HEALTH);
-                *(uint8_t*)(self + 0xdff) = (uint8_t)(*(uint8_t*)(self + 0xdff) & (uint8_t)0xbf);
-                *(uint8_t*)(self + 0xdff) = (uint8_t)(*(uint8_t*)(self + 0xdff) | (uint8_t)((uint8_t)((uint8_t)r1 & (uint8_t)0x1) << (uint8_t)0x6));
+                *(self + 0xdff) = (uint8_t)(*(self + 0xdff) & (uint8_t)0xbf);
+                *(self + 0xdff) = (uint8_t)(*(self + 0xdff) | (uint8_t)((uint8_t)((uint8_t)r1 & (uint8_t)0x1) << (uint8_t)0x6));
                 return;
             } else {
                 instance2 = BSTSingletonImplicit_ActorValue_QInstance();
                 if ((uint64_t)arInfo == *(uint64_t*)(instance2 + 0x240)) {
-                    if ((uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0) {
+                    if ((uint8_t)(*(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0) {
                         r3 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, DO_HELP_LOW_STAMINA);
-                        *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0xfe);
-                        *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) | (uint8_t)((uint8_t)r3 & (uint8_t)0x1));
+                        *(self + 0xe00) = (uint8_t)(*(self + 0xe00) & (uint8_t)0xfe);
+                        *(self + 0xe00) = (uint8_t)(*(self + 0xe00) | (uint8_t)((uint8_t)r3 & (uint8_t)0x1));
                         v0 = (uint8_t*)(uint8_t)((uint8_t)r3 & (uint8_t)0x1);
                     } else {
                         v0 = instance2;
@@ -20704,10 +20703,10 @@ void PlayerCharacter_HandleAttributeDamaged(uint8_t* self, uint8_t* arInfo, floa
         } else {
             instance3 = BSTSingletonImplicit_ActorValue_QInstance();
             if ((uint64_t)arInfo == *(uint64_t*)(instance3 + 0x240)) {
-                if ((uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0) {
+                if ((uint8_t)(*(self + 0xe00) & (uint8_t)0x1) == (uint8_t)0x0) {
                     r5 = HandleShowTutorialMenu(arInfo, afPercentage, fLowStaminaTutorialPercentage_uValue_str, DO_HELP_LOW_STAMINA);
-                    *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) & (uint8_t)0xfe);
-                    *(uint8_t*)(self + 0xe00) = (uint8_t)(*(uint8_t*)(self + 0xe00) | (uint8_t)((uint8_t)r5 & (uint8_t)0x1));
+                    *(self + 0xe00) = (uint8_t)(*(self + 0xe00) & (uint8_t)0xfe);
+                    *(self + 0xe00) = (uint8_t)(*(self + 0xe00) | (uint8_t)((uint8_t)r5 & (uint8_t)0x1));
                     v2 = (uint8_t*)(uint8_t)((uint8_t)r5 & (uint8_t)0x1);
                 } else {
                     v2 = instance3;

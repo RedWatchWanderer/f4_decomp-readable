@@ -6926,7 +6926,7 @@ void std_vector_Reallocate_LegalDocument(Vec* v, long long count)
         bnet_impl_detail_ToValue_ctor_helper(v->m0);
     }
     v->m2 = (char*)(count * 0x128 + (size_t)p);
-    v->m1 = (char*)(p + n * 0x128);
+    v->m1 = p + n * 0x128;
     v->m0 = p;
 }
 
@@ -13205,10 +13205,10 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->pkChildScript;

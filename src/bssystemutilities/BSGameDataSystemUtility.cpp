@@ -303,36 +303,36 @@ int BSGameDataSystemUtility_IsCCFile(__int64 apFilename)
     __int64 key;
     __int64 search;
     __int64 shift;
-    unsigned char found = (unsigned char)((unsigned char)0);
-    __int64 arg = (__int64)(apFilename);
+    unsigned char found = (unsigned char)0;
+    __int64 arg = apFilename;
     __int64 target = (__int64)&search;
     if (arg != (__int64)0) {
         if (*(unsigned char*)arg != found) {
             BSFixedString_ctor_char(target, arg);
-            array = (__int64)((__int64)(*(__int64*)CCFileNamesA));
-            count = (unsigned int)((int)(*(int*)CCFileNamesA_iSize));
-            zero = (unsigned int)((unsigned int)0);
-            begin = (__int64)(((unsigned int)(count) == (unsigned int)0) ? zero : array);
+            array = *(__int64*)CCFileNamesA;
+            count = (unsigned int)(*(int*)CCFileNamesA_iSize);
+            zero = (unsigned int)0;
+            begin = ((unsigned int)(count) == (unsigned int)0) ? zero : array;
             end = zero;
             if ((unsigned int)(count) != (unsigned int)0) {
-                shift = (__int64)(count << (int)3);
-                end = (__int64)(array + shift);
+                shift = count << 3;
+                end = array + shift;
             }
             if (begin != end) {
-                key = (__int64)(search);
+                key = search;
                 do {
-                    if ((__int64)*(__int64*)((char*)(begin)) == key) {
-                        found = (unsigned char)((unsigned char)1);
+                    if (*(__int64*)((char*)(begin)) == key) {
+                        found = (unsigned char)1;
                         break;
                     }
-                    begin = (__int64)(begin + (__int64)8);
+                    begin += (__int64)8;
                 } while (begin != end);
             }
             target = (__int64)&search;
             BSFixedString_dtor(target, end, array);
         }
     }
-    return (int)((int)((unsigned int)(found)));
+    return (int)((unsigned int)(found));
 }
 }   // namespace ns_BSGameDataSystemUtility_IsCCFile
 
@@ -354,10 +354,9 @@ unsigned int BSFixedString_QString(unsigned __int64);
 unsigned int BSGameDataSystemUtility_GetCCFile(unsigned int aIndex)
 #endif
 {
-	if ((unsigned int)aIndex < CCFileNamesA_iSize)
+	if (aIndex < CCFileNamesA_iSize)
 	{
-	return BSFixedString_QString(CCFileNamesA + ((unsigned __int64)((unsigned int)aIndex) * 8));
-
+	return BSFixedString_QString(CCFileNamesA + ((unsigned __int64)(aIndex) * 8));
 	}
 	return 0;
 }
@@ -408,7 +407,7 @@ uint8_t BSGameDataSystemUtility_ShouldRegisterArchive(char *apArchiveFileName)
   if ((apArchiveFileName != nullptr) && (*apArchiveFileName != '\0')) {
     value2 = (uint64_t *)reinterpret_cast<uintptr_t>(pInitialArchiveA);
     do {
-      bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((uint64_t)(apArchiveFileName),(uint64_t)(*value2));
+      bGSModelMaterialSwap = BSstristr_BGSModelMaterialSwap((uint64_t)(apArchiveFileName),*value2);
       if (bGSModelMaterialSwap != 0) {
         return 1;
       }

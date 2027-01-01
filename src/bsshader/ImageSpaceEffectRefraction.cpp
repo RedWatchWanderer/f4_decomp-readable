@@ -119,20 +119,20 @@ void ImageSpaceEffectRefraction_Render(uint8_t* self, uint8_t* apGeometry, uint8
         r1 = ((ImageSpaceEffectRefraction *)self)->UpdateParams((ImageSpaceEffectParam *)apParam);
         *(uint8_t *)&((fields::ImageSpaceEffectRefraction *)self)->bParamsChanged = (uint8_t)r1;
     }
-    if (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) != (uint64_t)0) {
-        v0 = (*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) + 0xfffffffffffffee8ull);
+    if (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) != (uint64_t)0) {
+        v0 = (*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectList_m_pBase) + 0xfffffffffffffee8ull);
     } else {
         v0 = 0;
     }
     uint64_t t2 = *(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pEffectParamList_m_pBase;
-    uint64_t t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase), BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 1, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase + 0x8), BSGraphics::TEXTURE_FILTER_MODE_BILERP);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), (self + 0xb0), BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ((void (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)(v0 + (uint64_t)0x118)) + 0x8))((v0 + (uint64_t)0x118), apGeometry, t3);
+    uint64_t t3 = *(uint64_t*)((uint8_t*)t2);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, (uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase), BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 1, (uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectRefraction *)self)->pTextures_m_pBase + 0x8), BSGraphics::TEXTURE_FILTER_MODE_BILERP);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0 + 2, (self + 0xb0), BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ((void (*)(uint64_t, uint8_t*, uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)(v0 + (uint64_t)0x118)) + 0x8))((v0 + (uint64_t)0x118), apGeometry, t3);
     ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 1), 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
-    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), (int32_t)(0 + 2), 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0 + 1, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
+    ImageSpaceEffect_SetTexture((uint8_t*)(v0 + (uint64_t)0x118), 0 + 2, 0, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffectRefraction_bClearedNormalsTexture = (uint8_t)0x0;
     ImageSpaceEffectRefraction_bActive = (uint8_t)0x0;
 }

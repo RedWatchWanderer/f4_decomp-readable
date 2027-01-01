@@ -269,32 +269,32 @@ void ActorPackage_NullOut(uint8_t*);
 
 uint64_t AIProcess_ctor(uint64_t self)
 {
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
     ActorPackage_ctor((uint8_t*)(self + (uint64_t)0x18));
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x48) = 0xbf800000u;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x4c) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x58) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x60) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x68) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x70) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x78) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x80) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x88) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x90) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x98) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xa0) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xa8) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xb0) = 0xff7fffffu;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xb4) = 0xff7fffffu;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xb8) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xc0) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xc8) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xd0) = (uint64_t)0;
-    ((uint32_t*)((uint8_t*)(uint8_t*)self + 0xd8))[0] = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xde) = (uint64_t)0x300;
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0xe6) = (uint8_t)0x0;
+    *(uint32_t*)((uint8_t*)self + 0x48) = 0xbf800000u;
+    *(uint64_t*)((uint8_t*)self + 0x4c) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x58) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0x60) = 0;
+    *(uint64_t*)((uint8_t*)self + 0x68) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x70) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x78) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x80) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x88) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x90) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x98) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0xa0) = 0;
+    *(uint64_t*)((uint8_t*)self + 0xa8) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0xb0) = 0xff7fffffu;
+    *(uint32_t*)((uint8_t*)self + 0xb4) = 0xff7fffffu;
+    *(uint64_t*)((uint8_t*)self + 0xb8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0xc0) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0xc8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0xd0) = (uint64_t)0;
+    ((uint32_t*)((uint8_t*)self + 0xd8))[0] = 0;
+    *(uint64_t*)((uint8_t*)self + 0xde) = (uint64_t)0x300;
+    *((uint8_t*)self + 0xe6) = (uint8_t)0x0;
     ActorPackage_NullOut((uint8_t*)(self + (uint64_t)0x18));
     return self;
 }
@@ -583,7 +583,7 @@ unsigned char AIProcess::IsWandering()
 	if (middleHigh)
 	{
 	unsigned int runOnceProcedureIndex = AIProcess_GetRunOnceProcedureIndex(this);
-	v2 = (unsigned int)runOnceProcedureIndex;
+	v2 = runOnceProcedureIndex;
 	}
 	else
 	{
@@ -1726,8 +1726,8 @@ void AIProcess_SetCurrentPackage(int64_t self,int64_t apNewPackage,int64_t apMob
   if (apNewPackage != 0) {
     computeInitialTarget = TESPackage_ComputeInitialTarget((uint64_t)(apNewPackage),(uint64_t)(apMob));
   }
-  ActorPackage_InitFromPackage((uint64_t)(self + 0x18),(uint64_t)(apNewPackage),(uint64_t)(computeInitialTarget),(uint64_t)(apMob));
-  ExtraDataList_RemovePackageStartLocation((uint64_t)(*(uint64_t *)&((fields::Actor *)apMob)->spExtraList_pPtr));
+  ActorPackage_InitFromPackage((uint64_t)(self + 0x18),(uint64_t)(apNewPackage),computeInitialTarget,(uint64_t)(apMob));
+  ExtraDataList_RemovePackageStartLocation(*(uint64_t *)&((fields::Actor *)apMob)->spExtraList_pPtr);
   AIProcess_SetSandboxLocation((uint64_t)(self),(uint64_t)(0));
   if (*(int64_t *)&((fields::Actor *)apMob)->pCombatController != 0) {
     CombatController_UpdatePackageData((uint64_t)(*(int64_t *)&((fields::Actor *)apMob)->pCombatController),(uint64_t)(apNewPackage));
@@ -1868,7 +1868,7 @@ struct AIProcess {
 void* AIProcess::GetPackageThatIsRunning() {
     void* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
     if (ppack == nullptr) {
-        ppack = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
+        ppack = *&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
     return ppack;
 }
@@ -1891,7 +1891,7 @@ struct AIProcess {
 void* AIProcess::GetPackageThatIsRunning() {
     void* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     if (ppack == nullptr) {
-        ppack = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
+        ppack = *&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
     return ppack;
 }
@@ -2025,7 +2025,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
             }
             v5 = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
             if (this_00 != v5) {
-                if (((uint8_t)self[0xde] & 0x20) != 0) {
+                if ((self[0xde] & 0x20) != 0) {
                     return;
                 }
                 v1 = ((TESPackage *)(this_00))->IsInterruptPackage();
@@ -2034,7 +2034,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
                 }
             }
             ((AIProcess *)(self))->PackageDone((Actor *)(a1), (TESPackage *)(this_00));
-            self[0xde] = (uint8_t)((uint8_t)self[0xde] | 0x20);
+            self[0xde] = (uint8_t)(self[0xde] | 0x20);
         }
     }
 }
@@ -2136,7 +2136,6 @@ struct AIProcess
 
 class TESPackage
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2232,7 +2231,7 @@ void AIProcess::ProcessFlee(unsigned __int64 apActor)
 	return;
 	}
 	unsigned char r2 = CurrentPackage_pPackage->IsActorAtLocation(apActor, 0, -1.0f, 0);
-	if ((unsigned char)r2)
+	if (r2)
 	{
 	Actor_EndInterruptPackage(apActor, 0);
 	return;
@@ -3887,11 +3886,11 @@ void AIProcess::ResetTarget(Actor* apActor)
     void* value16 = value2;
     if (value2 != 0 && value2->m40 != 0)
     {
-        BSPointerHandle_TESObjectREFR* result2 = (BSPointerHandle_TESObjectREFR*)(PackageTarget_GetTargReference(value2->m40, tmp));
+        BSPointerHandle_TESObjectREFR* result2 = PackageTarget_GetTargReference(value2->m40, tmp);
         void* value15 = value2;
         if (result2->iBits != 0)
         {
-            (BSPointerHandle_TESObjectREFR*)(PackageTarget_GetTargReference(value2->m40, &hpref));
+            PackageTarget_GetTargReference(value2->m40, &hpref);
             spref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hpref, &spref);
             void* value14 = spref;
@@ -4602,7 +4601,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         {
             value9 = sptarget;
             result6 = Actor_GetCurrentProcessType(ptarg);
-            if ((int)result6 < 1)
+            if (result6 < 1)
             {
                 result7 = Actor_IsAlarmed(apActor);
                 if (result7 == 0)
@@ -5126,7 +5125,7 @@ void AIProcess::ProcessCustom(Actor *apActor, bool abNewPackage,
     if (package && package->GetOncePerDay() &&
         (!package->GetSchedule() || !package->GetSchedule()->iDuration))
       Actor_SetRunOnceExtraPackage(apActor, package,
-                    static_cast<char>(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar)));
+                    Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
     AddToProcedureIndexRunning(apActor, 1);
   }
 }
@@ -6684,7 +6683,7 @@ struct ContainerVisitor
                     TESPackage_FormMatchesPackageObjectType(checkItem->pObject, objectType);
                 }
             }
-            result = state->bShouldAdd == false ? 1 : 0;
+            result = !state->bShouldAdd ? 1 : 0;
         }
         return result;
     }

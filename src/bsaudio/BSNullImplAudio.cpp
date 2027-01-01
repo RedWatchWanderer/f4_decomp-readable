@@ -93,7 +93,7 @@ void BSNullImplAudio::Shutdown()
     uint64_t *v2 = *(uint64_t **)(self + 8);
     self[0x14] = (uint8_t)0x0;
     if (v2 != nullptr) {
-        (*(vfunc_t *)(*(vfunc_t **)*v2))(v2,1);
+        (**(vfunc_t **)*v2)(v2,1);
     }
     *(uint64_t *)(self + 8) = 0;
 }

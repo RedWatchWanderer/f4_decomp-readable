@@ -687,7 +687,7 @@ unsigned __int64 Maintain(void* apCurrentValues, InternalInstanceData& arData, f
     float timeLimit = *pLimit;
     float updated = afUpdateTime + *pCurrent;
     *pCurrent = updated;
-    const uint32_t* states = reinterpret_cast<const uint32_t*>(static_cast<uintptr_t>(state_pStateDataA));
+    const uint32_t* states = reinterpret_cast<const uint32_t*>(state_pStateDataA);
     memcpy_s(apCurrentValues, 0xd8, states + (unsigned __int64)(unsigned int)transitionIndex, 0xd8);
     return updated > timeLimit;
 }

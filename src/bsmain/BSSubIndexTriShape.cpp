@@ -517,7 +517,7 @@ void BSSubIndexTriShape::AdjustSegmentData(unsigned int auiSegmentIndex, unsigne
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence, auiSubSegmentIndex, auiNumPrimitives);
         }
-        NiRefObject* result2 = (NiRefObject*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+        NiRefObject* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
         if (result2 != 0)
         {
             value7 = BSGeometrySegmentData_ctor(result2);
@@ -631,7 +631,7 @@ void BSSubIndexTriShape::SetCustomIndexBuffer(unsigned int aNewNumCustomIndices,
 	pCustomIndexBuffer = arNewCustomIndexBuffer;
 	unsigned __int64 indexBuffer = BSGraphics_Renderer_IncRef_IndexBuffer(BSGraphics_gRenderer, arNewCustomIndexBuffer);
 	unsigned __int64 v1 = indexBuffer;
-	uiNumCustomIndices = (unsigned int)aNewNumCustomIndices;
+	uiNumCustomIndices = aNewNumCustomIndices;
 }
 }   // namespace ns_BSSubIndexTriShape_SetCustomIndexBuffer
 

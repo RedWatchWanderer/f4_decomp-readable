@@ -1653,7 +1653,7 @@ int Actor_lambda_547add61_operator_call(Object* apArg1, bhkNPCollisionObject* ap
         }
     }
     void* result7 = BSFixedString_QString(&apArg2->m_pkSceneObject->m_kName);
-    hknpBodyId* result8 = (hknpBodyId*)(bhkNPCollisionObject_GetBodyId(apArg2, &bodyId));
+    hknpBodyId* result8 = bhkNPCollisionObject_GetBodyId(apArg2, &bodyId);
     hknpBodyManager_setBodyName(apArg1->bodyManager, result8->m_value, result7);
     return BSVisit::Continue;
 }
@@ -2072,7 +2072,6 @@ struct CreatureSounds;
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2280,7 +2279,7 @@ struct CreatureSounds
 unsigned char GetLifeStateStopsAwakeSound(Actor* arActor, CreatureSounds* arCreatureSounds)
 {
 	unsigned char r0 = arActor->IsDead(0);
-	if (!(unsigned char)r0)
+	if (!r0)
 	{
 	unsigned int v0 = arActor->u130 & 0x1e0000;
 	if ((v0) != 0x60000 || !arCreatureSounds->StopLoopWhenUnconscious)
@@ -4467,7 +4466,7 @@ void TaskQueueInterface_QueueReparentWeapon(unsigned __int64, unsigned __int64, 
 unsigned int Actor_lambda_db719a40_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
 	Type3_0* v0 = arEquippedItem->Item_pObject;
-	if (arEquippedItem->Item_pObject->cFormType == (unsigned char)apThis->aeFormType->u0)
+	if (arEquippedItem->Item_pObject->cFormType == apThis->aeFormType->u0)
 	{
 	if (v0)
 	{
@@ -9944,7 +9943,7 @@ int32_t BSTArray_ForEach_FindObjRefIDFunctor(BSTArray_BGSInventoryItem* self, Fi
                 else
                     functor->bFound = true;
             }
-            keep = functor->bFound == false;
+            keep = !functor->bFound;
             if (keep != 1)
                 break;
         }
@@ -11112,7 +11111,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_GetAnimCharacterFunctor(BSAni
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -11542,7 +11541,7 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
     uint64_t r4;
     uint64_t t5;
     uint64_t t0 = *(uint64_t *)&((fields::Actor *)self)->pCurrentProcess;
-    *(uint64_t*)(l28) = (uint64_t)(uint8_t*)&h8;
+    *l28 = (uint64_t)&h8;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = arFunctor;
     uint64_t h10 = (uint64_t)(l28);
     h8 = (uint8_t)0x0;
@@ -11551,15 +11550,15 @@ uint32_t Actor_ForEachAttackState_lambda_86b9eb0a(uint8_t* self, uint64_t arFunc
         BGSObjectInstance_ctor_TESForm(((uint8_t*)l18), 0, 0);
         uint32_t state = (*(uint32_t*)(self + 0x130) >> 25) & 7;
         if (state >= 9 && state <= 11) {
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)arFunctor);
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
+            t2 = *(uint64_t*)((uint8_t*)arFunctor);
+            t3 = *(uint64_t*)((uint8_t*)t2);
             r4 = (uint64_t)(&((Actor *)t2)->GetBiped());
-            ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)(uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
+            ((void (*)(uint64_t, uint64_t, uint32_t))*(uint8_t**)((uint8_t*)t3 + 0x768))(*(uint64_t*)((uint8_t*)arFunctor), r4, BGSEquipIndex_DEFAULT);
         }
         t5 = *(uint64_t*)((uint8_t*)l18 + 0x8);
         if (t5 != (uint64_t)0) {
-            if (_InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8)) == 0) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+            if (_InterlockedDecrement((long*)((uint8_t*)t5 + 0x8)) == 0) {
+                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
             }
         }
         return BSContainer::Continue;

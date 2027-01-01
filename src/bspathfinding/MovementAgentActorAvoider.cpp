@@ -865,7 +865,7 @@ uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartI
   uint32_t isize = *(uint32_t *)(arArray + 0x18);
   uint32_t iretIndex = 0xffffffff;
   while (aiStartIndex < isize && (iretIndex == 0xffffffff)) {
-    value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8)), (uint64_t)(*arValue)));
+    value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8), (uint64_t)(*arValue)));
     if (value2 != '\0') {
       iretIndex = aiStartIndex;
     }
@@ -1508,7 +1508,7 @@ uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvo
 {
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x40));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_AvoidActorInfo(self, iindex, 1, aValue);
     }

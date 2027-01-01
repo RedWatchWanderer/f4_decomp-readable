@@ -2761,7 +2761,7 @@ int Find_bhkCharProxyController_160(SearchArray* object, SearchValue* target, ui
             break;
         void** entries;
         if (object->unknown000 & 0x80000000)
-            entries = (void**)&object->data;
+            entries = &object->data;
         else
             entries = (void**)object->data;
         if (entries[index] == target->value)
@@ -3437,9 +3437,9 @@ uint32_t BSTArray_Add_DeferredHkObjectInteractionsCmd(BSTArray* self, uint8_t* a
     uint64_t l18[2];
     uint32_t t0 = self->iAllocSize;
     *(uint64_t*)((uint8_t*)l18 + 0x8) = (uint64_t)self;
-    *(uint64_t*)(l18) = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
+    *l18 = (uint64_t)BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
     uint32_t iindex = BSTArrayBase_AddUninitialized((uint8_t*)((uint64_t)self + (uint64_t)0x10), ((uint8_t*)l18), t0, 0x18);
-    *(uint64_t*)(l18) = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
+    *l18 = (uint64_t)BSTArrayBase_IAllocatorFunctor_vftable;
     if (iindex != 0xffffffffu) {
         if ((reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)) != (uint64_t)0) {
             bhkCharProxyManager_DeferredHkObjectInteractionsCmd_ctor((uint8_t*)(reinterpret_cast<uint64_t>(self->pBuffer) + (((uint64_t)iindex + ((uint64_t)iindex * (uint64_t)2)) * (uint64_t)8)), aValue);
@@ -3895,7 +3895,7 @@ namespace ns_bhkCharacterController_GetUp {
     struct bhkCharacterController { char m_pad[1];
     bhkCharacterController* GetUp();
 };
-bhkCharacterController* bhkCharacterController::GetUp() { return (bhkCharacterController*)(this + 0x1d0); }
+bhkCharacterController* bhkCharacterController::GetUp() { return this + 0x1d0; }
 }   // namespace ns_bhkCharacterController_GetUp
 
 // @f4 0x141dc7b00  bshavok/bhkCharacterProxy.h:215
@@ -3903,7 +3903,7 @@ bhkCharacterController* bhkCharacterController::GetUp() { return (bhkCharacterCo
 
 void* bhkCharacterProxy_Gethk(void* self, void* a2)
 {
-    return *(void* *)&((fields::bhkCharacterProxy *)self)->spProxyNP_m_pntr;
+    return *&((fields::bhkCharacterProxy *)self)->spProxyNP_m_pntr;
 }
 
 // @f4 0x141dc7b10  bshavok/bhkCharacterProxy.h:265
@@ -5368,7 +5368,7 @@ void hknpBSCharacterProxy_syncBodyTransform(int64_t self)
     return;
   }
   uint64_t internals = hknpCharacterProxy_getInternals();
-  hknpCharacterProxyInternals_updatePhantom((uint64_t)(internals));
+  hknpCharacterProxyInternals_updatePhantom(internals);
 }
 
 // @f4 0x141dc9270  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxyListener.h:110

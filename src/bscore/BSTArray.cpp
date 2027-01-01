@@ -38,17 +38,15 @@ class Arg1;
 
 class Arg1
 {
-
 public:
 	virtual bool Allocate(unsigned int, unsigned int);
 };
 
 unsigned char BSTArrayBase_InitialReserve(void*, Arg1* arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize)
 {
-	if ((unsigned int)auiReserveSize)
+	if (auiReserveSize)
 	{
-	return arFunctor->Allocate((unsigned int)auiReserveSize, (unsigned int)auiElemSize);
-
+	return arFunctor->Allocate(auiReserveSize, auiElemSize);
 	}
 	return 1;
 }
@@ -206,9 +204,9 @@ extern "C" __declspec(dllimport) int __cdecl memmove_s(void*, size_t, const void
 
 void BSTArrayInternal_SwapElements(unsigned __int64 apBuffer1, unsigned __int64 apBuffer2, unsigned __int64 apBufferTemp, unsigned int aiElemSize)
 {
-	memmove_s((void*)apBufferTemp, (unsigned int)aiElemSize, (const void*)apBuffer1, (unsigned int)aiElemSize);
-	memmove_s((void*)apBuffer1, (unsigned int)aiElemSize, (const void*)apBuffer2, (unsigned int)aiElemSize);
-	memmove_s((void*)apBuffer2, (unsigned int)aiElemSize, (const void*)apBufferTemp, (unsigned int)aiElemSize);
+	memmove_s((void*)apBufferTemp, aiElemSize, (const void*)apBuffer1, aiElemSize);
+	memmove_s((void*)apBuffer1, aiElemSize, (const void*)apBuffer2, aiElemSize);
+	memmove_s((void*)apBuffer2, aiElemSize, (const void*)apBufferTemp, aiElemSize);
 }
 }   // namespace ns_BSTArrayInternal_SwapElements
 
@@ -296,9 +294,9 @@ bool BSTAlignedHeapArrayAllocatorBase_Allocate(BSTAlignedHeapArrayAllocatorBase*
     inewSize = aiMinNewSize;
   }
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  int64_t allocate = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint32_t)(inewSize * aiElemSize),(uint64_t)(aucAlignment),(uint8_t)(1));
+  int64_t allocate = MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),inewSize * aiElemSize,(uint64_t)(aucAlignment),(uint8_t)(1));
   self->pBuffer = reinterpret_cast<void*>(allocate);
   if (allocate != 0) {
     self->iAllocSize = inewSize;

@@ -600,7 +600,7 @@ extern "C" bool BSPathingStreamRead_ReadNumericIDArray_BSScrapArrayAllocator(BSP
     BSTArray_unsigned_int_BSScrapArrayAllocator_SetSize(arRetArray, isize);
     for (uint32_t i = 0; i < isize; ++i) {
         uint32_t* elem = arRetArray->pBuffer + i;
-        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*reinterpret_cast<unsigned int*>(elem));
+        reinterpret_cast< ::BSPathingStreamRead*>(self)->DoReadNumericID(*elem);
     }
     return true;
 }

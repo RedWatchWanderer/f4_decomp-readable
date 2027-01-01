@@ -354,7 +354,7 @@ void bhkCharacterController::GetCurrentState()
 {
 	unsigned __int64 u2b82 = Context_m_stateManager;
 	unsigned int k2a02 = hknpCharacterContext_getState(&Context);
-	hknpCharacterStateManager_getState(u2b82, (unsigned int)k2a02);
+	hknpCharacterStateManager_getState(u2b82, k2a02);
 }
 }   // namespace ns_bhkCharacterController_GetCurrentState
 
@@ -5362,7 +5362,7 @@ unsigned TESRace::QUseOptimalSpeeds() { return (Data_uiFlags2 >> 17) & 1; }
 namespace ns_TESRace_QUseVelocityObstacles {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt1D8By1(const layout::TESRace* fields) {
-    return static_cast<uint32_t>(fields->Data.uiFlags2) & 0x1;
+    return fields->Data.uiFlags2 & 0x1;
 }
 }   // namespace ns_TESRace_QUseVelocityObstacles
 
@@ -7712,7 +7712,7 @@ struct ActorState
 void ActorState::SetInteractingState(unsigned int aeInteracting)
 {
 	uc &= 0xfff3ffff;
-	uc |= (((unsigned int)aeInteracting & 3) << 0x12);
+	uc |= ((aeInteracting & 3) << 0x12);
 }
 }   // namespace ns_ActorState_SetInteractingState
 

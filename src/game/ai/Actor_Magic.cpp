@@ -3670,7 +3670,6 @@ struct Actor
 
 class MagicItem
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -3780,11 +3779,11 @@ public:
 
 unsigned char Actor::HasCastableSpell(unsigned int aeWhichHand)
 {
-	MagicItem* v0 = a3e8[(int)((unsigned int)aeWhichHand)];
+	MagicItem* v0 = a3e8[(int)(aeWhichHand)];
 	if (v0)
 	{
 	unsigned int r0 = v0->GetSpellType();
-	if ((unsigned int)r0 != 6)
+	if (r0 != 6)
 	{
 	return 1;
 	}
@@ -5299,15 +5298,15 @@ void Actor::DispelAlteredStates(unsigned int aeException)
 {
 	if (ucFlags & 2)
 	{
-	if ((unsigned int)aeException != EffectArchetypes::INVISIBILITY)
+	if (aeException != EffectArchetypes::INVISIBILITY)
 	{
 	MagicTarget_Dispel_EffectArchetypes(&k110, EffectArchetypes::INVISIBILITY, 0);
 	}
 	}
 	unsigned char ghost = Actor_GetGhost(this);
-	if ((unsigned char)ghost)
+	if (ghost)
 	{
-	if ((unsigned int)aeException != EffectArchetypes::ETHEREALIZE)
+	if (aeException != EffectArchetypes::ETHEREALIZE)
 	{
 	MagicTarget_Dispel_EffectArchetypes(&k110, EffectArchetypes::ETHEREALIZE, 0);
 	}
@@ -8229,7 +8228,6 @@ struct Type5_0
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -8476,7 +8474,7 @@ public:
 unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
 	TESForm* v0 = arEquippedItem->Item_pObject;
-	if (arEquippedItem->Item_pObject->cFormType == (unsigned char)apThis->aeFormType->u0)
+	if (arEquippedItem->Item_pObject->cFormType == apThis->aeFormType->u0)
 	{
 	apThis->arFunctor->arFunctor->__this->ReloadWeapon(arEquippedItem, arEquippedItem->EquipIndex, v0);
 	}
@@ -9794,7 +9792,7 @@ struct BSTArray_SpellItem_ptr_BSTSmallArrayHeapAllocator_8 {
     uint32_t iSize;      // +0x10
 
     uint32_t IsInline() const { return capacity >> 31; }
-    void** Data() { return IsInline() ? (void**)&data : (void**)data; }
+    void** Data() { return IsInline() ? &data : (void**)data; }
     void** begin() { return iSize == 0 ? 0 : Data(); }
     void** end() { return iSize == 0 ? 0 : Data() + iSize; }
 };
@@ -10312,14 +10310,14 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(uint64_t apForm,
 {
   int64_t value3;
 
-  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
     return;
   }
   if (((apData != nullptr) ||
       (apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != nullptr))
       ) && (value3 = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340((uint64_t)(value3), (uint64_t)(arFunc));
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_656e4340((uint64_t)(value3), arFunc);
   }
   int64_t *value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == nullptr) {
@@ -10331,8 +10329,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_656e4340(uint64_t apForm,
       return;
     }
   }
-  int value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
-  if ((value1 == 0) && (value1 = (int32_t)((EnchantmentItem *)value4)->GetDelivery(), value1 == 0)) {
+  int value1 = ((EnchantmentItem *)value4)->GetCastingType();
+  if ((value1 == 0) && (value1 = ((EnchantmentItem *)value4)->GetDelivery(), value1 == 0)) {
     MagicItem_Preload((uint64_t)(value4));
   }
 }
@@ -10350,7 +10348,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(uint64_t apForm,
 {
   int64_t value3;
 
-  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
     return;
   }
@@ -10369,8 +10367,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_91def568(uint64_t apForm,
       return;
     }
   }
-  int value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
-  if ((value1 == 0) && (value1 = (int32_t)((EnchantmentItem *)value4)->GetDelivery(), value1 == 0)) {
+  int value1 = ((EnchantmentItem *)value4)->GetCastingType();
+  if ((value1 == 0) && (value1 = ((EnchantmentItem *)value4)->GetDelivery(), value1 == 0)) {
     *(uint8_t *)*arFunc = 1;
   }
 }
@@ -10389,14 +10387,14 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t apForm,
 {
   int64_t value3;
 
-  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
     return;
   }
   if (((apData != nullptr) ||
       (apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != nullptr))
       ) && (value3 = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92((uint64_t)(value3), (uint64_t)(arFunc));
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_d7f70a92((uint64_t)(value3), arFunc);
   }
   int64_t *value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == nullptr) {
@@ -10408,9 +10406,9 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(uint64_t apForm,
       return;
     }
   }
-  int value1 = (int32_t)(((EnchantmentItem *)value4)->GetCastingType());
+  int value1 = ((EnchantmentItem *)value4)->GetCastingType();
   if (value1 == 0) {
-    value1 = (int32_t)(((EnchantmentItem *)value4)->GetDelivery());
+    value1 = ((EnchantmentItem *)value4)->GetDelivery();
     if (value1 == 0) {
       MagicItem_Unload((uint64_t)(value4), (uint8_t)(1));
     }
@@ -10435,7 +10433,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,
 {
   int64_t value2;
 
-  int64_t value1 = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t value1 = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (value1 == 0) {
     return;
   }
@@ -10455,7 +10453,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe(uint64_t apForm,
     }
   }
   uint64_t value3 = ((Callback2R)(*(uint64_t *)(*(int64_t *)arFunc->__this + 0x3e0)))((uint64_t)((int64_t *)arFunc->__this), (uint64_t)(3));
-  MagicCaster_CastWornEnchantment((uint64_t)(value3), (uint64_t)(value1), (uint64_t)(arFunc->arObject->pObject), (uint64_t)(0));
+  MagicCaster_CastWornEnchantment(value3, (uint64_t)(value1), (uint64_t)(arFunc->arObject->pObject), (uint64_t)(0));
 }
 }   // namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_c33335fe
 
@@ -10476,7 +10474,7 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,
   uint8_t value1;
   int64_t value4;
 
-  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), (int)(0));
+  int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
     return;
   }
@@ -10495,8 +10493,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_e732fd04(uint64_t apForm,
       return;
     }
   }
-  int value2 = (int32_t)(((EnchantmentItem *)value5)->GetCastingType());
-  if ((value2 == 0) && (value2 = (int32_t)((EnchantmentItem *)value5)->GetDelivery(), value2 == 0)) {
+  int value2 = ((EnchantmentItem *)value5)->GetCastingType();
+  if ((value2 == 0) && (value2 = ((EnchantmentItem *)value5)->GetDelivery(), value2 == 0)) {
     value1 = (uint8_t)Actor_CanCastWornEnchantment((uint64_t)(arFunc->__this), (uint64_t)(value5));
     *(uint8_t *)arFunc->bretval = value1;
   }
@@ -12378,7 +12376,7 @@ uint64_t UnloadWornItemEnchantsVisitor_operator_call(uint64_t argument1,uint64_t
   ExtraDataList* list = (ExtraDataList*)*(uint64_t *)(argument2[1] + 0x18);
 
   uint64_t value1 = (uint64_t)list->GetInstanceData();
-  TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92((uint64_t)(*argument2), (uint64_t)(*(uint64_t *)(argument2[1] + 0x18)), (uint64_t)(value1), (uint64_t)(&buffer10));
+  TESEnchantableForm_ForEachEnchantingOnForm_lambda_d7f70a92(*argument2, *(uint64_t *)(argument2[1] + 0x18), value1, (uint64_t)(&buffer10));
   return BSContainer::Continue;
 }
 }   // namespace ns_UnloadWornItemEnchantsVisitor_operator_call

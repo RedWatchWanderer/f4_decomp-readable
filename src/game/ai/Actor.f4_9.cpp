@@ -176,7 +176,7 @@ void Actor::KillDying() {
       (pRace ? pRace->TestFlag(9) : false))
     return;
   if (nInteractingState == 2 &&
-      static_cast<IKeywordFormBase *>(&keywords)->HasKeyword(InteractionUtils_GetStayInFurnitureOnDeathKeyword(),
+      (&keywords)->HasKeyword(InteractionUtils_GetStayInFurnitureOnDeathKeyword(),
                                                              0))
     return;
   NiAVObject *p3dObj = TESObjectREFR_Get3D(this);
@@ -184,7 +184,7 @@ void Actor::KillDying() {
     RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct = {false};
     {
       BSTSmartPointer<BSAnimationGraphManager> manager;
-      if (static_cast<IAnimationGraphManagerHolder *>(&animHolder)
+      if ((&animHolder)
               ->GetAnimationGraphManagerImpl(manager))
         BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(manager.ptr, &hasRagdollFunct);
     }

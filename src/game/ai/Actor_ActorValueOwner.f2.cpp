@@ -217,7 +217,7 @@ void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
         if (((VObject*)obj)->GetModifier(2, obj2) < (float)0) goto done;
     }
     if (((unsigned char)((unsigned int)*(int*)(obj2 + 0x16c) >> 26) & 1) == 0) return;
-    f = -(float)fabsf(f);
+    f = -fabsf(f);
     done:
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, 2, obj2, f);
 }

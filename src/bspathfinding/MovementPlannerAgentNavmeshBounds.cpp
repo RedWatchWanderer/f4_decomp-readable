@@ -1402,7 +1402,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_ctor(Na
     BSPathingLocation_ctor(p + 0x10);
     apArg1->m2f0 = 0;
     ((&apArg1->Location_uiFlags)[0]) |= 2;
-    return (NavmeshBoundsBuildObstacleOperation*)(apArg1);
+    return apArg1;
 }
 }   // namespace ns_NavmeshBoundsBuildObstacleOperation_ctor
 

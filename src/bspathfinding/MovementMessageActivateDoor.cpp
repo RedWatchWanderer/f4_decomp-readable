@@ -352,7 +352,7 @@ int MovementMessageActivateDoor_GetClassType()
 struct Obj {
     char m_pad[1];
 };
-Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x18) : 0; }
+Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (self + 0x18) : 0; }
 
 // @f4 0x142534ef0  bspathfinding/MovementMessageActivateDoor.cpp:191
 namespace ns_MovementMessageActivateDoor_Init {

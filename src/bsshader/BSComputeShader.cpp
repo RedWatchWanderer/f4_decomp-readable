@@ -213,7 +213,6 @@ extern void BSTScatterTableBase_Rehash_ComputeShader(ShaderTable *);
 
 inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
                          unsigned hash) {
-
   ShaderSlot *entries = table.entries;
   if (!entries)
     return false;
@@ -242,7 +241,7 @@ inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
     if (!probe->next)
       freeSlot = probe;
   } while (!freeSlot);
-  table.available = static_cast<unsigned>(remaining - 1);
+  table.available = remaining - 1;
   ShaderSlot *home = entries + (size_t(table.capacity - 1) & bucket->value->uiID);
   if (bucket == home) {
     freeSlot->set(record, bucket->next);
@@ -259,7 +258,6 @@ inline bool insertRecord(ShaderTable &table, BSGraphics_ComputeShader *record,
 }
 
 unsigned BSComputeShader::LoadTechniquesFromStream(BSIStream *input) {
-
   if (input->spStream.bValid) {
     unsigned version = 0, uinumhs = 0, uinumds = 0, uinumps = 0, uinumcs = 0;
     BSIOStreamTraits_Read(&input->spStream, &version, sizeof(version));

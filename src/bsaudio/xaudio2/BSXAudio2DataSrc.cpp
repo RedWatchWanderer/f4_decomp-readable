@@ -989,7 +989,6 @@ struct BSXAudio2DataSrc
 
 class AsyncStream
 {
-
 public:
 	virtual void V0();
 	virtual void DoOpen();
@@ -1014,7 +1013,7 @@ unsigned char BSXAudio2DataSrc::TestReadFromStream()
 	etMemContextS = 0x30;
 	unsigned int r0 = spAsyncStream->DoWait(&uidummy, 0);
 	etMemContextS = v0;
-	return !(unsigned int)r0;
+	return !r0;
 }
 }   // namespace ns_BSXAudio2DataSrc_TestReadFromStream
 

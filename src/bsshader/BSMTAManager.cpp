@@ -663,14 +663,14 @@ unsigned int BSTArray_Add_RegisterObjectTask(Object* apThis, unsigned __int64 aP
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x38);
-	if ((unsigned int)r0 != 0xffffffff)
+	if (r0 != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(r0)];
 	if (v1)
 	{
 	v1->u0 = aP0;
-	v1->u8 = (unsigned int)aP1;
-	v1->u18 = (unsigned char)((unsigned char)aP3);
+	v1->u8 = aP1;
+	v1->u18 = aP3;
 	v1->u10 = aP2;
 	v1->u20 = 0;
 	v1->u28 = 0;
@@ -1136,7 +1136,7 @@ void BSBatchRenderer_RegisterGeometryGroupPass(unsigned __int64, unsigned __int6
 void RegisterGeometryGroupPassTask::Execute()
 {
 	unsigned char u1c2 = AddToFront;
-	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, (unsigned char)u1c2);
+	BSBatchRenderer_RegisterGeometryGroupPass(pBatchRenderer, pRenderPass, Group, pGeometryGroup, u1c2);
 }
 
 // @f4 0x142861af0  bsshader/BSMTAManager.cpp:80

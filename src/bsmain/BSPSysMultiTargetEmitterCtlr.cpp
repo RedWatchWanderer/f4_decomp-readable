@@ -40,7 +40,7 @@ void BSPSysMultiTargetEmitterCtlr::CopyMembers(Arg1* pDest)
 {
 	NiPSysEmitterCtlr_CopyMembers();
 	unsigned short u882 = usMaxFullEmitters;
-	pDest->usMaxFullEmitters = (unsigned short)u882;
+	pDest->usMaxFullEmitters = u882;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CopyMembers
 
@@ -239,7 +239,7 @@ BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_ctor_char(BSPSysMulti
 	NiPSysEmitterCtlr_ctor_char();
 	apThis->pMasterParticleSystem = apMasterParticleSystem;
 	apThis->pVtable = BSPSysMultiTargetEmitterCtlr_vftable;
-	apThis->usMaxFullEmitters = (unsigned short)((unsigned short)ausMaxFullEmitters);
+	apThis->usMaxFullEmitters = ausMaxFullEmitters;
 	return apThis;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_ctor_char

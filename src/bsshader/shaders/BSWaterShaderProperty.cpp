@@ -169,10 +169,10 @@ void BSWaterShaderProperty_LinkObject(int64_t self)
   if (pMaterial2 != nullptr) {
     reinterpret_cast<BSShaderMaterial*>(pMaterial2)->~BSShaderMaterial();
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(pMaterial2));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(pMaterial2));
   }
 }
 }   // namespace ns_BSWaterShaderProperty_LinkObject
@@ -451,7 +451,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
 {
     if (!BSWaterShaderProperty_bEnabled)
         return 0;
-    if ((uint32_t)(auiRenderMode - 13) <= 4)
+    if ((auiRenderMode - 13) <= 4)
         return 0;
     if (BSShaderAccumulator_bSimpleWaterMode)
         return BSWaterShaderProperty_GetSimpleRenderPassArray(this, apGeom, auiRenderMode, apAccumulator);

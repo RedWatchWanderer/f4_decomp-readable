@@ -406,7 +406,7 @@ void AbstractHeap::BaseFree(void * apPointer)
     struct { uint8_t * v; } w_lpCriticalSection;
 
     if (a1 != nullptr) {
-        w_lpCriticalSection.v = (uint8_t *)(self + 8);
+        w_lpCriticalSection.v = self + 8;
         EnterCriticalSection(w_lpCriticalSection.v);
         *(uint64_t *)(self + 0x78) = *(int64_t *)(self + 0x78) + (-0x20 - ((*(uint64_t *)((int64_t)a1 - 0x20) & 0x1fffffffffffffff) + 0xf & 0xfffffffffffffff0));
         ((AbstractHeap *)(self))->AddBlockToFreeList((HeapBlock *)((uint8_t *)((int64_t)a1 - 0x20)));

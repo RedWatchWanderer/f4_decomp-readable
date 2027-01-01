@@ -2485,7 +2485,7 @@ void BSScript_Internal_VirtualMachine_SetSaveHandleForArray()
 // @f4 0x14273cab0  bsscript/BSScriptInternalVirtualMachine.cpp:3008
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine {
 struct VirtualMachine { char m_pad[1]; };
-VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine(VirtualMachine* self) { return (VirtualMachine*)(self + 0xbfe0); }
+VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine(VirtualMachine* self) { return self + 0xbfe0; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273cac0  bsscript/BSScriptInternalVirtualMachine.cpp:3015
@@ -2502,25 +2502,25 @@ void* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVi
 // @f4 0x14273cad0  bsscript/BSScriptInternalVirtualMachine.cpp:3022
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable {
 struct VirtualMachine { char m_pad[1]; };
-VirtualMachine* BSScript_Internal_VirtualMachine_GetReadableStringTable(VirtualMachine* self) { return (VirtualMachine*)(self + 0xbff8); }
+VirtualMachine* BSScript_Internal_VirtualMachine_GetReadableStringTable(VirtualMachine* self) { return self + 0xbff8; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable
 
 // @f4 0x14273cae0  bsscript/BSScriptInternalVirtualMachine.cpp:3029
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine {
 struct VirtualMachine { char m_pad[1]; };
-VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine(VirtualMachine* self) { return (VirtualMachine*)(self + 0xc010); }
+VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine(VirtualMachine* self) { return self + 0xc010; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273caf0  bsscript/BSScriptInternalVirtualMachine.cpp:3036
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2 {
 struct VirtualMachine { char m_pad[1]; };
-VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2(VirtualMachine* self) { return (VirtualMachine*)(self + 0xc010); }
+VirtualMachine* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2(VirtualMachine* self) { return self + 0xc010; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2
 
 // @f4 0x14273cb00  bsscript/BSScriptInternalVirtualMachine.cpp:3043
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableTypeTable {
 struct VirtualMachine { char m_pad[1]; };
-VirtualMachine* BSScript_Internal_VirtualMachine_GetReadableTypeTable(VirtualMachine* self) { return (VirtualMachine*)(self + 0xc020); }
+VirtualMachine* BSScript_Internal_VirtualMachine_GetReadableTypeTable(VirtualMachine* self) { return self + 0xc020; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetReadableTypeTable
 
 // @f4 0x14273cc00  bsscript/BSScriptInternalVirtualMachine.cpp:3061
@@ -5888,7 +5888,7 @@ void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *self
     char *v1 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)self[2] + 0x10)))->QString()));
     char *v2 = ((char *)(((BSFixedString *)(self[1]))->QString()));
     char *v3 = "setter";
-    BSsprintf(serror, 0x400, (char const *)("Property %s for property %s not found on %s. Aborting call and returning None"), (*(int *)*self == 2 ? "getter" : v3), v2, v1);
+    BSsprintf(serror, 0x400, "Property %s for property %s not found on %s. Aborting call and returning None", (*(int *)*self == 2 ? "getter" : v3), v2, v1);
     BSScript_FormatError_Stack(*(uint8_t **)self[3],serror,BSScript::ErrorLogger::ERR_ERROR,serrorText,0x400);
     BSFixedString_operator_shl(arsErrorMsgOut,serrorText);
 }
@@ -6724,10 +6724,10 @@ unsigned int BSTArray_Add_BSScriptInternalVirtualMachine(Object* apThis, unsigne
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v2 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem1_0* v2 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aP0;
@@ -19868,7 +19868,7 @@ BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024* BSTStaticFreeList_BSSc
 
     pool->pFree = first;
 
-    while (_InterlockedCompareExchange((long*)&pool->uiLock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(&pool->uiLock, 1, 0) != 0)
     {
     }
     _mm_mfence();
@@ -19882,7 +19882,7 @@ BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024* BSTStaticFreeList_BSSc
     current->pNext = 0;
 
     _mm_mfence();
-    _InterlockedCompareExchange((long*)&pool->uiLock, 0, 1);
+    _InterlockedCompareExchange(&pool->uiLock, 0, 1);
 
     return pool;
 }
