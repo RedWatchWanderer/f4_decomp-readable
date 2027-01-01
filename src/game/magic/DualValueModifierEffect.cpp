@@ -311,7 +311,7 @@ class ActiveEffect
 public:
     virtual ~ActiveEffect();
     virtual void* AdjustForPerks();
-    virtual void* OnAdd();
+    virtual void OnAdd();
     virtual void* OnRemove();
     virtual void* GetVisualsTarget();
     virtual void* Update();

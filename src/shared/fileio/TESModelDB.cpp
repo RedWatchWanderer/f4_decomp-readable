@@ -355,14 +355,14 @@ public:
 
 extern uint64_t BSTSingletonExplicit_BSModelDB_BSModelProcessor_QinstancePtr_pInstanceS;
 
-uint64_t TESModelDB_KillSDM()
+void TESModelDB_KillSDM()
 {
-    const uint64_t callResult1 = BSModelDB_KillSDM();
+    BSModelDB_KillSDM();
     const uint64_t value2 = BSTSingletonExplicit_BSModelDB_BSModelProcessor_QinstancePtr_pInstanceS;
     if (value2 == 0) {
-        return callResult1;
+        return;
     }
-    return reinterpret_cast<BSModelProcessor*>(value2)->Invoke(1);
+    reinterpret_cast<BSModelProcessor*>(value2)->Invoke(1);
 }
 }   // namespace ns_TESModelDB_KillSDM
 

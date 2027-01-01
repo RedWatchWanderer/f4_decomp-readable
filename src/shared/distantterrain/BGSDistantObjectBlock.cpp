@@ -229,11 +229,11 @@ BGSBtoDB_DBTraits_ArgsType* BGSBtoDB_DBTraits_ArgsType_operator_assign(BGSBtoDB_
 // @f4 0x1407a6fd0  shared/distantterrain/BGSDistantObjectBlock.cpp:564
 uint64_t BSTextureDB_WaitFor(uint64_t, uint8_t);
 
-uint64_t BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
+void BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
 {
     BSTextureDB_WaitFor((self + 16), 1);
     BSTextureDB_WaitFor(self + 0x18, 1);
-    return BSTextureDB_WaitFor(self + 0x20, 1);
+    BSTextureDB_WaitFor(self + 0x20, 1);
 }
 
 // @f4 0x1407a7210  shared/distantterrain/BGSDistantObjectBlock.cpp:611

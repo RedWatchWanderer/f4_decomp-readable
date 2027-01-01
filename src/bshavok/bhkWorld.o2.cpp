@@ -571,7 +571,7 @@ void atexit_bEnableThreadSafetyChecks();                    // atexit destructor
 
 
 // Registers the thread-safety-checks setting with the game-settings collection. // src: PDB 1.10.155
-__int64 init_bEnableThreadSafetyChecks()
+void init_bEnableThreadSafetyChecks()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -583,7 +583,7 @@ __int64 init_bEnableThreadSafetyChecks()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_bEnableThreadSafetyChecks);
+    atexit_atonexit((__int64)atexit_bEnableThreadSafetyChecks);
 }
 }   // namespace ns_init_bEnableThreadSafetyChecks
 

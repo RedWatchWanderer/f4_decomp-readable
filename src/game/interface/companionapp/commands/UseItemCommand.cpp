@@ -75,7 +75,7 @@ Object* UseItemCommand_ctor(Object* apThis)
 uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_asUInt(uint64_t);
 
-uint64_t UseItemCommand_Init(UseItemCommand* self, uint64_t arParams)
+void UseItemCommand_Init(UseItemCommand* self, uint64_t arParams)
 {
     const uint64_t callResult1 = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
     const uint64_t callResult2 = Json_Value_asUInt(callResult1);
@@ -86,7 +86,6 @@ uint64_t UseItemCommand_Init(UseItemCommand* self, uint64_t arParams)
     const uint64_t callResult5 = Json_Value_operator_index_uint_jsoncpp(arParams, 2);
     const uint64_t callResult6 = Json_Value_asUInt(callResult5);
     self->uiInventoryVersion = static_cast<uint32_t>(callResult6);
-    return callResult6;
 }
 
 // @f4 0x1409fc780  game/interface/companionapp/commands/UseItemCommand.cpp:51
@@ -536,7 +535,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Use
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -545,7 +544,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseIte
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand);
 }
 
 // @f4 0x142a77090  bsmain/bspointerhandlemanager.h:614
@@ -658,10 +657,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand {
 extern float fHk2BSScaleSC_UseItemCommand;
 extern float fBS2HkScaleSC_UseItemCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_UseItemCommand()
+void init_bhkConvert_fBS2HkScaleSC_UseItemCommand()
 {
     fBS2HkScaleSC_UseItemCommand = 1.0f / fHk2BSScaleSC_UseItemCommand;
-    return 1.0f / fHk2BSScaleSC_UseItemCommand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand
 

@@ -4221,18 +4221,18 @@ void ReleaseSoundFunctor::EffectSetting_ForEachCastingSound_ReleaseSoundFunctor(
 namespace ns_EffectSetting_ForEachCastingSound_StopSoundFunctor {
 uint64_t BSSoundHandle_Stop(uint64_t, uint64_t);
 
-uint64_t EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
+void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
     uint32_t eid = 0;
     for (;;) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-        const uint64_t callResult271 = BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
+        BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
         eid = (eid + 1);
         if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
             continue;
         } else {
-            return callResult271;
+            return;
         }
     }
 }
@@ -4941,10 +4941,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MagicCaster()
 extern float fHk2BSScaleSC_MagicCaster;
 extern float fBS2HkScaleSC_MagicCaster;
 
-float init_bhkConvert_fBS2HkScaleSC_MagicCaster()
+void init_bhkConvert_fBS2HkScaleSC_MagicCaster()
 {
     fBS2HkScaleSC_MagicCaster = 1.0f / fHk2BSScaleSC_MagicCaster;
-    return 1.0f / fHk2BSScaleSC_MagicCaster;
 }
 
 // @f4 0x142a96c00  bspathfinding/MovementDefines.h:247

@@ -91,10 +91,10 @@ void atexit_hknpDisableCollisionFilter_g_instance();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_hknpDisableCollisionFilter_g_instance()
+void init_hknpDisableCollisionFilter_g_instance()
 {
     hknpDisableCollisionFilter_ctor(&hknpDisableCollisionFilter_g_instance);
-    return atexit_atonexit(atexit_hknpDisableCollisionFilter_g_instance);
+    atexit_atonexit(atexit_hknpDisableCollisionFilter_g_instance);
 }
 
 // @f4 0x142c00ab0

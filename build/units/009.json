@@ -43948,7 +43948,7 @@
 },
 {
 "address":"0x1418821c0",
-"symbol":"?hkbUtils_collectNodesLeafFirst@ns_hkbUtils_collectNodesLeafFirst@@YA_K_K000@Z",
+"symbol":"?hkbUtils_collectNodesLeafFirst@ns_hkbUtils_collectNodesLeafFirst@@YAX_K000@Z",
 "size":70
 },
 {
@@ -62997,7 +62997,7 @@
 },
 {
 "address":"0x141f72cc0",
-"symbol":"?BSRetargetBodyBlend_getChildren@ns_BSRetargetBodyBlend_getChildren@@YAPEAXPEAUBSRetargetBodyBlend@1@PEAXPEAUChildrenInfo@1@@Z",
+"symbol":"?BSRetargetBodyBlend_getChildren@ns_BSRetargetBodyBlend_getChildren@@YAXPEAUBSRetargetBodyBlend@1@PEAXPEAUChildrenInfo@1@@Z",
 "size":114
 },
 {

@@ -3694,7 +3694,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
+void init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
     if (uiCompoundSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiCompoundSoundDefKey, "BGSCompoundSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -3712,7 +3712,7 @@ int init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef() {
         }
     }
     registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSCompoundSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef
 

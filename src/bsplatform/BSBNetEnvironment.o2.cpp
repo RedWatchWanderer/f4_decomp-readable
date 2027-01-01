@@ -79,7 +79,7 @@ extern uint8_t bIntegrationIsLiveEventLogging;
 extern uint64_t szIntegrationAccountsURL;
 extern uint64_t szIntegrationModsURL;
 
-uint64_t BSPlatform_BSBNetEnvironment_SetToIntegration(uint64_t self, uint64_t abEditor)
+void BSPlatform_BSBNetEnvironment_SetToIntegration(uint64_t self, uint64_t abEditor)
 {
     *reinterpret_cast<uint32_t*>(self) = 3;
     const uint64_t value2 = szIntegrationClientKey;
@@ -103,7 +103,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToIntegration(uint64_t self, uint64_t a
     const uint64_t value20 = szIntegrationAccountsURL;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
     const uint64_t value22 = szIntegrationModsURL;
-    return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
 // @f4 0x1425b2210  bsplatform/BSBNetEnvironment.cpp:389
@@ -120,7 +120,7 @@ extern uint8_t bStagingIsLiveEventLogging;
 extern uint64_t szStagingAccountsURL;
 extern uint64_t szStagingModsURL;
 
-uint64_t BSPlatform_BSBNetEnvironment_SetToStaging(uint64_t self, uint8_t abEditor)
+void BSPlatform_BSBNetEnvironment_SetToStaging(uint64_t self, uint8_t abEditor)
 {
     *reinterpret_cast<uint32_t*>(self) = 5;
     const uint64_t value2 = szStagingClientKey;
@@ -144,7 +144,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToStaging(uint64_t self, uint8_t abEdit
     const uint64_t value20 = szStagingAccountsURL;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
     const uint64_t value22 = szStagingModsURL;
-    return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
 // @f4 0x1425b22e0  bsplatform/BSBNetEnvironment.cpp:415
@@ -161,7 +161,7 @@ extern uint8_t bCertificationIsLiveEventLogging;
 extern uint64_t szCertificationAccountsURL;
 extern uint64_t szCertificationModsURL;
 
-uint64_t BSPlatform_BSBNetEnvironment_SetToCertification(uint64_t self, uint8_t abEditor)
+void BSPlatform_BSBNetEnvironment_SetToCertification(uint64_t self, uint8_t abEditor)
 {
     *reinterpret_cast<uint32_t*>(self) = 6;
     const uint64_t value2 = szCertificationClientKey;
@@ -185,7 +185,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToCertification(uint64_t self, uint8_t 
     const uint64_t value20 = szCertificationAccountsURL;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
     const uint64_t value22 = szCertificationModsURL;
-    return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
 // @f4 0x1425b23b0  bsplatform/BSBNetEnvironment.cpp:441
@@ -202,7 +202,7 @@ extern uint8_t bProductionIsLiveEventLogging;
 extern uint64_t szProductionAccountsURL;
 extern uint64_t szProductionModsURL;
 
-uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t abEditor)
+void BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t abEditor)
 {
     *reinterpret_cast<uint32_t*>(self) = 7;
     const uint64_t value2 = szProductionClientKey;
@@ -226,7 +226,7 @@ uint64_t BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t ab
     const uint64_t value20 = szProductionAccountsURL;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
     const uint64_t value22 = szProductionModsURL;
-    return BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
 }
 
 // @f4 0x1425b2480  bsplatform/BSBNetEnvironment.cpp:466

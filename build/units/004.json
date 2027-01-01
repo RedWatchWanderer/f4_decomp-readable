@@ -16248,7 +16248,7 @@
 },
 {
 "address":"0x142a70310",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModel@@YAXXZ",
 "size":39
 },
 {
@@ -16293,7 +16293,7 @@
 },
 {
 "address":"0x142a70910",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_AimModel@ns_init_bhkConvert_fBS2HkScaleSC_AimModel@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_AimModel@ns_init_bhkConvert_fBS2HkScaleSC_AimModel@@YAXXZ",
 "size":25
 },
 {
@@ -20209,7 +20209,7 @@
 },
 {
 "address":"0x142ab4870",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BeamProjectile@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BeamProjectile@@YAXXZ",
 "size":39
 },
 {
@@ -76675,7 +76675,7 @@
 },
 {
 "address":"0x142bec0b0",
-"symbol":"?atexit_autoRegisterCombatPathingRequestFindAttackLocation@@YAPEAXXZ",
+"symbol":"?atexit_autoRegisterCombatPathingRequestFindAttackLocation@@YAXXZ",
 "size":64
 },
 {
@@ -311730,7 +311730,7 @@
 },
 {
 "address":"0x142ab1d10",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FleePackage@@YAXXZ",
 "size":39
 },
 {
@@ -317770,7 +317770,7 @@
 },
 {
 "address":"0x142ab28c0",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectionManager@@YAXXZ",
 "size":39
 },
 {

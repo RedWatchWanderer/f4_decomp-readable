@@ -721,15 +721,14 @@ void UpdateWordBitsAt48(uint16_t* fields, bool bVal, uint16_t uMask) {
 class BitFieldMerge_141c3df30
 {
 public:
-    BitFieldMerge_141c3df30* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    void Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge_141c3df30* BitFieldMerge_141c3df30::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+void BitFieldMerge_141c3df30::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
-    return this;
 }
 
 // @f4 0x141c3df50  gamebryo/corelibs/nianimation/NiLookAtController.h:40

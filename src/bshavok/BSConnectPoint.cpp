@@ -718,7 +718,7 @@ public:
     virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
-uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
+void BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
 {
     const uint64_t callResult1 = BSFixedString_QString((self + 8));
     NiStream_SaveCString(arStream, callResult1);
@@ -729,7 +729,6 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t self, uint64_t arStream)
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream + 0x3a0);
     const uint64_t callResult7 = reinterpret_cast<NiBinaryStream*>(value7)->DoWrite(self + 0x34, 4);
     *reinterpret_cast<uint64_t*>(value7 + 0x8) = (*reinterpret_cast<const uint64_t*>(value7 + 0x8) + callResult7);
-    return callResult7;
 }
 }   // namespace ns_BSConnectPoint_Parent_SaveBinary
 

@@ -24660,7 +24660,7 @@
 },
 {
 "address":"0x141d49b00",
-"symbol":"?BSD3DResourceCreator_AddStructuredBufferToRelease@ns_BSD3DResourceCreator_AddStructuredBufferToRelease@@YAHPEADPEAX@Z",
+"symbol":"?BSD3DResourceCreator_AddStructuredBufferToRelease@ns_BSD3DResourceCreator_AddStructuredBufferToRelease@@YAXPEADPEAX@Z",
 "size":133
 },
 {
@@ -24680,7 +24680,7 @@
 },
 {
 "address":"0x141d49d00",
-"symbol":"?BSD3DResourceCreator_AddUAVToRelease_Buffer@BSD3DResourceCreator@ns_BSD3DResourceCreator_AddUAVToRelease_Buffer@@QEAAHPEAUJobTarget@2@@Z",
+"symbol":"?BSD3DResourceCreator_AddUAVToRelease_Buffer@BSD3DResourceCreator@ns_BSD3DResourceCreator_AddUAVToRelease_Buffer@@QEAAXPEAUJobTarget@2@@Z",
 "size":101
 },
 {
@@ -24720,7 +24720,7 @@
 },
 {
 "address":"0x141d4a4c0",
-"symbol":"?BSD3DResourceCreator_AddRequestToQueue@ns_BSD3DResourceCreator_AddRequestToQueue@@YAI_K@Z",
+"symbol":"?BSD3DResourceCreator_AddRequestToQueue@ns_BSD3DResourceCreator_AddRequestToQueue@@YAX_K@Z",
 "size":40
 },
 {
@@ -25425,7 +25425,7 @@
 },
 {
 "address":"0x142af7210",
-"symbol":"?init_iMaxNumberOfCopiesPerFrame@ns_init_iMaxNumberOfCopiesPerFrame@@YAHXZ",
+"symbol":"?init_iMaxNumberOfCopiesPerFrame@ns_init_iMaxNumberOfCopiesPerFrame@@YAXXZ",
 "size":109
 },
 {
@@ -64794,7 +64794,7 @@
 },
 {
 "address":"0x142af7640",
-"symbol":"?init_bEnableThreadSafetyChecks@ns_init_bEnableThreadSafetyChecks@@YA_JXZ",
+"symbol":"?init_bEnableThreadSafetyChecks@ns_init_bEnableThreadSafetyChecks@@YAXXZ",
 "size":94
 },
 {
@@ -69934,7 +69934,7 @@
 },
 {
 "address":"0x141d66c80",
-"symbol":"?BSConnectPoint_Parent_SaveBinary@ns_BSConnectPoint_Parent_SaveBinary@@YA_K_K0@Z",
+"symbol":"?BSConnectPoint_Parent_SaveBinary@ns_BSConnectPoint_Parent_SaveBinary@@YAX_K0@Z",
 "size":121
 },
 {
@@ -108110,7 +108110,7 @@
 },
 {
 "address":"0x141cf6490",
-"symbol":"?BSProceduralLightningController_SendGeomEvent@ns_BSProceduralLightningController_SendGeomEvent@@YA_K_K@Z",
+"symbol":"?BSProceduralLightningController_SendGeomEvent@ns_BSProceduralLightningController_SendGeomEvent@@YAX_K@Z",
 "size":35
 },
 {

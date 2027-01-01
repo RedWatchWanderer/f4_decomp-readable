@@ -3493,7 +3493,7 @@ public:
     virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
 };
 
-uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
+void hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uint64_t ti, uint64_t verticesOut, uint64_t arg4)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -3519,8 +3519,7 @@ uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uin
     const uint32_t value23 = localState1.value2;
     reinterpret_cast<DispatchInterface_67*>(self)->Invoke(value23, verticesOut + 0x10);
     const uint32_t value33 = localState1.value3;
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
-    return callResult4;
+    reinterpret_cast<DispatchInterface_78*>(self)->Invoke(value33, verticesOut + 0x20);
 }
 
 // @f4 0x1415e7650  Havok/common/base/container/pointermap/hkMap.h:125
@@ -3733,7 +3732,7 @@ void hknpCompressedMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>
 // @f4 0x1415e8980  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:236
 extern __declspec(align(16)) __m128 hkcdStaticMeshTreeBase_VertexCODEC_invBitScalesBuffer_uint64;
 
-int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
+void hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, __int64 queryContext, __int64 query, __int64 targetShape, __int64 mesh, __int64 targetShapeInfo, __int64 targetShapeFilterData, __int64 collector)
 {
     __int64 v1002;
     __int64 v1003;
@@ -3780,7 +3779,6 @@ int hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize(__int64 self, _
     unsigned int v1017;
     v1017 = (unsigned int)(*(int*)((char*)((__int64)(query)) + 80));
     *(int*)((char*)((__int64)(self)) + 216) = (int)(v1017);
-    return (int)((int)(v1017));
 }
 
 // @f4 0x1415e8a50  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:516

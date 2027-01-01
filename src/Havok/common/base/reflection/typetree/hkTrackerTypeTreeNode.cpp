@@ -172,14 +172,13 @@ struct hkSubString
 {
     void* m_start; // +0x0
     void* m_end; // +0x8
-    int empty();
+    void empty();
 };
 
 
-int hkSubString::empty()
+void hkSubString::empty()
 {
     m_start = 0;
     m_end = 0;
-    return 0;
 }
 }   // namespace ns_hkSubString_empty

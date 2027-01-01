@@ -8820,7 +8820,7 @@
 },
 {
 "address":"0x1415e75c0",
-"symbol":"?hkcdStaticMeshTree_BuildGeometryProvider_getVertices@@YA_K_K000@Z",
+"symbol":"?hkcdStaticMeshTree_BuildGeometryProvider_getVertices@@YAX_K000@Z",
 "size":134
 },
 {
@@ -8840,7 +8840,7 @@
 },
 {
 "address":"0x1415e8980",
-"symbol":"?hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize@@YAH_J0000000@Z",
+"symbol":"?hknpCompressedMeshShapeInternals_RayCastQueryBase_initialize@@YAX_J0000000@Z",
 "size":198
 },
 {
@@ -51123,7 +51123,7 @@
 },
 {
 "address":"0x142b14e50",
-"symbol":"?init_hknpDisableCollisionFilter_g_instance@@YAHXZ",
+"symbol":"?init_hknpDisableCollisionFilter_g_instance@@YAXXZ",
 "size":32
 },
 {
@@ -61103,7 +61103,7 @@
 },
 {
 "address":"0x141f93540",
-"symbol":"?hknpMalleableConstraintData_getConstraintInfo@ns_hknpMalleableConstraintData_getConstraintInfo@@YAPEAXPEAUhknpMalleableConstraintData@1@PEAUConstraintInfo@1@@Z",
+"symbol":"?hknpMalleableConstraintData_getConstraintInfo@ns_hknpMalleableConstraintData_getConstraintInfo@@YAXPEAUhknpMalleableConstraintData@1@PEAUConstraintInfo@1@@Z",
 "size":52
 },
 {

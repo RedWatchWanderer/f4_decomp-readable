@@ -3545,7 +3545,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
+void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
 {
     const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
@@ -3561,11 +3561,11 @@ uint64_t BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t 
     const uint64_t value591 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
     if (value591 < (reinterpret_cast<uint64_t>(value441) + 0x200)) {
         self->Size = (self->Size - 1);
-        return (reinterpret_cast<uint64_t>(value441) + 0x200);
+        return;
     } else {
-        const uint64_t callResult721 = BSTObjectArena_RemoveHeadPage_CellLoaderTask(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
+        BSTObjectArena_RemoveHeadPage_CellLoaderTask(self, static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(abFreeMemory))));
         self->Size = (self->Size - 1);
-        return callResult721;
+        return;
     }
 }
 }   // namespace ns_BSTObjectArena_ClearFront_CellLoaderTask
@@ -4397,7 +4397,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ext
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4406,7 +4406,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exteri
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ExteriorCellLoader
 

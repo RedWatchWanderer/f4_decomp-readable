@@ -8429,7 +8429,7 @@ void SettingT_INISettingCollection_InitCollection();
 int atexit_atonexit(void (*callback)());
 void atexit_TESWaterSystem_bAutoWaterSilhouetteReflections();
 
-int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
+void init_TESWaterSystem_bAutoWaterSilhouetteReflections()
 {
     int32_t* context = &etMemContextS;
     const int32_t previousContext = etMemContextS;
@@ -8437,7 +8437,7 @@ int init_TESWaterSystem_bAutoWaterSilhouetteReflections()
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_bAutoWaterSilhouetteReflections);
     *context = previousContext;
-    return atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
+    atexit_atonexit(atexit_TESWaterSystem_bAutoWaterSilhouetteReflections);
 }
 }   // namespace ns_init_TESWaterSystem_bAutoWaterSilhouetteReflections
 
@@ -8924,7 +8924,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 void atexit_TESWaterSystem_bUseWaterReflections();
 int atexit_atonexit(void (*cleanup)());
 
-int init_TESWaterSystem_bUseWaterReflections()
+void init_TESWaterSystem_bUseWaterReflections()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -8933,7 +8933,7 @@ int init_TESWaterSystem_bUseWaterReflections()
     SettingT_INIPrefSettingCollection_pCollection->Add(&TESWaterSystem_bUseWaterReflections);
     *context = previous;
 
-    return atexit_atonexit(atexit_TESWaterSystem_bUseWaterReflections);
+    atexit_atonexit(atexit_TESWaterSystem_bUseWaterReflections);
 }
 }   // namespace ns_init_TESWaterSystem_bUseWaterReflections
 
@@ -9138,8 +9138,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESWater()
 extern uint8_t NiAnimationSDMObject;
 void* NiAnimationSDM_ctor(void*);
 
-void* init_NiAnimationSDMObject(void) {
-    return NiAnimationSDM_ctor(&NiAnimationSDMObject);
+void init_NiAnimationSDMObject(void) {
+    NiAnimationSDM_ctor(&NiAnimationSDMObject);
 }
 
 // @f4 0x142a69470  bshavok/bhkconvert.h:58

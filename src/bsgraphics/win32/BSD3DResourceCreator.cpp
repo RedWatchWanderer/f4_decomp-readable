@@ -1207,7 +1207,7 @@ void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(char* pool);
 
 // Runs the request directly on the owning thread; any other thread queues a
 // message for it and signals the event.
-int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer)
+void BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer)
 {
     if (GetCurrentThreadId() != ((fields::BSD3DResourceCreator *)self)->m_ThreadID) {
         WaitForSingleObject(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAvailable_hSemaphore, 0xffffffff);
@@ -1219,10 +1219,11 @@ int BSD3DResourceCreator_AddStructuredBufferToRelease(char* self, void* apBuffer
 
         BSTLocklessQueue_PtrMultiProdCons_Add_Request(self + 0x38100, message);
 
-        return SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
+        SetEvent(*(void* *)&((fields::BSD3DResourceCreator *)self)->RequestAdded_hEvent);
+        return;
     }
 
-    return BSD3DResourceCreator_ReleaseStructuredBufferRequested(self, apBuffer);
+    BSD3DResourceCreator_ReleaseStructuredBufferRequested(self, apBuffer);
 }
 }   // namespace ns_BSD3DResourceCreator_AddStructuredBufferToRelease
 
@@ -1390,13 +1391,13 @@ struct BSD3DResourceCreator
     void* RequestAvailable;
     void* RequestAdded;
 
-    int BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target);
+    void BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* target);
 };
 
 Request* BSTLocklessQueue_PtrMultiProdCons_Next_Request(GeometryJobQueue* queue);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(GeometryJobQueue* queue, Request* job);
 
-int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* apBuffer)
+void BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget* apBuffer)
 {
     WaitForSingleObject(RequestAvailable, 0xffffffffUL);
     Request* job = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&ResourceRequestQueue_Free);
@@ -1404,7 +1405,7 @@ int BSD3DResourceCreator::BSD3DResourceCreator_AddUAVToRelease_Buffer(JobTarget*
     job->pEventToSignal = 0;
     job->target = apBuffer;
     BSTLocklessQueue_PtrMultiProdCons_Add_Request(&ResourceRequestQueue_Queued, job);
-    return SetEvent(RequestAdded);
+    SetEvent(RequestAdded);
 }
 }   // namespace ns_BSD3DResourceCreator_AddUAVToRelease_Buffer
 
@@ -1980,11 +1981,11 @@ void BSD3DResourceCreator::ConsumeRequestQueue(DeferredRequestQueue& apDeferredR
 namespace ns_BSD3DResourceCreator_AddRequestToQueue {
 uint64_t BSTLocklessQueue_PtrMultiProdCons_Add_Request(uint64_t);
 
-uint32_t BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
+void BSD3DResourceCreator_AddRequestToQueue(uint64_t self)
 {
     BSTLocklessQueue_PtrMultiProdCons_Add_Request((self + 0x38100));
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x99150);
-    return static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value2)));
+    SetEvent(reinterpret_cast<void*>(value2));
 }
 }   // namespace ns_BSD3DResourceCreator_AddRequestToQueue
 
@@ -9446,10 +9447,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_iMaxNumberOfCopiesPerFrame()
+void init_iMaxNumberOfCopiesPerFrame()
 {
     reinterpret_cast<SettingInit &>(iMaxNumberOfCopiesPerFrame).SettingInit::SettingInit();
-    return atexit(atexit_iMaxNumberOfCopiesPerFrame);
+    atexit(atexit_iMaxNumberOfCopiesPerFrame);
 }
 }   // namespace ns_init_iMaxNumberOfCopiesPerFrame
 

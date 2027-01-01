@@ -8605,18 +8605,17 @@ struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; };   // 
 uint64_t Actor_SetLookAtTarget_NiPoint3(uint64_t, uint64_t, float, float, float);
 
 
-uint64_t AIProcess_SetHeadTrackPathingFaceTarget(AIProcess* self, uint64_t arActor, uint64_t arTarget)
+void AIProcess_SetHeadTrackPathingFaceTarget(AIProcess* self, uint64_t arActor, uint64_t arTarget)
 {
     MiddleHighProcessData* value1 = self->pMiddleHigh;
     if (value1 == 0) {
-        return arActor;
+        return;
     }
     const float value2 = 1.0f;
     const float value3 = 1.17549435e-38f;
     Actor_SetLookAtTarget_NiPoint3(arActor, arTarget, value3, value2, value2);
     MiddleHighProcessData* value5 = self->pMiddleHigh;
     value5->bUsingPathingFaceTargetWhileTrackingOutOfRange = true;
-    return reinterpret_cast<uint64_t>(value5);
 }
 }   // namespace ns_AIProcess_SetHeadTrackPathingFaceTarget
 
@@ -19597,11 +19596,11 @@ uint64_t BSTArray_CopyTo_SubgraphHandle_16(uint64_t, uint64_t);
 uint64_t BSTArray_CopyTo_SubgraphIdentifier(uint64_t, uint64_t);
 uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 
-uint64_t AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewDefaultSubgraphHandle, uint64_t arNewDefaultSubgraphID)
+void AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewDefaultSubgraphHandle, uint64_t arNewDefaultSubgraphID)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value181 == 0) {
-        return arActorC;
+        return;
     } else {
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
         const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361 + 0x18);
@@ -19612,8 +19611,8 @@ uint64_t AIProcess_SetDefaultSubgraph(uint64_t self, uint64_t arActorC, uint64_t
         const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value601 + 0x2b8);
         BSTArray_CopyTo_SubgraphHandle_16(arNewDefaultSubgraphHandle, value671);
         const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t callResult931 = BSTArray_CopyTo_SubgraphIdentifier(arNewDefaultSubgraphID, (value791 + 0x2d0));
-        return callResult931;
+        BSTArray_CopyTo_SubgraphIdentifier(arNewDefaultSubgraphID, (value791 + 0x2d0));
+        return;
     }
 }
 }   // namespace ns_AIProcess_SetDefaultSubgraph
@@ -19627,11 +19626,11 @@ struct AIProcess { char pad00[0x8]; MiddleHighProcessData* pMiddleHigh; };   // 
 uint64_t BSTArray_CopyTo_SubgraphHandle_16(uint64_t, uint64_t);
 uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 
-uint64_t AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint64_t arNewFurnitureSubgraphHandle)
+void AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint64_t arNewFurnitureSubgraphHandle)
 {
     MiddleHighProcessData* value131 = self->pMiddleHigh;
     if (value131 == 0) {
-        return arActorC;
+        return;
     } else {
         const uint64_t value281 = reinterpret_cast<uint64_t>(value131->SubGraphHandleA.pBuffer);
         const uint32_t value351 = *reinterpret_cast<const uint32_t*>(value281 + 0xb8);
@@ -19640,8 +19639,8 @@ uint64_t AIProcess_SetFurnitureSubgraph(AIProcess* self, uint64_t arActorC, uint
         }
         MiddleHighProcessData* value621 = self->pMiddleHigh;
         const uint64_t value691 = reinterpret_cast<uint64_t>(value621->SubGraphHandleA.pBuffer);
-        const uint64_t callResult831 = BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (value691 + 0xa0));
-        return callResult831;
+        BSTArray_CopyTo_SubgraphHandle_16(arNewFurnitureSubgraphHandle, (value691 + 0xa0));
+        return;
     }
 }
 }   // namespace ns_AIProcess_SetFurnitureSubgraph
@@ -19652,11 +19651,11 @@ uint64_t BSTArray_CopyTo_SubgraphHandle_16(uint64_t, uint64_t);
 uint64_t BSTArray_CopyTo_SubgraphIdentifier(uint64_t, uint64_t);
 uint64_t BGSAnimationSystemUtils_ReleaseSubGraph(uint64_t, uint64_t, uint8_t);
 
-uint64_t AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewWeaponSubgraphHandle, uint64_t arNewWeaponSubgraphID)
+void AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t arNewWeaponSubgraphHandle, uint64_t arNewWeaponSubgraphID)
 {
     const uint64_t value181 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value181 == 0) {
-        return arActorC;
+        return;
     } else {
         const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value181 + 0x2b8);
         const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361 + 0x58);
@@ -19667,8 +19666,8 @@ uint64_t AIProcess_SetWeaponSubgraph(uint64_t self, uint64_t arActorC, uint64_t 
         const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x2b8);
         BSTArray_CopyTo_SubgraphHandle_16(arNewWeaponSubgraphHandle, (value711 + 0x40));
         const uint64_t value871 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t callResult1011 = BSTArray_CopyTo_SubgraphIdentifier(arNewWeaponSubgraphID, (value871 + 0x310));
-        return callResult1011;
+        BSTArray_CopyTo_SubgraphIdentifier(arNewWeaponSubgraphID, (value871 + 0x310));
+        return;
     }
 }
 }   // namespace ns_AIProcess_SetWeaponSubgraph

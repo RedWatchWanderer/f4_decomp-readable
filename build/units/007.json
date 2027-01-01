@@ -49391,7 +49391,7 @@
 },
 {
 "address":"0x14147eb90",
-"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg@@YAPEAXPEAUMessageObject@@PEAX@Z",
+"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_GetErrorMsg@@YAXPEAUMessageObject@@PEAX@Z",
 "size":124
 },
 {
@@ -49536,7 +49536,7 @@
 },
 {
 "address":"0x142adef70",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptDistanceEventHandler@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptDistanceEventHandler@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptDistanceEventHandler@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptDistanceEventHandler@@YAXXZ",
 "size":39
 },
 {
@@ -56984,17 +56984,17 @@
 },
 {
 "address":"0x14132e730",
-"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg@@YAPEAXPEAUMessageObject@@PEAX@Z",
+"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_GetErrorMsg@@YAXPEAUMessageObject@@PEAX@Z",
 "size":124
 },
 {
 "address":"0x14132e7b0",
-"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg@@YAPEAXPEAUMessageObject@@PEAX@Z",
+"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_93e4c1ed_GetErrorMsg@@YAXPEAUMessageObject@@PEAX@Z",
 "size":124
 },
 {
 "address":"0x14132e830",
-"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg@@YAPEAXPEAUCachedErrorMessageStandIn@1@PEAX@Z",
+"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_ded7290a_GetErrorMsg@@YAXPEAUCachedErrorMessageStandIn@1@PEAX@Z",
 "size":202
 },
 {
@@ -57394,7 +57394,7 @@
 },
 {
 "address":"0x142ad3680",
-"symbol":"?init_sOnContainerChangedEventC@ns_init_sOnContainerChangedEventC@@YAHXZ",
+"symbol":"?init_sOnContainerChangedEventC@ns_init_sOnContainerChangedEventC@@YAXXZ",
 "size":39
 },
 {
@@ -59964,7 +59964,7 @@
 },
 {
 "address":"0x141335890",
-"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg@@YAPEAXPEAUMessageObject@@PEAX@Z",
+"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_30da130d_GetErrorMsg@@YAXPEAUMessageObject@@PEAX@Z",
 "size":124
 },
 {
@@ -59979,7 +59979,7 @@
 },
 {
 "address":"0x141335a70",
-"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg@@YAAEAUBSFixedString@1@PEAUCachedErrorMessageImpl@1@AEAU21@@Z",
+"symbol":"?BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_89635543_GetErrorMsg@@YAXPEAUCachedErrorMessageImpl@1@AEAUBSFixedString@1@@Z",
 "size":165
 },
 {
@@ -60139,7 +60139,7 @@
 },
 {
 "address":"0x142ad3950",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptLOSEventHandler@@YAXXZ",
 "size":39
 },
 {
@@ -118069,7 +118069,7 @@
 },
 {
 "address":"0x141c3df30",
-"symbol":"?Merge@BitFieldMerge_141c3df30@@QEAAPEAV1@GGE@Z",
+"symbol":"?Merge@BitFieldMerge_141c3df30@@QEAAXGGE@Z",
 "size":27
 },
 {
@@ -139578,7 +139578,7 @@
 "functions":[
 {
 "address":"0x141bdffb0",
-"symbol":"?NiCollisionData_CopyMembers@ns_NiCollisionData_CopyMembers@@YA_KPEAVNiCollisionData@@0@Z",
+"symbol":"?NiCollisionData_CopyMembers@ns_NiCollisionData_CopyMembers@@YAXPEAVNiCollisionData@@0@Z",
 "size":70
 },
 {

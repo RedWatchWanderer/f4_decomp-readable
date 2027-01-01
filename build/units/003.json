@@ -37926,7 +37926,7 @@
 },
 {
 "address":"0x142b4b6b0",
-"symbol":"?InitINIPrefSetting_bLensFlare_ImageSpace@ns_init_bLensFlare@@YAHXZ",
+"symbol":"?InitINIPrefSetting_bLensFlare_ImageSpace@ns_init_bLensFlare@@YAXXZ",
 "size":94
 },
 {
@@ -63340,7 +63340,7 @@
 },
 {
 "address":"0x141b485a0",
-"symbol":"?BSSystemFileStreamer_QueryHitMissStats@@YA_K_K000@Z",
+"symbol":"?BSSystemFileStreamer_QueryHitMissStats@@YAX_K000@Z",
 "size":107
 },
 {
@@ -132409,7 +132409,7 @@
 },
 {
 "address":"0x140e3c660",
-"symbol":"?AIProcess_SetHeadTrackPathingFaceTarget@ns_AIProcess_SetHeadTrackPathingFaceTarget@@YA_KPEAUAIProcess@1@_K1@Z",
+"symbol":"?AIProcess_SetHeadTrackPathingFaceTarget@ns_AIProcess_SetHeadTrackPathingFaceTarget@@YAXPEAUAIProcess@1@_K1@Z",
 "size":69
 },
 {
@@ -133479,17 +133479,17 @@
 },
 {
 "address":"0x140e4b2b0",
-"symbol":"?AIProcess_SetDefaultSubgraph@ns_AIProcess_SetDefaultSubgraph@@YA_K_K000@Z",
+"symbol":"?AIProcess_SetDefaultSubgraph@ns_AIProcess_SetDefaultSubgraph@@YAX_K000@Z",
 "size":114
 },
 {
 "address":"0x140e4b330",
-"symbol":"?AIProcess_SetFurnitureSubgraph@ns_AIProcess_SetFurnitureSubgraph@@YA_KPEAUAIProcess@1@_K1@Z",
+"symbol":"?AIProcess_SetFurnitureSubgraph@ns_AIProcess_SetFurnitureSubgraph@@YAXPEAUAIProcess@1@_K1@Z",
 "size":99
 },
 {
 "address":"0x140e4b3a0",
-"symbol":"?AIProcess_SetWeaponSubgraph@ns_AIProcess_SetWeaponSubgraph@@YA_K_K000@Z",
+"symbol":"?AIProcess_SetWeaponSubgraph@ns_AIProcess_SetWeaponSubgraph@@YAX_K000@Z",
 "size":122
 },
 {
@@ -177072,7 +177072,7 @@
 },
 {
 "address":"0x142ab4200",
-"symbol":"?init_ContactListenerDataA@ns_init_ContactListenerDataA@@YAHXZ",
+"symbol":"?init_ContactListenerDataA@ns_init_ContactListenerDataA@@YAXXZ",
 "size":32
 },
 {

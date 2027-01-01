@@ -185,8 +185,8 @@ void* TESHealthForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESHealthForm);
 }
 
 // @f4 0x142b57d80
