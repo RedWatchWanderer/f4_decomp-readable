@@ -18,11 +18,7 @@ namespace BShkbUtils
         bool bRestoring;                  // 0x0c
     };
 
-    class GraphInspectionFunctor
-    {
-    public:
-        void* m_vtable;                   // 0x00
-    };
+    class GraphInspectionFunctor;
 
     struct RecursionParameters
     {

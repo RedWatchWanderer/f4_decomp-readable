@@ -504,17 +504,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -577,23 +571,8 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class String
-{
-};
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -834,7 +813,7 @@ public:
         ConstIt(const void* a, long long i) throw() : pArray(a), Index(i) {}
         ConstIt& operator=(const ConstIt& o) throw() { pArray = o.pArray; Index = o.Index; return *this; }
     };
-    struct TextBuffer { wchar_t* pText; unsigned __int64 Size; };
+    class TextBuffer;
 
     class CharactersIterator {
     public:
@@ -2609,7 +2588,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2669,12 +2648,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
 template<class C>
 class Ptr
 {
@@ -3193,17 +3166,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3261,12 +3228,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
 template<class C>
 class Ptr
 {
@@ -4522,17 +4483,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4584,13 +4539,7 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
 class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -4910,7 +4859,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void* __stdcall Realloc(void *p, UPInt newSize)         { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5006,9 +4955,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -5554,7 +5501,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void* __stdcall Realloc(void *p, UPInt newSize)         { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5635,9 +5582,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -6422,17 +6367,6 @@ namespace Scaleform
     typedef unsigned __int64 UPInt;
     typedef __int64 SPInt;
 
-    class WStringBuffer
-    {
-    public:
-        bool Resize(UPInt size);
-        wchar_t* GetBuffer() const { return pText; }
-
-        wchar_t* pText;
-        UPInt Length;
-        UPInt Reserved;
-    };
-
     namespace Alg
     {
         template <class Array, class Value, class Less>
@@ -6706,17 +6640,6 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
     typedef __int64 SPInt;
-
-    class WStringBuffer
-    {
-    public:
-        bool Resize(UPInt size);
-        wchar_t* GetBuffer() const { return pText; }
-
-        wchar_t* pText;
-        UPInt Length;
-        UPInt Reserved;
-    };
 
     namespace Alg
     {
@@ -7985,16 +7908,7 @@ namespace Scaleform
     typedef unsigned __int64 UPInt;
     typedef __int64 SPInt;
 
-    class WStringBuffer
-    {
-    public:
-        bool Resize(UPInt size);
-        wchar_t* GetBuffer() const { return pText; }
-
-        wchar_t* pText;
-        UPInt Length;
-        UPInt Reserved;
-    };
+    class WStringBuffer;
 
     namespace Alg
     {
@@ -9039,17 +8953,6 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
     typedef __int64 SPInt;
-
-    class WStringBuffer
-    {
-    public:
-        bool Resize(UPInt size);
-        wchar_t* GetBuffer() const { return pText; }
-
-        wchar_t* pText;
-        UPInt Length;
-        UPInt Reserved;
-    };
 
     namespace Alg
     {
@@ -10910,16 +10813,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
 };
 
 template <class C>
@@ -13198,12 +13091,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -13296,9 +13187,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;

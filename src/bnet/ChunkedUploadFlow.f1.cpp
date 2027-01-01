@@ -1176,7 +1176,6 @@ extern void* (*bnet_impl_Memory_s_allocator)(unsigned int size);   // SDK alloc
 
 namespace bnet_std
 {
-struct void_t {};
 }
 
 namespace bnet

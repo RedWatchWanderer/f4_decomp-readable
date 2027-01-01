@@ -73,13 +73,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
 struct hkMemoryRouter {
     uint8_t unk00[0x58];
     hkMemoryAllocator* heap;
@@ -366,11 +359,7 @@ struct DBTraits {};
 
 namespace BSResource {
 
-struct ID {
-    uint32_t uiFile;
-    uint32_t uiExt;
-    uint32_t uiDir;
-};
+struct ID;
 
 struct DAP {};
 
@@ -1268,11 +1257,7 @@ namespace BSResource { template <class Traits> class EntryDB; template <class DB
 
 namespace BShkbHkxDB {
     struct DBTraits {
-        class ArgsType {
-        public:
-            bool* pLoadedToken;
-            void* DBDataType;
-        };
+        class ArgsType;
     };
 }
 

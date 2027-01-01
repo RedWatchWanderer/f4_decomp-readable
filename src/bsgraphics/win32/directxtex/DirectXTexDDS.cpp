@@ -36,14 +36,7 @@ typedef long HRESULT;
 
 struct Image;
 
-struct ScratchImage
-{
-    size_t      _nimages;
-    size_t      _size;
-    TexMetadata _metadata;
-    Image*      _image;
-    uint8_t*    _memory;
-};
+struct ScratchImage;
 
 void DirectX_ScratchImage_Release(ScratchImage* images);                             // ScratchImage::Release
 HRESULT DirectX_ScratchImage_Initialize(ScratchImage* images, const TexMetadata& mdata); // ScratchImage::Initialize

@@ -127,9 +127,6 @@ typedef UInt8               UByte;
 typedef long                SInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -169,12 +166,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -187,9 +181,6 @@ protected:
     mutable int    RefCount;
 public:
      virtual ~RefCountNTSImplCore();
-};
-class RefCountImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {

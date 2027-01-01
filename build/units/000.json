@@ -165128,7 +165128,7 @@
 },
 {
 "address":"0x1416f5450",
-"symbol":"?TryRemoveBehaviorGraphSwap@ns_TryRemoveBehaviorGraphSwap@@YAIAEBUBShkbAnimationGraph@1@AEAUBShkbAnimationGraphSwapData@1@I@Z",
+"symbol":"?TryRemoveBehaviorGraphSwap@ns_TryRemoveBehaviorGraphSwap@@YAIAEBVBShkbAnimationGraph@1@AEAUBShkbAnimationGraphSwapData@1@I@Z",
 "size":652
 },
 {
@@ -167836,7 +167836,7 @@
 },
 {
 "address":"0x14161bf20",
-"symbol":"?PushiState@BShkbAnimationGraph@ns_BShkbAnimationGraph_PushiState@@QEAAXHHPEBUhkbStateMachine@2@@Z",
+"symbol":"?PushiState@BShkbAnimationGraph@ns_BShkbAnimationGraph_PushiState@@QEAAXHHPEBVhkbStateMachine@2@@Z",
 "size":330
 },
 {
@@ -173483,8 +173483,7 @@
 "??1BSFixedString@ns_BSTObjectArena_ClearFront_SavedLayerData@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSTObjectArena_ClearFront_SavedLayerGeneratorData@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSTObjectArena_ClearFront_SavedLookAtModifierData@@QEAA@XZ":"0x141b41e60",
-"??1BSFixedString@ns_BSTScatterTableBase_dtor_BSFixedString_short_BSTScatterTableScrapAllocator@@QEAA@XZ":"0x141b41e60",
-"??1BSFixedString@ns_BSTScatterTableBase_dtor_SavedLayerGeneratorData@@QEAA@XZ":"0x141b41e60",
+"??1BSFixedString@ns_BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_dtor@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString@ns_BSTTuple_scalar_deleting_dtor_SavedLookAtModifierData@@QEAA@XZ":"0x141b41e60",
 "??1BSFixedString_dtor_@@QEAA@XZ":"0x141b41e60",
 "??1ChunkQueue@ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_dtor@@QEAA@XZ":"0x141636670",
@@ -176324,7 +176323,7 @@
 },
 {
 "address":"0x14172b210",
-"symbol":"?FindClipInStateMachine@ns_FindClipInStateMachine@@YAPEAUhkbGenerator@1@AEAVhkbStateMachine@1@AEBVhkbContext@1@_NH@Z",
+"symbol":"?FindClipInStateMachine@ns_FindClipInStateMachine@@YAPEAVhkbGenerator@1@AEAVhkbStateMachine@1@AEBVhkbContext@1@_NH@Z",
 "size":234
 },
 {
@@ -181420,7 +181419,7 @@
 },
 {
 "address":"0x141707930",
-"symbol":"?LoadAnimationClips@ns_LoadAnimationClips@@YAXPEBDPEBUhkbProjectData@1@PEBUhkbCharacterData@1@PEAUhkbBehaviorGraph@1@PEAVhkbAssetLoader@@PEAXPEAVhkbAnimationBindingSet@@PEBUhkaSkeleton@1@PEA_N@Z",
+"symbol":"?LoadAnimationClips@ns_LoadAnimationClips@@YAXPEBDPEBUhkbProjectData@1@PEBUhkbCharacterData@1@PEAVhkbBehaviorGraph@1@PEAVhkbAssetLoader@@PEAXPEAVhkbAnimationBindingSet@@PEBVhkaSkeleton@1@PEA_N@Z",
 "size":172
 },
 {
@@ -182850,7 +182849,7 @@
 "?LoadBehaviorHelper@ns_LoadSingleBehavior@@YAPEAUhkbBehaviorGraph@1@PEAX0@Z":"0x1417069f0",
 "?LoadCharacterData@ns_BShkbUtils_LoadBehaviorProject@@YAXPEBDAEAVhkbProjectData@1@AEAVhkbCharacter@1@AEAVBSResourceAssetLoader@1@@Z":"0x141707140",
 "?LoadClipsHelper@ns_LoadAnimationClips@@YAXPEAUhkbCharacterStringData@1@PEAUhkbAnimationBindingSet@1@PEAUhkbAssetLoader@1@PEAUhkbBehaviorGraph@1@PEBDPEAXPEBUhkaSkeleton@1@PEA_N@Z":"0x1417079f0",
-"?LoadClipsHelper@ns_LoadAnimationClips@@YAXPEAUhkbCharacterStringData@1@PEAVhkbAnimationBindingSet@@PEAVhkbAssetLoader@@PEAUhkbBehaviorGraph@1@PEBDPEAXPEBUhkaSkeleton@1@PEA_N@Z":"0x1417079f0",
+"?LoadClipsHelper@ns_LoadAnimationClips@@YAXPEAVhkbCharacterStringData@1@PEAVhkbAnimationBindingSet@@PEAVhkbAssetLoader@@PEAVhkbBehaviorGraph@1@PEBDPEAXPEBVhkaSkeleton@1@PEA_N@Z":"0x1417079f0",
 "?LoadRig@ns_BShkbUtils_LoadBehaviorProject@@YA_NPEBDAEAVhkbProjectData@1@AEAVhkbCharacter@1@AEAVBSResourceAssetLoader@1@@Z":"0x1417074b0",
 "?LoadRigHelper@?A0x@ns_LoadRig@@YAPEBVhkaSkeleton@2@PEBD0AEAVhkbAssetLoader@2@AEAVhkbCharacter@2@@Z":"0x1417073d0",
 "?LoadedBehavior_ctor_BSLoadedBehavior_2@ns_BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Add@@YA_K_K0@Z":"0x1418843d0",
@@ -183654,7 +183653,7 @@
 "?GenerateCRC@BSCRC32@ns_ConvertAnnotationsToTriggers@@YAXAEAI_KI@Z":"0x141b10830",
 "?GetBoneByName@BSFlattenedBoneTree@ns_BShkbUtils_CreateBoneMapping@@SA_NPEAVNiAVObject@2@AEBVBSFixedString@2@AEAVBSFlattenedBoneRef@2@@Z":"0x141ba1420",
 "?GetBoneByName@BSFlattenedBoneTree@ns_BShkbUtils_CreateBoneMapping@@SA_NPEAVNiAVObject@@AEBVBSFixedString@@AEAVBSFlattenedBoneRef@2@@Z":"0x141ba1420",
-"?GetExtraData@NiObjectNET@ns_BShkbUtils_SetupBoneLODArray@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
+"?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z":"0x141b97a10",
 "?GetIDForContext@BSBehaviorGraphSwapUtils@ns_ClipAddingFunctor_operator_call@@YA_NAEBVhkbContext@2@AEAUSubgraphIdentifier@2@@Z":"0x1416fcd20",
 "?GetIDForContext@BSBehaviorGraphSwapUtils@ns_ClipAddingFunctor_operator_call@@YA_NAEBVhkbContext@@AEAUSubgraphIdentifier@2@@Z":"0x1416fcd20",
 "?Join@FilePathUtilities@ns_BSResourceAssetLoader_loadAsset@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@2@@Z":"0x141b456b0",
@@ -185170,7 +185169,7 @@
 },
 {
 "address":"0x1416fd800",
-"symbol":"?DestroySingleton@ns_BSiStateTaggingListenerSingleton_scalar_deleting_dtor@@YAPEAUBSiStateTaggingListenerSingleton@1@PEAU21@I@Z",
+"symbol":"?DestroySingleton@ns_BSiStateTaggingListenerSingleton_scalar_deleting_dtor@@YAPEAVBSiStateTaggingListenerSingleton@1@PEAV21@I@Z",
 "size":106
 },
 {
@@ -192408,7 +192407,7 @@
 },
 {
 "address":"0x141ad51b0",
-"symbol":"?BSAudioManager_lambda_12d2e65b_operator_call@Owner@ns_BSAudioManager_lambda_12d2e65b_operator_call@@QEAAHIPEAUBSGameSound@2@@Z",
+"symbol":"?BSAudioManager_lambda_12d2e65b_operator_call@Owner@ns_BSAudioManager_lambda_12d2e65b_operator_call@@QEAAHIPEAVBSGameSound@2@@Z",
 "size":132
 },
 {
@@ -193935,8 +193934,8 @@
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_Pause@@YAPEAXPEAUEventSource@1@HIIPEAX11@Z":"0x141ad2080",
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_Play@@YAPEAXPEAUBSAudioManager@1@HIIPEAX11@Z":"0x141ad2080",
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_Play@@YAPEAXPEAUEventSource@1@HIIPEAX11@Z":"0x141ad2080",
-"?BSAudioManager_AcquireMessage@ns_BSAudioManager_PlayAfter@@YAPEAUBSSoundMessage@1@PEAUBSAudioManager@1@II_K11PEAX@Z":"0x141ad2080",
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_PlayAfter@@YAPEAURenderCommand@1@PEAUSelf@1@II_K11PEAX@Z":"0x141ad2080",
+"?BSAudioManager_AcquireMessage@ns_BSAudioManager_PlayAfter@@YAPEAVBSSoundMessage@1@PEAUBSAudioManager@1@II_K11PEAX@Z":"0x141ad2080",
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_Release@@YAPEAXPEAUBSAudioManager@1@HIIPEAX11@Z":"0x141ad2080",
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_Release@@YAPEAXPEAUEventSource@1@HIIPEAX11@Z":"0x141ad2080",
 "?BSAudioManager_AcquireMessage@ns_BSAudioManager_SetEffectChain@@YAPEAUBSSoundMessage@1@PEAUBSAudioManager@1@_KIIPEBX2PEBD@Z":"0x141ad2080",
@@ -194113,7 +194112,7 @@
 "?BSFixedString_operator_assign@ns_BSAudioInit_operator_assign@@YAXPEAX0@Z":"0x141b41ed0",
 "?BSGameSound_CalcInitialFrequency@ns_BSAudioManager_DoStartPlayback@@YAXPEAUBSGameSound@1@@Z":"0x141aef780",
 "?BSGameSound_CalcInitialFrequency@ns_BSAudioManager_DoStartPlayback@@YAXPEAUSubject@1@@Z":"0x141aef780",
-"?BSGameSound_IsInCategory@ns_BSAudioManager_lambda_12d2e65b_operator_call@@YA_NPEAUBSGameSound@1@PEAUInner@1@H@Z":"0x141aef820",
+"?BSGameSound_IsInCategory@ns_BSAudioManager_lambda_12d2e65b_operator_call@@YA_NPEAVBSGameSound@1@PEAUInner@1@H@Z":"0x141aef820",
 "?BSGameSound_IsInCategory@ns_BSAudioManager_lambda_71e87d4c_operator_call@@YA_K_K00@Z":"0x141aef820",
 "?BSGameSound_Pause@ns_BSAudioManager_DoStartPlayback@@YAXPEAUBSGameSound@1@_N@Z":"0x141aef450",
 "?BSGameSound_Pause@ns_BSAudioManager_DoStartPlayback@@YAXPEAUSubject@1@_N@Z":"0x141aef450",
@@ -194486,7 +194485,7 @@
 "?PushBack@RenderCommandList@ns_DeferMessage@@QEAAXPEAURenderCommand@2@@Z":"0x141aee650",
 "?PushBack@SoundMessageList@ns_BSAudioManager_ClearLocationOverride@@QEAAXPEAUBSSoundMessage@2@@Z":"0x141aee650",
 "?PushBack@SoundMessageList@ns_BSAudioManager_FadeInPlay@@QEAAXPEAURenderCommand@2@@Z":"0x141aee650",
-"?PushBack@SoundMessageList@ns_BSAudioManager_PlayAfter@@QEAAXPEAUBSSoundMessage@2@@Z":"0x141aee650",
+"?PushBack@SoundMessageList@ns_BSAudioManager_PlayAfter@@QEAAXPEAVBSSoundMessage@2@@Z":"0x141aee650",
 "?PushBack@SoundMessageList@ns_BSAudioManager_SetVolume@@QEAAXPEAUBSSoundMessage@2@@Z":"0x141aee650",
 "?QMasterID@BSMultisound@@QEBAIXZ":"0x141af0270",
 "?QMasterID@BSMultisound@ns_BSAudioManager_GetMultisoundMasterID@@QEBAIXZ":"0x141af0270",

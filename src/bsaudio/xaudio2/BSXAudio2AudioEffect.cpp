@@ -923,17 +923,6 @@ uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t self, uint64_t auiInputParamCo
 
 // @f4 0x141b04a20  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:216
 namespace ns_BSStateVariableFilter_XAPO_LockForProcess {
-// The audio format block of the Windows SDK (the leading fields used here).
-struct tWAVEFORMATEX
-{
-    unsigned short wFormatTag;        // 0x00
-    unsigned short nChannels;         // 0x02
-    unsigned long nSamplesPerSec;     // 0x04
-    unsigned long nAvgBytesPerSec;    // 0x08
-    unsigned short nBlockAlign;       // 0x0c
-    unsigned short wBitsPerSample;    // 0x0e
-    unsigned short cbSize;            // 0x10
-};
 
 // src: PC_PDB_2019 (XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS: the buffer parameters an audio processing object is locked with)
 struct XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS

@@ -200,12 +200,6 @@ public:
 	virtual void addHit(hknpCollisionResult const & arHit);
 	hkVector4f Center;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 void hknpClosestUniqueBodyIdHitCollector::addHit(const hknpCollisionResult& arHit)
 {
     bool found = false;

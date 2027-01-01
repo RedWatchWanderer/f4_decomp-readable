@@ -56,12 +56,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -164,9 +161,6 @@ typedef Point<float> PointF;
 }}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 enum FilterType
@@ -357,30 +351,18 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
 class RefCountNTSImplCore
 {
 protected:
     mutable int    RefCount;
 public:
      virtual ~RefCountNTSImplCore();
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {

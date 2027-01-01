@@ -1111,12 +1111,6 @@ extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* se
 
 // @f4 0x141d49a30  bsgraphics/win32/BSD3DResourceCreator.cpp:1076
 namespace ns_BSD3DResourceCreator_AddImmutableConstantBufferToRelease {
-struct IUnknown
-{
-    virtual void QueryInterface();
-    virtual void AddRef();
-    virtual void Release();
-};
 
 struct ImmutableConstantBuffer
 {
@@ -2025,14 +2019,6 @@ enum D3D11_CPU_ACCESS_FLAG
 enum D3D11_RESOURCE_MISC_FLAG
 {
     D3D11_RESOURCE_MISC_BUFFER_ALLOW_RAW_VIEWS = 0x20
-};
-
-// src: PDB 1.10.155 (struct D3D11_SUBRESOURCE_DATA, the size, 0x10)
-struct D3D11_SUBRESOURCE_DATA
-{
-    const void* pSysMem;
-    unsigned int SysMemPitch;
-    unsigned int SysMemSlicePitch;
 };
 
 // src: PDB 1.10.155 (struct D3D11_BUFFER_DESC, the size, 0x18)
@@ -3032,11 +3018,6 @@ namespace ns_BSD3DResourceCreator_CreateSRVRequested_Texture {
 namespace BSGraphics
 {
 class Texture;
-class Renderer
-{
-public:
-    void DecRef(Texture* texture);
-};
 }
 
 struct Request
@@ -3329,17 +3310,10 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 
 extern volatile uint32_t BSGraphics_PresentBarrier;
 
-struct IUnknown
-{
-    virtual long QueryInterface(const void* riid, void** ppvObject) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
-
 struct ID3D11Buffer : IUnknown {};
 struct ID3D11ShaderResourceView : IUnknown {};
 struct ID3D11UnorderedAccessView : IUnknown {};
-struct ID3D11Query : IUnknown {};
+struct ID3D11Query;
 
 
 namespace BSSmallBlockAllocatorUtil
@@ -3485,13 +3459,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 extern volatile int BSGraphics_PresentBarrier;
 extern char BSGraphics_gRenderer[];
 
-
-// Minimal stand-in for the D3D11 device-child vtable: Release is the third entry.
-struct IUnknown {
-    virtual void QueryInterface() = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-};
 
 struct ID3D11Texture2D : IUnknown {};
 
@@ -3876,7 +3843,6 @@ void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *apC
 namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Buffer {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 
-struct ID3D11ShaderResourceView { virtual void QueryInterface(); virtual void AddRef(); virtual uint32_t Release(); };   // vtable +0x10
 struct Buffer {
     char pad[0x18];
     ID3D11ShaderResourceView* pShaderResource;

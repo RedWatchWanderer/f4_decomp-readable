@@ -16,11 +16,7 @@ namespace ns_Scaleform_HashSetBase_GetAlt_SourceFormatHash {
 // Finds the record for the argument.  src: reasoned name
 extern "C" long long Scaleform_HashSetBase_findIndexAlt_SourceFormatHash(void* aSelf, void* a2);
 
-// The array entry.  src: reasoned name
-struct Entry
-{
-    char m_auData[0x38];
-};
+struct Entry;
 
 // The object that owns the array.  src: reasoned name
 struct Scaleform_HashSetBase

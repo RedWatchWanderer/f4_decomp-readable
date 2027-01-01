@@ -171,17 +171,7 @@ enum DXGI_FORMAT
 
 void* operator_new_array(size_t size);
 
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-
-    static void* operator new[](size_t size) { return operator_new_array(size); }
-};
+struct Image;
 
 
 struct ScratchImage
@@ -438,17 +428,7 @@ enum DXGI_FORMAT
 
 void* operator_new_array(size_t size);
 
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-
-    static void* operator new[](size_t size) { return operator_new_array(size); }
-};
+struct Image;
 
 
 struct ScratchImage
@@ -712,17 +692,7 @@ enum DXGI_FORMAT
 
 void* operator_new_array(size_t size);
 
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-
-    static void* operator new[](size_t size) { return operator_new_array(size); }
-};
+struct Image;
 
 
 struct ScratchImage
@@ -872,15 +842,7 @@ static inline void GameFree(void* memory, bool aligned)
 {
     MemoryManager::Instance().Deallocate(memory, aligned);
 }
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-};
+struct Image;
 
 
 struct ScratchImage
@@ -1057,15 +1019,6 @@ struct TexMetadata
     TEX_DIMENSION dimension;
 };
 
-struct ScratchImage
-{
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
-};
-
 void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch
 
 void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFlags, size_t& nImages, size_t& pixelSize)
@@ -1178,15 +1131,6 @@ struct TexMetadata
     uint32_t    miscFlags;
     DXGI_FORMAT format;
     TEX_DIMENSION dimension;
-};
-
-struct ScratchImage
-{
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
 };
 
 void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch

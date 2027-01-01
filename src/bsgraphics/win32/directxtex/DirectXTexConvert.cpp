@@ -1173,21 +1173,6 @@ struct TexMetadata {
   int dimension;
 };
 
-class ScratchImage {
-public:
-  ScratchImage() : _nimages(0), _size(0), _image(0), _memory(0) {}
-  ~ScratchImage() { Release(); }
-  long Initialize2D(DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels);
-  void Release();
-  const Image* GetImage(size_t mip, size_t item, size_t slice) const;
-private:
-  size_t _nimages;
-  size_t _size;
-  TexMetadata _metadata;
-  Image* _image;
-  uint8_t* _memory;
-};
-
 IWICImagingFactory* _GetWIC();
 void _ConvertScanline(XMVECTOR* pBuffer, size_t count, DXGI_FORMAT outFormat, DXGI_FORMAT inFormat, unsigned long flags);
 bool _StoreScanline(void* pDestination, size_t size, DXGI_FORMAT format, const XMVECTOR* pSource, size_t count);

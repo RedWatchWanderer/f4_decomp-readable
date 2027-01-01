@@ -291,12 +291,7 @@ extern "C" void* BSCapsuleConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddWireShape(void* self, void* desc, void* a, void* b, void* c);
 extern "C" void BSShapeConstructor_dtor(void* self);
 
-struct BSCapsuleConstructor {
-    void* vtable;
-    float fRadius;
-    float fHeight;
-    uint32_t uiSlices;
-};
+class BSCapsuleConstructor;
 
 extern "C" void BSGeometryConstructor_AddWireCapsule(BSCapsuleConstructor* self, float afRadius, float afHeight, void* arCenter, void* arColor, void* arOrientation, void* p4)
 {

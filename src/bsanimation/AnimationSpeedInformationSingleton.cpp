@@ -316,11 +316,6 @@ struct Member8
 	char data[0x30];
 };
 
-struct SubgraphIdentifier
-{
-	char ulIdentifier[0x8];
-};
-
 struct AnimationSpeedInformationDBData
 {
 	void** pVtable;

@@ -425,19 +425,13 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -458,12 +452,6 @@ namespace ContextImpl {
 }
 }}
 namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
-class EntryData
-{
-};
 }}}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -554,20 +542,6 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-class StateData
-{
-public:
-    class Interface
-    {
-    public:
-        enum RefBehaviour
-        {
-            Ref_All,
-            Ref_NoTreeNode,
-            Ref_ReleaseTreeNodeOnly
-        };
-    };
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>
@@ -1009,13 +983,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-public:
-protected:
-public:
-protected:
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 template<int Stat>
@@ -1078,16 +1046,7 @@ class RefCountImplCore
 protected:
 public:
 };
-class RefCountNTSImplCore
-{
-protected:
-public:
-};
 class RefCountImpl : public RefCountImplCore
-{
-public:
-};
-class RefCountVImpl : public RefCountImplCore
 {
 public:
 };
@@ -1458,10 +1417,6 @@ public:
             Ref_NoTreeNode,
             Ref_ReleaseTreeNodeOnly
         };
-    };
-    class Interface_Value : public Interface
-    {
-    public:
     };
 protected:
     union {
@@ -2317,12 +2272,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2341,9 +2293,6 @@ class ConstructorMov
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -2743,9 +2692,6 @@ namespace Scaleform { namespace Render {
 class StateData
 {
 public:
-    class Interface
-    {
-    };
 };
 class StateBag : private StateData
 {

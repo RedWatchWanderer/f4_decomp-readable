@@ -94,11 +94,7 @@ namespace Render
 {
 namespace Text
 {
-class Highlighter
-{
-public:
-    unsigned char m_pad_0000[56];
-};
+class Highlighter;
 
 class HighlightDesc
 {
@@ -722,17 +718,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -790,15 +780,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -1166,17 +1147,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1973,16 +1948,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -2633,16 +2598,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -3179,12 +3134,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3248,9 +3200,6 @@ class RefCountImplCore
 {
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {

@@ -899,13 +899,7 @@ namespace BShkbHkxDB
 {
     struct DBTraits
     {
-        // src: PC_PDB_2019 (BShkbHkxDB::DBTraits::ArgsType, 16 bytes)
-        class ArgsType
-        {
-        public:
-            bool* pLoadedToken;
-            BSFixedString DBDataType;
-        };
+        class ArgsType;
     };
 }
 
@@ -3829,15 +3823,6 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
-
 class hkMemoryRouter;
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
 
@@ -3857,21 +3842,6 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
 void* hkLoader_operator_new(hk_size_t nbytes)
@@ -3909,15 +3879,6 @@ typedef unsigned long long hkUlong;
 typedef unsigned long long hk_size_t;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
 
 
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
@@ -4539,7 +4500,7 @@ public:
 };
 namespace BShkbHkxDB {
 struct DBTraits {
-    class ArgsType { public: bool* pLoadedToken; BSFixedString DBDataType; };
+    class ArgsType;
     static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>&, char const*, ArgsType const&, BSAnimationDBData*&, unsigned int&) throw();
 };
 }

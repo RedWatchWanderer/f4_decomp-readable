@@ -263,11 +263,7 @@ struct Velocities {
     __m128 Angular;
 };
 
-struct Point {
-    __m128 Position;
-    __m128 FinalLinear;
-    __m128 FinalAngular;
-};
+class Point;
 
 struct Action : Velocities {
     __m128 ParamA[1];

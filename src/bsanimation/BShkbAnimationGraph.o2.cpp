@@ -124,10 +124,6 @@ void BSTScatterTableBase_dtor_SavedDirectAtModifierData(BSTScatterTableBase* map
 
 // @f4 0x141636ec0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_SavedLayerGeneratorData {
-struct BSFixedString {
-    ~BSFixedString();
-    const char* data;
-};
 
 struct Entry {
     BSFixedString key;
@@ -521,10 +517,7 @@ template BSTDefaultScrapScatterTable<BSFixedString, bool>::TableBase::~BSTScatte
 
 // @f4 0x1416373b0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_ClipGeneratorSaveData {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 
@@ -583,10 +576,7 @@ void BSTScatterTableDefaultKVStorage_dtor_SavedLookAtModifierData(BSTScatterTabl
 
 // @f4 0x141637450
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_SavedManualSelectorGeneratorData {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 
@@ -599,10 +589,7 @@ void BSTScatterTableDefaultKVStorage_dtor_SavedManualSelectorGeneratorData(Objec
 
 // @f4 0x141637480
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_SavedStateMachineData {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 
@@ -731,10 +718,7 @@ void Obj::BSTSmallArray_hkRefPtr_hkbEventPayload_1_dtor()
 
 // @f4 0x141637970
 namespace ns_BSTTuple_BSFixedString_BShkbUtils_ClipGeneratorSaveData_dtor {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 
@@ -801,10 +785,7 @@ void NamedArrays::BSTTuple_BSFixedString_BShkbUtils_SavedLookAtModifierData_dtor
 
 // @f4 0x141637a10
 namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedManualSelectorGeneratorData_dtor {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 
@@ -817,10 +798,7 @@ void BSTTuple_BSFixedString_BShkbUtils_SavedManualSelectorGeneratorData_dtor(Obj
 
 // @f4 0x141637a40
 namespace ns_BSTTuple_BSFixedString_BShkbUtils_SavedStateMachineData_dtor {
-struct Object {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct Object;
 
 void BSFixedString_dtor(Object* obj);
 
@@ -1863,10 +1841,7 @@ void BShkbUtils_SavedActiveTransitionInfo_dtor(SavedActiveTransitionInfo* object
 
 // @f4 0x1416387b0
 namespace ns_BShkbUtils_SavedIntervalTransitionInfo_dtor {
-struct SavedIntervalTransitionInfo {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct SavedIntervalTransitionInfo;
 
 void BSFixedString_dtor(SavedIntervalTransitionInfo* obj);
 
@@ -2195,13 +2170,6 @@ void* hkaSkeleton_operator_new(hk_size_t nbytes)
 // @f4 0x141638d20  Havok/animation/animation/mapper/hkaSkeletonMapper.h:27
 namespace ns_hkaSkeletonMapper_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void blockAlloc(uint32_t operation);
-};
 
 struct ThreadContext
 {
@@ -4965,12 +4933,6 @@ namespace ns_hkStringPtr_scalar_deleting_dtor {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void hkStringPtr_dtor();
-
-struct hkMemoryAllocator {
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* object, uint32_t size) = 0;
-};
 
 struct ThreadData {
     void* unk00;

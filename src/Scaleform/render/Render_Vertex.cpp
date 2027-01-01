@@ -17,23 +17,11 @@ typedef UInt8               UByte;
 typedef short               SInt16;
 }
 namespace Scaleform {
-struct MemAddressStub { };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
 }
 namespace Scaleform { namespace Render {
-struct AttributeType
-{
-};
-struct VertexElement
-{
-};
+struct VertexElement;
 }}
 namespace Scaleform { namespace Render {
 void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const VertexElement* pdestElement,

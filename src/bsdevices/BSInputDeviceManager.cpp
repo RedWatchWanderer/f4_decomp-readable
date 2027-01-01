@@ -13,10 +13,6 @@
 
 // @f4 0x141b2bd10  bsdevices/BSInputDeviceManager.cpp:41
 namespace ns_BSInputDeviceManager_ctor {
-struct BSInputDevice {
-    virtual void Initialize(); virtual void Poll(); virtual void Shutdown();
-    virtual bool IsConnected();
-};
 #pragma pack(push,1)
 struct BSInputDeviceManager {
     char pad0[8];
@@ -676,9 +672,7 @@ extern "C" void BSFixedString_dtor(void* self);
 extern "C" void* InputEvent_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
-struct BSInputEventQueue {
-    uint8_t unk00[0x788];
-};
+class BSInputEventQueue;
 
 extern "C" void BSInputEventQueue_dtor(BSInputEventQueue* self)
 {

@@ -1268,22 +1268,7 @@ typedef unsigned __int64 UPInt;
 
 struct AllocInfo;
 
-class MemoryHeap
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-};
+class MemoryHeap;
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -1513,22 +1498,7 @@ typedef unsigned __int64 UPInt;
 
 struct AllocInfo;
 
-class MemoryHeap
-{
-public:
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void vf07();
-    virtual void vf08();
-    virtual void vf09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-};
+class MemoryHeap;
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
@@ -2298,9 +2268,9 @@ namespace UTF8Util
 
 namespace Render { namespace Text {
 
-class StyleManagerBase { public: virtual void v0(); };
-class TextFormat { public: char pad[0x50]; };
-class ParagraphFormat { public: char pad[0x28]; };
+class StyleManagerBase;
+class TextFormat;
+class ParagraphFormat;
 
 class StyledText
 {

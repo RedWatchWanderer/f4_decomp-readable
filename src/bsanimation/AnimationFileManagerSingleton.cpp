@@ -647,7 +647,7 @@ unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*,
 namespace ns_AnimationFileManagerSingleton_DeactivateDynamicClipImpl {
 // AnimationFileManagerSingleton_DeactivateDynamicClipImpl - AnimationFileManagerSingleton::DeactivateDynamicClipImpl  // src: PDB 1.10.155
 
-class hkbNode {};
+class hkbNode;
 
 class hkbBehaviorGraph {
 public:
@@ -666,7 +666,7 @@ public:
     hkbBehaviorGraph* m_rootBehavior;
 };
 
-class BShkbAnimationGraph {};
+class BShkbAnimationGraph;
 
 namespace BShkbAnimationGraphHelpers {
     BShkbAnimationGraph* GetGraphFromContext(const hkbContext& context);

@@ -4574,19 +4574,12 @@ namespace ns_hkQueue_hkbEvent_releaseMemory {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
-class hkMemoryAllocator {
-public:
-    virtual void Unknown00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* memory, int bytes);
-};
-
 struct hkMemoryRouter {
     char pad00[0x58];
     hkMemoryAllocator* heap;
 };
 
-struct hkbEvent { char b[24]; };
+class hkbEvent;
 
 struct hkQueue_hkbEvent {
     hkbEvent* m_data;
@@ -4941,12 +4934,6 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
 // @f4 0x14164a9d0  Havok/common/base/container/queue/hkqueue.inl:94
 namespace ns_hkQueue_hkbEvent_setCapacity {
 class hkbNode;
-
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void* blockAlloc(int bytes);
-    virtual void blockFree(void* ptr, int bytes);
-};
 
 struct ThreadContext {
     uint8_t unk00[0x58];

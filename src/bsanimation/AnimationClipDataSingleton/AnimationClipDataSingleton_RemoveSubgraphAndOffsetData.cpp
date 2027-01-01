@@ -336,20 +336,7 @@ public:
     T* pPtr;
 };
 
-// src: PDB 1.10.155 (class BoundAnimationData: the base, the destructor and the members; the size, 0x38)
-class BoundAnimationData : public BSIntrusiveRefCounted
-{
-public:
-    ~BoundAnimationData();
-
-    uint8_t unknown008[0x10];
-    uint8_t unknown018[0x10];
-    BSFixedString AnimationFilepath;    // 28
-    float Duration;                     // 30
-    unsigned char EventCount;           // 34
-    bool bBindingsAddedToSingleton;     // 35
-    uint8_t unknown036[0x2];
-};
+class BoundAnimationData;
 
 
 

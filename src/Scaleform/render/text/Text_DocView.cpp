@@ -3283,14 +3283,7 @@ enum NewLinePolicy
     NEW_LINE_POLICY_1 = 1
 };
 
-class StyledText
-{
-public:
-    uint64_t GetLength() const;
-    bool GetTextAndParagraphFormat(TextFormat const** textFormat, ParagraphFormat const** paragraphFormat, uint64_t index);
-    uint64_t AppendString(char const* text, uint64_t len, NewLinePolicy policy);
-    uint64_t AppendString(char const* text, uint64_t len, NewLinePolicy policy, TextFormat const* textFormat, ParagraphFormat const* paragraphFormat);
-};
+class StyledText;
 
 class DocView_284170
 {
@@ -6241,17 +6234,7 @@ public:
 
 typedef Rect<float> RectF;
 
-class Font
-{
-public:
-    enum FontFlags { FF_PixelAligned = 0x8000 };
-    virtual ~Font() {}
-    bool IsPixelAligned() const { return (Flags & FF_PixelAligned) != 0; }
-    void*    Pad08;
-    void*    Pad10;
-    UInt32   Pad18;
-    unsigned Flags;
-};
+class Font;
 
 namespace Text {
 
@@ -6269,24 +6252,7 @@ public:
     Font* GetFont() const { return pFont; }
 };
 
-class Paragraph
-{
-public:
-    void*   Text_pText;
-    void*   Pad08;
-    void*   Pad10;
-    void*   Pad18;
-    void*   Pad20;
-    void*   Pad28;
-    void*   Pad30;
-    UPInt   StartIndex;
-    UInt32  UniqueId;
-    UInt16  ModCounter;
-    UPInt GetStartIndex() const { return StartIndex; }
-    UPInt GetLength() const;
-    UInt32 GetId() const        { return UniqueId; }
-    UInt16 GetModCounter() const{ return ModCounter; }
-};
+class Paragraph;
 
 class ParagraphPtrWrapper
 {
@@ -6643,10 +6609,7 @@ public:
         virtual void    View_OnMaxScrollChanged(DocView&) {  }
         virtual void    View_OnChanged(DocView&)                  {}
     };
-    struct HighlightDescLoc
-    {
-        Highlighter         HighlightManager;
-    };
+    struct HighlightDescLoc;
     class ImageSubstitutor;
     typedef HashIdentityDH<const TextFormat*, Ptr<FontHandle> > FontCache;
     struct FindFontInfo
@@ -7693,9 +7656,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -7790,7 +7750,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -7909,9 +7869,6 @@ public:
 }
 namespace Scaleform {
 class String
-{
-};
-class StringDH : public String
 {
 };
 }
@@ -10042,17 +9999,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -11068,12 +11019,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -11222,12 +11170,7 @@ protected:
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
-class ParagraphFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
+struct ImageDesc;
 }}}
 namespace Scaleform {
 namespace Render {
@@ -11240,9 +11183,6 @@ namespace Scaleform {
 namespace Render {
 namespace Text {
 class Highlighter;
-struct HighlightInfo : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
 }}}
 namespace Scaleform {
 namespace Render {
@@ -11266,9 +11206,6 @@ struct LineBufferGeometry
 class LineBuffer
 {
 public:
-    class GlyphEntry
-    {
-    };
     union FormatDataEntry
     {
         FontHandle*             pFont;
@@ -11519,12 +11456,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -11656,15 +11590,8 @@ enum GStatRenderer
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
-class TextFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
-class ParagraphFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
+class TextFormat;
+class ParagraphFormat;
 }}}
 namespace Scaleform {
 namespace Render {
@@ -12499,9 +12426,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -12547,12 +12471,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -12657,9 +12578,6 @@ public:
     {
         return Data.Data[index];
     }
-    class Iterator
-    {
-    };
 protected:
     ArrayData   Data;
 };
@@ -12771,9 +12689,6 @@ class HashSetBase
 namespace Scaleform {
 namespace Render {
 namespace Text {
-class FontHandle : public RefCountBase<FontHandle, StatRender_Text_Mem>
-{
-};
 class FontManagerBase : public RefCountBase<FontManagerBase, StatRender_Text_Mem>
 {
 };
@@ -12782,12 +12697,6 @@ namespace Scaleform {
 namespace Render {
 namespace Text {
 template <typename T> T PixelsToFixp(T x) { return T((x) * T(20.)); }
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
-class TextFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
 class ParagraphFormat : public NewOverrideBase<StatRender_Text_Mem>
 {
 public:
@@ -12848,9 +12757,6 @@ public:
     public:
         const Paragraph* GetPtr() const { return pPara; }
     };
-    struct HTMLImageTagInfo : public NewOverrideBase<StatRender_Text_Mem>
-    {
-    };
     typedef ArrayLH<ParagraphPtrWrapper>        ParagraphArrayType;
 public:
     const Paragraph* GetParagraph(unsigned paragraphIndex) const
@@ -12907,9 +12813,7 @@ struct LineBufferGeometry
 class LineBuffer
 {
 public:
-    class Line
-    {
-    };
+    class Line;
 public:
     void     SetVisibleRect(const RectF& bnd) { Geom.VisibleRect = bnd; }
     void        SetFirstVisibleLine(unsigned line);
@@ -12934,9 +12838,7 @@ class EditorKitBase : public RefCountBase<EditorKitBase, StatRender_Text_Mem>
 class DocView : public RefCountBase<DocView, StatRender_Text_Mem>
 {
 public:
-    struct LineFormatDesc
-    {
-    };
+    struct LineFormatDesc;
     class DocumentListener : public RefCountBaseNTS<DocumentListener, StatRender_Text_Mem>
     {
     public:
@@ -12974,9 +12876,7 @@ public:
         TAS_Mask  = 0x3,
         TAS_Shift = 4
     };
-    struct ImageSubstitutor : public NewOverrideBase<StatRender_Text_Mem>
-    {
-    };
+    struct ImageSubstitutor;
 protected:
     enum UseType { UseInternally, UseExternally };
     void SetViewRect(const RectF& rect, UseType ut);

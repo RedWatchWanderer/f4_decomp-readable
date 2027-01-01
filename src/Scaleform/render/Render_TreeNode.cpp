@@ -1489,7 +1489,7 @@ typedef unsigned long long UPInt;
 
 namespace ContextImpl {
 
-class Context {};
+class Context;
 
 class Entry;
 
@@ -3301,7 +3301,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3310,9 +3310,6 @@ class NewOverrideBase
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -3356,9 +3353,6 @@ class Entry
 {
 };
 class EntryData
-{
-};
-struct EntryPageBase : public ListNode<EntryPageBase>
 {
 };
 class Context

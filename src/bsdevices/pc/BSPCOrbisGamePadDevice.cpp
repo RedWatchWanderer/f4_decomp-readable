@@ -3343,14 +3343,7 @@ namespace ns_std_Alloc_destroy_Fn_myallocator {
 extern "C" void* std_Alloc_destroy_Fn_data;
 extern "C" void* imp_free;
 
-struct String {
-    union {
-        char inlineBuf[16];
-        char* heapPtr;
-    };
-    uint64_t length;
-    uint64_t capacity;
-};
+struct String;
 
 extern "C" void std_Alloc_destroy_Fn_myallocator(String* self, void* unused, String* r8)
 {

@@ -38,11 +38,7 @@ ErrorCode GetOrCreateStream(char const* name,
 }
 
 namespace BSResource {
-class Location {
-public:
-    void** vtbl;
-    bool bMounted;
-};
+class Location;
 }
 
 namespace BSResource {

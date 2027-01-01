@@ -160,14 +160,7 @@ namespace BSResource
 
 namespace BSExternalAudioIO
 {
-    // src: PDB 1.10.155 (base class, members at their offsets, the size, 0x18)
-    struct ExternalLoad : public BSIntrusiveRefCounted
-    {
-        unsigned int uiBufferSize;
-        unsigned int uiSourceSize;
-        unsigned int uiStreamOffset;
-        void* pBuffer;
-    };
+    struct ExternalLoad;
 }
 
 
@@ -257,17 +250,7 @@ public:
         unsigned char* pbBuffer;
     };
 
-    struct StreamPacket : public BSIntrusiveRefCounted
-    {
-        unsigned int uiPlaybackBufferUtilization;
-        unsigned int uiDataOffset;
-        unsigned int uiFlags;
-        unsigned int uiReleasesQueued;
-        unsigned int uiSubmitOrdinal;
-        unsigned int pDPDSPackets[70];
-        unsigned char pPlaybackBuffer[65536];
-        unsigned char unknown10130[0x28];
-    };
+    struct StreamPacket;
 
     BSXAudio2DataSrc(const BSXAudio2DataSrc&);
     BSXAudio2DataSrc();

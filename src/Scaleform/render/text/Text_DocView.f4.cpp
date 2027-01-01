@@ -1160,9 +1160,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -1208,12 +1205,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1443,12 +1437,6 @@ protected:
 namespace Scaleform {
 namespace Render {
 namespace Text {
-struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
-{
-};
-class TextFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
 class ParagraphFormat : public NewOverrideBase<StatRender_Text_Mem>
 {
 public:
@@ -1550,9 +1538,6 @@ public:
     public:
         operator Paragraph*()                { return pPara; }
     };
-    struct HTMLImageTagInfo : public NewOverrideBase<StatRender_Text_Mem>
-    {
-    };
     typedef ArrayLH<ParagraphPtrWrapper>        ParagraphArrayType;
     typedef ParagraphArrayType::Iterator        ParagraphsIterator;
 public:
@@ -1606,9 +1591,7 @@ struct LineBufferGeometry
 class LineBuffer
 {
 public:
-    class Line
-    {
-    };
+    class Line;
 public:
     ArrayLH<Line*>          Lines;
     LineBufferGeometry      Geom;
@@ -1988,9 +1971,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -2036,17 +2016,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2202,9 +2176,6 @@ namespace Scaleform {
 class String
 {
 };
-class StringDH : public String
-{
-};
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -2341,9 +2312,7 @@ class HashIdentityDH
 };
 }
 namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
+class Font;
 }}
 namespace Scaleform {
 namespace Render {
@@ -2838,9 +2807,7 @@ public:
         TAS_Mask  = 0x3,
         TAS_Shift = 4
     };
-    struct ImageSubstitutor : public NewOverrideBase<StatRender_Text_Mem>
-    {
-    };
+    struct ImageSubstitutor;
     struct FindFontInfo
     {
         FontCache*          pFontCache;
@@ -3242,7 +3209,7 @@ public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 { return Scaleform_Memory_pGlobalHeap; }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4548,10 +4515,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -4644,7 +4607,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

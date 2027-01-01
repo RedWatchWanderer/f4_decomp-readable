@@ -1620,9 +1620,7 @@ namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00

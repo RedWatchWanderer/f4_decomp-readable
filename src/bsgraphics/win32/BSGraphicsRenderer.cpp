@@ -130,10 +130,7 @@ struct Buffer
 };
 }
 
-struct BSD3DResourceCreator
-{
-    uint8_t unk00[8];
-};
+class BSD3DResourceCreator;
 
 struct GlobalService
 {
@@ -1502,16 +1499,6 @@ namespace BSGraphics
         ID3D11ShaderResourceView* srView;
     };
     enum Format : int { RGBA8 = DXGI_FORMAT_R8G8B8A8_UNORM };
-    struct RenderTargetProperties
-    {
-        unsigned int uiWidth, uiHeight;
-        Format eFormat;
-        unsigned int uiMultiSample;
-        bool bCopyable, bSupportUnorderedAccess, bAllowMipGeneration, bForceLinear;
-        int iMipLevel;
-        unsigned int uiTextureTarget;
-        bool bEnableFastClear;
-    };
 
     struct RendererData
     {
@@ -1548,11 +1535,7 @@ namespace BSGraphics
 }
 
 
-class BSD3DResourceCreator
-{
-public:
-    void FrameUpdate(ID3D11DeviceContext*);
-};
+class BSD3DResourceCreator;
 namespace BSGraphics
 {
     class RenderTargetManager
@@ -1859,16 +1842,6 @@ namespace BSGraphics
         ID3D11ShaderResourceView* srView;
     };
     enum Format : int { RGBA8 = DXGI_FORMAT_R8G8B8A8_UNORM };
-    struct RenderTargetProperties
-    {
-        unsigned int uiWidth, uiHeight;
-        Format eFormat;
-        unsigned int uiMultiSample;
-        bool bCopyable, bSupportUnorderedAccess, bAllowMipGeneration, bForceLinear;
-        int iMipLevel;
-        unsigned int uiTextureTarget;
-        bool bEnableFastClear;
-    };
 
     struct RendererData
     {
@@ -2323,20 +2296,6 @@ void BSGraphics::Renderer::Begin(unsigned int auiSwapChain)
 // @f4 0x141d0b670  bsgraphics/win32/BSGraphicsRenderer.cpp:2910
 namespace ns_BSGraphics_Renderer_End {
 extern int (__stdcall *imp_SwitchToThread)(void);
-
-class IDXGISwapChain
-{
-public:
-    virtual void QueryInterface();
-    virtual void AddRef();
-    virtual void Release();
-    virtual void SetPrivateData();
-    virtual void SetPrivateDataInterface();
-    virtual void GetPrivateData();
-    virtual void GetParent();
-    virtual void GetDevice();
-    virtual long Present(uint32_t syncInterval, uint32_t flags);
-};
 
 struct Renderer
 {
@@ -8082,7 +8041,7 @@ struct ID3D11Texture2D;
 namespace DirectX
 {
     struct TexMetadata { uint64_t data[7]; };
-    struct Image { uint64_t data[10]; };
+    struct Image;
     class ScratchImage
     {
     public:
@@ -9143,20 +9102,6 @@ struct D3D11_TEXTURE2D_DESC
 };
 
 struct D3D11_BOX;
-
-struct ID3D11Resource
-{
-    virtual long __stdcall QueryInterface(const void* a_iid, void** a_object) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual void __stdcall GetDevice(void** a_device) = 0;
-    virtual long __stdcall GetPrivateData(const void* a_guid, uint32_t* a_size, void* a_data) = 0;
-    virtual long __stdcall SetPrivateData(const void* a_guid, uint32_t a_size, const void* a_data) = 0;
-    virtual long __stdcall SetPrivateDataInterface(const void* a_guid, const void* a_data) = 0;
-    virtual void __stdcall GetType(uint32_t* a_type) = 0;
-    virtual void __stdcall SetEvictionPriority(uint32_t a_priority) = 0;
-    virtual uint32_t __stdcall GetEvictionPriority() = 0;
-};
 
 struct ID3D11Texture2D : ID3D11Resource
 {
@@ -10612,11 +10557,6 @@ struct D3D11_SHADER_RESOURCE_VIEW_DESC {
   };
 };
 struct _GUID;
-struct IUnknown {
-  virtual long QueryInterface(const _GUID &, void **) = 0;
-  virtual unsigned long AddRef() = 0;
-  virtual unsigned long Release() = 0;
-};
 struct ID3D11Device;
 struct ID3D11Buffer;
 struct ID3D11Texture1D;
@@ -10627,12 +10567,6 @@ struct D3D11_TEXTURE1D_DESC;
 struct D3D11_TEXTURE3D_DESC;
 struct D3D11_SUBRESOURCE_DATA;
 enum D3D11_RESOURCE_DIMENSION : unsigned;
-struct ID3D11DeviceChild : IUnknown {
-  virtual void GetDevice(ID3D11Device **) = 0;
-  virtual long GetPrivateData(const _GUID &, unsigned *, void *) = 0;
-  virtual long SetPrivateData(const _GUID &, unsigned, const void *) = 0;
-  virtual long SetPrivateDataInterface(const _GUID &, const IUnknown *) = 0;
-};
 struct ID3D11Resource : ID3D11DeviceChild {
   virtual void GetType(D3D11_RESOURCE_DIMENSION *) = 0;
   virtual void SetEvictionPriority(unsigned) = 0;
@@ -10990,11 +10924,6 @@ BSGraphics::VertexShader* BSGraphics::Renderer::CreateVertexShaderFromBuffer(voi
 
 // @f4 0x141d10860  bsgraphics/win32/BSGraphicsRenderer.cpp:7542
 namespace ns_BSGraphics_Renderer_DestroyShader_VertexShader {
-struct ID3D11VertexShader {
-    virtual void OnAttach();
-    virtual void OnDetach();
-    virtual unsigned long Release();
-};
 struct VertexShader {
     const void* owner;
     ID3D11VertexShader* listener;
@@ -11165,13 +11094,6 @@ Shader* Renderer::CreateShaderFromStream(BSIStream* apStream) {
 
 // @f4 0x141d10bc0  bsgraphics/win32/BSGraphicsRenderer.cpp:7560
 namespace ns_BSGraphics_Renderer_DestroyShader_DomainShader {
-// Forwards to the held object's third virtual when one is attached.
-struct ID3D11DomainShader
-{
-    virtual ~ID3D11DomainShader();
-    virtual void AddRef();
-    virtual void Release();
-};
 
 struct DomainShader
 {
@@ -14371,18 +14293,6 @@ namespace BSGraphics
         virtual void Release() = 0;
     };
 
-    struct ID3D11DeviceContext : IRefCounted
-    {
-    };
-
-    struct ID3D11Buffer : IRefCounted
-    {
-    };
-
-    struct ID3D11Query : IRefCounted
-    {
-    };
-
     struct ConstantGroup
     {
         ID3D11Buffer* pBuffers[4];
@@ -15352,11 +15262,7 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_unsigned_int_4_0_Add(void* sel
 extern "C" uint8_t FreeCubeMapRenderTargets_Free_QueueA_0[];
 extern "C" uint8_t FreeCubeMapRenderTargets_Queued_QueueA_0[];
 
-struct Renderer {
-    uint8_t unk00[0x2510];
-    void* unk2510;
-    uint8_t unk2518[0x30];
-};
+struct Renderer;
 
 extern "C" void BSGraphics_Renderer_DestroyCubeMapRenderTarget(Renderer* self, uint32_t aTarget)
 {
@@ -17433,13 +17339,6 @@ void CreateDynamicGeometryBuffer(Context *apContext) {
 // @f4 0x141d18740  bsgraphics/win32/BSGraphicsRenderer.cpp:2057
 namespace ns_BSGraphics_DestroyConstantBuffers {
 struct _GUID;
-struct IUnknown {
-    virtual long QueryInterface(const _GUID& iid, void** object) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
-
-struct ID3D11Buffer : IUnknown {};
 
 struct ID3D11DeviceContext;
 
@@ -18080,8 +17979,8 @@ extern "C" void* BSGraphics_pDevice;
 extern "C" void BSGraphics_RegisterD3DTexture(void* texture);
 extern "C" void* BSGraphics_CreateTexture(const void* header, bool flag);
 
-struct D3D11_TEXTURE2D_DESC { char data[0x40]; };
-struct TextureHeader { char data[0x40]; };
+struct D3D11_TEXTURE2D_DESC;
+struct TextureHeader;
 
 struct Desc20 {
     uint32_t Format;
@@ -20037,7 +19936,6 @@ void BSGraphics_RenderZPrePass(RendererShadowState *rshadowState, ZPrePassDrawDa
 
 // @f4 0x141d1bb00  bsgraphics/win32/BSGraphicsRenderer.cpp:10194
 namespace ns_BSGraphics_RenderAlphaTestZPrePass {
-struct ID3D11Resource {};
 struct ID3D11Buffer : ID3D11Resource {};
 struct ID3D11InputLayout;
 struct ID3D11RasterizerState;

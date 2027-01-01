@@ -141,13 +141,6 @@ public:
 class BSGeometry;
 extern "C" void BSGeometry_SetVertexDesc(BSGeometry*, uint64_t);
 
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
-
 class BSGeometry : public NiAVObject {
 public:
     uint64_t GetVertexDesc() const;

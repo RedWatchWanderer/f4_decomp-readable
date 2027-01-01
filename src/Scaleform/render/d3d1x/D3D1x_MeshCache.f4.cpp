@@ -75,12 +75,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -95,9 +93,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -273,24 +268,13 @@ namespace Scaleform { namespace Render {
 struct MeshStagingNode : public ListNode<MeshStagingNode>
 {
 };
-class MeshBase : public RefCountBase<MeshBase, StatRender_MeshCacheMgmt_Mem>, public MeshStagingNode
-{
-};
-class Mesh : public MeshBase
-{
-};
 class CacheBase
 {
 public:
     virtual ~CacheBase() ;
 };
-class RQCacheInterface
-{
-};
+class RQCacheInterface;
 class MeshCache;
-class RenderQueueItem
-{
-};
 }}
 namespace Scaleform { namespace Render {
 struct MeshCacheParams

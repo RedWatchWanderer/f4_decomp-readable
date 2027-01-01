@@ -1162,11 +1162,7 @@ namespace BSConnectPoint
         bool bRec;
     };
 
-    class Children
-    {
-    public:
-        char unk00;
-    };
+    class Children;
 
     bool Connect(const ConnectData& arData);
     bool ConnectToParent(const ConnectData& arData, const Children& arChildren);
@@ -1696,17 +1692,6 @@ class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
 class NiCullingProcess;
-
-
-// src: PDB 1.10.155
-class NiTimeController : public NiObject
-{
-};
-
-// src: PDB 1.10.155
-class NiCollisionObject : public NiObject
-{
-};
 
 
 // src: PDB 1.10.155

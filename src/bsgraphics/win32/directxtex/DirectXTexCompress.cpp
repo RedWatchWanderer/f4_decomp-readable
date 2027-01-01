@@ -36,14 +36,7 @@ struct Image
 };
 
 
-struct ScratchImage
-{
-    size_t      _nimages;
-    size_t      _size;
-    TexMetadata _metadata;
-    Image*      _image;
-    uint8_t*    _memory;
-};
+struct ScratchImage;
 
 bool        DirectX_IsTypeless(DXGI_FORMAT fmt);                              // IsTypeless
 void        DirectX_ScratchImage_Release(ScratchImage* images);                         // ScratchImage::Release
@@ -280,14 +273,7 @@ struct Image
 };
 
 
-struct ScratchImage
-{
-    size_t      _nimages;
-    size_t      _size;
-    TexMetadata _metadata;
-    Image*      _image;
-    uint8_t*    _memory;
-};
+struct ScratchImage;
 
 bool        DirectX_IsTypeless(DXGI_FORMAT fmt);                              // IsTypeless
 DXGI_FORMAT DirectX_DefaultDecompress(DXGI_FORMAT fmt);                              // _DefaultDecompress

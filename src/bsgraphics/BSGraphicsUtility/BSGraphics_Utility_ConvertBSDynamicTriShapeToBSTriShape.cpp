@@ -477,12 +477,7 @@ namespace BSGraphics
         uint64_t unk018;
     };
 
-    // src: PDB 1.10.155 (base, the size, 0x28)
-    class DynamicTriShape : public TriShape
-    {
-    public:
-        uint64_t pSegmentDrawData;
-    };
+    class DynamicTriShape;
 
     // src: PDB 1.10.155 (the members, the size, 0x38)
     class TriShapeDataAccess
@@ -501,30 +496,7 @@ namespace BSGraphics
         unsigned short* pIndices;              // 30
     };
 
-    // src: PDB 1.10.155 (the size, 0x50)
-    class VertexBuffer
-    {
-    public:
-        uint64_t pBuffer;
-
-        uint64_t pData;
-
-        uint64_t pNext;
-
-        uint64_t pShaderResource;
-
-        uint64_t pUnorderedAccess;
-
-        uint64_t pRequestEventToWait;
-
-        uint64_t unk030;
-
-        uint64_t unk038;
-
-        uint64_t unk040;
-
-        uint64_t unk048;
-    };
+    class VertexBuffer;
 
     // src: PDB 1.10.155 (the members the code uses; the size, 0x25d0)
     class Renderer
