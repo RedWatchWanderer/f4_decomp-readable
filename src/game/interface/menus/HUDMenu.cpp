@@ -177,6 +177,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorR_uValue_str;
@@ -186,9 +187,7 @@ extern uint8_t iHUDColorB_uValue_str;
 // HUDMenuUtils_GetPlayerSetColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetPlayerSetColor() {
     Float3 result;
-    result.x = iHUDColorR_uValue_str * 0.003921569f;
-    result.y = iHUDColorG_uValue_str * 0.003921569f;
-    result.z = iHUDColorB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorR_uValue_str, iHUDColorG_uValue_str, iHUDColorB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetPlayerSetColor
@@ -289,6 +288,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorWarningR_uValue_str;
@@ -298,9 +298,7 @@ extern uint8_t iHUDColorWarningB_uValue_str;
 // HUDMenuUtils_GetHUDWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDWarningColor() {
     Float3 result;
-    result.x = iHUDColorWarningR_uValue_str * 0.003921569f;
-    result.y = iHUDColorWarningG_uValue_str * 0.003921569f;
-    result.z = iHUDColorWarningB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorWarningR_uValue_str, iHUDColorWarningG_uValue_str, iHUDColorWarningB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDWarningColor
@@ -311,6 +309,7 @@ struct Float3 {
     float x;
     float y;
     float z;
+    void ExtractRGB(unsigned char aucRed, unsigned char aucGreen, unsigned char aucBlue) { x = aucRed * 0.003921569f; y = aucGreen * 0.003921569f; z = aucBlue * 0.003921569f; }
 };
 
 extern uint8_t iHUDColorAltWarningR_uValue_str;
@@ -320,9 +319,7 @@ extern uint8_t iHUDColorAltWarningB_uValue_str;
 // HUDMenuUtils_GetHUDAltWarningColor: scales three byte globals into a three-float vector.
 Float3 HUDMenuUtils_GetHUDAltWarningColor() {
     Float3 result;
-    result.x = iHUDColorAltWarningR_uValue_str * 0.003921569f;
-    result.y = iHUDColorAltWarningG_uValue_str * 0.003921569f;
-    result.z = iHUDColorAltWarningB_uValue_str * 0.003921569f;
+    result.ExtractRGB(iHUDColorAltWarningR_uValue_str, iHUDColorAltWarningG_uValue_str, iHUDColorAltWarningB_uValue_str);
     return result;
 }
 }   // namespace ns_HUDMenuUtils_GetHUDAltWarningColor

@@ -4723,6 +4723,16 @@ void CodecParameters::load(const float* const data)
 
 // @f4 0x1415e9390  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity {
+inline unsigned int hkNextPowerOf2(unsigned int n)
+{
+    --n;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    return n + 1;
+}
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* array, uint32_t growBy, uint32_t frontCount, uint32_t newCapacity);
@@ -4739,13 +4749,7 @@ void hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity(hkArray_uns
     if (shrinkExact != 0) {
         newCapacity = numFreeElemsLeft + array->m_size;
     } else {
-        uint32_t needed = numFreeElemsLeft - 1 + array->m_size;
-        needed |= needed >> 16;
-        needed |= needed >> 8;
-        needed |= needed >> 4;
-        needed |= needed >> 2;
-        needed |= needed >> 1;
-        newCapacity = needed + 1;
+        newCapacity = hkNextPowerOf2(numFreeElemsLeft + array->m_size);
     }
 
     if ((int32_t)newCapacity < (int32_t)(array->m_capacityAndFlags & 0x3fffffff)) {
@@ -4982,6 +4986,16 @@ void hkArray_optimizeCapacity_Primitive(hkArray_hkcdStaticMeshTreeBase_Primitive
 
 // @f4 0x1415e9630  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_optimizeCapacity_Connectivity {
+inline unsigned int hkNextPowerOf2(unsigned int n)
+{
+    --n;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    return n + 1;
+}
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* owner, uint32_t itemSize, uint32_t unused, uint32_t newCapacity);
@@ -5002,13 +5016,7 @@ void hkArray_optimizeCapacity_Connectivity(hkArray_hkcdStaticMeshTreeBase_Connec
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + table->m_size;
-        v |= v >> 16;
-        v |= v >> 8;
-        v |= v >> 4;
-        v |= v >> 2;
-        v |= v >> 1;
-        newCapacity = v + 1;
+        newCapacity = hkNextPowerOf2(numFreeElemsLeft + table->m_size);
     }
 
     if ((int32_t)newCapacity < (int32_t)(table->m_capacityAndFlags & 0x3fffffff))
@@ -5020,6 +5028,16 @@ void hkArray_optimizeCapacity_Connectivity(hkArray_hkcdStaticMeshTreeBase_Connec
 
 // @f4 0x1415e96a0  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_optimizeCapacity_hknpCompressedMeshShapeTreeDataRun {
+inline unsigned int hkNextPowerOf2(unsigned int n)
+{
+    --n;
+    n |= n >> 16;
+    n |= n >> 8;
+    n |= n >> 4;
+    n |= n >> 2;
+    n |= n >> 1;
+    return n + 1;
+}
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reduce(void* lock, void* array, uint32_t itemSize, uint32_t unused, uint32_t minCount);
@@ -5040,13 +5058,7 @@ void hkArray_optimizeCapacity_hknpCompressedMeshShapeTreeDataRun(hkArray_hknpCom
     }
     else
     {
-        uint32_t v = numFreeElemsLeft - 1 + array->m_size;
-        v |= v >> 16;
-        v |= v >> 8;
-        v |= v >> 4;
-        v |= v >> 2;
-        v |= v >> 1;
-        required = v + 1;
+        required = hkNextPowerOf2(numFreeElemsLeft + array->m_size);
     }
 
     uint32_t capacity = array->m_capacityAndFlags & 0x3fffffff;
