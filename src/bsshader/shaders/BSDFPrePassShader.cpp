@@ -668,6 +668,8 @@ struct RenderPassState {
     unsigned int blendMode;
     unsigned int blendOptions;
     unsigned int writeMode;
+    void AlphaBlendStateSetMode(unsigned int aeMode) { if (blendMode != aeMode) { dirty |= 0x10; blendMode = aeMode; } }
+    void RasterStateSetCullMode(unsigned int aeMode) { if (cullMode != aeMode) { dirty |= 0x8; cullMode = aeMode; } }
 };
 
 struct RenderPassContext {
@@ -728,17 +730,11 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
 {
     if ((apCurrentPass->pShaderProperty->ulFlags & 0x2000000000000ull) > 0) {
         RenderPassState& state = CurrentPassState();
-        if (state.blendMode != 0) {
-            state.dirty |= 16;
-            state.blendMode = 0;
-        }
+        state.AlphaBlendStateSetMode(0);
     }
     {
         RenderPassState& state = CurrentPassState();
-        if (state.blendMode != 0) {
-            state.dirty |= 16;
-            state.blendMode = 0;
-        }
+        state.AlphaBlendStateSetMode(0);
     }
     if (apCurrentPass->eAccumulationHint == 10) {
         RenderPassState& state = CurrentPassState();
@@ -750,10 +746,7 @@ void BSDFPrePassShader::RestoreGeometry(BSRenderPass* apCurrentPass)
     }
     if ((apCurrentPass->pShaderProperty->ulFlags & 0x1000000000ull) > 0) {
         RenderPassState& state = CurrentPassState();
-        if (state.cullMode != 1) {
-            state.dirty |= 8;
-            state.cullMode = 1;
-        }
+        state.RasterStateSetCullMode(1);
     }
     if (apCurrentPass->pInstanceGroupPass && (uiCurrentTechniqueID & 0x20)) {
         BSGraphics_gRenderer.VSSetStructuredBufferSR(6, 0);

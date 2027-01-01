@@ -129,16 +129,18 @@ using BSGraphics::ConstantGroup;
 struct RendererState {
     unsigned dirty;
     char shaderState[0xa4];
-    unsigned alphaBlendWrite;
+    unsigned depthMode;
     unsigned stencilMode;
     unsigned stencilPad;
     unsigned stencilRef;
     unsigned rasterPad;
-    unsigned depthBias;
+    unsigned cullMode;
     char resourceState[0x630 - 0xc0];
     void *vertexConstants;
     void *otherBuffers[2];
     void *pixelConstants;
+    void DepthStencilStateSetDepthMode(unsigned int aeMode) { if (depthMode != aeMode) { dirty |= 0x4; depthMode = aeMode; } }
+    void RasterStateSetCullMode(unsigned int aeMode) { if (cullMode != aeMode) { dirty |= 0x8; cullMode = aeMode; } }
 };
 namespace BSGraphics {
 class Context {
@@ -345,10 +347,7 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
 
     if (pprop->GetFlag(36)) {
         RendererState &state = GetRendererShadowState();
-        if (state.depthBias != 0) {
-            state.dirty |= 8;
-            state.depthBias = 0;
-        }
+        state.RasterStateSetCullMode(0);
     }
 
     GeometrySetupConstantEyePosition(pPerGeometryVS, d3dInvWorld, space);
@@ -366,17 +365,11 @@ void BSLightingShader::SetupGeometry(BSRenderPass *apCurrentPass) {
     }
     if (!pprop->GetFlag(32)) {
         RendererState &state = GetRendererShadowState();
-        if (state.alphaBlendWrite != 1) {
-            state.dirty |= 4;
-            state.alphaBlendWrite = 1;
-        }
+        state.DepthStencilStateSetDepthMode(1);
     }
     if (!pprop->GetFlag(31)) {
         RendererState &state = GetRendererShadowState();
-        if (state.alphaBlendWrite != 0) {
-            state.dirty |= 4;
-            state.alphaBlendWrite = 0;
-        }
+        state.DepthStencilStateSetDepthMode(0);
     }
 
     BSGraphics::CheckCurrentThread();
