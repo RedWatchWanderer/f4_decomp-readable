@@ -43454,7 +43454,7 @@
 },
 {
 "address":"0x1408150e0",
-"symbol":"?FindDwordKeyAt0Stride4InlineOrHeapFromIndex@@YAIPEBI0I@Z",
+"symbol":"?FindDwordKeyAt0Stride4InlineOrHeapFromIndex@@YAIPEBI0IAEBU?$ArrayEqualFunctor@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@V1@@@@Z",
 "size":84
 },
 {
@@ -63560,7 +63560,7 @@
 },
 {
 "address":"0x1407c2200",
-"symbol":"?GetTreeBlockForPoint@BGSTerrainManager@@QEAAPEAXXZ",
+"symbol":"?GetTreeBlockForPoint@BGSTerrainManager@@QEAAPEAXAEBVNiPoint3@@@Z",
 "size":16
 },
 {

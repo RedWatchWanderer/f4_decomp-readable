@@ -17485,7 +17485,8 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32 {
 };
 
 // src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
+bool SegmentedPointerArray_Contains(BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor)
 {
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);

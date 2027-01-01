@@ -34087,7 +34087,7 @@
 },
 {
 "address":"0x140c38fa0",
-"symbol":"?SegmentedPointerArray_Contains@@YA_NPEAUSegmentedPointerArray@@PEBQEAX@Z",
+"symbol":"?SegmentedPointerArray_Contains@@YA_NPEAUSegmentedPointerArray@@PEBQEAXAEBU?$ArrayEqualFunctor@PEAVBGSQuestObjective@@PEAV1@@@@Z",
 "size":194
 },
 {
@@ -250704,7 +250704,7 @@
 },
 {
 "address":"0x1413bec80",
-"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TESQuest_TypeMatches@@YA_NPEAX@Z",
+"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TESQuest_TypeMatches@@YA_NPEAXAEAVIVirtualMachine@BSScript@@@Z",
 "size":93
 },
 {
@@ -260151,7 +260151,7 @@
 },
 {
 "address":"0x1413d3530",
-"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TypeMatches_GameScript@@YA_NPEAX@Z",
+"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TypeMatches_GameScript@@YA_NPEAXAEAVIVirtualMachine@BSScript@@@Z",
 "size":93
 },
 {
@@ -268834,7 +268834,7 @@
 },
 {
 "address":"0x1413e6b50",
-"symbol":"?CheckSlot@ns_BSScript_TypeTraits_ScrollItem_TypeMatches@@YA_NPEAX@Z",
+"symbol":"?CheckSlot@ns_BSScript_TypeTraits_ScrollItem_TypeMatches@@YA_NPEAXAEAVIVirtualMachine@BSScript@@@Z",
 "size":93
 },
 {
@@ -273968,7 +273968,7 @@
 },
 {
 "address":"0x1413e9d10",
-"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TESEffectShader_TypeMatches@@YA_NPEAX@Z",
+"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TESEffectShader_TypeMatches@@YA_NPEAXAEAVIVirtualMachine@BSScript@@@Z",
 "size":93
 },
 {
@@ -295191,7 +295191,7 @@
 },
 {
 "address":"0x1413fb4d0",
-"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TESObjectMISC_TypeMatches@@YA_NPEAX@Z",
+"symbol":"?CheckSlot@ns_BSScript_TypeTraits_TESObjectMISC_TypeMatches@@YA_NPEAXAEAVIVirtualMachine@BSScript@@@Z",
 "size":93
 },
 {

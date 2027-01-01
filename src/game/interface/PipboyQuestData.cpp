@@ -1691,7 +1691,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value)
+bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<BGSQuestObjective*,BGSQuestObjective*>& arFunctor)
 {
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);

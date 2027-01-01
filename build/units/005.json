@@ -25380,7 +25380,7 @@
 },
 {
 "address":"0x140ed3ec0",
-"symbol":"?Remove@KeyFlagPairArray@ns_RemoveFirstEqual_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor@@QEAA_NAEBUBSTTuple_NiPointer_NiLight_bool@2@@Z",
+"symbol":"?Remove@KeyFlagPairArray@ns_RemoveFirstEqual_BSTTuple_NiPointer_NiLight_bool_ArrayEqualFunctor@@QEAA_NAEBUBSTTuple_NiPointer_NiLight_bool@2@AEBU?$ArrayEqualFunctor@U?$BSTTuple@V?$NiPointer@VNiLight@@@@_N@@U1@@@@Z",
 "size":113
 },
 {
@@ -65259,7 +65259,7 @@
 },
 {
 "address":"0x1409eeb40",
-"symbol":"?SegmentedPointerArray_IndexOf@ns_Find_BSConnectPoint@@YAHPEAUBSTObjectArena@1@PEBQEAX@Z",
+"symbol":"?SegmentedPointerArray_IndexOf@ns_Find_BSConnectPoint@@YAHPEAUBSTObjectArena@1@PEBQEAXAEBU?$ArrayEqualFunctor@PEBVChildOrigin@BSConnectPoint@@PEBV12@@@@Z",
 "size":202
 },
 {

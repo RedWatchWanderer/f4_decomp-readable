@@ -327,10 +327,10 @@ struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
     BGSTerrainNode* pRootNode;
-    void* GetTreeBlockForPoint();
+    void* GetTreeBlockForPoint(const NiPoint3& aPoint);
 };
 
-void* BGSTerrainManager::GetTreeBlockForPoint()
+void* BGSTerrainManager::GetTreeBlockForPoint(const NiPoint3& aPoint)
 {
     void* field = pRootNode;
     if (field)

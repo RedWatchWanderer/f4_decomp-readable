@@ -3635,7 +3635,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = array->Begin();

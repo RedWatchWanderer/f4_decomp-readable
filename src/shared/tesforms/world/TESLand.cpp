@@ -791,7 +791,7 @@ struct TESObjectLAND
 {
     char pad000[0x28];
     unsigned int Data;  // 0x28
-    void AssignTexture(void* aCoord);
+    void AssignTexture(void* aCoord, TESLandTexture* apTexture);
 };
 
 // The record buffer.  src: reasoned name
@@ -802,7 +802,7 @@ struct Record
 
 // Reads the record and marks the object as updated.
 // src: reasoned name
-void TESObjectLAND::AssignTexture(void* aCoord)
+void TESObjectLAND::AssignTexture(void* aCoord, TESLandTexture* apTexture)
 {
     Record coordData;
     if (TESObjectLAND_GetCoordData(this, &coordData, aCoord, 8))

@@ -822,14 +822,14 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGS
 namespace ns_RemoveFirstEqual_BGSBaseAlias {
 // A BSTArray of 8-byte elements on the heap allocator.
 struct BSTPointerArray {
-    bool Remove(void* const& item);
+    bool Remove(void* const& item, const ArrayEqualFunctor<BGSBaseAlias*,BGSBaseAlias*>& arFunctor);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
 // src: reasoned name (BSTArray remove of the first element equal to item)
-bool BSTPointerArray::Remove(void* const& arValue)
+bool BSTPointerArray::Remove(void* const& arValue, const ArrayEqualFunctor<BGSBaseAlias*,BGSBaseAlias*>& arFunctor)
 {
     uint32_t index = 0xffffffff;
     for (int i = 0; (uint32_t)i < base.size && index == 0xffffffff; ++i) {

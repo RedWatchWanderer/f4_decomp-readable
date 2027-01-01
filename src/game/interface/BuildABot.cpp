@@ -103,6 +103,8 @@
 #include "layout/BuildABot_ModTreeNode.h"
 #include "layout/EquippedItem.h"
 
+namespace BSConnectPoint { class ChildOrigin; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BGSMod { namespace Attachment { class Mod; } }
 
@@ -5732,7 +5734,8 @@ struct BSTObjectArena {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue)
+int SegmentedPointerArray_IndexOf(BSTObjectArena* arObjectArena, void* const* arValue,
+    const ArrayEqualFunctor<BSConnectPoint::ChildOrigin const*,BSConnectPoint::ChildOrigin const*>& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();

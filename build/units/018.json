@@ -144034,7 +144034,7 @@
 },
 {
 "address":"0x14039d6c0",
-"symbol":"?AssignTexture@TESObjectLAND@ns_TESObjectLAND_AssignTexture@@QEAAXPEAX@Z",
+"symbol":"?AssignTexture@TESObjectLAND@ns_TESObjectLAND_AssignTexture@@QEAAXPEAXPEAVTESLandTexture@@@Z",
 "size":42
 },
 {
@@ -167528,7 +167528,7 @@
 },
 {
 "address":"0x140422600",
-"symbol":"?SegmentedPointerArray_Contains@ns_IsInObjectArena_NiPointer@@YA_NPEAUBSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32@1@PEBQEAX@Z",
+"symbol":"?SegmentedPointerArray_Contains@ns_IsInObjectArena_NiPointer@@YA_NPEAUBSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32@1@PEBQEAXAEBU?$ArrayEqualFunctor@V?$NiPointer@VNiAVObject@@@@V1@@@@Z",
 "size":194
 },
 {

@@ -1401,10 +1401,12 @@ public:
     }
 
     void BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove(uint32_t index, uint32_t count);   // RemoveAt
-    bool Remove(const BSTTuple_NiPointer_NiLight_bool& item);
+    bool Remove(const BSTTuple_NiPointer_NiLight_bool& item,
+    const ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>,bool>,BSTTuple<NiPointer<NiLight>,bool> >& arFunctor);
 };
 
-bool KeyFlagPairArray::Remove(const BSTTuple_NiPointer_NiLight_bool& arValue)
+bool KeyFlagPairArray::Remove(const BSTTuple_NiPointer_NiLight_bool& arValue,
+    const ArrayEqualFunctor<BSTTuple<NiPointer<NiLight>,bool>,BSTTuple<NiPointer<NiLight>,bool> >& arFunctor)
 {
     uint32_t index = GetItemIndex(arValue);
     if (index != (uint32_t)-1)

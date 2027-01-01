@@ -15469,7 +15469,7 @@
 },
 {
 "address":"0x142562be0",
-"symbol":"?FindDwordKeyAt0Stride4InlineOrHeapFromIndex@@YAIPEBI0I@Z",
+"symbol":"?FindDwordKeyAt0Stride4InlineOrHeapFromIndex@@YAIPEBI0IAEBU?$ArrayEqualFunctor@II@@@Z",
 "size":84
 },
 {
@@ -153257,7 +153257,7 @@
 },
 {
 "address":"0x14274ff00",
-"symbol":"?SegmentedDwordArray_IndexOf@ns_Find_ArrayEqualFunctor_BSTObjectArenaScrapAlloc_32_BSTObjectArena@@YAHPEAUBSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32@1@PEBI@Z",
+"symbol":"?SegmentedDwordArray_IndexOf@ns_Find_ArrayEqualFunctor_BSTObjectArenaScrapAlloc_32_BSTObjectArena@@YAHPEAUBSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32@1@PEBIAEBU?$ArrayEqualFunctor@II@@@Z",
 "size":201
 },
 {

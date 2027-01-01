@@ -8054,7 +8054,8 @@ struct BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32 {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue)
+int SegmentedDwordArray_IndexOf(BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32* arObjectArena, const uint32_t* arValue,
+    const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = arObjectArena->Begin();

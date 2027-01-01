@@ -79,6 +79,8 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/hknpBodyId.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140fa9b50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Explosion_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -4397,7 +4399,8 @@ unsigned Find<ExplosionHandle, ExplosionEqual, BSTArrayHeapAllocator, Explosion*
 
 // @f4 0x140fb3f60  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+    const ArrayEqualFunctor<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5> > >& arFunctor) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {

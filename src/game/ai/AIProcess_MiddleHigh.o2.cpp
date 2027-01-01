@@ -51,6 +51,8 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140e8af70  bscore/bstarrayalg.h:315
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
 // src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
@@ -94,7 +96,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value)
+bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<SubgraphIdentifier,SubgraphIdentifier>& arFunctor)
 {
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);

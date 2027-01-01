@@ -18940,7 +18940,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<BSClothExtraData*,BSClothExtraData*>& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -18963,7 +18964,8 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
 
 // @f4 0x140e88ec0  bscore/bstarrayalg.h:197
 // src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
-uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
+uint32_t FindDwordKeyAt0Stride10FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start,
+    const ArrayEqualFunctor<CommandedActorData,CommandedActorData>& arFunctor) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {

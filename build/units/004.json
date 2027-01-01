@@ -291953,7 +291953,7 @@
 },
 {
 "address":"0x140fb3f60",
-"symbol":"?FindDwordKeyAt0Stride4FromIndex@@YAIPEBVBSTArrayHeapAllocator@@PEBII@Z",
+"symbol":"?FindDwordKeyAt0Stride4FromIndex@@YAIPEBVBSTArrayHeapAllocator@@PEBIIAEBU?$ArrayEqualFunctor@V?$BSPointerHandle@VExplosion@@V?$BSUntypedPointerHandle@$0BF@$04@@@@V1@@@@Z",
 "size":70
 },
 {

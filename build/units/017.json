@@ -86268,7 +86268,7 @@
 },
 {
 "address":"0x14076e270",
-"symbol":"?SegmentedPointerArray_IndexOf@@YAHPEAUSegmentedPointerArray@@PEBQEAX@Z",
+"symbol":"?SegmentedPointerArray_IndexOf@@YAHPEAUSegmentedPointerArray@@PEBQEAXAEBU?$ArrayEqualFunctor@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@V1@@@@Z",
 "size":202
 },
 {
@@ -158900,7 +158900,7 @@
 },
 {
 "address":"0x14056b450",
-"symbol":"?Remove@BSTPointerArray@ns_RemoveFirstEqual_BGSBaseAlias@@QEAA_NAEBQEAX@Z",
+"symbol":"?Remove@BSTPointerArray@ns_RemoveFirstEqual_BGSBaseAlias@@QEAA_NAEBQEAXAEBU?$ArrayEqualFunctor@PEAVBGSBaseAlias@@PEAV1@@@@Z",
 "size":160
 },
 {
@@ -202445,7 +202445,7 @@
 },
 {
 "address":"0x1405e6e60",
-"symbol":"?FindDwordKeyAt0Stride4InlineOrHeapFromIndex@@YAIPEBI0I@Z",
+"symbol":"?FindDwordKeyAt0Stride4InlineOrHeapFromIndex@@YAIPEBI0IAEBU?$ArrayEqualFunctor@V?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@V1@@@@Z",
 "size":84
 },
 {
