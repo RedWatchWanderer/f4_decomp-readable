@@ -1247,7 +1247,7 @@ extern "C" void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* self)
     } else {
         self->m_pkTail = nullptr;
     }
-    void* element = reinterpret_cast<void*>(pkNode->m_element);
+    DebugTextData* element = reinterpret_cast<DebugTextData*>(pkNode->m_element);
     pkNode->m_element = 0;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

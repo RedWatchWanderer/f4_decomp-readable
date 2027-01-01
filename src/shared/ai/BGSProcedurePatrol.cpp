@@ -2069,12 +2069,12 @@ struct BSTArray_BSPathingLocation_BSScrapArrayAllocator
 void BSTArray_ConstructItems_BSPathingLocation_BSScrapArrayAllocator(BSTArray_BSPathingLocation_BSScrapArrayAllocator* owner, uint32_t aiStartIndex, uint32_t aiCount, void* aP0)
 {
     uint64_t wideIndex = aiStartIndex;
-    Item* ploc = (Item*)((uint8_t*)owner->pBuffer + (wideIndex * 3) * 16);
+    BSPathingLocation* ploc = (BSPathingLocation*)((uint8_t*)owner->pBuffer + (wideIndex * 3) * 16);
     for (uint32_t i = 0; i < aiCount; ++i)
     {
         if (ploc)
             BSPathingLocation_ctor_2(ploc, aP0);
-        ploc = (Item*)((uint8_t*)ploc + 0x30);
+        ploc = (BSPathingLocation*)((uint8_t*)ploc + 0x30);
     }
 }
 }   // namespace ns_BSTArray_ConstructItems_BSPathingLocation_BSScrapArrayAllocator

@@ -777,7 +777,7 @@ struct NiTriShapeData
 
 void NiTriShapeData::Replace(uint32_t auiTriangles, void* pusTriList)
 {
-    void* ptrilist = (void*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
+    unsigned short* ptrilist = (unsigned short*)_InterlockedExchange64((int64_t*)&m_pusTriList, (int64_t)pusTriList);
     if (pusTriList != ptrilist && ptrilist != NULL)
         NiFree(ptrilist);
     m_usTriangles = auiTriangles;

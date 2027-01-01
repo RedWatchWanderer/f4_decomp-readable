@@ -1769,9 +1769,9 @@ struct Object
 // src: reasoned name — reads the value from the looked-up object, or zero.
 float CombatInventory_CalculateCurrentMaximumRange(void* self, int32_t aeCategory)
 {
-    Object* pitem = (Object*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
+    CombatInventoryItem* pitem = (CombatInventoryItem*)CombatInventory_FindCurrentMaximumRangeItem(self, aeCategory);
     if (pitem)
-        return ((CombatInventoryItem *)pitem)->GetMaxRange();
+        return pitem->GetMaxRange();
 
     return 0.0f;
 }

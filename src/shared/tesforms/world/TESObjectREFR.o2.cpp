@@ -3936,7 +3936,7 @@ extern "C" int TESObjectREFR_lambda_d3abe230_operator_call(void* self, void* obj
 {
     BSGeometry* ptri = ((NiAVObject *)obj)->IsGeometry();
     if (ptri != nullptr) {
-        BSGeometrySegmentData* pseg = (ptri)->GetSegmentData();
+        BSGeometrySegmentData* pseg = ptri->GetSegmentData();
         if (pseg != nullptr) {
             BSGeometrySegmentData_EnableAllSegments(pseg);
         }

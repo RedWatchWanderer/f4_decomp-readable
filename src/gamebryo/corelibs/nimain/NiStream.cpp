@@ -4934,7 +4934,7 @@ struct Node_141bbe540 {
 extern "C" bool NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_GetAt(Cls_141bbe540* self, void* key, uint16_t* val)
 {
     uint32_t uiIndex = reinterpret_cast<uint32_t(*)(Cls_141bbe540*)>(self->vtable[1])(self);
-    Node_141bbe540* pkItem = static_cast<Node_141bbe540*>(self->m_ppkHashTable[uiIndex]);
+    NiTMapItem<char *,unsigned short>* pkItem = static_cast<NiTMapItem<char *,unsigned short> *>(self->m_ppkHashTable[uiIndex]);
     if (pkItem != nullptr) {
         do {
             bool match = reinterpret_cast<bool(*)(Cls_141bbe540*, void*, void*)>(self->vtable[2])(self, key, pkItem->m_key);

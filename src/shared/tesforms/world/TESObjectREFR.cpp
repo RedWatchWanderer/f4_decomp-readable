@@ -1607,7 +1607,7 @@ struct Info { uint8_t unk00[0x51]; bool bVoiceDone; };
 struct TESObjectREFR { uint8_t unk00[0x100]; ExtraDataList* spExtraList; };
 bool TESObjectREFR_IsTalking(const TESObjectREFR* self)
 {
-    Info* psayextra = (Info*)GetSayToTopicInfoExtraData(self->spExtraList);
+    ExtraSayToTopicInfo* psayextra = (ExtraSayToTopicInfo*)GetSayToTopicInfoExtraData(self->spExtraList);
     bool bdone = false;
     if (psayextra) bdone = !psayextra->bVoiceDone;
     return bdone;

@@ -8185,7 +8185,7 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateTextureFromFile(char const* apF
             ((::ID3D11ShaderResourceView *)pview)->GetResource((ID3D11Resource **)&presource);
             manager = (void**)BSGraphics_pDevice;
             ((::ID3D11Device *)manager)->CreateUnorderedAccessView(presource, nullptr, (::ID3D11UnorderedAccessView **)((char*)pbsgtex + 0x10));
-            (presource)->Release();
+            presource->Release();
         }
     }
     return pbsgtex;

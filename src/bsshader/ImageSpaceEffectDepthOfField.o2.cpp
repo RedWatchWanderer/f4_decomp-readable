@@ -330,7 +330,7 @@ extern "C" void ImageSpaceTexture_SetTextureDepthBuffer(void*, int);
 void ImageSpaceEffectDepthOfField_BorrowTextures(ImageSpaceEffectDepthOfField* param)
 {
     ImageSpaceEffectDepthOfField* value = param;
-    ImageSpaceEffectDepthOfField* tex1 = (ImageSpaceEffectDepthOfField*)((uint8_t*)value + 0xf0);
+    ImageSpaceTexture* tex1 = (ImageSpaceTexture*)((uint8_t*)value + 0xf0);
     ImageSpaceTexture_SetTextureRenderTarget(tex1, 0x46);
     uint16_t index1 = 2;
     uint16_t next1 = (uint16_t)(index1 + 1);
@@ -359,7 +359,7 @@ void ImageSpaceEffectDepthOfField_BorrowTextures(ImageSpaceEffectDepthOfField* p
         }
     }
     (&value->m48->m10)[0] = tex1;
-    ImageSpaceEffectDepthOfField* tex2 = (ImageSpaceEffectDepthOfField*)((uint8_t*)value + 0x118);
+    ImageSpaceTexture* tex2 = (ImageSpaceTexture*)((uint8_t*)value + 0x118);
     ImageSpaceTexture_SetTextureRenderTarget(tex2, 0x44);
     uint16_t index2 = 4;
     if (next1 >= value->m52)
@@ -427,7 +427,7 @@ void ImageSpaceEffectDepthOfField_BorrowTextures(ImageSpaceEffectDepthOfField* p
         }
         (&value->m48->m28)[0] = 0;
     }
-    ImageSpaceEffectDepthOfField* tex4 = (ImageSpaceEffectDepthOfField*)((uint8_t*)value + 0x140);
+    ImageSpaceTexture* tex4 = (ImageSpaceTexture*)((uint8_t*)value + 0x140);
     ImageSpaceTexture_SetTextureDepthBuffer(tex4, 1);
     if (index2 >= value->m52)
     {
