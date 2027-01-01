@@ -277,48 +277,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
-// Havok's stack-like allocator for short-lived blocks.  src: modding community (Buffout 4 PDB)
-class hkLifoAllocator : public hkMemoryAllocator {
-protected:
-    // src: PC_PDB_2019 (bound name)
-    void* allocateFromNewSlab(int nbytes);
-    // src: PC_PDB_2019 (bound name)
-    void slowBlockFree(void* p, int nbytes);
-public:
-
-    // Takes the next block of the current slab when it fits.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void* fastBlockAlloc(int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        void* ret = m_cur;
-        void* nextPtr = static_cast<char*>(ret) + numBytes;
-        if (numBytes <= m_slabSize && nextPtr <= m_end) {
-            m_cur = nextPtr;
-            return ret;
-        }
-        return allocateFromNewSlab(numBytes);
-    }
-    // Gives back the top block of the current slab by moving the top back.  src: modding community (Havok headers)
-    HK_FORCE_INLINE void fastBlockFree(void* p, int numBytesIn)
-    {
-        const int numBytes = (numBytesIn + 15) & ~15;
-        if (numBytesIn <= m_slabSize && static_cast<char*>(p) + numBytes == m_cur && m_firstNonLifoEnd != p) {
-            m_cur = p;
-        } else {
-            slowBlockFree(p, numBytes);
-        }
-    }
-
-    void* m_impl;               // +08
-    int m_slabSize;             // +10
-    void* m_cur;                // +18
-    void* m_end;                // +20
-    void* m_firstNonLifoEnd;    // +28
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // Stack blocks for n elements, in 128-byte steps.  src: modding community (Havok headers)
@@ -411,14 +369,6 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
 };
 
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    const char* m_stringAndFlag;
-};
 
 // Havok's four-float vector.  src: modding community (Buffout 4 PDB)
 class hkVector4f {

@@ -246,15 +246,6 @@ TESForm* TESForm_GetFormByNumericID(uint32_t formID);                           
 
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
 class TESFullName
 {
 public:

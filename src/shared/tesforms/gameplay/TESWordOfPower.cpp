@@ -10,11 +10,6 @@
 // @f4 0x14055a6c0  shared/tesforms/gameplay/TESWordOfPower.cpp:34
 namespace ns_TESWordOfPower_ctor {
 
-struct BGSLocalizedString
-{
-	char StringData[0x8];
-};
-
 struct TESWordOfPower
 {
 	void** pVtable;
@@ -46,11 +41,6 @@ TESWordOfPower* TESWordOfPower_ctor(TESWordOfPower* apThis)
 
 // @f4 0x14055a720  shared/tesforms/gameplay/TESWordOfPower.cpp:40
 namespace ns_TESWordOfPower_dtor {
-
-struct BGSLocalizedString
-{
-	char StringData[0x8];
-};
 
 struct TESWordOfPower
 {

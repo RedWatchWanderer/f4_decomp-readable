@@ -384,12 +384,6 @@ public:
     hkArray<hknpBodyId> bodyIds;
 };
 
-class bhkWorld {
-public:
-    void AddPhysicsSystem(hknpPhysicsSystem& system, bool activate);
-    void RemovePhysicsSystem(hknpPhysicsSystem& system);
-};
-
 class bhkPhysicsSystem : public NiObject {
 public:
     hkRefPtr<hknpPhysicsSystemData> spSystemData;

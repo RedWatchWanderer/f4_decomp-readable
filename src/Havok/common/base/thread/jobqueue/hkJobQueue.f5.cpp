@@ -331,25 +331,6 @@ struct hkJob
 	hkInt16 m_threadAffinity;
 };
 
-struct hkJobQueueHwSetup
-{
-	enum CellRules
-	{
-		PPU_CAN_TAKE_SPU_TASKS,
-		PPU_CANNOT_TAKE_SPU_TASKS
-	};
-	CellRules m_cellRules;
-	hkBool m_noSpu;
-	enum SpuSchedulePolicy
-	{
-		SEMAPHORE_WAIT_OR_SWITCH_ELF,
-		RULE_BASED_QUIT_OR_TIMEOUT
-	};
-	SpuSchedulePolicy m_spuSchedulePolicy;
-	int m_numCpuThreads;
-	hkArray< hkArray<int> > m_threadIdsSharingCaches;
-};
-
 class hkJobQueue
 {
 public:

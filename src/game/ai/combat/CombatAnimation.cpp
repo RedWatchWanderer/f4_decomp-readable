@@ -537,10 +537,7 @@ bool CombatAnimation::GetTranslation(Vector3* arTranslation)
 namespace ns_CombatAnimation_GetTranslationForDistance {
 namespace AnimationSystemUtils
 {
-    struct UtilsClipData
-    {
-        uint8_t data[16];
-    };
+    struct UtilsClipData;
 
     class BSScrapArray
     {

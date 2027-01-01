@@ -1026,11 +1026,7 @@ public:
 
 struct hkMapBase
 {
-    struct Pair
-    {
-        hkDataObject_Handle key;
-        int value;
-    };
+    struct Pair;
 
     Pair* m_elem;
     int m_numElems;

@@ -3005,16 +3005,6 @@ class ActorValueInfo;
 class TESObjectCELL;
 class BGSInventoryList;
 
-// Only the TESForm base is used here.
-class TESObject : public TESForm
-{
-};
-
-class TESBoundObject : public TESObject
-{
-};
-
-
 // src: PC_PDB_2019 (NiPoint3A: a 16-byte aligned NiPoint3)
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -3022,14 +3012,6 @@ public:
     NiPoint3A& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
 
     float w;
-};
-
-// src: PC_PDB_2019 (OBJ_REFR)
-struct __declspec(align(16)) OBJ_REFR
-{
-    NiPoint3A Angle;                     // 0x00
-    NiPoint3A Location;                  // 0x10
-    TESBoundObject* pObjectReference;    // 0x20
 };
 
 class BSSoundHandle
@@ -3397,11 +3379,7 @@ public:
     BSHandleRefObject m_handleRef;           // +0x20
 };
 
-// src: reasoned name
-class Handle {
-public:
-    uint32_t iBits;          // +0x00
-};
+class Handle;
 
 // src: shared NiPointer
 template <class T>
@@ -8360,10 +8338,7 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_413693db(PointerL
 namespace ns_InitActionI_ForEach_lambda_4ddae766 {
 struct lambda_4ddae766 { TESObjectREFR* arRef; };   // the members used here
 
-struct InitActionI {
-    InitActionI* next;
-    uint8_t unk08[8];
-};
+class InitActionI;
 
 extern "C" void InitActionI_ForEach_lambda_4ddae766(InitActionI* self, lambda_4ddae766* arFunc)
 {
@@ -9218,11 +9193,6 @@ void BGSInventoryList::BGSInventoryList_ForEach_lambda_c68653e8(void* arFunctor)
 
 // @f4 0x14041c3a0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_dbe25038 {
-struct TESBoundObject
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct BGSInventoryItem
 {
@@ -10807,10 +10777,7 @@ public:
 struct TESBoundObject;  // src: PDB 1.10.155
 
 
-// src: PDB 1.10.155
-struct GetBestLightFunctor
-{
-};
+class GetBestLightFunctor;
 
 // InventoryScoringFunctor::operator()  // src: PDB 1.10.155
 BSContainer::ForEachResult InventoryScoringFunctor_operator_call(GetBestLightFunctor* functor, const BGSInventoryItem* item);
@@ -11907,7 +11874,7 @@ public:
     uint16_t m_kChildren_m_usSize;
 };
 
-class BGSBodyPartData {};
+class BGSBodyPartData;
 
 class Actor {
 public:
@@ -12294,16 +12261,6 @@ namespace BSContainer
         Continue = 1
     };
 }
-
-class TESBoundObject
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 struct ContainerObject
 {
@@ -13039,7 +12996,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-class TESBoundObject {};
 class ExtraDataList;
 
 class BGSInventoryItem {
@@ -13366,10 +13322,6 @@ public:
     unsigned int iFormID;             // 14
     unsigned short sInGameFormFlags;  // 18
     unsigned char cFormType;          // 1a
-};
-
-class TESBoundObject : public TESForm
-{
 };
 
 // src: PC_PDB_2019 (BipedAnim)
@@ -14248,10 +14200,6 @@ namespace BSContainer
     };
 }
 
-
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019 (ContainerObject)
 struct ContainerObject
@@ -21902,11 +21850,6 @@ TESObjectREFR::HandleOutfitItemsFunctor::HandleOutfitItemsFunctor(unsigned int a
 // @f4 0x140425dd0  shared/tesforms/world/TESObjectREFR.cpp:20024
 namespace ns_InventoryScoringFunctor_ctor {
 struct InventoryScoringFunctor;
-
-struct BGSObjectInstance
-{
-	char data[0x10];
-};
 
 struct InventoryScoringFunctor
 {

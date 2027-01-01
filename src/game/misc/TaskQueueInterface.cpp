@@ -303,7 +303,7 @@ void TaskQueueInterface::ForceFlushQueues() {
 // @f4 0x140d58300  game/misc/TaskQueueInterface.cpp:342
 namespace ns_TaskQueueInterface_QueueSkyEmittanceUpdate {
 
-class NiNode : public NiAVObject {};
+class NiNode;
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {

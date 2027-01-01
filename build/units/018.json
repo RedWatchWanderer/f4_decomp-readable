@@ -165566,7 +165566,7 @@
 },
 {
 "address":"0x14041d0d0",
-"symbol":"?BSTArray_ForEach_GetBestLightFunctor@ns_BSTArray_ForEach_GetBestLightFunctor@@YA?AW4ForEachResult@BSContainer@1@PEAV?$BSTArray@VBGSInventoryItem@@VBSTArrayHeapAllocator@@@1@PEAUGetBestLightFunctor@1@@Z",
+"symbol":"?BSTArray_ForEach_GetBestLightFunctor@ns_BSTArray_ForEach_GetBestLightFunctor@@YA?AW4ForEachResult@BSContainer@1@PEAV?$BSTArray@VBGSInventoryItem@@VBSTArrayHeapAllocator@@@1@PEAVGetBestLightFunctor@1@@Z",
 "size":110
 },
 {
@@ -167108,7 +167108,7 @@
 "?InventoryScoringFunctor_operator_call@ns_BSTArray_ForEach_GetBestAmmoFunctor@@YAIPEAXPEAUEntry@1@@Z":"0x140428930",
 "?InventoryScoringFunctor_operator_call@ns_BSTArray_ForEach_GetBestArmorFunctor@@YAIPEAXPEAUEntry@1@@Z":"0x140428930",
 "?InventoryScoringFunctor_operator_call@ns_BSTArray_ForEach_GetBestLightFunctor@@YA?AW4ForEachResult@BSContainer@1@PEAUGetBestLightFunctor@1@PEBUBGSInventoryItem@1@@Z":"0x140428930",
-"?InventoryScoringFunctor_operator_call@ns_BSTArray_ForEach_GetBestLightFunctor@@YA?AW4ForEachResult@BSContainer@1@PEAUGetBestLightFunctor@1@PEBVBGSInventoryItem@@@Z":"0x140428930",
+"?InventoryScoringFunctor_operator_call@ns_BSTArray_ForEach_GetBestLightFunctor@@YA?AW4ForEachResult@BSContainer@1@PEAVGetBestLightFunctor@1@PEBVBGSInventoryItem@@@Z":"0x140428930",
 "?InventoryScoringFunctor_operator_call@ns_BSTArray_ForEach_GetBestWeaponFunctor@@YAIPEAXPEAUEntry@1@@Z":"0x140428930",
 "?InventoryScoringFunctor_operator_call@ns_TESContainer_ForEachContainerObject_lambda_7c1f6f0a@@YAIPEAXPEAUBGSInventoryItem@1@@Z":"0x140428930",
 "?InventoryScoringFunctor_operator_call@ns_TESContainer_ForEachContainerObject_lambda_7c1f6f0a@@YAIPEAXPEAUTarget@1@@Z":"0x140428930",

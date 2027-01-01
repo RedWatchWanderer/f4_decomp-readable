@@ -191,12 +191,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -218,9 +215,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -442,9 +436,7 @@ class Resource : public NewOverrideBase<Stat_Default_Mem>
 namespace Scaleform {
 namespace GFx {
 class MovieDefImpl;
-class CharacterDef : public Resource
-{
-};
+class CharacterDef;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1150,12 +1142,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1380,18 +1369,9 @@ using Render::Matrix3F;
 using Render::Matrix4F;
 }}
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
 }
 namespace Scaleform { namespace GFx {
 class ResourceId
-{
-};
-class FileTypeConstants
 {
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
@@ -1401,9 +1381,7 @@ class Resource : public NewOverrideBase<Stat_Default_Mem>
 namespace Scaleform {
 namespace GFx {
 class MovieDefImpl;
-class CharacterDef : public Resource
-{
-};
+class CharacterDef;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -1463,9 +1441,6 @@ class EntryData;
 class Entry
 {
 };
-class EntryData
-{
-};
 class Context
 {
 public:
@@ -1476,15 +1451,11 @@ namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 };
-class TreeContainer : public TreeNode
-{
-};
+class TreeContainer;
 }}
 namespace Scaleform {
 namespace GFx {
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2176,12 +2147,9 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2201,9 +2169,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -2435,18 +2400,9 @@ namespace Scaleform { namespace Render {
     };
 }}
 namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
 }
 namespace Scaleform { namespace GFx {
 class ResourceId
-{
-};
-class FileTypeConstants
 {
 };
 }}

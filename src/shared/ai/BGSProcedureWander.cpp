@@ -1795,13 +1795,6 @@ WanderProcedure* BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_c
 namespace ns_BGSProcedureWander_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureWander)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 

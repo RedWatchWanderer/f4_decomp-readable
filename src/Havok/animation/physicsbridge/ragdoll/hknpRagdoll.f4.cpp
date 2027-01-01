@@ -14,15 +14,7 @@
 
 // @f4 0x1418db4d0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:53
 namespace ns_hknpRagdollData_copyPhysicsSystemData {
-class hkMemoryAllocator
-{
-  public:
-    virtual ~hkMemoryAllocator();
-    virtual void *blockAlloc(int) = 0;
-    virtual void blockFree(void *, int) = 0;
-    virtual void *bufAlloc(int &) = 0;
-    virtual void bufFree(void *, int) = 0;
-};
+class hkMemoryAllocator;
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -652,11 +644,6 @@ public:
   hkArray<short> m_parentIndices;
   hkArray<hkaBone> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
-};
-class hkaSkeletonUtils {
-public:
-  static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
-                                 int, hkVector4f &);
 };
 struct hknpActivationBehavior {
   enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };

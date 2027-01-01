@@ -512,12 +512,7 @@ public:
 class Actor : public TESObjectREFR
 {
 public:
-    class ForEachSpellVisitor
-    {
-    public:
-        virtual ~ForEachSpellVisitor() {}
-        virtual bool operator()(SpellItem& arSpell) = 0;
-    };
+    class ForEachSpellVisitor;
 
     TESContainer* HasContainer();
     void ForEachSpell(ForEachSpellVisitor& arVisitor);

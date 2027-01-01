@@ -511,24 +511,9 @@ public:
     unsigned char pad_0158[0x8];
 };
 namespace hkBlockStreamBase {
-    struct Block
-    {
-        unsigned int m_numElementsAndBytesUsed;   // 0x0
-        int m_blockIndexInStream;   // 0x4
-        hkBlockStreamBase::Block* m_next;   // 0x8
-        hkBlockStreamAllocator* m_allocator;   // 0x10
-        hkBlockStreamBase::Stream* m_blockStream;   // 0x18
-        unsigned char m_data[4064];   // 0x20
-    };
+    struct Block;
 }
-class hkThreadLocalBlockStreamAllocator
-{
-public:
-    int m_threadId;   // 0x0
-    hkPadSpu<hkBlockStreamAllocator *> m_blockStreamAllocator;   // 0x8
-    hkPadSpu<int> m_numFreeBlocks;   // 0x10
-    hkBlockStreamBase::Block* m_freeBlocks[8];   // 0x18
-};
+class hkThreadLocalBlockStreamAllocator;
 struct hknpSolverIdDiscriminant
 {
 };
@@ -596,13 +581,7 @@ public:
     hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;   // 0x2fa0
     unsigned char pad_2fa8[0x8];
 };
-struct hkTaskGraph
-{
-    struct Dependency;
-    struct TaskInfo;
-    hkArray<hkTaskGraph::TaskInfo,hkContainerHeapAllocator> m_tasks;   // 0x0
-    hkArray<hkTaskGraph::Dependency,hkContainerHeapAllocator> m_dependencies;   // 0x10
-};
+struct hkTaskGraph;
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
