@@ -10099,6 +10099,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -10111,7 +10115,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -17317,6 +17321,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -17329,7 +17337,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -17909,6 +17917,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -17922,7 +17934,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -18502,6 +18514,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -18514,7 +18530,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -19096,6 +19112,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -19109,7 +19129,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -19707,6 +19727,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;
     hkInt32 m_size;
 
@@ -19719,7 +19743,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -20313,6 +20337,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;
     hkInt32 m_size;
 
@@ -20325,7 +20353,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -20888,6 +20916,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -20900,7 +20932,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -21387,6 +21419,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;
     hkInt32 m_size;
 
@@ -21399,7 +21435,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -23195,6 +23231,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;
     hkInt32 m_size;
 
@@ -23207,7 +23247,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -23778,6 +23818,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;
     hkInt32 m_size;
 
@@ -23790,7 +23834,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const hkUint8 newSize = static_cast<hkUint8>(oldSize + numBits);
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -30222,6 +30266,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -30234,7 +30282,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -30820,6 +30868,10 @@ struct hknpQueryFilterData {
 };
 
 struct hknpShapeKeyPath {
+    unsigned int makeKey(unsigned int subKey, int subKeySize) const
+    {
+        return (((subKey + 1) << (sizeof(unsigned int) * 8 - (m_size + subKeySize))) - 1) | (hknpShapeKeyPath_usedBitsMaskTable[m_size] & m_key);
+    }
     hkUint32 m_key;  // 0x00
     hkInt32 m_size;  // 0x04
 
@@ -30833,7 +30885,7 @@ struct hknpShapeKeyPath {
         const hkInt32 oldSize = m_size;
         const int newSize = oldSize + numBits;
         __assume(newSize <= 32);
-        m_key = (((key + 1) << static_cast<hkUint8>(32 - newSize)) - 1) | (m_key & hknpShapeKeyPath_usedBitsMaskTable[oldSize]);
+        m_key = makeKey(key, numBits);
         m_size += numBits;
     }
 };
@@ -37078,7 +37130,7 @@ struct hknpShapeKeyPath
 
     __forceinline hknpShapeKeyPath() { reset(); }
 
-    __forceinline unsigned int makeKey(unsigned int subKey, int numBits) const
+    unsigned int makeKey(unsigned int subKey, int numBits) const
     {
         const int size = m_size + numBits;
         unsigned int shiftedSubkey = ((subKey + 1) << (sizeof(unsigned int) * 8 - (unsigned int)size)) - 1;
@@ -44781,7 +44833,7 @@ struct hknpShapeKeyPath
     __forceinline hknpShapeKeyPath() { reset(); }
 
     // @f4-second-body 0x140069570
-    __forceinline unsigned int makeKey(unsigned int subKey, int numBits) const
+    unsigned int makeKey(unsigned int subKey, int numBits) const
     {
         const int size = m_size + numBits;
         unsigned int shiftedSubkey = ((subKey + 1u) << (sizeof(unsigned int) * 8 - (unsigned int)size)) - 1u;
