@@ -158,7 +158,7 @@ extern unsigned char BSTEventSink_PerkAdded_Event_vftable[];
 extern unsigned char LevelUpMenu_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char LevelUpMenu_vftable_BSInputEventUser[];
 extern unsigned char LevelUpMenu_vftable[];
-extern void* pSaveLoadManager;
+extern BGSSaveLoadManager* pSaveLoadManager;
 extern void* pPlayer;
 void* PerkAdded_UnregisterSink(void*);
 void GameMenuBase_dtor(LevelUpMenu*);

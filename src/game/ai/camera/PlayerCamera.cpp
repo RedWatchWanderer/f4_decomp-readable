@@ -4452,7 +4452,7 @@ extern "C" void* bhkUtilFunctions_FindFirstCollisionObject(void* self);
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 extern "C" uint32_t CameraCaster_GetCollisionGroup();
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, void* b, uint32_t c, uint32_t d);
-extern "C" void* TaskQueueInterface_pInstance;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 extern "C" int PlayerCamera_SetReferenceCollisionGroupToCamera(void* self)
 {
@@ -4480,7 +4480,7 @@ namespace ns_PlayerCamera_RestoreReferenceCollisionGroup {
 extern "C" void* bhkUtilFunctions_FindFirstCollisionObject(void* self);
 extern "C" void* bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, void* b, uint32_t c, uint32_t d);
-extern "C" void* TaskQueueInterface_pInstance;
+extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct TESObjectREFR {
     void** vtable;

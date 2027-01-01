@@ -200,7 +200,7 @@ typedef BSResource::RHandleType<AnimationEntry, Database> RootHandle;
 BSResource::ErrorCode Request(const BSResource::ID &, RootHandle &, bool, unsigned, const DBTraits::ArgsType &);
 }
 
-extern BShkbHkxDB::Database *BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
+extern BSResource::EntryDB<BShkbHkxDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 namespace BSResource {
 template <> class EntryDB<BShkbHkxDB::DBTraits> {
   char cacheData[0x22700];

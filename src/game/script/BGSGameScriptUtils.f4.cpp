@@ -1117,7 +1117,7 @@ class PlayerCharacter : public Actor
 };
 
 // The player.
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 namespace BSScript
 {

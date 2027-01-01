@@ -311,7 +311,7 @@ extern uint8_t  FixedStrings_strOpenString;
 extern uint8_t  FixedStrings_strCloseString;
 extern bool     bAnimateDoorPhysics_uValue_str;
 extern void*    pPlayer;
-extern void*    TaskQueueInterface_pInstance;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 struct RefPtr

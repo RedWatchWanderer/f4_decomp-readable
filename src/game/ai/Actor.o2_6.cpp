@@ -387,7 +387,7 @@ public:
   }
 };
 
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 struct BGSDefaultObjectManager {
   char formAndObjects[0x58];
   TESFaction *playerFaction;

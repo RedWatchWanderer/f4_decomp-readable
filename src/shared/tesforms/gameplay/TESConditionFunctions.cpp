@@ -15954,7 +15954,7 @@ extern "C" __declspec(thread) unsigned char Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The camera state object.  src: reasoned name
-extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // Reports whether an event camera is being sought.  src: reasoned name
 extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(void* aState);

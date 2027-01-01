@@ -179,7 +179,7 @@ extern BGSEquipIndex BGSEquipIndex_INVALID;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern TESObjectREFR* pPlayer;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern SettingT<GameSettingCollection> fValueofItemForNoOwnership;
 
 class TESForm {

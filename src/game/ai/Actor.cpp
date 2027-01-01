@@ -21020,7 +21020,7 @@ public:
     virtual NiAVObject * Get3D() const;
 };
 
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_ModelLoader;
+extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern TES* tes;
 extern PlayerCharacter* pPlayer;

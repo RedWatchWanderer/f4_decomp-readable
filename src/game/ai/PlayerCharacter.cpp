@@ -2142,7 +2142,7 @@ struct Target {
 } // namespace
 
 extern "C" {
-extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t bSleepInterruptedS;
 extern uint8_t bsleep;
 float Calendar_GetDaysPassedExact(void* p);
@@ -6670,7 +6670,7 @@ public:
 
 extern uint32_t iSecondsToSleepPerUpdate_uValue_str;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern uint8_t * BSTSingletonSDMBase_pinstanceS_Calendar;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern uint8_t * appMain;
 extern layout::TES* tes;
 extern uint32_t isecondsToSleepLow;

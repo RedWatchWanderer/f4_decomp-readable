@@ -621,7 +621,7 @@ void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_RegisterSink(void* sou
 extern InputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_RegisterForUserEventEnabled(InputEnableManager* manager, BSTEventSink<UserEventEnabledEvent>* sink);     // src: symbol map (BSInputEnableManager::RegisterForUserEventEnabled)
 void BSInputEnableManager_RegisterForOtherEventEnabled(InputEnableManager* manager, BSTEventSink<OtherEventEnabledEvent>* sink);    // src: symbol map (BSInputEnableManager::RegisterForOtherEventEnabled)
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern SettingT<GameSettingCollection> fSortActorDistanceListTimer;   // src: symbol map (fSortActorDistanceListTimer)
 extern SettingT<GameSettingCollection> fDialogueChangeRateFOV;   // src: symbol map (fDialogueChangeRateFOV)
 extern SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount;    // src: symbol map (iPlayerCharacterImagespaceModifierAnimCount)

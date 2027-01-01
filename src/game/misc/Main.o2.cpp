@@ -740,7 +740,7 @@ struct SettingCollection
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern SettingCollection* SettingT_RegSettingCollection_pCollection;
+extern RegSettingCollection* SettingT_RegSettingCollection_pCollection;
 extern Setting sBasePathS;
 
 void SettingT_RegSettingCollection_InitCollection();

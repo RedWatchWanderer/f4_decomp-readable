@@ -1282,7 +1282,7 @@ void PlaySoundAtActi(const BGSSoundDescriptorForm& arSound, const TESObjectREFR&
 BGSSoundDescriptorForm* BGSAudio_QRadioOnSound();  // BGSAudio::QRadioOnSound
 BGSSoundDescriptorForm* BGSAudio_QRadioOffSound();  // BGSAudio::QDefaultTerminalLoop
 
-extern Actor* TESObjectREFR_pPlayerRefr;  // guess: the player actor
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr; // guess: the player actor
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;  // ProcessLists::pinstanceS
 
 // src: PC_PDB_2019 0x140328d50

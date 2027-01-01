@@ -328,7 +328,7 @@ bool HasRepairKits(const TESObjectREFR& ref);
 void* TESObjectREFR_HasContainer(TESObjectREFR* ref);   // TESObjectREFR::HasContainer
 
 extern PlayerCharacter* pPlayer;
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
 extern SettingT<GameSettingCollection> sHUDCommandAttack;
 extern SettingT<GameSettingCollection> sHUDCommandCall;

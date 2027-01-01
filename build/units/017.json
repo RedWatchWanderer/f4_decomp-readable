@@ -179290,7 +179290,7 @@
 "?Procedure_Action@ns_BGSSceneActionPackage_UpdateAction@@3PAPEAHA":"0x143797790",
 "?ResolveHandle@ns_BGSSceneActionPackage_IsPackageActive@@YA_NPEBIAEAUSmartPtr@1@@Z":"0x14000ac90",
 "?SetAllocSize@BSTArrayBase@@QEAA_NAEBUIAllocatorFunctor@1@III@Z":"0x141b10f40",
-"?TESObjectREFR_pPlayerRefr@ns_BGSSceneActionPackage_StartAction@@3PEAVActor@1@EA":"0x1459d6fd0"
+"?TESObjectREFR_pPlayerRefr@ns_BGSSceneActionPackage_StartAction@@3PEAVTESObjectREFR@1@EA":"0x1459d6fd0"
 }
 },
 {

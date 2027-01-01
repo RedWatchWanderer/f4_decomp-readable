@@ -7298,7 +7298,7 @@ namespace BSResource {
     };
 }
 
-extern ModelDB* BSTSingletonSDMBase_pinstanceS_BSModelDB;
+extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
 namespace BSResource {
     // src: PC_PDB_2019 (template name; reasoned layout)

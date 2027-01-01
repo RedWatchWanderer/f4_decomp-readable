@@ -218,7 +218,7 @@ private:
     virtual void GetTargetInfoImpl(const hkbContext& arContext, BSDirectAtModifier::CONTEXT aContext, hkBool& arHasTarget, hkVector4f& arLocation, hkQsTransformf& arWorldTransform);
 };
 
-extern Actor* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern Actor* pPlayer;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern float appTimer_fDelta;

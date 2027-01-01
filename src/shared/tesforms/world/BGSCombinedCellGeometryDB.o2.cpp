@@ -686,7 +686,7 @@ namespace BGSCombinedCellGeometryDB
 }
 
 // BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* pinstanceS
-extern BGSCombinedCellGeometryDB::DB* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
+extern BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
 // src: PC_PDB_2019 0x140371740
 // Answers whether the task is finished. In state 6 it cancels its entry at once. Otherwise it waits until no

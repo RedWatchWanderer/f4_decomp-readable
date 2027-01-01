@@ -751,7 +751,7 @@ public:
   ActorHandle Actor_GetActorHandle() throw();
 };
 extern PlayerCharacter *pPlayer;
-extern Actor *TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern float fHorseControlsDampenTimeMultiplierS_uValue_str;
 extern const char IMovementSetPlayerControls_TypeString;
 class BGSDynamicPersistenceManager;

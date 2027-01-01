@@ -21,7 +21,7 @@ extern "C" {
 extern void* TESImageSpaceModifier_pGetHit;
 class TESImageSpaceModifier;
 extern TESImageSpaceModifier* TESImageSpaceModifier_pConcussion;
-extern void* TESImageSpaceModifier_pExplosionInFace;
+extern TESImageSpaceModifier* TESImageSpaceModifier_pExplosionInFace;
 extern void* ImageSpaceManager_pInstance;
 extern unsigned char ImageSpaceManager_kInitBaseData;
 
