@@ -50,6 +50,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/hknpBodyId.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140fa7660  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ConeProjectile_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -304,7 +306,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -717,17 +719,14 @@ unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
     if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
     {
         uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
-        if (uiimpactIndex == (unsigned int)-1) goto LocalL;
-        if (*(int*)(v1006 + 288) == 0) goto LocalL;
+        if (uiimpactIndex == (unsigned int)-1 || *(int*)(v1006 + 288) == 0) return uiimpactIndex;
         flags1 = (FlagsA*)(v1006 + 608);
         flags2 = (Flags16*)(v1006 + 608);
-        if ((flags1->value & 1) == 0) goto LocalL;
-        if (((unsigned char)(flags2->value >> 1) & 1) != 0) goto LocalL;
+        if ((flags1->value & 1) == 0 || ((unsigned char)(flags2->value >> 1) & 1) != 0) return uiimpactIndex;
         *(int*)(v1006 + 624) = 0;
         return uiimpactIndex;
     }
     uiimpactIndex = (unsigned int)-1;
-LocalL:
     return uiimpactIndex;
 }
 
@@ -1092,7 +1091,7 @@ struct UInt32Array : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray<uint32_t>::Find: index of the first matching item at or after startIndex, or -1)
-int UInt32Array_Find(UInt32Array* arArray, const uint32_t& arValue, uint32_t aiStartIndex)
+int UInt32Array_Find(UInt32Array* arArray, const uint32_t& arValue, uint32_t aiStartIndex, const ArrayEqualFunctor<hknpBodyId,hknpBodyId>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {

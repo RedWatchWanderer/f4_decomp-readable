@@ -436,11 +436,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 enum COMBAT_WEAPON_TYPE { COMBAT_WEAPON_MELEE };
 class CombatInventoryItem;
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    operator T*() const { return pObject; }
-};
 class CombatBehaviorEquipContext {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:
@@ -545,11 +540,6 @@ extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurren
 inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
 enum COMBAT_WEAPON_TYPE { COMBAT_WEAPON_MELEE };
 class CombatInventoryItem;
-template<class T> class NiPointer {
-public:
-    T* pObject;
-    operator T*() const { return pObject; }
-};
 class CombatBehaviorEquipContext {};
 template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
 public:

@@ -1,4 +1,6 @@
 // Functions of bsmain/BSBezierCurve in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -124,29 +126,6 @@ void BSBezierCurve::GetPositionAtDistance(float afDistance, NiPoint3& arPosition
 
 // @f4 0x141cf7ed0  bsmain/BSBezierCurve.cpp:184
 namespace ns_BSBezierCurve_AddSamplePoint {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    float Length() const {
-        return sqrtf(x * x + y * y + z * z);
-    }
-};
 
 struct BSBezierCurve_Sample {
     NiPoint3 Position;

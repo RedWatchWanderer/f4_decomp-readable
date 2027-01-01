@@ -1,4 +1,6 @@
 // Functions of bshavok/BSClothUtils in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -7,16 +9,10 @@
 #include <string.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
+#include "NiPoint3.h"
 
 // @f4 0x141db0640  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Add_NiPoint3 {
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 public:

@@ -144,26 +144,25 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
     BSTScatterTableEntry_BSFixedString_PipboyObject_ptr* value11;
     if (apThis->StatMap_pTable != 0)
     {
-        if (apThis->StatMap_uiSize == 0)
+        if (apThis->StatMap_uiSize != 0)
         {
-            goto L_91;
-        }
-        value4 = apThis->StatMap_pTable;
-        value5 = apThis->StatMap_uiSize;
-        cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)value4;
-        cur2 = value5;
-        do
-        {
-            cur2 = cur2 - 1;
-            if (cur->pNext != 0)
+            value4 = apThis->StatMap_pTable;
+            value5 = apThis->StatMap_uiSize;
+            cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)value4;
+            cur2 = value5;
+            do
             {
-                result3 = BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(cur, (uint8_t*)cur + 8);
-                cur->pNext = 0;
-                result4 = BSFixedString_dtor(cur);
-            }
-            cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)((uint8_t*)cur + 0x18);
-        } while (cur2 != 0);
-        value11 = cur;
+                cur2 = cur2 - 1;
+                if (cur->pNext != 0)
+                {
+                    result3 = BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(cur, (uint8_t*)cur + 8);
+                    cur->pNext = 0;
+                    result4 = BSFixedString_dtor(cur);
+                }
+                cur = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)((uint8_t*)cur + 0x18);
+            } while (cur2 != 0);
+            value11 = cur;
+        }
     }
     else
     {
@@ -171,7 +170,6 @@ void PipboyLogData_Populate(PipboyLogData* apThis)
         apThis->StatMap_uiSize = 0;
         value11 = (BSTScatterTableEntry_BSFixedString_PipboyObject_ptr*)value10;
     }
-L_91:
     value13 = apThis->StatMap_uiSize;
     cur4 = (Object3*)&PipboyLogData_VisibleStatTypes;
     count = 5;

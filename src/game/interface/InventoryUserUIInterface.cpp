@@ -56,6 +56,8 @@
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140aec790  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_InventoryUserUIInterface_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -2250,13 +2252,12 @@ int TheBestFunctor::InventoryUserUIUtils_TheBestFunctor_operator_call(InventoryU
             {
                 BGSBipedObjectForm* bipedModel = reinterpret_cast<BGSBipedObjectForm*>(&pobj->bipedModel);
                 if (bipedModel->FillsBipedSlot(n) != 0)
-                    goto foundSlot;
+                {
+                    InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(n) + 0x16) * 8, &arEntry);
+                    break;
+                }
                 ++n;
             } while (n < 0x20);
-            break;
-
-        foundSlot:
-            InventoryUserUIUtils_TheBestFunctor_StoreBest(this, (uint8_t*)this + (static_cast<int64_t>(n) + 0x16) * 8, &arEntry);
             break;
         }
         }
@@ -4976,7 +4977,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_InventoryUserUIInterface(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_InventoryUserUIInterface(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<TESBoundObject const*,TESBoundObject const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

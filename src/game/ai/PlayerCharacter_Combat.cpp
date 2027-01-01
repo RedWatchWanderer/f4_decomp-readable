@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerCharacter_Combat in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1970,18 +1971,6 @@ class Actor;
 template <class T> class BGSObjectInstanceT;
 
 // src: PC_PDB_2019 0x140effe20
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator+(const NiPoint3& rhs) const
-    {
-        NiPoint3 sum = {x + rhs.x, y + rhs.y, z + rhs.z};
-        return sum;
-    }
-};
 
 // src: reasoned from form layout and the actor form ID
 enum ENUM_FORM_ID : uint8_t {

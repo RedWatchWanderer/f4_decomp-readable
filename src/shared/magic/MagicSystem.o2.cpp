@@ -20,6 +20,9 @@
 #include "layout/BGSEquipSlot.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
 
+class ActorValueInfo;
+class EffectSetting;
+
 // @f4 0x14007b8a0  shared/magic/MagicSystem.cpp:239
 namespace ns_MagicSystem_SetShowMagicStats {
 extern "C" char bShowMagicStats;
@@ -276,7 +279,7 @@ int MagicSystem_lambda_8070c6ed_operator_call(S* self, void* a, void* b) {
 // @f4 0x14007bd40  shared/magic/MagicSystem.cpp:283
 // mov eax, 5. // src: reasoned name
 
-int MagicSystem_MagicSkillToSchool(void)
+int MagicSystem_MagicSkillToSchool(const ActorValueInfo* apSkill)
 {
     return MagicSystem::SCHOOL_COUNT;
 }
@@ -328,7 +331,7 @@ int MagicSystem_CheckEffectFlares()
 }
 
 // @f4 0x14007bdc0  shared/magic/MagicSystem.cpp:395
-uint32_t MagicSystem_CheckEffectTriggersFlare()
+uint32_t MagicSystem_CheckEffectTriggersFlare(const EffectSetting*)
 {
     return MagicSystem::FLARE_NONE;
 }

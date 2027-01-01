@@ -47,12 +47,6 @@ public:
 };
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    float GetRadius() const;   // src: PC_PDB_2019 0x14047e610
-};
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
 class Actor : public TESObjectREFR

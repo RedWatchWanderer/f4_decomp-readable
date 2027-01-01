@@ -58,6 +58,8 @@
 #include "layout/BSPathingRequest.h"
 #include "layout/BSTSmartPointer_BSPathingRequest.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x142503a80  bspathfinding/MovementAgentPathFollowerStandard.cpp:249
 namespace ns_IMovementSelectIdle_dtor {
 extern const char IMovementSelectIdle_vftable[];
@@ -4197,7 +4199,8 @@ bool MovementAgentPathFollowerStandard::GetDistanceToParameterImpl(float afParam
 }   // namespace ns_MovementAgentPathFollowerStandard_GetDistanceToParameterImpl
 
 // @f4 0x14250afe0  bscore/bstarrayalg.h:197
-int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_ICheckEndReachedFunctor_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<ICheckEndReachedFunctor const*,ICheckEndReachedFunctor const*>& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;

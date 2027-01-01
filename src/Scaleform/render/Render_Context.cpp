@@ -48,7 +48,7 @@ struct MemoryHeap
     virtual void unk38() = 0;
     virtual void unk40() = 0;
     virtual void unk48() = 0;
-    virtual void* unk50(uint32_t size, uint32_t flags) = 0;
+    virtual void* Alloc(uint32_t size, uint32_t flags) = 0;
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -128,7 +128,7 @@ Context* Scaleform_Render_ContextImpl_Context_ctor(Context* context, MemoryHeap*
     context->RenderNode_pContext = context;
     InitList(rtField, 0x10);
 
-    void* mem = Scaleform_Memory_pGlobalHeap->unk50(0x40, 0);
+    void* mem = Scaleform_Memory_pGlobalHeap->Alloc(0x40, 0);
     ContextLock* lock;
     if (mem)
     {
@@ -148,7 +148,7 @@ Context* Scaleform_Render_ContextImpl_Context_ctor(Context* context, MemoryHeap*
     context->CreateThreadId = Scaleform_GetCurrentThreadId();
     context->MultiThreadedUse = false;
 
-    void* snapshot = ((MemoryHeap*)context->pHeap)->unk50(0xa0, 0);
+    void* snapshot = ((MemoryHeap*)context->pHeap)->Alloc(0xa0, 0);
     context->pSnapshots[0] = snapshot ? Scaleform_Render_ContextImpl_Snapshot_ctor(snapshot, context, context->pHeap) : 0;
     context->pSnapshots[3] = 0;
     context->pSnapshots[2] = 0;
@@ -336,7 +336,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual Object7* vf10(int, int);
+    virtual Object7* Alloc(int, int);
 };
 
 struct Object7
@@ -376,7 +376,7 @@ Snapshot* Scaleform_Render_ContextImpl_Snapshot_ctor(Snapshot* apArg1, void* pco
     Object5* sub4 = (Object5*)&apArg1->m90;
     sub4->m0 = (Object8*)&apArg1->m90;
     sub4->m8 = sub4;
-    Object7* result = (Object7*)(pheap->vf10(0 + 0x38, 0));
+    Object7* result = (Object7*)(pheap->Alloc(0 + 0x38, 0));
     Object7* value6;
     if (result != 0)
     {
@@ -1551,7 +1551,7 @@ struct MemoryHeap {
     virtual void TryAllocateImpl();
     virtual void GetName();
     virtual void Allocate();
-    virtual void* Deallocate(uint32_t size, uint32_t align, uint32_t flags);
+    virtual void* Alloc(uint32_t size, uint32_t align, uint32_t flags);
 };
 
 struct SnapshotPage {
@@ -1564,7 +1564,7 @@ struct SnapshotPage {
 
 SnapshotPage* Scaleform_Render_ContextImpl_SnapshotPage_Alloc(MemoryHeap* pheap, void* pentryPage)
 {
-    SnapshotPage* node = (SnapshotPage*)pheap->Deallocate(0x268, 0x10, 0);
+    SnapshotPage* node = (SnapshotPage*)pheap->Alloc(0x268, 0x10, 0);
     if (node == 0)
         return 0;
 
@@ -3050,16 +3050,10 @@ bool Context::HasChanges()
 
     Scaleform_Render_PagedItemBuffer_Page* item = sub->Changes_pPages;
     if (Cond_1(item))
-        goto isTrue;
+        return true;
 
     ListNode* node = &sub->list;
-    if (node->next != node)
-        goto isTrue;
-
-    if (DIChangesRequired == 0)
-        return false;
-
-isTrue:
+    if (node->next == node && DIChangesRequired == 0) return false;
     return true;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Context_HasChanges

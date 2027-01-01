@@ -16,6 +16,8 @@
 #include "enums/AnimationSpeedInformationTypes.h"
 #include "types/IndividualClipAnimationSpeedContour.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1416ef000  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:97
 namespace ns_IndividualClipAnimationSpeedContour_GetGraphSpeedForRequestedSpeedAndDirectionImpl {
 
@@ -196,60 +198,56 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     v1010 = (__int64)((__int64)(self) + (__int64)88);
     v1011 = (__int64)((__int64)(arDirectionMaxA));
     v1012 = (__int64)((__int64)(arDirectionMinA));
-    if (!(fpercentModifyC != (float)*(float*)((char*)(v1010)))) {
-        if (!(fpercentModifyC != (float)*(float*)((char*)(v1010) + 4))) {
-            v1013 = (unsigned char)((unsigned char)0);
-            goto LCopy;
+    if (!(fpercentModifyC != (float)*(float*)((char*)(v1010))) && !(fpercentModifyC != (float)*(float*)((char*)(v1010) + 4))) {
+        v1013 = (unsigned char)((unsigned char)0);
+    } else {
+        zAngleFromVector = (float)NiPoint3_GetZAngleFromVector((__int64)(v1010));
+        v1027 = (float)((float)(*(float*)real_40490fdb));
+        v1028 = (float)(zAngleFromVector);
+        if (!(v1028 <= v1027)) {
+            v1029 = (float)(v1028 - (float)(*(float*)real_c0490fdb));
+            v1030 = (float)((float)(*(float*)real_40c90fdb));
+            v1031 = (float)(v1029);
+            v1039 = (float)fmodf((float)(v1031), (float)(v1030));
+            v1045 = (float)(v1039);
+            v1028 = (float)(v1045 - v1027);
+        } else {
+            v1046 = (float)((float)(*(float*)real_c0490fdb));
+            if (!(v1028 >= v1046)) {
+                v1047 = (float)((float)(*(float*)real_40c90fdb));
+                v1048 = (float)(v1028 - v1046);
+                v1049 = (float)(v1048);
+                v1057 = (float)fmodf((float)(v1049), (float)(v1047));
+                v1063 = (float)(v1057);
+                v1028 = (float)(v1063 + v1027);
+            }
         }
+        v1064 = (__int64)(reinterpret_cast<__int64>(v1008) + (__int64)104);
+        length = (int)BSFixedString_QLength((__int64)(v1064));
+        if (length != (unsigned int)0) {
+            fpercentModifyC = (float)((float)(*(float*)fMaxSpeedAdjustmentPercentS_uValue_str));
+        }
+        v1078 = (float)((float)1.0f);
+        v1079 = (__int64)((__int64)&v_lh0);
+        v1080 = (float)(v1078);
+        v1081 = (float)(v1080 - fpercentModifyC);
+        v1082 = (float)(v1081 * (float)v1008->fSpeed);
+        v1087 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(v1079), (float)(v1082));
+        v1096 = (float)(v1028);
+        v1097 = (__int64)(v1012);
+        v1098 = (unsigned int)(*(int*)((char*)(v1087)));
+        BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1097), (float)(v1096), (int)((int)(v1098)));
+        v1112 = (__int64)((__int64)&v_lh0);
+        v1113 = (float)(v1078 + fpercentModifyC);
+        v1114 = (float)(v1113 * (float)v1008->fSpeed);
+        v1115 = (float)(v1114);
+        v1120 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(v1112), (float)(v1115));
+        v1129 = (float)(v1028);
+        v1130 = (__int64)(v1011);
+        v1131 = (unsigned int)(*(int*)((char*)(v1120)));
+        animationSpeedInformationConcreteClasses = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
+        v1013 = (unsigned char)((unsigned char)1);
     }
-    zAngleFromVector = (float)NiPoint3_GetZAngleFromVector((__int64)(v1010));
-    v1027 = (float)((float)(*(float*)real_40490fdb));
-    v1028 = (float)(zAngleFromVector);
-    if (!(v1028 <= v1027)) {
-        v1029 = (float)(v1028 - (float)(*(float*)real_c0490fdb));
-        v1030 = (float)((float)(*(float*)real_40c90fdb));
-        v1031 = (float)(v1029);
-        v1039 = (float)fmodf((float)(v1031), (float)(v1030));
-        v1045 = (float)(v1039);
-        v1028 = (float)(v1045 - v1027);
-        goto LocalL;
-    }
-    v1046 = (float)((float)(*(float*)real_c0490fdb));
-    if (!(v1028 >= v1046)) {
-        v1047 = (float)((float)(*(float*)real_40c90fdb));
-        v1048 = (float)(v1028 - v1046);
-        v1049 = (float)(v1048);
-        v1057 = (float)fmodf((float)(v1049), (float)(v1047));
-        v1063 = (float)(v1057);
-        v1028 = (float)(v1063 + v1027);
-    }
-    LocalL:;
-    v1064 = (__int64)(reinterpret_cast<__int64>(v1008) + (__int64)104);
-    length = (int)BSFixedString_QLength((__int64)(v1064));
-    if (length != (unsigned int)0) {
-        fpercentModifyC = (float)((float)(*(float*)fMaxSpeedAdjustmentPercentS_uValue_str));
-    }
-    v1078 = (float)((float)1.0f);
-    v1079 = (__int64)((__int64)&v_lh0);
-    v1080 = (float)(v1078);
-    v1081 = (float)(v1080 - fpercentModifyC);
-    v1082 = (float)(v1081 * (float)v1008->fSpeed);
-    v1087 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(v1079), (float)(v1082));
-    v1096 = (float)(v1028);
-    v1097 = (__int64)(v1012);
-    v1098 = (unsigned int)(*(int*)((char*)(v1087)));
-    BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1097), (float)(v1096), (int)((int)(v1098)));
-    v1112 = (__int64)((__int64)&v_lh0);
-    v1113 = (float)(v1078 + fpercentModifyC);
-    v1114 = (float)(v1113 * (float)v1008->fSpeed);
-    v1115 = (float)(v1114);
-    v1120 = (__int64)AnimationSpeedInformationTypes_RequestedSpeed_ctor_float((__int64)(v1112), (float)(v1115));
-    v1129 = (float)(v1028);
-    v1130 = (__int64)(v1011);
-    v1131 = (unsigned int)(*(int*)((char*)(v1120)));
-    animationSpeedInformationConcreteClasses = (unsigned char)BSTArray_Add_AnimationSpeedInformationConcreteClasses((__int64)(v1130), (float)(v1129), (int)((int)(v1131)));
-    v1013 = (unsigned char)((unsigned char)1);
-    LCopy:;
     return (unsigned char)(v1013);
 }
 
@@ -886,10 +884,12 @@ struct FloatArray
     char pad10[8];
     uint32_t size;          // 0x18
 
-    uint32_t Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start);
+    uint32_t Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start,
+    const ArrayEqualFunctor<AnimationSpeedInformationTypes::RequestedSpeed,AnimationSpeedInformationTypes::RequestedSpeed>& arFunctor);
 };
 
-uint32_t FloatArray::Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start)
+uint32_t FloatArray::Find_AnimationSpeedInformationTypes_RequestedSpeed(const float* value, uint32_t start,
+    const ArrayEqualFunctor<AnimationSpeedInformationTypes::RequestedSpeed,AnimationSpeedInformationTypes::RequestedSpeed>& arFunctor)
 {
     uint32_t found = 0xffffffff;
     for (uint32_t i = start; i < size && found == 0xffffffff; ++i)

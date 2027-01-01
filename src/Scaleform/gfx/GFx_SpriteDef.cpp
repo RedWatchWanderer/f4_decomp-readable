@@ -2761,7 +2761,7 @@ struct Stream
 
 int32_t Scaleform_GFx_Stream_GetTagEndPosition();
 
-int64_t Scaleform_GFx_PlaceObject2Tag_ComputeDataSize(Stream* pin)
+int64_t Scaleform_GFx_PlaceObject2Tag_ComputeDataSize(Stream* pin, unsigned int movieVersion)
 {
     int32_t value = pin->FilePos - pin->DataSize + pin->Pos;
     return Scaleform_GFx_Stream_GetTagEndPosition() - value;

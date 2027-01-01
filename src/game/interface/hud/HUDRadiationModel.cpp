@@ -47,6 +47,9 @@
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "layout/PlayerRadiationDamageData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct CurrentRadiationSourceCount;
+
 // @f4 0x140aa9e70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDRadiationModel_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1549,7 +1552,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_CurrentRadiationSourceCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_CurrentRadiationSourceCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<CurrentRadiationSourceCount>*,BSTEventSink<CurrentRadiationSourceCount>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1587,7 +1591,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_CurrentRadiationSourceCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount> >*,BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1619,7 +1624,8 @@ int32_t Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount(BSTAr
 }   // namespace ns_Find_BSTEventSink_BSTValueRequestEvent_CurrentRadiationSourceCount
 
 // @f4 0x140aac540  bscore/bstarrayalg.h:197
-uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_PlayerRadiationDamageData_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_128(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<PlayerRadiationDamageData,PlayerRadiationDamageData>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 136);
     uint32_t idx = static_cast<uint32_t>(-1);

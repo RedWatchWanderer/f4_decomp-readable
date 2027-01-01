@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysPlanarCollider in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiTransform.h"
@@ -18,6 +20,7 @@
 #include "types/NiPSysCollider.h"
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c751a0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:238
 namespace ns_NiPSysPlanarCollider_CreateClone {
@@ -48,20 +51,6 @@ inline void* operator new(size_t auiSize)
 {
     return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPoint) : x(kPoint.x), y(kPoint.y), z(kPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
-
-
-
-
 
 // The points (1, 0, 0) and (0, 1, 0) in .data; likely the unit X and Y axis constants (guess).
 extern const NiPoint3 NiPoint3_UNIT_X;
@@ -147,12 +136,6 @@ public:
 
 private:
     MEM_CONTEXT previousContext;
-};
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    float x, y, z;
 };
 
 extern const NiPoint3 NiPoint3_UNIT_X; // NiPoint3::UNIT_X

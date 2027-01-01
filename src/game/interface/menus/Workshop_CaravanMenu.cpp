@@ -663,7 +663,7 @@ struct IVirtualMachine {
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void slot_08();
-    virtual bool slot_09(uint32_t code, Object** out);
+    virtual bool GetScriptObjectType(uint32_t code, Object** out);
     virtual void slot_0a();
     virtual void slot_0b();
     virtual void GetTypeIDForScriptObject();
@@ -677,7 +677,7 @@ struct IVirtualMachine {
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void slot_16();
-    virtual bool slot_17(void* key, Object** out);
+    virtual bool CreateObject(void* key, Object** out);
     virtual void CreateStruct();
     virtual void slot_19();
     virtual void slot_1a();
@@ -705,7 +705,7 @@ struct IVirtualMachine {
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* slot_33();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -744,7 +744,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
         TypeInfo buffer;
         TypeInfo one;
         TypeInfo* source;
-        if (arVM->slot_09(0x6b, &owner)) {
+        if (arVM->GetScriptObjectType(0x6b, &owner)) {
             source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
@@ -755,12 +755,12 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_Workshop_CaravanMenu(v
             owner->DecRef();
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         Object* pnewObj = 0;
-        void* handle = arVM->slot_33()->GetHandleForObject(0x6b, name);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->slot_17(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
                 if (pnewObj != 0)
-                    BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(&pnewObj, name, arVM->slot_33(), arVM);
+                    BSScript_Internal_BindCObject_BGSLocation_Workshop_CaravanMenu(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (pnewObj != 0) {

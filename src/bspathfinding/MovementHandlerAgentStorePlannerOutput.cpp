@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementHandlerAgentStorePlannerOutput in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
@@ -171,27 +174,6 @@ namespace ns_MovementHandlerAgentStorePlannerOutput_UpdateSmallDelta {
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
 // src: PDB 1.10.155 (members, the copy constructor and assignment it declares, operator-)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (constructors, the conversion to __m128, operator-, operator=)
 class __declspec(align(16)) NiPoint3A : public NiPoint3

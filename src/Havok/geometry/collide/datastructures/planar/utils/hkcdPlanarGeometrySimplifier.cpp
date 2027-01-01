@@ -441,37 +441,36 @@ void quickSortRecursive<hkndPlanarSimplificationImpl::EdgePolyPair, CmpFn>(hkndP
     int i, j;
     __declspec(align(16)) hkndPlanarSimplificationImpl::EdgePolyPair str;
 
-begin:
-    i = h;
-    j = d;
+    for (;;) {
+        i = h;
+        j = d;
 
-    str = pArr[(d + h) >> 1];
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) {
-            j++;
-        }
-        while (cmpLess(str, pArr[i])) {
-            i--;
-        }
-        if (i >= j) {
-            if (i != j) {
-                hkndPlanarSimplificationImpl::EdgePolyPair zal;
-                zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
+        do {
+            while (cmpLess(pArr[j], str)) {
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+            while (cmpLess(str, pArr[i])) {
+                i--;
+            }
+            if (i >= j) {
+                if (i != j) {
+                    hkndPlanarSimplificationImpl::EdgePolyPair zal;
+                    zal = pArr[i];
+                    pArr[i] = pArr[j];
+                    pArr[j] = zal;
+                }
+                i--;
+                j++;
+            }
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 
@@ -507,37 +506,36 @@ void quickSortRecursive<hkndPlanarSimplificationImpl::PolyMtlPair, CmpFn>(hkndPl
     int i, j;
     __declspec(align(16)) hkndPlanarSimplificationImpl::PolyMtlPair str;
 
-begin:
-    i = h;
-    j = d;
+    for (;;) {
+        i = h;
+        j = d;
 
-    str = pArr[(d + h) >> 1];
+        str = pArr[(d + h) >> 1];
 
-    do {
-        while (cmpLess(pArr[j], str)) {
-            j++;
-        }
-        while (cmpLess(str, pArr[i])) {
-            i--;
-        }
-        if (i >= j) {
-            if (i != j) {
-                hkndPlanarSimplificationImpl::PolyMtlPair zal;
-                zal = pArr[i];
-                pArr[i] = pArr[j];
-                pArr[j] = zal;
+        do {
+            while (cmpLess(pArr[j], str)) {
+                j++;
             }
-            i--;
-            j++;
-        }
-    } while (j <= i);
+            while (cmpLess(str, pArr[i])) {
+                i--;
+            }
+            if (i >= j) {
+                if (i != j) {
+                    hkndPlanarSimplificationImpl::PolyMtlPair zal;
+                    zal = pArr[i];
+                    pArr[i] = pArr[j];
+                    pArr[j] = zal;
+                }
+                i--;
+                j++;
+            }
+        } while (j <= i);
 
-    if (d < i) {
-        quickSortRecursive(pArr, d, i, cmpLess);
-    }
-    if (j < h) {
+        if (d < i) {
+            quickSortRecursive(pArr, d, i, cmpLess);
+        }
+        if (j >= h) break;
         d = j;
-        goto begin;
     }
 }
 
@@ -606,23 +604,6 @@ struct Elem {
     uint64_t f;
 };
 
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
 template struct hkArray<Elem>;
 }   // namespace ns_hkArray_dtor_EdgePolyPair
 
@@ -635,23 +616,6 @@ extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
     uint64_t f;
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
 };
 
 template struct hkArray<Elem>;
@@ -686,7 +650,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }

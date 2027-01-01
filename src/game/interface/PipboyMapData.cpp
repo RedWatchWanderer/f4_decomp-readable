@@ -61,6 +61,9 @@
 #include "layout/BSTScatterTableBase_unsigned_int_BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTTuple_BGSLocationRefType.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct PlayerUpdateEvent;
+
 // @f4 0x140c233f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyMapData_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1180,21 +1183,17 @@ BSEventNotifyControl PipboyMapData::PipboyMapData_ProcessEvent_LocationMarkerArr
         Entry* cursor = entries;
         if (cursor != 0) {
             uint32_t count = capacity;
-            if (count == 0)
-                goto done;
-            do {
+            while (count != 0) {
                 --count;
                 if (cursor->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_MapMarkerData(cursor->handle, cursor->marker);
                     cursor->next = 0;
                 }
                 ++cursor;
-            } while (count != 0);
-            goto done;
+            }
+        } else {
+            capacity = 0;
         }
-        capacity = 0;
-
-    done:
         uint32_t value = capacity;
         pPendingRegistersA_iSize = value;
         freeIndex = value;
@@ -3003,7 +3002,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BGSActorCellEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BGSActorCellEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BGSActorCellEvent>*,BSTEventSink<BGSActorCellEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3041,7 +3041,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PlayerUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PlayerUpdateEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PlayerUpdateEvent>*,BSTEventSink<PlayerUpdateEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -9854,7 +9855,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_203712f3(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_203712f3(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9873,7 +9874,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_b1f3e94a(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_b1f3e94a(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9892,7 +9893,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_c0f98d04(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_c0f98d04(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9911,7 +9912,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_d254e71f(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_d254e71f(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -9930,7 +9931,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_deallocate_lambda_ed11d247(void*, void* _Ptr)
+void std_allocator_deallocate_lambda_ed11d247(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

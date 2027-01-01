@@ -1,4 +1,5 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -458,26 +459,6 @@ void Inventory3DManager::CenterOnBoundCenter() {
 
 // @f4 0x14128cf00  game/interface/Inventory3DManager.cpp:894
 namespace ns_Inventory3DManager_UpdateModelTransform {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator+(const NiPoint3 &p) const {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 extern NiPoint3 NiPoint3_ZERO;
 class NiPoint2 {
 public:

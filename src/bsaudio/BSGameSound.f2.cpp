@@ -1,4 +1,8 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "shared/BSAudioManager.h"
@@ -6,23 +10,10 @@
 #include "types/BSAudioDataSrcBase.h"
 #include "shared/BSISoundCategory.h"
 #include "shared/BSIAudioEffectChain.h"
+#include "NiPoint3.h"
 
 // @f4 0x141aeecc0  bsaudio/BSGameSound.cpp:330
 namespace ns_BSGameSound_CalcEffectiveDistance {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arPoint) const { return NiPoint3(x + arPoint.x, y + arPoint.y, z + arPoint.z); }
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    float operator*(const NiPoint3& arPoint) const { return x * arPoint.x + y * arPoint.y + z * arPoint.z; }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-
-    float x, y, z;
-};
 
 
 BSAudioManager* BSAudioManager_QInstance();                          // BSAudioManager::QPlatformInstance

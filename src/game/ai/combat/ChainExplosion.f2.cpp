@@ -113,16 +113,15 @@ bool ChainExplosion::ProcessTarget(float afDelta)
                 ChainExplosion_LaunchProjectile(this);
                 bresult = true;
             }
-            goto cleanup;
         }
-
-        fTimer = fTimer - afDelta;
-        if (fTimer <= 0.0f)
-            bWaiting = false;
         else
-            bresult = true;
-
-    cleanup:
+        {
+            fTimer = fTimer - afDelta;
+            if (fTimer <= 0.0f)
+                bWaiting = false;
+            else
+                bresult = true;
+        }
         BSHandleRefObject* ref = reinterpret_cast<BSHandleRefObject*>(reinterpret_cast<uint8_t*>(target.actor) + 0x20);
         if ((_InterlockedDecrement(reinterpret_cast<long*>(&ref->refCount)) & 0x3ff) == 0)
             ref->DeleteThis();

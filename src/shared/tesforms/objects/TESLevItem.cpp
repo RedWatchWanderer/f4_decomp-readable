@@ -26,6 +26,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 
+class TESLevItem;
+
 // @f4 0x14031c630  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -1461,7 +1463,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_TESLevItem_Hash(Context* context, Key*
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_TESLevItem_Hash
 
 // @f4 0x14031dcc0  bscore/BSTScatterTable.h:148
-void BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString()
+void BSTScatterTableKernel_NoOpFunctor_TESLevItem_BGSLocalizedString(TESLevItem* const&, const BGSLocalizedString&)
 {
 }
 

@@ -835,14 +835,19 @@ void CombatBehaviorAOEAttack::Update()
 
             if (pExplosion)
                 pExplosion->DecRefCount();
-            goto Done;
         }
     }
     else
     {
         spPath->Update();
 
-        if (spPath->eState != ::CombatPath::FAILED && CombatBehaviorAccessors::GetCurrentContext()->CheckMoveTarget())
+        if (spPath->eState == ::CombatPath::FAILED || !CombatBehaviorAccessors::GetCurrentContext()->CheckMoveTarget())
+        {
+            CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;
+            pThread->SetFailed(true);
+            pThread->Ascend();
+        }
+        else
         {
             CombatHandlePtr_Actor sptarget;
             Actor* pAcquiredTarget;
@@ -904,15 +909,8 @@ void CombatBehaviorAOEAttack::Update()
             if (pAcquiredTarget)
                 pAcquiredTarget->DecRefCount();
         }
-        else
-        {
-            CombatBehaviorThread* const pThread = CombatBehaviorController_pCurrentThread;
-            pThread->SetFailed(true);
-            pThread->Ascend();
-        }
     }
 
-Done:
     Actor* const pAcquiredAttacker = spattacker.spObject.m_pObject;
     if (pAcquiredAttacker)
         pAcquiredAttacker->DecRefCount();

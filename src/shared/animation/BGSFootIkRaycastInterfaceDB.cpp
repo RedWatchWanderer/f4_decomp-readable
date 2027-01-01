@@ -2902,45 +2902,44 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
     do
     {
         if (node->Key == (void*)key)
-            goto found;
+        {
+            {
+                BSTTuple savedPair;
+                savedPair = node->Value;
+                uint32_t refrAndCastInterfIdx = savedPair.Second;
+
+                BSTScatterTableEntry* next = node->pNext;
+                if (next == manager->pTerminator)
+                {
+                    if (previous != 0)
+                        previous->pNext = manager->pTerminator;
+                    node->pNext = 0;
+                }
+                else
+                {
+                    node->pNext = 0;
+                    memcpy_s(node, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
+                    next->pNext = 0;
+                }
+                ++manager->uiFree;
+
+                if (refrAndCastInterfIdx == 0xFFFFFFFF)
+                    return BSContainer::Continue;
+
+                CachedRaycastData* element = &self->rCachedRaycastA->pBuffer[refrAndCastInterfIdx];
+                element->bUseWorldRaycast = 1;
+                element->bFree = 1;
+                uint32_t interfId = BSUntypedPointerHandle_21_5_hNull;
+                (&element->field08)[0] = interfId;
+                element->pWorld = 0;
+                element->uiGroup = 0;
+            }
+
+            return BSContainer::Continue;
+        }
         previous = node;
         node = node->pNext;
     } while (node != manager->pTerminator);
-    return BSContainer::Continue;
-
-found:
-    {
-        BSTTuple savedPair;
-        savedPair = node->Value;
-        uint32_t refrAndCastInterfIdx = savedPair.Second;
-
-        BSTScatterTableEntry* next = node->pNext;
-        if (next == manager->pTerminator)
-        {
-            if (previous != 0)
-                previous->pNext = manager->pTerminator;
-            node->pNext = 0;
-        }
-        else
-        {
-            node->pNext = 0;
-            memcpy_s(node, sizeof(BSTScatterTableEntry), next, sizeof(BSTScatterTableEntry));
-            next->pNext = 0;
-        }
-        ++manager->uiFree;
-
-        if (refrAndCastInterfIdx == 0xFFFFFFFF)
-            return BSContainer::Continue;
-
-        CachedRaycastData* element = &self->rCachedRaycastA->pBuffer[refrAndCastInterfIdx];
-        element->bUseWorldRaycast = 1;
-        element->bFree = 1;
-        uint32_t interfId = BSUntypedPointerHandle_21_5_hNull;
-        (&element->field08)[0] = interfId;
-        element->pWorld = 0;
-        element->uiGroup = 0;
-    }
-
     return BSContainer::Continue;
 }
 }   // namespace ns_ReleaseFootIKDataFunctor_operator_call

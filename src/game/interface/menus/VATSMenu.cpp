@@ -97,6 +97,8 @@
 #include "layout/hknpBSWorld.h"
 #include "layout/hknpBodyManager.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140bd38f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSMenu_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -6086,11 +6088,13 @@ struct ArrayItem;
 // BSTArray<ArrayItem*, BSScrapArrayAllocator>
 struct ScrapItemArray : BSScrapArrayAllocator, BSTArrayBase
 {
-    int32_t Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uint32_t start) const;
+    int32_t Find_TESObjectREFR_NiPointer(ArrayItem* const& item, uint32_t start,
+    const ArrayEqualFunctor<TESObjectREFR*,NiPointer<TESObjectREFR> >& arFunctor) const;
 };
 
 // Index of the first slot at or after start holding item, or -1.
-int32_t ScrapItemArray::Find_TESObjectREFR_NiPointer(ArrayItem* const& arValue, uint32_t aiStartIndex) const
+int32_t ScrapItemArray::Find_TESObjectREFR_NiPointer(ArrayItem* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESObjectREFR*,NiPointer<TESObjectREFR> >& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i)
@@ -6148,7 +6152,8 @@ struct SearchValue
     uint64_t second;
 };
 
-int Find_TESObjectREFR_BGSBodyPart(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_TESObjectREFR_BGSBodyPart(BSTArray* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTTuple<TESObjectREFR*,BGSBodyPart const*>,BSTTuple<TESObjectREFR*,BGSBodyPart const*> >& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -6204,7 +6209,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_VATSMenu(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<NiPointer<TESObjectREFR>,NiPointer<TESObjectREFR> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -7716,20 +7722,18 @@ bool IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor(VatsTargetAr
 
     (void)arFunctor;
 
-    if (iSize == 0)
-        goto done;
-    size_t byteOffset = 0;
-scan:
-    if (foundIndex != -1)
-        goto done;
-    if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
-        *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
-        foundIndex = (int)index;
-    ++index;
-    byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
-    if (index < iSize)
-        goto scan;
-done:
+    if (iSize != 0) {
+        size_t byteOffset = 0;
+        do {
+            if (foundIndex != -1)
+                break;
+            if (*(void**)((char*)arArray->pBuffer + byteOffset) == arValue->First &&
+                *(void**)((char*)arArray->pBuffer + byteOffset + 8) == arValue->Second)
+                foundIndex = (int)index;
+            ++index;
+            byteOffset += sizeof(BSTTuple_TESObjectREFR_ptr_BGSBodyPart_ptr);
+        } while (index < iSize);
+    }
     return foundIndex != -1;
 }
 }   // namespace ns_IsInArray_BSTTuple_TESObjectREFR_BGSBodyPart_ArrayEqualFunctor
@@ -7782,7 +7786,8 @@ struct BSTArray_NiPointer_TESObjectREFR {
 
 // True when one of the array's entries equals the referenced candidate;
 // reports the first index in found.
-bool IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor(BSTArray_NiPointer_TESObjectREFR* arArray, void* const* arValue)
+bool IsInArray_NiPointer_TESObjectREFR_ArrayEqualFunctor(BSTArray_NiPointer_TESObjectREFR* arArray, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<TESObjectREFR>,NiPointer<TESObjectREFR> >& arFunctor)
 {
     int found = -1;
 

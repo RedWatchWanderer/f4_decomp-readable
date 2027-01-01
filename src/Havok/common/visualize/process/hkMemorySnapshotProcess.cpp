@@ -9,6 +9,8 @@
 #include "shared/Handler.h"
 #include "shared/ThreadData.h"
 
+class hkProcessContext;
+
 // @f4 0x141a8ed10  Havok/common/visualize/process/hkMemorySnapshotProcess.cpp:26
 namespace ns_hkMemorySnapshotProcess_create {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -61,7 +63,8 @@ struct hkMemorySnapshotProcess
 extern unsigned char hkMemorySnapshotProcess_vftable_hkReferencedObject[];
 extern unsigned char hkMemorySnapshotProcess_vftable_hkProcess[];
 
-hkMemorySnapshotProcess* hkMemorySnapshotProcess_ctor(hkMemorySnapshotProcess* apArg1)
+hkMemorySnapshotProcess* hkMemorySnapshotProcess_ctor(hkMemorySnapshotProcess* apArg1,
+    const hkArray<hkProcessContext*,hkContainerHeapAllocator>& contexts)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_selectable = 1;

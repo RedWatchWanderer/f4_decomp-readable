@@ -52,7 +52,7 @@ void* getVtablehclSimpleWindAction()
 // @f4 0x141e01150  Havok/cloth/cloth/action/hclAction.h:61
 extern const char hclAction_vftable[];
 
-DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
+DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self, hkFinishLoadedObjectFlag& flag)
 {
     self->dispatch = hclAction_vftable;
     return self;
@@ -61,7 +61,7 @@ DispatchObject* hclAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
 // @f4 0x141e01160  Havok/cloth/cloth/action/simplewind/hclSimpleWindAction.h:85
 extern const char hclSimpleWindAction_vftable[];
 
-DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self)
+DispatchObject* hclSimpleWindAction_ctor_hkFinishLoadedObjectFlag(DispatchObject* self, hkFinishLoadedObjectFlag& flag)
 {
     self->dispatch = hclSimpleWindAction_vftable;
     return self;

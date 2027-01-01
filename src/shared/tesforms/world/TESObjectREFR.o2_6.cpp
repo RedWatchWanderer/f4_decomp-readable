@@ -5,6 +5,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiAVObject.h"
 #include "types/bhkNPCollisionObject.h"
+#include "TESObjectREFR.h"
 extern "C" __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4];
 
 // @f4 0x14040c4f0  shared/tesforms/world/TESObjectREFR.cpp:14020
@@ -23,49 +24,6 @@ bhkNPCollisionObject* FindFirstCollisionObject(NiAVObject* object);
 
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
-// src: RTTI
-class TESObjectREFR {
-    // Preserve the primary virtual slots preceding the scene graph accessor.
-#define REFR_SLOT(n) virtual void UnmappedSlot##n() = 0;
-#define REFR_TEN_SLOTS(n) REFR_SLOT(n##0) REFR_SLOT(n##1) REFR_SLOT(n##2) REFR_SLOT(n##3) REFR_SLOT(n##4) REFR_SLOT(n##5) REFR_SLOT(n##6) REFR_SLOT(n##7) REFR_SLOT(n##8) REFR_SLOT(n##9)
-    REFR_TEN_SLOTS(0)
-    REFR_TEN_SLOTS(1)
-    REFR_TEN_SLOTS(2)
-    REFR_TEN_SLOTS(3)
-    REFR_TEN_SLOTS(4)
-    REFR_TEN_SLOTS(5)
-    REFR_TEN_SLOTS(6)
-    REFR_TEN_SLOTS(7)
-    REFR_TEN_SLOTS(8)
-    REFR_TEN_SLOTS(9)
-    REFR_TEN_SLOTS(10)
-    REFR_TEN_SLOTS(11)
-    REFR_TEN_SLOTS(12)
-    REFR_TEN_SLOTS(13)
-
-public:
-    virtual NiAVObject* Get3D() const; // src: PC_PDB_2019 0x140405e50
-
-private:
-    REFR_SLOT(141)
-    REFR_SLOT(142)
-    REFR_SLOT(143)
-    REFR_SLOT(144)
-    REFR_SLOT(145)
-    REFR_SLOT(146)
-    REFR_SLOT(147)
-    REFR_SLOT(148)
-    REFR_SLOT(149)
-    REFR_TEN_SLOTS(15)
-    REFR_TEN_SLOTS(16)
-    REFR_SLOT(170)
-    REFR_SLOT(171)
-#undef REFR_TEN_SLOTS
-#undef REFR_SLOT
-
-public:
-    virtual void GetLinearVelocity(NiPoint3& arVelocity) const;
-};
 
 // src: PC_PDB_2019 0x14040c4f0
 void TESObjectREFR::GetLinearVelocity(NiPoint3& arVelocity) const

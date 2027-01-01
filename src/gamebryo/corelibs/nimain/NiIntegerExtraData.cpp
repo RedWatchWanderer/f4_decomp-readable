@@ -12,7 +12,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bb5460  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:24
 namespace ns_NiIntegerExtraData_CreateClone {
@@ -284,23 +284,11 @@ void NiIntegerExtraData_RegisterStreamables(void)
 
 // @f4 0x141bb55e0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:57
 uint64_t NiExtraData_SaveBinary();
-class DispatchInterface141bb55e0_2c {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t NiIntegerExtraData_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiExtraData_SaveBinary();
-    layout::NiBinaryStream* value2 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb55e0_2c*>(value2)->Invoke(self + 0x18, 4);
-    value2->m_uiAbsoluteCurrentPos = (value2->m_uiAbsoluteCurrentPos + callResult2);
+    const uint64_t callResult2 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x18), 4);
     return callResult2;
 }
 

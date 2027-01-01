@@ -17,6 +17,8 @@
 #include "types/BSLog.h"
 #include "shared/BSSystemFile.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141cf37d0  VC/time.inl:120
 extern void (*imp_localtime64_s)(void);
 
@@ -492,22 +494,22 @@ void LogWriteThread::RemoveLog(BSLog* apLog)
                 found = i;
             ++i;
         } while (i < iSize);
-        if (found == 0xFFFFFFFFu)
-            goto unlock;
-        if (iSize == 1)
+        if (found != 0xFFFFFFFFu)
         {
-            if (kLogs.data != nullptr)
-                kLogs.size = 0;
-        }
-        else
-        {
-            BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
-                          iSize - found - 1u, sizeof(BSLog*));
-            --kLogs.size;
+            if (iSize == 1)
+            {
+                if (kLogs.data != nullptr)
+                    kLogs.size = 0;
+            }
+            else
+            {
+                BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
+                              iSize - found - 1u, sizeof(BSLog*));
+                --kLogs.size;
+            }
         }
     }
 
-unlock:
     if (pLock != nullptr)
     {
         uint32_t uiLockCount = pLock->lockCount;
@@ -751,10 +753,12 @@ struct PointerArray
     uint32_t growthCount;
     uint32_t count;
 
-    int32_t Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& item, uint32_t start) const;
+    int32_t Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& item, uint32_t start,
+    const ArrayEqualFunctor<BSLog*,BSLog*>& arFunctor) const;
 };
 
-int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& arValue, uint32_t aiStartIndex) const
+int32_t PointerArray::Find_BSLog_ArrayEqualFunctor_BSLog_BSLog_BSTArrayHeapAllocator_BSLog(ArrayItem* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSLog*,BSLog*>& arFunctor) const
 {
     int32_t found = -1;
     const uint32_t isize = count;

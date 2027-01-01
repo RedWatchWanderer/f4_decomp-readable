@@ -13993,13 +13993,7 @@ public:
 
 bool PlayerCharacter::ShouldPivotToFaceCamera() const
 {
-	if ((uiState134 & 0xe) == 4 && BSTSingletonSDMBase_pinstanceS_PlayerControls->bEnabled == 0)
-		goto pivot;
-
-	if (0.0f >= fPivotToFaceCamera)
-		return false;
-
-pivot:
+	if (((uiState134 & 0xe) != 4 || BSTSingletonSDMBase_pinstanceS_PlayerControls->bEnabled != 0) && 0.0f >= fPivotToFaceCamera) return false;
 	return true;
 }
 }   // namespace ns_PlayerCharacter_ShouldPivotToFaceCamera
@@ -15702,7 +15696,7 @@ struct Type
 
 extern Type* pPlayer;
 
-void PlayerCharacter_SpeakDoneCallback()
+void PlayerCharacter_SpeakDoneCallback(void*, bool)
 {
 	Type* v0 = pPlayer;
 	pPlayer->udfd = pPlayer->udfd & 0xfd;
@@ -21032,31 +21026,27 @@ void PlayerCharacter_RemoveSayOnceTopicInfo(PlayerCharacter* pMap, const TESTopi
             BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* previous = NULL;
             do {
                 if (entry->Key == key) {
-                    goto found;
+                    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* successor = entry->pNext;
+                    BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* terminator = pMap->CurrentSayOnceInfosMap_pTerminator;
+                    if (successor == terminator) {
+                        if (previous != NULL) {
+                            previous->pNext = terminator;
+                        }
+                        entry->pNext = NULL;
+                    } else {
+                        entry->pNext = NULL;
+                        memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct), successor, sizeof(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct));
+                        successor->pNext = NULL;
+                    }
+                    ++pMap->CurrentSayOnceInfosMap_uiFree;
+                    break;
                 }
                 previous = entry;
                 entry = entry->pNext;
             } while (entry != pMap->CurrentSayOnceInfosMap_pTerminator);
-            goto released;
-
-        found:
-            BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* successor = entry->pNext;
-            BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct* terminator = pMap->CurrentSayOnceInfosMap_pTerminator;
-            if (successor == terminator) {
-                if (previous != NULL) {
-                    previous->pNext = terminator;
-                }
-                entry->pNext = NULL;
-            } else {
-                entry->pNext = NULL;
-                memcpy_s(entry, sizeof(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct), successor, sizeof(BSTScatterTableEntry_unsigned_int_SayOnceTimeStampStruct));
-                successor->pNext = NULL;
-            }
-            ++pMap->CurrentSayOnceInfosMap_uiFree;
         }
     }
 
-released:
     CurrentSayOnceInfosMapLock.Unlock();
 }
 }   // namespace ns_PlayerCharacter_RemoveSayOnceTopicInfo

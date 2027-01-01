@@ -145,7 +145,7 @@ extern float fMoveWeightMin_uValue_str;
 extern float fMoveEncumEffect_uValue_str;
 ActorValueCatalog* BSTSingletonImplicit_ActorValue_QInstance();
 
-float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* apActor, float afMovementBase, float afEquippedWeight)
+float GamePlayFormulas_GetMovementSpeedBase(ActorValueOwner* apActor, float afMovementBase, float afEquippedWeight, bool)
 {
     const float maximum = fMoveWeightMax_uValue_str;
     const float clampedRating = afEquippedWeight > maximum ? maximum : afEquippedWeight;

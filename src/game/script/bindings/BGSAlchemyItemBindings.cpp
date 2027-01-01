@@ -18,6 +18,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1413a4f40  game/script/bindings/BGSAlchemyItemBindings.cpp:20
 struct Holder {
     Sink* pPtr;
@@ -350,7 +352,7 @@ static inline bool IsObjectType(const void* var) {
 }
 
 // src: reasoned name (unpack Papyrus object variable to form pointer for form type 0x30)
-void* UnpackScriptForm(const void* akVar) {
+void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     void* result = 0;
     bool valid = IsObjectType(akVar);
     if (valid) {

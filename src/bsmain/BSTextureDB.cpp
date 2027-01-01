@@ -5751,7 +5751,7 @@ namespace ns_ITextureDB_Uninstall {
 class ITextureDB;
 extern ITextureDB* ITextureDB_pHandler;
 
-void ITextureDB_Uninstall()
+void ITextureDB_Uninstall(ITextureDB* apHandler)
 {
     ITextureDB_pHandler = 0;
 }

@@ -91,7 +91,7 @@ extern char BSTSingletonSDMOpStaticBuffer_cBuffer_DefaultLocationData;
 
 Holder* BSResource_DefaultLocationData_ctor(void* arg);
 
-void BSResource_Private_RegisterDefaultLocations()
+void BSResource_Private_RegisterDefaultLocations(bool)
 {
     Holder* holder = BSTSingletonSDMBase_pinstanceS_DefaultLocationData;
     if (!holder)

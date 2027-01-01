@@ -1,4 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSExtraData.h"
@@ -1397,38 +1400,6 @@ void Actor::UpdateMotionDrivenState()
 
 // @f4 0x140d7ceb0  game/ai/Actor.cpp:6165
 namespace ns_Actor_UpdateMovement_Primary {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    bool IsOk() const;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO.
 
@@ -2556,29 +2527,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* object) : m_pObject(object)
-    {
-        if (m_pObject)
-        {
-            m_pObject->IncRefCount();
-        }
-    }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-        {
-            m_pObject->DecRefCount();
-        }
-    }
-
-    T* m_pObject;
-};
-
 // Opaque sub-object at offset 0x48 of a reference.
 struct IAnimationGraphManagerHolder
 {
@@ -3522,39 +3470,6 @@ class HitData;
 class TESObjectREFR;
 class GrenadeProjectile;
 class bhkNPCollisionObject;
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            if (m_pObject)
-                m_pObject->DecRefCount();
-            m_pObject = apObject;
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject; // 00
-};
 
 extern __m128 DirectX_g_XMInfinity;
 

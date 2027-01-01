@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
@@ -133,6 +136,8 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140414390  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:785
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -704,19 +709,6 @@ int TESObjectREFR_lambda_ce4f15c5_operator_call(Target** slot)
 namespace ns_GetWorldAABB {
 // src: PC_PDB_2019 0x140414fc0
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3& operator=(const NiPoint3& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arRhs) const { return NiPoint3(x + arRhs.x, y + arRhs.y, z + arRhs.z); }
-    NiPoint3 operator-(const NiPoint3& arRhs) const { return NiPoint3(x - arRhs.x, y - arRhs.y, z - arRhs.z); }
-};
-
 struct NiBound
 {
     NiPoint3 m_kCenter;
@@ -1041,157 +1033,6 @@ class bhkNPCollisionObject
 {
 public:
 	static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* apObject);
-};
-
-class TESObjectREFR
-{
-public:
-	virtual void vf000();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void vf005();
-	virtual void vf006();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void vf050();
-	virtual void vf051();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual void GetFormEditorIDLength();
-	virtual void GetFormEditorID();
-	virtual void SetFormEditorID();
-	virtual void IsParentForm();
-	virtual void IsParentFormTree();
-	virtual void IsFormTypeChild();
-	virtual void LoopingActivate();
-	virtual void Activate();
-	virtual void SetFormID();
-	virtual void GetObjectTypeName();
-	virtual void QAvailableInGame();
-	virtual void GetObjectTemplate();
-	virtual void GetPreviewTransform();
-	virtual void GetSoundTagComponent();
-	virtual void GetFilledSlots();
-	virtual void GetFilledSlotsImpl();
-	virtual void GetDesirability();
-	virtual void Predestroy();
-	virtual void PreModelLoaderQueueing();
-	virtual void vf076();
-	virtual void vf077();
-	virtual void IsTalking();
-	virtual void ForceEditorLocation();
-	virtual void Update3DPosition();
-	virtual void UpdateSoundCallBack();
-	virtual void SetDialoguewithPlayer();
-	virtual void AddDynamicIdleCRC();
-	virtual void GetPreviousDynamicIdleCRCS();
-	virtual void GetFullLODRef();
-	virtual void SetFullLODRef();
-	virtual void GetSequencer();
-	virtual void QCanUpdateSync();
-	virtual void GetAllowPromoteToPersistent();
-	virtual void DoesFloat();
-	virtual void CheckForCurrentAliasPackage();
-	virtual void GetCurrentScene();
-	virtual void SetCurrentScene();
-	virtual void UpdateInDialogue();
-	virtual void GetExclusiveBranch();
-	virtual void SetExclusiveBranch();
-	virtual void StopCurrentDialogue();
-	virtual void FadeCurrentDialogue();
-	virtual void PauseCurrentDialogue();
-	virtual void ResumeCurrentDialogue();
-	virtual void SetActorCause();
-	virtual void GetActorCause();
-	virtual void GetActorWidthOrRefDiameter();
-	virtual void GetActorHeightOrRefBound();
-	virtual void GetStartingAngle();
-	virtual void GetStartingLocation();
-	virtual void SetStartingPosition();
-	virtual void UpdateRefLight();
-	virtual void RemoveItem();
-	virtual void AddWornOutfitImpl();
-	virtual void AddWornItem();
-	virtual void vf112();
-	virtual void vf113();
-	virtual void SetEquipStateLocked();
-	virtual void SendContainerChangedEvent();
-	virtual void UnequipArmorFromSlot();
-	virtual void RemoveAllObjectsWorn();
-	virtual void PostRemoveWornObject();
-	virtual void Set3DUpdateFlag();
-	virtual void ClearAll3DUpdateFlags();
-	virtual void AdjustItemWeight();
-	virtual void AddObjecttoContainer();
-	virtual void GetLookingAtLocation();
-	virtual void GetMagicCaster();
-	virtual void GetMagicTarget();
-	virtual void IsChild();
-	virtual void GetTemplateActorBase();
-	virtual void SetTemplateActorBase();
-	virtual void GetFaceNodeSkinned();
-	virtual void GetFaceNode();
-	virtual void ClampToGround();
-	virtual void DetachHavok();
-	virtual void InitHavok();
-	virtual void Load3D();
-	virtual void Release3DRelatedData();
-	virtual void Set3D();
-	virtual void ShouldBackgroundClone();
-	virtual void IsReadyForAttach();
-	virtual void vf139();
-	virtual NiAVObject* Get3D() const;
-	unsigned long long SourceFiles;
-	unsigned long long unk10;
-	unsigned char unk18;
-	unsigned char unk19;
-	unsigned char cFormType;  // 1a
 };
 
 class Actor : public TESObjectREFR
@@ -5638,30 +5479,6 @@ struct NameHolder
     const char* unk00;
 };
 
-struct TESObjectREFR
-{
-    virtual void unk00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
-    virtual void InitComponent(); virtual void unk28(); virtual void unk30(); virtual void InitializeData();
-    virtual void ClearData(); virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit();
-    virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
-    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
-    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown();
-    virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker();
-    virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
-    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound();
-    virtual void SavePreviewTransform(); virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject();
-    virtual void IsMagicItem(); virtual void IsWater(); virtual void unk190(); virtual void unk198();
-    virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
-    virtual void CreateGroupData(); virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
-
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
-
 struct Context
 {
     NameHolder* astrDisableReason;
@@ -7802,7 +7619,8 @@ uint32_t Find_BSTEventSink_Activation_Event(BSTEventSinkActivation_EventPtrArray
 }   // namespace ns_Find_BSTEventSink_Activation_Event
 
 // @f4 0x14041af00  bscore/bstarrayalg.h:197
-uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start)
+uint32_t Find_TBO_InstanceData(uint8_t* arr, const uint64_t* key, uint32_t start,
+    const ArrayEqualFunctor<TBO_InstanceData*,TBO_InstanceData*>& arFunctor)
 {
     uint32_t isize = *reinterpret_cast<uint32_t*>(arr + 520);
     uint32_t idx = static_cast<uint32_t>(-1);
@@ -7888,7 +7706,8 @@ struct BSTArray_EquipSlotData
     uint32_t iSize;
 };
 
-int Find_TESObjectREFR(BSTArray_EquipSlotData* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_TESObjectREFR(BSTArray_EquipSlotData* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<EquipSlotData,BGSEquipSlot const*>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -7932,7 +7751,8 @@ int Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR(BSTArray
 }   // namespace ns_Find_EquipSlotData_BSTArrayHeapAllocator_BGSEquipSlot_TESObjectREFR
 
 // @f4 0x14041b0b0  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -9437,12 +9257,6 @@ struct BGSInventoryItem
 {
     TESBoundObject* pObject;
     uint64_t spStackData;
-};
-
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    uint64_t pInventoryList;
 };
 
 struct Context
@@ -14811,11 +14625,6 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor(TESObjectREFR* self, void* arFunctor)
 {
@@ -18509,7 +18318,8 @@ struct BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32 {
 };
 
 // src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue)
+bool SegmentedPointerArray_Contains(BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32* arObjectArena, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<NiAVObject>,NiPointer<NiAVObject> >& arFunctor)
 {
     SegmentIterator it = arObjectArena->Begin();
     void** end = arObjectArena->Normalize(arObjectArena->pCurrAddPos);

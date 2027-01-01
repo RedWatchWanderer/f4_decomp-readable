@@ -33,6 +33,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTOptional_HUDNotificationDisplayData.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class ObjectivesInWayOfXP;
+
 // @f4 0x140a83b30  game/interface/hud/HUDQuestNotifications.cpp:33
 uint64_t nsHUDModes_QQuestUpdateModesA();
 uint64_t HUDComponentBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -332,7 +335,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTValueRequestEvent_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTValueRequestEvent_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP> >*,BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP> >*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -370,7 +374,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ObjectivesInWayOfXP_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ObjectivesInWayOfXP>*,BSTEventSink<ObjectivesInWayOfXP>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

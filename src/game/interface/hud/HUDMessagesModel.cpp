@@ -34,6 +34,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140a486e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMessagesModel_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -551,7 +553,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HUDInventoryChangeMessageEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_HUDInventoryChangeMessageEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<HUDInventoryChangeMessageEvent>*,BSTEventSink<HUDInventoryChangeMessageEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -594,7 +597,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ShowHUDMessageEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ShowHUDMessageEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ShowHUDMessageEvent>*,BSTEventSink<ShowHUDMessageEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -781,7 +785,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_HUDInventoryChangeMessageEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_HUDInventoryChangeMessageEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<HUDInventoryChangeMessageEvent>*,BSTEventSink<HUDInventoryChangeMessageEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -821,7 +826,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_ShowHUDMessageEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_ShowHUDMessageEvent_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<BSTEventSink<ShowHUDMessageEvent>*,BSTEventSink<ShowHUDMessageEvent>*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

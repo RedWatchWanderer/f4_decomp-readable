@@ -70,6 +70,8 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "layout/HandleListHead_HandleList.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140c52310  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -4232,7 +4234,8 @@ struct BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4
     uint32_t iSize;
 };
 
-int Find_MagicSystem_CastingSource_ArrayEqualFunctor(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, SearchValue* arValue, uint32_t aiStartIndex)
+int Find_MagicSystem_CastingSource_ArrayEqualFunctor(BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4* arArray, SearchValue* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<MagicSystem::CastingSource,MagicSystem::CastingSource>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;

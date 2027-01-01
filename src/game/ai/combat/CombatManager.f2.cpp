@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <float.h>
@@ -18,22 +20,13 @@
 #include "types/CombatBlackboard.h"
 #include "enums/BSContainer.h"
 #include "types/CombatManager.h"
+#include "NiPoint3.h"
 
 // @f4 0x1410855d0  game/ai/combat/CombatManager.cpp:929
 namespace ns_CombatManager_CheckExplosionAttack {
 // src: PC_PDB_2019 0x1410855d0 (CombatManager::CheckExplosionAttack, Game/AI/Combat/CombatManager.cpp): an explosion that
 // does real damage over a big enough area makes the combat manager count the actors around the targeted point.
 
-// src: modding community (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 
 extern const float fDangerousProjectileExplosionRadius_uValue_str;   // 30.0f, the smallest damage radius worth reacting to

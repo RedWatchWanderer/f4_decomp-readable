@@ -5169,7 +5169,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -7486,7 +7486,7 @@ void* BSTBTreePolicy_NewNode_hkbNode(layout::BSTBTreePolicy_hkbNode* pool)
 
 // @f4 0x14170e370  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage()
+void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage(const BSFixedString&, const BSFixedString&)
 {
 }
 

@@ -48,6 +48,9 @@
 #include "types/NiPick.h"
 #include "enums/Interface3D.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace Interface3D { class Renderer; }
+
 // @f4 0x140ae5890  game/interface/Interface3DRenderer.cpp:225
 namespace ns_Interface3D_Renderer_KillSDM {
 class MemoryManager {
@@ -4206,7 +4209,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Interface3D(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_Interface3D(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<Interface3D::Renderer*,Interface3D::Renderer*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -4244,7 +4248,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSGeometry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSGeometry(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSGeometry>,NiPointer<BSGeometry> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

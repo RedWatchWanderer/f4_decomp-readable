@@ -1,4 +1,5 @@
 // Functions of game/interface/UI3DSceneManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
@@ -32,6 +33,8 @@
 #include "NiPoint2.h"
 #include "enums/INTERFACE_LIGHT_SCHEME.h"
 #include "types/BSShaderProperty.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x1412b6090  game/interface/UI3DSceneManager.cpp:580
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -493,13 +496,6 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 
 // @f4 0x1412b6d70  game/interface/UI3DSceneManager.cpp:413
 namespace ns_UI3DSceneManager_SetCameraLookAt {
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-};
 
 class NiUpdateData
 {
@@ -1307,7 +1303,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NiPointer_ImageSpaceModifierInstance_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<ImageSpaceModifierInstance>,NiPointer<ImageSpaceModifierInstance> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

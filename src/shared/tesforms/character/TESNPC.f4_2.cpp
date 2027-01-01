@@ -145,29 +145,27 @@ void TESNPC_ClearData(TESNPC* npc)
             if (entry->next) {
                 FormIDEntry* prev = 0;
                 do {
-                    if (entry->key == key)
-                        goto found1;
+                    if (entry->key == key) {
+                        FormIDEntry* tail = entry->next;
+                        if (tail == table.sentinel) {
+                            if (prev)
+                                prev->next = table.sentinel;
+                            entry->next = 0;
+                            BSFixedStringCS_dtor(&entry->value);
+                        } else {
+                            entry->next = 0;
+                            BSFixedStringCS_dtor(&entry->value);
+                            memcpy_s(entry, sizeof(FormIDEntry), tail, sizeof(FormIDEntry));
+                            tail->next = 0;
+                        }
+                        ++table.free;
+                        break;
+                    }
                     prev = entry;
                     entry = entry->next;
                 } while (entry != table.sentinel);
-                goto done1;
-            found1:
-                FormIDEntry* tail = entry->next;
-                if (tail == table.sentinel) {
-                    if (prev)
-                        prev->next = table.sentinel;
-                    entry->next = 0;
-                    BSFixedStringCS_dtor(&entry->value);
-                } else {
-                    entry->next = 0;
-                    BSFixedStringCS_dtor(&entry->value);
-                    memcpy_s(entry, sizeof(FormIDEntry), tail, sizeof(FormIDEntry));
-                    tail->next = 0;
-                }
-                ++table.free;
             }
         }
-    done1:;
     }
 
     PlainArray* a = npc->pRelationshipA;
@@ -194,24 +192,24 @@ void TESNPC_ClearData(TESNPC* npc)
             if (entry->next) {
                 PointerEntry* prev = 0;
                 do {
-                    if (entry->key == npc)
-                        goto found2;
+                    if (entry->key == npc) {
+                        PointerEntry* tail = entry->next;
+                        if (tail == table.sentinel) {
+                            if (prev)
+                                prev->next = table.sentinel;
+                            entry->next = 0;
+                        } else {
+                            entry->next = 0;
+                            memcpy_s(entry, sizeof(PointerEntry), tail, sizeof(PointerEntry));
+                            tail->next = 0;
+                        }
+                        ++table.free;
+                        return;
+                    }
                     prev = entry;
                     entry = entry->next;
                 } while (entry != table.sentinel);
                 return;
-            found2:
-                PointerEntry* tail = entry->next;
-                if (tail == table.sentinel) {
-                    if (prev)
-                        prev->next = table.sentinel;
-                    entry->next = 0;
-                } else {
-                    entry->next = 0;
-                    memcpy_s(entry, sizeof(PointerEntry), tail, sizeof(PointerEntry));
-                    tail->next = 0;
-                }
-                ++table.free;
             }
         }
     }

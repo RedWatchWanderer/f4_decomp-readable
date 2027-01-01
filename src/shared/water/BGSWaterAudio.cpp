@@ -1,4 +1,6 @@
 // Functions of shared/water/BGSWaterAudio in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
@@ -376,11 +378,6 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_NiNode_BSSoundHandle(HashTable* t
 
 // @f4 0x1407d4950  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_ConstructItems_NiPoint3 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 template<unsigned N>
 class BSTSmallArrayHeapAllocator {

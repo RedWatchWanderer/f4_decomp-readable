@@ -1,29 +1,16 @@
 // Functions of shared/pathfinding/builders/PathBuilderFlee in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <math.h>
 #include "types/TESObjectCELL.h"
+#include "NiPoint3.h"
 
 // @f4 0x14079aa80  shared/pathfinding/builders/PathBuilderFlee.cpp:177
 namespace ns_PathBuilderFlee_BuildFleePathNoNavMesh {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float x_,float y_,float z_) : x(x_),y(y_),z(z_) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x),y(p.y),z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) { x=p.x; y=p.y; z=p.z; return *this; }
-    NiPoint3 operator-(const NiPoint3 &p) const { return NiPoint3(x-p.x,y-p.y,z-p.z); }
-    NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x+p.x,y+p.y,z+p.z); }
-    NiPoint3 operator*(float s) const { return NiPoint3(x*s,y*s,z*s); }
-    void operator*=(float s) { x*=s; y*=s; z*=s; }
-    void operator+=(const NiPoint3 &p) { x+=p.x; y+=p.y; z+=p.z; }
-    void Unitize() {
-        float length=sqrtf(x*x+y*y+z*z);
-        if (length>1e-6f) { float s=1.0f/length; x*=s; y*=s; z*=s; }
-        else { x=0; y=0; z=0; }
-    }
-};
 class BSPathingCell {
 public:
     virtual void Destroy(unsigned flags) throw();

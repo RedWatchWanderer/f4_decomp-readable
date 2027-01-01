@@ -458,11 +458,11 @@ void hclConverterHalfFloat3::write(hkVector4f const& input, void* output)
             mantissa |= 0x800000;
             int shift = 1 - exponent;
             result = static_cast<unsigned short>(((mantissa >> shift) >> 13) | static_cast<int>(sign));
-            goto store_result;
         }
-        result = static_cast<unsigned short>((mantissa >> 13) | (static_cast<unsigned int>(exponent) << 10) | sign);
-
-    store_result:
+        else
+        {
+            result = static_cast<unsigned short>((mantissa >> 13) | (static_cast<unsigned int>(exponent) << 10) | sign);
+        }
         out[i] = result;
     }
 }

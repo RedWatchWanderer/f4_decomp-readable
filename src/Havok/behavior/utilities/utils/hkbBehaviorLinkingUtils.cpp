@@ -763,7 +763,7 @@ struct hkbContext {
 
 struct PoolVtbl {
     char unknown_00[0x20];
-    void (*field_20)(struct Pool* self, void* block, unsigned int size);
+    void (*bufFree)(struct Pool* self, void* block, unsigned int size);
 };
 
 struct Pool {
@@ -823,7 +823,7 @@ void hkbBehaviorLinkingUtils_compileExpressions(hkbBehaviorGraph* behavior, bool
     nodeInfo.m_size = 0;
     if (nodeInfo.m_capacityAndFlags >= 0) {
         unsigned int blocks = (unsigned int)nodeInfo.m_capacityAndFlags & 0x3fffffff;
-        hkContainerTempAllocator_s_alloc.vftable->field_20(&hkContainerTempAllocator_s_alloc, nodeInfo.m_data, blocks * 0x10);
+        hkContainerTempAllocator_s_alloc.vftable->bufFree(&hkContainerTempAllocator_s_alloc, nodeInfo.m_data, blocks * 0x10);
     }
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_compileExpressions

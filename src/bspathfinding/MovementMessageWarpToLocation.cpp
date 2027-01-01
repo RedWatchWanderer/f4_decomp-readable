@@ -10,6 +10,7 @@
 #include "shared/MovementMessage.h"
 #include "BSPathingLocation.h"
 #include "enums/BSCRC32.h"
+#include "NiPoint3.h"
 
 // @f4 0x142535720  bspathfinding/MovementMessageWarpToLocation.cpp:32
 namespace ns_MovementMessageWarpToLocation_ctor {
@@ -64,8 +65,6 @@ public:
     BSPathingLocation() throw();
     char pad[0x30];
 };
-
-struct NiPoint3 { float x, y, z; };
 
 // src: RTTI (class name)
 class MovementMessageWarpToLocation : public Header

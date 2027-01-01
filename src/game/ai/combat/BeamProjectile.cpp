@@ -51,6 +51,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x140fa4180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BeamProjectile_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1034,7 +1036,8 @@ bool BeamProjectile_lambda_63f82da8_helper_func_cdecl(ManagedObject* const& aHan
 // @f4 0x140fa5fb0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_BSProceduralGeomEvent_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent>*,BSTEventSink<BSProceduralGeomEvent>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -1082,10 +1085,12 @@ struct EntryArray {
         return found;
     }
 
-    uint32_t IsInArray_BSProceduralGeomEvent(Entry* const& entry) const;
+    uint32_t IsInArray_BSProceduralGeomEvent(Entry* const& entry,
+    const ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent>*,BSTEventSink<BSProceduralGeomEvent>*>& arFunctor) const;
 };
 
-uint32_t EntryArray::IsInArray_BSProceduralGeomEvent(Entry* const& entry) const
+uint32_t EntryArray::IsInArray_BSProceduralGeomEvent(Entry* const& entry,
+    const ArrayEqualFunctor<BSTEventSink<BSProceduralGeomEvent>*,BSTEventSink<BSProceduralGeomEvent>*>& arFunctor) const
 {
     return Find(entry) != uint32_t(-1) ? 1 : 0;
 }

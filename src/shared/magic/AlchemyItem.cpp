@@ -1945,12 +1945,7 @@ struct S {
 
 bool MagicItem_Data_IsFlagSet(S* self, uint32_t aiFlag)
 {
-    if (aiFlag >= 32)
-        goto fail;
-    if ((self->iFlags & (1u << aiFlag)) == 0)
-        goto fail;
-    return true;
-fail:
+    if (aiFlag < 32 && (self->iFlags & (1u << aiFlag)) != 0) return true;
     return false;
 }
 

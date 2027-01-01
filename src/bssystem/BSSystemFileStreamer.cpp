@@ -651,7 +651,7 @@ void BSSystemFileStreamer_SetThreadAffinityEnabled(void)
 
 // @f4 0x141b48710  bssystem/BSSystemFileStreamer.cpp:2899
 // Does nothing (an empty override or callback).
-void BSSystemFileStreamer_EnableBulkLoading()
+void BSSystemFileStreamer_EnableBulkLoading(bool abEnable)
 {
 }
 

@@ -549,7 +549,7 @@ namespace ns_BSTScatterTableBase_dtor_BSFaceGenModelMap {
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -599,7 +599,7 @@ void BSTScatterTableBase_dtor_BSFaceGenModelMap(BSTScatterTableBase* apArg1)
                         long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
                         if (refCount == 0)
                         {
-                            value->vf1();
+                            value->DeleteThis();
                         }
                     }
                     BSFixedString_dtor(pTable);

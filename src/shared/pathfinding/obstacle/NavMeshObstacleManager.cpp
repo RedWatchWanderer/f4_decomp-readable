@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiMatrix3.h"
@@ -76,6 +77,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_BSNavmeshObstacleData.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
+class ObstacleTaskData;
 
 // @f4 0x140756860  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:323
 namespace ns_NavMeshObstacleManager_ctor {
@@ -1199,132 +1203,6 @@ public:
     }
 };
 
-class TESObjectREFR : public TESForm {
-public:
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void Unk04C();
-    virtual void Unk04D();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void Unk070();
-    virtual void Unk071();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void Unk08B();
-    virtual NiAVObject* Get3D() const;
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void Unk0A1();
-    virtual void Unk0A2();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void Unk0B3();
-    virtual void Unk0B4();
-    virtual void Unk0B5();
-    virtual void Unk0B6();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual bool IsDynamic(bool abCheck);
-
-    float GetScale() const;
-};
-
-
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     const bhkNPCollisionObject* pCollisionObject;
@@ -1410,7 +1288,6 @@ bool NavMeshObstacleManager::AddObstaclesForReference(TESObjectREFR* apRef, NiPo
 
 // @f4 0x140758a50  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:1168
 namespace ns_NavMeshObstacleManager_AddObstaclesFor3D {
-class TESObjectREFR;
 
 
 template <class T>
@@ -1471,12 +1348,6 @@ public:
     int iUnknown10;       // meaning unknown; reset to -1
     float fUnknown14;     // meaning unknown; reset to 1
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> ObstaclesA;   // name is a guess
-};
-
-class TESObjectREFR
-{
-public:
-    static TESObjectREFR* FindReferenceFor3D(NiAVObject* ap3D);
 };
 
 bool HasNavmmeshObstacleCollider_Recursive_NiAVObject(NiAVObject* ap3D);
@@ -2761,13 +2632,13 @@ void NavMeshObstacleManager::RemoveActivationListener(bhkNPCollisionObject* apCo
             if (pEntry->pNext != nullptr)
             {
                 BSTScatterTableEntry* pPrev = nullptr;
-            checkEntry:
-                if (pEntry->Item == apCollisionObject)
-                    goto foundEntry;
-                pPrev = pEntry;
-                pEntry = pEntry->pNext;
-                if (pEntry != pSet->pTerminator)
-                    goto checkEntry;
+                do
+                {
+                    if (pEntry->Item == apCollisionObject)
+                        goto foundEntry;
+                    pPrev = pEntry;
+                    pEntry = pEntry->pNext;
+                } while (pEntry != pSet->pTerminator);
                 goto unlock;
 
             foundEntry:
@@ -3613,16 +3484,6 @@ struct Unknown_Functor {
     BSScrapArray_TESObjectCELL_ptr* allocator;
 };
 
-// src: PC_PDB_2019 (class NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESWorldSpace;
 
@@ -5007,7 +4868,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NavMeshObstacleManager(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NavMeshObstacleManager(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSNavmeshInfo*,BSNavmeshInfo const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5053,7 +4915,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ObstacleTaskData(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ObstacleTaskData(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<ObstacleTaskData*,ObstacleTaskData*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -5091,7 +4954,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<BSNavmeshObstacleData>,NiPointer<BSNavmeshObstacleData> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6582,7 +6446,8 @@ struct PointerArray {
 };
 
 // Returns whether the array holds an element equal to the key.
-bool IsInArray_TESObjectREFR_ArrayEqualFunctor(PointerArray* arArray, void** arValue) {
+bool IsInArray_TESObjectREFR_ArrayEqualFunctor(PointerArray* arArray, void** arValue,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor) {
     int index = -1;
     for (uint32_t i = 0; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6967,7 +6832,7 @@ struct ArrayStub {
 
 // Removes the first element equal to *value by moving the last element into
 // its slot, then shrinking the array. Returns whether a match was removed.
-bool RemoveFirstEqualFast_uint(ArrayStub* arr, const uint32_t* value)
+bool RemoveFirstEqualFast_uint(ArrayStub* arr, const uint32_t* value, const ArrayEqualFunctor<unsigned int,unsigned int>& arFunctor)
 {
     uint32_t count = arr->base.size;
     BSTArrayBase* base = &arr->base;
@@ -7025,7 +6890,8 @@ struct ObjectArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqualFast_TESObjectREFR(ObjectArray* arArray, ListedObject** arValue)
+bool RemoveFirstEqualFast_TESObjectREFR(ObjectArray* arArray, ListedObject** arValue,
+    const ArrayEqualFunctor<TESObjectREFR*,TESObjectREFR*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
@@ -7089,7 +6955,8 @@ struct PointerArray {
 
 void BSTArray_RemoveFast_BSNavmeshObstacleData(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqualFast_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
+bool RemoveFirstEqualFast_NiPointer_BSNavmeshObstacleData_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<BSNavmeshObstacleData>,NiPointer<BSNavmeshObstacleData> >& arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = arArray->base.size;
@@ -10452,7 +10319,8 @@ void BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray()
 // @f4 0x140764bd0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy()
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy(const bhkNPCollisionObject* const&,
+    const bhkNPCollisionObject* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSTSetKeyValuePolicy

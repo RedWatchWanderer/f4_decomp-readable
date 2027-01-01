@@ -181,18 +181,11 @@ struct INSTANCE_FILTER {
 
 extern "C" bool INSTANCE_FILTER_operator_eq(const INSTANCE_FILTER* self, const INSTANCE_FILTER* arComp)
 {
-    if (self->uiLevelOverride != arComp->uiLevelOverride)
-        goto fail;
-    if (self->cTierStartLevel != arComp->cTierStartLevel)
-        goto fail;
+    if (self->uiLevelOverride != arComp->uiLevelOverride || self->cTierStartLevel != arComp->cTierStartLevel) return false;
     if (self->cAltLevelsPerTier != arComp->cAltLevelsPerTier)
-        goto fail;
-    if (self->bEpic != arComp->bEpic)
-        goto fail;
-    if (!CompareArrays_BSTTuple(reinterpret_cast<const uint8_t*>(self) + 8, reinterpret_cast<const uint8_t*>(arComp) + 8))
-        goto fail;
-    return true;
-fail:
+        return false;
+    if (self->bEpic == arComp->bEpic &&
+            CompareArrays_BSTTuple(reinterpret_cast<const uint8_t*>(self) + 8, reinterpret_cast<const uint8_t*>(arComp) + 8)) return true;
     return false;
 }
 }   // namespace ns_INSTANCE_FILTER_operator_eq
@@ -1842,7 +1835,8 @@ struct BSTArray_unsigned_char_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-int Find_uchar_BSScrapArrayAllocator(BSTArray_unsigned_char_BSScrapArrayAllocator* arArray, uint8_t* arValue, unsigned int aiStartIndex)
+int Find_uchar_BSScrapArrayAllocator(BSTArray_unsigned_char_BSScrapArrayAllocator* arArray, uint8_t* arValue, unsigned int aiStartIndex,
+    const ArrayEqualFunctor<unsigned char,unsigned char>& arFunctor)
 {
     uint32_t isize = arArray->iSize;
     int result = -1;
@@ -1988,7 +1982,7 @@ bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLeveledList_TESGl
 }
 
 // @f4 0x14015e600  bscore/bstarrayalg.h:305
-bool IsInArray_uchar(uint8_t* arr, const uint8_t* key)
+bool IsInArray_uchar(uint8_t* arr, const uint8_t* key, const ArrayEqualFunctor<unsigned char,unsigned char>& arFunctor)
 {
     uint32_t size = *reinterpret_cast<uint32_t*>(arr + 0x18);
     uint32_t idx = static_cast<uint32_t>(-1);

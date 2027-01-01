@@ -258,16 +258,13 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     v1013 = (__int64)((__int64)(self));
     v1014 = (float)((float)0);
     v_lh1 = (float)0;
-    if ((unsigned char)(abEnable) != (unsigned char)0) {
-        if (!(v1012 <= v1014)) {
-            *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)1);
-            goto LocalL;
-        }
+    if ((unsigned char)(abEnable) != (unsigned char)0 && !(v1012 <= v1014)) {
+        *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)1);
+    } else {
+        if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 191) == (unsigned char)(v1011)) return;
+        *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)(v1011));
+        v1012 = (float)(v1014);
     }
-    if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 191) == (unsigned char)(v1011)) goto LCopy;
-    *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)(v1011));
-    v1012 = (float)(v1014);
-    LocalL:;
     i = (unsigned int)((unsigned int)(v1009));
     if ((unsigned int)*(int*)((char*)((__int64)(self)) + 40) > v1011) {
         do {
@@ -329,6 +326,5 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
             i = (unsigned int)(i + (unsigned int)1);
         } while (i < (unsigned int)*(int*)((char*)(v1013) + 40));
     }
-    LCopy:;
     return;
 }

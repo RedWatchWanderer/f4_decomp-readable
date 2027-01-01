@@ -1215,15 +1215,15 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                 v1016 = (__int64)(*(__int64*)((char*)(v1015)));
                 if ((int)*(int*)((char*)(v1016)) != (int)((unsigned int)(auiVsID))) {
                     v1015 = (__int64)(*(__int64*)((char*)(v1015) + 8));
-                    if (v1015 == (__int64)0) goto LCopy;
-                    if (v1015 != (__int64)*(__int64*)((char*)(v1007) + 56)) goto LocalL;
-                    goto LCopy;
+                    if (v1015 != (__int64)0) {
+                        if (v1015 != (__int64)*(__int64*)((char*)(v1007) + 56)) goto LocalL;
+                    }
+                } else {
+                    v1009 = (__int64)(v1015);
                 }
-                v1009 = (__int64)(v1015);
             }
         }
     }
-    LCopy:;
     v1017 = (unsigned char)(v1009 != (__int64)0);
     if (v1017 != (unsigned char)0) {
         v1018 = (__int64)(*(__int64*)((char*)(v1009)));
@@ -1302,7 +1302,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
         v1039 = (__int64)(*(__int64*)((char*)(v1009)));
         if ((int)*(int*)((char*)(v1039)) == (int)((unsigned int)(v1035))) goto L142891f47;
         v1009 = (__int64)(*(__int64*)((char*)(v1009) + 8));
-        if (v1009 == (__int64)0) goto L142891f4a;
+        if (v1009 == (__int64)0) break;
     } while (v1009 != (__int64)*(__int64*)((char*)(v1007) + 200));
     goto L142891f4a;
     L142891f1c:;
@@ -5033,17 +5033,17 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_T
             memcpy_s(freeEntry, 0x10, apEntry, 0x10);
             freeEntry->pNext = phead->pNext;
             phead->pNext = freeEntry;
-            goto tail_p2;
         }
-
-        BSTScatterTableEntry* prev = home;
-        while (prev->pNext != phead)
-            prev = prev->pNext;
-        memcpy_s(freeEntry, 0x10, phead, 0x10);
-        prev->pNext = freeEntry;
-        memcpy_s(phead, 0x10, apEntry, 0x10);
-        phead->pNext = pTerminator;
-        tail_p2:
+        else
+        {
+            BSTScatterTableEntry* prev = home;
+            while (prev->pNext != phead)
+                prev = prev->pNext;
+            memcpy_s(freeEntry, 0x10, phead, 0x10);
+            prev->pNext = freeEntry;
+            memcpy_s(phead, 0x10, apEntry, 0x10);
+            phead->pNext = pTerminator;
+        }
         return true;
     }
     return false;
@@ -5109,17 +5109,17 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_SetAt_BSShaderTechniqueIDMap_T
             memcpy_s(freeEntry, 0x10, apEntry, 0x10);
             freeEntry->pNext = phead->pNext;
             phead->pNext = freeEntry;
-            goto tail_p2;
         }
-
-        BSTScatterTableEntry* prev = home;
-        while (prev->pNext != phead)
-            prev = prev->pNext;
-        memcpy_s(freeEntry, 0x10, phead, 0x10);
-        prev->pNext = freeEntry;
-        memcpy_s(phead, 0x10, apEntry, 0x10);
-        phead->pNext = pTerminator;
-        tail_p2:
+        else
+        {
+            BSTScatterTableEntry* prev = home;
+            while (prev->pNext != phead)
+                prev = prev->pNext;
+            memcpy_s(freeEntry, 0x10, phead, 0x10);
+            prev->pNext = freeEntry;
+            memcpy_s(phead, 0x10, apEntry, 0x10);
+            phead->pNext = pTerminator;
+        }
         return true;
     }
     return false;

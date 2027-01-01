@@ -1,4 +1,6 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
@@ -5204,27 +5206,6 @@ namespace ns_ExtraDataList_GetDistantDataNormal {
 struct ExtraDataList;
 
 extern "C" BSExtraData* ExtraDataList_GetExtraData(ExtraDataList*, uint8_t);
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-    }
-
-    NiPoint3(float aX, float aY, float aZ)
-    {
-        x = aX;
-        y = aY;
-        z = aZ;
-    }
-};
 
 struct ExtraDistantData
 {

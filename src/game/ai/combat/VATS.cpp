@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -83,6 +85,8 @@
 #include "layout/NiPointer_Projectile.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/VATS.h"
+
+namespace VATSEvents { struct ModeChange; }
 
 // @f4 0x140fdf760  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATS_lambda_3917b636_operator_call {
@@ -839,7 +843,6 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
 // @f4 0x140fe0300  game/ai/combat/VATS.cpp:4442
 namespace ns_VATS_IsValidForCritical {
 struct VATSCommand;
-struct TESObjectREFR;
 struct Object3;
 struct NiRefObject;
 
@@ -850,203 +853,6 @@ struct VATSCommand
     unsigned char m8; // +0x8
     uint8_t pad9[0x119];
     unsigned char m122; // +0x122
-};
-
-struct TESObjectREFR
-{
-    virtual void vf0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void vf112();
-    virtual void vf113();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void vf139();
-    virtual void vf140();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void vf161();
-    virtual void vf162();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void vf179();
-    virtual void vf180();
-    virtual void vf181();
-    virtual void vf182();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual unsigned char IsDead(int);
 };
 
 struct Object3
@@ -1990,14 +1796,6 @@ void VATS::SetLastProjectile(Projectile* const* aspProjectile)
 
 // @f4 0x140fe3940  game/ai/combat/VATS.cpp:2557
 namespace ns_VATS_UpdateFollowCameraLocation {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& aPoint) : x(aPoint.x), y(aPoint.y), z(aPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 
 class TESFileArray;
@@ -5318,7 +5116,8 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *a
 namespace ns_Find_VATSEvents_ModeChange_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_VATSEvents_ModeChange__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_VATSEvents_ModeChange_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSEvents_ModeChange__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_VATSEvents_ModeChange_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSEvents_ModeChange__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<VATSEvents::ModeChange>*,BSTEventSink<VATSEvents::ModeChange>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -5354,7 +5153,8 @@ int32_t Find_BSTEventSink_VATSEvents_ModeChange(BSTArray_BSTEventSink_VATSEvents
 namespace ns_Find_VATSCommand_ArrayEqualFunctor {
 struct BSTArray_BSTEventSink_VATSCommand__ptr { void* pBuffer; uint8_t unknown8[8]; uint32_t iSize; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_VATSCommand_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSCommand__ptr* arArray, void* arValue, uint32_t aiStartIndex)
+int Find_VATSCommand_ArrayEqualFunctor(BSTArray_BSTEventSink_VATSCommand__ptr* arArray, void* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<VATSCommand>*,BSTEventSink<VATSCommand>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arArray->iSize;
@@ -5429,7 +5229,8 @@ struct SegmentedDwordArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value)
+int SegmentedDwordArray_IndexOf(SegmentedDwordArray* array, const uint32_t* value,
+    const ArrayEqualFunctor<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -5457,7 +5258,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTSmartPointer_VATSCommand_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

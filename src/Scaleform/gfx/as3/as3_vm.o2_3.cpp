@@ -75,7 +75,7 @@ struct MemoryHeap {
     virtual void* unk38();
     virtual void* unk40();
     virtual void* unk48();
-    virtual void* unk50(uint32_t size, uint32_t align);
+    virtual void* Alloc(uint32_t size, uint32_t align);
 };
 
 struct MovieRoot {
@@ -98,7 +98,7 @@ extern const char Scaleform_GFx_Value_ObjectInterface_vftable;
 void Scaleform_GFx_AS3_MovieRoot_CreateObjectInterface(MovieRoot* owner, Scaleform_GFx_MovieImpl* movie)
 {
     MemoryHeap* allocator = owner->pMovieImpl->pHeap;
-    void* block = allocator->unk50(0x10, 0);
+    void* block = allocator->Alloc(0x10, 0);
     if (block != 0) {
         *(void**)((uint8_t*)block + 8) = movie;
         *(const char**)block = &Scaleform_GFx_Value_ObjectInterface_vftable;
@@ -330,7 +330,7 @@ struct MemoryHeap
     virtual void AddRef();
     virtual void Release();
     virtual void vf9();
-    virtual Object3* vf10(int, int);
+    virtual Object3* Alloc(int, int);
 };
 
 struct Object3
@@ -366,7 +366,7 @@ void* Scaleform_Render_ContextImpl_Entry_destroyHelper(void*);
 
 void* Scaleform_GFx_AS3_AvmBitmap_CreateRenderNode(Scaleform_GFx_AS3_AvmBitmap* apArg1, Scaleform_Ptr_Scaleform_Render_TreeNode* apArg2, Scaleform_Render_ContextImpl_Context* context)
 {
-    Object3* result = (Object3*)(context->pHeap->vf10(0xa0, 0));
+    Object3* result = (Object3*)(context->pHeap->Alloc(0xa0, 0));
     if (result != 0)
     {
         Scaleform_Render_TreeNode_NodeData_ctor_EntryData(result, 0 + 3);
@@ -6416,18 +6416,15 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
     if (value5 != 0) {
         do {
             ptr = *(__int64*)((char*)*(__int64*)go + index * 8);
-            if (ctr != 0) {
-                if (value4 != ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) goto done;
-            }
-            locals.first = 12;
-            locals.third = 0;
-            locals.fourth = ptr;
-            if (ptr != 0) {
-                *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
-            }
-            Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
-            if (((unsigned char)ptr & 1) == 0) {
+            if (ctr == 0 || value4 == ((Traits*)*(__int64*)(ptr + 0x28))->Unk_07()) {
+                locals.first = 12;
+                locals.third = 0;
+                locals.fourth = ptr;
                 if (ptr != 0) {
+                    *(int*)(ptr + 0x20) = ((unsigned int)*(int*)(ptr + 0x20) + 1) & -1883242497;
+                }
+                Scaleform_GFx_AS3_FindPropertyWith(result, vm, (__int64)&locals, mn, Scaleform::GFx::AS3::FindGet);
+                if (((unsigned char)ptr & 1) == 0 && ptr != 0) {
                     value6 = *(int*)(ptr + 0x20);
                     if ((value6 & 4194303) != 0) {
                         value7 = value6 - 1;
@@ -6436,12 +6433,10 @@ void Scaleform_GFx_AS3_FindGOProperty(__int64 result, __int64 vm, __int64 go, __
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value8);
                     }
                 }
+                if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) break;
             }
-            if (Scaleform_GFx_AS3_PropRef_operator_cast_bool(result) != 0) goto done2;
-            done:
             ++index;
         } while ((unsigned __int64)index < (unsigned __int64)value5);
-        done2:;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_FindGOProperty
@@ -20997,7 +20992,7 @@ void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int ind, void* 
         {
             if ((unsigned __int64)cursor->m0 != -2)
             {
-                goto L_32;
+                break;
             }
             {
                 __int64& index_in1 = index;
@@ -21006,7 +21001,6 @@ void Scaleform_GFx_AS3_Object_GetDynamicProperty(Object* apArg1, int ind, void* 
                 index_in1 = index_in1 + 1;
             }
         } while (((unsigned __int64)(index)) <= (unsigned __int64)limit);
-        L_32: ;
         entry = table;
     }
     Scaleform_GFx_AS3_Value_Assign_AS3_All(out, ((char*)entry->m0) + ((((unsigned __int64)(uint32_t)ind) << 6) + 0x30), limit, table);

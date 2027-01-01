@@ -6730,7 +6730,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Array_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Array_3)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_Array(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_Array(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Array_3(Scaleform_GFx_AS3_ThunkFunc0_Method_Array_3_at_8 + obj->unknown010, result, obj, result);
 }
@@ -6747,7 +6747,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Array_7_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Array_7)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Array_7(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Array_7(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Array_7(Scaleform_GFx_AS3_ThunkFunc0_Method_Array_7_at_8 + obj->unknown010, result, obj, result);
 }
@@ -6858,7 +6858,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_XML_29_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_XML_29)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_XML_29(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_XML_29(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_XML_29(Scaleform_GFx_AS3_ThunkFunc0_Method_XML_29_at_8 + obj->unknown010, result, obj, result);
 }
@@ -6875,7 +6875,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_20_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_20)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_20(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_XMLList_20(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_20(Scaleform_GFx_AS3_ThunkFunc0_Method_XMLList_20_at_8 + obj->unknown010, result, obj, result);
 }

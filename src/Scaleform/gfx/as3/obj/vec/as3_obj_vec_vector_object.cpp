@@ -11,6 +11,8 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "layout/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1422abaa0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_vec_Vector_double_ulong {
 // Scaleform GFx AS3 method thunk: converts the first argument to an unsigned integer and, unless that
@@ -21407,7 +21409,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_object_17(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_object_17(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17(Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_17_at_8 + obj->unknown010, result, obj, result);
 }
@@ -21424,7 +21427,8 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_object_15(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector_object_15(int32_t first, void* vm, Value* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15(Scaleform_GFx_AS3_ThunkFunc0_Method_Vector_object_15_at_8 + obj->value_VNumber, result, obj, result);
 }

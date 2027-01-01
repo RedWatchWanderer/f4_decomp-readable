@@ -79,6 +79,11 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/PipboyPrimitiveValue_unsigned_int.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
+namespace ActorEquipManagerEvent { struct Event; }
+namespace PerkValueEvents { struct PerkValueChangedEvent; }
+
 // @f4 0x140c0a670  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyInventoryData_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -6042,7 +6047,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_FavoriteMgr_Events_ComponentFavoriteEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_FavoriteMgr_Events_ComponentFavoriteEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*,BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6080,7 +6086,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_ActorEquipManagerEvent_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_ActorEquipManagerEvent_Event_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<ActorEquipManagerEvent::Event>*,BSTEventSink<ActorEquipManagerEvent::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -6118,7 +6125,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_PerkValueEvents_PerkValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_PerkValueEvents_PerkValueChangedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*,BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {

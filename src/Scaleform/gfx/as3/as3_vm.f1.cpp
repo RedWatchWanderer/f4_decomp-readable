@@ -3317,7 +3317,7 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
         Scaleform_GFx_ASString* url = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(pentry->m38);
         Scaleform_SFsprintf(buf, 0x400, "Can't open %s", url->pNode->pData);
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(pentry->m30, buf);
-        goto end;
+        return;
     }
     if ((Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(pentry->m30)) != 0)
     {
@@ -3326,29 +3326,24 @@ void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* pentry,
         Scaleform_GFx_ASUtils_Unescape(&sub->mc, sub->m0 & 0x7fffffffffffffff, &decodedData);
         Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(pentry->m30, (((unsigned __int64)decodedData) & 0xfffffffffffffffc) + 0xc);
         Object6* sub2 = (Object6*)(((unsigned __int64)decodedData) & 0xfffffffffffffffc);
-        if (_InterlockedDecrement((long*)&sub2->m8) != 0)
+        if (_InterlockedDecrement((long*)&sub2->m8) == 0)
         {
-            goto L_a8;
+            Scaleform_Memory_pGlobalHeap->Free(sub2);
         }
-        Scaleform_Memory_pGlobalHeap->Free(sub2);
-        L_a8: ;
+    }
+    else
+    if (Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingText(pentry->m30) != 0)
+    {
+        Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(pentry->m30, (((unsigned __int64)data->pData) & 0xfffffffffffffffc) + 0xc);
     }
     else
     {
-        if (Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingText(pentry->m30) != 0)
-        {
-            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(pentry->m30, (((unsigned __int64)data->pData) & 0xfffffffffffffffc) + 0xc);
-        }
-        else
-        {
-            Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(pentry->m30);
-        }
+        Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingBinary(pentry->m30);
     }
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteOpenEvent(pentry->m30);
     unsigned int value15 = (unsigned int)fileLen;
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(pentry->m30, value15, value15);
     Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteCompleteEvent(pentry->m30);
-    end: ;
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT
 

@@ -27,6 +27,7 @@
 #include "types/ActorMagicCaster.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "types/BSAnimationGraphEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x140c7b5e0  game/magic/ReanimateEffect.cpp:143
 namespace ns_ReanimateEffect_Start {
@@ -64,35 +65,6 @@ public:
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteSelf();
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
 };
 
 struct BSIntrusiveRefCounted

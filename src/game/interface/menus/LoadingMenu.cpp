@@ -47,6 +47,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1412965f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadingMenu_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1566,7 +1568,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESLoadScreen(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_TESLoadScreen(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<TESLoadScreen*,TESLoadScreen*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1670,7 +1673,7 @@ struct PointerArray {
 };
 
 // Removes the first entry equal to the given pointer; returns whether one was found.
-bool RemoveFirstEqual_TESLoadScreen(PointerArray* arArray, void** arValue)
+bool RemoveFirstEqual_TESLoadScreen(PointerArray* arArray, void** arValue, const ArrayEqualFunctor<TESLoadScreen*,TESLoadScreen*>& arFunctor)
 {
     uint32_t index = 0xFFFFFFFF;
     for (int i = 0; static_cast<uint32_t>(i) < arArray->base.size && index == 0xFFFFFFFF; ++i) {
@@ -2006,32 +2009,30 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
             v1037 = (__int64)(v1006->rNumNonDefaultScreens);
             *(int*)((char*)(v1037)) += (int)1;
             v1038 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-            if (v1038 == (__int64)0) goto LocalL;
-            if ((__int64)*(__int64*)((char*)(v1038)) == (__int64)0) goto LocalL;
-            v1039 = v1006->rArtScreensA;
-            v1040 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-            v1041 = (__int64)((__int64)&lframe);
-            v1042 = (unsigned int)(static_cast<int>(v1039->uiAllocSize));
-            v1043 = (__int64)(reinterpret_cast<__int64>(v1039) + (__int64)24);
-            v1044 = (unsigned int)((int)8);
-            *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1040);
-            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1039);
-            addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1043), (__int64)(v1041), (int)((int)(v1042)), (int)((int)(v1044)));
-            if (addUninitialized != (unsigned int)(-1)) {
-                v1058 = (unsigned int)(addUninitialized);
-                v1059 = (__int64)(v1039->pBuffer);
-                t13 = (__int64)(v1058 << (int)3);
-                v1060 = (__int64)(v1059 + t13);
-                if (v1060 != (__int64)0) {
-                    *(__int64*)((char*)(v1060)) = (__int64)(v1005);
+            if (v1038 != (__int64)0 && (__int64)*(__int64*)((char*)(v1038)) != (__int64)0) {
+                v1039 = v1006->rArtScreensA;
+                v1040 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
+                v1041 = (__int64)((__int64)&lframe);
+                v1042 = (unsigned int)(static_cast<int>(v1039->uiAllocSize));
+                v1043 = (__int64)(reinterpret_cast<__int64>(v1039) + (__int64)24);
+                v1044 = (unsigned int)((int)8);
+                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1040);
+                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1039);
+                addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1043), (__int64)(v1041), (int)((int)(v1042)), (int)((int)(v1044)));
+                if (addUninitialized != (unsigned int)(-1)) {
+                    v1058 = (unsigned int)(addUninitialized);
+                    v1059 = (__int64)(v1039->pBuffer);
+                    t13 = (__int64)(v1058 << (int)3);
+                    v1060 = (__int64)(v1059 + t13);
+                    if (v1060 != (__int64)0) {
+                        *(__int64*)((char*)(v1060)) = (__int64)(v1005);
+                    }
                 }
+                v1006->uiArtNonDefault += (int)1;
             }
-            v1006->uiArtNonDefault += (int)1;
-            goto LocalL;
-        }
-        v1061 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-        if (v1061 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1061)) != (__int64)0) {
+        } else {
+            v1061 = (__int64)(*(__int64*)((char*)(v1005) + 40));
+            if (v1061 != (__int64)0 && (__int64)*(__int64*)((char*)(v1061)) != (__int64)0) {
                 v1062 = v1006->rArtScreensA;
                 v1063 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
                 v1064 = (__int64)((__int64)&lframe);
@@ -2052,7 +2053,6 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
                 }
             }
         }
-        LocalL:;
         v1084 = v1006->rValidScreensA;
         v1085 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         v1086 = (__int64)((__int64)&lframe);
@@ -2069,7 +2069,6 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
             v1106 = (__int64)(v1105 + t29);
             v1107 = (unsigned int)((int)1);
             if (v1106 == (__int64)0) {
-              ;
       return (int)((int)(v1107));
             }
             *(__int64*)((char*)(v1106)) = (__int64)(v1005);
@@ -2077,7 +2076,6 @@ int CollectGoodLoadingScreensFunctor_operator_call(CollectGoodLoadingScreensFunc
         }
     }
     v1107 = (unsigned int)((int)1);
-    ;
     return (int)((int)(v1107));
 }
 }   // namespace ns_CollectGoodLoadingScreensFunctor_operator_call

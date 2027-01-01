@@ -105,6 +105,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_Actor.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14089c520  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -5571,7 +5573,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CombatAimController_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_CombatAimController_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<CombatAimController*,CombatAimController*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -5723,7 +5726,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CombatTargetSelector(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_CombatTargetSelector(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<CombatTargetSelector*,CombatTargetSelector*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -5743,7 +5747,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CombatViewController(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_CombatViewController(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<CombatViewController*,CombatViewController*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -5783,7 +5788,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CombatArea(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_CombatArea(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<CombatArea>,CombatArea*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -5861,7 +5867,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_CombatObject(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_CombatObject(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<NiPointer<CombatObject>,CombatObject*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -5902,7 +5909,7 @@ struct BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48 {
 
 unsigned int Find_CombatDelegateBase(const BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48* arArray,
                            const CombatDelegateBase* arValue,
-                           unsigned int aiStartIndex)
+                           unsigned int aiStartIndex, const ArrayEqualFunctor<CombatDelegateBase,CombatDelegateBase>& arFunctor)
 {
     unsigned int isize = arArray->iSize;
     unsigned int foundIndex = 0xFFFFFFFFu;
@@ -6716,7 +6723,8 @@ struct BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48
 };
 
 // src: reasoned name — looks the key up in the array.
-bool IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_48(BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48* arArray, CombatDelegateBase* arValue)
+bool IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_48(BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_48* arArray, CombatDelegateBase* arValue,
+    const ArrayEqualFunctor<CombatDelegateBase,CombatDelegateBase>& arFunctor)
 {
     uint32_t count = arArray->iSize;
     int32_t found = -1;
@@ -7213,7 +7221,8 @@ struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
 // item, keeping the order of the rest; returns whether it was there.
-bool RemoveFirstEqual_CombatAimController_ArrayEqualFunctor(ListedItemArray* arArray, ListedItem* const* arValue)
+bool RemoveFirstEqual_CombatAimController_ArrayEqualFunctor(ListedItemArray* arArray, ListedItem* const* arValue,
+    const ArrayEqualFunctor<CombatAimController*,CombatAimController*>& arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     uint32_t count = arArray->size;
@@ -7279,7 +7288,8 @@ struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
 // item, keeping the order of the rest; returns whether it was there.
-bool RemoveFirstEqual_CombatTargetSelector_ArrayEqualFunctor(ListedItemArray* arArray, ListedItem* const* arValue)
+bool RemoveFirstEqual_CombatTargetSelector_ArrayEqualFunctor(ListedItemArray* arArray, ListedItem* const* arValue,
+    const ArrayEqualFunctor<CombatTargetSelector*,CombatTargetSelector*>& arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     uint32_t count = arArray->size;
@@ -7345,7 +7355,8 @@ struct ListedItemArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray<T*>::Remove, one instance of the template). Removes the first occurrence of the
 // item, keeping the order of the rest; returns whether it was there.
-bool RemoveFirstEqual_CombatViewController_ArrayEqualFunctor(ListedItemArray* arArray, ListedItem* const* arValue)
+bool RemoveFirstEqual_CombatViewController_ArrayEqualFunctor(ListedItemArray* arArray, ListedItem* const* arValue,
+    const ArrayEqualFunctor<CombatViewController*,CombatViewController*>& arFunctor)
 {
     uint32_t index = static_cast<uint32_t>(-1);
     uint32_t count = arArray->size;
@@ -7429,14 +7440,14 @@ bool RemoveFirstEqual_CombatViewController(NodeArray* arArray, PathNode* const& 
 
 struct PointerBSTArray
 {
-    bool RemoveFirstEqual_CombatObject(void* const* a_item);
+    bool RemoveFirstEqual_CombatObject(void* const* a_item, const ArrayEqualFunctor<NiPointer<CombatObject>,CombatObject*>& arFunctor);
     void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove(uint32_t a_index, uint32_t a_count);
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
 
-bool PointerBSTArray::RemoveFirstEqual_CombatObject(void* const* a_item)
+bool PointerBSTArray::RemoveFirstEqual_CombatObject(void* const* a_item, const ArrayEqualFunctor<NiPointer<CombatObject>,CombatObject*>& arFunctor)
 {
     int found = -1;
     for (uint32_t i = 0; i < base.size && found == -1; ++i) {
@@ -10021,7 +10032,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatController()
 // @f4 0x1408a93b0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2 {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatController_2()
+void BSTScatterTableKernel_NoOpFunctor_CombatController_2(const BSFixedString&, const CombatBehaviorTree* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2
@@ -11231,22 +11242,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-// A counted reference to an object.  src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : object(0) {}
-
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatObject : public NiRefObject

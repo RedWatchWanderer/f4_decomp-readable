@@ -12214,7 +12214,7 @@ void BSTScatterTableKernel_NoOpFunctor_TOPIC_INFO_SCENEDATA()
 // @f4 0x14062be20  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString()
+void BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString(const TESTopicInfo* const&, const BGSLocalizedString&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BGSLocalizedString

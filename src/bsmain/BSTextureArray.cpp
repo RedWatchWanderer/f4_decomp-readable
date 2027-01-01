@@ -159,14 +159,11 @@ int BSTextureArray_Texture_AddDataFromTexture(__int64 obj, __int64 apName)
     unsigned int item362;
     __int64 third2;
     unsigned int result;
-    if (apName != 0) {
-        if (*(unsigned char*)apName != 0) {
-            value = 0;
-            goto done;
-        }
+    if (apName != 0 && *(unsigned char*)apName != 0) {
+        value = 0;
+    } else {
+        value = 1;
     }
-    value = 1;
-    done:
     BSTextureDB_NameContext_ctor((__int64)&locals.third, (unsigned char)value == 0 ? apName : (__int64)"noname", value);
     item362 = ((BSTextureArray::Texture *)obj)->AddDataFromTexture(*(const BSResource::ID *)BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36));
     third2 = (__int64)&locals.third;

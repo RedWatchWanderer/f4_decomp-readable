@@ -1,4 +1,6 @@
 // Functions of shared/ai/Package in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -3262,31 +3264,12 @@ public:
     uint8_t cFormType;           // 1a
 };
 
-// src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    // Q14: the copy is written out member by member; with the implicit copy TESPackage::GetLocationCoord copies
-    // its start value with integer moves, saves one register less and keeps its values in other saved registers
-    // (different code, 4 bytes longer).
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    // Q14: the assignment is written out member by member; with the implicit assignment
-    // TESPackage::GetLocationCoord compiles to the same instructions, but keeps the package location and this in
-    // other saved registers.
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
+// Q14: the copy is written out member by member; with the implicit copy TESPackage::GetLocationCoord copies
+// its start value with integer moves, saves one register less and keeps its values in other saved registers
+// (different code, 4 bytes longer).
+// Q14: the assignment is written out member by member; with the implicit assignment
+// TESPackage::GetLocationCoord compiles to the same instructions, but keeps the package location and this in
+// other saved registers.
 
 // src: RTTI (TESObjectCELL: TESForm at 0, TESFullName at 20)
 // src: modding-community layout (the name string at 28 and the cell flags at 40)
@@ -3761,24 +3744,6 @@ public:
 // TESPackage::GetSecondLocationCoord compiles to the same instructions, but the actor and the result trade their
 // saved registers; with the implicit copy constructor its start value is copied through an integer register, one
 // saved register less is used and it is 16 bytes longer.
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI (TESObjectCELL: TESForm at 0, TESFullName at 20)
 // src: modding-community layout (the name string at 28 and the cell flags at 40)

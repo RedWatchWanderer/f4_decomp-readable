@@ -1653,7 +1653,7 @@ struct LeadingPointer
 };
 
 // Returns the pointer held in the object's first field.
-void* BGSMod_Property_Mod_GetForm(LeadingPointer* object)
+void* BGSMod_Property_Mod_GetForm(LeadingPointer* object, unsigned char acRank)
 {
     return object->pointer;
 }

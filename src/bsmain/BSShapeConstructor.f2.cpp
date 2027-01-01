@@ -1,4 +1,5 @@
 // Functions of bsmain/BSShapeConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -314,43 +315,6 @@ bool BSOrientedBoxConstructor::CreateWireData(ShapePoints &arVertexArray, void *
 
 // @f4 0x141d05210  bsmain/BSShapeConstructor.cpp:261
 namespace ns_BSSphereConstructor_CreateVertexArray {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    NiPoint3 &operator*=(float f) {
-        x *= f;
-        y *= f;
-        z *= f;
-        return *this;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-    float Unitize() {
-        float fLength = Length();
-        if (fLength > 1e-6f) {
-            float fRecip = 1.0f / fLength;
-            x *= fRecip;
-            y *= fRecip;
-            z *= fRecip;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-            fLength = 0.0f;
-        }
-        return fLength;
-    }
-};
 
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase *self, void *arFunctor, unsigned int auiAllocSize, unsigned int auiNewAllocSize,

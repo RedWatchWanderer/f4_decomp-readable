@@ -318,66 +318,48 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     if (2 >= apArg1->m52)
     {
         apArg1->m52 = 2 + 1;
-        if (&apArg1->mb8 == 0)
-        {
-            goto L_6e;
-        }
-        ++apArg1->m54;
-    }
-    else
-    {
         if (&apArg1->mb8 != 0)
         {
-            if (apArg1->m48->m10 != 0)
-            {
-                goto L_6e;
-            }
+            ++apArg1->m54;
+        }
+    }
+    else
+    if (&apArg1->mb8 != 0)
+    {
+        if (apArg1->m48->m10 == 0)
+        {
             value = apArg1->m48;
             ++apArg1->m54;
         }
-        else
-        {
-            if (apArg1->m48->m10 != 0)
-            {
-                value2 = apArg1->m48;
-                apArg1->m54 += 0xffff;
-            }
-        }
     }
-    L_6e: ;
+    else
+    if (apArg1->m48->m10 != 0)
+    {
+        value2 = apArg1->m48;
+        apArg1->m54 += 0xffff;
+    }
     value3 = apArg1->m48;
     (&apArg1->m48->m10)[0] = &apArg1->mb8;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->m52)
     {
         apArg1->m52 = 4;
-        if (&apArg1->me0 == 0)
-        {
-            goto L_c5;
-        }
-        ++apArg1->m54;
-        goto L_c5;
-    }
-    else
-    {
         if (&apArg1->me0 != 0)
         {
-            if (apArg1->m48->m18 != 0)
-            {
-                goto L_c5;
-            }
             ++apArg1->m54;
-            goto L_c5;
-        }
-        else
-        {
-            if (apArg1->m48->m18 != 0)
-            {
-                apArg1->m54 += 0xffff;
-            }
         }
     }
-    L_c5: ;
+    else if (&apArg1->me0 != 0)
+    {
+        if (apArg1->m48->m18 == 0)
+        {
+            ++apArg1->m54;
+        }
+    }
+    else if (apArg1->m48->m18 != 0)
+    {
+        apArg1->m54 += 0xffff;
+    }
     (&apArg1->m48->m18)[0] = &apArg1->me0;
 }
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures

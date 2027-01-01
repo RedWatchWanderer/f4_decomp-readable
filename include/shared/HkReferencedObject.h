@@ -6,6 +6,6 @@ struct HkReferencedObject
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
-    virtual void vf3();
+    virtual void deleteThisReferencedObject();
     unsigned int m8; // +0x8
 };

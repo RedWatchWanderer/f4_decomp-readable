@@ -40,6 +40,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0, class T1> struct BSTTuple;
+
 // @f4 0x140c35000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyQuestData_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -1513,7 +1516,8 @@ struct SearchValue
     uint32_t key;
 };
 
-int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex)
+int Find_BSTTuple_TESQuest_ArrayEqualFunctor_BSScrapArrayAllocator(SearchArray* object, SearchValue* target, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTTuple<TESQuest*,unsigned int>,BSTTuple<TESQuest*,unsigned int> >& arFunctor)
 {
     uint32_t isize = object->count;
     int result = -1;
@@ -1687,7 +1691,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (true when an element equal to *value is in the array)
-bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value)
+bool SegmentedPointerArray_Contains(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<BGSQuestObjective*,BGSQuestObjective*>& arFunctor)
 {
     SegmentIterator it = array->Begin();
     void** end = array->Normalize(array->writeCursor);

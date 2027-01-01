@@ -291,11 +291,7 @@ struct Slot4 {
 void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream)
 {
     uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
     uint64_t t3;
-    uint64_t t4;
-    uint64_t r5;
     uint32_t t6;
     uint8_t* r7;
     uint32_t t8;
@@ -308,13 +304,9 @@ void BSDistantObjectInstanceDataBlock_LoadBinary(uint8_t* self, uint8_t* kStream
     uint64_t r17;
     NiObject_LoadBinary();
     t0 = *(uint64_t*)(kStream + 0x398);
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x28))(t0, (self + 0x24), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8) + r2);
+    reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x24), 4);
     t3 = *(uint64_t*)(kStream + 0x398);
-    t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-    r5 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x28))(t3, (self + 0x20), 4);
-    *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x8) + r5);
+    reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x20), 4);
     t6 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
     r7 = (uint8_t*)new Slot32[t6];
     t8 = ((fields::BSDistantObjectInstanceDataBlock *)self)->uiInstanceCount;
@@ -612,13 +604,13 @@ public:
     virtual void ReservedSlot3() = 0;
     virtual void ReservedSlot4() = 0;
     virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
+    virtual uint64_t DoWrite(uint64_t, uint32_t) = 0;
 };
 
 uint64_t NiStreamSaveBinary_BSDistantObjectInstanceDataBlock_Instance(NiStream* arStream, uint64_t apValue, uint64_t auiNumEls)
 {
     layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->Invoke(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_17*>(value1)->DoWrite(apValue, (static_cast<uint32_t>(auiNumEls) << 5));
     value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
     return callResult1;
 }

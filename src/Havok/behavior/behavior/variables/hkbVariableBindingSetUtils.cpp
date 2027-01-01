@@ -417,7 +417,7 @@ int hkMath_clamp_int_int_int_hkbVariableBindingSetUtils(int apArg1, int apArg2, 
 }
 
 // @f4 0x1418d1c10  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:67
-bool hkbVariableBindingSetUtils_checkIsFinite_signed_char()
+bool hkbVariableBindingSetUtils_checkIsFinite_signed_char(signed char value)
 {
     return true;
 }
@@ -473,7 +473,7 @@ bool hkbVariableBindingSetUtils::checkIsFinite<float>(float value)  // src: PC_P
 }   // namespace ns_hkbVariableBindingSetUtils_checkIsFinite_float
 
 // @f4 0x1418d1c60  Havok/behavior/behavior/variables/hkbVariableBindingSetUtils.inl:67
-bool hkbVariableBindingSetUtils_checkIsFinite_bool()
+bool hkbVariableBindingSetUtils_checkIsFinite_bool(bool value)
 {
     return true;
 }

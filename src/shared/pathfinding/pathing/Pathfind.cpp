@@ -1,4 +1,6 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -83,6 +85,8 @@
 #include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
 #include "layout/PathingRequestClosePoint.h"
 #include "layout/PathingRequestSafeStraightLine.h"
+
+template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140767ed0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Pathfind_lambda_3917b636_operator_call {
@@ -3467,12 +3471,6 @@ template void BSTArray<TeleportLink, BSTArrayHeapAllocator>::
 
 // @f4 0x14076dda0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_Pathfind {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class BSPathingAvoidNode {
     enum AVOID_NODE_TYPE { kPoint };
@@ -3508,7 +3506,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_Pathfind(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_Pathfind(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSNavmeshInfo const*,BSNavmeshInfo const*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -3632,7 +3631,8 @@ struct SegmentedPointerArray {
 };
 
 // src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+    const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -3654,7 +3654,8 @@ int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* val
 }
 
 // @f4 0x14076e340  bscore/bstarrayalg.h:197
-int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx) {
+int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor_BSScrapArrayAllocator(const void* self, const uint64_t* val, uint32_t startIdx,
+    const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     const uint32_t isize = *reinterpret_cast<const uint32_t*>(
         static_cast<const uint8_t*>(self) + 0x18);
     int32_t idx = -1;
@@ -3675,7 +3676,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -4520,14 +4522,6 @@ bool ForEachConnectedNavmeshWithinRadius_BSTObjectArena(BSPathingLocation* aLoca
 
 // @f4 0x140770630  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_BSScrapArrayAllocator {
-class NiPoint3 {
-public:
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 
 
@@ -4584,13 +4578,6 @@ struct BSPathingLocation
     float Location_y; // +0x4
     uint8_t pad8[0x8];
     void* pNavMesh; // +0x10
-};
-
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
 };
 
 struct StackObj30

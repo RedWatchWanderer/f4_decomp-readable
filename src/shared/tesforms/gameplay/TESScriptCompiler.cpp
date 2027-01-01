@@ -528,7 +528,7 @@ extern "C" void ScriptCompileData_ctor(ScriptCompileData*);
 void ScriptCompileData_dtor(ScriptCompileData*);
 uint8_t ScriptCompiler_Compile(void*, void*, ScriptCompileData*);
 
-uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t apOwnerObject, int index)
+uint8_t ScriptCompiler_CompilePartialScript(void* self, void* apScript, uint64_t apOwnerObject, int index, bool abOnLoad)
 {
     __declspec(align(8)) ScriptCompileData compileData;
     void* saved = apScript;
@@ -3372,15 +3372,12 @@ void SkipArgumentSeparators(const char* apExpLine, uint32_t& auiLineOffset)
 bool CheckQuotes(const char* apExpLine, int auiLineOffset) {
     int count = 0;
     const char* p = apExpLine + (long long)auiLineOffset;
-    if (*(apExpLine + auiLineOffset) == count) goto fail;
-loop:
-    if (*p == '"') ++count;
-    ++p;
-    if (*p != 0) goto loop;
-    if (count < 2) goto fail;
-    if ((count & 1) != 0) goto fail;
-    return true;
-fail:
+    if (*(apExpLine + auiLineOffset) == count) return false;
+    do {
+        if (*p == '"') ++count;
+        ++p;
+    } while (*p != 0);
+    if (count >= 2 && (count & 1) == 0) return true;
     return false;
 }
 

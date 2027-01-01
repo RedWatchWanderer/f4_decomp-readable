@@ -826,7 +826,7 @@ namespace Render {
 
 // Copies a 24-bit RGB scanline to 32-bit ABGR with an opaque alpha byte.
 // src: PDB 1.10.155
-void Image_CopyScanline24_Extend_RGB_ABGR(unsigned char* pd, const unsigned char* ps, unsigned __int64 size, void* formal)
+void Image_CopyScanline24_Extend_RGB_ABGR(unsigned char* pd, const unsigned char* ps, unsigned __int64 size, void* formal, void*)
 {
     if (size != 0)
     {

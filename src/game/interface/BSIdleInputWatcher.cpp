@@ -16,6 +16,9 @@
 #include "enums/INPUT_DEVICE.h"
 #include "enums/BSEventNotifyControl.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct IdleInputEvent;
+
 // @f4 0x1409e6010  game/interface/BSIdleInputWatcher.cpp:97
 void* InterfaceStrings_QLoadingMenu();
 void* InterfaceStrings_QConsole();
@@ -37,18 +40,16 @@ struct State
 int BSIdleInputWatcher_ProcessEvent(State* state, Key* arEvent)
 {
     void* a = *(void**)InterfaceStrings_QLoadingMenu();
-    if (arEvent->MenuName == a)
-        goto matched;
-
-    void* b = *(void**)InterfaceStrings_QConsole();
-    if (arEvent->MenuName == b)
-        goto matched;
-
-    void* c = *(void**)InterfaceStrings_QMainMenu();
-    if (arEvent->MenuName != c)
-        return Continue;
-
-matched:
+    if (arEvent->MenuName != a)
+    {
+        void* b = *(void**)InterfaceStrings_QConsole();
+        if (arEvent->MenuName != b)
+        {
+            void* c = *(void**)InterfaceStrings_QMainMenu();
+            if (arEvent->MenuName != c)
+                return Continue;
+        }
+    }
     if (arEvent->bOpening != 0)
     {
         ++state->counter;
@@ -241,23 +242,18 @@ extern "C" bool BSInputEnableManager_UserEventEnabled(void* a1, int a2);
 // src: reasoned name
 bool BSIdleInputWatcher::ShouldCheckForIdleness()
 {
-    if (byDisableCount != 0)
-        goto fail;
+    if (byDisableCount == 0) {
+        {
+            Sub* p = (Sub*)pMoviePlayer->m_p18;
+            bool v = false;
+            if (p != NULL)
+                v = p->m_i30 != 0;
+            if (v)
+                return false;
+        }
 
-    {
-        Sub* p = (Sub*)pMoviePlayer->m_p18;
-        bool v = false;
-        if (p != NULL)
-            v = p->m_i30 != 0;
-        if (v)
-            goto fail;
+        if (BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3)) return true;
     }
-
-    if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 3))
-        goto fail;
-
-    return true;
-fail:
     return false;
 }
 
@@ -269,7 +265,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 
 // src: reasoned name (BSTArray find, one instance of the template). Returns the index of the first item at or
 // after start equal to item, or -1.
-int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex)
+int32_t Find_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<IdleInputEvent>*,BSTEventSink<IdleInputEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {
@@ -308,7 +305,8 @@ struct PointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // src: reasoned name (BSTArray contains, one instance of the template). Whether some item equals item.
-bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue)
+bool IsInArray_IdleInputEvent_ArrayEqualFunctor(const PointerArray* arArray, void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<IdleInputEvent>*,BSTEventSink<IdleInputEvent>*>& arFunctor)
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < arArray->size && index == -1; ++i) {

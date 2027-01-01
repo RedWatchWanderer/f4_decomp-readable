@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureHeadtrack in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -12,6 +14,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/HandleManager.h"
 #include "types/BGSPackageFlagOverrides.h"
+#include "NiPoint3.h"
 
 // @f4 0x14000f4c0  shared/ai/BGSProcedureHeadtrack.cpp:84
 // BGSProcedureHeadtrack::Process  // src: PC_PDB_2019 0x14000f4c0
@@ -32,18 +35,6 @@ enum PROCESS_TYPE
 };
 
 // Private stand-ins until include/ has these types: names and layouts from the PDB (src: PDB 1.10.155).
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float GetZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {

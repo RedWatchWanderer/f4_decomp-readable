@@ -712,38 +712,35 @@ void TaskQueueInterface::QueueNodeDetach(NiAVObject* apObject)
         task.pTaskDataA[1].pData = apObject;
         _InterlockedIncrement(&((RefCountedObject*)apObject)->refCount);
 
-        if (!TaskQueueInterface_bActive)
-            goto LABEL_8;
-        unsigned int threadId = TaskQueueInterface_ThreadID;
-        if (threadId == GetCurrentThreadId())
-            goto LABEL_8;
-
-        BSSpinLock* lock = (BSSpinLock*)&ActiveQueueLock;
-        BSSpinLock_Lock(lock, nullptr);
-
-        void* queue = pActiveQueue;
-        void** vtable = *(void***)queue;
-        typedef bool (*PushFn)(void*, BSPackedTask*);
-        bool pushed = ((PushFn)vtable[1])(queue, &task);
-
-        unsigned int old = ActiveQueueLock_uiLockCount;
-        unsigned int next = old - 1;
-        if (next == 0)
+        if (TaskQueueInterface_bActive)
         {
-            ActiveQueueLock = next;
-            _mm_mfence();
-            _InterlockedCompareExchange((long*)&ActiveQueueLock_uiLockCount, (long)next, (long)old);
-        }
-        else
-        {
-            _InterlockedDecrement((long*)&ActiveQueueLock_uiLockCount);
-        }
+            unsigned int threadId = TaskQueueInterface_ThreadID;
+            if (threadId != GetCurrentThreadId())
+            {
+                BSSpinLock* lock = (BSSpinLock*)&ActiveQueueLock;
+                BSSpinLock_Lock(lock, nullptr);
 
-        if (!pushed)
-            goto LABEL_8;
-        return;
+                void* queue = pActiveQueue;
+                void** vtable = *(void***)queue;
+                typedef bool (*PushFn)(void*, BSPackedTask*);
+                bool pushed = ((PushFn)vtable[1])(queue, &task);
 
-    LABEL_8:
+                unsigned int old = ActiveQueueLock_uiLockCount;
+                unsigned int next = old - 1;
+                if (next == 0)
+                {
+                    ActiveQueueLock = next;
+                    _mm_mfence();
+                    _InterlockedCompareExchange((long*)&ActiveQueueLock_uiLockCount, (long)next, (long)old);
+                }
+                else
+                {
+                    _InterlockedDecrement((long*)&ActiveQueueLock_uiLockCount);
+                }
+
+                if (pushed) return;
+            }
+        }
         TaskQueueInterface_TaskUnpackFunc(&task);
     }
 }
@@ -1211,15 +1208,6 @@ struct Message {
     uint64_t unk78;
 };
 
-// Reference-counted source object; the counter lives at offset 0x28.
-struct TESObjectREFR {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    volatile long m_uiRefCount;
-};
 
 // The sink interface: the second virtual slot handles a message.
 struct BSPackedTaskQueue {
@@ -3061,31 +3049,30 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
     if (TaskQueueInterface_bActive != 0)
     {
         uint32_t mainThread = TaskQueueInterface_ThreadID;
-        if (mainThread == GetCurrentThreadId())
-            goto dispatch_done;
-
-        BSSpinLock_Lock(&ActiveQueueLock, 0);
-
-        bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
-
-        uint32_t count = ActiveQueueLock.uiLockCount;
-        uint32_t next = count - 1;
-        if (next == 0)
+        if (mainThread != GetCurrentThreadId())
         {
-            ActiveQueueLock.OwningThread = next;
-            _mm_mfence();
-            _InterlockedCompareExchange(&ActiveQueueLock.uiLockCount, next, count);
-        }
-        else
-        {
-            _InterlockedDecrement(&ActiveQueueLock.uiLockCount);
-        }
+            BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-        if (handled)
-            return;
+            bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
+
+            uint32_t count = ActiveQueueLock.uiLockCount;
+            uint32_t next = count - 1;
+            if (next == 0)
+            {
+                ActiveQueueLock.OwningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange(&ActiveQueueLock.uiLockCount, next, count);
+            }
+            else
+            {
+                _InterlockedDecrement(&ActiveQueueLock.uiLockCount);
+            }
+
+            if (handled)
+                return;
+        }
     }
 
-dispatch_done:
     TaskQueueInterface_TaskUnpackFunc(&task);
 }
 }   // namespace ns_TaskQueueInterface_QueueUpdate3D
@@ -3255,8 +3242,6 @@ struct Actor
     char pad00[0x28];
     volatile long m_uiRefCount;
 };
-
-struct NiPoint3 { float x, y, z; };
 
 struct Request
 {
@@ -3951,12 +3936,6 @@ extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
-struct TESObjectREFR
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
-
 struct Request
 {
     uint32_t type;
@@ -4030,12 +4009,6 @@ extern BSSpinLock ActiveQueueLock;
 extern uint32_t ActiveQueueLock_uiLockCount;       // its lock count
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
-
-struct TESObjectREFR
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
 
 struct Request
 {

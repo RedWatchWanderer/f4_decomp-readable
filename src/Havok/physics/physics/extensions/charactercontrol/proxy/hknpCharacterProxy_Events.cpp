@@ -310,7 +310,7 @@ struct hknpCharacterProxyInternals
     uint8_t field00[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
-    void fireShapeChanged();
+    void fireShapeChanged(const hknpShape*);
 };
 
 class hknpCharacterProxyListener
@@ -328,7 +328,7 @@ public:
     virtual void shapeChangedCallback(hknpCharacterProxyInternals* parent);
 };
 
-void hknpCharacterProxyInternals::fireShapeChanged()
+void hknpCharacterProxyInternals::fireShapeChanged(const hknpShape*)
 {
     uint32_t count = m_listeners_m_size;
     if (count == 0)

@@ -24,6 +24,11 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
+struct hknpClosestPointsQuery;
+class hknpShape;
+class hknpCollisionQueryCollector;
+struct hknpShapeCastQuery;
+
 // @f4 0x141e10610  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_InternalhkcdStaticMeshTreeReflection(const __m128* values)
@@ -58,22 +63,32 @@ __m128 hkMath_quadFabs_InternalhkcdStaticMeshTreeReflection(const __m128& v)
 
 // @f4 0x141e10680  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:151
 // Empty stub: returns immediately without touching any state.
-void notImplementedClosestPoints_InternalhkcdStaticMeshTreeReflection() {
+void notImplementedClosestPoints_InternalhkcdStaticMeshTreeReflection(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector) {
 }
 
 // @f4 0x141e10690  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:162
 // Empty stub: returns immediately without touching any state.
-void nopClosestPoints_InternalhkcdStaticMeshTreeReflection() {
+void nopClosestPoints_InternalhkcdStaticMeshTreeReflection(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector) {
 }
 
 // @f4 0x141e106a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
 // Empty stub: returns immediately without touching any state.
-void notImplementedShapeCast_InternalhkcdStaticMeshTreeReflection() {
+void notImplementedShapeCast_InternalhkcdStaticMeshTreeReflection(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector) {
 }
 
 // @f4 0x141e106b0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 // Empty stub: returns immediately without touching any state.
-void nopShapeCast_InternalhkcdStaticMeshTreeReflection() {
+void nopShapeCast_InternalhkcdStaticMeshTreeReflection(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector) {
 }
 
 // @f4 0x141e106c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450

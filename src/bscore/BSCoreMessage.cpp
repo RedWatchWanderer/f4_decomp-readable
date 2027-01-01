@@ -9,6 +9,9 @@
 #include "MemoryManager.h"
 #include "BSTEventSink.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace BSCoreMessage { struct Event; }
+
 // @f4 0x141b15ca0  bscore/BSCoreMessage.cpp:95
 namespace ns_BSCoreMessage_RegisterSink {
 struct Object;
@@ -66,7 +69,7 @@ void BSCoreMessage_Assert_uint(int a, int b, int c, ...)
 
 // @f4 0x141b15df0  bscore/BSCoreMessage.cpp:321
 // Does nothing (an empty override or callback).
-void BSCoreMessage_DoAssert()
+void BSCoreMessage_DoAssert(const char* apFileName, unsigned int aiLineNumber, const char* apMessage, char* const& arList)
 {
 }
 
@@ -201,7 +204,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSCoreMessage_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSCoreMessage_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSCoreMessage::Event>*,BSTEventSink<BSCoreMessage::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

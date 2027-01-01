@@ -1918,7 +1918,7 @@ void BGSSaveLoadGame::SaveGameWarningFunction()
 }   // namespace ns_BGSSaveLoadGame_SaveGameWarningFunction
 
 // @f4 0x140cde3f0  game/savegame/BGSSaveLoadGame.cpp:2269
-void BGSSaveLoadGame_DisplayReferenceDebugText(void* self)
+void BGSSaveLoadGame_DisplayReferenceDebugText(void* self, TESObjectREFR* apSelectedReference, IDebugText* apDebugText)
 {
 }
 
@@ -2176,11 +2176,10 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 apActor)
         ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
         if (*(__int64*)(ptr + 8) != 0) {
             ptr2 = 0;
-            again:
-            if (*(int*)ptr != (int)value) {
+            while (*(int*)ptr != (int)value) {
                 ptr2 = ptr;
                 ptr = *(__int64*)(ptr + 8);
-                if (ptr != *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator) goto again;
+                if (ptr != *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTerminator) continue;
                 return;
             }
             ptr3 = *(__int64*)(ptr + 8);

@@ -4161,7 +4161,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorWithdraw_Validate(void*, voi
 
 // @f4 0x1408821f0  game/ai/combat/CombatBehaviorFlowControl.h:139
 // Always true (a trivial override).
-bool ChildSelectorBase_Validate()
+bool ChildSelectorBase_Validate(const CombatBehaviorTreeNode*)
 {
     return true;
 }

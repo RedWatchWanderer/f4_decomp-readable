@@ -8326,7 +8326,7 @@ struct MemoryHeap
     virtual void unk38() = 0;
     virtual void unk40() = 0;
     virtual void unk48() = 0;
-    virtual Block* unk50(uint32_t count, uint32_t itemSize) = 0;
+    virtual Block* Alloc(uint32_t count, uint32_t itemSize) = 0;
 };
 
 struct MovieImpl
@@ -8387,7 +8387,7 @@ void MovieRoot::AddToAccelerometers(uint64_t pAccelerometer)
     Array** arrayPtr = &this->array;
     uint64_t index = 0;
     if (*arrayPtr == 0) {
-        Block* block = pMovieImpl->pHeap->unk50(0x18, 0);
+        Block* block = pMovieImpl->pHeap->Alloc(0x18, 0);
         if (block != 0) {
             block->unk00 = index;
             block->unk08 = index;
@@ -8440,7 +8440,7 @@ struct MemoryHeap {
     virtual void vf7() = 0;
     virtual void vf8() = 0;
     virtual void vf9() = 0;
-    virtual void* Allocate(unsigned int size, unsigned int align) = 0;
+    virtual void* Alloc(unsigned int size, unsigned int align) = 0;
 };
 
 inline int64_t FindArray(ArrayLH* arr, ExtensionContext* value) {
@@ -8455,7 +8455,7 @@ inline int64_t FindArray(ArrayLH* arr, ExtensionContext* value) {
 
 inline ArrayLH* CreateArray(MemoryHeap* heap) {
     uint64_t zero = 0;
-    void* p = heap->Allocate(0x18, 0);
+    void* p = heap->Alloc(0x18, 0);
     if (p) {
         ((uint64_t*)p)[0] = zero;
         ((uint64_t*)p)[1] = zero;
@@ -9239,7 +9239,7 @@ struct MemoryHeap
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_323_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_323_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     Parameters parameters;
     parameters.value = 0x143;
@@ -9309,7 +9309,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_331_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_331_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     Info info;
     info.unknown000 = 0x14b;
@@ -9418,7 +9418,7 @@ struct MemoryHeap {
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_340_Alloc(void* pheapAddr, void* size)
+void Scaleform_AllocatorBaseLH_340_Alloc(void* pheapAddr, void* size, const char*, unsigned int)
 {
     uint32_t code[4];
     MemoryHeap* manager = Scaleform_Memory_pGlobalHeap;
@@ -13130,11 +13130,11 @@ unsigned int ASRefCountCollector::CheckGenerations(bool* upgradeGen)
     unsigned int result = 0;
     *upgradeGen = false;
     unsigned int generation = this->RunsCnt;
-    if (generation == 0) goto done;
-    if (generation % RunsToCollectOld == 0) result = 2;
-    else if (generation % RunsToCollectYoung == 0) result = 1;
-    if (generation % RunsToUpgradeGen == 0) *upgradeGen = true;
-done:
+    if (generation != 0) {
+        if (generation % RunsToCollectOld == 0) result = 2;
+        else if (generation % RunsToCollectYoung == 0) result = 1;
+        if (generation % RunsToUpgradeGen == 0) *upgradeGen = true;
+    }
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ASRefCountCollector_CheckGenerations
@@ -18096,12 +18096,12 @@ void ConstructorMov<GFx::AS3::Value>::ConstructArray(void* p, unsigned __int64 c
 
 // @f4 0x142086960  Scaleform/kernel/sf_allocator.h:281
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorPOD_unsigned_char_ConstructArray() {
+void Scaleform_ConstructorPOD_unsigned_char_ConstructArray(void*, unsigned __int64) {
 }
 
 // @f4 0x142086970  Scaleform/kernel/sf_allocator.h:281
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_ConstructArray() {
+void Scaleform_ConstructorPOD_Scaleform_GFx_AS3_VMAbcFile_ConstructArray(void*, unsigned __int64) {
 }
 
 // @f4 0x142086980  Scaleform/kernel/sf_allocator.h:291
@@ -18113,7 +18113,7 @@ void Scaleform_ConstructorPOD_ConstructArray_GFx(void* dst, unsigned __int64 cou
 
 // @f4 0x1420869a0  Scaleform/kernel/sf_allocator.h:281
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All() {
+void Scaleform_ConstructorPOD_unsigned_int64_ConstructArray_AS3_All(void*, unsigned __int64) {
 }
 
 // @f4 0x1420869b0  Scaleform/kernel/sf_allocator.h:291

@@ -27,6 +27,10 @@
 #include <windows.h>
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+class BSMultiBoundNode;
+class BSMultiBoundRoom;
+
 // @f4 0x14285a930  bsshader/BSLight.cpp:93
 namespace ns_BSLight_ctor {
 extern long NiRefObject_ms_uiObjects;
@@ -519,11 +523,13 @@ namespace ns_Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom(void* const& item, uint32_t startIndex,
+    const ArrayEqualFunctor<BSMultiBoundNode*,BSMultiBoundRoom*>& arFunctor) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.  src: reasoned name
-int32_t BSTPointerArray::Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom(void* const& arValue, uint32_t aiStartIndex) const
+int32_t BSTPointerArray::Find_BSMultiBoundNode_ArrayEqualFunctor_BSMultiBoundRoom(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSMultiBoundNode*,BSMultiBoundRoom*>& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {

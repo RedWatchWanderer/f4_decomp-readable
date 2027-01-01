@@ -106,9 +106,12 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTSmartPointer_Stack.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14052d6b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12472
 // Always true (a trivial override).
-bool Script_DumpNiUpdatesFunction()
+bool Script_DumpNiUpdatesFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -601,14 +604,16 @@ bool Script_IsolateRenderingFunction(void*, void*, SceneReference* apRefObject)
 
 // @f4 0x14052e150  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17539
 // Always true (a trivial override).
-bool Script_ToggleWaterCurrentGeometryFunction()
+bool Script_ToggleWaterCurrentGeometryFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052e160  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17376
 // Always true (a trivial override).
-bool Script_ExportInventoryItemInfoFunction()
+bool Script_ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -983,7 +988,8 @@ struct ScriptInterfaceReference
     }
 };
 
-bool Script_TogglePapyrusGlobalProfiler()
+bool Script_TogglePapyrusGlobalProfiler(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     ScriptProfiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (profiler)
@@ -1100,21 +1106,24 @@ bool Script_ReloadPapyrusScript(void* apParameters, const char* apCompiledParams
 
 // @f4 0x14052eb60  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17454
 // Always true (a trivial override).
-bool Script_ToggleCollisionMesh()
+bool Script_ToggleCollisionMesh(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052eb70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17469
 // Always true (a trivial override).
-bool Script_ToggleHavokStepOverlay()
+bool Script_ToggleHavokStepOverlay(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052eb80  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:14965
 // Always true (a trivial override).
-bool Script_ClearAchievement()
+bool Script_ClearAchievement(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -1130,7 +1139,8 @@ struct Script_ForceGameReset_State
 extern Script_ForceGameReset_State* appMain;
 
 // Reasoned: a console/script command that sets two flags of the global state.
-bool Script_ForceGameReset()
+bool Script_ForceGameReset(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     Script_ForceGameReset_State* state = appMain;
     state->first = true;
@@ -1144,7 +1154,8 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void TESDataHandler_CloseAllTES(void*, bool);
 
-bool Script_ForceCloseFiles()
+bool Script_ForceCloseFiles(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     TESDataHandler_CloseAllTES(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true);
     return true;
@@ -1294,28 +1305,32 @@ bool Script::GenerateBendableSpline(SCRIPT_PARAMETER const* apParameters, char c
 
 // @f4 0x14052f060  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17904
 // Always true (a trivial override).
-bool Script_PushCameraFunction()
+bool Script_PushCameraFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f070  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17949
 // Always true (a trivial override).
-bool Script_MoveToEditorCameraFunction()
+bool Script_MoveToEditorCameraFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f080  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17973
 // Always true (a trivial override).
-bool Script_MoveToEditorSelectionFunction()
+bool Script_MoveToEditorSelectionFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f090  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18120
 // Always true (a trivial override).
-bool Script_DumpConditionFunctions()
+bool Script_DumpConditionFunctions(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -1502,28 +1517,32 @@ bool Cmd_RefreshGlobalTexture_Execute(const SCRIPT_PARAMETER* apParameters, cons
 
 // @f4 0x14052f840  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:21995
 // Always true (a trivial override).
-bool Script_ToggleRainOcclusion()
+bool Script_ToggleRainOcclusion(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f850  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22022
 // Always true (a trivial override).
-bool Script_SetGpuMemoryPriority()
+bool Script_SetGpuMemoryPriority(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& aReturnValue, unsigned int& aOffset)
 {
     return true;
 }
 
 // @f4 0x14052f860  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22054
 // Always true (a trivial override).
-bool Script_ToggleRainSplashes()
+bool Script_ToggleRainSplashes(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f870  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22079
 // Always true (a trivial override).
-bool Script_CaptureMessage()
+bool Script_CaptureMessage(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -1592,14 +1611,15 @@ bool Cmd_SetPresentThreshold_Execute(const SCRIPT_PARAMETER* apParameters, const
 
 // @f4 0x14052f950  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22253
 // Always false (a trivial override).
-bool Script_SetPresentInterval()
+bool Script_SetPresentInterval(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& aReturnValue, unsigned int& aOffset)
 {
     return false;
 }
 
 // @f4 0x14052f960  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22377
 // Script_BNetLoginFunction: clears the 32-bit result given as the seventh argument and reports success.  src: reasoned name (placeholder kept)
-bool Script_BNetLoginFunction(void* a, void* b, void* c, void* d, void* e, void* f, uint32_t* result)
+bool Script_BNetLoginFunction(void* a, void* b, void* c, void* d, void* e, void* f, uint32_t* result, unsigned int& auiOffset)
 {
     *result = 0;
     return true;
@@ -1607,7 +1627,7 @@ bool Script_BNetLoginFunction(void* a, void* b, void* c, void* d, void* e, void*
 
 // @f4 0x14052f980  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22446
 // Reasoned: a script condition that is always 0 (its other arguments are not used).
-bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float* result)
+bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float* result, unsigned int& auiOffset)
 {
     *result = 0.0f;
     return true;
@@ -1615,14 +1635,15 @@ bool Script_BNetLoginSSOFunction(void*, void*, void*, void*, void*, void*, float
 
 // @f4 0x14052f9a0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22530
 // Always true (a trivial override).
-bool Script_BNetLogoutFunction()
+bool Script_BNetLogoutFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f9b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22571
 // Reasoned: a script condition that is always 0 (its other arguments are not used).
-bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* result)
+bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* result, unsigned int& auiOffset)
 {
     *result = 0.0f;
     return true;
@@ -1630,105 +1651,120 @@ bool Script_IsLoggedInFunction(void*, void*, void*, void*, void*, void*, float* 
 
 // @f4 0x14052f9d0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22619
 // Always true (a trivial override).
-bool Script_BNetCreateAccountFunction()
+bool Script_BNetCreateAccountFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f9e0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22702
 // Always true (a trivial override).
-bool Script_BNetLinkAccountFunction()
+bool Script_BNetLinkAccountFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052f9f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22773
 // Always true (a trivial override).
-bool Script_BNetUnlinkAccountFunction()
+bool Script_BNetUnlinkAccountFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa00  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22847
 // Always true (a trivial override).
-bool Script_RequestOTPFunction()
+bool Script_RequestOTPFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa10  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22896
 // Always true (a trivial override).
-bool Script_VerifyOTPFunction()
+bool Script_VerifyOTPFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa20  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22952
 // Always true (a trivial override).
-bool Script_GetLegalDocsFunction()
+bool Script_GetLegalDocsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa30  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23032
 // Always true (a trivial override).
-bool Script_AcceptLegalDocFunction()
+bool Script_AcceptLegalDocFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa40  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23095
 // Always true (a trivial override).
-bool Script_SubscribeUGCFunction()
+bool Script_SubscribeUGCFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa50  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23149
 // Always true (a trivial override).
-bool Script_UnsubscribeUGCFunction()
+bool Script_UnsubscribeUGCFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa60  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23203
 // Always true (a trivial override).
-bool Script_GetSubscribedListFunction()
+bool Script_GetSubscribedListFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa70  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23261
 // Always true (a trivial override).
-bool Script_FollowUGCFunction()
+bool Script_FollowUGCFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa80  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23315
 // Always true (a trivial override).
-bool Script_UnfollowUGCFunction()
+bool Script_UnfollowUGCFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fa90  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23369
 // Always true (a trivial override).
-bool Script_GetFollowedListFunction()
+bool Script_GetFollowedListFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052faa0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23427
 // Always true (a trivial override).
-bool Script_GetUGCDetailsFunction()
+bool Script_GetUGCDetailsFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
 
 // @f4 0x14052fab0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:23489
 // Always true (a trivial override).
-bool Script_DownloadUGCFunction()
+bool Script_DownloadUGCFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -2120,7 +2156,8 @@ bool Script_UpdateFlexSettings(void* apParameters, void* apCompiledParams, void*
 
 // @f4 0x140532570  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24685
 // Always false (a trivial override).
-bool Script_ExportWorkshopPowerGrid()
+bool Script_ExportWorkshopPowerGrid(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
+    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return false;
 }
@@ -2143,7 +2180,8 @@ static inline const char* GetName(TESObjectREFR* ref)
     return ((const char* (*)(TESObjectREFR*))ref->vtable[0x1d0 / 8])(ref);
 }
 
-bool Script_EnterWorkshopMode(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer)
+bool Script_EnterWorkshopMode(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, Script* apScript,
+    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     int8_t result = Workshop::NO_NEARBY_WORKSHOP;
     TESObjectREFR* ref = Workshop_StartNearbyWorkshop(&result);
@@ -2206,7 +2244,8 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* apParameters, const c
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
-bool EnableOptionalActorState(void *context, void *argument, void *reference) {
+bool EnableOptionalActorState(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
+    ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
   (void)context;
   (void)argument;
   if (reference) {
@@ -2366,7 +2405,8 @@ bool Script_CallStackTraceDepth(void* apParameters, void* apCompiledParams, void
 
 // @f4 0x140532930  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:22351
 // Always true (a trivial override).
-bool Script_MatlockCapture()
+bool Script_MatlockCapture(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer,
+    Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     return true;
 }
@@ -9930,7 +9970,8 @@ namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFu
 // (block at +8, capacity at +0x10, count at +0x18).
 class IndexArray {
 public:
-    int32_t Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const uint32_t& item, uint32_t start) const;
+    int32_t Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const uint32_t& item, uint32_t start,
+    const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor) const;
     int32_t Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(const uint32_t& item) const;
 
     void* heap;         // 00
@@ -9941,7 +9982,8 @@ public:
 };
 
 // Returns the index of the first element at or after start equal to item, or -1.
-int32_t IndexArray::Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const uint32_t& arValue, uint32_t aiStartIndex) const
+int32_t IndexArray::Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const uint32_t& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {
@@ -9959,7 +10001,8 @@ namespace ns_Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArray
 // (block at +8, capacity at +0x10, count at +0x18).
 class BSTArray {
 public:
-    int32_t Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const uint32_t& item, uint32_t start) const;
+    int32_t Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_ArrayEqualFunctor_BSScrapArrayAllocator(const uint32_t& item, uint32_t start,
+    const ArrayEqualFunctor<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> > >& arFunctor) const;
     int32_t Find_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator(const uint32_t& item) const;
 
     void* pScrapHeap;         // 00

@@ -74,52 +74,45 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
     else {
         this_02 = (uint8_t *)0x0;
     }
-    if (this_00 != (uint8_t *)0x0) {
-        if (IsOk(this_00) && (this_02 != (uint8_t *)0x0)) {
-            if (IsOk(this_02)) {
-                {
-                    char reportBuf [512];
-                    uint8_t ostr[32];
-                    hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
-                    hkOstream_operator_shl_char_2(ostr,"Capturing simulation state to memory stream.");
-                    hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",200);
-                    hkErrStream_dtor(ostr);
-                }
-                hkVisualDebugger_createClient(self,(uint8_t *)0x0,this_02,this_00);
-                hkReferencedObject_removeReference(this_00);
-                hkReferencedObject_removeReference(this_02);
-                {
-                clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size + -1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
-                StrBuf viewerNames;
-                hkVisualDebugger_createRequiredAndDefaultProcessList(self,clients_m_data,(uint8_t *)&viewerNames);
-                {
-                    char reportBuf [512];
-                    uint8_t ostr[32];
-                    hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
-                    hkOstream_operator_shl_char_2(ostr,viewerNames.m_string.m_data);
-                    hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",0xd5);
-                    hkErrStream_dtor(ostr);
-                }
-                streamWriter = hkOArchive_getStreamWriter(*(uint8_t **)(*(int64_t *)(clients_m_data + 8) + 0x30));
-                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)streamWriter + 0x30)))(streamWriter);
-                viewerNames.m_string.m_size = 0;
-                if ((int)viewerNames.m_string.m_capacityAndFlags >= 0) {
-                    (**(vfunc_t **)(hkContainerTempAllocator_s_alloc + 0x20)) (&hkContainerTempAllocator_s_alloc,viewerNames.m_string.m_data,viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
-                }
-                }
-                goto LAB;
-            }
+    if (this_00 != (uint8_t *)0x0 && IsOk(this_00) && (this_02 != (uint8_t *)0x0) && IsOk(this_02)) {
+        {
+            char reportBuf [512];
+            uint8_t ostr[32];
+            hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
+            hkOstream_operator_shl_char_2(ostr,"Capturing simulation state to memory stream.");
+            hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",200);
+            hkErrStream_dtor(ostr);
         }
+        hkVisualDebugger_createClient(self,(uint8_t *)0x0,this_02,this_00);
+        hkReferencedObject_removeReference(this_00);
+        hkReferencedObject_removeReference(this_02);
+        {
+        clients_m_data = (uint8_t *)((int64_t)(((fields::hkVisualDebugger *)self)->m_clients_m_size + -1) * 0x10 + *(int64_t *)&((fields::hkVisualDebugger *)self)->m_clients_m_data);
+        StrBuf viewerNames;
+        hkVisualDebugger_createRequiredAndDefaultProcessList(self,clients_m_data,(uint8_t *)&viewerNames);
+        {
+            char reportBuf [512];
+            uint8_t ostr[32];
+            hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
+            hkOstream_operator_shl_char_2(ostr,viewerNames.m_string.m_data);
+            hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",0xd5);
+            hkErrStream_dtor(ostr);
+        }
+        streamWriter = hkOArchive_getStreamWriter(*(uint8_t **)(*(int64_t *)(clients_m_data + 8) + 0x30));
+        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)streamWriter + 0x30)))(streamWriter);
+        viewerNames.m_string.m_size = 0;
+        if ((int)viewerNames.m_string.m_capacityAndFlags >= 0) {
+            (**(vfunc_t **)(hkContainerTempAllocator_s_alloc + 0x20)) (&hkContainerTempAllocator_s_alloc,viewerNames.m_string.m_data,viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
+        }
+        }
+    } else {
+        char reportBuf [512];
+        uint8_t ostr[32];
+        hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
+        hkOstream_operator_shl_char_2(ostr,"Could not create memory stream for writing.");
+        hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",0xdc);
+        hkErrStream_dtor(ostr);
     }
-    {
-                    char reportBuf [512];
-                    uint8_t ostr[32];
-                    hkErrStream_ctor(ostr,(uint8_t *)(reportBuf),0x200);
-                    hkOstream_operator_shl_char_2(ostr,"Could not create memory stream for writing.");
-                    hkError_messageReport(-1,reportBuf,"hkVisualDebugger.cpp",0xdc);
-                    hkErrStream_dtor(ostr);
-                }
-LAB:
 
     (*(void (**)(int64_t *))(*hkSingleton_hkError_s_instance + 0x58))(hkSingleton_hkError_s_instance);
     return;

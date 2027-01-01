@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include "NiTransform.h"
@@ -8,6 +11,7 @@
 #include <cmath>
 #include "types/NiParticleInfo.h"
 #include "shared/NiColorA.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c72920  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:233
 namespace ns_NiPSysGravityFieldModifier_IsEqual {
@@ -466,20 +470,6 @@ void ApplyUniformParticleGravity(const NiPSysGravityFieldModifier &modifier, flo
 
 // @f4 0x141c73470  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.inl:22
 namespace ns_NiPSysGravityFieldModifier_SetDirection {
-class NiPoint3 {
-public:
-    void Unitize();
-
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_UNIT_Y;   // NiPoint3::UNIT_Z

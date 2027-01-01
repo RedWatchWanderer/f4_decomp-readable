@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementPlannerAgentNavmeshBounds in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -740,15 +741,6 @@ char MovementPlannerAgentNavmeshBounds::RequestObstacleSet(BSPathingLocation* ar
 // @f4 0x142549d00  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:487
 namespace ns_MovementPlannerAgentNavmeshBounds_CheckPathAgainstPolygon {
 void BSTArrayBase_dtor(BSTArrayBase* apArray) throw(); // BSTArrayBase::~BSTArrayBase
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // The movement data the agent reads from (+0x10); entry 11 of its vtable returns a float.
 class IMovementState {

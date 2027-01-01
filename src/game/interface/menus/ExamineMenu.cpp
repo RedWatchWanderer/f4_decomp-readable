@@ -3468,57 +3468,44 @@ uint32_t ExamineMenu_lambda_9bab4bf8_operator_call(Capture* capture, Item* arIte
 {
     uint32_t result = 0;
     TESForm* form = arItem->pObject;
-    if (!form)
-        goto done;
-    if (form->cFormType != 0x23)
-        goto done;
+    if (form && form->cFormType == 0x23) {
+        uint32_t rank = 0;
+        BGSInventoryItem_Stack* node = arItem->spStackData;
+        do {
+            if (!node)
+                break;
+            rank = ExtraDataList_GetModRank(node->spExtra);
+            node = node->spNextStack;
+        } while (!rank);
 
-    uint32_t rank = 0;
-    BGSInventoryItem_Stack* node = arItem->spStackData;
-    for (;;) {
-        if (!node)
-            break;
-        rank = ExtraDataList_GetModRank(node->spExtra);
-        node = node->spNextStack;
-        if (!rank)
-            continue;
-        break;
+        if (form->cFormType == 0x23 && TestBit(form->iFormFlags, 7)) {
+            Mod* defaultMod = static_cast<Mod*>(TESObjectMISC_GetDefaultMod(form));
+            if (capture->apObj->mod == defaultMod && (capture->__this->host->IsFiltered() || capture->apObj->cRank == rank)) {
+                __declspec(align(16)) GFx::Scaleform::Value value;
+                value.pObjectInterface = nullptr;
+                value.Type = 2;
+                value.mValue.b = 1;
+                bool flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
+                Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
+                              reinterpret_cast<void*>(capture->tmpObj->mValue.q),
+                              "hasLooseMod", value, flag);
+                if (TestBit(value.Type, 6))
+                    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
+
+                value.pObjectInterface = nullptr;
+                value.Type = 4;
+                value.mValue.d = rank;
+                flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
+                Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
+                              reinterpret_cast<void*>(capture->tmpObj->mValue.q),
+                              "looseModRank", value, flag);
+                if (TestBit(value.Type, 6))
+                    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
+
+                *capture->looseModFound = 1;
+            }
+        }
     }
-
-    if (form->cFormType != 0x23)
-        goto done;
-    if (!TestBit(form->iFormFlags, 7))
-        goto done;
-    Mod* defaultMod = static_cast<Mod*>(TESObjectMISC_GetDefaultMod(form));
-    if (capture->apObj->mod != defaultMod)
-        goto done;
-    if (!capture->__this->host->IsFiltered() && capture->apObj->cRank != rank)
-        goto done;
-
-    __declspec(align(16)) GFx::Scaleform::Value value;
-    value.pObjectInterface = nullptr;
-    value.Type = 2;
-    value.mValue.b = 1;
-    bool flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
-                  reinterpret_cast<void*>(capture->tmpObj->mValue.q),
-                  "hasLooseMod", value, flag);
-    if (TestBit(value.Type, 6))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
-
-    value.pObjectInterface = nullptr;
-    value.Type = 4;
-    value.mValue.d = rank;
-    flag = (capture->tmpObj->Type & 0x8f) == 0x0a;
-    Scaleform_GFx_Value_ObjectInterface_SetMember(capture->tmpObj->pObjectInterface,
-                  reinterpret_cast<void*>(capture->tmpObj->mValue.q),
-                  "looseModRank", value, flag);
-    if (TestBit(value.Type, 6))
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, reinterpret_cast<void*>(value.mValue.q));
-
-    *capture->looseModFound = 1;
-
-done:
     result = *capture->looseModFound == 0;
     return result;
 }

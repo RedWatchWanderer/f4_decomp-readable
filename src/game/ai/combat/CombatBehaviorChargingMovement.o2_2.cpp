@@ -5602,11 +5602,13 @@ bool CombatSharedPathT_CombatCoveredPath_GetPathDistance(Object* arfPathDistance
     if (arfPathDistance->m78 != 0 && arfPathDistance->m78->CurrentPathingNodes_iSize != 0)
     {
         ret_p2 = true;
-        apArg1->m0 = arfPathDistance->mc8; goto exit_p2;
+        apArg1->m0 = arfPathDistance->mc8;
     }
-    auto t1 = arfPathDistance->m78;
-    ret_p2 = CombatCoveredPath_GetPathDistance(arfPathDistance, apArg1, t1);
-    exit_p2:
+    else
+    {
+        auto t1 = arfPathDistance->m78;
+        ret_p2 = CombatCoveredPath_GetPathDistance(arfPathDistance, apArg1, t1);
+    }
     return ret_p2;
 }
 }   // namespace ns_CombatSharedPathT_CombatCoveredPath_GetPathDistance

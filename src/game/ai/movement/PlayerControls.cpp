@@ -63,6 +63,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace SpellAttack { struct Event; }
+
 // @f4 0x140f421e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerControls_lambda_3917b636_operator_call {
 // Opaque entry of the global handle store.
@@ -1585,25 +1588,22 @@ void PlayerControls::RegisterHandler(PlayerInputHandler* apHandler, bool abIsHel
             foundA = indexA;
         indexA++;
     }
-    if (foundA != 0xffffffff)
-        goto skipA;
-
-    apHandler->InputEventHandlingEnabled = 1;
-    BSReadWriteLock_LockForWrite(nsPlayerControls_HandlerArrayLock);
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(handlers);
-        auto t1 = handlers->capacity;
-        uint32_t index = handlers->AddUninitialized(functor, t1, 8);
-        ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        if (index != 0xffffffff) {
-            void** slot = handlers->items() + index;
-            if (slot)
-                *slot = apHandler;
+    if (foundA == 0xffffffff) {
+        apHandler->InputEventHandlingEnabled = 1;
+        BSReadWriteLock_LockForWrite(nsPlayerControls_HandlerArrayLock);
+        {
+            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(handlers);
+            auto t1 = handlers->capacity;
+            uint32_t index = handlers->AddUninitialized(functor, t1, 8);
+            ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            if (index != 0xffffffff) {
+                void** slot = handlers->items() + index;
+                if (slot)
+                    *slot = apHandler;
+            }
         }
+        BSReadWriteLock_UnlockWrite(nsPlayerControls_HandlerArrayLock);
     }
-    BSReadWriteLock_UnlockWrite(nsPlayerControls_HandlerArrayLock);
-
-skipA:
 
     if (abIsHeldStateHandler) {
         BSReadWriteLock_LockForWrite(nsPlayerControls_HeldStateHandlerArrayLock);
@@ -1618,9 +1618,7 @@ skipA:
                 foundB = indexB;
             indexB++;
         }
-        if (0xffffffff != foundB)
-            goto skipB;
-        {
+        if (0xffffffff == foundB) {
             BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(held);
             uint32_t index = held->AddUninitialized(functor, held->capacity, 8);
             ((void**)&functor)[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1628,7 +1626,6 @@ skipA:
             if (slot)
                 *slot = apHandler;
         }
-    skipB:
         BSReadWriteLock_UnlockWrite(nsPlayerControls_HeldStateHandlerArrayLock);
     }
 }
@@ -2411,7 +2408,8 @@ void Object::DeleteAndClear_ToggleRunHandler()
 // @f4 0x140f46ee0  bscore/bstarrayalg.h:197
 struct Arr { void* data; uint8_t unknown8[8]; uint32_t count; };
 // Finds the first slot at or after start matching the key, returning its index or -1.
-int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start)
+int Find_SpellAttack_Event_ArrayEqualFunctor(Arr* arr, void* key, uint32_t start,
+    const ArrayEqualFunctor<BSTEventSink<SpellAttack::Event>*,BSTEventSink<SpellAttack::Event>*>& arFunctor)
 {
     int result = -1;
     uint32_t isize = arr->count;
@@ -2448,7 +2446,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_HeldStateHandler(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<HeldStateHandler*,PlayerInputHandler*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {
@@ -2489,7 +2488,7 @@ struct PointerSearchArray
 
 // src: reasoned name; searches pointer entries from a supplied starting index.
 unsigned int FindPointerEntryFromIndex(PointerSearchArray* array, void* const* value,
-                                       unsigned int start)
+                                       unsigned int start, const ArrayEqualFunctor<PlayerInputHandler*,PlayerInputHandler*>& arFunctor)
 {
     unsigned int result = 0xffffffffu;
     for (unsigned int index = start;

@@ -1258,14 +1258,14 @@ float CombatFormulas_CalcExplosionPower(float afExplosionInnerRadius, float afEx
 extern float fCombatGrenadeBounceTimeMin_uValue_str;
 extern float fCombatGrenadeBounceTimeMax_uValue_str;
 
-float CombatFormulas_GetGrenadeBounceTime()
+float CombatFormulas_GetGrenadeBounceTime(ActorValueOwner*)
 {
     return ((fCombatGrenadeBounceTimeMax_uValue_str - fCombatGrenadeBounceTimeMin_uValue_str) * 0.5f) + fCombatGrenadeBounceTimeMin_uValue_str;
 }
 
 // @f4 0x140660bd0  shared/formulas/CombatFormulas.cpp:1078
 // Does nothing (an empty override or callback).
-void CombatFormulas_GetBaseChanceToHitFromSize()
+void CombatFormulas_GetBaseChanceToHitFromSize(float afScreenPercentage)
 {
 }
 

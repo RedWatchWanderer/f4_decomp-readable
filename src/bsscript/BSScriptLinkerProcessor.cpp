@@ -4453,20 +4453,19 @@ bool BSTScatterTableKernel_GetAt_ByteCode(BSTScatterTableKernel* table, const BS
         const BSTScatterTableEntry_BSFixedString_BSScript_ByteCode_Argument* entry = &apTable[auiHashValue & (table->uiSize - 1)];
         if (entry != nullptr && entry->pNext != nullptr)
         {
-        checkEntry:
-            if (entry->Key.pData == aKey->pData)
-                goto foundEntry;
-            entry = entry->pNext;
-            if (entry == nullptr)
-                goto done;
-            if (entry != table->pTerminator)
-                goto checkEntry;
-            goto done;
-        foundEntry:
-            found = entry;
+            do
+            {
+                if (entry->Key.pData == aKey->pData)
+                {
+                    found = entry;
+                    break;
+                }
+                entry = entry->pNext;
+                if (entry == nullptr)
+                    break;
+            } while (entry != table->pTerminator);
         }
     }
-done:
 
     const bool result = found != nullptr;
     if (result)

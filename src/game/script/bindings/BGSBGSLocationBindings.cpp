@@ -796,7 +796,7 @@ struct IVirtualMachine {
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void slot_08();
-    virtual bool slot_09(uint32_t code, Object** out);
+    virtual bool GetScriptObjectType(uint32_t code, Object** out);
     virtual void slot_0a();
     virtual void slot_0b();
     virtual void GetTypeIDForScriptObject();
@@ -810,7 +810,7 @@ struct IVirtualMachine {
     virtual void GetScriptStructTypeNoLoad();
     virtual void GetChildStructTypes();
     virtual void slot_16();
-    virtual bool slot_17(void* key, Object** out);
+    virtual bool CreateObject(void* key, Object** out);
     virtual void CreateStruct();
     virtual void slot_19();
     virtual void slot_1a();
@@ -838,7 +838,7 @@ struct IVirtualMachine {
     virtual void IsWaitingOnLatent();
     virtual void ReturnFromLatent();
     virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy* slot_33();
+    virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -877,7 +877,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
         TypeInfo buffer;
         TypeInfo one;
         TypeInfo* source;
-        if (arVM->slot_09(0x6b, &owner)) {
+        if (arVM->GetScriptObjectType(0x6b, &owner)) {
             source = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&buffer, &owner, 0);
         } else {
             one.Init(1);
@@ -888,12 +888,12 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSBGSLocationBindings
             owner->DecRef();
         ObjectTypeInfo* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         Object* pnewObj = 0;
-        void* handle = arVM->slot_33()->slot_07(0x6b, name);
+        void* handle = arVM->GetObjectHandlePolicy()->slot_07(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->slot_17(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
                 if (pnewObj != 0)
-                    BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(&pnewObj, name, arVM->slot_33(), arVM);
+                    BSScript_Internal_BindCObject_BGSLocation_BGSBGSLocationBindings(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }
         }
         if (pnewObj != 0) {
@@ -1336,7 +1336,8 @@ struct NativeFunction
 	void* pCallback;
 };
 
-NativeFunction* BSScript_NativeFunction0_BGSLocation_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub)
+NativeFunction* BSScript_NativeFunction0_BGSLocation_void_ctor(NativeFunction* apThis, const char* asName, const char* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
 	BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(apThis, asName, asObjName, false, 0);
 	apThis->pCallback = apStub;
@@ -1385,7 +1386,8 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_BGSLocation_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub) {
+Function* BSScript_NativeFunction0_BGSLocation_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
     object->vtable = &BSScript_NativeFunction0_BGSLocation_bool_vftable;
@@ -1446,7 +1448,8 @@ struct AllocationTagScope {
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(ScopeObject* object, void* first, void* second, void* third, int flag);
 
 // Constructs the object, then fills two type descriptors under a tag scope.
-ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub)
+ScopeObject* BSScript_NativeFunction1_BGSLocation_void_bool_ctor(ScopeObject* object, void* asName, void* asObjName, void* apStub,
+    const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM)
 {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 1);
     object->vtable = &BSScript_NativeFunction1_BGSLocation_void_bool_vftable;
@@ -2503,7 +2506,7 @@ namespace ns_BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFrom
 void BSScript_Variable_Assign(void*);
 void BSScript_Variable_Cleanup(void*);
 
-void* BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue(void* apArg1, void* akValue)
+void* BSScript_TypeTraits_BSScript_ArrayWrapper_BGSLocation_CreateVarFromValue(void* apArg1, void* akValue, BSScript::IVirtualMachine&)
 {
     *(void**)apArg1 = nullptr;
     *(int*)apArg1 = 0;

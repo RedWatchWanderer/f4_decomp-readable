@@ -46,6 +46,8 @@
 #include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
 #include "layout/BSTSmartPointer_NavMesh.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x14073d9d0  shared/pathfinding/navmesh/NavMesh.cpp:111
 namespace ns_NavMesh_ctor {
 extern "C" void TESForm_ctor(void* self);
@@ -1764,7 +1766,7 @@ public:
     char unkE0[0x10];          // E0
     E1DC0Slot* CoverMap_pTable;          // F0
 public:
-    void ClearCoverData();
+    void ClearCoverData(bool abGeneratedOnly);
 };
 
 extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
@@ -1772,7 +1774,7 @@ extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
 // src: reasoned name (clears flags and pending work; the real name is not known yet).
 // Clears the flag bits from every entry; when work is pending, frees it, empties the slots and resets the part.
 // Refreshes the owner when anything changed or was pending.
-void NavMesh::ClearCoverData()
+void NavMesh::ClearCoverData(bool abGeneratedOnly)
 {
     bool changed = false;
     uint16_t i = 0;
@@ -3420,10 +3422,12 @@ struct ShortIndexArray
     uint32_t allocatorFlags;
     uint32_t count;
 
-    uint32_t Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first) const;
+    uint32_t Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor) const;
 };
 
-uint32_t ShortIndexArray::Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first) const
+uint32_t ShortIndexArray::Find_ushort_ArrayEqualFunctor_BSTArray_uint(const uint16_t& value, uint32_t first,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor) const
 {
     uint32_t found = uint32_t(-1);
     for (uint32_t index = first; index < count && found == uint32_t(-1); ++index)
@@ -3447,7 +3451,8 @@ struct SearchObject
     uint32_t count;
 };
 
-int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey* target, uint32_t startIndex)
+int Find_ushort_ArrayEqualFunctor_uint_BSTArray(SearchObject* object, SearchKey* target, uint32_t startIndex,
+    const ArrayEqualFunctor<unsigned short,unsigned int>& arFunctor)
 {
     uint32_t isize = object->count;
     int result = -1;

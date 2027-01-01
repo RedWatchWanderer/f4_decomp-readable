@@ -35,6 +35,8 @@
 #include "types/hkaAnimationControl.h"
 #include "types/hkbUnloadedAnimationListener.h"
 
+class hkaAnimation;
+
 // @f4 0x1418aa030  Havok/behavior/behavior/generator/clip/hkbClipGenerator.cpp:1864
 // Same code as 0x1400d9fc0 (matched). Original name unknown.
 void* hkbClipTrigger_ctor_hkFinishLoadedObjectFlag(void* value)
@@ -2597,10 +2599,12 @@ void hkbClipGenerator::checkAtEnd()
 namespace ns_hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation {
 struct hkbClipGenerator
 {
-    void hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation();
+    void hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation(const hkbContext& context, int numPoseLocal, int& numTracks, int& numFloatTracks,
+    hkaAnimation*& animation);
 };
 
-void hkbClipGenerator::hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation()
+void hkbClipGenerator::hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation(const hkbContext& context, int numPoseLocal, int& numTracks,
+    int& numFloatTracks, hkaAnimation*& animation)
 {
 }
 }   // namespace ns_hkbClipGenerator_getNumTracksNumFloatTracksAndAnimation
@@ -2895,7 +2899,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -2979,7 +2983,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -3667,7 +3671,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }

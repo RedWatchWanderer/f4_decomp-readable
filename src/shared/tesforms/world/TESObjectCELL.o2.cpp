@@ -88,6 +88,8 @@
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "layout/TESWorldSpace.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1403cefd0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_756b4062 {
 struct RunAnimationsParams;
@@ -2589,7 +2591,8 @@ struct PointerArray {
 
 void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove(PointerArray* array, uint32_t index, uint32_t count);
 
-bool RemoveFirstEqual_NiPointer_TESObjectREFR_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue)
+bool RemoveFirstEqual_NiPointer_TESObjectREFR_ArrayEqualFunctor(PointerArray* arArray, void* const* arValue,
+    const ArrayEqualFunctor<NiPointer<TESObjectREFR>,TESObjectREFR*>& arFunctor)
 {
     uint32_t found = 0xFFFFFFFF;
     uint32_t count = arArray->base.size;
@@ -2678,7 +2681,15 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
             if (uiright < v1006) {
                 v1014 = (unsigned int)(uiright);
                 v1015 = (__int64)(v1014 + v1014);
-                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) goto LocalL;
+                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
+                    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
+                    v1022 = (unsigned int)(uiright);
+                    v1023 = (__int64)(v1022 + v1022);
+                    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
+                    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
+                    v1025 = (unsigned char)((unsigned char)1);
+                    return (unsigned char)(v1025);
+                }
             }
         }
         v1001 = (unsigned int)(uiright);
@@ -2686,14 +2697,6 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     } while (v1005 != (__int64)0);
     v1016 = (unsigned char)((unsigned char)0);
     return (unsigned char)(v1016);
-    LocalL:;
-    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
-    v1022 = (unsigned int)(uiright);
-    v1023 = (__int64)(v1022 + v1022);
-    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
-    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
-    v1025 = (unsigned char)((unsigned char)1);
-    return (unsigned char)(v1025);
 }
 }   // namespace ns_BSTBTreePolicy_Search_CollectedObjectData
 
@@ -3282,7 +3285,7 @@ struct NiAVObject {
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void v3();
-    virtual void* v4();
+    virtual void* IsNode();
 
     int BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* arg2);
 };
@@ -3300,7 +3303,7 @@ int NiAVObject::BSVisit_TraverseScenegraphNPCollision_lambda_7da93d17(void* visi
                 bhkNPCollisionObject_SetVelocity(next, &g_vectorfConstants_2_m128_f32_0, &g_vectorfConstants_2_m128_f32_0);
             }
         }
-        void* pnode = this->v4();
+        void* pnode = this->IsNode();
         if (pnode) {
             uint32_t icount = *(uint16_t*)((uint8_t*)pnode + 0x132);
             if (icount != 0) {
@@ -4005,7 +4008,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTBTree_ctor_TESObjectCELL(Object* object)
+Object* BSTBTree_ctor_TESObjectCELL(Object* object, unsigned int auiBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -4090,7 +4093,7 @@ struct BlockPool
 void BSTObjectArenaScrapAllocBase_ctor(BlockPool* pool);
 PoolBlock* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, uint32_t bytes);
 
-BlockPool* BSTBTreePolicy_ctor_TESObjectCELL(BlockPool* pool)
+BlockPool* BSTBTreePolicy_ctor_TESObjectCELL(BlockPool* pool, unsigned int)
 {
     BSTObjectArenaScrapAllocBase_ctor(pool);
     pool->blockCapacity = 8;
@@ -4233,7 +4236,7 @@ struct Target {
 void BSTObjectArenaScrapAllocBase_ctor(Target* p);
 AllocNode* BSTObjectArenaScrapAlloc_Allocate(Target* p, uint32_t count);
 
-Target* BSTHashMapBase_ctor_uint_TESObjectCELL(Target* p) {
+Target* BSTHashMapBase_ctor_uint_TESObjectCELL(Target* p, unsigned int auiBaseSize) {
     BSTObjectArenaScrapAllocBase_ctor(p);
     p->unk08 = 0;
     p->unk0C = 8;
@@ -4792,7 +4795,7 @@ struct Object
 void BSTObjectArenaScrapAllocBase_ctor(Object* object);
 Result* BSTObjectArenaScrapAlloc_Allocate(Object* object, uint32_t size);
 
-Object* BSTScrapSet_unsigned_int_ctor_TESObjectCELL(Object* object)
+Object* BSTScrapSet_unsigned_int_ctor_TESObjectCELL(Object* object, unsigned int aBaseSize)
 {
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
@@ -10381,7 +10384,7 @@ static inline void HkRemoveReference(void* p)
         } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
         if ((newVal & 0xffff) == 0)
         {
-            o->vf3();
+            o->deleteThisReferencedObject();
         }
     }
 }
@@ -12570,7 +12573,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSMultiBoundNode_BSPointerHandle()
 // @f4 0x1403db960  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR()
+void BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR(NiNode* const&, TESObjectREFR* const&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiNode_TESObjectREFR

@@ -513,36 +513,6 @@ struct BSHandleEntry
 
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual void UnresolvedSlot74();
-    virtual void UnresolvedSlot75();
-    virtual void UnresolvedSlot76();
-    virtual void UnresolvedSlot77();
-    virtual void UnresolvedSlot78();
-    virtual void UnresolvedSlot79();
-    virtual void UnresolvedSlot80();
-    virtual void UnresolvedSlot81();
-    virtual void UnresolvedSlot82();
-    virtual void UnresolvedSlot83();
-    virtual void UnresolvedSlot84();
-    virtual void UnresolvedSlot85();
-    virtual void UnresolvedSlot86();
-    virtual void UnresolvedSlot87();
-    virtual void UnresolvedSlot88();
-    virtual void UnresolvedSlot89();
-    virtual void UnresolvedSlot90();
-    virtual void UnresolvedSlot91();
-    virtual void UnresolvedSlot92();
-    virtual void UnresolvedSlot93();
-    virtual void UnresolvedSlot94();
-    virtual void UnresolvedSlot95();
-    virtual void UnresolvedSlot96();
-    virtual void StopCurrentDialogue(bool abForce);
-    float GetDistanceFromPoint(const NiPoint3& arPoint) const;
-};
-
 class Actor : public TESObjectREFR
 {
 public:

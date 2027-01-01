@@ -14,7 +14,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/BSMultiBoundShape.h"
 #include "types/NiStream.h"
-#include "layout/NiBinaryStream.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfd060  bsmain/BSMultiBoundCapsule.cpp:42
 namespace ns_BSMultiBoundCapsule_CreateClone {
@@ -147,25 +147,13 @@ bool BSMultiBoundCapsule_RegisterStreamables()
 // @f4 0x141cfd200  bsmain/BSMultiBoundCapsule.cpp:110
 uint64_t BSMultiBoundShape_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
-class DispatchInterface_44 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
 
 uint64_t BSMultiBoundCapsule_SaveBinary(uint64_t self, NiStream* arStream)
 {
     BSMultiBoundShape_SaveBinary();
     NiPoint3_SaveBinary(self + 0x18, arStream);
     NiPoint3_SaveBinary(self + 0x24, arStream);
-    layout::NiBinaryStream* value4 = reinterpret_cast<layout::NiBinaryStream*>(arStream->m_pkOstr);
-    const uint64_t callResult4 = reinterpret_cast<DispatchInterface_44*>(value4)->Invoke(self + 0x30, 4);
-    value4->m_uiAbsoluteCurrentPos = (value4->m_uiAbsoluteCurrentPos + callResult4);
+    const uint64_t callResult4 = arStream->m_pkOstr->Write(reinterpret_cast<const void*>(self + 0x30), 4);
     return callResult4;
 }
 

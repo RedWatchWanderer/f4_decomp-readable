@@ -10454,38 +10454,35 @@ void Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(Scaleform_GFx_AS3_MovieR
 
 DisplayObject* Scaleform_GFx_AS3_Instances_fl_display_Loader_CreateStageObject(Loader* owner)
 {
-    if (owner->pDispObj != 0)
-        goto done;
+    if (owner->pDispObj == 0) {
+        Scaleform_GFx_AS3_MovieRoot* worker = owner->pTraits->pVM->worker;
 
-    Scaleform_GFx_AS3_MovieRoot* worker = owner->pTraits->pVM->worker;
+        void* target;
+        DisplayObject* result;
 
-    void* target;
-    DisplayObject* result;
+        void* created = worker->pMovieImpl->pHeap->create(0x160, 0);
 
-    void* created = worker->pMovieImpl->pHeap->create(0x160, 0);
+        target = 0;
+        if (created != 0) {
+            uint32_t flags = 0x40000;
+            void* parameter = worker->pMovieImpl->pMainMovieDef;
+            result = Scaleform_GFx_AS3_AvmLoader_ctor(created, worker, parameter, 0, &flags);
+        } else {
+            result = (DisplayObject*)target;
+        }
 
-    target = 0;
-    if (created != 0) {
-        uint32_t flags = 0x40000;
-        void* parameter = worker->pMovieImpl->pMainMovieDef;
-        result = Scaleform_GFx_AS3_AvmLoader_ctor(created, worker, parameter, 0, &flags);
-    } else {
-        result = (DisplayObject*)target;
+        DisplayObject* previous = owner->pDispObj;
+        if (previous != 0)
+            Scaleform_RefCountNTSImpl_Release((RefCounted*)previous);
+        owner->pDispObj = result;
+
+        if (result != 0)
+            target = &result->entries[result->selector];
+
+        Scaleform_GFx_AS3_AvmDisplayObj_AssignAS3Obj(target, owner);
+        Scaleform_GFx_AS3_AvmDisplayObj_SetAppDomain(target, Scaleform_GFx_AS3_Traits_GetAppDomain(owner->pTraits));
+        Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(worker, owner->pDispObj);
     }
-
-    DisplayObject* previous = owner->pDispObj;
-    if (previous != 0)
-        Scaleform_RefCountNTSImpl_Release((RefCounted*)previous);
-    owner->pDispObj = result;
-
-    if (result != 0)
-        target = &result->entries[result->selector];
-
-    Scaleform_GFx_AS3_AvmDisplayObj_AssignAS3Obj(target, owner);
-    Scaleform_GFx_AS3_AvmDisplayObj_SetAppDomain(target, Scaleform_GFx_AS3_Traits_GetAppDomain(owner->pTraits));
-    Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(worker, owner->pDispObj);
-
-done:
     return owner->pDispObj;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_CreateStageObject

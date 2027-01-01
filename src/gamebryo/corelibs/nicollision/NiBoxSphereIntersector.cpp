@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nicollision/NiBoxSphereIntersector in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiPoint3.h"
@@ -102,47 +105,6 @@ namespace ns_NiBoxSphereIntersector_Pseudodistance {
 // src: PC_PDB_2019 0x141bfc030 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
 
-// src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3& operator*=(float fScalar)
-    {
-        x *= fScalar;
-        y *= fScalar;
-        z *= fScalar;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    friend NiPoint3 operator*(float fScalar, const NiPoint3& pt)
-    {
-        return NiPoint3(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z);
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members)
 class NiBox

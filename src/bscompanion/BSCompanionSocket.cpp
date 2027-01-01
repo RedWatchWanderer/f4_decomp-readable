@@ -7,6 +7,10 @@
 #include "shared/BSTArrayIterator.h"
 #include "types/BSSocketError.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+namespace OnCompanionDisconnected { struct Event; }
+
 // @f4 0x141b0d020  bscompanion/BSCompanionSocket.cpp:26
 namespace ns_BSCompanionSocket_dtor {
 // The class vtable.  src: symbol (??_7BSCompanionSocket@@6B@)
@@ -271,7 +275,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_OnCompanionDisconnected_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_OnCompanionDisconnected_Event_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<OnCompanionDisconnected::Event>*,BSTEventSink<OnCompanionDisconnected::Event>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

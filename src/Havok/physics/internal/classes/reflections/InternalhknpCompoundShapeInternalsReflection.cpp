@@ -27,6 +27,11 @@
 #include "shared/hknpShapeKeyPath.h"
 #include "shared/hknpShapeQueryInfo.h"
 
+struct hknpClosestPointsQuery;
+class hknpShape;
+class hknpCollisionQueryCollector;
+struct hknpShapeCastQuery;
+
 // @f4 0x141994e40  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
 __m128 hkMath_quadReciprocal_InternalhknpCompoundShapeInternalsReflec(const __m128* values)
@@ -59,10 +64,14 @@ __m128 hkMath_quadFabs_InternalhknpCompoundShapeInternalsReflec(const __m128& v)
 namespace ns_notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec {
 struct Obj
 {
-    void notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec();
+    void notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec(const hknpClosestPointsQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector);
 };
 
-void Obj::notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec()
+void Obj::notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec(const hknpClosestPointsQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
 }
 }   // namespace ns_notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec
@@ -71,29 +80,43 @@ void Obj::notImplementedClosestPoints_InternalhknpCompoundShapeInternalsReflec()
 namespace ns_nopClosestPoints_InternalhknpCompoundShapeInternalsReflec {
 struct Obj
 {
-    void nopClosestPoints_InternalhknpCompoundShapeInternalsReflec();
+    void nopClosestPoints_InternalhknpCompoundShapeInternalsReflec(const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
+    const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector);
 };
 
-void Obj::nopClosestPoints_InternalhknpCompoundShapeInternalsReflec()
+void Obj::nopClosestPoints_InternalhknpCompoundShapeInternalsReflec(const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+    const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
+    const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
 }
 }   // namespace ns_nopClosestPoints_InternalhknpCompoundShapeInternalsReflec
 
 // @f4 0x141994ed0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:173
-class NopVftTarget { public: virtual void notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec(); };
+class NopVftTarget { public: virtual void notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec(const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector); };
 
 // src: PC_PDB_2019 0x141994ed0
-void NopVftTarget::notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec() {}
+void NopVftTarget::notImplementedShapeCast_InternalhknpCompoundShapeInternalsReflec(const hknpShapeCastQuery& query,
+    const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
+    const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector,
+    hknpCollisionQueryCollector* startCollector) {}
 
 // @f4 0x141994ee0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:184
 // src: PC_PDB_2019 0x141994ee0
 // `anonymous namespace'::nopShapeCast — shape-cast query callback with no work to do.
 class CdEmptyVtable1741 {
 public:
-    virtual void zqvNoopFn1741();
+    virtual void zqvNoopFn1741(const hknpShapeCastQuery& query, const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
+    const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget,
+    bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector);
 };
 
-void CdEmptyVtable1741::zqvNoopFn1741() {}
+void CdEmptyVtable1741::zqvNoopFn1741(const hknpShapeCastQuery& query, const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
+    const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget,
+    bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector) {}
 
 // @f4 0x141994ef0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:450
 namespace ns_hknpClosestPointFuncs_convexVsConvex_InternalhknpCompoundShapeInternalsReflec {

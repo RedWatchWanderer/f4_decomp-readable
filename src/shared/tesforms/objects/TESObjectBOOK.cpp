@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/objects/TESObjectBOOK in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
@@ -1336,10 +1338,6 @@ class TESForm;
 class TESBoundObject;
 class TESObjectBOOK;
 class TESObjectREFR;
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z) {}
-};
 struct __declspec(align(16)) NiPoint4 {
   float x, y, z, w;
   void Set(float vx,float vy,float vz,float vw) { x=vx; y=vy; z=vz; w=vw; }

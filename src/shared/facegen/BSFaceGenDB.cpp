@@ -1326,31 +1326,27 @@ BSResource::ErrorCode BSFaceGenDB::FG::Demand(const char* apNameText,
     if (bCanWait)
     {
         err = RequestLocal(pDB, ctx.pName, ids[0], handle);
-        if (err != BSResource::EC_BUSY)
-            goto applyResult;
-
-        err = WaitLocal(handle);
+        if (err == BSResource::EC_BUSY)
+        {
+            err = WaitLocal(handle);
+        }
     }
     else
     {
         err = pDB->EntryDBBase.AcquireNow(ctx.pName, ids[1], handle);
     }
 
-applyResult:
     if (!err)
     {
         BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB(&arResult, &handle.pEntry->Data);
-        goto release;
     }
-    if (arResult.pPtr != NULL)
+    else if (arResult.pPtr != NULL)
     {
         BSFaceGenDB::FG::CoordData* pPtr = arResult.pPtr;
         arResult.pPtr = NULL;
         if (pPtr->DecRef() == 0)
             ReleaseData(pPtr);
     }
-
-release:
     if (handle.pEntry != NULL)
     {
         FaceGenEntryDB* pDB2 = QInstance();
@@ -12644,7 +12640,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_unsigned_char_deallocate(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12663,7 +12659,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_float_deallocate(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12682,7 +12678,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr)
+void std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12701,7 +12697,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_unsigned_char_deallocate(void*, void* _Ptr)
+void std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12720,7 +12716,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_float_deallocate(void*, void* _Ptr)
+void std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12739,7 +12735,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
-void std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr)
+void std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, unsigned __int64)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

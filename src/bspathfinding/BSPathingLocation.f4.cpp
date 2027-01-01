@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingLocation in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -7,20 +8,10 @@
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSPathingSpace.h"
 #include "types/BSPathingStreamWrite.h"
+#include "NiPoint3.h"
 
 // @f4 0x14248a8d0  bspathfinding/BSPathingLocation.cpp:412
 namespace ns_BSPathingLocation_GetIsValid {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& rhs)
-    {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-    float x, y, z;
-};
 
 struct BSNavmeshVertex {
     NiPoint3 position;

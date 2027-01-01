@@ -23,6 +23,9 @@
 #include "enums/BSVisit.h"
 #include "types/TESBoundObject.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+namespace TESHarvestEvent { struct ItemHarvested; }
+
 // @f4 0x140161dc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESProduceForm_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -881,7 +884,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_TESHarvestEvent_ItemHarvested_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<TESHarvestEvent::ItemHarvested>*,BSTEventSink<TESHarvestEvent::ItemHarvested>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

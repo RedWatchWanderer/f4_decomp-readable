@@ -254,7 +254,7 @@ struct Object3
 struct Object4
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -334,7 +334,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
         {
             if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
             {
-                result2 = value7->vf1();
+                result2 = value7->DeleteThis();
             }
         }
     }

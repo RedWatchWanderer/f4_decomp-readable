@@ -933,12 +933,6 @@ CombatPath *CombatPathUtilities::CreatePath(
 // @f4 0x1411f84a0  game/ai/combat/CombatPathUtilities.cpp:268
 namespace ns_CombatPathUtilities_CreateStraightPath {
 class Actor;
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct Location
 {

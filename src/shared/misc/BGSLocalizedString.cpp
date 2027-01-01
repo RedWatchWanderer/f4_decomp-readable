@@ -2961,7 +2961,7 @@ bool HasLocalizationIdPrefix(const char* apString)
 // @f4 0x1401b73e0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS {
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS()
+void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS(const unsigned int&, const BSFixedStringCS&)
 {
 }
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS

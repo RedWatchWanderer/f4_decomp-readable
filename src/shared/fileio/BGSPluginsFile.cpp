@@ -12,6 +12,8 @@
 #include "Setting.h"
 #include "layout/BSSystemFile.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1400462d0  shared/fileio/BGSPluginsFile.cpp:36
 namespace ns_PluginsFile_GetPluginsFileAndPath {
 // A fixed string buffer with inline storage: the data pointer refers to the
@@ -280,11 +282,13 @@ namespace ns_Find_BSFixedString_ArrayEqualFunctor {
 // An engine array of 8-byte elements (pointers): the heap block, then the element count.  src: modding community (layout)
 class BSTPointerArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    int32_t Find_BSFixedString_ArrayEqualFunctor(void* const& item, uint32_t startIndex) const;
+    int32_t Find_BSFixedString_ArrayEqualFunctor(void* const& item, uint32_t startIndex,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor) const;
 };
 
 // Index of the first element equal to item at or after startIndex, or -1.
-int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex) const
+int32_t BSTPointerArray::Find_BSFixedString_ArrayEqualFunctor(void* const& arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSFixedString,BSFixedString>& arFunctor) const
 {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < size && index == -1; ++i) {

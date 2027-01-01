@@ -27,6 +27,8 @@
 #include "layout/ASString.h"
 #include "layout/fl_Domain.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x142156460  Scaleform/gfx/as3/obj/as3_obj_int.cpp:169
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
 // src: PC_PDB_2019 0x142156460
@@ -206,7 +208,7 @@ struct Value
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_QName_1_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_QName_1)(uint64_t, void*, Value*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_QName(int32_t first, void* vm, Value* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_QName(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_QName_1(Scaleform_GFx_AS3_ThunkFunc0_Method_QName_1_at_8 + obj->unknown010, result, obj, result);
 }
@@ -1473,7 +1475,8 @@ void Scaleform_GFx_AS3_Instances_fl_Object_toLocaleStringProto(void)
 // @f4 0x14215a5b0  Scaleform/gfx/as3/obj/as3_obj_object.cpp:345
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void* a, void* b);
 
-void Scaleform_GFx_AS3_Instances_fl_Object_valueOfProto(void* unused1, void* unused2, void* _this, void* result)
+void Scaleform_GFx_AS3_Instances_fl_Object_valueOfProto(void* unused1, void* unused2, void* _this, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_AS3_Value_Assign_AS3_All(result, _this);
 }
@@ -1516,7 +1519,8 @@ void* Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(void* source, 
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* context, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(LocalRefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_toLocaleStringProto(void* ti, void* vm, Value* source, void* result)
+void Scaleform_GFx_AS3_Instances_fl_Array_toLocaleStringProto(void* ti, void* vm, Value* source, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     RefCounted* local;
     void* value = Scaleform_GFx_AS3_Instances_fl_Array_ToLocaleStringInternal(source->unk10, &local);
@@ -1546,7 +1550,8 @@ void* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(void* first, Scalefo
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* target, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_toStringProto(void* ti, Context* second, Context* _this, void* target)
+void Scaleform_GFx_AS3_Instances_fl_Array_toStringProto(void* ti, Context* second, Context* _this, void* target, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_ASStringNode* object;
     void* result = Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(_this->data, &object, second->data + 0x70);
@@ -1651,7 +1656,8 @@ extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(Scaleform_GFx_AS3_VM_Error*, ui
 extern "C" void Scaleform_GFx_AS3_VM_ThrowTypeError(VM*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode*);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto(void* ti, VM* vm, Value* _this, void* sink)
+void Scaleform_GFx_AS3_InstanceTraits_fl_XMLList_toStringProto(void* ti, VM* vm, Value* _this, void* sink, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     if (_this->IsObject())
     {
@@ -1819,7 +1825,8 @@ void Scaleform_GFx_AS3_VM_ThrowTypeError(void* target, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* target, void* value);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_uriGet(void* ti, void* vm, Value* _this, void* result)
+void Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_uriGet(void* ti, void* vm, Value* _this, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     if ((_this->flags & 0x1F) != 0x0B)
     {
