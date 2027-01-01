@@ -238,7 +238,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.output;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 

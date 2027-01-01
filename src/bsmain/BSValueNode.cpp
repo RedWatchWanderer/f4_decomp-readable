@@ -18,6 +18,7 @@
 #include "types/NiUpdateData.h"
 #include "NiAVObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cadff0  bsmain/BSValueNode.cpp:76
 namespace ns_BSValueNode_CreateClone {
@@ -149,7 +150,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(input)->Read(&value, sizeof(T));
 }
 
 template <class T>

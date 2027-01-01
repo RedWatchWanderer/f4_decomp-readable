@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd7ea0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:62
 namespace ns_NiVectorExtraData_CopyMembers {
@@ -149,7 +150,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiVectorExtraData@@); the fields this function streams

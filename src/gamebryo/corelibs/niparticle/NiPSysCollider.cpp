@@ -28,6 +28,7 @@
 #include "types/NiPSysColliderManager.h"
 #include "types/NiPSysSpawnModifier.h"
 #include "shared/NiColorA.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c80c40  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:88
 namespace ns_NiPSysCollider_CopyMembers {
@@ -292,7 +293,7 @@ extern "C" void NiObject_SaveBinary(void* a, void* b);
 
 inline void WriteByte(ColSink* sink, unsigned char value)
 {
-    sink->m_uiAbsoluteCurrentPos += sink->DoWrite(&value, 1);
+    reinterpret_cast<NiBinaryStream*>(sink)->Write(&value, 1);
 }
 
 void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
@@ -302,7 +303,7 @@ void NiPSysCollider_SaveBinary(Collider* self, ColContext* ctx)
     NiObject_SaveBinary(self, ctx);
 
     sink = ctx->m_pkOstr;
-    sink->m_uiAbsoluteCurrentPos += sink->DoWrite(&self->m_fBounce, 4);
+    reinterpret_cast<NiBinaryStream*>(sink)->Write(&self->m_fBounce, 4);
 
     WriteByte(ctx->m_pkOstr, self->m_bSpawnOnCollide);
     WriteByte(ctx->m_pkOstr, self->m_bDieOnCollide);

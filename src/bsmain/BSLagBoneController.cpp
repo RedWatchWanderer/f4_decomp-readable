@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include "shared/NiQuaternion.h"
 #include "fields/BSLagBoneController.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfe9e0  bsmain/BSLagBoneController.cpp:84
 namespace ns_BSLagBoneController_LoadBinary {
@@ -136,7 +137,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVBSLagBoneController@@); the fields this function streams

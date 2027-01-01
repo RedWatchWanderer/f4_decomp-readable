@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141ba84d0  gamebryo/corelibs/nimain/NiPointLight.cpp:38
 namespace ns_NiPointLight_CopyMembers {
@@ -293,7 +294,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPointLight@@); the fields this function streams

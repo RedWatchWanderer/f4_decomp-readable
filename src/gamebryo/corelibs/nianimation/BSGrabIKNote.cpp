@@ -37,7 +37,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(input)->Read(&value, sizeof(T));
 }
 
 template <class T>

@@ -6,6 +6,7 @@
 #include "NiAVObject.h"
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c62270  gamebryo/corelibs/niparticle/NiPSysCylinderEmitter.cpp:72
 struct Object;
@@ -136,7 +137,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysCylinderEmitter@@); the two fields this function streams

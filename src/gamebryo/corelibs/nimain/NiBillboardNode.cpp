@@ -485,7 +485,7 @@ struct Stream
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiBillboardNode(Stream* is, void* apValue, unsigned int auiNumEls)
 {
-	is->m_uiAbsoluteCurrentPos += is->DoRead(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
+	reinterpret_cast<NiBinaryStream*>(is)->Read(apValue, static_cast<unsigned __int64>(auiNumEls) * 2);
 }
 
 // @f4 0x141bb8e90  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92

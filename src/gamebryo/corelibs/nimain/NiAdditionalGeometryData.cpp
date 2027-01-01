@@ -1001,7 +1001,7 @@ void NiBinaryStreamLoad_NiAdditionalGeometryData(Processor* is, void* apvValue, 
     for (uint64_t uiComp = 0; uiComp < auiNumComponents; ++uiComp)
         uiSize += apuiComponentSizes[uiComp];
 
-    is->m_uiAbsoluteCurrentPos += is->DoRead(apvValue, uiSize * auiNumEls);
+    reinterpret_cast<NiBinaryStream*>(is)->Read(apvValue, uiSize * auiNumEls);
 }
 
 // @f4 0x141bda430  gamebryo/corelibs/nisystem/nibinaryloadsave.h:106

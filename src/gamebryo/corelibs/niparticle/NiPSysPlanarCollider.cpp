@@ -10,6 +10,7 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "NiAVObject.h"
 #include "NiRefObject.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c75330  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:242
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -159,7 +160,7 @@ template <class T>
 inline void ColliderSaveBinary(ColliderStream& stream, const T& value)
 {
     ColliderBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysPlanarCollider@@, an NiPSysCollider); the fields this function streams
