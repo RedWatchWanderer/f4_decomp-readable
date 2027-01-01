@@ -65127,12 +65127,20 @@ struct InnerObj {
     }
 };
 
-struct OuterObj {
+namespace GFx {
+namespace AS3 {
+namespace Instances {
+namespace fl_display {
+struct LoaderInfo {
     char pad00[0x60];
     InnerObj* Content;
 };
+}
+}
+}
+}
 
-RefCountNTSImpl* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(OuterObj* apThis) {
+RefCountNTSImpl* Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(GFx::AS3::Instances::fl_display::LoaderInfo* apThis) {
     return (apThis->Content ? apThis->Content->GetParent() : Ptr<RefCountNTSImpl>(0)).GetPtr();
 }
 

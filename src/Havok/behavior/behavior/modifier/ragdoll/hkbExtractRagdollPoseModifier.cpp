@@ -65,7 +65,6 @@ hkbExtractRagdollPoseModifier::hkbExtractRagdollPoseModifier() :
 // @f4 0x141ed4eb0  Havok/behavior/behavior/modifier/ragdoll/hkbExtractRagdollPoseModifier.cpp:30
 namespace ns_hkbExtractRagdollPoseModifier_ctor_2 {
 struct hkbExtractRagdollPoseModifier;
-struct Object2;
 
 struct hkbExtractRagdollPoseModifier
 {
@@ -79,22 +78,12 @@ struct hkbExtractRagdollPoseModifier
     unsigned char m_enableComputeWorldFromModel; // +0x5e
 };
 
-struct Object2
-{
-    uint8_t pad0[0x50];
-    unsigned char m_enable; // +0x50
-    uint8_t pad51[0x7];
-    unsigned short m_poseMatchingBone0; // +0x58
-    unsigned short m_poseMatchingBone1; // +0x5a
-    unsigned short m_poseMatchingBone2; // +0x5c
-    unsigned char m_enableComputeWorldFromModel; // +0x5e
-};
 
 extern unsigned char hkbModifier_vftable[];
 extern unsigned char hkbExtractRagdollPoseModifier_vftable[];
 void hkbNode_ctor(void*, void*);
 
-void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, Object2* mod)
+void* hkbExtractRagdollPoseModifier_ctor(hkbExtractRagdollPoseModifier* apArg1, hkbExtractRagdollPoseModifier* mod)
 {
     hkbNode_ctor(apArg1, mod);
     apArg1->m0 = hkbModifier_vftable;

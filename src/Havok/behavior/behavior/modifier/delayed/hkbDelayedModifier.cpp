@@ -42,7 +42,6 @@ void* hkbDelayedModifier_ctor(hkbDelayedModifier* apArg1)
 // @f4 0x141eced10  Havok/behavior/behavior/modifier/delayed/hkbDelayedModifier.cpp:30
 namespace ns_hkbDelayedModifier_ctor_2 {
 struct hkbDelayedModifier;
-struct Object2;
 
 struct hkbDelayedModifier
 {
@@ -54,17 +53,11 @@ struct hkbDelayedModifier
     unsigned char m_isActive; // +0x6c
 };
 
-struct Object2
-{
-    uint8_t pad0[0x60];
-    float m_delaySeconds; // +0x60
-    float m_durationSeconds; // +0x64
-};
 
 extern unsigned char hkbDelayedModifier_vftable[];
 void hkbModifierWrapper_ctor(void*, void*);
 
-void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, Object2* mod)
+void* hkbDelayedModifier_ctor_2(hkbDelayedModifier* apArg1, hkbDelayedModifier* mod)
 {
     hkbModifierWrapper_ctor(apArg1, mod);
     apArg1->m0 = hkbDelayedModifier_vftable;

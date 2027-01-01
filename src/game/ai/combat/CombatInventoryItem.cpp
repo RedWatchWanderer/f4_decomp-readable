@@ -6026,7 +6026,6 @@ CombatInventoryItemComposite::CombatInventoryItemComposite() : Slot_Slot(0) {}
 // @f4 0x141051d70
 namespace ns_CombatInventoryItemGrenade_ctor {
 struct CombatInventoryItemGrenade;
-struct Arg1;
 
 struct CombatInventoryItemGrenade
 {
@@ -6037,20 +6036,13 @@ struct CombatInventoryItemGrenade
 	unsigned int fOptimalRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pSecondaryItem;
-	unsigned __int64 Range;
-	unsigned int fOptimalRange;
-};
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemGrenade_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemGrenade* apThis, Arg1* apArg1)
+CombatInventoryItemGrenade* CombatInventoryItemGrenade_ctor(CombatInventoryItemGrenade* apThis, CombatInventoryItemGrenade* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;
@@ -6266,7 +6258,6 @@ CombatInventoryItemMelee::CombatInventoryItemMelee()
 // @f4 0x141051ee0
 namespace ns_CombatInventoryItemOneHandedBlock_ctor {
 struct CombatInventoryItemOneHandedBlock;
-struct Arg1;
 
 struct CombatInventoryItemOneHandedBlock
 {
@@ -6275,17 +6266,12 @@ struct CombatInventoryItemOneHandedBlock
 	unsigned int fMaxRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned int fMaxRange;
-};
 
 extern void* CombatInventoryItemShield_vftable[];
 extern void* CombatInventoryItemOneHandedBlock_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(CombatInventoryItemOneHandedBlock* apThis, Arg1* apArg1)
+CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(CombatInventoryItemOneHandedBlock* apThis, CombatInventoryItemOneHandedBlock* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemShield_vftable;
@@ -6359,7 +6345,6 @@ CombatInventoryItemOneHandedBlock::CombatInventoryItemOneHandedBlock()
 // @f4 0x141051f80
 namespace ns_CombatInventoryItemRanged_ctor {
 struct CombatInventoryItemRanged;
-struct Arg1;
 
 struct CombatInventoryItemRanged
 {
@@ -6370,19 +6355,12 @@ struct CombatInventoryItemRanged
 	unsigned int fOptimalRange;
 };
 
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pSecondaryItem;
-	unsigned __int64 Range;
-	unsigned int fOptimalRange;
-};
 
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRanged* apThis, Arg1* apArg1)
+CombatInventoryItemRanged* CombatInventoryItemRanged_ctor(CombatInventoryItemRanged* apThis, CombatInventoryItemRanged* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemComposite_vftable;

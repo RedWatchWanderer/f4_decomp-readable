@@ -8658,13 +8658,13 @@ void BGSTypedKeywordValueArray_2::BGSTypedKeywordValueArray_2_ForEachKeyword_lam
 
 // @f4 0x1409f09d0  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1 {
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1(ValueOwner* owner, PassedValue* arFunctor)
+void BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1(BGSObjectInstanceExtra* owner, PassedValue* arFunctor)
 {
     PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_89f2ec48(owner, &copy);
@@ -8672,13 +8672,13 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1(ValueOwner* owner, Passed
 }   // namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_471fe2f1
 
 // @f4 0x1409f09f0  shared/extradata/BGSObjectInstanceExtra.h:162
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03(BGSObjectInstanceExtra* owner, PassedValue* value)
 {
     PassedValue* copy = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_878728b6(owner, &copy);
@@ -8686,13 +8686,13 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_5f958e03(ValueOwner* owner, Passed
 
 // @f4 0x1409f0a10  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5 {
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5(ValueOwner* owner, PassedValue* arFunctor)
+void BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5(BGSObjectInstanceExtra* owner, PassedValue* arFunctor)
 {
     PassedValue* copy = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_6698172e(owner, &copy);
@@ -8701,13 +8701,13 @@ void BGSObjectInstanceExtra_ForEachMod_lambda_6ab004c5(ValueOwner* owner, Passed
 
 // @f4 0x1409f0a30  shared/extradata/BGSObjectInstanceExtra.h:162
 namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_c19da631 {
-class ValueOwner;
+class BGSObjectInstanceExtra;
 class PassedValue;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(ValueOwner* owner, PassedValue** value);  // works on the value through its address
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(BGSObjectInstanceExtra* owner, PassedValue** value);  // works on the value through its address
 
 // src: reasoned name (one instance of a by-value wrapper template). Passes the value on by address.
-void BGSObjectInstanceExtra_ForEachMod_lambda_c19da631(ValueOwner* owner, PassedValue* value)
+void BGSObjectInstanceExtra_ForEachMod_lambda_c19da631(BGSObjectInstanceExtra* owner, PassedValue* value)
 {
     PassedValue* copy = value;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_ad5a55a4(owner, &copy);

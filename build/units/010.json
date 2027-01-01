@@ -22071,7 +22071,7 @@
 },
 {
 "address":"0x141e5fad0",
-"symbol":"?hclBufferUtils_clampBuffer@ns_hclBufferUtils_clampBuffer@@YAXPEAUhclBuffer@1@IIPEAUObject2@1@@Z",
+"symbol":"?hclBufferUtils_clampBuffer@ns_hclBufferUtils_clampBuffer@@YAXPEAUhclBuffer@1@II0@Z",
 "size":137
 },
 {

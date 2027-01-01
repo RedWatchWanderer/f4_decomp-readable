@@ -57,7 +57,6 @@ void* hkbCustomTestGeneratorHiddenTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomT
 // @f4 0x141f49970  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:25
 namespace ns_hkbCustomTestGeneratorSimpleTypes_ctor {
 struct hkbCustomTestGeneratorSimpleTypes;
-struct Object2;
 
 struct hkbCustomTestGeneratorSimpleTypes
 {
@@ -69,14 +68,6 @@ struct hkbCustomTestGeneratorSimpleTypes
     void* m_simpleTypeHkStringPtr; // +0xb8
 };
 
-struct Object2
-{
-    uint8_t pad0[0xa8];
-    unsigned char m_simpleHiddenTypeCopyStart; // +0xa8
-    uint8_t pada9[0x7];
-    void* m_simpleTypeCString; // +0xb0
-    void* m_simpleTypeHkStringPtr; // +0xb8
-};
 
 extern unsigned char hkbCustomTestGeneratorSimpleTypes_vftable[];
 void hkStringPtr_ctor(void*);
@@ -84,7 +75,7 @@ void hkStringPtr_operator_assign(void*, void*);
 void hkString_memCpy(void*, void*, int);
 void hkbCustomTestGeneratorHiddenTypes_ctor(void*, void*);
 
-void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* apArg1, Object2* gen)
+void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* apArg1, hkbCustomTestGeneratorSimpleTypes* gen)
 {
     hkbCustomTestGeneratorHiddenTypes_ctor(apArg1, gen);
     apArg1->m0 = hkbCustomTestGeneratorSimpleTypes_vftable;
@@ -99,7 +90,6 @@ void* hkbCustomTestGeneratorSimpleTypes_ctor(hkbCustomTestGeneratorSimpleTypes* 
 // @f4 0x141f49a40  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:45
 namespace ns_hkbCustomTestGeneratorComplexTypes_ctor {
 struct hkbCustomTestGeneratorComplexTypes;
-struct Object2;
 
 class hkReferencedObject;
 struct hkbCustomTestGeneratorComplexTypes
@@ -110,12 +100,6 @@ struct hkbCustomTestGeneratorComplexTypes
     unsigned char m_complexHiddenTypeCopyStart; // +0x108
 };
 
-struct Object2
-{
-    uint8_t pad0[0x100];
-    void* m_complexTypeHkObjectPtr; // +0x100
-    unsigned char m_complexHiddenTypeCopyStart; // +0x108
-};
 
 extern unsigned char hkbCustomTestGeneratorComplexTypes_vftable[];
 void hkString_memCpy(void*, void*, int);
@@ -136,7 +120,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbCustomTestGeneratorComplexTypes_ctor(hkbCustomTestGeneratorComplexTypes* apArg1, Object2* gen)
+void* hkbCustomTestGeneratorComplexTypes_ctor(hkbCustomTestGeneratorComplexTypes* apArg1, hkbCustomTestGeneratorComplexTypes* gen)
 {
     hkbCustomTestGeneratorSimpleTypes_ctor(apArg1, gen);
     apArg1->m0 = hkbCustomTestGeneratorComplexTypes_vftable;

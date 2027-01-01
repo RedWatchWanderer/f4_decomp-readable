@@ -179,7 +179,6 @@ bool BSIsActiveModifier_isValid(const BSIsActiveModifier*)
 // @f4 0x141f68c60  Havok/behavior/custom/modifier/bsisactive/BSIsActiveModifier.cpp:63
 namespace ns_BSIsActiveModifier_ctor_2 {
 struct BSIsActiveModifier;
-struct Arg1;
 
 struct BSIsActiveModifier
 {
@@ -201,28 +200,12 @@ struct BSIsActiveModifier
 	unsigned char m_bInvertActive4;
 };
 
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char m_enable;
-	char pad51[0x7];
-	unsigned char m_bIsActive0;
-	unsigned char m_bInvertActive0;
-	unsigned char m_bIsActive1;
-	unsigned char m_bInvertActive1;
-	unsigned char m_bIsActive2;
-	unsigned char m_bInvertActive2;
-	unsigned char m_bIsActive3;
-	unsigned char m_bInvertActive3;
-	unsigned char m_bIsActive4;
-	unsigned char m_bInvertActive4;
-};
 
 extern void* hkbModifier_vftable[];
 extern void* BSIsActiveModifier_vftable[];
 void hkbNode_ctor();
 
-BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, Arg1* arToCopy)
+BSIsActiveModifier* BSIsActiveModifier_ctor(BSIsActiveModifier* apThis, BSIsActiveModifier* arToCopy)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;

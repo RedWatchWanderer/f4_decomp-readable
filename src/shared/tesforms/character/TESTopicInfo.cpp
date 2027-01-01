@@ -1549,17 +1549,15 @@ struct F20Entry {
 
 // A form as this code reads it: flags at +0x10 and +0x44.
 struct TESTopicInfo {
-    char unk00[0x10];      // 00
-    uint32_t iFormFlags;        // 10
-    char unk14[0x30];      // 14
-    uint16_t m_Data_usFlags;    // 44
+    char pad00[0x10];
+    uint32_t iFormFlags;
+    uint32_t iFormID;
+    char pad18[0x2c];
+    uint16_t m_Data_usFlags;
+    char pad46[0x2];
 };
 
 // What is looked for: its id at +0x14.
-struct F20Item {
-    char unk00[0x14];      // 00
-    uint32_t iFormID;           // 14
-};
 
 extern F20Lock InfoMapLock;       // the map's lock
 extern uint32_t AllGroupSaidMap_uiSize;      // the map's capacity
@@ -1607,7 +1605,7 @@ inline bool F20Clear16(uint16_t flags, int bit)
 // src: reasoned name (whether a form lists an item; the real name is not known yet).
 // For a form with flag 6 set and flag 11 of its second flags clear: whether the id list filed for it (under the
 // map's read lock) holds the item's id.
-bool TESTopicInfo_CheckChildInfoSaid(TESTopicInfo* form, F20Item* arInfo)
+bool TESTopicInfo_CheckChildInfoSaid(TESTopicInfo* form, TESTopicInfo* arInfo)
 {
     bool result = false;
     if (F20Bit(form->iFormFlags, 6) && F20Clear16(form->m_Data_usFlags, 11)) {

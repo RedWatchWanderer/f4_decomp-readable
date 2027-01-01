@@ -50,7 +50,6 @@ TESRegionDataGrass::TESRegionDataGrass() throw()
 // @f4 0x14028c620  shared/regions/TESRegionDataGrass.cpp:38
 namespace ns_TESRegionDataGrass_ctor_2 {
 struct TESRegionDataGrass;
-struct Arg1;
 
 struct TESRegionDataGrass
 {
@@ -59,17 +58,12 @@ struct TESRegionDataGrass
 	unsigned __int64 pObjects;
 };
 
-struct Arg1
-{
-	char pad00[0x10];
-	unsigned __int64 pObjects;
-};
 
 extern void* TESRegionDataGrass_vftable[];
 void TESRegionData_ctor_2();
 unsigned __int64 TESRegionGrassObjectList_Copy(unsigned __int64, unsigned int);
 
-TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, Arg1* aData)
+TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, TESRegionDataGrass* aData)
 {
 	TESRegionData_ctor_2();
 	apThis->pVtable = TESRegionDataGrass_vftable;

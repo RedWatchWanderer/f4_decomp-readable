@@ -356,7 +356,6 @@ void BSLimbIKModifier_update(Record* record, unsigned int context, float value)
 // @f4 0x141f6bf10  Havok/behavior/custom/modifier/bslimbik/BSLimbIKModifier.cpp:74
 namespace ns_BSLimbIKModifier_ctor_2 {
 struct BSLimbIKModifier;
-struct Arg1;
 
 struct BSLimbIKModifier
 {
@@ -376,26 +375,12 @@ struct BSLimbIKModifier
 	unsigned __int64 m_pSkeletonMemory;
 };
 
-struct Arg1
-{
-	char pad00[0x50];
-	unsigned char m_enable;
-	char pad51[0x7];
-	unsigned int m_limitAngleDegrees;
-	unsigned int m_currentAngle;
-	unsigned short m_startBoneIndex;
-	unsigned short m_endBoneIndex;
-	unsigned int m_gain;
-	unsigned int m_boneRadius;
-	unsigned int m_castOffset;
-	unsigned int m_timeStep;
-};
 
 extern void* hkbModifier_vftable[];
 extern void* BSLimbIKModifier_vftable[];
 void hkbNode_ctor();
 
-BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, Arg1* mod)
+BSLimbIKModifier* BSLimbIKModifier_ctor(BSLimbIKModifier* apThis, BSLimbIKModifier* mod)
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;

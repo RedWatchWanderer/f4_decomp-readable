@@ -5659,15 +5659,15 @@ Result1* PipboyArray_CreateElement_unsigned_int(unsigned __int64 auiArg0, unsign
 // @f4 0x140c152f0  game/interface/PipboyArray.h:125
 namespace ns_PipboyArray_CreateElement_PipboyObject {
 struct MemoryManager;
-struct Menu;
+struct PipboyArray;
 struct MenuView;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
-extern MenuView* PipboyObject_ctor(void*, Menu*);
-extern void PipboyArray_AddElement(Menu*, MenuView*);
+extern MenuView* PipboyObject_ctor(void*, PipboyArray*);
+extern void PipboyArray_AddElement(PipboyArray*, MenuView*);
 
 static inline void* AllocateView()
 {
@@ -5676,7 +5676,7 @@ static inline void* AllocateView()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false);
 }
 
-MenuView* PipboyArray_CreateElement_PipboyObject(Menu* menu)
+MenuView* PipboyArray_CreateElement_PipboyObject(PipboyArray* menu)
 {
     void* storage = AllocateView();
     MenuView* pelement = storage ? PipboyObject_ctor(storage, menu) : 0;

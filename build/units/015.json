@@ -128834,7 +128834,7 @@
 },
 {
 "address":"0x14226eb40",
-"symbol":"?Scaleform_Render_Text_ParagraphFormat_operator_assign@ns_Scaleform_Render_Text_ParagraphFormat_operator_assign@@YAPEAXPEAUObject2@1@PEAUScaleform_Render_Text_ParagraphFormat@1@@Z",
+"symbol":"?Scaleform_Render_Text_ParagraphFormat_operator_assign@ns_Scaleform_Render_Text_ParagraphFormat_operator_assign@@YAPEAXPEAUScaleform_Render_Text_ParagraphFormat@1@0@Z",
 "size":75
 },
 {
@@ -129310,7 +129310,7 @@
 "?Scaleform_Render_Text_ParagraphFormat_CopyTabStops@ns_Scaleform_Render_Text_ParagraphFormat_SetTabStops_Text_Core_2@@YAXPEAUParagraphFormat@1@PEAX@Z":"0x14226f650",
 "?Scaleform_Render_Text_ParagraphFormat_CopyTabStops@ns_Scaleform_Render_Text_ParagraphFormat_ctor@@YAXPEAUObject@1@PEAX1@Z":"0x14226f650",
 "?Scaleform_Render_Text_ParagraphFormat_CopyTabStops@ns_Scaleform_Render_Text_ParagraphFormat_ctor@@YAXPEAUParagraphFormat@1@PEAX1@Z":"0x14226f650",
-"?Scaleform_Render_Text_ParagraphFormat_CopyTabStops@ns_Scaleform_Render_Text_ParagraphFormat_operator_assign@@YAXPEAUObject2@1@PEAX@Z":"0x14226f650",
+"?Scaleform_Render_Text_ParagraphFormat_CopyTabStops@ns_Scaleform_Render_Text_ParagraphFormat_operator_assign@@YAXPEAUScaleform_Render_Text_ParagraphFormat@1@PEAX@Z":"0x14226f650",
 "?Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash@@YA_J_J@Z":"0x14226f100",
 "?Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash@@YA_K_K@Z":"0x14226f100",
 "?Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash@ns_Scaleform_HashSetBase_Add_ParagraphFormat@@YA_K_K@Z":"0x14226f100",

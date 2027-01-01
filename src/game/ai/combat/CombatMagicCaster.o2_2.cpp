@@ -2403,7 +2403,6 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 // @f4 0x1410693d0
 namespace ns_CombatInventoryItemMagic_ctor_CombatMagicCaster {
 struct CombatInventoryItemMagic;
-struct Arg1;
 
 #pragma pack(push, 1)
 struct CombatInventoryItemMagic
@@ -2419,21 +2418,12 @@ struct CombatInventoryItemMagic
 #pragma pack(pop)
 
 #pragma pack(push, 1)
-struct Arg1
-{
-	char pad00[0x38];
-	unsigned __int64 pEffect;
-	unsigned int fDuration;
-	unsigned int fMagnitude;
-	unsigned int fCost;
-	unsigned __int64 Range;
-};
 #pragma pack(pop)
 
 extern void* CombatInventoryItemMagic_vftable[];
 void CombatInventoryItem_ctor();
 
-CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_CombatMagicCaster(CombatInventoryItemMagic* apThis, Arg1* apArg1)
+CombatInventoryItemMagic* CombatInventoryItemMagic_ctor_CombatMagicCaster(CombatInventoryItemMagic* apThis, CombatInventoryItemMagic* apArg1)
 {
 	CombatInventoryItem_ctor();
 	apThis->pVtable = CombatInventoryItemMagic_vftable;

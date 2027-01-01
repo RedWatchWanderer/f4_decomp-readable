@@ -92,7 +92,9 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
 
-class Unknown_Arg;
+namespace BSScript {
+class IVMSaveLoadInterface;
+}
 
 // The pair of arguments handed on to each handler.
 struct Unknown_Pair {
@@ -103,9 +105,9 @@ struct Unknown_Pair {
 // A handler list guarded by the spin lock in front of it.
 class LocalUnknown {
 public:
-    bool GameScript_SaveMap_HitRegistrationList(uint64_t* scratch, Unknown_Pair* pair, Unknown_Arg* arg, void* first, void* second);
-    bool GameScript_SaveMap_MagicEffectApplyRegistrationList(uint64_t* scratch, Unknown_Pair* pair, Unknown_Arg* arg, void* first, void* second);
-    bool GameScript_SaveMap_RadiationDamageRegistrationList(uint64_t* scratch, Unknown_Pair* pair, Unknown_Arg* arg, void* first, void* second);
+    bool GameScript_SaveMap_HitRegistrationList(uint64_t* scratch, Unknown_Pair* pair, BSScript::IVMSaveLoadInterface* arg, void* first, void* second);
+    bool GameScript_SaveMap_MagicEffectApplyRegistrationList(uint64_t* scratch, Unknown_Pair* pair, BSScript::IVMSaveLoadInterface* arg, void* first, void* second);
+    bool GameScript_SaveMap_RadiationDamageRegistrationList(uint64_t* scratch, Unknown_Pair* pair, BSScript::IVMSaveLoadInterface* arg, void* first, void* second);
 
     uint64_t unk00;
 };
@@ -159,11 +161,11 @@ public:
     BSSpinLock RadiationDamageLock;
     LocalUnknown listA0;
 
-    bool GameScript_CombatEventHandler_SaveGame(Unknown_Arg* arg, void* first, void* second);
+    bool GameScript_CombatEventHandler_SaveGame(BSScript::IVMSaveLoadInterface* arg, void* first, void* second);
 };
 
 // Runs the three handler lists in turn, each under its own lock, and stops at the first one that declines.
-bool CombatEventHandler::GameScript_CombatEventHandler_SaveGame(Unknown_Arg* aSaveLoadInterface, void* aHandleReaderWriter, void* arStorage)
+bool CombatEventHandler::GameScript_CombatEventHandler_SaveGame(BSScript::IVMSaveLoadInterface* aSaveLoadInterface, void* aHandleReaderWriter, void* arStorage)
 {
     ContextScope context(0x12);
     Unknown_Pair handleSave;

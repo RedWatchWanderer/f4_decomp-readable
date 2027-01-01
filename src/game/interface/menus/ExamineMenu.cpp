@@ -10245,12 +10245,16 @@ struct TableEntry {
     uint8_t unk07;
 };
 
-struct FormRecord {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     void* unk00;
     void* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
 };
+}
+}
 
 struct Result {
     void* unk00;
@@ -10267,7 +10271,7 @@ struct Context {
     Inner* inner;
 };
 void* BGSObjectInstanceExtra_GetModFromID(uint32_t);
-Result* TESForm_GetFormComponent_2(FormRecord* record, uint32_t type);
+Result* TESForm_GetFormComponent_2(BGSMod::Attachment::Mod* record, uint32_t type);
 void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_aaf486ae(void* target, void* source);
 
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_7d93f1b6(void* object, void* arFunctor)
@@ -10310,7 +10314,7 @@ scanEntries:
     for (uint32_t index = 0; index < count; ++index)
     {
         TableEntry* entry = &entries[index];
-        FormRecord* record = reinterpret_cast<FormRecord*>(BGSObjectInstanceExtra_GetModFromID(entry->formId));
+        BGSMod::Attachment::Mod* record = reinterpret_cast<BGSMod::Attachment::Mod*>(BGSObjectInstanceExtra_GetModFromID(entry->formId));
         if (record == 0)
             continue;
 

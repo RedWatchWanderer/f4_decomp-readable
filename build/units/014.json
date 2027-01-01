@@ -16889,7 +16889,7 @@
 },
 {
 "address":"0x1420a3c00",
-"symbol":"?Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj@@YAPEAVRefCountNTSImpl@12@PEAUOuterObj@12@@Z",
+"symbol":"?Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj@Scaleform@ns_Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj@@YAPEAVRefCountNTSImpl@12@PEAULoaderInfo@fl_display@Instances@AS3@GFx@12@@Z",
 "size":141
 },
 {

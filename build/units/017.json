@@ -120658,7 +120658,7 @@
 },
 {
 "address":"0x14028c620",
-"symbol":"?TESRegionDataGrass_ctor_2@ns_TESRegionDataGrass_ctor_2@@YAPEAUTESRegionDataGrass@1@PEAU21@PEAUArg1@1@@Z",
+"symbol":"?TESRegionDataGrass_ctor_2@ns_TESRegionDataGrass_ctor_2@@YAPEAUTESRegionDataGrass@1@PEAU21@0@Z",
 "size":60
 },
 {
@@ -138547,7 +138547,7 @@
 },
 {
 "address":"0x1402a06b0",
-"symbol":"?NiMatrix3_operator_mul@ns_NiMatrix3_operator_mul_NiPoint3A@@YAPEAUV4a@1@PEAULocalM3@1@PEAU21@1@Z",
+"symbol":"?NiMatrix3_operator_mul@ns_NiMatrix3_operator_mul_NiPoint3A@@YAPEAUV4a@1@PEAUNiMatrix3@1@PEAU21@1@Z",
 "size":46
 },
 {
@@ -138572,7 +138572,7 @@
 },
 {
 "address":"0x1402a07a0",
-"symbol":"?NiPoint2_operator_sub@Point2@ns_NiPoint2_operator_sub@@QEBA?AU12@AEBU12@@Z",
+"symbol":"?NiPoint2_operator_sub@NiPoint2@ns_NiPoint2_operator_sub@@QEBA?AU12@AEBU12@@Z",
 "size":39
 },
 {
@@ -138717,7 +138717,7 @@
 },
 {
 "address":"0x1402a1820",
-"symbol":"?NiMatrix3ApplyToV4@ns_NiMatrix3ApplyToV4@@YA?AT__m128@@PEAULocalM3@1@PEAUV4a@1@@Z",
+"symbol":"?NiMatrix3ApplyToV4@ns_NiMatrix3ApplyToV4@@YA?AT__m128@@PEAUNiMatrix3@1@PEAUV4a@1@@Z",
 "size":39
 },
 {
@@ -139130,8 +139130,8 @@
 "?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_BSDismemberUtils_lambda_fd9da5dd_operator_call@@YAXPEAVProcessBone@1@PEAVNiNode@1@I@Z":"0x14029c9c0",
 "?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_BSDismemberUtils_lambda_fd9da5dd_operator_call@@YAXPEAVProcessBone@1@PEAVNiNode@@I@Z":"0x14029c9c0",
 "?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7@@YAXPEAX0I@Z":"0x14029c9c0",
-"?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree@@YAX_KPEAUResult0@1@I@Z":"0x14029c9c0",
-"?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_std_Func_impl_Do_call_BSFlattenedBoneTree@@YAX_KPEAUResult0@1@I@Z":"0x14029c9c0",
+"?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree@@YAX_KPEAUNiNode@1@I@Z":"0x14029c9c0",
+"?BSDismemberUtils_lambda_2a0e6c0b_operator_call@ns_std_Func_impl_Do_call_BSFlattenedBoneTree@@YAX_KPEAUNiNode@1@I@Z":"0x14029c9c0",
 "?BSDismemberUtils_lambda_aae1f05c_operator_call@ns_BSDismember_CalculateBoneOriginOffset_TESRace@@YAHAEBUBoneOriginVisitor@1@AEBQEAVNiAVObject@1@@Z":"0x14029c3d0",
 "?BSDismemberUtils_lambda_aae1f05c_operator_call@ns_BSDismember_CalculateBoneOriginOffset_TESRace@@YAHAEBUBoneOriginVisitor@1@AEBQEAVNiAVObject@@@Z":"0x14029c3d0",
 "?BSDismemberUtils_lambda_aae1f05c_operator_call@ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_ForEach_lambda_aae1f05c@@YAHPEAXPEAPEAX@Z":"0x14029c3d0",
@@ -139191,8 +139191,8 @@
 "?BSFlattenedBoneTree_GetBoneIndex@ns_BGSBodyPartData_ForEachPart_lambda_fd9da5dd@@YAHPEAUBoneTree@1@PEBE@Z":"0x141ba1860",
 "?BSFlattenedBoneTree_GetBoneIndex@ns_BSDismemberUtils_lambda_fd9da5dd_operator_call@@YAHPEAVBSFlattenedBoneTree@1@PEBVBSFixedString@@@Z":"0x141ba1860",
 "?BSFlattenedBoneTree_GetBoneIndex@ns_BSDismemberUtils_lambda_fd9da5dd_operator_call@@YAHPEAVBSFlattenedBoneTree@@PEBVBSFixedString@@@Z":"0x141ba1860",
-"?BSFlattenedBoneTree_GetBoneNode_int@ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree@@YAPEAUResult0@1@_KI@Z":"0x141ba1c10",
-"?BSFlattenedBoneTree_GetBoneNode_int@ns_std_Func_impl_Do_call_BSFlattenedBoneTree@@YAPEAUResult0@1@_KI@Z":"0x141ba1c10",
+"?BSFlattenedBoneTree_GetBoneNode_int@ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree@@YAPEAUNiNode@1@_KI@Z":"0x141ba1c10",
+"?BSFlattenedBoneTree_GetBoneNode_int@ns_std_Func_impl_Do_call_BSFlattenedBoneTree@@YAPEAUNiNode@1@_KI@Z":"0x141ba1c10",
 "?BSGeometrySegmentData_FindFirstEmptyCutOffsetEntry@ns_BSDismemberUtils_lambda_58e31d7c_operator_call@@YAHPEAUTable@1@II@Z":"0x141b9dd10",
 "?BSGeometrySegmentData_IsSubSegmentCuttable@ns_BSDismemberUtils_lambda_58e31d7c_operator_call@@YA_NPEAUTable@1@II@Z":"0x141b9d950",
 "?BSGeometrySegmentData_SetValidCutOffset@ns_BSDismemberUtils_lambda_58e31d7c_operator_call@@YAXPEAUTable@1@IIHM@Z":"0x141b9db40",
@@ -219947,7 +219947,7 @@
 },
 {
 "address":"0x140620f20",
-"symbol":"?TESTopicInfo_CheckChildInfoSaid@ns_TESTopicInfo_CheckChildInfoSaid@@YA_NPEAUTESTopicInfo@1@PEAUF20Item@1@@Z",
+"symbol":"?TESTopicInfo_CheckChildInfoSaid@ns_TESTopicInfo_CheckChildInfoSaid@@YA_NPEAUTESTopicInfo@1@0@Z",
 "size":275
 },
 {

@@ -3327,7 +3327,7 @@ namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_96ea360c {
 extern "C" void BSDismember_CalculateBoneOriginOffset_BSGeometry(void* a, void* g);
 
 struct NiNode;
-struct BSGeom {
+struct BSGeometry {
 
 };
 struct NiAVObject {
@@ -3339,7 +3339,7 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual BSGeom* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 struct NiNode : public NiAVObject {
     uint8_t pad08[0x120];
@@ -3349,7 +3349,7 @@ struct NiNode : public NiAVObject {
 };
 struct Functor {
     void** apActor;
-    uint32_t operator()(BSGeom* g) const {
+    uint32_t operator()(BSGeometry* g) const {
         BSDismember_CalculateBoneOriginOffset_BSGeometry(*apActor, g);
         return 0;
     }
@@ -3360,7 +3360,7 @@ struct Functor {
 uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
     uint32_t econtrol = 0;
     if (apAVObject) {
-        BSGeom* pgeom = apAVObject->IsGeometry();
+        BSGeometry* pgeom = apAVObject->IsGeometry();
         if (pgeom) {
             econtrol = visitor(pgeom);
         } else {
@@ -3451,7 +3451,7 @@ void* std_Allocate_BSFlattenedBoneTree(size_t _Count)
 // @f4 0x14029f360  VC/xrefwrap:431
 namespace ns_std_Callable_obj_ApplyX_BSFlattenedBoneTree {
 struct Arg2;
-struct Result0;
+struct NiNode;
 struct Object;
 struct Type3_8;
 
@@ -3460,7 +3460,7 @@ struct Arg2
 	unsigned int u0;
 };
 
-struct Result0
+struct NiNode
 {
 	char pad00[0x100];
 	unsigned __int64 u100;
@@ -3478,15 +3478,15 @@ struct Type3_8
 	unsigned int u0;
 };
 
-Result0* BSFlattenedBoneTree_GetBoneNode_int(unsigned __int64, unsigned int);
-void BSDismemberUtils_lambda_2a0e6c0b_operator_call(unsigned __int64, Result0*, unsigned int);
+NiNode* BSFlattenedBoneTree_GetBoneNode_int(unsigned __int64, unsigned int);
+void BSDismemberUtils_lambda_2a0e6c0b_operator_call(unsigned __int64, NiNode*, unsigned int);
 void BSFlattenedBoneTree_ForEachChild(unsigned __int64, unsigned int, unsigned __int64);
 
 void std_Callable_obj_ApplyX_BSFlattenedBoneTree(Object* apThis, unsigned __int64 _V0, Arg2* _V1)
 {
 	unsigned int v0 = _V1->u0;
-	Result0* r0 = BSFlattenedBoneTree_GetBoneNode_int(_V0, v0);
-	Result0* v1 = r0;
+	NiNode* r0 = BSFlattenedBoneTree_GetBoneNode_int(_V0, v0);
+	NiNode* v1 = r0;
 	if (v1)
 	{
 	if (v1->u100)
@@ -4905,8 +4905,8 @@ NiColorA* NiColorA_operator_mul(NiColorA* src, NiColorA* out, float fScalar)
 // @f4 0x1402a06b0  gamebryo/corelibs/nimain/NiMatrix3.inl:283
 namespace ns_NiMatrix3_operator_mul_NiPoint3A {
 struct __declspec(align(16)) V4a { float x, y, z, w; };
-struct __declspec(align(16)) LocalM3 { V4a c0, c1, c2; };
-V4a* NiMatrix3_operator_mul(LocalM3* m, V4a* out, V4a* pt)
+struct __declspec(align(16)) NiMatrix3 { V4a c0, c1, c2; };
+V4a* NiMatrix3_operator_mul(NiMatrix3* m, V4a* out, V4a* pt)
 {
     __m128 vv = _mm_load_ps(&pt->x);
     __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
@@ -5000,18 +5000,18 @@ NiColorA NiColorA::NiColorA_operator_sub(const NiColorA& c) const
 
 // @f4 0x1402a07a0  gamebryo/corelibs/nimain/NiPoint2.inl:60
 namespace ns_NiPoint2_operator_sub {
-struct Point2 {
+struct NiPoint2 {
     float x;
     float y;
 
-    Point2() {}
-    Point2 NiPoint2_operator_sub(const Point2& other) const;
+    NiPoint2() {}
+    NiPoint2 NiPoint2_operator_sub(const NiPoint2& other) const;
 };
 
 // NiPoint2_operator_sub: the difference of two points (this minus other).  src: reasoned name (placeholder kept)
-Point2 Point2::NiPoint2_operator_sub(const Point2& pt) const
+NiPoint2 NiPoint2::NiPoint2_operator_sub(const NiPoint2& pt) const
 {
-    Point2 result = *this;
+    NiPoint2 result = *this;
     result.x -= pt.x;
     result.y -= pt.y;
     return result;
@@ -6046,8 +6046,8 @@ bool BGSBodyPart::BGSBodyPart_IsSeverablePart() const
 // @f4 0x1402a1820  gamebryo/corelibs/nimain/NiMatrix3.inl:70
 namespace ns_NiMatrix3ApplyToV4 {
 struct __declspec(align(16)) V4a { float x, y, z, w; };
-struct __declspec(align(16)) LocalM3 { V4a c0, c1, c2; };
-__m128 NiMatrix3ApplyToV4(LocalM3* arM, V4a* aV)
+struct __declspec(align(16)) NiMatrix3 { V4a c0, c1, c2; };
+__m128 NiMatrix3ApplyToV4(NiMatrix3* arM, V4a* aV)
 {
     __m128 vv = _mm_load_ps(&aV->x);
     __m128 vy = _mm_shuffle_ps(vv, vv, 0x55);
@@ -6962,7 +6962,7 @@ void Lambdadf3f751eFuncImpl::_Delete_this(bool _Deallocate)
 // @f4 0x1402a22f0  VC/functional:239
 namespace ns_std_Func_impl_Do_call_BSFlattenedBoneTree {
 struct Arg2;
-struct Result0;
+struct NiNode;
 struct Object;
 struct Type3_10;
 
@@ -6971,7 +6971,7 @@ struct Arg2
 	unsigned int u0;
 };
 
-struct Result0
+struct NiNode
 {
 	char pad00[0x100];
 	unsigned __int64 u100;
@@ -6990,15 +6990,15 @@ struct Type3_10
 	unsigned int u0;
 };
 
-Result0* BSFlattenedBoneTree_GetBoneNode_int(unsigned __int64, unsigned int);
-void BSDismemberUtils_lambda_2a0e6c0b_operator_call(unsigned __int64, Result0*, unsigned int);
+NiNode* BSFlattenedBoneTree_GetBoneNode_int(unsigned __int64, unsigned int);
+void BSDismemberUtils_lambda_2a0e6c0b_operator_call(unsigned __int64, NiNode*, unsigned int);
 void BSFlattenedBoneTree_ForEachChild(unsigned __int64, unsigned int, unsigned __int64);
 
 void std_Func_impl_Do_call_BSFlattenedBoneTree(Object* apThis, unsigned __int64 _V0, Arg2* _V1)
 {
 	unsigned int v0 = _V1->u0;
-	Result0* r0 = BSFlattenedBoneTree_GetBoneNode_int(_V0, v0);
-	Result0* v1 = r0;
+	NiNode* r0 = BSFlattenedBoneTree_GetBoneNode_int(_V0, v0);
+	NiNode* v1 = r0;
 	if (v1)
 	{
 	if (v1->u100)

@@ -78,7 +78,6 @@ void* hkbReferencePoseGenerator_ctor_hkaSkeleton(hkbReferencePoseGenerator* apAr
 // @f4 0x1418a5140  Havok/behavior/behavior/generator/referencepose/hkbReferencePoseGenerator.cpp:32
 namespace ns_hkbReferencePoseGenerator_ctor_2 {
 struct hkbReferencePoseGenerator;
-struct Object2;
 
 class hkbGeneratorSyncInfo;
 class hkaSkeleton;
@@ -93,18 +92,13 @@ struct hkbReferencePoseGenerator
     void* m_skeleton; // +0x88
 };
 
-struct Object2
-{
-    uint8_t pad0[0x88];
-    void* m_skeleton; // +0x88
-};
 
 extern unsigned char hkbGenerator_vftable[];
 extern unsigned char hkbReferencePoseGenerator_vftable[];
 void hkbGeneratorPartitionInfo_ctor(void*);
 void hkbNode_ctor(void*, void*);
 
-void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, Object2* that)
+void* hkbReferencePoseGenerator_ctor_2(hkbReferencePoseGenerator* apArg1, hkbReferencePoseGenerator* that)
 {
     hkbNode_ctor(apArg1, that);
     apArg1->m0 = hkbGenerator_vftable;

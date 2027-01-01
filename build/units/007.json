@@ -39722,7 +39722,7 @@
 },
 {
 "address":"0x1412ea410",
-"symbol":"?BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call@@YAHPEAXPEAUClosable21e@@@Z",
+"symbol":"?BGSGameScriptCombatEventHandler_lambda_17cbab7f_operator_call@@YAHPEAXPEAUBGSBaseAlias@@@Z",
 "size":28
 },
 {
@@ -40697,7 +40697,7 @@
 },
 {
 "address":"0x1412fb240",
-"symbol":"?BSScript_ErrorLogger_PostError_lambda_466dd68b@ns_BSScript_ErrorLogger_PostError_lambda_466dd68b@@YAXPEAUScriptErrorLog@1@PEBUScriptErrorContext@1@I@Z",
+"symbol":"?BSScript_ErrorLogger_PostError_lambda_466dd68b@ns_BSScript_ErrorLogger_PostError_lambda_466dd68b@@YAXPEAUErrorLogger@BSScript@1@PEBUScriptErrorContext@1@I@Z",
 "size":113
 },
 {
@@ -41890,7 +41890,7 @@
 "?BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB@ns_BGSGameScriptCombatEventHandler_lambda_3da14e36_operator_call@@YAXPEAX0I@Z":"0x140006840",
 "?BSResource_Streamer_RescheduleEntry_NiNode@ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call@@YAXPEAX0I@Z":"0x14000eea0",
 "?BSResource_Streamer_RescheduleEntry_NiNode@ns_BGSGameScriptCombatEventHandler_lambda_8673ede6_operator_call@@YAXPEAX0I@Z":"0x14000eea0",
-"?BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@ns_BSScript_ErrorLogger_PostError_lambda_466dd68b@@YAXPEAUScriptErrorLog@1@PEAUCachedErrorMessage@1@I@Z":"0x14270a8f0",
+"?BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@ns_BSScript_ErrorLogger_PostError_lambda_466dd68b@@YAXPEAUErrorLogger@BSScript@1@PEAUCachedErrorMessage@1@I@Z":"0x14270a8f0",
 "?BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@ns_BSScript_ErrorLogger_PostError_lambda_58947988@@YAXPEAX0I@Z":"0x14270a8f0",
 "?BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@ns_GameScript_CombatEventHandler_DumpEventInformationToLog@@YAX_J0H@Z":"0x14270a8f0",
 "?BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger@ns_GameScript_OutputEventRegistrationToLog@@YAXPEAUBSScriptErrorLogger@1@PEAUCachedErrorMessage@1@I@Z":"0x14270a8f0",
@@ -42806,7 +42806,7 @@
 },
 {
 "address":"0x1412ea820",
-"symbol":"?GameScript_CombatEventHandler_SaveGame@CombatEventHandler@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEAVUnknown_Arg@2@PEAX1@Z",
+"symbol":"?GameScript_CombatEventHandler_SaveGame@CombatEventHandler@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEAVIVMSaveLoadInterface@BSScript@2@PEAX1@Z",
 "size":394
 },
 {
@@ -43169,9 +43169,9 @@
 "?GameScript_LoadMap_MagicEffectApplyFilterSet@ns_GameScript_LoadMap_MagicEffectApplyRegistrationList@@YA_NAEAVFilterSetMap@1@AEBULoadObjectFunctor@1@AEBVIVMSaveLoadInterface@BSScript@1@AEBUIHandleReaderWriter@51@AEBVBSStorage@1@AEA_N@Z":"0x1412fa490",
 "?GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor@MagicEffectApplyFilterSet@ns_GameScript_AddToMapAndCall_MagicEffectApplyFilterSet@@QEAAPEAXI@Z":"0x1413014b0",
 "?GameScript_MagicEffectApplyFilterSet_scalar_deleting_dtor@MagicEffectApplyFilterSet@ns_GameScript_LoadMap_MagicEffectApplyFilterSet@@QEAAPEAXI@Z":"0x1413014b0",
-"?GameScript_SaveMap_HitRegistrationList@LocalUnknown@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEA_KPEAUUnknown_Pair@2@PEAVUnknown_Arg@2@PEAX3@Z":"0x1412fba20",
-"?GameScript_SaveMap_MagicEffectApplyRegistrationList@LocalUnknown@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEA_KPEAUUnknown_Pair@2@PEAVUnknown_Arg@2@PEAX3@Z":"0x1412fbb70",
-"?GameScript_SaveMap_RadiationDamageRegistrationList@LocalUnknown@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEA_KPEAUUnknown_Pair@2@PEAVUnknown_Arg@2@PEAX3@Z":"0x1412fbcc0",
+"?GameScript_SaveMap_HitRegistrationList@LocalUnknown@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEA_KPEAUUnknown_Pair@2@PEAVIVMSaveLoadInterface@BSScript@2@PEAX3@Z":"0x1412fba20",
+"?GameScript_SaveMap_MagicEffectApplyRegistrationList@LocalUnknown@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEA_KPEAUUnknown_Pair@2@PEAVIVMSaveLoadInterface@BSScript@2@PEAX3@Z":"0x1412fbb70",
+"?GameScript_SaveMap_RadiationDamageRegistrationList@LocalUnknown@ns_GameScript_CombatEventHandler_SaveGame@@QEAA_NPEA_KPEAUUnknown_Pair@2@PEAVIVMSaveLoadInterface@BSScript@2@PEAX3@Z":"0x1412fbcc0",
 "?GameScript_UnregisterForAllEvents_HitRegistrationList@ns_GameScript_CombatEventHandler_UnregisterForAllHitEvents@@YAXAEBV?$BSTSmartPointer@VObject@BSScript@ns_GameScript_CombatEventHandler_UnregisterForAllHitEvents@@UBSTSmartPointerIntrusiveRefCount@3@@1@_KPEAX2@Z":"0x1412fcbf0",
 "?GameScript_UnregisterForAllEvents_MagicEffectApplyRegistrationList@ns_GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents@@YAXPEAPEAXPEAX1PEAUTable@1@@Z":"0x1412fcd60",
 "?GameScript_UnregisterForAllEvents_RadiationDamageRegistrationList@ns_GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents@@YAXPEAUBSTSmartPointer_BSScript_Object@1@PEAXPEAVIObjectHandlePolicy@1@1@Z":"0x1412fced0",

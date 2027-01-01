@@ -183749,7 +183749,7 @@
 },
 {
 "address":"0x141051d70",
-"symbol":"?CombatInventoryItemGrenade_ctor@ns_CombatInventoryItemGrenade_ctor@@YAPEAUCombatInventoryItemGrenade@1@PEAU21@PEAUArg1@1@@Z",
+"symbol":"?CombatInventoryItemGrenade_ctor@ns_CombatInventoryItemGrenade_ctor@@YAPEAUCombatInventoryItemGrenade@1@PEAU21@0@Z",
 "size":87
 },
 {
@@ -183769,7 +183769,7 @@
 },
 {
 "address":"0x141051ee0",
-"symbol":"?CombatInventoryItemOneHandedBlock_ctor@ns_CombatInventoryItemOneHandedBlock_ctor@@YAPEAUCombatInventoryItemOneHandedBlock@1@PEAU21@PEAUArg1@1@@Z",
+"symbol":"?CombatInventoryItemOneHandedBlock_ctor@ns_CombatInventoryItemOneHandedBlock_ctor@@YAPEAUCombatInventoryItemOneHandedBlock@1@PEAU21@0@Z",
 "size":61
 },
 {
@@ -183779,7 +183779,7 @@
 },
 {
 "address":"0x141051f80",
-"symbol":"?CombatInventoryItemRanged_ctor@ns_CombatInventoryItemRanged_ctor@@YAPEAUCombatInventoryItemRanged@1@PEAU21@PEAUArg1@1@@Z",
+"symbol":"?CombatInventoryItemRanged_ctor@ns_CombatInventoryItemRanged_ctor@@YAPEAUCombatInventoryItemRanged@1@PEAU21@0@Z",
 "size":77
 },
 {
@@ -192165,7 +192165,7 @@
 },
 {
 "address":"0x1410693d0",
-"symbol":"?CombatInventoryItemMagic_ctor_CombatMagicCaster@ns_CombatInventoryItemMagic_ctor_CombatMagicCaster@@YAPEAUCombatInventoryItemMagic@1@PEAU21@PEAUArg1@1@@Z",
+"symbol":"?CombatInventoryItemMagic_ctor_CombatMagicCaster@ns_CombatInventoryItemMagic_ctor_CombatMagicCaster@@YAPEAUCombatInventoryItemMagic@1@PEAU21@0@Z",
 "size":79
 },
 {

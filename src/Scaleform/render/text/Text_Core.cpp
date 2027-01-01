@@ -1276,7 +1276,6 @@ void* Scaleform_Ptr_Scaleform_Render_Text_FontHandle_operator_assign_Text_Core(S
 // @f4 0x14226eb40  Scaleform/render/text/Text_Core.cpp:587
 namespace ns_Scaleform_Render_Text_ParagraphFormat_operator_assign {
 struct Scaleform_Render_Text_ParagraphFormat;
-struct Object2;
 
 struct Scaleform_Render_Text_ParagraphFormat
 {
@@ -1290,20 +1289,10 @@ struct Scaleform_Render_Text_ParagraphFormat
     unsigned short PresentMask; // +0x22
 };
 
-struct Object2
-{
-    uint8_t pad0[0x18];
-    unsigned short BlockIndent; // +0x18
-    unsigned short Indent; // +0x1a
-    unsigned short Leading; // +0x1c
-    unsigned short LeftMargin; // +0x1e
-    unsigned short RightMargin; // +0x20
-    unsigned short PresentMask; // +0x22
-};
 
-void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(Object2*, void*);
+void Scaleform_Render_Text_ParagraphFormat_CopyTabStops(Scaleform_Render_Text_ParagraphFormat*, void*);
 
-void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Object2* apArg1, Scaleform_Render_Text_ParagraphFormat* src)
+void* Scaleform_Render_Text_ParagraphFormat_operator_assign(Scaleform_Render_Text_ParagraphFormat* apArg1, Scaleform_Render_Text_ParagraphFormat* src)
 {
     apArg1->BlockIndent = src->BlockIndent;
     apArg1->Indent = src->Indent;
