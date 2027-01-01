@@ -370,7 +370,7 @@ static inline char *CleanLine(const char *apSource, char *apDest) {
 }
 extern SCRIPT_FUNCTION scriptBlocks[36];
 extern SCRIPT_FUNCTION scriptConsole[0x209];
-extern SCRIPT_FUNCTION scriptFunctions_2[0x332];
+extern SCRIPT_FUNCTION scriptFunctions[0x332];
 extern const char *expressionErrors[];
 // Output offset of the open block, or zero outside a block.
 static unsigned int ibeginEndJumpOffset;
@@ -378,7 +378,7 @@ static inline SCRIPT_FUNCTION *GetFunction(int aiCode) {
   if (aiCode >= 0x100 && aiCode <= 0x308)
     return &scriptConsole[aiCode - 0x100];
   if (aiCode >= 0x1000 && aiCode <= 0x1331)
-    return &scriptFunctions_2[aiCode - 0x1000];
+    return &scriptFunctions[aiCode - 0x1000];
   return 0;
 }
 

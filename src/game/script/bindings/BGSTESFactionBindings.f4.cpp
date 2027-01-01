@@ -49,7 +49,7 @@ public:
     char pad2d4[0x2c];
     AIProcess* pCurrentProcess;          // +0x300
 };
-extern Actor* pPlayer_2; // PlayerCharacter singleton
+extern Actor* pPlayer; // PlayerCharacter singleton
 
 template <class T> class NiPointer
 {
@@ -128,9 +128,9 @@ void mem_Faction_SendAssaultAlarm(BSScript::IVirtualMachine* apVM, unsigned int 
     NiPointer<Actor> spactor = LookupActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(apSelf, true, true));
     if (spactor)
     {
-        spactor->AttackAlarm(pPlayer_2, false);
+        spactor->AttackAlarm(pPlayer, false);
         if (!(unsigned char)spactor->bFlag30)
-            spactor->pCurrentProcess->EnterCombat(spactor, pPlayer_2, 0);
+            spactor->pCurrentProcess->EnterCombat(spactor, pPlayer, 0);
     }
     else
     {

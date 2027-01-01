@@ -715,7 +715,7 @@ void MarkIndexedFormListEntry(uint32_t auiSceneId, uint32_t auiPhaseID) {
 // @f4 0x14059f720  shared/tesforms/character/BGSScenePhase.cpp:298
 namespace ns_BGSScenePhase_CheckStartConditions {
 class BGSScenePhase;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void ConditionCheckParams_ctor_TESForm(void* self, void* a2, void* a3, void* a4);
 extern "C" void TESCondition_IsTrue_ConditionCheckParams(void* self, void* a2);
 
@@ -728,7 +728,7 @@ extern "C" void BGSScenePhase_CheckStartConditions(void* self, BGSScene* apParen
         r9 = nullptr;
     }
     uint8_t conditionParams[0x70];
-    ConditionCheckParams_ctor_TESForm(conditionParams, pPlayer_2, nullptr, r9);
+    ConditionCheckParams_ctor_TESForm(conditionParams, pPlayer, nullptr, r9);
     TESCondition_IsTrue_ConditionCheckParams(self, conditionParams);
 }
 }   // namespace ns_BGSScenePhase_CheckStartConditions

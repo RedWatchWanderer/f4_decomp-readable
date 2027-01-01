@@ -208,7 +208,7 @@ void* hknpBSMaterialProperties_operator_new_hknpBSMaterialReflection(__int64, vo
 namespace ns_init_hknpBSMaterialClass {
 // Havok type-info registration tables filled in by this helper.
 extern uint8_t hknpBSMaterialClass[];
-extern uint8_t hkReferencedObjectClass_2[];
+extern uint8_t hkReferencedObjectClass[];
 extern uint8_t hknpBSMaterialClass_Members[];
 
 void hkClass_ctor(void* dst, const char* name, void* parent, uint32_t size,
@@ -219,7 +219,7 @@ void hkClass_ctor(void* dst, const char* name, void* parent, uint32_t size,
 // src: "hknpBSMaterial" string in the executable
 void hknpBSMaterial_RegisterClass()
 {
-    hkClass_ctor(&hknpBSMaterialClass, "hknpBSMaterial", &hkReferencedObjectClass_2, 0x18,
+    hkClass_ctor(&hknpBSMaterialClass, "hknpBSMaterial", &hkReferencedObjectClass, 0x18,
                   0, 0, 0, 0, &hknpBSMaterialClass_Members, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpBSMaterialClass
@@ -227,14 +227,14 @@ void hknpBSMaterial_RegisterClass()
 // @f4 0x142b13a40  Havok/physics/custom/classes/reflections/hknpBSMaterialReflection.cpp:134
 extern unsigned char hknpBSMaterialProperties_Attributes[];
 extern unsigned char hknpBSMaterialPropertiesClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpBSMaterialPropertiesClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, void*, int, int);
 
 void init_hknpBSMaterialPropertiesClass()
 {
-    hkClass_ctor(hknpBSMaterialPropertiesClass, "hknpBSMaterialProperties", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hknpBSMaterialPropertiesClass_Members, 1, 0, hknpBSMaterialProperties_Attributes, 0, 0);
+    hkClass_ctor(hknpBSMaterialPropertiesClass, "hknpBSMaterialProperties", hkReferencedObjectClass, 32, 0, 0, 0, 0, hknpBSMaterialPropertiesClass_Members, 1, 0, hknpBSMaterialProperties_Attributes, 0, 0);
 }
 
 // @f4 0x142b13ab0  Havok/physics/custom/classes/reflections/hknpBSMaterialReflection.cpp:176

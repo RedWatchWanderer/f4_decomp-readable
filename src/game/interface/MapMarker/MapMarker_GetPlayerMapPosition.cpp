@@ -539,7 +539,7 @@ extern float NiPoint3_INFINITY_POINT3;
 extern float NiPoint3_INFINITY_POINT3_y;
 extern float NiPoint3_INFINITY_POINT3_z;
 extern NiPointer<PlayerCharacter> pPlayer;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing; // Pathing singleton instance
 extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > MapMarker_hPlayerMarkerLoc_S;
 
@@ -574,7 +574,7 @@ bool MapMarker::GetPlayerMapPosition(NiPoint3& arPlayerPos, TESWorldSpace* apWor
             TeleportPath pathToWorldSpace;
             BSPathingLocation playerLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer);
             BSPathingLocation worldSpaceLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(NiPoint3::ZERO, apWorldSpace);
-            PathingLockData playerLockData(hPlayer_2, true);
+            PathingLockData playerLockData(hPlayer, true);
 
             if (BSTSingletonSDMBase_pinstanceS_Pathing->BuildLowPath(playerLoc, worldSpaceLoc, &pathToWorldSpace, &playerLockData, static_cast<BSPathing::DOOR_LOCK_DISPOSITION>(1), true))
             {

@@ -500,7 +500,7 @@ extern "C" void IOManager_UpdateQueue(void* self);
 extern "C" void CompactingStore_BatchDeallocateOperation_dtor(void* self);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" void* pIOManager_2;
+extern "C" void* pIOManager;
 
 extern "C" void Main_OnIdle_UpdateIOManager()
 {
@@ -510,7 +510,7 @@ extern "C" void Main_OnIdle_UpdateIOManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     MemoryManager_BeginBatchDeallocateCompactable(&MemoryManager_Instance_cbuffer, op);
-    IOManager_UpdateQueue(pIOManager_2);
+    IOManager_UpdateQueue(pIOManager);
     CompactingStore_BatchDeallocateOperation_dtor(op);
 }
 }   // namespace ns_Main_OnIdle_UpdateIOManager
@@ -605,7 +605,7 @@ void ProcessLists_ProcessSyncPositionQueue(char*);
 void ProcessLists_PopIdleChatterActorList(char*);
 void ProcessLists_PopRandomDialogueActorList(char*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern char* tes_2;
+extern char* tes;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Main_OnIdle_AI(char* self)
@@ -614,7 +614,7 @@ void Main_OnIdle_AI(char* self)
     if (value1 == 0) {
         uint8_t value2 = *((self + 0x2A));
         if (value2 == 0) {
-            char* value3 = tes_2;
+            char* value3 = tes;
             char* result4 = TES_GetSkyCell(value3);
             if (result4 != 0) {
                 TESObjectCELL_CheckSkyCellActorsProcessLevel(result4);
@@ -688,8 +688,8 @@ extern "C" void* TES_GetWorldSpace(void* self);
 extern "C" void* TESWorldSpace_GetParentWorld(void* self, int a);
 
 extern "C" int Main_iSceneIsComplex;
-extern "C" void* tes_2;
-extern "C" void* pPlayer_2;
+extern "C" void* tes;
+extern "C" void* pPlayer;
 extern "C" float fLODFadeOutObjectMultComplex_uValue_str;
 extern "C" float fLODFadeOutItemMultComplex_uValue_str;
 extern "C" float fLODFadeOutActorMultComplex_uValue_str;
@@ -721,9 +721,9 @@ extern "C" void Main_OnIdle_ScaleLOD()
         BSFadeNode_fLODFadeOutActorMult = fLODFadeOutActorMultComplex_uValue_str;
         return;
     }
-    void* p = TES_GetWorldSpace(tes_2);
+    void* p = TES_GetWorldSpace(tes);
     if (p != nullptr) {
-        void* q = TES_GetWorldSpace(tes_2);
+        void* q = TES_GetWorldSpace(tes);
         void* r = TESWorldSpace_GetParentWorld(q, TESWorldSpace_PARENT_USE_FLAG::PU_LOD);
         if (r != nullptr) {
             BSFadeNode_fLODFadeOutObjectMult = fLODFadeOutObjectMultCity_uValue_str;
@@ -732,7 +732,7 @@ extern "C" void Main_OnIdle_ScaleLOD()
             return;
         }
     }
-    void* g = pPlayer_2;
+    void* g = pPlayer;
     if (g != nullptr) {
         Cls* obj = static_cast<Cls*>(g);
         void* c = obj->unk_b8;
@@ -844,7 +844,7 @@ void Main_OnIdle_PollControls()
 // @f4 0x140d39db0  game/misc/Main.cpp:4810
 namespace ns_Main_OnIdle_UpdateAudio {
 extern float fAudioRumblePowerAttackAdj_uValue_str;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void BGSAudioMonitors_Update(float);
 void TESAudio_DoUpdates();
@@ -855,8 +855,8 @@ void Main_OnIdle_UpdateAudio()
 {
     BSMusicManager_Update();
     TESAudio_DoUpdates();
-    if (pPlayer_2 != 0) {
-        if (Actor_IsPowerAttacking(pPlayer_2) != 0) {
+    if (pPlayer != 0) {
+        if (Actor_IsPowerAttacking(pPlayer) != 0) {
             BGSAudioMonitors_Update(fAudioRumblePowerAttackAdj_uValue_str);
             return;
         }
@@ -868,7 +868,7 @@ void Main_OnIdle_UpdateAudio()
 // @f4 0x140d39e00  game/misc/Main.cpp:4921
 namespace ns_Main_OnIdle_UpdateProcessLists {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern void* pPlayer_2;
+extern void* pPlayer;
 void ProcessLists_UpdateProcessLists(void* p);
 void PlayerCharacter_UpdateAutoAimActor(void* p, float f, int z);
 
@@ -886,7 +886,7 @@ void Main::Main_OnIdle_UpdateProcessLists() {
         return;
     }
     if (bInMenuMode || bFreezeTime) {
-        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, 0);
+        PlayerCharacter_UpdateAutoAimActor(pPlayer, 0.0f, 0);
     }
 }
 }   // namespace ns_Main_OnIdle_UpdateProcessLists
@@ -997,8 +997,8 @@ namespace ns_Main_OnIdle_UpdateCurrentGridCell {
 class Main;
 extern "C" uint8_t UpdateCurrentGridCell_PlayerOnFlyingMount(void* self);
 extern "C" void TES_UpdateCurrentGridCell(void* a, void* b, uint8_t c, uint32_t d);
-extern "C" void* pPlayer_2;
-extern "C" void* tes_2;
+extern "C" void* pPlayer;
+extern "C" void* tes;
 
 extern "C" void Main_OnIdle_UpdateCurrentGridCell(Main* self)
 {
@@ -1012,8 +1012,8 @@ extern "C" void Main_OnIdle_UpdateCurrentGridCell(Main* self)
     if (UpdateCurrentGridCell_PlayerOnFlyingMount(self) != 0) {
         return;
     }
-    void* rdx = reinterpret_cast<uint8_t*>(pPlayer_2) + 0xD0;
-    void* rcx = tes_2;
+    void* rdx = reinterpret_cast<uint8_t*>(pPlayer) + 0xD0;
+    void* rcx = tes;
     TES_UpdateCurrentGridCell(rcx, rdx, 1, 0);
 }
 }   // namespace ns_Main_OnIdle_UpdateCurrentGridCell
@@ -1118,7 +1118,7 @@ extern bool TESImageSpaceModifier_bEnable;
 extern void* BSShaderManager_spCamera;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern ImageSpaceHolder* Main_spWorldRoot;
-extern ImageSpaceModifierList* tes_2;
+extern ImageSpaceModifierList* tes;
 
 extern "C" void BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor(void* apNode);
 extern "C" void ImageSpaceManager_FinishApplyModifiers(void* apManager);
@@ -1150,7 +1150,7 @@ void Main::OnIdle_UpdateImageSpace(bool abAdvanceTime)
     ImageSpaceModifierInstanceForm::UpdateCrossFade();
     ImageSpaceManager_pInstance->ResetToBaseData();
 
-    Node* pIter = &tes_2->lInstances;
+    Node* pIter = &tes->lInstances;
     while (pIter) {
         ImageSpaceModifierInstance* pimagespacemodinstance = pIter->m_item;
         if (pimagespacemodinstance) {
@@ -1427,8 +1427,8 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern int TESAudio_RegionSoundUpdateDisabler_iDisablerCount;
 extern char Main_bGameDataLoaded;
-extern uint8_t * tes_2;
-extern uint8_t * pPlayer_2;
+extern uint8_t * tes;
+extern uint8_t * pPlayer;
 extern char MainMenu_AddonsMenuOpen;
 
 uint8_t BSSystemUtility_Update(uint8_t *);
@@ -1447,10 +1447,10 @@ void Main::StartOfFrameUpdate()
 
     if (Main_bGameDataLoaded != '\0') {
         struct { float f0; float f1; float f2; } point;
-        this_00 = *(uint8_t **)(pPlayer_2 + 0xb8);
-        point.f0 = *(float *)(pPlayer_2 + 0xd0);
-        point.f1 = *(float *)(pPlayer_2 + 0xd4);
-        point.f2 = *(float *)(pPlayer_2 + 0xd8);
+        this_00 = *(uint8_t **)(pPlayer + 0xb8);
+        point.f0 = *(float *)(pPlayer + 0xd0);
+        point.f1 = *(float *)(pPlayer + 0xd4);
+        point.f2 = *(float *)(pPlayer + 0xd8);
         if ((this_00 != (uint8_t *)0x0) && (((uint8_t)this_00[0x40] & 1) == 0)) {
             v2 = ((TESObjectCELL *)(this_00))->IsPointInCellExterior(*(NiPoint3 const *)(&point.f0));
             if (!v2) {
@@ -1461,20 +1461,20 @@ void Main::StartOfFrameUpdate()
                 }
                 this_01 = ((uint8_t *)(((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetCellFromWorldCoord(point.f0, point.f1, (TESWorldSpace *)(v5), false)));
                 if ((this_01 == (uint8_t *)0x0) || (((uint8_t)(this_01[0x44] - 4) & 0xfb) != 0)) {
-                    ((TES *)(tes_2))->UpdateCurrentGridCell(*(NiPoint3 const *)((uint8_t *)&point.f0), false, (TESObjectCELL *)((uint8_t *)0x0));
+                    ((TES *)(tes))->UpdateCurrentGridCell(*(NiPoint3 const *)((uint8_t *)&point.f0), false, (TESObjectCELL *)((uint8_t *)0x0));
                     if (((uint8_t)this_00[0x40] & 1) == 0) {
                         v4 = *(uint8_t **)(this_00 + 200);
                     }
                     this_01 = ((uint8_t *)(((TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetCellFromWorldCoord(point.f0, point.f1, (TESWorldSpace *)(v4), true)));
                 }
                 _InterlockedIncrement((long *)&TESAudio_RegionSoundUpdateDisabler_iDisablerCount);
-                ((TESObjectCELL *)(this_01))->AddReference((TESObjectREFR *)(pPlayer_2), false);
+                ((TESObjectCELL *)(this_01))->AddReference((TESObjectREFR *)(pPlayer), false);
                 _InterlockedDecrement((long *)&TESAudio_RegionSoundUpdateDisabler_iDisablerCount);
             }
         }
-        ((TES *)(tes_2))->HandleQueuedLoadedAreaShift();
-        if ((tes_2[0xc5] != (uint8_t)0x0) || (tes_2[0xc6] != (uint8_t)0x0)) {
-            ((TES *)(tes_2))->HideLoadingMenu((BGSLocation *)((uint8_t *)0x0), false, -1.0f, false);
+        ((TES *)(tes))->HandleQueuedLoadedAreaShift();
+        if ((tes[0xc5] != (uint8_t)0x0) || (tes[0xc6] != (uint8_t)0x0)) {
+            ((TES *)(tes))->HideLoadingMenu((BGSLocation *)((uint8_t *)0x0), false, -1.0f, false);
         }
     }
     v3 = ((uint8_t *)&(BSSystemUtility::QInstance()));
@@ -1753,7 +1753,7 @@ struct SystemD;
 struct SystemE;
 
 extern SystemA* BGSTerrainManager_pActiveManager;
-extern SystemC* tes_2;
+extern SystemC* tes;
 extern SystemD* BSTSingletonSDMBase_pinstanceS_Projectile;
 extern SystemE* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
@@ -1779,14 +1779,14 @@ void Main_CleanUpWorld()
     if (BGSTerrainManager_pActiveManager)
         BGSTerrainManager_UnloadAll(BGSTerrainManager_pActiveManager, true, true);
     Sky_ResetWeather(Sky_GetInstance());
-    TES_UnloadAddonNodes(tes_2);
-    TES_UnloadDefaultModels(tes_2);
-    TES_UnPreloadForms(tes_2);
+    TES_UnloadAddonNodes(tes);
+    TES_UnloadDefaultModels(tes);
+    TES_UnPreloadForms(tes);
     TESQuest_DestroyAliasTestCharacter();
     TESQuest_ClearUnneededChildData();
     Main_ResetTextureUpdate();
-    if (tes_2)
-        TES_PurgeBufferedCells(tes_2);
+    if (tes)
+        TES_PurgeBufferedCells(tes);
     Projectile_Manager_ForceCleanup(BSTSingletonSDMBase_pinstanceS_Projectile);
     BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData);
     BSPrecomputedVisibility_MultiCellVisibilityData_Update(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, 0);
@@ -2043,7 +2043,7 @@ struct PlayerCharacter
     char positionPlayerEventSource[0x58];   // 0x578: BSTEventSource<PositionPlayerEvent>
     char pickRefUpdateEventSource[0x58];    // 0x5d0: BSTEventSource<PickRefUpdateEvent>
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern void* appMain;   // appMain
 
@@ -2052,7 +2052,7 @@ struct TES
     char pad_0000[8];
     BSTEventSinkBase positionPlayerEventSink;   // 8: BSTEventSink<PositionPlayerEvent>
 };
-extern TES* tes_2;
+extern TES* tes;
 
 struct MainRoot
 {
@@ -2162,28 +2162,28 @@ void Main_PostInitTES()
     float unusedFloat = 0.0f;
     MemContextScope scope(0x66);
 
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_movementAvoidBoxManagerEventAdapter);
-    DeferredDeleter_RegisterForPositionPlayer(pPlayer_2 ? &pPlayer_2->positionPlayerEventSource : 0);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, appMain);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource,
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_movementAvoidBoxManagerEventAdapter);
+    DeferredDeleter_RegisterForPositionPlayer(pPlayer ? &pPlayer->positionPlayerEventSource : 0);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, appMain);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource,
                   BSTSingletonSDMBase_pinstanceS_MenuTopicManager ? &BSTSingletonSDMBase_pinstanceS_MenuTopicManager->positionPlayerEventSink : 0);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource,
-                  tes_2 ? &tes_2->positionPlayerEventSink : 0);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_pathManagerPositionPlayerEventAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource,
+                  tes ? &tes->positionPlayerEventSink : 0);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_pathManagerPositionPlayerEventAdapter);
     TESObjectREFR_Events_RegisterForSleepStartEvent(MainSinks_pathManagerPositionPlayerEventAdapter_at_8);
     TESObjectREFR_Events_RegisterForSleepStopEvent(MainSinks_pathManagerPositionPlayerEventAdapter_at_10);
     TESObjectREFR_Events_RegisterForWaitStartEvent(MainSinks_pathManagerPositionPlayerEventAdapter_at_18);
     TESObjectREFR_Events_RegisterForWaitStopEvent(MainSinks_pathManagerPositionPlayerEventAdapter_at_20);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_characterCollisionPlayerEventAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_characterCollisionPlayerEventAdapter);
     TESObjectREFR_Events_RegisterForSleepStartEvent(MainSinks_sleepWaitMovementAdapter);
     TESObjectREFR_Events_RegisterForSleepStopEvent(MainSinks_sleepWaitMovementAdapter_at_8);
     TESObjectREFR_Events_RegisterForWaitStartEvent(MainSinks_sleepWaitMovementAdapter_at_10);
     TESObjectREFR_Events_RegisterForWaitStopEvent(MainSinks_sleepWaitMovementAdapter_at_18);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, MainSinks_sleepWaitMovementAdapter_at_20);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource,
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, MainSinks_sleepWaitMovementAdapter_at_20);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource,
                   BSTSingletonSDMBase_pinstanceS_GameVM ? &BSTSingletonSDMBase_pinstanceS_GameVM->positionPlayerEventSink : 0);
-    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer_2->positionPlayerEventSource, BSTSingletonSDMBase_pinstanceS_ProcessLists);
-    BSTEventSource_PickRefUpdateEvent_RegisterSink(&pPlayer_2->pickRefUpdateEventSource,
+    BSTEventSource_PositionPlayerEvent_RegisterSink(&pPlayer->positionPlayerEventSource, BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    BSTEventSource_PickRefUpdateEvent_RegisterSink(&pPlayer->pickRefUpdateEventSource,
                   BSTSingletonSDMBase_pinstanceS_MultiActivateManager ? &BSTSingletonSDMBase_pinstanceS_MultiActivateManager->pickRefUpdateEventSink : 0);
     TESObjectREFR_Events_RegisterForOpenCloseEvent(MainSinks_doorObstacleAdapter);
 
@@ -3011,12 +3011,12 @@ struct Object
 	unsigned char u0;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char PlayerCharacter_HandlePositionPlayerRequest(unsigned __int64);
 
 void PositionPlayerJob_JobFn(Object* apData)
 {
-	unsigned char handlePositionPlayerRequest = PlayerCharacter_HandlePositionPlayerRequest(pPlayer_2);
+	unsigned char handlePositionPlayerRequest = PlayerCharacter_HandlePositionPlayerRequest(pPlayer);
 	unsigned __int64 v0 = handlePositionPlayerRequest;
 	apData->u0 = (unsigned char)v0;
 }

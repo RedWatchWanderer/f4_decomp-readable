@@ -2636,7 +2636,7 @@ void* BGSPackageDataTypeCheckFloat::BGSPackageDataTypeCheck_GetDefaultTypeName_B
 // @f4 0x140011b90  shared/ai/IPackageData.h:148
 namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_GetDefaultTypeName {
 // Shared type-check object for AI target reference package data.
-extern uint8_t kPackageDataRef2TypeName_2[];
+extern uint8_t kPackageDataRef2TypeName[];
 
 // src: RTTI (BGSPackageDataTypeCheck<IAITarget,BGSPackageDataRef>, virtual function slot 2)
 struct BGSPackageDataTypeCheckTargetRef {
@@ -2646,7 +2646,7 @@ struct BGSPackageDataTypeCheckTargetRef {
 // Returns the shared type-check object.
 void* BGSPackageDataTypeCheckTargetRef::BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_GetDefaultTypeName()
 {
-    return kPackageDataRef2TypeName_2;
+    return kPackageDataRef2TypeName;
 }
 }   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_GetDefaultTypeName
 
@@ -3194,7 +3194,7 @@ void* BGSProcessContext::QExecState() {
 
 // @f4 0x140012020  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes {
-extern "C" void* kProcedureHeadtrackParamTypes_2[];
+extern "C" void* kProcedureHeadtrackParamTypes[];
 
 class TableAccess
 {
@@ -3204,7 +3204,7 @@ public:
 
 void* TableAccess::BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes(uint32_t iparamIndex)
 {
-    return kProcedureHeadtrackParamTypes_2[(uint64_t)iparamIndex * 3];
+    return kProcedureHeadtrackParamTypes[(uint64_t)iparamIndex * 3];
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureHeadtrackParamTypes
 
@@ -3477,12 +3477,12 @@ void* BGSPackageDataBasicTemplate_QTypeS_float()
 // @f4 0x140012300  shared/ai/BGSNamedPackageData.h:554
 namespace ns_BGSPackageDataPointerTemplate_QTypeS_IAITarget {
 // Global object whose address this accessor hands out.
-extern uint8_t kPackageDataRef2TypeName_2[];
+extern uint8_t kPackageDataRef2TypeName[];
 
 // Returns the address of the global object.
 void* BGSPackageDataPointerTemplate_QTypeS_IAITarget()
 {
-    return kPackageDataRef2TypeName_2;
+    return kPackageDataRef2TypeName;
 }
 }   // namespace ns_BGSPackageDataPointerTemplate_QTypeS_IAITarget
 

@@ -2012,7 +2012,7 @@ struct F02A0Visitor {
     bool bContinued;            // 98
 };
 
-extern TESObjectREFR* pPlayer_2;  // the player
+extern TESObjectREFR* pPlayer;  // the player
 
 bool TESCondition_IsTrue_ConditionCheckParams(void* filter, TESObjectREFR** ref);                                       // whether the filter accepts
 bool TESQuest_CanRefBeAlias_TESObjectREFR(TESObjectREFR* ref, bool option1, bool option2, bool option3, bool option4);  // whether the ref qualifies
@@ -2038,7 +2038,7 @@ uint32_t CheckRefAgainstConditionsFunc_operator_call_TESQuest(F02A0Visitor* visi
             visitor->pTimeOutRef = NULL;
             visitor->bContinued = true;
         }
-    } else if (apRef && apRef != pPlayer_2 && !F02A0Bit(apRef->iFormFlags, 5)) {
+    } else if (apRef && apRef != pPlayer && !F02A0Bit(apRef->iFormFlags, 5)) {
         visitor->ParamData_pActionRef = apRef;
         if (!visitor->pConditions || TESCondition_IsTrue_ConditionCheckParams(visitor->pConditions, &visitor->ParamData_pActionRef)) {
             if (TESQuest_CanRefBeAlias_TESObjectREFR(apRef, visitor->bAllowDead, visitor->bAllowDisabled, visitor->bAllowReserved, visitor->bAllowDestroyed)) {
@@ -2286,7 +2286,7 @@ struct Object4
     void* pEditorLoc; // +0x18
 };
 
-extern void* tes_2;
+extern void* tes;
 unsigned short TES_GetDeadCount(void*, void*);
 unsigned char BGSLocation_IsRefDisabled(int);
 unsigned char TESQuest_IsFormReserved(int);
@@ -2304,7 +2304,7 @@ int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActor
     }
     if (aData->pNPC == value)
     {
-        if ((((uint8_t)(apThis->pAlias->uiFlags >> 4) & 1)) != 0 || (TES_GetDeadCount(tes_2, aData->pNPC)) == 0)
+        if ((((uint8_t)(apThis->pAlias->uiFlags >> 4) & 1)) != 0 || (TES_GetDeadCount(tes, aData->pNPC)) == 0)
         {
             if ((((uint8_t)(apThis->pAlias->uiFlags >> 7) & 1)) != 0 || BGSLocation_IsRefDisabled(aData->iRefID) == 0)
             {
@@ -2487,7 +2487,7 @@ public:
     unsigned short GetDeadCount(TESActorBase* apActorBase);
 };
 
-extern TES* tes_2;   // the world
+extern TES* tes;   // the world
 
 // src: PC_PDB_2019 (Script)
 class Script
@@ -2557,7 +2557,7 @@ namespace
 BSContainer::ForEachResult FindUnloadedUniqueNPCRefsForAliasVisitor::operator()(const UniqueNPCData& aData)
 {
     if (aData.pNPC
-        && (pAlias->GetFlag(BGSRefAlias::ALLOW_DEAD) || !tes_2->GetDeadCount(aData.pNPC))
+        && (pAlias->GetFlag(BGSRefAlias::ALLOW_DEAD) || !tes->GetDeadCount(aData.pNPC))
         && (pAlias->GetFlag(BGSRefAlias::ALLOW_DISABLED) || !BGSLocation::IsRefDisabled(aData.iRefID))
         && (pAlias->GetFlag(BGSRefAlias::ALLOW_RESERVED) || !TESQuest::IsFormReserved(aData.iRefID)))
     {
@@ -2741,7 +2741,7 @@ struct BSPointerHandleSmartPointer { TESObjectREFR* m_pObject; };
 extern void* BGSRefAlias_Type;
 extern void* BGSRefAlias_CollType;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 void* BGSRefAlias_QDisplayName(BGSBaseAlias* alias);
 bool ResolveHandle(const uint32_t* handle, BSPointerHandleSmartPointer& out);
@@ -2777,7 +2777,7 @@ int TextDataClearFunc::operator()(BGSBaseAlias* apAlias)
 
     uint32_t handle = BSUntypedPointerHandle_21_5_hNull;
     if (aliasID == 0xfffffffeu) {
-        handle = hPlayer_2;
+        handle = hPlayer;
     } else {
         uint32_t index = quest->GetAliasIndex(aliasID);
         if (index != 0xffffffffu) {
@@ -6095,12 +6095,12 @@ public:
 };
 
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
-extern "C" uint32_t hPlayer_2;
+extern "C" uint32_t hPlayer;
 
 extern "C" uint32_t* TESQuest_DoGetAliasedRef(const TESQuest* self, uint32_t* out, uint32_t auiAliasID) {
     *out = BSUntypedPointerHandle_21_5_hNull;
     if (auiAliasID == 0xFFFFFFFEu) {
-        *out = hPlayer_2;
+        *out = hPlayer;
         return out;
     }
     uint32_t idx = self->GetAliasIndex(auiAliasID);
@@ -6114,14 +6114,14 @@ extern "C" uint32_t* TESQuest_DoGetAliasedRef(const TESQuest* self, uint32_t* ou
 }   // namespace ns_TESQuest_DoGetAliasedRef
 
 // @f4 0x1405f39c0  shared/tesforms/character/TESQuest.cpp:909
-extern void* pIOManager_2;
+extern void* pIOManager;
 void QueuedPromoteReferencesTask_Finish(void*);
 void IOManager_AddPostProcessTask(void*, void*);
 
 void QueuedPromoteQuestTask_Finish(void* apArg1)
 {
     QueuedPromoteReferencesTask_Finish(apArg1);
-    IOManager_AddPostProcessTask(pIOManager_2, apArg1);
+    IOManager_AddPostProcessTask(pIOManager, apArg1);
 }
 
 // @f4 0x1405f3af0  bscore/BSTScatterTable.h:301

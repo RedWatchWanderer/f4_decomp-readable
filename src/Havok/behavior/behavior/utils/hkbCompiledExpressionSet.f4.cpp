@@ -5,7 +5,7 @@
 
 // @f4 0x141a64f10  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:854
 namespace ns_hkbCompiledExpressionSet_getNextToken {
-extern const char *OPERATORS_2, *NUMBERS_2;
+extern const char *OPERATORS, *NUMBERS;
 extern hkError *hkSingleton_hkError_s_instance;
 extern unsigned __int64 hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void *, unsigned __int64,
                                       unsigned __int64);
@@ -51,12 +51,12 @@ bool hkbCompiledExpressionSet::getNextToken(
   } else if (firstCharacterOfToken[0] == ')') {
     token.m_type = CLOSE_PAREN;
     ++currIndex;
-  } else if (hkString::strStr(OPERATORS_2, firstCharacterOfToken))
+  } else if (hkString::strStr(OPERATORS, firstCharacterOfToken))
     return getNextOperatorToken(expression, token, currIndex, previousToken);
   else if (firstCharacterOfToken[0] == ',') {
     token.m_type = COMMA;
     ++currIndex;
-  } else if (hkString::strStr(NUMBERS_2, firstCharacterOfToken))
+  } else if (hkString::strStr(NUMBERS, firstCharacterOfToken))
     return getNextNumberToken(expression, token, currIndex);
   else if (!getNextFunctionOperatorToken(expression, token, currIndex)) {
     int scanned = 1, length = scanned;
@@ -99,8 +99,8 @@ bool hkbCompiledExpressionSet::getNextToken(
 
 // @f4 0x141a655a0  Havok/behavior/behavior/utils/hkbCompiledExpressionSet.cpp:1142
 namespace ns_hkbCompiledExpressionSet_getNextNumberToken {
-extern const char *NUMBERS_2;
-extern const char *OPERATORS_2;
+extern const char *NUMBERS;
+extern const char *OPERATORS;
 extern hkContainerHeapAllocator::Allocator hkContainerTempAllocator_s_alloc;
 inline hkMemoryAllocator &getTempAllocator() { return hkContainerTempAllocator_s_alloc; }
 
@@ -142,13 +142,13 @@ bool hkbCompiledExpressionSet::getNextNumberToken(const hkStringBuf &expression,
   nextCharacter[0] = expression[currIndex + numChars];
   nextCharacter[1] = 0;
   while (currIndex + numChars <= expression.getLength() - 1) {
-    if (!hkString::strStr(NUMBERS_2, nextCharacter)) {
+    if (!hkString::strStr(NUMBERS, nextCharacter)) {
       break;
     }
     numChars++;
     nextCharacter[0] = expression[currIndex + numChars];
   }
-  if (nextCharacter[0] == 32 || nextCharacter[0] == 40 || nextCharacter[0] == 41 || nextCharacter[0] == 44 || hkString::strStr(OPERATORS_2, nextCharacter)) {
+  if (nextCharacter[0] == 32 || nextCharacter[0] == 40 || nextCharacter[0] == 41 || nextCharacter[0] == 44 || hkString::strStr(OPERATORS, nextCharacter)) {
     NumberBuf tokenStr(expression.cString() + currIndex, numChars);
     token.m_type = TOKEN_TYPE_NUMBER;
     token.m_data = hkString::atof(tokenStr.cString());

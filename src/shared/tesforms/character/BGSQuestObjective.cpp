@@ -457,7 +457,7 @@ LocalBSTEventSource* GetEventSource();
 void BSTEventSource_ObjectiveState_Event_Notify(LocalBSTEventSource* source, const StateChangeEvent* event);
 void TESQuest_OnObjectiveDisplayed(TESQuest* target);
 void PlayerCharacter_UpdateInstancedQuestObjective(void* manager, BGSQuestObjective* owner, uint32_t id);
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 class BGSQuestObjective
 {
@@ -508,7 +508,7 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t aeNewState)
         StateChangeEvent event = { cState, static_cast<int32_t>(aeNewState), this };
         BSTEventSource_ObjectiveState_Event_Notify(GetEventSource(), &event);
         cState = static_cast<int8_t>(aeNewState);
-        PlayerCharacter_UpdateInstancedQuestObjective(pPlayer_2, this, powner->GetID());
+        PlayerCharacter_UpdateInstancedQuestObjective(pPlayer, this, powner->GetID());
     }
 }
 }   // namespace ns_BGSQuestObjective_SetState
@@ -690,7 +690,7 @@ public:
   void UpdateInstancedQuestObjective(BGSQuestObjective *apObj,
                                      unsigned int auiInstanceID) throw();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 enum QUEST_OBJECTIVE_STATE {
   QOS_DORMANT = 0,
@@ -738,7 +738,7 @@ void BGSQuestObjective::SetORedObjectiveStates(QUEST_OBJECTIVE_STATE aeNewState)
     if (pObjective && pObjective != this &&
         pObjective->IsStateDisplayed() == bDisplayed) {
       pObjective->cState = (char)aeNewState;
-      pPlayer_2->UpdateInstancedQuestObjective(
+      pPlayer->UpdateInstancedQuestObjective(
           pObjective, pObjective->pOwnerQuest->uiCurrentInstanceID);
     }
   }

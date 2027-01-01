@@ -334,12 +334,12 @@ struct TES
     ListEntry** pExteriorBuffer;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer(Pathing* unused, void* arRetNavMeshes)
 {
     EntryFunctor functor = { arRetNavMeshes };
-    TES* manager = tes_2;
+    TES* manager = tes;
     if (manager->pInteriorCell)
     {
         if (ResolvedEntry* resolved = TESObjectCELL_GetNavMeshArray(manager->pInteriorCell))
@@ -349,7 +349,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer(Pathing* unused, voi
     uint32_t count = manager->TES_GetExteriorBufferSize();
     for (uint32_t i = 0; i < count; ++i)
     {
-        ListEntry* entry = tes_2->pExteriorBuffer[i];
+        ListEntry* entry = tes->pExteriorBuffer[i];
         if (entry)
         {
             if (ResolvedEntry* resolved = TESObjectCELL_GetNavMeshArray(entry))
@@ -406,12 +406,12 @@ struct TES
     ListEntry** pExteriorBuffer;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo(Pathing* unused, void* arRetNavMeshes)
 {
     EntryFunctor functor = { arRetNavMeshes };
-    TES* manager = tes_2;
+    TES* manager = tes;
     if (manager->pInteriorCell)
     {
         if (ResolvedEntry* resolved = TESObjectCELL_GetNavMeshArray(manager->pInteriorCell))
@@ -421,7 +421,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo(Pathing* unused, void*
     uint32_t count = manager->TES_GetExteriorBufferSize();
     for (uint32_t i = 0; i < count; ++i)
     {
-        ListEntry* entry = tes_2->pExteriorBuffer[i];
+        ListEntry* entry = tes->pExteriorBuffer[i];
         if (entry)
         {
             if (ResolvedEntry* resolved = TESObjectCELL_GetNavMeshArray(entry))
@@ -449,13 +449,13 @@ struct TES {
     uint32_t TES_GetExteriorBufferSize();
 };
 
-extern TES* tes_2;
+extern TES* tes;
 Handler* TESObjectCELL_GetNavMeshArray(Context*);
 void NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(Handler*, const UpdateData&);
 
 bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* target)
 {
-    TES* controller = tes_2;
+    TES* controller = tes;
     UpdateData update = { target };
     if (Context* context = controller->pInteriorCell) {
         if (Handler* handler = TESObjectCELL_GetNavMeshArray(context))
@@ -466,7 +466,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* target)
             size_t remaining = count;
             size_t offset = 0;
             do {
-                const char* entries = reinterpret_cast<const char*>(tes_2->pExteriorBuffer);
+                const char* entries = reinterpret_cast<const char*>(tes->pExteriorBuffer);
                 Context* context = *reinterpret_cast<Context* const*>(entries + offset);
                 if (context) {
                     if (Handler* handler = TESObjectCELL_GetNavMeshArray(context))
@@ -582,7 +582,7 @@ public:
     TESObjectCELL** pExteriorBuffer;
 };
 
-extern TES* tes_2;                 // the TES singleton
+extern TES* tes;                 // the TES singleton
 uint32_t TES_GetExteriorBufferSize(TES* pTES);         // TES::GetInteriorBufferSize
 
 class Pathing {
@@ -594,15 +594,15 @@ public:
 bool Pathing::GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh> >& arRetNavMeshes)
 {
     FetchNavmeshPtrIntoScrapMap functor = { arRetNavMeshes };
-    TESObjectCELL* pInterior = tes_2->pInteriorCell;
+    TESObjectCELL* pInterior = tes->pInteriorCell;
     if (pInterior) {
         NavMeshArray* pNavMeshes = pInterior->GetNavMeshArray();
         if (pNavMeshes)
             pNavMeshes->ForEachNonDeleted(functor);
     } else {
-        uint32_t uiCount = TES_GetExteriorBufferSize(tes_2);
+        uint32_t uiCount = TES_GetExteriorBufferSize(tes);
         for (uint32_t i = 0; i < uiCount; ++i) {
-            TESObjectCELL* pCell = tes_2->pExteriorBuffer[i];
+            TESObjectCELL* pCell = tes->pExteriorBuffer[i];
             if (pCell) {
                 NavMeshArray* pNavMeshes = pCell->GetNavMeshArray();
                 if (pNavMeshes)
@@ -896,7 +896,7 @@ struct Arg1
 	unsigned int u14;
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 unsigned __int64 PathingCell_GetInteriorCell(Arg1*);
 unsigned __int64 TES_GetNavMeshInfoMap(unsigned __int64);
 void NavMeshInfoMap_FindNavMeshInfoForCell(unsigned __int64, unsigned __int64);
@@ -910,14 +910,14 @@ void Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell(void*, Arg1* aCell
 	{
 	unsigned __int64 interiorCell2 = PathingCell_GetInteriorCell(aCell);
 	unsigned __int64 v0 = interiorCell2;
-	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes_2);
+	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes);
 	NavMeshInfoMap_FindNavMeshInfoForCell(navMeshInfoMap, v0);
 	return;
 	}
 	unsigned int u142 = aCell->u14;
 	unsigned __int64 worldSpace = PathingCell_GetWorldSpace(aCell);
 	unsigned __int64 v2 = worldSpace;
-	unsigned __int64 navMeshInfoMap2 = TES_GetNavMeshInfoMap(tes_2);
+	unsigned __int64 navMeshInfoMap2 = TES_GetNavMeshInfoMap(tes);
 	NavMeshInfoMap_FindNavMeshInfoForCellKey(navMeshInfoMap2, v2, u142);
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell
@@ -925,26 +925,26 @@ void Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell(void*, Arg1* aCell
 // @f4 0x1407689d0  shared/pathfinding/pathing/Pathfind.cpp:892
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL {
 class TESObjectCELL;
-extern void* tes_2;
+extern void* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 void NavMeshInfoMap_FindNavMeshInfoForCell(void*, void*);
 
 void Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL(void*, TESObjectCELL* apCell)
 {
-    NavMeshInfoMap_FindNavMeshInfoForCell(TES_GetNavMeshInfoMap(tes_2), apCell);
+    NavMeshInfoMap_FindNavMeshInfoForCell(TES_GetNavMeshInfoMap(tes), apCell);
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL
 
 // @f4 0x140768a00  shared/pathfinding/pathing/Pathfind.cpp:917
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_int {
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 unsigned __int64 TES_GetNavMeshInfoMap(unsigned __int64);
 void NavMeshInfoMap_FindNavMeshInfoForCellKey(unsigned __int64, unsigned __int64, unsigned int);
 
 void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 apWorldSpace, int aiCellKey)
 {
-	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes_2);
+	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes);
 	NavMeshInfoMap_FindNavMeshInfoForCellKey(navMeshInfoMap, apWorldSpace, (unsigned int)aiCellKey);
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_int
@@ -952,7 +952,7 @@ void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 apWo
 // @f4 0x140768a40  shared/pathfinding/pathing/Pathfind.cpp:904
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3 {
 class TESWorldSpace;
-extern void* tes_2;
+extern void* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 uint32_t TESWorldSpace_GetKeyForWorldCoord(void*);
@@ -960,7 +960,7 @@ void NavMeshInfoMap_FindNavMeshInfoForCellKey(void*, void*, uint32_t);
 
 void Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3(void*, TESWorldSpace* apWorldSpace, void* aLocation)
 {
-    NavMeshInfoMap_FindNavMeshInfoForCellKey(TES_GetNavMeshInfoMap(tes_2), apWorldSpace, TESWorldSpace_GetKeyForWorldCoord(aLocation));
+    NavMeshInfoMap_FindNavMeshInfoForCellKey(TES_GetNavMeshInfoMap(tes), apWorldSpace, TESWorldSpace_GetKeyForWorldCoord(aLocation));
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3
 
@@ -972,7 +972,7 @@ extern "C" uint32_t TESWorldSpace_GetKeyForWorldCoord(void* self);
 extern "C" void* TES_GetNavMeshInfoMap(void* self);
 extern "C" void NavMeshInfoMap_FindNavMeshInfoForCellKey(void* a, void* b, uint32_t c);
 extern "C" void NavMeshInfoMap_FindNavMeshInfoForCell(void* a, void* b);
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 struct TESObjectREFR {
     uint8_t unk00[0xb8];
@@ -987,11 +987,11 @@ extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(Pathing* a, TESO
     if (rbx == nullptr) {
         void* world = TESObjectREFR_GetWorldSpace(pActor);
         uint32_t v = TESWorldSpace_GetKeyForWorldCoord(&pActor->unk_d0);
-        void* mgr = TES_GetNavMeshInfoMap(tes_2);
+        void* mgr = TES_GetNavMeshInfoMap(tes);
         NavMeshInfoMap_FindNavMeshInfoForCellKey(mgr, world, v);
         return;
     }
-    void* mgr = TES_GetNavMeshInfoMap(tes_2);
+    void* mgr = TES_GetNavMeshInfoMap(tes);
     NavMeshInfoMap_FindNavMeshInfoForCell(mgr, rbx);
 }
 }   // namespace ns_Pathing_GetPotentialNavMeshInfoForActorLocation
@@ -4633,16 +4633,16 @@ struct TES
     void* pExteriorBuffer; // +0x68
 };
 
-extern TES* tes_2;
+extern TES* tes;
 int TES_GetExteriorBufferSize(void*);
 void* TESObjectCELL_GetNavMeshArray(void*);
 void* NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(void*, void*);
 
 bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSScrapArrayAllocator(void* arFunctor)
 {
-    if (tes_2->pInteriorCell != 0)
+    if (tes->pInteriorCell != 0)
     {
-        void* result = TESObjectCELL_GetNavMeshArray(tes_2->pInteriorCell);
+        void* result = TESObjectCELL_GetNavMeshArray(tes->pInteriorCell);
         if (result == 0)
         {
             return true;
@@ -4650,16 +4650,16 @@ bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSScrapArrayAllocator(void* arFunctor
         NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(result, arFunctor);
         return true;
     }
-    int result3 = TES_GetExteriorBufferSize(tes_2);
+    int result3 = TES_GetExteriorBufferSize(tes);
     if (result3 != 0)
     {
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)result3;
         do
         {
-            if ((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)) != 0)
+            if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)));
+                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
                 if (result4 != 0)
                 {
                     NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(result4, arFunctor);
@@ -4685,16 +4685,16 @@ struct TES
     void* pExteriorBuffer; // +0x68
 };
 
-extern TES* tes_2;
+extern TES* tes;
 int TES_GetExteriorBufferSize(void*);
 void* TESObjectCELL_GetNavMeshArray(void*);
 void* NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator(void*, void*);
 
 bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSTArrayHeapAllocator(void* arFunctor)
 {
-    if (tes_2->pInteriorCell != 0)
+    if (tes->pInteriorCell != 0)
     {
-        void* result = TESObjectCELL_GetNavMeshArray(tes_2->pInteriorCell);
+        void* result = TESObjectCELL_GetNavMeshArray(tes->pInteriorCell);
         if (result == 0)
         {
             return true;
@@ -4702,16 +4702,16 @@ bool ForEachLoadedNavmesh_FetchNavmeshInfo_BSTArrayHeapAllocator(void* arFunctor
         NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator(result, arFunctor);
         return true;
     }
-    int result3 = TES_GetExteriorBufferSize(tes_2);
+    int result3 = TES_GetExteriorBufferSize(tes);
     if (result3 != 0)
     {
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)result3;
         do
         {
-            if ((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)) != 0)
+            if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)));
+                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
                 if (result4 != 0)
                 {
                     NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator(result4, arFunctor);
@@ -4737,16 +4737,16 @@ struct TES
     void* pExteriorBuffer; // +0x68
 };
 
-extern TES* tes_2;
+extern TES* tes;
 int TES_GetExteriorBufferSize(void*);
 void* TESObjectCELL_GetNavMeshArray(void*);
 void* NavMeshArray_ForEachNonDeleted_BSTArray(void*, void*);
 
 bool ForEachLoadedNavmesh_BSTArray(void* arFunctor)
 {
-    if (tes_2->pInteriorCell != 0)
+    if (tes->pInteriorCell != 0)
     {
-        void* result = TESObjectCELL_GetNavMeshArray(tes_2->pInteriorCell);
+        void* result = TESObjectCELL_GetNavMeshArray(tes->pInteriorCell);
         if (result == 0)
         {
             return true;
@@ -4754,16 +4754,16 @@ bool ForEachLoadedNavmesh_BSTArray(void* arFunctor)
         NavMeshArray_ForEachNonDeleted_BSTArray(result, arFunctor);
         return true;
     }
-    int result3 = TES_GetExteriorBufferSize(tes_2);
+    int result3 = TES_GetExteriorBufferSize(tes);
     if (result3 != 0)
     {
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)result3;
         do
         {
-            if ((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)) != 0)
+            if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)));
+                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
                 if (result4 != 0)
                 {
                     NavMeshArray_ForEachNonDeleted_BSTArray(result4, arFunctor);
@@ -4817,7 +4817,7 @@ struct NonDeletedWrapper
     FetchNavmeshPtr* rFunctor;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern BSReadWriteLock NavMeshArray_ArrayAccessLock;
 void BSTArray_ForEach_BSTObjectArena(NavMeshArray* arr, NonDeletedWrapper* w) throw();
 
@@ -4839,17 +4839,17 @@ struct CellVisitor
 // src: reasoned from PC_PDB_2019 0x140771290 (ForEachLoadedNavmesh)
 bool ForEachLoadedNavmesh_BSTObjectArena(FetchNavmeshPtr& arFunctor)
 {
-    TESObjectCELL* cell = tes_2->pInteriorCell;
+    TESObjectCELL* cell = tes->pInteriorCell;
     if (cell)
     {
         CellVisitor::Visit(cell, arFunctor);
     }
     else
     {
-        uint32_t icellCount = tes_2->TES_GetExteriorBufferSize();
+        uint32_t icellCount = tes->TES_GetExteriorBufferSize();
         for (uint32_t i = 0; i < icellCount; i++)
         {
-            TESObjectCELL* c = tes_2->pExteriorBuffer[i];
+            TESObjectCELL* c = tes->pExteriorBuffer[i];
             if (c)
                 CellVisitor::Visit(c, arFunctor);
         }
@@ -4870,16 +4870,16 @@ struct TES
     void* pExteriorBuffer; // +0x68
 };
 
-extern TES* tes_2;
+extern TES* tes;
 int TES_GetExteriorBufferSize(void*);
 void* TESObjectCELL_GetNavMeshArray(void*);
 void* NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(void*, void*);
 
 bool ForEachLoadedNavmesh_FetchNavmeshPtrIntoScrapMap(void* arFunctor)
 {
-    if (tes_2->pInteriorCell != 0)
+    if (tes->pInteriorCell != 0)
     {
-        void* result = TESObjectCELL_GetNavMeshArray(tes_2->pInteriorCell);
+        void* result = TESObjectCELL_GetNavMeshArray(tes->pInteriorCell);
         if (result == 0)
         {
             return true;
@@ -4887,16 +4887,16 @@ bool ForEachLoadedNavmesh_FetchNavmeshPtrIntoScrapMap(void* arFunctor)
         NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(result, arFunctor);
         return true;
     }
-    int result3 = TES_GetExteriorBufferSize(tes_2);
+    int result3 = TES_GetExteriorBufferSize(tes);
     if (result3 != 0)
     {
         __int64 cur = 0;
         unsigned __int64 cur2 = (unsigned int)result3;
         do
         {
-            if ((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)) != 0)
+            if ((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)) != 0)
             {
-                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes_2->pExteriorBuffer + cur)));
+                void* result4 = TESObjectCELL_GetNavMeshArray((*(void**)((uint8_t*)tes->pExteriorBuffer + cur)));
                 if (result4 != 0)
                 {
                     NavMeshArray_ForEachNonDeleted_FetchNavmeshPtrIntoScrapMap(result4, arFunctor);

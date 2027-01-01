@@ -661,7 +661,7 @@ inline PickRefEventSource *GetPickRefEventSource() {
 }
 extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern CombatPositionMap *BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
-extern BSPointerHandle<Actor> hPlayer_2;
+extern BSPointerHandle<Actor> hPlayer;
 class Actor {
 public:
   char pad0[0xd0];
@@ -715,7 +715,7 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
     bPositionReserved = true;
   } else {
     if (bPositionReserved && currentProcess) {
-      BSTSingletonSDMBase_pinstanceS_CombatPositionMap->UnreservePosition(hPlayer_2, CombatPositionMap::POSITION_2);
+      BSTSingletonSDMBase_pinstanceS_CombatPositionMap->UnreservePosition(hPlayer, CombatPositionMap::POSITION_2);
       ResetRegenDelay(*BSTSingletonImplicit_ActorValue_QInstance().pInfo, *BSTSingletonImplicit_ActorValue_QInstance().pInfo);
     }
     bPositionReserved = false;
@@ -966,7 +966,7 @@ struct SoundGroup
 
 struct TaskQueue;
 
-extern ActorManager* pPlayer_2;
+extern ActorManager* pPlayer;
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern TaskQueue* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern void* PlayerCoverSoundWeaponAKeyword_pForm;
@@ -999,7 +999,7 @@ void PlayerCharacter::PlayerCharacter_EnterIronSights()
         PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SNEAK, ActionInput::AP_TRY);
     else
         CoverData_fPeekTimer = 0;
-    BGSObjectInstanceT_TESObjectWEAP result = pPlayer_2->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    BGSObjectInstanceT_TESObjectWEAP result = pPlayer->Actor_GetCurrentWeapon(BGSEquipIndex_DEFAULT);
     if (result.pObject)
     {
         SoundGroup* group = !result.pObject->keywords.HasKeyword(PlayerCoverSoundWeaponAKeyword_pForm, result.spInstanceData) ? &PlayerCoverSoundWeaponDefaultIn : &PlayerCoverSoundWeaponAIn;
@@ -2100,7 +2100,7 @@ __declspec(nothrow) inline BGSObjectInstanceT<TESObjectWEAP>::BGSObjectInstanceT
 }
 
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 namespace {
 
@@ -2109,7 +2109,7 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
 {
     typedef BGSObjectInstanceT<TESObjectWEAP> WeaponInstance;
     WeaponInstance weapon =
-        abProjectileLOS ? WeaponInstance(pPlayer_2, BGSEquipIndex_DEFAULT)
+        abProjectileLOS ? WeaponInstance(pPlayer, BGSEquipIndex_DEFAULT)
                         : WeaponInstance(nullptr, nullptr);
     BGSProjectile* pprojectile =
         weapon.GetObject() ? weapon.GetObject()->GetProjectile(
@@ -2121,11 +2121,11 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
     float fhitFraction = result;
     bool bresult;
     if (abProjectileLOS) {
-        bresult = CombatUtilities::CalculateProjectileLOS(pPlayer_2, pprojectile, FLT_MAX,
+        bresult = CombatUtilities::CalculateProjectileLOS(pPlayer, pprojectile, FLT_MAX,
                                                            arLocation, arLocation + arVector,
                                                            nullptr, &phitRef, &fhitFraction);
     } else {
-        bresult = CombatUtilities::CalculateMovementLOS(*pPlayer_2, arLocation,
+        bresult = CombatUtilities::CalculateMovementLOS(*pPlayer, arLocation,
                                                          arLocation + arVector, nullptr, &phitRef,
                                                          &fhitFraction);
     }
@@ -2134,7 +2134,7 @@ float CalculatePickHitFraction(const NiPoint3& arLocation, const NiPoint3& arVec
     if (phitRef && phitRef->formType == kActorReference) {
         phitActor = static_cast<Actor*>(phitRef);
     }
-    if (bresult || !phitActor || (!phitActor->IsDead(false) && !phitActor->GetHostileToActor(pPlayer_2))) {
+    if (bresult || !phitActor || (!phitActor->IsDead(false) && !phitActor->GetHostileToActor(pPlayer))) {
         result = fhitFraction;
     }
     return result;
@@ -2158,7 +2158,7 @@ extern "C" bool CheckLineOfFire(void* arLocation, void* arVector)
 extern "C" void Actor_GetCurrentWeapon(void* a, void** out, uint32_t c);
 extern "C" void UIUtils_PlayMenuSound_BGSSoundDescriptorForm(void* a, uint8_t b);
 extern "C" uint32_t BGSEquipIndex_DEFAULT;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void* PlayerCoverSoundWeaponAKeyword_pForm;
 extern "C" uint8_t PlayerCoverSoundWeaponAIn;
 extern "C" uint8_t PlayerCoverSoundWeaponAOut;
@@ -2168,7 +2168,7 @@ extern "C" uint8_t PlayerCoverSoundWeaponDefaultOut;
 extern "C" void PlayCoverSound(uint8_t flag)
 {
     void* out[2];
-    Actor_GetCurrentWeapon(pPlayer_2, out, BGSEquipIndex_DEFAULT);
+    Actor_GetCurrentWeapon(pPlayer, out, BGSEquipIndex_DEFAULT);
     void* ptr = out[0];
     if (ptr != nullptr) {
         void* r8 = out[1];
@@ -2987,7 +2987,7 @@ struct PairHolder
     __int64 copy;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void PlayerEvaluateCombatFunctor_operator_call_Actor(void*, void*);
 bool CombatGroup_IsTarget(void*, void*);
@@ -3004,7 +3004,7 @@ static inline int64_t GetSmartPointer(uint32_t handle)
 
 static inline bool AcceptGroup(__int64 a1, __int64 group)
 {
-    if (!CombatGroup_IsTarget((void*)group, pPlayer_2)) {
+    if (!CombatGroup_IsTarget((void*)group, pPlayer)) {
         return false;
     }
     *(int*)(a1 + 4) += *(int*)(group + 0x30);
@@ -3150,12 +3150,12 @@ struct PlayerEvaluateCombatFunctor
 	unsigned int uiTotalCombatantCount;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char CombatGroup_IsTarget(CombatGroup*, unsigned __int64);
 
 unsigned char PlayerEvaluateCombatFunctor_operator_call_CombatGroup(PlayerEvaluateCombatFunctor* apThis, CombatGroup* apCombatGroup)
 {
-	unsigned char target = CombatGroup_IsTarget(apCombatGroup, pPlayer_2);
+	unsigned char target = CombatGroup_IsTarget(apCombatGroup, pPlayer);
 	if ((unsigned char)target)
 	{
 	unsigned int u302 = apCombatGroup->MemberArray_iSize;

@@ -454,7 +454,7 @@ extern "C" __declspec(thread) unsigned etMemContextS;
 extern "C" bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
 extern "C" TintEntry* pCurrentEntry;           // the tint entry being read
 extern "C" ContainerObject* plastloaded_TESNPC;     // the container entry being read
-extern "C" PlayerReference* pPlayer_2;
+extern "C" PlayerReference* pPlayer;
 
 
 extern "C" void TESForm_LoadForm(TESNPC*, TESFile*);
@@ -1168,7 +1168,7 @@ bool TESNPC::Load(TESFile* apFile)
             pHeadPartsA[i].pPart = *(static_cast<BGSHeadPart**>(tempHeadPartsA.data) + i);
     }
 
-    if (iFormID == 7 && pPlayer_2 && !pPlayer_2->pObjectReference)
-        pPlayer_2->SetObjectReference(this);
+    if (iFormID == 7 && pPlayer && !pPlayer->pObjectReference)
+        pPlayer->SetObjectReference(this);
     return true;
 }

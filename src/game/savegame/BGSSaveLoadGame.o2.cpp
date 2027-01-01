@@ -323,8 +323,8 @@ public:
     static TESForm* CreateFormOfType(ENUM_FORM_ID aeType);
 };
 
-extern "C" TES* tes_2;
-extern "C" TESObjectREFR* pPlayer_2;
+extern "C" TES* tes;
+extern "C" TESObjectREFR* pPlayer;
 extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void SaveGameWarning(const char* apFormat, ...);
@@ -452,7 +452,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
             refData.GetLocationCellAndWorld(pcell, pworld);
             bool bHasLocation = pcell || pworld;
             bool bpersistent = (refData.cCreatedReferenceFlags & 2) || apLoadFormData->iChangeFlags.IsSet(25) || (pRef && pRef->GetPermanentlyPersistent());
-            if (bHasLocation && ((pcell && tes_2->IsCellLoaded(pcell, false)) || bpersistent)) {
+            if (bHasLocation && ((pcell && tes->IsCellLoaded(pcell, false)) || bpersistent)) {
                 if (einitialDataType == INITIAL_DATA_CREATED) {
                     if (pForm) {
                         BGSChangeFlags iunrevertibleChanges = BGSChangeFlags::GetUnrevertibleChanges(ioldChangeFlags, ichangeFlags, eformType, true);
@@ -477,7 +477,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                         apLoadFormData->usFlags |= 0xa;
                     }
                 }
-            } else if (!pRef || (!bpersistent && pRef != pPlayer_2)) {
+            } else if (!pRef || (!bpersistent && pRef != pPlayer)) {
                 if (pcell && ((pcell->cCellFlags & 1) || pcell->IsFlagSet(13))) {
                     ReferencesMap.AddReference(refData.iLocationID, iformID);
                     if (einitialDataType == INITIAL_DATA_MOVED)
@@ -507,7 +507,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                     TESObjectCELL* pcell = 0;
                     TESWorldSpace* pworld = 0;
                     refData.GetOriginalLocationCellAndWorld(pcell, pworld);
-                    if (pcell && tes_2->IsCellLoaded(pcell, false)) {
+                    if (pcell && tes->IsCellLoaded(pcell, false)) {
                         ReconstructForms.AddReference(pcell, iformID, 0);
                         apLoadFormData->usFlags |= 0xa;
                     }
@@ -525,7 +525,7 @@ unsigned int BGSSaveLoadGame::CheckInitialData(BGSSaveLoadFile* apFile, BGSLoadF
                         if (pspace->cFormType == FORM_ID_WRLD)
                             pcell = static_cast<TESWorldSpace*>(pspace)->GetCellFromWorldCoord(loc);
                     }
-                    if (!pcell || !tes_2->IsCellLoaded(pcell, false)) {
+                    if (!pcell || !tes->IsCellLoaded(pcell, false)) {
                         DeleteForm(pForm);
                         apLoadFormData->pForm = 0;
                         apLoadFormData->iOldChangeFlags = 0;
@@ -663,7 +663,7 @@ public:
 };
 
 
-extern TESForm* pPlayer_2;
+extern TESForm* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const FORM_ENUM_STRING formEnumString_0_pFormString[];
 
@@ -732,7 +732,7 @@ protected:
 
 // src: PC_PDB_2019 0x140ce0020
 bool BGSSaveLoadGame::HandleUnrevertibleChanges(TESForm*& arpForm, BGSChangeFlags aiUnrevertibleChanges, bool abRevertOnly) {
-    if (arpForm == pPlayer_2) {
+    if (arpForm == pPlayer) {
         return true;
     }
 

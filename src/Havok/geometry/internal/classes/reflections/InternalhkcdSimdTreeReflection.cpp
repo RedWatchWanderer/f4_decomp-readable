@@ -68,13 +68,13 @@ void* getVtablehkcdSimdTree()
 // @f4 0x142b02170  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:142
 extern unsigned char hkcdSimdTreeClass_Members[];
 extern unsigned char hkcdSimdTreeClass[];
-extern unsigned char hkBaseObjectClass_2[];
+extern unsigned char hkBaseObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkcdSimdTreeClass()
 {
-    hkClass_ctor(hkcdSimdTreeClass, "hkcdSimdTree", hkBaseObjectClass_2, 24, 0, 0, 0, 0, hkcdSimdTreeClass_Members, 1, 0, 0, 0, 1);
+    hkClass_ctor(hkcdSimdTreeClass, "hkcdSimdTree", hkBaseObjectClass, 24, 0, 0, 0, 0, hkcdSimdTreeClass_Members, 1, 0, 0, 0, 1);
 }
 
 // @f4 0x142b021e0  Havok/geometry/internal/classes/reflections/InternalhkcdSimdTreeReflection.cpp:88

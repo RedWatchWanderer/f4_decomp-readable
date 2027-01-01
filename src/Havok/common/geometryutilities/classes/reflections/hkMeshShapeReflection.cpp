@@ -176,14 +176,14 @@ hkMeshSectionCinfo* hkMeshSectionCinfo_scalar_deleting_dtor(hkMeshSectionCinfo* 
 
 // @f4 0x142aeaf40  Havok/common/geometryutilities/classes/reflections/hkMeshShapeReflection.cpp:59
 namespace ns_init_hkMeshMaterialClass {
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkMeshMaterialClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hkMeshMaterialClass()
 {
-    hkClass_ctor(hkMeshMaterialClass, "hkMeshMaterial", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hkMeshMaterialClass, "hkMeshMaterial", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkMeshMaterialClass
 
@@ -245,7 +245,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkMeshShapeClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassEnum const hkMeshShapeEnums[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -259,5 +259,5 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkMeshShape"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkMeshShape()
 {
-    hkClass_ctor(&hkMeshShapeClass, "hkMeshShape", &hkReferencedObjectClass_2, 0x10, 0, 0, hkMeshShapeEnums, 1, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(&hkMeshShapeClass, "hkMeshShape", &hkReferencedObjectClass, 0x10, 0, 0, hkMeshShapeEnums, 1, 0, 0, 0, 0, 0, 0);
 }

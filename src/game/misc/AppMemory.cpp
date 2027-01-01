@@ -100,7 +100,7 @@ public:
     bool ClearOldestBufferedCell();
     void PurgeBufferedCells();
 };
-extern TES* tes_2;
+extern TES* tes;
 class BSFaceGenManager { public: void UnloadAllCachedFaceGenData(); };
 extern BSFaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 namespace BSFaceGenDB { void FlushReleases(bool); }
@@ -159,7 +159,7 @@ unsigned MemoryManager_ProcessMemoryProblemImpl(MemoryManagerFields* manager, IM
     case 0:
         ioutofmempasses = 0;
         if (bmainthread)
-            tes_2->CleanUpUnusedTextures(false);
+            tes->CleanUpUnusedTextures(false);
         break;
     case 2:
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager->UnloadAllCachedFaceGenData();
@@ -172,11 +172,11 @@ unsigned MemoryManager_ProcessMemoryProblemImpl(MemoryManagerFields* manager, IM
         bool wasDisabled = (BGSSaveLoadGame_iThreadSpecificFlags & 1) == 0;
         BGSSaveLoadGame_iThreadSpecificFlags &= ~1u;
         DeferredDeleter::EnableDeferredDeleter(false);
-        if (tes_2->ClearOldestBufferedCell())
+        if (tes->ClearOldestBufferedCell())
             aiMemoryPass = 4;
         else
-            tes_2->PurgeBufferedCells();
-        tes_2->CleanUpUnusedTextures(false);
+            tes->PurgeBufferedCells();
+        tes->CleanUpUnusedTextures(false);
         DeferredDeleter::EnableDeferredDeleter(true);
         if (!wasDisabled)
             BGSSaveLoadGame_iThreadSpecificFlags |= 1;

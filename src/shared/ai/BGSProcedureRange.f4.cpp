@@ -155,7 +155,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     return false;
 }
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 struct BGSProcessParams
 {
@@ -246,7 +246,7 @@ void BGSProcedureRange::UpdateLeader(BGSProcessContext& arContext) const
     }
     else
     {
-        spleaderRef = pPlayer_2;
+        spleaderRef = pPlayer;
     }
     arContext.rExecState.spLeader = spleaderRef;
 }
@@ -273,7 +273,7 @@ struct HandleEntry {
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern ObjectHandle hPlayer_2;
+extern ObjectHandle hPlayer;
 
 struct NiPointer_TESObjectREFR;
 bool ResolveHandle(const unsigned *, NiPointer_TESObjectREFR &) throw();
@@ -386,7 +386,7 @@ ObjectHandle BGSProcedureRange::GetFollowTarget(BGSProcessContext &arContext) co
     }
     result = GetHandle(spleaderRef.m_pObject);
   } else {
-    result = hPlayer_2;
+    result = hPlayer;
   }
   return result;
 }
@@ -1937,7 +1937,7 @@ class TES {
 public:
   NiAVObject *Pick(bhkPickData &);
 };
-extern TES *tes_2;
+extern TES *tes;
 // TESObjectREFR::FindReferenceFor3D (static; the kit header has no methods)
 extern TESObjectREFR *TESObjectREFR_FindReferenceFor3D(NiAVObject *apAVObjectIn);
 
@@ -1959,7 +1959,7 @@ bool TestLOS(const NiPoint3 &arStart, const NiPoint3 &arEnd, const CFilter &arCo
   kpickRes.eCollectorType = bhkPickData_COLLECTOR_TYPE::CLOSEST_HIT;
   kpickRes.npCastQuery.m_filterData.m_collisionFilterInfo = (arCollisionFilter.QCollisionGroup() << 16) | 0x29;
   kpickRes.SetStartEnd(arStart, arEnd);
-  NiAVObject *pPicked = tes_2->Pick(kpickRes);
+  NiAVObject *pPicked = tes->Pick(kpickRes);
   NiPointer<TESObjectREFR> spRef(TESObjectREFR_FindReferenceFor3D(pPicked));
   return pPicked == 0;
 }

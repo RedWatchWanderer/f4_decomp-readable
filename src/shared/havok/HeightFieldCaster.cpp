@@ -1660,7 +1660,7 @@ namespace BSContainer { enum ForEachResult { Continue = 1, Stop = 0 }; }
 extern "C" {
 extern unsigned char CellsWithHiRes_at_8[];
 extern unsigned __int64 CellsWithHiRes_pTable;
-extern short CellDims_2;
+extern short CellDims;
 extern short CellDims_sMinCellY;
 extern short CellDims_sMaxCellX;
 extern short CellDims_sMaxCellY;
@@ -1702,8 +1702,8 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
 
             if (CellDims_sMinCellY >= y)
                 CellDims_sMinCellY = (short)y;
-            if (CellDims_2 >= x)
-                CellDims_2 = (short)x;
+            if (CellDims >= x)
+                CellDims = (short)x;
             if (CellDims_sMaxCellY <= y)
                 CellDims_sMaxCellY = (short)y;
             if (CellDims_sMaxCellX <= x)

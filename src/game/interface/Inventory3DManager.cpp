@@ -548,7 +548,7 @@ namespace ns_Inventory3DManager_Begin3D {
 
 extern float fInventory3DItemScreenPosX_uValue_str;
 extern float fInventory3DItemScreenPosY_uValue_str;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2(uint8_t*, uint8_t*);
@@ -583,7 +583,7 @@ void Inventory3DManager_Begin3D(uint8_t* self)
     }
     *(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef = (uint64_t)v0;
     TESForm_SetTemporary(v0);
-    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer_2 + 0xe0));
+    TESObjectREFR_SetOwner((uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)pPlayer + 0xe0));
     BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler_2((self + 0xb8), (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::Inventory3DManager *)self)->pTempRef + 0x100));
     *(uint64_t*)(self + 0x124) = (uint64_t)0;
     *(uint8_t *)&((fields::Inventory3DManager *)self)->bMouseRotation = (uint8_t)0x0;

@@ -890,16 +890,16 @@ extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern bool bAllowFlyMountedLiveFastTravel_uValue_str;
 extern TESForm* FastTravelFlightLandingLinkedRefKeyword_DO_pForm;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern TES* tes_2;
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern TES* tes;
+extern NiPointer<PlayerCharacter> pPlayer;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern BGSSaveLoadManager* pSaveLoadManager;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern bool Main_bGameSystemsShouldUpdate;
 extern bool TES_bLoadingMenuDisabled;
 extern bool bSaveOnTravel_uValue_str;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern GlobalFlagsObject* pSaveLoadGame;
@@ -1116,8 +1116,8 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         ReenableInputForPlayer();
         Main::DoBeforeNewOrLoad();
         Main_bGameSystemsShouldUpdate = true;
-        if (!pPlayer_2->IsOnMount())
-            pPlayer_2->StopInteractingQuick(true, true, true);
+        if (!pPlayer->IsOnMount())
+            pPlayer->StopInteractingQuick(true, true, true);
 
         bool bFaderMenuClosed = true;
         bool bInteriorPathTaken = false;
@@ -1153,7 +1153,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             {
                 float fPathLength = 0.0f;
                 {
-                    PathingLockData playerLockData(hPlayer_2, true);
+                    PathingLockData playerLockData(hPlayer, true);
                     fPathLength = GetPathingInstance().ComputeTeleportDoorPathLength(GetPathingInstance().MakePathingLocation(this), GetPathingInstance().MakePathingLocation(pDest), 0.0f, &playerLockData, BSPathing::DOOR_LOCK_DISPOSITION_UNKNOWN0);
                     if (fPathLength < fBestPathLength)
                     {
@@ -1172,7 +1172,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             }
             else
             {
-                PathingLockData playerLockData(hPlayer_2, true);
+                PathingLockData playerLockData(hPlayer, true);
                 fBestPathLength = GetPathingInstance().ComputeTeleportDoorPathLength(GetPathingInstance().MakePathingLocation(this), GetPathingInstance().MakePathingLocation(spfastTravel), 0.0f, &playerLockData, BSPathing::DOOR_LOCK_DISPOSITION_UNKNOWN0);
             }
             localTargetLoc.fFastTravelDist = fBestPathLength;
@@ -1180,9 +1180,9 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             if (pcenterCell)
             {
                 if (pcenterCell->GetInterior())
-                    ballLoaded = tes_2->IsCellLoaded(pcenterCell, false);
+                    ballLoaded = tes->IsCellLoaded(pcenterCell, false);
                 else
-                    ballLoaded = tes_2->AllCellsInGridLoaded(pcenterCell->GetWorldSpace(), pcenterCell->GetDataX(), pcenterCell->GetDataY());
+                    ballLoaded = tes->AllCellsInGridLoaded(pcenterCell->GetWorldSpace(), pcenterCell->GetDataX(), pcenterCell->GetDataY());
             }
         }
         else if (localTargetLoc.pWorld)
@@ -1195,7 +1195,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             ploadlocation = localTargetLoc.pWorld->GetLocationForWorldCoord(localTargetLoc.Location);
             TESObjectCELL* pCell = localTargetLoc.pWorld->GetCellFromWorldCoord(localTargetLoc.Location);
             if (pCell)
-                ballLoaded = tes_2->AllCellsInGridLoaded(pCell->GetWorldSpace(), pCell->GetDataX(), pCell->GetDataY());
+                ballLoaded = tes->AllCellsInGridLoaded(pCell->GetWorldSpace(), pCell->GetDataX(), pCell->GetDataY());
         }
         else if (localTargetLoc.pInterior)
         {
@@ -1203,25 +1203,25 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             ballLoaded = true;
         }
 
-        tes_2->ShowLoadingMenu(ploadlocation, ballLoaded, false);
+        tes->ShowLoadingMenu(ploadlocation, ballLoaded, false);
         if (bShouldFreeReleasedObjects && !ballLoaded && !(GetParentCell() && (((unsigned char)(GetParentCell()->iFormFlags >> 4)) & 1) != 0))
-            tes_2->ClearAllCells(true, false);
+            tes->ClearAllCells(true, false);
         GetStoryTellerInstance().RunStartUpQuests();
         PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::PRE_POSITION_PLAYER, belevator));
         bPositioning = true;
         if (localTargetLoc.bSkyTransition)
         {
-            tes_2->GetSky()->Update(0.0f);
-            tes_2->GetSky()->StartSkyBlend();
+            tes->GetSky()->Update(0.0f);
+            tes->GetSky()->StartSkyBlend();
         }
         BSFadeNode_bFadeEnabled = false;
         BSFadeNode_iFadeEnableCounter = 0;
         BSFadeNode_bDrawFadingEnabled = true;
         spTargeted3D = 0;
-        if (spfastTravel && pPlayer_2->Get3D())
+        if (spfastTravel && pPlayer->Get3D())
         {
             Main::ForceDegradeAllTextures();
-            pPlayer_2->FastTravel(spfastTravel, localTargetLoc);
+            pPlayer->FastTravel(spfastTravel, localTargetLoc);
             bResult = true;
         }
         else
@@ -1274,7 +1274,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         bPositioning = false;
         PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::POST_POSITION_PLAYER, belevator));
         if (!localTargetLoc.bPreventLoadMenu)
-            pIOManager_2->LoadAllQueuedPriorities();
+            pIOManager->LoadAllQueuedPriorities();
         if (GetParentCell())
         {
             bhkWorld* pbhkPhysicsWorld = GetParentCell()->GetbhkWorld();
@@ -1297,19 +1297,19 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             TESWorldSpace* pTeleportWorldSpace = localTargetLoc.pTransitionTel->GetTeleportWorldSpace();
             if (pTeleportWorldSpace)
             {
-                tes_2->PreloadWorld(pTeleportWorldSpace, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
+                tes->PreloadWorld(pTeleportWorldSpace, WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().x), WorldToCellCoord(localTargetLoc.pTransitionTel->GetTeleportPosition().y), false);
                 if (pTeleportWorldSpace->GetTerrainManager(false))
                     pTeleportWorldSpace->GetTerrainManager(false)->Update(localTargetLoc.pTransitionTel->GetTeleportPosition(), BGSTerrainManager::FULL, true);
             }
             else
             {
-                tes_2->PreloadInterior(localTargetLoc.pTransitionTel->GetTeleportCell());
+                tes->PreloadInterior(localTargetLoc.pTransitionTel->GetTeleportCell());
             }
         }
         GetStoryTellerInstance().UpdateRunningQuests(0);
         GetGrassManagerInstance().ProcessAttachQueue();
         TESObjectCELL::PerformQueuedChildAttaches();
-        tes_2->UpdateFadeNodesForAttachedCells();
+        tes->UpdateFadeNodesForAttachedCells();
         if (!belevator)
             Main::ForceUpdateTextures();
         PositionPlayerEventSource.Notify(PositionPlayerEvent(PositionPlayerEvent::FINISH_POSITION_PLAYER, belevator));
@@ -1320,19 +1320,19 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
             TESTrapListener* plistener = TESTrapListener::GetListener(this);
             if (plistener)
                 plistener->ForceUpdateAll();
-            tes_2->UpdateCellAnimations(0);
+            tes->UpdateCellAnimations(0);
             pSaveLoadManager->QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_TASK_UNKNOWN1);
             bDoorAutosaveQueued = false;
         }
         if (bInteriorPathTaken)
             TES_bLoadingMenuDisabled = false;
         if (!localTargetLoc.bPreventLoadMenu)
-            tes_2->HideLoadingMenu(ploadlocation, !bFaderMenuClosed, -1.0f, false);
+            tes->HideLoadingMenu(ploadlocation, !bFaderMenuClosed, -1.0f, false);
         if (localTargetLoc.pWalkThroughDoor)
             InitiateWalkThroughDoor(localTargetLoc.pWalkThroughDoor);
         if (!localTargetLoc.bSkyTransition)
-            tes_2->GetSky()->ForceNextRoom();
-        tes_2->GetSky()->Update(0.0f);
+            tes->GetSky()->ForceNextRoom();
+        tes->GetSky()->Update(0.0f);
         spExtraList->RemoveTrespassPackage();
     }
 
@@ -1349,7 +1349,7 @@ bool PlayerCharacter::HandlePositionPlayerRequest()
         if (bShouldFreeReleasedObjects)
             BSTSingletonImplicit<MemoryLevelManager>::QInstance().FreeReleasedObjects();
         ClearAttackStates();
-        pPlayer_2->CheckForQuestTargetUpdate(pPlayer_2);
+        pPlayer->CheckForQuestTargetUpdate(pPlayer);
     }
     return bResult;
 }
@@ -1450,7 +1450,7 @@ public:
   bool CanFastTravel(unsigned auiMarkerID, BSString &arFailureMessage);
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern ActorValueInfo *FastTravelSkipEncumberanceTest_DO_pForm;
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -1494,7 +1494,7 @@ bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
   if (!bpassenger && ProcessLists_AreHostileActorsNear(BSTSingletonSDMBase_pinstanceS_ProcessLists, 0)) {
     arFailureMessage.Set(sNoFastTravelHostileActorsNear_uValue_str);
     ballowTravel = false;
-  } else if (ProcessLists_IsActorTargetingREFinPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer_2, PTYPE_ALARM, false)) {
+  } else if (ProcessLists_IsActorTargetingREFinPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, pPlayer, PTYPE_ALARM, false)) {
     arFailureMessage.Set(sNoFastTravelAlarm_uValue_str);
     ballowTravel = false;
   } else if (IsTakingHealthDamageFromActiveEffect()) {
@@ -1505,7 +1505,7 @@ bool PlayerCharacter::CanFastTravel(unsigned auiMarkerID,
     ballowTravel = false;
   } else if ((!FastTravelSkipEncumberanceTest_DO_pForm ||
               actorValues.GetActorValue(*FastTravelSkipEncumberanceTest_DO_pForm) == 0.f) &&
-             Actor_IsOverEncumbered(pPlayer_2)) {
+             Actor_IsOverEncumbered(pPlayer)) {
     arFailureMessage.Set(sNoFastTravelOverencumbered_uValue_str);
     ballowTravel = false;
   } else if (!bpassenger && Actor_IsJumping(this)) {
@@ -1683,7 +1683,7 @@ extern float fDialogueCameraResumeTime_uValue_str;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr, *pLastActivatedRef;
 extern CameraBlockState* BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
@@ -1793,7 +1793,7 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
             Actor* pact = 0;
             MenuTopicManager_GetSpeakerAsActor(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, pact);
             if (pact) {
-                if (bDialogueUseFrustrumCheckNotPick_uValue_str && (pact->nVisFlags & 1) && Actor_Request360LOS(pPlayer_2, pact, DETECTION_PRIORITY_NORMAL))
+                if (bDialogueUseFrustrumCheckNotPick_uValue_str && (pact->nVisFlags & 1) && Actor_Request360LOS(pPlayer, pact, DETECTION_PRIORITY_NORMAL))
                     allow = true;
                 else
                     allow = false;
@@ -1867,7 +1867,7 @@ bool PlayerCharacter::TryDialogueCamera(bool abForceResume, bool abPlayerIsSpeak
                                 PlayerControls_ClearTogglePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls);
                                 WorkshopMenu_CloseWorkshop(false);
                                 if (spspeaker)
-                                    AIProcess_SetDialogHeadTrackTarget(pPlayer_2->pCurrentProcess, pPlayer_2, spspeaker);
+                                    AIProcess_SetDialogHeadTrackTarget(pPlayer->pCurrentProcess, pPlayer, spspeaker);
 
                                 if (bisPlayerRunning) {
                                     TESActionData actionData(ActionInput::Normal, this, AnimationSystemUtils_GetDefaultObjectForActionEnterDialogueCameraState(), 0, 0.f);
@@ -3100,8 +3100,8 @@ public:
     void DestroyMouseSprings();
 };
 
-extern PlayerCharacter *pPlayer_2;
-static inline PlayerCharacter *GetPlayerSingleton() { return pPlayer_2; }
+extern PlayerCharacter *pPlayer;
+static inline PlayerCharacter *GetPlayerSingleton() { return pPlayer; }
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern SettingT<GameSettingCollection> fZKeyMaxContactDistance;
 extern SettingT<GameSettingCollection> fZKeyMaxContactMassRatio;
@@ -3157,7 +3157,7 @@ void PlayerCharacter::UpdateMouseSprings() {
             origin = spcameraRoot->world.translate;
         {
             bhkWorldReadLock lock(pnpWorld);
-            bhkPickData pd(CFilter((pPlayer_2->GetCollisionFilter().GetGroup() << 16) | bodyFilter.GetLayerAndFlags()), origin, dir, fDistance);
+            bhkPickData pd(CFilter((pPlayer->GetCollisionFilter().GetGroup() << 16) | bodyFilter.GetLayerAndFlags()), origin, dir, fDistance);
             hknpAllHitsCollector collector;
             pd.SetAllHitsCollector(&collector);
             if (pWorld->PickObject(pd)) {
@@ -3168,7 +3168,7 @@ void PlayerCharacter::UpdateMouseSprings() {
                     if (pAVObject) {
                         NiPointer<TESObjectREFR> spRef(TESObjectREFR::FindReferenceFor3D(pAVObject));
                         if (spRef) {
-                            if (spRef != spgrab && spRef != pPlayer_2)
+                            if (spRef != spgrab && spRef != pPlayer)
                                 fFraction = pd.GetHitFraction(hit);
                         }
                     }
@@ -4288,7 +4288,7 @@ struct ActorViewSlots {
 static inline const ActorViewSlots *ViewSlots(const Actor *actor) {
     return *reinterpret_cast<const ActorViewSlots *const *>(actor);
 }
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern TESCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern BGSProjectile *PerkUtilities_pGrenadeProjectile;
 extern BGSEquipIndex PerkUtilities_GrenadeEquipIndex;
@@ -4345,20 +4345,20 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
     bool result = false;
     if (PerkUtilities_pGrenadeProjectile) {
         NiPoint3 aimVec;
-        Actor *player = pPlayer_2;
+        Actor *player = pPlayer;
         float pitch = Actor_GetLooking(player);
         CombatUtilities_CalculateHeadingVector_2(ViewSlots(player)->GetHeading(player), pitch, aimVec);
         NiPoint3 fireLocation;
-        if (!Actor_GetCurrentFireLocation(pPlayer_2, PerkUtilities_GrenadeEquipIndex, fireLocation)) {
+        if (!Actor_GetCurrentFireLocation(pPlayer, PerkUtilities_GrenadeEquipIndex, fireLocation)) {
             NiPoint3 location;
-            fireLocation = *ViewSlots(pPlayer_2)->CalculateLOSLocation(pPlayer_2, &location, 2);
+            fireLocation = *ViewSlots(pPlayer)->CalculateLOSLocation(pPlayer, &location, 2);
         }
         NiPointer<NiNode> spcameraRoot;
         spcameraRoot.m_pObject = 0;
-        if (!ViewSlots(pPlayer_2)->Is3rdPersonVisible(pPlayer_2) &&
+        if (!ViewSlots(pPlayer)->Is3rdPersonVisible(pPlayer) &&
             TESCamera_GetCameraRoot(BSTSingletonSDMBase_pinstanceS_PlayerCamera, spcameraRoot)) {
-            NiPoint3 cameraOffset(spcameraRoot.m_pObject->m_kWorld.m_Translate.x - pPlayer_2->data.Location.x,
-                                  spcameraRoot.m_pObject->m_kWorld.m_Translate.y - pPlayer_2->data.Location.y, 0.0f);
+            NiPoint3 cameraOffset(spcameraRoot.m_pObject->m_kWorld.m_Translate.x - pPlayer->data.Location.x,
+                                  spcameraRoot.m_pObject->m_kWorld.m_Translate.y - pPlayer->data.Location.y, 0.0f);
             fireLocation += cameraOffset;
         }
         BGSProjectile *projectile = PerkUtilities_pGrenadeProjectile;
@@ -4366,15 +4366,15 @@ bool CalculateGrenadeTrajectory(NiPoint3 &arStartLocation, NiPoint3 &arEndLocati
         float speedSq = fprojectileSpeed * fprojectileSpeed;
         float gravity = projectile->Flag17() ? 1.0f : projectile->Data_fGravity;
         gravity *= CombatUtilities_fWorldGravity;
-        if (!CombatUtilities_CalculateProjectileLOS(pPlayer_2, projectile, fprojectileSpeed, fireLocation,
+        if (!CombatUtilities_CalculateProjectileLOS(pPlayer, projectile, fprojectileSpeed, fireLocation,
                            aimVec * fPerkGrenadeTrajectoryAimDistance.Float() + fireLocation, &arEndLocation, 0, 0)) {
             float dx = arEndLocation.x - fireLocation.x;
             float dy = arEndLocation.y - fireLocation.y;
             float dz = arEndLocation.z - fireLocation.z;
             float distance = sqrtf(dy * dy + dx * dx);
             if (distance > 0.0f) {
-                if (!ViewSlots(pPlayer_2)->Is3rdPersonVisible(pPlayer_2)) {
-                    float flookingAngle = -Actor_GetLooking(pPlayer_2);
+                if (!ViewSlots(pPlayer)->Is3rdPersonVisible(pPlayer)) {
+                    float flookingAngle = -Actor_GetLooking(pPlayer);
                     BSSpline spline(Hermite);
                     NiPoint3 aimVec2DStart = NiPoint3_UNIT_X;
                     NiPoint3 aimVec2DEnd = NiPoint3_UNIT_X;

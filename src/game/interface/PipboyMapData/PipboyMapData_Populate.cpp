@@ -669,7 +669,7 @@ public:
 };
 
 // The player
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // The first-use flag and the storage of the text a new string value starts with
 extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
 extern BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
@@ -746,7 +746,7 @@ void PipboyMapData::Populate(bool)
         BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent = new (&BSTSingletonSDMOpStaticBuffer_cBuffer_PlayerUpdateEvent) BSTGlobalEvent::EventSource<PlayerUpdateEvent>(&BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unk10);
     BSTEventSource<PlayerUpdateEvent>& rPlayerUpdateSource = BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent->eventSource;
     rPlayerUpdateSource.RegisterSink(static_cast<BSTEventSink<PlayerUpdateEvent>*>(this));
-    pPlayer_2->cellEventSource.RegisterSink(static_cast<BSTEventSink<BGSActorCellEvent>*>(this));
+    pPlayer->cellEventSource.RegisterSink(static_cast<BSTEventSink<BGSActorCellEvent>*>(this));
     TESQuestEvent_RegisterSink(static_cast<BSTEventSink<TESQuestEvent::Event>*>(this));
     PlayerCharacterQuestEvent_RegisterSink(static_cast<BSTEventSink<PlayerCharacterQuestEvent::Event>*>(this));
     CustomMarkerUpdate_RegisterSink(static_cast<BSTEventSink<CustomMarkerUpdate::Event>*>(this));

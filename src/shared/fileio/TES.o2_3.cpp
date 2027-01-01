@@ -322,7 +322,7 @@ struct Flag { char pad[0x58]; void* active; };
     void* LineIntersectsLoadedCells(void* a, void* b, NiPoint3& pos, float margin);
 };
 
-extern Flag* tes_2;
+extern Flag* tes;
 extern int uGridsToLoad_uValue_str;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -331,7 +331,7 @@ void* TESDataHandler_GetCellFromWorldCoord(void* world, float x, float y, void* 
 
 void* TES::LineIntersectsLoadedCells(void* aStartPt, void* aEndPt, NiPoint3& aOutputIntersectPt, float afOffsetInside)
 {
-    if (tes_2->active)
+    if (tes->active)
         return 0;
     int m = (int)afOffsetInside;
     int half = (unsigned)uGridsToLoad_uValue_str >> 1;

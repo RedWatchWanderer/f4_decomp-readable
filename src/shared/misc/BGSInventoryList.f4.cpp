@@ -1179,7 +1179,7 @@ public:
     class StackDataWriteFunctor;
 };
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 typedef bool (*ObjectCompare)(TESBoundObject*, TESBoundObject*);
@@ -1218,7 +1218,7 @@ void BGSInventoryList::FindAndWriteStackDataForItem(TESBoundObject* apObject,
                                                     bool (*apfObjCompFn)(TESBoundObject*, TESBoundObject*),
                                                     bool abAlwaysContinue)
 {
-    uint32_t heventSource = hOwner == hPlayer_2 ? hPlayer_2 : BSUntypedPointerHandle_21_5_hNull;
+    uint32_t heventSource = hOwner == hPlayer ? hPlayer : BSUntypedPointerHandle_21_5_hNull;
     FindAndWrite kFunctor = { &apfObjCompFn, &apObject, &arCompareFunc, &arWriteFunc, &heventSource,
                                        &abAlwaysContinue };
     BSAutoReadLock kLock(&RWLock);

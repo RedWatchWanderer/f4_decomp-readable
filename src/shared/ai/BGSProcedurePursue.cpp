@@ -1021,20 +1021,20 @@ void BSTDerivedCreator_BGSProcedurePursue_IProcedure_Destroy(void*, IProcedure* 
 
 // @f4 0x1406f2f30  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedurePursueParamTypes {
-extern const BGSProcedureParamInfo kProcedurePursueParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedurePursueParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedurePursueParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedurePursueParamTypes_2[iparamIndex].type;
+    return kProcedurePursueParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedurePursueParamTypes
 
 // @f4 0x1406f2f50  shared/ai/BGSProcedure.h:342
-extern const BGSProcedureParamInfo kProcedurePursueParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedurePursueParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedurePursueParamTypes(const void*, uint32_t index)
 {
-    return kProcedurePursueParamTypes_2[index].name;
+    return kProcedurePursueParamTypes[index].name;
 }
 
 // @f4 0x1406f2f70  shared/ai/BGSProcedure.h:336

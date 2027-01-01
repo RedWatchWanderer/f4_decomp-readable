@@ -120,7 +120,7 @@ public:
         ~ScopedInventoryChangeMessageContext();
     };
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSKeyword* WorkbenchCookingKeyword_DO_pForm;
 extern BGSSoundDescriptorForm* CookingMenuCraftingLoopSound_DO_pForm;
 extern BGSSoundDescriptorForm* ChemlabMenuCraftingLoopSound_DO_pForm;
@@ -208,7 +208,7 @@ void CookingMenu::BuildConfirmed(bool)
     if (pcobj) {
         TESForm* item = pcobj->pCreatedItem;
         TESBoundObject* bound = item && item->IsBoundObject() ? static_cast<TESBoundObject*>(item) : 0;
-        TESObjectREFR_AddInventoryItem(pPlayer_2, bound, ExtraListPtr(), pcobj->Data.numConstructed, 0, 0, 0);
+        TESObjectREFR_AddInventoryItem(pPlayer, bound, ExtraListPtr(), pcobj->Data.numConstructed, 0, 0, 0);
 
         Scaleform::GFx::Value autoBuild;
         MenuObj.GetMember("autoBuild", &autoBuild);
@@ -1550,7 +1550,7 @@ struct AddPerkEntry
     uint32_t* uiindex;                 // 0x18
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 void Scaleform_GFx_Movie_CreateObject(void* view, Value* value, void* first, void* second, uint32_t count);
@@ -1564,7 +1564,7 @@ void ExamineMenu_FillPerkArrayForRecipe(ExamineMenu* menu, ModChoiceData* entry,
 
 static inline bool ConditionsPass(BGSConstructibleObject* instance)
 {
-    return !instance->Conditions.pHead || TESCondition_IsTrue_TESObjectREFR(&instance->Conditions, pPlayer_2, pPlayer_2);
+    return !instance->Conditions.pHead || TESCondition_IsTrue_TESObjectREFR(&instance->Conditions, pPlayer, pPlayer);
 }
 
 // Builds one perk's display object and appends it to the menu's list.

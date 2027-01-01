@@ -244,7 +244,7 @@ done:
 namespace ns_LockUtils_FindActorToWarn_operator_call {
 class PlayerCharacter;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float AITimer_fTimer;
 extern const float fAILockDoorsSeenRecentlySeconds_uValue_str;
 
@@ -372,7 +372,7 @@ BSContainer::ForEachResult FindActorToWarn::operator()(unsigned, const NiPointer
             DetectionState* state = ActorKnowledge_RequestDetectionState(arspKnowledge.m_pObject, DETECTION_PRIORITY_NORMAL);
             if (state) {
                 if ((state->GetHighest() > 0 || state->Get360LOS() ||
-                     (target == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer_2)) ||
+                     (target == TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting(pPlayer)) ||
                      !(Elapsed(state->fLastDetectedTimeStamp) >= fAILockDoorsSeenRecentlySeconds_uValue_str)) &&
                     Actor_GetShouldAttackActor(pActor, target, 1)) {
                     pActorToWarn = target;

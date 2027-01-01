@@ -1719,7 +1719,7 @@ public:
     bool HasActiveQuests() const;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class TESQuest {
 public:
@@ -1741,7 +1741,7 @@ void TESQuest::OnObjectiveDisplayed()
         SendHUDMessage::DisplayQuestStarted(*this);
         data_usFlags |= 0x20;
     }
-    if (!pPlayer_2->HasActiveQuests()) {
+    if (!pPlayer->HasActiveQuests()) {
         data_usFlags |= 0x800;
         GetEventSource()->Notify(TESQuestEvent::Event(0, this));
         if (data_ucQuestType == 6)
@@ -2388,7 +2388,7 @@ uint64_t QuestStatus_QEventSource();
 uint64_t BSTEventSource_QuestStatus_Event_Notify(uint64_t, uint64_t);
 uint64_t PlayerCharacter_OnQuestCompleted(uint64_t, layout::TESQuest*);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
 {
@@ -2407,7 +2407,7 @@ uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
             localState1.value2 = reinterpret_cast<uint64_t>(self);
             const uint64_t callResult671 = QuestStatus_QEventSource();
             BSTEventSource_QuestStatus_Event_Notify(callResult671, reinterpret_cast<uintptr_t>(&localState1));
-            const uint64_t value851 = pPlayer_2;
+            const uint64_t value851 = pPlayer;
             PlayerCharacter_OnQuestCompleted(value851, self);
             const uint8_t value1001 = self->data.ucQuestType;
             if (!(value1001 == 6)) {
@@ -3150,7 +3150,7 @@ inline void Free(void*p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_
 inline void*Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
 class TESQuest{public:unsigned char unknown00[0xf4];unsigned char flags;static void GetQuestLog(List*,TESQuest*,bool,bool,bool);};
 class TESQuestStageItem{public:unsigned char unknown00[0x16];bool m_bHasLogEntry;TESQuest*m_pOwner;};
-struct Player{unsigned char unknown00[0x7c8];List questLog;};extern Player*pPlayer_2;
+struct Player{unsigned char unknown00[0x7c8];List questLog;};extern Player*pPlayer;
 struct Arena{void*pScrapHeap;void BSTObjectArenaScrapAllocBase_ctor();Arena(){BSTObjectArenaScrapAllocBase_ctor();}void*BSTObjectArenaScrapAlloc_Allocate(unsigned);};
 struct BSTBTreePolicy_Node{unsigned char unknown00[0x30];void*child;unsigned char unknown38[0x68-0x38];unsigned uiUsedEntries;};
 struct BSTScrapSet_TESQuest_ptr{Arena arena;unsigned Map_uiActiveEntry,Map_uiAllocatedSize;BSTBTreePolicy_Node*Map_pRoot;void*Map_pAvailNodes;BSTScrapSet_TESQuest_ptr():Map_uiActiveEntry(0),Map_uiAllocatedSize(6),Map_pRoot(0),Map_pAvailNodes(0){BSTBTreePolicy_Node*n=(BSTBTreePolicy_Node*)arena.BSTObjectArenaScrapAlloc_Allocate(128);n->uiUsedEntries=0;n->child=0;Map_pRoot=n;}void BSTBTreePolicy_dtor_TESQuest();bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_BSTScrapSet(TESQuest**,TESQuest**);};
@@ -3159,7 +3159,7 @@ void BSSimpleList_TESQuestStageItem_RemoveAll(List*,bool,bool);
 // src: PC_PDB_2019 0x1405d7420
 void TESQuest::GetQuestLog(List*out,TESQuest*apQuest,bool abShowCompleted,bool abNewestFirst,bool abShowAll){if(!out)return;
  while(out->m_pkNext){List*next=out->m_pkNext->m_pkNext;out->m_pkNext->m_pkNext=0;List*node=out->m_pkNext;if(node){BSSimpleList_TESQuestStageItem_RemoveAll(node,false,false);Free(node);}out->m_pkNext=next;}out->m_item=0;
- BSTScrapSet_TESQuest_ptr foundList;List*pList=&pPlayer_2->questLog;
+ BSTScrapSet_TESQuest_ptr foundList;List*pList=&pPlayer->questLog;
  while(pList){TESQuestStageItem*pItem=pList->m_item;if(!pItem)break;TESQuest*owner=pItem->m_pOwner;pList=pList->m_pkNext;
  if(!owner)continue;
  bool bDisplay = !apQuest ? ((abShowCompleted==((owner->flags>>1)&1)||abShowAll) && !foundList.BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_BSTScrapSet(&owner,&owner)) : owner==apQuest; if(!bDisplay)continue;
@@ -10763,7 +10763,7 @@ uint32_t TESQuest_lambda_4b461259_helper_func_cdecl(void* apScene)
 namespace ns_TESQuest_lambda_d90fba81_operator_call {
 extern "C" void TESDataHandler_ReleaseForm(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct Cls {
     void** vtable;
@@ -10777,7 +10777,7 @@ extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* apScene, 
     if (apScene != nullptr && apScene->pTemplateScene != nullptr) {
         TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
         apScene->pParentQuest = nullptr;
-        void* rax = pPlayer_2;
+        void* rax = pPlayer;
         if (rax != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) == apScene) {
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) = nullptr;
         }
@@ -12337,7 +12337,7 @@ struct GlobalObj {
 
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern GlobalObj* pPlayer_2;
+extern GlobalObj* pPlayer;
 void TESDataHandler_ReleaseForm(void* handler, BGSScene* form);
 }
 
@@ -12399,7 +12399,7 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
         if (p && p->pTemplateScene) {
             TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, p);
             p->pParentQuest = 0;
-            GlobalObj* g = pPlayer_2;
+            GlobalObj* g = pPlayer;
             if (g && g->pFieldD70 == p) {
                 g->pFieldD70 = 0;
             }
@@ -18178,14 +18178,14 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int result;
-    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
+    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pInterior, arFunc);
     } else {
@@ -18246,13 +18246,13 @@ public:
     template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x1405ea4d0
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)

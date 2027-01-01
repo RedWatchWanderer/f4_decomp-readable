@@ -97,7 +97,7 @@ struct Unknown_Visit {
 
 void BGSInventoryItem_ForEachStack_lambda_fcae2324(BGSInventoryItem* entry, Unknown_Visit* visit);
 
-// The object at pPlayer_2; the class is not identified yet.
+// The object at pPlayer; the class is not identified yet.
 class PlayerCharacter {
 public:
     virtual void Unk000();
@@ -338,9 +338,9 @@ public:
     virtual void DropObject(uint32_t* result, BGSObjectInstance* value, BSTSmallArray_unsigned_int_4* array, int32_t unk20, void* unk28, void* unk30);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
-// Collects what the key's entry holds into a small array and hands it to the object at pPlayer_2.
+// Collects what the key's entry holds into a small array and hands it to the object at pPlayer.
 void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsigned int auiDropAmount)
 {
     InventoryUserUIInterfaceEntry* key = this;
@@ -365,7 +365,7 @@ void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsig
         BGSObjectInstance built;
         BGSObjectInstance_ctor_TESForm(&built, entry->pObject, 0);
         uint32_t result;
-        pPlayer_2->DropObject(&result, &built, &stackDataA, auiDropAmount, nullptr, nullptr);
+        pPlayer->DropObject(&result, &built, &stackDataA, auiDropAmount, nullptr, nullptr);
     }
 }
 }   // namespace ns_InventoryUserUIInterfaceEntry_DropItem

@@ -65,7 +65,7 @@ struct MapDataSingleton {
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const float RAD_TO_DEG_PipboyMapData;
 extern BSFixedString PipboyMapData_MarkerRotationKeySC;
-extern MapDataSingleton* pPlayer_2;
+extern MapDataSingleton* pPlayer;
 
 class PipboyMapData {
     char reserved0[0x60];
@@ -79,7 +79,7 @@ class PipboyMapData {
 
 void PipboyMapData::UpdatePlayerMarkerRotation()
 {
-    TESObjectCELL* pparentCell = pPlayer_2->cell;
+    TESObjectCELL* pparentCell = pPlayer->cell;
     if (!pparentCell)
         return;
 
@@ -313,7 +313,7 @@ public:
     static int GetSeenValue(const NiPoint3& arLocation);
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BSFixedString PipboyMapData_MarkerPositionYKeySC;
 extern BSFixedString PipboyMapData_MarkerPositionXKeySC;
 extern BSFixedString PipboyMapData_MarkerVisibleKeySC;
@@ -348,7 +348,7 @@ void PipboyMapData::UpdateDoorVisibility(PipboyObject& arDoorMarker, ObjectRefHa
     bool bIsQuestMarker = LocalQuestMarkers.contains(aDoorRefrHandle);
     bool bSeen = TESObjectCELL::GetSeenValue(doorPosition) > 0;
     bool bVisible = !bIsQuestMarker && bSeen &&
-                    fabsf(doorPosition.z - pPlayer_2->kLocation.z) <= fDoorMarkerHeightDiffLimit_uValue_str;
+                    fabsf(doorPosition.z - pPlayer->kLocation.z) <= fDoorMarkerHeightDiffLimit_uValue_str;
     arDoorMarker.GetMember<PipboyPrimitiveValue<bool> >(PipboyMapData_MarkerVisibleKeySC)->SetValue(bVisible);
     pDoor->DecRefCount();
 }

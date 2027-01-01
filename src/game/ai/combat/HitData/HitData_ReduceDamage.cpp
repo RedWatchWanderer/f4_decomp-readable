@@ -247,7 +247,7 @@ public:
 extern const float fCombatPlayerBleedoutHealthDamageMult_uValue_str;
 extern const float fPlayerMaxBlockResistance_uValue_str;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 struct DamageImpactData
@@ -463,7 +463,7 @@ void HitData::ReduceDamage(bool abIgnoreBlocking)
             fReflectedDamage = freflectPercent * fHealthDamage;
     }
 
-    if (sptarget.get() == pPlayer_2 && !IsFlagSet(kFlagIgnoreDamage))
+    if (sptarget.get() == pPlayer && !IsFlagSet(kFlagIgnoreDamage))
     {
         float damageTakenMult = BSTSingletonSDMBase_pinstanceS_VATS->GetPlayerDamageTakenMult();
         if (damageTakenMult != fOne)

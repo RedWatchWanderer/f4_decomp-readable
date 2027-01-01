@@ -254,7 +254,7 @@ extern float fCombatMusicNearCombatInnerRadius_uValue_str;
 extern float fCombatMusicNearCombatOuterRadius_uValue_str;
 extern float fCombatMusicPlayerTargetedThreatRatio_uValue_str;
 extern float fCombatMusicPlayerNearStrengthMult_uValue_str;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 struct PlayerDetectedCapture
 {
@@ -307,7 +307,7 @@ int CombatGroup_ForEachMemberT_lambda_92949aaf(CombatGroup* pGroup, const Player
         NiPointer<Actor> actor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, actor);
         if (actor && actor.m_pObject != pExcludedActor)
-            result = pPlayer_2->RequestDetectionLevel(actor, kDetectionPriority3) > 0 ? 0 : 1;
+            result = pPlayer->RequestDetectionLevel(actor, kDetectionPriority3) > 0 ? 0 : 1;
     }
     return result;
 }
@@ -359,9 +359,9 @@ bool CombatManager::ShouldPlayCombatMusic() const
             continue;
         if (pgroup->uiSearchCount > 0 || pgroup->GetTargetCount() == 0 || pgroup->IsFleeing())
             continue;
-        if (pgroup->IsTarget(pPlayer_2))
+        if (pgroup->IsTarget(pPlayer))
         {
-            if (pgroup->GetTargetLost(pPlayer_2))
+            if (pgroup->GetTargetLost(pPlayer))
                 continue;
             if (bmusicPlaying)
             {
@@ -387,10 +387,10 @@ bool CombatManager::ShouldPlayCombatMusic() const
         {
             if (bmusicPlaying)
             {
-                if (pgroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatOuterRadius_uValue_str) != nullptr)
+                if (pgroup->FindMemberNearActor(pPlayer, fCombatMusicNearCombatOuterRadius_uValue_str) != nullptr)
                     bplayCombatMusic = true;
             }
-            else if (pgroup->FindMemberNearActor(pPlayer_2, fCombatMusicNearCombatInnerRadius_uValue_str) != nullptr)
+            else if (pgroup->FindMemberNearActor(pPlayer, fCombatMusicNearCombatInnerRadius_uValue_str) != nullptr)
             {
                 if (!bPlayerDetected)
                     bPlayerDetected = CombatGroup_ForEachMemberT_lambda_92949aaf(pgroup, PlayerDetectedCapture(), nullptr) == BSContainer::Stop;
@@ -708,7 +708,7 @@ public:
     virtual void VUnk242();
     virtual void SetCombatMusicPlaying(bool abPlaying);
 };
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
+extern PlayerCharacter* pPlayer;   // PlayerCharacter::pinstanceS
 
 class AITimer {
 public:
@@ -747,7 +747,7 @@ void CombatManager::Revert(BGSLoadGameBuffer*) {
     CombatMusicUpdateTimer.Reset();
     uiCombatantCount = 0;
     uiNextGroupID = 1;
-    pPlayer_2->SetCombatMusicPlaying(false);
+    pPlayer->SetCombatMusicPlaying(false);
     for (uint32_t i = 0; i < CombatGroups.GetSize(); ++i) {
         CombatGroup* pgroup = CombatGroups.GetAt(i);
         if (pgroup)

@@ -197,7 +197,7 @@ static inline TESLeveledList *GetLeveledList(TESForm *apForm) {
     return 0;
 }
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 // src: PC_PDB_2019 0x14015bdb0
 void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned short asCount,
@@ -285,7 +285,7 @@ void TESLeveledList::CalculateCurrentFormList(unsigned short asLevel, unsigned s
                 if (pSpecial) {
                     int itargetlevel = asLevel;
                     unsigned uiRoll = BSRandom::UnsignedInt(100);
-                    unsigned short usplayerLevel = Actor_GetLevel(pPlayer_2);
+                    unsigned short usplayerLevel = Actor_GetLevel(pPlayer);
                     if (uiRoll < static_cast<unsigned>(pSpecial->fValue)) {
                         RunEpicAdjustment(usplayerLevel, itargetlevel, *instancefilter);
                         instancefilter->bEpic = true;

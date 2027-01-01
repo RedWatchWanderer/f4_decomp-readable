@@ -182,7 +182,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   }
   return spSmartPointerOut.ptr != 0;
 }
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 
 class BGSInventoryItem {
 public:
@@ -220,7 +220,7 @@ bool ContainerMenu::ShouldPlantExplosiveWeapon(const BGSInventoryItem &arItem) c
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hContainerRef, spcontainer);
     if (spcontainer.ptr) {
       BGSObjectInstance contRefInst(spcontainer.ptr, spcontainer.ptr->extraList->GetInstanceData());
-      BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x92, pPlayer_2, &contRefInst, &fhasPerk);
+      BGSEntryPoint::HandleEntryPoint((BGSEntryPoint::ENTRY_POINT)0x92, pPlayer, &contRefInst, &fhasPerk);
       if (fhasPerk != 0.0f) {
         TESForm *pObject = arItem.pObject;
         TESObjectWEAP *pWeapon = pObject->cFormType == 0x2b ? static_cast<TESObjectWEAP *>(pObject) : 0;

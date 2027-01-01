@@ -722,7 +722,7 @@ public:
   REFR_LOCK *pLock;
 };
 class PlayerCharacter : public TESObjectREFR {};
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern const char *sContainerActivate_uValue_str, *sTakeAll_uValue_str, *sStealFrom_uValue_str,
     *sUnlock_uValue_str, *sSearch_uValue_str, *sEmpty_uValue_str;
 extern Setting *pLockLevelNames[];
@@ -751,8 +751,8 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
   int elevel = plock ? REFR_LOCK_GetLockLevel(plock, apItemActivated) : 9;
   bool bempty = TESObjectREFR_GetInventoryCount(apItemActivated, false, false) == 0;
   bool bstealFrom = TESObjectREFR_IsCrimeToActivate(apItemActivated);
-  bool command = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) &&
-                 !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer_2, apItemActivated) && !blocked &&
+  bool command = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) &&
+                 !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer, apItemActivated) && !blocked &&
                  !bstealFrom;
   TESForm *powner = TESObjectREFR_GetOwnerRawForm(apItemActivated);
   const char *ptargetString = TESObjectREFR_GetDisplayFullName(apItemActivated);
@@ -795,7 +795,7 @@ bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
                               sEmpty_uValue_str);
   else if (blocked) {
     const char *description =
-        plock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, plock->pKey->iFormID, true)
+        plock->pKey && TESObjectREFR_HasObjectId(pPlayer, plock->pKey->iFormID, true)
             ? BGSLocalizedString_QString(&plock->pKey->strFullName)
             : pLockLevelNames[elevel]->uValue.str;
     arstrResultString.SPrintF("%s\n[%s]", arstrResultString.c_str(),

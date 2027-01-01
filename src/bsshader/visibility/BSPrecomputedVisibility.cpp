@@ -500,7 +500,7 @@ class IOManager {
 public:
     bool AddTask(IOTask* apTask) throw();
 };
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -555,7 +555,7 @@ void MultiCellVisibilityData::SubmitTomeCollectionBuildJob(bool aBuildImmediatel
         spTomeCollectionBuildTask->CellVisibilityDataA.SetAllocSize(ActiveCellVisibilityDataA.GetSize());
         ActiveCellVisibilityDataA.CopyTo(spTomeCollectionBuildTask->CellVisibilityDataA);
         if (!aBuildImmediately) {
-            pIOManager_2->AddTask(spTomeCollectionBuildTask);
+            pIOManager->AddTask(spTomeCollectionBuildTask);
         } else {
             spTomeCollectionBuildTask->Run();
             spTomeCollectionBuildTask->eState = TASK_FINISHED;

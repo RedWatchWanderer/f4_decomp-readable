@@ -628,7 +628,7 @@ public:
     void AddMessage(const BSFixedString&, UI_MESSAGE_TYPE);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESObjectREFR* LockpickingMenu_pLockTarget_S;
 extern TESBoundObject* pLockpick;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -640,7 +640,7 @@ extern float appTimer_fRealTimeDelta;
 // src: PC_PDB_2019 0x14129df30
 void LockpickingMenu::DamageLockpick() {
     float funbreakable = 0.0f;
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kUnbreakableLockpicks, pPlayer_2,
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kUnbreakableLockpicks, pPlayer,
         &funbreakable);
 
     if (funbreakable == 0.0f && fPickBreakSecs == 0.0f) {
@@ -670,7 +670,7 @@ void LockpickingMenu::DamageLockpick() {
         fPickAngle = 0.0f;
 
         if (LockpickingMenu_pLockTarget_S) {
-            PlayerCharacter* player = pPlayer_2;
+            PlayerCharacter* player = pPlayer;
             ActorValueInfo* skill = BSTSingletonImplicit<ActorValue>::QInstance().Lockpicking();
             typedef void (*UseSkillFunction)(PlayerCharacter*, ActorValueInfo*, float, TESObjectREFR*);
             const uintptr_t* virtualFunctions = player->virtualFunctions;
@@ -682,7 +682,7 @@ void LockpickingMenu::DamageLockpick() {
             {
                 PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext;
                 PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);
-                pPlayer_2->RemoveItem(data);
+                pPlayer->RemoveItem(data);
                 PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
             }
             ++uiPicksBroken;

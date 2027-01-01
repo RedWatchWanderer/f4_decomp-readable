@@ -143,14 +143,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afe220  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierInternalStateReflection.cpp:56
 extern unsigned char hkbMoveCharacterModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbMoveCharacterModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbMoveCharacterModifierInternalStateClass()
 {
-    hkClass_ctor(hkbMoveCharacterModifierInternalStateClass, "hkbMoveCharacterModifierInternalState", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbMoveCharacterModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkbMoveCharacterModifierInternalStateClass, "hkbMoveCharacterModifierInternalState", hkReferencedObjectClass, 24, 0, 0, 0, 0, hkbMoveCharacterModifierInternalStateClass_Members, 1, 0, 0, 0, 0);
 }
 
 // @f4 0x142afe290  Havok/behavior/behavior/classes/reflections/hkbMoveCharacterModifierInternalStateReflection.cpp:98

@@ -746,7 +746,7 @@ public:
     bool RemoveTask(IOTask* apTask);
 };
 
-extern "C" IOManager* pIOManager_2;   // IOManager singleton
+extern "C" IOManager* pIOManager;   // IOManager singleton
 
 namespace BSResource
 {
@@ -849,7 +849,7 @@ void BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::DoOnChildrenFinished()
     {
         _mm_mfence();
         const unsigned int uiThreadID = GetCurrentThreadId();
-        if (uiThreadID == pIOManager_2->GetThreadID())
+        if (uiThreadID == pIOManager->GetThreadID())
         {
             unsigned int busy = uiPending;
             const unsigned int size = Handles.GetSize();
@@ -872,7 +872,7 @@ void BGSCombinedCellGeometryDB::ModelDB::QueuedHandles::DoOnChildrenFinished()
         {
             iState = 5;
             if (eoldState == 1)
-                pIOManager_2->RemoveTask(this);
+                pIOManager->RemoveTask(this);
         }
         else
         {
@@ -9872,7 +9872,7 @@ public:
 	void ForceSignal();
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 struct SpinWait {
 	SpinWait() : uiCount(0) {}
@@ -9965,7 +9965,7 @@ void PreloadTask::AddRequest(const CDXInfoKey& aCellKey, LoadTask* apLoadTask)
 				pReleased->DeleteThis(1);
 		}
 
-		pIOManager_2->ForceSignal();
+		pIOManager->ForceSignal();
 
 		if (!bFailed)
 			return;
@@ -12508,7 +12508,7 @@ struct Object
 	Member118_Object k118;
 };
 
-extern unsigned __int64 pIOManager_2;
+extern unsigned __int64 pIOManager;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 void IOManager_AddPostProcessTask(unsigned __int64, Object*);
 void BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_Cancel(unsigned __int64, void*);
@@ -12517,7 +12517,7 @@ void BGSCombinedCellGeometryDB_LoadTask_DoOnCollectionFinished(Object* apThis)
 {
 	if (apThis->uc0)
 	{
-	unsigned __int64 v0 = pIOManager_2;
+	unsigned __int64 v0 = pIOManager;
 	IOManager_AddPostProcessTask(v0, apThis);
 	return;
 	}
@@ -15642,7 +15642,7 @@ bool BSResource_EntryQueue_Pop_ModelDB(LockedQueue* queue, QueueNode** arpEntry)
 
 // @f4 0x14036cb80  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:925
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_PostProcess {
-extern void* pIOManager_2;
+extern void* pIOManager;
 
 uint8_t BGSCombinedCellGeometryDB_LoadTask_TryFinish(void*);
 void IOManager_AddPostProcessTask(void*, void*);
@@ -15650,7 +15650,7 @@ void IOManager_AddPostProcessTask(void*, void*);
 void BGSCombinedCellGeometryDB_LoadTask_PostProcess(void* object)
 {
     if (BGSCombinedCellGeometryDB_LoadTask_TryFinish(object) == 0) {
-        IOManager_AddPostProcessTask(pIOManager_2, object);
+        IOManager_AddPostProcessTask(pIOManager, object);
     }
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_LoadTask_PostProcess

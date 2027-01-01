@@ -60,7 +60,7 @@ void hkBaseSystem::initSingletons()
 
 // @f4 0x141893db0  Havok/common/base/system/hkBaseSystem.cpp:267
 namespace ns_hkBaseSystem_quitSingletons {
-extern hkSingletonInitNode* hkSingletonInitList_2;
+extern hkSingletonInitNode* hkSingletonInitList;
 
 namespace hkBaseSystem
 {
@@ -68,7 +68,7 @@ namespace hkBaseSystem
 void quitSingletons()
 {
     hkInplaceArray<hkSingletonInitNode*, 128> nodes;
-    for (hkSingletonInitNode* node = hkSingletonInitList_2; node; node = node->m_next) {
+    for (hkSingletonInitNode* node = hkSingletonInitList; node; node = node->m_next) {
         if (*node->m_value && node->m_createFunc) {
             nodes.pushBack(node);
         }

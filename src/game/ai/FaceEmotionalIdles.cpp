@@ -110,14 +110,14 @@ struct GraphTransitions {
   unsigned *offsets;
   char *records;
 };
-extern GraphTransitions state_2;
+extern GraphTransitions state;
 typedef void (*TransitionFn)(unsigned, const void *, GraphState *);
 extern TransitionFn pEnterStatesA[8];
 extern void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager_AutoScrapBuffer *, size_t, size_t);
 extern void MemoryManager_AutoScrapBuffer_dtor(MemoryManager_AutoScrapBuffer *);
 int FaceEmotionalIdles_TransitionToState(const BSFixedString &arState, const unsigned &stateIndex,
                   float afTransitionTime) {
-  GraphTransitions &table = state_2;
+  GraphTransitions &table = state;
   int result = -1;
   if (stateIndex != ~0u) {
     GraphState &realdata = pInternalDataA[stateIndex];
@@ -254,7 +254,7 @@ namespace FaceEmotionalIdles
         void MemoryManager_AutoScrapBuffer_ctor_uint64(MemoryManager::AutoScrapBuffer* buffer, size_t size, size_t alignment);
         void MemoryManager_AutoScrapBuffer_dtor(MemoryManager::AutoScrapBuffer* buffer);
         extern InternalData pInternalDataA[];
-        extern StateTable state_2;
+        extern StateTable state;
         extern void (*pEnterStatesA_3)(unsigned int actionID, void* parameters, InternalData* instance);
     }
 
@@ -268,26 +268,26 @@ namespace FaceEmotionalIdles
             InternalData* instance = &pInternalDataA[arData.uiInstanceHandle];
             result = NoSuchState;
             unsigned int i = 0;
-            if (i < state_2.stateCount)
+            if (i < state.stateCount)
             {
                 const float immediateRate = 60.0f;
                 do
                 {
-                    if (state_2.stateNames[i].pData == arFromState.pData)
+                    if (state.stateNames[i].pData == arFromState.pData)
                     {
-                        unsigned int first = state_2.offsets[i];
-                        unsigned int next = state_2.offsets[i + 1];
+                        unsigned int first = state.offsets[i];
+                        unsigned int next = state.offsets[i + 1];
                         result = NoDirectTransitionExists;
-                        unsigned char* action = state_2.actions + first * state_2.actionSize;
-                        unsigned char* pstopAt = state_2.actions + next * state_2.actionSize;
-                        for (; action < pstopAt && result != TransitionQueuedSuccessfully; action += state_2.actionSize)
+                        unsigned char* action = state.actions + first * state.actionSize;
+                        unsigned char* pstopAt = state.actions + next * state.actionSize;
+                        for (; action < pstopAt && result != TransitionQueuedSuccessfully; action += state.actionSize)
                         {
                             const StateAction& entry = *reinterpret_cast<const StateAction*>(action);
                             unsigned int actionID = entry.id;
                             if (entry.kind == kDialogueAction)
                             {
                                 MemoryManager::AutoScrapBuffer buffer;
-                                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, state_2.actionSize, 8);
+                                MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, state.actionSize, 8);
                                 *static_cast<float*>(buffer.pPtr) =
                                     afTransitionTime > 0.0f ? 1.0f / afTransitionTime : immediateRate;
                                 pEnterStatesA_3(actionID, buffer.pPtr, instance);
@@ -295,9 +295,9 @@ namespace FaceEmotionalIdles
                                 MemoryManager_AutoScrapBuffer_dtor(&buffer);
                             }
                         }
-                        i = state_2.stateCount;
+                        i = state.stateCount;
                     }
-                } while (++i < state_2.stateCount);
+                } while (++i < state.stateCount);
             }
         }
         return result;

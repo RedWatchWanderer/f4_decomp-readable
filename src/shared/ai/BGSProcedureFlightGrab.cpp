@@ -1609,21 +1609,21 @@ void BSTDerivedCreator_BGSProcedureFlightGrab_IProcedure_Destroy(void*, IProcedu
 
 // @f4 0x1406da270  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes {
-extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFlightGrabParamTypes_2[iparamIndex].type;
+    return kProcedureFlightGrabParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureFlightGrabParamTypes
 
 // @f4 0x1406da290  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes {
-extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureFlightGrabParamTypes_2[iparamIndex].name;
+    return kProcedureFlightGrabParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureFlightGrabParamTypes
 

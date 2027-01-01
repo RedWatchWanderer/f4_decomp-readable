@@ -487,7 +487,7 @@ public:
     unsigned char unknown000[0x1d0];
     BSTArray<BGSHeadPart*, BSTArrayHeapAllocator> HeadPartsA;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern const BGSListForm* ChargenOptionSortedList_DO_pForm;     // the sort order of hair colours and head parts
 
@@ -792,11 +792,11 @@ void BGSChargenUtils::Initialize(TESObjectREFR* apVendor, EditMode aMode)
     SEX esex = pTargetNPC->GetSex();
     TESNPC* const pcache = pCacheNPC;
     pcache->CopyMorphAndHeadDataFromNPC(pTargetNPC);
-    if (pcache == pPlayer_2->GetNPC()) {
+    if (pcache == pPlayer->GetNPC()) {
         if (pcache->pTintingData)
-            pPlayer_2->pTintingData->CopyFrom(*pcache->pTintingData);
+            pPlayer->pTintingData->CopyFrom(*pcache->pTintingData);
         else
-            pPlayer_2->FreeTintingData();
+            pPlayer->FreeTintingData();
     }
     const OptionOrder fnsortOptions(psortedOptionList);
     ClearMetadata();

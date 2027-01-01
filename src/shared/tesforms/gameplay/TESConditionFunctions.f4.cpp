@@ -753,7 +753,7 @@ public:
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
 // src: PC_PDB_2019 (PlayerCharacter::pinstanceS, an Actor)
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: PC_PDB_2019 (ConsoleLog)
 class ConsoleLog
@@ -805,7 +805,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
                 pactor = sptarget->AsActor();
             if (pactor) {
                 // A limb is targeted: take the height of the line-of-sight point the player has on the actor.
-                ACTOR_LOS_LOCATION elosLoc = pPlayer_2->RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
+                ACTOR_LOS_LOCATION elosLoc = pPlayer->RequestLOSLocation(pactor, DETECTION_PRIORITY_3);
                 fHeight = pactor->CalculateLOSLocation(elosLoc).z;
             } else if (ptarget3d) {
                 // Otherwise the centre of the bound of its 3D, or its position when it has no 3D.
@@ -813,7 +813,7 @@ bool Script::GetVATSTargetHeightConditionFunction(ConditionCheckParams& arData, 
             } else {
                 fHeight = sptarget->location.z;
             }
-            afReturnValue = fHeight - pPlayer_2->location.z;
+            afReturnValue = fHeight - pPlayer->location.z;
         }
     }
     // Print the result to the console when condition results are being shown on this thread.
@@ -1677,7 +1677,7 @@ public:
     BSPointerHandle_TESObjectREFR hCommandWaitMarker;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 namespace Script
@@ -1690,8 +1690,8 @@ bool Script::GetCommandLocationDistanceConditionFunction(ConditionCheckParams& a
 {
     // the result is cleared as a 32-bit integer zero (as in the game's other condition functions)
     *(uint32_t*)&afResult = 0;
-    BSPointerHandle_TESObjectREFR hLocation = pPlayer_2->hCommandWaitMarker;
-    DistanceQuery kQuery(pPlayer_2->GetActorDoingPlayerCommand(), hLocation.get());
+    BSPointerHandle_TESObjectREFR hLocation = pPlayer->hCommandWaitMarker;
+    DistanceQuery kQuery(pPlayer->GetActorDoingPlayerCommand(), hLocation.get());
     if (kQuery.spTarget.m_pObject)
         afResult = kQuery.pActor->GetDistanceFromReference(kQuery.spTarget.m_pObject, false, false);
     if (Script_m_bSystemOutput)

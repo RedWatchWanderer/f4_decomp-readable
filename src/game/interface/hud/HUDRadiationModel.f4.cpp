@@ -1121,7 +1121,7 @@ namespace PowerArmor
     bool QActorInPowerArmor(const Actor& arActor);
 }
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const float fPowerArmorEnvironmentalRadsMultiplier_uValue_str;
 
 
@@ -1275,7 +1275,7 @@ float HUDRadiationModel::CalculateEnvironmentalDamage()
     BSAutoLock<BSSpinLock> locker(RadiationDamageArrayLock);
     float environmentalDamage = 0.0f;
     EnvironmentalDamageA.ConditionalRemove(SumEnvironmentalDamage(environmentalDamage), true);
-    if (PowerArmor::QActorInPowerArmor(*(Actor*)pPlayer_2))
+    if (PowerArmor::QActorInPowerArmor(*(Actor*)pPlayer))
         environmentalDamage *= fPowerArmorEnvironmentalRadsMultiplier_uValue_str;
     return environmentalDamage;
 }

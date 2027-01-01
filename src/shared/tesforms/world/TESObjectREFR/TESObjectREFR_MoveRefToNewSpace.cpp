@@ -113,10 +113,10 @@ struct FixupRootNode {
 };
 extern void NiNode_ForEachChild_lambda_a0a352cc(NiNode *apRoot, FixupRootNode &arFunctor);
 
-extern TES *tes_2;
+extern TES *tes;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern __declspec(thread) int etMemContextS;
 
@@ -185,7 +185,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
         } else {
             if (poldcell && poldcell->IsAttached())
                 TESObjectREFR_Events_SendObjectLoaded(apRef->iFormID, false);
-            if (!pnewcell || !TES_IsCellLoaded(tes_2, pnewcell, false))
+            if (!pnewcell || !TES_IsCellLoaded(tes, pnewcell, false))
                 Methods(apRef)->Set3D(apRef, 0, true);
         }
         if (pnewcell && poldcell && Methods(apRef)->Get3D(apRef) &&
@@ -213,7 +213,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                     }
                     if (poldworld && IsPersistent(apRef))
                         TESWorldSpace_RemovePersistentRef(poldworld, apRef);
-                    if (!TES_IsCellLoaded(tes_2, apInterior, false) && !IsPersistent(apRef) &&
+                    if (!TES_IsCellLoaded(tes, apInterior, false) && !IsPersistent(apRef) &&
                         !AsActor(apRef)) {
                         bremove = true;
                     } else {
@@ -225,7 +225,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                 } else {
                     bsamecell = true;
                 }
-                if (TES_IsCellLoaded(tes_2, apInterior, true))
+                if (TES_IsCellLoaded(tes, apInterior, true))
                     battach = true;
             }
             if (bsamecell && battach)
@@ -248,7 +248,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                 if (pnewcell == poldcell) {
                     bsamecell = true;
                 } else {
-                    if (!TES_IsCellLoaded(tes_2, pnewcell, false) && !IsPersistent(apRef) &&
+                    if (!TES_IsCellLoaded(tes, pnewcell, false) && !IsPersistent(apRef) &&
                         !AsActor(apRef)) {
                         bremove = true;
                     } else if (pnewcell->IsSkyCell()) {
@@ -256,7 +256,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                     } else {
                         TESObjectCELL_AddReference_TESObjectCELL_Reference(pnewcell, apRef, false);
                     }
-                    if (TES_IsCellLoaded(tes_2, pnewcell, true)) {
+                    if (TES_IsCellLoaded(tes, pnewcell, true)) {
                         if (poldworld != apWorld) {
                             battach = true;
                             bdetach = true;
@@ -265,7 +265,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                                 if (pactor->pCurrentProcess)
                                     AIProcess_ComputeLastTimeProcessed(pactor->pCurrentProcess);
                             }
-                        } else if (bdetach && poldcell && TES_IsCellLoaded(tes_2, poldcell, true)) {
+                        } else if (bdetach && poldcell && TES_IsCellLoaded(tes, poldcell, true)) {
                             TaskQueueInterface_QueueHavokMove(TaskQueueInterface_pInstance, apRef);
                         }
                     }
@@ -314,7 +314,7 @@ void MoveRefToNewSpace(TESObjectREFR *apRef, TESObjectCELL *apInterior, TESWorld
                 TaskQueueInterface_QueueHavokInit(TaskQueueInterface_pInstance, apRef);
         }
 
-        if (!DontSave(apRef) && apRef != pPlayer_2) {
+        if (!DontSave(apRef) && apRef != pPlayer) {
             if (apRef->pParentCell != poldcell) {
                 apRef->AddChange(8);
             } else if (!poldcell) {

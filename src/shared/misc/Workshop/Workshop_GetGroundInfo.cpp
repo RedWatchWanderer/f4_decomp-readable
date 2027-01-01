@@ -515,7 +515,7 @@ public:
     // Q14: the eye position (location raised by the eye height), our own accessor
     NiPoint3 GetEyeLocation() const { return NiPoint3(location.x, location.y, fEyeHeight + location.z); }
 };
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // Q14: game transform to Havok transform (rotation rows masked to three lanes, translation scaled to Havok units,
 // w set to one)
@@ -601,7 +601,7 @@ void Workshop::GetGroundInfo(GroundInfo& arInfo, const PlacementItemData& arItem
         zOffset = castDepth;
     ktop.z = zOffset + kbottom.z;
 
-    PlayerCharacter* pplayer = pPlayer_2;
+    PlayerCharacter* pplayer = pPlayer;
     float playerEyeZ = pplayer->GetEyeLocation().z;
 
     hknpWorkshopCastCollector rayCollector(*pphysicsWorld, true, apIgnoreRef,

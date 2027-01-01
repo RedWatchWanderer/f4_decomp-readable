@@ -821,7 +821,7 @@ struct FaceGenManager
 };
 
 extern "C" FaceGenManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 
 struct Palette
 {
@@ -924,8 +924,8 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
                     {
                         Palette* tempEntry = (*entries)[tempIndex];
                         TESNPC_SetTintingData(pTargetNPC, tempEntry->usUniqueID, zero, uicolor);
-                        if (Actor_GetNPC(pPlayer_2) == pTargetNPC)
-                            PlayerCharacter_SetTintingData(pPlayer_2, tempEntry->usUniqueID, zero, uicolor);
+                        if (Actor_GetNPC(pPlayer) == pTargetNPC)
+                            PlayerCharacter_SetTintingData(pPlayer, tempEntry->usUniqueID, zero, uicolor);
                         uiTempFaceExtra = uicolor;
                     }
                 }
@@ -958,8 +958,8 @@ void BGSChargenUtils::SetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntr
 
         applyTint:
             TESNPC_SetTintingData(pTargetNPC, ptemplate->usUniqueID, afIntensity, uicolor);
-            if (Actor_GetNPC(pPlayer_2) == pTargetNPC)
-                PlayerCharacter_SetTintingData(pPlayer_2, ptemplate->usUniqueID, afIntensity, uicolor);
+            if (Actor_GetNPC(pPlayer) == pTargetNPC)
+                PlayerCharacter_SetTintingData(pPlayer, ptemplate->usUniqueID, afIntensity, uicolor);
 
             if (abTemporary)
                 uiTempFaceExtra = aEntryIndex;

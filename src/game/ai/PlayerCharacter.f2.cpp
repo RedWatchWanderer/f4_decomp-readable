@@ -634,7 +634,7 @@ struct ScriptEventSourceHolder {
     BSTEventSource<TutorialEvent> tutorials;
 };
 extern ScriptEventSourceHolder* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 enum DetectionState { Hidden, Detected, Caution, Danger };
@@ -656,7 +656,7 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
     bool warning = false;
     int idetection;
     if (methods->IsInCombat(this)) {
-        float lost = BSTSingletonSDMBase_pinstanceS_CombatManager->GetTargetLostPercentage(pPlayer_2);
+        float lost = BSTSingletonSDMBase_pinstanceS_CombatManager->GetTargetLostPercentage(pPlayer);
         if (lost < 1.0f) {
             idetection = static_cast<int>(lost * 100.0f);
             elastKnownSneakMode = Danger;
@@ -674,7 +674,7 @@ void PlayerCharacter::ShowStealthMeter(float afDelta) {
         }
         warning = true;
     } else {
-        idetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer_2, uiLOSCount);
+        idetection = BSTSingletonSDMBase_pinstanceS_ProcessLists->RequestHighestDetectionLevelAgainstActor(pPlayer, uiLOSCount);
         elastKnownSneakMode = idetection > 0 ? Detected : Hidden;
         if (idetection < 0)
             idetection *= static_cast<unsigned>(100.0f / fSneakVisualBaseValue_uValue_str);
@@ -914,7 +914,7 @@ public:
   float fDialogueCameraChangeRate;
 };
 
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern SettingT<GameSettingCollection> fDialogueMenuFOV;
@@ -925,8 +925,8 @@ extern SettingT<INISettingCollection> BSSceneGraph_fDefaultWorldFOV, BSSceneGrap
 bool PlayerCharacter::UpdateDialogueMenuFOV(bool abClose) {
   float frate = 0.0f;
   float targetFOV = fDialogueMenuFOV.uValue.f;
-  float sceneFOV = pPlayer_2->GetCurrentScene()
-                       ? pPlayer_2->GetCurrentScene()->GetMaxDialogueFOV(frate)
+  float sceneFOV = pPlayer->GetCurrentScene()
+                       ? pPlayer->GetCurrentScene()->GetMaxDialogueFOV(frate)
                        : 0.0f;
   float fdefaultfov = BSSceneGraph_fDefaultWorldFOV.uValue.f;
   if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->QFirstPerson())
@@ -1404,7 +1404,7 @@ public:
   static __int64 GetTimer() throw();
 };
 extern BSSpinLock MapMarkerLock;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern unsigned S112;
 extern __int64 timeout, timeout_iTargetTime;
 extern unsigned timeout_uiUpdateCount;
@@ -1432,7 +1432,7 @@ protected:
 // src: PC_PDB_2019 0x140ebdf00
 void PlayerCharacter::UpdateNearbyMapMarkers() throw() {
   BSAutoLock<BSSpinLock> guard(MapMarkerLock);
-  TESWorldSpace *world = pPlayer_2->GetWorldspace();
+  TESWorldSpace *world = pPlayer->GetWorldspace();
   if (world) {
     unsigned index = uiMapMarkerIterator;
     if (!(S112 & 1)) {
@@ -2512,7 +2512,7 @@ struct TESObjectREFR
 extern float fPerkComponentRadarCheckDistance_uValue_str;
 extern float fPerkComponentRadarDeactivateDistance_uValue_str;
 extern unsigned char PerkUtilities_HighlightedObjectMap_at_8[];
-extern void* volatile pPlayer_2;
+extern void* volatile pPlayer;
 
 void* TESObjectREFR_GetHandle(__int64, void*);
 unsigned char BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(__int64, __int64);
@@ -2533,7 +2533,7 @@ bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRad
     if (((__int64 (*)())*(__int64*)(vtable + 0x460))() != 0)
     {
         float base = fPerkComponentRadarCheckDistance_uValue_str;
-        float dist2 = CombatUtilities_CalculateDistanceSquared_NiPoint3(ref, (__int64)pPlayer_2 + 0xd0);
+        float dist2 = CombatUtilities_CalculateDistanceSquared_NiPoint3(ref, (__int64)pPlayer + 0xd0);
         threshold = base + radius;
         threshold = threshold * threshold;
         if (dist2 < threshold)
@@ -2548,7 +2548,7 @@ bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRad
             {
                 threshold = radius;
             }
-            boundDistance = CombatUtilities_CalculateBoundDistanceSquared((__int64)pPlayer_2, ref);
+            boundDistance = CombatUtilities_CalculateBoundDistanceSquared((__int64)pPlayer, ref);
             threshold = threshold * threshold;
             if (threshold > boundDistance)
                 bresult = true;

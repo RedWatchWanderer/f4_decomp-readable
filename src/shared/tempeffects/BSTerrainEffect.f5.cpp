@@ -90,7 +90,7 @@ public:
     void QueueHavokAdd(NiAVObject* __restrict pObject, bhkWorld* pWorld, unsigned int uiGroup, BIPED_PART ePart);
     void QueueNodeAttach(NiAVObject* __restrict pObject, NiNode* __restrict pParent, bool b1, bool b2);
 };
-extern TES* tes_2;
+extern TES* tes;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 extern float fCellAppTime;
@@ -139,7 +139,7 @@ void BSTerrainEffect::BeginEffect()
 {
     if (pCell && pCell->Get3D() && !(NiPoint3_INFINITY_POINT3 == Position)) {
         float flandHeight;
-        tes_2->GetLandHeight(Position, flandHeight);
+        tes->GetLandHeight(Position, flandHeight);
         spModel->m_kLocalTranslate = NiPoint3(Position.x, Position.y, flandHeight);
         Orientation.ToRotation(spModel->m_kLocalRotate);
         NiUpdateData updateData;

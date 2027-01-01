@@ -1256,7 +1256,7 @@ namespace BSGraphics { enum Usage { USAGE_DEFAULT = 0 }; }
 namespace ScreenShot { void BufferScreenShot(NiPointer<NiTexture>& rspTexture, unsigned int uiWidthDiv, unsigned int uiHeightDiv, BSGraphics::Usage eUsage); }
 
 struct SkyOwner { char pad[0x98]; Sky* pSky; };
-extern SkyOwner* tes_2;
+extern SkyOwner* tes;
 extern float Main_fFrameAnimTime;
 
 class BGSSaveLoadManager
@@ -1271,7 +1271,7 @@ public:
 void BGSSaveLoadManager::BufferSceneScreenShot()
 {
 	AutoMemContext kMemContext(0x59);
-	tes_2->pSky->Update(Main_fFrameAnimTime);
+	tes->pSky->Update(Main_fFrameAnimTime);
 	NiPointer<NiTexture> ptextureScreenshot;
 	if (BSGraphics_pCurContext)
 		ScreenShot::BufferScreenShot(ptextureScreenshot, 1, 3, (BSGraphics::Usage)::BSGraphics::USAGE_STAGING);

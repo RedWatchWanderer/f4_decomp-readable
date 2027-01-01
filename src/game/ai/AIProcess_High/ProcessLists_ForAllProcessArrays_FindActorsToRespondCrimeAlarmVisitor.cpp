@@ -25,7 +25,7 @@ struct GlobalState
     char pad[0xdff];
     unsigned char flags;
 };
-extern GlobalState* pPlayer_2;
+extern GlobalState* pPlayer;
 
 
 template <class T>
@@ -361,7 +361,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
                     if (bInRange && spactor->pCurrentProcess
                         && spactor->HasFactionThatCaresAboutCrime(rCrime.GetCrimeFaction()) && !spactor->IsAlarmed()
                         && spactor->actorState.GetSitSleepState() != 7
-                        && (!spactor->IsInCombat() || (pPlayer_2->flags & 4)))
+                        && (!spactor->IsInCombat() || (pPlayer->flags & 4)))
                     {
                         spactor->StartCombat(pCriminal, 0);
                         CombatGroup* pGroup = spactor->GetCombatGroup();

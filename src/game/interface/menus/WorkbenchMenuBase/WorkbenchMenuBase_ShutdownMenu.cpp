@@ -32,7 +32,7 @@ extern "C" {
     extern unsigned int BSFixedString_QEmptyString_local_static_guard;
     extern void atexit_BSFixedString_QEmptyString_empty();
     extern char hCraftingSoundLoop[];
-    extern void* pPlayer_2;
+    extern void* pPlayer;
 }
 
 inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
@@ -81,12 +81,12 @@ void WorkbenchMenuBase::ShutdownMenu() // src: PC_PDB_2019 0x140bea810
 
     if (spWorkbenchRef)
     {
-        char* pHolder = (char*)pPlayer_2 + 0x128;
+        char* pHolder = (char*)pPlayer + 0x128;
         int state = ((ActorState *)pHolder)->DoGetSitSleepState();
         if (state == 3)
         {
             void* pRef = spWorkbenchRef;
-            TESFurniture_Activate(*(void**)((char*)pRef + 0xe0), pRef, pPlayer_2, 0, 0);
+            TESFurniture_Activate(*(void**)((char*)pRef + 0xe0), pRef, pPlayer, 0, 0);
         }
     }
 }

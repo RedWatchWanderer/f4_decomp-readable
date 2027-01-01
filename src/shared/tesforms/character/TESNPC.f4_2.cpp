@@ -93,8 +93,8 @@ struct ScatterTable {
     Entry* entries;
 };
 
-extern ScatterTable<FormIDEntry> AltActivateTextMap_2;
-extern ScatterTable<PointerEntry> FacialBoneMorphIntensityMap_2;
+extern ScatterTable<FormIDEntry> AltActivateTextMap;
+extern ScatterTable<PointerEntry> FacialBoneMorphIntensityMap;
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
@@ -139,7 +139,7 @@ void TESNPC_ClearData(TESNPC* npc)
         uint32_t key = npc->iFormID;
         uint32_t hash;
         BSCRC32_GenerateCRC_2(&hash, key, 0);
-        ScatterTable<FormIDEntry>& table = AltActivateTextMap_2;
+        ScatterTable<FormIDEntry>& table = AltActivateTextMap;
         if (table.entries) {
             FormIDEntry* entry = &table.entries[hash & (table.capacity - 1)];
             if (entry->next) {
@@ -188,7 +188,7 @@ void TESNPC_ClearData(TESNPC* npc)
     {
         uint32_t hash;
         BSCRC32_GenerateCRC_uint64(&hash, npc, 0);
-        ScatterTable<PointerEntry>& table = FacialBoneMorphIntensityMap_2;
+        ScatterTable<PointerEntry>& table = FacialBoneMorphIntensityMap;
         if (table.entries) {
             PointerEntry* entry = &table.entries[hash & (table.capacity - 1)];
             if (entry->next) {
@@ -366,7 +366,7 @@ void TESNPC_ClearHeadParts(void* npc);
 void BSTHashMapBase_CopyTo_float(Block1* src, Block1* dst);
 void BSTHashMapBase_CopyTo_BGSCharacterMorph(Block2* src, Block2* dst);
 
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 struct TESNPC {
     char pad00[0x248];
@@ -467,7 +467,7 @@ void TESNPC::CopyHeadData(TESNPC* apNPC, bool abSetFaceNPC)
     }
 
     if (abSetFaceNPC) {
-        char* player = pPlayer_2;
+        char* player = pPlayer;
         if (!player || this != *(TESNPC**)(player + 0xe0))
             pFaceNPC = apNPC;
     }

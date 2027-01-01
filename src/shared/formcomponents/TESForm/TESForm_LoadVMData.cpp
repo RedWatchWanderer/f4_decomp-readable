@@ -243,7 +243,7 @@ class IOManager
 public:
     bool AddTask(IOTask* apTask);
 };
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 void* AllocateDefaultAlignedBytes(uint64_t auiSize);
 
@@ -350,7 +350,7 @@ void TESForm::LoadVMData(TESFile* apFile) const
                 if (bBackgroundLoadVMData_uValue_str && BSTSingletonSDMBase_pinstanceS_TESDataHandler->bBackgroundLoadVMData)
                 {
                     BSVMLoadTask* ptask = new BSVMLoadTask(pbuffer, uisize, kobjHandle, apFile, Unk50() != 0);
-                    pIOManager_2->AddTask(ptask);
+                    pIOManager->AddTask(ptask);
                 }
                 else
                 {

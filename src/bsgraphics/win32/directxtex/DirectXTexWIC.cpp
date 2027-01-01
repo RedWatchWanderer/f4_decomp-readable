@@ -1717,7 +1717,7 @@ long DirectX_EncodeImage(const DirectX::Image& image, unsigned long flags, IWICB
 // @f4 0x141d3e4c0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:470
 namespace ns_DirectX_EncodeSingleFrame {
 struct IStream;
-extern uint64_t GUID_ContainerFormatBmp_2;
+extern uint64_t GUID_ContainerFormatBmp;
 
 struct WicObject
 {
@@ -1813,7 +1813,7 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     if (failed(hr))
         return hr;
 
-    if (memcmp(guidContainerFormat, &GUID_ContainerFormatBmp_2, 16) == 0)
+    if (memcmp(guidContainerFormat, &GUID_ContainerFormatBmp, 16) == 0)
     {
         PropertyBlock option;
         option.unk00 = 0;

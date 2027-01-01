@@ -311,7 +311,7 @@ public:
     void Resume();
 };
 // The IO manager singleton.  src: reasoned
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 // The HUD's helpers.  src: PC_PDB_2019 (namespace name)
 namespace HUDMenuUtils {
@@ -405,7 +405,7 @@ HUDMenu::HUDMenu(const UIMessage&)
     uiMenuFlags |= 0x80c800;
     ucDepthPriority = 5;
     CustomRendererName = BSTSingletonSDMBase_pinstanceS_HUDScreenModel->name;
-    pIOManager_2->Pause();
+    pIOManager->Pause();
     HUDMenuUtils::InitializeMarkerDistances();
     if (BSTSingletonSDMBase_pinstanceS_BSScaleformManager->LoadMovie(*this, pUIMovie, "HUDMenu", "root1", Scaleform::GFx::Movie::kExactFit, 0.0f)) {
         BSGFxObject::make_unique_ptr(filterHolder, MenuObj);
@@ -441,7 +441,7 @@ HUDMenu::HUDMenu(const UIMessage&)
         AddHUDObject<HUDFloatingQuestMarkers>("FloatingQuestMarkerBase");
     }
     BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->RegisterForUserEventEnabled(this);
-    pIOManager_2->Resume();
+    pIOManager->Resume();
     if (!BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry) {
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry = new (BSTSingletonSDMOpStaticBuffer_PowerArmorGeometry_QBuffer_cBuffer) PowerArmorGeometry();
     }
@@ -1071,7 +1071,7 @@ public:
     bool GetMount(NiPointer<Actor>& arOut) const;
 };
 
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 
 template <class T>
 class NiPointer
@@ -1144,14 +1144,14 @@ void HUDMenu::InitializeHUD()
 
     if (!BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(1))
         HUDModesA.Add(HUDMode::QMovementDisabled());
-    if (PowerArmor::QActorInPowerArmor(*pPlayer_2))
+    if (PowerArmor::QActorInPowerArmor(*pPlayer))
         HUDModesA.Add(HUDMode::QPowerArmor());
     if (GetUI()->GetMenuOpen(InterfaceStrings::QLoadingMenu()))
         HUDModesA.Add(HUDMode::QLoading());
-    if (pPlayer_2->m_dfc & 1)
+    if (pPlayer->m_dfc & 1)
         HUDModesA.Add(HUDMode::QInsideMemory());
 
-    const HUDModeType& charGenHUDMode = nsHUDModes::GetCharGenHUDMode(pPlayer_2->m_df8);
+    const HUDModeType& charGenHUDMode = nsHUDModes::GetCharGenHUDMode(pPlayer->m_df8);
     if (charGenHUDMode != HUDMode::QInvalid())
         HUDModesA.Add(charGenHUDMode);
 
@@ -1159,7 +1159,7 @@ void HUDMenu::InitializeHUD()
 
     {
         NiPointer<Actor> spmount;
-        if (pPlayer_2->GetMount(spmount))
+        if (pPlayer->GetMount(spmount))
         {
             uint32_t t = (spmount->m_flags130 >> 14) & 7;
             if (t != 0 && t != 5 && spmount->m_keywords.HasKeyword(PassengerMountCanFastTravel_DO_pForm, 0))
@@ -1167,8 +1167,8 @@ void HUDMenu::InitializeHUD()
         }
     }
 
-    if (pPlayer_2->GetProcess() && pPlayer_2->GetProcess()->GetOccupiedFurniture().m_handle != BSUntypedPointerHandle_21_5_hNull)
-        SitWaitMenu::OnEnterFurniture(pPlayer_2->GetProcess()->GetOccupiedFurniture());
+    if (pPlayer->GetProcess() && pPlayer->GetProcess()->GetOccupiedFurniture().m_handle != BSUntypedPointerHandle_21_5_hNull)
+        SitWaitMenu::OnEnterFurniture(pPlayer->GetProcess()->GetOccupiedFurniture());
 
     HUDReinitializedEvent ev2 = { true, true };
     GetHudReinitSource()->source.Notify(ev2);

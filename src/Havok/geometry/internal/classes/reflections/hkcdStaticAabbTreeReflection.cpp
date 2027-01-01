@@ -62,13 +62,13 @@ void* getVtablehkcdStaticAabbTree()
 // @f4 0x142b020a0  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:58
 extern const char hkcdStaticAabbTree_Members[];
 extern unsigned char hkcdStaticAabbTreeClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, const char*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkcdStaticAabbTreeClass()
 {
-    hkClass_ctor(hkcdStaticAabbTreeClass, "hkcdStaticAabbTree", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkcdStaticAabbTree_Members, 2, 0, 0, 0, 1);
+    hkClass_ctor(hkcdStaticAabbTreeClass, "hkcdStaticAabbTree", hkReferencedObjectClass, 32, 0, 0, 0, 0, hkcdStaticAabbTree_Members, 2, 0, 0, 0, 1);
 }
 
 // @f4 0x142b02110  Havok/geometry/internal/classes/reflections/hkcdStaticAabbTreeReflection.cpp:100

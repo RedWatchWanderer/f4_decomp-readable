@@ -67,7 +67,7 @@ public:
     char worldState[0x98];
     Sky* pSky;
 };
-extern TES* tes_2;
+extern TES* tes;
 extern float fDetectionNightEyeBonus_uValue_str, fTorchLightLevelInterior_uValue_str, fTorchLightLevelMorning_uValue_str, fTorchLightLevelNight_uValue_str, fTorchEvaluationTimer_uValue_str;
 // The receiver supplies both the actor value base and the process. Actor has no declaration for this method.
 // src: PC_PDB_2019 0x140d966c0
@@ -95,7 +95,7 @@ bool CalculateDarkEnoughForTorch(Actor* actor) {
             }
         }
     } else {
-        SkyColor color = tes_2->pSky->ambient;
+        SkyColor color = tes->pSky->ambient;
         if (fhour > 20.0f || !(fhour >= 6.0f)) {
             if (!(color.r + color.g + color.b - fvalnightvision >= fTorchLightLevelNight_uValue_str))
                 dark = true;

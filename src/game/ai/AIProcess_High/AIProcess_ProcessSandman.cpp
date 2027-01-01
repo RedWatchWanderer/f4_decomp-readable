@@ -313,10 +313,10 @@ extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);        
 extern BGSAction* AnimationSystemUtils_GetDefaultObjectForActionPerkSandman(); // AnimationSystemUtils::GetDefaultObjectForActionPerkSandman
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 inline PlayerCharacter* PlayerCharacter::GetSingleton()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 inline PlayerCamera* PlayerCamera::GetSingleton()

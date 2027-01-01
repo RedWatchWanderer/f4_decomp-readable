@@ -1178,7 +1178,7 @@ public:
     Actor* FindClosestMemberToLocation(BGSWorldLocation const& arWorldLoc, Actor* apIgnoreMember, float afMaxDistance) const;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 static inline void ReleaseActor(Actor* apActor) throw()
 {
@@ -1207,7 +1207,7 @@ Actor* CombatGroup::FindClosestMemberToLocation(BGSWorldLocation const& arWorldL
             spmember.pObject = spmember.m_pObject;
             Actor* pMember = spmember.m_pObject;
             if (pMember) {
-            if (pMember != apIgnoreMember && pMember != pPlayer_2 && pMember->IsInActiveCombat()) {
+            if (pMember != apIgnoreMember && pMember != pPlayer && pMember->IsInActiveCombat()) {
                 BGSWorldLocation memberWorldLoc = pMember->GetWorldLocation();
                 float fDistance = arWorldLoc.GetDistanceSquared(memberWorldLoc);
                 if (fDistance < fclosestMemberRadiusSquared) {

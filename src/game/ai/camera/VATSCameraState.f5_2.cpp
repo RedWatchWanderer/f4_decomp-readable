@@ -324,7 +324,7 @@ public:
 
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter singleton
+extern PlayerCharacter* pPlayer;   // PlayerCharacter singleton
 
 class BGSCameraShot {
 public:
@@ -417,7 +417,7 @@ void VATSCameraState::Update(BSTSmartPointer<TESCameraState>&)
         BGSCameraShot* pcameraShot = BSTSingletonSDMBase_pinstanceS_VATS->GetCurrentCamera();
         NiAVObject* pcamLocationObj = pcameraShot ? pcameraShot->GetLocationNode() : 0;
         NiPoint3A casterOrigin = translation;
-        unsigned int uicollisionGroup = pPlayer_2->GetCollisionFilter().QSystemGroup();
+        unsigned int uicollisionGroup = pPlayer->GetCollisionFilter().QSystemGroup();
 
         if (pcamLocationObj) {
             casterOrigin = pcamLocationObj->m_kWorld.m_Translate;

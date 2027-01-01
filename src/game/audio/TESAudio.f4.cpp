@@ -687,7 +687,7 @@ extern BGSAcousticSpace *pCurrentSpace;
 extern BGSAcousticSpace *pCurrentCellSpace;
 extern unsigned __int64 uiLastRegionUpdate;
 extern int uRegionSoundsAllowedPerUpdate_uValue_str;
-extern TES *tes_2;
+extern TES *tes;
 extern float fRegionSoundPlacementBase_uValue_str;
 extern float fRegionSoundPlacementRandomOffset_uValue_str;
 extern float fRegionSoundPlacementZOffset_uValue_str;
@@ -734,7 +734,7 @@ void TESAudio::UpdateRegionSounds() {
       int count = uRegionSoundsAllowedPerUpdate_uValue_str;
       NiPoint3 loc(NiPoint3::ZERO);
       BSSoundHandle hndle;
-      Sky *psky = tes_2->sky;
+      Sky *psky = tes->sky;
       TESRegionSound **last = plookup->end();
       for (SoundIter it = plookup->begin(); it.p != last; ++it.p) {
         TESRegionSound *prgnSound = *it.p;

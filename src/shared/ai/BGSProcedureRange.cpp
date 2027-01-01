@@ -621,7 +621,7 @@ struct BGSProcessContext {
 };
 
 extern "C" {
-extern void* pPlayer_2;
+extern void* pPlayer;
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
 void AIProcess_StartRangeWaypointIdleTimer(void* state);
 }
@@ -636,7 +636,7 @@ void BGSProcedureRange_UpdateStartIdlingCooldown(void*, const BGSProcessContext*
             if (pleader->subobject.DoGetMovementSpeed() > 5.0f ||
                 ractor->vtable[0xFE](ractor) ||
                 pleader->vtable[0xFE](pleader) ||
-                PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == ractor) {
+                PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) == ractor) {
                 AIProcess_StartRangeWaypointIdleTimer(ractor->pCurrentProcess);
             }
         }
@@ -10063,13 +10063,13 @@ void* SettingT_INISettingCollection_QCollection()
 // @f4 0x1400249a0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes {
 
-extern const BGSProcedureParamInfo kProcedureRangeParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureRangeParamTypes_2[iparamIndex].name;
+    return kProcedureRangeParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureRangeParamTypes
 

@@ -2196,14 +2196,14 @@ void ScriptCompiler::ScriptError(ScriptCompileData* apCompileData, const char* t
 struct RecordDescriptor;
 
 extern RecordDescriptor scriptConsole[];
-extern RecordDescriptor scriptFunctions_2[];
+extern RecordDescriptor scriptFunctions[];
 
 RecordDescriptor* ScriptCompiler_GetFunctionDef(int32_t aeExpression)
 {
     if (aeExpression >= 0x100 && aeExpression <= 0x308)
         return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptConsole) + static_cast<int64_t>(aeExpression - 0x100) * 0x50);
     if (aeExpression >= 0x1000 && aeExpression <= 0x1331)
-        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions_2) + static_cast<int64_t>(aeExpression - 0x1000) * 0x50);
+        return reinterpret_cast<RecordDescriptor*>(reinterpret_cast<char*>(scriptFunctions) + static_cast<int64_t>(aeExpression - 0x1000) * 0x50);
     return 0;
 }
 
@@ -3037,7 +3037,7 @@ struct SCRIPT_WORD {
     }
 };
 
-extern ScriptFunction scriptConsole[], scriptFunctions_2[];
+extern ScriptFunction scriptConsole[], scriptFunctions[];
 extern int ScriptCompiler_GetNextWord(ScriptCompileData*, SCRIPT_WORD*, const char*, unsigned*, bool, bool);
 extern bool ScriptCompileData_GetReferencedObject_SCRIPT_WORD(ScriptCompileData*, SCRIPT_WORD*, bool, bool);
 extern void ScriptCompiler_ScriptError(ScriptCompileData*, const char*, ...);
@@ -3085,7 +3085,7 @@ unsigned ScriptCompiler_ReplaceVariablesAndFunctions(ScriptCompiler*, ScriptComp
                 if (currentWord.eFunctionCode >= 0x100 && currentWord.eFunctionCode < 0x309)
                     function = &scriptConsole[currentWord.eFunctionCode - 0x100];
                 else if (currentWord.eFunctionCode >= 0x1000 && currentWord.eFunctionCode < 0x1332)
-                    function = &scriptFunctions_2[currentWord.eFunctionCode - 0x1000];
+                    function = &scriptFunctions[currentWord.eFunctionCode - 0x1000];
                 if (!function) {
                     ScriptCompiler_ScriptError(apCompileData, "Syntax Error.  Undefined function '%s'.", DiagnosticName(currentWord.pText).text);
                     return 0;

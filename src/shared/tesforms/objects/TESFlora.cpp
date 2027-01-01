@@ -436,7 +436,7 @@ struct Source
     void* pCurrentProcess;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
@@ -446,7 +446,7 @@ uint32_t TESFlora_CalculateDoFavor(void* object, Source* source, uint8_t enabled
     {
         if (value > 2.0f)
         {
-            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->pCurrentProcess, source, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer_2, nullptr, 0, 0, 1, 0);
+            AIProcess_ProcessGreet_DIALOGUE_TYPE(source->pCurrentProcess, source, DT_FAVORS, DST_FAVOR_MORALITY_REFUSE, pPlayer, nullptr, 0, 0, 1, 0);
             return COMMAND_REFUSAL_MORAL;
         }
     }

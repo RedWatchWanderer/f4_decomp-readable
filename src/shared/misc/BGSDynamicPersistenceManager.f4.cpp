@@ -855,7 +855,7 @@ void BGSDynamicPersistenceManager::DemoteQueuedActors()
 // @f4 0x14018c5b0  shared/misc/BGSDynamicPersistenceManager.cpp:519
 namespace ns_BGSDynamicPersistenceManager_Pause {
 class IOManager;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 enum BS_TASK_STATE : long { TASK_QUEUED = 0, TASK_FINISHED = 5 };
 class IOTask {
 public:
@@ -987,7 +987,7 @@ void BGSDynamicPersistenceManager::Pause() {
     NiPointer_QueuedPromoteReferencesTask *end = currentTaskArray.end();
     for (; it != end; ++it) {
       NiPointer_QueuedPromoteReferencesTask &task = *it;
-      if (IOManager_TryCancelTask(pIOManager_2, task.ptr, 0)) {
+      if (IOManager_TryCancelTask(pIOManager, task.ptr, 0)) {
         IOTask *current = task.ptr;
         BS_TASK_STATE state = current->eState;
         if (state != TASK_FINISHED) {
@@ -1004,6 +1004,6 @@ void BGSDynamicPersistenceManager::Pause() {
   auto wait = runningTaskArray.begin();
   NiPointer_QueuedPromoteReferencesTask *last = runningTaskArray.end();
   for (; wait != last; ++wait)
-    IOManager_WaitForTask(pIOManager_2, wait->ptr);
+    IOManager_WaitForTask(pIOManager, wait->ptr);
 }
 }   // namespace ns_BGSDynamicPersistenceManager_Pause

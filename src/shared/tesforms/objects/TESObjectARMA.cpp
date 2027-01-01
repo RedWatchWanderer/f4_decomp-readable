@@ -845,7 +845,7 @@ public:
     virtual void CollectPickNodes() throw();
     virtual const BSTSmartPointer<BipedAnim> &GetBiped(bool abFirstPerson) throw();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class TESObjectARMA : public TESForm {
 public:
@@ -862,7 +862,7 @@ public:
 
 // src: PC_PDB_2019 0x14032ee10
 void TESObjectARMA::AddToBiped(const BGSObjectInstanceT<TESObjectARMO> &arArmor, const BSTSmartPointer<BipedAnim> &aspBiped, SEX aeSex) {
-    bool b1stPerson = aspBiped == pPlayer_2->GetBiped(true);
+    bool b1stPerson = aspBiped == pPlayer->GetBiped(true);
     if (aeSex == SEX_FEMALE) {
         if (b1stPerson && !bipedModel1stPerson[SEX_FEMALE].cModel.QLength()) {
             if (bipedModel1stPerson[SEX_MALE].cModel.QLength())

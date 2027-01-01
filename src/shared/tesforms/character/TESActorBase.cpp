@@ -725,7 +725,7 @@ void TESActorBase_Revert(void)
 namespace ns_TESActorBase_Reset3DForLoadedActors {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern char Reset3DMobIterator_vftable;
 
 void ProcessLists_IterateMobs(void* queue, void* iterator);
@@ -764,8 +764,8 @@ void TESActorBase_Reset3DForLoadedActors(TESActorBase* owner, bool acResetFlags)
     iterator.eType = 1;
     ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_ProcessLists, &iterator);
 
-    if (Actor_GetActorBase(pPlayer_2) == owner) {
-        void* handler = ((GlobalMobState*)pPlayer_2)->resetHandler;
+    if (Actor_GetActorBase(pPlayer) == owner) {
+        void* handler = ((GlobalMobState*)pPlayer)->resetHandler;
         if (handler)
             AIProcess_Set3DUpdateFlag(handler, acResetFlags);
     }

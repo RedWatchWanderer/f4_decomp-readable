@@ -148,7 +148,7 @@ class hkClassMember;
 class hkCustomAttributes;
 
 extern hkClass hkMeshVertexBufferClass;
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 extern hkClassEnum const hkMeshVertexBufferEnums[];
 
 // Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
@@ -162,7 +162,7 @@ void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClas
 // src: string in the exe ("hkMeshVertexBuffer"); named like the bound hkClassInit_ siblings
 void hkClassInit_hkMeshVertexBuffer()
 {
-    hkClass_ctor(&hkMeshVertexBufferClass, "hkMeshVertexBuffer", &hkReferencedObjectClass_2, 0x10, 0, 0,
+    hkClass_ctor(&hkMeshVertexBufferClass, "hkMeshVertexBuffer", &hkReferencedObjectClass, 0x10, 0, 0,
                   hkMeshVertexBufferEnums, 2, 0, 0, 0, 0, 0, 0);
 }
 

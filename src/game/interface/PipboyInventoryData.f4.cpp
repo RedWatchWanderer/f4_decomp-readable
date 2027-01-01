@@ -299,7 +299,7 @@ struct PendingAdd
 };
 
 
-extern InventorySources* pPlayer_2;
+extern InventorySources* pPlayer;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -351,11 +351,11 @@ inline void AddItem(InventorySources* sources, PipboyInventoryData* const& item)
 }
 void PipboyInventoryData_Populate(PipboyInventoryData* data)
 {
-    TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, data ? &data->sink98 : 0);
-    BSTEventSource_ActorValueEvents_ActorValueChangedEvent_RegisterSink(pPlayer_2->source60, data ? &data->sinkA8 : 0);
+    TESObjectREFR_RegisterInventoryEventSink(pPlayer, data ? &data->sink98 : 0);
+    BSTEventSource_ActorValueEvents_ActorValueChangedEvent_RegisterSink(pPlayer->source60, data ? &data->sinkA8 : 0);
     BSTEventSource_ActorEquipManagerEvent_Event_RegisterSink(BSTSingletonSDMBase_pinstanceS_ActorEquipManager + 8, data ? &data->sinkA0 : 0);
-    BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_RegisterSink(pPlayer_2->source220, data ? &data->sinkB0 : 0);
-    BSTEventSource_PerkValueEvents_PerkValueChangedEvent_RegisterSink(pPlayer_2->source1C8, data ? &data->sinkB8 : 0);
+    BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_RegisterSink(pPlayer->source220, data ? &data->sinkB0 : 0);
+    BSTEventSource_PerkValueEvents_PerkValueChangedEvent_RegisterSink(pPlayer->source1C8, data ? &data->sinkB8 : 0);
     BSTEventSource_InventoryInterface_FavoriteChangedEvent_RegisterSink(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface + 0x60, data ? &data->sinkC0 : 0);
     HolotapeStateChanged_RegisterSink(data ? &data->sinkC8 : 0);
     BGSInventoryItemEvent_RegisterSink(data ? &data->sinkD0 : 0);
@@ -485,7 +485,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
 
     // the list takes the data by reference to a temporary copy
-    AddItem(pPlayer_2, data + 0);
+    AddItem(pPlayer, data + 0);
 
     if (UnarmedPlayerWeapon_DO_pForm)
     {
@@ -1983,7 +1983,7 @@ public:
 TESContainer* TESObjectREFR_HasContainer(TESObjectREFR* reference);
 
 // The player.
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The data of the Pipboy's inventory pages.  src: PC_PDB_2019 PipboyInventoryData
 class PipboyInventoryData {
@@ -2032,14 +2032,14 @@ void PipboyInventoryData::GetComparisonItems(ENUM_FORM_ID aItemTypeID, BSScrapAr
     func.itemTypeID = &aItemTypeID;
     func.__this = this;
     func.comparisonItems = &aComparisonItems;
-    BGSInventoryList* list = pPlayer_2->pInventoryList;
+    BGSInventoryList* list = pPlayer->pInventoryList;
     if (list) {
         Unknown_ReadLock lock(&list->RWLock);
         for (auto& item : list->DataA) {
             func(item);
         }
     } else {
-        TESContainer* container = TESObjectREFR_HasContainer(pPlayer_2);
+        TESContainer* container = TESObjectREFR_HasContainer(pPlayer);
         if (container) {
             Unknown_Adapter adapter;
             adapter.ritem = &BGSInventoryItem::GetScratchItem();
@@ -3174,7 +3174,7 @@ struct AccumulateCaptures {
     KeyedValueTable* aDamageValuesPerType;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* out, Actor* actor, int flags);
 bool BGSEntryPoint_HandleEntryPoint(int id, void* form, uint64_t* source, BGSObjectInstance* target, void* extra, float* value);
@@ -3187,7 +3187,7 @@ int PipboyInventoryData_lambda_fd9100b3_operator_call(AccumulateCaptures* captur
     BGSObjectInstance_ctor_TESForm(&damageTypeInstance, apForm, 0);
 
     float modifier = 1.0f;
-    BGSEntryPoint_HandleEntryPoint(0x5d, pPlayer_2, captures->weapInstance, &damageTypeInstance, 0, &modifier);
+    BGSEntryPoint_HandleEntryPoint(0x5d, pPlayer, captures->weapInstance, &damageTypeInstance, 0, &modifier);
 
     float ftypedDamage = (float)amount * *captures->generalDamageMult * modifier;
     void* location = apForm->unk20;

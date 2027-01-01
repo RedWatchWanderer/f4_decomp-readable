@@ -666,11 +666,11 @@ void init_hkBaseObjectTypeInfo()
 // @f4 0x142adfc80  Havok/common/base/object/HkReferencedObject.cpp:97
 extern unsigned char hkSingletonRegisterhkReferencedObjectLock[];
 extern void* hkSingletonRegisterhkReferencedObjectLock_m_next;
-extern void* hkSingletonInitList_2;
+extern void* hkSingletonInitList;
 
 void* init_hkSingletonRegisterhkReferencedObjectLock()
 {
-    hkSingletonRegisterhkReferencedObjectLock_m_next = hkSingletonInitList_2;
-    hkSingletonInitList_2 = hkSingletonRegisterhkReferencedObjectLock;
+    hkSingletonRegisterhkReferencedObjectLock_m_next = hkSingletonInitList;
+    hkSingletonInitList = hkSingletonRegisterhkReferencedObjectLock;
     return hkSingletonRegisterhkReferencedObjectLock;
 }

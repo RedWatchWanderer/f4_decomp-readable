@@ -836,7 +836,7 @@ extern unsigned __int64 pTravelMarker;
 extern BSFixedString GOBO;
 extern unsigned S43_TESObjectREFR;
 extern unsigned __int64 PlayerChildKeyword_pForm;
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 extern WorldRoot *Main_spWorldRoot;
 
 void TES_IncrementPlaceableWaterCount(unsigned __int64 apTes);
@@ -984,7 +984,7 @@ NiAVObject *TESObjectREFR::Load3D(bool abBackgroundLoading)
         return nullptr;
 
     if (IsWater())
-        TES_IncrementPlaceableWaterCount(tes_2);
+        TES_IncrementPlaceableWaterCount(tes);
 
     TESObjectREFR_CreateLoadedData(this);
 

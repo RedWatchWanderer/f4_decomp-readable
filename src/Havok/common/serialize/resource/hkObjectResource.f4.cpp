@@ -134,7 +134,7 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 
 
 // The class description of hkReferencedObject.  src: reasoned (the address the code compares with)
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 // Finishes and cleans up objects of loaded classes.  src: modding community (Buffout 4 PDB); slot order src: reasoned
 class hkTypeInfoRegistry : public hkReferencedObject {
 public:
@@ -351,7 +351,7 @@ public:
 
 
 // The class description of hkReferencedObject.  src: reasoned (the address the code compares with)
-extern const hkClass hkReferencedObjectClass_2;
+extern const hkClass hkReferencedObjectClass;
 // An object and its class.  src: modding community (Buffout 4 PDB)
 struct hkVariant {
     void* m_object;               // +00
@@ -388,7 +388,7 @@ public:
 hkObjectResource::~hkObjectResource()
 {
     if (m_topLevelObject.m_class) {
-        if (hkReferencedObjectClass_2.isSuperClass(*m_topLevelObject.m_class)) {
+        if (hkReferencedObjectClass.isSuperClass(*m_topLevelObject.m_class)) {
             static_cast<hkReferencedObject*>(m_topLevelObject.m_object)->removeReference();
         } else {
             if (m_typeRegistry) {

@@ -733,7 +733,7 @@ protected:
     hkBool m_lastDriveHadPoweredRagdoll;
 };
 
-extern hkFloat32 hkQsTransformf_identityStorage_2[];
+extern hkFloat32 hkQsTransformf_identityStorage[];
 
 // src: PC_PDB_2019 0x1416ff5a0
 void hkbRagdollDriver::reset()
@@ -758,7 +758,7 @@ void hkbRagdollDriver::reset()
     m_timeRigidBodyControllerActive = 0.0f;
     m_ragdollBlendOutTimeElapsed = m_ragdollBlendOutTime;
     union { const hkFloat32* r; const hkQsTransformf* q; } identity;
-    identity.r = hkQsTransformf_identityStorage_2;
+    identity.r = hkQsTransformf_identityStorage;
     m_lastWorldFromModel = *identity.q;
     m_lastFrameRigidBodyOnFraction = 0.0f;
     m_lastFramePoweredOnFraction = 0.0f;

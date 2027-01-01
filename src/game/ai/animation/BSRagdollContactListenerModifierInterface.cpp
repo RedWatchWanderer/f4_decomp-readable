@@ -274,7 +274,7 @@ public:
     static bool ReleaseRagdoll(NiAVObject* ap3d);
 };
 
-extern char ContactListenerDataA_2;
+extern char ContactListenerDataA;
 extern BSSpinLock QueueLock;
 
 // src: PC_PDB_2019 0x140f9bdc0
@@ -296,7 +296,7 @@ bool BSRagdollContactListenerModifierInterface::ReleaseRagdoll(NiAVObject* ap3d)
         removeListener.pReleased = &releasedRagdoll;
         removeListener.pSet = &physicsSystemSet;
         removeListener.pObject = ap3d;
-        BSTArray_ConditionalRemove_lambda_fc862017(&ContactListenerDataA_2, &removeListener, false);
+        BSTArray_ConditionalRemove_lambda_fc862017(&ContactListenerDataA, &removeListener, false);
         bReleasedRagdoll = releasedRagdoll;
         QueueLock.Unlock();
     }

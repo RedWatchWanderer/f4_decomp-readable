@@ -44,7 +44,7 @@ template <class T> struct SingletonStorage
     T* instance;
     T* Get() const { return instance; }
 };
-extern SingletonStorage<PlayerCharacter> pPlayer_2;
+extern SingletonStorage<PlayerCharacter> pPlayer;
 
 template <class T, class Allocator> struct ScreenArray : BSTArray<T, Allocator>
 {
@@ -210,10 +210,10 @@ void LoadingMenu::PopulateLoadScreens()
     if (bLoadingIntoInterior)
         return;
     BGSLocation* savedLocation = 0;
-    if (pPlayer_2.Get())
+    if (pPlayer.Get())
     {
-        savedLocation = pPlayer_2.Get()->pCurrentLocation;
-        pPlayer_2.Get()->pCurrentLocation = pLoadLocation;
+        savedLocation = pPlayer.Get()->pCurrentLocation;
+        pPlayer.Get()->pCurrentLocation = pLoadLocation;
     }
     pArtScreen = 0;
     ValidScreensA.clear();
@@ -239,8 +239,8 @@ void LoadingMenu::PopulateLoadScreens()
             RemoveFirstEqual_TESLoadScreen_BSTArrayHeapAllocator_TESLoadScreen(ValidScreensA, pArtScreen);
         }
     }
-    if (pPlayer_2.Get())
-        pPlayer_2.Get()->pCurrentLocation = savedLocation;
+    if (pPlayer.Get())
+        pPlayer.Get()->pCurrentLocation = savedLocation;
 }
 }   // namespace ns_LoadingMenu_PopulateLoadScreens
 #pragma pop_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")

@@ -1677,12 +1677,12 @@ public:
     BGSNote* currentHolotape;         // +A40  (on the player)  src: reasoned
 };
 // The player.  src: reasoned
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The terminal's reference, if a terminal is shown.  src: reasoned
 extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 // The player.  src: reasoned
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The lambda that takes the first item of the terminal's inventory when it is a holotape, written as a class
 // (lambda types cannot be named).  src: reasoned
@@ -1736,7 +1736,7 @@ BGSNote* TerminalMenuUtils::GetCurrentHolotape(BSPointerHandle<TESObjectREFR>& a
             }
         }
     } else {
-        pterminalHolotape = pPlayer_2->currentHolotape;
+        pterminalHolotape = pPlayer->currentHolotape;
     }
     return pterminalHolotape;
 }
@@ -2761,10 +2761,10 @@ public:
   void RewardExperience(float afAmount, bool abDirect, TESObjectREFR *apActionTarget, TESObjectWEAP *apKillWeapon);
 };
 class PlayerCharacter;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 class PlayerCharacter : public Actor {
 public:
-  static PlayerCharacter *GetSingleton() { return pPlayer_2; }
+  static PlayerCharacter *GetSingleton() { return pPlayer; }
   void LockOutOfTerminal(ObjectRefHandle ahTerminal);
 };
 
@@ -2921,7 +2921,7 @@ extern unsigned int HackingGame_uiCurIndex, HackingGame_uiWordSize;
 extern unsigned int HackingGame_uiPasswordIndex, HackingGame_uiCurWordIndex, HackingGame_uiBonusEndIndex;
 extern unsigned int HackingGame_uiNumGuesses;
 extern unsigned char HackingGame_ucFlags;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TerminalMenu *HackingGame_pmenu;
 extern BGSTerminal *TerminalMenuUtils_pTerminalObj;
 extern TESObjectREFR *TerminalMenuUtils_spTerminalRef;
@@ -3123,7 +3123,7 @@ public:
 };
 
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PlayerCharacter : public TESObjectREFR {};
 
@@ -3246,7 +3246,7 @@ struct TerminalMenuItemAdder {
 };
 
 BSContainer::ForEachResult TerminalMenuItemAdder::TerminalMenu_lambda_592d46bb_operator_call(const BGSTerminal::MenuItem& item) const {
-    if (item.Conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer_2)) {
+    if (item.Conditions.IsTrue(TerminalMenuUtils_spTerminalRef, pPlayer)) {
         Scaleform::GFx::Value obj;
         __this->pUIMovie->CreateObject(&obj, nullptr, nullptr, 0);
         BSString itemtext(GetTextAfterLocalizationId(item.ItemText));

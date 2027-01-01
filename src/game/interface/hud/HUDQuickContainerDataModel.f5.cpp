@@ -268,7 +268,7 @@ inline BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>& BSTSingle
 
 
 // a .data global with no name in the shared map: the player (src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 
 // the singleton's instance pointer, read at its use through its placeholder because the checker binds only
@@ -378,7 +378,7 @@ void HUDQuickContainerDataModel::HandleEvent(const ButtonEvent* apEvent)
 {
     if (apEvent->QUserEvent() == UserEvents::QQCTakeItem())
     {
-        if (pPlayer_2->eGrabType != PlayerCharacter::GRAB_NONE)
+        if (pPlayer->eGrabType != PlayerCharacter::GRAB_NONE)
         {
             ReceivedActivatePress = false;
             apEvent->SetHandled_Continue();

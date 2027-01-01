@@ -144,7 +144,7 @@ struct CrippledSlotVisitor {
 // Only this thread tracks the slot being replaced during the equipment change.
 static __declspec(thread) const BGSEquipSlot *pSlotCurrentlyBeingReplaced;
 extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Setting sCantEquipAttackCondition;
 extern Setting sCantUnequipGeneric;
 
@@ -257,16 +257,16 @@ bool ActorEquipManager::Equip(Actor *apEquipper, SpellItem *apEquipItem,
         }
         if (apEquipper == TESObjectREFR_pPlayerRefr && pequipSlot->TestFlag(2)) {
           if (pequipSlot->ParentSlotA.size > 1) {
-            pPlayer_2->ClearLastOneHandItems();
+            pPlayer->ClearLastOneHandItems();
             for (EquippedItem &lastOneHandItem : prevItemArray)
-              pPlayer_2->AddLastOneHandItem(lastOneHandItem);
+              pPlayer->AddLastOneHandItem(lastOneHandItem);
           } else {
-            for (unsigned int i = 0; i < pPlayer_2->LastOneHandItemArray.size; ++i) {
-              const EquippedItem &lastOneHandItem = PlayerCharacter_GetLastOneHandItem(pPlayer_2, i);
+            for (unsigned int i = 0; i < pPlayer->LastOneHandItemArray.size; ++i) {
+              const EquippedItem &lastOneHandItem = PlayerCharacter_GetLastOneHandItem(pPlayer, i);
               if (lastOneHandItem.pEquipSlot != pequipSlot)
                 BSTArray_EquippedItem_BSScrapArrayAllocator_Add(&restoreItemArray, lastOneHandItem);
             }
-            pPlayer_2->ClearLastOneHandItems();
+            pPlayer->ClearLastOneHandItems();
           }
         }
       }

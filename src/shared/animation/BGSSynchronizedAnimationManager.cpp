@@ -422,7 +422,7 @@ class PlayerCamera {
     void StopTempForced3rdPerson() throw();
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
 extern void Actor_EndDeferredKill(Actor *, bool) throw();
@@ -499,7 +499,7 @@ void BGSSynchronizedAnimationInstance::RevertActorForSyncAnim(Actor &arActor) th
         if (&arActor == TESObjectREFR_pPlayerRefr) {
             if (pcharData->bForcedTo3rdPerson)
                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->StopTempForced3rdPerson();
-            AIProcess *pprocess = pPlayer_2->pCurrentProcess;
+            AIProcess *pprocess = pPlayer->pCurrentProcess;
             if (pprocess && (pprocess->QCodeWeaponCulled() & 2))
                 pprocess->SetProcessingForceEquip(true);
         }
@@ -973,10 +973,10 @@ struct VATS
 void Actor_SetAttackState(void* a, uint32_t b, int c) throw();
 void VATS_QuitVATSPlayback(void* a, int b, int c, int d) throw();
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint32_t BGSEquipIndex_DEFAULT;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 struct BGSSynchronizedAnimationInstance
 {
@@ -999,9 +999,9 @@ void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_characte
     CharacterData* last = end();
     for (; it != last; ++it)
     {
-        if (it->hRefr == hPlayer_2 && BSTSingletonSDMBase_pinstanceS_VATS->eMode != 0)
+        if (it->hRefr == hPlayer && BSTSingletonSDMBase_pinstanceS_VATS->eMode != 0)
         {
-            Actor_SetAttackState(pPlayer_2, BGSEquipIndex_DEFAULT, ATTACK_STATE_NONE);
+            Actor_SetAttackState(pPlayer, BGSEquipIndex_DEFAULT, ATTACK_STATE_NONE);
             VATS_QuitVATSPlayback(BSTSingletonSDMBase_pinstanceS_VATS, 0, 0, 0);
             break;
         }

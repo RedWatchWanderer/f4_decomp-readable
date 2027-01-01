@@ -13,7 +13,7 @@
 // @f4 0x1404c2080  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:223
 namespace ns_BGSStandardSoundDef_DoResolve {
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 namespace BSRandom
 {
@@ -174,7 +174,7 @@ protected:
 // src: PC_PDB_2019 0x1404c2080
 bool BGSStandardSoundDef::DoResolve(BSISoundDescriptor::Resolution& arResolution, float, BSISoundDescriptor::ExtraResolutionData*) const
 {
-    if (!FileA.base.size || (pConditions && !pConditions->IsTrue(pPlayer_2, pPlayer_2)))
+    if (!FileA.base.size || (pConditions && !pConditions->IsTrue(pPlayer, pPlayer)))
         return false;
 
     unsigned int index = BSRandom::Int(0, FileA.base.size);

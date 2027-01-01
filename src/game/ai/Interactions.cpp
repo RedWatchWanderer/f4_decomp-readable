@@ -748,7 +748,7 @@ public:
   } *methods;
   ActorHandle Actor_GetActorHandle() throw();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern float fHorseControlsDampenTimeMultiplierS_uValue_str;
 extern const char IMovementSetPlayerControls_TypeString;
@@ -800,18 +800,18 @@ void MountInteraction::BeginMountState() throw() {
   if (spactor.ptr == TESObjectREFR_pPlayerRefr) {
     if (owned) {
       NiPointer<Actor> pprev(
-          (pPlayer_2->*pPlayer_2->methods->QLastRiddenMount)());
+          (pPlayer->*pPlayer->methods->QLastRiddenMount)());
       if (pprev.ptr != spmount.ptr) {
         if (pprev.ptr)
-          BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, pprev.ptr, pPlayer_2, false);
-        BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, spmount.ptr, pPlayer_2);
+          BGSDynamicPersistenceManager_DemoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, pprev.ptr, pPlayer, false);
+        BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, spmount.ptr, pPlayer);
       }
-      PlayerCharacter *player = pPlayer_2;
+      PlayerCharacter *player = pPlayer;
       (player->*player->methods->SetLastRiddenMount)(
           spmount.ptr->GetActorHandle());
     }
     PlayerCamera *camera = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    if (pPlayer_2->Actor_GetActorHandle().value == camera->hCameraTarget.value)
+    if (pPlayer->Actor_GetActorHandle().value == camera->hCameraTarget.value)
       BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartMountMode(spmount);
     if (Actor_QMovementControllerNPC(spmount.ptr) &&
         spmount.ptr->QSupportsMountDirectControl()) {

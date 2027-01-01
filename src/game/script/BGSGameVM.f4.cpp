@@ -2462,7 +2462,7 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // The game's message box callback: a vtable and a reference count. The vtable pointer is a plain member here because
 // the one class built in this function, ExitToMainMenuCallback, is local to the game's GameVM.cpp and its vtable can
@@ -2519,7 +2519,7 @@ public:
 void GameVM::LoadGame(const BSStorage& aStorage) {
     if (pSaveLoadInterface) {
         UpdateGameTime();
-        TES* pTES = tes_2;
+        TES* pTES = tes;
         {
             InitScriptsFunctor kInitScripts = {this};
             if (pTES->pInteriorCell) {

@@ -3786,7 +3786,7 @@ void* BSTScatterTableHeapAllocator_Allocate_hkbAnimationBindingWithTriggers(Arra
 
 // @f4 0x141715370  bsanimation/BSSubBehaviorGraphSingleton.cpp:115
 namespace ns_BSSubBehaviorGraphSingletonData_Cancel {
-extern void* pIOManager_2;
+extern void* pIOManager;
 
 void IOManager_CancelTask(void* manager, void* item, void* extra);
 
@@ -3801,18 +3801,18 @@ struct BSSubBehaviorGraphSingletonData {
 void BSSubBehaviorGraphSingletonData_Cancel(const BSSubBehaviorGraphSingletonData* object)
 {
     if (!object->bFinishedLoading) {
-        IOManager_CancelTask(pIOManager_2, object->spSubBehaviorHandles, 0);
+        IOManager_CancelTask(pIOManager, object->spSubBehaviorHandles, 0);
     }
 }
 }   // namespace ns_BSSubBehaviorGraphSingletonData_Cancel
 
 // @f4 0x1417153a0  bsanimation/BSSubBehaviorGraphSingleton.cpp:107
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_CancelTask(void*, void*, int);
 
 void BSSubBehaviorGraphSingletonData_CancelSingletonDataTask(void* apArg1)
 {
-    IOManager_CancelTask(pIOManager_2, apArg1, 0);
+    IOManager_CancelTask(pIOManager, apArg1, 0);
 }
 
 // @f4 0x1417153c0  bssystem/IDeferredDeleter.h:634

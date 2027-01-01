@@ -675,9 +675,9 @@ public:
         }
     }
 };
-extern TES* tes_2;
+extern TES* tes;
 inline TES* TES::GetSingleton() {
-    return tes_2;
+    return tes;
 }
 
 class ScrapHeap;

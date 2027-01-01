@@ -45,7 +45,7 @@ void TelekinesisEffect::TelekinesisEffect_AdjustMoveVelocity(float afSecondsElap
 
 // @f4 0x140c89b30  game/magic/TelekinesisEffect.cpp:117
 extern "C" void* TESObjectREFR_pPlayerRefr;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" int uiTelekinesisNoRecastReason;
 extern "C" int TelekinesisEffect_GetNoRecastString();
 extern "C" int MagicSystem_RegisterNoCastReason(void* fn);
@@ -69,7 +69,7 @@ extern "C" bool TelekinesisEffect_CheckCastFunction(Cls* apCaster, uint32_t a2, 
         return false;
     }
     if (pcasterActor == TESObjectREFR_pPlayerRefr) {
-        void* p = pPlayer_2;
+        void* p = pPlayer;
         if (*reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p) + 0xb48) == 0) {
             return true;
         }

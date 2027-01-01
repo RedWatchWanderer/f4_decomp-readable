@@ -109,7 +109,7 @@ public:
     BGSAction *combatAction;
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
@@ -148,7 +148,7 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
     }
     BSAutoLock<BSSpinLock> lock(StartCombatSpinLock);
     if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12))
-        PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
+        PlayerCharacter_StopDialogueCamera(pPlayer, false, false);
     bool bresult = true;
     CombatGroup *pallyGroup = apAlly ? Methods(apAlly)->GetCombatGroup(apAlly) : 0;
     if (!actor->pCombatController) {
@@ -156,9 +156,9 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
         if (pallyGroup)
             AIProcess_SetIsAggressor(actor->pCurrentProcess, CombatGroup_GetCombatGroupIsAggressor(pallyGroup));
         else if (apTarget && !GetFlag(apTarget->uiFlags, 15)) {
-            if ((apTarget == pPlayer_2 && !Actor_IsAngryWithPlayer(actor) && !Actor_IsPlayerResistingArrest(actor) &&
-                 (!pfaction || !TESFaction_GetPCAnEnemy(pfaction)) && Actor_GetShouldAttackActor(actor, pPlayer_2, -1)) ||
-                (apTarget != pPlayer_2 && apTarget->pCurrentProcess &&
+            if ((apTarget == pPlayer && !Actor_IsAngryWithPlayer(actor) && !Actor_IsPlayerResistingArrest(actor) &&
+                 (!pfaction || !TESFaction_GetPCAnEnemy(pfaction)) && Actor_GetShouldAttackActor(actor, pPlayer, -1)) ||
+                (apTarget != pPlayer && apTarget->pCurrentProcess &&
                  !AIProcess_GetIsAggressor(apTarget->pCurrentProcess) && !Actor_GetShouldAttackActor(apTarget, actor, -1)))
                 AIProcess_SetIsAggressor(actor->pCurrentProcess, true);
         }
@@ -169,9 +169,9 @@ bool StartCombat(Actor *actor, Actor *apTarget, Actor *apAlly) {
                 !GetFlag(package->iModifiedPackageFlag, 20))
                 Actor_EquipBestWeapon(actor);
         }
-        if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) == actor) {
+        if (apTarget && apTarget == TESObjectREFR_pPlayerRefr && PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) == actor) {
             Actor_SetCommandState(actor, false, false);
-            PlayerCharacter_SetActorDoingPlayerCommand(pPlayer_2, 0);
+            PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, 0);
         }
         if (GetFlag(actor->pRace->flags, 1) && !Actor_GetActorAggression(actor) && !Actor_GetActorConfidence(actor) && apTarget)
             AIProcess_StartCombatFleePackage(actor->pCurrentProcess, actor, apTarget);

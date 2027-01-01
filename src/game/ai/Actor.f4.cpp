@@ -243,7 +243,7 @@ public:
 };
 
 extern PlayerCharacter* TESObjectREFR_pPlayerRefr;           // the player
-extern PlayerCharacter* pPlayer_2;           // the player character singleton
+extern PlayerCharacter* pPlayer;           // the player character singleton
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;              // the player camera
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;    // the invalid actor handle
 
@@ -319,7 +319,7 @@ void WeaponHandlerHelper::WeaponSheatheHandler(Actor& arActor)
         const SheatheWeaponFunctor kFunctor = { arActor, pprocess };
         pprocess->ForEachEquippedItemOfType(0x2b, kFunctor);
         if (&arActor == TESObjectREFR_pPlayerRefr)
-            pPlayer_2->EnableTorchLight();
+            pPlayer->EnableTorchLight();
     }
     if (GetActorHandle(arActor) == BSTSingletonSDMBase_pinstanceS_PlayerCamera->hCameraTarget || arActor.IsOnMount())
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->ProcessWeaponDrawnChange(false);
@@ -1985,7 +1985,7 @@ public:
     void QueueReference(TESObjectREFR* reference, IO_TASK_PRIORITY priority, bool reload);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 class TESNPC {
@@ -2105,7 +2105,7 @@ void Actor::RemoveFarSkinObject() {
         pCurrentProcess->SetFarGeometry(false);
         if (farSkin && Get3D()) {
             ModelLoader* loader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            IO_TASK_PRIORITY priority = tes_2->GetCellPriority(parentCell, nullptr);
+            IO_TASK_PRIORITY priority = tes->GetCellPriority(parentCell, nullptr);
             loader->QueueReference(this, priority, true);
             pCurrentProcess->Set3DUpdateFlag(static_cast<RESET_3D_FLAGS>(kResetModel | kResetSkin));
         }
@@ -3175,7 +3175,7 @@ public:
     return f;
   }
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 static __forceinline bool ignores(TESFaction *f, Actor *victim,
                                   PackageNS::CRIME_TYPE type) {
   return (victim && !f->flagClear(11) &&
@@ -3207,7 +3207,7 @@ bool Actor::GetIgnoreCrime(PackageNS::CRIME_TYPE aeType, Actor *apCriminal,
       if (!bflag && aeType != PackageNS::CRIME_TYPE_PICKPOCKET &&
           (aeType != PackageNS::CRIME_TYPE_ATTACK || apTarget != this))
         bflag =
-            apCriminal == pPlayer_2 && Actor_CheckRelationshipValueforCrime(aiCrimeGold, apTarget);
+            apCriminal == pPlayer && Actor_CheckRelationshipValueforCrime(aiCrimeGold, apTarget);
     }
   }
   return bflag;
@@ -4356,7 +4356,7 @@ extern const float fFurnitureScaleAnimDurationPlayer_uValue_str;
 extern const float fFurnitureScaleAnimDurationNPC_uValue_str;
 
 class Actor;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 class MemoryManager {
 protected:
@@ -4450,7 +4450,7 @@ void Actor::StartFurnitureScaleAnim(float afNewScale)
     pCtrl->fStartScale = Get3D()->m_kLocal_m_fScale;
     pCtrl->fEndScale = afNewScale;
     pCtrl->m_fLoKeyTime = fCellAppTime;
-    pCtrl->fEndTime = fCellAppTime + (this == pPlayer_2 ? fFurnitureScaleAnimDurationPlayer_uValue_str : fFurnitureScaleAnimDurationNPC_uValue_str);
+    pCtrl->fEndTime = fCellAppTime + (this == pPlayer ? fFurnitureScaleAnimDurationPlayer_uValue_str : fFurnitureScaleAnimDurationNPC_uValue_str);
     pCtrl->Start(fCellAppTime);
 }
 }   // namespace ns_Actor_StartFurnitureScaleAnim
@@ -4692,7 +4692,7 @@ public:
     bool StartGreetingPlayer(TESTopicInfo* topicInfo, bool playerActivated);
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern bool bBackgroundLoadLipFiles_uValue_str;
 
@@ -4744,9 +4744,9 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
             if (apTopicInfo && (abActivated || !GetCurrentScene() || GetCurrentScene()->AllowsGreeting() ||
                               apTopicInfo->IgnoresSceneRestriction())) {
                 AIProcess_SetLastGreeting(pCurrentProcess, apTopicInfo);
-                pCurrentProcess->SetDialogHeadTrackTarget(this, pPlayer_2);
-                pPlayer_2->hDialogueItemTarget = GetActorHandle(this);
-                hDialogueItemTarget = GetActorHandle(pPlayer_2);
+                pCurrentProcess->SetDialogHeadTrackTarget(this, pPlayer);
+                pPlayer->hDialogueItemTarget = GetActorHandle(this);
+                hDialogueItemTarget = GetActorHandle(pPlayer);
 
                 bool proximityGreeting = !apTopicInfo->IgnoresSceneRestriction();
                 bool bque = bBackgroundLoadLipFiles_uValue_str;
@@ -4758,8 +4758,8 @@ bool Actor::StartGreetingPlayer(TESTopicInfo* apTopicInfo, bool abActivated)
 
                 if (proximityGreeting) {
                     const ResolvedReference pickedReference(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef().GetNativeHandle());
-                    if (pickedReference.pointer != this && pPlayer_2->GetCurrentScene())
-                        pPlayer_2->GetCurrentScene();
+                    if (pickedReference.pointer != this && pPlayer->GetCurrentScene())
+                        pPlayer->GetCurrentScene();
                 }
 
                 pCurrentProcess->ProcessGreet(this, apTopicInfo->pParentTopic, apTopicInfo, false, false, bque, false);
@@ -5924,7 +5924,7 @@ extern "C" void AIProcess_SetNumberOfItemsActivated(AIProcess*, int);
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -5959,7 +5959,7 @@ void Actor::EvaluatePackage(bool abImmediate, bool abResetAI)
     }
 
     if (this == TESObjectREFR_pPlayerRefr) {
-        if (!pPlayer_2->GetUnderAIControl())
+        if (!pPlayer->GetUnderAIControl())
             return;
         unsigned furniture;
         if (currentProcess && *AIProcess_GetCurrentFurnitureHandle(currentProcess, &furniture) != BSUntypedPointerHandle_21_5_hNull)
@@ -8630,18 +8630,18 @@ public:
     Actor* GetActorDoingPlayerCommand();
 };
 
-extern PlayerCharacter* pPlayer_2;
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern PlayerCharacter* pPlayer;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 // src: PC_PDB_2019 0x140d81060
 void Actor::InitiateMovementBlockedPackage()
 {
     AutoMemContext context(MEM_CONTEXT_ACTOR);
     TESPackage* pbasepack = pCurrentProcess ? pCurrentProcess->CurrentPackage_pPackage : 0;
-    if (pPlayer_2->GetActorDoingPlayerCommand() == this && pCurrentProcess->QCommandType() && pCurrentProcess->GetCommandPackage() && pCurrentProcess->AIProcess_GetTarget() != hPlayer_2)
+    if (pPlayer->GetActorDoingPlayerCommand() == this && pCurrentProcess->QCommandType() && pCurrentProcess->GetCommandPackage() && pCurrentProcess->AIProcess_GetTarget() != hPlayer)
     {
         StopCurrentDialogue(false);
-        pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DST_FAVOR_PATHING_REJECT, pPlayer_2, 0, false, false, true, false);
+        pCurrentProcess->ProcessGreet(this, DIALOGUE_TYPE_MISC, DST_FAVOR_PATHING_REJECT, pPlayer, 0, false, false, true, false);
         pCurrentProcess->SetCommandType(COMMAND_NONE);
         EvaluatePackage(false, false);
     }
@@ -10053,7 +10053,7 @@ public:
 
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 class Actor : public TESObjectREFR
 {
@@ -10101,7 +10101,7 @@ void Actor::InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType)
     if (apRef == this) {
         switch (aeType) {
         case COMMAND_CALL:
-            apRef = pPlayer_2;
+            apRef = pPlayer;
             break;
         case COMMAND_FOLLOW:
             EndInterruptPackage(false);
@@ -10125,7 +10125,7 @@ void Actor::InitiateFavorPackage(TESObjectREFR* apRef, COMMAND_TYPE aeType)
     }
     if (apRef) {
         Actor* pact = AsActor(apRef);
-        if (pact && !pact->GetIsCommandable(true) && pact->GetShouldAttackActor(pPlayer_2, -1))
+        if (pact && !pact->GetIsCommandable(true) && pact->GetShouldAttackActor(pPlayer, -1))
             DoCommand(apRef);
         else
             InitiateCommandModeTravelPackage(apRef, aeType);
@@ -11638,7 +11638,7 @@ public:
   char flagsPad[0xdff - 0xd00];
   unsigned char cCrimeFlags;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 
 static inline Actor *AsActor(TESObjectREFR *apRef) {
@@ -11654,12 +11654,12 @@ static __forceinline bool IsCriminalAlive(Crime *apCrime) {
 void Actor::MurderAlarm(TESObjectREFR *apRef) {
   Actor *ptargactor = AsActor(apRef);
   bool bAlarm = false;
-  if (ptargactor && ptargactor == TESObjectREFR_pPlayerRefr && !(pPlayer_2->cCrimeFlags & 0x20))
+  if (ptargactor && ptargactor == TESObjectREFR_pPlayerRefr && !(pPlayer->cCrimeFlags & 0x20))
     return;
-  if (apRef == pPlayer_2) {
+  if (apRef == pPlayer) {
     if (!(Actor_IsInCombatantFaction(this) && ptargactor && (Actor_IsInCombatantFaction(ptargactor) || ptargactor->GetFlag(30)))) {
       if (ptargactor) {
-        if (ptargactor != pPlayer_2) {
+        if (ptargactor != pPlayer) {
           ActorValue &rActorValue = BSTSingletonImplicit_ActorValue_QInstance();
           if (ptargactor->avOwner.GetActorValue(*rActorValue.pSneak) >= 100.0f && Actor_IsSneaking(ptargactor))
             return;
@@ -11669,8 +11669,8 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
       }
       Crime *pcrime = new Crime(PackageNS::CRIME_TYPE_MURDER, RefManager::GetHandle(this), ActorManager::GetHandle(ptargactor), 0, 0, 0);
       ProcessLists_AddtoGlobalCrimeList(BSTSingletonSDMBase_pinstanceS_ProcessLists, pcrime);
-      if (apRef == pPlayer_2) {
-        ++pPlayer_2->iMurders;
+      if (apRef == pPlayer) {
+        ++pPlayer->iMurders;
         MurderCrime::Event murderEvent = {};
         BSTEventSource_MurderCrime_Event_Notify(&MurderCrime_QEventSource(), murderEvent);
       }
@@ -11704,7 +11704,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
                       bAlarm = true;
                       if (!pOtherFaction && !Actor_GetShouldAttackActor(spactor, this, -1) && pwitnesscrime &&
                           pcrimefac != Actor_GetCrimeTrackingFaction(spactor) && pwitnesscrime->CrimeData_Crimevalues_iMurderCrimeGold > 0 &&
-                          Actor_HasFactionThatCaresAboutCrime(spactor, pcrimefac) && Actor_RequestDetectionLevel(spactor, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0) {
+                          Actor_HasFactionThatCaresAboutCrime(spactor, pcrimefac) && Actor_RequestDetectionLevel(spactor, pPlayer, DETECTION_PRIORITY_NORMAL) > 0) {
                         if (spactor->GetFlag(30)) {
                           pcrimefac = Actor_GetCrimeTrackingFaction(spactor);
                           bGuardFaction = true;
@@ -11728,7 +11728,7 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
       }
       if (bAlarm) {
         Actor_AddFactionMajorCrime(this, 1);
-        if (apRef == pPlayer_2) {
+        if (apRef == pPlayer) {
           ExtraDataList *pList = spExtraList;
           ExtraDataList_AddToPlayerCrimeList(pList, pcrime, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar));
         }
@@ -11736,12 +11736,12 @@ void Actor::MurderAlarm(TESObjectREFR *apRef) {
         TESFaction *pCrimeFaction = pcrime->pFaction;
         if (pCrimeFaction) {
           TESFaction_SetPCAnEnemy(pCrimeFaction, true, true);
-          AIProcess_SetEndAlarm(pPlayer_2->pCurrentProcess, false);
-          AIProcess_SetArrested(pPlayer_2->pCurrentProcess, false);
+          AIProcess_SetEndAlarm(pPlayer->pCurrentProcess, false);
+          AIProcess_SetArrested(pPlayer->pCurrentProcess, false);
           TESFaction_SetUpResistArrestTimeStamp(pCrimeFaction);
         }
-        pPlayer_2->pLastCrime = pcrime;
-        pPlayer_2->cCrimeFlags &= ~4;
+        pPlayer->pLastCrime = pcrime;
+        pPlayer->cCrimeFlags &= ~4;
         AIProcess_CallforHelp(pCurrentProcess, this, pcrime);
       }
       pcrime->bProcessed = true;
@@ -13579,7 +13579,7 @@ struct ProcessListsFlags
 TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* process);
 void SetByteBitAtDEMask8(unsigned char* bits, bool abSet);
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern ProcessListsFlags* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -13603,14 +13603,14 @@ void Actor::EndInterruptPackage(bool bNotRunOnceDialogue)
     {
         if (!bNotRunOnceDialogue)
             ResetInterruptState();
-        if (!GetBoolBit7() || IsInCombatWithActor(pPlayer_2) || GetBoolFlag13())
+        if (!GetBoolBit7() || IsInCombatWithActor(pPlayer) || GetBoolFlag13())
         {
             if (pCurrentProcess)
                 SetByteBitAtDEMask8(reinterpret_cast<unsigned char*>(pCurrentProcess), false);
         }
         TESPackage* ppack = pCurrentProcess->CurrentPackage_pPackage;
-        if (ppack == pPlayer_2->pInterruptedPackage)
-            pPlayer_2->pInterruptedPackage = NULL;
+        if (ppack == pPlayer->pInterruptedPackage)
+            pPlayer->pInterruptedPackage = NULL;
         if (!IsInActiveCombat())
             GetCurrentActorMover()->ClearLookAtTarget();
         TESPackage* prunonce = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(pCurrentProcess);
@@ -13656,8 +13656,8 @@ void Actor::EndInterruptPackage(bool bNotRunOnceDialogue)
             {
                 if (this == TESObjectREFR_pPlayerRefr)
                 {
-                    pPlayer_2->ReenableInputForPlayer();
-                    pPlayer_2->SetAIControlledPackage(false);
+                    pPlayer->ReenableInputForPlayer();
+                    pPlayer->SetAIControlledPackage(false);
                 }
             }
             SetupPackage(false);
@@ -14536,7 +14536,7 @@ inline bool TestBit(uint32_t auiFlags, int aiBit) { return (auiFlags >> aiBit) &
 extern const BSFixedString FixedStrings_strDogNose;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern GameFlags_pSaveLoadGame* pSaveLoadGame;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 class Actor : public TESObjectREFR {
 public:
@@ -14582,8 +14582,8 @@ void Actor::DropDogItems()
             RemoveItemData data(pbound, iitemCount ? iitemCount : 1, ITEM_REMOVE_DROPPING, 0);
             NiPointer<TESObjectREFR> pref = GetRefSmartPointer(RemoveItem(data));
             if (pref) {
-                if (pParentCell && pParentCell->GetOwner() && !pref->IsAnOwner(pPlayer_2, true, false))
-                    pref->SetOwner(pPlayer_2);
+                if (pParentCell && pParentCell->GetOwner() && !pref->IsAnOwner(pPlayer, true, false))
+                    pref->SetOwner(pPlayer);
             }
         }
     }
@@ -15539,7 +15539,7 @@ public:
 };
 
 class PlayerCharacter : public Actor {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class TBO_InstanceData {
 public:
@@ -15589,13 +15589,13 @@ unsigned int Actor::CalculateBribeAmount() {
     const ActorValueInfo& morality = *BSTSingletonImplicit<ActorValue>::QInstance().morality;
     const float moralityMult = fBribeMoralityMult.uValue.f;
     const float moralityMultiplier = GetActorValue(morality) * moralityMult + 1.0f;
-    const unsigned short playerLevel = static_cast<TESActorBase*>(pPlayer_2->objectReference)->GetLevel();
+    const unsigned short playerLevel = static_cast<TESActorBase*>(pPlayer->objectReference)->GetLevel();
     const float npcLevelMult = fBribeNPCLevelMult.uValue.f;
     const unsigned short npcLevel = static_cast<TESActorBase*>(objectReference)->GetLevel();
     const float level = npcLevel * npcLevelMult + playerLevel;
     float famount = powf(level, fBribeCostCurve.uValue.f) * (fBribeScale.uValue.f * moralityMultiplier);
     BGSObjectInstance instance(this, 0);
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModBribeAmount, pPlayer_2, &instance, &famount);
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModBribeAmount, pPlayer, &instance, &famount);
     return static_cast<unsigned int>(famount);
 }
 }   // namespace ns_Actor_CalculateBribeAmount
@@ -18427,7 +18427,7 @@ extern PackageTarget *PackageTarget_ctor(PackageTarget *self);
 extern void PackageTarget_dtor(PackageTarget *self);
 extern void PackageLocation_dtor(PackageLocation *self);
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern int iNumberGuardsCrimeResponse_uValue_str;
 
 class Crime {
@@ -18892,7 +18892,7 @@ void Actor::InitiateAlarm(Crime *apCrime, int aiProcedureIndex,
       }
       apCrime->bguardrespond = true;
       if (spcriminal) {
-        if (spcriminal != pPlayer_2 && !spcriminal->IsInCombat() &&
+        if (spcriminal != pPlayer && !spcriminal->IsInCombat() &&
             TESObjectREFR_GetRefPersists(spcriminal)) {
           if (!Actor_IsFleeing(spcriminal))
             spcriminal->InitiateFlee(this, false, true, true, 0, 0, -1.0f,
@@ -18908,7 +18908,7 @@ void Actor::InitiateAlarm(Crime *apCrime, int aiProcedureIndex,
     if (AIProcess_GetNumberGuardsArresting(apActor->pCurrentProcess) >= iMaxGuards)
       return;
     if (GetProcessLevel() == PROCESS_TYPE_HIGH &&
-        ((apActor == pPlayer_2 && IsPlayerResistingArrest()) ||
+        ((apActor == pPlayer && IsPlayerResistingArrest()) ||
          apActor->GetFlag2(15))) {
       AIProcess_EnterCombat(pCurrentProcess, this, apActor, 0);
       return;
@@ -19112,7 +19112,7 @@ public:
     bool IsInterruptPackage();
 };
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint8_t PackageLocation_ctor(uint8_t *);
@@ -19187,7 +19187,7 @@ void Actor::InitiatePickPocketWarning(Actor * apActor)
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->ComputeLastTimeProcessed();
         ((AIProcess *)(*(uint8_t **)(self + 0x300)))->SavePackageToExtraData((Actor *)(self));
         ((::Actor *)self)->PutCreatedPackage((::TESPackage *)v6, false, true, false);
-        PlayerCharacter_ModPickPocketWarning(pPlayer_2);
+        PlayerCharacter_ModPickPocketWarning(pPlayer);
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }
@@ -19313,7 +19313,7 @@ public:
 };
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // Whether the player's auto-aim target is this reference.
 inline bool IsAutoAimActor(const PlayerCharacter* player, TESObjectREFR* reference)
@@ -19331,11 +19331,11 @@ void Actor::CleanUpOtherMobileObjects()
         }
     }
 
-    if (pPlayer_2 && pPlayer_2->pCurrentProcess) {
-        pPlayer_2->pCurrentProcess->RemoveHeadTrackTarget(pPlayer_2, this);
+    if (pPlayer && pPlayer->pCurrentProcess) {
+        pPlayer->pCurrentProcess->RemoveHeadTrackTarget(pPlayer, this);
     }
-    if (pPlayer_2 && IsAutoAimActor(pPlayer_2, this)) {
-        pPlayer_2->ClearAutoAim();
+    if (pPlayer && IsAutoAimActor(pPlayer, this)) {
+        pPlayer->ClearAutoAim();
     }
 }
 }   // namespace ns_Actor_CleanUpOtherMobileObjects
@@ -19441,7 +19441,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 typedef BSPointerHandleSmartPointer<RefManager> RefSmartPointer;
 
 class PlayerCharacter;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool PlayerCharacter_IsSleepingorResting(PlayerCharacter *self) throw();
 extern bool Actor_IsOnMount(Actor const *self) throw();
 extern bool Actor_InitiateDismountPackage(Actor *self) throw();
@@ -19839,7 +19839,7 @@ public:
 // src: PC_PDB_2019 0x140d96a70
 void Actor::InitiateGetUpPackage() {
   MemoryContext context(0x6d);
-  if (!PlayerCharacter_IsSleepingorResting(pPlayer_2) && GetProcessLevel() == PROCESS_TYPE_HIGH) {
+  if (!PlayerCharacter_IsSleepingorResting(pPlayer) && GetProcessLevel() == PROCESS_TYPE_HIGH) {
     uiFlags |= 0x100;
     if (Actor_IsOnMount(this)) {
       Actor_InitiateDismountPackage(this);
@@ -20364,7 +20364,7 @@ public:
   char refData2[0x100 - 0xc0];
   ExtraDataList *spExtraList;
 };
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 class Actor : public TESObjectREFR {
 public:
   void SetTrespassing();
@@ -20374,7 +20374,7 @@ public:
   AIProcess *pCurrentProcess;
   char actorData3[0x43c - 0x308];
   unsigned int uiFlags;
-  TESObjectREFR *GetTrespassRef() { return IsPlayerTeammate() ? pPlayer_2 : this; }
+  TESObjectREFR *GetTrespassRef() { return IsPlayerTeammate() ? pPlayer : this; }
   bool IsPlayerTeammate() const { return (m_uFlags >> 26) & 1; }
 };
 
@@ -20497,14 +20497,14 @@ public:
 class PlayerCharacter : public Actor {};
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140d977b0
 void Actor::HideShield(bool abHide) {
     BSTSmartPointer<BipedAnim> biped = GetBiped(false);
     HideShieldHelper(biped, abHide);
     if (this == TESObjectREFR_pPlayerRefr) {
-        biped = pPlayer_2->GetBiped(true);
+        biped = pPlayer->GetBiped(true);
         HideShieldHelper(biped, abHide);
     }
 }
@@ -20539,7 +20539,7 @@ struct Reference
     uint32_t furnitureFlags;            // 0x134
 };
 
-extern Reference* pPlayer_2;
+extern Reference* pPlayer;
 
 // Smart pointer to a reference.
 class NiPointer_Actor
@@ -20637,7 +20637,7 @@ void Actor::Actor_SetLooking(float afAngle)
             afAngle = playerUp;
     }
     TESObjectREFR_SetAngleOnReferenceX(afAngle);
-    if (this == TESObjectREFR_pPlayerRefr || (sprider.m_pObject && sprider.m_pObject == pPlayer_2))
+    if (this == TESObjectREFR_pPlayerRefr || (sprider.m_pObject && sprider.m_pObject == pPlayer))
         AIProcess_SetPitch(pCurrentProcess, -data_Angle_x);
 }
 }   // namespace ns_Actor_SetLooking
@@ -20977,7 +20977,7 @@ class TESObjectREFR;
 class TESPackage;
 class AIProcess;
 class Actor;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void* aHandle, void* spSmartPointerOut);
 extern float Actor_GetMaxHeadTrackDistance(const Actor* self);
@@ -21046,7 +21046,7 @@ BSPointerHandle<TESObjectREFR> Actor::GetHeadingTarget()
         htarg = pCurrentProcess->GetCurrentHeadTrackTarget();
         if (htarg.bits)
             return htarg;
-        if (pCurrentProcess && AIProcess_GetPackageThatIsRunning_2(pCurrentProcess) && this != pPlayer_2) {
+        if (pCurrentProcess && AIProcess_GetPackageThatIsRunning_2(pCurrentProcess) && this != pPlayer) {
             BSPointerHandle<TESObjectREFR> target;
             if (pCurrentProcess)
                 target = pCurrentProcess->CurrentPackage_hTarget;
@@ -21231,8 +21231,8 @@ struct GameUpdateState {
   bool bSuspended;
 };
 extern GameUpdateState *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern PlayerCharacter *pPlayer_2;
-inline PlayerCharacter *GetPlayer() { return pPlayer_2; }
+extern PlayerCharacter *pPlayer;
+inline PlayerCharacter *GetPlayer() { return pPlayer; }
 
 class Calendar {
 public:
@@ -21898,7 +21898,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
     UpdateVoiceTimer(true);
   ActorMethod288(0);
   if (GetFlag2(11))
-    pPlayer_2->ClearCachedFactionFightReaction(true);
+    pPlayer->ClearCachedFactionFightReaction(true);
   uiFlags &= ~0x800;
   const ActorValueInfo *pInfo =
       BSTSingletonImplicit<ActorValue>::QInstance().pInfo250;
@@ -21936,7 +21936,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
     EndInterruptPackage(false);
   pPackage = GetCurrentPackage();
   if (pPackage && pPackage->cPackType == PTYPE_ALARM && !GetFlag(30)) {
-    TESObjectCELL *pPlayerCell = pPlayer_2->pParentCell;
+    TESObjectCELL *pPlayerCell = pPlayer->pParentCell;
     if (!pPlayerCell || !pPlayerCell->IsInterior())
       EndInterruptPackage(false);
   }
@@ -21996,7 +21996,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
     HandleCombatProcessLevelChange((PROCESS_TYPE)aeCurrentList, (PROCESS_TYPE)3);
     if (!binCombat &&
         ((GetQuestObject() && GetFlag(13)) ||
-         pPlayer_2->IsActorFollowingEscortingPlayer(this))) {
+         pPlayer->IsActorFollowingEscortingPlayer(this))) {
       pCurrentProcess->SetLastTimeProcessed(
           BSTSingletonSDMBase_pinstanceS_Calendar->GetHour() - 1.0f, false);
       GetProcessLists()->AddReferenceUnique(GetActorHandle(), (PROCESS_TYPE)3);
@@ -22360,7 +22360,7 @@ extern bool HasOptionalByteAt10Offset577(const unsigned char* const* process);
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern ProcessTransitionState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 __declspec(thread) extern unsigned int etMemContextS;  // Current thread's memory context.
 
 class ScopedMemoryContext {
@@ -22491,7 +22491,7 @@ bool Actor::MovetoMiddleLow() {
         if (bevalflag)
             currentProcess->CheckforNewPackage(this, false);
         HandleCombatProcessLevelChange(aeCurrentList, kMiddleLowProcess);
-        if (!binCombat && ((GetQuestObject() && NeedsProcessUpdate()) || pPlayer_2->IsActorFollowingPlayer(this))) {
+        if (!binCombat && ((GetQuestObject() && NeedsProcessUpdate()) || pPlayer->IsActorFollowingPlayer(this))) {
             currentProcess->SetLastTimeProcessed(Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - 1.0f, false);
             ProcessLists* processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
             processLists->AddReferenceUnique(GetActorHandle(), kMiddleLowProcess);
@@ -22957,7 +22957,7 @@ unsigned int* AIProcess_GetCurrentFurnitureHandle(void* process, unsigned int* h
 
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TES* pSaveLoadGame;
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -23020,7 +23020,7 @@ bool Actor::MovetoMiddleHigh()
                 pParentCell && pParentCell->IsActorCellOwner(this))
                 EndInterruptPackage(false);
         } else if (IsRunningPackageType(PACKAGE_ALARM) && !ShouldKeepAlarmPackage() &&
-                   !(pPlayer_2->pParentCell->cellFlags & TESObjectCELL::kInterior)) {
+                   !(pPlayer->pParentCell->cellFlags & TESObjectCELL::kInterior)) {
             EndInterruptPackage(false);
         }
     }
@@ -23085,7 +23085,7 @@ bool Actor::MovetoMiddleHigh()
     }
 
     if (pCurrentProcess->GetActorPackageThatIsRunning())
-        IsFollowing(pPlayer_2);
+        IsFollowing(pPlayer);
 
     const bool bevalflag = pCurrentProcess
         ? HasOptionalByteAt10Offset577(reinterpret_cast<const unsigned char* const*>(pCurrentProcess))
@@ -23101,7 +23101,7 @@ bool Actor::MovetoMiddleHigh()
 
         HandleCombatProcessLevelChange(aeCurrentList, PROCESS_MIDDLE_HIGH);
         if (!functions->HasActiveCombatController(this) &&
-            (pPlayer_2->IsActorFollowingEscortingPlayer(this) ||
+            (pPlayer->IsActorFollowingEscortingPlayer(this) ||
              (GetQuestObject() && HasChangedProcess()))) {
             pCurrentProcess->SetLastTimeProcessed(BSTSingletonSDMBase_pinstanceS_Calendar->Calendar_GetHour() - 1.0f, false);
             ProcessLists* const processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -23281,7 +23281,7 @@ public:
     TESObjectCELL* GetCurrentCell();
 };
 
-extern TES* tes_2;   // TES singleton
+extern TES* tes;   // TES singleton
 
 class ExtraDataList;
 
@@ -23353,7 +23353,7 @@ void Actor::UpdateDismemberedLimbVel()
         return;
     bhkWorld* pworld = pParentCell ? pParentCell->GetHavokWorld() : 0;
     bhkWorldLock lock(pworld, bhkWorldLock::kWrite);
-    if (uilimbCount && tes_2 && tes_2->GetCurrentCell())
+    if (uilimbCount && tes && tes->GetCurrentCell())
         bhkWorld::Activate(proot, true, true, false);
     for (uint32_t i = 0; i < uilimbCount; ++i)
     {
@@ -24175,7 +24175,7 @@ public:
     char cPad000[0xcb0];
     int iLoadedActorCount;      // cb0
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -24213,7 +24213,7 @@ void Actor::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     if (TESObjectREFR::Get3D() && (!pCurrentProcess || pCurrentProcess->IsMiddleLowOrLow()))
         Set3D(0, true);
     if (QFlag26())
-        ++pPlayer_2->iLoadedActorCount;
+        ++pPlayer->iLoadedActorCount;
     if (Get3D() && !(apLoadGameBuffer->iChangeFlags & 0x8000020))
     {
         if (apLoadGameBuffer->QFlag3() || (apLoadGameBuffer->iOldChangeFlags & 0x8000020))
@@ -25096,7 +25096,7 @@ public:
     void RemoveOwnerFactionFriendship(TESFaction* faction, BGSRelationship::RELATIONSHIP_LEVEL relationship);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class Actor {
 public:
@@ -25129,9 +25129,9 @@ void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool abAdd, unsigned i
     for (unsigned int index = 0; index < myfactionsArray.GetSize(); ++index) {
         if (myfactionsArray[index]->IsOwnershipFaction()) {
             if (abAdd)
-                pPlayer_2->AddOwnerFactionFriendship(myfactionsArray[index], level);
+                pPlayer->AddOwnerFactionFriendship(myfactionsArray[index], level);
             else
-                pPlayer_2->RemoveOwnerFactionFriendship(myfactionsArray[index], level);
+                pPlayer->RemoveOwnerFactionFriendship(myfactionsArray[index], level);
         }
     }
 }
@@ -27641,7 +27641,7 @@ class AIProcess;
 class TaskQueueInterface;
 
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3[];                 // empty BSTScatterTable sentinel
-extern Actor* pPlayer_2;                 // PlayerCharacter singleton
+extern Actor* pPlayer;                 // PlayerCharacter singleton
 extern TaskQueueInterface* TaskQueueInterface_pInstance;    // TaskQueueInterface singleton
 
 // src: PC_PDB_2019 (class name). Typed wrapper over BSUntypedPointerHandle<21, 5>.
@@ -27897,7 +27897,7 @@ void Actor::ScaleSkinBones(NiAVObject* apAlternate3D, const BoneScaleMap* apAlte
             TESNPC* pNPC = pActor->data_pObjectReference;
             pNPC->ScaleSkinBones(pActor->GetHandle(), apAlternate3D, pmap, false);
             TaskQueueInterface_pInstance->QueueClothScaleSkinBones(*apAlternate3D, *pActor);
-        } else if (pActor == pPlayer_2) {
+        } else if (pActor == pPlayer) {
             NiAVObject* pThirdPerson = pActor->Get3D(false);
             TESNPC* pNPC = pActor->data_pObjectReference;
             pNPC->ScaleSkinBones(pActor->GetHandle(), pThirdPerson, pmap, false);
@@ -28735,7 +28735,7 @@ bool PlayerCanCommandHealTarget(const Actor& target);
 }
 
 extern Actor* TESObjectREFR_pPlayerRefr;  // Player reference
-extern PlayerCharacter* pPlayer_2;  // Player character singleton
+extern PlayerCharacter* pPlayer;  // Player character singleton
 
 // src: PC_PDB_2019 0x140db0950
 void Actor::ActivatedReference(TESObjectREFR* apRef, TESBoundObject* apObject, int aiCount, bool abActivatedScriptOnly) {
@@ -28755,7 +28755,7 @@ void Actor::ActivatedReference(TESObjectREFR* apRef, TESBoundObject* apObject, i
                 InitiateMountPackage(pactor);
             }
         } else if (this == TESObjectREFR_pPlayerRefr && ActorUtils::PlayerCanCommandHealTarget(*pactor)) {
-            pPlayer_2->StartCommandHealTarget(*pactor);
+            pPlayer->StartCommandHealTarget(*pactor);
         }
     }
 }
@@ -29193,7 +29193,7 @@ public:
     bool IsSleepingorResting();
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct GameFlags
 {
@@ -29319,7 +29319,7 @@ BSContainer::ForEachResult Actor::OnNewPath(const MovementMessageNewPath& arNewP
                 && sprequest->kStart.GetCell() != spparentPathingCell
                 && pParentCell->IsLastLockListActorLeaving(*this)) {
                 pParentCell->SetWarnToLeave(true);
-                if (pPlayer_2->IsSleepingorResting() && pCurrentProcess) {
+                if (pPlayer->IsSleepingorResting() && pCurrentProcess) {
                     LockUtils::FindActorToWarn functor(this);
                     pCurrentProcess->ForEachActorKnowledge(functor);
                     if (functor.pActorToWarn) {
@@ -30584,7 +30584,7 @@ const BGSKeyword* GetPassengerSeatKeyword();
 }
 
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern "C" ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -30645,8 +30645,8 @@ bool Actor::InitiateMountPackage(Actor* requestedMount)
                         if (this == TESObjectREFR_pPlayerRefr) {
                             if (pmount->keywordForm.HasKeyword(InteractionUtils::GetPassengerSeatKeyword(), nullptr))
                                 BSTSingletonSDMBase_pinstanceS_PlayerCamera->StartFurnitureMode(pmount);
-                            pPlayer_2->GetCurrentActorMover()->IsPathingComplete();
-                            pPlayer_2->SetAIControlledToPosition(true);
+                            pPlayer->GetCurrentActorMover()->IsPathingComplete();
+                            pPlayer->SetAIControlledToPosition(true);
                             pmount->DisableInputForPlayer("BeginMountState", 0x964);
                         }
                         AutoMemContext context(kActorPackageMemory);
@@ -33255,7 +33255,7 @@ public:
 
 extern "C" uint32_t CombatEventT_CombatAnimationEvent_uiEventID;
 extern "C" Actor* TESObjectREFR_pPlayerRefr;
-extern "C" Actor* pPlayer_2;
+extern "C" Actor* pPlayer;
 
 class Actor : public TESObjectREFR
 {
@@ -33296,7 +33296,7 @@ BSEventNotifyControl Actor::ProcessEvent(const BSAnimationGraphEvent& arEventC, 
         {
             if (BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->IsFootstepEvent(arEventC))
             {
-                if (this != TESObjectREFR_pPlayerRefr || (pPlayer_2->m_flagsdfe & 0x10) || !IsInAir() || BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->IsValidMidairFootstep(arEventC.TagC))
+                if (this != TESObjectREFR_pPlayerRefr || (pPlayer->m_flagsdfe & 0x10) || !IsInAir() || BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->IsValidMidairFootstep(arEventC.TagC))
                 {
                     BSTSingletonSDMBase_pinstanceS_BGSFootstepManager->m_source.Notify(BGSFootstepEvent(MakeActorHandle(this), arEventC.TagC));
                 }
@@ -33553,7 +33553,7 @@ extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 extern ActorEquipManager *BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern ModelLoader *BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern bool bSkipRemovePart;
@@ -34065,7 +34065,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
       if (apObject->cFormType == WEAP_ID) {
         if (this == TESObjectREFR_pPlayerRefr &&
             static_cast<TESWeaponForm *>(apObject)->cWeaponType == 7)
-          Actor_EquipAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+          Actor_EquipAmmo(pPlayer, BGSEquipIndex_DEFAULT);
         BGSObjectInstanceT<TESObjectWEAP> weapon(GetCurrentWeapon(aEquipIndex));
         if (weapon.pObject &&
             static_cast<unsigned char>(

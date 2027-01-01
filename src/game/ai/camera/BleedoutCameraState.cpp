@@ -97,7 +97,7 @@ class PlayerCharacter : public Actor {
 public:
   void Show1stPerson(bool abFirstPerson) throw();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM { LIMB_NONE = 0 };
@@ -149,9 +149,9 @@ void BleedoutCameraState::Begin() {
   BSTSingletonSDMBase_pinstanceS_VATS->SetMagicTimeSlowdown(0.8f, 0.8f);
   BSAudioManager_QInstance()->GetSoundHandleByName(ActiveSound, sDeathCameraEffect_uValue_str, 0.0f, 0x802, 0);
   ActiveSound.Play();
-  pPlayer_2->Show1stPerson(false);
+  pPlayer->Show1stPerson(false);
   BGSBodyPartDefs::LIMB_ENUM part = BGSBodyPartDefs::LIMB_NONE;
-  spAnimatedBone = ActorUtils::GetBodyPart3D(*pPlayer_2, part, false, false);
+  spAnimatedBone = ActorUtils::GetBodyPart3D(*pPlayer, part, false, false);
 }
 }   // namespace ns_BleedoutCameraState_Begin
 

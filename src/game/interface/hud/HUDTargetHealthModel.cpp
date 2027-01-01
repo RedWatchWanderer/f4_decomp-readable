@@ -943,7 +943,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 }
 
 class LazyGlobalSource;
-extern LazyGlobalSource* pPlayer_2;  // the object the second value comes from
+extern LazyGlobalSource* pPlayer;  // the object the second value comes from
 
 void* PlayerCharacter_GetActorDoingPlayerCommand(LazyGlobalSource* owner);  // computes the second value
 
@@ -968,7 +968,7 @@ inline void AssignCached(GlobalLazyCache* cache, void* const& value)
 inline void* GetCached(GlobalLazyCache* cache)
 {
     if (!cache->hasValue) {
-        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
     }
     return cache->value;
 }
@@ -2038,7 +2038,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 }
 
 class LazyGlobalSource;
-extern LazyGlobalSource* pPlayer_2;  // the second argument
+extern LazyGlobalSource* pPlayer;  // the second argument
 
 bool Actor_IsInCombatWithActor(CachedObject* object, LazyGlobalSource* owner);  // the test
 
@@ -2047,7 +2047,7 @@ bool Actor_IsInCombatWithActor(CachedObject* object, LazyGlobalSource* owner);  
 bool HUDTargetHealthModel_lambda_dbafc51c_operator_call(HeldLazyCache** holder)
 {
     HeldLazyCache* cache = *holder;
-    LazyGlobalSource* owner = pPlayer_2;
+    LazyGlobalSource* owner = pPlayer;
     return Actor_IsInCombatWithActor(GetCached(cache), owner);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_dbafc51c_operator_call
@@ -2078,7 +2078,7 @@ inline CachedObject* GetCached(HeldLazyCache* cache)
 }
 
 class LazyGlobalSource;
-extern LazyGlobalSource* pPlayer_2;  // the second argument
+extern LazyGlobalSource* pPlayer;  // the second argument
 
 bool Actor_GetHostileToActor(CachedObject* object, LazyGlobalSource* owner);  // the test
 
@@ -2087,7 +2087,7 @@ bool Actor_GetHostileToActor(CachedObject* object, LazyGlobalSource* owner);  //
 bool HUDTargetHealthModel_lambda_dd470f01_operator_call(HeldLazyCache** holder)
 {
     HeldLazyCache* cache = *holder;
-    LazyGlobalSource* owner = pPlayer_2;
+    LazyGlobalSource* owner = pPlayer;
     return Actor_GetHostileToActor(GetCached(cache), owner);
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_dd470f01_operator_call
@@ -3238,7 +3238,7 @@ struct Object9
     unsigned char hasValue;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* GetAsActor_TESForm(void*);
 Object6* BSTCachedCalculation_lambda_bf069a7c_operator_call(void*, void*);
 unsigned char Actor_GetHostileToActor(void*, void*);
@@ -3263,12 +3263,12 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             return apArg1->isHostileToPlayer->AlignedBuffer;
         }
         Object5* value10 = apArg1->isHostileToPlayer->Functor;
-        void* value11 = pPlayer_2;
+        void* value11 = pPlayer;
         if (apArg1->isHostileToPlayer->Functor->hasValue == 0)
         {
             Object4* value4 = apArg1->isHostileToPlayer;
             Object5* value5 = apArg1->isHostileToPlayer->Functor;
-            void* value6 = pPlayer_2;
+            void* value6 = pPlayer;
             Object6* result = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->isHostileToPlayer->Functor->Functor, value3));
             void* result2 = GetAsActor_TESForm(result->m0);
             (&value5->m0)[0] = result2;
@@ -3291,12 +3291,12 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             return apArg1->inCombat->AlignedBuffer;
         }
         Object8* value19 = apArg1->inCombat->Functor;
-        void* value20 = pPlayer_2;
+        void* value20 = pPlayer;
         if (apArg1->inCombat->Functor->hasValue == 0)
         {
             Object7* value13 = apArg1->inCombat;
             Object8* value14 = apArg1->inCombat->Functor;
-            void* value15 = pPlayer_2;
+            void* value15 = pPlayer;
             Object6* result4 = (Object6*)(BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->inCombat->Functor->Functor, value3));
             void* result5 = GetAsActor_TESForm(result4->m0);
             (&value14->m0)[0] = result5;
@@ -4029,7 +4029,7 @@ StampKey** BSTCachedCalculation_lambda_bf069a7c_operator_call(void* owner);     
 StampSource* GetAsActor_TESForm(StampKey* key);   // the source for the key
 uint16_t Actor_GetLevel(StampSource* source);  // the source's 16-bit stamp
 
-extern StampSource* pPlayer_2;  // the reference source the stamps are measured against
+extern StampSource* pPlayer;  // the reference source the stamps are measured against
 extern int32_t iHUDEnemyHealthSkullIconLevelDifference_uValue_str;       // how far ahead a stamp must be
 
 // src: reasoned name. A source looked up on first use from the owner at +0x10.
@@ -4064,7 +4064,7 @@ bool HUDTargetHealthModel_lambda_c802a36f_operator_call(StampSourceHolder* holde
     if (!cache->hasValue) {
         AssignCachedSource(cache, GetAsActor_TESForm(*BSTCachedCalculation_lambda_bf069a7c_operator_call(cache->Functor)));
     }
-    StampSource* reference = pPlayer_2;
+    StampSource* reference = pPlayer;
     int32_t threshold = iHUDEnemyHealthSkullIconLevelDifference_uValue_str;
     int32_t ahead = Actor_GetLevel(cache->value);
     return ahead - Actor_GetLevel(reference) >= threshold;
@@ -5352,7 +5352,7 @@ Cached* BSTCachedCalculation_lambda_5a03e611_operator_call(Cached* self)
 namespace ns_BSTCachedCalculation_lambda_5b196d12_operator_call {
 class LazyGlobalSource;
 
-extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
+extern LazyGlobalSource* pPlayer;  // the object the value comes from
 
 void* PlayerCharacter_GetActorDoingPlayerCommand(LazyGlobalSource* source);  // computes the value
 
@@ -5378,7 +5378,7 @@ inline void AssignCached(LazyGlobalValue_ptr_8* cache, void* const& value)
 LazyGlobalValue_ptr_8* BSTCachedCalculation_lambda_5b196d12_operator_call(LazyGlobalValue_ptr_8* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
     }
     return cache;
 }
@@ -6561,13 +6561,13 @@ uint64_t Actor_IsInCombatWithActor(uint64_t, uint64_t);
 uint64_t BSTCachedCalculation_lambda_bf069a7c_operator_call(uint64_t);
 uint64_t GetAsActor_TESForm(uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint64_t BSTCachedCalculation_lambda_dbafc51c_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value61 != 0)) {
-        const uint64_t value201 = pPlayer_2;
+        const uint64_t value201 = pPlayer;
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
         if (!(value361 != 0)) {
@@ -6599,13 +6599,13 @@ uint64_t Actor_GetHostileToActor(uint64_t, uint64_t);
 uint64_t BSTCachedCalculation_lambda_bf069a7c_operator_call(uint64_t);
 uint64_t GetAsActor_TESForm(uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (!(value61 != 0)) {
-        const uint64_t value201 = pPlayer_2;
+        const uint64_t value201 = pPlayer;
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
         if (!(value361 != 0)) {

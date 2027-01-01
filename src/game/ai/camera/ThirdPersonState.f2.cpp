@@ -342,7 +342,7 @@ public:
 extern float appTimer_fDelta;              // frame time
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float f3rdPersonAimDollySpeed_uValue_str;              // iron sights speed
 extern float fMouseWheelZoomSpeed_G_uValue_str;              // zoom speed
 extern float fShoulderDollySpeed_G_uValue_str;              // shoulder offset speed
@@ -411,12 +411,12 @@ void ThirdPersonState::UpdateOffsets()
 
     if (bZoomingInto1st && fCurrentZoomOffset <= fMinCurrentZoom_G_uValue_str) {
         if (BSTSingletonSDMBase_pinstanceS_PlayerControls->QAllowChangePOV()) {
-            AIProcess* pProcess = pPlayer_2->pCurrentProcess;
+            AIProcess* pProcess = pPlayer->pCurrentProcess;
             if (pProcess && !pProcess->GetCurrentFurniture().iBits) {
                 if (bFreeRotationEnabled)
-                    pPlayer_2->SetAngleOnReferenceZ(FreeRotation.x);
+                    pPlayer->SetAngleOnReferenceZ(FreeRotation.x);
                 else
-                    pPlayer_2->SetAngleOnReferenceZ(fCurrentYaw);
+                    pPlayer->SetAngleOnReferenceZ(fCurrentYaw);
             }
             static_cast<PlayerCamera*>(camera)->Force1stPerson();
             Set1stPersonSittingValues();

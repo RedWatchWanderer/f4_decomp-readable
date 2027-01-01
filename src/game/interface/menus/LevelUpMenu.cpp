@@ -154,7 +154,7 @@ extern unsigned char LevelUpMenu_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char LevelUpMenu_vftable_BSInputEventUser[];
 extern unsigned char LevelUpMenu_vftable[];
 extern void* pSaveLoadManager;
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* PerkAdded_UnregisterSink(void*);
 void GameMenuBase_dtor(LevelUpMenu*);
 void* BGSSaveLoadManager_QueueSaveLoadTask(void*, int);
@@ -170,7 +170,7 @@ void LevelUpMenu_dtor(LevelUpMenu* apThis)
     apThis->me0 = LevelUpMenu_vftable;
     if (apThis->bPerkAdded != 0)
     {
-        int result = PlayerCharacter_GetDifficultyLevel(pPlayer_2);
+        int result = PlayerCharacter_GetDifficultyLevel(pPlayer);
         if (result != 6)
         {
             if (apThis->bFromPipboy != 0)
@@ -513,7 +513,7 @@ uint32_t LevelUpMenu_ProcessEvent(char* self, char* arEvt)
 // @f4 0x140b395a0  game/interface/menus/LevelUpMenu.cpp:489
 namespace ns_LevelUpMenu_SelectPerk {
 // The UI manager singleton and its per-frame byte.  src: reasoned name
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 // String constants addressed by their image addresses.  src: the executable's literals
 
@@ -559,9 +559,9 @@ struct LevelUpMenu {
 // src: reasoned name ("perkCount", "UIPerkMenuChoosePerk")
 void LevelUpMenu::SelectPerk(void* auiPerkID, unsigned int auiRank)
 {
-    PlayerCharacter_SelectPerk(pPlayer_2);
+    PlayerCharacter_SelectPerk(pPlayer);
 
-    void* ui = pPlayer_2;
+    void* ui = pPlayer;
     uint8_t count = *(static_cast<char*>(ui) + 0xcf1);
     bool first = (MenuObj_Type & 0x8f) == 0xa;
 
@@ -677,7 +677,7 @@ public:
     bool GetIsPlayable() const;
 };
 
-extern "C" TESObjectREFR* pPlayer_2;
+extern "C" TESObjectREFR* pPlayer;
 
 template <class T, class Alloc>
 uint32_t SortedFind(const BSTArray<T, Alloc>& arr, const T& val);
@@ -705,7 +705,7 @@ uint32_t PerkAccumulatorFunc::Visit(const BGSPerk* form) {
         bool shouldAdd;
         {
             const BGSPerk* key = form;
-            shouldAdd = form->IsPerkAttainable(pPlayer_2) &&
+            shouldAdd = form->IsPerkAttainable(pPlayer) &&
                         form->Data_bHidden == 0 &&
                         SortedFind(this->ProcessedPerksA, key) == static_cast<uint32_t>(-1);
         }
@@ -750,7 +750,7 @@ public:
   char referenceBases[0x58];
   ActorValueOwner values;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool bTEMPGridRowsByLevel_uValue_str;
 namespace UIUtils {
 unsigned GetSPECIALIndex(const ActorValueInfo *);
@@ -860,7 +860,7 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
       unsigned SPECIALColumn = UIUtils::GetSPECIALIndex(pSPECIALInfo);
       if (SPECIALColumn != ~0u) {
         if (!rowIdx) {
-          const int displayRank = static_cast<int>(pPlayer_2->values.GetBaseActorValue(*pSPECIALInfo));
+          const int displayRank = static_cast<int>(pPlayer->values.GetBaseActorValue(*pSPECIALInfo));
           newItemObj.SetMember("displayRank", displayRank);
           newItemObj.SetMember("displayMaxRank", Value(10));
           newItemObj.SetMember("owned", true);
@@ -910,7 +910,7 @@ struct Value {
 
 struct Object2;
 struct Player { unsigned char actorState[0xcf1]; bool previewNextRank; };
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 struct BGSPerk;
 struct PerkMethods { void* formMethods[58]; const char* (*unk1d0)(BGSPerk*); };
 struct FullName;
@@ -963,7 +963,7 @@ void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovi
     if (!apBasePerk) return;
     BGSPerk* pperkToShow = apBasePerk;
     uint32_t uiRankToShow = auiCurrRank;
-    if (auiCurrRank != auiMaxRank && (!auiCurrRank || pPlayer_2->previewNextRank)) ++uiRankToShow;
+    if (auiCurrRank != auiMaxRank && (!auiCurrRank || pPlayer->previewNextRank)) ++uiRankToShow;
     for (uint32_t uirankCt=0; auiCurrRank; ++uirankCt) {
         BGSPerk* next = pperkToShow->pNextPerk;
         if (!next || next == apBasePerk || uirankCt >= uiRankToShow - 1) break;
@@ -973,10 +973,10 @@ void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovi
     SetProperty(*arItemObj, "level", static_cast<uint32_t>(apBasePerk->Data_cLevel));
     SetProperty(*arItemObj, "hasRequirements", pperkToShow->PerkConditions.pHead != 0);
     bool available;
-    if (!TESCondition_IsTrue_TESObjectREFR(&pperkToShow->PerkConditions, pPlayer_2, 0)) available = false;
+    if (!TESCondition_IsTrue_TESObjectREFR(&pperkToShow->PerkConditions, pPlayer, 0)) available = false;
     else {
         int8_t required = pperkToShow->Data_cLevel;
-        available = required <= Actor_GetLevel(pPlayer_2) && auiCurrRank < auiMaxRank;
+        available = required <= Actor_GetLevel(pPlayer) && auiCurrRank < auiMaxRank;
     }
     SetProperty(*arItemObj, "available", available);
     BSStringT_char_1 tmp;

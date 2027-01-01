@@ -518,7 +518,7 @@ struct CombatModeState {
 extern CombatModeState* BSTSingletonSDMBase_pinstanceS_VATS;
 extern Actor* TESObjectREFR_pPlayerRefr;
 extern uint32_t BGSEquipIndex_DEFAULT;
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 extern BGSObjectInstance BGSObjectInstance_ctor(const EquippedItem* equippedItem);
@@ -540,12 +540,12 @@ float GetEquippedWeaponChargeProgress(const EquippedItem* arEquippedWeapon, cons
         float chargeTime = weapon.GetChargeTime();
         if (arFiringActor == TESObjectREFR_pPlayerRefr && weapon.HasChargingAttack()) {
             fpower = 0.0f;
-            if (Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT)) {
+            if (Actor_GetCurrentAmmoCount(pPlayer, BGSEquipIndex_DEFAULT)) {
                 float fattackHeldSec = abPreviousPower ? PlayerControls_GetRightAttackLastHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls)
                                              : PlayerControls_GetRightAttackHeldSeconds(BSTSingletonSDMBase_pinstanceS_PlayerControls);
                 if (weapon.pObject->weaponType == 7) {
                     float maxTime =
-                        CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, &weapon, arEquippedWeapon->EquipIndex);
+                        CombatFormulas_CalcWeaponAnimationSpeed(pPlayer, &weapon, arEquippedWeapon->EquipIndex);
                     fpower = CombatFormulas_CalcArrowPower(fattackHeldSec, maxTime);
                 } else if (chargeTime > 0.0f) {
                     fpower = fattackHeldSec / chargeTime;

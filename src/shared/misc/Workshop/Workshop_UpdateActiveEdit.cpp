@@ -1557,7 +1557,7 @@ extern uint8_t Workshop_CurrentPlacementItemData_ForwardCast;
 extern uint8_t Workshop_CurrentPlacementItemData_StacksWhenSnapped;
 extern BGSKeyword *Workshop_WorkshopItemKeyword_pForm;
 extern DynamicNavmesh *BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_z;
 extern float ImageSpaceEffectVatsTarget_fBurstAmount;
@@ -1955,7 +1955,7 @@ enum VS_COLOR {
 };
 
 static void SetVATShaderColor(VS_COLOR aeColor) {
-    if (pPlayer_2->hActorDoingPlayerCommand != BSUntypedPointerHandle_21_5_hNull) {
+    if (pPlayer->hActorDoingPlayerCommand != BSUntypedPointerHandle_21_5_hNull) {
         aeColor = VS_HIGHLIGHT;
     }
     if (bWorkshopShaderOutlineByDefault_uValue_str) {

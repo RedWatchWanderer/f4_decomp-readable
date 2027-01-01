@@ -1138,9 +1138,9 @@ public:
 
 class Pathing;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 
 // Q14: stand-in layout, 0x48 bytes (fields unknown); the size decides the frame order.
 class PathingLockData : public BSPathingLockData
@@ -1269,8 +1269,8 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
         return false;
 
     TeleportPath teleportPath;
-    PathingLockData lockData(hPlayer_2, true);
-    BSPathingLocation startLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2);
+    PathingLockData lockData(hPlayer, true);
+    BSPathingLocation startLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer);
     BSPathingLocation goalLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apRefObject);
     if (BSTSingletonSDMBase_pinstanceS_Pathing->BuildLowPath(startLoc, goalLoc, &teleportPath, &lockData, (BSPathing::DOOR_LOCK_DISPOSITION)(iignorelocks != 0), true))
     {
@@ -1290,11 +1290,11 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
                     log->PrintLine("Interior cell %s (%08x)", teleportPath.Spaces[uiDoorIndex].pCell->GetFormEditorID(), formID);
                 }
 
-            BSPathingLocation startLoc2 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.Doors[uiDoorIndex - 1].position, teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
+            BSPathingLocation startLoc2 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.Doors[uiDoorIndex - 1].position, teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
             Pathing* pPathing = BSTSingletonSDMBase_pinstanceS_Pathing;
             BSPathingLocation goalLoc2 = pPathing->MakePathingLocation(TESObjectREFR_GetLinkedDoorTeleportPosition(teleportPath.Doors[uiDoorIndex].pDoorRef), teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
             bool bSegmentFound = true;
-            FindTriangleForLocationTraversableFilter filter(pPlayer_2->GetTraversalFlags(), 0.0f, 64.0f);
+            FindTriangleForLocationTraversableFilter filter(pPlayer->GetTraversalFlags(), 0.0f, 64.0f);
             if (startLoc2.ResolveNavMeshInfo(filter) && goalLoc2.ResolveNavMeshInfo(filter))
             {
                 BSNavmeshInfoSearch infoSearch;
@@ -1389,10 +1389,10 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
                 log->PrintLine("Interior cell %s (%08x)", teleportPath.Spaces[uiDoorIndex].pCell->GetFormEditorID(), formID);
             }
 
-        BSPathingLocation startLoc3 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.Doors[uiDoorIndex - 1].position, teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
+        BSPathingLocation startLoc3 = (uiDoorIndex == 0) ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer) : BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(teleportPath.Doors[uiDoorIndex - 1].position, teleportPath.Spaces[uiDoorIndex].pCell, teleportPath.Spaces[uiDoorIndex].pWorldSpace);
         BSPathingLocation goalLoc3 = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(apRefObject);
         bool bGoalFound = true;
-        FindTriangleForLocationTraversableFilter filter(pPlayer_2->GetTraversalFlags(), 0.0f, 64.0f);
+        FindTriangleForLocationTraversableFilter filter(pPlayer->GetTraversalFlags(), 0.0f, 64.0f);
         if (startLoc3.ResolveNavMeshInfo(filter) && goalLoc3.ResolveNavMeshInfo(filter))
         {
             BSNavmeshInfoSearch infoSearch;
@@ -1427,7 +1427,7 @@ bool Script::CalcLowPathToPointFunction(const SCRIPT_PARAMETER* apParameters, co
 
         float fTotalDistance = teleportPath.ComputeLength();
         TESGlobal* pTimeScale = static_cast<TESGlobal*>(TESForm_GetFormByNumericID(0x3a));
-        float fPlayerSpeed = pPlayer_2->GetMoveModeSpeed();
+        float fPlayerSpeed = pPlayer->GetMoveModeSpeed();
         float fRealHours = fTotalDistance / fPlayerSpeed / 3600.0f;
         float fTimeScale = pTimeScale->fValue;
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("--Total distance: %.0f units.", fTotalDistance);
@@ -1483,7 +1483,7 @@ struct Registry {
     ImageSpaceList list;
 };
 
-extern Registry* tes_2;
+extern Registry* tes;
 
 class Script {
 public:
@@ -1508,7 +1508,7 @@ bool Script::IsImageSpaceActiveFunction(const SCRIPT_PARAMETER* apParameters, co
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pmod, &fstrength))
         return false;
 
-    Registry* registry = tes_2;
+    Registry* registry = tes;
     ImageSpaceList* plist = &registry->list;
     if (plist) {
         do {
@@ -1935,7 +1935,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
 
 
 extern const float DEG_45_TESScriptFunctions;
-extern TES* tes_2;
+extern TES* tes;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BSTArrayHeapAllocator ScriptUtil_LastCreatedReferenceArray;
 extern unsigned int ScriptUtil_LastCreatedReferenceArray_iAllocSize;
@@ -2292,12 +2292,12 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                 if (apObject->IsBoundObject()) {
                     unsigned int health = TESHealthForm::GetFormHealth(apObject, 0);
                     bool skipRaycast = false;
-                    if (!tes_2->IsCoordInLoadedArea(spplaceatref->position))
+                    if (!tes->IsCoordInLoadedArea(spplaceatref->position))
                         skipRaycast = true;
                     int pointIndex = 0;
                     for (unsigned int iter = 0; iter < aiCount; ++iter) {
                         NiPoint3 placePos;
-                        if (pointIndex != 0 && !skipRaycast && tes_2->IsCoordInLoadedArea(pointArray[pointIndex])) {
+                        if (pointIndex != 0 && !skipRaycast && tes->IsCoordInLoadedArea(pointArray[pointIndex])) {
                             NiPoint3 from = arCenter;
                             if (abForceZ) from.z += 64.0f;
                             float fx = from.x, fy = from.y, fz = from.z;
@@ -2306,7 +2306,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlaceAtMeFunction
                             if (abForceZ) { tz += 64.0f; to.z = tz; }
                             CFilter filter(0x3002a);
                             bhkPickData pd(filter, from, to);
-                            tes_2->Pick(pd);
+                            tes->Pick(pd);
                             placePos = NiPoint3(tx, ty, tz);
                             if (pd.HasHit()) {
                                 NiPoint3 delta(tx - fx, ty - fy, tz - fz);

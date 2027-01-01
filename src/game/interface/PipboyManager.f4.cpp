@@ -118,7 +118,7 @@ extern unsigned __int64 appTimer_uiLastTime;
 extern unsigned __int64 uiAutoSaveTime;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class BGSNote;
 class BGSTerminal;
@@ -181,7 +181,7 @@ void PipboyManager::OnPipboyClosed()
 
     if (!(FastTravelLocation() == BSUntypedPointerHandle_21_5_hNull))
     {
-        pPlayer_2->QueueFastTravel(FastTravelLocation(), true);
+        pPlayer->QueueFastTravel(FastTravelLocation(), true);
         FastTravelLocation() = BSUntypedPointerHandle_21_5_hNull;
     }
 }
@@ -215,7 +215,7 @@ private:
 };
 
 class PlayerCharacter : public TESObjectREFR, public MagicTarget {};
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct UpdatePipboyGeometry {
     bool& isInvisible;
@@ -256,10 +256,10 @@ public:
 
 // src: PC_PDB_2019 0x140c20a20
 void PipboyManager::RefreshPipboyRenderSurface() {
-    bool isInvisible = pPlayer_2->IsInvisible();
+    bool isInvisible = pPlayer->IsInvisible();
     bool stealthSurfaceFound = false;
     const UpdatePipboyGeometry update = {isInvisible, stealthSurfaceFound};
-    BSVisit_TraverseScenegraphGeometries_lambda_500049ae(pPlayer_2->Get3D(), update);
+    BSVisit_TraverseScenegraphGeometries_lambda_500049ae(pPlayer->Get3D(), update);
 
     const BSFixedString screenGeomName(isInvisible && stealthSurfaceFound ? stealthScreenGeomName : standardScreenGeomName);
     const char* surface = screenGeomName.QString();
@@ -301,7 +301,7 @@ extern "C" {
 
     extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     extern float fPipboyLoopFadeTimeSeconds_uValue_str;
-    extern Actor* pPlayer_2;
+    extern Actor* pPlayer;
 }
 
 class PipboyManager {
@@ -333,11 +333,11 @@ void PipboyManager::ClosedownPipboy() {
         PipboyManager_StopAnimationGraphListening(this);
         uint16_t ms = BSAudioUtil_ClampFadeTimeSeconds(fPipboyLoopFadeTimeSeconds_uValue_str);
         BSSoundHandle_FadeOutAndRelease(&hPipboyHumSound_iSoundID, ms);
-        Actor* player = pPlayer_2;
+        Actor* player = pPlayer;
         if (player->pCurrentProcess) {
             AIProcess_SetWeaponBonesCulled(player->pCurrentProcess, *player, false, WEAPON_CULL_GENERAL);
         }
-        if (PowerArmor_QActorInPowerArmor(*pPlayer_2)) {
+        if (PowerArmor_QActorInPowerArmor(*pPlayer)) {
             UIUtils_PlayPipboySound("UIPipBoyAccessPowerArmorDown");
         }
     }

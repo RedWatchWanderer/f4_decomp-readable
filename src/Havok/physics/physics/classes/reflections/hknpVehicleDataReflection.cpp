@@ -389,14 +389,14 @@ template struct hkArray<Elem>;
 // @f4 0x142b11d60  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:154
 extern unsigned char hknpVehicleDataClass_Members[];
 extern unsigned char hknpVehicleData_Default[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpVehicleDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, int);
 
 void init_hknpVehicleDataClass()
 {
-    hkClass_ctor(hknpVehicleDataClass, "hknpVehicleData", hkReferencedObjectClass_2, 432, 0, 0, 0, 0, hknpVehicleDataClass_Members, 19, hknpVehicleData_Default, 0, 0, 0);
+    hkClass_ctor(hknpVehicleDataClass, "hknpVehicleData", hkReferencedObjectClass, 432, 0, 0, 0, 0, hknpVehicleDataClass_Members, 19, hknpVehicleData_Default, 0, 0, 0);
 }
 
 // @f4 0x142b11dd0  Havok/physics/physics/classes/reflections/hknpVehicleDataReflection.cpp:196

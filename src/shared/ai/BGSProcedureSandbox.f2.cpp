@@ -347,7 +347,7 @@ extern float Calendar_GetHour(const Calendar *);
 extern bool Actor_IsPathing(const Actor *);
 extern bool Actor_GetCurrentPathfindingGoal_NiPoint3(Actor *, NiPoint3 &);
 extern float TESObjectREFR_GetDistanceSqFromPoint(const TESObjectREFR *, const NiPoint3 &);
-extern ActorHandle hPlayer_2;
+extern ActorHandle hPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern float fSandboxGoalTooCloseToPlayer_uValue_str;
 extern int BGSProcedureSandboxExecState_ProceduresForActivities[];
@@ -446,7 +446,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(
     if (Actor_GetCurrentPathfindingGoal_NiPoint3(apActor, goalPt)) {
       float distance = fSandboxGoalTooCloseToPlayer_uValue_str;
       NiPointer<Actor> spPlayer;
-      ActorManager::GetSmartPointer(hPlayer_2, spPlayer);
+      ActorManager::GetSmartPointer(hPlayer, spPlayer);
       if (spPlayer && TESObjectREFR_GetDistanceSqFromPoint(spPlayer, goalPt) < distance * distance)
         bReservationWasStolen = true;
     }

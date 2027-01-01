@@ -261,7 +261,7 @@ public:
 
 extern SettingT<GameSettingCollection> fJetpackMinFuelRequired;
 
-extern BSTSmartPointer<PlayerCharacter, BSTSmartPointerIntrusiveRefCount> pPlayer_2;   // the player
+extern BSTSmartPointer<PlayerCharacter, BSTSmartPointerIntrusiveRefCount> pPlayer;   // the player
 
 
 // Handles input events of one user.
@@ -338,11 +338,11 @@ void JetpackEffect::HandleEvent(ButtonEvent const* apEvent)
 {
     if (apEvent->IsPressed())
     {
-        if (pPlayer_2->IsJumping() || pPlayer_2->IsFalling())
+        if (pPlayer->IsJumping() || pPlayer->IsFalling())
         {
-            if (!IsFlag31Set(pPlayer_2->uiFlags))
+            if (!IsFlag31Set(pPlayer->uiFlags))
             {
-                ActorValueOwner* pOwner = pPlayer_2->GetActorValueOwner();
+                ActorValueOwner* pOwner = pPlayer->GetActorValueOwner();
                 const ActorValueInfo* pAV = pWhichActorValue;
                 const float fMinFuelRequired = fJetpackMinFuelRequired.uValue.f;
                 const float fFuel = pOwner->GetActorValue(*pAV);
@@ -436,7 +436,7 @@ namespace PowerArmor {
     bool QActorInPowerArmor(const Actor&);
     ActorValueInfo* GetBatteryDamageRateValue();
 }
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern const NiPoint3 NiPoint3_ZERO;
 extern SettingT<GameSettingCollection> fJetpackTimeToSustained, fJetpackThrustInital, fJetpackThrustSustained;
 extern SettingT<GameSettingCollection> fJetpackDrainIntial, fJetpackDrainSustained, fPowerArmorPowerDrainPerActionPoint;
@@ -467,8 +467,8 @@ void JetpackEffect::UpdateJetpack(float& afTimeDelta) {
     if (PowerArmor::QActorInPowerArmor(*ptarget) && pWhichActorValue == BSTSingletonImplicit<ActorValue>::QInstance().pACTION_POINTS) {
         float damage = (ffuelDrain-funscaledFuelDrain)*fPowerArmorPowerDrainPerActionPoint.uValue.f*afTimeDelta;
         if (ActorValueInfo* pbatteryDrainRate = PowerArmor::GetBatteryDamageRateValue())
-            damage *= pPlayer_2->actorValues.GetActorValue(*pbatteryDrainRate);
-        Actor* player = pPlayer_2;
+            damage *= pPlayer->actorValues.GetActorValue(*pbatteryDrainRate);
+        Actor* player = pPlayer;
         const ActorValueInfo& battery = *BSTSingletonImplicit<ActorValue>::QInstance().pPOWER_ARMOR_BATTERY;
         player->actorValues.ModActorValue(2, battery, damage);
     }

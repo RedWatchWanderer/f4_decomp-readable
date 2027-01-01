@@ -311,14 +311,14 @@ extern bool BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* self, In
 extern void BSInputEnableManager_EnableUserEvent(BSInputEnableManager* self, unsigned auiLayer, unsigned auiUserEventFlags, bool abEnable, int aeSenderID);
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern InputLayerPtr spInputLayer;
-extern unsigned iInputLayerID_2;
+extern unsigned iInputLayerID;
 
 struct PlayerCamera {
     char pad[0x1a9];
     bool bUnk1a9;
 };
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern NiPoint2 NiPoint2_ZERO;
 
 class ThirdPersonState {
@@ -370,7 +370,7 @@ public:
 
 // src: PC_PDB_2019 0x1408392e0
 void DialogueCameraState::Begin() {
-    spDialoguePlayer = pPlayer_2;
+    spDialoguePlayer = pPlayer;
     spDialogueEventCamRef = 0;
     spDialogueEventCamTargetRef = 0;
     fPlaybackTimer = 0.0f;
@@ -380,7 +380,7 @@ void DialogueCameraState::Begin() {
         pImagespaceMod = 0;
     }
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->bUnk1a9 = false;
-    PlayerStartingPos = pPlayer_2->GetLocationOnActor();
+    PlayerStartingPos = pPlayer->GetLocationOnActor();
     freeRotation = NiPoint2_ZERO;
     BGSCameraShot_ResetContext();
     if (!bPlayOpening) {
@@ -390,12 +390,12 @@ void DialogueCameraState::Begin() {
     memset(pLastCameraA, 0, sizeof(pLastCameraA));
     SendHUDMessage_PushHudMode(HUDMode::QDialogueCameraMode());
     DialogueMenuUtils::SetInDialogueCameraMode(true);
-    if (iInputLayerID_2 != 0x7fffffff)
-        BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, iInputLayerID_2, spInputLayer);
+    if (iInputLayerID != 0x7fffffff)
+        BSInputEnableManager_GetLayerFromIDAlways(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, iInputLayerID, spInputLayer);
     else
         BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer, "DialogueCamera Input Layer");
     if (spInputLayer.pPtr) {
-        iInputLayerID_2 = spInputLayer.pPtr->uiLayerID;
+        iInputLayerID = spInputLayer.pPtr->uiLayerID;
         BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer.pPtr->uiLayerID, 0xd40, false, UserEvents::SENDER_MENU);
     }
 }
@@ -579,7 +579,7 @@ namespace ns_DialogueCameraState_HandleEvent_MouseMoveEvent {
 struct DialogueCameraManager;
 
 extern float fDialogueCameraMouseMoveExit_uValue_str;
-extern DialogueCameraManager* pPlayer_2;
+extern DialogueCameraManager* pPlayer;
 void PlayerCharacter_StopDialogueCamera(DialogueCameraManager* camera, bool enabled, bool forced);
 
 struct DialogueCameraState {
@@ -596,7 +596,7 @@ void DialogueCameraState::HandleEvent(const MouseMoveEvent* apEvent)
         const float fthreshhold = fDialogueCameraMouseMoveExit_uValue_str;
         if (static_cast<float>(abs(apEvent->iMouseInputX)) > fthreshhold ||
             static_cast<float>(abs(apEvent->iMouseInputY)) > fthreshhold) {
-            PlayerCharacter_StopDialogueCamera(pPlayer_2, true, false);
+            PlayerCharacter_StopDialogueCamera(pPlayer, true, false);
         } else {
             UpdatePlayerInput();
         }
@@ -856,7 +856,7 @@ public:
     BGSScene* pDefaultScene;    // 0xd70
 };
 
-extern DialogueManager* pPlayer_2;
+extern DialogueManager* pPlayer;
 
 class DialogueCameraState
 {
@@ -873,7 +873,7 @@ protected:
 // src: PC_PDB_2019 0x14083b150
 void DialogueCameraState::PlayEventCamera(BSSimpleList<BGSCameraShot*>* apCameraList, TESObjectREFR* apLocationRef, TESObjectREFR* apTargetRef)
 {
-    DialogueManager* pManager = pPlayer_2;
+    DialogueManager* pManager = pPlayer;
     BGSScene* pscene = pManager->GetCurrentScene() ? pManager->GetCurrentScene() : pManager->pDefaultScene;
     if (pscene)
     {
@@ -1116,7 +1116,7 @@ public:
 
 void BGSScene_SetLastTarget(BGSScene* record, Manager* manager) throw();
 
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 
 struct DialogueCameraState
 {
@@ -1129,7 +1129,7 @@ struct DialogueCameraState
 
 void DialogueCameraState_ForceBackToLastSpeaker(DialogueCameraState* self, uint32_t aiFormID) throw()
 {
-    Manager* manager = pPlayer_2;
+    Manager* manager = pPlayer;
     BGSScene* pscene;
     if (manager->GetCurrentScene())
         pscene = manager->GetCurrentScene();
@@ -1143,7 +1143,7 @@ void DialogueCameraState_ForceBackToLastSpeaker(DialogueCameraState* self, uint3
             BGSScene_SetLastSpeakerID(pscene, **(uint32_t**)ParentedRecord_GetRootBlock(pscene));
         else
             BGSScene_SetLastSpeakerID(pscene, uisceneID);
-        BGSScene_SetLastTarget(pscene, pPlayer_2);
+        BGSScene_SetLastTarget(pscene, pPlayer);
     }
     self->fCameraMinTimer = 0;
     self->bChangedSpeakerAndListener = 1;
@@ -1193,7 +1193,7 @@ void __fastcall DialogueCameraState_SaveGame(DialogueCameraState* pDialogueCamer
 namespace ns_DialogueCameraState_LoadGame {
 extern "C" void ThirdPersonState_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* a, uint32_t b, uint32_t c);
-extern "C" char iInputLayerID_2;
+extern "C" char iInputLayerID;
 
 struct Cls {
     void* vtable;
@@ -1205,7 +1205,7 @@ extern "C" void DialogueCameraState_LoadGame(Cls* self, Cls* apLoadGameBuffer)
     typedef uint8_t (*Fn)(void*);
     uint8_t result = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (result >= 0x26) {
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iInputLayerID_2, 4, 4);
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iInputLayerID, 4, 4);
     }
 }
 }   // namespace ns_DialogueCameraState_LoadGame
@@ -1706,7 +1706,7 @@ public:
 };
 
 extern "C" BGSCameraPathManager* pCameraPathManager;
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PC_PDB_2019 0x14083bb00
@@ -1791,7 +1791,7 @@ bool DialogueCameraState::FindNewCameraList()
         pCameraPath = pCameraPathManager->GetCameraPathToPlay(spDialoguePrimary, spDialogueTarget, fDialoguePathMaxTime);
     }
 
-    if (!pCameraPath && !pPlayer_2->Is3rdPersonVisible()) {
+    if (!pCameraPath && !pPlayer->Is3rdPersonVisible()) {
         BSTSingletonSDMBase_pinstanceS_PlayerCamera->Force3rdPerson();
     }
 
@@ -1910,7 +1910,7 @@ struct PlayerCamera {
 };
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern void *spInputLayer;
-extern int MemoryManager_Instance_uiinitFence, iInputLayerID_2;
+extern int MemoryManager_Instance_uiinitFence, iInputLayerID;
 extern bool bPlayerInputThisFrame, bDialgoueCameraPlayShootCameras_uValue_str;
 extern float fPlayerControlsTimer;
 struct MemoryManager {
@@ -1950,7 +1950,7 @@ void DialogueCameraState::DialogueCameraState_ClearData() {
       MemoryManager_Instance_cbuffer.Deallocate(shot, false);
     }
   }
-  iInputLayerID_2 = 0x7fffffff;
+  iInputLayerID = 0x7fffffff;
   bPlayerInputThisFrame = false;
   fPlayerControlsTimer = 0;
   if (this->animation) {
@@ -2017,7 +2017,7 @@ struct DialogueCameraState {
 
 extern "C" NiPoint3* Actor_GetLocationOnActor(void* apObject);
 extern "C" void PlayerCharacter_StopDialogueCamera(void* apObject, bool aFirst, bool aSecond);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" unsigned char bPlayerInputThisFrame;
 extern float fDialogueCameraPlayerPosDeltaExit_uValue_str;
 extern float fDialogueCameraPlayerRotDeltaExit_uValue_str;
@@ -2032,18 +2032,18 @@ inline float Abs(float value)
 // src: reasoned name
 void DialogueCameraState_UpdatePlayerInput(DialogueCameraState* self)
 {
-    NiPoint3* pTarget = Actor_GetLocationOnActor(pPlayer_2);
+    NiPoint3* pTarget = Actor_GetLocationOnActor(pPlayer);
     float dx = self->x - pTarget->x;
     float dy = self->y - pTarget->y;
     float dz = self->z - pTarget->z;
     float limit = fDialogueCameraPlayerPosDeltaExit_uValue_str * fDialogueCameraPlayerPosDeltaExit_uValue_str;
 
     if (dx * dx + dy * dy + dz * dz > limit)
-        PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
+        PlayerCharacter_StopDialogueCamera(pPlayer, false, false);
 
     float fthreshhold = DEG_TO_RAD_DialogueCameraState * fDialogueCameraPlayerRotDeltaExit_uValue_str;
     if (Abs(self->FreeRotation_y) > fthreshhold || Abs(self->FreeRotation_x) > fthreshhold)
-        PlayerCharacter_StopDialogueCamera(pPlayer_2, bPlayerInputThisFrame == 0, false);
+        PlayerCharacter_StopDialogueCamera(pPlayer, bPlayerInputThisFrame == 0, false);
 }
 }   // namespace ns_DialogueCameraState_UpdatePlayerInput
 

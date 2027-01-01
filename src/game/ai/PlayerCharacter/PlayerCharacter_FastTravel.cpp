@@ -281,8 +281,8 @@ extern void BSTArray_ForEach_lambda_5f30213e(BSTArray<ActorHandle, BSTArrayHeapA
 extern unsigned CombatGroup_ForEachMemberT_lambda_620b808c(CombatGroup *, void *, void *);
 extern ActorValueInfo *FastTravelSkipEncumberanceTest_DO_pForm;
 extern BGSKeyword *RemoveBeforeFastTravel_DO_pForm;
-extern PlayerCharacter *pPlayer_2;
-extern TES *tes_2;
+extern PlayerCharacter *pPlayer;
+extern TES *tes;
 extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern CombatGroups *BSTSingletonSDMBase_pinstanceS_CombatManager;
@@ -297,7 +297,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   if (RemoveBeforeFastTravel_DO_pForm) {
     premoveKeyword = RemoveBeforeFastTravel_DO_pForm;
     KeywordFilter filter = {&premoveKeyword, this};
-    EffectList *items = pPlayer_2->getEffects();
+    EffectList *items = pPlayer->getEffects();
     if (items) {
       ++items->iterators;
       BSTArray_ForEach_lambda_247a5d98(items, &filter);
@@ -319,25 +319,25 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
     Actor_StopInteractingQuick(this, true, true, true);
   if (arTargetLocationData.fFastTravelDist == FLT_MAX)
     arTargetLocationData.fFastTravelDist = 0;
-  float fwalkspeed = Actor_GetWalkSpeed(pPlayer_2);
+  float fwalkspeed = Actor_GetWalkSpeed(pPlayer);
   if (!(fwalkspeed > 0))
     fwalkspeed = 1;
   float elapsed = arTargetLocationData.fFastTravelDist / (fwalkspeed * fFastTravelSpeedMult_uValue_str);
   bIsSleeping = false;
   uiSleepSeconds = static_cast<unsigned>(elapsed);
-  TES_ShowLoadingMenu(tes_2, TESObjectREFR_GetCurrentLocation(apRef), false, false);
+  TES_ShowLoadingMenu(tes, TESObjectREFR_GetCurrentLocation(apRef), false, false);
   PositionPlayerEvent before = {1, false};
   BSTEventSource_PositionPlayerEvent_Notify(&positionPlayerEvents, before);
   Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, elapsed);
-  Actor_UpdateMagic(pPlayer_2, elapsed);
+  Actor_UpdateMagic(pPlayer, elapsed);
   ProcessLists *rpl = BSTSingletonSDMBase_pinstanceS_ProcessLists;
   ProcessLists_UpdateLowProcessStaticGameTimeValues(rpl);
   ProcessLists_RunActorUpdates(rpl, elapsed, true);
   ProcessLists_UpdateActorsMovementImmediate(rpl, elapsed);
   ProcessLists_UpdateNonHighActors(rpl, elapsed, true, 7);
   ProcessLists_ChangeProcessLevelTempList(rpl);
-  Actor_RestoreHealth(pPlayer_2, 2);
-  Actor_RestoreCondition(pPlayer_2, 2);
+  Actor_RestoreHealth(pPlayer, 2);
+  Actor_RestoreCondition(pPlayer, 2);
   uiSleepSeconds = 0;
   PositionPlayerEvent after = {2, false};
   BSTEventSource_PositionPlayerEvent_Notify(&positionPlayerEvents, after);
@@ -345,7 +345,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   NiPointer<Actor> splastridden;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hLastRiddenMount, splastridden);
   if (splastridden.m_pObject &&
-      (!TESObjectREFR_IsAnOwner(splastridden.m_pObject, pPlayer_2, true, false) ||
+      (!TESObjectREFR_IsAnOwner(splastridden.m_pObject, pPlayer, true, false) ||
        (*reinterpret_cast<RefMethods **>(splastridden.m_pObject))
            ->IsDead(splastridden.m_pObject, false))) {
     hLastRiddenMount.iBits = BSUntypedPointerHandle_21_5_hNull;
@@ -384,7 +384,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   else
     PlayerCharacter_PositionPlayerExterior(this, apRef->data.Location, apRef->data.Angle, dstWorld, true);
   if (TES_bSelectivePurgeUnusedOnFastTravel_uValue_str)
-    TES_SetAllowUnusedPurge(tes_2, false);
+    TES_SetAllowUnusedPurge(tes, false);
   if (followers) {
     if (TESObjectREFR_GetCurrentLocation(apRef)) {
       ObjectHandle handle = TESObjectREFR_GetCurrentLocation(apRef)->getMarker();
@@ -423,22 +423,22 @@ void PlayerCharacter::FastTravel(TESObjectREFR *apRef, PLAYER_TARGET_LOC &arTarg
   ActorVisit capture = {&visit};
   BSTArray_ForEach_lambda_5f30213e(&BSTSingletonSDMBase_pinstanceS_ProcessLists->actorList, capture);
   if (TES_bSelectivePurgeUnusedOnFastTravel_uValue_str)
-    TES_SetAllowUnusedPurge(tes_2, true);
+    TES_SetAllowUnusedPurge(tes, true);
   ProcessLists_ProcessHighActorsForFastTravel(BSTSingletonSDMBase_pinstanceS_ProcessLists);
   bTransporting = false;
   ProcessLists_Update3DAfterResting(BSTSingletonSDMBase_pinstanceS_ProcessLists);
   PlayerCharacter_StopPlayerCombat(this);
   AIProcess_ClearDetection(pCurrentProcess);
   CombatGroups *groups = BSTSingletonSDMBase_pinstanceS_CombatManager;
-  Actor *player = pPlayer_2;
+  Actor *player = pPlayer;
   for (unsigned i = 0; i < groups->count; ++i) {
     CombatGroup *group = groups->groups[i];
     if (group && CombatGroup_IsTarget(group, player)) {
       struct TargetFilter {
       } filter;
       if (CombatGroup_ForEachMemberT_lambda_620b808c(group, &filter, 0))
-        CombatGroup_RemoveTarget_Actor(group, pPlayer_2);
+        CombatGroup_RemoveTarget_Actor(group, pPlayer);
     }
   }
-  pPlayer_2->bTravelUseDoor = false;
+  pPlayer->bTravelUseDoor = false;
 }

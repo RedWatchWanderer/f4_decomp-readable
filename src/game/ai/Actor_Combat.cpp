@@ -2082,7 +2082,7 @@ void Actor_IsInCombatWithActor(char* self, char* apActor)
 // @f4 0x140dffad0  game/ai/Actor_Combat.cpp:2520
 namespace ns_Actor_GetWeaponPosition {
 extern "C" unsigned __int64 TESObjectREFR_pPlayerRefr;
-extern "C" unsigned __int64 pPlayer_2;
+extern "C" unsigned __int64 pPlayer;
 extern "C" unsigned char NiPoint3_ZERO[];
 
 
@@ -2134,11 +2134,11 @@ const NiPoint3 ActorWeaponPosition::GetWeaponPosition(BGSEquipIndex aEquipIndex)
     NiPoint3* p_m_Translate = reinterpret_cast<NiPoint3*>(NiPoint3_ZERO);
     NiPoint3A* p_Location;
     if (actor != reinterpret_cast<Actor*>(TESObjectREFR_pPlayerRefr) ||
-        (*reinterpret_cast<ActorVTable* const*>(reinterpret_cast<Actor*>(pPlayer_2)))
-            ->Is3rdPersonVisible(reinterpret_cast<Actor*>(pPlayer_2))) {
+        (*reinterpret_cast<ActorVTable* const*>(reinterpret_cast<Actor*>(pPlayer)))
+            ->Is3rdPersonVisible(reinterpret_cast<Actor*>(pPlayer))) {
         p_Location = reinterpret_cast<NiPoint3A*>(NiPoint3_ZERO);
     } else {
-        p_Location = &reinterpret_cast<Actor*>(pPlayer_2)->data.Location;
+        p_Location = &reinterpret_cast<Actor*>(pPlayer)->data.Location;
     }
     result.x = p_Location->x;
     result.y = p_Location->y;
@@ -6592,7 +6592,7 @@ struct Context
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 int Actor_GetMagicCastingSource_BGSEquipIndex(Actor* owner, int32_t id);
 void* MagicUtilities_GetAssociatedResource(MagicItem* object, int32_t value);
@@ -6629,7 +6629,7 @@ int Actor_Combat_lambda_bfc5a609_operator_call(Context* context, MagicItem* apEn
         else
         {
             if (context->__this == TESObjectREFR_pPlayerRefr)
-                PlayerCharacter_ShowInsufficientChargeMessage(pPlayer_2, *context->aEquipIndex);
+                PlayerCharacter_ShowInsufficientChargeMessage(pPlayer, *context->aEquipIndex);
             return BSContainer::Continue;
         }
     }

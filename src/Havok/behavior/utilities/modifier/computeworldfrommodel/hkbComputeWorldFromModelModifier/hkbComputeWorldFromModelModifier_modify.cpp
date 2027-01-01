@@ -178,7 +178,7 @@ private:
     hkInt16 m_poseMatchingAnotherBoneIndex;
 };
 
-extern "C" float hkQsTransformf_identityStorage_2[];
+extern "C" float hkQsTransformf_identityStorage[];
 
 static __forceinline const hkQsTransformf& getIdentityFrame()
 {
@@ -187,7 +187,7 @@ static __forceinline const hkQsTransformf& getIdentityFrame()
         const float* storage;
         const hkQsTransformf* transform;
     } identity;
-    identity.storage = hkQsTransformf_identityStorage_2;
+    identity.storage = hkQsTransformf_identityStorage;
     return *identity.transform;
 }
 

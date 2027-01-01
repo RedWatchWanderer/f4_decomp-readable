@@ -430,7 +430,7 @@ public:
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 extern float AITimer_fTimer;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 extern SettingT<GameSettingCollection> fCombatAnticipateTime;
 extern SettingT<GameSettingCollection> fCombatHideFailedTargetLOSDistance;
@@ -667,7 +667,7 @@ void CombatBehaviorHide::Update()
             {
                 const float fMax = pcoverLocation ? fCombatHidePlayerTeammateDistanceMax.uValue.f
                                           : fCombatHidePlayerTeammateDistanceMid.uValue.f;
-                if (CombatUtilities::CalculateDistanceSquared(spattacker.pObject, pPlayer_2) > fMax * fMax)
+                if (CombatUtilities::CalculateDistanceSquared(spattacker.pObject, pPlayer) > fMax * fMax)
                     bFailed = true;
             }
             if (!bFailed)

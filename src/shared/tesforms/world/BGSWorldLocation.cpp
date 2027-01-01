@@ -129,7 +129,7 @@ extern "C" bool BGSWorldLocation_GetCellOrWorld(Holder* self, Node** outA, Node*
 uint64_t BGSWorldLocation_GetCell();
 uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint32_t);
 
-extern uint64_t tes_2;
+extern uint64_t tes;
 
 uint64_t BGSWorldLocation_IsLocationLoaded()
 {
@@ -137,7 +137,7 @@ uint64_t BGSWorldLocation_IsLocationLoaded()
     if (!(pcell != 0)) {
         return pcell;
     }
-    const uint64_t value2 = tes_2;
+    const uint64_t value2 = tes;
     return TES_IsCellLoaded(value2, pcell, 0);
 }
 
@@ -146,7 +146,7 @@ namespace ns_BGSWorldLocation_IsLocationAttached {
 uint64_t BGSWorldLocation_GetCell();
 uint64_t TES_IsCellLoaded(uint64_t, uint64_t, uint8_t);
 
-extern uint64_t tes_2;
+extern uint64_t tes;
 
 uint64_t BGSWorldLocation_IsLocationAttached()
 {
@@ -154,7 +154,7 @@ uint64_t BGSWorldLocation_IsLocationAttached()
     if (!(pcell != 0)) {
         return pcell;
     }
-    const uint64_t value2 = tes_2;
+    const uint64_t value2 = tes;
     return TES_IsCellLoaded(value2, pcell, 1);
 }
 }   // namespace ns_BGSWorldLocation_IsLocationAttached

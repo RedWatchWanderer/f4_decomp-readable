@@ -81,7 +81,7 @@ public:
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent> ActorValueChangedSource;  // 60
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 void TESObjectREFR_RegisterInventoryEventSink(PlayerCharacter* apRef, BSTEventSink<BGSInventoryListEvent::Event>* apSink);
 uint32_t TESObjectREFR_GetInventoryObjectCount(const PlayerCharacter* apRef, const TESBoundObject* apObject);
 extern TESBoundObject* StimpakObject_pForm;
@@ -211,8 +211,8 @@ public:
 // src: PC_PDB_2019 0x140c40690
 void PipboyStatsData::Populate(bool abUpdateUI)
 {
-    BSTEventSource_ActorValueEvents_ActorValueChangedEvent_RegisterSink(&pPlayer_2->ActorValueChangedSource, this);
-    TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, this);
+    BSTEventSource_ActorValueEvents_ActorValueChangedEvent_RegisterSink(&pPlayer->ActorValueChangedSource, this);
+    TESObjectREFR_RegisterInventoryEventSink(pPlayer, this);
     PlayerActiveEffectChanged_RegisterSink(this);
     BSTEventSink<ConditionBoyEvent>* pConditionBoySink = this;
     BSTEventSource_ConditionBoyEvent_RegisterSink(&GetConditionBoyEventSource()->Source, pConditionBoySink);
@@ -239,12 +239,12 @@ void PipboyStatsData::Populate(bool abUpdateUI)
         rStats.AddMember(PipboyStatsData_HeadFlagKeySC, new PipboyPrimitiveValue<uint32_t>(uiValue, &rStats));
     }
     {
-        const uint32_t uiValue = TESObjectREFR_GetInventoryObjectCount(pPlayer_2, StimpakObject_pForm);
+        const uint32_t uiValue = TESObjectREFR_GetInventoryObjectCount(pPlayer, StimpakObject_pForm);
         PipboyObject& rStats = rPlayerStatsObject;
         rStats.AddMember(PipboyStatsData_StimpakCountKeySC, new PipboyPrimitiveValue<uint32_t>(uiValue, &rStats));
     }
     {
-        const uint32_t uiValue = TESObjectREFR_GetInventoryObjectCount(pPlayer_2, RadAwayObject_pForm);
+        const uint32_t uiValue = TESObjectREFR_GetInventoryObjectCount(pPlayer, RadAwayObject_pForm);
         PipboyObject& rStats = rPlayerStatsObject;
         rStats.AddMember(PipboyStatsData_RadawayCountKeySC, new PipboyPrimitiveValue<uint32_t>(uiValue, &rStats));
     }
@@ -291,7 +291,7 @@ public:
 
 class PlayerCharacter : public PlayerCharacterBase, public ActorValueOwner {};
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 class PipboyValue {
@@ -345,7 +345,7 @@ class PipboyStatsData : public PipboyDataGroup {
 // Adds a throttled member for one of the player's actor values to the stats object.
 // src: PC_PDB_2019 0x140c41220
 void PipboyStatsData::CreateEntry(const ActorValueInfo& arActorValue, PipboyThrottleSettings<float>& arThrottleSettings) {
-    float fValue = pPlayer_2->GetActorValue(arActorValue);
+    float fValue = pPlayer->GetActorValue(arActorValue);
     PipboyThrottleManager& rManager = rThrottleManager;
     const BSFixedString& rKey = GetKeyByActorValue(arActorValue);
     PipboyObject& rObject = rPlayerStatsObject;

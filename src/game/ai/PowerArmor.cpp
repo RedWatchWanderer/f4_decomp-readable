@@ -1007,7 +1007,7 @@ namespace InteractionUtils
 
 extern bool bEnableBorderRegion_uValue_str;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern LoadedReferenceOwner* pLoadedReferenceCollection;
 
@@ -1024,7 +1024,7 @@ bool PowerArmor::IsExitLocationClear(const Actor& arActor, TESObjectREFR** appHi
             else
             {
                 NiPoint3A exitPosition = GetExitLocation(arActor);
-                if (bEnableBorderRegion_uValue_str && (&arActor == TESObjectREFR_pPlayerRefr || arActor.pParentCell == pPlayer_2->pParentCell) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_bPlayerCellFullyBorderContained && pPlayer_2->GetWorldspace() && pPlayer_2->GetWorldspace()->GetHasBorderRegion())
+                if (bEnableBorderRegion_uValue_str && (&arActor == TESObjectREFR_pPlayerRefr || arActor.pParentCell == pPlayer->pParentCell) && !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->MyData_bPlayerCellFullyBorderContained && pPlayer->GetWorldspace() && pPlayer->GetWorldspace()->GetHasBorderRegion())
                     bblocked = !BSTSingletonSDMBase_pinstanceS_PlayerRegionState->CurrentBorderRegionPointTest(exitPosition);
                 if (!bblocked)
                 {
@@ -1405,7 +1405,7 @@ struct BSSoundHandle
     uint8_t eState; // +0x4
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 void* BSSoundHandle_Play(void*);
 void* BSSoundHandle_SetPosition(void*, void*);
 void* BSAudioManager_QInstance(BGSSoundDescriptorForm*);
@@ -1427,10 +1427,10 @@ void PowerArmor_PlaySoundAtPlayer(BGSSoundDescriptorForm* apArg1)
     }
     void* result = BSAudioManager_QInstance(apArg1);
     BSAudioManager_GetSoundHandle(result, &hsound, value, 0.0f, 0x10, 0);
-    unsigned char result3 = pPlayer_2->Is3rdPersonVisible();
+    unsigned char result3 = pPlayer->Is3rdPersonVisible();
     if (result3 != 0)
     {
-        BSSoundHandle_SetPosition(&hsound, &pPlayer_2->md0);
+        BSSoundHandle_SetPosition(&hsound, &pPlayer->md0);
     }
     BSSoundHandle_Play(&hsound);
 }

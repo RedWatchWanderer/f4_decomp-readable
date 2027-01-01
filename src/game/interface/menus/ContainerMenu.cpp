@@ -106,7 +106,7 @@ struct TESObjectREFR
 };
 
 
-extern Keyword* pPlayer_2;
+extern Keyword* pPlayer;
 ReferenceHandle* TESObjectREFR_GetHandle(TESObjectREFR* reference, ReferenceHandle* handle);
 bool TESObjectREFR_IsAnOwner(TESObjectREFR* reference, const Keyword* keyword, bool checkBase, bool checkInstance);
 bool ExtraDataList_GetOwnedNoCrime(ExtraDataList* extras);
@@ -126,7 +126,7 @@ OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventDa
     eMode = aeMode;
     ContainerAnimatingOpen = aContainerAnimatingOpen;
     if (aeMode == LOOT && !arContainer.AsActor()
-        && !TESObjectREFR_IsAnOwner(&arContainer, pPlayer_2, true, false)
+        && !TESObjectREFR_IsAnOwner(&arContainer, pPlayer, true, false)
         && !ExtraDataList_GetOwnedNoCrime(arContainer.GetExtraData()))
     {
         eMode = STEALING_FROM_CONTAINER;
@@ -424,7 +424,7 @@ void ContainerMenu::ContainerMenu_RemoveTempItems()
 
 // @f4 0x141265e70  game/interface/menus/ContainerMenu.cpp:1429
 extern InventoryUserUIInterfaceEntry InventoryUserUIInterface_INVALID_ENTRY;
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* TESObjectREFR_GetHandle(void* source, void* scratch);
 int InventoryUserUIInterfaceEntry_GetEquipState(InventoryUserUIInterfaceEntry* item, void* owner, uint8_t flag);
 
@@ -486,7 +486,7 @@ bool ContainerMenu::GetIsItemEquipped(int index, bool fromContainer)
             {
                 item = &InventoryUserUIInterface_INVALID_ENTRY;
             }
-            owner = TESObjectREFR_GetHandle(pPlayer_2, &scratch);
+            owner = TESObjectREFR_GetHandle(pPlayer, &scratch);
         }
 
         int equipType = InventoryUserUIInterfaceEntry_GetEquipState(item, owner, 1);

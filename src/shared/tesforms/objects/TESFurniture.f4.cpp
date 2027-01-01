@@ -593,7 +593,7 @@ template <class T, class Manager> class BSPointerHandleManagerInterface
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &, NiPointer<T> &);
 };
 
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 extern TESForm *KeywordCanUseThisFurnitureForCombatDO_SC_pForm;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -727,11 +727,11 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
             bool bResult = false;
             bool bStartCamera;
 
-            if (pactionActor == pPlayer_2 && QInteractionState(pactionActor) == 0)
+            if (pactionActor == pPlayer && QInteractionState(pactionActor) == 0)
             {
                 if (IsWorkbench(apTarget))
                 {
-                    if (IsPlayerInCombat(pPlayer_2))
+                    if (IsPlayerInCombat(pPlayer))
                     {
                         if (!HasKeyword(*reinterpret_cast<const IKeywordFormBase *>(
                                             reinterpret_cast<const char *>(apTarget) + 0x50),
@@ -777,21 +777,21 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
             {
                 if ((iFurnFlags & 0x80000000u) > 0)
                 {
-                    if (pPlayer_2->iJailSentence > 0 && (pPlayer_2->ucPlayerFlags & 0x80u) == 0)
+                    if (pPlayer->iJailSentence > 0 && (pPlayer->ucPlayerFlags & 0x80u) == 0)
                     {
                         ServeJailTimeCallback *pCallback = new ServeJailTimeCallback;
                         BSTSingletonSDMBase_pinstanceS_MessageMenuManager->CreateYesNoMessage("", sServeSentenceQuestion_uValue_str,
                                                           reinterpret_cast<IMessageBoxCallback *>(pCallback),
                                                           kWarningServeJailTime, false, false);
                     }
-                    else if (pPlayer_2->CanPassTime(apTarget, true, false))
+                    else if (pPlayer->CanPassTime(apTarget, true, false))
                     {
                         SleepWaitMenu_ToggleOpenSleepWaitMenu(static_cast<TESObjectREFR_HandleAccessor *>(apTarget)->TESObjectREFR_GetHandle(), true);
                     }
                 }
                 else
                 {
-                    pPlayer_2->fSitHeadingDelta = 0.0f;
+                    pPlayer->fSitHeadingDelta = 0.0f;
 
                     if (!HasKeyword(
                             keywordForm,
@@ -799,7 +799,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                                 BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance()
                                     .pObjectArray[kDefaultObjectKeywordActivatorFurnitureNoPlayer])))
                     {
-                        if (IsPlayerInCombat(pPlayer_2) &&
+                        if (IsPlayerInCombat(pPlayer) &&
                             !KeywordFunctionSlot(&keywordForm)(&keywordForm, PowerArmor_GetFurnitureKeyword(), nullptr) &&
                             !HasKeyword(*reinterpret_cast<const IKeywordFormBase *>(
                                             reinterpret_cast<const char *>(apTarget) + 0x50),
@@ -810,7 +810,7 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                         }
                         else
                         {
-                            bStartCamera = pPlayer_2->InitiateSitSleepPackage(apTarget);
+                            bStartCamera = pPlayer->InitiateSitSleepPackage(apTarget);
                         }
                     }
                     else
@@ -837,10 +837,10 @@ bool TESFurniture::Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apAct
                 if (pactionActor == TESObjectREFR_pPlayerRefr)
                 {
                     bStartCamera = true;
-                    pPlayer_2->fSitHeadingDelta = 0.0f;
+                    pPlayer->fSitHeadingDelta = 0.0f;
                     SitWaitMenu::OnExitFurniture();
 
-                    AIProcess *pProcess = pPlayer_2->pCurrentProcess;
+                    AIProcess *pProcess = pPlayer->pCurrentProcess;
                     ObjectRefHandleVal ahFurniture(pProcess != nullptr ? ObjectRefHandleVal(static_cast<const AIProcess_HandleAccessor *>(pProcess)->AIProcess_GetOccupiedFurniture()) : ObjectRefHandleVal(*reinterpret_cast<const ObjectRefHandleVal *>(&BSUntypedPointerHandle_21_5_hNull)));
 
                     NiPointer<TESObjectREFR> spoccupiedFurniture;

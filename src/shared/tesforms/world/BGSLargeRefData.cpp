@@ -1132,7 +1132,7 @@ public:
     bool TES_IsCellInLoadedArea(TESObjectCELL* apCell, bool abCheckAttached);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 enum ForEachResult
 {
@@ -1151,7 +1151,7 @@ struct OwnerCellChecker
         if (apForm && apForm->ucFormType == 0x3f)
         {
             TESObjectCELL* pCell = static_cast<TESObjectCELL*>(apForm);
-            if (tes_2->TES_IsCellLoaded(pCell, true) || tes_2->TES_IsCellInLoadedArea(pCell, false))
+            if (tes->TES_IsCellLoaded(pCell, true) || tes->TES_IsCellInLoadedArea(pCell, false))
             {
                 bLoadedOwnerMissing = true;
                 if (pCell->TESObjectCELL_IsCombinedObjectRef(*pRef))
@@ -2496,7 +2496,7 @@ struct State {
     bool bAttached;
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 bool TES_IsCellLoaded(void* manager, Form* form, bool flag);
 bool TES_IsCellInLoadedArea(void* manager, Form* form, bool flag);
@@ -2507,8 +2507,8 @@ int OwnerCellChecker_operator_call(State* state, Form* apForm)
     bool bstop = false;
     if (apForm != 0 && apForm->cFormType == 0x3f)
     {
-        if (TES_IsCellLoaded(tes_2, apForm, true) ||
-            TES_IsCellInLoadedArea(tes_2, apForm, false))
+        if (TES_IsCellLoaded(tes, apForm, true) ||
+            TES_IsCellInLoadedArea(tes, apForm, false))
         {
             state->bAttached = true;
             if (TESObjectCELL_IsCombinedObjectRef(apForm, state->rRef))
@@ -2870,14 +2870,14 @@ void BSTScatterTableHeapAllocator_Deallocate_QueuedPromoteLargeReferencesTask(vo
 }
 
 // @f4 0x140377b40  shared/tesforms/world/BGSLargeRefData.cpp:64
-extern void* pIOManager_2;
+extern void* pIOManager;
 void QueuedPromoteReferencesTask_Finish(void*);
 void IOManager_AddPostProcessTask(void*, void*);
 
 void QueuedPromoteLargeReferencesTask_Finish(void* apArg1)
 {
     QueuedPromoteReferencesTask_Finish(apArg1);
-    IOManager_AddPostProcessTask(pIOManager_2, apArg1);
+    IOManager_AddPostProcessTask(pIOManager, apArg1);
 }
 
 // @f4 0x140377b90  bscore/bsthashmap.h:211
@@ -3520,7 +3520,7 @@ struct Object6
     unsigned char m258;
 };
 
-extern void* tes_2;
+extern void* tes;
 void* TESObjectCELL_GetWorldSpace(void*);
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);
 void* ExtraDataList_AddLargeRefOwnerCell(void*, void*);
@@ -3533,7 +3533,7 @@ void* TESWorldSpace_AddToSky(void*, void*);
 void QueuedPromoteLargeReferencesTask_PostProcess(QueuedPromoteLargeReferencesTask* apThis)
 {
     Object5* lrd = apThis->pOwner;
-    void* pskycell = TES_GetSkyCell(tes_2);
+    void* pskycell = TES_GetSkyCell(tes);
     void* nullRef = 0;
     unsigned int i = (unsigned int)(uintptr_t)nullRef;
     if (apThis->PromotedRefsArray_iSize > (unsigned int)(uintptr_t)nullRef)

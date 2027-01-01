@@ -1380,7 +1380,7 @@ protected:
 
 
 // The player.
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 
 // src: PC_PDB_2019 BGSProcedureDialogueActivateExecState
@@ -1411,7 +1411,7 @@ void BGSProcedureDialogueActivateExecState::ProcessLow(BGSProcessContext& arCont
         if (sptargetActor) {
             if (!sptargetActor->IsDeleted() && !sptargetActor->IsDisabled()) {
                 if (pWaitLocation && pWaitLocation->IsRefAt(ractor)) {
-                    if (sptargetActor != pPlayer_2) {
+                    if (sptargetActor != pPlayer) {
                         BGSDialogueEvent actordialogueevent(ractor->GetCurrentLocation(), ractor, sptargetActor);
                         BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(actordialogueevent);
                     }

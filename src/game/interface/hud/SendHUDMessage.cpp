@@ -149,7 +149,7 @@ void SendHUDMessage::OnPlayerReloaded()
 
 // @f4 0x140ae2110  game/interface/hud/SendHUDMessage.cpp:392
 namespace ns_SendHUDMessage_OnPlayerSetWeaponState {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;
@@ -163,7 +163,7 @@ struct Cls {
 
 extern "C" void SendHUDMessage_OnPlayerSetWeaponState()
 {
-    Cls* p = static_cast<Cls*>(pPlayer_2);
+    Cls* p = static_cast<Cls*>(pPlayer);
     uint32_t v = (p->f134 >> 1) & 7;
     void* q = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;
     struct {
@@ -535,13 +535,13 @@ struct HUDState {
     HUDFlags flags;
     void SetInsideMemory(bool a) { flags.insideMemory = a; }
 };
-extern HUDState* pPlayer_2;
+extern HUDState* pPlayer;
 
 namespace SendHUDMessage {
 // src: PC_PDB_2019 0x140ae2570
 void SetInsideMemoryHUDMode(bool aInsideMemory)
 {
-    pPlayer_2->SetInsideMemory(aInsideMemory);
+    pPlayer->SetInsideMemory(aInsideMemory);
     HUDMode* mode = HUDMode_QInsideMemory();
     HUDMode* invalid = HUDMode_QInvalid();
     if (*reinterpret_cast<void* const*>(mode) != *reinterpret_cast<void* const*>(invalid)) {
@@ -556,12 +556,12 @@ namespace ns_SendHUDMessage_SetCharGenHUDMode {
 extern "C" void* nsHUDModes_GetCharGenHUDMode(int index);
 extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, bool b, void* c);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
 
 extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int aCharGenMode)
 {
-    uint8_t* base = static_cast<uint8_t*>(pPlayer_2);
+    uint8_t* base = static_cast<uint8_t*>(pPlayer);
     *reinterpret_cast<int*>(base + 0xdf8) = aCharGenMode;
 
     void* p1 = nsHUDModes_GetCharGenHUDMode(1);

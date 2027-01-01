@@ -2321,7 +2321,7 @@ struct IOTask
 
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-extern void* pIOManager_2;
+extern void* pIOManager;
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 void* IOManager_TryCancelTask(void*, void*, int);
@@ -2345,7 +2345,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
                 found = true;
                 if (task != 0)
                 {
-                    IOManager_TryCancelTask(pIOManager_2, task, 0);
+                    IOManager_TryCancelTask(pIOManager, task, 0);
                 }
                 list->m0 = pitem->m0;
                 IOTask* task2 = pitem->m30;
@@ -2378,7 +2378,7 @@ void AIProcess::RemoveQueuedItem(TESBoundObject* apObject, unsigned int auiStack
 namespace ns_AIProcess_RemoveAllQueuedItems {
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern void* pIOManager_2;
+extern void* pIOManager;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 void IOManager_TryCancelTask(void* registry, void* object, int flag);
@@ -2428,7 +2428,7 @@ void AIProcess::AIProcess_RemoveAllQueuedItems()
 	QueuedItem* pitem = o->pListItemstoEquipUnequip;
 	while (pitem) {
 		if (pitem->spQueuedFiles)
-			IOManager_TryCancelTask(pIOManager_2, pitem->spQueuedFiles, 0);
+			IOManager_TryCancelTask(pIOManager, pitem->spQueuedFiles, 0);
 		o->pListItemstoEquipUnequip = pitem->pNext;
 		IOTask* ref = (IOTask*)pitem->spQueuedFiles;
 		if (ref && AtomicDecrement(&ref->refCount) == 0)
@@ -5049,7 +5049,7 @@ void AIProcess::AIProcess_ProcessGetUpOneHour(AIProcess_ProcessGetUpOneHour_Targ
 
 // @f4 0x140e73370  game/ai/AIProcess_MiddleHigh.cpp:3083
 namespace ns_AIProcess_AlignToFurnitureAndAddPostAnimSitSleep {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void Actor_StopInteractingQuick(void* self, uint8_t a, uint8_t b, uint8_t c);
 extern "C" bool AIProcess_SitOrSleep(void* self, void* arg);
@@ -5061,7 +5061,7 @@ struct AIProcess {
 
 extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self, void* arActor)
 {
-    if (!PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
+    if (!PlayerCharacter_IsSleepingorResting(pPlayer)) {
         uint8_t* p = self->pMiddleHigh;
         if (p != nullptr) {
             if (*reinterpret_cast<int*>(p + 0x478) == -1) {
@@ -12654,7 +12654,7 @@ struct AIProcess
     void AIProcess_EndDeferredKill(bool mode, void* target);
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void Actor_Kill(void* target, void* global, float value, bool a, bool b);
 
@@ -12665,7 +12665,7 @@ void AIProcess::AIProcess_EndDeferredKill(bool abFromScript, void* arActor)
         if (pMiddleHigh->uiDeferredKill > 1)
         {
             pMiddleHigh->uiDeferredKill = 0;
-            Actor_Kill(arActor, pPlayer_2, 0.0f, true, false);
+            Actor_Kill(arActor, pPlayer, 0.0f, true, false);
         }
         else
             pMiddleHigh->uiDeferredKill = 0;
@@ -14461,7 +14461,7 @@ class PlayerCharacter : public Actor {
     bool IsPlayerFollower(Actor *);
     int GetNumberOfFollowers();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
 enum PACK_LOC_TYPE {};
@@ -14524,9 +14524,9 @@ void AIProcess::ProcessFollow_MiddleHigh(Actor *apActor, bool abflag, int emovem
     NiPointer<TESObjectREFR> sptarget;
     ReferenceHandles::GetSmartPointer(hTarget, sptarget);
     if (pPack && ((pPack->PackData.iPackFlags >> 16) & 1)) {
-        if (!pPlayer_2->IsPlayerFollower(apActor)) {
+        if (!pPlayer->IsPlayerFollower(apActor)) {
             int limit = iNumberActorsAllowedToFollowPlayer_uValue_str;
-            if (pPlayer_2->GetNumberOfFollowers() < limit)
+            if (pPlayer->GetNumberOfFollowers() < limit)
                 pPack->SetWaiting(false);
             else
                 return;
@@ -14688,7 +14688,7 @@ public:
   bool IsPlayerFollower(Actor *);
   int GetNumberOfFollowers();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 extern float fAIMoveDistanceToRecalcFollowPath_uValue_str;
 enum PACK_LOC_TYPE {};
@@ -14752,9 +14752,9 @@ bool AIProcess::ProcessFollowOneHour_MiddleHigh(Actor *apActor,
                                                 bool abInterateIndex) throw() {
   TESPackage *package = GetPackageThatIsRunning();
   if (package && ((package->PackData.iPackFlags >> 16) & 1)) {
-    if (!pPlayer_2->IsPlayerFollower(apActor)) {
+    if (!pPlayer->IsPlayerFollower(apActor)) {
       int limit = iNumberActorsAllowedToFollowPlayer_uValue_str;
-      if (pPlayer_2->GetNumberOfFollowers() < limit)
+      if (pPlayer->GetNumberOfFollowers() < limit)
         package->SetWaiting(false);
       else
         return false;
@@ -15682,7 +15682,7 @@ public:
     static T& QInstance();
 };
 
-extern TESObjectREFR* pPlayer_2;   // the player
+extern TESObjectREFR* pPlayer;   // the player
 extern float fAISocialTimerToWaitForEvent_uValue_str;   // wait timer
 extern unsigned int BGSDialogueEvent_uiIndex;   // event index
 
@@ -15733,7 +15733,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
                     {
                         AddToProcedureIndexRunning(apActor, 1);
 
-                        if (pTarget != pPlayer_2)
+                        if (pTarget != pPlayer)
                         {
                             BGSDialogueEvent dialogueEvent(apActor->GetCurrentLocation(), apActor, pTarget);
                             BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSDialogueEvent_uiIndex, &dialogueEvent);
@@ -15748,7 +15748,7 @@ bool AIProcess::ProcessDialogueActivate_MiddleHigh(Actor* apActor)
                     pTarget = sptarget._ptr;
                 }
             }
-            else if (pTarget == pPlayer_2)
+            else if (pTarget == pPlayer)
             {
                 ProcessTravel(apActor, false, false, -1, false);
             }
@@ -15983,7 +15983,7 @@ extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
 extern void MemoryManager_Deallocate(void *, void *, bool) throw();
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern void IOManager_CancelTask(IOManager *, IOTask *, void *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *) throw();
@@ -16234,7 +16234,7 @@ MiddleHighProcessData::~MiddleHighProcessData() throw() {
   MiddleHighUtil::ClearPerks(*this);
   while (QueuedItem *item = pListItemstoEquipUnequip) {
     if (item->spQueuedFiles.ptr)
-      IOManager_CancelTask(pIOManager_2, item->spQueuedFiles.ptr, 0);
+      IOManager_CancelTask(pIOManager, item->spQueuedFiles.ptr, 0);
     pListItemstoEquipUnequip = item->pNext;
     delete item;
   }

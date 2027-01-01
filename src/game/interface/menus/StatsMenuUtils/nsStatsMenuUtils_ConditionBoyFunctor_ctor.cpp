@@ -179,7 +179,7 @@ class Actor : public TESObjectREFR, public MagicTarget {
 class PlayerCharacter : public Actor {
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 namespace nsStatsMenuUtils {
 
@@ -200,7 +200,7 @@ static inline float GetPlayerActorValue(PlayerCharacter* player, const ActorValu
 }
 
 static inline float GetPlayerActorValue(const ActorValueInfo* av) {
-    return pPlayer_2->avOwner.GetActorValue(*av);
+    return pPlayer->avOwner.GetActorValue(*av);
 }
 
 static inline bool ShowConditionBoyIrradiated();
@@ -229,7 +229,7 @@ ConditionBoyFunctor::ConditionBoyFunctor() : BodyFlags(0), HeadFlags(0) {
     bool hasAddiction = false;
     bool hasDisease = false;
 
-    ActiveEffectList* effectList = pPlayer_2->GetActiveEffectList();
+    ActiveEffectList* effectList = pPlayer->GetActiveEffectList();
     if (effectList) {
         effectList->ucIterating++;
         ActiveEffectList::Iterator it = effectList->QBegin();
@@ -251,7 +251,7 @@ ConditionBoyFunctor::ConditionBoyFunctor() : BodyFlags(0), HeadFlags(0) {
 }
 
 static inline bool ShowConditionBoyIrradiated() {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     float threshold = fLethalRads.uValue.f;
     return GetPlayerActorValue(player, *BSTSingletonImplicit<ActorValue>::QInstance().Rads) >= threshold * 0.6f;
 }

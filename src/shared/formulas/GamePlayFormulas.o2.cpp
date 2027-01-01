@@ -540,14 +540,14 @@ extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, i
 
 // @f4 0x1406647f0  shared/formulas/GamePlayFormulas.cpp:1314
 namespace ns_GamePlayFormulas_CanPickLockGateCheck {
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, float* value);
 
 bool GamePlayFormulas_CanPickLockGateCheck(uint32_t aeLockLevel)
 {
     float fplayerLevel = -1.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer_2, &fplayerLevel);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer, &fplayerLevel);
     return fplayerLevel >= (float)(int)aeLockLevel;
 }
 }   // namespace ns_GamePlayFormulas_CanPickLockGateCheck
@@ -563,12 +563,12 @@ unsigned int GetClampedSlot(unsigned int aeLockLevel, bool abHighEnd)
 // @f4 0x1406648f0  shared/formulas/GamePlayFormulas.cpp:1364
 namespace ns_GamePlayFormulas_CanHackGateCheck {
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id, void* param, float* out);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 extern "C" bool GamePlayFormulas_CanHackGateCheck(int aeLockLevel)
 {
     float fplayerLevel = -1.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer_2, &fplayerLevel);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer, &fplayerLevel);
     return fplayerLevel >= static_cast<float>(aeLockLevel);
 }
 }   // namespace ns_GamePlayFormulas_CanHackGateCheck
@@ -908,7 +908,7 @@ struct BGSObjectInstanceT_TESObjectWEAP
 extern const float fVATSCriticalChargeMult_uValue_str;
 extern const float fVATSCriticalChargeBase_uValue_str;
 extern const float fVATSCriticalChargeBonusMult_uValue_str;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, Actor* actor, float* value);
@@ -924,7 +924,7 @@ float GamePlayFormulas_CalculateVATSCriticalChargeReward(ActorValueOwner* owner,
     {
         fvalue += (arWeapon->spInstanceData ? arWeapon->spInstanceData->weight : arWeapon->pObject->weight) * fVATSCriticalChargeBonusMult_uValue_str;
     }
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_CHARGE, pPlayer_2, &fvalue);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::MOD_VATS_CRITICAL_CHARGE, pPlayer, &fvalue);
     return fvalue;
 }
 }   // namespace ns_GamePlayFormulas_CalculateVATSCriticalChargeReward

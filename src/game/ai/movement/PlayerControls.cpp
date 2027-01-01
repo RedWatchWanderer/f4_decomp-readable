@@ -344,7 +344,7 @@ struct PlayerControls
     int ProcessEvent(const ToggleRunHandler& arEvent, void* source);
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -369,7 +369,7 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
     BSFixedString* dialogueMenu = InterfaceStrings_QDialogueMenu();
     if (arEvent.name == dialogueMenu->pData && arEvent.InputEventHandlingEnabled != 0)
     {
-        if (Actor_GetWantSprinting(pPlayer_2))
+        if (Actor_GetWantSprinting(pPlayer))
             PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SPRINT_STOP, ActionInput::AP_TRY);
 
         field78 = 0;
@@ -432,11 +432,11 @@ uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const Me
 
 // @f4 0x140f429b0  game/ai/movement/PlayerControls.cpp:2795
 namespace ns_PlayerControls_ProcessEvent_TESFurnitureEvent {
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value1 = pPlayer_2;
+    const uint64_t value1 = pPlayer;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
     if (!(value2 != value1)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
@@ -713,7 +713,7 @@ struct TESActionData : BGSActionData {
     virtual bool DoIt() throw();
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 namespace AnimationSystemUtils {
 bool WillEventChangeState(const TESObjectREFR& ref, const BSFixedString& evt) throw();
 }
@@ -727,10 +727,10 @@ bool PlayerControls::CanPerformAction(DEFAULT_OBJECT aeAction) const {
     BGSDefaultObjectManager& manager = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance();
     BGSAction* action = manager.objects[aeAction];
     ActionInput::Data data = {0.0f};
-    TESActionData actionData(static_cast<ActionInput::ACTIONPRIORITY>(2), pPlayer_2, action, 0, data);
+    TESActionData actionData(static_cast<ActionInput::ACTIONPRIORITY>(2), pPlayer, action, 0, data);
     bool bresult = false;
     if (actionData.DoIt())
-        bresult = AnimationSystemUtils::WillEventChangeState(*pPlayer_2, actionData.eventName);
+        bresult = AnimationSystemUtils::WillEventChangeState(*pPlayer, actionData.eventName);
     return bresult;
 }
 }   // namespace ns_PlayerControls_CanPerformAction
@@ -1394,7 +1394,7 @@ struct PlayerCharacter {
 
     bool IsInWorkshop() const { return (flags134 >> 21) & 1; }
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 bool PlayerCharacter_GetAIControlledFromPosition(PlayerCharacter* player);
 bool PlayerCharacter_GetAIControlledToPosition(PlayerCharacter* player);
 
@@ -1440,16 +1440,16 @@ bool PlayerControls::PlayerControls_ShouldProcessPlayerInput() {
     if (bBlockPlayerInput && !UI_GetMenuOpen_BSFixedString(queue, InterfaceStrings_QScopeMenu())) {
         return false;
     }
-    if (PlayerCharacter_GetAIControlledFromPosition(pPlayer_2)) {
+    if (PlayerCharacter_GetAIControlledFromPosition(pPlayer)) {
         return false;
     }
-    if (PlayerCharacter_GetAIControlledToPosition(pPlayer_2)) {
+    if (PlayerCharacter_GetAIControlledToPosition(pPlayer)) {
         return false;
     }
-    if (pPlayer_2->IsInWorkshop() && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3)) {
+    if (pPlayer->IsInWorkshop() && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3)) {
         return false;
     }
-    if (pPlayer_2->flags130 & 0x1e0000) {
+    if (pPlayer->flags130 & 0x1e0000) {
         return false;
     }
     if (Actor_GetKillQueued()) {
@@ -1694,7 +1694,7 @@ void SpellAttack_NotifyOfSpellAttack(MagicItem* apSpell)
 
 // @f4 0x140f461b0  game/ai/movement/PlayerControls.cpp:1162
 namespace ns_PlayerControls_lambda_165fdcca_operator_call {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
 struct EquippedWeapon {
@@ -1710,7 +1710,7 @@ extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, Equipped
     if (ptr != nullptr) {
         uint8_t v = *(reinterpret_cast<uint8_t*>(ptr) + 0x2CF);
         if (static_cast<uint8_t>(v - 0xA) <= 1) {
-            if (Actor_IsAttacking(pPlayer_2, arWeapon->EquipIndex)) {
+            if (Actor_IsAttacking(pPlayer, arWeapon->EquipIndex)) {
                 return BSContainer::Stop;
             }
         }
@@ -1721,7 +1721,7 @@ extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, Equipped
 
 // @f4 0x140f46200  game/ai/movement/PlayerControls.cpp:1162
 namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
 struct EquippedWeapon {
@@ -1736,7 +1736,7 @@ extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(EquippedWeapon* 
     if (p != nullptr) {
         uint8_t v = *(static_cast<uint8_t*>(p) + 0x2cf);
         if (v == 0xa || v == 0xb) {
-            if (Actor_IsAttacking(pPlayer_2, arWeapon->EquipIndex)) {
+            if (Actor_IsAttacking(pPlayer, arWeapon->EquipIndex)) {
                 return BSContainer::Stop;
             }
         }
@@ -2012,7 +2012,7 @@ __int64 PlayerControls_lambda_47f80438_operator_call(EquippedItem* arEquippedIte
 
 // @f4 0x140f46a30  game/ai/AIProcess.h:1453
 namespace ns_PlayerControls_lambda_e75f3b23_operator_call {
-extern "C" unsigned __int64 pPlayer_2;
+extern "C" unsigned __int64 pPlayer;
 
 
 extern "C" bool Actor_IsAttacking(void* apActor, BGSEquipIndex aEquipIndex);  // Actor::IsAttacking  // src: PDB 1.10.155
@@ -2030,7 +2030,7 @@ int PlayerControls_lambda_e75f3b23_operator_call(const void* pLambda, const Equi
     TESObjectWEAP* pWeapon = (TESObjectWEAP*)arEquippedItem->Item.pObject;
     return pWeapon == nullptr
         || (unsigned char)(pWeapon->type - 10) > 1
-        || !Actor_IsAttacking((void*)pPlayer_2, arEquippedItem->EquipIndex);
+        || !Actor_IsAttacking((void*)pPlayer, arEquippedItem->EquipIndex);
 }
 }   // namespace ns_PlayerControls_lambda_e75f3b23_operator_call
 
@@ -2061,7 +2061,7 @@ uint32_t PlayerControls_lambda_bb56411c_operator_call(Functor* self, Form** arEq
 // @f4 0x140f46b20  game/ai/AIProcess.h:1441
 namespace ns_PlayerControls_lambda_1e2adfbd_operator_call {
 // Visitor: stops (0) at the first entry whose form has the wanted form type, whose state (+0x2cf) is 10 or 11 and
-// whose ID (+0x18 of the entry) the manager in pPlayer_2 accepts (Actor_IsAttacking); otherwise continues (1).
+// whose ID (+0x18 of the entry) the manager in pPlayer accepts (Actor_IsAttacking); otherwise continues (1).
 // Real names unknown.
 
 struct Form
@@ -2080,7 +2080,7 @@ struct EquippedItem
 };
 
 struct Manager;
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 bool Actor_IsAttacking(Manager* manager, uint32_t id);
 
 struct LocalVisitor
@@ -2093,7 +2093,7 @@ struct LocalVisitor
 uint32_t LocalVisitor::operator()(const EquippedItem& entry) const
 {
     Form* form = entry.Item_pObject->cFormType == *aeFormType ? entry.Item_pObject : 0;
-    if (form && (form->state == 10 || form->state == 11) && Actor_IsAttacking(pPlayer_2, entry.EquipIndex))
+    if (form && (form->state == 10 || form->state == 11) && Actor_IsAttacking(pPlayer, entry.EquipIndex))
         return 0;
     return 1;
 }
@@ -2526,7 +2526,7 @@ enum ForEachResult {
 } // namespace BSContainer
 
 struct Actor;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern bool Actor_IsAttacking(const Actor* actor, uint32_t equipIndex);
 
 struct EquippedObject {
@@ -2550,7 +2550,7 @@ struct CheckAttackingFunctor {
         if (item.object->formType == *targetType) {
             EquippedObject* obj = item.object;
             if (obj && (obj->weaponType == 10 || obj->weaponType == 11)) {
-                if (Actor_IsAttacking(pPlayer_2, item.equipIndex)) {
+                if (Actor_IsAttacking(pPlayer, item.equipIndex)) {
                     return BSContainer::Stop;
                 }
             }
@@ -4443,7 +4443,7 @@ struct PlayerCharacterData
     MagicItem** entries;
 };
 
-extern PlayerCharacterData* pPlayer_2;
+extern PlayerCharacterData* pPlayer;
 
 extern "C" bool Actor_DualCastSpell(Actor* actor, TESObjectREFR* target);
 extern "C" bool MagicCaster_CastSpell(MagicCaster* caster, MagicItem* item, TESObjectREFR* target, bool dual);
@@ -4455,20 +4455,20 @@ extern "C" void BSTEventSource_SpellAttack_Event_Notify(BSTEventSource_SpellAtta
 // src: PC_PDB_2019 0x140f48870
 void AttackBlockHandler::CastSpell(ActorMagicCaster* apCaster, bool abDual)
 {
-    PlayerCharacterData* playerData = pPlayer_2;
+    PlayerCharacterData* playerData = pPlayer;
     MagicItem* pspell = *((MagicItem**)((uint8_t*)playerData + 0x3e8 + (int64_t)apCaster->GetCastingSource() * 8));
     bool dual = abDual;
     ActorMagicCaster* caster = apCaster;
     if (dual)
-        Actor_DualCastSpell((Actor*)pPlayer_2, nullptr);
+        Actor_DualCastSpell((Actor*)pPlayer, nullptr);
     else
         MagicCaster_CastSpell(caster, pspell, nullptr, false);
     bCastAttemptMade = true;
     bool selfTargeted = MagicItem_IsSelfTargetedOnly(pspell);
     if (selfTargeted)
-        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, PLAYER_ACTION_CAST_SELF_SPELL, nullptr);
+        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer, PLAYER_ACTION_CAST_SELF_SPELL, nullptr);
     else
-        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer_2, PLAYER_ACTION_CAST_PROJECTILE_SPELL, nullptr);
+        PlayerCharacter_AddPlayerAction((PlayerCharacter*)pPlayer, PLAYER_ACTION_CAST_PROJECTILE_SPELL, nullptr);
     SpellAttack_Event event;
     event.pAttackItem = pspell;
     BSTEventSource_SpellAttack_Event_Notify(SpellAttack_QEventSource(), event);
@@ -4619,7 +4619,7 @@ struct Settings {
 
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ViewCaster;
-extern Settings* pPlayer_2;
+extern Settings* pPlayer;
 extern void* sCharGenControlsDisabled_uValue_str;
 
 bool BSInputEnableManager_OtherEventEnabled(void* manager, int mode);
@@ -4647,7 +4647,7 @@ void ActivateHandler_HandleEvent(ActivateHandler* menu, void* apEvent)
             ActivateHandler_HandleLoopingActivate(menu, apEvent);
         if (ref)
             ref->handleRef.DecRefHandle();
-    } else if (pPlayer_2->flagsCF2 & 4) {
+    } else if (pPlayer->flagsCF2 & 4) {
         SendHUDMessage_ShowHUDMessage(sCharGenControlsDisabled_uValue_str, 0, true, true);
     }
 }
@@ -4705,7 +4705,7 @@ struct MenuTopicManager {
     bool     bMenuOpen; // 4C
 };
 
-extern Player*     pPlayer_2;  // the player
+extern Player*     pPlayer;  // the player
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
 // Handles the look controls.  src: RTTI
@@ -4719,11 +4719,11 @@ public:
 
 void LookHandler::HandleEvent(MouseMoveEvent* apEvent)
 {
-    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && (static_cast<float>(apEvent->iMouseInputX) > 0.05f || static_cast<float>(apEvent->iMouseInputY) > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+    if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && (static_cast<float>(apEvent->iMouseInputX) > 0.05f || static_cast<float>(apEvent->iMouseInputY) > 0.05f) && pPlayer->PlayerCharacter_QUpdatingDialogueRotation() &&
         BSTSingletonSDMBase_pinstanceS_MenuTopicManager->MenuTopicManager_StopRotation()) {
-        pPlayer_2->PlayerCharacter_StopRotation();
+        pPlayer->PlayerCharacter_StopRotation();
     }
-    if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
+    if (!pPlayer->PlayerCharacter_QUpdatingDialogueRotation()) {
         rData->LookInputVec_x = static_cast<float>(apEvent->iMouseInputX);
         rData->LookInputVec_y = -static_cast<float>(apEvent->iMouseInputY);
     }
@@ -4846,7 +4846,7 @@ void AttackBlockHandler::HandlePowerAttacks(float afHeldSecs)
 namespace ns_AttackBlockHandler_IsPlayerThrowingWeapon {
 // src: PC_PDB_2019 0x140f4b390
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 
 struct EquippedItems;
 
@@ -4897,7 +4897,7 @@ public:
 };
 
 bool AttackBlockHandler::IsPlayerThrowingWeapon() {
-    PlayerObject* player = reinterpret_cast<PlayerObject*>(pPlayer_2);
+    PlayerObject* player = reinterpret_cast<PlayerObject*>(pPlayer);
     AIProcess* pplayerProcess = player->pCurrentProcess;
     bool result;
 
@@ -5887,7 +5887,7 @@ extern "C" bool AutoMoveHandler_ShouldHandleEvent(AutoMoveHandler* param_rcx, In
 // @f4 0x140f4c780  game/ai/movement/PlayerControls.cpp:1778
 namespace ns_GrabRotationHandler_ShouldHandleEvent {
 // GrabRotationHandler::ShouldHandleEvent: while the player is holding something (the handle at +0xCE8 of the player,
-// pPlayer_2, is set), whether an input event is "SecondaryAttack" or one of the two events UserEvents_QPrimaryAttack and
+// pPlayer, is set), whether an input event is "SecondaryAttack" or one of the two events UserEvents_QPrimaryAttack and
 // UserEvents_QSprint name.
 // src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
 // slot 2); the string in the executable
@@ -6337,7 +6337,7 @@ struct LocalPlayerCharacter {
     uint32_t grabbedHandle;  // CE8 (reasoned)
 };
 
-extern LocalPlayerCharacter* pPlayer_2;  // the player
+extern LocalPlayerCharacter* pPlayer;  // the player
 const BSFixedString& UserEvents_QPrimaryAttack();  // the "PrimaryAttack" user event name
 const BSFixedString& UserEvents_QSprint();  // another user event name
 
@@ -6349,7 +6349,7 @@ public:
 
 bool GrabRotationHandler::ShouldHandleEvent(const InputEvent* apEvent)
 {
-    if (pPlayer_2->grabbedHandle) {
+    if (pPlayer->grabbedHandle) {
         if (!(UserEvents_QSecondaryAttack_local_static_guard & 1)) {
             UserEvents_QSecondaryAttack_local_static_guard |= 1;
             UserEvents_QSecondaryAttack_SecondaryAttackStr.BSFixedString::BSFixedString("SecondaryAttack");

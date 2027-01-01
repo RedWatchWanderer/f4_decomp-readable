@@ -144,7 +144,7 @@ public:
     void CalculateCompassAngle(BSPointerHandle<TESObjectREFR>, MarkerIconTypes, bool, bool);
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // src: PC_PDB_2019 0x140a3c050
 void CalculateCompassMarkersFunctor::CalculateCompassAngle(BSPointerHandle<TESObjectREFR> ahCompassRef,
@@ -155,7 +155,7 @@ void CalculateCompassMarkersFunctor::CalculateCompassAngle(BSPointerHandle<TESOb
     {
         NiPointer<TESObjectREFR> sptargetRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahCompassRef, sptargetRef);
-        if (sptargetRef && sptargetRef != pPlayer_2)
+        if (sptargetRef && sptargetRef != pPlayer)
             HUDMarkerDataA.Add(HUDMarkerData(*sptargetRef, auiMarkerFrame, abShowFloatingQuestMarker, abHostile));
     }
 }
@@ -309,7 +309,7 @@ class CompassLocationComparator
     NiPoint3 PlayerLocation;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float fSurvivalCompassLocationMaxDist_uValue_str;
 extern float fHUDCompassLocationMaxDist_uValue_str;
 
@@ -383,10 +383,10 @@ extern void CalculateCompassMarkersFunctor_CalculateCompassAngle(CalculateCompas
 void CalculateCompassMarkersFunctor::UpdateLocationMarkers()
 {
     WorldLocations worldLocations;
-    PlayerCharacter_GetMapMarkerArray(pPlayer_2, worldLocations);
-    const NiPoint3 playerLocation = pPlayer_2->data.Location;
-    TESWorldSpace* const pworldSpace = TESObjectREFR_GetWorldSpace(pPlayer_2);
-    const float maxDistance = PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6 ? fSurvivalCompassLocationMaxDist_uValue_str : fHUDCompassLocationMaxDist_uValue_str;
+    PlayerCharacter_GetMapMarkerArray(pPlayer, worldLocations);
+    const NiPoint3 playerLocation = pPlayer->data.Location;
+    TESWorldSpace* const pworldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
+    const float maxDistance = PlayerCharacter_GetDifficultyLevel(pPlayer) == 6 ? fSurvivalCompassLocationMaxDist_uValue_str : fHUDCompassLocationMaxDist_uValue_str;
     const float locationMaxDistanceSq = maxDistance * maxDistance;
 
     IndexArray<unsigned>& indices = CompassLocationIndices;
@@ -587,7 +587,7 @@ public:
   BSTArray<ActorHandle> ActorsToDisplayOnTheHUDArray;
 };
 
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
 extern void PlayerCharacter_FindActorsToDisplayOnTheHUD(PlayerCharacter *self);
 extern bool ActorUtils_IsReconScopeTarget(const Actor &arActor);
@@ -610,8 +610,8 @@ public:
 
 // src: PC_PDB_2019 0x140a3c750
 void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
-  PlayerCharacter_FindActorsToDisplayOnTheHUD(pPlayer_2);
-  pPlayer_2->ForEachActorToDisplayOnTheHUD([this](ActorHandle hActor) {
+  PlayerCharacter_FindActorsToDisplayOnTheHUD(pPlayer);
+  pPlayer->ForEachActorToDisplayOnTheHUD([this](ActorHandle hActor) {
     NiPointer<Actor> spActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
         hActor, spActor);
@@ -622,7 +622,7 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
                             bRecon, true);
     }
   });
-  ObjectRefHandle hHoming = pPlayer_2->hHomingTarget;
+  ObjectRefHandle hHoming = pPlayer->hHomingTarget;
   if (hHoming.iBits != BSUntypedPointerHandle_21_5_hNull.iBits)
     CalculateCompassAngle(hHoming, MIT_MARKER_ENEMY_TARGETED, true, true);
 }
@@ -893,7 +893,7 @@ public:
 // src: PC_PDB_2019 0x140154ea0 (TESObjectREFR::GetAsActor)
 Actor* GetAsActor_TESForm(TESObjectREFR* apRef);
 // The player.
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 namespace BSContainer
 {
@@ -944,7 +944,7 @@ BSContainer::ForEachResult lambda_a1f1457ea9b2191ce6ebf992608a68a1::operator()(
                 Actor* pActor = GetAsActor_TESForm(sptargetRef);
                 if (pActor)
                     hostile = !pActor->IsDead(false) && pActor->GetLifeState() != ACTOR_LIFE_STATE_UNCONSCIOUS
-                        && pActor->IsInCombatWithActor(pPlayer_2);
+                        && pActor->IsInCombatWithActor(pPlayer);
             }
         }
     }

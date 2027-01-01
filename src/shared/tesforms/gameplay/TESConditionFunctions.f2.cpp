@@ -241,7 +241,7 @@ public:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;                        // the actor the player controls
-extern Actor* pPlayer_2;                        // the player
+extern Actor* pPlayer;                        // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -269,7 +269,7 @@ bool Cmd_GetLineOfSight_Eval(ConditionCheckParams& params, void* apParam1, void*
         return true;
     if (pAttacker == TESObjectREFR_pPlayerRefr) {
         bool btemp = false;
-        afReturnValue = pPlayer_2->PlayerCharacter_HasLOSToTarget(target, btemp) ? 1.0f : 0.0f;
+        afReturnValue = pPlayer->PlayerCharacter_HasLOSToTarget(target, btemp) ? 1.0f : 0.0f;
     } else {
         Actor* pactor = target->AsActor();
         if (pactor)
@@ -911,7 +911,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
 class PlayerCharacter;
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* player);
 
@@ -919,7 +919,7 @@ bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* player);
 // src: New Vegas twin (Script_IsTimePassingConditionFunction, 0x005a2c70)
 bool Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    if (PlayerCharacter_IsSleepingorResting(pPlayer_2)) {
+    if (PlayerCharacter_IsSleepingorResting(pPlayer)) {
         afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput) {
@@ -950,7 +950,7 @@ public:
 TESForm* ExtraDataList_GetOwner(ExtraDataList* extra);       // the owner stored in the extra data
 const char* TESFullName_GetFullName_TESForm(TESForm* form);           // the name of a form for console output
 
-extern TESObjectREFR* pPlayer_2;    // the player
+extern TESObjectREFR* pPlayer;    // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -966,10 +966,10 @@ bool Cmd_IsOwner_Eval(ConditionCheckParams& arData, void* apParam1, void* apPara
 {
     TESForm* powner = (TESForm*)apParam1;
     if (!powner)
-        powner = pPlayer_2->data_pObjectReference;
+        powner = pPlayer->data_pObjectReference;
     if (arData.pActionRef && powner) {
-        if (powner == pPlayer_2->data_pObjectReference)
-            afReturnValue = (float)arData.pActionRef->IsAnOwner(pPlayer_2, true, false);
+        if (powner == pPlayer->data_pObjectReference)
+            afReturnValue = (float)arData.pActionRef->IsAnOwner(pPlayer, true, false);
         else if (ExtraDataList_GetOwner(arData.pActionRef->spExtraList) == powner)
             afReturnValue = 1.0f;
     }
@@ -1035,7 +1035,7 @@ public:
     ExtraDataList* spExtraList;         // 100
 };
 
-extern Actor* pPlayer_2;                        // the player
+extern Actor* pPlayer;                        // the player
 
 const char* TESFullName_GetFullName_TESForm(Actor* actor);            // the name of an actor for console output
 
@@ -1054,7 +1054,7 @@ bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, void
     TESObjectREFR* ref = arData.pActionRef;
     Actor* powner = (Actor*)apParam1;
     if (!powner)
-        powner = pPlayer_2;
+        powner = pPlayer;
     if (ref && powner && ref->spExtraList->GetOwnerAsRef() == powner)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
@@ -1081,7 +1081,7 @@ public:
     ExtraDataList* spExtraList;         // 100
 };
 
-extern Actor* pPlayer_2;                        // the player
+extern Actor* pPlayer;                        // the player
 
 const char* TESFullName_GetFullName_TESForm(Actor* actor);            // the name of an actor for console output
 
@@ -1100,7 +1100,7 @@ bool Cmd_HasActorRefOwner_Eval(ConditionCheckParams& arData, void* apParam1, voi
     TESObjectREFR* ref = arData.pActionRef;
     Actor* powner = (Actor*)apParam1;
     if (!powner)
-        powner = pPlayer_2;
+        powner = pPlayer;
     if (ref && powner && ref->spExtraList->HasOwnerRef())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput) {
@@ -3499,7 +3499,7 @@ struct PlayerCharacter {
     uint8_t m_flagsDFF;                 // dff
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 
 // stand-in: the console log
@@ -3516,7 +3516,7 @@ bool Cmd_IsPlayerInRegion_Eval(ConditionCheckParams& arData, TESForm* apParam1, 
 {
     afReturnValue = 0;
     if (apParam1 && apParam1->m_formType == 0x3d) {
-        PlayerCharacter* player = pPlayer_2;
+        PlayerCharacter* player = pPlayer;
         if (player && player->m_parentCell && !player->IsInChargen() && !player->IsTeleporting()) {
             TESRegionList* preglist = player->m_parentCell->GetRegionList(false);
             if (preglist) {

@@ -594,7 +594,7 @@ extern const hkVector4f hknpMotionUtil_nearlyOne;	// hknpMotionUtil_nearlyOne
 extern const hkVector4f hknpMotionUtil_max255;	// hknpMotionUtil_max255
 extern const hkVector4f hkIntSpaceUtil_s_aabb16Max;	// hkIntSpaceUtil::s_aabb16Max
 extern const hkIntVector g_intVectorConstants_8_0;	// 65535 in each component
-extern const hkUint32 hkPackedUnitVector_m_offset_2[4];	// hkPackedUnitVector's offset
+extern const hkUint32 hkPackedUnitVector_m_offset[4];	// hkPackedUnitVector's offset
 
 class hknpWorld;
 class hknpMotionManager;
@@ -822,7 +822,7 @@ __forceinline void unpackPackedUnitVector(const hkPackedUnitVector<4>* packed, h
 	hkIntVector zero; zero.setZero();
 	hkIntVector iv16; iv16.loadNotAligned<2>((const hkUint32*)packed);
 	hkIntVector iv32; iv32.setCombineHead16To32(iv16, zero);
-	hkIntVector packedOffset; packedOffset.load<4>(hkPackedUnitVector_m_offset_2);
+	hkIntVector packedOffset; packedOffset.load<4>(hkPackedUnitVector_m_offset);
 	iv32.setAddU32(iv32, packedOffset);
 	hkVector4f v; iv32.convertS32ToF32(v);
 	vOut->setMul(hkVector4f::getConstant<HK_QUADREAL_UNPACK16_UNIT_VEC>(), v);
@@ -1591,7 +1591,7 @@ extern const hkQuadReal hknpMotionUtil_max255;
 extern const hkQuadUint g_intVectorConstants_8_0;   // largest TIM distance in every lane
 extern const hkQuadReal hkIntVector_setConvertF32toS32_two31;   // 2^31 in every lane: hkIntVector::setConvertF32toS32's overflow limit
 extern const hkQuadReal hkIntVector_setConvertF32toU32_two31;   // 2^31 in every lane: hkIntVector::setConvertF32toU32's overflow limit
-extern const hkUint32 hkPackedUnitVector_m_offset_2[4];  // hkPackedUnitVector's offset
+extern const hkUint32 hkPackedUnitVector_m_offset[4];  // hkPackedUnitVector's offset
 extern const hkQuadReal hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask0;   // sign mask of y, z and w
 extern const hkQuadReal hkVector4UtilImpl_float_convertQuaternionToRotation_negateMask1;   // sign mask of x, z and w
 
@@ -1661,7 +1661,7 @@ __forceinline void unpackUnitVector(const hkPackedUnitVector<4>& packed, hkVecto
     hkIntVector zero; zero.setZero();
     hkIntVector iv16; iv16.loadNotAligned<2>((const hkUint32*)&packed);
     hkIntVector iv32; iv32.setCombineHead16To32(iv16, zero);
-    hkIntVector packedOffset; packedOffset.load<4>(hkPackedUnitVector_m_offset_2);
+    hkIntVector packedOffset; packedOffset.load<4>(hkPackedUnitVector_m_offset);
     iv32.setAddU32(iv32, packedOffset);
     hkVector4f v; iv32.convertS32ToF32(v);
     vecOut->setMul(hkVector4f::getConstant<HK_QUADREAL_UNPACK16_UNIT_VEC>(), v);
@@ -2033,7 +2033,7 @@ struct hknpInternalMotionUtilFunctions2
 };
 
 // src: PC_PDB_2019 0x141753d10
-extern const hkUint32 hkPackedUnitVector_m_offset_2[4]; // Packed unit vector bias.
+extern const hkUint32 hkPackedUnitVector_m_offset[4]; // Packed unit vector bias.
 extern const hkVector4f hknpMotionUtil_piTo512; // hknpMotionUtil_piTo512
 extern const hkVector4f hknpMotionUtil_nearlyOne; // hknpMotionUtil_nearlyOne
 extern const hkVector4f hknpMotionUtil_max255; // hknpMotionUtil_max255
@@ -2105,7 +2105,7 @@ void hknpInternalMotionUtilFunctions2::updateBodyTransforms<1>(
     zero.setZero();
     packed.loadNotAligned<2>(reinterpret_cast<const hkUint32*>(&b->m_motionToBodyRotation));
     components.setCombineHead16To32(packed, zero);
-    bias.load<4>(hkPackedUnitVector_m_offset_2);
+    bias.load<4>(hkPackedUnitVector_m_offset);
     components.setAddU32(components, bias);
     hkVector4f unpacked;
     components.convertS32ToF32(unpacked);

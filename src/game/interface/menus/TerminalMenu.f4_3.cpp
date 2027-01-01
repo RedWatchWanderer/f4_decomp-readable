@@ -232,7 +232,7 @@ public:
     void StopHolotape(BGSNote* holotape);
 };
 // The player singleton.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // The terminal's reference.  src: reasoned
 extern TESObjectREFR* TerminalMenuUtils_spTerminalRef;
 // The holotape playing in the terminal.  src: reasoned
@@ -292,9 +292,9 @@ void TerminalMenu::RemoveHolotape()
         holotape = TerminalMenuUtils::GetCurrentHolotape(holotapeRef, index, stack);
     }
     if (holotape) {
-        pPlayer_2->StopHolotape(holotape);
+        pPlayer->StopHolotape(holotape);
         UIUtils::PlayMenuSound("UITerminalHolotapeOut");
-        TESObjectREFR::RemoveItemData data(holotape, 1, kStoreContainer, pPlayer_2);
+        TESObjectREFR::RemoveItemData data(holotape, 1, kStoreContainer, pPlayer);
         data.stackData.push_back(0);
         TerminalMenuUtils_spTerminalRef->RemoveItem(data);
         SetStoredPointerKindEight(&TerminalMenuUtils_holotapeMenuItemHandler, 0);

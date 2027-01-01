@@ -104,7 +104,7 @@ public:
     return (*reinterpret_cast<HeadingFunction **>(this))[199](this);
   }
 };
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 extern bool BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_SetSize(void *self, unsigned aiNewSize);
 extern float MovementUtils_ComputeHeadingFromVector(const NiPoint3 &aVector);
@@ -213,10 +213,10 @@ void VATSMenuPrivate::VatsMenuObj::CollectTargets() {
   }
 
   BSTArray_VATSMenuPrivate_TargetHeading_BSTArrayHeapAllocator_SetSize(&byHeading, TargetsA.size);
-  float playerHeading = pPlayer_2->GetHeading();
-  float playerX = pPlayer_2->data.Location.x;
-  float playerY = pPlayer_2->data.Location.y;
-  float playerZ = pPlayer_2->data.Location.z;
+  float playerHeading = pPlayer->GetHeading();
+  float playerX = pPlayer->data.Location.x;
+  float playerY = pPlayer->data.Location.y;
+  float playerZ = pPlayer->data.Location.z;
   for (unsigned i = 0; i < TargetsA.size; ++i) {
     TargetHeading *headings = ArrayData(byHeading);
     __declspec(align(16)) NiPoint3A playerPosition(NiPoint3(playerX, playerY, playerZ));

@@ -287,14 +287,14 @@ void hkbStateChooserWrapper_selectCustomId(hkbStateChooserWrapper* apArg1)
 
 // @f4 0x142af97c0  Havok/behavior/behavior/classes/reflections/hkbStateChooserReflection.cpp:54
 namespace ns_init_hkbStateChooserClass {
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbStateChooserClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hkbStateChooserClass()
 {
-    hkClass_ctor(hkbStateChooserClass, "hkbStateChooser", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hkbStateChooserClass, "hkbStateChooser", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbStateChooserClass
 

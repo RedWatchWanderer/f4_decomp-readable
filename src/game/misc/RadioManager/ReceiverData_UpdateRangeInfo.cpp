@@ -140,7 +140,7 @@ typedef RadioMap<RangeInfo> RangeMap;
 extern bool BSTScatterTableBase_GetAtImpl_RangeInfo(RangeMap::Storage *, const ObjectRefHandle &,
                           RangeInfo *&);
 extern RangeInfo *StaticObjectCache_RangeInfo_256_Acquire(void *);
-extern char RangeInfoCache_2;
+extern char RangeInfoCache;
 extern bool BSTScatterTableKernel_SetAt_RadioManager(RangeMap::Storage *, RangeMap::Entry *, unsigned,
                           const ObjectRefHandle &, RangeInfo *const &,
                           NoOpPreviousValueFunctor &);
@@ -196,7 +196,7 @@ struct RepeaterData {
   void *policy;
   RangeMap::Storage ranges;
 };
-extern RadioMap<RepeaterData> RepeaterMap_2;
+extern RadioMap<RepeaterData> RepeaterMap;
 
 
 
@@ -250,7 +250,7 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
   MemoryContext context(47);
   if (!apCurrRange &&
       !BSTScatterTableBase_GetAtImpl_RangeInfo(&ranges.storage, ahTransRef, apCurrRange)) {
-    apCurrRange = StaticObjectCache_RangeInfo_256_Acquire(&RangeInfoCache_2);
+    apCurrRange = StaticObjectCache_RangeInfo_256_Acquire(&RangeInfoCache);
     ranges.storage.Insert(ahTransRef, apCurrRange);
   }
 
@@ -330,7 +330,7 @@ const RangeInfo &ReceiverData::UpdateRangeInfo(
       psourceRange->BestSignalLevel = psourceRange->fSignalLevel;
       psourceRange->BestInOuterRadius = psourceRange->bInOuterRadius;
       RepeaterData *repeater;
-      if (RepeaterMap_2.GetAt(key, repeater)) {
+      if (RepeaterMap.GetAt(key, repeater)) {
         RangeMap::Storage &table = repeater->ranges;
         RangeUpdates RangesToUpdate(table.capacity - table.free);
         CollectRanges collect = {this, psourceRange, RangesToUpdate};

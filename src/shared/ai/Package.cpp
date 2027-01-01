@@ -3569,7 +3569,7 @@ public:
 };
 
 // src: modding-community layout (the pointer to the player character)
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: reasoned name (the point the result starts as: an object in the part of the engine's data that is zero
 // when the program starts, taken to be the engine's zero point)
@@ -3612,7 +3612,7 @@ const NiPoint3 TESPackage::GetLocationCoord(Actor* apActor)
             TESObjectREFR* preferenceLocation = pLoc->GetLocReference();
             if (preferenceLocation) {
                 result = preferenceLocation->location;
-                if (apActor == pPlayer_2 && preferenceLocation->GetTeleport())
+                if (apActor == pPlayer && preferenceLocation->GetTeleport())
                     result = preferenceLocation->GetLinkedDoorTeleportPosition();
             }
             break;
@@ -4084,7 +4084,7 @@ public:
 };
 
 // src: modding-community layout (the pointer to the player character)
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: reasoned name (the point the answer starts as: an object in the part of the engine's data that is zero
 // when the program starts, taken to be the engine's zero point)
@@ -4149,7 +4149,7 @@ const NiPoint3 TESPackage::GetSecondLocationCoord(Actor* apActor)
                     result = spref->location;
                 else
                     result = apActor->location;
-            } else if (apActor == pPlayer_2 && PackData_cPackType == 0x1c) {
+            } else if (apActor == pPlayer && PackData_cPackType == 0x1c) {
                 // The player in a package of type 0x1c, taken to be a conversation package: the position of
                 // the reference that package holds.
                 BSScopedHandleRef<TESObjectREFR> spgenericsecondloc(static_cast<DialoguePackage*>(this)->hTarget);

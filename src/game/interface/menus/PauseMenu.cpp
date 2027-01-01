@@ -594,7 +594,7 @@ void PauseMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
 // @f4 0x140b7fce0  game/interface/menus/PauseMenu.cpp:687
 namespace ns_PauseMenu_CheckIfSaveLoadPossible {
 extern void* pSaveLoadManager;
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern uint8_t bStroud_uValue_str;
 extern uint32_t StartMenuBase_DLC_DataVersion;
 extern uint8_t TESTrackedEvents_strSurvivalDenied;
@@ -699,7 +699,7 @@ struct PauseMenu
 void PauseMenu::PauseMenu_CheckIfSaveLoadPossible()
 {
     Value params[2];
-    params[0].SetBoolean(!BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) || PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6);
+    params[0].SetBoolean(!BGSSaveLoadManager_IsSavingAllowed(pSaveLoadManager) || PlayerCharacter_GetDifficultyLevel(pPlayer) == 6);
     params[1].SetBoolean(!BGSSaveLoadManager_IsLoadingAllowed(pSaveLoadManager) || !BGSSaveLoadManager_HasSaveGames(pSaveLoadManager));
 
     {
@@ -1064,7 +1064,7 @@ struct TargetObject
     char buffer[0x104];
 };
 
-extern "C" HugeObject* pPlayer_2;
+extern "C" HugeObject* pPlayer;
 extern "C" uint8_t nsPauseMenu_QueueSurvivalForceSave;
 extern "C" TargetObject* SettingT_INIPrefSettingCollection_pCollection;
 
@@ -1079,11 +1079,11 @@ void SetToSurvivalConfirm(uint8_t acButtonPressed)
 {
     if (acButtonPressed == 1)
     {
-        PlayerCharacter_SetDifficultyLevel(pPlayer_2, DIFFICULTY_TRUE_SURVIVAL, 0, acButtonPressed);
+        PlayerCharacter_SetDifficultyLevel(pPlayer, DIFFICULTY_TRUE_SURVIVAL, 0, acButtonPressed);
 
         BGSObjectInstance local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
-        pPlayer_2->unk00[0x960 / 8](pPlayer_2, &local);
+        pPlayer->unk00[0x960 / 8](pPlayer, &local);
 
         TBO_InstanceData* ref = local.spInstanceData;
         if (ref != 0 && _InterlockedDecrement(&ref->uiRefCount) == 0)
@@ -2101,7 +2101,7 @@ struct INIPrefSettingCollection {
     char m_name[0x104];              // +0x08
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" char TESTrackedEvents_strSurvivalDenied[];
 extern "C" INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 
@@ -2118,7 +2118,7 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* out, void* a, void* b);
 void ExitSurvivalModeCallback_operator_call(ExitSurvivalModeCallback* self, bool acButtonPressed)
 {
     if (acButtonPressed == true) {
-        PlayerCharacter_SetDifficultyLevel(pPlayer_2, self->eNewDifficulty, 0, acButtonPressed);
+        PlayerCharacter_SetDifficultyLevel(pPlayer, self->eNewDifficulty, 0, acButtonPressed);
         MiscStatManager_SetVal(TESTrackedEvents_strSurvivalDenied, 1);
 
         void* first = InterfaceStrings_QRefreshMenu();
@@ -2127,7 +2127,7 @@ void ExitSurvivalModeCallback_operator_call(ExitSurvivalModeCallback* self, bool
 
         BGSObjectInstance local;
         BGSObjectInstance_ctor_TESForm(&local, 0, 0);
-        pPlayer_2->Call(&local);
+        pPlayer->Call(&local);
 
         TBO_InstanceData* ref = local.spInstanceData;
         if (ref != NULL) {

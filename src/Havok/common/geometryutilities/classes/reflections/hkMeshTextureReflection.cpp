@@ -42,14 +42,14 @@ void * hkMeshTexture::RawBufferDescriptor::operator new(unsigned __int64, void *
 // @f4 0x142b057d0  Havok/common/geometryutilities/classes/reflections/hkMeshTextureReflection.cpp:159
 namespace ns_init_hkMeshTextureClass {
 extern char hkMeshTextureEnums[];
-extern char hkReferencedObjectClass_2[];
+extern char hkReferencedObjectClass[];
 extern char hkMeshTextureClass[];
 void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
 
 // Registers the reflection class hkMeshTexture (hkClass_ctor).
 void init_hkMeshTextureClass()
 {
-    hkClass_ctor(hkMeshTextureClass, "hkMeshTexture", hkReferencedObjectClass_2, 0x10, 0, 0, hkMeshTextureEnums, 3, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hkMeshTextureClass, "hkMeshTexture", hkReferencedObjectClass, 0x10, 0, 0, hkMeshTextureEnums, 3, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkMeshTextureClass
 

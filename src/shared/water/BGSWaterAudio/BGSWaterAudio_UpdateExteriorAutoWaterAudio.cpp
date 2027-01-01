@@ -118,7 +118,7 @@ struct MemoryContext {
     MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-extern TES* tes_2;
+extern TES* tes;
 extern bool bExtWaterAudEnabled;
 extern unsigned uiWaterAudioAxisSamplePoints_uValue_str, uiCurrXSample, uiCurrYSample, uiWaterAudioSamplePointsToUse_uValue_str;
 extern WaterSamples WaterPointsA;
@@ -132,8 +132,8 @@ extern float fWaterAudioFadeInSeconds_uValue_str;
 void BGSWaterAudio::UpdateExteriorAutoWaterAudio()
 {
     MemoryContext context(0x2f);
-    TESWorldSpace* pworld = tes_2->GetWorldSpace();
-    if (!bExtWaterAudEnabled || tes_2->pInteriorCell || !pworld) {
+    TESWorldSpace* pworld = tes->GetWorldSpace();
+    if (!bExtWaterAudEnabled || tes->pInteriorCell || !pworld) {
         EndSoundsIfPlaying();
         return;
     }

@@ -7,13 +7,13 @@
 
 // @f4 0x142ae1ef0  Havok/common/base/reflection/registry/hkTypeInfoRegistry.cpp:12
 extern "C" {
-    extern void* hkSingletonInitList_2;
+    extern void* hkSingletonInitList;
     extern void* hkSingletonRegisterhkTypeInfoRegistry_m_next;
     extern float hkSingletonRegisterhkTypeInfoRegistry;
 }
 
 void init_hkSingletonRegisterhkTypeInfoRegistry() {
-    void* temp = hkSingletonInitList_2;
+    void* temp = hkSingletonInitList;
     hkSingletonRegisterhkTypeInfoRegistry_m_next = temp;
-    hkSingletonInitList_2 = (void*)&hkSingletonRegisterhkTypeInfoRegistry;
+    hkSingletonInitList = (void*)&hkSingletonRegisterhkTypeInfoRegistry;
 }

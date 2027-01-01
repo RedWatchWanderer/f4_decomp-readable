@@ -61,7 +61,7 @@ struct PlayerCharacterView {
   NiPoint3 LOFLocation; // 0x720
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacterView *pPlayer_2;
+extern PlayerCharacterView *pPlayer;
 extern const float real_3f000000;
 extern float DEG_90_CombatPositionMap;
 extern float DEG_360_CombatPositionMap;
@@ -275,7 +275,7 @@ void CombatPositionMap::CalculateUnreservedArc(Actor *apActor, const NiPoint3 &a
         NiPoint3 reservedLOFLocation;
         bool bHasLOF;
         if (pReservedActor == TESObjectREFR_pPlayerRefr && static_cast<int>(pReservedActor->nWeaponState) >= 3) {
-          reservedLOFLocation = pPlayer_2->LOFLocation;
+          reservedLOFLocation = pPlayer->LOFLocation;
           bHasLOF = true;
         } else
           bHasLOF = pReservedActor->pCombatController &&

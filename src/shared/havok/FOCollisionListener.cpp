@@ -331,8 +331,8 @@ class TaskQueueInterface {
 public: void QueueUpdateDestructibleObject(TESObjectREFR* __restrict apRefr, float afDamage, const ActorValueInfo* apAV, bool abForce) throw(); };
 
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
-extern uint32_t hPlayer_2;
-extern PlayerCharacter* pPlayer_2;
+extern uint32_t hPlayer;
+extern PlayerCharacter* pPlayer;
 
 struct ObjectDamageImpactData {
     NiAVObjectBase* spBody;
@@ -368,8 +368,8 @@ void FOCollisionListener::DealObjectDamage() throw()
                 refr.p->SetActorCause(it->spCause);
                 TaskQueueInterface_pInstance->QueueUpdateDestructibleObject(refr.p, it->fDamage, 0, false);
                 if (((uint8_t)(refr.p->flags >> 23) & 1)) {
-                    if (it->spCause && it->spCause->hActor == hPlayer_2)
-                        pPlayer_2->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, refr.p);
+                    if (it->spCause && it->spCause->hActor == hPlayer)
+                        pPlayer->AddPlayerAction(PLAYER_ACTION_DESTROY_OBJECT, refr.p);
                 }
             }
         }

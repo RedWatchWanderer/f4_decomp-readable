@@ -58,7 +58,7 @@ private:
     TESObjectREFR* pFurniture;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern const unsigned int BSUntypedPointerHandle_21_5_hNull;
 
@@ -97,7 +97,7 @@ inline bool IsInInteractionSetupQueue(Actor& arActor)
 bool AIProcess::PerformInstantInteractionAnimationIfQueued(Actor& arActor, bool abAlwaysPerform)
 {
     bool bPerformed = false;
-    const IO_TASK_PRIORITY epriority = TES_GetCellPriority(tes_2, arActor.pParentCell, nullptr);
+    const IO_TASK_PRIORITY epriority = TES_GetCellPriority(tes, arActor.pParentCell, nullptr);
     if (pMiddleHigh && (abAlwaysPerform || pMiddleHigh->queuedInstantInteractionAnimation)) {
         if (abAlwaysPerform || !IsInInteractionSetupQueue(arActor)) {
             enum { kInteractionSubgraph = 5 };

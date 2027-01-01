@@ -317,7 +317,7 @@ struct BGSSoundOutput {
     BSISoundOutputModel sub;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 bool TESCondition_IsTrue_TESObjectREFR(void* self, void* a, void* b);
 
 class TESCondition;
@@ -335,7 +335,7 @@ public:
 bool BGSStandardSoundDef::DoAudibilityTest()
 {
     if (ref48 && ref48->sub.DoGetAudibility()) {
-        if (ref40 && !TESCondition_IsTrue_TESObjectREFR(ref40, pPlayer_2, pPlayer_2))
+        if (ref40 && !TESCondition_IsTrue_TESObjectREFR(ref40, pPlayer, pPlayer))
             return false;
         return true;
     }
@@ -384,14 +384,14 @@ bool BGSStandardSoundDef_DoGetMultiResolves(const BGSStandardSoundDef*)
 }   // namespace ns_BGSStandardSoundDef_DoGetMultiResolves
 
 // @f4 0x1404c2450  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:42
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char TESCondition_IsTrue_TESObjectREFR(unsigned __int64, unsigned __int64, unsigned __int64);
 
 unsigned char TestConditions(unsigned __int64 apConditions)
 {
 	if (apConditions)
 	{
-	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer_2, pPlayer_2);
+	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer, pPlayer);
 	if (!(unsigned char)tESObjectREFR)
 	{
 	return (unsigned char)tESObjectREFR;

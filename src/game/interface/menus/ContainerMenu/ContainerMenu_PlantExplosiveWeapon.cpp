@@ -81,7 +81,7 @@ public:
 };
 extern int BSsprintf_char_uint64(char *, size_t, const char *, ...) throw();
 extern void TESObjectREFR_AddTemporaryInventoryItem(TESObjectREFR *, BGSInventoryItem &) throw();
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern SettingT<GameSettingCollection> sActiveExplosiveDescription;
 
 template <class T> class NiPointer {
@@ -187,7 +187,7 @@ bool ContainerMenu::PlantExplosiveWeapon(
         spcontainer.m_pObject,
         spcontainer.m_pObject->spExtraList.pPtr->GetInstanceData());
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CanPlantExplosive,
-                                    pPlayer_2, &contRefInst, &fhasPerk);
+                                    pPlayer, &contRefInst, &fhasPerk);
     if (fhasPerk != 0.0f) {
       Actor *pactor = spcontainer.m_pObject->cFormType == 0x41
                           ? static_cast<Actor *>(spcontainer.m_pObject)
@@ -200,7 +200,7 @@ bool ContainerMenu::PlantExplosiveWeapon(
               ? pweapon->GetProjectile(pweapon->WeaponData_pAmmo, 0)
               : 0;
       if (pactor && pprojectile &&
-          Projectile::SpawnProjectileInInventory(pprojectile, pPlayer_2,
+          Projectile::SpawnProjectileInInventory(pprojectile, pPlayer,
                                                  pactor, pweapon)) {
         char pname[260];
         const char *prefix = sActiveExplosiveDescription.uValue.str;

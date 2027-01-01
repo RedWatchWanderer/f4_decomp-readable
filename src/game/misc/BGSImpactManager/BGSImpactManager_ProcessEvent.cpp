@@ -110,8 +110,8 @@ public:
 };
 class BGSMaterialType;
 class TES;
-extern TES *tes_2;
-extern Actor *pPlayer_2;
+extern TES *tes;
+extern Actor *pPlayer;
 extern bool bFootstepSoundsEnabled_uValue_str;
 extern char NPCFootPool;
 class BGSImpactManager;
@@ -160,7 +160,7 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(aEvt.hActor, spstepper);
   if (!spstepper.m_pObject)
     return Continue;
-  if (TES_IsCellLoaded(tes_2, spstepper.m_pObject->pParentCell, true)) {
+  if (TES_IsCellLoaded(tes, spstepper.m_pObject->pParentCell, true)) {
     BipedAnim *biped = (*reinterpret_cast<ActorMethods **>(spstepper.m_pObject))->GetBiped(spstepper.m_pObject, false);
     if (biped)
       _InterlockedIncrement(&biped->uiRefCount);
@@ -199,9 +199,9 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(const BGSFootstepEvent &aEvt
             if (!impact)
               continue;
             if (bFootstepSoundsEnabled_uValue_str) {
-              bool bisPlayer = spstepper.m_pObject == pPlayer_2;
+              bool bisPlayer = spstepper.m_pObject == pPlayer;
               bool alternate = bisPlayer && impact->pSound2;
-              NiAVObject *node = bisPlayer ? (*reinterpret_cast<ActorMethods **>(pPlayer_2))->Get3D(pPlayer_2) : 0;
+              NiAVObject *node = bisPlayer ? (*reinterpret_cast<ActorMethods **>(pPlayer))->Get3D(pPlayer) : 0;
               ImpactSoundData soundData = {
                   *impact, loc, node, 0, 0, !alternate, alternate, !bisPlayer, bisPlayer ? 0 : &NPCFootPool};
               ImpactSoundDebugData debugData;

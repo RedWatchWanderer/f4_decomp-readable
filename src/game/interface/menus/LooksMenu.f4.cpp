@@ -938,7 +938,7 @@ struct ChargenArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 extern MenuCursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 extern void *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TESNPC *PlayerSpouseMale_pForm;
 extern TESNPC *PlayerSpouseFemale_pForm;
 extern Actor *TESObjectREFR_pPlayerRefr;
@@ -1018,7 +1018,7 @@ LooksMenu::~LooksMenu() {
     }
     SendHUDMessage_PopHudMode(HUDMode_QLooksMenu());
     if (LooksMenuUtils_EditMode == 0) {
-        TESNPC *pnpc = Actor_GetNPC(pPlayer_2);
+        TESNPC *pnpc = Actor_GetNPC(pPlayer);
         if (pnpc)
             TESNPC_ApplyChangesToTemplatedNPCs(pnpc);
         if (PlayerSpouseMale_pForm)
@@ -1050,16 +1050,16 @@ LooksMenu::~LooksMenu() {
         BGSChargenUtils_DoUpdate(LooksMenuUtils_pChargenUtils[0]);
     }
     if (LooksMenuUtils_EditMode <= 1 && LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[0]->pActor == TESObjectREFR_pPlayerRefr) {
-        TESNPC *pnpc = Actor_GetSex(pPlayer_2) == SEX_MALE ? PlayerSpouseMale_pForm : PlayerSpouseFemale_pForm;
+        TESNPC *pnpc = Actor_GetSex(pPlayer) == SEX_MALE ? PlayerSpouseMale_pForm : PlayerSpouseFemale_pForm;
         if (pnpc) {
             BGSChargenUtils_CopyToNPC(LooksMenuUtils_pChargenUtils[0], *pnpc);
             pnpc->AddChange(0x800);
             pnpc->AddChange(0x4000);
         }
     }
-    if (LooksMenuUtils_pTarget1 == reinterpret_cast<TESObjectREFR *>(pPlayer_2) &&
-        (pPlayer_2->uiPlayerFlags & 0xc0000) == 0x80000)
-        PlayerCharacter_ActivatePickRef(pPlayer_2);
+    if (LooksMenuUtils_pTarget1 == reinterpret_cast<TESObjectREFR *>(pPlayer) &&
+        (pPlayer->uiPlayerFlags & 0xc0000) == 0x80000)
+        PlayerCharacter_ActivatePickRef(pPlayer);
     if (LooksMenuUtils_pChargenUtils[1])
         LooksMenuUtils_pChargenUtils[1]->pActor->Unk249();
     if (LooksMenuUtils_pChargenUtils[0]) {
@@ -1102,7 +1102,7 @@ LooksMenu::~LooksMenu() {
         ImageSpaceManager_pInstance->pEffects->pMotionBlur->bDisabled = true;
     TextureManagerDoDetachedDegrades = true;
     LooksMenuUtils_EditMode = 0;
-    pPlayer_2->cPlayerFlags &= 0xef;
+    pPlayer->cPlayerFlags &= 0xef;
     LooksMenuUtils_eLastType = 0;
     LooksMenuUtils_eType = 0;
     BSDFPrePassShader_FreeChargenBoneTintTextures();
@@ -1548,7 +1548,7 @@ extern unsigned LooksMenuUtils_eLastType;
 extern UcharArray LooksMenuUtils_FaceRegionPickMask[2];
 extern BSFixedString DoNotInterruptSC;
 extern LooksMenuEventSource *BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern bool EyeTrackingService_bLookAtCamera;
 extern unsigned LooksMenu_uiPickedRegionMask;
 extern unsigned uMaxLooksMenuFaceUpdateRate_uValue_str;
@@ -1741,7 +1741,7 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
             BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper->Notify(LooksMenuEvent(0xc));
             if (spLookTarget && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]) {
                 bool bdontInterrupt = false;
-                pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, bdontInterrupt);
+                pPlayer->GetGraphVariableBool(DoNotInterruptSC, bdontInterrupt);
                 if (!bdontInterrupt) {
                     Actor *pactor = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor;
                     if (pactor->pCurrentProcess)
@@ -1768,7 +1768,7 @@ void LooksMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     GameMenuBase::AdvanceMovie(afTimeDelta, auiTime);
 
     bool dontInterrupt = false;
-    pPlayer_2->GetGraphVariableBool(DoNotInterruptSC, dontInterrupt);
+    pPlayer->GetGraphVariableBool(DoNotInterruptSC, dontInterrupt);
     MenuObj.SetMember("enableControls", !dontInterrupt);
 
     if (LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]) {
@@ -2642,7 +2642,7 @@ extern BSFixedString DoNotInterruptSC;
 extern BSFixedString BodyCameraRotationSC;
 extern BSFixedString strLookAtGainC;
 extern LooksMenuEventHelper* BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 TESIdleForm* AnimationSystemUtils_GetFemaleToMirrorFrontIdle();
@@ -2674,7 +2674,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
     switch (funcID) {
     case 0: {
         bool bdoNotInterrupt = false;
-        pPlayer_2->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
+        pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
         if (!bpendingface && !bdoNotInterrupt) {
             void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ExitConfirmCallback));
             LooksMenuUtils::ExitConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ExitConfirmCallback() : nullptr;
@@ -2688,7 +2688,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
     case 1: {
         if (LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[1] != nullptr) {
             bool bdoNotInterrupt = false;
-            pPlayer_2->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
+            pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
             LooksMenuUtils_HeadTrackYaw = 0.0f;
             LooksMenuUtils_HeadTrackPitch = 0.0f;
             UpdateLookTarget();
@@ -2702,7 +2702,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 LooksMenu_uiSelectedCharacter = (prevChar == 0) ? 1u : 0u;
                 if (LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess != nullptr) {
                     TESIdleForm* pIdle = (LooksMenu_uiSelectedCharacter == 0) ? AnimationSystemUtils_GetMaleToMirrorFrontIdle() : AnimationSystemUtils_GetFemaleToMirrorFrontIdle();
-                    LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, false, nullptr);
+                    LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess->SetupSpecialIdle(*pPlayer, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, false, nullptr);
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().AnimGraphHolder.GetAnimationVariableFloat(strLookAtGainC, fLookAtOnGain);
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().AnimGraphHolder.SetGraphVariable(strLookAtGainC, fLooksMenuLookAtHeadOnGain.uValue.f);
                 }
@@ -2874,9 +2874,9 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         UpdateLookTarget();
         LooksMenuUtils_pTarget1->AsActor()->AnimGraphHolder.SetGraphVariable(BodyCameraRotationSC, 0.5f);
         bool bdontInterrupt = false;
-        pPlayer_2->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
+        pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
         TESIdleForm* pIdle = nullptr;
-        if (!bdontInterrupt && pPlayer_2->pCurrentProcess != nullptr) {
+        if (!bdontInterrupt && pPlayer->pCurrentProcess != nullptr) {
             switch (LooksMenuUtils_EditMode) {
             case 0:
             case 1:
@@ -2887,7 +2887,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 break;
             }
             if (pIdle != nullptr) {
-                pPlayer_2->pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, true, nullptr);
+                pPlayer->pCurrentProcess->SetupSpecialIdle(*pPlayer, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, true, nullptr);
                 NiPoint2 currLoc;
                 BGSChargenUtils::ConvertWeightToTriangleCoord(currLoc, LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetWeight());
                 Scaleform::GFx::Value args[2] = {
@@ -2906,9 +2906,9 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             QueueHeadtracking = true;
         }
         bool bdontInterrupt = false;
-        pPlayer_2->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
+        pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
         TESIdleForm* pIdle = nullptr;
-        if (!bdontInterrupt && pPlayer_2->pCurrentProcess != nullptr) {
+        if (!bdontInterrupt && pPlayer->pCurrentProcess != nullptr) {
             switch (LooksMenuUtils_EditMode) {
             case 0:
             case 1:
@@ -2919,7 +2919,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 break;
             }
             if (pIdle != nullptr) {
-                pPlayer_2->pCurrentProcess->SetupSpecialIdle(*pPlayer_2, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, true, nullptr);
+                pPlayer->pCurrentProcess->SetupSpecialIdle(*pPlayer, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, true, nullptr);
             }
             aParams.pRetVal->SetBoolean(true);
         } else {

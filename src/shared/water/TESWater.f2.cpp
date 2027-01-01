@@ -26,7 +26,7 @@ struct PlayerWaterReference {
   char referenceData[0xd0];
   WaterPosition position;
 };
-extern PlayerWaterReference *pPlayer_2;
+extern PlayerWaterReference *pPlayer;
 extern WaterPosition TESWaterDisplacement_vLastValidPosition;
 struct WaterUV {
   float u, v;
@@ -80,7 +80,7 @@ struct WaterSystem {
 // texture offset.
 void TESWaterSystem_UpdateWaterDisplacementGeometry(WaterSystem *water) {
   bool moved = false;
-  WaterPosition current = pPlayer_2->position;
+  WaterPosition current = pPlayer->position;
   WaterPosition previous = TESWaterDisplacement_vLastValidPosition;
   WaterUV delta(current.x - previous.x, current.y - previous.y);
   if (fabsf(delta.u) > 4.0f || fabsf(delta.v) > 4.0f) {

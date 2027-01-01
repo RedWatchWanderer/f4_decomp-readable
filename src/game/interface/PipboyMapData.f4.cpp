@@ -1639,7 +1639,7 @@ public:
 
 // src: reasoned name (the player's handle and the player)
 extern BSPointerHandle<TESObjectREFR> hPlayer_2;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 // src: reasoned name (the scale of the player markers)
 
 // src: PC_PDB_2019 0x140c257e0
@@ -1661,7 +1661,7 @@ void PipboyMapData::UpdatePlayerMarkerPosition()
     PlayerLastLocalPosition = localPosition;
 
     // The player's position on the world map.
-    MapMarker::GetPlayerMapPosition(PlayerLastWorldPosition, pPlayer_2->GetWorldspace(), 0);
+    MapMarker::GetPlayerMapPosition(PlayerLastWorldPosition, pPlayer->GetWorldspace(), 0);
 
     // Move both markers while the map data is locked.
     BSAutoLock<BSCriticalSection> lock(DataLock);
@@ -1782,7 +1782,7 @@ struct PlayerData
     HandleArray kTravelRefs;   // +0x738
 };
 
-extern "C" PlayerData* pPlayer_2;
+extern "C" PlayerData* pPlayer;
 
 class PipboyMapData
 {
@@ -1813,7 +1813,7 @@ void PipboyMapData::PopulateTravelLocations(PipboyArray& arTravelLocationMarkers
     TravelLocationsMarkers.Clear();
     {
         AddTravelLocationFunctor visitor(arTravelLocationMarkers, TravelLocationsMarkers, TravelLocationRefrHandles);
-        HandleArray& rRefs = pPlayer_2->kTravelRefs;
+        HandleArray& rRefs = pPlayer->kTravelRefs;
         for (HandleArray::iterator it = rRefs.begin(), itEnd = rRefs.end(); it != itEnd; ++it) {
             if (visitor(*it) != BSContainer::Continue)
                 break;

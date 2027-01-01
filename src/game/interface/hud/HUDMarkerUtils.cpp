@@ -79,7 +79,7 @@ bool PendingEntryCollector::HUDMarkerUtils_lambda_4b841932_operator_call(QueuedE
 // @f4 0x140a3bd70  game/interface/hud/HUDMarkerUtils.cpp:211
 class ModeSource;
 
-extern ModeSource* pPlayer_2;  // the object asked
+extern ModeSource* pPlayer;  // the object asked
 extern float fSurvivalCompassLocationMaxDist_uValue_str;  // the value in mode 6
 extern float fHUDCompassLocationMaxDist_uValue_str;  // the value otherwise
 
@@ -88,7 +88,7 @@ uint32_t PlayerCharacter_GetDifficultyLevel(ModeSource* source);  // the current
 // src: reasoned name. Picks the setting for the current mode (6 or any other).
 float HUDMarkerUtils_GetLocationMaxDistance()
 {
-    if (PlayerCharacter_GetDifficultyLevel(pPlayer_2) == 6) {
+    if (PlayerCharacter_GetDifficultyLevel(pPlayer) == 6) {
         return fSurvivalCompassLocationMaxDist_uValue_str;
     }
     return fHUDCompassLocationMaxDist_uValue_str;

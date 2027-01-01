@@ -2086,7 +2086,7 @@ struct CountingVisitor
     uint32_t uiCount;
 };
 
-extern ObjectRegistry* pPlayer_2;
+extern ObjectRegistry* pPlayer;
 bool Actor_AddSpell(ObjectRegistry* registry, SpellItem* object);
 
 uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, SpellItem* apForm)
@@ -2094,7 +2094,7 @@ uint32_t AddSpellFunctor_operator_call(CountingVisitor* visitor, SpellItem* apFo
     uint32_t kind = apForm->dispatch->GetKind()(apForm);
     if ((kind & ~3u) == 0 && kind != 1)
     {
-        if (Actor_AddSpell(pPlayer_2, apForm))
+        if (Actor_AddSpell(pPlayer, apForm))
         {
             ++visitor->uiCount;
         }

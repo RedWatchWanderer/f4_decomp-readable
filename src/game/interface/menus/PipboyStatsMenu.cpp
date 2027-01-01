@@ -463,7 +463,7 @@ namespace UIUtils
 void PlayPipboySound(const char* name);
 }
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern TESBoundObject* StimpakObject_pForm;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
@@ -476,10 +476,10 @@ public:
 // src: PC_PDB_2019 0x140b9f8c0
 void PipboyStatsMenu::UseStimpak()
 {
-    if (pPlayer_2->GetInventoryObjectCount(StimpakObject_pForm) > 0)
+    if (pPlayer->GetInventoryObjectCount(StimpakObject_pForm) > 0)
     {
         BGSObjectInstance object(StimpakObject_pForm, 0);
-        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(pPlayer_2, object, 0, 1, 0, false, false, true, false, false);
+        BSTSingletonSDMBase_pinstanceS_ActorEquipManager->EquipObject(pPlayer, object, 0, 1, 0, false, false, true, false, false);
         TBO_InstanceData* instanceData = object.spInstanceData;
         if (instanceData && _InterlockedDecrement(&instanceData->uiRefCount) == 0)
             delete instanceData;
@@ -497,7 +497,7 @@ void BGSObjectInstance_ctor_TESForm(void*, char*, uint32_t);
 void ActorEquipManager_EquipObject(char*, char*, void*, uint32_t, uint32_t, uint64_t, uint8_t, uint8_t, uint8_t, uint8_t, uint8_t);
 extern char* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern char* RadAwayObject_pForm;
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PipboyStatsMenu_UseRadaway()
@@ -509,7 +509,7 @@ void PipboyStatsMenu_UseRadaway()
     Local60 out1;
     char* value1 = RadAwayObject_pForm;
     BGSObjectInstance_ctor_TESForm(&out1, value1, 0);
-    char* value3 = pPlayer_2;
+    char* value3 = pPlayer;
     char* value4 = BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
     ActorEquipManager_EquipObject(value4, value3, &out1, 0, 0x1, 0x0, 0x0, 0x0, 0x1, 0x0, 0x0);
     char* value6 = out1.f8;

@@ -666,7 +666,7 @@ class TESQuestStageItem;
 struct ConditionCheckParams;
 
 extern "C" {
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char StageItemFinishedCallback_vftable[];
@@ -762,21 +762,21 @@ public:
 void TESQuestStageItem::Resolve(bool abAlwaysPass)
 {
     if (!abAlwaysPass) {
-        ConditionCheckParams paramdata((TESObjectREFR*)pPlayer_2, 0, (const TESForm*)m_pOwner);
+        ConditionCheckParams paramdata((TESObjectREFR*)pPlayer, 0, (const TESForm*)m_pOwner);
         if (!objConditions.IsTrue(paramdata))
             goto done;
     }
 
     if ((m_Data & 1) != 0 && m_pOwner) {
         m_pOwner->SetCompleted(true);
-        ((PlayerCharacter*)pPlayer_2)->RemoveQuestTargets(m_pOwner);
+        ((PlayerCharacter*)pPlayer)->RemoveQuestTargets(m_pOwner);
     }
     if ((m_Data & 2) != 0 && m_pOwner) {
         m_pOwner->SetFailed(true);
-        ((PlayerCharacter*)pPlayer_2)->RemoveQuestTargets(m_pOwner);
+        ((PlayerCharacter*)pPlayer)->RemoveQuestTargets(m_pOwner);
     }
     if (m_bHasLogEntry) {
-        ((PlayerCharacter*)pPlayer_2)->AddQuestStageItem(this);
+        ((PlayerCharacter*)pPlayer)->AddQuestStageItem(this);
         m_pOwner->SetCurrentJournalText(*(unsigned short*)((char*)pOwningStage + 0x18), ucIndex);
     }
 
@@ -2364,17 +2364,17 @@ void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
 
 extern MemoryPool MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern void* LogEntryS_2;
+extern void* LogEntryS;
 
 void atexit_LogEntryS()
 {
-    void* object = LogEntryS_2;
+    void* object = LogEntryS;
     if (object != NULL)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
-        LogEntryS_2 = NULL;
+        LogEntryS = NULL;
     }
 }
 }   // namespace ns_atexit_LogEntryS

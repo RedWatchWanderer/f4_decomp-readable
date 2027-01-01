@@ -393,7 +393,7 @@ class TES {
 public:
   bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
 };
-extern TES *tes_2;
+extern TES *tes;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 
 class BGSSaveLoadGame {
@@ -513,7 +513,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
             TESObjectREFR::MoveRefToNewSpace(pRef, pcell, 0);
         } else if (pworld) {
           if ((pcell && (pcell == pRef->pParentCell ||
-                         tes_2->IsCellLoaded(pcell, false))) ||
+                         tes->IsCellLoaded(pcell, false))) ||
               pRef->GetRefPersists()) {
             if (!pcell || pcell != pRef->pParentCell) {
               if (pcell && pcell->GetFormFlag(13)) {
@@ -545,7 +545,7 @@ BGSSaveLoadInitialData::LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer,
                         pcell ? pcell->GetFormID() : 0);
       }
       if (pRef->Get3D()) {
-        if (!pcell || !tes_2->IsCellLoaded(pcell, false))
+        if (!pcell || !tes->IsCellLoaded(pcell, false))
           pRef->Set3D(0, true);
       }
       Actor *pActor = AsActor(apForm);

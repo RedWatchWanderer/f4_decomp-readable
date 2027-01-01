@@ -1717,24 +1717,24 @@ void BSTDerivedCreator_BGSProcedureDone_IProcedure_Destroy(void*, IProcedure* ap
 
 // @f4 0x1406c1840  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes {
-extern const BGSProcedureParamInfo kProcedureDoneParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureDoneParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureDoneParamTypes_2[iparamIndex].type;
+    return kProcedureDoneParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureDoneParamTypes
 
 // @f4 0x1406c1860  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes {
 
-extern const BGSProcedureParamInfo kProcedureDoneParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureDoneParamTypes[];
 
 // src: RTTI on the procedure parameter table, whose first entry is named "MinDistance".
 // Looks up the parameter name stored in the table entry for the given index.
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes(const void* object, uint32_t iparamIndex)
 {
-    return kProcedureDoneParamTypes_2[iparamIndex].name;
+    return kProcedureDoneParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureDoneParamTypes
 

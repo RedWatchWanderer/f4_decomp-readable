@@ -11,11 +11,11 @@ void cleanupLoadedObjecthkUFloat8()
 
 // @f4 0x142ae8710  Havok/common/base/classes/reflections/hkUFloat8Reflection.cpp:56
 extern unsigned char hkUFloat8Class_Members[];
-extern unsigned char hkUFloat8Class_2[];
+extern unsigned char hkUFloat8Class[];
 
 void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkUFloat8Class()
 {
-    hkClass_ctor(hkUFloat8Class_2, "hkUFloat8", 0, 1, 0, 0, 0, 0, hkUFloat8Class_Members, 1, 0, 0, 0, 0);
+    hkClass_ctor(hkUFloat8Class, "hkUFloat8", 0, 1, 0, 0, 0, 0, hkUFloat8Class_Members, 1, 0, 0, 0, 0);
 }

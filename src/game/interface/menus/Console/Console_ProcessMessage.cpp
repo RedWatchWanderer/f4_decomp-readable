@@ -289,7 +289,7 @@ class MenuControls {
 extern Main *appMain;
 inline Main *GetMain() { return appMain; }
 extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern MenuControls *BSTSingletonSDMBase_pinstanceS_MenuCursor;
 class UI;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -423,8 +423,8 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         } else {
             MenuObj.Invoke("Show");
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, true);
-            if (pPlayer_2)
-                pPlayer_2->UpdateTotalPlayingTime();
+            if (pPlayer)
+                pPlayer->UpdateTotalPlayingTime();
         }
         IMenu_SetMenuCanBeVisible(true);
         BSTSingletonSDMBase_pinstanceS_MenuCursor->bConsoleOpen = true;
@@ -447,8 +447,8 @@ UI_MESSAGE_RESULTS Console::ProcessMessage(UIMessage &arMessage) {
         }
         if (eresult != UIMR_IGNORE) {
             ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
-            if (pPlayer_2)
-                pPlayer_2->ResetPlayingTimeStart();
+            if (pPlayer)
+                pPlayer->ResetPlayingTimeStart();
             BSTSingletonSDMBase_pinstanceS_MenuCursor->bConsoleOpen = false;
         }
         delete pRumbleLock;

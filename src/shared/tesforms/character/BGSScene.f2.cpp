@@ -274,7 +274,7 @@ public:
   char playerState[0xd70 - sizeof(Actor)];
   BGSScene *pAllowDialogueCameraScene;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 struct ConditionCheckParams {
   void *conditions[0x68 / 8];
   ConditionCheckParams(TESObjectREFR *, TESObjectREFR *, const TESForm *);
@@ -366,17 +366,17 @@ void BGSScene::RunScene() throw() {
         SetSceneActive(false);
     }
   } else {
-    if (!pPlayer_2->GetCurrentScene() && QAllowDialogueCamera()) {
-      BGSScene *other = PlayerCharacter_QSceneAllowsDialogueCamera(pPlayer_2);
+    if (!pPlayer->GetCurrentScene() && QAllowDialogueCamera()) {
+      BGSScene *other = PlayerCharacter_QSceneAllowsDialogueCamera(pPlayer);
       if (!other)
-        pPlayer_2->pAllowDialogueCameraScene = this;
+        pPlayer->pAllowDialogueCameraScene = this;
       else if (other != this) {
-        PlayerCharacter *player = pPlayer_2;
+        PlayerCharacter *player = pPlayer;
         float previous =
             TESObjectREFR_GetDistanceFromPoint(player, other->FindSceneCenterPoint(false));
         float current = TESObjectREFR_GetDistanceFromPoint(player, FindSceneCenterPoint(false));
         if (previous > current)
-          pPlayer_2->pAllowDialogueCameraScene = this;
+          pPlayer->pAllowDialogueCameraScene = this;
       }
     }
     BGSScenePhase *pphase = PhasesA[iCurrentActivePhase];
@@ -686,7 +686,7 @@ public:
     NiPoint3 Position;
 };
 
-extern "C" PlayerCharacter* pPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
 extern "C" const NiPoint3 NiPoint3_ZERO;
 
 inline BGSScene::FindCenterPointFunctor::FindCenterPointFunctor(BGSScene* scene, bool ignoreParentScene)
@@ -734,7 +734,7 @@ NiPoint3 BGSScene::FindSceneCenterPoint(bool abIgnoreParentScene)
     NiPoint3 minimum(func.MinLocation.x, func.MinLocation.y, func.MinLocation.z);
     NiPoint3 center(NiPoint3_ZERO.x, NiPoint3_ZERO.y, NiPoint3_ZERO.z);
     if (minimum.x == FLT_MAX)
-        Assign(minimum, pPlayer_2->Position);
+        Assign(minimum, pPlayer->Position);
 
     if (func.usCount <= 1)
         Assign(center, minimum);

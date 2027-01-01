@@ -56,14 +56,14 @@ void* getVtablehknpDestructionShapeProperties()
 
 // @f4 0x142b105d0  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:59
 extern unsigned char hknpDestructionShapePropertiesClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpDestructionShapePropertiesClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpDestructionShapePropertiesClass()
 {
-    hkClass_ctor(hknpDestructionShapePropertiesClass, "hknpDestructionShapeProperties", hkReferencedObjectClass_2, 96, 0, 0, 0, 0, hknpDestructionShapePropertiesClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hknpDestructionShapePropertiesClass, "hknpDestructionShapeProperties", hkReferencedObjectClass, 96, 0, 0, 0, 0, hknpDestructionShapePropertiesClass_Members, 3, 0, 0, 0, 0);
 }
 
 // @f4 0x142b10640  Havok/physics/physics/classes/reflections/hknpDestructionShapePropertiesReflection.cpp:101

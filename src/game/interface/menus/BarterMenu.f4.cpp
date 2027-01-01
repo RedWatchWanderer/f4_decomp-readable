@@ -908,8 +908,8 @@ public:
 };
 
 // The player and their handle.  src: reasoned
-extern Actor* pPlayer_2;
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern Actor* pPlayer;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 // The empty actor handle.  src: reasoned
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
 
@@ -1057,10 +1057,10 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
         if (arMessage.QData()) {
             InventoryUpdateData* data = static_cast<InventoryUpdateData*>(arMessage.QData());
             unsigned int handle = data->inventoryRef.iHandle;
-            if (handle == hPlayer_2.iHandle || handle == containerRef.iHandle) {
+            if (handle == hPlayer.iHandle || handle == containerRef.iHandle) {
                 TESBoundObject* item = const_cast<TESBoundObject*>(data->baseObj);
                 if (item) {
-                    if (handle == hPlayer_2.iHandle && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(playerNewItems, static_cast<const TESBoundObject*>(item))) {
+                    if (handle == hPlayer.iHandle && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(playerNewItems, static_cast<const TESBoundObject*>(item))) {
                         SortedInsert<const TESBoundObject*, BSTArrayHeapAllocator>(playerNewItems, static_cast<const TESBoundObject*>(item));
                     } else if (handle == containerRef.iHandle && !IsInSortedArray<const TESBoundObject*, BSTArrayHeapAllocator>(containerNewItems, static_cast<const TESBoundObject*>(item))) {
                         SortedInsert<const TESBoundObject*, BSTArrayHeapAllocator>(containerNewItems, static_cast<const TESBoundObject*>(item));
@@ -1068,10 +1068,10 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
                 } else {
                     UpdateList(handle == containerRef.iHandle);
                     menuObj.Invoke("InvalidateLists", 0, 0, 0);
-                    if (data->inventoryRef.iHandle == hPlayer_2.iHandle) {
-                        AIProcess* process = pPlayer_2->currentProcess;
+                    if (data->inventoryRef.iHandle == hPlayer.iHandle) {
+                        AIProcess* process = pPlayer->currentProcess;
                         if (process->GetAll3DUpdateFlags()) {
-                            pPlayer_2->currentProcess->Update3dModel(pPlayer_2, true);
+                            pPlayer->currentProcess->Update3dModel(pPlayer, true);
                         }
                     }
                 }
@@ -1090,7 +1090,7 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
         }
         if (spcontainerRef.pObject) {
             if (BGSOpenCloseForm::GetOpenState(spcontainerRef.pObject) == BGSOpenCloseForm::kOpen) {
-                BGSOpenCloseForm::HandleActivate(spcontainerRef.pObject, pPlayer_2);
+                BGSOpenCloseForm::HandleActivate(spcontainerRef.pObject, pPlayer);
             }
         }
         break;
@@ -1401,7 +1401,7 @@ class BSPointerHandle : public Handle {
 };
 
 // The player's handle.  src: reasoned
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 
 class InventoryUserUIInterfaceEntry;
@@ -1605,7 +1605,7 @@ public:
 class PlayerCharacter : public Actor {};
 
 
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern TESObjectREFR *TESDataHandler_spBarterContainer;
 
 class ContainerMenuBase {
@@ -1644,7 +1644,7 @@ void BarterMenu::UpdateEncumbranceAndCaps(bool abInContainer,
                                               abInContainer ? capsOwed : -capsOwed);
   bool bHasBarteredItems = !BarteredItems.empty();
   NiPointer<TESObjectREFR> spvendorContainer(TESDataHandler_spBarterContainer);
-  Value params[4] = {Value(capsOwed), Value(pPlayer_2->GetGoldAmount()),
+  Value params[4] = {Value(capsOwed), Value(pPlayer->GetGoldAmount()),
                      Value(spvendorContainer->GetGoldAmount()),
                      Value(bHasBarteredItems)};
   menuObj.Invoke("UpdateTransferCaps", params, 4);
@@ -2095,7 +2095,7 @@ public:
 class PlayerCharacter : public Actor {
 };
 // The player.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 // A menu.  src: PC_PDB_2019 (class name)
@@ -2722,7 +2722,7 @@ public:
 };
 
 extern BGSInventoryInterface *BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern char BSTScatterTableKernel_deadbeef;
 
 extern void BSCRC32_GenerateCRC_2(unsigned &aiCRC, unsigned auiData, unsigned aInitialValue);
@@ -2891,7 +2891,7 @@ int lambda_87787bd6d25ba9a81b81318957021469::operator()(
   if (pobj) {
     TESObjectREFR *container = ref1;
     Actor *a = actor;
-    PlayerCharacter *player = pPlayer_2;
+    PlayerCharacter *player = pPlayer;
     player->AddPlayerAddItemEvent(pobj, a->GetNPC(), container, kBarterAdd);
   }
 
@@ -2922,7 +2922,7 @@ int lambda_87787bd6d25ba9a81b81318957021469::operator()(
     if (pitem) {
       RemoveItemData data(pitem->pObject, amountRemainingToTrade, 2, ref2);
       BSTScatterTableBase_ForEachImpl_lambda_60dcea44(&apData->stacks, DataLambda(&data));
-      pPlayer_2->RemoveItem(data);
+      pPlayer->RemoveItem(data);
     }
   }
   return 1;
@@ -3084,7 +3084,7 @@ public:
 };
 
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 class BarterMenu {
 public:
@@ -3178,7 +3178,7 @@ int lambda_b0379038355059498a6c3c9008eeed6b::operator()(const InventoryUserUIInt
     BarterData* pbarterData;
     {
         unsigned int hash;
-        __this->PopulateMenuObj(TESObjectREFR_GetHandle(pPlayer_2, &hash), arEntry, newItemObj);
+        __this->PopulateMenuObj(TESObjectREFR_GetHandle(pPlayer, &hash), arEntry, newItemObj);
         pbarterData = 0;
         BarterMenu* m = __this;
         BSCRC32::GenerateCRC(hash, arEntry->hInvHandle, 0);
@@ -3906,14 +3906,14 @@ public:
  TESBoundObject* pObject;BSTSmartPointer<Stack> spStackData;
  template<class F>BSContainer::ForEachResult ForEachStack(const F&)const;
 };
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 struct GoldPaymentVisitor {
  int& balance;unsigned int& stacksUsed;
  BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack& stack)const {
   const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> > source(stack.spExtra->GetOriginalReference());
   int amount=-balance;
   if(static_cast<int>(stack.uiCount)<amount)amount=static_cast<int>(stack.uiCount);
-  source->PayGoldToContainer(pPlayer_2,amount);
+  source->PayGoldToContainer(pPlayer,amount);
   balance+=amount;++stacksUsed;
   return static_cast<BSContainer::ForEachResult>(balance!=0);
  }

@@ -982,8 +982,8 @@ class Actor;
 class PlayerCharacter;
 class TaskQueueInterface;
 
-extern "C" PlayerCharacter* pPlayer_2;
-extern "C" uint32_t hPlayer_2;
+extern "C" PlayerCharacter* pPlayer;
+extern "C" uint32_t hPlayer;
 extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 enum MEM_CONTEXT { kCombatUpdateContext = 0x71 };
@@ -1072,7 +1072,7 @@ void Actor::UpdateCombat()
             controller->UpdateTarget();
             bstopCombat = controller->ShouldStopCombat();
             if (!bstopCombat && (lifeState & kLifeStateMask) != kRestrained &&
-                (controller->hTarget != hPlayer_2 || !pPlayer_2->IsIgnoringCombat())) {
+                (controller->hTarget != hPlayer || !pPlayer->IsIgnoringCombat())) {
                 if (IsInSittingSleepingState(true) && GetDispatch().isInCombat(this) && !controller->bPaused &&
                     !pCurrentProcess->IsInCombatFurniture()) {
                     GetDispatch().initiateGetUpPackage(this);
@@ -1506,7 +1506,7 @@ extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern float fAITeammateKeepWeaponDrawnAfterCombatTimer_uValue_str;
 
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 int TESPackage_QInterruptOverrideType(TESPackage* apPackage);
@@ -1555,7 +1555,7 @@ protected:
 class PlayerCharacter : public Actor
 {
 public:
-    static PlayerCharacter* GetSingleton() { return pPlayer_2; }
+    static PlayerCharacter* GetSingleton() { return pPlayer; }
     void RemoveActorFromPlayercombatList(Actor* apActor);
 };
 
@@ -3464,8 +3464,8 @@ struct GameplayState {
   bool bFriendHitsLimited;
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
-extern ActorHandle hPlayer_2;
+extern PlayerCharacter *pPlayer;
+extern ActorHandle hPlayer;
 extern GameplayState *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern CombatDialogueManager *BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -3504,9 +3504,9 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
         (this != TESObjectREFR_pPlayerRefr && apAttacker->IsPlayerTeammate() &&
          !Actor_IsAngryWithPlayer(apAttacker))) {
       if (!pcombat || !CombatController_IsActoraCombatTarget(pcombat, apAttacker)) {
-        int iReaction = Actor_GetFactionFightReaction(this, (Actor *)pPlayer_2);
+        int iReaction = Actor_GetFactionFightReaction(this, (Actor *)pPlayer);
         if (iReaction == 2 || iReaction == 3 ||
-            GetCommandingActor() == hPlayer_2 ||
+            GetCommandingActor() == hPlayer ||
             (GetMoreFlag(3) && BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bFriendHitsLimited)) {
           int iAllowed;
           if (GetFormFlag(20))
@@ -3554,14 +3554,14 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
         !PowerArmor_OccupiedFurnitureIsPowerArmor(*this) && !Actor_IsOnFlyingMount(this))
       Actor_StopInteractingQuick(this, false, true, true);
     if (bsendalarm) {
-      if (apAttacker != (Actor *)pPlayer_2 && GetActorFlag(30) &&
+      if (apAttacker != (Actor *)pPlayer && GetActorFlag(30) &&
           !pcombat && apAttacker->pRace) {
         if (!bAlarmSent)
           Actor_AttackAlarm(this, apAttacker, bminorcrime);
         return;
       }
       if (Actor_CanAttackActor(this, apAttacker) || Actor_GetCommandState(apAttacker)) {
-        if (this != (Actor *)pPlayer_2) {
+        if (this != (Actor *)pPlayer) {
           if (!pcombat && !apAttacker->GetActorFlag(30)) {
             if (!IsInCombat() && !Actor_IsFleeing(this) && !bAlarmSent)
               Actor_AttackAlarm(this, apAttacker, bminorcrime);
@@ -3572,21 +3572,21 @@ void Actor::AttackedBy(Actor *apAttacker, const BGSObjectInstanceT_TESObjectWEAP
             AIProcess_EnterCombat(pprocess, this, apAttacker, 0);
             if (apAttacker == TESObjectREFR_pPlayerRefr && pRace->GetFlag(1) &&
                 !IsInCombat() && Actor_IsFleeing(this))
-              PlayerCharacter_AddActorToPlayerCombatList(pPlayer_2, this);
+              PlayerCharacter_AddActorToPlayerCombatList(pPlayer, this);
           }
         }
       }
     }
-    if (this != (Actor *)pPlayer_2)
+    if (this != (Actor *)pPlayer)
       SetBeenAttacked(true);
     else if (apAttacker->IsInCombat())
       SetBeenAttacked(true);
     TESActorBase *pactorbase = Actor_GetActorBase(this);
-    if (pactorbase && apAttacker == (Actor *)pPlayer_2)
+    if (pactorbase && apAttacker == (Actor *)pPlayer)
       TESActorBaseData_SetPCFactionFlags(pactorbase->GetActorBaseData(), PC_FACTIONFLAG_ATTACK);
   }
   if (!bAlarmSent && bsendalarm && !IsInCombat() &&
-      apAttacker != (Actor *)pPlayer_2)
+      apAttacker != (Actor *)pPlayer)
     Actor_AttackAlarm(this, apAttacker, bminorcrime);
   if (!bIgnoreCombat && pCombatController)
     CombatController_TakeHit(pCombatController, apAttacker, apEffectItem);

@@ -1215,7 +1215,7 @@ void ShowHUDMessage(const char* apMessage, const char* apSound, bool abThrottle,
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const char* sAddItemtoSpellList_uValue_str;
 
 namespace BSScript
@@ -1325,7 +1325,7 @@ bool mem_Actor_AddSpell(BSScript::IVirtualMachine* apVM, unsigned int auiStackID
     if (arg1)
     {
         bretVal = apSelf->AddSpell(arg1);
-        if (bretVal && apSelf == TESObjectREFR_pPlayerRefr && arg2 && !pPlayer_2->IsHUDMessageSuppressed())
+        if (bretVal && apSelf == TESObjectREFR_pPlayerRefr && arg2 && !pPlayer->IsHUDMessageSuppressed())
         {
             char buffer[1024];
             FormatTextBuffer(buffer, sizeof(buffer), "%s %s", arg1->GetFullNameComponent().GetFullName(), sAddItemtoSpellList_uValue_str);
@@ -5153,7 +5153,7 @@ public:
 };
 } // namespace BSScript
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const unsigned int BGSRelationship_iNumericValueForRelationShip[];
 
 namespace GameScript
@@ -5165,7 +5165,7 @@ void mem_Actor_SetRelationshipRank(BSScript::IVirtualMachine* apVM, unsigned int
     {
         TESActorBase* pSelfBase = apSelf->GetActorBase();
         TESActorBase* pOtherBase = arg1->GetActorBase();
-        TESNPC* pplayer = pPlayer_2->GetNPC();
+        TESNPC* pplayer = pPlayer->GetNPC();
         Actor* pfriend = 0;
         if (pSelfBase == pplayer)
             pfriend = arg1->cFormType == ACHR_ID ? arg1 : 0;
@@ -6739,7 +6739,7 @@ void ShowHUDMessage(const char* apMessage, const char* apSound, bool abThrottle,
 
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 // The "unequipped" message suffix.
 extern const char* sUnequipItemOnPlayer_uValue_str;
 
@@ -6878,7 +6878,7 @@ void mem_Actor_UnequipItem(BSScript::IVirtualMachine* apVM, unsigned int auiStac
                             BSStringT_char_1 pstring;
                             BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&pstring, "%s %s.", TESFullName::GetFullName(arg1), sUnequipItemOnPlayer_uValue_str);
                             SendHUDMessage::ShowHUDMessage(pstring.c_str(), 0, true, true);
-                            pPlayer_2->UpdatePlayer3d();
+                            pPlayer->UpdatePlayer3d();
                         }
                     }
                 }

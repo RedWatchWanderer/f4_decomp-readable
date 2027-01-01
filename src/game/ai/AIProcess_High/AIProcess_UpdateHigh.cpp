@@ -662,11 +662,11 @@ extern void AIProcess_HandleExtraArrow3DUpdate(AIProcess* self, Actor* apActor, 
 extern float fSpecialIdleTime;   // fSpecialIdleTime
 extern float fSpecialIdlePickTime_uValue_str;
 extern int Main_iSceneIsComplex;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern float fAIActivateReach_uValue_str;
 extern float appTimer_fDelta;
-extern TES* tes_2;
+extern TES* tes;
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern float fDetectionUpdateTimeMin_uValue_str;
 extern float fDetectionUpdateTimeMax_uValue_str;
@@ -714,7 +714,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             pFaceNode->usFlags &= ~0x400;
         AIProcess_UpdateHoldFaceTimer(self, apActor);
     }
-    self->pHigh->fDistanceSqFromPlayer = TESObjectREFR_GetDistanceSqFromReference(apActor, pPlayer_2, false, false, true);
+    self->pHigh->fDistanceSqFromPlayer = TESObjectREFR_GetDistanceSqFromReference(apActor, pPlayer, false, false, true);
     if (self->pHigh->bQueuedActivation) {
         if (GetLastSpeakerBits(BSTSingletonSDMBase_pinstanceS_MenuTopicManager) != ACTORCALLS(apActor)->Actor_GetActorHandle().iBits) {
             if (!BSTSingletonSDMBase_pinstanceS_MenuTopicManager->bMenuOpen && !(fAIActivateReach_uValue_str * fAIActivateReach_uValue_str > self->pHigh->fDistanceSqFromPlayer)) {
@@ -771,9 +771,9 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         REFRVIRT(apActor)->Resurrect(true, true);
         AIProcess_ClearAll3DUpdateFlags(self);
         TESObjectCELL* pcell = apActor->pParentCell;
-        if (pcell && TES_IsCellLoaded(tes_2, pcell, false)) {
+        if (pcell && TES_IsCellLoaded(tes, pcell, false)) {
             REFRVIRT(apActor)->Set3D(0, true);
-            ModelLoader_QueueReference(GetModelLoader(), apActor, TES_GetCellPriority(tes_2, pcell, 0), false);
+            ModelLoader_QueueReference(GetModelLoader(), apActor, TES_GetCellPriority(tes, pcell, 0), false);
         }
         return;
     }
@@ -802,7 +802,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             self->pHigh->bpCapLineFailed = false;
         }
     }
-    if (!self->pHigh->bGreetingFlag && Actor_RequestDetectionLevel(apActor, pPlayer_2, DETECTION_PRIORITY_NORMAL) > 0) {
+    if (!self->pHigh->bGreetingFlag && Actor_RequestDetectionLevel(apActor, pPlayer, DETECTION_PRIORITY_NORMAL) > 0) {
         self->pHigh->fGreetingTimer -= appTimer_fDelta;
         self->pHigh->fExclusiveTimer -= appTimer_fDelta;
     }
@@ -877,8 +877,8 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
             if (!bInCombat && !ActorState_DoGetMoveModeBits(&(*apActor), 0x400)) {
                 AIProcess_CheckForGreetingIdleChatter(self, apActor);
                 if (!bGlobalFlag) {
-                    if (!REFRVIRT(apActor)->GetCurrentScene() && !PlayerCharacter_IsImportantConversationRunning(pPlayer_2) &&
-                        !IsFartherThan(pPlayer_2, apActor, fDistancetoPlayerforConversations_uValue_str))
+                    if (!REFRVIRT(apActor)->GetCurrentScene() && !PlayerCharacter_IsImportantConversationRunning(pPlayer) &&
+                        !IsFartherThan(pPlayer, apActor, fDistancetoPlayerforConversations_uValue_str))
                         AIProcess_CheckIfThereSomeoneTalkWith(self, apActor);
                     AIProcess_ComputeShouldUseTorch(self, apActor);
                 }
@@ -908,7 +908,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                 bNewPackage = false;
         }
         pPackage = AIProcess_GetPackageThatIsRunning_2(self);
-        if (apActor != pPlayer_2 && !bInCombat && (bNewPackage || (!pPackage && !Actor_IsPathingComplete(apActor)))) {
+        if (apActor != pPlayer && !bInCombat && (bNewPackage || (!pPackage && !Actor_IsPathingComplete(apActor)))) {
             AIProcess_ClearCurrentDataforProcess(self, apActor);
             TESPackage* pNewPackage = AIProcess_GetPackageThatIsRunning_2(self);
             if (pNewPackage) {
@@ -925,7 +925,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
         if (!(self->pHigh && self->pHigh->pCommandPackage)) {
             if (self->pHigh->fAwarePlayerTimer >= 0.0f ||
                 (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) && AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)->PackData.cPackType == PTYPE_FOLLOW)) {
-                if (self->pHigh->fAwarePlayerTimer <= 0.0f && !REFRVIRT(pPlayer_2)->IsTalking() &&
+                if (self->pHigh->fAwarePlayerTimer <= 0.0f && !REFRVIRT(pPlayer)->IsTalking() &&
                     !(self->pHigh && self->pHigh->bDialoguewithPlayer) && AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self) &&
                     AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self)->PackData.cPackType == PTYPE_FOLLOW) {
                     self->pHigh->fAwarePlayerTimer = 0.0f;
@@ -958,8 +958,8 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                 ((bFurnitureFree &&
                   ((IsActorFlagSet(apActor, 26) &&
                     HasKeyword(apActor, static_cast<BGSKeyword*>(BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pObjectArray[250])) &&
-                    GetWeaponState(pPlayer_2) >= 3 &&
-                    IsCloserThan(apActor, pPlayer_2, fAIDistanceTeammateDrawWeapon_uValue_str)) ||
+                    GetWeaponState(pPlayer) >= 3 &&
+                    IsCloserThan(apActor, pPlayer, fAIDistanceTeammateDrawWeapon_uValue_str)) ||
                    (peditorActorPack && IsModifiedFlagSet(peditorActorPack, 23)))) ||
                  AIProcess_GetAlert(self) || self->pHigh->bWeaponAlertDrawn || self->pHigh->bFistsDrawn)) {
                 if (esitSleepState == 0) {
@@ -997,7 +997,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                         REFRVIRT(apActor)->DrawWeaponMagicHands(true);
                     }
                 }
-            } else if (apActor != pPlayer_2 && !AIProcess_GetAlert(self) && !bInCombat) {
+            } else if (apActor != pPlayer && !AIProcess_GetAlert(self) && !bInCombat) {
                 if ((!spfurn || !TESFurniture_CanUseForCombat(*spfurn) ||
                      (Actor_IsOnMount(apActor) &&
                       !HasKeyword(apActor, InteractionUtils_GetGunnerSeatKeyword()))) &&
@@ -1039,7 +1039,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     eprocedure = -1;
                 if (apActor->nFlyState != 0 && apActor->nFlyState != 5 && eprocedure != -1 && Actor_GetInjured(apActor) &&
                     eprocedure != 0x35) {
-                    TESObjectREFR* pclosestLandingZone = Actor_FindClosestLandingZone(apActor, pPlayer_2->data.Location, true, true);
+                    TESObjectREFR* pclosestLandingZone = Actor_FindClosestLandingZone(apActor, pPlayer->data.Location, true, true);
                     if (pclosestLandingZone) {
                         Actor_InitiateLandingPackage(apActor, pclosestLandingZone, false, false, false, false);
                         return;
@@ -1126,7 +1126,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                                 if (TESPackage_IsTargetAtSecondLocation(pPackage, apActor, pfollowData->fTriggerRadius))
                                     AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                             } else {
-                                if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2) < GetIntSetting(iNumberActorsAllowedToFollowPlayer_uValue_str))
+                                if (PlayerCharacter_GetNumberOfFollowers(pPlayer) < GetIntSetting(iNumberActorsAllowedToFollowPlayer_uValue_str))
                                     AIProcess_AddToProcedureIndexRunning(self, apActor, 1);
                             }
                         } else if (!IsDeleted(sptarget) && !IsDisabled(sptarget)) {
@@ -1198,7 +1198,7 @@ void AIProcess_UpdateHigh_AIProcess_High(AIProcess* self, Actor* apActor) {
                     break;
                 case 14:
                     if (!Actor_IsProcessingTresPassAlarm(apActor) && GetGreetingTimer(self) < 0.0f) {
-                        if (!pPlayer_2->bGreetingPlayer && !MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager)) {
+                        if (!pPlayer->bGreetingPlayer && !MenuTopicManager_GetActorIsInDialogue(BSTSingletonSDMBase_pinstanceS_MenuTopicManager)) {
                             NiPointer<TESObjectREFR> sptarget2;
                             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(self->hTarget, sptarget2);
                             if (sptarget2)

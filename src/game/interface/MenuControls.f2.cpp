@@ -429,7 +429,7 @@ class PipboyManager {
 public:
   void PlayPipboyOpenAnim(const BSFixedString &);
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSInputEnableManager *BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern const char *sPipboyUnavailable_uValue_str;
@@ -450,7 +450,7 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
       openingDisabled = true;
     }
   }
-  if (!pPlayer_2 || pPlayer_2->GetUnderAIControl())
+  if (!pPlayer || pPlayer->GetUnderAIControl())
     return;
   if (apEvent->JustPressed()) {
     bButtonHoldDebounce = false;
@@ -463,8 +463,8 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
         apEvent->Held(fPipboyLightDelay_uValue_str)) {
       if (BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x40)) {
         bool allowLight = true;
-        if (PowerArmor::QActorInPowerArmor(*pPlayer_2)) {
-          PlayerCharacter *player = pPlayer_2;
+        if (PowerArmor::QActorInPowerArmor(*pPlayer)) {
+          PlayerCharacter *player = pPlayer;
           allowLight = player->WornHasKeyword(PowerArmor_GetPipboyLightOverrideKeyword());
         }
         if (allowLight) {
@@ -477,14 +477,14 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
   }
   if (apEvent->Released()) {
     if (!bButtonHoldDebounce && bPressRegistered) {
-      Actor *pactor = pPlayer_2->GetActorDoingPlayerCommand();
+      Actor *pactor = pPlayer->GetActorDoingPlayerCommand();
       if (pactor) {
-        if (pPlayer_2->pCurrentProcess->QCommandType() != COMMAND_TYPE(9)) {
+        if (pPlayer->pCurrentProcess->QCommandType() != COMMAND_TYPE(9)) {
           pactor->SetCommandState(false, false);
           if (pactor->pCurrentProcess &&
               !pactor->pCurrentProcess->GetCommandPackage()) {
-            pPlayer_2->pCurrentProcess->QueueDialogueToSay(
-                pPlayer_2, DIALOGUE_TYPE(1), DIALOGUE_SUBTYPE(11), 0,
+            pPlayer->pCurrentProcess->QueueDialogueToSay(
+                pPlayer, DIALOGUE_TYPE(1), DIALOGUE_SUBTYPE(11), 0,
                 pactor);
           }
         }
@@ -507,7 +507,7 @@ void PipboyHandler::HandleEvent(const ButtonEvent *apEvent) {
 // src: PC_PDB_2019 0x1412ab6f0 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pSaveLoadManager;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 bool BGSSaveLoadManager_IsSavingAllowed(uint8_t*);
 bool BGSSaveLoadManager_IsLoadingAllowed(uint8_t*);
 int32_t PlayerCharacter_GetDifficultyLevel(uint8_t*);
@@ -552,7 +552,7 @@ void QuickSaveLoadHandler_HandleEvent(uint8_t* self, uint8_t* apEvent)
                     t6 = pSaveLoadManager;
                     savingAllowed = BGSSaveLoadManager_IsSavingAllowed((uint8_t*)t6);
                     if (((uint8_t)savingAllowed != (uint8_t)0x0)) {
-                        t8 = pPlayer_2;
+                        t8 = pPlayer;
                         difficultyLevel = PlayerCharacter_GetDifficultyLevel((uint8_t*)t8);
                         if (((uint32_t)difficultyLevel != 6)) {
                             BGSSaveLoadManager_QueueSaveLoadTask((uint8_t*)pSaveLoadManager, ::BGSSaveLoadManager::QUEUED_QUICK_SAVE);

@@ -1362,7 +1362,7 @@ struct hknpConvexConvexManifoldCollisionCache : hknpManifoldCollisionCache {
   unsigned char m_bestQuad[4], m_angularTim, m_angularTimPadding, m_startPointIndex;
   unsigned short m_contactCacheLinearTim;
 };
-extern const unsigned char hkVector4ComparisonMask_indexRemap_2[16][4];
+extern const unsigned char hkVector4ComparisonMask_indexRemap[16][4];
 
 // src: PC_PDB_2019 0x141915740
 int hknpCollision2dUtil_matchContactPointSolverProperties(
@@ -1400,7 +1400,7 @@ int hknpCollision2dUtil_matchContactPointSolverProperties(
   float *newPrevFrameRhs = manifoldCache->getPreviousFrameRhs(sizeForRounding, newStride);
 
   const hkLong filter = propertyBuffer[0].greaterZero().getMask() & (hkLong(15) >> (4 - oldCount));
-  const unsigned char *remap = hkVector4ComparisonMask_indexRemap_2[filter];
+  const unsigned char *remap = hkVector4ComparisonMask_indexRemap[filter];
 
   int d = 0;
   for (int i = 0; i < oldCount; ++i) {

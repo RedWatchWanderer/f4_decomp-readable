@@ -1329,7 +1329,7 @@ public:
 };
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern DialogueState *BSTSingletonSDMBase_pinstanceS_VATS;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str;
 
@@ -1401,7 +1401,7 @@ extern bool BGSAnimationSystemUtils_RunActionOnActorGetFile(class Actor &arActor
                           class BSFixedString &arDynamicAnimationFilename,
                           bool abAllowActiveButReleasedRoots) throw();
 __forceinline bool CanPlayIdle(AIProcess *process, Actor *actor) {
-  if (!process->pHigh || (actor == pPlayer_2 && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1))
+  if (!process->pHigh || (actor == pPlayer && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1))
     return false;
   BGSSynchronizedAnimationManager *manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
   if (manager->IsReferenceInSynchronizedScene(actor->GetHandle()))
@@ -1472,7 +1472,7 @@ void AIProcess::RandomlyPlaySpecialIdles(Actor* apActor) {
   unsigned furniture;
   if ((!apActor->state.GetSitSleepState() && *AIProcess_GetCurrentFurniture(this, &furniture) != BSUntypedPointerHandle_21_5_hNull) ||
       apActor->state.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING ||
-      (apActor == pPlayer_2 && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1))) return;
+      (apActor == pPlayer && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1))) return;
   if (!(S35_AIProcess_High & 1)) {
     S35_AIProcess_High |= 1;
     timer_AIProcess_High = 0;
@@ -2164,7 +2164,7 @@ inline int GetProcedureType(int aiPackType, int aiIndex) { return Procedure_Acti
 
 extern TESObjectREFR* pPlayer_2;
 extern float fAIAwareofPlayerTimer_uValue_str;
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 
 class HighProcessData
@@ -2515,7 +2515,7 @@ void AIProcess::CreateFollownoEscort(Actor* apActor, bool abflag, bool abForce)
     TESObjectREFR* pPlayer = pPlayer_2;
     if (pHigh)
         SetHeadTrackTargetActorsOnly(pHigh, pMiddleHigh, apActor, true, pPlayer, GetFaceAnimationData(*apActor));
-    SetFollowTarget(hPlayer_2);
+    SetFollowTarget(hPlayer);
     if (abflag)
         pHigh->fAwarePlayerTimer = fAIAwareofPlayerTimer_uValue_str;
 }
@@ -2590,7 +2590,7 @@ public:
 
 extern BGSStoryTeller *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class AIProcess {
 public:
@@ -2628,7 +2628,7 @@ bool AIProcess::ProcessGreet(Actor *apActor, DIALOGUE_TYPE aeType, DIALOGUE_SUBT
       bspoke = ProcessGreet_High(apActor, pinfo->pParentTopic, pinfo, abForceSub, abStop, abQue,
                                   abSayCallBack);
       if (bspoke && pact && apActor == TESObjectREFR_pPlayerRefr) {
-        DialogueItem *pitem = pPlayer_2->pCurrentProcess->GetGreetingInfo();
+        DialogueItem *pitem = pPlayer->pCurrentProcess->GetGreetingInfo();
         if (pitem && pitem->pInfo->GetScene()) {
           pact->StopMoving(1.0f);
           pact->pCurrentProcess->CreateFollownoEscort(pact, true, true);
@@ -2671,7 +2671,7 @@ public:
 };
 
 class PlayerCharacter;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 
 template<class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -2732,7 +2732,7 @@ void AIProcess::QueueDialogueToSay(Actor *apActor, DIALOGUE_TYPE aeType, DIALOGU
         pDialogue->pTarget = apTarget;
         if (apTopic) {
             bool bdispositionfailure = false;
-            pDialogue->pInfo = apTopic->GetMatchingInfo(bdispositionfailure, reinterpret_cast<TESObjectREFR *>(apActor), pPlayer_2);
+            pDialogue->pInfo = apTopic->GetMatchingInfo(bdispositionfailure, reinterpret_cast<TESObjectREFR *>(apActor), pPlayer);
         }
         pHigh->QueueofGreetingsArray.Add(pDialogue);
     }
@@ -3061,7 +3061,7 @@ public:
     float fUnknownBC0;   // src: reasoned, cleared when a loaded actor is no longer sitting
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 class ActorKnowledge
 {
@@ -3212,8 +3212,8 @@ void AIProcess::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         {
             SetSitSleepState(pactor, static_cast<SIT_SLEEP_STATE>(SIT_SLEEP_NORMAL));
             pMiddleHigh->bQueuedModifyInitialAnimationPose = true;
-            if (pactor == pPlayer_2)
-                pPlayer_2->fUnknownBC0 = 0.0f;
+            if (pactor == pPlayer)
+                pPlayer->fUnknownBC0 = 0.0f;
         }
 
         if (pMiddleHigh->iReservationSlot >= 0 && sptarget)
@@ -4420,7 +4420,7 @@ public:
 };
 
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class AIProcess
 {
@@ -4508,7 +4508,7 @@ void AIProcess::PackageDone(Actor* apActor, TESPackage* apPack)
         {
             apActor->StopCurrentDialogue(false);
             if (apActor->DidPathingFail())
-                ProcessGreet(apActor, DT_FAVORS, DST_FAVOR_PATHING_REJECT, pPlayer_2, 0, false, false, true, false);
+                ProcessGreet(apActor, DT_FAVORS, DST_FAVOR_PATHING_REJECT, pPlayer, 0, false, false, true, false);
             SetCommandPackage(0);
             SetCommandType(0);
             apActor->ClearPath();
@@ -4813,7 +4813,7 @@ public:
 };
 extern float fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 struct CameraTarget {
   char camera[0x14];
   RefHandle target;
@@ -4854,7 +4854,7 @@ inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
   if (actor) {
     BGSHeadPart *part = TESNPC_GetHeadPart_2(Actor_GetNPC(actor), ::BGSHeadPart::HeadPartEyes);
     if (part) {
-      NiAVObject *root = actor == pPlayer_2 ? pPlayer_2->GetPlayer3D()
+      NiAVObject *root = actor == pPlayer ? pPlayer->GetPlayer3D()
                                                 : actor->Get3D();
       object = BSUtilities_GetObjectByName(root, part->cFormEditorID, true, true);
     }
@@ -4871,7 +4871,7 @@ inline void OnNewHeadTrackTarget(HighProcessData &data,
     if (data.HeadTrackingTargetFlags[i])
       target = data.HeadTrackingTargets[i];
   }
-  if (apForActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson() &&
+  if (apForActor == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson() &&
       target.value != BSTSingletonSDMBase_pinstanceS_MenuTopicManager->target.value)
     target = BSUntypedPointerHandle_21_5_hNull;
   if (data.hLastTarget.value == target.value)
@@ -4888,7 +4888,7 @@ inline void OnNewHeadTrackTarget(HighProcessData &data,
     data.HeadTrackTargetOffset = reference.ptr->GetLookingAtLocation(position);
     Actor *actor =
         reference.ptr->cFormType == 65 ? static_cast<Actor *>(reference.ptr) : 0;
-    if (actor == pPlayer_2 && !pPlayer_2->IsThirdPerson())
+    if (actor == pPlayer && !pPlayer->IsThirdPerson())
       eye.Set(Main_WorldRootCamera());
     else
       FindActorEyeObject(actor, eye);
@@ -5535,7 +5535,7 @@ struct AttractionDelayMap {
   void *table;
 };
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 extern BGSLoadedReferenceCollection *pLoadedReferenceCollection;
 extern unsigned BGSAttractionObject_uiIndex;
 extern float AITimer_fTimer;
@@ -5580,7 +5580,7 @@ void AIProcess::UpdateDetection(Actor *apOwner) {
           sptarget.pObject->GetSceneObject())
         UpdateDetection(apOwner, sptarget.pObject);
     }
-    UpdateDetection(apOwner, pPlayer_2);
+    UpdateDetection(apOwner, pPlayer);
     if (apOwner->IsAttractionEnabled()) {
       AttractionObjects attractObjects;
       AttractionVisitor visitor = {apOwner, attractObjects};
@@ -6515,7 +6515,7 @@ extern void CombatGroup_AddSearchLocation(CombatGroup *self, Actor *apActor,
                           float afRadius, float afTime);
 extern DetectionState *Actor_GetDetectionState(Actor *self, Actor *apTarget);
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern Setting iCrimeCommentNumber;
 
 class HighProcessData {
@@ -6645,7 +6645,7 @@ void AIProcess::ReactToCrime(Actor *apActor) {
          (Actor_GetShouldHelp(apActor, pactor) &&
           (!Actor_GetShouldHelp(apActor, spcriminal) ||
            (pFaction && Actor_HasFactionThatCaresAboutCrime(apActor, pFaction)))))) {
-      if (spcriminal == pPlayer_2)
+      if (spcriminal == pPlayer)
         Actor_SetAngryAtPlayer(apActor, true);
       AIProcess_EnterCombat(apActor->pCurrentProcess, apActor, spcriminal, 0);
       if (apActor->pCombatController) {
@@ -7045,7 +7045,7 @@ struct MovementControllerNPC {
     long refCount;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern Pathing* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern char IMovementQueryPathingState_TypeString[];
 extern float fFlightLandingSearchStartDist_uValue_str;
@@ -7112,7 +7112,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
         BSTSmartPointer<BSPathingSolution> spSolution;
         Actor_GetCurrentPathingRequest(apActor, &spSolution);
         if (spSolution) {
-            if (!TES_IsCoordInLoadedArea(tes_2, spSolution->EndPoint))
+            if (!TES_IsCoordInLoadedArea(tes, spSolution->EndPoint))
                 Actor_EndDeferredKill(apActor, false);
         }
     } else if (apActor->QFlyState() == 2) {
@@ -7183,7 +7183,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
                     if (!location.ResolveToClosestNavmeshAndTriangle(filterWalk)
                         && !location.ResolveToClosestNavmeshAndTriangle(filterAll)) {
                         NiPoint3 pos = apActor->Location;
-                        TES_GetLandHeight(tes_2, pos, pos.z);
+                        TES_GetLandHeight(tes, pos, pos.z);
                         location.SetLocation(pos);
                     }
                     locationCoord = location.Location;
@@ -7587,7 +7587,7 @@ namespace ActorUtils {
 void ApplyActorRotation(const NiPoint3 &arRotation, NiPoint3 &arVector);
 }
 
-extern Actor *pPlayer_2; // the player
+extern Actor *pPlayer; // the player
 extern char IMovementMessageInterface_TypeString[]; // warp interface id
 void *AllocateDefaultAlignedBytes(unsigned __int64 auiSize);
 
@@ -7615,9 +7615,9 @@ void AIProcess::ProcessSurface_High(Actor *apActor) {
     if (Actor_IsPathing(apActor) && !Actor_DidPathingFail(apActor))
       return;
     NiPoint3A surfacepos = apActor->Location;
-    if (Actor_DidPathingFail(apActor) && apActor->IsFollowing(pPlayer_2)) {
-      NiPoint3A playerPos(pPlayer_2->GetLocationOnActor());
-      if (pPlayer_2->State.IsSwimming()) {
+    if (Actor_DidPathingFail(apActor) && apActor->IsFollowing(pPlayer)) {
+      NiPoint3A playerPos(pPlayer->GetLocationOnActor());
+      if (pPlayer->State.IsSwimming()) {
         NiPoint3A vectToPlayer = playerPos - surfacepos;
         vectToPlayer.z = 0.0f;
         vectToPlayer.Unitize();
@@ -7627,13 +7627,13 @@ void AIProcess::ProcessSurface_High(Actor *apActor) {
             apActor->QMovementControllerNPC().pPtr->GetInterface(IMovementMessageInterface_TypeString);
         if (pmeMovementMessageInterface) {
           NiPoint3A actorRot(NiPoint3_ZERO);
-          pPlayer_2->GetActorRotation(actorRot);
+          pPlayer->GetActorRotation(actorRot);
           NiPoint3A offsetVector(WorldForwardS_AIProcess_High);
           ActorUtils::ApplyActorRotation(actorRot, offsetVector);
           offsetVector.z = 0.0f;
           offsetVector.Unitize();
           BSPathingLocation playerLoc;
-          pPlayer_2->GetCachedPathingLocation(playerLoc);
+          pPlayer->GetCachedPathingLocation(playerLoc);
           BSPathingLocation warpLoc(playerPos - offsetVector * 200.0f, playerLoc);
           NiPoint3 angles;
           apActor->State.DoGetEulerAngles(angles);
@@ -9251,7 +9251,7 @@ public:
 };
 extern float fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 struct CameraTarget {
   char camera[0x14];
   RefHandle target;
@@ -9292,7 +9292,7 @@ inline void FindActorEyeObject(Actor *actor, NiPointer<NiAVObject> &eye) {
   if (actor) {
     BGSHeadPart *part = TESNPC_GetHeadPart_2(Actor_GetNPC(actor), ::BGSHeadPart::HeadPartEyes);
     if (part) {
-      NiAVObject *root = actor == pPlayer_2 ? pPlayer_2->GetPlayer3D()
+      NiAVObject *root = actor == pPlayer ? pPlayer->GetPlayer3D()
                                                 : actor->Get3D();
       object = BSUtilities_GetObjectByName(root, part->cFormEditorID, true, true);
     }
@@ -9311,7 +9311,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
     if (data.HeadTrackingTargetFlags[i])
       hnewTarget = data.HeadTrackingTargets[i];
   }
-  if (apActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson() &&
+  if (apActor == TESObjectREFR_pPlayerRefr && !pPlayer->IsThirdPerson() &&
       hnewTarget.value != BSTSingletonSDMBase_pinstanceS_MenuTopicManager->target.value)
     hnewTarget = BSUntypedPointerHandle_21_5_hNull;
   if (data.hLastTarget.value == hnewTarget.value)
@@ -9328,7 +9328,7 @@ void OnNewHeadTrackTarget(HighProcessData &data,
     data.HeadTrackTargetOffset = spref.ptr->GetLookingAtLocation(position);
     Actor *actor =
         spref.ptr->formType == 65 ? static_cast<Actor *>(spref.ptr) : 0;
-    if (actor == pPlayer_2 && !pPlayer_2->IsThirdPerson())
+    if (actor == pPlayer && !pPlayer->IsThirdPerson())
       speyeTarget.Set(Main_WorldRootCamera());
     else
       FindActorEyeObject(actor, speyeTarget);
@@ -10311,7 +10311,7 @@ struct GlobalState
     char pad[0xdff];
     unsigned char flags;
 };
-extern GlobalState* pPlayer_2;
+extern GlobalState* pPlayer;
 
 
 
@@ -10608,7 +10608,7 @@ bool FindActorsToRespondCrimeAlarmVisitor::operator()(const BSPointerHandle<Acto
                     if (bhearsAlarm && spactor->pCurrentProcess
                         && spactor->HasFactionThatCaresAboutCrime(pCrime->GetFaction()) && !spactor->IsAlarmed()
                         && spactor->actorState.GetSitSleepState() != 7
-                        && (!spactor->IsInCombat() || (pPlayer_2->flags & 4)))
+                        && (!spactor->IsInCombat() || (pPlayer->flags & 4)))
                     {
                         spactor->StartCombat(pCriminal, 0);
                         CombatGroup* pcombatGroup = spactor->GetCombatGroup();

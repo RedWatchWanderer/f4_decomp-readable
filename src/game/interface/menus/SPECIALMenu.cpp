@@ -503,7 +503,7 @@ public:
 class PlayerCharacter : public Actor {
 };
 // The player singleton.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // A handle on a playing sound.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSSoundHandle {
@@ -553,7 +553,7 @@ void SPECIALMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
     case 1:
         if (params.ArgCount == 2 && params.pArgs[0].IsInt() && params.pArgs[1].IsInt()) {
             const ActorValueInfo& rinfo = UIUtils::GetSPECIALActorValueInfo(params.pArgs[0].GetInt() - 1);
-            ActorValueOwner& owner = pPlayer_2->actorValues;
+            ActorValueOwner& owner = pPlayer->actorValues;
             int change = params.pArgs[1].GetInt();
             owner.SetBaseActorValue(rinfo, owner.GetBaseActorValue(rinfo) + static_cast<float>(change));
         }
@@ -564,7 +564,7 @@ void SPECIALMenu::Call(const Scaleform::GFx::FunctionHandler::Params& params)
         params.pRetVal->SetBoolean(true);
         BSVirtualKeyboardDevice::kbInfo info;
         info.pCbData = this;
-        info.pDefault = pPlayer_2->GetNPC()->fullName.GetFullName();
+        info.pDefault = pPlayer->GetNPC()->fullName.GetFullName();
         info.pfCbDone = SPECIALMenu_VirtualKeyboardDone;
         info.pfCbUserCancel = SPECIALMenu_VirtualKeyboardUserCancelled;
         BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager->QVkeyboard()->Start(info);
@@ -654,7 +654,7 @@ struct TESActorBase {
     void* strFullName;
 };
 struct Event { void* pFullName; bool bCommitted; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern __declspec(thread) int etMemContextS;
 TESActorBase* Actor_GetNPC(void*);
 void BGSLocalizedString_SetString(void*, void*);
@@ -662,12 +662,12 @@ void* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(void*, Event*);
 void SPECIALMenu_SetPlayerName(void*, void* astrNewName)
 {
-    TESActorBase* object = Actor_GetNPC(pPlayer_2);
+    TESActorBase* object = Actor_GetNPC(pPlayer);
     int saved = etMemContextS;
     etMemContextS = 0x62;
     BGSLocalizedString_SetString(&object->strFullName, astrNewName);
     etMemContextS = saved;
-    Actor_GetNPC(pPlayer_2)->AddChange(0x20);
+    Actor_GetNPC(pPlayer)->AddChange(0x20);
     Event event = { astrNewName, false };
     BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(SPECIALMenuEvent_QSource(), &event);
 }
@@ -841,7 +841,7 @@ struct ActorValueOwner {
     virtual float GetBaseActorValue(ActorValueInfo*);
 };
 struct Player { unsigned char referenceBase[0x58]; ActorValueOwner values; };
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 struct FullName;
 struct FullNameMethods {
     void* componentMethods[8];
@@ -859,54 +859,54 @@ void SPECIALMenu::UpdateMenu() {
     if (DataArray.Type() != Scaleform_GFx_Value::Binary) return;
     Scaleform_GFx_Value listObj, tempVal;
     DataArray.At(0, listObj);
-    FullName& name = Actor_GetNPC(pPlayer_2)->name;
+    FullName& name = Actor_GetNPC(pPlayer)->name;
     tempVal.AssignString(name.methods->getName(&name));
     listObj.Set("text", tempVal);
     DataArray.At(1, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pSTRENGTH;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     DataArray.At(2, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pPERCEPTION;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     DataArray.At(3, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pENDURANCE;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     DataArray.At(4, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pCHARISMA;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     DataArray.At(5, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pINTELLIGENCE;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     DataArray.At(6, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pAGILITY;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }
     listObj.Set("value", tempVal);
     DataArray.At(7, listObj);
     {
-        ActorValueOwner& owner = pPlayer_2->values;
+        ActorValueOwner& owner = pPlayer->values;
         ActorValueInfo* stat = BSTSingletonImplicit_ActorValue_QInstance()->pLUCK;
         tempVal.AssignUInt(static_cast<uint32_t>(owner.GetBaseActorValue(stat)));
     }

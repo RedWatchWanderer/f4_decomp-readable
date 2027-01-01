@@ -501,7 +501,7 @@ public:
 };
 
 extern UnknownCopy* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // Console command ToggleControlsDriven: 0 or 1 sets the actor's movement controls-driven or AI-driven, 2 toggles it.
 // src: strings
@@ -519,11 +519,11 @@ bool Script_ToggleControlsDriven(const SCRIPT_PARAMETER* apParameters, const cha
                         BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_SetCameraTarget(actor);
                     } else if (mode == 0) {
                         Actor_QMovementControllerNPC(actor)->pPtr->MovementControllerNPC_SetAIDriven();
-                        BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_SetCameraTarget(pPlayer_2);
+                        BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_SetCameraTarget(pPlayer);
                     } else if (mode == 2) {
                         if (Actor_QMovementControllerNPC(actor)->pPtr->MovementControllerNPC_GetControlsDriven()) {
                             Actor_QMovementControllerNPC(actor)->pPtr->MovementControllerNPC_SetAIDriven();
-                            BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_SetCameraTarget(pPlayer_2);
+                            BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_SetCameraTarget(pPlayer);
                         } else {
                             Actor_QMovementControllerNPC(actor)->pPtr->MovementControllerNPC_SetControlsDriven();
                             BSTSingletonSDMBase_pinstanceS_PlayerCamera->PlayerCamera_SetCameraTarget(actor);
@@ -3312,7 +3312,7 @@ extern "C" TESForm* TESForm_GetFormByEditorID_char(const char* name);
 
 extern "C" void Script_GetNumericIDFromFloat(unsigned int* formID, float* value);
 
-extern TESForm* pPlayer_2;
+extern TESForm* pPlayer;
 extern __declspec(thread) TESForm* Script_pScopeRef;
 
 bool CalculateFormFromString(const char* const apString, Script const* const apScript,
@@ -3322,7 +3322,7 @@ bool CalculateFormFromString(const char* const apString, Script const* const apS
     arpOutForm = 0;
     if (apString && apString[0] && _stricmp(apString, "none")) {
         if (_stricmp(apString, "Player") == 0) {
-            arpOutForm = pPlayer_2;
+            arpOutForm = pPlayer;
             retVal = true;
         } else if (_stricmp(apString, "selected") == 0) {
             arpOutForm = Script_pScopeRef;
@@ -4474,7 +4474,7 @@ namespace ns_SetDebugData {
 extern uint8_t ImageSpaceManager_bEOFEnabled;
 extern uint8_t bdebugSetS;
 extern void* BSShaderManager_St;
-extern void* tes_2;
+extern void* tes;
 extern void* BGSTerrainManager_spLODLandRoot;
 extern int BSShaderManager_St_usDebugMode;
 
@@ -4502,9 +4502,9 @@ void SetDebugData(int aeMode)
     if (BSShaderManager_St != 0)
         ((Object*)BSShaderManager_St)->flag = enabled;
 
-    if (TES_GetWorldSpace(tes_2) != 0)
+    if (TES_GetWorldSpace(tes) != 0)
     {
-        void* pm = TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes_2), 0);
+        void* pm = TESWorldSpace_GetTerrainManager(TES_GetWorldSpace(tes), 0);
         if (pm != 0 && BGSTerrainManager_spLODLandRoot != 0)
         {
             Vtbl* vtbl = *(Vtbl**)BGSTerrainManager_spLODLandRoot;
@@ -5733,7 +5733,7 @@ public:
 	unsigned __int64 pParentCell;
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ModelLoader;
 unsigned char TES_IsCellLoaded(unsigned __int64, unsigned __int64, unsigned int);
 void ModelLoader_QueueReference(unsigned __int64, TESObjectREFR*, unsigned int, unsigned int);
@@ -5745,7 +5745,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_operator_call(void*, TES
 	apRef->ResetInventory(0);
 	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
 	{
-	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, apRef->pParentCell, 0);
+	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRef, IO_TASK_PRIORITY_HIGH, 0);
@@ -5948,7 +5948,7 @@ public:
 	unsigned __int64 pParentCell;
 };
 
-extern unsigned __int64 tes_2;
+extern unsigned __int64 tes;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ModelLoader;
 unsigned char TES_IsCellLoaded(unsigned __int64, unsigned __int64, unsigned int);
 void ModelLoader_QueueReference(unsigned __int64, TESObjectREFR*, unsigned int, unsigned int);
@@ -5960,7 +5960,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(TESObj
 	apRef->ResetInventory(0);
 	if ((apRef->cFormType == ACHR_ID ? apRef : 0))
 	{
-	unsigned char cellLoaded = TES_IsCellLoaded(tes_2, apRef->pParentCell, 0);
+	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
 	if ((unsigned char)cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRef, IO_TASK_PRIORITY_HIGH, 0);
@@ -6168,7 +6168,7 @@ public:
     TESBoundObject* data_pObjectReference;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* ref, void* target, int a, int b, bool flag);
 bool TESObjectREFR_IsMarker(TESObjectREFR* ref);
 void Script_AddPendingDisabledReference(TESObjectREFR* ref, int arg);
@@ -6187,7 +6187,7 @@ int Context::TESScriptFunctions_Console_lambda_0b13e2fc_operator_call(TESObjectR
     if (d > r * r)
     {
         float r2 = *fdistance;
-        float d2 = TESObjectREFR_GetDistanceSqFromReference(apRef, pPlayer_2, 0, 0, true);
+        float d2 = TESObjectREFR_GetDistanceSqFromReference(apRef, pPlayer, 0, 0, true);
         if (d2 > r2 * r2)
         {
             if (apRef->Get3D() && apRef->data_pObjectReference->cFormType != LIGH_ID && !TESObjectREFR_IsMarker(apRef))
@@ -12102,7 +12102,7 @@ struct Manager
 {
     bool Actor_AddSpell(SpellItem* obj);
 };
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 
 void TESDataHandler::TESDataHandler_ForEachFormOfType_AddSpellFunctor(int aeType, AddSpellFunctor* arFunc)
 {
@@ -12117,7 +12117,7 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_AddSpellFunctor(int aeType
             uint32_t type = obj->GetType();
             if ((type & 0xfffffffc) == 0 && type != 1)
             {
-                if (pPlayer_2->Actor_AddSpell(obj))
+                if (pPlayer->Actor_AddSpell(obj))
                     ++arFunc->uiCount;
             }
         }
@@ -12766,14 +12766,14 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int result;
-    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
+    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pInterior, arFunc);
     } else {
@@ -12804,14 +12804,14 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int result;
-    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
+    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_573b1479(pInterior, arFunc);
     } else {
@@ -12842,14 +12842,14 @@ struct TES {
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(void* apGrid, ForEachReferenceFunc& arFunc);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
 int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
     int result;
-    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes_2 + 0x58);
+    TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pInterior, arFunc);
     } else {
@@ -12910,13 +12910,13 @@ public:
     template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x14053ff20
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)
@@ -12983,13 +12983,13 @@ public:
     template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x14053ffb0
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)
@@ -13056,13 +13056,13 @@ public:
     template<class F> ForEachResult ForEachLoadedReference(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x140540040
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)

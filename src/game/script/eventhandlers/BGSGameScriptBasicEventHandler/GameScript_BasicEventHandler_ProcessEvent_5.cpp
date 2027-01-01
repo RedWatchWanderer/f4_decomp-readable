@@ -238,7 +238,7 @@ struct Form
 	unsigned int GetFormType() const { return ucFormType; }
 };
 
-extern Form* pPlayer_2;
+extern Form* pPlayer;
 extern BSFixedString sOnPlayerModArmorWeaponEventC;
 extern __declspec(thread) unsigned int etMemContextS;
 
@@ -274,7 +274,7 @@ struct BasicEventHandler : HandlerBase, EventSink
 int BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_BGSOnPlayerModArmorWeaponEvent(const void* arEvt, void*)
 {
 	MemoryContextScope kContext(0x12);
-	unsigned __int64 hobjHandle = pPolicy->GetHandleForObject(pPlayer_2->GetFormType(), pPlayer_2);
+	unsigned __int64 hobjHandle = pPolicy->GetHandleForObject(pPlayer->GetFormType(), pPlayer);
 	BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
 	ArgsClosure kArgs = { arEvt, this };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());

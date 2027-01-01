@@ -2877,7 +2877,7 @@ public:
     void AddRepeatableSpeechChallengeTopicInfo(const TESTopicInfo* apInfo);
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // src: PC_PDB_2019
 class TESTopicInfo
@@ -2898,7 +2898,7 @@ void TESTopicInfo::SetSuccessLevel(CHARISMA_CHALLENGE_SUCCESS aueLevel)
         case CC_CHALLENGE_EASY_REPEATABLE:
         case CC_CHALLENGE_MEDIUM_REPEATABLE:
         case CC_CHALLENGE_HARD_REPEATABLE:
-            pPlayer_2->AddRepeatableSpeechChallengeTopicInfo(this);
+            pPlayer->AddRepeatableSpeechChallengeTopicInfo(this);
             break;
         }
         AllSuccessChallengeMap_at_8.SetAt(this, aueLevel);
@@ -5439,7 +5439,7 @@ uint64_t Actor_GetSex(uint64_t);
 uint64_t BSFixedStringCS_operator_shl(uint64_t, uint64_t);
 uint64_t BSFixedString_operator_shl(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern uint64_t sDefaultPlayerAddressDisplayFemale_uValue_str;
 extern uint64_t sDefaultPlayerAddressFileFemale_uValue_str;
 extern uint64_t sDefaultPlayerAddressDisplayMale_uValue_str;
@@ -5449,7 +5449,7 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 {
     const uint64_t callResult1 = FindPlayerAddressData();
     if (!(static_cast<uint8_t>(callResult1) != 0)) {
-        const uint64_t value2 = pPlayer_2;
+        const uint64_t value2 = pPlayer;
         const uint64_t callResult2 = Actor_GetSex(value2);
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
             const uint64_t value4 = sDefaultPlayerAddressDisplayMale_uValue_str;

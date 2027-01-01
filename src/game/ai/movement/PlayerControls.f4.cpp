@@ -354,8 +354,8 @@ class PlayerCharacter : public Actor {
 public:
   void OnPlayerAction(DEFAULT_OBJECT, TESActionData *);
 };
-extern PlayerCharacter *pPlayer_2;
-extern ActorHandle hPlayer_2;
+extern PlayerCharacter *pPlayer;
+extern ActorHandle hPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 inline const BSFixedString &BSShaderDataEmptyPath() {
@@ -463,9 +463,9 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
   case DO_ACTION_RIGHT_SYNC_ATTACK:
   case DO_ACTION_MELEE: {
     needsWeapon = true;
-    EquippedWeapon equipped(pPlayer_2, BGSEquipIndex_DEFAULT);
+    EquippedWeapon equipped(pPlayer, BGSEquipIndex_DEFAULT);
     const auto &weapon = equipped.get();
-    Actor *player = pPlayer_2;
+    Actor *player = pPlayer;
     target = CombatUtilities_GetFacingTarget(player, Actor_GetAttackReach(player, weapon), 0);
     break;
   }
@@ -493,12 +493,12 @@ bool PlayerControls::DoAction(DEFAULT_OBJECT aeAction, ActionInput::ACTIONPRIORI
       actionData.TargetAnimEvent = BSShaderDataEmptyPath();
       acted = actionData.DoIt();
     }
-    if (acted && static_cast<ActorHandle *>(ActionInterestedActorA.data)[ui] == hPlayer_2) {
-      pPlayer_2->OnPlayerAction(aeAction, &actionData);
+    if (acted && static_cast<ActorHandle *>(ActionInterestedActorA.data)[ui] == hPlayer) {
+      pPlayer->OnPlayerAction(aeAction, &actionData);
       result = true;
     } else if (!acted) {
       NiPointer<Actor> spControllingActor;
-      if (Actor_GetControllingActor_NiPointer(pPlayer_2, spControllingActor)) {
+      if (Actor_GetControllingActor_NiPointer(pPlayer, spControllingActor)) {
         BGSEquipIndex weaponEquipIndex;
         Actor_GetWeaponEquipIndex(spControllingActor, &weaponEquipIndex,
                       BGSObjectInstanceT<TESObjectWEAP>(0, 0));
@@ -1796,7 +1796,7 @@ struct AttackBlockHandler {
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern SettingT<INISettingCollection> fInitialPowerAttackDelay_G;
 extern SettingT<INISettingCollection> fSubsequentPowerAttackDelay_G;
@@ -1812,14 +1812,14 @@ struct PlayerControlsActionHandler {
 void PlayerControlsActionHandler::operator()()
 {
     if (*bgunWeapon) {
-        if (pPlayer_2->CanEnterIronSights()) {
-            if (pPlayer_2->ChangeGunState(GUN_STATE_IRONSIGHTS)) {
+        if (pPlayer->CanEnterIronSights()) {
+            if (pPlayer->ChangeGunState(GUN_STATE_IRONSIGHTS)) {
                 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->tutorialEvents.Notify(TutorialEvent(BSFixedString("IronSightsEntered")));
             }
         }
     } else {
         BSTSingletonSDMBase_pinstanceS_PlayerControls->DoAction(DO_ACTION_LEFTATTACK, ActionInput::AP_TRY);
-        const bool inIronSights = (pPlayer_2->flags >> 4) & 1;
+        const bool inIronSights = (pPlayer->flags >> 4) & 1;
         if (!inIronSights) {
             if (!__this->eCheckForPowerAttack) {
                 __this->pInitialDelay = &fInitialPowerAttackDelay_G;
@@ -1979,7 +1979,7 @@ struct AttackBlockHandler
     uint8_t bCheckPostThrowActions;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern uint32_t BGSEquipIndex_DEFAULT;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern BSFixedString BSFixedString_QEmptyString_empty;
@@ -2010,12 +2010,12 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
     AttackBlockHandler_UpdateAttackTimer(object);
 
     BGSObjectInstance rightHandObject;
-    Actor_GetEquippedItem(pPlayer_2, &rightHandObject, BGSEquipIndex_DEFAULT);
+    Actor_GetEquippedItem(pPlayer, &rightHandObject, BGSEquipIndex_DEFAULT);
 
     int invalidIndex = -1;
     if (object->bRightAttackQueued && 0.0f >= object->fAttackTimer)
     {
-        if (!Actor_GetGraphSprinting(pPlayer_2) || BGSEquipType_GetEquipTypeID(rightHandObject.pObject) != 9)
+        if (!Actor_GetGraphSprinting(pPlayer) || BGSEquipType_GetEquipTypeID(rightHandObject.pObject) != 9)
         {
             Event attackEvent;
             void* ideVtable = &IDEvent_vftable;
@@ -2053,7 +2053,7 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
         }
     }
 
-    object->bCheckPostMeleeActions = Actor_IsMeleeAttacking(pPlayer_2);
+    object->bCheckPostMeleeActions = Actor_IsMeleeAttacking(pPlayer);
     object->bCheckPostThrowActions = AttackBlockHandler_IsPlayerThrowingWeapon(object);
 }
 }   // namespace ns_AttackBlockHandler_PerFrameUpdate
@@ -2083,7 +2083,7 @@ struct BGSObjectInstance
     TBO_InstanceData* spInstanceData;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 Item** Actor_GetEquippedItem(void* manager, BGSObjectInstance* out, int flag);
 int16_t BGSEquipType_GetEquipTypeID(Item* item);
@@ -2103,14 +2103,14 @@ bool AttackBlockHandler::AttackBlockHandler_PerformDualAttackCheck()
     int eleftHandWeapType;
     {
         BGSObjectInstance first;
-        eleftHandWeapType = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &first, 1));
+        eleftHandWeapType = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer, &first, 1));
     }
     int erightHandWeapType;
     {
         BGSObjectInstance second;
-        erightHandWeapType = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer_2, &second, 0));
+        erightHandWeapType = BGSEquipType_GetEquipTypeID(*Actor_GetEquippedItem(pPlayer, &second, 0));
     }
-    if (Actor_GetCanDualCast(pPlayer_2) || ((uint32_t)(eleftHandWeapType + 1) <= 7 && (uint32_t)(erightHandWeapType + 1) <= 7) || uiDualAttackStartTime)
+    if (Actor_GetCanDualCast(pPlayer) || ((uint32_t)(eleftHandWeapType + 1) <= 7 && (uint32_t)(erightHandWeapType + 1) <= 7) || uiDualAttackStartTime)
         return true;
     return false;
 }

@@ -249,7 +249,7 @@ public:
     void CheckForClosestConversation(Actor* apSpeaker, Actor* apTarget, DialoguePackage* apPackage) throw();
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 // src: PC_PDB_2019 (TESPackage, 200 bytes)
 class TESPackage
@@ -306,7 +306,7 @@ DialoguePackage::DialoguePackage(BSPointerHandle<Actor> ahAct, BSPointerHandle<A
     fEventWaitTimer = 0.0f;
     fListenTimer = 0.0f;
     bSceneGenerated = false;
-    pPlayer_2->CheckForClosestConversation(GetHandleReference(ahAct), GetHandleReference(ahTarg), this);
+    pPlayer->CheckForClosestConversation(GetHandleReference(ahAct), GetHandleReference(ahTarg), this);
 }
 }   // namespace ns_DialoguePackage_ctor_BSPointerHandle
 

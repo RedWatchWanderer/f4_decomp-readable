@@ -439,7 +439,7 @@ namespace ns_DetectionManager_CanRunDetection {
 class Actor;
 class TESObjectREFR;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern float fSneakFlyingDistanceMult_uValue_str;
 extern Setting* pMaxDetectionDistanceArray[2][2];
 
@@ -520,7 +520,7 @@ bool DetectionManager::CanRunDetection(Actor& arActor, Actor& arTarget) const
     float fActorRange = fdistanceMult * pMaxDetectionDistanceArray[bFlag][bPlayer]->uValue.f;
     float fPlayerRange = fdistanceMult * pMaxDetectionDistanceArray[bFlag][1]->uValue.f;
     BGSWorldLocation ownerWorldLoc = arActor.GetWorldLocation();
-    if (ownerWorldLoc.GetDistanceSquared(pPlayer_2->GetWorldLocation()) > fPlayerRange * fPlayerRange)
+    if (ownerWorldLoc.GetDistanceSquared(pPlayer->GetWorldLocation()) > fPlayerRange * fPlayerRange)
         return false;
     if (ownerWorldLoc.GetDistanceSquared(arTarget.GetWorldLocation()) > fActorRange * fActorRange)
         return false;

@@ -634,12 +634,12 @@ struct PointHolder
     char pad000[0x8b8];
     NiPoint3 m_point;   // 0x8b8
 };
-extern "C" PointHolder* pPlayer_2;
+extern "C" PointHolder* pPlayer;
 
 // src: reasoned 0x1401ddeb0
 int NearestCellSort(TESObjectCELL* apCell1, TESObjectCELL* apCell2)
 {
-    PointHolder* holder = pPlayer_2;
+    PointHolder* holder = pPlayer;
     float distanceToA = apCell1->GetDistanceFromPoint(holder->m_point);
     float distanceToB = apCell2->GetDistanceFromPoint(holder->m_point);
     return (distanceToB > distanceToA) ? 1 : -1;
@@ -1329,14 +1329,14 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_AccumulateSceneFunctor(const AccumulateSceneFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    TESObjectCELL* pskyCell = tes->pInteriorCell;
     if (pskyCell)
         result = AccumulateSceneFunctor_operator_call(arFunc, pskyCell);
     else
@@ -1390,14 +1390,14 @@ public:
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 TESObjectCELL* TES_GetSkyCell(const TES* apTES);   // TES::GetSkyCell
 
 // src: public PC_PDB_2019 0x140cf5760 TES::ForEachLoadedCell
 BSContainer::ForEachResult TES::TES_ForEachLoadedCell_BuildOverlayFunctor(const BuildOverlayFunctor& arFunc, TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result;
-    TESObjectCELL* pskyCell = tes_2->pInteriorCell;
+    TESObjectCELL* pskyCell = tes->pInteriorCell;
     if (pskyCell)
         result = BuildOverlayFunctor_operator_call(arFunc, pskyCell);
     else
@@ -1495,7 +1495,7 @@ void* BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1
 namespace ns_AccumulateSceneFunctor_ctor {
 struct AccumulateSceneFunctor { LocalMapRenderer* Renderer; bool bAccumulateLand; };   // the members used here
 
-extern uint64_t tes_2;
+extern uint64_t tes;
 layout::TESWorldSpace* TES_GetWorldSpace(uint64_t);
 
 uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arRenderer)
@@ -1505,9 +1505,9 @@ uint64_t * AccumulateSceneFunctor_ctor(AccumulateSceneFunctor* self,uint64_t arR
 
   self->Renderer = reinterpret_cast<LocalMapRenderer*>(arRenderer);
   self->bAccumulateLand = true;
-  worldSpace = TES_GetWorldSpace((uint64_t)(tes_2));
+  worldSpace = TES_GetWorldSpace((uint64_t)(tes));
   if (worldSpace != 0) {
-    worldSpace = TES_GetWorldSpace((uint64_t)(tes_2));
+    worldSpace = TES_GetWorldSpace((uint64_t)(tes));
     if ((worldSpace->cFlags & 0x40) != 0) {
       self->bAccumulateLand = false;
       return reinterpret_cast<uint64_t*>(self);

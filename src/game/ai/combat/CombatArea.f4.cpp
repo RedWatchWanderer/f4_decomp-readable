@@ -1067,7 +1067,7 @@ public:
 };
 } // namespace CombatMathUtilities
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
-extern unsigned BSUntypedPointerHandle_21_5_hNull, hPlayer_2;
+extern unsigned BSUntypedPointerHandle_21_5_hNull, hPlayer;
 extern float AITimer_fTimer;
 class CombatObjectBase : public NiRefObject {
 public:
@@ -1206,7 +1206,7 @@ CombatAreaHoldPosition::CombatAreaHoldPosition(CombatController *apCombatControl
     const long eligible = EligibleIndex(i, index);
     active = active > eligible ? active : eligible;
   }
-  ePriority = arHoldAreaArray[0].hRef.iBits == hPlayer_2 ? ::CombatArea::CRITICAL : ::CombatArea::HIGH;
+  ePriority = arHoldAreaArray[0].hRef.iBits == hPlayer ? ::CombatArea::CRITICAL : ::CombatArea::HIGH;
   SetActiveArea(static_cast<int>(active));
   {
     CombatDelegateBase delegate;

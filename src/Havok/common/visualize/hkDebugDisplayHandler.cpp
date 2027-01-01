@@ -502,7 +502,7 @@ public:
 typedef hkDebugDisplayHandler hkl_t0;
 typedef char hkl_size0[sizeof(hkl_t0) == 8 ? 1 : -1];
 
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 
 void hkDebugDisplayHandler::displayLocalSpacePose(int numTransforms, short const * parentIndices, hkQsTransformf const * localSpacePose, hkQsTransformf const & worldFromModel, unsigned int color, int id, int tag)
 {
@@ -510,7 +510,7 @@ void hkDebugDisplayHandler::displayLocalSpacePose(int numTransforms, short const
     for (int i = 0; i < numTransforms; i++)
     {
         int p = parentIndices[i];
-        const hkQsTransformf& parent = (p != -1) ? modelSpacePose[p] : hkQsTransformf_identityStorage_2;
+        const hkQsTransformf& parent = (p != -1) ? modelSpacePose[p] : hkQsTransformf_identityStorage;
         modelSpacePose[i].setMul(parent, localSpacePose[i]);
     }
     displayModelSpacePose(numTransforms, parentIndices, modelSpacePose, worldFromModel, color, id, tag);

@@ -1774,13 +1774,13 @@ void hkCachedHashMap_swap(hkCachedHashMap* self, hkCachedHashMap* other)
 
 // @f4 0x142aeb280  Havok/common/base/memory/tracker/default/hkDefaultMemoryTracker.cpp:16
 namespace ns_init_hkDefaultMemoryTrackerClass {
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkDefaultMemoryTrackerClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hkDefaultMemoryTrackerClass()
 {
-    hkClass_ctor(hkDefaultMemoryTrackerClass, "hkDefaultMemoryTracker", hkReferencedObjectClass_2, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hkDefaultMemoryTrackerClass, "hkDefaultMemoryTracker", hkReferencedObjectClass, 248, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkDefaultMemoryTrackerClass

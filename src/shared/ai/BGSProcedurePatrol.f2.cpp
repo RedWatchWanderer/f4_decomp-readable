@@ -651,7 +651,7 @@ class PlayerCharacter {
 public:
   bool IsSleepingorResting() throw();
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class BGSProcedureBase {
 public:
@@ -690,7 +690,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(BGSProcessContext &arContext,
 
   const bool flying = sppatrolDestination && sppatrolDestination->IsMarker() &&
                       sppatrolDestination->HasFormFlag(13);
-  if (!pPlayer_2->IsSleepingorResting() &&
+  if (!pPlayer->IsSleepingorResting() &&
       !BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse)) {
     MemoryContextScope scope(0x4a);
     float fradius = BSPathingRequest_fDefaultActorRadiusC;
@@ -874,7 +874,7 @@ protected:
   float TravelingToNextRefLow(BGSProcessContext &, bool, float) const throw();
 };
 class PlayerCharacter;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 class ActorPackage {
 public:
   char packageAndTarget[0x24];
@@ -948,7 +948,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(BGSProcessContext &arContext,
     return 0;
   }
   bool teleport = false;
-  if (PlayerCharacter_IsSleepingorResting(pPlayer_2))
+  if (PlayerCharacter_IsSleepingorResting(pPlayer))
     teleport = true;
   else if (Actor_DidPathingFail(ractor)) {
     StartTravelToRefLow(arContext, abRideHorse);

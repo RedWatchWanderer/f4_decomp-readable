@@ -91,14 +91,14 @@ void* hknpCharacterRigidBodyCinfo_operator_new(unsigned __int64 size, void* p)
 namespace ns_init_hknpCharacterRigidBodyCinfoClass {
 extern unsigned char hknpCharacterRigidBodyCinfoClass_Members[];
 extern unsigned char hknpCharacterRigidBodyCinfo_Default[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpCharacterRigidBodyCinfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hknpCharacterRigidBodyCinfoClass()
 {
-    hkClass_ctor(hknpCharacterRigidBodyCinfoClass, "hknpCharacterRigidBodyCinfo", hkReferencedObjectClass_2, 160, 0, 0, 0, 0, hknpCharacterRigidBodyCinfoClass_Members, 18, hknpCharacterRigidBodyCinfo_Default, 0, 0, 2);
+    hkClass_ctor(hknpCharacterRigidBodyCinfoClass, "hknpCharacterRigidBodyCinfo", hkReferencedObjectClass, 160, 0, 0, 0, 0, hknpCharacterRigidBodyCinfoClass_Members, 18, hknpCharacterRigidBodyCinfo_Default, 0, 0, 2);
 }
 }   // namespace ns_init_hknpCharacterRigidBodyCinfoClass
 

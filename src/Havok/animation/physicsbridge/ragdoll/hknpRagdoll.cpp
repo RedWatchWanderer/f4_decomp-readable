@@ -166,12 +166,12 @@ void hknpRagdoll_dtor(hknpRagdoll* apArg1)
 }   // namespace ns_hknpRagdoll_dtor
 
 // @f4 0x1418dc0c0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:116
-extern unsigned char hkQsTransformf_identityStorage_2[];
+extern unsigned char hkQsTransformf_identityStorage[];
 void hknpRagdoll_getPoseWorldSpace_2(void*, void*, void*, int);
 
 void hknpRagdoll_getPoseWorldSpace(void* apArg1, void* apArg2)
 {
-    hknpRagdoll_getPoseWorldSpace_2(apArg1, apArg2, hkQsTransformf_identityStorage_2, 0);
+    hknpRagdoll_getPoseWorldSpace_2(apArg1, apArg2, hkQsTransformf_identityStorage, 0);
 }
 
 // @f4 0x1418dc0e0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:123

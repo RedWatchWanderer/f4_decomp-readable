@@ -754,7 +754,7 @@ unsigned int HUDRadiationModel::GetTierForRads() const
 // @f4 0x140aab3d0  game/interface/hud/HUDRadiationModel.cpp:187
 namespace ns_HUDRadiationModel_lambda_30cf0868_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 extern bool PipboyManager_QPipboyActive(void* pointer);
 extern bool PowerArmor_QActorInPowerArmor(void* pointer);
@@ -763,7 +763,7 @@ bool HUDRadiationModel_lambda_30cf0868_operator_call()
 {
     if (PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager))
     {
-        if (!PowerArmor_QActorInPowerArmor(pPlayer_2))
+        if (!PowerArmor_QActorInPowerArmor(pPlayer))
         {
             return true;
         }
@@ -787,12 +787,12 @@ public:
 };
 
 extern CheckedSystem* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern BlockingSystem* pPlayer_2;
+extern BlockingSystem* pPlayer;
 
 // src: reasoned name. True when the first system is ready and the second does not block.
 bool HUDRadiationModel_lambda_30cf0868_helper_func_cdecl()
 {
-    return BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_QPipboyActive() && !pPlayer_2->PowerArmor_QActorInPowerArmor();
+    return BSTSingletonSDMBase_pinstanceS_PipboyManager->PipboyManager_QPipboyActive() && !pPlayer->PowerArmor_QActorInPowerArmor();
 }
 }   // namespace ns_HUDRadiationModel_lambda_30cf0868_helper_func_cdecl
 
@@ -830,7 +830,7 @@ struct Object4
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern void* pPlayer_2;
+extern void* pPlayer;
 unsigned char PowerArmor_QActorInPowerArmor(void*);
 unsigned char PipboyManager_QPipboyActive(void*, void*);
 
@@ -851,7 +851,7 @@ bool HUDRadiationModel_lambda_96e7210c_operator_call(Object* apArg1)
         {
             Object4* value4 = apArg1->suppressShowingEnvironmentalDamage;
             unsigned char value5;
-            if ((PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager, value3)) != 0 && PowerArmor_QActorInPowerArmor(pPlayer_2) == 0)
+            if ((PipboyManager_QPipboyActive(BSTSingletonSDMBase_pinstanceS_PipboyManager, value3)) != 0 && PowerArmor_QActorInPowerArmor(pPlayer) == 0)
             {
                 value5 = 1;
             }
@@ -3170,7 +3170,7 @@ struct PipboyManager { bool QPipboyActive() const; };
 class Actor;
 namespace PowerArmor { bool QActorInPowerArmor(const Actor& a); }
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 struct Cached {
     bool AlignedBuffer;
     bool hasValue;
@@ -3179,7 +3179,7 @@ bool& BSTCachedCalculation_lambda_30cf0868_operator_call(Cached* self)
 {
     if (!self->hasValue) {
         bool result;
-        if (BSTSingletonSDMBase_pinstanceS_PipboyManager->QPipboyActive() && !PowerArmor::QActorInPowerArmor(*pPlayer_2))
+        if (BSTSingletonSDMBase_pinstanceS_PipboyManager->QPipboyActive() && !PowerArmor::QActorInPowerArmor(*pPlayer))
             result = true;
         else
             result = false;

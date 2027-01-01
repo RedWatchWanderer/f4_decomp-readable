@@ -200,7 +200,7 @@ extern uint32_t StoredTabs[];
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern Camera* Main_spWorldRoot;
 extern void* BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry;
 extern float fPipboyScreenGlassDepth_uValue_str;
@@ -310,8 +310,8 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         float horizontal;
         float vertical;
         bool firstPerson = false;
-        if (!PowerArmor_QActorInPowerArmor(pPlayer_2)) {
-            root = pPlayer_2->Root(true);
+        if (!PowerArmor_QActorInPowerArmor(pPlayer)) {
+            root = pPlayer->Root(true);
             pCamera = Main_spWorldRoot->node;
             horizontal = fPipboyScreenGlassDepth_uValue_str;
             vertical = fPipboyScreenGlassRefractStrength_uValue_str;

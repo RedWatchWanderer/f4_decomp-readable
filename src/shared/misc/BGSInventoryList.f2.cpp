@@ -26,7 +26,7 @@ public:
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
-extern unsigned int hPlayer_2;
+extern unsigned int hPlayer;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 extern float real_bf800000;
 
@@ -75,7 +75,7 @@ protected:
 
     void ResetWeight()
     {
-        if (hOwner.uiHandle == hPlayer_2 && fCachedWeight != real_bf800000)
+        if (hOwner.uiHandle == hPlayer && fCachedWeight != real_bf800000)
             BGSInventoryList_fPreviousPlayerInventoryWeight = fCachedWeight;
         fCachedWeight = -1.0f;
     }
@@ -152,13 +152,13 @@ float LocalFn(const BGSInventoryList* self, InventoryWeightFunctor& arFunc) {
 }   // namespace ns_BGSInventoryList_GetWeight
 
 // @f4 0x1401ac9e0  shared/misc/BGSInventoryList.cpp:865
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern float real_bf800000;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 
 uint32_t BGSInventoryList_SetCachedWeightDirty(uint64_t self)
 {
-    const uint32_t value1 = hPlayer_2;
+    const uint32_t value1 = hPlayer;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x74);
     if (!(value61 != value1)) {
         const float value111 = *reinterpret_cast<const float*>(self + 0x70);

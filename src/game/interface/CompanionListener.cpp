@@ -88,7 +88,7 @@ extern uint64_t CompanionDisableMenuAllDO_SC_pForm;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern char CompanionListener_CompanionModeActiveS;
 extern uint32_t CompanionListener_CurrCompanion;
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint8_t *, uint8_t *);
 
 uint64_t GetAsActor_TESForm(uint8_t *);
@@ -129,8 +129,8 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     v4 = spcompanion[0];
     tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
     v3 = CompanionDisableMenuAllDO_SC_pForm;
-    v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
-    if ((((tESForm != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer_2))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
+    v9 = ((uint8_t *)(((PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
+    if ((((tESForm != (uint8_t *)0x0) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && (((v5 = ((PlayerCharacter *)(pPlayer))->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion)))) {
         v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
         v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,v3,v11);
         home_18 = true;
@@ -140,7 +140,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
 LAB:
     BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent((uint8_t *)(self + 0x18),&home_18);
     if (self[0x20] != (uint8_t)0x0) {
-        ecommandType = ((uint32_t)(((PlayerCharacter *)(pPlayer_2))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
+        ecommandType = ((uint32_t)(((PlayerCharacter *)(pPlayer))->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4))));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
     }

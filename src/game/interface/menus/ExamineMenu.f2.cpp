@@ -28,7 +28,7 @@ public:
 };
 
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 class ExamineMenu
 {
@@ -49,7 +49,7 @@ void ExamineMenu::RewardExperienceForBuildingConstructibleObject(const BGSConstr
         if (fxp >= afMax)
             fxp = afMax;
         xp = fxp;
-        pPlayer_2->RewardExperience(xp, false, 0, 0);
+        pPlayer->RewardExperience(xp, false, 0, 0);
     }
 }
 }   // namespace ns_ExamineMenu_RewardExperienceForBuildingConstructibleObject

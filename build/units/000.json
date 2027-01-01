@@ -191119,7 +191119,6 @@
 "?getVtablehknpCompositeShape@ns_init_hknpCompositeShapeTypeInfo@@YAPEAXXZ":"0x1417c2680",
 "?hasRootLevelContainer@ns_init_register_hasRootLevelContainer@@YAXXZ":"0x141749080",
 "?hkArrayUtil_reserveMore@ns_hkArray_pushBack_BShkbUtils@@YAXAEAVhkMemoryAllocator@1@PEAXH@Z":"0x1414d7200",
-"?hkBaseObjectClass_2@ns_init_hkReferencedObjectClass@@3PAEA":"0x145b07be0",
 "?hkBaseObject_vftable@ns_atexit_InternedNullRefCounted@@3DA":"0x142c4a7c0",
 "?hkBaseObject_vftable@ns_atexit_createInstance_s_instance@@3DA":"0x142c4a7c0",
 "?hkBaseObject_vftable@ns_atexit_g_errorDispatcher@@3DA":"0x142c4a7c0",
@@ -191163,8 +191162,6 @@
 "?hkRefCountedPropertiesEnums@ns_init_hkRefCountedPropertiesClass@@3PAEA":"0x142dc6568",
 "?hkRefCountedProperties_EntryClass_Members@ns_init_hkRefCountedPropertiesEntryClass@@3QBVhkClassMember@1@B":"0x142dc6590",
 "?hkRefCountedProperties_Members@ns_init_hkRefCountedPropertiesClass@@3PAEA":"0x142dc6520",
-"?hkReferencedObjectClass_2@ns_init_hkReferencedObjectClass@@3PAEA":"0x145b06e30",
-"?hkReferencedObjectClass_2@ns_init_hkbProjectDataClass@@3PAEA":"0x145b06e30",
 "?hkReferencedObjectTypeInfo@ns_init_hkReferencedObjectTypeInfo@@3PEBDEB":"0x145b06e80",
 "?hkReferencedObjectTypeInfo_m_cleanupLoadedObjectFunction@ns_init_hkReferencedObjectTypeInfo@@3PEAXEA":"0x145b06e98",
 "?hkReferencedObjectTypeInfo_m_finishLoadedObjectFunction@ns_init_hkReferencedObjectTypeInfo@@3PEAXEA":"0x145b06e90",
@@ -191227,9 +191224,8 @@
 "?nullHandle@ns_atexit_anonymous_namespace_GetHandleAndNameAtIndex_nullHandle@@3PEAXEA":"0x145b02f88",
 "?operator_eq_BSFixedString_char@BSFixedString@ns_IsInArray_BSFixedString_BSTArrayHeapAllocator_hkStringPtr@@QEBA_NPEBD@Z":"0x141b42020",
 "?operator_eq_BSFixedString_char@ns_IsInArray_hkStringPtr@@YA_NPEAPEAXPEAX@Z":"0x141b42020",
-"?pIOManager_2@@3PEAXEA":"0x145fff088",
-"?pIOManager_2@ns_BSSubBehaviorGraphSingletonData_Cancel@@3PEAXEA":"0x145fff088",
-"?pIOManager_2@ns_BSSubBehaviorGraphSingletonData_CancelSingletonDataTask@@3PEAXEA":"0x145fff088",
+"?pIOManager@@3PEAXEA":"0x145fff088",
+"?pIOManager@ns_BSSubBehaviorGraphSingletonData_Cancel@@3PEAXEA":"0x145fff088",
 "?registerASubgraphAndOffsetDBData@ns_atexit_registerASubgraphAndOffsetDBData@@3PEAXEA":"0x14382b060",
 "?registerAnimationSpeedInformationDBData@ns_atexit_registerAnimationSpeedInformationDBData@@3PEAXEA":"0x14382bad8",
 "?registerAnimationStanceDataSingletonDBData@ns_atexit_registerAnimationStanceDataSingletonDBData@@3PEAXEA":"0x14382c0c0",
@@ -191324,7 +191320,6 @@
 "_tls_index":"0x1467347b4",
 "hkArrayUtil_reserveMore":"0x1414d7200",
 "hkContainerHeapAllocator_s_alloc":"0x14382a4d0",
-"hkSingletonInitList_2":"0x145b06c80",
 "hkSingletonRegisterhkDefaultClassNameRegistry":"0x143830d28",
 "hkSingletonRegisterhkDefaultClassNameRegistry_m_next":"0x143830d38",
 "hkSingletonRegisterhkSerializeDeprecated":"0x143830c00",
@@ -191536,7 +191531,7 @@
 "__imp_TlsGetValue":"0x142c175d0",
 "__imp_memcpy_s":"0x142c18048",
 "_tls_index":"0x1467347b4",
-"pIOManager_2":"0x145fff088"
+"pIOManager":"0x145fff088"
 }
 },
 {
@@ -191676,17 +191671,17 @@
 "??0BSSubBehaviorGraphSingletonData@@QEAA@W4IO_TASK_PRIORITY@@AEBVBSFixedString@@AEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@EAEBUSubgraphIdentifier@@@Z":"0x141713200",
 "?AddTask@IOManager@@QEAA_NPEAVIOTask@@@Z":"0x141ca3220",
 "?AllocateDefaultAlignedBytes@@YAPEAX_K@Z":"0x1400030d0",
+"?BSTScatterTableBase_Rehash_SubgraphHandle@SubgraphScatterTable@@QEAAXXZ":"0x141716bb0",
+"?BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton@SubgraphMapKernel@@QEAA_NPEAUSubgraphMapEntry@@IAEBUSubgraphHandle@@AEBV?$NiPointer@VBSSubBehaviorGraphSingletonData@@@@AEAUNoOpPreviousValueFunctor@@@Z":"0x141712540",
 "?ConvertFromSubGraphIDToHandle@BSBehaviorGraphSwapUtils@@YA_NAEBUSubgraphIdentifier@@AEAUSubgraphHandle@@@Z":"0x1416fcde0",
 "?CreateID@BSSubBehaviorUtils@@YA_NPEBDAEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAUSubgraphIdentifier@@@Z":"0x1414afeb0",
-"?SubgraphIdentifier_ctor_BSSubGraphDataTypes@@YAXPEAUSubgraphIdentifier@@@Z":"0x1414a5bd0",
-"?BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphHandle_NiPointer_BSSubBehaviorGraphSingleton@SubgraphMapKernel@@QEAA_NPEAUSubgraphMapEntry@@IAEBUSubgraphHandle@@AEBV?$NiPointer@VBSSubBehaviorGraphSingletonData@@@@AEAUNoOpPreviousValueFunctor@@@Z":"0x141712540",
-"?BSTScatterTableBase_Rehash_SubgraphHandle@SubgraphScatterTable@@QEAAXXZ":"0x141716bb0",
 "?GenerateCRC@BSCRC32@@YAXAEAI_KI@Z":"0x141b10830",
 "?Lock@BSSpinLock@@QEAAXPEBD@Z":"0x1400244d0",
 "?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
 "?RequestAdditionalFiles@BSSubBehaviorGraphSingletonData@@QEAAXAEBV?$BSTObjectArena@VBSFixedString@@UBSTObjectArenaScrapAlloc@@$0CA@@@@Z":"0x141716fa0",
-"pIOManager_2":"0x145fff088",
-"_tls_index":"0x1467347b4"
+"?SubgraphIdentifier_ctor_BSSubGraphDataTypes@@YAXPEAUSubgraphIdentifier@@@Z":"0x1414a5bd0",
+"_tls_index":"0x1467347b4",
+"pIOManager":"0x145fff088"
 }
 },
 {
@@ -200459,7 +200454,7 @@
 "?NullID@ns_BSAudioManager_AddToCache@@3DB":"0x145b0d248",
 "?ShouldCache@ns_BSAudioManager_Precache_BSGameSound@@YA_NPEAUBSGameSound@1@I@Z":"0x141aeb330",
 "?ShouldCache@ns_BSAudioManager_Precache_BSGameSound@@YA_NPEAUNode@1@I@Z":"0x141aeb330",
-"?pIOManager_2@ns_BSAudioManager_Precache_BSGameSound@@3PEAUQueue@1@EA":"0x145fff088",
+"?pIOManager@ns_BSAudioManager_Precache_BSGameSound@@3PEAUQueue@1@EA":"0x145fff088",
 "?tPlatformInstanceS@ns_BSAudioManager_AddToCache@@3PEAVBSAudio@1@EA":"0x145b0d210",
 "?tPlatformInstanceS@ns_BSAudioManager_AddToCache@@3PEAVBSGameSoundFactory@1@EA":"0x145b0d210",
 "?tPlatformInstanceS@ns_BSAudioManager_ClearMaps@@3PEAVBSAudio@1@EA":"0x145b0d210",
@@ -200729,7 +200724,7 @@
 "__real@bf800000":"0x142c4b1f0",
 "_tls_index":"0x1467347b4",
 "pFreeSoundInfos":"0x145b0d200",
-"pIOManager_2":"0x145fff088",
+"pIOManager":"0x145fff088",
 "tPlatformInstanceS":"0x145b0d210"
 }
 },

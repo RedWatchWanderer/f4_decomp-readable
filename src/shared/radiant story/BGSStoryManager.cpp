@@ -235,7 +235,7 @@ public:
   void BuildDisplayStringForEvent(char *, unsigned, const BGSStoryEvent &);
 };
 extern BGSStoryEventManager &BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern bool bEnableStoryManagerLogging_uValue_str;
 extern unsigned iStoryManagerLoggingEvent_uValue_str;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -413,7 +413,7 @@ void BGSStoryManager::GetQuestsForEvent(const BGSStoryEvent *apEvent,
                                         bool &arbStillLooking,
                                         BSScrapArray<TESQuest *> &aOutArray) {
   arbTimedOut = false;
-  ConditionCheckParams paramdata(pPlayer_2, pPlayer_2, 0);
+  ConditionCheckParams paramdata(pPlayer, pPlayer, 0);
   paramdata.pScopeEvent = apEvent;
   if (apEvent && pRoot->QConditions()->IsTrue(paramdata)) {
     const unsigned eventIndex = apEvent->uiIndex;

@@ -5,7 +5,7 @@
 #include "types/hkbnpPhysicsInterface.h"
 
 // hkQsTransformf::getIdentity() storage.
-extern const hkQsTransformf hkQsTransformf_identityStorage_2;
+extern const hkQsTransformf hkQsTransformf_identityStorage;
 
 // hkbContext::getWorldUpWS() and hkbContext::getPhysicsInterface(): members of the shared data-only class.
 const hkVector4f& hkbContext_getWorldUpWS(const hkbContext* context);
@@ -223,7 +223,7 @@ void hkbnpCharacterController::applyVelocityModifiers(const hkbContext& context,
         muInput.m_surfaceNormal = m_groundInfo.m_surfaceNormal;
         muInput.m_currentVelocity = currentVelocity;
         if (context.m_character && context.m_character->m_ragdollDriver &&
-            !context.m_character->m_ragdollDriver->m_lastPoseLocal.isApproximatelyEqual(hkQsTransformf_identityStorage_2, 1.192092896e-07F))
+            !context.m_character->m_ragdollDriver->m_lastPoseLocal.isApproximatelyEqual(hkQsTransformf_identityStorage, 1.192092896e-07F))
         {
             muInput.m_surfaceVelocity.setZero();
         }

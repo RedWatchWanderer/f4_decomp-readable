@@ -286,7 +286,7 @@ extern void UIMessageQueue_AddMessage(UIMessageQueue *self, const BSFixedString 
 
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern unsigned SitWaitMenu_hFurnitureRef;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern BGSKeyword *CantWaitKeyword_DO_pForm;
 
@@ -307,7 +307,7 @@ void SitWaitMenu::OnEnterFurniture(ObjectRefHandle ahFurniture) {
                 TESForm *pBase = spFurnitureRef.m_pObject->pBaseObject;
                 if (pBase && pBase->cFormType == FURN_ID) {
                     TESFurniture *pFurniture = static_cast<TESFurniture *>(pBase);
-                    if (!pFurniture->IsWorkbench(0) && pFurniture->CanSitOn() && !pFurniture->CanSleepOn() && pPlayer_2->CanPassTime(spFurnitureRef.m_pObject, false, true)) {
+                    if (!pFurniture->IsWorkbench(0) && pFurniture->CanSitOn() && !pFurniture->CanSleepOn() && pPlayer->CanPassTime(spFurnitureRef.m_pObject, false, true)) {
                         BGSKeyword *pKeyword = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().pFurnitureKeyword;
                         BGSKeyword *pcantWaitKW = CantWaitKeyword_DO_pForm;
                         if (pFurniture->keywords.HasKeyword(pKeyword, 0) || pFurniture->keywords.HasKeyword(pcantWaitKW, 0))

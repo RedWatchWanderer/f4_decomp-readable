@@ -30,7 +30,7 @@ extern unsigned char UserEvents_QForward_ForwardStr[];
 extern unsigned char UserEvents_QForward_local_static_guard[];
 extern unsigned char UserEvents_QTogglePOV_TogglePOVStr[];
 extern unsigned char UserEvents_QTogglePOV_local_static_guard[];
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern unsigned char appTimer_fRealTimeDelta[];
 extern unsigned char NiPoint2_ZERO[];
 void DialogueCameraState_UpdatePlayerInput(__int64);
@@ -111,7 +111,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             v1053 = (float)((float)0);
             if (!(v1053 != (float)*(float*)((char*)(v1004) + 56))) {
                 if (!(v1053 > (float)*(float*)((char*)(v1004) + 60))) {
-                    v1054 = (__int64)((__int64)(pPlayer_2));
+                    v1054 = (__int64)((__int64)(pPlayer));
                     v1055 = false;
                     v1056 = false;
                     *(unsigned char*)bPlayerInputThisFrame = (unsigned char)((unsigned char)1);
@@ -170,7 +170,7 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             DialogueCameraState_UpdatePlayerInput((__int64)(v1213));
             return;
         }
-        v1217 = (__int64)((__int64)(pPlayer_2));
+        v1217 = (__int64)((__int64)(pPlayer));
         v1218 = false;
         v1219 = false;
         PlayerCharacter_StopDialogueCamera((void*)(v1217), (bool)(v1218), (bool)(v1219));
@@ -231,7 +231,7 @@ public:
 };
 
 extern PlayerControls* BSTSingletonSDMBase_pinstanceS_PlayerControls;     // PlayerControls::pinstanceS
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern bool bPlayerInputThisFrame;                // bPlayerInputThisFrame
 extern float fPlayerControlsTimer;               // fPlayerControlsTimer
 extern float fBlendOutRotationCurrentTime;               // fBlendOutRotationCurrentTime
@@ -267,7 +267,7 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
         if (fabsf(apEvent->fXValue) > fthreshhold || fabsf(apEvent->fYValue) > fthreshhold) {
             fPlayerControlsTimer += appTimer_fRealTimeDelta;
             if (fPlayerControlsTimer > fDialogueCameraPlayerControlsTimer_uValue_str) {
-                pPlayer_2->StopDialogueCamera(false, false);
+                pPlayer->StopDialogueCamera(false, false);
             }
         }
     } else if (apEvent->iIDCode == 12) {
@@ -279,7 +279,7 @@ void DialogueCameraState::HandleEvent(const ThumbstickEvent* apEvent)
             ClampValue(FreeRotation_y, -fthreshhold, fthreshhold);
             fPlayerControlsTimer += appTimer_fRealTimeDelta;
             if (fPlayerControlsTimer > fDialogueCameraPlayerControlsRightStickTimer_uValue_str) {
-                pPlayer_2->StopDialogueCamera(!bPlayerInputThisFrame, false);
+                pPlayer->StopDialogueCamera(!bPlayerInputThisFrame, false);
             }
         }
     }

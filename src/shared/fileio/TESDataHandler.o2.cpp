@@ -897,7 +897,7 @@ Sky* Sky_GetInstance()
 // @f4 0x140128dd0  shared/fileio/TESDataHandler.cpp:487
 namespace ns_InitJL_GetNVInfoMap {
 extern void* InitJL_spInitJL;
-extern void* tes_2;
+extern void* tes;
 
 void* TES_GetNavMeshInfoMap(void*);
 void InitJL_DoGetNVInfoMap();
@@ -905,7 +905,7 @@ void BSJobs_JobList_AddJob(void*, void (*)(), int, const char*);
 
 void InitJL_GetNVInfoMap()
 {
-    if (TES_GetNavMeshInfoMap(tes_2) != 0) {
+    if (TES_GetNavMeshInfoMap(tes) != 0) {
         BSJobs_JobList_AddJob(InitJL_spInitJL, InitJL_DoGetNVInfoMap, 0, "GetNVInfoMap");
     }
 }

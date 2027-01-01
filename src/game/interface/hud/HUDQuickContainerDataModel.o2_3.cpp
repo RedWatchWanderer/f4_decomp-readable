@@ -359,7 +359,7 @@ public:
 
 
 // a .data global with no name in the shared map: the player (src: PDB 1.10.155)
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 
 
 // the singleton's instance pointer, read at its use through its placeholder because the checker binds only
@@ -544,7 +544,7 @@ bool lambda_5a8bd09f4412894a134f6e6765b59dfb::operator()() const
             break;
         case CRAFTING:
             buttonEnabled = UIUtils::HasRequiredInventoryForCraftingMenu(&*spnextContainer.BSTCachedCalculation_lambda_170b21ea_operator_call()) &&
-                       !PowerArmor::QActorInPowerArmor(*pPlayer_2) && !cannotUseDueToCombat.BSTCachedCalculation_lambda_52a60ba7_operator_call();
+                       !PowerArmor::QActorInPowerArmor(*pPlayer) && !cannotUseDueToCombat.BSTCachedCalculation_lambda_52a60ba7_operator_call();
             break;
         case POWER_ARMOR:
         case TURRET:

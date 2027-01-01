@@ -390,9 +390,9 @@ protected:
 	}
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern BGSSaveLoadManager* pSaveLoadManager;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ShadowSceneNode* BSShaderManager_St;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -449,7 +449,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 {
 	bool bResult = true;
 
-	tes_2->SetMenuLoadThreadPrefs(true);
+	tes->SetMenuLoadThreadPrefs(true);
 	AutoMemContext memContext(MC_SAVE_GAME, true);
 	BGSSaveLoadHistory oldHistory;
 	char psaveFileName[260];
@@ -473,7 +473,7 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 	{
 		oldHistory.Clear(true);
 		pSaveLoadManager->StartLoadGame();
-		pIOManager_2->Pause();
+		pIOManager->Pause();
 		ReferencesMap.Clear();
 		iGlobalFlags |= 2;
 		SetLoadingSaveData(true);
@@ -719,6 +719,6 @@ bool BGSSaveLoadGame::LoadGame(BGSSaveLoadFile* apFile, bool abIgnoreMissingCont
 		BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData->Update(true);
 	}
 
-	tes_2->SetMenuLoadThreadPrefs(false);
+	tes->SetMenuLoadThreadPrefs(false);
 	return bResult;
 }

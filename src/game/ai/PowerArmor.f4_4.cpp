@@ -114,11 +114,11 @@ public:
 };
 
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PlayerCharacter : public Actor {
 public:
-    static PlayerCharacter* GetSingleton() { return pPlayer_2; }
+    static PlayerCharacter* GetSingleton() { return pPlayer; }
     void DisablePowerArmorInteriorSounds();
     bool IsPipboyLightOn() const;
     void TogglePipboyLight();

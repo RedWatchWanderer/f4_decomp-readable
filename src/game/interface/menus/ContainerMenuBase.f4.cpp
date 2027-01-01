@@ -1485,7 +1485,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 // The player.  src: reasoned
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // What happened to a list of inventory entries.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct InvInterfaceStateChangeEvent {
@@ -1601,7 +1601,7 @@ BSEventNotifyControl ContainerMenuBase::ProcessEvent(const InvInterfaceStateChan
 {
     bool bisPlayerInv = apSource == &PlayerInv;
     InventoryUserUIInterface* inventory = bisPlayerInv ? &PlayerInv : &ContainerInv;
-    BSPointerHandle<TESObjectREFR> owner = bisPlayerInv ? pPlayer_2->GetHandle() : hContainerRef;
+    BSPointerHandle<TESObjectREFR> owner = bisPlayerInv ? pPlayer->GetHandle() : hContainerRef;
     Scaleform::GFx::Value listArray;
     if (menuObj.GetMember(bisPlayerInv ? "playerListArray" : "containerListArray", &listArray) && listArray.IsArray()) {
         switch (arEvent.eType) {
@@ -1763,7 +1763,7 @@ public:
     BSPointerHandle<TESObjectREFR> GetHandle();
 };
 // The player.  src: reasoned
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // The game's inventory lists.  src: PC_PDB_2019 (namespace name)
 namespace InventoryInterface {
@@ -1881,7 +1881,7 @@ void ContainerMenuBase::InspectItem()
         const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry->hInvHandle.uiID);
         if (pitem) {
             SetMenuSuppressed(true);
-            ExamineMenu::ShowInspectMenu(GetPlayerOwnsItem(*pitem) ? pPlayer_2->GetHandle() : hContainerRef,
+            ExamineMenu::ShowInspectMenu(GetPlayerOwnsItem(*pitem) ? pPlayer->GetHandle() : hContainerRef,
                 entry->hInvHandle, entry->GetFirstStack(), true, false, true);
         }
     }
@@ -1963,7 +1963,7 @@ class BSPointerHandle : public Handle {
 };
 
 // The player's handle.  src: reasoned
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 
 // The weight of a form.  src: PC_PDB_2019 (class name)
 class TESWeightForm {
@@ -2077,7 +2077,7 @@ void ContainerMenuBase::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInvento
     if (apItem) {
         InventoryUserUIUtils::PopulateMenuObj(ahInventoryRef, arEntry, arMenuObj);
         InventoryUserUIUtils::PopulateItemCardInfo(arEntry, arMenuObj);
-        bool inContainer = ahInventoryRef != hPlayer_2;
+        bool inContainer = ahInventoryRef != hPlayer;
         unsigned int stack = arEntry.GetFirstStack();
         float weight = inContainer ? DisableHeavyFunc.containerWeight : DisableHeavyFunc.playerWeight;
         float capacity = inContainer ? DisableHeavyFunc.containerCapacity : DisableHeavyFunc.playerCapacity;
@@ -2085,7 +2085,7 @@ void ContainerMenuBase::PopulateMenuObj(BSPointerHandle<TESObjectREFR> ahInvento
         float itemWeight = TESWeightForm::GetFormWeight(object, apItem->GetInstanceData(stack));
         bool tooHeavy = itemWeight > 0.0f && itemWeight + weight > capacity;
         arMenuObj.SetMember("enabled", Scaleform::GFx::Value(!tooHeavy));
-        arMenuObj.SetMember("inContainer", Scaleform::GFx::Value(ahInventoryRef != hPlayer_2));
+        arMenuObj.SetMember("inContainer", Scaleform::GFx::Value(ahInventoryRef != hPlayer));
     }
 }
 }   // namespace ns_ContainerMenuBase_PopulateMenuObj
@@ -2344,7 +2344,7 @@ public:
     void GetInventoryEncumbrance(float& current, float& max);
 };
 // The player.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // A counted pointer to a scene object.  src: PC_PDB_2019 (class name)
 template <class T>
@@ -2408,8 +2408,8 @@ void ContainerMenuBase::UpdateEncumbranceAndCaps(bool abInContainer, int aCapsDi
     float fmaxenc = 0.0f;
     unsigned int caps = 0;
     if (!abInContainer) {
-        pPlayer_2->GetInventoryEncumbrance(fcurrenc, fmaxenc);
-        caps = pPlayer_2->GetGoldAmount();
+        pPlayer->GetInventoryEncumbrance(fcurrenc, fmaxenc);
+        caps = pPlayer->GetGoldAmount();
     } else {
         NiPointer<TESObjectREFR> spcontainer;
         {
@@ -3078,7 +3078,7 @@ struct Actor {
                          float weight, void* extra) = 0;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInventoryItem* apItem1, uint32_t auiStackID1,
                       BGSInventoryItem* apItem2, uint32_t auiStackID2)
@@ -3101,14 +3101,14 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
 
         if (apItem1->pObject && BGSInventoryItem_GetStackAt(apItem1, auiStackID1))
             {
-                Actor* h = pPlayer_2;
+                Actor* h = pPlayer;
                 TESForm0600* f1 = apItem1->pObject;
                 fweight1 = h->AdjustItemWeight(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), fweight1, 0);
             }
 
         if (apItem1->pObject && BGSInventoryItem_GetStackAt(apItem1, auiStackID2))
             {
-                Actor* h = pPlayer_2;
+                Actor* h = pPlayer;
                 TESForm0600* f2 = apItem2->pObject;
                 fweight2 = h->AdjustItemWeight(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), fweight2, 0);
             }

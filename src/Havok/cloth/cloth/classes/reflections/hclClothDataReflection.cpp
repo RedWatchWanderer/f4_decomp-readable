@@ -539,14 +539,14 @@ void hkArray_clearAndDeallocate_hclTransformSetDefinition(hkArray_hclTransformSe
 namespace ns_init_hclClothDataClass {
 extern unsigned char hclClothDataEnums[];
 extern unsigned char hclClothDataClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hclClothDataClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hclClothDataClass()
 {
-    hkClass_ctor(hclClothDataClass, "hclClothData", hkReferencedObjectClass_2, 128, 0, 0, hclClothDataEnums, 1, hclClothDataClass_Members, 8, 0, 0, 0, 1);
+    hkClass_ctor(hclClothDataClass, "hclClothData", hkReferencedObjectClass, 128, 0, 0, hclClothDataEnums, 1, hclClothDataClass_Members, 8, 0, 0, 0, 1);
 }
 }   // namespace ns_init_hclClothDataClass
 

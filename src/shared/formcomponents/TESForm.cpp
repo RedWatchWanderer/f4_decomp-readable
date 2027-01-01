@@ -6742,13 +6742,13 @@ void BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVSto
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1401581b0  shared/formcomponents/TESForm.cpp:1995
-extern void *pIOManager_2;
+extern void *pIOManager;
 void IOManager_AddPostProcessTask(void *manager, void *task);
 
 // Forwards the load task to the task manager's queue routine.
 void BSVMLoadTask_Finish(void *task)
 {
-    IOManager_AddPostProcessTask(pIOManager_2, task);
+    IOManager_AddPostProcessTask(pIOManager, task);
 }
 
 // @f4 0x1401581c0  shared/fileio/TESDataHandler.h:545

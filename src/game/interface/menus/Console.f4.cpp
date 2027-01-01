@@ -951,7 +951,7 @@ struct REFR_LOCK;
 extern const float RAD_TO_DEG_Console;
 extern SettingT<INISettingCollection> iDebugTextTopBottomOffset;
 extern BSSpinLock ExtraPromotedRef_Lock;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern int ilastLoc;
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;
 extern bool DebugText_bFullHelp;
@@ -1164,7 +1164,7 @@ void Console::DisplayRef(NiPointer<TESObjectREFR>& aspREFR)
                 DebugText::Instance(true)->Print(xMessage.c_str(), x, static_cast<float>(y), 2, -1, -1.0f, 0, 0);
                 y += lineHeight;
                 if (owner->cFormType == FactionForm) {
-                    PlayerCharacter* player = pPlayer_2;
+                    PlayerCharacter* player = pPlayer;
                     const int value = TESObjectREFR_GetValue(aspREFR.m_pObject);
                     if (PlayerCharacter_IsFriendAnOwner(player, owner, value)) {
                         const unsigned int factionID = owner->iFormID;
@@ -1954,7 +1954,7 @@ extern VMBridge* Console_pVMBridge;
 extern const char* sConsoleINIFile_uValue_str;
 extern const char* pIgnoreCommandArray[3];
 extern BSTArray<ConsoleMacro, BSTArrayHeapAllocator> ConsoleMacroArray;
-extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray_2;
+extern BSTArray<ConsoleHotkey, BSTArrayHeapAllocator> ConsoleHotkeyArray;
 
 extern unsigned int ArrayPartitionRecursive_lambda_d8c81905(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
 extern void ArrayQuickSortRecursive_lambda_d8c81905(BSTArray<ConsoleMacro, BSTArrayHeapAllocator>&, const void*, unsigned int, unsigned int);
@@ -2027,7 +2027,7 @@ namespace
 
     inline unsigned int FindHotkey(const char* apName)
     {
-        return Find(ConsoleHotkeyArray_2, apName, 0, HotkeyNameMatches());
+        return Find(ConsoleHotkeyArray, apName, 0, HotkeyNameMatches());
     }
 
     // @f4-second-body 0x14125d710
@@ -2135,15 +2135,15 @@ namespace
                         if (hotKey.buttonID != -1)
                         {
                             const char* apOld = "";
-                            if (iIndex != -1 && ConsoleHotkeyArray_2[iIndex].command)
-                                apOld = ConsoleHotkeyArray_2[iIndex].command;
+                            if (iIndex != -1 && ConsoleHotkeyArray[iIndex].command)
+                                apOld = ConsoleHotkeyArray[iIndex].command;
 
                             BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine(iIndex == -1 ? "Hotkey '%s' for '%s' added" : "Hotkey '%s' for '%s' added to replace '%s'", photkey, apInput, apOld);
 
                             if (iIndex == -1)
-                                iIndex = ConsoleHotkeyArray_2.Add();
+                                iIndex = ConsoleHotkeyArray.Add();
 
-                            ConsoleHotkeyArray_2[iIndex] = hotKey;
+                            ConsoleHotkeyArray[iIndex] = hotKey;
                         }
                         else
                         {
@@ -2152,22 +2152,22 @@ namespace
                     }
                     else if (iIndex != -1)
                     {
-                        ConsoleHotkeyArray_2.Remove(iIndex, 1);
+                        ConsoleHotkeyArray.Remove(iIndex, 1);
                         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("Hotkey '%s' removed", photkey);
                     }
 
-                    QuickSort(ConsoleHotkeyArray_2, lambda_56de112c0f2b8899963f6631f29c7f23());
+                    QuickSort(ConsoleHotkeyArray, lambda_56de112c0f2b8899963f6631f29c7f23());
                     WriteConsoleFile(sConsoleINIFile_uValue_str);
                 }
                 else
                 {
-                    for (unsigned int i = 0; i < ConsoleHotkeyArray_2.size; ++i)
+                    for (unsigned int i = 0; i < ConsoleHotkeyArray.size; ++i)
                     {
                         BSTSingletonSDMBase_pinstanceS_ConsoleLog->PrintLine("%s%s = %s%s",
-                            ConsoleHotkeyArray_2[i].QDefault() ? "* " : "",
-                            ConsoleHotkeyArray_2[i].QName(),
-                            ConsoleHotkeyArray_2[i].QCommand(),
-                            ConsoleHotkeyArray_2[i].QDefault() ? " *" : "");
+                            ConsoleHotkeyArray[i].QDefault() ? "* " : "",
+                            ConsoleHotkeyArray[i].QName(),
+                            ConsoleHotkeyArray[i].QCommand(),
+                            ConsoleHotkeyArray[i].QDefault() ? " *" : "");
                     }
                 }
             }

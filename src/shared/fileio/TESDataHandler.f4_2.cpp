@@ -385,7 +385,7 @@ extern NamedFormMap *TESForm_pAllFormsByEditorID;
 void BSReadWriteLock_LockForWrite(void *);
 void BSReadWriteLock_UnlockWrite(void *);
 void TESForm_AllFormsByEditorID_SetAt(NamedFormMap *, const char *, TESForm *);
-extern void *pPlayer_2;
+extern void *pPlayer;
 void PlayerCharacter_CreateJunkContainer(void *);
 void *Sky_GetInstance();
 void Sky_SetCurrentClimate(void *, unsigned, bool);
@@ -928,7 +928,7 @@ void InitializeDefaultForms(DataHandler *handler) {
             reinterpret_cast<FormWithModel<0x90> *>(pDefLootBag)->model.Set("Clutter\\Sack01.NIF");
         pDefLootBag->Initialize();
         TESDataHandler_AddFormToDataHandler(handler, pDefLootBag);
-        PlayerCharacter_CreateJunkContainer(pPlayer_2);
+        PlayerCharacter_CreateJunkContainer(pPlayer);
     }
     pDefaultUnarmedWeapon = TESForm_GetFormByNumericID(0x1f4);
     if (!pDefaultUnarmedWeapon) {

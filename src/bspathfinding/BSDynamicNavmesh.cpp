@@ -779,7 +779,7 @@ extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTScatterTableKernel_deadbeef_ushort_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
-extern unsigned char tes_2[];
+extern unsigned char tes[];
 TESObjectCELL* TES_GetSkyCell(__int64);
 GridCell* GridCellArray_Get(__int64, int, int);
 __int64 NavMesh_GetParentCell(__int64);
@@ -896,7 +896,7 @@ void PartitionNavmeshInCells(layout::BSTSmartPointer_NavMesh* arspNavmesh, BSScr
             }
             v1063 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
             threadScrapHeap = (__int64)MemoryManager_GetThreadScrapHeap((__int64)(v1063));
-            v1077 = (__int64)((__int64)(*(__int64*)tes_2));
+            v1077 = (__int64)((__int64)(*(__int64*)tes));
             new ((HeapPair*)((char*)&lframe + 80)) HeapPair((void*)threadScrapHeap);
             v1078 = (__int64)(*(__int64*)((char*)(v1077) + 88));
             v1079 = (__int64)((__int64)&pparentCell);

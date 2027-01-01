@@ -7547,7 +7547,7 @@ public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace CombatNavmeshUtilities {
     struct CheckNavmeshLineOfSightFilter {};
@@ -7576,7 +7576,7 @@ namespace CombatNavmeshUtilities {
         bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavMesh;
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
-            float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
+            float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
             if (fZ >= fWater)
                 fZ = fWater;
@@ -7663,7 +7663,7 @@ public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace CombatNavmeshUtilities {
     struct CheckPathingLineOfSightFilter {};
@@ -7692,7 +7692,7 @@ namespace CombatNavmeshUtilities {
         bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavMesh;
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
-            float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
+            float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
             if (fZ >= fWater)
                 fZ = fWater;
@@ -7821,7 +7821,7 @@ public:
     float GetWaterHeight(const NiPoint3& arPos);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 namespace CombatNavmeshUtilities {
     class CheckStraightPathLineOfSightFilter {};
@@ -7850,7 +7850,7 @@ namespace CombatNavmeshUtilities {
         bool bresult = BSNavmeshRaycast(startEdgeLocation, arEndLocation).Cast(findMatchingEdgeFunctor, arFilter, arIntersectionEdgeLocation);
         BSNavmesh* pNavmesh = arIntersectionEdgeLocation.pNavMesh;
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
-            float fWater = tes_2->GetWaterHeight(arIntersectionEdgeLocation.Location);
+            float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
             if (fZ >= fWater)
                 fZ = fWater;

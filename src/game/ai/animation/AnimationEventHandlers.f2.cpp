@@ -63,7 +63,7 @@ extern GlobalA* BSTSingletonSDMBase_pinstanceS_VATS;
 extern uint8_t appTimer[];
 extern GlobalB* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
 void BSTimer_SetGlobalTimeMultiplier(void*, float, uint32_t);
@@ -95,7 +95,7 @@ bool BowZoomStartHandler::executeHandler(Actor& arActor, const BSFixedString& ar
             Actor_HeavyBreath(&arActor, DST_MISC_BREATH_ENTER_BOW_ZOOM_SOUND, 0);
             if (&arActor == TESObjectREFR_pPlayerRefr)
             {
-                PlayerCharacter_AddPlayerAction(pPlayer_2, PLAYER_ACTION_IRON_SIGHTS, 0);
+                PlayerCharacter_AddPlayerAction(pPlayer, PLAYER_ACTION_IRON_SIGHTS, 0);
             }
         }
         TBO_InstanceData* ref = inst.mRef;
@@ -136,7 +136,7 @@ struct BowZoomCamera {
 class PlayerCharacter;
 extern BowZoomState* BSTSingletonSDMBase_pinstanceS_VATS;      // the zoom state
 extern BowZoomCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;     // the player camera (modding community: PlayerCamera singleton)
-extern PlayerCharacter* pPlayer_2;   // the player character (modding community: PlayerCharacter singleton)
+extern PlayerCharacter* pPlayer;   // the player character (modding community: PlayerCharacter singleton)
 extern uint8_t appTimer;            // the object the zoom value is set on
 void BSTimer_SetGlobalTimeMultiplier(void* object, float value, uint32_t flags);         // sets the zoom value
 void Actor_HeavyBreath(Actor* actor, uint32_t value, uint32_t flags);      // an actor update (0x6B)
@@ -155,7 +155,7 @@ bool ExecuteHandler(BowZoomStopHandler* handler, Actor& arActor, const BSFixedSt
         Actor_HeavyBreath(&arActor, DST_MISC_BREATH_EXIT_BOW_ZOOM_SOUND, 0);
     }
     BSTSingletonSDMBase_pinstanceS_PlayerCamera->unk1A5 = false;
-    PlayerCharacter_RemovePlayerAction(pPlayer_2, PLAYER_ACTION_IRON_SIGHTS, 0);
+    PlayerCharacter_RemovePlayerAction(pPlayer, PLAYER_ACTION_IRON_SIGHTS, 0);
     return true;
 }
 }   // namespace ns_BowZoomStopHandler_executeHandler

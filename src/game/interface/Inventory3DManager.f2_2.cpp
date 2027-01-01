@@ -74,7 +74,7 @@ public:
     void KillInterfaceTempEffects();
 };
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern bool IOManager_TryCancelTask(IOManager*, IOTask*, void*);
 namespace nsInventory3DManager { void CalcWorldBound(NiAVObject*, NiBound&); }
 
@@ -102,7 +102,7 @@ protected:
 void Inventory3DManager::UnloadInventoryItem()
 {
     if (spLoadTask) {
-        IOManager_TryCancelTask(pIOManager_2, spLoadTask, 0);
+        IOManager_TryCancelTask(pIOManager, spLoadTask, 0);
         IOTask* task = spLoadTask;
         if (task) {
             spLoadTask = 0;

@@ -84,7 +84,7 @@ struct Cursor {
 };
 class PlayerCharacter : public Actor {};
 extern NiAVObject *UIUtils_pScreenTarget;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSSceneGraph *Main_spWorldRoot;
 extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern Cursor *BSTSingletonSDMBase_pinstanceS_MenuCursor;
@@ -127,7 +127,7 @@ bool PickScreen(NiCamera *pCamera, bool pickFirstPersonSceneGraph,
                             cursorDir, static_cast<float>(BSGraphics_gState_uiScreenWidth),
                             static_cast<float>(BSGraphics_gState_uiScreenHeight));
   if (pickFirstPersonSceneGraph) {
-    cameraPoint -= pPlayer_2->data.Location;
+    cameraPoint -= pPlayer->data.Location;
   }
   {
     NiPick ktemppick(0, 8);

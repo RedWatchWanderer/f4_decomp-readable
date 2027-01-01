@@ -160,7 +160,7 @@ public:
   char actorState[0x60];
   BSTEventSource<ActorValueEvents::ActorValueChangedEvent> valueChanged;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern ActorValueInfo *PipboySpecialData_SpecialStatTypesSC[7];
 extern BSFixedString PipboySpecialData_SpecialNameKeySC, PipboySpecialData_SpecialValueKeySC, PipboySpecialData_SpecialModifierKeySC, PipboySpecialData_SpecialDescriptionKeySC;
 class PipboySpecialData
@@ -175,7 +175,7 @@ private:
 };
 // src: PC_PDB_2019 0x140c3f8e0
 void PipboySpecialData::Populate(bool) {
-  pPlayer_2->valueChanged.RegisterSink(this);
+  pPlayer->valueChanged.RegisterSink(this);
   for (unsigned i = 0; i < 7; ++i) {
     ActorValueInfo *valueInfo = PipboySpecialData_SpecialStatTypesSC[i];
     PipboyArray &values = rSpecialsArray;

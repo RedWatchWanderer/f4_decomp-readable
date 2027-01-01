@@ -878,7 +878,7 @@ struct NiAVObject {
 };
 
 extern NiAVObject* Main_spWeatherRoot;
-extern NiAVObject* pPlayer_2;
+extern NiAVObject* pPlayer;
 
 struct BSPointerHandle {
     uint32_t handle;
@@ -913,7 +913,7 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
 {
     OwnedController* base = this;
     NiAVObject* ref = Main_spWeatherRoot;
-    NiAVObject* attachRoot = pPlayer_2;
+    NiAVObject* attachRoot = pPlayer;
     uint8_t inherit = abInheritRotation;
 
     base->vtable = &OwnedController_vftable;
@@ -2418,12 +2418,12 @@ ReferenceEffectController::~ReferenceEffectController()
 // @f4 0x140c7e240  game/magic/ReferenceEffectControllers.cpp:844
 namespace ns_SkyEffectController_GetTargetReference {
 // A global singleton pointer.
-extern void* pPlayer_2;
+extern void* pPlayer;
 
-// Returns the singleton stored at pPlayer_2.
+// Returns the singleton stored at pPlayer.
 void* SkyEffectController_GetTargetReference()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 }   // namespace ns_SkyEffectController_GetTargetReference
 

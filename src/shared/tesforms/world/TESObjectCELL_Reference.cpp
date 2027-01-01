@@ -3553,7 +3553,7 @@ struct BSTTuple {
 };
 struct BSPointerHandleSmartPointer { TESObjectREFR* m_pObject; };
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSTTuple* block, BSPointerHandleSmartPointer* result);
 extern "C" Secondary* TESForm_GetFormByNumericID(uint32_t code);
@@ -3576,7 +3576,7 @@ int TESObjectCELL_Reference_lambda_929c5b2e_operator_call(void* unused, BSTTuple
     BSPointerHandleSmartPointer target = spref;
     if (target.m_pObject != 0)
     {
-        if (TES_IsCellLoaded(tes_2, valid, 0))
+        if (TES_IsCellLoaded(tes, valid, 0))
         {
             if (((void* (*)(TESObjectREFR*))target.m_pObject->vtable[140])(target.m_pObject) != 0)
             {

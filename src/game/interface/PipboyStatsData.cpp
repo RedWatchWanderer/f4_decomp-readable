@@ -275,7 +275,7 @@ inline void* PipboyStatsSink(void* data, size_t offset) throw()
 }
 
 extern uint8_t* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;            // an event source (its dispatcher at +0x10)
-extern PlayerCharacter* pPlayer_2;    // the player character (modding community: PlayerCharacter singleton)
+extern PlayerCharacter* pPlayer;    // the player character (modding community: PlayerCharacter singleton)
 void BSTEventSource_ConditionBoyEvent_UnregisterSink(void* dispatcher, void* sink);           // removes the sink
 void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink(void* dispatcher, void* sink);           // removes the sink from the player's +0x60 dispatcher
 void TESObjectREFR_UnregisterInventoryEventSink(PlayerCharacter* player, void* sink);    // removes the sink from the player
@@ -291,9 +291,9 @@ void PipboyStatsData_DoClearSink(PipboyStatsData* data)
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
         BSTEventSource_ConditionBoyEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent + 0x10, sinkB0);
     }
-    if (pPlayer_2) {
-        BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink(reinterpret_cast<char*>(pPlayer_2) + 0x60, PipboyStatsSink(data, 0x98));
-        TESObjectREFR_UnregisterInventoryEventSink(pPlayer_2, PipboyStatsSink(data, 0xa0));
+    if (pPlayer) {
+        BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink(reinterpret_cast<char*>(pPlayer) + 0x60, PipboyStatsSink(data, 0x98));
+        TESObjectREFR_UnregisterInventoryEventSink(pPlayer, PipboyStatsSink(data, 0xa0));
     }
     PlayerActiveEffectChanged_UnregisterSink(PipboyStatsSink(data, 0xa8));
     ActorItemEquipped_UnregisterSink(PipboyStatsSink(data, 0xb8));
@@ -362,10 +362,10 @@ struct StatsData {
 
 struct Player;
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern TESBoundObject* StimpakObject_pForm;
 extern TESBoundObject* RadAwayObject_pForm;
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern uint8_t PipboyStatsData_StimpakCountKeySC;
 extern uint8_t PipboyStatsData_RadawayCountKeySC;
 
@@ -384,14 +384,14 @@ static inline void SetStat(PipboyStatsData* sink, void* key, uint32_t amount)
 
 int PipboyStatsData_ProcessEvent_BGSInventoryListEvent(PipboyStatsData* sink, Event* arEvent)
 {
-    if (arEvent->hOwner == hPlayer_2 && arEvent->ChangeType != 4 && arEvent->pObjAffected) {
+    if (arEvent->hOwner == hPlayer && arEvent->ChangeType != 4 && arEvent->pObjAffected) {
         StatsData* data = (StatsData*)((uint8_t*)sink - offsetof(StatsData, sink));
         data->Lock();
         uint32_t formId = arEvent->pObjAffected->iFormID;
         if (formId == StimpakObject_pForm->iFormID)
-            SetStat(sink, &PipboyStatsData_StimpakCountKeySC, TESObjectREFR_GetInventoryObjectCount(pPlayer_2, StimpakObject_pForm));
+            SetStat(sink, &PipboyStatsData_StimpakCountKeySC, TESObjectREFR_GetInventoryObjectCount(pPlayer, StimpakObject_pForm));
         else if (formId == RadAwayObject_pForm->iFormID)
-            SetStat(sink, &PipboyStatsData_RadawayCountKeySC, TESObjectREFR_GetInventoryObjectCount(pPlayer_2, RadAwayObject_pForm));
+            SetStat(sink, &PipboyStatsData_RadawayCountKeySC, TESObjectREFR_GetInventoryObjectCount(pPlayer, RadAwayObject_pForm));
         data->Unlock();
     }
     return Continue;
@@ -691,7 +691,7 @@ extern unsigned char StimpakObject_pForm[];
 extern unsigned char RadAwayObject_pForm[];
 extern unsigned char PipboyStatsData_StimpakCountKeySC[];
 extern unsigned char PipboyStatsData_RadawayCountKeySC[];
-extern unsigned char pPlayer_2[];
+extern unsigned char pPlayer[];
 __int64 TESObjectREFR_GetInventoryObjectCount(__int64, __int64);
 void PipboyDataGroup_LockDataGroup(__int64);
 void PipboyDataGroup_UnlockDataGroup(__int64);
@@ -722,7 +722,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     __int64 v1088;
     unsigned int v1104;
     unsigned int v1106;
-    v1004 = (__int64)((__int64)(*(__int64*)pPlayer_2));
+    v1004 = (__int64)((__int64)(*(__int64*)pPlayer));
     v1005 = (__int64)((__int64)(self));
     if ((__int64)arEvent->pEquipper == v1004) {
         v1006 = arEvent->pItem;
@@ -756,7 +756,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             }
             v1015 = (__int64)((__int64)(self) + (__int64)(-184));
             PipboyDataGroup_LockDataGroup((__int64)(v1015));
-            v1029 = (__int64)((__int64)(*(__int64*)pPlayer_2));
+            v1029 = (__int64)((__int64)(*(__int64*)pPlayer));
             if (isStimpak != (unsigned char)0) {
                 v1030 = (__int64)((__int64)(*(__int64*)StimpakObject_pForm));
                 inventoryObjectCount = (__int64)TESObjectREFR_GetInventoryObjectCount((__int64)(v1029), (__int64)(v1030));
@@ -910,9 +910,9 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryItemEvent::Event& arEvent, BSTEventSource<BGSInventoryItemEvent::Event>* apEventSource);
 };
 
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern TESBoundObject* StimpakObject_pForm;
 extern TESBoundObject* RadAwayObject_pForm;
 extern uint64_t PipboyStatsData_StimpakCountKeySC;
@@ -923,12 +923,12 @@ PipboyPrimitiveValue<unsigned int>* PipboyObject_GetMember_PipboyPrimitiveValue_
 // src: PC_PDB_2019 0x140c410b0
 BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::Event& arEvent, BSTEventSource<BGSInventoryItemEvent::Event>*)
 {
-    if (arEvent.hOwner == hPlayer_2) {
+    if (arEvent.hOwner == hPlayer) {
         const BGSInventoryItem* item = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(arEvent.hItem);
         if (item) {
             uint32_t formID = item->pObject->iFormID;
             if (formID == StimpakObject_pForm->iFormID) {
-                unsigned int count = pPlayer_2->GetInventoryObjectCount(StimpakObject_pForm);
+                unsigned int count = pPlayer->GetInventoryObjectCount(StimpakObject_pForm);
                 CRITICAL_SECTION* lock = &dataLock;
                 EnterCriticalSection(lock);
                 PipboyPrimitiveValue<unsigned int>* member = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(pPlayerStatsObject, PipboyStatsData_StimpakCountKeySC);
@@ -940,7 +940,7 @@ BSEventNotifyControl PipboyStatsData::ProcessEvent(const BGSInventoryItemEvent::
                     LeaveCriticalSection(lock);
                 }
             } else if (formID == RadAwayObject_pForm->iFormID) {
-                unsigned int count = pPlayer_2->GetInventoryObjectCount(RadAwayObject_pForm);
+                unsigned int count = pPlayer->GetInventoryObjectCount(RadAwayObject_pForm);
                 CRITICAL_SECTION* lock = &dataLock;
                 EnterCriticalSection(lock);
                 PipboyPrimitiveValue<unsigned int>* member = PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(pPlayerStatsObject, PipboyStatsData_RadawayCountKeySC);
@@ -1067,7 +1067,7 @@ struct LocalPlayer;
 
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
-extern LocalPlayer* pPlayer_2;
+extern LocalPlayer* pPlayer;
 extern uint8_t PipboyStatsData_ActiveEffectsKeySC;
 
 void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
@@ -1089,7 +1089,7 @@ void PipboyStatsData::PopulateActiveEffects()
     PipboyObject_AddMember(owner, &PipboyStatsData_ActiveEffectsKeySC, object);
     pActiveEffectsArray = object;
     PipboyStatsData* populateEffectsFunc = this;
-    PipboyChild* child = ((Player*)pPlayer_2)->holder.GetActiveEffectList();
+    PipboyChild* child = ((Player*)pPlayer)->holder.GetActiveEffectList();
     if (child) {
         ++child->holdCount;
         BSTArray_ForEach_PipboyStatsData(child, &populateEffectsFunc);

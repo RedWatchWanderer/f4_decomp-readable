@@ -622,7 +622,7 @@ public:
 
     void GetInventoryEncumbrance(float& arfCurrent, float& arfMax);
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 extern BSFixedString PipboyPlayerInfoData_InventoryEncumbranceKeySC;     // "CurrWeight"
 extern BSFixedString PipboyPlayerInfoData_MaxInventoryEncumbranceKeySC;     // "MaxWeight"
@@ -649,11 +649,11 @@ void PipboyPlayerInfoData::UpdateCarryWeightData()
 {
     {
         BGSObjectInstance kInstance(0, 0);
-        pPlayer_2->UpdateEquippedWeight(kInstance);
+        pPlayer->UpdateEquippedWeight(kInstance);
     }
     float fcurrenc;
     float fmaxenc;
-    pPlayer_2->GetInventoryEncumbrance(fcurrenc, fmaxenc);
+    pPlayer->GetInventoryEncumbrance(fcurrenc, fmaxenc);
     LockDataGroup();
     *rPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_InventoryEncumbranceKeySC) = fcurrenc;
     *rPlayerInfoObject->GetMember<float>(PipboyPlayerInfoData_MaxInventoryEncumbranceKeySC) = fmaxenc;

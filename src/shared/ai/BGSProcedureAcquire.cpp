@@ -1815,11 +1815,11 @@ void BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Destroy(void*, IProcedure*
 
 // @f4 0x1406c3780  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes {
-extern const BGSProcedureParamInfo kProcedureAcquireParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureAcquireParamTypes_2[iparamIndex].type;
+    return kProcedureAcquireParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureAcquireParamTypes
 
@@ -1859,11 +1859,11 @@ void SmallPointerArray_Reserve(SmallPointerArray* self, uint32_t aiReserveSize)
 }   // namespace ns_BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_InitialReserve
 
 // @f4 0x1406c37e0  shared/ai/BGSProcedure.h:342
-extern const BGSProcedureParamInfo kProcedureAcquireParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureAcquireParamTypes(const void*, uint32_t index)
 {
-    return kProcedureAcquireParamTypes_2[index].name;
+    return kProcedureAcquireParamTypes[index].name;
 }
 
 // @f4 0x1406c3800  shared/ai/BGSProcedure.h:336

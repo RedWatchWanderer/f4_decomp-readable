@@ -646,7 +646,7 @@ public:
     char pad[0x7d8];
     BSTArray<BGSInstancedQuestObjective> objectives;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct QUEST_DATA {
     float fQuestDelayTime;
@@ -698,7 +698,7 @@ void TESQuest::CalcKeepInstance()
     bool bKeep = false;
     for (BSTIter<BGSQuestObjective*> it = m_listObjectives.begin(); it != m_listObjectives.end() && !bKeep; ++it) {
         BGSInstancedQuestObjective objInst(*it, uiCurrentInstanceID);
-        bKeep = pPlayer_2->objectives.Find(objInst) != -1;
+        bKeep = pPlayer->objectives.Find(objInst) != -1;
     }
     if (!bKeep) {
         for (BSTIter<TESQuestStage*> it = m_listStages.begin(); it != m_listStages.end() && !bKeep; ++it)
@@ -1016,7 +1016,7 @@ public:
 };
 class QueuedPromoteQuestTask : public IOTask {};
 class IOManager;
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern void IOManager_CancelTask(IOManager *self, IOTask *apTask, void *apTaskOwner);
 
 struct LocEntry {
@@ -1134,7 +1134,7 @@ void TESQuest::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
   if (apLoadGameBuffer->Test(26))
     bAlreadyRun = false;
   if (spPromoteTask) {
-    IOManager_CancelTask(pIOManager_2, spPromoteTask, 0);
+    IOManager_CancelTask(pIOManager, spPromoteTask, 0);
     QueuedPromoteQuestTask *task = spPromoteTask;
     if (task) {
       spPromoteTask = 0;
@@ -1205,7 +1205,7 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern RefHandle hPlayer_2;
+extern RefHandle hPlayer;
 
 template <class Handle> class BSPointerHandleManager;
 template <>
@@ -1869,7 +1869,7 @@ bool TESQuest::FillAliases(const BGSStoryEvent* apTriggerEvent, PeriodicUpdateTi
 							// Q14: aliased handle read written out at the call site.
 							unsigned int uiBits;
 							if (uiAliasID == (unsigned int)-2)
-								uiBits = hPlayer_2.iBits;
+								uiBits = hPlayer.iBits;
 							else
 							{
 								unsigned int uiIndex = GetAliasIndex(uiAliasID);
@@ -1964,7 +1964,7 @@ struct BSWriteLockGuard {
     ~BSWriteLockGuard() { if (lock) lock->UnlockWrite(); }
 };
 class IOManager;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 class IOTask {
 public:
     virtual ~IOTask();
@@ -2066,7 +2066,7 @@ void TESQuest::ClearAliases() {
         BSWriteLockGuard guard(&AliasAccessLock);
         ReserveAliasedForms(false);
         if (spPromoteTask) {
-            pIOManager_2->CancelTask(spPromoteTask, 0);
+            pIOManager->CancelTask(spPromoteTask, 0);
             IOTask* task = spPromoteTask;
             if (task) {
                 spPromoteTask = 0;
@@ -3741,7 +3741,7 @@ public:
 };
 
 extern const ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
-extern const ObjectRefHandle hPlayer_2;   // the player's handle
+extern const ObjectRefHandle hPlayer;   // the player's handle
 
 
 
@@ -4146,7 +4146,7 @@ public:
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(const_cast<BSReadWriteLock&>(AliasAccessLock));
         ObjectRefHandle hResult = BSUntypedPointerHandle_21_5_hNull;
         if (auiAliasID == 0xFFFFFFFE)
-            hResult = hPlayer_2;
+            hResult = hPlayer;
         else
         {
             unsigned int uiIndex = GetAliasIndex(auiAliasID);

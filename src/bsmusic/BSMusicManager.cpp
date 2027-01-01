@@ -33,7 +33,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);
 extern "C" void* MESink;
 extern "C" char MESource;
 extern "C" void* MusicQueue;
-extern "C" void* pCurrent_2;
+extern "C" void* pCurrent;
 extern "C" uint32_t MusicQueue_HeapArray_iSize;
 
 extern "C" void BSMusicManager_KillSDM()
@@ -42,10 +42,10 @@ extern "C" void BSMusicManager_KillSDM()
     if (MusicQueue != nullptr) {
         BSTArrayHeapAllocator_Deallocate(&MusicQueue);
         MusicQueue_HeapArray_iSize = 0;
-        pCurrent_2 = nullptr;
+        pCurrent = nullptr;
         return;
     }
-    pCurrent_2 = nullptr;
+    pCurrent = nullptr;
 }
 }   // namespace ns_BSMusicManager_KillSDM
 
@@ -55,7 +55,7 @@ extern uint32_t MusicLock;                  // lock: owning thread
 extern uint32_t MusicLock_uiLockCount;                  // lock: lock count
 extern BSTArrayHeapAllocator MusicQueue;     // array storage
 extern uint32_t MusicQueue_HeapArray_iSize;                  // array size
-extern void* pCurrent_2;
+extern void* pCurrent;
 extern char MESource[];
 extern char MESink[];
 
@@ -72,7 +72,7 @@ void BSMusicManager_Reset()
         MusicQueue.Deallocate();
         MusicQueue_HeapArray_iSize = 0;
     }
-    pCurrent_2 = 0;
+    pCurrent = 0;
     BSMusicManager_InitSDM();
 
     uint32_t expected = MusicLock_uiLockCount;
@@ -91,11 +91,11 @@ void BSMusicManager_Reset()
 }   // namespace ns_BSMusicManager_Reset
 
 // @f4 0x1424871e0  bsmusic/BSMusicManager.cpp:221
-extern void* pCurrent_2;
+extern void* pCurrent;
 
 void* BSMusicManager_QCurrentMusic()
 {
-    return pCurrent_2;
+    return pCurrent;
 }
 
 // @f4 0x1424871f0  bsmusic/BSMusicManager.cpp:171

@@ -1187,7 +1187,7 @@ public:
 };
 
 struct QuestHolder { uint8_t pad[0xA30]; uint32_t uiCount; };
-extern QuestHolder* pPlayer_2;
+extern QuestHolder* pPlayer;
 
 class InventoryUserUIUtils {
 public:
@@ -1203,7 +1203,7 @@ bool InventoryUserUIUtils::IsValidItem(const BGSInventoryItem& arItem, const BGS
 	TESForm* pForm = TESForm::GetFormByNumericID(arItem.pObject->iFormID);
 	bool bFound = pForm != 0;
 	if (pForm) {
-		if (apStack->spExtra->HasQuestObjectAlias() && pPlayer_2->uiCount > 0)
+		if (apStack->spExtra->HasQuestObjectAlias() && pPlayer->uiCount > 0)
 			return false;
 		if (bFound) {
 			TBO_InstanceData* pInstance = apStack->spExtra->GetInstanceData();
@@ -1756,8 +1756,8 @@ struct TESObjectREFRVtbl {
     BipedAnim** (*GetBiped)(TESObjectREFR* reference, bool firstPerson);  // 508
 };
 
-extern PlayerCharacter* pPlayer_2;
-extern BSPointerHandle<TESObjectREFR> hPlayer_2;
+extern PlayerCharacter* pPlayer;
+extern BSPointerHandle<TESObjectREFR> hPlayer;
 extern BGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1816,13 +1816,13 @@ struct ItemChangeComparator {
 ItemChangeComparator::ItemChangeComparator() {
     ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
     for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_COUNT; ++uiarmorSlot) {
-        BIPOBJECT* pbipObject = &(*pPlayer_2->vtable->GetBiped(pPlayer_2, false))->object[uiarmorSlot];
+        BIPOBJECT* pbipObject = &(*pPlayer->vtable->GetBiped(pPlayer, false))->object[uiarmorSlot];
         if (pbipObject && pbipObject->parent && pbipObject->parent->formType == ARMO_ID) {
-            TESBoundObject* pequippedObj = pPlayer_2->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;
+            TESBoundObject* pequippedObj = pPlayer->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;
             InventoryInterface::Handle hequippedItem;
-            InventoryInterface_Handle_ctor_TESBoundObject(&hequippedItem, hPlayer_2, pequippedObj);
+            InventoryInterface_Handle_ctor_TESBoundObject(&hequippedItem, hPlayer, pequippedObj);
             const BGSInventoryItem* parmor = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(hequippedItem.uiID);
-            ArmorRatingsA[uiarmorSlot].first = parmor ? RoundRating(pPlayer_2->CalcArmorRating(*parmor, 0xffffffff)) : 0.0f;
+            ArmorRatingsA[uiarmorSlot].first = parmor ? RoundRating(pPlayer->CalcArmorRating(*parmor, 0xffffffff)) : 0.0f;
             ArmorRatingsA[uiarmorSlot].second = pbipObject->parent;
             ArmorValuesA[uiarmorSlot] = parmor ? parmor->GetInventoryValue(0, false) : 0;
             InventoryInterface_Handle_dtor(&hequippedItem);
@@ -2522,7 +2522,7 @@ struct BGSInventoryItem_Stack {
     void* spExtra;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 TESForm* ExtraDataList_GetOwner(void* handle);
 TESForm* TESObjectREFR_GetOwner(TESForm* form);
 bool PlayerCharacter_IsFriendAnOwner(void* player, TESForm* target, uint32_t count);
@@ -2540,7 +2540,7 @@ uint32_t InventoryUserUIInterface_lambda_e5254c7a_operator_call(ActivateContext*
             target = TESObjectREFR_GetOwner(target);
         }
     }
-    *context->blocked = !PlayerCharacter_IsFriendAnOwner(pPlayer_2, target, *context->count);
+    *context->blocked = !PlayerCharacter_IsFriendAnOwner(pPlayer, target, *context->count);
     return *context->blocked == false;
 }
 }   // namespace ns_InventoryUserUIInterface_lambda_e5254c7a_operator_call
@@ -2815,7 +2815,7 @@ struct TESObjectREFR
     }
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 void BSScrapArrayAllocator_Deallocate(FormMatches* matches);
 FormIndex* TESObjectREFR_HasContainer(TESObjectREFR* state);
 MatchAllocator* BGSInventoryItem_GetScratchItem();
@@ -2836,7 +2836,7 @@ void GetComparisonItems(Form* apObject, FormMatches& aComparisonItems)
     }
 
     FormMatchVisitor visitor = { apObject, &aComparisonItems };
-    TESObjectREFR* state = pPlayer_2;
+    TESObjectREFR* state = pPlayer;
     LoadedInventory* inventory = state->LoadedEntries();
     if (inventory)
     {
@@ -3466,7 +3466,7 @@ struct EffectItem
 };
 
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern FixedString BSFixedStringCS_QEmptyString_empty;
 extern uint8_t atexit_BSFixedStringCS_QEmptyString_empty;
@@ -3537,9 +3537,9 @@ int InventoryUserUIInterface_lambda_594ce6ab_operator_call(Context* context, Eff
 
     if (*context->isSyringerAmmo == 0)
     {
-        if (!TESCondition_IsTrue_TESObjectREFR(&apItem->Conditions, pPlayer_2, pPlayer_2))
+        if (!TESCondition_IsTrue_TESObjectREFR(&apItem->Conditions, pPlayer, pPlayer))
             return true;
-        if (!EffectSetting_CheckConditions(apItem->pEffectSetting, pPlayer_2, pPlayer_2))
+        if (!EffectSetting_CheckConditions(apItem->pEffectSetting, pPlayer, pPlayer))
             return true;
     }
 
@@ -3763,7 +3763,7 @@ struct Scaleform_GFx_Value
 };
 
 extern "C" {
-extern void* pPlayer_2;
+extern void* pPlayer;
 float EffectItem_GetMagnitude(EffectItem*);
 unsigned char EffectSetting_CheckConditions(void*, void*, void*);
 Object3* ActorValueInfo_QAbbreviation(void*);
@@ -3783,11 +3783,11 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Effe
         void* value18 = apArg2;
         if ((((uint8_t)(apArg2->pEffectSetting->data_iFlags >> 15) & 1)) == 0)
         {
-            unsigned char result = TESCondition_IsTrue_TESObjectREFR(&apArg2->Conditions, pPlayer_2, pPlayer_2);
+            unsigned char result = TESCondition_IsTrue_TESObjectREFR(&apArg2->Conditions, pPlayer, pPlayer);
             void* value17 = apArg2;
             if (result != 0)
             {
-                unsigned char result2 = EffectSetting_CheckConditions(apArg2->pEffectSetting, pPlayer_2, pPlayer_2);
+                unsigned char result2 = EffectSetting_CheckConditions(apArg2->pEffectSetting, pPlayer, pPlayer);
                 void* value16 = apArg2;
                 if (result2 != 0)
                 {

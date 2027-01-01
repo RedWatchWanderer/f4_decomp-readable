@@ -152,7 +152,7 @@ struct PipboyLightEvent { bool OptionalValue_AlignedBuffer, hasValue; };
 struct GlobalEvents { char base[16]; char sources; };
 struct LightSource { char base[16]; char listeners; };
 struct PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern GlobalEvents* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern LightSource* BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
 extern LightSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent;
@@ -185,7 +185,7 @@ void UpdateRolloverChanges(HUDRolloverModel& hud) {
         HUDRolloverModel_DoUpdateActivatePrompt(&hud);
     if (reinitialized) {
         SendHUDMessage_OnPlayerSetWeaponState();
-        PipboyLightEvent event = { PlayerCharacter_IsPipboyLightOn(pPlayer_2), true };
+        PipboyLightEvent event = { PlayerCharacter_IsPipboyLightOn(pPlayer), true };
         if (!BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent)
             BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent = BSTGlobalEvent_EventSource_PipboyLightEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PipboyLightEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->sources);
         BSTEventSource_PipboyLightEvent_Notify(&BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent->listeners, event);
@@ -493,7 +493,7 @@ TargetObject* GetActivateText(TargetObject* self, void* arPickRef) {
 // @f4 0x140ab87a0  game/interface/hud/HUDRolloverModel.cpp:174
 namespace ns_EntryPoint_FilterActivation {
 class TaskManager;
-extern TaskManager* pPlayer_2;  // the object the event is sent to
+extern TaskManager* pPlayer;  // the object the event is sent to
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
@@ -501,7 +501,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* s
 float EntryPoint_FilterActivation(void* arPickRefInstance)
 {
     float entryPointResult = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, arPickRefInstance, &entryPointResult);
+    BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer, arPickRefInstance, &entryPointResult);
     return entryPointResult;
 }
 }   // namespace ns_EntryPoint_FilterActivation
@@ -509,7 +509,7 @@ float EntryPoint_FilterActivation(void* arPickRefInstance)
 // @f4 0x140ab87e0  game/interface/hud/HUDRolloverModel.cpp:187
 namespace ns_EntryPoint_GetPerkActivateText {
 class TaskManager;
-extern TaskManager* pPlayer_2;  // the object the event is sent to
+extern TaskManager* pPlayer;  // the object the event is sent to
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 
@@ -524,7 +524,7 @@ BSStringT_char_1* EntryPoint_GetPerkActivateText(BSStringT_char_1* answer, void*
 {
     answer->pString = 0;
     answer->value = 0;
-    BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, arPickRefInstance, answer);
+    BGSEntryPoint_HandleEntryPoint(0x51, pPlayer, arPickRefInstance, answer);
     return answer;
 }
 }   // namespace ns_EntryPoint_GetPerkActivateText
@@ -1353,7 +1353,7 @@ unsigned __int64 HUDRolloverModel_lambda_d824e8ea_operator_call(Object* apThis, 
 // @f4 0x140ab9110  game/interface/hud/HUDRolloverModel.cpp:252
 namespace ns_HUDRolloverModel_lambda_f2190dfd_operator_call {
 class TaskManager;
-extern TaskManager* pPlayer_2;  // the manager
+extern TaskManager* pPlayer;  // the manager
 
 // src: reasoned name. What the getter returns: a record whose word at +0x258 is wanted.
 struct GotRecord258 {
@@ -1380,7 +1380,7 @@ struct TaskManagerEvaluatorView {
 // source's record field.
 bool HUDRolloverModel_lambda_f2190dfd_operator_call(void* source)
 {
-    TaskManagerEvaluatorView* manager = (TaskManagerEvaluatorView*)pPlayer_2;
+    TaskManagerEvaluatorView* manager = (TaskManagerEvaluatorView*)pPlayer;
     void* field = BSTSingletonImplicit_ActorValue_QInstance(source)->field;
     return manager->evaluator.GetActorValue(field) > 0.0f;
 }
@@ -1389,7 +1389,7 @@ bool HUDRolloverModel_lambda_f2190dfd_operator_call(void* source)
 // @f4 0x140ab9150  game/interface/hud/HUDRolloverModel.cpp:252
 namespace ns_HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl {
 class TaskManager;
-extern TaskManager* pPlayer_2;  // the manager
+extern TaskManager* pPlayer;  // the manager
 
 // src: reasoned name. What the getter returns: a record whose word at +0x258 is wanted.
 struct GotRecord258 {
@@ -1416,7 +1416,7 @@ struct TaskManagerEvaluatorView {
 // source's record field.
 bool HUDRolloverModel_lambda_f2190dfd_helper_func_cdecl(void* source)
 {
-    TaskManagerEvaluatorView* manager = (TaskManagerEvaluatorView*)pPlayer_2;
+    TaskManagerEvaluatorView* manager = (TaskManagerEvaluatorView*)pPlayer;
     void* field = BSTSingletonImplicit_ActorValue_QInstance(source)->field;
     return manager->evaluator.GetActorValue(field) > 0.0f;
 }
@@ -1913,7 +1913,7 @@ extern "C" void* BSTCachedCalculation_lambda_f1836b7b_operator_call(void* self);
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" void* GetAsActor_TESForm(void* self);
 extern "C" bool Actor_IsInCombatWithActor(void* self, void* arg);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct Cls {
     void* pickRefIsActor;
@@ -1932,7 +1932,7 @@ extern "C" bool HUDRolloverModel_lambda_33556d3a_operator_call(Cls* self)
     void* rax = BSTCachedCalculation_lambda_f1836b7b_operator_call(self->pickRefIsActor);
     if (*reinterpret_cast<uint8_t*>(rax) != 0) {
         Cls_b* rbx = reinterpret_cast<Cls_b*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 8));
-        void* rdi = pPlayer_2;
+        void* rdi = pPlayer;
         if (rbx->unk08 == 0) {
             void* r = BSTCachedCalculation_lambda_074410dc_operator_call(rbx->unk10);
             void* v = GetAsActor_TESForm(*reinterpret_cast<void**>(r));
@@ -2203,7 +2203,7 @@ class TaskLookupKey;
 class TaskLookupValue;
 class TaskManager;
 
-extern TaskManager* pPlayer_2;  // the manager the call goes to
+extern TaskManager* pPlayer;  // the manager the call goes to
 
 TaskLookupValue** BSTCachedCalculation_lambda_074410dc_operator_call(TaskLookupKey* key);  // the slot for the key
 void PlayerCharacter_CanActivateAtADistance(TaskManager* manager, TaskLookupValue* value);  // the call
@@ -2212,7 +2212,7 @@ void PlayerCharacter_CanActivateAtADistance(TaskManager* manager, TaskLookupValu
 // holds to 0x140eba720 on the manager.
 void HUDRolloverModel_lambda_b156a8d1_operator_call(TaskLookupKey** holder)
 {
-    PlayerCharacter_CanActivateAtADistance(pPlayer_2, *BSTCachedCalculation_lambda_074410dc_operator_call(*holder));
+    PlayerCharacter_CanActivateAtADistance(pPlayer, *BSTCachedCalculation_lambda_074410dc_operator_call(*holder));
 }
 }   // namespace ns_HUDRolloverModel_lambda_b156a8d1_operator_call
 
@@ -2255,7 +2255,7 @@ struct Type4_10
 	unsigned char hasValue;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 Result0* BSTCachedCalculation_lambda_f1836b7b_operator_call(unsigned __int64);
 Result1* BSTCachedCalculation_lambda_074410dc_operator_call(unsigned __int64);
 unsigned __int64 GetAsActor_TESForm(unsigned __int64);
@@ -2280,7 +2280,7 @@ unsigned char HUDRolloverModel_lambda_33a57347_operator_call(Object* apThis)
 	Type4_10* p102 = apThis->pactorDoingPlayerCommand;
 	if (!p102->hasValue)
 	{
-	unsigned __int64 actorDoingPlayerCommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+	unsigned __int64 actorDoingPlayerCommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
 	p102->AlignedBuffer = actorDoingPlayerCommand;
 	if (!p102->hasValue)
 	{
@@ -2340,7 +2340,7 @@ extern "C" bool HUDRolloverModel_lambda_6a9bf61a_operator_call(Cls* self)
 // @f4 0x140ab9ce0  game/interface/hud/HUDRolloverModel.cpp:284
 namespace ns_HUDRolloverModel_lambda_634c9550_operator_call {
 extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(void* self);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct HUDRolloverModel_lambda_634c9550_operator_call_Inner {
     void* unk00;
@@ -2355,7 +2355,7 @@ extern "C" bool HUDRolloverModel_lambda_634c9550_operator_call(HUDRolloverModel_
 {
     HUDRolloverModel_lambda_634c9550_operator_call_Inner* inner = self->pactorDoingPlayerCommand;
     if (inner->hasValue == 0) {
-        void* result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+        void* result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
         inner->unk00 = result;
         if (inner->hasValue == 0) {
             inner->hasValue = 1;
@@ -2383,7 +2383,7 @@ struct LazyPtr
     bool hasValue;                 // 0x08
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(void* arg) throw();
 
 bool HUDRolloverModel_lambda_ccbb3670_operator_call(LazyPtr** self)
@@ -2391,7 +2391,7 @@ bool HUDRolloverModel_lambda_ccbb3670_operator_call(LazyPtr** self)
     LazyPtr* lazy = *self;
     if (!lazy->hasValue)
     {
-        Actor* v = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+        Actor* v = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
         lazy->value = v;
         if (!lazy->hasValue)
             lazy->hasValue = true;
@@ -2419,13 +2419,13 @@ struct Optional {
 
 struct ProcessLists;
 struct PlayerCharacter;
-extern ProcessLists* pPlayer_2;
+extern ProcessLists* pPlayer;
 PlayerCharacter* PlayerCharacter_GetActorDoingPlayerCommand(ProcessLists* lists);
 
 struct LazyPlayer {
     PlayerCharacter* Get() {
         if (!cached.hasValue) {
-            cached = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+            cached = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
         }
         return cached.value;
     }
@@ -2459,7 +2459,7 @@ bool PlayerCheck::HUDRolloverModel_lambda_cbd5779d_operator_call() {
 
 // @f4 0x140ab9e40  game/interface/hud/HUDRolloverModel.cpp:287
 namespace ns_HUDRolloverModel_lambda_61e1e618_operator_call {
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 extern "C" void* PlayerCharacter_GetActorDoingPlayerCommand(void* arg);
 extern "C" void TESObjectREFR_GetDisplayFullName(void* arg);
 
@@ -2472,7 +2472,7 @@ extern "C" void HUDRolloverModel_lambda_61e1e618_operator_call(HUDRolloverModel_
 {
     HUDRolloverModel_lambda_61e1e618_operator_call_Struct* obj = *self;
     if (obj->hasValue == 0) {
-        void* result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+        void* result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
         obj->unk00 = result;
         if (obj->hasValue == 0) {
             obj->hasValue = 1;
@@ -3019,7 +3019,7 @@ bool HUDRolloverModel_lambda_de2e7829_operator_call(LazyTestAndObject* functor)
 // @f4 0x140aba460  game/interface/hud/HUDRolloverModel.cpp:303
 namespace ns_HUDRolloverModel_lambda_bcb0777f_operator_call {
 class TaskManager;
-extern TaskManager* pPlayer_2;  // the object the event is sent to
+extern TaskManager* pPlayer;  // the object the event is sent to
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t event, TaskManager* target, void* subject, void* result);  // sends the event
 void* BSTCachedCalculation_lambda_d824e8ea_operator_call(void* source);  // the subject for the source
@@ -3034,7 +3034,7 @@ float HUDRolloverModel_lambda_bcb0777f_operator_call(SubjectSourceHolder* holder
 {
     void* subject = BSTCachedCalculation_lambda_d824e8ea_operator_call(holder->pickRefInstance);
     float result = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer_2, subject, &result);
+    BGSEntryPoint_HandleEntryPoint(0x4a, pPlayer, subject, &result);
     return result;
 }
 }   // namespace ns_HUDRolloverModel_lambda_bcb0777f_operator_call
@@ -3055,7 +3055,7 @@ struct Arg1
 	unsigned int u8;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned __int64 BSTCachedCalculation_lambda_d824e8ea_operator_call(unsigned __int64);
 void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, unsigned __int64, Arg1*);
 
@@ -3066,7 +3066,7 @@ Arg1* HUDRolloverModel_lambda_eb2c4bf4_operator_call(Object* apThis, Arg1* apArg
 	unsigned __int64 v1 = r0;
 	apArg1->pString = 0;
 	apArg1->u8 = 0;
-	BGSEntryPoint_HandleEntryPoint(0x51, pPlayer_2, v1, apArg1);
+	BGSEntryPoint_HandleEntryPoint(0x51, pPlayer, v1, apArg1);
 	return apArg1;
 }
 }   // namespace ns_HUDRolloverModel_lambda_eb2c4bf4_operator_call
@@ -3840,7 +3840,7 @@ class TaskLookupKey;
 class TaskLookupValue;
 class TaskManager;
 
-extern TaskManager* pPlayer_2;  // the manager the call goes to
+extern TaskManager* pPlayer;  // the manager the call goes to
 
 TaskLookupValue** BSTCachedCalculation_lambda_074410dc_operator_call(TaskLookupKey* key);  // the slot for the key
 void PlayerCharacter_CloseEnoughForPlayerToActivate(TaskManager* manager, TaskLookupValue* value);  // the call
@@ -3849,7 +3849,7 @@ void PlayerCharacter_CloseEnoughForPlayerToActivate(TaskManager* manager, TaskLo
 // holds to 0x140eb71f0 on the manager.
 void HUDRolloverModel_lambda_5b6056a2_operator_call(TaskLookupKey** holder)
 {
-    PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, *BSTCachedCalculation_lambda_074410dc_operator_call(*holder));
+    PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, *BSTCachedCalculation_lambda_074410dc_operator_call(*holder));
 }
 }   // namespace ns_HUDRolloverModel_lambda_5b6056a2_operator_call
 
@@ -3907,7 +3907,7 @@ struct Result2
 	unsigned __int64 u0;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char HUDRolloverModel_lambda_cbd5779d_operator_call(void*);
 unsigned char HUDRolloverModel_lambda_33a57347_operator_call(void*);
 Result2* BSTCachedCalculation_lambda_074410dc_operator_call(unsigned __int64);
@@ -3943,7 +3943,7 @@ unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(Object* apThis)
 	if (!p102->hasValue)
 	{
 	Result2* r2 = BSTCachedCalculation_lambda_074410dc_operator_call(apThis->targetIsCloseEnoughToPlayerToActivate->Functor);
-	unsigned char r3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, r2->u0);
+	unsigned char r3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, r2->u0);
 	p102->AlignedBuffer = (unsigned char)r3;
 	if (!p102->hasValue)
 	{
@@ -4026,7 +4026,7 @@ struct BSTValueEventSink_BSTEventValueData
     unsigned char OptionalValue_hasValue; // +0x4
 };
 
-extern Object3* pPlayer_2;
+extern Object3* pPlayer;
 unsigned char HUDRolloverModel_lambda_06ab170b_operator_call(void*, void*);
 BSTValueEventSink_BSTEventValueData* BSTCachedCalculation_lambda_17c8e172_operator_call(void*);
 
@@ -4036,7 +4036,7 @@ bool HUDRolloverModel_lambda_34357358_operator_call(Object* apArg1)
     if (apArg1->playerIsGrabbing->hasValue == 0)
     {
         Object2* value = apArg1->playerIsGrabbing;
-        apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer_2->mce8 == 1);
+        apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer->mce8 == 1);
         value->hasValue = 1;
         value3 = value;
     }
@@ -4610,7 +4610,7 @@ struct Object15
     unsigned char hasValue; // +0x1
 };
 
-extern Object3* pPlayer_2;
+extern Object3* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 unsigned char Actor_IsOnMount(void*);
 unsigned char PowerArmor_QActorInPowerArmor(void*);
@@ -4628,7 +4628,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
     if (apArg1->playerIsGrabbing->hasValue == 0)
     {
         Object2* value = apArg1->playerIsGrabbing;
-        apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer_2->mce8 == 1);
+        apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer->mce8 == 1);
         value->hasValue = 1;
         value3 = value;
     }
@@ -4687,7 +4687,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
                     if (apArg1->playerInIronSights->hasValue == 0)
                     {
                         Object7* value13 = apArg1->playerInIronSights;
-                        apArg1->playerInIronSights->AlignedBuffer = ((((((unsigned int)pPlayer_2->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
+                        apArg1->playerInIronSights->AlignedBuffer = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
                         value13->hasValue = 1;
                         value16 = value13;
                     }
@@ -4732,7 +4732,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
                         if (apArg1->playerIsOnMount->hasValue == 0)
                         {
                             Object10* value24 = apArg1->playerIsOnMount;
-                            unsigned char result6 = Actor_IsOnMount(pPlayer_2);
+                            unsigned char result6 = Actor_IsOnMount(pPlayer);
                             value24->AlignedBuffer = result6;
                             if (value24->hasValue == 0)
                             {
@@ -4748,7 +4748,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
                             if (apArg1->playerInPowerArmor->hasValue == 0)
                             {
                                 Object11* value27 = apArg1->playerInPowerArmor;
-                                unsigned char result7 = PowerArmor_QActorInPowerArmor(pPlayer_2);
+                                unsigned char result7 = PowerArmor_QActorInPowerArmor(pPlayer);
                                 value27->AlignedBuffer = result7;
                                 if (value27->hasValue == 0)
                                 {
@@ -4847,7 +4847,7 @@ struct Checker;
 struct FirstTest;
 struct SecondTest;
 
-extern ItemList* pPlayer_2;
+extern ItemList* pPlayer;
 Item** BSTCachedCalculation_lambda_074410dc_operator_call(void* holder);
 bool PlayerCharacter_CanActivateAtADistance(ItemList* list, Item* item);
 bool HUDRolloverModel_lambda_27307e64_operator_call(FirstTest* test);
@@ -4855,7 +4855,7 @@ bool HUDRolloverModel_lambda_bca777f3_operator_call(SecondTest* test);
 
 // Checks whether the item held by the holder is in the list.  src: reasoned
 struct ListedTest {
-    bool Compute() { return PlayerCharacter_CanActivateAtADistance(pPlayer_2, *BSTCachedCalculation_lambda_074410dc_operator_call(holder)); }
+    bool Compute() { return PlayerCharacter_CanActivateAtADistance(pPlayer, *BSTCachedCalculation_lambda_074410dc_operator_call(holder)); }
 
     void* holder;
 };
@@ -5342,7 +5342,7 @@ struct BSTOptional_BGSLocalizedString
 
 extern "C"
 {
-    extern unsigned __int64 pPlayer_2;
+    extern unsigned __int64 pPlayer;
     bool __fastcall HUDRolloverModel_lambda_34357358_operator_call(void* calculation);
     bool __fastcall HUDRolloverModel_lambda_9e6a14c7_operator_call(void* calculation);
     bool __fastcall HUDRolloverModel_lambda_ffd5fc98_operator_call(void* calculation);
@@ -5417,7 +5417,7 @@ __int64 lambda_b5fa502623b3fc2c6fdd19d9b5a412f6::operator()()
                 CachedActor* cachedActor = pactorDoingPlayerCommand;
                 if (!cachedActor->initialized)
                 {
-                    cachedActor->value = reinterpret_cast<void*>(PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+                    cachedActor->value = reinterpret_cast<void*>(PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
                     if (!cachedActor->initialized)
                         cachedActor->initialized = true;
                 }
@@ -14434,7 +14434,7 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_3e3c1b40_operator_call()
 namespace ns_BSTCachedCalculation_lambda_40b589f9_operator_call {
 class LazyGlobalSource;
 
-extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
+extern LazyGlobalSource* pPlayer;  // the object the value comes from
 
 void* PlayerCharacter_GetActorDoingPlayerCommand(LazyGlobalSource* source);  // computes the value
 
@@ -14460,7 +14460,7 @@ inline void AssignCached(LazyGlobalValue_ptr_8* cache, void* const& value)
 LazyGlobalValue_ptr_8* BSTCachedCalculation_lambda_40b589f9_operator_call(LazyGlobalValue_ptr_8* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
     }
     return cache;
 }
@@ -14875,7 +14875,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_5adeb368_operator_call(Cls* self)
 namespace ns_BSTCachedCalculation_lambda_5b6056a2_operator_call {
 extern "C" void* BSTCachedCalculation_lambda_074410dc_operator_call(void* self);
 extern "C" bool PlayerCharacter_CloseEnoughForPlayerToActivate(void* self, void* key);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct {
     uint8_t unk00;
@@ -14888,7 +14888,7 @@ extern "C" BSTCachedCalculation_lambda_5b6056a2_operator_call_Struct* BSTCachedC
 {
     if (self->unk01 == 0) {
         void* obj = BSTCachedCalculation_lambda_074410dc_operator_call(self->unk08);
-        bool result = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, *reinterpret_cast<void**>(obj));
+        bool result = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, *reinterpret_cast<void**>(obj));
         self->unk00 = static_cast<uint8_t>(result);
         if (self->unk01 == 0) {
             self->unk01 = 1;
@@ -14973,7 +14973,7 @@ namespace ns_BSTCachedCalculation_lambda_61e1e618_operator_call {
 uint64_t TESObjectREFR_GetDisplayFullName(uint64_t);
 uint64_t PlayerCharacter_GetActorDoingPlayerCommand(uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint64_t BSTCachedCalculation_lambda_61e1e618_operator_call(uint64_t self)
 {
@@ -14982,7 +14982,7 @@ uint64_t BSTCachedCalculation_lambda_61e1e618_operator_call(uint64_t self)
         const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
         if (!(value241 != 0)) {
-            const uint64_t value301 = pPlayer_2;
+            const uint64_t value301 = pPlayer;
             const uint64_t callResult371 = PlayerCharacter_GetActorDoingPlayerCommand(value301);
             const uint8_t value421 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
             *reinterpret_cast<uint64_t*>(value201) = callResult371;
@@ -15005,7 +15005,7 @@ uint64_t BSTCachedCalculation_lambda_61e1e618_operator_call(uint64_t self)
 // @f4 0x140ac7640  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_634c9550_operator_call {
 class LazyGlobalSource;
-extern LazyGlobalSource* pPlayer_2;  // the object the value comes from
+extern LazyGlobalSource* pPlayer;  // the object the value comes from
 
 void* PlayerCharacter_GetActorDoingPlayerCommand(LazyGlobalSource* owner);  // computes the value
 
@@ -15030,7 +15030,7 @@ inline void AssignCached(GlobalLazyCache* cache, void* const& value)
 inline void* GetCached(GlobalLazyCache* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2));
+        AssignCached(cache, PlayerCharacter_GetActorDoingPlayerCommand(pPlayer));
     }
     return cache->value;
 }

@@ -593,7 +593,7 @@ public:
     DifficultyLevel GetDifficultyLevel() const;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class StartMenuBase {
 protected:
@@ -623,7 +623,7 @@ private:
 DifficultyLevel StartMenuBase::GetMenuDifficultyLevel()
 {
     if (!CurrentDisplayDifficultyLevel.hasValue)
-        CurrentDisplayDifficultyLevel.Set(pPlayer_2->GetDifficultyLevel());
+        CurrentDisplayDifficultyLevel.Set(pPlayer->GetDifficultyLevel());
     return CurrentDisplayDifficultyLevel.AlignedBuffer;
 }
 }   // namespace ns_StartMenuBase_GetMenuDifficultyLevel

@@ -555,7 +555,7 @@ extern SettingT<GameSettingCollection> fAttractionObjectRememberVisible;
 extern SettingT<GameSettingCollection> fAttractionObjectRememberOccluded;
 extern float AITimer_fTimer;
 extern BSSpinLock AttractMapLock;
-extern TES *tes_2;
+extern TES *tes;
 
 class AttractionObjectLOSManager {
 public:
@@ -600,7 +600,7 @@ void AttractionObjectLOSManager::ProcessAttractionObjectLOSQueue() {
                 hkVector4f hkorigin = ToHavok(origin);
                 hkVector4f hkdestination = ToHavok(destination);
                 pickRes.SetStartEnd(hkorigin, hkdestination);
-                NiAVObject *phit = tes_2->Pick(pickRes);
+                NiAVObject *phit = tes->Pick(pickRes);
                 TESObjectREFR *phitref = phit ? TESObjectREFR::FindReferenceFor3D(phit) : 0;
                 bool bresult = phitref == sptarget || !phit;
                 pentry->bVisible = bresult;

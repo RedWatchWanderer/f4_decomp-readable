@@ -282,11 +282,11 @@ public:
 };
 
 extern CameraOwner* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern PlayerOwner* pPlayer_2;
+extern PlayerOwner* pPlayer;
 extern BSFixedString kPackageDataIntTypeName;
 extern BSFixedString kPackageDataFloatTypeName;
 extern BSFixedString kPackageDataBoolTypeName;
-extern SCRIPT_FUNCTION scriptFunctions_2[];
+extern SCRIPT_FUNCTION scriptFunctions[];
 
 bool TESCondition_CheckValue(ENUM_COMPARISON_CONDITION condition, float fval, float fCompare);
 
@@ -451,7 +451,7 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
         break;
     }
     case CIO_COMMANDTARGET:
-        pSubjectRef = pPlayer_2->unknown0d28;
+        pSubjectRef = pPlayer->unknown0d28;
         break;
     case CIO_MY_KILLER:
         if (Actor* pActor = AsActor(pSubjectRef))
@@ -576,13 +576,13 @@ bool TESConditionItem::IsTrue(ConditionCheckParams& aParamData) const
     }
 
     unsigned short usFunc = rfuncdata.iFunction;
-    ConditionEvalFunction pEval = scriptFunctions_2[usFunc].evalFunction;
+    ConditionEvalFunction pEval = scriptFunctions[usFunc].evalFunction;
     if (pEval)
     {
         ConditionCheckParams useParams(aParamData);
         useParams.pActionRef = pSubjectRef;
         useParams.pTargetRef = pTargetRef;
-        if (!scriptFunctions_2[usFunc].bReferenceFunction || pSubjectRef)
+        if (!scriptFunctions[usFunc].bReferenceFunction || pSubjectRef)
         {
             if (pEval(useParams, pParam0, pParam1, fval))
             {

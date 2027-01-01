@@ -199,7 +199,7 @@ namespace SendHUDMessage { void ShowHUDMessage(const char* text, const char* tit
 
 // Empty string literal; the message for the error log; the default button caption; the reference for a button condition; the menu manager instance.
 extern const char* sOk_uValue_str;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern MessageMenuManager* BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 
 namespace GameScript {
@@ -244,7 +244,7 @@ bool latentMem_Message_Show(BSScript::IVirtualMachine* apVM, unsigned int auiSta
         for (BSSimpleList<MESSAGEBOX_BUTTON*>* plist = &apSelf->ButtonList; plist; plist = plist->m_pkNext) {
             if (!plist->m_item)
                 break;
-            if (plist->m_item->conditions.IsTrue(pPlayer_2, 0)) {
+            if (plist->m_item->conditions.IsTrue(pPlayer, 0)) {
                 kbuttonText.Add(plist->m_item->text.QString());
                 needDefault = false;
             } else {

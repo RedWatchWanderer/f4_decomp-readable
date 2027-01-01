@@ -1898,7 +1898,7 @@ void MagicCaster::SetCurrentSpellImpl(MagicItem*)
 namespace ns_MagicCaster_SetDesiredTarget {
 enum { HANDLE_REF_COUNT_MASK = 0x3ff };
 
-extern uint32_t DAT_1438cce04;   // the bits of the null handle
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;   // the bits of the null handle
 
 template <uint32_t Bits, uint32_t GenBits>
 class BSUntypedPointerHandle;
@@ -1907,9 +1907,9 @@ template <class T, class Handle>
 class BSPointerHandle
 {
 public:
-    static const BSPointerHandle DAT_1438cce04;   // the null handle
+    static const BSPointerHandle BSUntypedPointerHandle_21_5_hNull;   // the null handle
 
-    BSPointerHandle() : iBits(ns_MagicCaster_SetDesiredTarget::DAT_1438cce04) {}
+    BSPointerHandle() : iBits(ns_MagicCaster_SetDesiredTarget::BSUntypedPointerHandle_21_5_hNull) {}
     BSPointerHandle(const BSPointerHandle& arHandle) : iBits(arHandle.iBits) {}
     BSPointerHandle& operator=(const BSPointerHandle& arHandle)
     {
@@ -1933,7 +1933,7 @@ public:
 inline ObjectRefHandle GetHandle(TESObjectREFR* apRefr)
 {
     if (!(apRefr->m_uiRefCount & HANDLE_REF_COUNT_MASK)) {
-        return ObjectRefHandle::DAT_1438cce04;
+        return ObjectRefHandle::BSUntypedPointerHandle_21_5_hNull;
     }
     const ObjectRefHandle& rhandle = BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(apRefr);
     return rhandle;

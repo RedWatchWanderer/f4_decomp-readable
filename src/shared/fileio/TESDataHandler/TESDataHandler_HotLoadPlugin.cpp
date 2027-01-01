@@ -1573,7 +1573,7 @@ class NavMesh : public TESForm
 public:
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern const char* sLocalMasterPath_uValue_str;
 
 // Helper, WithOps and Ext suffixes, RefSlot names and obstacle functor names are ours.
@@ -2028,7 +2028,7 @@ void TESDataHandler::HotLoadPlugin(const char* apPluginName)
 
         tes->ForEachLoadedCell(ObstacleAdder());
         NavMeshObstacleManager::QInstance()->ForceUpdateAllObstacles();
-        pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+        pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
         tes->UpdateLoadedAreaBound(true);
 
         // Q14: The smart pointer constructor takes a copy for handle lookup. ActorPtr is our name.

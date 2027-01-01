@@ -639,7 +639,7 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
     return spactor;
 }
 
-extern "C" TESObjectREFR* pPlayer_2;    // the player
+extern "C" TESObjectREFR* pPlayer;    // the player
 
 // src: PC_PDB_2019 (ProcessLists)
 class ProcessLists
@@ -667,8 +667,8 @@ int ProcessLists::DistanceListCompareFn(const BSPointerHandle<Actor>& ahCompare1
     int iResult = 0;
     if (spact1 && spact2)
     {
-        float fDist1 = spact1->GetDistanceSqFromReference(pPlayer_2, false, false, true);
-        float fdist2 = spact2->GetDistanceSqFromReference(pPlayer_2, false, false, true);
+        float fDist1 = spact1->GetDistanceSqFromReference(pPlayer, false, false, true);
+        float fdist2 = spact2->GetDistanceSqFromReference(pPlayer, false, false, true);
         if (fDist1 < fdist2)
             iResult = -1;
         else
@@ -800,7 +800,7 @@ class ViewCasterBase {
 public:
   ObjectRefHandle QActivatePickRef() const;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern ViewCasterBase *BSTSingletonSDMBase_pinstanceS_ViewCaster;
 extern BGSStoryTeller *BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern float fCommentOnPlayerKnockingThings_uValue_str, fTriggerAvoidPlayerDistance_uValue_str, fCommentOnPlayerActionsTimer_uValue_str;
@@ -867,7 +867,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
   int subtype = 0;
   Actor *ptalk = 0;
   ActorHandle combat;
-  combat.iBits = pPlayer_2->hCurrentCombatTarget.iBits;
+  combat.iBits = pPlayer->hCurrentCombatTarget.iBits;
   NiPointer<Actor> spcombatTarget;
   BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(combat, spcombatTarget);
   const PickedReference sppickref(BSTSingletonSDMBase_pinstanceS_ViewCaster->QActivatePickRef());
@@ -878,9 +878,9 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
           sppickref.m_pObject->cFormType == ACHR_ID ? static_cast<Actor *>(sppickref.m_pObject) : 0;
       if (!ptalk || SitSleep(ptalk) == 7 || !GetFlag(ptalk, 13) ||
           (Methods(ptalk).IsTalking(ptalk) && AIProcess_GetGreetingFlag(ptalk->pCurrentProcess) &&
-           Actor_RequestDetectionLevel(ptalk, pPlayer_2, DETECTION_PRIORITY_NORMAL) <= 0) ||
+           Actor_RequestDetectionLevel(ptalk, pPlayer, DETECTION_PRIORITY_NORMAL) <= 0) ||
           Actor_ShouldSkipFallOutBehavior(ptalk, FALLOUT_BEHAVIORS_REACTION_TO_PLAYER_ACTIONS) ||
-          TESObjectREFR_GetDistanceSqFromReference(ptalk, pPlayer_2, false, false, true) > 160000.0f ||
+          TESObjectREFR_GetDistanceSqFromReference(ptalk, pPlayer, false, false, true) > 160000.0f ||
           Methods(ptalk).IsDead(ptalk, false) || Methods(ptalk).IsInCombat(ptalk))
         ptalk = 0;
     }
@@ -893,7 +893,7 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
       Actor *actor = spact.m_pObject;
       if (!actor)
         continue;
-      float distanceSquared = TESObjectREFR_GetDistanceSqFromReference(actor, pPlayer_2, false, false, true);
+      float distanceSquared = TESObjectREFR_GetDistanceSqFromReference(actor, pPlayer, false, false, true);
       if (fPlayerActionCommentTimer <= 0 && !ptalk) {
         if (eAction == PLAYER_ACTION_Z_KEY_OBJECT || eAction == PLAYER_ACTION_KNOCKING_OVER_OBJECTS) {
           if (apObject && TESObjectREFR_IsAnOwner(apObject, actor, true, false) &&
@@ -922,8 +922,8 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
         case PLAYER_ACTION_CAST_PROJECTILE_SPELL:
         case PLAYER_ACTION_SHOOT_BOW:
           if (distanceSquared < fTriggerAvoidPlayerDistance_uValue_str * fTriggerAvoidPlayerDistance_uValue_str &&
-              Actor_RequestLOS(actor, pPlayer_2, DETECTION_PRIORITY_NORMAL) && !Actor_IsRunningRunOnce(actor) &&
-              (!Actor_GetMoving(actor) || Actor_InitiateAvoidPackage(actor, pPlayer_2, 1.f))) {
+              Actor_RequestLOS(actor, pPlayer, DETECTION_PRIORITY_NORMAL) && !Actor_IsRunningRunOnce(actor) &&
+              (!Actor_GetMoving(actor) || Actor_InitiateAvoidPackage(actor, pPlayer, 1.f))) {
             AIProcess *pprocess = actor->pCurrentProcess;
             AIProcess_SetPlayerActionReactionType(pprocess, eAction);
             AIProcess_SetPickNewIdle(pprocess, true);
@@ -936,9 +936,9 @@ void CommentOnPlayerAction(PLAYER_ACTION eAction, TESObjectREFR *apObject,
     }
   }
   if (fPlayerActionCommentTimer <= 0 && eAction == PLAYER_ACTION_SWING_MELEE_WEAPON)
-    PlayerCharacter_RemovePlayerAction(pPlayer_2, eAction, 0);
+    PlayerCharacter_RemovePlayerAction(pPlayer, eAction, 0);
   if (ptalk) {
-    TESTopicInfo *pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, ptalk, pPlayer_2, 0, 0, 0);
+    TESTopicInfo *pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_MISCELLANEOUS, subtype, ptalk, pPlayer, 0, 0, 0);
     if (pinfo)
       Actor_StartGreetingPlayer(ptalk, pinfo, false);
     fPlayerActionCommentTimer = fCommentOnPlayerActionsTimer_uValue_str;

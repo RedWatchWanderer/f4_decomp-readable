@@ -218,7 +218,7 @@ inline MountPtr::~MountPtr()
     }
 }
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 unsigned char Actor_GetMount(__int64, __int64);
 unsigned char AIProcess_ForceMountToLand(__int64);
@@ -234,7 +234,7 @@ void VertibirdMenu_Call(__int64 self, __int64 params)
 
     if (*(int*)(params + 48) == 0) {
         MountPtr spmount;
-        v1005 = (__int64)pPlayer_2;
+        v1005 = (__int64)pPlayer;
         v1006 = (__int64)&spmount;
         v1007 = 0;
         spmount.m_p = (__int64)v1007;

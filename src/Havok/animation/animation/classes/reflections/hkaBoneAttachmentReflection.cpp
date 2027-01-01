@@ -87,14 +87,14 @@ void* getVtablehkaBoneAttachment()
 
 // @f4 0x142ae49e0  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:62
 extern unsigned char hkaBoneAttachmentClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkaBoneAttachmentClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
 
 void init_hkaBoneAttachmentClass()
 {
-    hkClass_ctor(hkaBoneAttachmentClass, "hkaBoneAttachment", hkReferencedObjectClass_2, 128, 0, 0, 0, 0, hkaBoneAttachmentClass_Members, 5, 0, 0, 0, 2);
+    hkClass_ctor(hkaBoneAttachmentClass, "hkaBoneAttachment", hkReferencedObjectClass, 128, 0, 0, 0, 0, hkaBoneAttachmentClass_Members, 5, 0, 0, 0, 2);
 }
 
 // @f4 0x142ae4a50  Havok/animation/animation/classes/reflections/hkaBoneAttachmentReflection.cpp:104

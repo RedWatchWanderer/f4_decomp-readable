@@ -1658,7 +1658,7 @@ struct Type4_18
 	float f0;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned char Actor_IsFleeing(unsigned __int64);
 unsigned int Actor_RequestDetectionLevel(unsigned __int64, unsigned __int64, unsigned int);
 float TESObjectREFR_GetHealth(unsigned __int64);
@@ -1673,7 +1673,7 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	}
 	if (apThis->abDetectedOnly->u0)
 	{
-	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer_2, apMember, DETECTION_PRIORITY_NORMAL);
+	unsigned int requestDetectionLevel = Actor_RequestDetectionLevel(pPlayer, apMember, DETECTION_PRIORITY_NORMAL);
 	if ((int)((unsigned int)requestDetectionLevel) <= 0)
 	{
 	return BSContainer::Continue;
@@ -1683,11 +1683,11 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	Type3_10* p102 = apThis->arfGroupCombatStrength;
 	float v1 = fmemberHealth + apThis->ftotalMemberHealth->f0;
 	apThis->ftotalMemberHealth->f0 = v1;
-	float calculateCombatStrength = Actor_CalculateCombatStrength(apMember, pPlayer_2);
+	float calculateCombatStrength = Actor_CalculateCombatStrength(apMember, pPlayer);
 	float v2 = calculateCombatStrength + p102->f0;
 	p102->f0 = v2;
 	Type4_18* p182 = apThis->arfPlayerCombatStrength;
-	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer_2, apMember);
+	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer, apMember);
 	float v4 = (calculateCombatStrength2 * fmemberHealth) + p182->f0;
 	p182->f0 = v4;
 	return BSContainer::Continue;
@@ -1697,19 +1697,19 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 // @f4 0x141087580  game/ai/combat/CombatManager.cpp:1157
 namespace ns_CombatManager_lambda_92949aaf_operator_call {
 extern "C" int Actor_RequestDetectionLevel(void* manager, void* arg, uint32_t kind);
-extern "C" uint8_t pPlayer_2[];
+extern "C" uint8_t pPlayer[];
 
 // src: reasoned name
 int CombatManager_lambda_92949aaf_operator_call(void* unused, void* apMember)
 {
-    return Actor_RequestDetectionLevel(*(void**)pPlayer_2, apMember, DETECTION_PRIORITY_NORMAL) <= 0;
+    return Actor_RequestDetectionLevel(*(void**)pPlayer, apMember, DETECTION_PRIORITY_NORMAL) <= 0;
 }
 }   // namespace ns_CombatManager_lambda_92949aaf_operator_call
 
 // @f4 0x1410875b0  game/ai/combat/CombatManager.cpp:1157
 namespace ns_CombatManager_lambda_92949aaf_helper_func_cdecl {
 // The engine's global player object.  src: reasoned name
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 // Queries the player for the argument.  src: reasoned name
 extern "C" int Actor_RequestDetectionLevel(void* aPlayer, void* aArg, int aMode);
@@ -1718,7 +1718,7 @@ extern "C" int Actor_RequestDetectionLevel(void* aPlayer, void* aArg, int aMode)
 // src: reasoned name
 int CombatManager_lambda_92949aaf_helper_func_cdecl(void* apMember)
 {
-    int result = Actor_RequestDetectionLevel(pPlayer_2, apMember, DETECTION_PRIORITY_NORMAL);
+    int result = Actor_RequestDetectionLevel(pPlayer, apMember, DETECTION_PRIORITY_NORMAL);
     return result <= 0;
 }
 }   // namespace ns_CombatManager_lambda_92949aaf_helper_func_cdecl
@@ -2183,7 +2183,7 @@ struct BSTArray_CombatMember { CombatMember* pBuffer; uint8_t pad[8]; uint32_t i
     unsigned int ForEachMemberT(void const* arFunctor, Actor* apIgnoreMember) const;
 };
 
-extern "C" { extern Actor* pPlayer_2; }
+extern "C" { extern Actor* pPlayer; }
 
 struct ActorRef { Actor* p; };
 struct ResultRef { unsigned int v; };
@@ -2208,7 +2208,7 @@ unsigned int CombatGroup::ForEachMemberT(void const* arFunctor, Actor* apIgnoreM
             {
                 if (ar.p != apIgnoreMember)
                 {
-                    int level = pPlayer_2->RequestDetectionLevel(ar.p, DETECTION_HIGH);
+                    int level = pPlayer->RequestDetectionLevel(ar.p, DETECTION_HIGH);
                     result.a = (level <= 0) ? 1 : 0;
                 }
                 releaseActor(ar.p);

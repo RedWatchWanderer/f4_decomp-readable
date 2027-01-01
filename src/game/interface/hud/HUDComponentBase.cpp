@@ -308,7 +308,7 @@ public:
     PlayerHUDState_vtbl* vtbl;
 };
 
-extern PlayerHUDState* pPlayer_2;
+extern PlayerHUDState* pPlayer;
 extern uint64_t appTimer_uiLastTime;       // the frame counter the components' fade-in time is compared against
 
 // A HUD element: always shown when forced, else only while its fade-in is pending.  src: F4SE 0.6.23 (GameMenus.h)
@@ -327,7 +327,7 @@ public:
 bool HUDComponentBase::Impl_IsVisible()
 {
     if (bWidgetDisplayEnabled || (FadeOutTimer_IsActive && appTimer_uiLastTime < FadeOutTimer_EndTime)) {
-        if (vtbl->CanShow(this) && !pPlayer_2->vtbl->IsHUDHidden(pPlayer_2, 0))
+        if (vtbl->CanShow(this) && !pPlayer->vtbl->IsHUDHidden(pPlayer, 0))
             return true;
     }
     return false;

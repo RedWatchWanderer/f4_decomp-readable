@@ -5064,9 +5064,9 @@ struct NiUpdateData
 };
 
 extern GlobalSettings* pSaveLoadGame;
-extern void* tes_2;
+extern void* tes;
 extern float fCellAppTime;
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 void BGSObjectInstance_ctor_TESForm(BGSObjectInstance* object, void* form, void* data);
@@ -5149,7 +5149,7 @@ void Projectile::Do3DLoaded()
 
     if (!Bit64(this->flags260, 1))
     {
-        TES_AttachModel(tes_2, this, this->pParentCell, 0, false, p3D);
+        TES_AttachModel(tes, this, this->pParentCell, 0, false, p3D);
         reinterpret_cast<VoidFn>(this->vtable[0x740 / 8])(this);
         reinterpret_cast<VoidFn>(this->vtable[0x668 / 8])(this);
     }
@@ -5205,7 +5205,7 @@ void Projectile::Do3DLoaded()
     if (!bloadingSaveGame)
     {
         Projectile_TestProjectileInTriggerZone(this);
-        if (this->hShooter_iBits == hPlayer_2 && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
+        if (this->hShooter_iBits == hPlayer && ((static_cast<uint8_t>(this->flags260 >> 0x15) & 1) != 0))
             Projectile_AimProjectile(this);
         reinterpret_cast<VoidFn>(this->vtable[0x738 / 8])(this);
         if (this->flags260 & 1)
@@ -5934,7 +5934,7 @@ extern "C" bool TES_IsCellLoaded(void* pManager, void* pObject, bool bFlag);
 extern "C" void TaskQueueInterface_QueueProjectile3DLoaded(void* pManager, void* pObject);
 
 // The sound manager.  src: data in the executable
-extern "C" void* tes_2;
+extern "C" void* tes;
 // The sound starter.  src: data in the executable
 extern "C" void* TaskQueueInterface_pInstance;
 
@@ -5979,7 +5979,7 @@ bool Projectile::Check3DLoaded()
     if (pParticles != NULL && !BSMagicShaderParticles_QReady(pParticles))
         return false;
 
-    if (!TES_IsCellLoaded(tes_2, pParentCell, true))
+    if (!TES_IsCellLoaded(tes, pParentCell, true))
         return false;
 
     uint8_t bit2a = (uint8_t)(uiFlags >> 0x2a) & 1;

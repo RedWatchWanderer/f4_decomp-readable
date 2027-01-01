@@ -132,7 +132,7 @@ static inline int GetSitSleepState(ActorState &actorState)
     };
     return (*reinterpret_cast<Methods **>(state))->GetSitSleepState(state);
 }
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 static inline bool HasFlag(unsigned flags, unsigned bit)
 {
@@ -286,10 +286,10 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                     return true;
                 }
                 Actor *attacker = AsActor(sptarget.m_pObject);
-                if (target == pPlayer_2 && pPlayer_2->IsSleepingorResting() &&
-                    !pPlayer_2->bTransporting)
+                if (target == pPlayer && pPlayer->IsSleepingorResting() &&
+                    !pPlayer->bTransporting)
                 {
-                    pPlayer_2->InterruptSleep();
+                    pPlayer->InterruptSleep();
                     AIProcess_AddToProcedureIndexRunning(process, apActor, -2);
                     return false;
                 }
@@ -312,7 +312,7 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                     if (process->iNumberItemsActivate <= 0)
                         AIProcess_AddToProcedureIndexRunning(process, apActor, 2);
                 }
-                else if (target != pPlayer_2)
+                else if (target != pPlayer)
                 {
                     AIProcess_AddToProcedureIndexRunning(process, apActor, 2);
                     return false;
@@ -347,10 +347,10 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
             }
             else if (!process->CurrentPackage.pPackage->IsActorAtRefTarget(apActor, false))
                 goto far2; // Use the same travel path for both location checks.
-            if (sptarget.m_pObject == pPlayer_2 && pPlayer_2->IsSleepingorResting() &&
-                !pPlayer_2->bTransporting)
+            if (sptarget.m_pObject == pPlayer && pPlayer->IsSleepingorResting() &&
+                !pPlayer->bTransporting)
             {
-                pPlayer_2->InterruptSleep();
+                pPlayer->InterruptSleep();
                 AIProcess_AddToProcedureIndexRunning(process, apActor, -2);
                 return false;
             }
@@ -363,10 +363,10 @@ bool ProcessActivateOneHour(AIProcess *process, Actor *apActor)
                 }
                 else
                 {
-                    if (sptarget.m_pObject == pPlayer_2 && pPlayer_2->IsSleepingorResting() &&
-                        !pPlayer_2->bTransporting)
+                    if (sptarget.m_pObject == pPlayer && pPlayer->IsSleepingorResting() &&
+                        !pPlayer->bTransporting)
                     {
-                        pPlayer_2->InterruptSleep();
+                        pPlayer->InterruptSleep();
                         AIProcess_AddToProcedureIndexRunning(process, apActor, -1);
                         return false;
                     }

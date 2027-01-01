@@ -1743,11 +1743,11 @@ bool BGSProcedureKeepAnEyeOn_GetMentalOnly(const BGSProcedureKeepAnEyeOn*)
 
 // @f4 0x1406e81a0  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureKeepAnEyeOnParamTypes {
-extern const BGSProcedureParamInfo kProcedureKeepAnEyeOnParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureKeepAnEyeOnParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureKeepAnEyeOnParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureKeepAnEyeOnParamTypes_2[iparamIndex].type;
+    return kProcedureKeepAnEyeOnParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureKeepAnEyeOnParamTypes
 
@@ -1771,11 +1771,11 @@ uint32_t DetectionState::DetectionState_Q360LOS() const
 
 // @f4 0x1406e81d0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureKeepAnEyeOnParamTypes {
-extern const BGSProcedureParamInfo kProcedureKeepAnEyeOnParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureKeepAnEyeOnParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureKeepAnEyeOnParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureKeepAnEyeOnParamTypes_2[iparamIndex].name;
+    return kProcedureKeepAnEyeOnParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureKeepAnEyeOnParamTypes
 

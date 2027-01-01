@@ -101,7 +101,7 @@ extern float Actor_GetHeight(Actor const *self);
 extern float Actor_GetLooking(Actor const *self);
 // The member returns its filter in a caller-provided slot after the object.
 extern CFilter *Actor_GetCollisionFilter(Actor const *self, CFilter *result);
-extern Actor *pPlayer_2; // the player
+extern Actor *pPlayer; // the player
 
 extern TESCamera *BSTSingletonSDMBase_pinstanceS_PlayerCamera; // the player camera
 
@@ -359,14 +359,14 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
         }
         hknpRayCastQuery query(ToHavok(TargetCollector.AimingPos), ToHavok(raycastTo));
         CFilter filter;
-        query.m_filterData.m_collisionFilterInfo = (Actor_GetCollisionFilter(pPlayer_2, &filter)->group << 16) | 0x29;
+        query.m_filterData.m_collisionFilterInfo = (Actor_GetCollisionFilter(pPlayer, &filter)->group << 16) | 0x29;
         bhkCollisionQueryRequest req(query, 1);
         target.hRaycast = bhkCollisionQuery::RequestQuery(req);
       }
     }
   }
   if (!TargetCollector.Actors.QEmpty()) {
-    TESObjectCELL *pcell = pPlayer_2->pParentCell;
+    TESObjectCELL *pcell = pPlayer->pParentCell;
     bhkWorld *pworld = pcell ? pcell->GetbhkWorld() : 0;
     for (unsigned i = 0; i < TargetCollector.Actors.QSize(); ++i) {
       ActorTargetCollector::Target &target = TargetCollector.Actors[i];
@@ -429,12 +429,12 @@ void AimModelPlayerComponent::Update(float afDeltaSec) {
       if (root)
         static_cast<NiPoint3 &>(playerAimPos) = root->m_kWorldTranslate;
       else
-        playerAimPos = pPlayer_2->data.Location;
+        playerAimPos = pPlayer->data.Location;
     }
     _mm_store_ps(&targetAimVec.x, _mm_sub_ps(_mm_load_ps(&targetAimVec.x), _mm_load_ps(&playerAimPos.x)));
     NiPoint2 targetEuler = NiPoint2_ZERO;
     CombatUtilities::GetAimAnglesFromVector(targetAimVec, targetEuler.x, targetEuler.y);
-    Actor *pplayer = pPlayer_2;
+    Actor *pplayer = pPlayer;
     SnapAimAdjustRad = targetEuler - NiPoint2((*reinterpret_cast<ActorMethods **>(pplayer))->GetHeading(pplayer),
                                               Actor_GetLooking(pplayer));
     NormalizeAngle(SnapAimAdjustRad.x);

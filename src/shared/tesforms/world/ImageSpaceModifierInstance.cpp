@@ -45,11 +45,11 @@ uint32_t ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 
 // @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
 namespace ns_ImageSpaceModifierInstance_Stop {
-extern uint64_t tes_2;
+extern uint64_t tes;
 
 void ImageSpaceModifierInstance_Stop(uint64_t apInstance)
 {
-    const uint64_t value1 = tes_2;
+    const uint64_t value1 = tes;
     if ((value1 + 0xa0) == 0) {
         return;
     } else {
@@ -379,7 +379,7 @@ public:
   char worldState[160];
   InstanceList modifiers;
 };
-extern TES *tes_2;
+extern TES *tes;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void *NiPointer_ImageSpaceModifierInstance_operator_assign_TES(void *, void *);
@@ -390,7 +390,7 @@ extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 void ImageSpaceModifierInstanceForm::Stop(TESImageSpaceModifier *apMod) {
   if (!apMod)
     return;
-  InstanceList *head = &tes_2->modifiers;
+  InstanceList *head = &tes->modifiers;
   while (head) {
     ImageSpaceModifierInstance *pinstance = head->m_item.ptr;
     if (pinstance && pinstance->methods->GetInstanceForm(pinstance) &&
@@ -649,7 +649,7 @@ extern unsigned char ImageSpaceModifierInstanceForm_fCrossFadeDuration[];
 extern int ImageSpaceModifierInstanceForm_fCrossFadeAge;
 extern unsigned char CrossFadeLock[];
 extern unsigned char CrossFadeLock_uiLockCount[];
-extern __int64 tes_2;
+extern __int64 tes;
 void BSSpinLock_Lock(__int64, int);
 __int64 ImageSpaceModifierInstanceForm_Trigger(__int64, float, int);
 void BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(__int64, __int64, int, int);
@@ -663,7 +663,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
     if (ptr != 0) {
         ptr2 = ptr;
         _InterlockedIncrement((long*)(ptr + 8));
-        BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(tes_2 + 160, (__int64)&ptr2, 0, 0);
+        BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(tes + 160, (__int64)&ptr2, 0, 0);
         if (ptr2 != 0) {
             if (_InterlockedDecrement((long*)(ptr + 8)) == 0) {
                 ptr3 = ptr2;
@@ -711,7 +711,7 @@ extern float ImageSpaceModifierInstanceForm_fCrossFadeDuration;
 extern float ImageSpaceModifierInstanceForm_fCrossFadeAge;
 extern uint64_t ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
 extern uint64_t ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
-extern uint64_t tes_2;
+extern uint64_t tes;
 extern uint8_t CrossFadeLock[];
 extern uint8_t CrossFadeLock_uiLockCount[];
 void BSSpinLock_Lock(uint8_t*, uint8_t*);
@@ -734,7 +734,7 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
     if ((t0 != (uint64_t)0)) {
         h10 = t0;
         _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
-        BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove((tes_2 + (uint64_t)0xa0), (uint8_t*)&h10, 0, 0);
+        BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove((tes + (uint64_t)0xa0), (uint8_t*)&h10, 0, 0);
         if ((h10 != (uint64_t)0)) {
             interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
             if ((interlockedDecrement == 0)) {
@@ -1053,7 +1053,7 @@ struct ModifierRegistry {
   char state[0xa0];
   ModifierList modifiers;
 };
-extern ModifierRegistry *tes_2;
+extern ModifierRegistry *tes;
 
 // src: RTTI ImageSpaceModifierInstanceDOF and its active modifier list.
 ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float afDistance, float afRange,
@@ -1070,7 +1070,7 @@ ImageSpaceModifierInstanceDOF *ImageSpaceModifierInstanceDOF_Trigger(float afDis
     pinstance->kData.nearRange = afVignetteRadius;
     pinstance->kData.farRange = afVignetteStrength;
     _InterlockedIncrement(&pinstance->m_uiRefCount);
-    ModifierList *tail = &tes_2->modifiers;
+    ModifierList *tail = &tes->modifiers;
     tail = tail->last();
     if (tail->item)
       tail->next = new ModifierList(pinstance);
@@ -1167,7 +1167,7 @@ public:
     char worldData[0xa0];
     InstanceList modifiers;
 };
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x1403977f0
 ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Trigger(NiAVObject* apTarget, DepthOfFieldMode aMode,
@@ -1177,7 +1177,7 @@ ImageSpaceModifierInstanceDOF* ImageSpaceModifierInstanceDOF::Trigger(NiAVObject
         0.0f, apTarget, afDuration);
     if (instance) {
         InstanceList entry = {instance, 0};
-        InstanceList* tail = &tes_2->modifiers;
+        InstanceList* tail = &tes->modifiers;
         while (tail->m_pkNext) tail = tail->m_pkNext;
         if (tail->m_item.ptr)
             tail->m_pkNext = new InstanceNode(entry);
@@ -1315,7 +1315,7 @@ public:
     char worldData[0xa0];
     InstanceList modifiers;
 };
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x140397d70
 ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStrength, float afRampup,
@@ -1325,7 +1325,7 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStre
         afRampdown, afDownStart, aCenter, afDuration);
     if (pinstance) {
         InstanceList entry = {pinstance, 0};
-        InstanceList* tail = &tes_2->modifiers;
+        InstanceList* tail = &tes->modifiers;
         while (tail->m_pkNext) tail = tail->m_pkNext;
         if (tail->m_item.ptr)
             tail->m_pkNext = new InstanceNode(entry);

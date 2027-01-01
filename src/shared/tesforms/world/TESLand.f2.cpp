@@ -227,7 +227,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t tlsIndex);
 extern __declspec(thread) int32_t etMemContextS;
 
 
-extern void* tes_2;
+extern void* tes;
 extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern NiPoint3 NiPoint3_ZERO;
@@ -654,7 +654,7 @@ void TESObjectLAND::Attach3D(bool abCreateHavokData) {
     }
 
     if (TESForm_IsCreated(this) && !IsFlag10()) {
-        if (TES_IsCellLoaded(tes_2, pParentCell, true)) {
+        if (TES_IsCellLoaded(tes, pParentCell, true)) {
             void* obj = TESObjectCELL_GetChildNode(pParentCell, ::TESObjectCELL::CN_LAND);
             BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, obj);
             BSTTuple_void_void_bool_void_ptr cb;

@@ -90,12 +90,12 @@ namespace ns_GameScript_mem_Cell_Reset {
 uint8_t TES_IsCellLoaded(char*, char*, uint32_t);
 void GameScript_LogFormError_TESForm(char*, const char*, char*, uint32_t, uint32_t);
 void TESObjectCELL_SetDetachTime_uint(char*, uint32_t, uint32_t);
-extern char* tes_2;
+extern char* tes;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
-    char* value1 = tes_2;
+    char* value1 = tes;
     uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
     if (result2 != 0) {
         GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);

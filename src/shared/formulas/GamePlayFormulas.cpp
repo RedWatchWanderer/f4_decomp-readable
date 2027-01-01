@@ -89,7 +89,7 @@ public:
 
 extern Setting* ExtraHealth_HealthPrefixData;
 extern Setting* ExtraHealth_HealthPrefixData_5_pHealthGS;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern BSPointerHandle<Actor> nsCalculateItemValue_hBarterRef;
 extern bool nsCalculateItemValue_bSellingItem;
 
@@ -111,7 +111,7 @@ float CalculateItemValue(float value, float valueModifier) {
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(nsCalculateItemValue_hBarterRef, resolved);
     const RetainedRef<Actor> merchant(resolved.get());
     if (merchant.ptr) {
-        TESObjectREFR* player = pPlayer_2;
+        TESObjectREFR* player = pPlayer;
         const ActorValueInfo& actorValue = *BSTSingletonImplicit<ActorValue>::QInstance().barterActorValue;
         const float playerValue = player->GetActorValue(actorValue);
         value = AiFormulas::GetBarterValue(value, playerValue, nsCalculateItemValue_bSellingItem, merchant.ptr);

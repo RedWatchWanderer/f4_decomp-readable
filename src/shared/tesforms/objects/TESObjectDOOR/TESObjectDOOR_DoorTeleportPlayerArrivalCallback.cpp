@@ -56,7 +56,7 @@ public:
     bool bUpdateActorsInPlayerCell;   // 0x217
 };
 
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSSceneGraph *Main_spWorldRoot;
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -78,14 +78,14 @@ static inline NiPoint3 GetLocation(const TESObjectREFR *apRef) { return apRef->d
 void TESObjectDOOR::DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData)
 {
     TESObjectREFR *pDoor = reinterpret_cast<TESObjectREFR *>(aiArrivalData);
-    TESObjectCELL *pnewParentCell = pPlayer_2->pParentCell;
-    TESWorldSpace *pnewWorldSpace = TESObjectREFR_GetWorldSpace(pPlayer_2);
-    float fHeading = pPlayer_2->data.Angle.z;
-    float fPitch = pPlayer_2->data.Angle.x;
+    TESObjectCELL *pnewParentCell = pPlayer->pParentCell;
+    TESWorldSpace *pnewWorldSpace = TESObjectREFR_GetWorldSpace(pPlayer);
+    float fHeading = pPlayer->data.Angle.z;
+    float fPitch = pPlayer->data.Angle.x;
     NiPoint3 moveAheadLoc;
-    moveAheadLoc = GetLocation(pPlayer_2);
-    Actor_AdjustTeleportLocationForFollowers(pPlayer_2, pnewParentCell, pnewWorldSpace, fHeading, moveAheadLoc);
-    Actor_WarpTo(pPlayer_2, moveAheadLoc, fHeading, fPitch, pnewParentCell, pnewWorldSpace, false, false, false);
+    moveAheadLoc = GetLocation(pPlayer);
+    Actor_AdjustTeleportLocationForFollowers(pPlayer, pnewParentCell, pnewWorldSpace, fHeading, moveAheadLoc);
+    Actor_WarpTo(pPlayer, moveAheadLoc, fHeading, fPitch, pnewParentCell, pnewWorldSpace, false, false, false);
 
     bool ballowautosave = true;
     if (pDoor) {
@@ -98,14 +98,14 @@ void TESObjectDOOR::DoorTeleportPlayerArrivalCallback(__int64 aiArrivalData)
     }
 
     if (pnewParentCell) {
-        if (!pnewParentCell->IsInterior() && TESObjectREFR_GetWorldSpace(pPlayer_2)) {
+        if (!pnewParentCell->IsInterior() && TESObjectREFR_GetWorldSpace(pPlayer)) {
             TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
-            TESWorldSpace_GetTerrainManager(TESObjectREFR_GetWorldSpace(pPlayer_2), false)->Update(
+            TESWorldSpace_GetTerrainManager(TESObjectREFR_GetWorldSpace(pPlayer), false)->Update(
                 Main_spWorldRoot->spCamera->m_kWorld.m_Translate, BGSTerrainManager::UT_2, false);
         } else if (pnewParentCell->IsInterior() && BSTSingletonSDMBase_pinstanceS_ProcessLists->bUpdateActorsInPlayerCell) {
-            TESObjectCELL_ProcessActorsAnimPose(pPlayer_2->pParentCell);
+            TESObjectCELL_ProcessActorsAnimPose(pPlayer->pParentCell);
         }
         if (ballowautosave)
-            PlayerCharacter_RequestQueueDoorAutosave(pPlayer_2);
+            PlayerCharacter_RequestQueueDoorAutosave(pPlayer);
     }
 }

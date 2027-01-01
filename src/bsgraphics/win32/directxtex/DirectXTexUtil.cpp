@@ -466,12 +466,12 @@ struct WICTranslate
 };
 
 extern "C" WICTranslate g_WICFormats[17];
-extern "C" const uint64_t GUID_WICPixelFormat32bppRGBA_2[2];
+extern "C" const uint64_t GUID_WICPixelFormat32bppRGBA[2];
 extern "C" const uint64_t GUID_WICPixelFormat32bppGrayFloat[2];
 extern "C" const uint64_t GUID_WICPixelFormat16bppGray[2];
-extern "C" const uint64_t GUID_WICPixelFormat32bppBGRA_2[2];
+extern "C" const uint64_t GUID_WICPixelFormat32bppBGRA[2];
 extern "C" const uint64_t GUID_WICPixelFormat32bppBGR[2];
-extern "C" const uint64_t GUID_NULL_2[2];
+extern "C" const uint64_t GUID_NULL[2];
 
 namespace DirectX
 {
@@ -495,8 +495,8 @@ namespace DirectX
         case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
             {
                 uint64_t* dst = (uint64_t*)&guid;
-                dst[0] = GUID_WICPixelFormat32bppRGBA_2[0];
-                dst[1] = GUID_WICPixelFormat32bppRGBA_2[1];
+                dst[0] = GUID_WICPixelFormat32bppRGBA[0];
+                dst[1] = GUID_WICPixelFormat32bppRGBA[1];
             }
             return true;
 
@@ -519,8 +519,8 @@ namespace DirectX
         case DXGI_FORMAT_B8G8R8A8_UNORM_SRGB:
             {
                 uint64_t* dst = (uint64_t*)&guid;
-                dst[0] = GUID_WICPixelFormat32bppBGRA_2[0];
-                dst[1] = GUID_WICPixelFormat32bppBGRA_2[1];
+                dst[0] = GUID_WICPixelFormat32bppBGRA[0];
+                dst[1] = GUID_WICPixelFormat32bppBGRA[1];
             }
             return true;
 
@@ -538,8 +538,8 @@ namespace DirectX
 
         {
             uint64_t* dst = (uint64_t*)&guid;
-            dst[0] = GUID_NULL_2[0];
-            dst[1] = GUID_NULL_2[1];
+            dst[0] = GUID_NULL[0];
+            dst[1] = GUID_NULL[1];
         }
         return false;
     }

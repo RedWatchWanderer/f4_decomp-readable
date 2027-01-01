@@ -44,7 +44,7 @@ enum DXGI_FORMAT
     DXGI_FORMAT_BC7_UNORM_SRGB = 99
 };
 
-extern const GUID GUID_WICPixelFormat128bppRGBAFloat_2;
+extern const GUID GUID_WICPixelFormat128bppRGBAFloat;
 
 namespace DirectX
 {
@@ -217,7 +217,7 @@ long GenerateMipMaps(const Image& baseImage, unsigned long filter, size_t levels
                     return 0x80004003;
 
                 ScratchImage tMipChain;
-                hr = _GenerateMipMapsUsingWIC(*timg, filter, levels, GUID_WICPixelFormat128bppRGBAFloat_2, tMipChain, 0);
+                hr = _GenerateMipMapsUsingWIC(*timg, filter, levels, GUID_WICPixelFormat128bppRGBAFloat, tMipChain, 0);
                 if (hr < 0)
                     return hr;
 

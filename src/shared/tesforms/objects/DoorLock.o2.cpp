@@ -177,7 +177,7 @@ public:
     uint32_t uiFlags;     // 43c
 };
 
-extern Actor* pPlayer_2;            // PlayerCharacter::pinstanceS
+extern Actor* pPlayer;            // PlayerCharacter::pinstanceS
 extern int iLockLevelMaxImpossible_uValue_str;               // highest lock level an alarmed actor may open
 extern TESBoundObject* pLockpick;   // the lockpick item
 
@@ -212,18 +212,18 @@ bool DoorLock::CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, 
     if (apActor) {
         if (!LockData.IsLocked())
             return true;
-        if (apActor != pPlayer_2 && IsAnOwner(apActor, true))
+        if (apActor != pPlayer && IsAnOwner(apActor, true))
             return true;
         if (apActor->IsMovementBlocked() && apActor->IsAlarmed() && LockData.cBaseLevel < iLockLevelMaxImpossible_uValue_str)
             return true;
-        if (apActor != pPlayer_2 &&
+        if (apActor != pPlayer &&
             ((!pTeleportDoorCell && IsAnOwner(apActor, true)) ||
              ((!pOwnershipForm || pTeleportDoorCell) && apActor->pParentCell && apActor->pParentCell->GetOwner() && apActor->pParentCell->IsActorCellOwner(apActor)))) {
             if (!pTeleportDoorCell || !pTeleportDoorCell->GetOwner())
                 return true;
             if (pTeleportDoorCell->IsActorCellOwner(apActor))
                 goto return_true;
-        } else if (apActor == pPlayer_2 && pPlayer_2->IsInCombatMode()) {
+        } else if (apActor == pPlayer && pPlayer->IsInCombatMode()) {
             TESObjectCELL* pCell = pTeleportDoorCell;
             if (pCell && LockData.cBaseLevel != 100) {
                 if (!pCell->IsInterior() || pCell->IsPublicArea())

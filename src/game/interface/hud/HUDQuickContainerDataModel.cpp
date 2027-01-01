@@ -893,7 +893,7 @@ public:
     bool ActivatePickRef();
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player singleton
+extern PlayerCharacter* pPlayer;   // the player singleton
 
 // src: PC_PDB_2019 (ContainerMenuMode)
 enum ContainerMenuMode
@@ -936,7 +936,7 @@ void HUDQuickContainerDataModel::OnTransfer() throw()
         BeforeOpeningAnotherMenu();
         switch (iContainerType) {
         case 0:
-            pPlayer_2->ActivatePickRef();
+            pPlayer->ActivatePickRef();
             break;
         case 1:
             ContainerMenu::OpenContainerMenu(*pinventoryRef, CMM_POWER_ARMOR, false);
@@ -1105,7 +1105,7 @@ public:
 };
 extern void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(PlayerCharacter::ScopedInventoryChangeMessageContext*, bool, bool);
 extern void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(PlayerCharacter::ScopedInventoryChangeMessageContext*);
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern float PowerArmor_fNewBatteryCapacity_uValue_str;
 namespace PowerArmor { bool IsPowerArmorBattery(const TESBoundObject*) throw(); }
 struct BSTSmartPointerIntrusiveRefCount;
@@ -1185,21 +1185,21 @@ void HUDQuickContainerDataModel::TransferBestPowerArmorBattery(TESObjectREFR& ar
   PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext;
   PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);
   HealthiestBatteryCollector collectBatteries;
-  pPlayer_2->ForEachInventoryItem(collectBatteries, true);
+  pPlayer->ForEachInventoryItem(collectBatteries, true);
   if (collectBatteries.pBestObj) {
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     player->AddPlayerRemoveItemEvent(collectBatteries.pBestObj, player, &arContainer, static_cast<REMOVE_TYPE>(REMOVE_TYPE_PUT_IN_CONTAINER));
     unsigned index = collectBatteries.uiBestStackID;
     RemoveItemData data(collectBatteries.pBestObj, 1, 4, &arContainer);
     if (index != ~0u) data.stackData.push(index);
     {
       ObjectRefHandle handle;
-      player = pPlayer_2;
+      player = pPlayer;
       player->methods->RemoveItem(player, &handle, data);
     }
-    collectBatteries.pBestObj->methods->HandleRemoveItemFromContainer(collectBatteries.pBestObj, pPlayer_2);
+    collectBatteries.pBestObj->methods->HandleRemoveItemFromContainer(collectBatteries.pBestObj, pPlayer);
     PowerArmor::HandleItemTransfer(arContainer, *collectBatteries.pBestObj, false, BSTSmartPointer<const ExtraDataList, BSTSmartPointerIntrusiveRefCount>());
-    pPlayer_2->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
+    pPlayer->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
     data.stackData.Clear();
   }
   PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
@@ -1460,7 +1460,7 @@ struct TESObjectREFR
     ExtraDataList* spExtraList;         // 0x100
 };
 
-extern "C" unsigned __int64 pPlayer_2;
+extern "C" unsigned __int64 pPlayer;
 
 extern "C" bool TESObjectREFR_IsFurniture(TESObjectREFR* apRef) throw();
 extern "C" int BGSOpenCloseForm_GetOpenState(TESObjectREFR* apRef) throw();
@@ -1496,7 +1496,7 @@ void CloseContainer(TESObjectREFR* arContainer) // src: PC_PDB_2019 0x140a934b0
         if (pfurn->keywordForm.HasKeyword(PowerArmor_GetFurnitureKeyword(), nullptr)
             || (TESFurniture_IsWorkbench(pfurn, nullptr) && pfurn->cType == WorkbenchData::POWER_ARMOR_MOD))
         {
-            TESObjectREFR_ReenableInputForPlayer((void*)pPlayer_2);
+            TESObjectREFR_ReenableInputForPlayer((void*)pPlayer);
         }
     }
 }
@@ -3196,7 +3196,7 @@ struct BSPointerHandleSmartPointer
     void* m_pObject; // +0x0
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 unsigned char TESFurniture_CanUseForCombat(void*);
 unsigned char TESObjectREFR_IsFurniture(void*);
 BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_170b21ea_operator_call(void*);
@@ -3205,7 +3205,7 @@ BSPointerHandleSmartPointer* BSTCachedCalculation_lambda_170b21ea_operator_call(
 bool HUDQuickContainerDataModel_lambda_db78e9c7_operator_call(Object* apArg1)
 {
     void* value = apArg1->spnextContainer;
-    if (((pPlayer_2->IsInCombat() != 0 && BSTCachedCalculation_lambda_170b21ea_operator_call(value)->m_pObject != 0) && TESObjectREFR_IsFurniture(BSTCachedCalculation_lambda_170b21ea_operator_call(value)->m_pObject) != 0) && TESFurniture_CanUseForCombat(BSTCachedCalculation_lambda_170b21ea_operator_call(apArg1->spnextContainer)->m_pObject) == 0)
+    if (((pPlayer->IsInCombat() != 0 && BSTCachedCalculation_lambda_170b21ea_operator_call(value)->m_pObject != 0) && TESObjectREFR_IsFurniture(BSTCachedCalculation_lambda_170b21ea_operator_call(value)->m_pObject) != 0) && TESFurniture_CanUseForCombat(BSTCachedCalculation_lambda_170b21ea_operator_call(apArg1->spnextContainer)->m_pObject) == 0)
     {
         return true;
     }
@@ -3645,18 +3645,18 @@ struct Result1
 	unsigned __int64 u0;
 };
 
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 unsigned __int64 PlayerCharacter_GetActorDoingPlayerCommand(unsigned __int64);
 Result1* BSTCachedCalculation_lambda_511d3e05_operator_call(unsigned __int64);
 unsigned char PlayerCharacter_CloseEnoughForPlayerToActivate(unsigned __int64, unsigned __int64);
 
 unsigned char HUDQuickContainerDataModel_lambda_f3285d06_operator_call(Object* apThis)
 {
-	unsigned __int64 actorDoingPlayerCommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+	unsigned __int64 actorDoingPlayerCommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
 	if (actorDoingPlayerCommand)
 	{
 	Result1* r1 = BSTCachedCalculation_lambda_511d3e05_operator_call(apThis->sppickRef);
-	unsigned char r2 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, r1->u0);
+	unsigned char r2 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, r1->u0);
 	unsigned __int64 v0 = r2;
 	if (!(unsigned char)v0)
 	{
@@ -3669,7 +3669,7 @@ unsigned char HUDQuickContainerDataModel_lambda_f3285d06_operator_call(Object* a
 
 // @f4 0x140a94f20  game/interface/hud/HUDQuickContainerDataModel.cpp:969
 namespace ns_HUDQuickContainerDataModel_lambda_fe182d9d_operator_call {
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 extern "C" void* BSTCachedCalculation_lambda_511d3e05_operator_call(void* value) throw();
 extern "C" void* PowerArmor_GetFurnitureKeyword() throw();
@@ -3703,7 +3703,7 @@ bool QuickContainerLambda::operator()() const throw()
     void* keyword = PowerArmor_GetFurnitureKeyword();
     if (filter->matches((uint8_t*)object + 0x50, keyword, false))
     {
-        void* actor = pPlayer_2;
+        void* actor = pPlayer;
         void* refr = *(void**)BSTCachedCalculation_lambda_511d3e05_operator_call(sppickRef);
         if (TESObjectREFR_HasUsersOtherThan(refr, actor, false))
         {
@@ -4079,7 +4079,7 @@ struct Object16
     unsigned char m250; // +0x250
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 unsigned char ExtraDataList_IsActivateParentOnly(void*);
 unsigned char HUDQuickContainerDataModel_GetPipboyActive(void*);
@@ -4146,9 +4146,9 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
     if (apArg1->inIronSights->hasValue == 0)
     {
         value = apArg1->inIronSights;
-        value2 = (((unsigned int)pPlayer_2->m134 >> 0xe) & 0xf) - 6;
-        apArg1->inIronSights->AlignedBuffer = ((((((unsigned int)pPlayer_2->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
-        value3 = ((((((unsigned int)pPlayer_2->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
+        value2 = (((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6;
+        apArg1->inIronSights->AlignedBuffer = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
+        value3 = ((((((unsigned int)pPlayer->m134 >> 0xe) & 0xf) - 6) & 0xfffffffd) == 0);
         value->hasValue = 1;
         value4 = value;
     }
@@ -4159,8 +4159,8 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
         if (apArg1->playerIsGrabbing->hasValue == 0)
         {
             value5 = apArg1->playerIsGrabbing;
-            apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer_2->eGrabType == 1);
-            value6 = (pPlayer_2->eGrabType == 1);
+            apArg1->playerIsGrabbing->AlignedBuffer = (pPlayer->eGrabType == 1);
+            value6 = (pPlayer->eGrabType == 1);
             value5->hasValue = 1;
             value7 = value5;
         }
@@ -4171,12 +4171,12 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
             if (apArg1->useCommandModeInstead->hasValue == 0)
             {
                 value8 = apArg1->useCommandModeInstead;
-                result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+                result = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
                 unsigned char value12;
                 if (result != 0)
                 {
                     result2 = BSTCachedCalculation_lambda_511d3e05_operator_call(value8->Functor);
-                    result3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, result2->m_pObject);
+                    result3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, result2->m_pObject);
                     if (result3 != 0)
                     {
                         goto L_aa;
@@ -13786,11 +13786,11 @@ bool* BSTCachedCalculation_lambda_edeabe2b_operator_call(Cache* self)
 
 // @f4 0x140a9f440  bscore/bstcachedcalculation.h:54
 namespace ns_BSTCachedCalculation_lambda_f3285d06_operator_call {
-// Lazily evaluated flag: on first use, true when the manager (pPlayer_2) has a current entry and does not report
+// Lazily evaluated flag: on first use, true when the manager (pPlayer) has a current entry and does not report
 // the item's key (BSTCachedCalculation_lambda_511d3e05_operator_call of +8) via PlayerCharacter_CloseEnoughForPlayerToActivate; the result is cached. Real names unknown.
 
 struct Manager;
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 void* PlayerCharacter_GetActorDoingPlayerCommand(Manager* manager);
 bool PlayerCharacter_CloseEnoughForPlayerToActivate(Manager* manager, void* key);
 
@@ -13802,7 +13802,7 @@ struct LazyFlag
     LazyFlag& Evaluate();
     bool Compute() const
     {
-        if (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2) && !PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, *BSTCachedCalculation_lambda_511d3e05_operator_call(item)))
+        if (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) && !PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer, *BSTCachedCalculation_lambda_511d3e05_operator_call(item)))
             return true;
         return false;
     }
@@ -14152,7 +14152,7 @@ public:
     virtual bool GetFlag();  // FE (reasoned name)
 };
 
-extern PlayerCharacter* pPlayer_2;  // the object asked
+extern PlayerCharacter* pPlayer;  // the object asked
 
 // src: reasoned name. A bool computed on first use.
 struct LazyFlagGlobal {
@@ -14176,7 +14176,7 @@ inline void AssignCached(LazyFlagGlobal* cache, bool value)
 LazyFlagGlobal* BSTCachedCalculation_lambda_f7e23cd0_operator_call(LazyFlagGlobal* cache)
 {
     if (!cache->present) {
-        AssignCached(cache, pPlayer_2->GetFlag());
+        AssignCached(cache, pPlayer->GetFlag());
     }
     return cache;
 }

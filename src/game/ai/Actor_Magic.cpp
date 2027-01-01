@@ -2603,7 +2603,7 @@ public:
 };
 
 extern PlayerCharacter *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 // src: PC_PDB_2019 0x140e12790
 void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
@@ -2611,7 +2611,7 @@ void Actor::RefreshEquippedActorValueCharge(const BGSObjectInstance &arObject,
   if (!arObject.pObject)
     return;
   if (this == TESObjectREFR_pPlayerRefr)
-    pPlayer_2->ResetInsufficientChargeMessage(2);
+    pPlayer->ResetInsufficientChargeMessage(2);
   ExtraDataList *pextra = 0;
   if (arObject.pObject->IsBoundObject()) {
     FindEquippedExtraFunctor visitor(

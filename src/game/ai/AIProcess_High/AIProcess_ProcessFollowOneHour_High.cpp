@@ -134,7 +134,7 @@ public:
     char processingState[0x70];
     ObjectHandle hFollowTarget, hTarget;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern int iNumberActorsAllowedToFollowPlayer_uValue_str;
 extern class TESPackage * AIProcess_GetPackageThatIsRunning_2(AIProcess *self);
 extern bool PlayerCharacter_IsPlayerFollower(PlayerCharacter *self, class Actor * apActor);
@@ -161,9 +161,9 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
     TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
     if (!pPack) return false;
     if (pPack->IsWaiting()) {
-        if (PlayerCharacter_IsPlayerFollower(pPlayer_2, apActor)) return false;
+        if (PlayerCharacter_IsPlayerFollower(pPlayer, apActor)) return false;
         int maxFollowers = iNumberActorsAllowedToFollowPlayer_uValue_str;
-        if (PlayerCharacter_GetNumberOfFollowers(pPlayer_2) >= maxFollowers) return false;
+        if (PlayerCharacter_GetNumberOfFollowers(pPlayer) >= maxFollowers) return false;
         TESPackage_SetWaiting(pPack, false);
     }
     NiPointer<TESObjectREFR> sptarget;
@@ -204,7 +204,7 @@ bool AIProcess::ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) 
         }
         float fdistance = TESPackage_GetPackageRadiusActorToRefTarget(pPack, apActor, false);
         if (TESObjectREFR_GetDistanceSqFromReference(apActor, target, false, false, true) > fdistance * fdistance &&
-            (target != pPlayer_2 || !Actor_IsPathing(apActor))) {
+            (target != pPlayer || !Actor_IsPathing(apActor))) {
             Actor_SetPathfindingGoal_NiPoint3(apActor, pPack->GetLocationCoord(apActor),
                 TESPackage_GetLocationCell(pPack, apActor), TESPackage_GetLocationWorld(pPack, apActor), fdistance, 0);
         }

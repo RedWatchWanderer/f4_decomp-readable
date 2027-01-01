@@ -850,7 +850,7 @@ public:
   char referenceState[0xd0];
   NiPoint3 location;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern float fFlickeringLightDistance_uValue_str;
 class TESObjectCELL : public TESForm {
 public:
@@ -888,7 +888,7 @@ void TESObjectCELL::RunAnimations(const RunAnimationsParams &arParams) const {
     }
     if (pLoadedData->FlickeringLightA.size) {
       float flightDistSq = fFlickeringLightDistance_uValue_str * fFlickeringLightDistance_uValue_str;
-      AnimateLights lights = {pPlayer_2->location, flightDistSq, arParams};
+      AnimateLights lights = {pPlayer->location, flightDistSq, arParams};
       BSTArray_ConditionalRemove_lambda_30017407(&pLoadedData->FlickeringLightA, lights, true);
     }
   }
@@ -1268,7 +1268,7 @@ extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleMan
 extern float BSFadeNode_fFadeInTime;
 extern uint64_t appTimer_uiLastTime;
 extern uint32_t uDistantObjectExtraHideDelayMS_uValue_str;
-extern GameSettingsFlags* pPlayer_2;
+extern GameSettingsFlags* pPlayer;
 extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 // src: PC_PDB_2019 (class name)
@@ -1370,7 +1370,7 @@ void TESObjectCELL::AttachToWorld(NiNode* apRoot)
         } else {
             pLoadedData->uiVisibleDistantFadeInTime = static_cast<uint64_t>(-1);
         }
-        if (!(pPlayer_2->ucFlags & 0x10) && pCellLand && pLoadedData) {
+        if (!(pPlayer->ucFlags & 0x10) && pCellLand && pLoadedData) {
             if (BSTSingletonSDMBase_pinstanceS_BGSGrassManager->bSavingData) {
                 bool cancel = false;
                 BSTSingletonSDMBase_pinstanceS_BGSGrassManager->AddCellGrass(*this, &cancel);
@@ -4202,7 +4202,7 @@ public:
     IO_TASK_PRIORITY GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apPosition);
 };
 
-extern TES* tes_2;   // the TES singleton
+extern TES* tes;   // the TES singleton
 
 class NavMesh;
 
@@ -4307,7 +4307,7 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
     AutoMemContext kContext(static_cast<MEM_CONTEXT>(100), false, 0, 0);
 
     NiNode* pRoot = Load3D();
-    if (tes_2->IsCellLoaded(this, false)) {
+    if (tes->IsCellLoaded(this, false)) {
         if (pRoot) {
             NiUpdateData UpdateData;
             pRoot->Update(UpdateData);
@@ -4315,7 +4315,7 @@ void TESObjectCELL::AttachModels(bool abSetupMopp)
         UpdateReferences3DandProcess();
     } else {
         CellRefLockEnter();
-        IO_TASK_PRIORITY epriority = tes_2->GetCellPriority(this, 0);
+        IO_TASK_PRIORITY epriority = tes->GetCellPriority(this, 0);
         // The first pass handles references to the three base objects above, the second pass all others.
         for (unsigned int uiPass = 0; uiPass < 2; ++uiPass) {
             for (int i = (int)ReferencesA.size - 1; i >= 0; --i) {
@@ -5242,7 +5242,7 @@ extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSEncounterZone *BGSEncounterZone_pNoZone;
-extern TES *tes_2;
+extern TES *tes;
 extern unsigned TESObjectCELL_iHoursToClearCorpses_uValue_str;
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -5521,7 +5521,7 @@ void TESObjectCELL::HandleExpiredReferences() {
       }
     }
     kSpinLock.Unlock();
-    if (TES_IsCellLoaded(tes_2, this, true)) {
+    if (TES_IsCellLoaded(tes, this, true)) {
       ExtraDataList_SetDetachTime(spExtraList, 0);
       AddChange(0x70000000);
     } else {
@@ -5819,7 +5819,7 @@ public:
   char queues[0x1420];
   unsigned iIOManagerThreadID;
 };
-extern IOManager *pIOManager_2;
+extern IOManager *pIOManager;
 extern bool bAllowPluginPreCalcDataWipe_uValue_str;
 class ExtraDataList {
 public:
@@ -5871,7 +5871,7 @@ bool TESObjectCELL::LoadAllTempData() {
   bool success = true;
   bool rebuild = TESForm_GetFile(this, -1) &&
                  !TESFile_GetMaster(TESForm_GetFile(this, -1)) && !usPreCombineDate;
-  IOManager *io = pIOManager_2;
+  IOManager *io = pIOManager;
   bool paused;
   if (GetCurrentThreadId() != io->iIOManagerThreadID) {
     IOManager_Pause(io);
@@ -5896,7 +5896,7 @@ bool TESObjectCELL::LoadAllTempData() {
   TESForm_InitItem(this);
   TESObjectCELL_HandleExpiredReferences(this);
   if (paused)
-    IOManager_Resume(pIOManager_2);
+    IOManager_Resume(pIOManager);
   if (rebuild && bAllowPluginPreCalcDataWipe_uValue_str) {
     TESObjectCELL_ReAddCombinedObjectRefs(this);
     {
@@ -8595,7 +8595,7 @@ struct ImageSpaceCameraHolder
 };
 
 extern TESBoundObject* pLODClipVolume;
-extern TES* tes_2;
+extern TES* tes;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern bool TES_bLoadingMenuOpen;
 struct RenderSettings
@@ -8629,9 +8629,9 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
         DoorTeleportData* ptel = arspRef->GetTeleport();
         if (ptel && ptel->pLinkedDoor && (TESObjectCELL*)ptel->pLinkedDoor != arspRef->parentCell)
         {
-            if (tes_2->IsCellLoaded((TESObjectCELL*)ptel->pLinkedDoor, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell((TESObjectCELL*)ptel->pLinkedDoor, true))
+            if (tes->IsCellLoaded((TESObjectCELL*)ptel->pLinkedDoor, false) && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell((TESObjectCELL*)ptel->pLinkedDoor, true))
                 TESObjectDOOR::AttachTransitionCell(*arspRef);
-            else if (!tes_2->IsCellLoaded((TESObjectCELL*)ptel->pLinkedDoor, false))
+            else if (!tes->IsCellLoaded((TESObjectCELL*)ptel->pLinkedDoor, false))
                 TESObjectDOOR_RequestTransitionCell((TESObjectCELL*)ptel->pLinkedDoor);
         }
 
@@ -8642,7 +8642,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
             {
                 if (!abPreLoading)
                 {
-                    if ((TES_bLoadingMenuOpen || (bool)((pSaveLoadGame->uiFlags >> 1) & 1)) && (this != tes_2->GetSkyCell() || !(pFade->m_uFlags.m_uFlags & 1)))
+                    if ((TES_bLoadingMenuOpen || (bool)((pSaveLoadGame->uiFlags >> 1) & 1)) && (this != tes->GetSkyCell() || !(pFade->m_uFlags.m_uFlags & 1)))
                     {
                         pFade->fPreviousMaxA = 1.0f;
                         pFade->fCurrentDecalFade = 1.0f;
@@ -8676,7 +8676,7 @@ void TESObjectCELL::AttachToWorldRefHelper(const NiPointer<TESObjectREFR>& arspR
         if (pRef->eModelState == 1)
         {
             ModelLoader* pLoader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            pLoader->QueueReference(pRef, tes_2->GetCellPriority(this, 0), true);
+            pLoader->QueueReference(pRef, tes->GetCellPriority(this, 0), true);
         }
     }
     if (!abPreLoading && (p3D || arspRef->IsInitiallyDisabled()) && arspRef->TracksLoadEvents())

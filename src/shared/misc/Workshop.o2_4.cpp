@@ -209,7 +209,7 @@ public:
     static TESObjectREFR* FindNearbyWorkshop(StartWorkshopStatus& arStatus);
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern uint8_t Workshop_bEnabled;
 
 extern "C" TESObjectREFR* Workshop_FindNearestValidWorkshop(const TESObjectREFR& object);
@@ -220,7 +220,7 @@ extern "C" bool PlayerCharacter_IsGodMode();
 TESObjectREFR* Workshop::FindNearbyWorkshop(StartWorkshopStatus& arStatus)
 {
     arStatus = NO_NEARBY_WORKSHOP;
-    TESObjectREFR* pworkshop = Workshop_FindNearestValidWorkshop(*pPlayer_2);
+    TESObjectREFR* pworkshop = Workshop_FindNearestValidWorkshop(*pPlayer);
     if (pworkshop) {
         if (Workshop_bEnabled != 0) {
             arStatus = ALREADY_IN_WORKSHOP_MODE;
@@ -236,7 +236,7 @@ TESObjectREFR* Workshop::FindNearbyWorkshop(StartWorkshopStatus& arStatus)
 
 // @f4 0x1401ee6f0  shared/misc/Workshop.cpp:15293
 namespace ns_Workshop_StartNearbyWorkshop {
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern uint8_t Workshop_bEnabled;
 extern uint8_t Workshop_ExitSignaled;
 extern uint8_t Workshop_AllowReentryOnExit;
@@ -256,7 +256,7 @@ void* Workshop_StartNearbyWorkshop(Header* arStatus)
     if (pworkshop != 0 && arStatus->flag == 0)
     {
         uint8_t workshopContext[0x30];
-        Workshop_ContextData_ctor(workshopContext, pPlayer_2);
+        Workshop_ContextData_ctor(workshopContext, pPlayer);
         if (Workshop_bEnabled == 0)
         {
             Workshop_StartWorkshop(pworkshop);
@@ -1764,7 +1764,7 @@ struct Outer
     Inner* findNearestWorkshopFunctor;
 };
 
-extern void* tes_2;
+extern void* tes;
 
 void TES_ForEachLoadedCell_lambda_1b331e43(void* manager, Outer* functor, int flags);
 
@@ -1786,7 +1786,7 @@ void* TESObjectREFR::Workshop_FindNearestValidWorkshop()
         float radius = FLT_MAX;
         Inner findNearestWorkshopFunctor = { &refPosition, &radius, this, &pnearestWorkshop };
         Outer outer = { &prefCell, &findNearestWorkshopFunctor };
-        TES_ForEachLoadedCell_lambda_1b331e43(tes_2, &outer, 0);
+        TES_ForEachLoadedCell_lambda_1b331e43(tes, &outer, 0);
     }
     return pnearestWorkshop;
 }
@@ -1831,7 +1831,7 @@ struct TES
     TESObjectCELL* pInteriorCell;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 TESObjectCELL** GridCellArray_Get(GridCellArray* collection, uint32_t index, uint32_t subIndex);
 TESObjectCELL* TES_GetSkyCell(TES* manager);
@@ -1839,7 +1839,7 @@ void TESObjectCELL_ForEachReference_lambda_1ffa9604(TESObjectCELL* record, void*
 
 void Workshop_EnumerateLoadedWorkshops(void* arg)
 {
-    TES* manager = tes_2;
+    TES* manager = tes;
     void* collected = arg;
 
     if (manager->pInteriorCell != 0)
@@ -4623,7 +4623,7 @@ bool IsValidSnapPoint(BSTSmartPointer_BSConnectPoint_Parent* arspItemConnectPoin
 // @f4 0x1401fc580  shared/misc/Workshop.cpp:560
 extern const unsigned char SwitchByteTable[0x1fc6b4] = {1};
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern float fWorkshopShaderSolidBurstAmount_uValue_str;
 extern uint8_t bWorkshopShaderOutlineByDefault_uValue_str;
@@ -4641,7 +4641,7 @@ void SetVATShaderColor(int aeColor)
 {
     int color = aeColor;
     float f0 = fWorkshopShaderSolidBurstAmount_uValue_str;
-    if (*(int*)((uint8_t*)pPlayer_2 + 0xb1c) != BSUntypedPointerHandle_21_5_hNull)
+    if (*(int*)((uint8_t*)pPlayer + 0xb1c) != BSUntypedPointerHandle_21_5_hNull)
         color = 1;
     uint8_t flag = bWorkshopShaderOutlineByDefault_uValue_str;
     float f1 = fWorkshopShaderOutlineBurstAmount_uValue_str;
@@ -9553,7 +9553,7 @@ struct AddScratch
     AllocatorFunctor functor;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char Workshop_hCurrentWorkshop[];
 extern void* Workshop_WorkshopContainerLinkKeyword_pForm;
@@ -9630,7 +9630,7 @@ FindLocation:
     }
     else if (!aSkipPlayer)
     {
-        TESObjectREFR* player = pPlayer_2;
+        TESObjectREFR* player = pPlayer;
         if (player != 0)
         {
             _InterlockedIncrement(&player->m_uiRefCount);
@@ -10105,7 +10105,7 @@ struct Found
     char member[8];             // 0x18
 };
 
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern void* Workshop_WorkshopItemKeyword_pForm;
 
@@ -10124,7 +10124,7 @@ void BSTArray_ForEach_lambda_f87b9cb6(void* member, Actor** owner) throw();
 
 void Actor::Workshop_HighlightAssignedReferences()
 {
-    if (pPlayer_2->state == BSUntypedPointerHandle_21_5_hNull)
+    if (pPlayer->state == BSUntypedPointerHandle_21_5_hNull)
     {
         TESObjectREFR* pworkbench = ExtraDataList_GetLinkedRef(spExtraList, Workshop_WorkshopItemKeyword_pForm, true);
         if (pworkbench)
@@ -10162,7 +10162,7 @@ struct WorkshopState {
 struct WorkshopHighlightController;
 extern unsigned short Workshop_uiCurrentRow;
 extern void *pSplineEndpointMarker;
-extern WorkshopState *pPlayer_2;
+extern WorkshopState *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern bool bWorkshopShaderOutlineByDefault_uValue_str, bWorkshopForceGreenDefaultShader_uValue_str;
 extern float fWireConnectEffectColorR_uValue_str, fWireConnectEffectColorG_uValue_str, fWireConnectEffectColorB_uValue_str;
@@ -10194,7 +10194,7 @@ void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *a
     }
     if (pcreatedobject == pSplineEndpointMarker) {
         HighlightMode mode = Wire;
-        if (pPlayer_2->contextID != BSUntypedPointerHandle_21_5_hNull)
+        if (pPlayer->contextID != BSUntypedPointerHandle_21_5_hNull)
             mode = Alternate;
         setBurstAmount(bWorkshopShaderOutlineByDefault_uValue_str);
         switch (mode) {
@@ -10224,7 +10224,7 @@ void Workshop_ChangeVATSShaderBasedOnNewSelection(WorkshopHighlightController *a
     } else {
         VatsEffectControl_Disable(true);
         HighlightMode mode = Default;
-        if (pPlayer_2->contextID != BSUntypedPointerHandle_21_5_hNull)
+        if (pPlayer->contextID != BSUntypedPointerHandle_21_5_hNull)
             mode = Alternate;
         setBurstAmount(bWorkshopShaderOutlineByDefault_uValue_str);
         switch (mode) {
@@ -10547,7 +10547,7 @@ struct PlayerCharacter {
 extern bool Workshop_bEditMode;
 extern bool Workshop_bActiveEdit;
 extern unsigned Workshop_hPlacementItem;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
 extern bool bWorkshopShaderOutlineByDefault_uValue_str, bWorkshopForceGreenDefaultShader_uValue_str;
 extern float fWireConnectEffectColorR_uValue_str, fWireConnectEffectColorG_uValue_str, fWireConnectEffectColorB_uValue_str;
@@ -10577,7 +10577,7 @@ void Workshop::ToggleEditMode(const ContextData& arContext)
     if (Workshop_bEditMode) {
         HighlightMode mode = Default;
         const unsigned& invalid = BSUntypedPointerHandle_21_5_hNull;
-        if (pPlayer_2->actorDoingPlayerCommand != invalid)
+        if (pPlayer->actorDoingPlayerCommand != invalid)
             mode = Alternate;
         setBurstAmount(bWorkshopShaderOutlineByDefault_uValue_str);
         switch (mode) {
@@ -11118,7 +11118,7 @@ extern "C" bool TESObjectREFR_IsFurniture(void* self);
 extern "C" void TESObjectREFR_FreeUpAllMarkers(void* self);
 extern "C" void* TESObjectREFR_GetOriginalObjectReference(const void* self);
 extern "C" void TESObjectREFR_SetMarkerUsed(void* self, uint32_t index, void* a, uint8_t b, uint8_t c);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 class TESBoundObject;
 struct TESObjectREFR {
@@ -11149,7 +11149,7 @@ extern "C" void Workshop_SetFurnitureUsed(TESObjectREFR& arFurniture, bool aUsed
     }
     if (pfurniture->unk198 > 0) {
         do {
-            void* r8 = pPlayer_2;
+            void* r8 = pPlayer;
             TESObjectREFR_SetMarkerUsed(&arFurniture, i, r8, aUsed, 1);
             ++i;
         } while (i < pfurniture->unk198);
@@ -12321,7 +12321,7 @@ namespace ns_Workshop_GetPlayerInPlayableArea {
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* self, void** out);
 extern "C" bool Workshop_IsReferenceWithinBuildableArea(void* self, void* arg);
 extern "C" void* Workshop_hLastWorkshop;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 extern "C" bool Workshop_GetPlayerInPlayableArea()
 {
@@ -12329,7 +12329,7 @@ extern "C" bool Workshop_GetPlayerInPlayableArea()
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&Workshop_hLastWorkshop, &spworkshopRef);
     void* ptr = spworkshopRef;
     if (ptr != nullptr) {
-        bool r = Workshop_IsReferenceWithinBuildableArea(ptr, pPlayer_2);
+        bool r = Workshop_IsReferenceWithinBuildableArea(ptr, pPlayer);
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
         long val = old - 1;
@@ -12868,7 +12868,7 @@ struct FormIDSet {
   }
 };
 
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern BGSKeyword *WorkshopAlwaysShowIcon_pForm;
 extern FormIDSet Workshop_BuildableItemsMap;
 
@@ -12884,7 +12884,7 @@ bool CanStoreRef(TESObjectREFR &arRef);
 bool Workshop::CanStoreRef(TESObjectREFR &arRef) {
   bool isExploding = IsActiveExplosive(arRef);
   BGSConstructibleObject *precipe = GetRecipe(GetObjectReference(arRef)->iFormID);
-  ConditionCheckParams params(pPlayer_2, pPlayer_2, 0);
+  ConditionCheckParams params(pPlayer, pPlayer, 0);
   bool bScrappable = !precipe || precipe->Conditions.IsTrueForAllButFunction(params, 0x12b3) ||
                      precipe->keywords.HasKeyword(WorkshopAlwaysShowIcon_pForm);
   bool bdamaged = arRef.IsDestroyed() || arRef.IsDead(false);
@@ -13689,7 +13689,7 @@ struct TES
     TESObjectCELL* pInteriorCell;
 };
 
-extern "C" TES* tes_2;
+extern "C" TES* tes;
 
 int TESObjectCELL_ForEachReference_lambda_e6d372fb(TESObjectCELL* item, void** target);
 TESObjectCELL** GridCellArray_Get(GridCellArray* table, uint32_t outer, uint32_t inner);
@@ -13697,7 +13697,7 @@ TESObjectCELL* TES_GetSkyCell(TES* global);
 
 void Workshop_CreatePhysicsForScrappableWorkshopReferences(void* target)
 {
-    TES* global = tes_2;
+    TES* global = tes;
     void* slot = target;
     if (global->pInteriorCell != 0)
     {
@@ -14103,7 +14103,7 @@ public:
 
 void* TESObjectREFR_GetWorldSpace(void* actor) throw();
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern uint8_t Workshop_ExitSignaled;
 extern uint8_t Workshop_AllowReentryOnExit;
 extern const float NiPoint3_ZERO;
@@ -14115,7 +14115,7 @@ extern const float NiPoint3_UNIT_Y_z;
 
 void Workshop_ForceCloseWorkshop() throw()
 {
-    Actor* actor = pPlayer_2;
+    Actor* actor = pPlayer;
     Workshop_ExitSignaled = 1;
     Workshop_AllowReentryOnExit = 0;
     Workshop_ContextData workshopContext;

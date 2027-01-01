@@ -277,7 +277,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
 
 // @f4 0x140d54420  game/misc/MemoryLevelManager.cpp:350
 
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 extern "C" uint32_t NiObjectGarbage_GetCount();
@@ -304,7 +304,7 @@ bool MemoryLevelManager::HasMemoryToFree(bool abInIdle) const
 
     if (DeferredDeleter_HasItemsToDelete())
         return true;
-    if (TES_HasCellToFree(tes_2))
+    if (TES_HasCellToFree(tes))
         return true;
 
     MemoryGlobalState* state = (MemoryGlobalState*)BSTSingletonSDMBase_pinstanceS_ModelLoader;
@@ -320,7 +320,7 @@ struct MEM_FREE_DATA { bool bLockedRenderer; bool bPausedIOManager; };   // the 
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t cbuffer_1112;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint64_t pIOManager_2;
+extern uint64_t pIOManager;
 extern uint8_t BSGraphics_gRenderer[];
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void IOManager_Pause(uint64_t);
@@ -334,7 +334,7 @@ void MemoryLevelManager_BeginMemoryFree(MemoryLevelManager* self,MEM_FREE_DATA* 
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     if (cbuffer_1112 == 0) {
-      IOManager_Pause((uint64_t)(pIOManager_2));
+      IOManager_Pause((uint64_t)(pIOManager));
       aFreeData->bPausedIOManager = '\x01';
       goto finish;
     }
@@ -361,7 +361,7 @@ struct MemoryLevelManager_MEM_FREE_DATA {
 extern "C" char BSGraphics_gRenderer[];
 
 // The second registration table pointer.  src: reasoned name
-extern "C" void* pIOManager_2;
+extern "C" void* pIOManager;
 
 extern "C" void BSGraphics_Renderer_Unlock(void* table);
 extern "C" void IOManager_Resume(void* table);
@@ -373,7 +373,7 @@ void RefreshRegistrations(void* unused, MemoryLevelManager_MEM_FREE_DATA* aFreeD
         BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
 
     if (aFreeData->bPausedIOManager != 0)
-        IOManager_Resume(pIOManager_2);
+        IOManager_Resume(pIOManager);
 }
 }   // namespace ns_MemoryLevelManager_EndMemoryFree
 

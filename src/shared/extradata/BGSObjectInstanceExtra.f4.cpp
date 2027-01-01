@@ -842,7 +842,7 @@ public:
 };
 
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-extern TES* tes_2;
+extern TES* tes;
 
 struct AttachModFunctor
 {
@@ -881,11 +881,11 @@ bool BGSObjectInstanceExtra::AttachModToReference(TESObjectREFR& arRef, BGSMod::
     {
         arRef.Set3D(0, true);
         arRef.iFormFlags |= 0x8000000;
-        if (arRef.pParentCell && tes_2->IsCellLoaded(arRef.pParentCell, false) && !arRef.Get3D()
+        if (arRef.pParentCell && tes->IsCellLoaded(arRef.pParentCell, false) && !arRef.Get3D()
             && !BSTSingletonSDMBase_pinstanceS_ModelLoader->IsReferenceQueued(&arRef) && !arRef.GetDisabled())
         {
             ModelLoader* ploader = BSTSingletonSDMBase_pinstanceS_ModelLoader;
-            ploader->QueueReference(&arRef, tes_2->GetCellPriority(arRef.pParentCell, 0), false);
+            ploader->QueueReference(&arRef, tes->GetCellPriority(arRef.pParentCell, 0), false);
         }
     }
     return battached;

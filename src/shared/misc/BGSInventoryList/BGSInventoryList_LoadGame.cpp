@@ -201,7 +201,7 @@ static inline BGSInventoryItem& ItemAt(ItemArray& items, unsigned int i)
 // Array insertion passes a copy of the stack by value.
 extern unsigned int BSTArray_Add_BGSInventoryList(ItemArray* self, TESBoundObject* object, BGSInventoryItem::Stack stack);
 
-extern ObjectRefHandle hPlayer_2;
+extern ObjectRefHandle hPlayer;
 extern float BGSInventoryList_fPreviousPlayerInventoryWeight;
 extern const float real_bf800000;
 
@@ -222,7 +222,7 @@ public:
 
 __forceinline void BGSInventoryList::SetCachedWeightDirty()
 {
-    if (hOwner == hPlayer_2) {
+    if (hOwner == hPlayer) {
         if (fCachedWeight != real_bf800000) {
             BGSInventoryList_fPreviousPlayerInventoryWeight = fCachedWeight;
         }

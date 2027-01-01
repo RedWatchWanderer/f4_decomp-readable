@@ -305,7 +305,7 @@ extern BSLensFlareRenderData* BSImagespaceShaderLensFlare_pSolarLensFlare_DO;
 extern SkyLike* BSShaderManager_St;
 extern NiPoint3 BSImagespaceShaderLensFlare_SunPos;
 extern float BSImagespaceShaderLensFlare_SunColor_a;
-extern float fAlpha_2;
+extern float fAlpha;
 extern float fLensFlareFalloffRange_uValue_str;
 extern NiColor NiColor_WHITE;
 extern NiColor InfluencedColor;
@@ -351,10 +351,10 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
     NiPoint3 lensFlareOrigin;
     if (bSun) {
         lensFlareOrigin = BSImagespaceShaderLensFlare_SunPos + arCamera.m_kWorld.m_Translate;
-        fAlpha_2 = BSImagespaceShaderLensFlare_SunColor_a;
+        fAlpha = BSImagespaceShaderLensFlare_SunColor_a;
     } else {
         lensFlareOrigin = nilight->m_kWorld.m_Translate;
-        fAlpha_2 = 1.0f;
+        fAlpha = 1.0f;
     }
 
     NiColor kColor = apLight->spLight->m_kDiff;
@@ -384,7 +384,7 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
             if (!(t < 1.0f))
                 t = 1.0f;
             float fade = 1.0f - t;
-            fAlpha_2 = fade;
+            fAlpha = fade;
             if (apLight->kShape == 6) {
                 NiPoint3 lightDir(-nilight->m_kWorld.m_Rotate[0].x, -nilight->m_kWorld.m_Rotate[0].y, -nilight->m_kWorld.m_Rotate[0].z);
                 dir.Unitize();
@@ -393,14 +393,14 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
                 float fanglefade = 0.0f;
                 if (d2 < 1.0f)
                     fanglefade = Clamp01((1.0f - d) / (1.0f - d2));
-                fAlpha_2 *= 1.0f - fanglefade;
+                fAlpha *= 1.0f - fanglefade;
             }
         }
 
         dir.Unitize();
         float alignment = dir.Dot(worldDir);
         fLensFlareAlignment = alignment;
-        if (alignment > 0.0f && fAlpha_2 > 0.0f) {
+        if (alignment > 0.0f && fAlpha > 0.0f) {
             Param.SetVertexConstant(1, fx, fy, fz, 0.0f);
             float aspect = (float)BSGraphics_gState_uiBackBufferWidth / (float)BSGraphics_gState_uiBackBufferHeight;
             fAngle = atan2f((fy - 0.5f) / aspect, fx - 0.5f);

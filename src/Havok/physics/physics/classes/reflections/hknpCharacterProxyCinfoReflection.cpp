@@ -92,14 +92,14 @@ void* hknpCharacterProxyCinfo_operator_new(unsigned __int64 size, void* p)
 // @f4 0x142ae5da0  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:339
 extern unsigned char hknpCharacterProxyCinfoClass_Members[];
 extern unsigned char hknpCharacterProxyCinfo_Default[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hknpCharacterProxyCinfoClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hknpCharacterProxyCinfoClass()
 {
-    hkClass_ctor(hknpCharacterProxyCinfoClass, "hknpCharacterProxyCinfo", hkReferencedObjectClass_2, 176, 0, 0, 0, 0, hknpCharacterProxyCinfoClass_Members, 22, hknpCharacterProxyCinfo_Default, 0, 0, 1);
+    hkClass_ctor(hknpCharacterProxyCinfoClass, "hknpCharacterProxyCinfo", hkReferencedObjectClass, 176, 0, 0, 0, 0, hknpCharacterProxyCinfoClass_Members, 22, hknpCharacterProxyCinfo_Default, 0, 0, 1);
 }
 
 // @f4 0x142ae5e10  Havok/physics/physics/classes/reflections/hknpCharacterProxyCinfoReflection.cpp:381

@@ -1149,7 +1149,7 @@ public:
     virtual ~TESImageSpaceModifier();
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern char TESImageSpaceModifier_bAllowGetHit;
 extern TESImageSpaceModifier* TESImageSpaceModifier_pGetHit;
 
@@ -1169,8 +1169,8 @@ static TESImageSpaceModifier* GetModifier()
 
 void UIUtils_KillScreenEffects()
 {
-    if (pPlayer_2) {
-        PlayerCharacter_StopLowHealthIMod(pPlayer_2);
+    if (pPlayer) {
+        PlayerCharacter_StopLowHealthIMod(pPlayer);
         ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(GetModifier());
         ScreenSplatter_Clear();
     }
@@ -1348,7 +1348,7 @@ public:
     TESObjectREFR* QRef() { return reinterpret_cast<TESObjectREFR*>(this); }
 };
 
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 namespace UIUtils
 {
@@ -1360,7 +1360,7 @@ namespace UIUtils
 float UIUtils::GetPlayerHPGain()
 {
     float fTotal = 0.0f;
-    ActiveEffectList* pList = pPlayer_2->QMagicTarget().GetActiveEffectList();
+    ActiveEffectList* pList = pPlayer->QMagicTarget().GetActiveEffectList();
     if (pList)
     {
         ++pList->ucIterating;
@@ -1369,8 +1369,8 @@ float UIUtils::GetPlayerHPGain()
         {
             EffectItem* pItem = it->get() ? it->get()->QEffect() : 0;
             if (pItem && !pItem->QEffectSetting()->QHideInUI()
-                && pItem->QConditions().IsTrue(pPlayer_2->QRef(), pPlayer_2->QRef())
-                && pItem->QEffectSetting()->CheckConditions(pPlayer_2->QRef(), pPlayer_2->QRef()))
+                && pItem->QConditions().IsTrue(pPlayer->QRef(), pPlayer->QRef())
+                && pItem->QEffectSetting()->CheckConditions(pPlayer->QRef(), pPlayer->QRef()))
             {
                 fTotal += GetEffectHPGain(it->get()->QSpell(), pItem, it->get()->QMagnitude());
             }
@@ -1575,7 +1575,7 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 void BSReadWriteLock_LockForRead(void* listener);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(void* notifier, Query* query);
@@ -1589,7 +1589,7 @@ bool PlayerHasWeapons(void* apWorkbenchRef)
     bool bhasWeap = false;
     Query query = { &bhasWeap, &apWorkbenchRef };
 
-    TESObjectREFR* manager = pPlayer_2;
+    TESObjectREFR* manager = pPlayer;
     BGSInventoryList* context = manager->pInventoryList;
     if (context)
     {
@@ -1621,7 +1621,7 @@ struct lambda_d5ef2ffd { bool* bhasWeap; TESObjectREFR** apWorkbenchRef; };   //
 uint64_t TESForm_GetFormComponent_2(uint64_t, uint32_t, bool);
 uint64_t HasNullMods(uint64_t, uint64_t, BGSInventoryItem*, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
@@ -1639,7 +1639,7 @@ bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryIt
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (!(value591 == 0)) {
                 const uint64_t value651 = reinterpret_cast<uint64_t>(self->apWorkbenchRef);
-                const uint64_t value691 = pPlayer_2;
+                const uint64_t value691 = pPlayer;
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
                 const uint64_t callResult851 = HasNullMods(value791, value691, arItem, callResult491);
                 const uint64_t value901 = reinterpret_cast<uint64_t>(self->bhasWeap);
@@ -2028,7 +2028,7 @@ struct Object11
     unsigned char m0;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* nsUIUtils_pModdedObject;
 extern void* nsUIUtils_pModdedInstanceData;
 Object10* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
@@ -2060,7 +2060,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                         nsUIUtils_pModdedObject = apArg1->apItem->m0->pObject;
                         void* result2 = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
                         nsUIUtils_pModdedInstanceData = result2;
-                        ConditionCheckParams_ctor_TESForm(params, pPlayer_2, pPlayer_2, 0);
+                        ConditionCheckParams_ctor_TESForm(params, pPlayer, pPlayer, 0);
                         busable = TESCondition_IsTrueForAllButFunction(sub, params, 0x11c0);
                         nsUIUtils_pModdedObject = 0;
                         nsUIUtils_pModdedInstanceData = 0;
@@ -2655,7 +2655,7 @@ uint32_t BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREF
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd {
 struct Data { char pad[0x10]; int count; };
 struct BGSInventoryItem { Form* pObject; void* spStackData; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 Data* TESForm_GetFormComponent_2(Form*, unsigned int);
 bool HasNullMods(void*, void*, BGSInventoryItem*, Data*);
 struct Caps { unsigned char* bhasWeap; void** apWorkbenchRef; };
@@ -2673,7 +2673,7 @@ int BSTArray_BGSInventoryItem::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_F
         if (*functor->bhasWeap) {
             Data* d = TESForm_GetFormComponent_2(it->pObject, 0x41505041);
             if (d && d->count) {
-                int ok = HasNullMods(*functor->apWorkbenchRef, pPlayer_2, it, d);
+                int ok = HasNullMods(*functor->apWorkbenchRef, pPlayer, it, d);
                 *functor->bhasWeap = (unsigned char)ok;
             } else {
                 *functor->bhasWeap = false;
@@ -3037,14 +3037,14 @@ class BGSAttachParentArray:public BaseFormComponent,public BGSTypedKeywordValueA
 BaseFormComponent* TESForm_GetFormComponent_2(TESForm*,unsigned int);
 // The anonymous-namespace HasNullMods helper.
 bool HasNullMods(TESObjectREFR*,TESObjectREFR*,const BGSInventoryItem&,BGSAttachParentArray*);
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 struct NullModVisitor {
  bool& found;TESObjectREFR*& workbench;
  BSContainer::ForEachResult operator()(const BGSInventoryItem& item)const {
   found=item.pObject->cFormType==0x2b;
   if(found) {
    BGSAttachParentArray* parents=static_cast<BGSAttachParentArray*>(TESForm_GetFormComponent_2(item.pObject,0x41505041));
-   if(parents&&parents->uiSize!=0)found=HasNullMods(workbench,pPlayer_2,item,parents);
+   if(parents&&parents->uiSize!=0)found=HasNullMods(workbench,pPlayer,item,parents);
    else found=false;
   }
   return found?BSContainer::Stop:BSContainer::Continue;
@@ -3807,7 +3807,7 @@ struct UpdateHPGainFunctor { float fHPGain; };   // the members used here
 
 // src: PC_PDB_2019 0x1412c47d0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 bool EffectSetting_CheckConditions(uint8_t*, uint8_t*, uint8_t*);
 bool TESCondition_IsTrue_TESObjectREFR(uint8_t*, uint8_t*, uint8_t*);
 float UIUtils_GetEffectHPGain(uint8_t*, uint8_t*, float);
@@ -3834,10 +3834,10 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
         v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc50_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
     if ((v0 != (uint64_t)0)) {
         if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0)) {
-            t0 = pPlayer_2;
+            t0 = pPlayer;
             tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
             if (((uint8_t)tESObjectREFR != (uint8_t)0x0)) {
-                t2 = pPlayer_2;
+                t2 = pPlayer;
                 t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
                 if (((uint8_t)checkConditions != (uint8_t)0x0)) {
@@ -4674,7 +4674,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_UIUtils()
 // @f4 0x142ad1800  game/interface/UIUtils.cpp:835
 namespace ns_init_StatusHandler_UIUtils {
 struct GlobalObject;
-extern GlobalObject StatusHandler_3;
+extern GlobalObject StatusHandler;
 void MainStatus_RegisterForStageEvents(GlobalObject* object);
 void atexit_StatusHandler_UIUtils();
 int atexit_atonexit(void (*function)());
@@ -4682,7 +4682,7 @@ int atexit_atonexit(void (*function)());
 // Constructs a global object and schedules its destruction.
 int init_StatusHandler_UIUtils()
 {
-    MainStatus_RegisterForStageEvents(&StatusHandler_3);
+    MainStatus_RegisterForStageEvents(&StatusHandler);
     return atexit_atonexit(atexit_StatusHandler_UIUtils);
 }
 }   // namespace ns_init_StatusHandler_UIUtils
@@ -5002,15 +5002,15 @@ void atexit_UIUtils_ButtonCodeToCharMap() { BSTScatterTableBase_dtor_BSFixedStri
 
 // @f4 0x142bf6ad0
 namespace ns_atexit_StatusHandler_UIUtils {
-extern void* StatusHandler_3;
+extern void* StatusHandler;
 extern void* MainStatusHandler_vftable_3[];
 extern void* BSTEventSink_MainStatus_StageEvent_vftable[];
 void MainStatus_UnregisterForStageEvents(void* apThis);
 
 void atexit_StatusHandler_UIUtils()
 {
-	StatusHandler_3 = MainStatusHandler_vftable_3;
-	MainStatus_UnregisterForStageEvents(&StatusHandler_3);
-	StatusHandler_3 = BSTEventSink_MainStatus_StageEvent_vftable;
+	StatusHandler = MainStatusHandler_vftable_3;
+	MainStatus_UnregisterForStageEvents(&StatusHandler);
+	StatusHandler = BSTEventSink_MainStatus_StageEvent_vftable;
 }
 }   // namespace ns_atexit_StatusHandler_UIUtils

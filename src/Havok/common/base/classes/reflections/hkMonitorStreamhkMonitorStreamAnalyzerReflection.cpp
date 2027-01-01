@@ -452,7 +452,7 @@ namespace ns_init_hkMonitorStreamColorTableClass {
 // checker binds only placeholders.
 
 extern unsigned char hkMonitorStreamColorTableClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkMonitorStreamColorTableClass[];
 
 void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
@@ -462,7 +462,7 @@ void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize
 
 void init_hkMonitorStreamColorTableClass()
 {
-    hkClass_ctor(hkMonitorStreamColorTableClass, "hkMonitorStreamColorTable", hkReferencedObjectClass_2, 40,
+    hkClass_ctor(hkMonitorStreamColorTableClass, "hkMonitorStreamColorTable", hkReferencedObjectClass, 40,
                   0, 0, 0, 0, hkMonitorStreamColorTableClass_Members, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkMonitorStreamColorTableClass

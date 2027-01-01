@@ -1929,7 +1929,7 @@ public:
     BSPointerHandle<TESObjectREFR> hActorTarget;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 class BGSScenePhase
 {
@@ -2092,7 +2092,7 @@ void TESTopicInfo::StartScene(TESObjectREFR* apRef)
     }
     else
     {
-        pscene->SetLastTarget(pPlayer_2);
+        pscene->SetLastTarget(pPlayer);
     }
 }
 }   // namespace ns_TESTopicInfo_StartScene

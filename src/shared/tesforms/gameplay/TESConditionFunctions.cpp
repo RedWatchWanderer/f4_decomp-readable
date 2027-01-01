@@ -464,7 +464,7 @@ struct NiRefObject
     unsigned int m_uiRefCount; // +0x8
 };
 
-extern Object2* __restrict pPlayer_2;
+extern Object2* __restrict pPlayer;
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*, void*, Object*);
 
 bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict apArg2, void* apParam2, Object* afReturnValue)
@@ -472,7 +472,7 @@ bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict a
     BSPointerHandleSmartPointer spgrab;
     int tmp2;
     afReturnValue->m0 = 0;
-    tmp2 = pPlayer_2->mb5c;
+    tmp2 = pPlayer->mb5c;
     spgrab.m_pObject = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &spgrab, apParam2, afReturnValue);
     void* grabbed = spgrab.m_pObject;
@@ -2082,7 +2082,7 @@ struct PlayerHandle {
 	PlayerCharacter* m_pObject;
 };
 
-extern "C" PlayerHandle pPlayer_2;
+extern "C" PlayerHandle pPlayer;
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern "C" void ConsoleLog_PrintLine(void* instance, const char* format, ...);
 extern __declspec(thread) char Script_m_bSystemOutput;
@@ -2096,8 +2096,8 @@ public:
 bool Script::GetVampireFeedConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
 	afReturnValue = 0.0f;
-	if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(pPlayer_2.m_pObject))
-		afReturnValue = static_cast<float>(pPlayer_2.m_pObject->GetVampireFeed());
+	if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(pPlayer.m_pObject))
+		afReturnValue = static_cast<float>(pPlayer.m_pObject->GetVampireFeed());
 
 	if (Script_m_bSystemOutput != 0)
 		ConsoleLog_PrintLine(reinterpret_cast<void*>(BSTSingletonSDMBase_pinstanceS_ConsoleLog), "Player is in Vampire Feed action >> %0.2f", afReturnValue);
@@ -2205,7 +2205,7 @@ public:
   void PrintLine(const char *apFormat, ...) throw();
 };
 extern ConsoleLog *BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 class Script {
@@ -2227,7 +2227,7 @@ bool Script::SameFactionConditionFunction(ConditionCheckParams &arData, void *ap
       if (pBase && pactorbase2) {
         for (FACTION_RANK &rRank : pBase->actorData) {
           if (rRank.pFaction &&
-              pactorbase2->actorData.GetFactionRank(rRank.pFaction, pOther == reinterpret_cast<Actor *>(pPlayer_2)) != -1) {
+              pactorbase2->actorData.GetFactionRank(rRank.pFaction, pOther == reinterpret_cast<Actor *>(pPlayer)) != -1) {
             afReturnValue = 1.0f;
             break;
           }
@@ -2398,34 +2398,34 @@ bool Cmd_SameSex_Eval(ConditionCheckParams& arData, void* apParam1, void* apPara
 
 // @f4 0x1404c88d0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1181
 namespace ns_Script_SameFactionAsPCConditionFunction {
-extern void* pPlayer_2;
+extern void* pPlayer;
 void Script_SameFactionConditionFunction(void*, void*, int);
 
 void Script_SameFactionAsPCConditionFunction(void* arData)
 {
-    Script_SameFactionConditionFunction(arData, pPlayer_2, 0);
+    Script_SameFactionConditionFunction(arData, pPlayer, 0);
 }
 }   // namespace ns_Script_SameFactionAsPCConditionFunction
 
 // @f4 0x1404c88f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1198
 namespace ns_Script_SameRaceAsPCConditionFunction {
-extern void* pPlayer_2;
+extern void* pPlayer;
 void Script_SameRaceConditionFunction(void*, void*, int);
 
 void Script_SameRaceAsPCConditionFunction(void* arData)
 {
-    Script_SameRaceConditionFunction(arData, pPlayer_2, 0);
+    Script_SameRaceConditionFunction(arData, pPlayer, 0);
 }
 }   // namespace ns_Script_SameRaceAsPCConditionFunction
 
 // @f4 0x1404c8910  shared/tesforms/gameplay/TESConditionFunctions.cpp:1215
 namespace ns_Script_SameSexAsPCConditionFunction {
-extern void* pPlayer_2;
+extern void* pPlayer;
 void Script_SameSexConditionFunction(void*, void*, int);
 
 void Script_SameSexAsPCConditionFunction(void* arData)
 {
-    Script_SameSexConditionFunction(arData, pPlayer_2, 0);
+    Script_SameSexConditionFunction(arData, pPlayer, 0);
 }
 }   // namespace ns_Script_SameSexAsPCConditionFunction
 
@@ -3599,7 +3599,7 @@ public:
     TESNPC* GetActorBase();            // the actor's base object
 };
 
-extern Actor* pPlayer_2;                        // the player
+extern Actor* pPlayer;                        // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -3624,8 +3624,8 @@ bool Cmd_GetFactionRankDifference_Eval(ConditionCheckParams& arData, TESForm* ap
     TESNPC* otherBase = other->GetActorBase();
     TESFaction* pfac = apParam1 ? apParam1->AsFaction() : 0;
     if (actorBase && otherBase && pfac) {
-        const int irank1 = actorBase->m_actorData.GetFactionRank(pfac, pact == pPlayer_2);
-        const int irank2 = otherBase->m_actorData.GetFactionRank(pfac, other == pPlayer_2);
+        const int irank1 = actorBase->m_actorData.GetFactionRank(pfac, pact == pPlayer);
+        const int irank2 = otherBase->m_actorData.GetFactionRank(pfac, other == pPlayer);
         if (irank1 != -1 && irank2 != -1)
             afReturnValue = (float)(irank1 - irank2);
     }
@@ -3934,15 +3934,15 @@ struct LocalSky
     Weather* currentWeather; // 0x98
 };
 
-extern LocalSky* tes_2;
+extern LocalSky* tes;
 
 // Console function GetWindSpeed: the current weather's wind speed.  src: STRING "GetWindSpeed >> %0.2f"
 bool Script_GetWindSpeedConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
-    if (tes_2 && tes_2->currentWeather)
+    if (tes && tes->currentWeather)
     {
-        *afReturnValue = tes_2->currentWeather->windSpeed;
+        *afReturnValue = tes->currentWeather->windSpeed;
         if (Script_m_bSystemOutput)
         {
             ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "GetWindSpeed >> %0.2f", *afReturnValue);
@@ -5907,7 +5907,7 @@ public:
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: TESForm (only the form type is used here)
 class TESForm {
@@ -5934,7 +5934,7 @@ bool Cmd_GetFactionRank_Eval(ConditionCheckParams& arData, void* apParam1, void*
         if (pact) {
             TESForm* faction = (TESForm*)apParam1;
             if (faction && faction->m_formType == 0xe)
-                afReturnValue = (float)pact->GetFactionRank((TESFaction*)faction, pact == pPlayer_2);
+                afReturnValue = (float)pact->GetFactionRank((TESFaction*)faction, pact == pPlayer);
             if (Script_m_bSystemOutput)
                 BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetFactionRank >> %0.2f", afReturnValue);
         }
@@ -6070,7 +6070,7 @@ public:
     uint16_t TES_GetDeadCount(TESNPC* npc);    // how many of an actor base are dead
 };
 
-extern ProcessLists* tes_2;     // the process lists singleton
+extern ProcessLists* tes;     // the process lists singleton
 
 // stand-in: what a condition function is evaluated on
 
@@ -6083,7 +6083,7 @@ bool Cmd_GetDeadCount_Eval(ConditionCheckParams& arData, void* apParam1, void* a
 {
     afReturnValue = 0;
     if (apParam1) {
-        afReturnValue = (float)tes_2->TES_GetDeadCount((TESNPC*)apParam1);
+        afReturnValue = (float)tes->TES_GetDeadCount((TESNPC*)apParam1);
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Dead Count: %0.2f", afReturnValue);
     }
@@ -8304,7 +8304,7 @@ struct PlayerCharacter {
     uint8_t m_flagsDFD;                 // dfd (bit 2: sleeping)
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -8314,7 +8314,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsPCSleeping_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = pPlayer_2->IsSleeping() ? 1.0f : 0.0f;
+    afReturnValue = pPlayer->IsSleeping() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsPlayerSleeping >> %0.2f", afReturnValue);
     return true;
@@ -8331,7 +8331,7 @@ public:
     bool IsAMurderer();               // whether the player has murdered someone
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -8341,7 +8341,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsPCAMurderer_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = pPlayer_2->IsAMurderer() ? 1.0f : 0.0f;
+    afReturnValue = pPlayer->IsAMurderer() ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsPlayerAMurderer >> %0.2f", afReturnValue);
     return true;
@@ -8583,7 +8583,7 @@ extern "C" __declspec(thread) unsigned char Script_m_bSystemOutput;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 // The player state object.  src: reasoned name
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 // Logs a formatted message.  src: reasoned name
 extern "C" void ConsoleLog_PrintLine(void* aLog, const char* aFormat, ...);
@@ -8594,7 +8594,7 @@ bool Script_GetAmountStolenSoldConditionFunction(void* arData, void* apParam1, v
 {
     *afReturnValue = 0.0f;
 
-    int raw = *(int*)((char*)pPlayer_2 + 0xbac);
+    int raw = *(int*)((char*)pPlayer + 0xbac);
     float value = (float)raw;
     *afReturnValue = value;
 
@@ -9911,7 +9911,7 @@ public:
     PlayerCharacter* pPtr;   // 0x00
 };
 
-extern BSTSmartPointerPlayerCharacter pPlayer_2;   // the player
+extern BSTSmartPointerPlayerCharacter pPlayer;   // the player
 
 // The console log (ConsoleLog.cpp): its instance and the line printer the condition functions report through. Not in include/ yet.
 class ConsoleLog
@@ -9929,9 +9929,9 @@ extern __declspec(thread) bool Script_m_bSystemOutput;
 bool Script::GetCannibalConditionFunction(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
-    if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(&*pPlayer_2))
+    if (arData.pActionRef == reinterpret_cast<TESObjectREFR*>(&*pPlayer))
     {
-        afReturnValue = static_cast<float>(pPlayer_2->IsInCannibalAction());
+        afReturnValue = static_cast<float>(pPlayer->IsInCannibalAction());
     }
 
     if (Script_m_bSystemOutput)
@@ -9960,7 +9960,7 @@ public:
     TESForm* CalculateClassCharGen();           // the player's default class
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on
 
@@ -9972,7 +9972,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetIsClassDefault_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    TESForm* defaultClass = pPlayer_2->CalculateClassCharGen();
+    TESForm* defaultClass = pPlayer->CalculateClassCharGen();
     TESForm* cls = apParam1 ? ((TESForm*)apParam1)->AsClass() : 0;
     if (defaultClass == cls)
         afReturnValue = 1.0f;
@@ -10302,7 +10302,7 @@ class Actor : public TESObjectREFR {
 uint32_t CountRecentFriendHits(const ExtraDataList* extra);
 const char* TESFullName_GetFullName_TESForm(TESObjectREFR* ref);     // the name of a reference for console output
 
-extern TESObjectREFR* pPlayer_2;    // the player
+extern TESObjectREFR* pPlayer;    // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -10322,7 +10322,7 @@ bool Cmd_GetFriendHit_Eval(ConditionCheckParams& arData, void* apParam1, void* a
         const int32_t hits = CountRecentFriendHits(pact->m_extraList);
         afReturnValue = (float)hits;
         if (Script_m_bSystemOutput) {
-            TESObjectREFR* player = pPlayer_2;
+            TESObjectREFR* player = pPlayer;
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             log->ConsoleLog_PrintLine("%s has hit %s %0.2f times", TESFullName_GetFullName_TESForm(player), TESFullName_GetFullName_TESForm(pact), afReturnValue);
         }
@@ -10972,7 +10972,7 @@ public:
     virtual BSPointerHandle_TESObjectREFR* GetTargetHandle(BSPointerHandle_TESObjectREFR* a_out);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct ConditionSubject;
 
@@ -10984,7 +10984,7 @@ bool Script_IsPlayersLastRiddenMountConditionFunction(ConditionSubject** a_subje
     ConditionSubject** subject = a_subject;
     *result = 0.0f;
     BSPointerHandle_TESObjectREFR targetHandle;
-    BSPointerHandle_TESObjectREFR* target = pPlayer_2->GetTargetHandle(&targetHandle);
+    BSPointerHandle_TESObjectREFR* target = pPlayer->GetTargetHandle(&targetHandle);
     BSPointerHandle_TESObjectREFR subjectHandle;
     if (TESObjectREFR_GetHandle(*subject, &subjectHandle)->iBits == target->iBits) {
         *result = 1.0f;
@@ -11104,12 +11104,12 @@ bool FormHolder::Script_IsActorConditionFunction(void* a, void* b, float* result
 
 // @f4 0x1404cfc10  shared/tesforms/gameplay/TESConditionFunctions.cpp:5899
 namespace ns_Script_IsPlayerMovingIntoNewSpaceConditionFunction {
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 uint8_t Script_IsPlayerMovingIntoNewSpaceConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint64_t value2 = pPlayer_2;
+    const uint64_t value2 = pPlayer;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
     if ((value3 & 16) != 0) {
         *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
@@ -11167,7 +11167,7 @@ bool Script_GetTimeDeadConditionFunction(ConditionCheckParams& arData, void* apP
 // @f4 0x1404cfcc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5944
 namespace ns_Script_GetLastPlayerActionConditionFunction {
 // The global settings object.  src: reasoned name
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 // Reads the current level.  src: reasoned name
 extern "C" int PlayerCharacter_GetRecentAction(void* aSettings);
@@ -11177,7 +11177,7 @@ extern "C" int PlayerCharacter_GetRecentAction(void* aSettings);
 bool Script_GetLastPlayerActionConditionFunction(void* arData, void* apParam1, void* apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
-    int level = PlayerCharacter_GetRecentAction(pPlayer_2);
+    int level = PlayerCharacter_GetRecentAction(pPlayer);
     *afReturnValue = (float)level;
     return true;
 }
@@ -11190,7 +11190,7 @@ struct ConditionArguments;
 struct PlayerCharacter;
 struct ScriptLog;
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ScriptLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -11200,7 +11200,7 @@ void ConsoleLog_PrintLine(ScriptLog* log, const char* format, ...);
 bool Script_IsPlayerActionActiveConditionFunction(const Condition*, int32_t apParam1, const ConditionArguments*, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
-    *afReturnValue = static_cast<float>(PlayerCharacter_IsActionInList(pPlayer_2, apParam1));
+    *afReturnValue = static_cast<float>(PlayerCharacter_IsActionInList(pPlayer, apParam1));
     if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "IsActionInList >> %0.2f", static_cast<double>(*afReturnValue));
     return true;
@@ -11459,7 +11459,7 @@ public:
     virtual bool Is3rdPersonVisible();               // 470: whether the player is in third person
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 
 // src: string in the executable (console command table: IsPC1stPerson, condition function)
@@ -11470,7 +11470,7 @@ bool Cmd_IsPC1stPerson_Eval(ConditionCheckParams& arData, void* apParam1, void* 
         afReturnValue = BSTSingletonSDMBase_pinstanceS_PlayerCamera->GetVATSReturnsTo1stPerson() ? 1.0f : 0.0f;
         return true;
     }
-    if (!pPlayer_2->Is3rdPersonVisible())
+    if (!pPlayer->Is3rdPersonVisible())
         afReturnValue = 1.0f;
     return true;
 }
@@ -12591,13 +12591,13 @@ struct PlayerCharacter {
     uint32_t m_teammateCount;           // cb0
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 // src: string in the executable (console command table: GetPlayerTeammateCount, condition function)
 bool Cmd_GetPlayerTeammateCount_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer_2->m_teammateCount;
+    afReturnValue = (float)pPlayer->m_teammateCount;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player teammate count  >> %d", (int)afReturnValue);
     return true;
@@ -15926,7 +15926,7 @@ public:
     bool UseLeftSideDialogueCameras();               // whether the player uses the left side camera
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 extern bool bTestLeftSideCameras_uValue_str;              // left side camera forced on
 
 
@@ -15937,7 +15937,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_UseLeftSideCamera_Eval(ConditionCheckParams& arData, void* param1, void* param2, float& afReturnValue)
 {
     afReturnValue = 0;
-    if (bTestLeftSideCameras_uValue_str || pPlayer_2->UseLeftSideDialogueCameras())
+    if (bTestLeftSideCameras_uValue_str || pPlayer->UseLeftSideDialogueCameras())
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("UseLeftSideCamera >> %.0f", afReturnValue);
@@ -16223,7 +16223,7 @@ public:
     virtual uint32_t GetCrimeGoldValue(TESFaction* faction);  // the crime gold the player owes a faction
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -16245,10 +16245,10 @@ bool Cmd_GetCrimeGold_Eval(ConditionCheckParams& arData, void* apParam1, void* a
             faction = (TESFaction*)apParam1;
         if (pactor) {
             if (faction) {
-                afReturnValue = (float)pPlayer_2->GetCrimeGoldValue(faction);
+                afReturnValue = (float)pPlayer->GetCrimeGoldValue(faction);
             } else {
                 TESFaction* crimeFaction = pactor->Actor_GetCrimeTrackingFaction();
-                afReturnValue = (float)pPlayer_2->GetCrimeGoldValue(crimeFaction);
+                afReturnValue = (float)pPlayer->GetCrimeGoldValue(crimeFaction);
             }
         }
         if (Script_m_bSystemOutput)
@@ -16498,7 +16498,7 @@ public:
     uint32_t TESObjectREFR_GetGoldAmount();
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 void ConsoleLog_PrintLine(void* log, const char* format, ...);
@@ -16517,10 +16517,10 @@ bool CanPayCrimeGold(TESObjectREFR** arData, void* apParam1, void* apParam2, Con
         pfaction = static_cast<TESFaction*>(apParam1);
     if (pactor)
     {
-        uint32_t igold = pPlayer_2->TESObjectREFR_GetGoldAmount();
+        uint32_t igold = pPlayer->TESObjectREFR_GetGoldAmount();
         if (!pfaction)
             pfaction = pactor->Actor_GetCrimeTrackingFaction();
-        if (igold >= pPlayer_2->GetCrimeGold(pfaction))
+        if (igold >= pPlayer->GetCrimeGold(pfaction))
             afReturnValue->value = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -16857,7 +16857,7 @@ public:
     virtual void InitiateSpectator();
     virtual uint32_t GetViolentCrimeGold(TESForm* faction);
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: STRING "Actor violent Crime Gold is %.02f "
 bool GetCrimeGoldViolent(ConditionCheckParams* arData, TESForm* apParam1, void* apParam2, float* afReturnValue)
@@ -16873,10 +16873,10 @@ bool GetCrimeGoldViolent(ConditionCheckParams* arData, TESForm* apParam1, void* 
         if (actor) {
             uint32_t gold;
             if (faction) {
-                gold = pPlayer_2->GetViolentCrimeGold(faction);
+                gold = pPlayer->GetViolentCrimeGold(faction);
             } else {
                 TESForm* crimeFaction = Actor_GetCrimeTrackingFaction(actor);
-                gold = pPlayer_2->GetViolentCrimeGold(crimeFaction);
+                gold = pPlayer->GetViolentCrimeGold(crimeFaction);
             }
             *afReturnValue = static_cast<float>(gold);
         }
@@ -16992,7 +16992,7 @@ public:
     virtual uint32_t GetNonViolentCrimeGoldValue(TESFaction* faction);  // the crime gold the player owes a faction
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -17014,10 +17014,10 @@ bool Cmd_GetCrimeGoldNonviolent_Eval(ConditionCheckParams& arData, void* apParam
             faction = (TESFaction*)apParam1;
         if (pactor) {
             if (faction) {
-                afReturnValue = (float)pPlayer_2->GetNonViolentCrimeGoldValue(faction);
+                afReturnValue = (float)pPlayer->GetNonViolentCrimeGoldValue(faction);
             } else {
                 TESFaction* crimeFaction = pactor->Actor_GetCrimeTrackingFaction();
-                afReturnValue = (float)pPlayer_2->GetNonViolentCrimeGoldValue(crimeFaction);
+                afReturnValue = (float)pPlayer->GetNonViolentCrimeGoldValue(crimeFaction);
             }
         }
         if (Script_m_bSystemOutput)
@@ -17825,7 +17825,7 @@ struct PlayerCharacter {
     uint32_t m_daysInJail;              // a30
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 // src: string in the executable (console command table: GetDaysInJail, condition function)
 bool Cmd_GetDaysInJail_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
@@ -17834,7 +17834,7 @@ bool Cmd_GetDaysInJail_Eval(ConditionCheckParams& arData, void* apParam1, void* 
     if (arData.pActionRef) {
         Actor* actor = arData.pActionRef->AsActor();
         if (actor)
-            afReturnValue = (float)pPlayer_2->m_daysInJail;
+            afReturnValue = (float)pPlayer->m_daysInJail;
         if (Script_m_bSystemOutput)
             BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Player will serve %0.2f days in jail", afReturnValue);
     }
@@ -17998,7 +17998,7 @@ public:
     uint32_t GetTotalAccumulatedCrimeGold(TESFaction* faction);    // the infamy crime gold the player has with a faction
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -18020,7 +18020,7 @@ bool Cmd_GetInfamy_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
             pfaction = pactor->Actor_GetCrimeTrackingFaction();
     }
     if (pfaction)
-        arReturnValue = (float)pPlayer_2->GetTotalAccumulatedCrimeGold(pfaction);
+        arReturnValue = (float)pPlayer->GetTotalAccumulatedCrimeGold(pfaction);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Total  Infamy Crime Gold of %.02f to the player", arReturnValue);
     return true;
@@ -18045,7 +18045,7 @@ struct ConditionCheckParams {
     TESForm* pActionRef;
 };
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 TESForm* Actor_GetCrimeTrackingFaction(TESForm* reference);
@@ -18065,7 +18065,7 @@ bool Script_GetViolentInfamyConditionFunction(ConditionCheckParams& arData, TESF
         }
     }
     if (apParam1) {
-        *arReturnValue = static_cast<float>(PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(pPlayer_2, apParam1));
+        *arReturnValue = static_cast<float>(PlayerCharacter_GetViolentAccumulatedCrimeGoldValue(pPlayer, apParam1));
     }
     if (Script_m_bSystemOutput) {
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Total Violent Infamy Crime Gold of %.02f to the player", *arReturnValue);
@@ -18086,7 +18086,7 @@ struct Target;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 Target* Actor_GetCrimeTrackingFaction(TESObjectREFR* object, ConditionCheckParams* subject);
 uint32_t PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(void* manager, Target* target);
@@ -18106,7 +18106,7 @@ bool Script_GetNonViolentInfamyConditionFunction(ConditionCheckParams& arData, T
             apParam1 = Actor_GetCrimeTrackingFaction(candidate, &arData);
     }
     if (apParam1)
-        *arReturnValue = (float)PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(pPlayer_2, apParam1);
+        *arReturnValue = (float)PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue(pPlayer, apParam1);
     if (Script_m_bSystemOutput)
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Total Non Violent Infamy Crime Gold of %.02f to the player", *arReturnValue);
     return true;
@@ -18863,13 +18863,13 @@ bool Cmd_EPMagic_SpellHasSkill_Eval(ConditionCheckParams& arData, void* apParam1
 
 // @f4 0x1404d6ad0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11320
 namespace ns_Script_EPAlchemy_GetMakingPoisonConditionFunction {
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern float real_3f800000;
 
 uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint64_t value2 = pPlayer_2;
+    const uint64_t value2 = pPlayer;
     const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
     if (!((value3 & 8) == 0)) {
         const float value4 = real_3f800000;
@@ -18905,14 +18905,14 @@ struct ConditionState
     FormCollection* collection;
 };
 
-extern ConditionState* pPlayer_2;
+extern ConditionState* pPlayer;
 
 bool Script_EPAlchemy_GetEffectHasKeywordConditionFunction(ConditionContext* arData, Form* apParam1, uint32_t apParam2, float* afReturnValue)
 {
     *afReturnValue = 0.0f;
     if (apParam1)
     {
-        FormCollection* peffect = pPlayer_2->collection;
+        FormCollection* peffect = pPlayer->collection;
         *afReturnValue = peffect && peffect->matcher.Contains(apParam1, false) ? 1.0f : 0.0f;
     }
     return true;
@@ -18962,7 +18962,7 @@ public:
     uint32_t GetStolenItemValueNoCrime(TESFaction* faction);    // value of the items stolen from a faction that no crime was reported for
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on
 
@@ -18975,7 +18975,7 @@ bool Cmd_GetStolenItemValueNoCrime_Eval(ConditionCheckParams& arData, void* apPa
 {
     afReturnValue = 0;
     if (apParam1)
-        afReturnValue = (float)pPlayer_2->GetStolenItemValueNoCrime((TESFaction*)apParam1);
+        afReturnValue = (float)pPlayer->GetStolenItemValueNoCrime((TESFaction*)apParam1);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Stolen Item Value no Crime is >> %0.2f", afReturnValue);
     return true;
@@ -18993,7 +18993,7 @@ public:
     uint32_t GetStolenItemValueCrime(TESFaction* faction);    // value of the items stolen from a faction with a crime reported
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on
 
@@ -19006,7 +19006,7 @@ bool Cmd_GetStolenItemValue_Eval(ConditionCheckParams& arData, void* apParam1, v
 {
     afReturnValue = 0;
     if (apParam1)
-        afReturnValue = (float)pPlayer_2->GetStolenItemValueCrime((TESFaction*)apParam1);
+        afReturnValue = (float)pPlayer->GetStolenItemValueCrime((TESFaction*)apParam1);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Stolen Item Value Crime is >> %0.2f", afReturnValue);
     return true;
@@ -19190,7 +19190,7 @@ public:
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -19208,7 +19208,7 @@ bool Cmd_LevelMinusPCLevel_Eval(ConditionCheckParams& arData, void* apParam1, vo
         if (pactor)
             level = pactor->GetLevel();
     }
-    aReturnValue = (float)(level - pPlayer_2->GetLevel());
+    aReturnValue = (float)(level - pPlayer->GetLevel());
     return true;
 }
 }   // namespace ns_Script_LevelMinusPCLevelConditionFunction
@@ -19763,7 +19763,7 @@ public:
     int32_t GetRelationshipValue(Actor* actor);    // the relationship rank of the player with an actor
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 int32_t BGSRelationship_GetRelationshipValue(int32_t level);   // the relationship rank value of a level (3: friend)
 
@@ -19783,7 +19783,7 @@ bool Cmd_IsInFriendStatewithPlayer_Eval(ConditionCheckParams& arData, void* apPa
     if (arData.pActionRef) {
         Actor* pactor = arData.pActionRef->AsActor();
         if (pactor && (pactor->Actor_GetBribedbyPlayer() || pactor->Actor_GetIntimidatedbyPlayer()
-                || pPlayer_2->GetRelationshipValue(pactor) >= BGSRelationship_GetRelationshipValue(BGSRelationship::FRIEND)))
+                || pPlayer->GetRelationshipValue(pactor) >= BGSRelationship_GetRelationshipValue(BGSRelationship::FRIEND)))
             afReturnValue = 1.0f;
     }
     if (Script_m_bSystemOutput)
@@ -20012,7 +20012,7 @@ public:
     uint8_t m_playerFlags;              // e02
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 
 
@@ -20023,7 +20023,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetRealHoursPassed_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer_2->GetPlayTime() * 0.001f * (1.0f / 60.0f) * (1.0f / 60.0f);
+    afReturnValue = (float)pPlayer->GetPlayTime() * 0.001f * (1.0f / 60.0f) * (1.0f / 60.0f);
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Get Real Hours Passed >> %0.2f", afReturnValue);
     return true;
@@ -20289,7 +20289,7 @@ struct PlayerCharacter {
     int32_t m_dialogueInput;            // d3c
 };
 
-extern PlayerCharacter* pPlayer_2;              // the player
+extern PlayerCharacter* pPlayer;              // the player
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -20299,7 +20299,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetPlayerDialogueInput_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    afReturnValue = (float)pPlayer_2->m_dialogueInput;
+    afReturnValue = (float)pPlayer->m_dialogueInput;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Input was  %0.f", afReturnValue);
     return true;
@@ -20336,7 +20336,7 @@ struct Player
     }
 };
 
-extern Player* pPlayer_2;
+extern Player* pPlayer;
 extern ConditionLogger* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
@@ -20345,7 +20345,7 @@ void ConsoleLog_PrintLine(ConditionLogger* logger, const char* format, ...);
 bool Script_GetPlayerWalkawayConditionFunction(ConditionSubject*, const ConditionArgument*, const ConditionArgument*,
                    float* afReturnValue)
 {
-    Scene* pscene = pPlayer_2->GetCurrentScene();
+    Scene* pscene = pPlayer->GetCurrentScene();
     if (pscene && pscene->PlayerWalkedAway())
         *afReturnValue = 1.0f;
     else
@@ -20942,7 +20942,7 @@ float TESObjectREFR_GetDistanceFromReference(Actor* from, Actor* to, bool flag0,
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
 
 // The player.
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 // Whether the calling thread echoes condition results to the console.
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -20952,9 +20952,9 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 bool GetCommandDistance(ConditionSubject* arData, void* apParam1, void* apParam2, ConditionResult* afReturnValue)
 {
     afReturnValue->bits = 0;
-    Actor* pcommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+    Actor* pcommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
     if (pcommand) {
-        afReturnValue->value = TESObjectREFR_GetDistanceFromReference(pcommand, pPlayer_2, false, false);
+        afReturnValue->value = TESObjectREFR_GetDistanceFromReference(pcommand, pPlayer, false, false);
     }
     if (Script_m_bSystemOutput) {
         ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "CommandDistance: %0.f", afReturnValue->value);
@@ -20965,7 +20965,7 @@ bool GetCommandDistance(ConditionSubject* arData, void* apParam1, void* apParam2
 
 // @f4 0x1404d8970  shared/tesforms/gameplay/TESConditionFunctions.cpp:12840
 namespace ns_Script_GetTypeofCommandPerformConditionFunction {
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* PlayerCharacter_GetActorDoingPlayerCommand(void* manager);
@@ -20984,10 +20984,10 @@ bool ExecuteTypeofCommand(layout::ConditionCheckParams* arData, void* apParam1, 
     *static_cast<unsigned int*>(afReturnValue) = 0;
     void* pcommand = AsCommandFormType65(arData->pActionRef);
     if (!pcommand)
-        pcommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2);
+        pcommand = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
     if (pcommand) {
         void* pproc = *reinterpret_cast<void**>(static_cast<char*>(pcommand) + 0x300);
-        if (pproc && (AIProcess_GetCommandPackage(pproc) || PlayerCharacter_GetActorDoingPlayerCommand(pPlayer_2)))
+        if (pproc && (AIProcess_GetCommandPackage(pproc) || PlayerCharacter_GetActorDoingPlayerCommand(pPlayer)))
             *static_cast<float*>(afReturnValue) = static_cast<float>(AIProcess_QCommandType(pproc));
     }
     if (Script_m_bSystemOutput)
@@ -21019,7 +21019,7 @@ public:
     TESTopicInfo* GetChallengeTestInfo();      // the info the player last said
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -21029,7 +21029,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetSpeechChallengeSuccessLevel_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    TESTopicInfo* pinfo = pPlayer_2->GetChallengeTestInfo();
+    TESTopicInfo* pinfo = pPlayer->GetChallengeTestInfo();
     if (pinfo)
         afReturnValue = (float)pinfo->pParentTopic->TESTopic_GetTopicChallangeSuccess();
     if (Script_m_bSystemOutput)
@@ -21172,7 +21172,7 @@ public:
     TESTopicInfo* GetChallengeTestInfo();      // the info the player last said
 };
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;                   // the console log singleton
@@ -21182,7 +21182,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_GetInfoChallangeSuccess_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0;
-    TESTopicInfo* pinfo = pPlayer_2->GetChallengeTestInfo();
+    TESTopicInfo* pinfo = pPlayer->GetChallengeTestInfo();
     if (pinfo)
         afReturnValue = (float)pinfo->GetSuccessLevel();
     if (Script_m_bSystemOutput)
@@ -21226,7 +21226,7 @@ public:
 };
 
 extern DialogueManager* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;  // the dialogue manager singleton
-extern DialogueContext* pPlayer_2;  // the rumor dialogue context
+extern DialogueContext* pPlayer;  // the rumor dialogue context
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -21243,7 +21243,7 @@ bool Cmd_HasValidRumorTopic_Eval(ConditionCheckParams& arData, void* apParam1, v
     afReturnValue = 0;
     Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
     if (!pactor || !pactor->HasNoRumors()) {
-        TESTopicInfo* ptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_GetRunningQuestTopicInfo(0, DST_PLAYERDIALOGUE_PLAYER_RUMOR, pPlayer_2, arData.pActionRef, 0, 0, 0);
+        TESTopicInfo* ptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->BGSStoryTeller_GetRunningQuestTopicInfo(0, DST_PLAYERDIALOGUE_PLAYER_RUMOR, pPlayer, arData.pActionRef, 0, 0, 0);
         if (ptopicinfo) {
             TESQuest* quest = (TESQuest*)apParam1;
             if (!quest || (ptopicinfo->pParentTopic && ptopicinfo->pParentTopic->pOwnerQuest == quest))
@@ -21556,7 +21556,7 @@ public:
     virtual DialogueTarget* GetCurrentScene();    // 2e0: the reference's dialogue state
 };
 
-extern BSPointerHandle_TESObjectREFR hPlayer_2;   // the player's handle
+extern BSPointerHandle_TESObjectREFR hPlayer;   // the player's handle
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -21571,7 +21571,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsMyDialogueTargetPlayer_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     DialogueTarget* pscene = arData.pActionRef->GetCurrentScene();
-    if (pscene && pscene->BGSScene_GetLastTarget() == hPlayer_2)
+    if (pscene && pscene->BGSScene_GetLastTarget() == hPlayer)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("Is Current Target player: %0.f", afReturnValue);
@@ -21858,7 +21858,7 @@ public:
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -21873,7 +21873,7 @@ extern __declspec(thread) bool Script_m_bSystemOutput;       // set while a cons
 bool Cmd_IsPlayerRiding_Eval(ConditionCheckParams& arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     Actor* pactor = arData.pActionRef ? arData.pActionRef->AsActor() : 0;
-    afReturnValue = pactor && pactor->IsBeingRiddenBy(pPlayer_2) ? 1.0f : 0.0f;
+    afReturnValue = pactor && pactor->IsBeingRiddenBy(pPlayer) ? 1.0f : 0.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsPlayerRiding>> %0.2f", afReturnValue);
     return true;
@@ -21909,7 +21909,7 @@ public:
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -21925,7 +21925,7 @@ bool Cmd_PlayerVisualDetection_Eval(ConditionCheckParams& arData, void* apParam1
 {
     if (arData.pActionRef->AsActor()) {
         Actor* actor = arData.pActionRef->AsActor();
-        DetectionData* detection = actor->Actor_GetDetectionState(pPlayer_2);
+        DetectionData* detection = actor->Actor_GetDetectionState(pPlayer);
         if (detection)
             afReturnValue = (float)detection->m_visualDetection;
     }
@@ -21964,7 +21964,7 @@ public:
 // stand-in: PlayerCharacter
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;  // the player
+extern PlayerCharacter* pPlayer;  // the player
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -21980,7 +21980,7 @@ bool Cmd_PlayerAudioDetection_Eval(ConditionCheckParams& arData, void* apParam1,
 {
     if (arData.pActionRef->AsActor()) {
         Actor* actor = arData.pActionRef->AsActor();
-        DetectionData* detection = actor->Actor_GetDetectionState(pPlayer_2);
+        DetectionData* detection = actor->Actor_GetDetectionState(pPlayer);
         if (detection)
             afReturnValue = (float)detection->m_audioDetection;
     }
@@ -22584,7 +22584,7 @@ struct PlayerLevelSource
 	uint16_t Actor_GetLevel();  // player level
 };
 
-extern PlayerLevelSource* pPlayer_2;
+extern PlayerLevelSource* pPlayer;
 
 struct ConditionCheckParams
 {
@@ -22595,7 +22595,7 @@ bool Script_IsEncounterAbovePlayerLevelFunction(ConditionCheckParams& arData, vo
 {
 	if (arData.pActionRef) {
 		BGSEncounterZone* pzone = arData.pActionRef->TESObjectREFR_GetEncounterZone();
-		*afReturnValue = (pzone && pzone->GetLevel() > pPlayer_2->Actor_GetLevel()) ? 1.0f : 0.0f;
+		*afReturnValue = (pzone && pzone->GetLevel() > pPlayer->Actor_GetLevel()) ? 1.0f : 0.0f;
 	}
 	return true;
 }

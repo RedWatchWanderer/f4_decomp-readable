@@ -621,7 +621,7 @@ extern const unsigned char VATS_vftable_WeaponFiredEvent[];
 extern const unsigned char VATS_vftable_ProjectileBeginUpdateEvent[];
 extern const unsigned char VATS_vftable_TESHitEvent[];
 extern const unsigned char VATS_vftable_TESDeathEvent[];
-extern unsigned char bVATSCriticalDeathPlayback_2[];
+extern unsigned char bVATSCriticalDeathPlayback[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_VATS;
 
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* p);
@@ -681,7 +681,7 @@ void VATS_dtor(VATS* self)
     self->hitVtable = (void*)&VATS_vftable_TESHitEvent;
     self->deathVtable = (void*)&VATS_vftable_TESDeathEvent;
 
-    SettingHandlerMap_UninstallSettingHandler((void*)&bVATSCriticalDeathPlayback_2, (void*)&VATSUtils_OnINIChange);
+    SettingHandlerMap_UninstallSettingHandler((void*)&bVATSCriticalDeathPlayback, (void*)&VATSUtils_OnINIChange);
     VATS_ClearCommandList(self);
     VATSCameraContext_ClearContext(self->rCameraContext);
 
@@ -773,7 +773,7 @@ void VATS_dtor(VATS* self)
 
 // @f4 0x140fdfef0  game/ai/combat/VATS.cpp:3540
 namespace ns_VATS_InitializeCommand {
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern uint32_t BGSEquipIndex_DEFAULT;
 
 class TBO_InstanceData
@@ -822,7 +822,7 @@ void VATSCommand::VATS_InitializeCommand(const uint32_t* ahTarget, int aeAction)
     Form* form;
     {
         BGSObjectInstanceT_TESObjectWEAP lookup;
-        Actor_GetCurrentWeapon(pPlayer_2, &lookup, BGSEquipIndex_DEFAULT);
+        Actor_GetCurrentWeapon(pPlayer, &lookup, BGSEquipIndex_DEFAULT);
         form = lookup.pObject;
     }
     if (aeAction == ActionPoints::ACTION_COUNT)
@@ -1249,7 +1249,7 @@ public:
 	BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aIndex) const;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern unsigned int BGSEquipIndex_DEFAULT;
 extern float fVATSSightedEnterSec_uValue_str;
 
@@ -1263,7 +1263,7 @@ void VATS::VATS_SetupSightedCommand(const BSTSmartPointer_VATSCommand& aspSightC
 	BSPointerHandle target(ahTarget);
 	VATSCommand* cmd = aspSightCommand.pPtr;
 	BGSEquipIndex equip = { BGSEquipIndex_DEFAULT };
-	BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(equip);
+	BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer->GetCurrentWeapon(equip);
 	NiAVObject* instance = weapon.instanceData;
 	if (instance) {
 		if (_InterlockedDecrement(&instance->m_uiRefCount) == 0)
@@ -1350,7 +1350,7 @@ public:
 class PlayerCharacter;
 
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 
 class ActionPoints
@@ -1376,7 +1376,7 @@ public:
 	void SetupReload(BSPointerHandle<TESObjectREFR> ahTarget)
 	{
 		{
-			BGSObjectInstanceT<TESObjectWEAP> kWeapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+			BGSObjectInstanceT<TESObjectWEAP> kWeapon = pPlayer->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
 		}
 		eAction = ActionPoints::RELOAD;
 		hTarget = ahTarget;
@@ -3246,7 +3246,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 void VATS_EvaluateCommand(VATS* self, BSTSmartPointer_VATSCommand* aspCommand)
 {
@@ -3265,7 +3265,7 @@ void VATS_EvaluateCommand(VATS* self, BSTSmartPointer_VATSCommand* aspCommand)
                 VATSCommand* value711 = aspCommand->pPtr;
                 const uint8_t value741 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value711) + 0x122);
                 if (!((value741 & 2) == 0)) {
-                    const uint64_t value831 = pPlayer_2;
+                    const uint64_t value831 = pPlayer;
                     spattackData = 0;
                     const uint64_t callResult991 = Actor_GetAttackDataMap(value831);
                     const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(callResult991);
@@ -3302,7 +3302,7 @@ uint64_t Actor_IsOnMount(uint64_t);
 bhkCharacterController* Actor_GetCharController(uint64_t);
 
 extern uint8_t bVATSDisable_uValue_str;
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 bool VATS_CanPlayerStartVATS(layout::VATS* self)
 {
@@ -3311,10 +3311,10 @@ bool VATS_CanPlayerStartVATS(layout::VATS* self)
     if (!(value61 != 0)) {
         const uint8_t value151 = bVATSDisable_uValue_str;
         if (!(value151 != 0)) {
-            const uint64_t value241 = pPlayer_2;
+            const uint64_t value241 = pPlayer;
             const uint64_t callResult311 = Actor_IsOnMount(value241);
             if (!(static_cast<uint8_t>(callResult311) != 0)) {
-                const uint64_t value401 = pPlayer_2;
+                const uint64_t value401 = pPlayer;
                 bhkCharacterController* pcon = Actor_GetCharController(value401);
                 if (!(pcon == 0)) {
                     const uint32_t value571 = pcon->iFlags;
@@ -4672,7 +4672,7 @@ struct WorldState {
     }
 };
 
-extern WorldState* pPlayer_2;
+extern WorldState* pPlayer;
 
 struct bhkNPCollisionObject {
     const uintptr_t* dispatch;
@@ -4709,7 +4709,7 @@ void VATSUtils::CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags aeM
     projectileContext.Enter(0x6a);
     aspProjectile.Reset(0);
 
-    void* pparentCell = pPlayer_2->CurrentWorldOwner();
+    void* pparentCell = pPlayer->CurrentWorldOwner();
     if (pparentCell) {
         switch (aeMotionType) {
         case BGSProjectile::MOTION_MISSILE: {

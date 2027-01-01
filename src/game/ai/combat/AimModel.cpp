@@ -346,7 +346,7 @@ struct ViewSettings {
   unsigned char flags;
 };
 extern Camera *BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern ViewSettings *pPlayer_2;
+extern ViewSettings *pPlayer;
 extern float fAimModelPlayer3rdSightsConeMultMin_uValue_str, fAimModelAIIronSightsConeMult_uValue_str, fAimModelConeIronsightsMultipleCrippledLimbMult_uValue_str, fAimModelConeIronSightsSingleCrippledLimbMult_uValue_str;
 extern bool bAimModelCrippledLimbsAffectPlayer_uValue_str;
 extern float fAimModelMinConeMultipleCrippledLimbMult_uValue_str, fAimModelMinConeSingleCrippledLimbMult_uValue_str, fAimModelMaxConeMultipleCrippledLimbMult_uValue_str, fAimModelMaxConeSingleCrippledLimbMult_uValue_str;
@@ -378,7 +378,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
     if (rActor == TESObjectREFR_pPlayerRefr) {
       fironSightsMultiplier = AimModelData_fAimModelConeIronSightsMultiplier;
       CameraState *state = BSTSingletonSDMBase_pinstanceS_PlayerCamera->state;
-      if (state && state->id >= 8 && !(pPlayer_2->flags & 4))
+      if (state && state->id >= 8 && !(pPlayer->flags & 4))
         fironSightsMultiplier = fironSightsMultiplier > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? fironSightsMultiplier : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
     } else {
       fironSightsMultiplier = fAimModelAIIronSightsConeMult_uValue_str;

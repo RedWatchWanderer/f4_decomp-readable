@@ -544,7 +544,7 @@ struct WorkbenchRecipeData
     HeapArray<FormValuePair>* pRecipe;
 };
 extern WorkbenchRecipeData* RobotWorkBench_DefaultBotRecipe_pForm;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 struct ModsCollector
 {
@@ -605,7 +605,7 @@ void RobotModMenu::BaseBotBuildConfirmed()
     if (pbaseBotRecipe) {
         GenerateBestRecipe(pbaseBotRecipe->pRecipe, Filter, &totalConsumedItems);
         nsWorkbenchUtils::GiveSpareChangeToPlayer(pbaseBotRecipe->pRecipe, totalConsumedItems,
-                                                  spWorkbenchContainerRef ? spWorkbenchContainerRef : pPlayer_2, false);
+                                                  spWorkbenchContainerRef ? spWorkbenchContainerRef : pPlayer, false);
     }
     for (FormValuePair item : totalConsumedItems)
         RemoveItemFromWorkshopContainers((TESBoundObject*)item.GetForm(), item.GetValue());

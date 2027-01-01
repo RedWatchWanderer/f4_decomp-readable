@@ -213,13 +213,13 @@ namespace ns_ExamineMenu_GetInventoryEntryEquipState {
 class ExamineMenu;
 void TESObjectREFR_GetHandle(char*, uint64_t*);
 void InventoryUserUIInterfaceEntry_GetEquipState(void*, uint64_t*, uint32_t);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ExamineMenu_GetInventoryEntryEquipState(const ExamineMenu* self, void* arEntry)
 {
     uint64_t hplayer;
-    char* v1 = pPlayer_2;
+    char* v1 = pPlayer;
     TESObjectREFR_GetHandle(v1, &hplayer);
     InventoryUserUIInterfaceEntry_GetEquipState(arEntry, &hplayer, 0);
 }
@@ -1033,10 +1033,10 @@ public:
 class PlayerCharacter : public TESObjectREFR {
 public:
     // The player.  src: modding community (CommonLibF4 PlayerCharacter::GetSingleton)
-    static PlayerCharacter* GetSingleton() { return pPlayer_2; }
+    static PlayerCharacter* GetSingleton() { return pPlayer; }
 
     // The player singleton.  src: reasoned
-    static PlayerCharacter* pPlayer_2;
+    static PlayerCharacter* pPlayer;
 };
 
 // An inventory entry as the menus show it (0x20 bytes).  src: PC_PDB_2019 (class name); layout src: reasoned (the
@@ -1283,7 +1283,7 @@ struct ModChoiceData
 	Target10* target;  // 10
 };
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 extern uint64_t nsUIUtils_pModdedObject;
 extern uint64_t nsUIUtils_pModdedInstanceData;
 
@@ -1367,7 +1367,7 @@ bool ExamineMenu::ExamineMenu_CheckRequirements(ModChoiceData* arModChoiceData)
 	if (arModChoiceData->pMod) {
 		SetDataForConditionCheck();
 		TESCondition* member = &arModChoiceData->pMod->Conditions;
-		if (!member->pHead || member->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)) {
+		if (!member->pHead || member->TESCondition_IsTrue_TESObjectREFR(pPlayer, pPlayer)) {
 			nsUIUtils_pModdedObject = 0;
 			nsUIUtils_pModdedInstanceData = 0;
 			return arModChoiceData->target->BGSConstructibleObject_ListHasRequiredItems(reinterpret_cast<char*>(this) + 0x250, 0, 0);
@@ -2929,7 +2929,7 @@ enum ForEachResult { Stop = 0, Continue = 1 };
 
 extern TESForm *nsUIUtils_pModdedObject;
 extern TBO_InstanceData *nsUIUtils_pModdedInstanceData;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 
 // The captures of the lambda, in capture order.
 struct ModChoiceCaptures {
@@ -2953,7 +2953,7 @@ BSContainer::ForEachResult ExamineMenu_lambda_86f9aa59_operator_call(ModChoiceCa
       if (precipe->Conditions.pHead) {
         nsUIUtils_pModdedObject = apCaptures->apObj;
         nsUIUtils_pModdedInstanceData = apCaptures->pitem->GetInstanceData(apCaptures->rcurrEntry.usStackIndexA[0]);
-        ConditionCheckParams params(pPlayer_2, pPlayer_2, nullptr);
+        ConditionCheckParams params(pPlayer, pPlayer, nullptr);
         bpass = precipe->Conditions.IsTrueForAllButFunction(params, 0x11c0);
         nsUIUtils_pModdedObject = nullptr;
         nsUIUtils_pModdedInstanceData = nullptr;
@@ -3853,7 +3853,7 @@ public:
                           TESObjectREFR* apOldContainer, const INSTANCE_FILTER* apFilter, const TESObjectREFR* apNewContainer);
 };
 
-extern TESObjectREFR* pPlayer_2;   // the player
+extern TESObjectREFR* pPlayer;   // the player
 
 // Callback state of the mod walk: finds whether the item already has this mod at this rank.
 struct HasModAtRankFunctor
@@ -3924,7 +3924,7 @@ BSContainer::ForEachResult ExamineMenuAddLooseModFunctor::ExamineMenu_lambda_f84
             BSTSmartPointer<ExtraDataList> spitemExtraData;
             spitemExtraData = new ExtraDataList;
             spitemExtraData->SetModRank(acRank);
-            pPlayer_2->AddInventoryItem((TESBoundObject*)plooseMod, spitemExtraData, 1, 0, 0, 0);
+            pPlayer->AddInventoryItem((TESBoundObject*)plooseMod, spitemExtraData, 1, 0, 0, 0);
         }
     }
     return BSContainer::Continue;
@@ -4810,14 +4810,14 @@ BSContainer::ForEachResult lambda_ff017d0328a708522381027773876886::ExamineMenu_
 // @f4 0x140b27430  game/interface/menus/ExamineMenu.cpp:4166
 namespace ns_ExamineMenu_lambda_e1ec67da_operator_call {
 void TESObjectREFR_AddInventoryItem(char*, TESBoundObject*, uint64_t*, uint32_t, uint64_t, uint64_t, uint64_t);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_e1ec67da_operator_call(void* self, layout::BSTTuple_TESBoundObject* aItem)
 {
     uint64_t l58;
     uint32_t v1 = aItem->Second;
-    char* v2 = pPlayer_2;
+    char* v2 = pPlayer;
     TESBoundObject* v3 = aItem->First;
     l58 = 0;
     TESObjectREFR_AddInventoryItem(v2, v3, &l58, v1, 0, 0, 0);
@@ -4828,7 +4828,7 @@ uint32_t ExamineMenu_lambda_e1ec67da_operator_call(void* self, layout::BSTTuple_
 // @f4 0x140b27480  game/interface/menus/ExamineMenu.cpp:4171
 namespace ns_ExamineMenu_lambda_e1ec67da_helper_func_cdecl {
 void TESObjectREFR_AddInventoryItem(char*, TESBoundObject*, uint64_t*, uint32_t, uint64_t, uint64_t, uint64_t);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(layout::BSTTuple_TESBoundObject* aItem)
@@ -4836,7 +4836,7 @@ uint32_t ExamineMenu_lambda_e1ec67da_helper_func_cdecl(layout::BSTTuple_TESBound
     uint64_t l50;
     uint32_t v1 = aItem->Second;
     TESBoundObject* v2 = aItem->First;
-    char* v3 = pPlayer_2;
+    char* v3 = pPlayer;
     l50 = 0;
     TESObjectREFR_AddInventoryItem(v3, v2, &l50, v1, 0, 0, 0);
     return BSContainer::Continue;
@@ -8332,7 +8332,7 @@ public:
     void AddInventoryItem(TESBoundObject* o, LocalBSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra, unsigned int count, LocalTESObjectREFR* a, const INSTANCE_FILTER* b, const LocalTESObjectREFR* c);
 };
 
-extern LocalTESObjectREFR* pPlayer_2;
+extern LocalTESObjectREFR* pPlayer;
 
 int BSTArray_ForEach_lambda_e1ec67da(LocalArr* self)
 {
@@ -8343,7 +8343,7 @@ int BSTArray_ForEach_lambda_e1ec67da(LocalArr* self)
     LocalEntry* e = !self->n ? 0 : p + self->n;
     for (; p != e; ++p) {
         LocalBSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> sp;
-        pPlayer_2->AddInventoryItem(p->obj, sp, p->count, 0, 0, 0);
+        pPlayer->AddInventoryItem(p->obj, sp, p->count, 0, 0, 0);
     }
     return BSContainer::Continue;
 }

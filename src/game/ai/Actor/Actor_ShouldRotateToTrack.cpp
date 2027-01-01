@@ -147,7 +147,7 @@ public:
   int RequestDetectionLevel(Actor *, DETECTION_PRIORITY) throw();
   bool ShouldRotateToTrack() throw();
 };
-extern Actor *pPlayer_2, *TESObjectREFR_pPlayerRefr;
+extern Actor *pPlayer, *TESObjectREFR_pPlayerRefr;
 
 class NiRTTI;
 extern NiRTTI NiFloatExtraDataController_ms_RTTI, NiBlendFloatInterpolator_ms_RTTI;
@@ -227,8 +227,8 @@ bool Actor::ShouldRotateToTrack() throw() {
           return false;
       }
     }
-    if (pPlayer_2->IsSneaking() && target == pPlayer_2 &&
-        RequestDetectionLevel(pPlayer_2,
+    if (pPlayer->IsSneaking() && target == pPlayer &&
+        RequestDetectionLevel(pPlayer,
                               static_cast<DETECTION_PRIORITY>(3)) <= 0)
       return false;
     TESPackage *ppack = pCurrentProcess->CurrentPackage_pPackage;

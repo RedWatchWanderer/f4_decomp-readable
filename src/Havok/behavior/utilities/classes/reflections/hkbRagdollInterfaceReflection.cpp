@@ -13,12 +13,12 @@ void* hkbRagdollInterface_staticClass()
 }
 
 // @f4 0x142b02450  Havok/behavior/utilities/classes/reflections/hkbRagdollInterfaceReflection.cpp:52
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbRagdollInterfaceClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hkbRagdollInterfaceClass()
 {
-    hkClass_ctor(hkbRagdollInterfaceClass, "hkbRagdollInterface", hkReferencedObjectClass_2, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hkbRagdollInterfaceClass, "hkbRagdollInterface", hkReferencedObjectClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

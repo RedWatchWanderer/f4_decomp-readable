@@ -145,7 +145,7 @@ public:
     char cPad000[0x1c8];
     BSTEventSource<PerkValueEvents::PerkValueChangedEvent> PerkValueChangedSource;    // 1c8
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class PipboyArray
 {
@@ -179,7 +179,7 @@ struct AddPerkFunctor
 void PipboyPerksData::Populate(bool)
 {
     TaskScope kScope(0x42);
-    pPlayer_2->PerkValueChangedSource.RegisterSink(this);
+    pPlayer->PerkValueChangedSource.RegisterSink(this);
     rPerkChains->Clear();
     PerkChainRoots.Clear();
     PerksArray.Clear();
@@ -224,7 +224,7 @@ class PipboyPerksData {
     BSTArray<const BGSPerk*, BSTArrayHeapAllocator> PerkChainRoots;
     BSTArray<PipboyObject*, BSTArrayHeapAllocator> PerksArray;
 };
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern BSFixedString PipboyPerksData_PerkChainNameKeySC, PipboyPerksData_PerkChainRankKeySC, PipboyPerksData_PerkChainMaxRankKeySC, PipboyPerksData_PerkChainClipKeySC, PipboyPerksData_PerkChainSWFFileKeySC,
     PipboyPerksData_PerkChainPerksKeySC, PipboyPerksData_PerkChainListVisibilityKeySC, PipboyPerksData_PerkDescriptionKeySC;
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[], *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -356,14 +356,14 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
         unsigned ownedRank = 0;
         do {
             ++rankCount;
-            if (Actor_GetPerkRank(pPlayer_2, next))
+            if (Actor_GetPerkRank(pPlayer, next))
                 ownedRank = rankCount;
             next = next->pNextPerk;
         } while (next != first);
         highestPlayerPerkRank = ownedRank;
     } else {
         prootPerk = apForm;
-        highestPlayerPerkRank = Actor_GetPerkRank(pPlayer_2, apForm);
+        highestPlayerPerkRank = Actor_GetPerkRank(pPlayer, apForm);
         rankCount = static_cast<unsigned char>(apForm->Data.cNumRanks);
     }
 
@@ -373,7 +373,7 @@ unsigned PerkVisitor::operator()(BGSPerk* apForm) const {
     {
         const unsigned maxPerkRank = rankCount;
         if (!prootPerk || !maxPerkRank || prootPerk->Data.bHidden || processedPerkChainRoots.contains(prootPerk) ||
-            !BGSPerk_IsPerkAttainable(prootPerk, pPlayer_2))
+            !BGSPerk_IsPerkAttainable(prootPerk, pPlayer))
             return true;
         rperkChainObject = &PipboyArray_CreateElement_PipboyObject(&data->rPerkChains);
         pSPECIALInfo = 0;

@@ -47,7 +47,7 @@ public:
   OwnedLocation MakePathingLocation(const Actor *);
   OwnedLocation MakePathingLocation(const TESObjectREFR *);
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern Pathing *BSTSingletonSDMBase_pinstanceS_Pathing;
 extern TESObjectREFR *TESObjectREFR_GetWorldLocationMarkerRef(const TESObjectREFR *);
 // The actor and the handle return buffer are the first two arguments.
@@ -252,8 +252,8 @@ void DeferredBuildPathToTarget(TESQuestTarget::REF_DATA *apRefData, bool abIgnor
   if (!apRefData || apRefData->spPathMessageQueue.pPtr)
     return;
 
-  OwnedLocation playerLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer_2);
-  const TESObjectREFR *marker = TESObjectREFR_GetWorldLocationMarkerRef(pPlayer_2);
+  OwnedLocation playerLoc = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pPlayer);
+  const TESObjectREFR *marker = TESObjectREFR_GetWorldLocationMarkerRef(pPlayer);
   OwnedLocation playerMarkerRefLoc =
       marker ? BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(marker) : BSPathingLocation_ctor_2(playerLoc);
 
@@ -269,7 +269,7 @@ void DeferredBuildPathToTarget(TESQuestTarget::REF_DATA *apRefData, bool abIgnor
 
   ActorHandle playerHandle;
   BSTSmartPointer<PathingLockData, BSTSmartPointerIntrusiveRefCount> lockData =
-      new PathingLockData(&Actor_GetActorHandle(pPlayer_2, &playerHandle)->iBits, true);
+      new PathingLockData(&Actor_GetActorHandle(pPlayer, &playerHandle)->iBits, true);
   apRefData->spPathMessageQueue = new BSActorPathingMessageQueue;
   BSTSmartPointer<QuestPathingRequest, BSTSmartPointerIntrusiveRefCount> request =
       new QuestPathingRequest();

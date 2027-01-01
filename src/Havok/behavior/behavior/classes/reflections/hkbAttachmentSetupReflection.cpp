@@ -152,14 +152,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 extern unsigned char hkbAttachmentSetup_Default[];
 extern unsigned char hkbAttachmentSetupEnums[];
 extern unsigned char hkbAttachmentSetupClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbAttachmentSetupClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, void*, int64_t, int, uint32_t);
 
 void init_hkbAttachmentSetupClass()
 {
-    hkClass_ctor(hkbAttachmentSetupClass, "hkbAttachmentSetup", hkReferencedObjectClass_2, 48, 0, 0, hkbAttachmentSetupEnums, 1, hkbAttachmentSetupClass_Members, 8, hkbAttachmentSetup_Default, 0, 0, 2);
+    hkClass_ctor(hkbAttachmentSetupClass, "hkbAttachmentSetup", hkReferencedObjectClass, 48, 0, 0, hkbAttachmentSetupEnums, 1, hkbAttachmentSetupClass_Members, 8, hkbAttachmentSetup_Default, 0, 0, 2);
 }
 
 // @f4 0x142af9a40  Havok/behavior/behavior/classes/reflections/hkbAttachmentSetupReflection.cpp:163

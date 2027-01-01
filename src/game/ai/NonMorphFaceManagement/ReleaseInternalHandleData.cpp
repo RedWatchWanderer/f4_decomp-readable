@@ -94,7 +94,7 @@ extern NMFM_InternalInstanceData* pUpdateList;
 extern NMFM_InternalInstanceData* pFreeList;
 extern unsigned char InternalStore[];
 extern unsigned char EmptyIdentifierSC_NonMorphFaceManagement[];
-extern BSSpinLock ProtectInternalDataLock_2;
+extern BSSpinLock ProtectInternalDataLock;
 
 void NMFM_InternalInstanceData_dtor(NMFM_InternalInstanceData* pInstanceData);
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* pEntry);
@@ -107,7 +107,7 @@ void ReleaseInternalHandleData()
 {
     for (NMFM_InternalInstanceData* pInstanceData = pUpdateList; pUpdateList != nullptr; pInstanceData = pUpdateList)
     {
-        ProtectInternalDataLock_2.Lock();
+        ProtectInternalDataLock.Lock();
 
         NMFM_InternalInstanceData* pPrevious = nullptr;
         for (NMFM_InternalInstanceData* pCurrent = pUpdateList; pCurrent != nullptr; pPrevious = pCurrent, pCurrent = pCurrent->pNext)
@@ -157,7 +157,7 @@ void ReleaseInternalHandleData()
             pFreeList = pInstanceData;
         }
 
-        ProtectInternalDataLock_2.Unlock();
+        ProtectInternalDataLock.Unlock();
     }
 }
 }

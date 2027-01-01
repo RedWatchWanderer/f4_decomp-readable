@@ -623,7 +623,7 @@ extern unsigned char VATSMenuPrivate_bPlayCriticalAvailable;
 extern unsigned char VATSMenuPrivate_PotentialTargets[];
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern Object* pPlayer_2;
+extern Object* pPlayer;
 extern float fVATSCriticalChargeLimit_uValue_str;
 unsigned char VATSMenuPrivate_ProcessPotentialTargets();
 unsigned char VATSMenuPrivate_CanShowMenu();
@@ -691,14 +691,14 @@ void* VATSMenuPrivate_StaticUpdate()
         }
         L_a8: ;
     }
-    if (pPlayer_2 != 0)
+    if (pPlayer != 0)
     {
-        if (fVATSCriticalChargeLimit_uValue_str > pPlayer_2->md48)
+        if (fVATSCriticalChargeLimit_uValue_str > pPlayer->md48)
         {
-            VATSMenuPrivate_bPlayCriticalAvailable = (pPlayer_2->md4c == 0 ? 1 : VATSMenuPrivate_bPlayCriticalAvailable);
+            VATSMenuPrivate_bPlayCriticalAvailable = (pPlayer->md4c == 0 ? 1 : VATSMenuPrivate_bPlayCriticalAvailable);
         }
     }
-    return pPlayer_2;
+    return pPlayer;
 }
 }   // namespace ns_VATSMenuPrivate_StaticUpdate
 
@@ -1182,7 +1182,7 @@ public:
 };
 
 
-extern NiPointer<Actor> pPlayer_2;
+extern NiPointer<Actor> pPlayer;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 namespace VATSMenuPrivate
@@ -1190,10 +1190,10 @@ namespace VATSMenuPrivate
 // src: PC_PDB_2019 0x140bd5630
 bool CanShowMenu()
 {
-    return pPlayer_2 &&
-        pPlayer_2->state.DoGetCharacterState() == 0 &&
-        !pPlayer_2->IsOnMount() &&
-        !pPlayer_2->state.IsSwimming() &&
+    return pPlayer &&
+        pPlayer->state.DoGetCharacterState() == 0 &&
+        !pPlayer->IsOnMount() &&
+        !pPlayer->state.IsSwimming() &&
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->UserEventEnabled(0x800) &&
         BSTSingletonSDMBase_pinstanceS_BSInputEnableManager->OtherEventEnabled(0x10);
 }
@@ -2204,7 +2204,7 @@ struct PlayerObject {  // src: PDB 1.10.155
 extern "C" float fVATSCriticalChargeLimit_uValue_str;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_VATS;
 extern "C" void* VATSCriticalButtonImageSpaceModifier_pForm;
-extern "C" PlayerObject* pPlayer_2;
+extern "C" PlayerObject* pPlayer;
 
 extern "C" bool VATS_CanActivateCriticals(void* pVATS);  // VATS::CanActivateCriticals  // src: PDB 1.10.155
 extern "C" bool VATS_ApplyCritical(void* pVATS);  // VATS::ApplyCritical  // src: PDB 1.10.155
@@ -2215,8 +2215,8 @@ extern "C" void BSGFxObject_Invoke(void* pObject, const char* pName, void* pArg)
 // VATSMenuPrivate::VatsMenuObj::ExecuteCritical  // src: PDB 1.10.155
 extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr) {
     if (thisPtr->eStateIndex == VATSMenuPrivate::STATE_PLAYBACK &&
-        (!(fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge) ||
-         pPlayer_2->uiVATSCriticalCount > 0) &&
+        (!(fVATSCriticalChargeLimit_uValue_str > pPlayer->fVATSCriticalCharge) ||
+         pPlayer->uiVATSCriticalCount > 0) &&
         VATS_CanActivateCriticals(BSTSingletonSDMBase_pinstanceS_VATS) &&
         VATS_ApplyCritical(BSTSingletonSDMBase_pinstanceS_VATS))
     {
@@ -2225,8 +2225,8 @@ extern "C" void VATSMenuPrivate_VatsMenuObj_ExecuteCritical(VatsMenuObj* thisPtr
         if (pInstance != nullptr) {
             pInstance->uiFlags |= ImageSpaceModifierInstance::MENU_IMOD;
         }
-        if (fVATSCriticalChargeLimit_uValue_str > pPlayer_2->fVATSCriticalCharge &&
-            pPlayer_2->uiVATSCriticalCount == 0)
+        if (fVATSCriticalChargeLimit_uValue_str > pPlayer->fVATSCriticalCharge &&
+            pPlayer->uiVATSCriticalCount == 0)
         {
             BSGFxObject_Invoke(&thisPtr->pObjectInterface, "DisableCriticalButton", nullptr);
         }
@@ -3261,7 +3261,7 @@ inline float Length3(const NiPoint3A& arV)
 inline float NiPoint3A::Length() const { return Length3(*this); }
 
 
-extern Actor* pPlayer_2;   // the player
+extern Actor* pPlayer;   // the player
 extern SettingT<GameSettingCollection> sVATSMsgRemoveMeleeCommand;
 
 namespace SendHUDMessage
@@ -3337,7 +3337,7 @@ BSContainer::ForEachResult lambda_4f0f5dedbf81ee8a9b4d04d19f6a670a::operator()(B
     if (!arShouldRemove && pThis->bCheckMeleeRange)
     {
         VATSCommand* pCommand = arActionGroup[0];
-        const NiPoint3& kLocation = pPlayer_2->GetLocationOnActor();
+        const NiPoint3& kLocation = pPlayer->GetLocationOnActor();
         NiPoint3A kDelta;
         kDelta.x = kLocation.x - pCommand->kTargetLocation.x;
         kDelta.y = kLocation.y - pCommand->kTargetLocation.y;
@@ -12006,7 +12006,7 @@ class Actor {
 public:
     CFilter GetCollisionFilter() const throw();
 };
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class RefMan>
@@ -12042,7 +12042,7 @@ void VATSMenuPrivate::PartInfo::IssueRaycast() {
         raycastToHK(2) = spPartObj->world.translate.z * fBS2HkScaleSC_VATSMenu;
         raycastToHK(3) = 0.0f;
         hknpRayCastQuery raycastInput(camPos.ToHavok(), raycastToHK);
-        raycastInput.m_filterData.m_collisionFilterInfo = pPlayer_2->GetCollisionFilter().group << 16;
+        raycastInput.m_filterData.m_collisionFilterInfo = pPlayer->GetCollisionFilter().group << 16;
         bhkCollisionQueryRequest req(raycastInput, 1);
         req.flag = 0;
         req.CustomCollideLayers = 0x28026616;
@@ -12643,7 +12643,7 @@ extern float real_3f800000;
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 extern void* VATSGlassOccludeMaterial_pForm;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 struct Collector
 {
@@ -12749,7 +12749,7 @@ bool PartInfo::ProcessOcclusionQueries() const
                 bhkCollisionQueryResult_FillCollector(queryResult, &tempRayCollector);
 
                 uint8_t* hits = (uint8_t*)tempRayCollector.m_hits_m_data;
-                void* pcell = *(void**)((uint8_t*)pPlayer_2 + 0xb8);
+                void* pcell = *(void**)((uint8_t*)pPlayer + 0xb8);
                 if (pcell != 0)
                 {
                     layout::bhkWorld* pworld = TESObjectCELL_GetbhkWorld(pcell);

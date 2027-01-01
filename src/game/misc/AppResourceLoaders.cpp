@@ -37,7 +37,7 @@ template<class Traits> struct EntryDB : ResourceDatabase {};
 }
 
 struct ResourceManager;
-extern ResourceManager* pIOManager_2;
+extern ResourceManager* pIOManager;
 extern __declspec(thread) unsigned etMemContextS;
 extern void IOManager_RegisterResourceDB(ResourceManager*, ResourceDatabase*, unsigned capacity, unsigned category);
 extern BSResource::EntryDB<BSTextureDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -58,7 +58,7 @@ extern BSResource::EntryDB<LipSynchAnimDB::DBTraits>* BSTSingletonSDMBase_pinsta
 template<class Traits>
 inline void RegisterDatabase(BSResource::EntryDB<Traits>* database, unsigned capacity, unsigned category, unsigned group)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, database, capacity, category);
+    IOManager_RegisterResourceDB(pIOManager, database, capacity, category);
     database->group = group;
 }
 
@@ -334,165 +334,165 @@ struct BSResource_EntryDB_BGSBtoDB_DBTraits
     uint32_t ResourcePriorityBase;
 };
 
-extern void* pIOManager_2;
+extern void* pIOManager;
 
 void IOManager_RegisterResourceDB(void* context, BSResource_EntryDB_BGSBtoDB_DBTraits* object);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits(BSResource_EntryDB_BGSBtoDB_DBTraits* apInstance, uint32_t aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     apInstance->ResourcePriorityBase = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtoDB_DBTraits
 
 // @f4 0x140d11ad0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBtrDB_DBTraits
 
 // @f4 0x140d11b00  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BGSBttDB_DBTraits
 
 // @f4 0x140d11b30  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BGSTerrainVisibilityDataDB(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BGSTerrainVisibilityDataDB
 
 // @f4 0x140d11b60  game/misc/AppResourceLoaders.cpp:32
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BSMaterialDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 
 // @f4 0x140d11b90  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSModelDB_DBTraits
 
 // @f4 0x140d11bc0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSStaticTriShapeDB {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSStaticTriShapeDB(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSStaticTriShapeDB
 
 // @f4 0x140d11bf0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSTextureDB_DBTraits
 
 // @f4 0x140d11c20  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSPrecomputedVisibility {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSPrecomputedVisibility(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSPrecomputedVisibility
 
 // @f4 0x140d11c50  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BShkbHkxDB_DBTraits
 
 // @f4 0x140d11c80  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits
 
 // @f4 0x140d11cb0  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_LipSynchAnimDB_DBTraits
 
 // @f4 0x140d11ce0  game/misc/AppResourceLoaders.cpp:32
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BGSCombinedCellGeometryDB(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 
 // @f4 0x140d11d10  game/misc/AppResourceLoaders.cpp:32
 namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits {
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RegisterResourceDB(void*, void*);
 
 void AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits(void* apInstance, int aPrio)
 {
-    IOManager_RegisterResourceDB(pIOManager_2, apInstance);
+    IOManager_RegisterResourceDB(pIOManager, apInstance);
     *(int*)((uint8_t*)apInstance + 0x108) = aPrio;
 }
 }   // namespace ns_AppResourceLoaders_Register_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits

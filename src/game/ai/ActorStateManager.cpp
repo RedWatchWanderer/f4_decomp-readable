@@ -460,7 +460,7 @@ extern const BSFixedString FixedStrings_strSyncStrafeState;
 extern const BSFixedString FixedStrings_strSyncJumpState;
 extern const BSFixedString FixedStrings_strSyncSwimState;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESForm* ActionSwimStop_pForm;
 extern TESForm* ActionSwimStart_pForm;
 extern __declspec(thread) uint32_t etMemContextS;
@@ -503,9 +503,9 @@ void TESActionData::ActorStateManager_SetStatesBeforeAction()
         if (MatchesDefaultAction(pAction, BGSDefaultObjectManager::kActionIndex94))
         {
             IAnimationGraphManagerHolder_SetGraphVariable_int(&spRef->animationGraphHolder, FixedStrings_strSyncLocomotionState, 1);
-            if (spRef == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer_2))
+            if (spRef == TESObjectREFR_pPlayerRefr && Actor_IsOverEncumbered(pPlayer))
             {
-                Actor_ForceUpdateCachedMovementType(pPlayer_2);
+                Actor_ForceUpdateCachedMovementType(pPlayer);
             }
         }
         else

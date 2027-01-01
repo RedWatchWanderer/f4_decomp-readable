@@ -3348,7 +3348,7 @@ public:
 };
 
 extern CombatManager* BSTSingletonSDMBase_pinstanceS_CombatManager;      // the combat manager
-extern Actor* pPlayer_2;              // the player
+extern Actor* pPlayer;              // the player
 
 struct CombatFlags
 {
@@ -3479,7 +3479,7 @@ void CombatGroup::FinishLoadGame(BGSLoadGameBuffer*)
     for (uint32_t i = 0; i < MemberArray.size; ++i)
     {
         CombatHandlePtr<Actor> spmember(MemberArray[i].hActor);
-        if (spmember && spmember != pPlayer_2)
+        if (spmember && spmember != pPlayer)
         {
             CombatController* pController = spmember->pCombatController;
             if (!pController || pController->pCombatGroup != this)

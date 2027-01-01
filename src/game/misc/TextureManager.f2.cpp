@@ -267,7 +267,7 @@ public:
   } *methods;
 };
 extern ShadowSceneNode *BSShaderManager_St;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern NiRTTI BSPortalSharedNode_ms_RTTI, BSMultiBoundRoom_ms_RTTI;
 extern bool TextureUpdateStage_bRoundToggleS, TextureUpdateStage_bNoUpgradeS, TextureUpdateStage_Timer_bStopped;
 extern unsigned TextureUpdateStage_Timer_uiUpdateCount;
@@ -339,7 +339,7 @@ inline BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
                 uiWantState = lowest = want;
             }
           }
-          if (fade == pPlayer_2->methods->Get3D(pPlayer_2, true))
+          if (fade == pPlayer->methods->Get3D(pPlayer, true))
             AdditionalDegrade = 100;
           else if (fade->Test(50))
             AdditionalDegrade = 1;
@@ -474,7 +474,7 @@ public:
     NiAVObject *(*Get3D)(PlayerCharacter *, bool);
   } *methods;
 };
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern NiRTTI BSPortalSharedNode_ms_RTTI, BSMultiBoundRoom_ms_RTTI;
 extern bool TextureUpdateStage_bRoundToggleS, TextureUpdateStage_bNoUpgradeS;
 extern unsigned GetDesiredDegradeLevel(const NiPoint3 &, float);
@@ -534,7 +534,7 @@ BSVisitControl ProcessObjects::UpdateRec(NiAVObject *object) {
                 uiWantState = lowest = want;
             }
           }
-          if (fade == pPlayer_2->methods->Get3D(pPlayer_2, true))
+          if (fade == pPlayer->methods->Get3D(pPlayer, true))
             AdditionalDegrade = 100;
           else if (fade->Test(50))
             AdditionalDegrade = 1;

@@ -270,7 +270,7 @@ extern NiPointer<NiNode> BGSTerrainManager_spLODLandRootPerLevel[4]; // BGSTerra
 extern NiPointer<NiNode> BGSTerrainManager_spLODObjectRootPerLevel[4]; // BGSTerrainManager::spLODObjectRootPerLevel (src: PC_PDB_2019)
 extern BSTArray<BGSTerrainNode*>* BGSTerrainManager_pUpdateManager;
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-extern SceneRootHolder* tes_2;
+extern SceneRootHolder* tes;
 
 // src: PC_PDB_2019 0x1407c0ec0
 BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
@@ -304,7 +304,7 @@ BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
     }
 
     if (!BGSTerrainManager_spLODRoot)
-        BGSTerrainManager_spLODRoot = tes_2->spRootNode;
+        BGSTerrainManager_spLODRoot = tes->spRootNode;
 
     if (BGSTerrainManager_spLODRoot) {
         NiNode* pLODRoot = BGSTerrainManager_spLODRoot; // Q14: holds the LOD root pointer for its two stores (the PDB lists no such local); 1912 B with it, 1921 B without
@@ -808,7 +808,7 @@ class TESObjectCELL
 };
 class TES;
 class ShadowSceneNode;
-extern TES* tes_2;
+extern TES* tes;
 extern ShadowSceneNode* BSShaderManager_St;
 extern bool BGSTerrainManager_Debug_LODLightingEnabled;
 extern TESObjectCELL* TES_GetCurrentCell(TES*);
@@ -861,7 +861,7 @@ class BGSTerrainManager
 // src: PC_PDB_2019 0x1407c3590
 void BGSTerrainManager::UpdateLODLighting()
 {
-    TESObjectCELL* pcell = TES_GetCurrentCell(tes_2);
+    TESObjectCELL* pcell = TES_GetCurrentCell(tes);
     if (pcell && pcell->HasFlag(8) && pcell->HasFlag(12) && BGSTerrainManager_Debug_LODLightingEnabled)
     {
         NiDirectionalLight* pdirLight = CreateLight();

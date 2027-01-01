@@ -303,7 +303,7 @@ struct NiPointer_Actor {
 class PlayerCamera;
 bool PlayerCamera_GetCameraTarget(PlayerCamera* camera, NiPointer_Actor* target) throw();  // the camera's target reference
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;                   // the player character (modding community: PlayerCharacter singleton)
+extern PlayerCharacter* pPlayer;                   // the player character (modding community: PlayerCharacter singleton)
 void PlayerCharacter_Show1stPerson(PlayerCharacter* player, bool flag) throw();  // a player update
 void SendHUDMessage_AutoVanityMode(bool flag) throw();                    // a global update
 
@@ -322,7 +322,7 @@ void AutoVanityState_Begin(AutoVanityState* state)
     NiPointer_Actor target;
     target.m_pObject = 0;
     if (PlayerCamera_GetCameraTarget(state->rCamera, &target)) {
-        PlayerCharacter_Show1stPerson(pPlayer_2, false);
+        PlayerCharacter_Show1stPerson(pPlayer, false);
         state->fAutoVanityRot = target.m_pObject->GetHeading();
         SendHUDMessage_AutoVanityMode(true);
     }

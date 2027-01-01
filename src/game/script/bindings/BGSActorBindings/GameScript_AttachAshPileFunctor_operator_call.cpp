@@ -17,7 +17,7 @@ extern const float fHk2BSScaleSC_BGSActorBindings;
 extern const __m128 hkVector4fComparison_maskToComparison_4_BGSActorBindings;
 extern const __m128 hkVector4fComparison_maskToComparison_8_BGSActorBindings;
 extern const __m128 hkVector4fComparison_maskToComparison_16_BGSActorBindings;
-extern void* tes_2;
+extern void* tes;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 extern void* const NEW_REFR_DATA_vftable[];
@@ -358,7 +358,7 @@ BSScript::Variable AttachAshPileFunctor::operator()()
             bool bHit = false;
             bhkPickData kpickData(0x60000, kfrom, kto);
             kpickData.CustomCollideLayers = 0x802280a;
-            TES_Pick(tes_2, kpickData);
+            TES_Pick(tes, kpickData);
 
             if (bhkPickData_HasHit(&kpickData))
             {

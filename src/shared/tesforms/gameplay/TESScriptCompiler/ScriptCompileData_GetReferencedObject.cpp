@@ -112,7 +112,7 @@ public:
 };
 
 TESForm* TESForm_GetFormByEditorID_char(const char* apEditorID);
-extern TESForm* pPlayer_2;
+extern TESForm* pPlayer;
 
 // src: PC_PDB_2019 0x1404e7620
 bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abAddRefVariable, bool abAllowUnknownRef)
@@ -145,7 +145,7 @@ bool ScriptCompileData::GetReferencedObject(SCRIPT_WORD* apCurrentWord, bool abA
     {
         if (_stricmp(apCurrentWord->pText, "Player") == 0)
         {
-            pRefObject->pForm = pPlayer_2;
+            pRefObject->pForm = pPlayer;
         }
         else
         {

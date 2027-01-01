@@ -1857,7 +1857,7 @@ void IOManager::GetFirstGreaterEqual(NiPointer<IOTask>& arspTask, unsigned __int
 namespace ns_IOManager_OnRequestQueuedCB {
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
-extern "C" void* pIOManager_2;
+extern "C" void* pIOManager;
 
 struct IOManager_OnRequestQueuedCB_Struct {
     uint8_t unk00[0x40];
@@ -1869,7 +1869,7 @@ struct IOManager_OnRequestQueuedCB_Struct {
 extern "C" void IOManager_OnRequestQueuedCB()
 {
     IOManager_OnRequestQueuedCB_Struct* obj = *reinterpret_cast<IOManager_OnRequestQueuedCB_Struct**>(
-        reinterpret_cast<uint8_t*>(pIOManager_2) + 0x13C0);
+        reinterpret_cast<uint8_t*>(pIOManager) + 0x13C0);
     if (GetCurrentThreadId() != obj->threadId) {
         SetEvent(obj->event);
     }
@@ -2765,12 +2765,12 @@ void IOTask_PostProcess(AudioLoadForPlaybackTask*)
 // @f4 0x141ca4cc0  bsmain/IOManager.cpp:467
 namespace ns_IOTask_Requeue {
 class IOTask;
-extern void* pIOManager_2;
+extern void* pIOManager;
 void IOManager_RequeueTask(void*, void*, int);
 
 void IOTask_Requeue(IOTask* apArg1, int aeNewPriority)
 {
-    IOManager_RequeueTask(pIOManager_2, apArg1, aeNewPriority);
+    IOManager_RequeueTask(pIOManager, apArg1, aeNewPriority);
 }
 }   // namespace ns_IOTask_Requeue
 

@@ -225,7 +225,7 @@ public:
 };
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;   // the player as a reference
-extern PlayerCharacter* pPlayer_2;   // the player character
+extern PlayerCharacter* pPlayer;   // the player character
 extern const float DEG_1_CombatThreatMap;   // DEG_1
 extern float fMineExteriorRadiusMult_uValue_str;
 extern const float real_7f7fffff;
@@ -317,7 +317,7 @@ void CombatThreatMap::AddThreat(Projectile* apProjectile)
         // or an if/else lets VS2012 thread the null paths), and fRange read after the auto-aim limit, as the game orders them.
         Actor* pShooter = spshooter ? (spshooter->cFormType == ACHR_ID ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spshooter)) : 0) : 0;
         pthreatRef = pShooter ? static_cast<TESObjectREFR*>(spshooter) : 0;
-        float fMaxRange = (pthreatRef && pthreatRef == TESObjectREFR_pPlayerRefr) ? pPlayer_2->GetAutoAimDistance() : real_7f7fffff;
+        float fMaxRange = (pthreatRef && pthreatRef == TESObjectREFR_pPlayerRefr) ? pPlayer->GetAutoAimDistance() : real_7f7fffff;
         fRange = apProjectile->fRange;
         if (fRange >= fMaxRange)
             fRange = fMaxRange;

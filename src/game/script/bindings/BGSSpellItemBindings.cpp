@@ -156,7 +156,7 @@ struct MagicCaster
 };
 
 extern void* BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern void* tes_2;
+extern void* tes;
 
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
@@ -180,7 +180,7 @@ void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjec
         if (pcaster)
         {
             CastCell* pparentCell = apCaster->pParentCell;
-            if (pparentCell && TES_IsCellLoaded(tes_2, pparentCell, true) && TES_IsCellLoaded(tes_2, pparentCell, false))
+            if (pparentCell && TES_IsCellLoaded(tes, pparentCell, true) && TES_IsCellLoaded(tes, pparentCell, false))
             {
                 MagicCaster_InterruptCast(pcaster, 0);
                 pcaster->vt->CastSpellImmediate(pcaster, apSpell, false, apTarget, 1.0f, false, 0.0f, apBlameActor);

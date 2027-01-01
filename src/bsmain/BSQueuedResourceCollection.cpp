@@ -116,7 +116,7 @@ bool BSQueuedResourceCollectionBase_GetDescription(void* object, char* apDescrip
 // @f4 0x141ca89a0  bsmain/BSQueuedResourceCollection.cpp:99
 namespace ns_BSQueuedResourceCollectionBase_DoOnQueueMe {
 extern "C" void IOManager_AddTask(void* manager, void* obj);
-extern "C" void* pIOManager_2;
+extern "C" void* pIOManager;
 
 struct BSQueuedResourceCollectionBase {
     virtual void vfunc00();
@@ -159,7 +159,7 @@ extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceColle
     self->DoRequestHandles();
     if (self->uiBusyCount != 0) {
         _InterlockedIncrement(&self->iRefCount);
-        IOManager_AddTask(pIOManager_2, self);
+        IOManager_AddTask(pIOManager, self);
         self->DoRegisterPostFlush();
     } else {
         self->eState = BS_TASK_STATE_COMPLETED;
@@ -177,7 +177,7 @@ void BSQueuedResourceCollectionBase_DoOnCanceled(BGSArtObjectCloneTask*)
 // @f4 0x141ca8a00  bsmain/BSQueuedResourceCollection.cpp:124
 uint64_t IOManager_RemoveTask(uint64_t, uint64_t, uint32_t);
 
-extern uint64_t pIOManager_2;
+extern uint64_t pIOManager;
 
 void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
 {
@@ -191,7 +191,7 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
             if (!(value5 != 0)) {
                 *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
                 if (!(eoldState != BS_TASK_STATE_QUEUED)) {
-                    const uint64_t value7 = pIOManager_2;
+                    const uint64_t value7 = pIOManager;
                     IOManager_RemoveTask(value7, self, 3);
                     return;
                 }
@@ -240,7 +240,7 @@ public:
 };
 
 // IOManager singleton pointer
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 class IOTask
 {
@@ -330,7 +330,7 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
     auto CanCompleteOnCurrentThread = [this]() -> bool {
         if (bPausable) {
             unsigned long uiThreadID = GetCurrentThreadId();
-            if (uiThreadID == pIOManager_2->GetThreadID() && pIOManager_2->bTasksPaused)
+            if (uiThreadID == pIOManager->GetThreadID() && pIOManager->bTasksPaused)
                 return false;
         }
         return true;
@@ -348,7 +348,7 @@ bool BSQueuedResourceCollectionBase::DoOnNotify()
             CheckFinished();
             eState = BS_TASK_STATE_COMPLETED;
             if (eoldState == BS_TASK_STATE_QUEUED)
-                pIOManager_2->RemoveTask(this);
+                pIOManager->RemoveTask(this);
         } else {
             eState = eoldState;
             bresult = true;
@@ -589,7 +589,7 @@ struct IOManager
     bool    bTasksPaused; // 0x1438
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 unsigned long IOManager_GetThreadID(IOManager* renderer); // the render thread's id
 
@@ -614,7 +614,7 @@ bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
     if (__this->bPausable)
     {
         unsigned long thread = GetCurrentThreadId();
-        if (thread == IOManager_GetThreadID(pIOManager_2) && pIOManager_2->bTasksPaused)
+        if (thread == IOManager_GetThreadID(pIOManager) && pIOManager->bTasksPaused)
             return false;
     }
     return true;

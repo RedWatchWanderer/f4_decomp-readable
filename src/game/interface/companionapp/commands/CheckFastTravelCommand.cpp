@@ -107,7 +107,7 @@ struct PipboyCommandResult
 
 bool PlayerCharacter_CanFastTravel(void* owner, int id, BSStringT_char_1* block) throw();
 PipboyCommandResult* FastTravelCommandResult_ctor(PipboyCommandResult* self, uint32_t id, bool a, bool b, BSStringT_char_1* block) throw();
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 struct CheckFastTravelCommand
 {
@@ -121,7 +121,7 @@ PipboyCommandResult* CheckFastTravelCommand::DoExecute()
 {
     PipboyCommandResult* result = 0;
     BSStringT_char_1 fastTravelFailureMessage;
-    bool bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer_2, -1, &fastTravelFailureMessage);
+    bool bcanFastTravel = PlayerCharacter_CanFastTravel(pPlayer, -1, &fastTravelFailureMessage);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* mem = MemoryManager_Instance_cbuffer.Allocate(sizeof(PipboyCommandResult), 0, false);

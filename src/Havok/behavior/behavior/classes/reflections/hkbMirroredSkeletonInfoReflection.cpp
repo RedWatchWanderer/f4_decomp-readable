@@ -169,7 +169,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 // Havok type-info registration for hkbMirroredSkeletonInfo.  src: reasoned name (the
 // binary has hkxSparselyAnimatedBool_Register; this fills the same kind of info record).
 extern void* hkbMirroredSkeletonInfoClass;
-extern void* hkReferencedObjectClass_2;
+extern void* hkReferencedObjectClass;
 extern void* hkbMirroredSkeletonInfoClass_Members;
 extern void* hkbMirroredSkeletonInfo_Default;
 
@@ -180,7 +180,7 @@ extern void* hkClass_ctor(void* info, const char* name, void* vtable, uint32_t s
 
 void hkbMirroredSkeletonInfo_Register()
 {
-    hkClass_ctor(&hkbMirroredSkeletonInfoClass, "hkbMirroredSkeletonInfo", &hkReferencedObjectClass_2, 0x40,
+    hkClass_ctor(&hkbMirroredSkeletonInfoClass, "hkbMirroredSkeletonInfo", &hkReferencedObjectClass, 0x40,
                   0, 0, 0, 0, &hkbMirroredSkeletonInfoClass_Members, 3, &hkbMirroredSkeletonInfo_Default, 0, 0, 1);
 }
 

@@ -1230,7 +1230,7 @@ extern "C" {
     extern BSSimpleList<uint32_t>* TESAudio_DuckingMgmt_ActiveDuckingTypes_pTable;        // bucket array
     extern uint32_t TESAudio_DuckingMgmt_ActiveDuckingTypes_uiSize;                       // bucket count
     extern BSSimpleList<uint32_t>* TESAudio_DuckingMgmt_ActiveDuckingTypes_pTerminator;        // chain terminator
-    extern PlayerCharacter* pPlayer_2;               // player character
+    extern PlayerCharacter* pPlayer;               // player character
 }
 
 namespace TESAudio {
@@ -1269,7 +1269,7 @@ void UpdateCategoryDucking() // src: PC_PDB_2019 0x140c8df00
 
     TESAudio_DuckingMgmt_DuckingLock.UnlockRead();
 
-    PlayerCharacter* player = pPlayer_2;
+    PlayerCharacter* player = pPlayer;
     bool holo = false;
     if (player) {
         const BGSScene* pholotapeScene = player->QHoloTapeScene();
@@ -4710,7 +4710,7 @@ extern bool TESAudio_lambda_b8ce1088_operator_call(Foo *, TESObjectREFR *);
 extern float TESAudio_lambda_804b1305_operator_call(Bar *, void *);
 
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BSISoundCategory HighlightSpeech, NonHighlightSpeech;
 extern unsigned short TESAudio_VoiceCategoryMgmt_VoiceCategoryChangeFadeMS;
 
@@ -4792,7 +4792,7 @@ int lambda_26f296d4447897fe0edbd042418c4ea5::operator()(BSTSmartPointer_TESAudio
         } else if (arEntry->b19 && TESAudio_lambda_b8ce1088_operator_call(&foo, spspeaker)) {
           ++nE;
           voice = true;
-          if (pPlayer_2->IsFlagged()) {
+          if (pPlayer->IsFlagged()) {
             category = &HighlightSpeech;
             setCategory = true;
           } else {

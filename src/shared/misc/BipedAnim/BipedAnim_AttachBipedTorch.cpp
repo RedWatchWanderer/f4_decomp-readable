@@ -141,7 +141,7 @@ extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessList
 extern int weaponToBipedObject[];
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern ShadowSceneNode *BSShaderManager_St;
 struct GameState {
     char state[0x360];
@@ -179,19 +179,19 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH *apTorch, BGSEquipIndex aEquipInd
     ObjectRefHandle handle = hActorRef;
     ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists, handle);
     if (spactorRef == TESObjectREFR_pPlayerRefr) {
-        PlayerCharacter *player = pPlayer_2;
+        PlayerCharacter *player = pPlayer;
         object[slot].spPartClone = BipedAnim_LoadAndAttachAddOn(object[slot].pPart, slot, spactorRef, spthis,
             Methods(player)->Get3D(player, PlayerCharacter_Is1stPersonBiped(player, spthis)));
         ShadowSceneNode_ProcessQueuedLights(BSShaderManager_St, 0);
         REFR_LIGHT lightData;
-        PlayerCharacter *playerRef = pPlayer_2;
+        PlayerCharacter *playerRef = pPlayer;
         BSLight *pbslight = 0;
         if (ExtraDataList_GetLight(playerRef->GetExtraList(), lightData))
             pbslight = ShadowSceneNode_GetLight_NiLight(BSShaderManager_St, lightData.spLight);
-        player = pPlayer_2;
+        player = pPlayer;
         PlayerCharacter_SetLightPointer(player, pbslight, PlayerCharacter_Is1stPersonBiped(player, spthis));
-        PlayerCharacter_EnableTorchLight(pPlayer_2);
-        TESObjectREFR_SetTorchTimer(pPlayer_2, static_cast<float>(apTorch->data.time));
+        PlayerCharacter_EnableTorchLight(pPlayer);
+        TESObjectREFR_SetTorchTimer(pPlayer, static_cast<float>(apTorch->data.time));
     } else {
         object[slot].spPartClone = BipedAnim_LoadAndAttachAddOn(object[slot].pPart, slot, spactorRef, spthis, 0);
     }

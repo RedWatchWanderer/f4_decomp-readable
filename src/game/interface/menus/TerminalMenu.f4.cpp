@@ -1545,7 +1545,7 @@ extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern const char* sTerminalPasswordRequired_uValue_str;
 extern Scaleform::GFx::Value HackingGame_TerminalMenuObj;
 extern BSString HackingGame_strGameBoard;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern const char* sPlayTape_uValue_str;
 extern const char* sStopTape_uValue_str;
 extern BGSLocalizedString TerminalMenuUtils_holotapeMenuItemHandler;
@@ -1737,8 +1737,8 @@ void TerminalMenu::SetMode(Mode nextMode)
         unsigned short uniqueID = 0;
         BGSNote* tape = TerminalMenuUtils::GetCurrentHolotape(hcurrentHolotapeOriginalRef, uicurrentHolotapeBaseID, uniqueID);
         if (tape) {
-            if (tape->cType == BGSNote::kAudio && pPlayer_2->IsHolotapePlaying(tape)) {
-                TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer_2->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
+            if (tape->cType == BGSNote::kAudio && pPlayer->IsHolotapePlaying(tape)) {
+                TerminalMenuUtils_holotapeMenuItemHandler.SetString(pPlayer->PauseHolotape(tape) ? sStopTape_uValue_str : sPlayTape_uValue_str);
                 nextMode = TMM_LIST;
             } else {
                 if (tape->cType == BGSNote::kProgram && TerminalMenuUtils_pTerminalObj)

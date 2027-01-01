@@ -56,7 +56,7 @@ public:
   void AddMessage(const BSFixedString &, UI_MESSAGE_TYPE);
 };
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern MessageMenuManager *BSTSingletonSDMBase_pinstanceS_MessageMenuManager;
 extern UI *BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -114,14 +114,14 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
         apFurniture->pObjectReference->IsWorkbench(apFurniture)) {
       BSPointerHandle<Actor> hactor = apFurniture->GetMarkerUser(0, true);
       bool inUse = hactor.value != BSUntypedPointerHandle_21_5_hNull &&
-                      hactor.value != pPlayer_2->GetHandle().value;
+                      hactor.value != pPlayer->GetHandle().value;
       int type = apFurniture->pObjectReference->benchType;
       switch (type) {
       case 2:
       case 7:
         if (!inUse) {
           if ((apFurniture->pObjectReference->benchType == 7 &&
-               ReferenceHasArmor(pPlayer_2, false, apFurniture)) ||
+               ReferenceHasArmor(pPlayer, false, apFurniture)) ||
               (apFurniture->pObjectReference->benchType == 2 &&
                PlayerHasWeapons(apFurniture))) {
             WorkbenchMenuBase::InitParams *params =
@@ -144,7 +144,7 @@ void ShowCraftingMenu(TESObjectREFR *apFurniture) {
         break;
       case 8:
         if (!inUse) {
-          if (ReferenceHasArmor(pPlayer_2, true, apFurniture) ||
+          if (ReferenceHasArmor(pPlayer, true, apFurniture) ||
               ReferenceHasArmor(apFurniture, true, apFurniture)) {
             WorkbenchMenuBase::InitParams *params =
                 new WorkbenchMenuBase::InitParams;

@@ -204,7 +204,7 @@ class TESPackage {
 };
 
 class DialoguePackage : public TESPackage {};
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 // The process level is compared as a signed integer.
 extern int Actor_GetProcessLevel(const Actor *self);
 extern void AIProcess_RemoveAvoidPathingNode(AIProcess *self, const TESObjectREFR *apRef);
@@ -260,7 +260,7 @@ void ProcessLists::NullOutTargetRef(TESObjectREFR *apRef, bool abDeleted) {
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(hactor, spactor);
             if (spactor && !IsDeleted(spactor)) {
                 TargetArray<FollowerInfo> *pFollowers = 0;
-                BSAutoReadLock lock(pPlayer_2->spExtraList.pPtr->QLock());
+                BSAutoReadLock lock(pPlayer->spExtraList.pPtr->QLock());
                 unsigned int inum = 0;
                 ExtraFollower *pExtra = ExtraDataList_GetFollowerExtra(spactor->spExtraList.pPtr);
                 if (pExtra)

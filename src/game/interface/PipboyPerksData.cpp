@@ -73,7 +73,7 @@ class PlayerCharacter : public Actor
 {
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 struct PerkData
 {
@@ -120,7 +120,7 @@ void PipboyPerksData::GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arL
             do
             {
                 ++aruiRankCount;
-                if (pPlayer_2->Actor_GetPerkRank(pPerk))
+                if (pPlayer->Actor_GetPerkRank(pPerk))
                     aruiHighestEquippedRank = aruiRankCount;
                 pPerk = pPerk->pNextPerk;
             } while (pPerk != pstartPerk);
@@ -129,7 +129,7 @@ void PipboyPerksData::GetPerkRankInfo(const BGSPerk* apPerk, const BGSPerk*& arL
         pPerk = pPerk->pNextPerk;
     }
     arLowestPerkInChain = apPerk;
-    aruiHighestEquippedRank = pPlayer_2->Actor_GetPerkRank(apPerk);
+    aruiHighestEquippedRank = pPlayer->Actor_GetPerkRank(apPerk);
     aruiRankCount = apPerk->Data.cNumRanks;
 }
 }   // namespace ns_PipboyPerksData_GetPerkRankInfo
@@ -232,7 +232,7 @@ public:
 };
 
 
-extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
+extern NiPointer<PlayerCharacter> pPlayer;  // the player
 
 
 // src: RTTI
@@ -243,16 +243,16 @@ public:
 
 void PipboyPerksData::DoClearSink()
 {
-    if (pPlayer_2) {
-        pPlayer_2->perkValueChangedSource.UnregisterSink(this);
+    if (pPlayer) {
+        pPlayer->perkValueChangedSource.UnregisterSink(this);
     }
 }
 }   // namespace ns_PipboyPerksData_DoClearSink
 
 // @f4 0x140c336d0  game/interface/PipboyPerksData.cpp:220
 namespace ns_PipboyPerksData_ProcessEvent {
-extern unsigned char pPlayer_2[];
-extern unsigned char hPlayer_2[];
+extern unsigned char pPlayer[];
+extern unsigned char hPlayer[];
 int PipboyArray_GetSize(__int64);
 void PipboyDataGroup_LockDataGroup(__int64);
 void PipboyDataGroup_UnlockDataGroup(__int64);
@@ -292,7 +292,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     __int64 v1101;
     __int64 v1115;
     unsigned int v1132;
-    v1009 = (unsigned int)((int)(*(int*)hPlayer_2));
+    v1009 = (unsigned int)((int)(*(int*)hPlayer));
     v1010 = (__int64)((__int64)(evt));
     v1011 = (__int64)((__int64)(self));
     __int64 v1096;
@@ -311,7 +311,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));
             } while (v1029 != (__int64)0);
         }
-        v1031 = (__int64)((__int64)(*(__int64*)pPlayer_2));
+        v1031 = (__int64)((__int64)(*(__int64*)pPlayer));
         v1032 = (__int64)(v1026);
         perkRank = (unsigned char)Actor_GetPerkRank((__int64)(v1031), (__int64)(v1032));
         v1046 = (unsigned int)(perkRank);
@@ -333,7 +333,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
         v1046 = (unsigned int)((unsigned int)(v1027));
         v1079 = (__int64)(v1029);
         do {
-            v1080 = (__int64)((__int64)(*(__int64*)pPlayer_2));
+            v1080 = (__int64)((__int64)(*(__int64*)pPlayer));
             v1081 = (__int64)(v1029);
             v1028 = (unsigned int)(v1028 + (unsigned int)1);
             perkRank2 = (unsigned char)Actor_GetPerkRank((__int64)(v1080), (__int64)(v1081));

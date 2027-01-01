@@ -988,7 +988,7 @@ inline void PlayerUpdateEvent::UnregisterSink(BSTEventSink<PlayerUpdateEvent>* a
     if (BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent)
         BSTSingletonSDMBase_pinstanceS_PlayerUpdateEvent->source.UnregisterSink(apSink);
 }
-extern ActorCellSourceHolder* pPlayer_2;
+extern ActorCellSourceHolder* pPlayer;
 
 
 class PipboyMapData : public PipboyDataGroup,
@@ -1011,8 +1011,8 @@ void PipboyMapData::DoClearSink()
 {
     TravelMarkerStateChange_UnregisterSink(this);
     PlayerUpdateEvent::UnregisterSink(this);
-    if (pPlayer_2)
-        pPlayer_2->source.UnregisterSink(this);
+    if (pPlayer)
+        pPlayer->source.UnregisterSink(this);
     TESQuestEvent_UnregisterSink(this);
     PlayerCharacterQuestEvent_UnregisterSink(this);
     CustomMarkerUpdate_UnregisterSink(this);
@@ -1575,7 +1575,7 @@ extern uint8_t str_empty[];
 extern uint8_t PipboyMapData_CurrWorldspaceNameKeySC[];
 extern uint8_t PipboyMapData_CurrCellNameKeySC[];
 extern uint8_t PipboyMapData_WorldMapTextureKeySC[];
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 uint64_t WorldCameraMode_DetermineMapWorld();
 uint64_t BSFixedStringCS_ctor_char(uint64_t, uint64_t);
 uint64_t PipboyObject_GetMember_PipboyPrimitiveValue_BSFixedStringCS(uint64_t, uint64_t);
@@ -1618,7 +1618,7 @@ void PipboyMapData_UpdateCurrLocationNames(int64_t self)
     }
     BSFixedStringCS_dtor((uint64_t)(value3));
   }
-  value1 = *(int64_t *)(pPlayer_2 + 0xb8);
+  value1 = *(int64_t *)(pPlayer + 0xb8);
   if (value1 != 0) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESFullName*>(value1 + 0x20)->GetFullName());
     value3 = (int64_t *)BSFixedStringCS_ctor_char((uint64_t)(auStackX_10),(uint64_t)(value2));

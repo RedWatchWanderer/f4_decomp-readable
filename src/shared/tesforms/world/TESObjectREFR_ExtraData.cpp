@@ -2638,7 +2638,7 @@ class BGSEncounterZone;
 class TESWorldSpace;
 
 extern BGSEncounterZone* BGSEncounterZone_pNoZone;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern unsigned short ileveladjust;
 extern int iCalcLevelAdjustUp_uValue_str;
 extern unsigned short iCalcLevelAdjustDown_uValue_str;
@@ -2704,7 +2704,7 @@ unsigned short TESObjectREFR::GetCalcLevel(bool abAllowShift) const
         if (pWorld && pWorld->pLvlDataCellA)
             usLevel = (unsigned short)pWorld->GetDefaultLevelForCell(FloorToInt(data_Location_x) >> 12, FloorToInt(data_Location_y) >> 12);
         else
-            usLevel = pPlayer_2->GetLevel();
+            usLevel = pPlayer->GetLevel();
     }
 
     if (abAllowShift)

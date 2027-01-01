@@ -482,7 +482,7 @@ class TES
 };
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSSaveLoadGame* pSaveLoadGame;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern ExteriorCellLoader* pExteriorCellLoader;
 extern bool TES_bLODFadeInProgress, BSShaderManager_St_bLODFadeInProgress, bOnlyQueueCellsWhenRefsLoaded_uValue_str, bBackgroundCellLoads_uValue_str, bPreemptivelyUnloadCells_uValue_str, TES_bLoadingMenuOpen,
     bQueuedGridShift;
@@ -544,7 +544,7 @@ void TES::UpdateCurrentGridCell(const NiPoint3& arPos, bool abAllowQueue,
     if (fCell_delta_x > 0 && fCell_delta_y > 0 && !pSaveLoadGame->IsLoading() && abAllowQueue)
     {
         bool allLoadedAreaRefsLoaded = true;
-        if (bOnlyQueueCellsWhenRefsLoaded_uValue_str && !pPlayer_2->bUseHighSpeedLoading)
+        if (bOnlyQueueCellsWhenRefsLoaded_uValue_str && !pPlayer->bUseHighSpeedLoading)
         {
             int startX = iCurrentGridX - 1, startY = iCurrentGridY - 1;
             for (int x = startX; x < startX + 3 && allLoadedAreaRefsLoaded; ++x)
@@ -987,7 +987,7 @@ public:
     void SortExteriorBuffer();
     bool ClearOldestBufferedCell();
 };
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x1400f69f0
 bool TES::ClearOldestBufferedCell()
@@ -1042,7 +1042,7 @@ bool TES::ClearOldestBufferedCell()
             }
         }
         if (cell && !(cell->sCellFlags & 1)) {
-            TES* world = tes_2;
+            TES* world = tes;
             int x, y;
             cell->GetDataXandY(x,y);
             int gridX = (uGridsToLoad_uValue_str >> 1) - (world->pInteriorCell ? world->iSaveGridX : world->iCurrentGridX) + x;
@@ -1118,7 +1118,7 @@ struct CellLoader
 };
 
 extern bool bAllowClearOldestBufferedExterior_uValue_str;
-extern Settings* pPlayer_2;
+extern Settings* pPlayer;
 extern int iExteriorBufferSize_uValue_str;
 extern TES* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern TESObjectCELL** PreloadedExtCellA;
@@ -1126,7 +1126,7 @@ extern BSTArrayBase PreloadedExtCellA_iSize;
 
 void TES_ClearOldestBufferedExterior(CellLoader* self, bool abDownToQueued)
 {
-    if (!bAllowClearOldestBufferedExterior_uValue_str || (pPlayer_2->flags & 0x10))
+    if (!bAllowClearOldestBufferedExterior_uValue_str || (pPlayer->flags & 0x10))
         return;
     uint32_t dimension = self->pGridCellA->iDimension;
     uint32_t limit = dimension * dimension;
@@ -1767,7 +1767,7 @@ public:
 };
 
 class TES;
-extern TES* tes_2;
+extern TES* tes;
 
 class TES {
 public:
@@ -1779,7 +1779,7 @@ public:
     TESWorldSpace* pWorldSpace;
 
     static TESObjectCELL* GetSkyCell() {
-        TESWorldSpace* pWorld = tes_2->pWorldSpace;
+        TESWorldSpace* pWorld = tes->pWorldSpace;
         return pWorld ? pWorld->GetSkyCell() : 0;
     }
     void RunReferenceMovement();
@@ -2045,8 +2045,8 @@ void TES::TES_RunCellTest(unsigned int aiOptions)
 
 // @f4 0x1400f90e0  shared/fileio/TES.cpp:8530
 namespace ns_TES_TestCell {
-extern unsigned __int64 pPlayer_2;
-extern unsigned __int64 pIOManager_2;
+extern unsigned __int64 pPlayer;
+extern unsigned __int64 pIOManager;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
@@ -2064,8 +2064,8 @@ void TES_TestCell(void*, unsigned __int64 apCell)
 	if (apCell)
 	{
 	GetTickCount64();
-	PlayerCharacter_CenterOnCell(pPlayer_2, 0, apCell);
-	IOManager_LoadQueuedPriority(pIOManager_2, IO_TASK_PRIORITY_VERY_LOW);
+	PlayerCharacter_CenterOnCell(pPlayer, 0, apCell);
+	IOManager_LoadQueuedPriority(pIOManager, IO_TASK_PRIORITY_VERY_LOW);
 	GetTickCount64();
 	GetTickCount64();
 	Calendar_Update(BSTSingletonSDMBase_pinstanceS_Calendar, 120.0f);
@@ -2466,7 +2466,7 @@ extern "C" void* TESObjectCELL_GetbhkWorld(void* cell);
 extern "C" void bhkWorld_SaveSnapshot(void* world, const char* name);
 extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, size_t size, const char* src);
 extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, size_t size, const char* src);
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 
 extern "C" void TES_SaveWorld(TES* self, const char* apFileName)
@@ -2478,7 +2478,7 @@ extern "C" void TES_SaveWorld(TES* self, const char* apFileName)
     pfileName[0] = 0;
     memset_2(pfileName + 1, 0, 0x103);
     void* world;
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes_2) + 0x58);
+    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes) + 0x58);
     if (cell != nullptr) {
         world = TESObjectCELL_GetbhkWorld(cell);
     } else {
@@ -2568,7 +2568,7 @@ public:
     void ShowCellNode(int aiNode, bool abShow, bool abActiveCellsOnly);
 };
 
-extern TES* tes_2;
+extern TES* tes;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern unsigned TESObjectCELL_iNodeCullFlags;
 extern int iInteriorBufferSize_uValue_str, iExteriorBufferSize_uValue_str;
@@ -2623,7 +2623,7 @@ void TES::ShowCellNode(int aiNode, bool abShow, bool abActiveCellsOnly)
         TESObjectCELL_iNodeCullFlags &= ~(1u << aiNode);
 
     if (aiNode == 11) {
-        TESObjectCELL* interior = tes_2->pInteriorCell;
+        TESObjectCELL* interior = tes->pInteriorCell;
         if (interior && interior->testFlag())
             return;
         TESWaterSystem_GetWaterRoot(BSTSingletonSDMBase_pinstanceS_TESWaterSystem)->SetAppCulled(!abShow);
@@ -2659,7 +2659,7 @@ void TES::ShowCellNode(int aiNode, bool abShow, bool abActiveCellsOnly)
     } else {
         for (unsigned a = 0; a < uGridsToLoad_uValue_str; ++a) {
             for (unsigned b = 0; b < uGridsToLoad_uValue_str; ++b) {
-                TESObjectCELL* pcell = GridCellArray_Get(tes_2->pGridCellA, a, b)->pCell;
+                TESObjectCELL* pcell = GridCellArray_Get(tes->pGridCellA, a, b)->pCell;
                 if (pcell)
                     ShowNode(pcell, aiNode, abShow);
             }
@@ -2985,7 +2985,7 @@ struct SetCullMarkersMultiBoundFunctor {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned int uGridsToLoad_uValue_str;
-extern class TES* tes_2;
+extern class TES* tes;
 extern TESObjectCELL* pBoundMarker;
 extern void TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(TESObjectCELL* pCell, SetCullMarkersMultiBoundFunctor* pFunctor);
 extern void SetCullCellMarkers(TESObjectCELL* pCell, bool abDohide);
@@ -3059,11 +3059,11 @@ void TES::CullMarkers(bool abDohide)
         }
     }
 
-    if (tes_2->pInteriorCell)
-        SetCullCellMarkers(tes_2->pInteriorCell, abDohide);
+    if (tes->pInteriorCell)
+        SetCullCellMarkers(tes->pInteriorCell, abDohide);
 
-    if (tes_2->pWorldSpace) {
-        TESObjectCELL* pSkyCell = tes_2->pWorldSpace->GetSkyCell();
+    if (tes->pWorldSpace) {
+        TESObjectCELL* pSkyCell = tes->pWorldSpace->GetSkyCell();
         if (pSkyCell)
             SetCullCellMarkers(pSkyCell, abDohide);
     }
@@ -3145,7 +3145,7 @@ struct SetCullMarkersMultiBoundFunctor {
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern unsigned int uGridsToLoad_uValue_str;
-extern class TES* tes_2;
+extern class TES* tes;
 extern TESObjectCELL* pBoundMarker;
 extern void TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(TESObjectCELL* pCell, SetCullMarkersMultiBoundFunctor* pFunctor);
 }
@@ -3222,15 +3222,15 @@ void TES::CullMultibounds(bool abDohide)
         }
     }
 
-    if (tes_2->pInteriorCell) {
+    if (tes->pInteriorCell) {
         SetCullMarkersMultiBoundFunctor kFunctor;
         kFunctor.pCell = pBoundMarker;
         kFunctor.abDohide = abDohide;
-        TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(tes_2->pInteriorCell, &kFunctor);
+        TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(tes->pInteriorCell, &kFunctor);
     }
 
-    if (tes_2->pWorldSpace) {
-        TESObjectCELL* pSkyCell = tes_2->pWorldSpace->GetSkyCell();
+    if (tes->pWorldSpace) {
+        TESObjectCELL* pSkyCell = tes->pWorldSpace->GetSkyCell();
         if (pSkyCell) {
             SetCullMarkersMultiBoundFunctor kFunctor;
             kFunctor.pCell = pBoundMarker;
@@ -3625,7 +3625,7 @@ const void* TES::TES_GetMapNameForLocation(const NiPoint3& arWorldLoc, TESWorldS
 
 // @f4 0x1400fbf80  shared/fileio/TES.cpp:6826
 namespace ns_TES_ToggleCollision {
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern "C" uint8_t TES_bCollisionDisable;
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
@@ -3634,7 +3634,7 @@ extern "C" void TES_ToggleCollision()
 {
     uint8_t bcol = (TES_bCollisionDisable == 0) ? 1 : 0;
     TES_bCollisionDisable = bcol;
-    void* rax = tes_2;
+    void* rax = tes;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x58);
     if (rcx != nullptr) {
         rcx = TESObjectCELL_GetbhkWorld(rcx);
@@ -3651,12 +3651,12 @@ extern "C" void TES_ToggleCollision()
 
 // @f4 0x1400fbfe0  shared/fileio/TES.cpp:6897
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
-extern "C" void* tes_2;
+extern "C" void* tes;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 
 extern "C" void TES_SetCollisionState(void* self, uint8_t flag)
 {
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes_2) + 0x58);
+    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes) + 0x58);
     void* world;
     if (cell != nullptr) {
         world = TESObjectCELL_GetbhkWorld(cell);
@@ -5732,7 +5732,7 @@ struct WorldStreaming;
 struct WorldEffects;
 
 extern bool bUseMenuLoadThreadPrefs_uValue_str;
-extern RenderSystem* pIOManager_2;
+extern RenderSystem* pIOManager;
 extern SceneManager* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern WorldStreaming* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern WorldEffects* pExteriorCellLoader;
@@ -5753,7 +5753,7 @@ inline void SetWorldSystemsEnabled(bool enabled)
         BSSystemFileStreamer_SetThreadAffinityEnabled(enabled);
         BSTextureStreamer_SetThreadAffinityEnabled(enabled);
         BGSCombinedCellGeometryDB_SetThreadAffinityEnabled(enabled);
-        IOManager_SetThreadAffinityEnabled(pIOManager_2, enabled);
+        IOManager_SetThreadAffinityEnabled(pIOManager, enabled);
         ModelLoader_SetThreadAffinityEnabled(BSTSingletonSDMBase_pinstanceS_ModelLoader, enabled);
     }
 }
@@ -6432,7 +6432,7 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* apWorldSpace, int aiGridX, int aiG
 namespace ns_TES_SetMenuLoadThreadPrefs {
 extern "C" {
 extern uint8_t bUseMenuLoadThreadPrefs_uValue_str;
-extern void* pIOManager_2;
+extern void* pIOManager;
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
 void BSSystemFileStreamer_SetThreadAffinityEnabled(bool enabled);
@@ -6450,7 +6450,7 @@ void SetSubsystemsDisabled(void*, bool aMenuLoadThreadPrefs)
         BSSystemFileStreamer_SetThreadAffinityEnabled(threadAffinityEnabled);
         BSTextureStreamer_SetThreadAffinityEnabled(threadAffinityEnabled);
         BGSCombinedCellGeometryDB_SetThreadAffinityEnabled(threadAffinityEnabled);
-        IOManager_SetThreadAffinityEnabled(pIOManager_2, threadAffinityEnabled);
+        IOManager_SetThreadAffinityEnabled(pIOManager, threadAffinityEnabled);
         ModelLoader_SetThreadAffinityEnabled(BSTSingletonSDMBase_pinstanceS_ModelLoader, threadAffinityEnabled);
     }
 }
@@ -9644,13 +9644,13 @@ public:
     template<class F> ForEachResult ForEachLoadedCell(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x140102e70
 template<> ForEachResult TES::ForEachLoadedCell(const ForEachReferenceFunc<LoadedRefFunc>& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     if (interior) {
         result = interior->TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(arFunc.arFunc);
     } else {
@@ -9712,7 +9712,7 @@ public:
     uint8_t cCellState;
 };
 
-extern "C" TES* tes_2;
+extern "C" TES* tes;
 void TESObjectCELL_SetAllRefsLoaded(TESObjectCELL* apCell);
 BSContainer::ForEachResult GridCellArray_ForEachAttachedCell_lambda_1476e22c(
     GridCellArray* apGridCellArray,
@@ -9733,9 +9733,9 @@ BSContainer::ForEachResult TES::ForEachLoadedCell(
     TESObjectCELL* apStartCell) const
 {
     BSContainer::ForEachResult result = BSContainer::Stop;
-    if (tes_2->pInteriorCell)
+    if (tes->pInteriorCell)
     {
-        result = arFunc(tes_2->pInteriorCell);
+        result = arFunc(tes->pInteriorCell);
     }
     else
     {
@@ -9824,13 +9824,13 @@ public:
     template<class F> ForEachResult ForEachLoadedCell(const F& arFunc, TESObjectCELL* apStartCell) const;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x140103b20
 template<> ForEachResult TES::ForEachLoadedReference(const LoadedRefFunc& arFunc, TESObjectCELL* apStartCell) const
 {
     ForEachResult result;
-    TESObjectCELL* interior = tes_2->pInteriorCell;
+    TESObjectCELL* interior = tes->pInteriorCell;
     {
         ForEachReferenceFunc<LoadedRefFunc> func(arFunc);
         if (interior)

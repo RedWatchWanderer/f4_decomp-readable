@@ -5326,7 +5326,7 @@ class PlayerCharacter : public TESObjectREFR, public MagicTarget
 {
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // A visitor of a for-each over the active effects: the time passed since the last update and the list that
 // receives the effects found with flag 31 set and flag 30 clear
@@ -5356,7 +5356,7 @@ ForEachResult MagicTarget_lambda_52cab948_operator_call(Visitor* apVisitor, cons
             AlchemyItem* pDrug = (AlchemyItem*)peffect->pSpell;
             MagicTarget* ptarget = peffect->pTarget;
             peffect->uiFlags |= ::ActiveEffect::EFFECT_DEAD;
-            if (ptarget == pPlayer_2 && pDrug->GetSpellType() == 7 && ptarget->IsLastEffect(pDrug, peffect))
+            if (ptarget == pPlayer && pDrug->GetSpellType() == 7 && ptarget->IsLastEffect(pDrug, peffect))
             {
                 if (!(pDrug->GetSpellType() == 7 && ptarget->IsAddicted(pDrug)))
                 {

@@ -85,7 +85,7 @@ public:
     bool AddTask(IOTask* apTask);
 };
 
-extern "C" IOManager* pIOManager_2;
+extern "C" IOManager* pIOManager;
 
 // src: PC_PDB_2019 BSSubBehaviorGraphSingletonData (fields used here; the rest of the 0x1a8 bytes are its own)
 class BSSubBehaviorGraphSingletonData : public IOTask
@@ -345,7 +345,7 @@ bool BSSubBehaviorGraphSingleton::LoadSubGraph(const BSFixedString& arGraphFilen
         if (bNewGraph)
         {
             spsubGraphData->RequestAdditionalFiles(arAddtionalFileToRequestAC);
-            pIOManager_2->AddTask(spsubGraphData);
+            pIOManager->AddTask(spsubGraphData);
         }
         bResult = true;
     }

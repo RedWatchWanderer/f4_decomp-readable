@@ -48,7 +48,7 @@ public:
 };
 
 extern uint8_t * sStealTakeBack_uValue_str;
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint8_t PackageLocation_ctor(uint8_t *);
@@ -82,16 +82,16 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
     uint8_t target[32];
     char strTemp [272];
 
-    this_00 = pPlayer_2;
+    this_00 = pPlayer;
     MemoryContextScope ctx0(0x6d);
     v5 = ((uint8_t *)(((::PlayerCharacter *)(this_00))->GetActorDoingPlayerCommand()));
     if (v5 != (uint8_t *)0x0) {
-        v5 = ((uint8_t *)(((::PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
+        v5 = ((uint8_t *)(((::PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
         if (*(int64_t *)(v5 + 0x300) != 0) {
-            v5 = ((uint8_t *)(((::PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
+            v5 = ((uint8_t *)(((::PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
             CVar4 = ((uint32_t)(((::AIProcess *)(*(uint8_t **)(v5 + 0x300)))->QCommandType()));
             if (CVar4 == 6) {
-                this_00 = (uint8_t *)((uint8_t *)(((::PlayerCharacter *)(pPlayer_2))->GetActorDoingPlayerCommand()));
+                this_00 = (uint8_t *)((uint8_t *)(((::PlayerCharacter *)(pPlayer))->GetActorDoingPlayerCommand()));
                 ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->SetCommandType((::COMMAND_TYPE)(0));
             }
         }
@@ -132,7 +132,7 @@ void Actor::InitiateStealWarning(::TESForm * apOwner)
         ((::AIProcess *)(*(uint8_t **)(self + 0x300)))->SavePackageToExtraData((::Actor *)(self));
         (*(void (**)(uint8_t *, uint8_t *, bool, bool, bool))(*(int64_t *)self + 2000))(self,v7,false,true,false);
         (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)self + 0x648)))(self,0);
-        PlayerCharacter_ModStealWarning(pPlayer_2);
+        PlayerCharacter_ModStealWarning(pPlayer);
         PackageTarget_dtor(target);
         PackageLocation_dtor(loc);
     }

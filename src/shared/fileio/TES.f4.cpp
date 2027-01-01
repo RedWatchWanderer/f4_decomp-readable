@@ -134,7 +134,7 @@ public:
     bool AddTask(IOTask* apTask);
 };
 
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 
 struct MemoryContextScope
 {
@@ -173,7 +173,7 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell(TESObjectCELL& arCell)
         sptask = new AddCellGrassTask(arCell);
         arCell.SetAddGrassTask(sptask);
         arCell.GetLand()->PreloadGrassData(sptask);
-        pIOManager_2->AddTask(sptask);
+        pIOManager->AddTask(sptask);
     }
 }
 }   // namespace ns_AddCellGrassTask_CreateGrassLoadTaskForCell
@@ -634,8 +634,8 @@ extern ShadowSceneNode* BSShaderManager_St;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern IOManager* pIOManager_2;
-extern TES* tes_2;
+extern IOManager* pIOManager;
+extern TES* tes;
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
@@ -725,15 +725,15 @@ void TES::LoadInterior(TESObjectCELL* apNewInterior, const NiPoint3* apPos)
         SetAtmosphere(apNewInterior);
         if (!bLoading) {
             if (apNewInterior->GetQueuedRefCount())
-                pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
             if (apNewInterior->GetQueuedRefCount())
-                pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
+                pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_HIGH);
         }
         apNewInterior->AttachCombinedObjectArt();
-        tes_2->ActivateAllSubmergedReferencesIslands();
+        tes->ActivateAllSubmergedReferencesIslands();
         if (bAllowUnusedPurge)
             BSTextureDB::PurgeUnusedTextures(false);
         BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(false);
@@ -1044,13 +1044,13 @@ public:
 
 extern ExteriorCellSingleton* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 extern ShadowSceneNode* BSShaderManager_St;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern IOManager* pIOManager_2;
-extern TES* tes_2;
+extern IOManager* pIOManager;
+extern TES* tes;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern NavMeshObstacleManager* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
@@ -1074,8 +1074,8 @@ void TES::LeaveInterior(const NiPoint3* apPos)
         BSPortalGraph* pgraph = BSShaderManager_St->pBSPortalGraph;
         if (pgraph == pint->GetPortalGraph())
             BSShaderManager_St->SetPortalGraph(0);
-        if (pPlayer_2->IsPipboyLightOn())
-            pPlayer_2->TogglePipboyLight();
+        if (pPlayer->IsPipboyLightOn())
+            pPlayer->TogglePipboyLight();
         pint->Detach(true, false);
         if (!IsInteriorBuffered(pint))
             BSTSingletonSDMBase_pinstanceS_TESDataHandler->UnloadCell(pint);
@@ -1133,7 +1133,7 @@ void TES::LeaveInterior(const NiPoint3* apPos)
         BGSTerrainManager* pmanager = pWorldSpace->GetTerrainManager(true);
         pmanager->Update(*apPos, BGSTerrainManager::UPDATE_FORCE, false);
     }
-    pPlayer_2->ReAddLights();
+    pPlayer->ReAddLights();
     BGSTerrainManager::Show();
     TESObjectCELL* pcurrentCell = GetGridCellCell(iCurrentGridX, iCurrentGridY);
     if (BSTSingletonSDMBase_pinstanceS_ModelLoader->IsFileQueuedForCell(pcurrentCell, true))
@@ -1146,15 +1146,15 @@ void TES::LeaveInterior(const NiPoint3* apPos)
         }
     }
     if (!bLoading) {
-        pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
+        pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
         BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
-        pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
+        pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
     }
     UpdateEdgeCellVisibility();
     pGridCellA->AttachAllLand3D();
-    tes_2->InitDistantTextureBlending();
+    tes->InitDistantTextureBlending();
     HideUnneededLandPasses();
     ActivateAllSubmergedReferencesIslands();
     UpdateGridLights();
@@ -1550,7 +1550,7 @@ public:
     NiPoint3A Location;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 
 // src: PC_PDB_2019 (TES)
@@ -1568,7 +1568,7 @@ public:
     TESWorldSpace* pWorldSpace;
 };
 
-extern TES* tes_2;
+extern TES* tes;
 
 extern SettingT<INISettingCollection> sStartingCell;
 extern SettingT<INISettingCollection> sStartingWorld;
@@ -1590,16 +1590,16 @@ extern bool BSGraphics_gState_ImmediateTextureLoads;
 // src: PC_PDB_2019 0x1400fb360
 void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, float afFadeDuration, bool aForceCloseFader)
 {
-    TES* pTES = tes_2;
+    TES* pTES = tes;
     if (pTES && pTES->pWorldSpace && (!pTES->pInteriorCell || pTES->pInteriorCell->spExtraList->GetInteriorLODWorldSpace()) && apLoadLocation)
     {
-        BGSTerrainManager* pTerrainManager = tes_2->pWorldSpace->GetTerrainManager(false);
+        BGSTerrainManager* pTerrainManager = tes->pWorldSpace->GetTerrainManager(false);
         if (pTerrainManager->QPendingLoads())
             pTerrainManager->FinishAllLoads();
         BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::UPDATE_FORCE;
-        pTerrainManager->Update(pPlayer_2->Location, eType, false);
+        pTerrainManager->Update(pPlayer->Location, eType, false);
     }
-    if (tes_2 && !tes_2->bRunningCellTests && !tes_2->bRunningCellTests2)
+    if (tes && !tes->bRunningCellTests && !tes->bRunningCellTests2)
         TESObjectCELL::SkipVisibleDistantFadeForLoadedCells();
 
     BGSTerrainManager_bLoadScreen = false;
@@ -1607,9 +1607,9 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
     JobListManager::SetLoading(false);
     UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QLoadingMenu(), UIMT_HIDE);
 
-    if (tes_2)
+    if (tes)
     {
-        if (!tes_2->bRunningCellTests && !tes_2->bRunningCellTests2)
+        if (!tes->bRunningCellTests && !tes->bRunningCellTests2)
         {
             if (!UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QMainMenu()) && !UIMessageQueue::GetSingleton()->HasMessage(InterfaceStrings::QMainMenu(), UIMT_SHOW))
             {
@@ -1652,7 +1652,7 @@ void TES::HideLoadingMenu(BGSLocation* apLoadLocation, bool aSkipAutoFadeUp, flo
             }
             UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QMainMenu(), UIMT_RESUME_CACHING);
         }
-        else if (tes_2->bRunningCellTests || tes_2->bRunningCellTests2)
+        else if (tes->bRunningCellTests || tes->bRunningCellTests2)
         {
             UIMessageQueue::GetSingleton()->AddMessage(InterfaceStrings::QFaderMenu(), UIMT_HIDE);
         }
@@ -1771,7 +1771,7 @@ struct TESInteriorState {
     TESObjectCELL* interiorCell;
 };
 
-extern TESInteriorState* tes_2;
+extern TESInteriorState* tes;
 
 
 namespace {
@@ -1827,8 +1827,8 @@ void TES::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
         }
     }
     GatherQueuedRefFunctor functor;
-    if (tes_2->interiorCell) {
-        TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(tes_2->interiorCell, functor);
+    if (tes->interiorCell) {
+        TESObjectCELL_ForEachReference_GatherQueuedRefFunctor(tes->interiorCell, functor);
     } else {
         GridCellArray* grid = pGridCellA;
         BSContainer::ForEachResult result = BSContainer::Continue;
@@ -2802,7 +2802,7 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern IOManager* pIOManager_2;
+extern IOManager* pIOManager;
 extern PlayerCameraRoot* Main_spWorldRoot;
 // The grid size setting.
 extern Setting iExteriorBufferSize;
@@ -2870,11 +2870,11 @@ void TES::ReloadGridCells(bool abFullreload)
                 BSTextureDB::PurgeUnusedTextures(false);
             InitModelsToLoad(MODEL_COUNT_FULL);
             GridArrayLoad();
-            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
+            pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitPackageLocationsQueue();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessInitAnimPositionQueue();
             BSTSingletonSDMBase_pinstanceS_ProcessLists->ProcessSyncPositionQueue();
-            pIOManager_2->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
+            pIOManager->LoadQueuedPriority(IO_TASK_PRIORITY_LOW);
         }
         else
         {
@@ -2940,7 +2940,7 @@ protected:
 extern bool TES_bLoadingMenuOpen, bCommitTexturesOnMenuLoad_uValue_str, BSGraphics_gState_CommitTexturesOnCreation, bUseMenuLoadCellPreload_uValue_str;
 extern unsigned uGridsToLoad_uValue_str, iExteriorBufferSize_uValue_str;
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern TES* tes_2;
+extern TES* tes;
 extern BGSSaveLoadGame* pSaveLoadGame;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern TESObjectCELL** PreloadedExtCellA;
@@ -2974,7 +2974,7 @@ static inline bool IsExteriorBuffered(TESObjectCELL* cell)
 {
     bool found = false;
     for (unsigned i = 0; i < iExteriorBufferSize_uValue_str && !found; ++i)
-        found = tes_2->pExteriorBuffer[i] == cell;
+        found = tes->pExteriorBuffer[i] == cell;
     if (!found) {
         found = FindCell(cell) != -1;
     }
@@ -3009,7 +3009,7 @@ void TES::GridArrayLoad()
             TESObjectCELL* cell = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, icellX + x, startY + y, pWorldSpace, false);
             if (cell) {
                 bool interior = (cell->sCellFlags & 1) != 0;
-                if (interior ? TES_IsInteriorBuffered(tes_2, cell) : IsExteriorBuffered(cell)) {
+                if (interior ? TES_IsInteriorBuffered(tes, cell) : IsExteriorBuffered(cell)) {
                     if (interior) TES_AddToInteriorBuffer(this, cell);
                     else TES_AddToExteriorBuffer(this, cell);
                 }

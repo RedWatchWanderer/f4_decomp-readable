@@ -19,7 +19,7 @@ public:
     virtual ::COMMAND_REFUSAL_TYPE CalculateDoFavor(::Actor * apActor, bool abOwned, ::TESObjectREFR * apItemActivated, float afMoralityMult) const;
 };
 
-extern uint8_t * pPlayer_2;
+extern uint8_t * pPlayer;
 
 // src: PC_PDB_2019 0x140307f20
 ::COMMAND_REFUSAL_TYPE BGSTerminal::CalculateDoFavor(::Actor * apActor, bool abOwned, ::TESObjectREFR * apItemActivated, float afMoralityMult) const
@@ -32,13 +32,13 @@ extern uint8_t * pPlayer_2;
 
     v2 = ((uint8_t *)(((::TESObjectREFR *)(a3))->GetLock()));
     if ((abOwned) && (2.0f < afMoralityMult)) {
-        ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->ProcessGreet((::Actor *)(a1), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x16), (::TESObjectREFR *)(pPlayer_2), (::BGSDialogueBranch *)((uint8_t *)0x0), false, false, true, false);
+        ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->ProcessGreet((::Actor *)(a1), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x16), (::TESObjectREFR *)(pPlayer), (::BGSDialogueBranch *)((uint8_t *)0x0), false, false, true, false);
         return (::COMMAND_REFUSAL_TYPE)(3);
     }
     if ((v2 != (uint8_t *)0x0) && (((uint8_t)v2[0x10] & 1) != 0)) {
         v1 = ((::TESObjectREFR *)(a3))->IsAnOwner((::Actor const *)(a1), true, true);
         if (!v1) {
-            ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->ProcessGreet((::Actor *)(a1), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x14), (::TESObjectREFR *)(pPlayer_2), (::BGSDialogueBranch *)((uint8_t *)0x0), v1, v1, true, v1);
+            ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->ProcessGreet((::Actor *)(a1), (::DIALOGUE_TYPE)(4), (::DIALOGUE_SUBTYPE)(0x14), (::TESObjectREFR *)(pPlayer), (::BGSDialogueBranch *)((uint8_t *)0x0), v1, v1, true, v1);
             ((::AIProcess *)(*(uint8_t **)(a1 + 0x300)))->SetPCapLineFired(false);
             return (::COMMAND_REFUSAL_TYPE)(2);
         }

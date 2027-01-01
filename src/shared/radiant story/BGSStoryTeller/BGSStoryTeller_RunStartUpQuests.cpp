@@ -14,7 +14,7 @@ public:
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern uint8_t * tes_2;
+extern uint8_t * tes;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint8_t TESDataHandler_ForEachFormOfType_RunQuestsFunctor(uint64_t, uint64_t, uint8_t * *);
@@ -33,7 +33,7 @@ void BGSStoryTeller::RunStartUpQuests()
 
     MemoryContextScope ctx0(0x6c);
     if (self[0xd0] == (uint8_t)0x0) {
-        ((::TES *)(tes_2))->ShowLoadingMenu((::BGSLocation *)((uint8_t *)0x0), false, false);
+        ((::TES *)(tes))->ShowLoadingMenu((::BGSLocation *)((uint8_t *)0x0), false, false);
         func = self;
         TESDataHandler_ForEachFormOfType_RunQuestsFunctor(BSTSingletonSDMBase_pinstanceS_TESDataHandler,QUST_ID,&func);
         self[0xd0] = (uint8_t)0x1;

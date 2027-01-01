@@ -99,7 +99,7 @@ public:
   TESAmmo *GetCurrentAmmo(BGSEquipIndex) const;
   unsigned GetCurrentAmmoCount(BGSEquipIndex) const;
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct PlayerAmmoCounts {
   unsigned ClipAmmo, ReserveAmmo;
 };
@@ -162,7 +162,7 @@ class HUDAmmoCountModel {
 };
 // src: PC_PDB_2019 0x140a19c00
 void HUDAmmoCountModel::UpdateAmmoCount() {
-  Actor *player = pPlayer_2;
+  Actor *player = pPlayer;
   unsigned clip = 0, total = 0;
   BGSObjectInstanceT<TESObjectWEAP> currentWeapon =
       player->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
@@ -194,7 +194,7 @@ void HUDAmmoCountModel::UpdateAmmoCount() {
   HUDExplosiveAmmoCounterData data = {1, 0};
   unsigned char weaponType = 43;
   HUDFindThrownWeaponFunctor functor = {data};
-  AIProcess *process = pPlayer_2->pCurrentProcess;
+  AIProcess *process = pPlayer->pCurrentProcess;
   EquippedVisitor visitor = {functor};
   int result;
   {

@@ -206,7 +206,7 @@ public:
 // SuspendReferenceTempEffects takes an indirect copy of the handle.
 extern void ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(ProcessLists *, const Handle &);
 extern ProcessLists *BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern NiPointer<PlayerCharacter> pPlayer_2;
+extern NiPointer<PlayerCharacter> pPlayer;
 extern int BSsprintf(char *, size_t, const char *, ...);
 // SetName takes the clone first and a temporary interned string second.
 extern void NiObjectNET_SetName_2(NiObjectNET *, BSFixedString &&);
@@ -229,7 +229,7 @@ void BipedAnim::AttachBipedAmmo(TESAmmo *apAmmo) {
     _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
     ProcessLists_SuspendReferenceTempEffects_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_ProcessLists, Handle(hActorRef));
     TESObjectREFR *reference = spactorRef;
-    const NiPointer<PlayerCharacter> &player = pPlayer_2;
+    const NiPointer<PlayerCharacter> &player = pPlayer;
     if (reference == player) {
       part.spPartClone =
           LoadAndAttachAddOn(part.pPart, BIPED_OBJECT_QUIVER, reference, spthis,

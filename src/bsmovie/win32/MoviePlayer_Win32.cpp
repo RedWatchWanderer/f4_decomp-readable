@@ -411,7 +411,7 @@ void MoviePlayer_Initialize(void* unused, bool abAudioEnabled)
 
 // @f4 0x142485520  bsmovie/win32/MoviePlayer_Win32.cpp:1066
 extern unsigned char BSGraphics_gRenderer[];
-extern void* pVertexShader_2;
+extern void* pVertexShader;
 extern void* pPixelShader;
 
 void BSGraphics_Renderer_DestroyShader_VertexShader(void*, void*);
@@ -419,8 +419,8 @@ void BSGraphics_Renderer_DestroyShader_PixelShader(void*, void*);
 
 void MoviePlayer_Shutdown()
 {
-    if (pVertexShader_2 != 0) {
-        BSGraphics_Renderer_DestroyShader_VertexShader(BSGraphics_gRenderer, pVertexShader_2);
+    if (pVertexShader != 0) {
+        BSGraphics_Renderer_DestroyShader_VertexShader(BSGraphics_gRenderer, pVertexShader);
     }
     if (pPixelShader != 0) {
         BSGraphics_Renderer_DestroyShader_PixelShader(BSGraphics_gRenderer, pPixelShader);
@@ -694,7 +694,7 @@ namespace
 extern unsigned char MoviePlayer_v[];
 extern unsigned char MoviePlayer_p[];
 extern unsigned char BSGraphics_gRenderer[];
-extern void* pVertexShader_2;
+extern void* pVertexShader;
 extern void* pPixelShader;
 
 void* BSGraphics_Renderer_CreateVertexShaderFromBuffer(void*, void*, uint32_t, int, uint64_t, int64_t, int64_t);
@@ -702,7 +702,7 @@ void* BSGraphics_Renderer_CreatePixelShaderFromBuffer(void*, void*, uint32_t, in
 
 void CreateShaders()
 {
-    pVertexShader_2 = BSGraphics_Renderer_CreateVertexShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_v, 636, 0, 0xc0300000000fffull, 0, 0);
+    pVertexShader = BSGraphics_Renderer_CreateVertexShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_v, 636, 0, 0xc0300000000fffull, 0, 0);
     pPixelShader = BSGraphics_Renderer_CreatePixelShaderFromBuffer(BSGraphics_gRenderer, MoviePlayer_p, 696, 0, 0, 0);
 }
 
@@ -1053,7 +1053,7 @@ static inline void bindTexture(unsigned slot, Texture *value) {
   }
 }
 extern void CreateShaders();
-extern void *pVertexShader_2, *pPixelShader;
+extern void *pVertexShader, *pPixelShader;
 extern Renderer BSGraphics_gRenderer;
 extern void BSGraphics_Renderer_SetShaders(Renderer *, void *, void *, void *, void *);
 extern void BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(Renderer *, void *, unsigned, unsigned);
@@ -1103,9 +1103,9 @@ void Blit_RAD_3D_image_pow2(BINKTEXTURESET *rad_image) {
   Setup_Renderstate();
   currentState().setMode(0);
   Texture **textures = rad_image->d3d_textures;
-  if (!pVertexShader_2)
+  if (!pVertexShader)
     CreateShaders();
-  BSGraphics_Renderer_SetShaders(&BSGraphics_gRenderer, pVertexShader_2, 0, 0, pPixelShader);
+  BSGraphics_Renderer_SetShaders(&BSGraphics_gRenderer, pVertexShader, 0, 0, pPixelShader);
   unsigned uicurShape = 0;
   for (unsigned y = 0; y < rad_image->textures_down; ++y) {
     for (unsigned x = 0; x < rad_image->textures_across; ++x) {

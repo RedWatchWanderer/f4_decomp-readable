@@ -895,13 +895,13 @@ struct lambda_ea6bc415   // the members used here
 void ExtraDataList_GetUniqueID(ExtraDataList*, char*, char*);
 char* ExtraDataList_GetOriginalReference(ExtraDataList*, uint64_t*);
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(char*, layout::NiPointer_TESObjectREFR*);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t HolotapeMenu_lambda_ea6bc415_operator_call(lambda_ea6bc415* self, layout::BGSInventoryItem* arItem)
 {
     uint64_t out1;
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     char* value2 = *reinterpret_cast<char**>((value1 + 0xA40));
     TESBoundObject* value3 = arItem->pObject;
     if (reinterpret_cast<char*>(value3) == value2) {
@@ -1228,7 +1228,7 @@ struct DefaultObjectData
     TESBoundObject* GetHolotapeObject() const { return *reinterpret_cast<TESBoundObject* const*>(reinterpret_cast<const uint8_t*>(this) + 0xa40); }
 };
 
-extern DefaultObjectData* pPlayer_2;
+extern DefaultObjectData* pPlayer;
 
 struct HolotapeFinder
 {
@@ -1238,7 +1238,7 @@ struct HolotapeFinder
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& item) const
     {
-        if (item.pObject == pPlayer_2->GetHolotapeObject())
+        if (item.pObject == pPlayer->GetHolotapeObject())
         {
             item.pStackData->pExtra->GetUniqueID(uniqueID, baseID);
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(item.pStackData->pExtra->GetOriginalReference(), reference);
@@ -1449,7 +1449,7 @@ public:
     BGSNote* pCurrentHolotape;
 };
 static_assert(offsetof(PlayerCharacter, pCurrentHolotape) == 0xA40, "current holotape offset");
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 
 class ContainerObject {
@@ -1475,7 +1475,7 @@ struct HolotapeVisitor {
     NiPointer<TESObjectREFR>& originalReference;
 
     BSContainer::ForEachResult operator()(const BGSInventoryItem& current) const {
-        if (current.pObject == pPlayer_2->pCurrentHolotape) {
+        if (current.pObject == pPlayer->pCurrentHolotape) {
             current.spStackData->spExtra->GetUniqueID(uniqueID, ownerID);
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                 current.spStackData->spExtra->GetOriginalReference(), originalReference);

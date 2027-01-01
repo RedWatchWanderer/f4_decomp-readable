@@ -200,7 +200,7 @@ namespace ScriptUtil
 
 void Script_PutNumericIDInFloat(const unsigned int& iid, float& afReturnValue); // Script::PutNumericIDInFloat
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) // src: PC_PDB_2019 0x1404f7010
 {
@@ -212,7 +212,7 @@ bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
     int iforcepersist = 0;
     if (!ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pitem, &icount, &idistance, &idirection, &iforcepersist))
         return false;
-    if (pPlayer_2 == 0)
+    if (pPlayer == 0)
         return true;
     if (pitem == 0)
         return true;
@@ -220,17 +220,17 @@ bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
         idistance = 0x100;
     NiPoint3 origin;
     NiPoint3 direction;
-    pPlayer_2->unknown738(origin, direction, true);
+    pPlayer->unknown738(origin, direction, true);
     origin += direction * static_cast<float>(idistance);
     NiPoint3 angle;
-    angle.x = pPlayer_2->data.Angle.x;
-    angle.y = pPlayer_2->data.Angle.y;
-    angle.z = pPlayer_2->data.Angle.z;
+    angle.x = pPlayer->data.Angle.x;
+    angle.y = pPlayer->data.Angle.y;
+    angle.z = pPlayer->data.Angle.z;
     if (pitem->cFormType == 0x5a)
     {
         NiMatrix3 rotMult;
         NiMatrix3 rot;
-        pPlayer_2->GetActorOrientation(rot);
+        pPlayer->GetActorOrientation(rot);
         rotMult.FromEulerAnglesXYZ(angle.x, 0.0f, 0.0f);
         rot = rotMult * rot;
         rot.ToEulerAnglesZXY(angle.z, angle.x, angle.y);
@@ -241,7 +241,7 @@ bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
         rot.FromEulerAnglesXYZ(0.0f, 0.0f, angle.z);
         angle = rot * angle;
     }
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(ScriptUtil::PlaceAtMeFunctionBase(pPlayer_2, pitem, static_cast<unsigned int>(icount), origin, angle, 1.0f, iforcepersist != 0, false));
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacedref(ScriptUtil::PlaceAtMeFunctionBase(pPlayer, pitem, static_cast<unsigned int>(icount), origin, angle, 1.0f, iforcepersist != 0, false));
     if (spplacedref)
     {
         unsigned int iid = spplacedref->GetFormID();

@@ -228,7 +228,7 @@ public:
     uint8_t perkCount;        // +CF1
 };
 // The player singleton.  src: reasoned
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // The width and height of the screen.  src: reasoned
 extern unsigned int BSGraphics_gState_uiBackBufferWidth;
@@ -268,7 +268,7 @@ void LevelUpMenu::PopulateGrid()
                     break;
                 }
             }
-            menuObj.SetMember("perkCount", Scaleform::GFx::Value(static_cast<unsigned int>(pPlayer_2->perkCount)));
+            menuObj.SetMember("perkCount", Scaleform::GFx::Value(static_cast<unsigned int>(pPlayer->perkCount)));
             menuObj.SetMember("ratio16x10",
                 Scaleform::GFx::Value(std::abs(1.6f - static_cast<float>(BSGraphics_gState_uiBackBufferWidth) / static_cast<float>(BSGraphics_gState_uiBackBufferHeight)) <= 0.0001f));
         }

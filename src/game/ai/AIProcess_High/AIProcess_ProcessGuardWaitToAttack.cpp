@@ -117,7 +117,7 @@ extern SettingT<GameSettingCollection> fAIIdleWaitTime;
 extern SettingT<GameSettingCollection> fAIUseWeaponToleranceDegrees;
 extern SettingT<GameSettingCollection> fGuardWarnApproachDistance;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 struct ActorMethods {
   void *base[192];
   bool (*IsDead)(Actor *, bool);
@@ -296,7 +296,7 @@ void ProcessGuardWaitToAttack(AIProcess *process, Actor *apActor, GuardActorPack
               AIProcess_StartCombatFleePackage(process, apActor, warned);
             else {
               started = AIProcess_EnterCombat(process, apActor, warned, 0);
-              if (warned == pPlayer_2)
+              if (warned == pPlayer)
                 Actor_SetAngryAtPlayer(apActor, true);
             }
             if (started &&

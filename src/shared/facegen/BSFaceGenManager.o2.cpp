@@ -42,7 +42,7 @@ struct PlayerData {
     uint8_t unk000[0xd00];
     TintArray* tints;                // +0xd00
 };
-extern PlayerData* pPlayer_2;
+extern PlayerData* pPlayer;
 Actor* Actor_GetNPC(PlayerData* p);
 void BGSCharacterTint_Entries_CopyFrom(TintArray* dst, TintArray* src);
 void* TESNPC_GetTintingTemplate(Actor* actor);
@@ -133,7 +133,7 @@ static inline void InitTints(TintArray* a)
 
 static inline void GatherTints(TintArray* tints, Actor* actor)
 {
-    TintArray* src = actor == Actor_GetNPC(pPlayer_2) ? pPlayer_2->tints : actor->tints;
+    TintArray* src = actor == Actor_GetNPC(pPlayer) ? pPlayer->tints : actor->tints;
     if (src)
         BGSCharacterTint_Entries_CopyFrom(tints, src);
     BGSCharacterTint_Entries_MakeContiguous(tints, TESNPC_GetTintingTemplate(actor));
@@ -203,7 +203,7 @@ void BSFaceGenManager::BSFaceGenManager_UpdatePendingCustomizationTextures()
                 BSFaceGenManager_PendingCustomizationData_dtor(&empty);
             } else if (BSFaceGenUtils_StartFaceCustomizationGenerationForNPC(CurrentPendingCustomization.actor, &tintingArray, CurrentPendingCustomization.builder, pCustomizationBuffer, 0, false)) {
                 ePendingState = 1;
-                bPlayerIsGeneratingTextures = CurrentPendingCustomization.actor == Actor_GetNPC(pPlayer_2);
+                bPlayerIsGeneratingTextures = CurrentPendingCustomization.actor == Actor_GetNPC(pPlayer);
             } else {
                 CancelRequest(&CurrentPendingCustomization);
                 PendingCustomizationData empty;
@@ -362,7 +362,7 @@ extern void *TESNPC_GetTintingTemplate(const TESNPC *self) throw();
 extern void BGSCharacterTint_Entries_MakeContiguous(Entries *self, void *apGroups) throw();
 extern bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(TESNPC &arNPC, const Entries &arData, BSFaceGenUtils::FaceGenData *apFaceGenData, bool abForceMaxLayers) throw();
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern __declspec(thread) bool BSFaceGenManager_bForceCustomizationIsBlocking;
 
 struct NiRefObject {
@@ -403,7 +403,7 @@ void BSFaceGenManager::UpdateCustomizationTexturesForNPC(TESNPC *apNPC, NiAVObje
     if (!apNPC || !ap3D)
         return;
     Entries tintingArray;
-    Entries *source = apNPC == Actor_GetNPC(pPlayer_2) ? pPlayer_2->pTintingEntries : apNPC->pTintingData;
+    Entries *source = apNPC == Actor_GetNPC(pPlayer) ? pPlayer->pTintingEntries : apNPC->pTintingData;
     if (source)
         BGSCharacterTint_Entries_CopyFrom(&tintingArray, source);
     BGSCharacterTint_Entries_MakeContiguous(&tintingArray, TESNPC_GetTintingTemplate(apNPC));

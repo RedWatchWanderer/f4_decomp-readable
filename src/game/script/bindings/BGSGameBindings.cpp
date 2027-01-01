@@ -945,7 +945,7 @@ public:
 
 }
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* TESObjectREFR_GetHandle(void* obj, void** arg) throw();
 void PlayerCharacter_QueueFastTravel(void* a, void* b, int c);
 
@@ -954,7 +954,7 @@ void GameScript_st_Game_FastTravel(BSScript::Logger* apVM, uint32_t auiStackID, 
     if (obj)
     {
         void* scratch;
-        void* mgr = pPlayer_2;
+        void* mgr = pPlayer;
         PlayerCharacter_QueueFastTravel(mgr, TESObjectREFR_GetHandle(obj, &scratch), 0);
         return;
     }
@@ -1409,11 +1409,11 @@ struct PlayerCharacter {
   unsigned char firstPersonGeometryHidden : 1;
   unsigned char flagsHigh : 2;
 };
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x1413c0dc0
 void GameScript_st_Game_ShowFirstPersonGeometry(void* apVM, unsigned int auiStackID, void* formal, bool arg1) {
-  PlayerCharacter* player = pPlayer_2;
+  PlayerCharacter* player = pPlayer;
   if (arg1) {
     player->currentProcess->Set3DUpdateFlag(RESET_3D_MODEL);
   } else {
@@ -1433,7 +1433,7 @@ void GameScript_st_Game_ShowFirstPersonGeometry(void* apVM, unsigned int auiStac
       }
     }
   }
-  pPlayer_2->firstPersonGeometryHidden = !arg1;
+  pPlayer->firstPersonGeometryHidden = !arg1;
 }
 }   // namespace ns_GameScript_st_Game_ShowFirstPersonGeometry
 
@@ -1576,11 +1576,11 @@ BSFixedString GameScript_st_Game_GetGameSettingString(VirtualMachine* apVM, uint
 namespace ns_GameScript_st_Game_GetPlayer {
 // Same code as 0x140043c10 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void* GameScript_st_Game_GetPlayer()
 {
-    return pPlayer_2;
+    return pPlayer;
 }
 }   // namespace ns_GameScript_st_Game_GetPlayer
 
@@ -1612,7 +1612,7 @@ struct PlayerCharacterStandIn {
     uint32_t grabbedRefHandle;
 };
 
-extern PlayerCharacterStandIn* __restrict pPlayer_2;
+extern PlayerCharacterStandIn* __restrict pPlayer;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, BSPointerHandleSmartPointer& target);
 
@@ -1621,7 +1621,7 @@ struct VirtualMachine;
 // Papyrus native: returns the reference the player is holding, with its count restored.
 TESObjectREFR* GameScript_st_Game_GetPlayerGrabbedRef(VirtualMachine* apVM, unsigned int auiStackID, void* self)
 {
-    unsigned int handle = pPlayer_2->grabbedRefHandle;
+    unsigned int handle = pPlayer->grabbedRefHandle;
     BSPointerHandleSmartPointer spgrab;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, spgrab);
     if (nullptr != spgrab.m_pObject) {
@@ -1663,7 +1663,7 @@ struct Actor
 };
 
 extern "C" {
-extern PlayerCharacter* pPlayer_2;  // the player  // src: PDB 1.10.155
+extern PlayerCharacter* pPlayer;  // the player  // src: PDB 1.10.155
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(ActorHandle* handle, BSPointerHandleSmartPointer* result);  // GetSmartPointer
 }
 
@@ -1961,7 +1961,7 @@ struct PlayerCharacter
 Actor* GameScript_st_Game_GetPlayersLastRiddenHorse(void* apVM, unsigned int auiStackID, void* aFormal)
 {
     char mountQueryResult;
-    ActorHandle* handle = pPlayer_2->QLastRiddenMount(mountQueryResult, aFormal);
+    ActorHandle* handle = pPlayer->QLastRiddenMount(mountQueryResult, aFormal);
 
     BSPointerHandleSmartPointer spmount;
     spmount.m_pObject = nullptr;
@@ -1981,7 +1981,7 @@ Actor* GameScript_st_Game_GetPlayersLastRiddenHorse(void* apVM, unsigned int aui
 
 // @f4 0x1413c15c0  game/script/bindings/BGSGameBindings.cpp:699
 namespace ns_GameScript_st_Game_GetRealHoursPassed {
-extern int64_t pPlayer_2;
+extern int64_t pPlayer;
 extern "C" __declspec(dllimport) uint64_t __stdcall GetTickCount64();
 
 float GameScript_st_Game_GetRealHoursPassed(void)
@@ -1990,8 +1990,8 @@ float GameScript_st_Game_GetRealHoursPassed(void)
     uint64_t UVar2;
     float v3;
 
-    v1 = pPlayer_2;
-    if ((*(uint8_t *)(pPlayer_2 + 0xe02) & 0x20) == 0) {
+    v1 = pPlayer;
+    if ((*(uint8_t *)(pPlayer + 0xe02) & 0x20) == 0) {
         UVar2 = GetTickCount64();
         *(int64_t *)(v1 + 0xc10) = *(int64_t *)(v1 + 0xc10) + (UVar2 - *(int64_t *)(v1 + 0xc08));
         if ((*(uint8_t *)(v1 + 0xe02) & 0x20) == 0) {
@@ -2104,7 +2104,7 @@ void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 void GameScript_LogFormError_TESForm(ActorValueInfo* form, const char* message, IVirtualMachine* vm, unsigned int stackId, int severity);
 void PlayerCharacter_IncrementSkill(void* player, ActorValueInfo* skill, int count);
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
 // Papyrus native: increments a skill on the player by aiCount.
@@ -2124,7 +2124,7 @@ void GameScript_st_Game_IncrementSkill(IVirtualMachine* apVM, unsigned int auiSt
     if (arg1->eAVType != ActorValue_AVType::SKILL) {
         return GameScript_LogFormError_TESForm(arg1, "is not a skill", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
     }
-    return PlayerCharacter_IncrementSkill(pPlayer_2, arg1, arg2);
+    return PlayerCharacter_IncrementSkill(pPlayer, arg1, arg2);
 }
 }   // namespace ns_GameScript_st_Game_IncrementSkill
 
@@ -2334,7 +2334,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 bool PlayerCharacter_CanFastTravel(char*, uint32_t, void*);
-extern char* pPlayer_2;
+extern char* pPlayer;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
@@ -2344,7 +2344,7 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
         uint32_t f8;
     };
     Local20 failureMessage;
-    char* value1 = pPlayer_2;
+    char* value1 = pPlayer;
     uint32_t value2 = auiStackID | 0xffffffff;
     failureMessage.f0 = 0;
     failureMessage.f8 = 0;
@@ -2893,7 +2893,7 @@ struct SceneReference
     NiPoint3 position;
 };
 
-extern SceneReference* pPlayer_2;
+extern SceneReference* pPlayer;
 void ShakeCamera(float intensity, const NiPoint3& position, float duration, float rangeScale);
 
 void GameScript_st_Game_ShakeCamera(void*, void*, uint32_t, const SceneReference* arg1,
@@ -2916,7 +2916,7 @@ void GameScript_st_Game_ShakeCamera(void*, void*, uint32_t, const SceneReference
     }
     else
     {
-        const SceneReference* fallback = pPlayer_2;
+        const SceneReference* fallback = pPlayer;
         kshakePos.x = fallback->position.x;
         kshakePos.y = fallback->position.y;
         kshakePos.z = fallback->position.z;
@@ -3601,12 +3601,12 @@ void GameScript_BindGameToScript_st_Game_ClearTempEffects_Game_ClearTempEffects(
 namespace ns_GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void PlayerCharacter_ClearPrison(void*);
 
 void GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison()
 {
-    PlayerCharacter_ClearPrison(pPlayer_2);
+    PlayerCharacter_ClearPrison(pPlayer);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ClearPrison_Game_ClearPrison
 
@@ -3670,12 +3670,12 @@ void GameScript_BindGameToScript_st_Game_ForceFirstPerson_Game_ForceFirstPerson(
 namespace ns_GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty {
 // Same code as 0x140181c00 (matched). Original name unknown.
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void PlayerCharacter_GetDifficultyLevel(void*);
 
 void GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty()
 {
-    PlayerCharacter_GetDifficultyLevel(pPlayer_2);
+    PlayerCharacter_GetDifficultyLevel(pPlayer);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_GetDifficulty_Game_GetDifficulty
 
@@ -3772,11 +3772,11 @@ namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime {
 struct Service;
 struct Operations { void* preceding[219]; void (*invoke)(Service*); };
 struct Service { Operations* operations; };
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime()
 {
-    Service* service = static_cast<Service*>(pPlayer_2);
+    Service* service = static_cast<Service*>(pPlayer);
     service->operations->invoke(service);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_ServeTime_Game_ServeTime
@@ -3823,20 +3823,20 @@ struct Object3
     unsigned char m0; // +0x0
 };
 
-extern Object* pPlayer_2;
+extern Object* pPlayer;
 
 Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2, bool arg3)
 {
     Object2* value3;
     if (arg1 != 0)
     {
-        Object2* sub = (Object2*)&pPlayer_2->mcf2;
+        Object2* sub = (Object2*)&pPlayer->mcf2;
         sub->m0 |= 1;
         value3 = sub;
     }
     else
     {
-        Object3* sub2 = (Object3*)&pPlayer_2->mcf2;
+        Object3* sub2 = (Object3*)&pPlayer->mcf2;
         sub2->m0 &= -2;
         value3 = (Object2*)sub2;
     }
@@ -3879,22 +3879,22 @@ void GameScript_BindGameToScript_st_Game_SetInsideMemoryHUDMode_Game_SetInsideMe
 // @f4 0x1413c59b0  game/script/bindings/BGSGameBindings.cpp:1278
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void PlayerCharacter_SetAIControlledPackage(void*, int);
 
 void GameScript_BindGameToScript_st_Game_SetPlayerAIDriven_Game_SetPlayerAIDriven(void* apArg1, void* apArg2, void* apArg3, unsigned char arg1)
 {
-    PlayerCharacter_SetAIControlledPackage(pPlayer_2, arg1);
+    PlayerCharacter_SetAIControlledPackage(pPlayer, arg1);
 }
 
 // @f4 0x1413c59d0  game/script/bindings/BGSGameBindings.cpp:1279
 namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnElevator {
 void PlayerCharacter_SetOnElevator(void*, bool);
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnElevator(void*, void*, void*, bool arg1)
 {
-    PlayerCharacter_SetOnElevator(pPlayer_2, arg1);
+    PlayerCharacter_SetOnElevator(pPlayer, arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerOnElevator_Game_SetPlayerOnElevator
 
@@ -3911,11 +3911,11 @@ void GameScript_BindGameToScript_st_Game_SetPlayerRadioFrequency_Game_SetPlayerR
 // @f4 0x1413c5a00  game/script/bindings/BGSGameBindings.cpp:1281
 namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime {
 void PlayerCharacter_SetReportCrime(void*, bool);
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 void GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime(void*, void*, void*, bool arg1)
 {
-    PlayerCharacter_SetReportCrime(pPlayer_2, arg1);
+    PlayerCharacter_SetReportCrime(pPlayer, arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_SetPlayerReportCrime_Game_SetPlayerReportCrime
 
@@ -4040,12 +4040,12 @@ void st_Game_StartDialogueCameraOrCenterOnTarget(BSScript::IVirtualMachine*, uns
 namespace ns_GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera {
 // generated by the f4d team's rule-based decompiler (v53), checked and named by kylechoidev
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void PlayerCharacter_StopDialogueCamera(void*, int, int, unsigned char);
 
 void GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera(void* apArg1, void* apArg2, void* apArg3, bool arg1, bool arg2)
 {
-    PlayerCharacter_StopDialogueCamera(pPlayer_2, arg1, arg2, arg1);
+    PlayerCharacter_StopDialogueCamera(pPlayer, arg1, arg2, arg1);
 }
 }   // namespace ns_GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera
 

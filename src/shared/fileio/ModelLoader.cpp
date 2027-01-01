@@ -1355,7 +1355,7 @@ void QueuedAnimationObject::QueuedAnimationObject_QueueModels()
 
 // @f4 0x1400e33c0  shared/fileio/ModelLoader.cpp:1416
 namespace ns_QueuedAnimationObject_DoOnCollectionFinished {
-extern void* pIOManager_2;
+extern void* pIOManager;
 extern void IOManager_AddPostProcessTask(void* manager, void* task);
 // src: RTTI for QueuedAnimationObject, reasoned dispatch of a task without a dependency.
 void DispatchUnlinkedAnimationTask(void* task)
@@ -1363,7 +1363,7 @@ void DispatchUnlinkedAnimationTask(void* task)
     const uint8_t* data = static_cast<const uint8_t*>(task);
     if (!*reinterpret_cast<void* const*>(data + 0x48) &&
         *reinterpret_cast<const uint32_t*>(data + 0x34) != 6) {
-        IOManager_AddPostProcessTask(pIOManager_2, task);
+        IOManager_AddPostProcessTask(pIOManager, task);
     }
 }
 }   // namespace ns_QueuedAnimationObject_DoOnCollectionFinished
@@ -1961,7 +1961,7 @@ struct ModelLoader
 };
 
 extern bool            BSGraphics_gRenderer_Data_bAppFullScreen;  // set while the progress title must be left alone
-extern TaskCounters*   pIOManager_2;
+extern TaskCounters*   pIOManager;
 extern bool            bjustDisplayedDebugText;  // the window title currently shows loading progress
 extern MainWindow*     appMain;
 extern const char*     pAppClassName;  // the application's normal window title ("Fallout4")
@@ -1985,8 +1985,8 @@ void ModelLoader::ModelLoader_DisplayDebugLoadingText()
 
     TaskCounters* counters = pBackgroundProcessThread;
     uint32_t ibackgroundProcessingCount = counters->iRunningCount + counters->ProcessTaskQueue_uiCount;
-    uint32_t iqueuedCount = pIOManager_2->unk1430;
-    uint32_t ipostProcessingCount = pIOManager_2->ProcessTaskQueue_uiCount;
+    uint32_t iqueuedCount = pIOManager->unk1430;
+    uint32_t ipostProcessingCount = pIOManager->ProcessTaskQueue_uiCount;
     if (iqueuedCount == 0 && ibackgroundProcessingCount == 0 && iqueuedReferenceCount == 0 && ipostProcessingCount == 0) {
         if (bjustDisplayedDebugText) {
             bjustDisplayedDebugText = false;
@@ -2038,7 +2038,7 @@ struct ModelLoader {
 };
 
 // src: reasoned name
-extern "C" IOManager* pIOManager_2;
+extern "C" IOManager* pIOManager;
 extern "C" uint32_t uiLoaderShutdown;
 
 extern "C" void ModelLoader_CancelAllFiles(ModelLoader* self);
@@ -2061,15 +2061,15 @@ void ModelLoader::Shutdown()
 
     BSThread_Close(pBackgroundProcessThread);
 
-    if (pIOManager_2 != NULL) {
-        IOManager_UnregisterAllResourceDB(pIOManager_2);
-        pIOManager_2->pUpdateQueueCallback = 0;
-        pIOManager_2->pUpdateSecondaryQueueCallback = 0;
-        pIOManager_2->pLoadQueuedPriorityCallback = 0;
-        pIOManager_2->pLoadQueuedPriorityStartedCallback = 0;
-        pIOManager_2->pGetExternalCountCallback = 0;
-        pIOManager_2->pPauseCallback = 0;
-        pIOManager_2->pResumeCallback = 0;
+    if (pIOManager != NULL) {
+        IOManager_UnregisterAllResourceDB(pIOManager);
+        pIOManager->pUpdateQueueCallback = 0;
+        pIOManager->pUpdateSecondaryQueueCallback = 0;
+        pIOManager->pLoadQueuedPriorityCallback = 0;
+        pIOManager->pLoadQueuedPriorityStartedCallback = 0;
+        pIOManager->pGetExternalCountCallback = 0;
+        pIOManager->pPauseCallback = 0;
+        pIOManager->pResumeCallback = 0;
     }
 
     uiLoaderShutdown = 1;
@@ -2145,7 +2145,7 @@ struct WorkQueueCounters {
     volatile int32_t activeCount;      // 1430
 };
 
-extern WorkQueueCounters* pIOManager_2;
+extern WorkQueueCounters* pIOManager;
 
 struct ModelLoader {
     bool HasPendingWork();
@@ -2167,7 +2167,7 @@ bool ModelLoader::HasPendingWork()
         BSAutoReadLock guard(&LockReferences);
         outstanding = QueuedReferences_uiSize - QueuedReferences_uiFree;
     }
-    if (outstanding != 0 || pBackgroundProcessThread->GetQueuedTotal() != 0 || pIOManager_2->activeCount != 0 || pIOManager_2->ProcessTaskQueue_uiCount != 0)
+    if (outstanding != 0 || pBackgroundProcessThread->GetQueuedTotal() != 0 || pIOManager->activeCount != 0 || pIOManager->ProcessTaskQueue_uiCount != 0)
         return true;
     return false;
 }
@@ -2993,7 +2993,7 @@ namespace ns_QueuedPlayer_ctor {
 // Base constructor.  src: reasoned name
 extern "C" void QueuedReference_ctor(void* self, int* value, int arg);
 
-extern "C" uint32_t hPlayer_2;
+extern "C" uint32_t hPlayer;
 // QueuedPlayer vtables.  src: RTTI
 extern "C" char QueuedPlayer_vftable_QueuedFile[];
 extern "C" char QueuedPlayer_vftable_BSResource[];
@@ -3011,7 +3011,7 @@ struct QueuedPlayer {
 // Constructs the queued player.  src: reasoned name
 QueuedPlayer* QueuedPlayer_ctor(QueuedPlayer* self, int aePriority)
 {
-    int value = hPlayer_2;
+    int value = hPlayer;
     QueuedReference_ctor(self, &value, aePriority);
 
     self->spQueuedHead_m_pObject = 0;
@@ -3073,8 +3073,8 @@ struct ModelLoader
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern ModelRequest* pPlayer_2;
-extern uint32_t hPlayer_2;
+extern ModelRequest* pPlayer;
+extern uint32_t hPlayer;
 
 void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(ScopedInventoryChangeMessageContext* scope, bool permitLoading, bool permitMutation);
 void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* scope);
@@ -3112,11 +3112,11 @@ void ModelLoader::QueuedPlayer_QueueModels()
     PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);
     QueuedCharacter_QueueModels(this);
 
-    if (RequestKind() == hPlayer_2)
+    if (RequestKind() == hPlayer)
     {
         FixedString firstPersonSkeletonName;
         BSFixedString_ctor(&firstPersonSkeletonName);
-        if (PlayerCharacter_Get1stPersonSkeletonModelName(pPlayer_2, &firstPersonSkeletonName))
+        if (PlayerCharacter_Get1stPersonSkeletonModelName(pPlayer, &firstPersonSkeletonName))
         {
             ArgsType options;
             BSModelDB_Request(BSFixedString_QString(&firstPersonSkeletonName), &Model(), &options, 1);
@@ -12972,7 +12972,7 @@ uint64_t TESObjectREFR_Set3DSimple(TESObjectREFR*, uint64_t, uint8_t);
 uint64_t TES_AttachModel(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t, uint64_t);
 uint64_t TESObjectREFR_SetHasTemp3D(TESObjectREFR*, uint8_t);
 
-extern uint64_t tes_2;
+extern uint64_t tes;
 
 void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
 {
@@ -12984,7 +12984,7 @@ void AttachDistant3DTask_PostProcess(layout::AttachDistant3DTask* self)
             TESObjectREFR* value4 = self->pRef;
             TESObjectREFR_Set3DSimple(value4, value3, 1);
             const uint64_t value6 = reinterpret_cast<uint64_t>(self->pRef);
-            const uint64_t value7 = tes_2;
+            const uint64_t value7 = tes;
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
             TES_AttachModel(value7, value6, value8, 0, 0, 0);
             TESObjectREFR* value10 = self->pRef;

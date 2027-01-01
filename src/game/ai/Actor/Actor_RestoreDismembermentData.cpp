@@ -177,7 +177,7 @@ struct DISMEMBERMENT_CREATION_DATA {
     DISMEMBERMENT_CREATION_DATA();
     ~DISMEMBERMENT_CREATION_DATA();
 };
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 class BGSDismembermentManager {
 public:
     // The handle returned by the getter is passed directly by address.
@@ -200,7 +200,7 @@ extern BSShaderTextureSet *BGSTextureSet_CreateShaderTextureSet(const BGSTexture
 // src: PC_PDB_2019 0x140d9d510
 void RestoreDismembermentData(Actor *actor) {
     ActorMethods *const *methods = reinterpret_cast<ActorMethods *const *>(actor);
-    if (actor == pPlayer_2 || !(*methods)->get3D(actor))
+    if (actor == pPlayer || !(*methods)->get3D(actor))
         return;
     ExtraDismemberedLimbs *plimbExtra = ExtraDataList_GetDismembermentExtra(actor->spExtraList.pPtr);
     BGSBodyPartData *pbodyPartData = Actor_GetBodyPartData(actor);

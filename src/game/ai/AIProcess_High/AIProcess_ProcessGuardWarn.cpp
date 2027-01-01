@@ -97,7 +97,7 @@ struct DialogueState {
 };
 extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
 extern DialogueState *BSTSingletonSDMBase_pinstanceS_VATS;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern unsigned BSUntypedPointerHandle_21_5_hNull, Main_iSceneIsComplex;
 extern float fAIIdleWaitTimeComplexScene_uValue_str, fAIIdleWaitTime_uValue_str;
 extern __declspec(thread) TESForm *Script_pCrimeVictim;
@@ -252,7 +252,7 @@ void ProcessGuardWarn(AIProcess *process, Actor *apActor, Actor *apWarnActor) {
   Handle sceneHandle;
   if (!process->pHigh)
     goto greet; // Idle data is unavailable.
-  greeting.player = pPlayer_2;
+  greeting.player = pPlayer;
   if (apActor == greeting.player && BSTSingletonSDMBase_pinstanceS_VATS->mode == 1)
     goto checkGreeting; // Skip the idle and join the greeting.
   manager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -315,7 +315,7 @@ void ProcessGuardWarn(AIProcess *process, Actor *apActor, Actor *apWarnActor) {
       idleTarget->DecRefCount();
   }
 greet:
-  greeting.player = pPlayer_2;
+  greeting.player = pPlayer;
 checkGreeting:
   if (greeting.player->bGreetingPlayer)
     return;

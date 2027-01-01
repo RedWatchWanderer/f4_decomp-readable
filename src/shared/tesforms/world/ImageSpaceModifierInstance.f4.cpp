@@ -149,7 +149,7 @@ public:
     char worldData[0xa0];
     InstanceList modifiers;
 };
-extern TES* tes_2;
+extern TES* tes;
 
 // src: PC_PDB_2019 0x140396840
 ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
@@ -160,7 +160,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::Trigger(
         instance = new ImageSpaceModifierInstanceForm(apMod, afStrength, apTarget);
         if (instance) {
             InstanceList entry = {instance, 0};
-            InstanceList* tail = &tes_2->modifiers;
+            InstanceList* tail = &tes->modifiers;
             while (tail->m_pkNext) tail = tail->m_pkNext;
             if (tail->m_item.ptr)
                 tail->m_pkNext = new InstanceNode(entry);
@@ -287,10 +287,10 @@ public:
     char worldData[0xa0];
     InstanceList modifiers;
 };
-extern TES* tes_2;
+extern TES* tes;
 
 static __forceinline bool IsActive(TESImageSpaceModifier* apMod) {
-    for (InstanceList* node = &tes_2->modifiers; node; node = node->m_pkNext) {
+    for (InstanceList* node = &tes->modifiers; node; node = node->m_pkNext) {
         ImageSpaceModifierInstance* existing = node->m_item.ptr;
         if (existing && existing->GetInstanceForm() && existing->GetInstanceForm()->pImageSpaceMod == apMod)
             return true;
@@ -307,7 +307,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerIfNotActi
         instance = new ImageSpaceModifierInstanceForm(apMod, afStrength, apTarget);
         if (instance) {
             InstanceList entry = {instance, 0};
-            InstanceList* tail = &tes_2->modifiers;
+            InstanceList* tail = &tes->modifiers;
             while (tail->m_pkNext) tail = tail->m_pkNext;
             if (tail->m_item.ptr)
                 tail->m_pkNext = new InstanceNode(entry);
@@ -439,7 +439,7 @@ ImageSpaceModifierInstanceRB(float,NiAVObject*,float,float,float,float,float,con
 void Add(){_InterlockedIncrement(&m_uiRefCount);}void Drop(){if(!_InterlockedDecrement(&m_uiRefCount))Release();}};
 struct Smart{ImageSpaceModifierInstanceRB* ptr;Smart(){}Smart(ImageSpaceModifierInstanceRB* p):ptr(p){if(p){p->Add();ptr=p;}}};
 typedef BSSimpleList<Smart> List; struct Node:List{Node(ImageSpaceModifierInstanceRB* p){new(&m_item)Smart(p);m_pkNext=0;}static void* operator new(size_t n){return Allocate(n);}};
-struct Manager{unsigned long long unk00;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;unsigned long long unk80;unsigned long long unk88;unsigned long long unk90;unsigned long long unk98;List list;};extern Manager* tes_2;
+struct Manager{unsigned long long unk00;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;unsigned long long unk68;unsigned long long unk70;unsigned long long unk78;unsigned long long unk80;unsigned long long unk88;unsigned long long unk90;unsigned long long unk98;List list;};extern Manager* tes;
 // src: PC_PDB_2019 0x140397b70
-ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStrength,float afRampup,float afStart,float afRampdown,float afDownStart,NiAVObject* apTarget,float afDuration){MemoryContext context(0x1f);ImageSpaceModifierInstanceRB* p=new ImageSpaceModifierInstanceRB(afStrength,apTarget,afDuration,afRampup,afStart,afRampdown,afDownStart,NiPoint2());if(p){p->Add();List* last=&tes_2->list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item.ptr){last->m_pkNext=new Node(p);}else{p->Add();last->m_item.ptr=p;}p->Drop();}return p;}
+ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Trigger(float afStrength,float afRampup,float afStart,float afRampdown,float afDownStart,NiAVObject* apTarget,float afDuration){MemoryContext context(0x1f);ImageSpaceModifierInstanceRB* p=new ImageSpaceModifierInstanceRB(afStrength,apTarget,afDuration,afRampup,afStart,afRampdown,afDownStart,NiPoint2());if(p){p->Add();List* last=&tes->list;while(last->m_pkNext)last=last->m_pkNext;if(last->m_item.ptr){last->m_pkNext=new Node(p);}else{p->Add();last->m_item.ptr=p;}p->Drop();}return p;}
 }   // namespace ns_ImageSpaceModifierInstanceRB_Trigger_NiAVObject

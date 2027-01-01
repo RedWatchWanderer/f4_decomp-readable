@@ -374,12 +374,12 @@ struct BGSSceneActionPlayerDialogue
 	unsigned int ePlayerInput;
 };
 
-extern Type_145aa4388* pPlayer_2;
+extern Type_145aa4388* pPlayer;
 
 void BGSSceneActionPlayerDialogue_SetInput(BGSSceneActionPlayerDialogue* apThis)
 {
-	Type_145aa4388* v0 = pPlayer_2;
-	apThis->ePlayerInput = pPlayer_2->ud3c;
+	Type_145aa4388* v0 = pPlayer;
+	apThis->ePlayerInput = pPlayer->ud3c;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SetInput
 
@@ -615,7 +615,7 @@ public:
   TESQuest *pParentQuest;
 };
 enum SCENE_ACTION_PLAYER_RESPONSE_TYPE {};
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 void EvaluateSpeechChallengeText(TESTopicInfo *apInfo, unsigned char byActionType,
@@ -644,7 +644,7 @@ void BGSSceneActionPlayerDialogue::DisplaySpeechChallenge(BGSScene *apParentScen
       presponse = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
     } else {
       pinfo = GetCurrentTopicInfo(apParentScene, spref, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
-      presponse = GetCurrentTopicInfo(apParentScene, pPlayer_2, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
+      presponse = GetCurrentTopicInfo(apParentScene, pPlayer, static_cast<SCENE_ACTION_PLAYER_RESPONSE_TYPE>(bytype));
     }
     EvaluateSpeechChallengeText(pinfo, bytype, presponse, pquest);
   }
@@ -738,7 +738,7 @@ TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(void* storyTeller, int typ
     TESObjectREFR* speaker, TESObjectREFR* target,
     LocalTESTopic* topic, LocalBGSDialogueBranch* branch, LocalBGSKeyword* keyword);
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern unsigned int BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
@@ -771,14 +771,14 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
     int response = self->responseType;
     if (response != 4)
     {
-        if (target != pPlayer_2)
+        if (target != pPlayer)
         {
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response]) != 0)
             {
                 LocalBGSKeyword* keyword = self->keywords40[response];
                 int subtype = keyword ? 0 : 2;
                 TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, subtype,
-                    (TESObjectREFR*)pPlayer_2, target, 0, 0, keyword);
+                    (TESObjectREFR*)pPlayer, target, 0, 0, keyword);
                 if (info)
                     result = info->pParentTopic;
             }
@@ -791,7 +791,7 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
             {
                 int subtype = self->keywordsB8[response] ? 0 : 2;
                 TESTopicInfo* info = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, subtype,
-                    (TESObjectREFR*)pPlayer_2, target, 0, 0, 0);
+                    (TESObjectREFR*)pPlayer, target, 0, 0, 0);
                 if (info)
                     result = info->pParentTopic;
             }
@@ -820,7 +820,7 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
 // @f4 0x1402c63c0  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:1030
 // src: PC_PDB_2019 0x1402c63c0 (declaration types; members are read and written at byte offsets)
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 bool DialogueItem_HasNextResponse(uint8_t*);
 float Actor_GetPercentVoiceDone(uint8_t*);
 uint8_t* AIProcess_GetGreetingInfo(uint8_t*);
@@ -834,13 +834,13 @@ float BGSSceneActionPlayerDialogue_GetActionPercentDone(uint8_t* self, uint8_t* 
     uint64_t t4;
     if (((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0xe) & (uint8_t)0x1) == (uint8_t)0x0)) {
         if (((uint8_t)((uint8_t)(((fields::BGSSceneActionPlayerDialogue *)self)->iFlags >> (uint8_t)0x19) & (uint8_t)0x1) != (uint8_t)0x0)) {
-            t0 = pPlayer_2;
+            t0 = pPlayer;
             t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x300);
             greetingInfo = AIProcess_GetGreetingInfo((uint8_t*)t1);
             if (((uint64_t)greetingInfo != (uint64_t)0)) {
                 hasNextResponse = DialogueItem_HasNextResponse(greetingInfo);
                 if (((uint8_t)hasNextResponse == (uint8_t)0x0)) {
-                    t4 = pPlayer_2;
+                    t4 = pPlayer;
                     return Actor_GetPercentVoiceDone((uint8_t*)t4);
                 } else {
                     return 0.0f;

@@ -65,7 +65,7 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* actor, ...);
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern SettingT<GameSettingCollection> fAVDCharismaMultEasy; // fAVDCharismaMultEasy
 extern SettingT<GameSettingCollection> fAVDCharismaBaseEasy; // fAVDCharismaBaseEasy
 extern SettingT<GameSettingCollection> fAVDCharismaMultMedium; // fAVDCharismaMultMedium
@@ -113,7 +113,7 @@ float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_
     if (chance >= fAVDCharismaMax.uValue.f)
         chance = fAVDCharismaMax.uValue.f;
     BGSObjectInstance instance(apRefTarget, nullptr);
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer_2, &instance, &chance);
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer, &instance, &chance);
     return chance;
 }
 }   // namespace ns_AiFormulas_GetSpeechChallengeChance

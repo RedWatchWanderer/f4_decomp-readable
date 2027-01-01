@@ -4172,7 +4172,7 @@ struct BGSProcessContext
     BGSProcessParams* rParams;
 };
 
-extern HandleManager hPlayer_2;
+extern HandleManager hPlayer;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -4216,17 +4216,17 @@ void ApplyFlagOverrides(BGSProcessContext* holder, IProcedureTreeItem* package)
 
         BSPointerHandleSmartPointer spPlayer;
         spPlayer.m_pObject = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hPlayer_2, &spPlayer);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hPlayer, &spPlayer);
         Actor* followed = spPlayer.m_pObject;
 
         if ((uint8_t)(rpack->iModifiedPackageFlag >> 4) & 1)
         {
-            uint32_t handle1 = hPlayer_2.unk00;
+            uint32_t handle1 = hPlayer.unk00;
             TaskQueueInterface* queue = TaskQueueInterface_pInstance;
             uint32_t handle2;
             uint64_t returned = Actor_GetActorHandle(ractor, &handle2);
             TaskQueueInterface_QueueAddFollower(queue, &handle1, returned, 100.0f);
-            uint32_t value = hPlayer_2.unk00;
+            uint32_t value = hPlayer.unk00;
             AIProcess_SetFollowTarget(pproc, &value);
         }
         else if (package->GetFlagOverrides() && (package->GetFlagOverrides()->flags & 0x10))

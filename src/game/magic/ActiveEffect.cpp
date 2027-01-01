@@ -476,7 +476,7 @@ extern bool EffectItem_IsHostile(EffectItem *self) throw();
 extern int PlayerCharacter_GetDifficultyLevel(const PlayerCharacter *self) throw();
 extern void GamePlayFormulas_GetDifficultyEffectMultipliers(int aDifficulty, bool aHostile, float &arfMagnitudeMult, float &arfDurationMult) throw();
 extern Actor *TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 
 class ActiveEffect {
 public:
@@ -506,7 +506,7 @@ void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
         (pEffect->pEffectSetting->GetFlag(19) || pEffect->pEffectSetting->GetFlag(20))) {
       float magnitudeMult = 1.0f;
       float durationMult = 1.0f;
-      PlayerCharacter *pplayer = pPlayer_2;
+      PlayerCharacter *pplayer = pPlayer;
       GamePlayFormulas_GetDifficultyEffectMultipliers(PlayerCharacter_GetDifficultyLevel(pplayer), EffectItem_IsHostile(pEffect), magnitudeMult, durationMult);
       if (pEffect->pEffectSetting->GetFlag(19))
         fMagnitude *= magnitudeMult;
@@ -2940,7 +2940,7 @@ struct TESGlobal : TESForm
     float   value;
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 TESForm* TESForm_GetFormByEditorID_char(const char* editorID);
 
@@ -2980,7 +2980,7 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_operator_ca
                 }
                 if (ActorValue::QInstance().health == pinfo && pEffect->pEffect->IsHostile() &&
                     !pEffect->pEffect->pEffectSetting->IsDetrimental())
-                    fmagnitude = pPlayer_2->DifficultyLevelAdjustHealthModifier(fmagnitude);
+                    fmagnitude = pPlayer->DifficultyLevelAdjustHealthModifier(fmagnitude);
                 FormatBSString(&cBuffer, "%s%u%s", pBeginTagFormat, static_cast<uint32_t>(fmagnitude), pEndTagFormat);
             }
         }

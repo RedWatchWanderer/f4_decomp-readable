@@ -149,7 +149,7 @@ class PlayerCharacter : public Actor {};
 typedef BGSObjectInstanceT<TESObjectWEAP> EquippedWeapon;
 // The hidden instance result follows the actor and precedes the equip index.
 extern EquippedWeapon &Actor_GetCurrentWeapon(const Actor *, EquippedWeapon &, BGSEquipIndex);
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 class NiCamera {
 public:
   char node[0x70];
@@ -169,7 +169,7 @@ public:
   TESObjectCELL *pInteriorCell;
   TESObjectCELL *GetCurrentCell();
 };
-extern TES *tes_2;
+extern TES *tes;
 class DECAL_CREATION_DATA {
 public:
   NiMatrix3 kProjection;
@@ -249,7 +249,7 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
     if (Methods(apRefObject)->Get3D(apRefObject)) {
       NiAVObject *object = Methods(apRefObject)->Get3D(apRefObject);
       EquippedWeapon weapon;
-      Actor_GetCurrentWeapon(pPlayer_2, weapon, BGSEquipIndex_DEFAULT);
+      Actor_GetCurrentWeapon(pPlayer, weapon, BGSEquipIndex_DEFAULT);
       DecalSelection decal(GetImpact(apRefObject, weapon));
       if (!decal.texture) {
         decal.impact = BGSImpactDataSet_GetImpactData_uint(BGSImpactDataSet_pDefaultImpactDataSet, 0);
@@ -285,8 +285,8 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
       }
       TESObjectCELL_AddDecal(pcell, data, true);
     }
-  } else if (tes_2->pInteriorCell)
-    pcell = tes_2->GetCurrentCell();
+  } else if (tes->pInteriorCell)
+    pcell = tes->GetCurrentCell();
   return true;
 }
 }   // namespace ns_Script_AddDecal

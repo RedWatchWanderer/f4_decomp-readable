@@ -69,12 +69,12 @@ bool hkMath_intInRange(int value, int low, int high)
 }
 
 // @f4 0x1418853a0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:49
-extern uint8_t hkQsTransformf_identityStorage_2[];
+extern uint8_t hkQsTransformf_identityStorage[];
 extern void hkaSkeletonUtils_transformLocalPoseToWorldPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseLocal,uint64_t poseModelOut)
 {
-  hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(poseLocal), (uint64_t)(poseModelOut));
+  hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage), (uint64_t)(poseLocal), (uint64_t)(poseModelOut));
   return;
 }
 
@@ -109,12 +109,12 @@ void hkaSkeletonUtils::transformLocalBoneToModelBone(int boneIndex, const short 
 #pragma pop_macro("hkSse_floatTwo")
 
 // @f4 0x141885550  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:67
-extern uint8_t hkQsTransformf_identityStorage_2[];
+extern uint8_t hkQsTransformf_identityStorage[];
 extern void hkaSkeletonUtils_transformWorldPoseToLocalPose(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseModel,uint64_t poseLocalOut)
 {
-  hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage_2), (uint64_t)(poseModel), (uint64_t)(poseLocalOut));
+  hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage), (uint64_t)(poseModel), (uint64_t)(poseLocalOut));
   return;
 }
 

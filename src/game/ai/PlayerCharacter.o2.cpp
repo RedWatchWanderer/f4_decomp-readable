@@ -1323,14 +1323,14 @@ extern "C" void MemoryLevelManager_FreeReleasedObjects(MemoryLevelManager* self)
 extern "C" void MemoryLevelManager_EndMemoryFree(MemoryLevelManager* self, MEM_FREE_DATA* status);
 
 // The global whose subsystem is reinitialised.  src: reasoned name
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 // Reinitialises the subsystem and its status block.  src: reasoned name
 void MemoryLevelManager::OnMemoryFree(void* arBeforeFreeFun)
 {
     MEM_FREE_DATA freedata;
     MemoryLevelManager_BeginMemoryFree(this, &freedata, false, true);
-    TES_ClearAllCells(tes_2, false, true);
+    TES_ClearAllCells(tes, false, true);
     MemoryLevelManager_FreeReleasedObjects(this);
     MemoryLevelManager_EndMemoryFree(this, &freedata);
 }
@@ -10817,8 +10817,8 @@ uint64_t BGSInventoryItem_SumStackCounts(BGSInventoryItem*);
 uint64_t BSTEventSource_InventoryInterface_CountChangedEvent_Notify(uint64_t, uint64_t);
 uint64_t InventoryInterface_Handle_dtor(uint64_t);
 
-extern uint32_t hPlayer_2;
-extern uint64_t pPlayer_2;
+extern uint32_t hPlayer;
+extern uint64_t pPlayer;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg2)
@@ -10832,11 +10832,11 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg
     LocalHelperState1 localState1;
     uint32_t localState2;
     uint32_t localState3;
-    const uint32_t value1 = hPlayer_2;
+    const uint32_t value1 = hPlayer;
     const uint64_t value2 = reinterpret_cast<uint64_t>(arg2->pObject);
     localState3 = value1;
     InventoryInterface_Handle_ctor_TESBoundObject(reinterpret_cast<uintptr_t>(&localState2), reinterpret_cast<uintptr_t>(&localState3), value2);
-    const uint64_t value5 = pPlayer_2;
+    const uint64_t value5 = pPlayer;
     const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x14);
     const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arg2);
     const uint32_t value8 = localState2;

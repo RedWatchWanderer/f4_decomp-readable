@@ -169,14 +169,14 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x142afd330  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:62
 extern unsigned char hkbJigglerModifierInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbJigglerModifierInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbJigglerModifierInternalStateClass()
 {
-    hkClass_ctor(hkbJigglerModifierInternalStateClass, "hkbJigglerModifierInternalState", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbJigglerModifierInternalStateClass_Members, 4, 0, 0, 0, 0);
+    hkClass_ctor(hkbJigglerModifierInternalStateClass, "hkbJigglerModifierInternalState", hkReferencedObjectClass, 56, 0, 0, 0, 0, hkbJigglerModifierInternalStateClass_Members, 4, 0, 0, 0, 0);
 }
 
 // @f4 0x142afd3a0  Havok/behavior/behavior/classes/reflections/hkbJigglerModifierInternalStateReflection.cpp:104

@@ -472,7 +472,7 @@ struct BSStaticStringT_260
 int BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(BSStaticStringT_260* apString, const char* apFormat, ...);
 
 unsigned short Actor_GetLevel(const Actor* apActor);
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 void SendHUDMessage_ShowHUDMessage(const char* apMessage, const char* apSound, bool abThrottle, bool abWarning);
 void UIUtils_PlayMenuSound_char(const char* apSoundName);
@@ -527,7 +527,7 @@ void HUDExperienceMeter::UpdateDisplayObject()
             if (xpData.OptionalValue.Value().ShowLevelUp)
             {
                 BSStaticStringT_260 youveReachedLevel;
-                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&youveReachedLevel, "$$YOU'VE_REACHED_LEVEL %u.", Actor_GetLevel(pPlayer_2));
+                BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF(&youveReachedLevel, "$$YOU'VE_REACHED_LEVEL %u.", Actor_GetLevel(pPlayer));
                 SendHUDMessage_ShowHUDMessage(youveReachedLevel.c_str(), 0, true, true);
 
                 Scaleform::GFx::Value gfxLevelUpString(sHUDLevelUp_uValue_str);

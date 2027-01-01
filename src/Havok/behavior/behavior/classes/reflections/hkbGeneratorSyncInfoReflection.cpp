@@ -135,13 +135,13 @@ public:
 };
 
 extern hkClass hkbReferencedGeneratorSyncInfoClass;
-extern hkClass hkReferencedObjectClass_2;
+extern hkClass hkReferencedObjectClass;
 extern const hkClassMember hkbReferencedGeneratorSyncInfoClass_Members[];
 
 // Static initializer: builds the reflection class for hkbReferencedGeneratorSyncInfo.
 void init_hkbReferencedGeneratorSyncInfoClass()
 {
-    hkbReferencedGeneratorSyncInfoClass.hkClass_ctor("hkbReferencedGeneratorSyncInfo", &hkReferencedObjectClass_2, 0xb8, 0, 0, 0, 0,
+    hkbReferencedGeneratorSyncInfoClass.hkClass_ctor("hkbReferencedGeneratorSyncInfo", &hkReferencedObjectClass, 0xb8, 0, 0, 0, 0,
                                 hkbReferencedGeneratorSyncInfoClass_Members, 1, 0, 0, 0, 0);
 }
 

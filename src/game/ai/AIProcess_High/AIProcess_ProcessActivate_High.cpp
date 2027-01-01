@@ -184,7 +184,7 @@ extern float DEG_TO_RAD_AIProcess_High;
 extern const int *Procedure_Action[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 extern unsigned __int64 pXMarker;
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern float appTimer_fDelta;
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount
@@ -529,11 +529,11 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
     ObjectRefHandle originalTarget = hTarget;
     if (package->PackData_cPackType == 0x1c)
     {
-        if (target == pPlayer_2 && pHigh != nullptr && pHigh->b574 != 0)
+        if (target == pPlayer && pHigh != nullptr && pHigh->b574 != 0)
         {
-            if (TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, apActor, false, false, true) >
+            if (TESObjectREFR_GetDistanceSqFromReference(pPlayer, apActor, false, false, true) >
                     640000.0f &&
-                Actor_IsPathingComplete(pPlayer_2) && peditorpack != nullptr)
+                Actor_IsPathingComplete(pPlayer) && peditorpack != nullptr)
             {
                 if (TESObjectREFR_GetDistanceSqFromPoint(apActor, peditorpack->GetLocationCoord(apActor)) > 360000.0f)
                 {
@@ -725,7 +725,7 @@ bool AIProcess::ProcessActivate_High(Actor *apActor, bool abInterateindex) // sr
     }
     if (abInterateindex)
     {
-        if (target == pPlayer_2 && !pathingFailed && !AIProcess_CanForceGreet(AsActor(target)->pCurrentProcess, apActor))
+        if (target == pPlayer && !pathingFailed && !AIProcess_CanForceGreet(AsActor(target)->pCurrentProcess, apActor))
             return false;
         if (!pathingFailed && Actor_IsPathingComplete(apActor))
         {

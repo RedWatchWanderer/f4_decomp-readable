@@ -4216,7 +4216,7 @@ public:
                           TESObjectREFR* apOldContainer, const INSTANCE_FILTER* apFilter, const TESObjectREFR* apNewContainer);
 };
 
-extern TESObjectREFR* pPlayer_2;   // the player
+extern TESObjectREFR* pPlayer;   // the player
 
 // Callback state of the mod walk: finds whether the item already has this mod at this rank.
 struct HasModAtRankFunctor
@@ -4284,7 +4284,7 @@ BSContainer::ForEachResult BuildABotAddLooseModFunctor::BuildABot_lambda_1ef4ff4
             BSTSmartPointer<ExtraDataList> spExtra;
             spExtra = new ExtraDataList;
             spExtra->SetModRank(aRank);
-            pPlayer_2->AddInventoryItem((TESBoundObject*)pLooseMod, spExtra, 1, 0, 0, 0);
+            pPlayer->AddInventoryItem((TESBoundObject*)pLooseMod, spExtra, 1, 0, 0, 0);
         }
     }
     return BSContainer::Continue;

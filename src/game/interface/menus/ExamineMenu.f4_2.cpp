@@ -538,7 +538,7 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern bool Main_bGameSystemsShouldUpdate;
 extern PipboyManager *BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern ControlMap *BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern BSFixedString const &InterfaceStrings_QPipboyMenu();
 class InventoryUserUIInterface;
@@ -753,7 +753,7 @@ ExamineMenu::~ExamineMenu() {
   ZoomDistance = 0.0f;
   if (Main_bGameSystemsShouldUpdate && BSTSingletonSDMBase_pinstanceS_PipboyManager)
     PipboyManager_RaisePipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager);
-  PlayerCharacter_UpdatePipboyRadNeedle(pPlayer_2);
+  PlayerCharacter_UpdatePipboyRadNeedle(pPlayer);
   ExamineConfirmMenu_SetConfirmCallback(0);
   if (bTextEntry)
     ControlMap_SetTextEntryMode(BSTSingletonSDMBase_pinstanceS_ControlMap, false);
@@ -1036,7 +1036,7 @@ namespace nsWorkbenchUtils {
 }
 
 // The player.  src: PC_PDB_2019 (PlayerCharacter* pinstanceS)
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 // A menu.  src: PC_PDB_2019 (class name)
 class IMenu {
@@ -1117,7 +1117,7 @@ void ExamineMenu::ConsumeSelectedItems(bool abAutobuild, const BGSSoundDescripto
 {
     BSScrapArray<BSTTuple<TESBoundObject*, unsigned int> > itemsToUse;
     GenerateBestRecipe(GetCurrentModChoiceData()->requiredItems, OptimizedAutoBuildInv, itemsToUse);
-    TESObjectREFR* container = spWorkbenchContainerRef ? spWorkbenchContainerRef : pPlayer_2;
+    TESObjectREFR* container = spWorkbenchContainerRef ? spWorkbenchContainerRef : pPlayer;
     nsWorkbenchUtils::GiveSpareChangeToPlayer(GetCurrentModChoiceData()->requiredItems, itemsToUse, *container, false);
     BSTTuple<TESBoundObject*, unsigned int>* it = itemsToUse.begin();
     BSTTuple<TESBoundObject*, unsigned int>* last = itemsToUse.end();

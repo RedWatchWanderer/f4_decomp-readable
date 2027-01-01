@@ -481,7 +481,7 @@ public:
     T* m_pObject;
 };
 
-extern BSSpinLock EyeTrackingLock_2;
+extern BSSpinLock EyeTrackingLock;
 extern unsigned uiCurrentNumberTracking;
 extern NiPointer<NiAVObject> HeadTrackTargets[];
 
@@ -489,7 +489,7 @@ namespace EyeTrackingService {
 // src: PC_PDB_2019 0x1409bfbf0
 void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAVObject>& aspTo)
 {
-    EyeTrackingLock_2.Lock();
+    EyeTrackingLock.Lock();
     if (aspFrom.m_pObject && aspTo.m_pObject) {
         for (unsigned i = 0; i < uiCurrentNumberTracking; i++) {
             NiAVObject* old = HeadTrackTargets[i].m_pObject;
@@ -501,7 +501,7 @@ void ChangePlayersEye(const NiPointer<NiAVObject>& aspFrom, const NiPointer<NiAV
             }
         }
     }
-    EyeTrackingLock_2.Unlock();
+    EyeTrackingLock.Unlock();
 }
 }
 }   // namespace ns_EyeTrackingService_ChangePlayersEye
@@ -512,12 +512,12 @@ extern "C" void BSSpinLock_Lock(void* self, uint32_t a);
 extern "C" uint32_t uiCurrentNumberTracking;
 extern "C" uint32_t HandleMap;
 extern "C" uint8_t EyesTracking;
-extern "C" volatile long EyeTrackingLock_2;
+extern "C" volatile long EyeTrackingLock;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
 
 extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, layout::NiPointer_BSGeometry* aspGeometry)
 {
-    BSSpinLock_Lock(const_cast<long*>(&EyeTrackingLock_2), 0);
+    BSSpinLock_Lock(const_cast<long*>(&EyeTrackingLock), 0);
     uint32_t count = uiCurrentNumberTracking;
     uint32_t i = 0;
     if (count != 0) {
@@ -545,7 +545,7 @@ extern "C" void EyeTrackingService_SetNewEyeGeometry(uint32_t auiHandle, layout:
     }
     long cur = EyeTrackingLock_uiLockCount;
     if (cur - 1 == 0) {
-        EyeTrackingLock_2 = 0;
+        EyeTrackingLock = 0;
         _mm_mfence();
         _InterlockedCompareExchange(&EyeTrackingLock_uiLockCount, 0, cur);
     } else {
@@ -689,7 +689,7 @@ struct Vec3 {
 };
 
 extern "C" {
-extern BSSpinLock EyeTrackingLock_2;
+extern BSSpinLock EyeTrackingLock;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t uiNumNonNullTargets;
 extern uint32_t HandleMap[];
@@ -705,7 +705,7 @@ void SwapEyeTrackingEntry_uint(uint32_t, uint32_t);
 
 namespace EyeTrackingService {
 void ChangeEyeTarget(uint32_t auiHandle, const NiPointer_NiAVObject& aspTarget) {
-    EyeTrackingLock_2.Lock();
+    EyeTrackingLock.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
         if (HandleMap[i] == auiHandle) {
             NiAVObject* cur = HeadTrackTargets[i].m_pObject;
@@ -741,7 +741,7 @@ void ChangeEyeTarget(uint32_t auiHandle, const NiPointer_NiAVObject& aspTarget) 
             i = uiCurrentNumberTracking;
         }
     }
-    EyeTrackingLock_2.Unlock();
+    EyeTrackingLock.Unlock();
 }
 }
 }   // namespace ns_EyeTrackingService_ChangeEyeTarget
@@ -779,7 +779,7 @@ struct Obj {
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t uiNumNonNullTargets;
 extern uint32_t HandleMap[30];
-extern BSSpinLock EyeTrackingLock_2;
+extern BSSpinLock EyeTrackingLock;
 extern void* HeadTrackTargets[30];
 extern Obj* EyesTracking[30];
 extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
@@ -787,7 +787,7 @@ extern "C" void SwapEyeTrackingEntry_uint(uint32_t a, uint32_t b);
 extern "C" void ZeroEyeTrackingEntry(uint32_t a);
 
 void cand(uint32_t* arg1, NiPoint2* apCurrentUV) {
-    EyeTrackingLock_2.Lock();
+    EyeTrackingLock.Lock();
     for (uint32_t i = 0; i < uiCurrentNumberTracking; ++i) {
         if (HandleMap[i] == *arg1) {
             if (apCurrentUV) {
@@ -813,19 +813,19 @@ void cand(uint32_t* arg1, NiPoint2* apCurrentUV) {
         }
     }
     *arg1 = 0xffffffffu;
-    EyeTrackingLock_2.Unlock();
+    EyeTrackingLock.Unlock();
 }
 }   // namespace ns_EyeTrackingService_RemoveEyeTarget
 
 // @f4 0x1409c0360  game/ai/EyeTracking.cpp:781
-extern BSSpinLock EyeTrackingLock_2;
+extern BSSpinLock EyeTrackingLock;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t HandleMap[];
 extern float TimeToNextStateTransition[];
 extern uint16_t EyeTrackingState[];
 
 void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
-    EyeTrackingLock_2.Lock();
+    EyeTrackingLock.Lock();
     uint32_t n = uiCurrentNumberTracking;
     for (uint32_t i = 0; i < n; ++i) {
         if (HandleMap[i] == key) {
@@ -834,7 +834,7 @@ void EyeTrackingService_TrackTargetFor(uint32_t key, float val) {
             i = n;
         }
     }
-    EyeTrackingLock_2.Unlock();
+    EyeTrackingLock.Unlock();
 }
 
 // @f4 0x1409c0af0  game/ai/EyeTracking.cpp:863
@@ -857,14 +857,14 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-extern BSSpinLock EyeTrackingLock_2;
+extern BSSpinLock EyeTrackingLock;
 extern uint32_t uiCurrentNumberTracking;
 extern uint32_t HandleMap[];
 extern uint16_t EyeTrackingState[];
 
 // Marks the registered entry for id with flag 0x100.
 void EyeTrackingService_ReleaseAtExtents(uint32_t auiHandleC) {
-    BSAutoLock guard(&EyeTrackingLock_2);
+    BSAutoLock guard(&EyeTrackingLock);
     uint32_t count = uiCurrentNumberTracking;
     for (uint32_t i = 0; i < count; ++i) {
         if (HandleMap[i] == auiHandleC) {
@@ -879,13 +879,13 @@ void EyeTrackingService_ReleaseAtExtents(uint32_t auiHandleC) {
 namespace ns_EyeTrackingService_MaintainAtExtents {
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flag);
 extern "C" uint32_t uiCurrentNumberTracking;
-extern "C" volatile long EyeTrackingLock_2;
+extern "C" volatile long EyeTrackingLock;
 extern "C" volatile long EyeTrackingLock_uiLockCount;
 extern "C" uint8_t lambda_1472f570_operator_call_helper;
 
 extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t auiHandleC)
 {
-    BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(const_cast<long*>(&EyeTrackingLock_2)), 0);
+    BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(const_cast<long*>(&EyeTrackingLock)), 0);
     uint32_t count = uiCurrentNumberTracking;
     uint32_t i = 0;
     if (count != 0) {
@@ -900,7 +900,7 @@ extern "C" void EyeTrackingService_MaintainAtExtents(uint32_t auiHandleC)
     }
     long lockCount = EyeTrackingLock_uiLockCount;
     if (lockCount - 1 == 0) {
-        EyeTrackingLock_2 = 0;
+        EyeTrackingLock = 0;
         _mm_mfence();
         _InterlockedCompareExchange(&EyeTrackingLock_uiLockCount, 0, lockCount);
     } else {

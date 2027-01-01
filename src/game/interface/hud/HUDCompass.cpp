@@ -149,7 +149,7 @@ struct Manager
 struct Child;
 
 extern Settings* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-extern Manager* pPlayer_2;
+extern Manager* pPlayer;
 extern float HUDCompassBase_CompassViewAngle_SC;
 
 float TESObjectCELL_GetNorthRotation(void* object) throw();
@@ -176,7 +176,7 @@ public:
 void HUDCompassBase::HUDCompassBase_UpdateCompassDirection()
 {
     fCompassDirection = BSTSingletonSDMBase_pinstanceS_PlayerCamera->value;
-    void* object = pPlayer_2->object;
+    void* object = pPlayer->object;
     if (object)
         fCompassDirection += TESObjectCELL_GetNorthRotation(object);
     Child** it = begin();

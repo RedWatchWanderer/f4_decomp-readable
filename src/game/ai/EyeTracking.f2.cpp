@@ -708,7 +708,7 @@ extern void UpdateState(float afTime, const bool* apHitTargetA, const NiPoint2* 
 enum { kMaxEyes = 30 };
 
 extern unsigned int uiCurrentNumberTracking; // tracked eye count
-extern BSSpinLock EyeTrackingLock_2;
+extern BSSpinLock EyeTrackingLock;
 extern NiPointer<BSGeometry> EyesTracking[kMaxEyes]; // eye geometry
 extern NiPointer<NiNode> EyeRotationParents[kMaxEyes];     // eye rotation parents
 extern NiPointer<NiAVObject> HeadTrackTargets[kMaxEyes]; // targets
@@ -738,7 +738,7 @@ void UpdateEyeTracking(float afTime);
 // src: PC_PDB_2019 0x1409c0410
 void EyeTrackingService::UpdateEyeTracking(float afTime) {
     if (afTime > 0.0f && uiCurrentNumberTracking > 0) {
-        EyeTrackingLock_2.Lock(0);
+        EyeTrackingLock.Lock(0);
 
         NiPoint3 pnormalizedEyeToTargetA[kMaxEyes];
         NiPoint3 peyeWorldTranslationsA[kMaxEyes];
@@ -837,7 +837,7 @@ void EyeTrackingService::UpdateEyeTracking(float afTime) {
 
         UpdateState(afTime, preachedTargetA, ptargetTexCoordsA, EyeTrackingState, TimeToNextStateTransition, SaccadeTargets,
                       WorldSaccadeTargets, uiCurrentNumberTracking);
-        EyeTrackingLock_2.Unlock();
+        EyeTrackingLock.Unlock();
     }
 }
 }   // namespace ns_EyeTrackingService_UpdateEyeTracking

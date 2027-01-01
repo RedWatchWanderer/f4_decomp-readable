@@ -256,7 +256,7 @@ struct Actor
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
-extern unsigned __int64 pPlayer_2;
+extern unsigned __int64 pPlayer;
 void MemoryManager_UpdateInitState(void*, void*);
 Result2* DisguiseEffect_DetectionChecker_ctor(unsigned __int64, DisguiseEffect*);
 void ProcessLists_ForHighProcessArray_DisguiseEffect(unsigned __int64, void*);
@@ -292,10 +292,10 @@ void DisguiseEffect::InitiateDetectionCheck()
 	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &initiateDetection);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
-	Actor* poldIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
+	Actor* poldIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer);
 	if (poldIdentity)
 	{
-	MagicTarget_Dispel_EffectItem(&poldIdentity->k110, pEffect, pSpell, pPlayer_2, 0);
+	MagicTarget_Dispel_EffectItem(&poldIdentity->k110, pEffect, pSpell, pPlayer, 0);
 	}
 	if (!eState)
 	{
@@ -543,7 +543,7 @@ struct MagicItem
 };
 
 
-extern void* pPlayer_2;
+extern void* pPlayer;
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
 void* ActiveEffect_Dispel(void*, int);
 void* MagicTarget_FindEffect(void*, int, unsigned char);
@@ -582,7 +582,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
                 ActiveEffect_Dispel(apThis->pDisguiseEffect, 0);
             }
             apThis->pDisguiseEffect->eState = 3;
-            void* value10 = pPlayer_2;
+            void* value10 = pPlayer;
             int result6 = apThis->pDisguiseEffect->pSpell->GetSpellType();
             PlayerCharacter_PlayMagicFailureSound(value10, result6);
             return;
@@ -596,7 +596,7 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
 namespace ns_DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" void Actor_AddDetectionListener(void* self, void* a, void* b, int c);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct DisguiseEffect_InitiatePlayerDetectionFunctor {
     void* pListener;
@@ -610,7 +610,7 @@ extern "C" bool DisguiseEffect_InitiatePlayerDetectionFunctor_operator_call(Disg
     if (ptr != nullptr) {
         bool r = reinterpret_cast<Actor*>(ptr)->IsDead(false);
         if (!r) {
-            Actor_AddDetectionListener(ptr, pPlayer_2, self->pListener, DETECTION_PRIORITY_NORMAL);
+            Actor_AddDetectionListener(ptr, pPlayer, self->pListener, DETECTION_PRIORITY_NORMAL);
         }
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
         long old = _InterlockedExchangeAdd(&rc->refCount, -1);
@@ -628,7 +628,7 @@ namespace ns_DisguiseEffect_Start {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void PlayerCharacter_SetAssumedIdentity(void* a, void* b);
 extern "C" bool Actor_IsInCombatWithActor(void* self, void* a);
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct DisguiseEffect {
     uint8_t unk00[0x58];
@@ -645,8 +645,8 @@ extern "C" void DisguiseEffect_Start(DisguiseEffect* self)
     if (ptargetActor == nullptr) {
         return;
     }
-    PlayerCharacter_SetAssumedIdentity(pPlayer_2, ptargetActor);
-    if (!Actor_IsInCombatWithActor(ptargetActor, pPlayer_2)) {
+    PlayerCharacter_SetAssumedIdentity(pPlayer, ptargetActor);
+    if (!Actor_IsInCombatWithActor(ptargetActor, pPlayer)) {
         return;
     }
     reinterpret_cast<Actor*>(ptargetActor)->StopCombat();
@@ -660,13 +660,13 @@ struct DisguiseEffect { char pad00[0x58]; MagicTarget* pTarget; };   // the memb
 uint64_t MagicTarget_GetTargetAsActor(MagicTarget*);
 uint64_t PlayerCharacter_ClearAssumedIdentity(uint64_t, uint64_t);
 
-extern uint64_t pPlayer_2;
+extern uint64_t pPlayer;
 
 void DisguiseEffect_Finish(DisguiseEffect* self)
 {
     MagicTarget* value41 = self->pTarget;
     if (!(value41 == 0)) {
-        const uint64_t value181 = pPlayer_2;
+        const uint64_t value181 = pPlayer;
         const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);
         PlayerCharacter_ClearAssumedIdentity(value181, callResult251);
     }

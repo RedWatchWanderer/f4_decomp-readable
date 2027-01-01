@@ -18,7 +18,7 @@
 // @f4 0x140bf18c0  game/interface/menus/WorkshopMenu.cpp:1625
 namespace ns_WorkshopMenu_HandleEvent_MouseMoveEvent {
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;   // PlayerCharacter::pinstanceS
+extern PlayerCharacter* pPlayer;   // PlayerCharacter::pinstanceS
 
 namespace Workshop {
 struct ContextData {
@@ -171,7 +171,7 @@ public:
 // src: PC_PDB_2019 0x140bf18c0 (WorkshopMenu::HandleEvent(MouseMoveEvent const*))
 void WorkshopMenu::HandleEvent(const MouseMoveEvent* apEvent) {
     if (bInputAdjustMode) {
-        Workshop::ContextData workshopContext(*reinterpret_cast<const Actor*>(pPlayer_2));
+        Workshop::ContextData workshopContext(*reinterpret_cast<const Actor*>(pPlayer));
         float fX = static_cast<float>(apEvent->iMouseInputX);
         Workshop::UpdateItemPanDistance(workshopContext, fX < 0.0f, fabsf(fX * 0.05f));
         float fY = static_cast<float>(apEvent->iMouseInputY);

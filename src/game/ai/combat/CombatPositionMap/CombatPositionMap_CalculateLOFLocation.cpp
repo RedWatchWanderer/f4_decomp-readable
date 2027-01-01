@@ -19,7 +19,7 @@ protected:
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x1408c19b0
 bool CombatPositionMap::CalculateLOFLocation(Actor* apActor, NiPoint3& arLOFLocation) const
@@ -27,7 +27,7 @@ bool CombatPositionMap::CalculateLOFLocation(Actor* apActor, NiPoint3& arLOFLoca
     bool found = true;
     if (apActor == TESObjectREFR_pPlayerRefr && static_cast<int>(apActor->nWeaponState) >= 3)
     {
-        arLOFLocation = pPlayer_2->BulletAutoAim;
+        arLOFLocation = pPlayer->BulletAutoAim;
     }
     else if (!apActor->pCombatController ||
              !apActor->pCombatController->pCombatState->GetTargetLastVisibleLocation(arLOFLocation))

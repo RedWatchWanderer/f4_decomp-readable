@@ -565,13 +565,13 @@ void init_hknpTyremarkPointClass()
 namespace ns_init_hknpTyremarksInfoClass {
 extern unsigned char hknpTyremarksInfoClass_Members[];
 extern unsigned char hknpTyremarksInfoClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpTyremarksInfoClass()
 {
-    hkClass_ctor(hknpTyremarksInfoClass, "hknpTyremarksInfo", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hknpTyremarksInfoClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hknpTyremarksInfoClass, "hknpTyremarksInfo", hkReferencedObjectClass, 40, 0, 0, 0, 0, hknpTyremarksInfoClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpTyremarksInfoClass
 
@@ -603,13 +603,13 @@ void init_hknpTyremarksInfoTypeInfo()
 namespace ns_init_hknpTyremarksWheelClass {
 extern unsigned char hknpTyremarksWheelClass_Members[];
 extern unsigned char hknpTyremarksWheelClass[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hknpTyremarksWheelClass()
 {
-    hkClass_ctor(hknpTyremarksWheelClass, "hknpTyremarksWheel", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hknpTyremarksWheelClass_Members, 3, 0, 0, 0, 0);
+    hkClass_ctor(hknpTyremarksWheelClass, "hknpTyremarksWheel", hkReferencedObjectClass, 40, 0, 0, 0, 0, hknpTyremarksWheelClass_Members, 3, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hknpTyremarksWheelClass
 

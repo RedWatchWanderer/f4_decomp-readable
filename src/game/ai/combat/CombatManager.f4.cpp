@@ -157,7 +157,7 @@ struct CombatManager {
 
 extern __declspec(thread) int etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_VATS;
-extern void* pPlayer_2;
+extern void* pPlayer;
 extern void* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern float appTimer_fDelta;
 
@@ -210,7 +210,7 @@ void CombatManager::Update(bool abTimeStopped)
                 CombatGroup_Update(pgroup);
             }
         }
-        ApplyScaled(pPlayer_2, BSTSingletonSDMBase_pinstanceS_VATS, appTimer_fDelta);
+        ApplyScaled(pPlayer, BSTSingletonSDMBase_pinstanceS_VATS, appTimer_fDelta);
         CombatThreatMap_UpdateThreats(BSTSingletonSDMBase_pinstanceS_CombatThreatMap);
     }
 }
@@ -2096,20 +2096,20 @@ public:
     CombatGroup* SplitPlayerCombatGroup(Actor* apMember);
 };
 
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 
 // src: PC_PDB_2019 0x141086ff0
 CombatGroup* CombatManager::SplitPlayerCombatGroup(Actor* apMember)
 {
-    CombatGroup* pGroup = pPlayer_2->GetCombatGroup();
+    CombatGroup* pGroup = pPlayer->GetCombatGroup();
     pGroup->RemoveMember(apMember);
     if (pGroup->MemberArray.size > 1)
     {
         CombatGroup* poldPlayerGroup = pGroup;
-        poldPlayerGroup->RemoveMember(pPlayer_2);
+        poldPlayerGroup->RemoveMember(pPlayer);
         pGroup = CreateCombatGroup();
-        pGroup->AddMember(pPlayer_2);
-        pPlayer_2->SetCombatGroup(pGroup);
+        pGroup->AddMember(pPlayer);
+        pPlayer->SetCombatGroup(pGroup);
         pGroup->CopyTargets(poldPlayerGroup);
         for (unsigned int i = 0; i < poldPlayerGroup->MemberArray.size; ++i)
         {

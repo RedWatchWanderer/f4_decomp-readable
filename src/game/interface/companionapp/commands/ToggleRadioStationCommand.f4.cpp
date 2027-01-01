@@ -132,7 +132,7 @@ public:
 
 extern PipboyDataManager *BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 extern RadioState *BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern PlayerCharacter *pPlayer_2;
+extern PlayerCharacter *pPlayer;
 extern BSFixedString PipboyRadioData_StationFrequencyKeySC, PipboyRadioData_StationActiveKeySC;
 
 // src: PC_PDB_2019 0x1409fbb40
@@ -145,7 +145,7 @@ const PipboyCommandResult *ToggleRadioStationCommand::DoExecute() {
     } else {
         RadioManager::EnablePlayerRadio(true, true);
         BSTSingletonSDMBase_pinstanceS_PipboyManager->fFrequency = ffrequency;
-        pPlayer_2->StopHolotape(0);
+        pPlayer->StopHolotape(0);
     }
     return new PipboyCommandResult(uiCommandId, true, false);
 }

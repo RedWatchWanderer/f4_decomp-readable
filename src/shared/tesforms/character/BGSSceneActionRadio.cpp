@@ -434,9 +434,9 @@ public:
     DialogueItem();
     ~DialogueItem();
 };
-extern unsigned hPlayer_2;
+extern unsigned hPlayer;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern BGSStoryTeller* BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 extern bool RadioManager_GetIsAnyoneListening(class TESObjectREFR & arTransmitterRef);
 extern class TESTopicInfo * BGSStoryTeller_GetRunningQuestTopicInfo(BGSStoryTeller *self, int aeType, int aeSubtype, class TESObjectREFR * apActor, class TESObjectREFR * apTarget, class TESTopic * apPrevTopic, class BGSDialogueBranch * apBranch, class BGSKeyword * apKeyword);
@@ -458,13 +458,13 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
     ObjectHandle hquestRef = apParentScene->pParentQuest->GetAliasedRef(iActorID);
     NiPointer<TESObjectREFR> spref(hquestRef);
     TESObjectREFR* ref = spref.m_pObject;
-    bool listening = hquestRef.value == hPlayer_2 || (ref && RadioManager_GetIsAnyoneListening(*ref));
+    bool listening = hquestRef.value == hPlayer || (ref && RadioManager_GetIsAnyoneListening(*ref));
     if (listening) apParentScene->uiFlags |= 128;
     else apParentScene->uiFlags &= ~128u;
     TESTopic* ptopic = pTopic;
     TESTopicInfo* pinfo = 0;
     if (TestFlag(10)) {
-        pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, pSubtypeKeyword ? 0 : 2, ref, pPlayer_2, 0, 0, pSubtypeKeyword);
+        pinfo = BGSStoryTeller_GetRunningQuestTopicInfo(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, DT_PLAYERDIALOGUE, pSubtypeKeyword ? 0 : 2, ref, pPlayer, 0, 0, pSubtypeKeyword);
         ptopic = pinfo ? pinfo->pParentTopic : 0;
         bSoundDone = true;
     }
@@ -472,7 +472,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
     if (!listening) {
         if (ptopic && ref) {
             DialogueItem item;
-            if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer_2, pinfo, 0, 0)) {
+            if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer, pinfo, 0, 0)) {
                 DialogueItem_RunResult(&item, TIRS_BEGIN, false);
                 DialogueItem_RunStartSceneOnEndResult(&item);
                 DialogueItem_RunResult(&item, TIRS_END, false);
@@ -491,19 +491,19 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
                 bSoundDone = true;
                 if (ref == TESObjectREFR_pPlayerRefr) {
                     BSSoundHandle handle;
-                    if (TESObjectREFR_VoiceSoundFunction(pPlayer_2, handle, ptopic, pPlayer_2, poutput, pcategory))
+                    if (TESObjectREFR_VoiceSoundFunction(pPlayer, handle, ptopic, pPlayer, poutput, pcategory))
                         iFlags |= 0x4000;
                     else EndAction(apParentScene);
                 } else if (RadioManager_GetIsAnyoneListening(*ref)) {
                     BSSoundHandle hunused;
-                    if (!TESObjectREFR_VoiceSoundFunction(ref, hunused, ptopic, pPlayer_2, pOutputModel, 0))
+                    if (!TESObjectREFR_VoiceSoundFunction(ref, hunused, ptopic, pPlayer, pOutputModel, 0))
                         EndAction(apParentScene);
                 }
             }
             if (pSound) {
                 bSoundDone = false;
                 if (ref == TESObjectREFR_pPlayerRefr)
-                    PlayerCharacter_StartHolotapeSoundfile(pPlayer_2, *pSound, poutput, pcategory);
+                    PlayerCharacter_StartHolotapeSoundfile(pPlayer, *pSound, poutput, pcategory);
                 else
                     uiSoundID = RadioManager_RadioSound(apParentScene->iFormID, *ref, *pSound, 0.0f);
                 ExtraDataList_SetExtraSayToTopicSoundID(ref->spExtraList, uiSoundID);
@@ -512,7 +512,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
         } else {
             if (ptopic) {
                 DialogueItem item;
-                if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer_2, pinfo, 0, 0)) {
+                if (TESTopic_InitDialogueItem(ptopic, item, ref, pPlayer, pinfo, 0, 0)) {
                     DialogueItem_RunResult(&item, TIRS_BEGIN, false);
                     DialogueItem_RunStartSceneOnEndResult(&item);
                     DialogueItem_RunResult(&item, TIRS_END, false);

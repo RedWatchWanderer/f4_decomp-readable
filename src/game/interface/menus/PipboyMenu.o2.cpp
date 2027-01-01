@@ -1715,17 +1715,17 @@ struct MemoryManager;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void* spInputLayer_2;
+extern void* spInputLayer;
 
 int BSInputEnableLayer_DecRef(void* a_block);
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 void MemoryManager_Deallocate(MemoryManager* a_manager, void* a_block, bool a_aligned);
 
-// Frees the block held by spInputLayer_2 through the memory manager (set up first if needed), unless
+// Frees the block held by spInputLayer through the memory manager (set up first if needed), unless
 // BSInputEnableLayer_DecRef says it must be kept.
 void atexit_spInputLayer_PipboyMenu()
 {
-	void* block = spInputLayer_2;
+	void* block = spInputLayer;
 	if (block && !BSInputEnableLayer_DecRef(block)) {
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

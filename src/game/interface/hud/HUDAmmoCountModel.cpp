@@ -236,7 +236,7 @@ public:
     void ForEachEquippedItem(const EquippedAmmoCountFunctor& arFunctor) const;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 struct EquippedAmmoCountLambda {
     int& data;
@@ -251,7 +251,7 @@ BSContainer::ForEachResult EquippedAmmoCountLambda::operator()(const EquippedIte
     TESObjectWEAP* pWeapon = arEquippedWeapon.pObject;
     if ((uint8_t)(pWeapon->weaponType - 10) <= 1) {
         data = (pWeapon->rawWeaponType != 10) + 1;
-        pPlayer_2->ForEachEquippedItem(EquippedAmmoCountFunctor(arEquippedWeapon, data));
+        pPlayer->ForEachEquippedItem(EquippedAmmoCountFunctor(arEquippedWeapon, data));
         eResult = BSContainer::Stop;
     }
     return eResult;
@@ -407,7 +407,7 @@ struct Frame
     __int64 q[2];
 };
 
-extern unsigned char pPlayer_2[];
+extern unsigned char pPlayer[];
 void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(__int64, __int64, __int64, __int64);
 
 int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(lambda_b44a3bb1* self, layout::EquippedItem* arEquippedItem)
@@ -426,7 +426,7 @@ int HUDAmmoCountModel_lambda_b44a3bb1_operator_call(lambda_b44a3bb1* self, layou
         __int64 addr = (__int64)((__int64)&frame);
         inner->data->Type = (int)(flagValue + (uint32_t)1);
         HUDExplosiveAmmoCounterData* target2 = inner->data;
-        __int64 global = (__int64)((__int64)(*(__int64*)pPlayer_2));
+        __int64 global = (__int64)((__int64)(*(__int64*)pPlayer));
         *(__int64*)((char*)((__int64)&frame) + 8) = (__int64)((__int64)(target2));
         TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((__int64)(global), (__int64)(addr), (__int64)(ammo), (__int64)(inner));
         return BSContainer::Stop;
@@ -533,7 +533,7 @@ int HUDAmmoCountModel_lambda_e7c9e8fe_operator_call(TypeMatcher* matcher, Form**
 
 // @f4 0x140a1a520  game/ai/AIProcess.h:1441
 namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call {
-extern "C" unsigned __int64 pPlayer_2;
+extern "C" unsigned __int64 pPlayer;
 extern "C" void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(void* player, void* functor);
 
 class TESFileArray;
@@ -587,7 +587,7 @@ int HUDAmmoCountModel_lambda_2c0bdafe_operator_call(EquippedItemVisitor* self, c
             data->Type = isExplosive + 1;
             callFunctor.arEquippedWeapon = arEquippedItem;
             callFunctor.data = inner->data;
-            TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((void*)pPlayer_2, &callFunctor);
+            TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46((void*)pPlayer, &callFunctor);
         }
         return result;
     }
@@ -729,7 +729,7 @@ struct HUDThrownAmmoCountFunctor {
     int* pThrownType;
 };
 
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(TESObjectREFR* apRef, const HUDThrownAmmoCountFunctor& arFunctor);
 
 struct HUDFindThrownWeaponFunctor {
@@ -743,7 +743,7 @@ struct HUDFindThrownWeaponFunctor {
         if (pWeap->weaponType >= 10 && pWeap->weaponType <= 11) {
             eResult = BSContainer::Stop;
             *pModel->pThrownType = (static_cast<const TESObjectWEAP*>(arItem.pObject)->weaponType == 10) ? 1 : 2;
-            TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(pPlayer_2, HUDThrownAmmoCountFunctor(arItem, pModel->pThrownType));
+            TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(pPlayer, HUDThrownAmmoCountFunctor(arItem, pModel->pThrownType));
         }
         return eResult;
     }

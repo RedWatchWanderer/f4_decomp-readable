@@ -2624,7 +2624,7 @@ void BGSScene_ScriptCallback()
 
 // @f4 0x14058e560  shared/tesforms/character/BGSScene.cpp:1126
 namespace ns_BGSScene_GetLastSpeaker {
-extern uint32_t hPlayer_2;
+extern uint32_t hPlayer;
 
 struct BSPointerHandle_TESObjectREFR
 {
@@ -2648,7 +2648,7 @@ public:
 BSPointerHandle_TESObjectREFR* BGSScene::BGSScene_GetLastSpeaker(BSPointerHandle_TESObjectREFR* out)
 {
     if (iSpeakerID == -2)
-        out->iBits = hPlayer_2;
+        out->iBits = hPlayer;
     else
         TESQuest_GetAliasedRef(pParentQuest, out, iSpeakerID);
     return out;
@@ -4312,7 +4312,7 @@ private:
 struct ParentedRecord;
 char* ParentedRecord_GetRootBlock(ParentedRecord* scene);
 extern "C" bool BGSScene_QPlayerDialogueScene(BGSScene* scene);
-extern "C" TESObjectREFR* pPlayer_2;
+extern "C" TESObjectREFR* pPlayer;
 
 class BGSScene {
 public:
@@ -4359,12 +4359,12 @@ void BGSScene::AddorRemoveSceneOnActors(bool abAdd)
     AddorRemoveSceneOnActorsFunctor func = {this, abAdd};
     GetActors().ForEach(func);
 
-    if (UsesPlayerDialogue() || pPlayer_2->GetCurrentScene() == this) {
+    if (UsesPlayerDialogue() || pPlayer->GetCurrentScene() == this) {
         if (abAdd) {
-            if ((m_uFlags & 1) && pPlayer_2->GetCurrentScene() != this)
-                pPlayer_2->SetCurrentScene(this);
-        } else if (pPlayer_2->GetCurrentScene() == this) {
-            pPlayer_2->SetCurrentScene(0);
+            if ((m_uFlags & 1) && pPlayer->GetCurrentScene() != this)
+                pPlayer->SetCurrentScene(this);
+        } else if (pPlayer->GetCurrentScene() == this) {
+            pPlayer->SetCurrentScene(0);
         }
     }
 }
@@ -5310,7 +5310,7 @@ namespace ns_BGSScene_lambda_ed088ae5_operator_call {
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
 // The player reference used as the distance target.  src: PDB 1.10.155
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 struct BSPointerHandleSmartPointer
 {
@@ -5368,7 +5368,7 @@ int BGSScene_lambda_ed088ae5_operator_call(ClosestActorFunctor* self, unsigned i
                     if ((*(RefVtable**)target)->m_pGet3D(target) != nullptr)
                     {
                         float limit = *self->closestActorDistSq;
-                        float distance = TESObjectREFR_GetDistanceSqFromReference(target, pPlayer_2, false, false, true);
+                        float distance = TESObjectREFR_GetDistanceSqFromReference(target, pPlayer, false, false, true);
                         if (distance >= limit)
                             distance = limit;
                         *self->closestActorDistSq = distance;

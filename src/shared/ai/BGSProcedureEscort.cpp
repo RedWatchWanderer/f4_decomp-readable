@@ -712,7 +712,7 @@ public:
   void SetTarget(Actor *, ObjectHandle) throw();
 };
 extern const ObjectHandle BSUntypedPointerHandle_21_5_hNull;
-extern TESObjectREFR *pPlayer_2;
+extern TESObjectREFR *pPlayer;
 extern Actor *TESObjectREFR_pPlayerRefr;
 
 class BGSProcedureEscort : public BGSProcedureBase {
@@ -774,7 +774,7 @@ void BGSProcedureEscort::InitFollowers(BGSProcessContext &arContext) const
         continue;
       BSTArray_Add_BGSProcedureEscort(&state->EscortedActorsA, pescortedActor->GetActorHandle());
       --ifollowersNeeded;
-      if (sptarget.m_pObject == pPlayer_2) {
+      if (sptarget.m_pObject == pPlayer) {
         preferred = htarget;
         AIProcess_SetEscortingPlayer(pproc, true);
       } else {
@@ -1686,13 +1686,13 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-extern BSPointerHandle hPlayer_2;
+extern BSPointerHandle hPlayer;
 
 void BGSProcedureEscortExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
     if (!apLoadGameBuffer->IsFlag5()) {
         Actor* pactor = apLoadGameBuffer->formData.GetActor();
         if (pactor && pactor->pCurrentProcess) {
-            pactor->pCurrentProcess->SetUpdateEditorDeadActorModel(EscortedActorsA.find(hPlayer_2) != (uint32_t)-1);
+            pactor->pCurrentProcess->SetUpdateEditorDeadActorModel(EscortedActorsA.find(hPlayer) != (uint32_t)-1);
         }
     }
     if (pDestination) {
@@ -2497,11 +2497,11 @@ void BSTDerivedCreator_BGSProcedureEscort_IProcedure_Destroy(void*, IProcedure* 
 
 // @f4 0x1406d1800  shared/ai/BGSProcedure.h:354
 namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes {
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
 
 uint8_t BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureEscortParamTypes_2[iparamIndex].type;
+    return kProcedureEscortParamTypes[iparamIndex].type;
 }
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureEscortParamTypes
 
@@ -2553,11 +2553,11 @@ void* BGSProcessParams_QActorPackage(UnkObject* self) {
 
 // @f4 0x1406d1850  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes {
-extern const BGSProcedureParamInfo kProcedureEscortParamTypes_2[];
+extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
 
 const char* BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes(const void*, uint32_t iparamIndex)
 {
-    return kProcedureEscortParamTypes_2[iparamIndex].name;
+    return kProcedureEscortParamTypes[iparamIndex].name;
 }
 }   // namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureEscortParamTypes
 
@@ -3220,7 +3220,7 @@ extern const char BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;   // B
 extern PackageDataTypeCheck BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
 extern uint32_t BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation;
 void atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation();
-extern PackageDataParam kProcedureEscortParamTypes_2[17];
+extern PackageDataParam kProcedureEscortParamTypes[17];
 
 int atexit_atonexit(void (*function)());
 
@@ -3232,152 +3232,152 @@ void init_kProcedureEscortParamTypes()
         BGSPackageDataTypeCheck_Instance_IAITarget.vtable = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList);
     }
-    kProcedureEscortParamTypes_2[0].typeCheck = &BGSPackageDataTypeCheck_Instance_IAITarget;
-    kProcedureEscortParamTypes_2[0].unk10 = true;
-    kProcedureEscortParamTypes_2[1].name = "NumberToEscort";
+    kProcedureEscortParamTypes[0].typeCheck = &BGSPackageDataTypeCheck_Instance_IAITarget;
+    kProcedureEscortParamTypes[0].unk10 = true;
+    kProcedureEscortParamTypes[1].name = "NumberToEscort";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataInt |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataInt.vtable = &BGSPackageDataTypeCheck_BGSPackageDataInt_BGSPackageDataInt_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataInt);
     }
-    kProcedureEscortParamTypes_2[1].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
-    kProcedureEscortParamTypes_2[1].unk10 = true;
-    kProcedureEscortParamTypes_2[2].name = "Destination";
+    kProcedureEscortParamTypes[1].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataInt;
+    kProcedureEscortParamTypes[1].unk10 = true;
+    kProcedureEscortParamTypes[2].name = "Destination";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataLocation |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation.vtable = &BGSPackageDataTypeCheck_vftable_BGSPackageDataLocation;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation);
     }
-    kProcedureEscortParamTypes_2[2].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
-    kProcedureEscortParamTypes_2[2].unk10 = true;
-    kProcedureEscortParamTypes_2[3].name = "EscortWaitDist";
+    kProcedureEscortParamTypes[2].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataLocation;
+    kProcedureEscortParamTypes[2].unk10 = true;
+    kProcedureEscortParamTypes[3].name = "EscortWaitDist";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[3].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[3].unk10 = true;
-    kProcedureEscortParamTypes_2[4].name = "FollowMinDist";
+    kProcedureEscortParamTypes[3].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[3].unk10 = true;
+    kProcedureEscortParamTypes[4].name = "FollowMinDist";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[4].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[4].unk10 = true;
-    kProcedureEscortParamTypes_2[5].name = "FollowMaxDist";
+    kProcedureEscortParamTypes[4].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[4].unk10 = true;
+    kProcedureEscortParamTypes[5].name = "FollowMaxDist";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[5].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[5].unk10 = true;
-    kProcedureEscortParamTypes_2[6].name = "RideHorseIfPossible";
+    kProcedureEscortParamTypes[5].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[5].unk10 = true;
+    kProcedureEscortParamTypes[6].name = "RideHorseIfPossible";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureEscortParamTypes_2[6].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureEscortParamTypes_2[6].unk10 = false;
-    kProcedureEscortParamTypes_2[7].name = "PreferPreferredPath";
+    kProcedureEscortParamTypes[6].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureEscortParamTypes[6].unk10 = false;
+    kProcedureEscortParamTypes[7].name = "PreferPreferredPath";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureEscortParamTypes_2[7].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureEscortParamTypes_2[7].unk10 = false;
-    kProcedureEscortParamTypes_2[8].name = "RunIfBehindDist";
+    kProcedureEscortParamTypes[7].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureEscortParamTypes[7].unk10 = false;
+    kProcedureEscortParamTypes[8].name = "RunIfBehindDist";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[8].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[8].unk10 = false;
-    kProcedureEscortParamTypes_2[9].name = "Meander";
+    kProcedureEscortParamTypes[8].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[8].unk10 = false;
+    kProcedureEscortParamTypes[9].name = "Meander";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataBool |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataBool.vtable = &BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataBool);
     }
-    kProcedureEscortParamTypes_2[9].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
-    kProcedureEscortParamTypes_2[9].unk10 = false;
-    kProcedureEscortParamTypes_2[10].name = "MeanderMinAmplitude";
+    kProcedureEscortParamTypes[9].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataBool;
+    kProcedureEscortParamTypes[9].unk10 = false;
+    kProcedureEscortParamTypes[10].name = "MeanderMinAmplitude";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[10].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[10].unk10 = false;
-    kProcedureEscortParamTypes_2[11].name = "MeanderMaxAmplitude";
+    kProcedureEscortParamTypes[10].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[10].unk10 = false;
+    kProcedureEscortParamTypes[11].name = "MeanderMaxAmplitude";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[11].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[11].unk10 = false;
-    kProcedureEscortParamTypes_2[12].name = "MeanderMinWavelength";
+    kProcedureEscortParamTypes[11].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[11].unk10 = false;
+    kProcedureEscortParamTypes[12].name = "MeanderMinWavelength";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[12].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[12].unk10 = false;
-    kProcedureEscortParamTypes_2[13].name = "MeanderMaxWavelength";
+    kProcedureEscortParamTypes[12].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[12].unk10 = false;
+    kProcedureEscortParamTypes[13].name = "MeanderMaxWavelength";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[13].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[13].unk10 = false;
-    kProcedureEscortParamTypes_2[14].name = "SlowDownDist";
+    kProcedureEscortParamTypes[13].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[13].unk10 = false;
+    kProcedureEscortParamTypes[14].name = "SlowDownDist";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[14].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[14].unk10 = false;
-    kProcedureEscortParamTypes_2[15].name = "WaitAnimRepeatDelayMin";
+    kProcedureEscortParamTypes[14].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[14].unk10 = false;
+    kProcedureEscortParamTypes[15].name = "WaitAnimRepeatDelayMin";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[15].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[15].unk10 = false;
-    kProcedureEscortParamTypes_2[16].name = "WaitAnimRepeatDelayMax";
+    kProcedureEscortParamTypes[15].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[15].unk10 = false;
+    kProcedureEscortParamTypes[16].name = "WaitAnimRepeatDelayMax";
     if (!(BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat & 1))
     {
         BGSPackageDataTypeCheck_local_static_guard_BGSPackageDataFloat |= 1;
         BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat.vtable = &BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
         atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat);
     }
-    kProcedureEscortParamTypes_2[16].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
-    kProcedureEscortParamTypes_2[16].unk10 = false;
+    kProcedureEscortParamTypes[16].typeCheck = &BGSPackageDataTypeCheck_Instance_BGSPackageDataFloat;
+    kProcedureEscortParamTypes[16].unk10 = false;
 }
 }   // namespace ns_init_kProcedureEscortParamTypes
 

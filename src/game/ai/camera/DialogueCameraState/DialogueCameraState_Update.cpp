@@ -392,7 +392,7 @@ public:
 
 // Globals
 extern PlayerCharacter* pPlayer_2;
-extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer_2;
+extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern BGSSynchronizedAnimationManager* BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
@@ -470,7 +470,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
         if (pTopicMgr->bMenuOpen &&
             (uiMenuSpeaker = pTopicMgr->hSpeaker.iBits) != 0 &&
             uiMenuSpeaker != pscene->GetLastSpeaker().iBits &&
-            pscene->GetLastSpeaker().iBits != hPlayer_2.iBits)
+            pscene->GetLastSpeaker().iBits != hPlayer.iBits)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spNewSpeaker(
                 pscene->GetLastSpeaker());
@@ -720,7 +720,7 @@ void DialogueCameraState::Update(BSTSmartPointer<TESCameraState, BSTSmartPointer
                                     if (bDialogueCameraPlayerTooClose2ndWay_uValue_str)
                                     {
                                         NiPointer<Actor> spPlayer;
-                                        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hPlayer_2, spPlayer);
+                                        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hPlayer, spPlayer);
                                         VATSUtils::ApplyPathStraightLine(
                                             spPlayer,
                                             bplayerIsSpeaker ? spDialogueTarget : spDialogueSpeaker,

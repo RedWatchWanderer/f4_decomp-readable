@@ -31,13 +31,13 @@ struct Form
     uint32_t uiNumTries;
 };
 
-extern ObjectReference* pPlayer_2;
+extern ObjectReference* pPlayer;
 bool BGSEntryPoint_HandleEntryPoint(int32_t condition, ObjectReference* subject, float* result, ...);
 
 bool REFR_LOCK_IsBroken(const Form* form)
 {
     float fhasPerk = 0.0f;
-    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_BROKEN_LOCK, pPlayer_2, &fhasPerk);
+    BGSEntryPoint_HandleEntryPoint(BGSEntryPoint::IGNORE_BROKEN_LOCK, pPlayer, &fhasPerk);
     return form->uiNumTries >= (fhasPerk != 0.0f ? 2u : 1u);
 }
 

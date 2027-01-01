@@ -980,7 +980,7 @@ struct TESActorBaseData
 
 extern uint32_t uLegendaryRarity_uValue_str;
 extern uint32_t uimundanecount;
-extern void* pPlayer_2;
+extern void* pPlayer;
 
 uint32_t PlayerCharacter_GetDifficultyLevel(void* p);
 void GamePlayFormulas_GetDifficultyLegendaryMultipliers(uint32_t id, float* a, float* b);
@@ -996,7 +996,7 @@ bool TESActorBaseData::ShouldCalcLegendary()
         chance = 0.0f;
     float chanceMult = 1.0f;
     float rarityMult = 1.0f;
-    GamePlayFormulas_GetDifficultyLegendaryMultipliers(PlayerCharacter_GetDifficultyLevel(pPlayer_2), &chanceMult, &rarityMult);
+    GamePlayFormulas_GetDifficultyLegendaryMultipliers(PlayerCharacter_GetDifficultyLevel(pPlayer), &chanceMult, &rarityMult);
     chance = chance * chanceMult;
     ++uimundanecount;
     if (uimundanecount > (uint32_t)(int64_t)(rarityMult * base))
@@ -1384,7 +1384,7 @@ void TESActorBaseData::SetFlag(uint32_t aiFlag, bool abVal, bool abAddChange)
 namespace ns_TESActorBaseData_GetLevel {
 // src: PC_PDB_2019 0x1401497f0
 
-extern struct PlayerCharacter* pPlayer_2; // player singleton
+extern struct PlayerCharacter* pPlayer; // player singleton
 
 struct TESNPC;
 
@@ -1424,7 +1424,7 @@ unsigned short TESActorBaseData::GetLevel() const
     if (pcLevelMult) {
         float fmult = (float)level * 0.001f;
 
-        TESNPC* npc = pPlayer_2->actorBase;
+        TESNPC* npc = pPlayer->actorBase;
         TESActorBaseData* pPlayerNPC = npc;
         if (pPlayerNPC != 0) {
             level = (unsigned short)((float)pPlayerNPC->actorData_sLevel * fmult);
@@ -1579,7 +1579,7 @@ class TESActorBase : public TESBoundAnimObject, public TESActorBaseData {
 
 class PlayerCharacter;
 TESActorBase* Actor_GetActorBase(PlayerCharacter* apActor) throw();
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: PC_PDB_2019 0x140149910
 int TESActorBaseData::GetFactionReaction(TESActorBase* apActorBase, int& airank) throw()
@@ -1593,7 +1593,7 @@ int TESActorBaseData::GetFactionReaction(TESActorBase* apActorBase, int& airank)
         for (FACTION_RANK& theirs : apActorBase->FactionsA) {
             if (theirs.cRank > -1) {
                 if ((unsigned char)(theirs.pFaction->data.iFlags >> 2) & 1) {
-                    if (apActorBase == Actor_GetActorBase(pPlayer_2))
+                    if (apActorBase == Actor_GetActorBase(pPlayer))
                         continue;
                 }
                 int iReaction = mine.pFaction->GetReaction(theirs.pFaction);
@@ -1966,7 +1966,7 @@ public:
     TESActorBase* GetActorBase() const;
 };
 
-extern Actor* pPlayer_2;   // the player
+extern Actor* pPlayer;   // the player
 
 // The faction flag setters of TESActorBaseData.cpp, by PC_FACTION_FLAG.
 void SetFactionPCMurder(TESFaction* apFaction);
@@ -2007,7 +2007,7 @@ void TESActorBaseData::SetPCFactionFlags(PC_FACTION_FLAG aeflag)
         for (BSTArray<FACTION_RANK>::const_iterator it = FactionsA.begin(), itEnd = FactionsA.end(); it != itEnd; ++it)
         {
             TESFaction* pFaction = it->pFaction;
-            if (pFaction && GetFactionRank(pPlayer_2->GetActorBase()->kActorBaseData, pFaction) != -1)
+            if (pFaction && GetFactionRank(pPlayer->GetActorBase()->kActorBaseData, pFaction) != -1)
                 pfunc(it->pFaction);
         }
     }

@@ -481,14 +481,14 @@ void hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator>::clea
 // @f4 0x142af9bf0  Havok/behavior/behavior/classes/reflections/hkbBehaviorGraphInternalStateReflection.cpp:62
 namespace ns_init_hkbBehaviorGraphInternalStateClass {
 extern unsigned char hkbBehaviorGraphInternalStateClass_Members[];
-extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkReferencedObjectClass[];
 extern unsigned char hkbBehaviorGraphInternalStateClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
 
 void init_hkbBehaviorGraphInternalStateClass()
 {
-    hkClass_ctor(hkbBehaviorGraphInternalStateClass, "hkbBehaviorGraphInternalState", hkReferencedObjectClass_2, 40, 0, 0, 0, 0, hkbBehaviorGraphInternalStateClass_Members, 2, 0, 0, 0, 0);
+    hkClass_ctor(hkbBehaviorGraphInternalStateClass, "hkbBehaviorGraphInternalState", hkReferencedObjectClass, 40, 0, 0, 0, 0, hkbBehaviorGraphInternalStateClass_Members, 2, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkbBehaviorGraphInternalStateClass
 

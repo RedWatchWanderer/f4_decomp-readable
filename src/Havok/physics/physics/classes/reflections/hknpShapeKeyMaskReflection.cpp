@@ -7,11 +7,11 @@
 
 // @f4 0x142ae3e20  Havok/physics/physics/classes/reflections/hknpShapeKeyMaskReflection.cpp:53
 extern unsigned char hknpShapeKeyMaskClass[];
-extern unsigned char hkBaseObjectClass_2[];
+extern unsigned char hkBaseObjectClass[];
 
 void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
 
 void init_hknpShapeKeyMaskClass()
 {
-    hkClass_ctor(hknpShapeKeyMaskClass, "hknpShapeKeyMask", hkBaseObjectClass_2, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    hkClass_ctor(hknpShapeKeyMaskClass, "hknpShapeKeyMask", hkBaseObjectClass, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

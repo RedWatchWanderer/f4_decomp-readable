@@ -242,7 +242,7 @@ extern float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR const *self, con
 
 extern float fFXPickMaxDistance_uValue_str;
 
-extern Actor *pPlayer_2;
+extern Actor *pPlayer;
 extern BSFixedString FXPickBoneBaseName;
 extern BSFixedString FXPickBoneVariableName;
 extern BSFixedString FXPickBoneVariableType;
@@ -322,7 +322,7 @@ void UpdatePickNodes(Actor *actor) {
     float fmaxDistSq = fFXPickMaxDistance_uValue_str * fFXPickMaxDistance_uValue_str;
     unsigned index = 0;
     NiAVObject *camera = Main_spWorldRoot->GetAt(0);
-    NiPoint3 cameraPos = camera ? camera->m_kWorld.m_Translate : Actor_GetLocationOnActor(pPlayer_2);
+    NiPoint3 cameraPos = camera ? camera->m_kWorld.m_Translate : Actor_GetLocationOnActor(pPlayer);
     if (pickNodes) {
         for (NiAVObject *node : pickNodes->nodes) {
             NiPoint3 direction = NiPoint3(0.0f, 1.0f, 0.0f) * node->m_kWorld.m_Rotate;

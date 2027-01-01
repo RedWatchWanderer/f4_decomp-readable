@@ -132,7 +132,7 @@ public:
     BSSimpleList<ImageSpaceModifierInstancePtr> listActiveImageSpaceModifiers;   // 0xA0
 };
 
-extern TES* tes_2;   // TES singleton
+extern TES* tes;   // TES singleton
 
 
 extern BSParticleSystemManager* BSParticleSystemManager_spInstance;   // BSParticleSystemManager singleton
@@ -161,7 +161,7 @@ void BGSSaveLoadGlobalData::RevertEffects()
     BSParticleSystemManager_spInstance->ClearAllParticles();
     NVFlex::Reset();
 
-    BSSimpleList<ImageSpaceModifierInstancePtr>* plist = &tes_2->listActiveImageSpaceModifiers;
+    BSSimpleList<ImageSpaceModifierInstancePtr>* plist = &tes->listActiveImageSpaceModifiers;
     while (plist)
     {
         ImageSpaceModifierInstance* pmod = plist->m_item;

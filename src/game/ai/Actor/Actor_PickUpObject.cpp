@@ -77,7 +77,7 @@ static inline const ActorCalls* Calls(TESObjectREFR* ref) {
 extern BGSDynamicPersistenceManager* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
-extern Actor* pPlayer_2;
+extern Actor* pPlayer;
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern void Workshop_UnstackItem(class TESObjectREFR & arChild);
@@ -182,7 +182,7 @@ void Actor_PickUpObject(Actor* self, TESObjectREFR* apObjREFR, int aiCount, bool
         TESBoundObject* object = Object(apObjREFR);
         BGSObjectInstance objInstance(object, ExtraDataList_GetInstanceData(extra));
         Actor_StealAlarm(self, apObjREFR, &objInstance, aiCount, 0, TESObjectREFR_GetOwner(apObjREFR), true);
-        if (Calls(self)->IsInCombat(self) && self != pPlayer_2)
+        if (Calls(self)->IsInCombat(self) && self != pPlayer)
             ExtraDataList_RemoveOwnership(Extra(apObjREFR));
     } else {
         ExtraDataList_RemoveOwnership(Extra(apObjREFR));

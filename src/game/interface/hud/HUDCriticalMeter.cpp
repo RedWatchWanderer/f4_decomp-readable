@@ -87,12 +87,12 @@ struct Record {
     float value;  // d48
 };
 
-extern Record* pPlayer_2;  // the object that holds the value
+extern Record* pPlayer;  // the object that holds the value
 
 // src: reasoned name. Returns the float at +0xd48 of the global object.
 float HUDCriticalMeter_CalculatePercent()
 {
-    return pPlayer_2->value;
+    return pPlayer->value;
 }
 
 // @f4 0x140a23520  bsmain/BSQueuedResourceCollection.h:216

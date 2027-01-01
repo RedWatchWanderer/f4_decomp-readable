@@ -635,7 +635,7 @@ public:
   bool IsCellLoaded(TESObjectCELL *, bool);
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern TES *tes_2;
+extern TES *tes;
 extern void *pSaveLoadGame;
 extern __declspec(thread) unsigned BGSSaveLoadGame_iThreadSpecificFlags;
 extern __declspec(thread) bool TESDataHandler_bHotLoading;
@@ -677,7 +677,7 @@ void TESObjectREFR::ClearData() {
   if (TESDataHandler_bHotLoading && methods()->Get3D(this)) {
     unsigned id = data.pObjectReference->iFormID;
     if ((id == 0x15 || id == 0x1f || id == 0x20) &&
-        tes_2->IsCellLoaded(pParentCell, false))
+        tes->IsCellLoaded(pParentCell, false))
       pParentCell->ClearPortalGraph();
   }
   if (!IsReverting())
@@ -1760,7 +1760,7 @@ class TES {
 public:
   bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
 };
-extern TES *tes_2;
+extern TES *tes;
 
 extern bool GetLocationCellOrWorld(TESForm *apLocation, TESObjectCELL *&arpCell,
                                    TESWorldSpace *&arpWorld);
@@ -1779,7 +1779,7 @@ bool TESObjectREFR::MoveToEditorLocation(TESForm *apLocationForm,
     if (pworld)
       pcell = pworld->GetCellFromWorldCoord(editorLoc);
     if (abAllowUnloadedMove || GetFormFlag(10) ||
-        (pcell && tes_2->IsCellLoaded(pcell, false))) {
+        (pcell && tes->IsCellLoaded(pcell, false))) {
       SetLocationOnReference(editorLoc);
       SetAngleOnReference(editorAngle);
       if (pParentCell ? pParentCell->GetFormFlag(13) : false) {
@@ -2168,7 +2168,7 @@ public:
 };
 
 class PlayerCharacter;
-extern PlayerCharacter* pPlayer_2;   // the player
+extern PlayerCharacter* pPlayer;   // the player
 
 // The topic info the reference greets the player with: from its greeting override's topic, else from the running
 // quests (its greeting, or the player's greeting of it when that quest has priority), else the player-greeting subtype.
@@ -2179,19 +2179,19 @@ TESTopicInfo* TESObjectREFR::GetTopicInfoForPlayerGreeting()
     GreetingOverride* pbranch = GetGreetingOverride();
     if (!pbranch)
     {
-        TESTopicInfo* pgreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_GREETING, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
-        TESTopicInfo* pplayergreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_GREETING, reinterpret_cast<TESObjectREFR*>(pPlayer_2), this, 0, 0, 0);
+        TESTopicInfo* pgreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_GREETING, this, reinterpret_cast<TESObjectREFR*>(pPlayer), 0, 0, 0);
+        TESTopicInfo* pplayergreetinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_GREETING, reinterpret_cast<TESObjectREFR*>(pPlayer), this, 0, 0, 0);
         if (pgreetinfo && (!pplayergreetinfo || pplayergreetinfo->pParentTopic->pOwnerQuest->ucPriority <= pgreetinfo->pParentTopic->pOwnerQuest->ucPriority))
             aptopicinfo = pgreetinfo;
         else
-            aptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_HELLO, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), 0, 0, 0);
+            aptopicinfo = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller->GetRunningQuestTopicInfo(DIALOGUE_TYPE_MISC, DST_MISC_HELLO, this, reinterpret_cast<TESObjectREFR*>(pPlayer), 0, 0, 0);
     }
     else
     {
         TESTopic* ptopic = pbranch->pStartingTopic;
         bool bDispositionFailure = false;
         if (ptopic)
-            aptopicinfo = ptopic->GetMatchingInfo(bDispositionFailure, this, reinterpret_cast<TESObjectREFR*>(pPlayer_2), false, 0, 0, 0);
+            aptopicinfo = ptopic->GetMatchingInfo(bDispositionFailure, this, reinterpret_cast<TESObjectREFR*>(pPlayer), false, 0, 0, 0);
     }
     return aptopicinfo;
 }
@@ -2246,8 +2246,8 @@ struct DialogueItem;
 struct ActorState;
 struct BSSoundHandle;
 
-extern TESObjectREFR* pPlayer_2;
-extern int hPlayer_2;
+extern TESObjectREFR* pPlayer;
+extern int hPlayer;
 extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 
 void TESForm_SetHasSpokenFlag(TESObjectREFR* reference, bool flag);
@@ -2546,9 +2546,9 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
         {
             DialogueItem voice;
             DialogueItem_ctor(&voice);
-            bool bhasVoice = TESTopic_InitDialogueItem(topic, voice, actor, pPlayer_2, 0, 0, 0);
+            bool bhasVoice = TESTopic_InitDialogueItem(topic, voice, actor, pPlayer, 0, 0, 0);
             actor->m_uFlags |= 0x80;
-            actor->hDialogueItemTarget = hPlayer_2;
+            actor->hDialogueItemTarget = hPlayer;
             if (actor->subobject.unk120() == 0 && AIProcess_GetGreetingFlag(actor->pCurrentProcess))
             {
                 Actor_EndInterruptPackage(actor, false);
@@ -2583,7 +2583,7 @@ void TESObjectREFR::SayForceGoodbyeGreetingToPlayer(TESTopic* topic, bool apGree
             BSSoundHandle aSoundHand;
             aSoundHand.iSoundID = -1;
             aSoundHand.unk04 = 0;
-            TESObjectREFR_VoiceSoundFunction(this, &aSoundHand, topic, pPlayer_2, 0, 0);
+            TESObjectREFR_VoiceSoundFunction(this, &aSoundHand, topic, pPlayer, 0, 0);
         }
     }
     TESForm_SetHasSpokenFlag(this, true);
@@ -2626,7 +2626,7 @@ struct CameraTransition
     bool bAssumeSuccess; bool eState;
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 BSPointerHandle_TESObjectREFR* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(BSPointerHandle_TESObjectREFR* handle, TESObjectREFR* reference);
@@ -2652,7 +2652,7 @@ bool TESObjectREFR_SetDialoguewithPlayer(TESObjectREFR* reference, bool abFlag, 
 {
     if (abFlag)
     {
-        pPlayer_2->hDialogueItemTarget = GetTargetHandle(reference);
+        pPlayer->hDialogueItemTarget = GetTargetHandle(reference);
         if (!apTopicInfo)
         {
             apTopicInfo = TESObjectREFR_GetTopicInfoForPlayerGreeting(reference);
@@ -2668,7 +2668,7 @@ bool TESObjectREFR_SetDialoguewithPlayer(TESObjectREFR* reference, bool abFlag, 
     }
     else
     {
-        PlayerCharacter* camera = pPlayer_2;
+        PlayerCharacter* camera = pPlayer;
         PlayerCharacter_ModAwarePlayerTimer(camera, PlayerCharacter_GetPlayerAwareTimer(camera) * -1.0f);
     }
     return false;
@@ -3018,7 +3018,7 @@ public:
 };
 extern __declspec(thread) TESObjectREFR *TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;
-extern TES *tes_2;
+extern TES *tes;
 extern const char *animGroupInfo, *animGroupInfo_2_pName;
 struct LOADED_REF_DATA {
   void *HandleList;
@@ -3071,7 +3071,7 @@ void TESObjectREFR::ResetAnimation() throw() {
     data_pObjectReference->methods->Clone3D(data_pObjectReference, this, spnew3D);
     methods->Set3D(this, spnew3D.m_pObject, true);
     methods->InitHavok(this);
-    if (pParentCell && TES_IsCellLoaded(tes_2, pParentCell, false))
+    if (pParentCell && TES_IsCellLoaded(tes, pParentCell, false))
       TESObjectCELL_AttachReference3D(pParentCell, this, false, false);
     replaced = true;
   }
@@ -5512,7 +5512,7 @@ extern "C" void TESObjectREFR_SetHasTemp3D(void* rcx, uint8_t abVal)
 namespace ns_TESObjectREFR_IsCellLoaded {
 // name: callers: inventory item / fire weapon natives
 
-extern void* tes_2;
+extern void* tes;
 
 bool TES_IsCellLoaded(void* manager, void* object, bool flag);
 
@@ -5522,7 +5522,7 @@ bool ForwardObjectToGlobalManager_1403f4d40(TESObjectREFR* self)
     void* object = self->pParentCell;
     if (!object)
         return false;
-    return TES_IsCellLoaded(tes_2, object, false);
+    return TES_IsCellLoaded(tes, object, false);
 }
 }   // namespace ns_TESObjectREFR_IsCellLoaded
 
@@ -5530,7 +5530,7 @@ bool ForwardObjectToGlobalManager_1403f4d40(TESObjectREFR* self)
 namespace ns_TESObjectREFR_IsCellAttached {
 struct TESObjectREFR_IsCellAttached_Manager;
 struct TESObjectREFR_IsCellAttached_Item;
-extern TESObjectREFR_IsCellAttached_Manager* tes_2;
+extern TESObjectREFR_IsCellAttached_Manager* tes;
 bool TES_IsCellLoaded(TESObjectREFR_IsCellAttached_Manager* manager, TESObjectREFR_IsCellAttached_Item* item, bool flag);
 
 // Reasoned: asks the manager about the item at 0xb8, false without one.
@@ -5546,7 +5546,7 @@ bool TESObjectREFR::TESObjectREFR_IsCellAttached() const
 {
     if (!pParentCell)
         return false;
-    return TES_IsCellLoaded(tes_2, pParentCell, true);
+    return TES_IsCellLoaded(tes, pParentCell, true);
 }
 }   // namespace ns_TESObjectREFR_IsCellAttached
 
@@ -10101,7 +10101,7 @@ struct SubtitleManager { void HideSubtitle(TESObjectREFR* speaker); };
 struct PlayerState { char characterData[0xe00]; unsigned char dialogueFlags; };
 struct DialogueManager { char dialogueData[0x53]; bool finished; };
 extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
-extern PlayerState* pPlayer_2;
+extern PlayerState* pPlayer;
 extern DialogueManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 extern int iAIVoicefileFadeOut_uValue_str;
 
@@ -10117,7 +10117,7 @@ void TESObjectREFR::FadeCurrentDialogue() {
             ActorData* actor = methods->getActorData(this);
             if (actor)
                 actor->flags &= ~0x400u;
-            pPlayer_2->dialogueFlags &= ~0x20;
+            pPlayer->dialogueFlags &= ~0x20;
             BSTSingletonSDMBase_pinstanceS_MenuTopicManager->finished = true;
         }
     }
@@ -11434,7 +11434,7 @@ struct BSXFlags { uint8_t pad00[0x18]; uint32_t m_iValue; };
 struct BSSimpleList_TESObjectREFR_ptr { void* m_item; void* m_pkNext; };
 
 extern void* BSShaderManager_St;
-extern TESObjectREFR* pPlayer_2;
+extern TESObjectREFR* pPlayer;
 
 extern "C" BSXFlags* BSXFlags_Find(NiObjectNET* object);
 extern "C" void BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(NiAVObject* object, void** visitor);
@@ -11489,7 +11489,7 @@ void TESObjectREFR::AddLight()
     }
 
     ExtraDataList* extraList = *(ExtraDataList**)((uint8_t*)self + 0xe0);
-    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer_2)
+    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
         return;
 
     if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) == nullptr)
@@ -11959,7 +11959,7 @@ struct PlayerCharacter
     void* pCommandTarget;   // d28
 };
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* state, bool keep);
 
 int32_t ExtraDataList_GetAmmoCount(ExtraDataList* extra);
@@ -12026,8 +12026,8 @@ void TESObjectREFR::TESObjectREFR_AddReferenceItem(TESObjectREFR* apObject, int3
     if (!data_pObjectReference || !TESForm_GetFormComponent_2(data_pObjectReference, 0x544e4343) || !apObject)
         return;
 
-    if (apObject == pPlayer_2->pCommandTarget)
-        PlayerCharacter_SetCurrentCommandTarget(pPlayer_2, false);
+    if (apObject == pPlayer->pCommandTarget)
+        PlayerCharacter_SetCurrentCommandTarget(pPlayer, false);
 
     int32_t iammocount = ExtraDataList_GetAmmoCount(apObject->spExtraList);
     if (iammocount)
@@ -17853,7 +17853,7 @@ extern BSMultiBoundRoomView* TESObjectREFR_GetMultiBoundRoom(RefHandle ahRef) th
 extern BSPortal* NiTPointerListBase_NiTPointerAllocator_unsigned_int64_BSPortal_RemovePos(void* self, void*& kPos) throw();
 extern void BSPortalGraph_RemovePortal(BSPortalGraph* self, BSPortal* apPortal) throw();
 
-extern TES* tes_2;
+extern TES* tes;
 extern AnimationObjects* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 extern TESForm* FlightAvoidAreaObjDO_pForm;
 extern TESForm* pRoomMarker;
@@ -17935,7 +17935,7 @@ void TESObjectREFR::Release3DRelatedData()
         return;
     bool bwater = IsWaterRef();
     if (bwater)
-        TES_DecrementPlaceableWaterCount(tes_2);
+        TES_DecrementPlaceableWaterCount(tes);
     RefHandle hRef = GetHandle();
     if (BSTSingletonSDMBase_pinstanceS_AnimationObjects)
         AnimationObjects_ReleaseAnimationObjectForRef(BSTSingletonSDMBase_pinstanceS_AnimationObjects, hRef);
@@ -18272,7 +18272,7 @@ bool TESObjectREFR::TESObjectREFR_TracksLoadEvents()
 
 // @f4 0x140405c30  shared/tesforms/world/TESObjectREFR.cpp:8969
 namespace ns_TESObjectREFR_ShouldBackgroundClone {
-// Whether the reference's 3D should be cloned in the background: asks TES_IsCellLoaded of the object at tes_2 about the parent cell.
+// Whether the reference's 3D should be cloned in the background: asks TES_IsCellLoaded of the object at tes about the parent cell.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
@@ -18280,7 +18280,7 @@ namespace ns_TESObjectREFR_ShouldBackgroundClone {
 
 class TESObjectCELL;
 
-extern void* tes_2;
+extern void* tes;
 bool TES_IsCellLoaded(void* owner, TESObjectCELL* cell, bool value);
 
 // src: RTTI (TESObjectREFR), parentCell after CommonLibF4 TESObjectREFRs.h
@@ -18297,7 +18297,7 @@ public:
 
 bool TESObjectREFR::ShouldBackgroundClone() const
 {
-    return TES_IsCellLoaded(tes_2, pParentCell, false);
+    return TES_IsCellLoaded(tes, pParentCell, false);
 }
 }   // namespace ns_TESObjectREFR_ShouldBackgroundClone
 
@@ -19348,7 +19348,7 @@ public:
     virtual TESObjectREFR* GetPlayer(bool full);
 };
 
-extern ProcessListsVT* pPlayer_2;
+extern ProcessListsVT* pPlayer;
 
 struct TESForm {
     uint8_t unk00[0x1a];
@@ -19387,12 +19387,12 @@ public:
 OwnerData* TESObjectREFR_FindReferenceFor3D(SceneNode* apAVObjectIn) {
     OwnerData* pretref = 0;
     TESObjectREFR* player = 0;
-    if (pPlayer_2) {
-        player = pPlayer_2->GetPlayer(true);
+    if (pPlayer) {
+        player = pPlayer->GetPlayer(true);
     }
     for (; apAVObjectIn && !pretref; apAVObjectIn = apAVObjectIn->m_pkParent) {
         if (reinterpret_cast<TESObjectREFR*>(apAVObjectIn) == player) {
-            return reinterpret_cast<OwnerData*>(pPlayer_2);
+            return reinterpret_cast<OwnerData*>(pPlayer);
         }
         if (apAVObjectIn->HasOwner()) {
             OwnerInfo* pfadenode = apAVObjectIn->GetOwnerInfo();
@@ -19418,7 +19418,7 @@ OwnerData* TESObjectREFR_FindReferenceFor3D(SceneNode* apAVObjectIn) {
 namespace ns_TESObjectREFR_ShouldAttachLightsFor3D {
 extern "C" void* TESObjectREFR_FindReferenceFor3D();
 extern "C" bool TES_IsCellLoaded(void* a, void* b, bool c);
-extern "C" void* tes_2;
+extern "C" void* tes;
 
 struct Cls {
     uint8_t unk00[0x20];
@@ -19441,7 +19441,7 @@ extern "C" bool TESObjectREFR_ShouldAttachLightsFor3D()
         if (r != nullptr) {
             void* rdx = obj->unk_b8;
             if (rdx != nullptr) {
-                if (TES_IsCellLoaded(tes_2, rdx, true)) {
+                if (TES_IsCellLoaded(tes, rdx, true)) {
                     result = true;
                 } else {
                     void* rax = obj->unk_f0;
@@ -21648,7 +21648,7 @@ extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void* TESObjectREFR_pPlayerRefr;
-extern "C" void* pPlayer_2;
+extern "C" void* pPlayer;
 
 void TESObjectREFR::AttachWeapon(const WeaponInstance& arWeapon, BGSEquipIndex aEquipIndex)
 {
@@ -21671,7 +21671,7 @@ void TESObjectREFR::AttachWeapon(const WeaponInstance& arWeapon, BGSEquipIndex a
     BipedAnim* current = nullptr;
     if (self == TESObjectREFR_pPlayerRefr)
     {
-        PlayerCharacter_RemovePlayerLights(pPlayer_2);
+        PlayerCharacter_RemovePlayerLights(pPlayer);
         BipedHolder* holder = ((ObjectVTable*)*(void**)self)->slot161(self, true);
         BipedAnim* raw = holder->ptr;
         if (raw)
@@ -23910,7 +23910,7 @@ public:
 };
 
 // PlayerCharacter::singleton (src: CommonLibF4 PlayerCharacter.h id 303410; F4SE 0.6.23 g_player)
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 // src: RTTI (TESObjectREFR); fields and slot BE after CommonLibF4 TESObjectREFRs.h and TESForms.h (TESForm formID)
 // Keep the vfptr in an 8-byte base so Clang starts unknown008 before the aligned OBJ_REFR.
@@ -24129,7 +24129,7 @@ static_assert(offsetof(TESObjectREFR, pParentCell) == 0xB8, "parent cell offset"
 BGSLocation* TESObjectREFR::GetCurrentLocation() const
 {
     if (iFormID == 0x14) {
-        return pPlayer_2->currentLocation;
+        return pPlayer->currentLocation;
     }
     if (pParentCell) {
         return TESObjectCELL_GetLocation(pParentCell);

@@ -176,7 +176,7 @@ class VATSCommand {
 };
 extern BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern VATS *BSTSingletonSDMBase_pinstanceS_VATS;
-extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;
 extern __declspec(align(16)) const NiPoint3A NiTransform_PlayerAdjust;
 extern const __m128 vHk2BSScaleSC_Actor;
 struct ReferenceVTable {
@@ -219,7 +219,7 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
             NiAVObject *pfireObj = Actor_GetFireNode(self, BGSEquipIndex_DEFAULT);
             if (pfireObj) {
                 fromPos = pfireObj->GetWorldTranslate();
-                if (self == TESObjectREFR_pPlayerRefr && !Methods(pPlayer_2).Is3rdPersonVisible(pPlayer_2))
+                if (self == TESObjectREFR_pPlayerRefr && !Methods(pPlayer).Is3rdPersonVisible(pPlayer))
                     _mm_store_ps(&fromPos.x, _mm_add_ps(_mm_load_ps(&NiTransform_PlayerAdjust.x), _mm_load_ps(&fromPos.x)));
             } else {
                 NiPoint3 lookingAt;
@@ -241,7 +241,7 @@ bool GetVATSTargetLimbVisible(Actor *self, TESObjectREFR *apTarget) {
             bhkPickData pd = bhkPickData_ctor_NiPoint3A(CFilter((group << 16) | 39), fromPos, toPos);
             hknpAllHitsCollector collector;
             pd.SetCollector(&collector);
-            GetParentCell(pPlayer_2)->GetbhkWorld()->PickObject(pd);
+            GetParentCell(pPlayer)->GetbhkWorld()->PickObject(pd);
             NiAVObject *phit3D =
                 collector.m_hits.getSize()
                     ? bhkPickData_GetNiAVObject_hknpRayCastQueryResult(&pd, static_cast<const hknpRayCastQueryResult &>(collector.m_hits[0]))

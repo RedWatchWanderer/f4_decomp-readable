@@ -1786,7 +1786,7 @@ class Actor : public TESObjectREFR {};
 
 class PlayerCharacter : public Actor {};
 
-extern PlayerCharacter* pPlayer_2;
+extern PlayerCharacter* pPlayer;
 
 class BGSKeyword {
 public:
@@ -1886,7 +1886,7 @@ bool BGSAnimationSystemUtils::RunActionOnActorGetFile(
                 -1,
                 false,
                 0,
-                &arActor == pPlayer_2 && !pPlayer_2->IsInThirdPerson());
+                &arActor == pPlayer && !pPlayer->IsInThirdPerson());
             BSFixedString animFullFilePath(animOutPath.Get());
             if (RunActionOnActorHelper(spmanager, arActionData, animFullFilePath)) {
                 arDynamicAnimationFilename = animFullFilePath;
