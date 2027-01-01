@@ -187,7 +187,7 @@ void WaterShaderData::Initialize()
 }   // namespace ns_WaterShaderData_Initialize
 
 // @f4 0x1404885d0  shared/tesforms/world/TESWaterForm.cpp:726
-struct WaterVisualData {
+struct WaterShaderData {
     float MaxDepth;
     uint32_t ShallowWaterColor;
     uint32_t DeepWaterColor;
@@ -241,7 +241,8 @@ struct WaterVisualData {
     uint8_t SsrEnabled;
 };
 
-struct WaterRecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
     const uint8_t* BufferA;
     uint32_t uiSize;
     const uint8_t* pLoc;
@@ -267,8 +268,9 @@ struct WaterRecordReader {
         return static_cast<uint32_t>(pLoc - BufferA) < uiSize;
     }
 };
+}
 
-void WaterShaderData_LoadFrom(WaterVisualData* water, WaterRecordReader& reader)
+void WaterShaderData_LoadFrom(WaterShaderData* water, BSStreamer::ScrapStreamer& reader)
 {
     if (reader.usVersion < 120) {
         reader.Skip(16);

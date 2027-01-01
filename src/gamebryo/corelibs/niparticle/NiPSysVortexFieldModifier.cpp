@@ -123,7 +123,7 @@ void NiPSysVortexFieldModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c7bca0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:259
-struct Arg;
+struct NiStream;
 
 // src: reasoned name
 struct Member {
@@ -135,14 +135,14 @@ struct Owner {
     char unknown000[0x50];
     Member member;
 
-    void NiPSysVortexFieldModifier_SaveBinary(Arg* kStream);
+    void NiPSysVortexFieldModifier_SaveBinary(NiStream* kStream);
 };
 
-void NiPSysFieldModifier_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary(Member* member, Arg* arg);
+void NiPSysFieldModifier_SaveBinary(Owner* owner, NiStream* arg);
+void NiPoint3_SaveBinary(Member* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* kStream)
+void Owner::NiPSysVortexFieldModifier_SaveBinary(NiStream* kStream)
 {
     NiPSysFieldModifier_SaveBinary(this, kStream);
     NiPoint3_SaveBinary(&member, kStream);

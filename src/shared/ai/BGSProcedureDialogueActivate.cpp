@@ -1650,7 +1650,7 @@ void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataLocation()
 }
 
 // @f4 0x1406cb910  shared/ai/BGSProcedureDialogueActivate.h:89
-struct UnkObject {
+struct BGSProcedureDialogueActivateExecState {
     uint64_t unk00;
     uint64_t pWaitLocation;
     uint64_t pTargetTriggerLocation;
@@ -1659,7 +1659,7 @@ struct UnkObject {
     unsigned char TopicSelection[0x8];
 };
 
-void* BGSProcedureDialogueActivateExecState_GetDialogueTopicSelection(UnkObject* self) {
+void* BGSProcedureDialogueActivateExecState_GetDialogueTopicSelection(BGSProcedureDialogueActivateExecState* self) {
     return self->TopicSelection;
 }
 

@@ -10919,7 +10919,7 @@ struct hkAabb
     __m128 m_max;  // 0x10
 };
 
-struct Heap;
+struct hkMemoryAllocator;
 
 // Growable array whose capacity word keeps two flag bits at the top.
 struct hkArrayBase_hkAabb
@@ -10928,13 +10928,13 @@ struct hkArrayBase_hkAabb
     int m_size;            // 0x08
     uint32_t m_capacityAndFlags;   // 0x0c
 
-    void hkArrayBase_hkAabb_pushBack(Heap* heap, const hkAabb& value);
+    void hkArrayBase_hkAabb_pushBack(hkMemoryAllocator* heap, const hkAabb& value);
 };
 
-void hkArrayUtil_reserveMore(Heap* heap, hkArrayBase_hkAabb* array, uint32_t itemSize);
+void hkArrayUtil_reserveMore(hkMemoryAllocator* heap, hkArrayBase_hkAabb* array, uint32_t itemSize);
 
 // Appends a copy of the value, growing the array first when it is full.
-void hkArrayBase_hkAabb::hkArrayBase_hkAabb_pushBack(Heap* alloc, const hkAabb& t)
+void hkArrayBase_hkAabb::hkArrayBase_hkAabb_pushBack(hkMemoryAllocator* alloc, const hkAabb& t)
 {
     if (m_size == (m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(alloc, this, sizeof(hkAabb));

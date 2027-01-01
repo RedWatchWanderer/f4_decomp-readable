@@ -5820,14 +5820,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class AutoLoadDoorRolloverEvent;
 class BSTEventSource_AutoLoadDoorRolloverEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_AutoLoadDoorRolloverEvent* source) = 0;
+    virtual int ProcessEvent(const AutoLoadDoorRolloverEvent* event, BSTEventSource_AutoLoadDoorRolloverEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5840,12 +5840,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const AutoLoadDoorRolloverEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_AutoLoadDoorRolloverEvent::BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_AutoLoadDoorRolloverEvent::BSTEventSource_AutoLoadDoorRolloverEvent_Notify(const AutoLoadDoorRolloverEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5962,14 +5962,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ClearQuickContainerEvent;
 class BSTEventSource_ClearQuickContainerEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ClearQuickContainerEvent* source) = 0;
+    virtual int ProcessEvent(const ClearQuickContainerEvent* event, BSTEventSource_ClearQuickContainerEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5982,12 +5982,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ClearQuickContainerEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ClearQuickContainerEvent_Notify(const ClearQuickContainerEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ClearQuickContainerEvent::BSTEventSource_ClearQuickContainerEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ClearQuickContainerEvent::BSTEventSource_ClearQuickContainerEvent_Notify(const ClearQuickContainerEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6104,14 +6104,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace DoorLockpick {
+class Event;
+}
 class BSTEventSource_DoorLockpick_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_DoorLockpick_Event* source) = 0;
+    virtual int ProcessEvent(const DoorLockpick::Event* event, BSTEventSource_DoorLockpick_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6124,12 +6126,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_DoorLockpick_Event_Notify(const DoorLockpick::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_DoorLockpick_Event::BSTEventSource_DoorLockpick_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_DoorLockpick_Event::BSTEventSource_DoorLockpick_Event_Notify(const DoorLockpick::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

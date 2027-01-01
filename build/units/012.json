@@ -83824,7 +83824,7 @@
 },
 {
 "address":"0x14148a9d0",
-"symbol":"?Json_Value_CZString_operator_assign@@YAPEAUCZStringSwap@@PEAU1@0@Z",
+"symbol":"?Json_Value_CZString_operator_assign@@YAPEAUCZString@Value@Json@@PEAU123@0@Z",
 "size":68
 },
 {
@@ -83849,7 +83849,7 @@
 },
 {
 "address":"0x14148aea0",
-"symbol":"?Json_Value_CZString_operator_eq@PackedBuffer@@QEBA_NAEBU1@@Z",
+"symbol":"?Json_Value_CZString_operator_eq@Json_Value_CZString@@QEBA_NAEBU1@@Z",
 "size":70
 },
 {
@@ -86311,7 +86311,7 @@
 },
 {
 "address":"0x1414a1070",
-"symbol":"?std_uppercase@@YAPEAURecord_1414a1070@@PEAU1@@Z",
+"symbol":"?std_uppercase@@YAPEAUstd_ios_base@@PEAU1@@Z",
 "size":8
 },
 {
@@ -86468,7 +86468,7 @@
 },
 {
 "address":"0x141499dd0",
-"symbol":"?Json_Reader_parse_basic_string@@YAXPEAUNamedOwner@@AEBUEngineString@@PEAX_N@Z",
+"symbol":"?Json_Reader_parse_basic_string@@YAXPEAUReader@Json@@AEBUEngineString@@PEAX_N@Z",
 "size":111
 }
 ],
@@ -87745,7 +87745,7 @@
 },
 {
 "address":"0x14149bf60",
-"symbol":"?Json_Reader_readNumber@@YAXPEAUJsonReaderNumber@@@Z",
+"symbol":"?Json_Reader_readNumber@@YAXPEAUReader@Json@@@Z",
 "size":206
 },
 {

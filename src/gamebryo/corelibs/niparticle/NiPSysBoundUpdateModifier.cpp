@@ -541,7 +541,7 @@ int WrappedRange_Wrap(const BSStripPSysData_StripData* range, int aiIndex)
 }   // namespace ns_BSStripPSysData_StripData_NormalizeIndex
 
 // @f4 0x141c6c720  gamebryo/corelibs/nimain/NiParticlesData.h:172
-struct C {
+struct NiParticlesData {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -549,7 +549,7 @@ struct C {
     unsigned char m_kBound[0x10];
 };
 
-void* NiParticlesData_QBound(C* self)
+void* NiParticlesData_QBound(NiParticlesData* self)
 {
     return self->m_kBound;
 }

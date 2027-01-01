@@ -1695,7 +1695,7 @@ int32_t BGSProcedureUseWeapon_lambda_d1af22c5_operator_call(void** owner)
 
 // @f4 0x140712280  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1706,7 +1706,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, Closable21e* apAlias)
+int BGSProcedureUseWeapon_lambda_44e31d93_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2395,7 +2395,7 @@ enum ForEachResult : __int32 {
 };
 }
 
-struct LocalAIProcess;
+struct AIProcess;
 
 struct TESForm {
 	__int64 pad0;
@@ -2427,15 +2427,15 @@ struct Lambda_46c95da931c95f837b881d834a372dc9 {
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
 };
 
-BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(LocalAIProcess* thisPtr);
-BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(LocalAIProcess* thisPtr);
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess* thisPtr);
+BSTArray_EquippedItem* __fastcall AIProcess_GetEquippedItemArray(AIProcess* thisPtr);
 
 BSContainer::ForEachResult __fastcall BGSProcedureUseWeapon_lambda_c90f35d1_operator_call(
 	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
 	EquippedItem* arItem);
 
 BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_3d582481(
-	LocalAIProcess* thisPtr,
+	AIProcess* thisPtr,
 	unsigned char aeFormType,
 	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
 {
@@ -2486,7 +2486,7 @@ int AIProcess_ForEachEquippedWeapon_lambda_c90f35d1(void* process, const void* c
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_c90f35d1
 
 // @f4 0x140713100  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -2494,7 +2494,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_4a9527d0(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t key)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);

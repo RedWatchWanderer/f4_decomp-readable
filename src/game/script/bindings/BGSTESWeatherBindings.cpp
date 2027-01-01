@@ -1487,7 +1487,7 @@ namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_TESWeather {
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -1549,9 +1549,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool extra, bool secondExtra);
 
-Item* BSScript_TypeTraits_TESWeather_ExtractFromVariable(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_TESWeather_ExtractFromVariable(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(ItemSource* arSelf, ItemCallback apStub, bool p1, bool p2, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction2_StubHandler_CallStub_TESWeather(BSScript_Variable* arSelf, ItemCallback apStub, bool p1, bool p2, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;
@@ -2183,14 +2183,14 @@ uint64_t* BSScript_TypeTraits_TESWeather_QTypeInfo_BGSTESWeatherBindings_2(uint6
 // @f4 0x141451750  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESWeather_TypeMatches {
 // Script object: its handle is read under the object's lock.
-struct ScriptObject
+struct BSScript_Object
 {
     uint64_t BSScript_Object_GetHandle() const;
 };
 
 struct ScriptObjectPtr
 {
-    ScriptObject* object;
+    BSScript_Object* object;
 };
 
 // Script variable: raw type at +0, value at +8.
@@ -2215,7 +2215,7 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 // True when the variable holds a script object bound to a form of type 0x39.
 bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
 {
-    ScriptObject* object = 0;
+    BSScript_Object* object = 0;
     bool valid = akVar->IsObject();
     if (valid)
     {

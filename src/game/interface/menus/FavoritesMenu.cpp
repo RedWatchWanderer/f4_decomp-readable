@@ -786,15 +786,17 @@ struct IDArray {
     BSTArrayBase base;
 };
 
-struct EventTarget;
+namespace InventoryInterface {
+struct Handle;
+}
 
 struct FavoritesManager {
-    void FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, int flags);
-    void FavoritesManager_SetQuickkeyItem_BSTArray(EventTarget* target, IDArray* ids, uint32_t flags);
+    void FavoritesManager_SetQuickkeyItem_FavoritesMenu(InventoryInterface::Handle* target, uint32_t id, int flags);
+    void FavoritesManager_SetQuickkeyItem_BSTArray(InventoryInterface::Handle* target, IDArray* ids, uint32_t flags);
 };
 
 // Sends the event for a single ID.
-void FavoritesManager::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* arHandleID, uint32_t auiStackID, int aQuickkeyIdx) {
+void FavoritesManager::FavoritesManager_SetQuickkeyItem_FavoritesMenu(InventoryInterface::Handle* arHandleID, uint32_t auiStackID, int aQuickkeyIdx) {
     IDArray StackIDA;
     BSTArrayHeapAllocator_ctor(&StackIDA.allocator);
     BSTArrayBase_ctor(&StackIDA.base);

@@ -596,7 +596,7 @@ void TESQuestTarget::UpdateTargetRef(TESObjectREFR* apUpdateRef)
 
 // @f4 0x1405fb440  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -607,7 +607,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, Closable21e* apAlias)
+int TESQuestTarget_lambda_e9195cdc_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

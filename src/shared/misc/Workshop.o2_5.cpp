@@ -3036,7 +3036,7 @@ uint32_t Workshop_lambda_1b331e43_operator_call(MatchContext* context, PackageFo
 
 // @f4 0x140212f80  shared/misc/Workshop.cpp:7852
 namespace ns_Workshop_lambda_36dd993d_operator_call {
-struct Arg;
+struct TESBoundObject;
 struct Target;
 void Workshop_AggregateItemAndCount_TESBoundObject(Target* target);
 
@@ -3045,7 +3045,7 @@ struct Holder {
 };
 
 // Handles the target when the flag is set; always continues.
-int Workshop_lambda_36dd993d_operator_call(Holder* holder, Arg* arItem, int aCount)
+int Workshop_lambda_36dd993d_operator_call(Holder* holder, TESBoundObject* arItem, int aCount)
 {
     if (aCount)
         Workshop_AggregateItemAndCount_TESBoundObject(holder->arRewardsA);

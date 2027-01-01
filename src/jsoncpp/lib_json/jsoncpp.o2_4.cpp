@@ -384,14 +384,16 @@ void OurReader::readNumber() {
 
 // @f4 0x14149bf60  jsoncpp/src/lib_json/jsoncpp.cpp:597
 // Json::Reader::readNumber  // src: PDB 1.10.155
-struct JsonReaderNumber
+namespace Json {
+struct Reader
 {
 	char pad0[0x78];
 	const char* end_;
 	const char* current_;
 };
+}
 
-void Json_Reader_readNumber(JsonReaderNumber* self)
+void Json_Reader_readNumber(Json::Reader* self)
 {
 	const char* current = self->current_;
 	const char* end;

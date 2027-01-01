@@ -1465,10 +1465,10 @@ struct NiGeometry {
     NiProperty* secondaryProperty;
 };
 
-struct BinaryStream;
-extern void NiObjectNET_PostLinkObject(NiGeometry*, BinaryStream*);
+struct NiStream;
+extern void NiObjectNET_PostLinkObject(NiGeometry*, NiStream*);
 
-void NiGeometry_PostLinkObject(NiGeometry* geometry, BinaryStream* kStream)
+void NiGeometry_PostLinkObject(NiGeometry* geometry, NiStream* kStream)
 {
     NiObjectNET_PostLinkObject(geometry, kStream);
 

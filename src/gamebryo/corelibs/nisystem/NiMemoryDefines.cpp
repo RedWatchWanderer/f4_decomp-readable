@@ -2844,12 +2844,12 @@ public:
                          void* seventh);
 };
 
-struct ForwardingWrapper {
+struct NiMemManager {
     ForwardedInterface* m_pkAllocator;
 };
 
 // Forwards the call to the wrapped interface, passing the first two arguments by reference.
-void NiMemManager_AllocateExternal(ForwardingWrapper* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
+void NiMemManager_AllocateExternal(NiMemManager* wrapper, void* stSizeInBytes, void* stAlignment, void* eEventType, bool bProvideAccurateSizeOnDeallocate, void* pcSourceFile,
                    uint32_t iSourceLine, void* pcFunction)
 {
     wrapper->m_pkAllocator->Forward(stSizeInBytes, stAlignment, eEventType, bProvideAccurateSizeOnDeallocate, pcSourceFile, iSourceLine, pcFunction);

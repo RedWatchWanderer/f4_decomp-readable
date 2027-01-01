@@ -20,8 +20,10 @@
 
 // @f4 0x1402a2c30  shared/tesforms/character/BGSCharacterMorph.cpp:69
 namespace ns_BGSCharacterMorph_Transform_operator_assign {
-struct LocalS { uint32_t kPosition_x,kPosition_y,kPosition_z,kRotation_x,kRotation_y,kRotation_z,kScale_x,kScale_y,kScale_z; };
-void BGSCharacterMorph_Transform_operator_assign(LocalS* self, LocalS* arCopy)
+namespace BGSCharacterMorph {
+struct Transform { uint32_t kPosition_x,kPosition_y,kPosition_z,kRotation_x,kRotation_y,kRotation_z,kScale_x,kScale_y,kScale_z; };
+}
+void BGSCharacterMorph_Transform_operator_assign(BGSCharacterMorph::Transform* self, BGSCharacterMorph::Transform* arCopy)
 {
     self->kPosition_x = arCopy->kPosition_x; self->kPosition_y = arCopy->kPosition_y; self->kPosition_z = arCopy->kPosition_z;
     self->kRotation_x = arCopy->kRotation_x; self->kRotation_y = arCopy->kRotation_y; self->kRotation_z = arCopy->kRotation_z;
@@ -43,15 +45,17 @@ struct Row {
     }
 };
 
-struct Mat3x3 {
+namespace BGSCharacterMorph {
+struct Transform {
     Row kPosition;
     Row kRotation;
     Row kScale;
 
-    void BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* arAddend);
+    void BGSCharacterMorph_Transform_operator_add_assign(Transform* arAddend);
 };
+}
 
-void Mat3x3::BGSCharacterMorph_Transform_operator_add_assign(Mat3x3* arAddend)
+void BGSCharacterMorph::Transform::BGSCharacterMorph_Transform_operator_add_assign(BGSCharacterMorph::Transform* arAddend)
 {
     kPosition += arAddend->kPosition;
     kRotation += arAddend->kRotation;
@@ -104,13 +108,13 @@ struct MorphPoint {
   float x, y, z;
 };
 
-struct FaceMorphValues {
+struct BGSCharacterMorph_Transform {
   MorphPoint position, rotation;
   float scale;
   float extra[2];
 };
 
-struct MorphWriter {
+struct BSStreamer_ScrapStreamer {
   unsigned char *BufferA;
   unsigned uiSize;
   unsigned char *pLoc;
@@ -124,7 +128,7 @@ struct MorphWriter {
   }
 };
 
-void BGSCharacterMorph_Transform_SaveTo(const FaceMorphValues &morph, MorphWriter &writer) {
+void BGSCharacterMorph_Transform_SaveTo(const BGSCharacterMorph_Transform &morph, BSStreamer_ScrapStreamer &writer) {
   writer.write(morph.position.x);
   writer.write(morph.position.y);
   writer.write(morph.position.z);
@@ -859,8 +863,10 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_TransformMinMax(uint64_t apNext, c
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-struct V18 { float f[18]; };
-V18* BGSCharacterMorph_TransformMinMax_ctor(V18* self)
+namespace BGSCharacterMorph {
+struct TransformMinMax { float f[18]; };
+}
+BGSCharacterMorph::TransformMinMax* BGSCharacterMorph_TransformMinMax_ctor(BGSCharacterMorph::TransformMinMax* self)
 {
     self->f[0] = NiPoint3_ZERO; self->f[1] = NiPoint3_ZERO_y; self->f[2] = NiPoint3_ZERO_z;
     self->f[3] = NiPoint3_ZERO; self->f[4] = NiPoint3_ZERO_y; self->f[5] = NiPoint3_ZERO_z;

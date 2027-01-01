@@ -210,13 +210,13 @@ struct Object {
 };
 
 // The argument holding the object reference.  src: reasoned name
-struct Holder {
+struct BSGeometry {
     uint8_t pad000[0x138];
     Object* object;  // 0x138
 };
 
 // Marks the referenced object when it is of the expected kind.  src: reasoned name
-int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
+int DebrisNode_lambda_16cc9d12_operator_call(void* self, BSGeometry* geom)
 {
     Object* prop = geom->object;
     if (prop != NULL) {

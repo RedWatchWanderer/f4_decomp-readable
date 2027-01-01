@@ -1494,21 +1494,21 @@ OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, Owned
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BGSAttackData {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BGSAttackData* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, BGSAttackData* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BGSAttackData* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1998,12 +1998,14 @@ SpellItem* BGSAttackData::QAttackSpell() {
 
 // @f4 0x1406a64d0  bsanimation/AnimationClipDataSingleton.h:87
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct AnimationClipDataSingleton {
+struct AnimationClipData {
     uint64_t pClipData;
+};
 };
 
 // Reads the value through argument 1.
-uint64_t AnimationClipDataSingleton_AnimationClipData_QClipData(Owner* p) { return p->pClipData; }
+uint64_t AnimationClipDataSingleton_AnimationClipData_QClipData(AnimationClipDataSingleton::AnimationClipData* p) { return p->pClipData; }
 
 // @f4 0x1406a64e0  bsanimation/AnimationClipDataSingleton.h:296
 // The object whose float value this accessor exposes; only the fields before

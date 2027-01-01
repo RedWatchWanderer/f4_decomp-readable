@@ -2076,7 +2076,9 @@ struct MemoryRouter
     hkMemoryAllocator* heap;
 };
 
-struct Waterfall;
+namespace BGSWaterCollisionManager {
+struct bhkWaterfall;
+}
 
 struct MemberCallback
 {
@@ -2104,12 +2106,12 @@ struct WaterfallSlot : SlotLink
 {
     struct Receiver
     {
-        Waterfall* target;
-        explicit Receiver(Waterfall* waterfall) : target(waterfall) {}
+        BGSWaterCollisionManager::bhkWaterfall* target;
+        explicit Receiver(BGSWaterCollisionManager::bhkWaterfall* waterfall) : target(waterfall) {}
     } receiver;
     MemberCallback callback;
 
-    WaterfallSlot(WaterfallSignal* signal, Waterfall* target, __m128 handler);
+    WaterfallSlot(WaterfallSignal* signal, BGSWaterCollisionManager::bhkWaterfall* target, __m128 handler);
 };
 
 struct WaterfallSignal
@@ -2121,7 +2123,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern const void* const hkSlot_vftable[];
 extern const void* const hkSignal2_MemberSlot_vftable_bhkWaterfall[];
 
-inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, Waterfall* target, __m128 handler)
+inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, BGSWaterCollisionManager::bhkWaterfall* target, __m128 handler)
     : SlotLink(signal->taggedHead), receiver(target)
 {
     signal->taggedHead = (static_cast<uint32_t>(signal->taggedHead) & 3) |
@@ -2130,7 +2132,7 @@ inline WaterfallSlot::WaterfallSlot(WaterfallSignal* signal, Waterfall* target, 
     _mm_storeu_ps(reinterpret_cast<float*>(&callback), handler);
 }
 
-WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, Waterfall* object,
+WaterfallSlot* hkSignal2_subscribe_bhkWaterfall(WaterfallSignal* signal, BGSWaterCollisionManager::bhkWaterfall* object,
                             const MemberCallback& method)
 {
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
@@ -2559,7 +2561,7 @@ void BGSWaterCollisionManager_AutoWater_operator_delete(void* ptr)
 // @f4 0x1407da420  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call {
 struct Object;
-struct Arg1;
+struct hknpBodyId;
 struct Type2_0;
 struct Type3_8;
 
@@ -2568,7 +2570,7 @@ struct Object
 	Type2_0* p0;
 };
 
-struct Arg1
+struct hknpBodyId
 {
 	unsigned int u0;
 };
@@ -2586,7 +2588,7 @@ struct Type3_8
 
 void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, Arg1* akKey)
+unsigned int BSTSetBase_SetForEachConstShimFunctor_lambda_88d50a50_operator_call(Object* apThis, hknpBodyId* akKey)
 {
 	BGSWaterCollisionManager_BGSWaterUpdateI_Remove(apThis->p0->u0, akKey->u0, apThis->p0->p8->u0);
 	return BSContainer::Continue;

@@ -593,10 +593,12 @@ void GridCellArray::RunReferenceMovement(void* arOutRefsToMoveToNewSpacesA)
 // @f4 0x1401d35d0  shared/misc/GridCell.cpp:420
 namespace ns_GridCellArray_UpdateManagedNodes {
 struct GridCell;
-struct TaskQueue;
+namespace BSJobs {
+struct JobList;
+}
 
 void TESObjectCELL_UpdateManagedNodes(GridCell* cell, float delta);
-void BSJobs_JobList_AddJob(TaskQueue* queue, void (*task)(GridCell*), GridCell* cell, void* extra);
+void BSJobs_JobList_AddJob(BSJobs::JobList* queue, void (*task)(GridCell*), GridCell* cell, void* extra);
 void UpdateManagedNodesJob_address(GridCell* cell);
 
 // Square grid of cell pointers.
@@ -612,11 +614,11 @@ struct GridCellArray
         return (row < iDimension && column < iDimension) ? &pGridCellA[row * iDimension + column] : 0;
     }
 
-    void GridCellArray_UpdateManagedNodes(float delta, TaskQueue* queue);
+    void GridCellArray_UpdateManagedNodes(float delta, BSJobs::JobList* queue);
 };
 
 // Updates every cell, either directly or by queueing the update task.
-void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, TaskQueue* apJobList)
+void GridCellArray::GridCellArray_UpdateManagedNodes(float afTime, BSJobs::JobList* apJobList)
 {
     uint32_t idim = iDimension;
     for (uint32_t x = 0; x < idim; ++x)

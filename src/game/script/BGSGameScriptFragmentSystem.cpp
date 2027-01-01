@@ -4720,16 +4720,20 @@ void** BSTSmartPointer_operator_assign_GameScript_FragmentSystem_Fragment_BGSGam
 
 // @f4 0x1412dcdb0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PackageFragments {
-struct Ref {
+namespace GameScript {
+struct FragmentSystem {
+struct PackageFragments {
     volatile long uiRefCount;
 };
-extern "C" void GameScript_FragmentSystem_PackageFragments_dtor(Ref*);
+};
+}
+extern "C" void GameScript_FragmentSystem_PackageFragments_dtor(GameScript::FragmentSystem::PackageFragments*);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(MemoryManager*, int*);
-Ref** BSTSmartPointer_operator_assign_PackageFragments(Ref** dst, Ref** aRhs) {
-    Ref* val = *aRhs;
-    Ref* old = *dst;
+GameScript::FragmentSystem::PackageFragments** BSTSmartPointer_operator_assign_PackageFragments(GameScript::FragmentSystem::PackageFragments** dst, GameScript::FragmentSystem::PackageFragments** aRhs) {
+    GameScript::FragmentSystem::PackageFragments* val = *aRhs;
+    GameScript::FragmentSystem::PackageFragments* old = *dst;
     if (val != old) {
         if (val) _InterlockedIncrement(&val->uiRefCount);
         *dst = val;

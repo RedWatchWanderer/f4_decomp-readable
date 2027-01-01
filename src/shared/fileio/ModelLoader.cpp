@@ -7926,17 +7926,8 @@ IOTask** NiPointer_QueuedReference_operator_assign_ModelLoader_2(IOTask** apThis
 
 // @f4 0x1400eb0f0  shared/facegen/BSFaceGenDB.h:67
 namespace ns_BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign {
-struct Arg1;
 struct BSFaceGenDB_TRI_DBTraits_ArgsType;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int uiBaseVertexCount;
-	unsigned char bHair;
-	unsigned char bOverrideBaseVertexCount;
-	unsigned char bHasWrinkleData;
-};
 
 struct BSFaceGenDB_TRI_DBTraits_ArgsType
 {
@@ -7949,7 +7940,7 @@ struct BSFaceGenDB_TRI_DBTraits_ArgsType
 
 void BSFixedString_operator_assign();
 
-BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, Arg1* aRhs)
+BSFaceGenDB_TRI_DBTraits_ArgsType* BSFaceGenDB_TRI_DBTraits_ArgsType_operator_assign(BSFaceGenDB_TRI_DBTraits_ArgsType* apThis, BSFaceGenDB_TRI_DBTraits_ArgsType* aRhs)
 {
 	apThis->bHair = (unsigned char)aRhs->bHair;
 	apThis->uiBaseVertexCount = aRhs->uiBaseVertexCount;

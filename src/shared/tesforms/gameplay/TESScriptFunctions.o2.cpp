@@ -1691,7 +1691,7 @@ bool Script_SetAllyFunction(const Command* apParameters, const uint8_t* apCompil
 
 // @f4 0x140504e30  shared/tesforms/gameplay/TESScriptFunctions.cpp:7275
 namespace ns_Script_SetEnemyFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct ScriptContext;
 struct ScriptState;
 struct ScriptLocals;
@@ -1700,7 +1700,7 @@ struct ProcessList;
 
 extern ProcessList* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
                    uint32_t* cursor, ObjectReference* caller, ObjectReference* target,
                    ScriptContext* context, ScriptLocals* locals,
                    ObjectReference** first, ObjectReference** second,
@@ -1708,7 +1708,7 @@ bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* b
 void TESFaction_SetFactionFightReaction(ObjectReference* object, ObjectReference* other, uint32_t useDefault);
 void ProcessLists_ClearCachedFactionFightReactions(ProcessList* processes);
 
-bool Script_SetEnemyFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_SetEnemyFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
                    ObjectReference* apRefObject, ObjectReference* apContainer,
                    ScriptContext* apScript, ScriptLocals* apScriptLocals,
                    uint32_t* afReturnValue, unsigned int& auiOffset)
@@ -3578,7 +3578,7 @@ struct Quest;
 struct Script;
 struct ScriptReference;
 struct ScriptEventList;
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct ScriptLog;
 
 struct Objective
@@ -3595,11 +3595,11 @@ struct Objective
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern ScriptLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-bool Script_ParseParameters(const ScriptParameters*, const char*, uint32_t*, ScriptReference*, ScriptReference*, Script*, ScriptEventList*, Quest**, uint32_t*);
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const char*, uint32_t*, ScriptReference*, ScriptReference*, Script*, ScriptEventList*, Quest**, uint32_t*);
 Objective* TESQuest_GetObjective(Quest*, uint32_t);
 void ConsoleLog_PrintLine(ScriptLog*, const char*, ...);
 
-bool Script_GetObjectiveCompletedFunction(const ScriptParameters* apParameters, const char* apCompiledParams,
+bool Script_GetObjectiveCompletedFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
                   ScriptReference* apRefObject, ScriptReference* apContainer,
                   Script* apScript, ScriptEventList* apScriptLocals, float* afReturnValue, unsigned int& auiOffset)
 {
@@ -3860,17 +3860,17 @@ bool Script_ShowWarningFunction(const SCRIPT_PARAMETER* apParameters, const char
 
 // @f4 0x140506c80  shared/tesforms/gameplay/TESScriptFunctions.cpp:15361
 namespace ns_Script_TriggerEnterFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct TESObjectREFR;
 struct Script;
 struct ScriptEventList;
 struct TESForm;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* opcodeOffset, TESObjectREFR* callingReference, TESObjectREFR* containingReference,
     Script* script, ScriptEventList* eventList, ...);
 
-bool Script_TriggerEnterFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_TriggerEnterFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -4207,7 +4207,7 @@ bool Script_GetVelocityFunction(const ScriptParameter* apParameters, const uint8
 
 // @f4 0x1405071e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15401
 namespace ns_Script_GetFactionRelationFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Object;
 struct Script;
 struct Locals;
@@ -4217,8 +4217,8 @@ struct Temp {
     void ConditionCheckParams_ctor_TESObjectREFR(Object*);
     bool Script_GetFactionRelationConditionFunction(void*, void*, double&);
 };
-bool Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, Object*, Object*, Script*, Locals*, ...);
-bool Script_GetFactionRelationFunction(const ScriptParameter* apParameters, const char* apCompiledParams, Object* apRefObject,
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const char*, unsigned int*, Object*, Object*, Script*, Locals*, ...);
+bool Script_GetFactionRelationFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, Object* apRefObject,
                    Object* apContainer, Script* apScript, Locals* apScriptLocals,
                    double& afReturnValue, unsigned int& auiOffset)
 {
@@ -4236,7 +4236,7 @@ bool Script_GetFactionRelationFunction(const ScriptParameter* apParameters, cons
 
 // @f4 0x140507290  shared/tesforms/gameplay/TESScriptFunctions.cpp:15428
 namespace ns_Script_IsLastPlayedIdleFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Object;
 struct Script;
 struct Locals;
@@ -4246,8 +4246,8 @@ struct Temp {
     void ConditionCheckParams_ctor_TESObjectREFR(Object*);
     bool Script_IsLastPlayedIdleConditionFunction(void*, void*, double&);
 };
-bool Script_ParseParameters(const ScriptParameter*, const char*, unsigned int*, Object*, Object*, Script*, Locals*, ...);
-bool Script_IsLastPlayedIdleFunction(const ScriptParameter* apParameters, const char* apCompiledParams, Object* apRefObject,
+bool Script_ParseParameters(const SCRIPT_PARAMETER*, const char*, unsigned int*, Object*, Object*, Script*, Locals*, ...);
+bool Script_IsLastPlayedIdleFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, Object* apRefObject,
                    Object* apContainer, Script* apScript, Locals* apScriptLocals,
                    double& afReturnValue, unsigned int& auiOffset)
 {
@@ -4417,7 +4417,7 @@ uintptr_t Script_GetActorCrimePlayerEnemyFunction(void*, void*, const void* apRe
 
 // @f4 0x1405075d0  shared/tesforms/gameplay/TESScriptFunctions.cpp:15596
 namespace ns_Script_GetPlayerGrabbedRefFunction {
-struct ScriptParameters;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptLocals;
 struct ConsoleLogger;
@@ -4465,7 +4465,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 void ConsoleLog_PrintLine(ConsoleLogger* logger, const char* format, ...);
 
-bool Script_GetPlayerGrabbedRefFunction(const ScriptParameters* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_GetPlayerGrabbedRefFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, uint32_t* result, unsigned int& auiOffset)
 {
     *result = 0;
@@ -7352,7 +7352,7 @@ bool Cmd_StartScene_Execute(const SCRIPT_PARAMETER* apParameters, const char* ap
 
 // @f4 0x14050a8e0  shared/tesforms/gameplay/TESScriptFunctions.cpp:19750
 namespace ns_Script_StopSceneFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptEventList;
 struct ScriptReference;
@@ -7368,11 +7368,11 @@ struct ScriptCondition
     uint32_t flags;
 };
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* cursor, ScriptReference* callingReference, ScriptReference* targetReference,
     Script* script, ScriptEventList* events, ScriptCondition** condition);
 
-bool Script_StopSceneFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_StopSceneFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ScriptReference* apRefObject, ScriptReference* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, void* afReturnValue, unsigned int& auiOffset)
 {
@@ -8333,7 +8333,7 @@ bool Cmd_HasFamilyRelationship_Execute(const SCRIPT_PARAMETER* apParameters, con
 
 // @f4 0x14050bc30  shared/tesforms/gameplay/TESScriptFunctions.cpp:20971
 namespace ns_Script_HasParentRelationshipFunction {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct TESObjectREFR;
 struct Script;
 struct ScriptLocals;
@@ -8341,13 +8341,13 @@ struct ConditionCheckParams;
 
 typedef std::aligned_storage<0x68, 8>::type ConditionParamStorage;
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode, uint32_t* offset,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode, uint32_t* offset,
                   TESObjectREFR* subject, TESObjectREFR* containingReference, Script* script,
                   ScriptLocals* locals, TESObjectREFR** parent);
 ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* context, TESObjectREFR* subject);
 bool Script_HasParentRelationshipConditionFunction(ConditionCheckParams* context, TESObjectREFR* parent, const void* unused, float* result);
 
-bool Script_HasParentRelationshipFunction(const ScriptParameter* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
+bool Script_HasParentRelationshipFunction(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams, TESObjectREFR* apRefObject,
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
                    float& afReturnValue, unsigned int& auiOffset)
 {
@@ -8398,7 +8398,7 @@ bool Cmd_IsWardState_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
 
 // @f4 0x14050bd70  shared/tesforms/gameplay/TESScriptFunctions.cpp:21006
 namespace ns_Script_GetCrimeGoldFunction {
-struct ScriptContext;
+struct SCRIPT_PARAMETER;
 struct ScriptTarget;
 struct ScriptArgument;
 struct ConditionContext {
@@ -8406,13 +8406,13 @@ struct ConditionContext {
 };
 
 extern "C" {
-    void Script_ParseParameters(ScriptContext*, ScriptArgument*, ScriptArgument*, ScriptTarget*,
+    void Script_ParseParameters(SCRIPT_PARAMETER*, ScriptArgument*, ScriptArgument*, ScriptTarget*,
                        ScriptArgument*, ScriptArgument*, ScriptArgument*, void**);
     void ConditionCheckParams_ctor_TESObjectREFR(ConditionContext*, ScriptTarget*);
     bool Script_GetCrimeGoldConditionFunction(ConditionContext*, void*, bool, ScriptArgument*);
 }
 
-bool Script_GetCrimeGoldFunction(ScriptContext* apParameters, ScriptArgument* apCompiledParams, ScriptTarget* apRefObject,
+bool Script_GetCrimeGoldFunction(SCRIPT_PARAMETER* apParameters, ScriptArgument* apCompiledParams, ScriptTarget* apRefObject,
                    ScriptArgument* apContainer, ScriptArgument* apScript, ScriptArgument* apScriptLocals,
                    ScriptArgument* afReturnValue, ScriptArgument* auiOffset)
 {
@@ -13165,7 +13165,7 @@ bool Cmd_IsNullPackageData_Execute(const SCRIPT_PARAMETER* apParameters, const c
 
 // @f4 0x140511530  shared/tesforms/gameplay/TESScriptFunctions.cpp:21397
 namespace ns_Script_GetNumericPackageDataFunction {
-struct QueryContext;
+struct SCRIPT_PARAMETER;
 struct QuerySource;
 struct QuerySubject;
 struct QueryArgA;
@@ -13175,13 +13175,13 @@ struct QueryTarget;
 struct QueryFilter;
 
 
-bool Script_ParseParameters(QueryContext* context, QuerySource* source, QueryFilter* filter, QuerySubject* subject,
+bool Script_ParseParameters(SCRIPT_PARAMETER* context, QuerySource* source, QueryFilter* filter, QuerySubject* subject,
                    QueryArgA* argA, QueryArgB* argB, QueryArgC* argC, uint8_t* level);
 void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* description, QuerySubject* subject);
 bool Script_GetNumericPackageDataConditionFunction(ConditionCheckParams* description, uint32_t level, int flags, QueryTarget* target);
 
 // Runs the query and, when it succeeds, reports the subject with the level it found.
-bool Script_GetNumericPackageDataFunction(QueryContext* apParameters, QuerySource* apCompiledParams, QuerySubject* apRefObject, QueryArgA* apContainer,
+bool Script_GetNumericPackageDataFunction(SCRIPT_PARAMETER* apParameters, QuerySource* apCompiledParams, QuerySubject* apRefObject, QueryArgA* apContainer,
                    QueryArgB* apScript, QueryArgC* apScriptLocals, QueryTarget* afReturnValue, QueryFilter* auiOffset)
 {
     uint8_t uid = 0xff;

@@ -369,13 +369,13 @@ struct RefCountedObject
     long refCount;
 };
 
-struct SlotTable
+struct Clouds
 {
     uint8_t unk00[0x10];
     RefCountedObject* spClouds[0x20];
 };
 
-void Clouds_ZeroGeo(SlotTable* table)
+void Clouds_ZeroGeo(Clouds* table)
 {
     for (int i = 0; i < 0x20; ++i)
     {

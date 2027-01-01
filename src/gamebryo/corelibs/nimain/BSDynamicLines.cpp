@@ -306,7 +306,7 @@ void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
 
 // @f4 0x142976de0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:81
 // The object whose spin lock is released.  src: reasoned name
-struct LockOwner
+struct BSDynamicLines
 {
     char pad0[0x174];
     BSSpinLock DynamicDataAccessSpinLock;  // +0x174
@@ -314,7 +314,7 @@ struct LockOwner
 
 // Releases the lock, taking the owning-thread field with the last count.
 // src: reasoned name
-void BSDynamicLines_UnlockDynamicData(LockOwner* self)
+void BSDynamicLines_UnlockDynamicData(BSDynamicLines* self)
 {
     BSSpinLock* lock = &self->DynamicDataAccessSpinLock;
     uint32_t oldCount = lock->lockCount;

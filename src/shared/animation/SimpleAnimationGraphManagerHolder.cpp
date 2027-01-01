@@ -126,13 +126,13 @@ struct Record {
 };
 
 // src: reasoned name. An object holding the record at +0x10.
-struct StateHolder {
+struct SimpleAnimationGraphManagerHolder {
     char unk00[0x10];
     Record* spLoadingTask;  // 10
 };
 
 // src: reasoned name. True when there is no record or its state is 3.
-bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const StateHolder* holder)
+bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(const SimpleAnimationGraphManagerHolder* holder)
 {
     Record* record = holder->spLoadingTask;
     if (!record || record->uiState == 3) {
@@ -595,16 +595,16 @@ extern "C" void SimpleAnimationGraphManagerLoadingTask_dtor(SimpleAnimationGraph
 }   // namespace ns_SimpleAnimationGraphManagerLoadingTask_dtor
 
 // @f4 0x140822190  gamebryo/corelibs/nimain/nismartpointer.h:155
-struct RefCounted
+struct SimpleAnimationGraphManagerLoadingTask
 {
-	virtual ~RefCounted();
+	virtual ~SimpleAnimationGraphManagerLoadingTask();
 	char pad08[0x28];
 	long iRefCount;
 };
 
-RefCounted** NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign(RefCounted** apThis, RefCounted* apObject)
+SimpleAnimationGraphManagerLoadingTask** NiPointer_SimpleAnimationGraphManagerLoadingTask_operator_assign(SimpleAnimationGraphManagerLoadingTask** apThis, SimpleAnimationGraphManagerLoadingTask* apObject)
 {
-	RefCounted* pOld = *apThis;
+	SimpleAnimationGraphManagerLoadingTask* pOld = *apThis;
 	if (pOld != apObject)
 	{
 		if (apObject)

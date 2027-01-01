@@ -5835,7 +5835,7 @@ int ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta_ope
 // @f4 0x140818150  shared/animation/BGSSynchronizedAnimationManager.cpp:1356
 namespace ns_GetAnimTimeFunctor_operator_call {
 struct Localm68;
-struct Arg1;
+struct BShkbAnimationGraph;
 struct Localm98;
 struct Object;
 
@@ -5849,7 +5849,7 @@ struct Member1c8_Arg1
 	char data[0x8];
 };
 
-struct Arg1
+struct BShkbAnimationGraph
 {
 	char pad00[0x1c8];
 	Member1c8_Arg1 k1c8;
@@ -5874,11 +5874,11 @@ struct Object
 
 extern void* ClipTimeVisitor_vftable[];
 void hkbContext_ctor_hkbCharacter(void*, void*, unsigned int, unsigned int);
-void BShkbAnimationGraph_VisitGraph(Arg1*, void*);
+void BShkbAnimationGraph_VisitGraph(BShkbAnimationGraph*, void*);
 void BSAnimGraphVisit_BShkbVisitor_dtor(void*);
 void hkbContext_dtor(void*);
 
-unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
+unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, BShkbAnimationGraph* arGraph)
 {
 	Localm98 visitor;
 	Localm68 context;
@@ -8472,13 +8472,13 @@ void* BSTObjectArena_PageEndT_CharacterData(MemberOwner2a00* apPage)
 
 // @f4 0x14081a640  bsanimation/AnimationClipDataSingleton.h:347
 // src: reasoned name. An owner with an embedded member at +0x28.
-struct MemberOwner28 {
+struct BoundAnimationData {
     char unk00[0x28];
     char member[1];  // 28
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BoundAnimationData_QAnimationFilepath(MemberOwner28* owner)
+void* BoundAnimationData_QAnimationFilepath(BoundAnimationData* owner)
 {
     return owner->member;
 }

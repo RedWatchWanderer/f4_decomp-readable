@@ -931,13 +931,13 @@ class TESGlobal : public TESForm
 {
 };
 
-struct ScriptReader;
+struct BGSLoadGameBuffer;
 
-bool BGSLoadGameBuffer_LoadFormID(ScriptReader* a_reader, unsigned int* a_formID);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* a_reader, unsigned int* a_formID);
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 // Reads a form ID and looks the form up as a global variable; returns whether the read succeeded.
-bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(ScriptReader* a_reader, TESGlobal** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_TESGlobal_BGSQuestInstanceText(BGSLoadGameBuffer* a_reader, TESGlobal** arpForm)
 {
 	unsigned int iformID = 0;
 	bool bresult = BGSLoadGameBuffer_LoadFormID(a_reader, &iformID);

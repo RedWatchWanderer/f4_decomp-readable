@@ -141,7 +141,7 @@ int32_t BGSDebugBindings_lambda_c418db3e_operator_call(void** owner)
 }   // namespace ns_BGSDebugBindings_lambda_c418db3e_operator_call
 
 // @f4 0x1413b90d0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -152,7 +152,7 @@ struct Owner6 {
 };
 
 // BGSDebugBindings_lambda_9cd50435_operator_call: notify the optional object, then report success.
-int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, Owner6* apAlias)
+int BGSDebugBindings_lambda_9cd50435_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

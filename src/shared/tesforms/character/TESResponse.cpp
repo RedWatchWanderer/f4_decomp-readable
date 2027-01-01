@@ -147,7 +147,7 @@ uint32_t Callback::TESResponse_lambda_8070c6ed_operator_call(void* a_key, Item* 
 
 // @f4 0x140611b60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -158,7 +158,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESResponse_lambda_a86b6985_operator_call(void* self, Closable21e* apAlias)
+int TESResponse_lambda_a86b6985_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

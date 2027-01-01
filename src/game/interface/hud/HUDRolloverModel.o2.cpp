@@ -7752,14 +7752,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDCommmandModeEvent;
 class BSTEventSource_HUDCommmandModeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDCommmandModeEvent* source) = 0;
+    virtual int ProcessEvent(const HUDCommmandModeEvent* event, BSTEventSource_HUDCommmandModeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7772,12 +7772,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDCommmandModeEvent_Notify(const HUDCommmandModeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDCommmandModeEvent::BSTEventSource_HUDCommmandModeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDCommmandModeEvent::BSTEventSource_HUDCommmandModeEvent_Notify(const HUDCommmandModeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7894,14 +7894,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDRolloverIsCrime;
 class BSTEventSource_HUDRolloverIsCrime;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDRolloverIsCrime* source) = 0;
+    virtual int ProcessEvent(const HUDRolloverIsCrime* event, BSTEventSource_HUDRolloverIsCrime* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7914,12 +7914,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDRolloverIsCrime_Notify(const HUDRolloverIsCrime* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDRolloverIsCrime::BSTEventSource_HUDRolloverIsCrime_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDRolloverIsCrime::BSTEventSource_HUDRolloverIsCrime_Notify(const HUDRolloverIsCrime* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9172,14 +9172,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDRolloverStateEvent;
 class BSTEventSource_HUDRolloverStateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDRolloverStateEvent* source) = 0;
+    virtual int ProcessEvent(const HUDRolloverStateEvent* event, BSTEventSource_HUDRolloverStateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9192,12 +9192,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDRolloverStateEvent_Notify(const HUDRolloverStateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDRolloverStateEvent::BSTEventSource_HUDRolloverStateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDRolloverStateEvent::BSTEventSource_HUDRolloverStateEvent_Notify(const HUDRolloverStateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9314,14 +9314,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PipboyLightEvent;
 class BSTEventSource_PipboyLightEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PipboyLightEvent* source) = 0;
+    virtual int ProcessEvent(const PipboyLightEvent* event, BSTEventSource_PipboyLightEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9334,12 +9334,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PipboyLightEvent_Notify(const PipboyLightEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PipboyLightEvent::BSTEventSource_PipboyLightEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PipboyLightEvent::BSTEventSource_PipboyLightEvent_Notify(const PipboyLightEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9456,14 +9456,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerActivatePickRefEvent;
 class BSTEventSource_PlayerActivatePickRefEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerActivatePickRefEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerActivatePickRefEvent* event, BSTEventSource_PlayerActivatePickRefEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9476,12 +9476,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerActivatePickRefEvent_Notify(const PlayerActivatePickRefEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerActivatePickRefEvent::BSTEventSource_PlayerActivatePickRefEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerActivatePickRefEvent::BSTEventSource_PlayerActivatePickRefEvent_Notify(const PlayerActivatePickRefEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9598,14 +9598,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class PlayerCrosshairModeEvent;
 class BSTEventSource_PlayerCrosshairModeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PlayerCrosshairModeEvent* source) = 0;
+    virtual int ProcessEvent(const PlayerCrosshairModeEvent* event, BSTEventSource_PlayerCrosshairModeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9618,12 +9618,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PlayerCrosshairModeEvent_Notify(const PlayerCrosshairModeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PlayerCrosshairModeEvent::BSTEventSource_PlayerCrosshairModeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PlayerCrosshairModeEvent::BSTEventSource_PlayerCrosshairModeEvent_Notify(const PlayerCrosshairModeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

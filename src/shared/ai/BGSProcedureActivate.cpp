@@ -1397,7 +1397,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x1406c4610  shared/ai/BGSProcedureActivate.cpp:1574
 namespace ns_BGSProcedureActivateExecState_InitLoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct IAIWorldLocation {
     virtual void Unknown00();
@@ -1426,7 +1426,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x40.  src: reasoned name
@@ -1434,11 +1434,11 @@ struct BGSProcedureActivateExecState {
     char unknown000[0x40];
     IAIWorldLocation* pLocation;
 
-    void BGSProcedureActivateExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureActivateExecState_InitLoadGame(BGSLoadFormBuffer* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureActivateExecState::BGSProcedureActivateExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void BGSProcedureActivateExecState::BGSProcedureActivateExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pLocation)
         pLocation->InitLoadGame(apLoadGameBuffer);
@@ -1454,7 +1454,7 @@ namespace ns_BGSProcedureActivateExecState_ActivationCompletionInfo_SaveGame {
 #define LocalBSHandleRefObject BSHandleRefObject
 
 class TESForm;
-class LocalBGSSaveGameBuffer;
+class BGSSaveFormBuffer;
 
 class LocalBSHandleRefObject
 {
@@ -1480,9 +1480,9 @@ public:
 // BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& handle, LocalTESObjectREFR*& out) throw();
 // BGSSaveGameBuffer::SaveFormID
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const TESForm* apForm, uint32_t auiFlags);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, const TESForm* apForm, uint32_t auiFlags);
 // BGSSaveGameBuffer::SaveDataEndian
-void BGSSaveGameBuffer_SaveDataEndian(LocalBGSSaveGameBuffer* buffer, const void* apData, uint32_t auiSize, uint32_t auiCount, uint32_t auiFlags);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* buffer, const void* apData, uint32_t auiSize, uint32_t auiCount, uint32_t auiFlags);
 
 struct BSPointerHandle_TESObjectREFR
 {
@@ -1503,10 +1503,10 @@ struct BGSProcedureActivateExecState_ActivationCompletionInfo
     BSPointerHandle_TESObjectREFR hActor;
     BSPointerHandle_TESObjectREFR hTarget;
     uint32_t eType;
-    void Save(LocalBGSSaveGameBuffer* apSaveGameBuffer);
+    void Save(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void BGSProcedureActivateExecState_ActivationCompletionInfo::Save(LocalBGSSaveGameBuffer* apSaveGameBuffer)
+void BGSProcedureActivateExecState_ActivationCompletionInfo::Save(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     LocalSP spActor = LocalGetSmartPointer(hActor);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, (const TESForm*)spActor.p, 0);
@@ -3092,20 +3092,20 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureActivateParamTypes_QTypeS()
 // @f4 0x1406c8060  shared/ai/IAIWorldLocation.h:74
 // src: reasoned name - null-checked virtual predicate dispatch at vtable slot 0x98
 
-struct CBlkPredicate;
+struct IAIWorldLocation;
 
 struct CBlkPredicateVtbl
 {
     char pad_0x00[0x98];
-    bool (__fastcall *test)(CBlkPredicate *);
+    bool (__fastcall *test)(IAIWorldLocation *);
 };
 
-struct CBlkPredicate
+struct IAIWorldLocation
 {
     CBlkPredicateVtbl *vtable;
 };
 
-bool QValidLocation(CBlkPredicate *apLoc)
+bool QValidLocation(IAIWorldLocation *apLoc)
 {
     if (apLoc != nullptr && apLoc->vtable->test(apLoc))
         return true;

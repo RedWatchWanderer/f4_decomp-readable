@@ -2631,16 +2631,18 @@ int BSIntrusiveRefCounted_DecRef(std::atomic<int> *pReferenceCount)
 
 // @f4 0x140003ee0  bsresource/bsresourcestreambase.h:69
 // Block whose word at offset 0x0C holds a reference count in its upper 20 bits.
-struct RefCountedHandle
+namespace BSResource {
+struct StreamBase
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t uiTotalSize;
     volatile long uiFlags;  // 0C
 };
+}
 
 // Drops one reference and returns the remaining reference count.
-int BSResource_StreamBase_DecRef(RefCountedHandle* handle)
+int BSResource_StreamBase_DecRef(BSResource::StreamBase* handle)
 {
     unsigned int uiwitness = handle->uiFlags;
     long expected;

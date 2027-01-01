@@ -1158,13 +1158,13 @@ void BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController
 
 // @f4 0x140667830  shared/facegen/BGShkPhonemeController.cpp:63
-struct UnkObject {
+struct BGShkPhonemeController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BGShkPhonemeController_QFaceGenNiNodeTarget(UnkObject* self) {
+void* BGShkPhonemeController_QFaceGenNiNodeTarget(BGShkPhonemeController* self) {
     return self->spTarget;
 }
 

@@ -17,11 +17,13 @@
 #include "enums/FIGHT_REACTION.h"
 
 // @f4 0x140165180  shared/formcomponents/TESReactionForm.cpp:1403
-struct ByteStream {
+namespace BSStreamer {
+struct ScrapStreamer {
     uint64_t BufferA;
     uint64_t unk08;
     const uint8_t* pLoc;
 };
+}
 
 struct Quad {
     uint8_t b0, b1, b2, b3;
@@ -33,7 +35,7 @@ struct Record {
     Quad iFightReaction;
 };
 
-static inline void ReadQuad(Quad* dst, ByteStream* stream)
+static inline void ReadQuad(Quad* dst, BSStreamer::ScrapStreamer* stream)
 {
     dst->b0 = *stream->pLoc++;
     dst->b1 = *stream->pLoc++;
@@ -41,7 +43,7 @@ static inline void ReadQuad(Quad* dst, ByteStream* stream)
     dst->b3 = *stream->pLoc++;
 }
 
-void GROUP_REACTION_LoadFrom(Record* out, ByteStream* stream)
+void GROUP_REACTION_LoadFrom(Record* out, BSStreamer::ScrapStreamer* stream)
 {
     union {
         uint32_t value;

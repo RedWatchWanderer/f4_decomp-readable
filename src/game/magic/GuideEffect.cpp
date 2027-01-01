@@ -72,7 +72,7 @@ bool GuideEffect_lambda_4b841932_operator_call(void* context, ManagedObject* con
 }   // namespace ns_GuideEffect_lambda_4b841932_operator_call
 
 // @f4 0x140c5d9f0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -83,7 +83,7 @@ struct Owner6 {
 };
 
 // GuideEffect_lambda_3b7089d2_operator_call: notify the optional object, then report success.
-int GuideEffect_lambda_3b7089d2_operator_call(void* self, Owner6* apAlias)
+int GuideEffect_lambda_3b7089d2_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -466,12 +466,12 @@ struct LocalHazard {
     NiRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveFormID_Hazard_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
     LocalHazard* spForm = 0;
     BSPointerHandleManagerInterface_Hazard_HandleManager_GetSmartPointer(ahHandle, &spForm);

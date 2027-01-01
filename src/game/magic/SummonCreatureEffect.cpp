@@ -190,14 +190,14 @@ struct Owner;
 // src: reasoned name
 struct Source;
 // src: reasoned name
-struct Settings;
+struct EffectItem;
 // The created object (0xc8 bytes).  src: reasoned name
 struct Created;
 
-Created* SummonCreatureEffect_ctor(void* memory, Owner* owner, Source* source, Settings* settings) throw();
+Created* SummonCreatureEffect_ctor(void* memory, Owner* owner, Source* source, EffectItem* settings) throw();
 
 // Creates the object in allocation context 0x5c.
-Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, Settings* apEffect)
+Created* SummonCreatureEffect_Instantiate(Owner* apCaster, Source* apSpell, EffectItem* apEffect)
 {
     AllocationContextScope scope(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2152,13 +2152,13 @@ struct ComparableForm {
     unsigned char cFormType;       // offset 0x1a
 };
 
-struct ComparableItem {
+struct EquippedItem {
     const ComparableForm* pObject;
     const EquippedInstanceData* pInstanceData;
 };
 
 // Form-type comparer for equipped items.  // src: PDB 1.10.155
-__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const ComparableItem* self, const ComparableItem* arEquippedItem)
+__int64 SummonCreatureEffect_lambda_11ed4f80_operator_call(const EquippedItem* self, const EquippedItem* arEquippedItem)
 {
     const ComparableForm* form1 = self->pObject;
     const ComparableForm* form2 = arEquippedItem->pObject;
@@ -2262,21 +2262,21 @@ uint64_t ConcreteTempEffectFactory_SummonPlacementEffect_11_dtor(uint64_t self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct SummonPlacementEffect {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    SummonPlacementEffect* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_SummonPlacementEffect_operator_assign(RefCell42a* self, SummonPlacementEffect* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    SummonPlacementEffect* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -2601,13 +2601,13 @@ uint8_t SummonPlacementEffect::SummonPlacementEffect_QAnimationComplete() const
 }   // namespace ns_SummonPlacementEffect_QAnimationComplete
 
 // @f4 0x140c87d30  game/magic/ActiveEffect.h:342
-struct UnkObject {
+struct ActiveEffect {
     uint64_t unk00;
     uint64_t unk08;
     unsigned char HitEffectController[0x20];
 };
 
-void* ActiveEffect_QHitEffectController(UnkObject* self) {
+void* ActiveEffect_QHitEffectController(ActiveEffect* self) {
     return self->HitEffectController;
 }
 

@@ -4337,14 +4337,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocalMapCameraUpdate {
+class Event;
+}
 class BSTEventSource_LocalMapCameraUpdate_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocalMapCameraUpdate_Event* source) = 0;
+    virtual int ProcessEvent(const LocalMapCameraUpdate::Event* event, BSTEventSource_LocalMapCameraUpdate_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4357,12 +4359,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocalMapCameraUpdate_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocalMapCameraUpdate_Event_Notify(const LocalMapCameraUpdate::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocalMapCameraUpdate_Event::BSTEventSource_LocalMapCameraUpdate_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocalMapCameraUpdate_Event::BSTEventSource_LocalMapCameraUpdate_Event_Notify(const LocalMapCameraUpdate::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4479,14 +4481,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocalMapPostRendered {
+class Event;
+}
 class BSTEventSource_LocalMapPostRendered_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocalMapPostRendered_Event* source) = 0;
+    virtual int ProcessEvent(const LocalMapPostRendered::Event* event, BSTEventSource_LocalMapPostRendered_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4499,12 +4503,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocalMapPostRendered_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocalMapPostRendered_Event_Notify(const LocalMapPostRendered::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocalMapPostRendered_Event::BSTEventSource_LocalMapPostRendered_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocalMapPostRendered_Event::BSTEventSource_LocalMapPostRendered_Event_Notify(const LocalMapPostRendered::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4621,14 +4625,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocalMapRendered {
+class Event;
+}
 class BSTEventSource_LocalMapRendered_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocalMapRendered_Event* source) = 0;
+    virtual int ProcessEvent(const LocalMapRendered::Event* event, BSTEventSource_LocalMapRendered_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4641,12 +4647,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocalMapRendered_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocalMapRendered_Event_Notify(const LocalMapRendered::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocalMapRendered_Event::BSTEventSource_LocalMapRendered_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocalMapRendered_Event::BSTEventSource_LocalMapRendered_Event_Notify(const LocalMapRendered::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

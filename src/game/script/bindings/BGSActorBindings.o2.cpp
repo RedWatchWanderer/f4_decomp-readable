@@ -8047,7 +8047,7 @@ bool __fastcall CheckSlot(void* akVar) {
 // @f4 0x1413a4a60  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSVoiceType_TypeMatches {
 struct ScriptValue;
-struct ScriptObject;
+struct BSScript_Object;
 struct ScriptObjectType;
 struct ScriptRegistry;
 
@@ -8064,8 +8064,8 @@ struct ScriptRegistry
 
 extern ScriptRegistry* BSScript_Object_pHandlePolicy;
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue* value);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
-ScriptObjectType* BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
+ScriptObjectType* BSScript_Object_GetHandle(BSScript_Object* object);
 
 inline bool IsObject(const ScriptValue* value)
 {
@@ -8078,7 +8078,7 @@ bool BSScript_TypeTraits_BGSVoiceType_TypeMatches(const ScriptValue* akVar, BSSc
     if (!bisObj)
         return bisObj;
 
-    ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+    BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
     if (object)
     {
         const ScriptRegistryDispatch* dispatch = BSScript_Object_pHandlePolicy->dispatch;
@@ -8212,7 +8212,7 @@ bool __fastcall CheckSlot(void* akVar) {
 
 // @f4 0x1413a4c40  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings {
-struct ScriptObject;
+struct BSScript_Object;
 
 struct IObjectHandlePolicy
 {
@@ -8223,8 +8223,8 @@ struct IObjectHandlePolicy
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
-ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
-uint64_t BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object** BSScript_Variable_AsObjectReference(void* a1);
+uint64_t BSScript_Object_GetHandle(BSScript_Object* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
 bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar, BSScript::IVirtualMachine&)
@@ -8232,7 +8232,7 @@ bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar, BSScr
     bool bisObj = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (bisObj)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
         bisObj = object && BSScript_Object_pHandlePolicy->HandleIsType(0, BSScript_Object_GetHandle(object));
     }
     if (!bisObj)

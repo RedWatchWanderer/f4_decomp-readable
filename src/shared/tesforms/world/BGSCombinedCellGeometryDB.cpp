@@ -1813,12 +1813,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -1842,12 +1842,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_Data;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_Data(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_Data(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_Data(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_Data(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_Data(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -1924,12 +1924,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x14035f430
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -2023,12 +2023,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -2053,12 +2053,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_ModelDB;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_ModelDB(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_ModelDB(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_ModelDB(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_ModelDB(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_ModelDB(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -2135,12 +2135,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x14035f7c0
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -2657,13 +2657,15 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
 // addr: 0x1403602b0
 // src: reasoned; arena add of a key and a counted task pointer, inferred from the access pattern
 
-class LoadTask1403602b0
+namespace BGSCombinedCellGeometryDB {
+class LoadTask
 {
 public:
-    virtual ~LoadTask1403602b0();
+    virtual ~LoadTask();
     char unk08[0x30 - 0x08];
     volatile long iRefCount;   // 30
 };
+}
 
 class KeyInfo1403602b0
 {
@@ -2676,7 +2678,7 @@ public:
 class TaskPtr1403602b0
 {
 public:
-    TaskPtr1403602b0(LoadTask1403602b0* p) : m_pObject(p)
+    TaskPtr1403602b0(BGSCombinedCellGeometryDB::LoadTask* p) : m_pObject(p)
     {
         if (m_pObject)
             _InterlockedIncrement(&m_pObject->iRefCount);
@@ -2694,7 +2696,7 @@ public:
                 delete m_pObject;
         }
     }
-    LoadTask1403602b0* m_pObject;
+    BGSCombinedCellGeometryDB::LoadTask* m_pObject;
 };
 
 struct Tuple1403602b0
@@ -2706,13 +2708,13 @@ struct Tuple1403602b0
 
 struct Arena1403602b0
 {
-    unsigned int BSTObjectArena_Add_CDXInfoKey(KeyInfo1403602b0 k, LoadTask1403602b0* t);
+    unsigned int BSTObjectArena_Add_CDXInfoKey(KeyInfo1403602b0 k, BGSCombinedCellGeometryDB::LoadTask* t);
     void* BSTObjectArena_Reserve_CDXInfoKey();
     char unk00[0x38];
     unsigned int count;   // 38
 };
 
-unsigned int Arena1403602b0::BSTObjectArena_Add_CDXInfoKey(KeyInfo1403602b0 k, LoadTask1403602b0* t)
+unsigned int Arena1403602b0::BSTObjectArena_Add_CDXInfoKey(KeyInfo1403602b0 k, BGSCombinedCellGeometryDB::LoadTask* t)
 {
     void* p;
     (p = BSTObjectArena_Reserve_CDXInfoKey()) ? new (p) Tuple1403602b0(k, t) : 0;
@@ -4527,7 +4529,11 @@ template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<Lambda>(N
 // @f4 0x140362150  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_BGSCombinedCellGeometryDB {
 // src: reasoned name
-struct Owner;
+namespace BGSCombinedCellGeometryDB {
+struct CDX {
+struct Pager;
+};
+}
 
 // A 0x1000-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -4535,7 +4541,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BGSCombinedCellGeometryDB::CDX::Pager* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -4546,15 +4552,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BGSCombinedCellGeometryDB::CDX::Pager* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BGSCombinedCellGeometryDB::CDX::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BGSCombinedCellGeometryDB::CDX::Pager* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -10375,7 +10381,9 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
 // @f4 0x1403682e0  bsresource/BSResourceEntryDB.h:1664
 namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_CachedGetAt {
 struct Geometry;
-struct GeometryTask;
+namespace BSResource {
+struct ID;
+}
 struct GeometryHandle
 {
     Geometry* geometry;
@@ -10390,11 +10398,11 @@ struct GeometryWorker
     GeometryQueue queue;
 };
 
-Geometry* BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB(GeometryQueue* queue, GeometryTask* task);
-Geometry* BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB(GeometryQueue* queue, GeometryTask* task);
+Geometry* BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB(GeometryQueue* queue, BSResource::ID* task);
+Geometry* BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB(GeometryQueue* queue, BSResource::ID* task);
 void BSResource_RHandleType_operator_assign_Data(GeometryHandle* handle, Geometry* geometry);
 
-bool BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_CachedGetAt(GeometryWorker* worker, GeometryTask* arNameID, GeometryHandle* arResult, bool abAllowFoundIfBusy)
+bool BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_CachedGetAt(GeometryWorker* worker, BSResource::ID* arNameID, GeometryHandle* arResult, bool abAllowFoundIfBusy)
 {
     GeometryQueue* queue = &worker->queue;
     Geometry* geometry = abAllowFoundIfBusy ? BSResource_REntryCache_AcquireIfAvailOrBusy_BGSCombinedCellGeometryDB(queue, arNameID) : BSResource_REntryCache_AcquireIfAvail_BGSCombinedCellGeometryDB(queue, arNameID);
@@ -15074,7 +15082,9 @@ namespace ns_BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB {
 struct Object;
 struct Local20;
 struct Local8;
-struct Arg1;
+namespace BGSCombinedCellGeometryDB {
+struct CDXInfoKey;
+}
 struct Type4_8;
 
 struct Object
@@ -15095,11 +15105,13 @@ struct Local8
 	unsigned __int64 u0;
 };
 
-struct Arg1
+namespace BGSCombinedCellGeometryDB {
+struct CDXInfoKey
 {
 	unsigned __int64 HighBits;
 	unsigned __int64 u8;
 };
+}
 
 struct Type4_8
 {
@@ -15115,7 +15127,7 @@ struct Type4_8
 unsigned char BSBTreeFile_MemoryPager_AllocatePage(unsigned __int64, void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 
-void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, Arg1* arKey, unsigned __int64 auiRight)
+void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, BGSCombinedCellGeometryDB::CDXInfoKey* arKey, unsigned __int64 auiRight)
 {
 	Local8 kLocal8;
 	Local20 uinewPage;
@@ -15324,10 +15336,12 @@ struct FileId
     }
 };
 
-struct OutId : public FileId
+namespace BSResource {
+struct ID : public FileId
 {
     unsigned int uiDir;   // 08
 };
+}
 
 struct Key
 {
@@ -15348,14 +15362,14 @@ extern "C" bool BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(void* tr
 extern "C" unsigned int BGSCombinedCellGeometryDB_CDXInfoKey_TypeToExt(unsigned int type);
 extern "C" void BSResource_FileID_ctor_uint(FileId* self, unsigned int file, unsigned int ext);
 
-bool BGSCombinedCellGeometryDB_CDX_PsgBatchIter_Next(Iter* self, OutId* aOutID)
+bool BGSCombinedCellGeometryDB_CDX_PsgBatchIter_Next(Iter* self, BSResource::ID* aOutID)
 {
     Key& key = self->WorkingKey;
     bool bResult = false;
     if (BSBTreeFile_BPTree_CursorNext_BGSCombinedCellGeometryDB(self->pTr, self->pCursor, &key) && key.HighBits == self->StartKey.HighBits) {
         unsigned int uiExt = BGSCombinedCellGeometryDB_CDXInfoKey_TypeToExt((unsigned int)key.HighBits & 0x7F);
         unsigned int uiDir = (unsigned int)(key.LowBits >> 32);
-        OutId tmp;
+        BSResource::ID tmp;
         BSResource_FileID_ctor_uint(&tmp, (unsigned int)key.LowBits, uiExt);
         tmp.uiDir = uiDir;
         bResult = true;
@@ -16608,13 +16622,15 @@ void* BSTSingletonSDMOpStaticBuffer_BGSCombinedCellGeometryDB_Unpacker_QBuffer()
 // @f4 0x14036d2d0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:366
 namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch {
 // Reasoned: whether two 64-bit keys match apart from their low 7 bits.
-struct BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch_Key
+namespace BGSCombinedCellGeometryDB {
+struct CDXInfoKey
 {
     uint64_t value;
-    bool BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch(const BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch_Key* other) const;
+    bool BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch(const CDXInfoKey* other) const;
 };
+}
 
-bool BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch_Key::BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch(const BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch_Key* aRhs) const
+bool BGSCombinedCellGeometryDB::CDXInfoKey::BGSCombinedCellGeometryDB_CDXInfoKey_QCellMatch(const BGSCombinedCellGeometryDB::CDXInfoKey* aRhs) const
 {
     return ((aRhs->value ^ value) & ~(uint64_t)0x7F) == 0;
 }
@@ -16712,20 +16728,20 @@ bool NiAVObject::BSTObjectArena_QEmpty_CDXInfoKey()
 
 // @f4 0x14036d340  shared/tesforms/world/TESObjectCELL.h:1503
 namespace ns_TESObjectCELL_QExtra {
-struct UnkObject {
+struct TESObjectCELL {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
+    uint64_t GrassCreateLock;
+    uint64_t GrassTaskLock;
     uint64_t unk40;
     void* unk48;
 };
 
-void* TESObjectCELL_QExtra(UnkObject* self) {
+void* TESObjectCELL_QExtra(TESObjectCELL* self) {
     return self->unk48;
 }
 }   // namespace ns_TESObjectCELL_QExtra

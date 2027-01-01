@@ -2041,9 +2041,9 @@ void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManage
 
 // @f4 0x140804140  shared/animation/AnimationSystemUtils.cpp:891
 namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call {
-class TrackedElement;
+class BShkbAnimationGraph;
 
-bool BShkbAnimationGraph_GetCurrentSpeedContourData(TrackedElement* element, void* first, void* second);  // the test run on the element
+bool BShkbAnimationGraph_GetCurrentSpeedContourData(BShkbAnimationGraph* element, void* first, void* second);  // the test run on the element
 
 // src: reasoned name. The test's arguments and where its answer goes.
 struct KindTestArguments {
@@ -2054,7 +2054,7 @@ struct KindTestArguments {
 
 // src: reasoned name (one instance of a visitor template). Runs the test on the element with the stored
 // arguments, stores the answer and stops (returns 0).
-uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, TrackedElement* arhkbAnimationGraph)
+uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, BShkbAnimationGraph* arhkbAnimationGraph)
 {
     *arguments->bvalidContour = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->arIdentifier, arguments->arContourName);
     return BSContainer::Stop;

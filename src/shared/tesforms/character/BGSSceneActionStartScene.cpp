@@ -249,7 +249,7 @@ void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* apPar
 }   // namespace ns_BGSSceneActionStartScene_LoadGame
 
 // @f4 0x1402c8df0  shared/tesforms/character/BGSSceneActionStartScene.cpp:234
-struct ByteBufferWriter_1402c8df0 {
+struct BGSSaveFormBuffer {
     void* vtable;
     char* data;
     uint32_t size;
@@ -269,11 +269,11 @@ struct Source_1402c8df0 {
     uint8_t bEndSceneSayGreeting;
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm(ByteBufferWriter_1402c8df0* buffer, void* value, int flags);
-void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter_1402c8df0* buffer, uint32_t newSize);
-void BGSSceneAction_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* buffer);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, void* value, int flags);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newSize);
+void BGSSceneAction_SaveGame(Source_1402c8df0* source, BGSSaveFormBuffer* buffer);
 
-void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* apSaveGameBuffer)
+void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, source->pScene, 0);
 
@@ -306,7 +306,7 @@ void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
 
 // @f4 0x1402c8eb0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -317,7 +317,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

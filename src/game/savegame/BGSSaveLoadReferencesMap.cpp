@@ -31,11 +31,11 @@ void BGSCellNumericIDArrayMap_dtor(void* param) {
 
 // @f4 0x140cfc910  game/savegame/BGSSaveLoadReferencesMap.cpp:29
 namespace ns_BGSCellNumericIDArrayMap_Clear {
-struct OwnedObject;
+struct BGSCellNumericIDArrayMap;
 
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
-void MemoryManager_Deallocate(uint64_t*, OwnedObject*, int);
+void MemoryManager_Deallocate(uint64_t*, BGSCellNumericIDArrayMap*, int);
 void MemoryManager_UpdateInitState(uint64_t*, int*);
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -66,7 +66,7 @@ struct SlotOwner
     SlotEntry* entries;
 };
 
-void BGSCellNumericIDArrayMap_Clear(OwnedObject* object)
+void BGSCellNumericIDArrayMap_Clear(BGSCellNumericIDArrayMap* object)
 {
     SlotOwner* owner = (SlotOwner*)object;
     SlotEntry* entry = owner->entries;
@@ -91,7 +91,7 @@ void BGSCellNumericIDArrayMap_Clear(OwnedObject* object)
                     {
                         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)array, 0);
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (BGSCellNumericIDArrayMap*)array, 0);
                 }
                 entry->unk10 = 0;
             }

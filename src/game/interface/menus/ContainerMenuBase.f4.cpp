@@ -2982,7 +2982,7 @@ ContainerMenuBase::FXQuantityMenu::FXQuantityMenu(const BSGFxDisplayObject& arFl
 namespace ns_ContainerMenuBase_lambda_45b371ad_operator_call {
 // src: PC_PDB_2019 0x140b0ca50
 
-struct TESForm0600;
+struct TESBoundObject;
 struct BGSInventoryItemStack0600;
 
 struct TBO_InstanceData {
@@ -2991,7 +2991,7 @@ struct TBO_InstanceData {
 };
 
 struct BGSInventoryItem {
-    TESForm0600* pObject;
+    TESBoundObject* pObject;
 };
 
 extern "C" float TESWeightForm_GetFormWeight(const void* form, const void* data);
@@ -3000,7 +3000,7 @@ extern "C" const void* BGSInventoryItem_GetStackAt(const void* self, uint32_t in
 extern "C" void BGSObjectInstance_ctor_TESForm(void* obj, const void* form, const void* data);
 
 struct BGSObjectInstance {
-    BGSObjectInstance(const TESForm0600* form, const TBO_InstanceData* data) {
+    BGSObjectInstance(const TESBoundObject* form, const TBO_InstanceData* data) {
         BGSObjectInstance_ctor_TESForm(this, form, data);
     }
     ~BGSObjectInstance() {
@@ -3008,7 +3008,7 @@ struct BGSObjectInstance {
         if (released && _InterlockedDecrement(reinterpret_cast<long*>(&released->uiRefCount)) == 0)
             delete released;
     }
-    TESForm0600* pObject;
+    TESBoundObject* pObject;
     TBO_InstanceData* spInstanceData;
 };
 
@@ -3074,7 +3074,7 @@ struct Actor {
     virtual void UnequipArmorFromSlot() = 0;      virtual void RemoveAllObjectsWorn() = 0;
     virtual void PostRemoveWornObject() = 0;      virtual void Set3DUpdateFlag() = 0;
     virtual void ClearAll3DUpdateFlags() = 0;
-    virtual float AdjustItemWeight(const TESForm0600* form, const BGSInventoryItemStack0600* stack,
+    virtual float AdjustItemWeight(const TESBoundObject* form, const BGSInventoryItemStack0600* stack,
                          float weight, void* extra) = 0;
 };
 
@@ -3085,7 +3085,7 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
 {
     int32_t result = 0;
     {
-        TESForm0600* form = apItem1->pObject;
+        TESBoundObject* form = apItem1->pObject;
         TBO_InstanceData* data1 = BGSInventoryItem_GetInstanceData(apItem1, auiStackID1);
         BGSObjectInstance itemInstance1(form, data1);
 
@@ -3102,14 +3102,14 @@ int32_t ContainerMenuBase_lambda_45b371ad_operator_call(void* context, BGSInvent
         if (apItem1->pObject && BGSInventoryItem_GetStackAt(apItem1, auiStackID1))
             {
                 Actor* h = pPlayer;
-                TESForm0600* f1 = apItem1->pObject;
+                TESBoundObject* f1 = apItem1->pObject;
                 fweight1 = h->AdjustItemWeight(f1, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem1, auiStackID1)), fweight1, 0);
             }
 
         if (apItem1->pObject && BGSInventoryItem_GetStackAt(apItem1, auiStackID2))
             {
                 Actor* h = pPlayer;
-                TESForm0600* f2 = apItem2->pObject;
+                TESBoundObject* f2 = apItem2->pObject;
                 fweight2 = h->AdjustItemWeight(f2, static_cast<const BGSInventoryItemStack0600*>(BGSInventoryItem_GetStackAt(apItem2, auiStackID2)), fweight2, 0);
             }
 

@@ -9737,12 +9737,14 @@ int BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_Add_Workshop_2(layout:
 
 // @f4 0x14023f090  shared/misc/Workshop.cpp:2273
 namespace ns_PowerUtils_PowerGrid_AddEdge_uint {
-struct LinkTable;
+namespace PowerUtils {
+struct PowerGrid;
+}
 
-void PowerUtils_PowerGrid_AddEdgeToNode(LinkTable* table, uint32_t first, uint32_t second, uint32_t flags);
+void PowerUtils_PowerGrid_AddEdgeToNode(PowerUtils::PowerGrid* table, uint32_t first, uint32_t second, uint32_t flags);
 
 // Applies the link operation in both directions between two distinct entries.
-void PowerUtils_PowerGrid_AddEdge_uint(LinkTable* table, uint32_t aNode0, uint32_t aNode1, uint32_t aConnection)
+void PowerUtils_PowerGrid_AddEdge_uint(PowerUtils::PowerGrid* table, uint32_t aNode0, uint32_t aNode1, uint32_t aConnection)
 {
     if (aNode0 != aNode1)
     {
@@ -13437,7 +13439,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnectio
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_PowerUtils_GridConnection
 
 // @f4 0x1402439c0  bshavok/bhkCollisionFilter.h:289
-struct Counter
+struct bhkCollisionFilter
 {
     unsigned __int64 field00, field08, field10;
     unsigned int field18;
@@ -13445,7 +13447,7 @@ struct Counter
 };
 
 // src: reasoned - advances a sixteen-bit identifier, replacing wrapped zero with ten.
-unsigned __int64 AdvanceIdentifier(Counter* counter)
+unsigned __int64 AdvanceIdentifier(bhkCollisionFilter* counter)
 {
     unsigned int next = static_cast<unsigned int>((counter->uiNextGroup + 1u) & 0xffffULL);
     if (next == 0)

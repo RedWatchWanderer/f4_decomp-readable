@@ -322,7 +322,9 @@ void BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Swap(BSTArray_Hackin
 
 // @f4 0x140bd3710  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap {
-struct Arg;
+namespace HackingGame {
+struct WordMapping;
+}
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -330,10 +332,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(HackingGame::WordMapping* a, HackingGame::WordMapping* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_HackingGame_WordMapping_16_Swap(HackingGame::WordMapping* apItem1, HackingGame::WordMapping* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);

@@ -1427,13 +1427,17 @@ struct CachedErrorMessage {
     void* message;
 };
 
-struct ScriptErrorSink;
-typedef void (*ReportErrorFn)(ScriptErrorSink* sink, CachedErrorMessage* error,
+namespace BSScript {
+struct IVirtualMachine;
+}
+typedef void (*ReportErrorFn)(BSScript::IVirtualMachine* sink, CachedErrorMessage* error,
                                        uint32_t severity, uint32_t stackId);
 
-struct ScriptErrorSink {
+namespace BSScript {
+struct IVirtualMachine {
     void** vtable;
 };
+}
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
@@ -1442,7 +1446,7 @@ void BSFixedString_ctor(void** str);
 void BSFixedString_dtor(void** str);
 
 // src: reasoned name (wraps a plain-text message in a cached script error and reports it through virtual slot 60)
-void ReportScriptErrorText(ScriptErrorSink* sink, const char* aFunctorOrString, uint32_t aStackID,
+void ReportScriptErrorText(BSScript::IVirtualMachine* sink, const char* aFunctorOrString, uint32_t aStackID,
                                     uint32_t aSeverity)
 {
     CachedErrorMessage error;

@@ -101,13 +101,15 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonExplicit_TESPageCache_QinstancePtr_pInstanceS;
 
-struct Cls {
+struct BSFile {
+struct PageCache {
     volatile long uiRefCount;
 };
+};
 
-extern "C" void TESPageCache_dtor(Cls** self)
+extern "C" void TESPageCache_dtor(BSFile::PageCache** self)
 {
-    Cls* obj = *self;
+    BSFile::PageCache* obj = *self;
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             BSFile_PageCache_dtor(obj);

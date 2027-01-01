@@ -96,11 +96,11 @@ void BGSPropertySheet_CopyComponent_TESForm(Obj* a, Obj* apCopyFC)
 }
 
 // @f4 0x140054e20  shared/formcomponents/BGSPropertySheet.cpp:87
-struct Arg { char pad[0x2b0]; uint16_t m_currentform_sFormVersion; };
+struct TESFile { char pad[0x2b0]; uint16_t m_currentform_sFormVersion; };
 extern "C" void BGSTypedFormValuePair_Load(void*);
 extern "C" void BGSTypedFormValuePair_ChangeIntToFloat(void*);
 
-void BGSPropertySheet_Load(void* self, Arg* arg)
+void BGSPropertySheet_Load(void* self, TESFile* arg)
 {
     if (!self || !arg)
         return;

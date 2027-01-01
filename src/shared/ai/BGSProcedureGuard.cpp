@@ -1170,13 +1170,13 @@ void BGSProcedureGuardExecState::BGSProcedureGuardExecState_RecycleChildren()
 
 // @f4 0x1406e2850  shared/ai/BGSProcedureGuard.cpp:634
 namespace ns_BGSProcedureGuardExecState_CleanUp {
-struct BGSProcedureGuardExecState_CleanUp_Process;
-void AIProcess_SetHostileGuard(BGSProcedureGuardExecState_CleanUp_Process* process, void* argument);
+struct AIProcess;
+void AIProcess_SetHostileGuard(AIProcess* process, void* argument);
 
 struct BGSProcedureGuardExecState_CleanUp_Actor
 {
     uint8_t                 unk000[0x300];
-    BGSProcedureGuardExecState_CleanUp_Process* pCurrentProcess; // 0x300
+    AIProcess* pCurrentProcess; // 0x300
 };
 
 // Reasoned: a visitor: runs AIProcess_SetHostileGuard on the actor's process (the visitor itself is not used).
@@ -1187,7 +1187,7 @@ struct BGSProcedureGuardExecState
 
 void BGSProcedureGuardExecState::BGSProcedureGuardExecState_CleanUp(BGSProcedureGuardExecState_CleanUp_Actor* const* arContext)
 {
-    if (BGSProcedureGuardExecState_CleanUp_Process* pproc = (*arContext)->pCurrentProcess)
+    if (AIProcess* pproc = (*arContext)->pCurrentProcess)
         AIProcess_SetHostileGuard(pproc, NULL);
 }
 }   // namespace ns_BGSProcedureGuardExecState_CleanUp

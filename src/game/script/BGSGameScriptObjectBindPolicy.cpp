@@ -89,7 +89,7 @@ bool BGSGameScriptObjectBindPolicy_lambda_3763db3e_operator_call(void*** self, v
 
 // @f4 0x14131be80  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -100,7 +100,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptObjectBindPolicy_lambda_fe69b2fa_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1062,7 +1062,9 @@ void GameScript_ObjectBindPolicy_ResolveProperties_BoundScript(ObjectBindPolicy*
 namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript {
 struct ScriptRequest;
 struct ScriptContext;
-struct ArgumentList;
+namespace BSScript {
+struct MergedBoundScript;
+}
 struct ArgumentTable
 {
     uint32_t entryLimit;
@@ -1097,7 +1099,7 @@ struct ObjectBindPolicy;
 struct ScriptCallOperations
 {
     void (*reserved[14])();
-    void (*prepare)(ObjectBindPolicy*, ScriptRequest*, const ArgumentList*, bool, PreparedArguments*, uint32_t*);
+    void (*prepare)(ObjectBindPolicy*, ScriptRequest*, const BSScript::MergedBoundScript*, bool, PreparedArguments*, uint32_t*);
 };
 
 struct ObjectBindPolicy
@@ -1107,15 +1109,15 @@ struct ObjectBindPolicy
     IVMObjectBindInterface* pBindInterface;
 
     void GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript(ScriptRequest* request, ScriptContext* context,
-                       const ArgumentList* arguments, bool deferred);
+                       const BSScript::MergedBoundScript* arguments, bool deferred);
 };
 
-uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const ArgumentList* arguments);
+uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const BSScript::MergedBoundScript* arguments);
 void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ArgumentTable* table, uint32_t capacity);
 void BSTScatterTableBase_dtor_Variable(ArgumentTable* table);
 
 void ObjectBindPolicy::GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript(ScriptRequest* auiCObjTarget, ScriptContext* akObject,
-                              const ArgumentList* akBoundScript, bool abPostSaveConstOnly)
+                              const BSScript::MergedBoundScript* akBoundScript, bool abPostSaveConstOnly)
 {
     PreparedArguments kproperties;
     BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(&kproperties.table, BSScript_MergedBoundScript_GetMaxPropertyCount(akBoundScript));
@@ -1219,21 +1221,23 @@ public:
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
-struct LoadContext;
+namespace BSScript {
+struct IHandleReaderWriter;
+}
 
-void BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* reader, LoadContext* context, uint16_t version, uint64_t* handle);
+void BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* reader, BSScript::IHandleReaderWriter* context, uint16_t version, uint64_t* handle);
 
 // Loads saved objects into the script machine.
 struct ObjectBindPolicy {
-    void GameScript_ObjectBindPolicy_ReadAliases(LoadContext* context, uint16_t version, BSStorage* reader);
-    void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(uint64_t handle, LoadContext* context, BSStorage* reader);
+    void GameScript_ObjectBindPolicy_ReadAliases(BSScript::IHandleReaderWriter* context, uint16_t version, BSStorage* reader);
+    void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(uint64_t handle, BSScript::IHandleReaderWriter* context, BSStorage* reader);
 
     uint64_t unk00;
     IVirtualMachine* pVM;
 };
 
 // Reads a count, then that many handles, loading the object behind each one.
-void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(LoadContext* arkHandleReaderWriter, uint16_t ausHandleVersion, BSStorage* arkStorage)
+void ObjectBindPolicy::GameScript_ObjectBindPolicy_ReadAliases(BSScript::IHandleReaderWriter* arkHandleReaderWriter, uint16_t ausHandleVersion, BSStorage* arkStorage)
 {
     uint16_t count = arkStorage->ReadCount();
     uint64_t halias = pVM->GetObjectHandlePolicy()->EmptyHandle();
@@ -1262,7 +1266,7 @@ void GameScript_ObjectBindPolicy_ReadFragment(char* akStorage, char* arsObjName,
 }
 
 // @f4 0x14131f190  game/script/BGSGameScriptObjectBindPolicy.cpp:1585
-struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source
+struct GameScript_ObjectBindPolicy_QueuedObject
 {
     uint64_t kCreatedObject;
     uint64_t kBoundInfo_pkChildScript;
@@ -1283,16 +1287,16 @@ struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Targ
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void ResolveProperties(uint64_t, GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source*, uint64_t*, bool);
+    virtual void ResolveProperties(uint64_t, GameScript_ObjectBindPolicy_QueuedObject*, uint64_t*, bool);
 };
 
-struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Object
+struct GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor
 {
     uint64_t kHandle;
     GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Target* rObjBindPolicy;
 };
 
-int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Object* object, GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call_Source* arQueuedObj)
+int GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor_operator_call(GameScript_ObjectBindPolicy_ResolveQueuedObjectFunctor* object, GameScript_ObjectBindPolicy_QueuedObject* arQueuedObj)
 {
     if (arQueuedObj->kCreatedObject != 0)
     {
@@ -7032,18 +7036,20 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
-struct Payload;
+namespace BSScript {
+struct Object;
+}
 
 struct Entry
 {
-    Payload* payload;   // 0x00
+    BSScript::Object* payload;   // 0x00
     char sub[0x10];               // 0x08
 };
 
 void GameScript_ObjectBindPolicy_QueuedObject_dtor(void* single) throw();
 void BSScript_MergedBoundScript_dtor(void* sub) throw();
-int BSScript_Object_DecRef(Payload* p) throw();
-void BSScript_Object_dtor(Payload* p) throw();
+int BSScript_Object_DecRef(BSScript::Object* p) throw();
+void BSScript_Object_dtor(BSScript::Object* p) throw();
 
 inline void Free(void* memory)
 {
@@ -7079,7 +7085,7 @@ void BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject::BSTSmallShare
         {
             Entry* e = &entries[uiindex];
             BSScript_MergedBoundScript_dtor(e->sub);
-            Payload* p = e->payload;
+            BSScript::Object* p = e->payload;
             if (p && !BSScript_Object_DecRef(p))
             {
                 BSScript_Object_dtor(p);
@@ -7097,12 +7103,14 @@ void BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject::BSTSmallShare
 // @f4 0x141324eb0  game/script/BGSGameScriptObjectBindPolicy.cpp:576
 
 // One stack of an inventory item.
-struct InventoryStack {
+struct BGSInventoryItem {
+struct Stack {
     const void* const* vtable;
     uint32_t uiRefCount;
     uint32_t unk0C;
-    InventoryStack* spNextStack;
+    Stack* spNextStack;
     ExtraDataList* spExtra;      // +0x18
+};
 };
 
 // Matches inventory stacks by their unique id.  src: RTTI (GameScript::UniqueIDCompareFunctor)
@@ -7110,11 +7118,11 @@ struct UniqueIDCompareFunctor {
     const void* const* vtable;
     uint16_t usTargetID;         // +0x08
 
-    bool CompareData(const InventoryStack& stack) const;
+    bool CompareData(const BGSInventoryItem::Stack& stack) const;
 };
 
 // True when the stack's extra data carries this functor's unique id.
-bool UniqueIDCompareFunctor::CompareData(const InventoryStack& stack) const
+bool UniqueIDCompareFunctor::CompareData(const BGSInventoryItem::Stack& stack) const
 {
     uint16_t stackID = 0;
     uint32_t baseID = 0;

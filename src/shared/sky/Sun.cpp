@@ -102,13 +102,13 @@ struct Color32 {
     uint32_t value;
 };
 
-struct Float3 {
+struct NiColor {
     float r;
     float g;
     float b;
 };
 
-void Sun_CalcDirectionalAmbient(Float3* arOutColor, const Float3* arBaseColor, const Color32* arScaleSetting)
+void Sun_CalcDirectionalAmbient(NiColor* arOutColor, const NiColor* arBaseColor, const Color32* arScaleSetting)
 {
     uint32_t packed = arScaleSetting->value;
     const float inv255 = 0.0078125f;
@@ -652,21 +652,21 @@ bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& aHandle)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiDirectionalLight {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiDirectionalLight* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, NiDirectionalLight* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiDirectionalLight* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

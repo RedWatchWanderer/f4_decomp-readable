@@ -2382,7 +2382,7 @@ float Data::QChargeTime()
 // @f4 0x14007e8c0  shared/magic/SpellItem.h:277
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x1c.
-struct FloatValueAt1c {
+struct SpellItem_Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -2391,7 +2391,7 @@ struct FloatValueAt1c {
 };
 
 // Returns the float at offset 0x1c.
-float SpellItem_Data_QRange(FloatValueAt1c* self)
+float SpellItem_Data_QRange(SpellItem_Data* self)
 {
     return self->fRange;
 }

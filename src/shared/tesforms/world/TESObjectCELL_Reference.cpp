@@ -282,16 +282,18 @@ void TESObjectCELL_PerformQueuedChildAttaches()
 // @f4 0x1403e11b0  shared/tesforms/world/TESObjectCELL_Reference.cpp:1918
 namespace ns_TESObjectCELL_DispatchQueuedChildAttachesToJobs {
 struct DispatchQueue;
-struct DispatchRequest;
+namespace BSJobs {
+struct JobList;
+}
 struct DispatchHandler;
 
 extern __declspec(thread) int32_t etMemContextS;
 extern DispatchQueue* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
 extern DispatchHandler TESObjectCELL_PerformCellNodeAttachHelper;
 
-void QueuedCellAttachManager_DispatchToJobs(DispatchQueue* queue, const DispatchHandler* handler, const DispatchRequest* request);
+void QueuedCellAttachManager_DispatchToJobs(DispatchQueue* queue, const DispatchHandler* handler, const BSJobs::JobList* request);
 
-void TESObjectCELL_DispatchQueuedChildAttachesToJobs(const DispatchRequest* arJobList)
+void TESObjectCELL_DispatchQueuedChildAttachesToJobs(const BSJobs::JobList* arJobList)
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -5802,21 +5804,21 @@ OwnedRef** NiPointer_BSMultiBound_operator_assign_TESObjectCELL_Reference(OwnedR
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSMultiBoundNode {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSMultiBoundNode* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSMultiBoundNode_operator_assign_TESObjectCELL_Reference(RefCell42a* self, BSMultiBoundNode* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSMultiBoundNode* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

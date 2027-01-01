@@ -511,13 +511,13 @@ int HavokFileStreambufReader_tell(const HavokFileStreambufReader* self) {
 
 // @f4 0x140633950  shared/havok/HavokStream.cpp:762
 namespace ns_HavokFileStreambufReader_isOk {
-struct ObjectState {
+struct HavokFileStreambufReader {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pFile;
 };
 
-uint8_t* HavokFileStreambufReader_isOk(const ObjectState* object, uint8_t* output)
+uint8_t* HavokFileStreambufReader_isOk(const HavokFileStreambufReader* object, uint8_t* output)
 {
     if (object->pFile != 0) {
         *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];
@@ -738,13 +738,13 @@ int32_t HavokFileStreambufWriter_tell(Writer* self)
 
 // @f4 0x140633b50  shared/havok/HavokStream.cpp:835
 namespace ns_HavokFileStreambufWriter_isOk {
-struct ObjectState {
+struct HavokFileStreambufWriter {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pFile;
 };
 
-uint8_t* HavokFileStreambufWriter_isOk(const ObjectState* object, uint8_t* output)
+uint8_t* HavokFileStreambufWriter_isOk(const HavokFileStreambufWriter* object, uint8_t* output)
 {
     if (object->pFile != 0) {
         *output = (uint8_t)((const uint8_t*)object->pFile)[0x4c];

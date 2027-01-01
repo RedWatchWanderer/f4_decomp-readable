@@ -6184,9 +6184,9 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-struct ValueKey;
+struct ActorValueInfo;
 struct ValueTable;
-float* ActorValueStorage_GetModifiers(ValueTable* table, ValueKey* key);
+float* ActorValueStorage_GetModifiers(ValueTable* table, ActorValueInfo* key);
 
 struct ValueExtra {
     uint8_t unk00[0x18];
@@ -6202,14 +6202,14 @@ struct ExtraDataList {
 };
 
 struct TESObjectREFR {
-    float TESObjectREFR_GetModifier(int32_t index, ValueKey* key);
+    float TESObjectREFR_GetModifier(int32_t index, ActorValueInfo* key);
 
     uint8_t unk00[0xa8];
     ExtraDataList* extraList;
 };
 
 // Reads value index of the key's table in extra data 0xC2.
-float TESObjectREFR::TESObjectREFR_GetModifier(int32_t aeModifier, ValueKey* arInfo) {
+float TESObjectREFR::TESObjectREFR_GetModifier(int32_t aeModifier, ActorValueInfo* arInfo) {
     ExtraDataList* extras = extraList;
     ValueExtra* extra;
     {

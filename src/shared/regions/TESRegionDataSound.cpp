@@ -40,23 +40,25 @@ TESRegionSound_ctor_BGSSoundDescriptorForm_Obj* TESRegionSound_ctor_BGSSoundDesc
 }
 
 // @f4 0x14028f6f0  shared/regions/TESRegionDataSound.cpp:43
-struct FlagRecord
+struct TESRegionSound
 {
     uintptr_t pSound;
     uint32_t uiFlags;
 };
 
-uint32_t TESRegionSound_QWeatherFlags(const FlagRecord* record)
+uint32_t TESRegionSound_QWeatherFlags(const TESRegionSound* record)
 {
     return record->uiFlags & 0xF;
 }
 
 // @f4 0x14028f700  shared/regions/TESRegionDataSound.cpp:430
-struct ByteStream {
+namespace BSStreamer {
+struct ScrapStreamer {
     uint64_t BufferA;
     uint64_t unk08;
     const uint8_t* pLoc;
 };
+}
 
 struct Quad {
     uint8_t b0, b1, b2, b3;
@@ -68,7 +70,7 @@ struct Record {
     Quad fChance;
 };
 
-static inline void ReadQuad(Quad* dst, ByteStream* stream)
+static inline void ReadQuad(Quad* dst, BSStreamer::ScrapStreamer* stream)
 {
     dst->b0 = *stream->pLoc++;
     dst->b1 = *stream->pLoc++;
@@ -76,7 +78,7 @@ static inline void ReadQuad(Quad* dst, ByteStream* stream)
     dst->b3 = *stream->pLoc++;
 }
 
-void TESRegionSound_LoadFrom(Record* out, ByteStream* stream)
+void TESRegionSound_LoadFrom(Record* out, BSStreamer::ScrapStreamer* stream)
 {
     union {
         uint32_t value;

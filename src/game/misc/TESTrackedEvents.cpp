@@ -4551,7 +4551,9 @@ int MineDisarmedToMiscStatHandler_ProcessEvent()
 // @f4 0x140d69170  game/misc/TESTrackedEvents.cpp:772
 namespace ns_MysteriousStrangerToMiscStatHandler_ProcessEvent {
 struct MiscStat;
-struct MysteriousStrangerEvent;
+namespace MysteriousStrangerVisits {
+struct Event;
+}
 struct MysteriousStrangerEventSource;
 struct MysteriousStrangerToMiscStatHandler;
 
@@ -4564,7 +4566,7 @@ enum EventResult
 };
 
 EventResult MysteriousStrangerToMiscStatHandler_ProcessEvent(MysteriousStrangerToMiscStatHandler* handler,
-                         const MysteriousStrangerEvent& event,
+                         const MysteriousStrangerVisits::Event& event,
                          MysteriousStrangerEventSource* source)
 {
     MiscStatManager_Increment(&TESTrackedEvents_strMysteriousStrangerVisits, 1);

@@ -461,23 +461,23 @@ void BSFaceGenManager::UnloadPresetsTextures() {
 
 // @f4 0x140678fa0  shared/facegen/BSFaceGenManager.cpp:471
 namespace ns_BSFaceGenManager_ApplyHairMorph {
-struct Obj;
-struct Handler;
+struct BSTriShape;
+struct BSFaceGenMorphDataHair;
 
-Handler* BSFaceGenUtils_GetFaceGenMorphDataHair(Obj* obj);
-void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, Obj* obj);
-void BSFaceGenMorphDataHair_ApplyMorph(Handler* h, Obj* obj, float t);
+BSFaceGenMorphDataHair* BSFaceGenUtils_GetFaceGenMorphDataHair(BSTriShape* obj);
+void BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(void* self, BSTriShape* obj);
+void BSFaceGenMorphDataHair_ApplyMorph(BSFaceGenMorphDataHair* h, BSTriShape* obj, float t);
 
 struct BSFaceGenManager
 {
-    void BSFaceGenManager_ApplyHairMorph(Obj* obj, float t);
+    void BSFaceGenManager_ApplyHairMorph(BSTriShape* obj, float t);
 };
 
-void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(Obj* apGeom, float afModifierValue)
+void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(BSTriShape* apGeom, float afModifierValue)
 {
     if (apGeom && afModifierValue >= 0.0f)
     {
-        Handler* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
+        BSFaceGenMorphDataHair* pmorphHair = BSFaceGenUtils_GetFaceGenMorphDataHair(apGeom);
         if (pmorphHair)
         {
             BSFaceGenManager_RefreshMeshFromBaseMorphExtraData(this, apGeom);

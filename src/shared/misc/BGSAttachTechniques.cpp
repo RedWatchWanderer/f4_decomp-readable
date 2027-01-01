@@ -1514,12 +1514,14 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_588fdbb5(TraversalNode* apAVObjec
 
 // @f4 0x1401732d0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor {
-struct TraversalVisitor;
+struct BGSParticleArrayAttach {
+struct AttachNodeVisitor;
+};
 
-int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BGSParticleArrayAttach_AttachNodeVisitor_operator_call(BGSParticleArrayAttach::AttachNodeVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObject, BGSParticleArrayAttach::AttachNodeVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -1543,12 +1545,14 @@ int BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor(TraversalNode* apAVObj
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_AttachNodeVisitor
 
 // @f4 0x1401733a0  bsmain/bsnodevisitation.h:394
-struct TraversalVisitor;
+struct BGSParticleArrayAttach {
+struct EmitterVisitor;
+};
 
-int BGSParticleArrayAttach_EmitterVisitor_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int BGSParticleArrayAttach_EmitterVisitor_operator_call(BGSParticleArrayAttach::EmitterVisitor* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, BGSParticleArrayAttach::EmitterVisitor* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -3719,7 +3723,7 @@ void BGSParticleArrayAttach_ClearEmitterPolicy_Process(void* first, BSPSysArrayE
 
 // @f4 0x1401757b0  shared/misc/BGSAttachTechniques.cpp:514
 namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_Process {
-struct ParticleEmitter;
+struct BSPSysArrayEmitter;
 
 template <class T>
 struct EmitterArray : public BSTArrayHeapAllocator
@@ -3741,10 +3745,10 @@ struct EmitterArray : public BSTArrayHeapAllocator
 struct CollectEmitterPolicy
 {
     void* vtable;                                       // 0x00
-    EmitterArray<ParticleEmitter*> EmittersA;  // 0x08
+    EmitterArray<BSPSysArrayEmitter*> EmittersA;  // 0x08
 };
 
-void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy* policy, ParticleEmitter* apEmitter)
+void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy* policy, BSPSysArrayEmitter* apEmitter)
 {
     policy->EmittersA.push_back(apEmitter);
 }

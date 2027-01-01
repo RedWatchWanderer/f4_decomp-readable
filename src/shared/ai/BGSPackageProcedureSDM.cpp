@@ -10401,12 +10401,12 @@ struct VirtualObject {
   virtual void Unknown08();
 };
 
-struct Holder {
+struct BGSProcedureTreeOneChildExecState {
   void *unk00;
   VirtualObject *object;
 };
 
-void BGSProcedureTreeOneChildExecState_CleanUp(Holder *holder) {
+void BGSProcedureTreeOneChildExecState_CleanUp(BGSProcedureTreeOneChildExecState *holder) {
   VirtualObject *object = holder->object;
   if (object) {
     object->Unknown08();

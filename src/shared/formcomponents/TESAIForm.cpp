@@ -871,14 +871,14 @@ void TESAIForm::HasPackage()
 }   // namespace ns_TESAIForm_HasPackage
 
 // @f4 0x14014cf40  shared/formcomponents/TESAIForm.cpp:445
-class EntryList;
+class PackageList;
 
-extern void PackageList_AddPackage(EntryList* entries, void* item);
+extern void PackageList_AddPackage(PackageList* entries, void* item);
 
 void TESAIForm_AddPackage(void* record, void* apPack)
 {
     char* data = static_cast<char*>(record);
-    EntryList* entries = reinterpret_cast<EntryList*>(data + 0x18);
+    PackageList* entries = reinterpret_cast<PackageList*>(data + 0x18);
     PackageList_AddPackage(entries, apPack);
 }
 
@@ -957,10 +957,10 @@ public:
     virtual void Unk00C();    virtual void Run();
 };
 
-struct TESAIForm_AddFormChange_Inner;
+struct TESAIForm;
 
 // Reasoned: runs the record a part belongs to (both may be NULL).
-void TESAIForm_AddFormChange(TESAIForm_AddFormChange_Inner* part)
+void TESAIForm_AddFormChange(TESAIForm* part)
 {
     if (part)
     {

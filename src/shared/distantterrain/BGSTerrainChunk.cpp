@@ -2352,12 +2352,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -2381,12 +2381,12 @@ extern uint32_t BSResource_REntryCache_deadbeef_BGSTerrainChunk;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_BGSTerrainChunk(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_BGSTerrainChunk(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BGSTerrainChunk(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_BGSTerrainChunk(void* self, const BSResource::LocalID& arID, void* sentinel);
+extern BSResource::Entry** BSResource_REntryCache_Search_BGSTerrainChunk(void* self, const BSResource::ID& arID, void* sentinel);
 extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
 extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -2463,12 +2463,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x1407ba780
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -4796,21 +4796,21 @@ void BSResource_EntryDBTraits_CArgs_dtor_BGSBtrDB(Object* obj)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSLightingShaderProperty {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSLightingShaderProperty* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSLightingShaderProperty_operator_assign(RefCell42a* self, BSLightingShaderProperty* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSLightingShaderProperty* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -6045,13 +6045,13 @@ void* forward_to_member(void* a0, void* apNameText, void* arResult, unsigned cha
 // @f4 0x1407bdf90  bsresource/BSResourceEntryDB.h:914
 namespace ns_BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk {
 struct Entry;
-struct EntryKey;
+struct BSResource_ID;
 
 void BSResource_REntryCache_NoOpFunctor_BGSTerrainChunk(Entry* entry);
 
 // The per-thread context a lookup holds while it may create an entry.
 struct ThreadContext {
-    bool BSResource_SDirectory2_Exists(const EntryKey* key);
+    bool BSResource_SDirectory2_Exists(const BSResource_ID* key);
     void BSResource_SDirectory2_HandlePolicy_ReleaseReader();
 };
 
@@ -6070,9 +6070,9 @@ struct CreateEntryFunctor {
 
 // The keyed entry table.
 struct EntryTable {
-    Entry* BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB(const EntryKey* key, void (*created)(Entry*));
-    Entry* BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(const EntryKey* key);
-    Entry* BSResource_REntryCache_Acquire_lambda_2694c30d(const EntryKey* key, const CreateEntryFunctor& create);
+    Entry* BSResource_REntryCache_Acquire_BGSTerrainChunk_BGSBtrDB(const BSResource_ID* key, void (*created)(Entry*));
+    Entry* BSResource_REntryCache_AcquireIfExist_BGSTerrainChunk(const BSResource_ID* key);
+    Entry* BSResource_REntryCache_Acquire_lambda_2694c30d(const BSResource_ID* key, const CreateEntryFunctor& create);
 };
 
 // A counted reference to an entry.
@@ -6084,14 +6084,14 @@ struct BSResource_RHandleType {
 
 struct EntryManager {
     uint32_t BSResource_EntryDBBase_DemandEntry_BGSBtrDB(const char* name, Entry* entry, BSResource_RHandleType& result, void* context, bool create);
-    uint32_t BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* name, const EntryKey* key, BSResource_RHandleType& result, bool create, void* context);
+    uint32_t BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* name, const BSResource_ID* key, BSResource_RHandleType& result, bool create, void* context);
 
     uint8_t unk00[0x80];
     EntryTable table;
 };
 
 // Looks up (or creates) the entry for a key and hands it to the request.
-uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* apNameText, const EntryKey* arNameID, BSResource_RHandleType& arResult, bool abCreateIfNotExist, void* arUserArgs)
+uint32_t EntryManager::BSResource_EntryDBBase_Demand_BGSBtrDB_ID_BGSTerrainChunk(const char* apNameText, const BSResource_ID* arNameID, BSResource_RHandleType& arResult, bool abCreateIfNotExist, void* arUserArgs)
 {
     Entry* entry;
     if (abCreateIfNotExist) {

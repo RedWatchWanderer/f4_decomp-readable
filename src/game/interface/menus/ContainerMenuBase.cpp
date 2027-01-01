@@ -935,7 +935,7 @@ int ContainerMenuBase_lambda_6f7e1503_operator_call(Target** slot)
 }   // namespace ns_ContainerMenuBase_lambda_6f7e1503_operator_call
 
 // @f4 0x140b0c680  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -946,7 +946,7 @@ struct Owner6 {
 };
 
 // ContainerMenuBase_lambda_de12c324_operator_call: notify the optional object, then report success.
-int ContainerMenuBase_lambda_de12c324_operator_call(void* self, Owner6* apAlias)
+int ContainerMenuBase_lambda_de12c324_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -1088,11 +1088,11 @@ namespace ns_ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl {
 // by descending value: 1 when the right side's value is greater, -1 when the left side's is,
 // and 0 when they are equal.
 
-struct ValueSource;
+struct BGSInventoryItem;
 
-int BGSInventoryItem_GetInventoryValue_uint(ValueSource* a_source, unsigned int a_key, int a_unk);
+int BGSInventoryItem_GetInventoryValue_uint(BGSInventoryItem* a_source, unsigned int a_key, int a_unk);
 
-int ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl(ValueSource* apItem1, unsigned int auiStackID1, ValueSource* apItem2, unsigned int auiStackID2)
+int ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl(BGSInventoryItem* apItem1, unsigned int auiStackID1, BGSInventoryItem* apItem2, unsigned int auiStackID2)
 {
     int lhs = BGSInventoryItem_GetInventoryValue_uint(apItem1, auiStackID1, 0);
     int rhs = BGSInventoryItem_GetInventoryValue_uint(apItem2, auiStackID2, 0);
@@ -1216,7 +1216,7 @@ public:
 	BSTArray<ComponentCount, BSTArrayHeapAllocator>* componentData;
 };
 
-struct InventoryItem {
+struct BGSInventoryItem {
 	TESForm* pObject;
 	Stack* spStackData;
 };
@@ -1224,11 +1224,11 @@ struct InventoryItem {
 struct ContainerItemLambda {
 	bool* hasJunk;
 
-	BSContainer::ForEachResult operator()(const InventoryItem& arItem);
+	BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
 };
 
 // src: PC_PDB_2019 0x140b0cdb0
-BSContainer::ForEachResult ContainerItemLambda::operator()(const InventoryItem& arItem)
+BSContainer::ForEachResult ContainerItemLambda::operator()(const BGSInventoryItem& arItem)
 {
 	bool* flag = hasJunk;
 	Stack* entry = arItem.spStackData;

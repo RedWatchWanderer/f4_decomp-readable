@@ -490,7 +490,7 @@ struct OwnerState
     bool bPackageDone;
 };
 
-struct StateFlags
+struct BGSProcessContext
 {
     OwnerState* rParams;
     char reserved08[8];
@@ -500,7 +500,7 @@ struct StateFlags
 };
 
 // src: reasoned name (sets both flags; marks the owner dirty when notification is on)
-void StateFlags_SetBoth(StateFlags* state)
+void StateFlags_SetBoth(BGSProcessContext* state)
 {
     state->bNodeDone = true;
     state->bNodeSucceeded = true;

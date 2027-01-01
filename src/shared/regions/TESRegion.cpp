@@ -1876,12 +1876,12 @@ TESRegionDataList* TESRegion::GetRegionDataList() {
 }   // namespace ns_TESRegion_GetRegionDataList
 
 // @f4 0x14028c1d0  shared/fileio/TESDataHandler.h:666
-struct Obj {
+struct TESDataHandler {
     char m_pad_0x0[0x1018];
     void* pRegionDataManager;
 };
 
-void* TESDataHandler_GetRegionDataManager(Obj* self) { return self->pRegionDataManager; }
+void* TESDataHandler_GetRegionDataManager(TESDataHandler* self) { return self->pRegionDataManager; }
 
 // @f4 0x14028c1e0  shared/regions/TESRegion.h:79
 namespace ns_TESRegion_GetRegionPointLists {

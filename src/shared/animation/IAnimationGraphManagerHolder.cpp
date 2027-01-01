@@ -1823,7 +1823,7 @@ void IAnimationGraphManagerLoadingTask::SetDefaultTargets()
 }   // namespace ns_IAnimationGraphManagerLoadingTask_SetDefaultTargets
 
 // @f4 0x14081ead0  shared/animation/IAnimationGraphManagerHolder.cpp:834
-struct LockedObject
+struct IAnimationGraphManagerLoadingTask
 {
     uint8_t unk000[0x310];
     uint32_t uiState;
@@ -1831,9 +1831,9 @@ struct LockedObject
 
 extern void* BSTSingletonSDMBase_pinstanceS_ModelLoader;
 
-void BackgroundProcessThread_AddTask(void* manager, LockedObject* object);
+void BackgroundProcessThread_AddTask(void* manager, IAnimationGraphManagerLoadingTask* object);
 
-void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(LockedObject* object)
+void IAnimationGraphManagerLoadingTask_DoOnCollectionFinished(IAnimationGraphManagerLoadingTask* object)
 {
     if (object->uiState == 0 &&
         _InterlockedCompareExchange((long*)&object->uiState, 1, 0) == 0)

@@ -3448,14 +3448,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CanDisplayNextHUDObjective;
 class BSTEventSource_CanDisplayNextHUDObjective;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CanDisplayNextHUDObjective* source) = 0;
+    virtual int ProcessEvent(const CanDisplayNextHUDObjective* event, BSTEventSource_CanDisplayNextHUDObjective* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3468,12 +3468,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CanDisplayNextHUDObjective_Notify(const UnknownEvent* event);
+    void BSTEventSource_CanDisplayNextHUDObjective_Notify(const CanDisplayNextHUDObjective* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CanDisplayNextHUDObjective::BSTEventSource_CanDisplayNextHUDObjective_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CanDisplayNextHUDObjective::BSTEventSource_CanDisplayNextHUDObjective_Notify(const CanDisplayNextHUDObjective* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3590,14 +3590,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ObjectivesInWayOfXP;
 class BSTEventSource_ObjectivesInWayOfXP;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ObjectivesInWayOfXP* source) = 0;
+    virtual int ProcessEvent(const ObjectivesInWayOfXP* event, BSTEventSource_ObjectivesInWayOfXP* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3610,12 +3610,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ObjectivesInWayOfXP_Notify(const UnknownEvent* event);
+    void BSTEventSource_ObjectivesInWayOfXP_Notify(const ObjectivesInWayOfXP* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ObjectivesInWayOfXP::BSTEventSource_ObjectivesInWayOfXP_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ObjectivesInWayOfXP::BSTEventSource_ObjectivesInWayOfXP_Notify(const ObjectivesInWayOfXP* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

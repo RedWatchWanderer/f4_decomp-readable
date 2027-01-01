@@ -430,14 +430,14 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
 }   // namespace ns_BGSSceneActionPackage_CleanUpActionActor
 
 // @f4 0x14059c1d0  shared/tesforms/character/BGSSceneActionPackage.cpp:305
-struct LoadContext;
-struct SaveStream;
+struct BGSScene;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t count) throw();
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* destination, uint32_t size, uint32_t count) throw();
 
 // src: RTTI
 struct BGSSceneActionPackage {
-    void LoadGame(LoadContext* context, SaveStream* stream) throw();
+    void LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
     uint64_t unk00;
     uint64_t unk08;
@@ -450,10 +450,10 @@ struct BGSSceneActionPackage {
     uint32_t PackagesA_iSize;
 };
 
-void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, LoadContext* context, SaveStream* stream) throw();
+void BGSSceneAction_LoadGame(BGSSceneActionPackage* package, BGSScene* context, BGSLoadFormBuffer* stream) throw();
 
 // Reads the selected index, keeps it inside the list, then lets the base loader continue.
-void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) throw()
+void BGSSceneActionPackage::LoadGame(BGSScene* context, BGSLoadFormBuffer* stream) throw()
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, &iCurrentPackIndex, 4, 4);
     if (iCurrentPackIndex >= PackagesA_iSize) {
@@ -463,10 +463,10 @@ void BGSSceneActionPackage::LoadGame(LoadContext* context, SaveStream* stream) t
 }
 
 // @f4 0x14059c240  shared/tesforms/character/BGSSceneActionPackage.cpp:321
-struct SceneWriteBuffer;
-void BGSSaveGameBuffer_ExpandBuffer(SceneWriteBuffer* buffer, uint32_t capacity);
+struct BGSSaveFormBuffer;
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity);
 
-struct SceneWriteBuffer
+struct BGSSaveFormBuffer
 {
     void* allocator;
     uint8_t* data;
@@ -489,9 +489,9 @@ struct SceneActionPackage
     uint32_t iCurrentPackIndex;
 };
 
-void BGSSceneAction_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer);
+void BGSSceneAction_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer);
 
-void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, SceneWriteBuffer* buffer)
+void BGSSceneActionPackage_SaveGame(const SceneActionPackage* action, BGSSaveFormBuffer* buffer)
 {
     buffer->WritePackageId(action->iCurrentPackIndex);
     BGSSceneAction_SaveGame(action, buffer);
@@ -759,7 +759,7 @@ int BGSSceneActionPackage_lambda_d2792d0b_operator_call(Target** slot)
 
 // @f4 0x14059c5c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -770,7 +770,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionPackage_lambda_8ed7416c_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

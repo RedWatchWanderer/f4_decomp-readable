@@ -1099,7 +1099,7 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuff
 
 // @f4 0x1406e8ea0  shared/ai/BGSProcedureLockUnlock.cpp:429
 namespace ns_BGSProcedureLockUnlockExecState_InitLoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct IAIWorldLocation {
     virtual void Unknown00();
@@ -1128,7 +1128,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -1136,11 +1136,11 @@ struct BGSProcedureLockUnlockExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;
 
-    void BGSProcedureLockUnlockExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureLockUnlockExecState_InitLoadGame(BGSLoadFormBuffer* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void BGSProcedureLockUnlockExecState::BGSProcedureLockUnlockExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pLocation)
         pLocation->InitLoadGame(apLoadGameBuffer);

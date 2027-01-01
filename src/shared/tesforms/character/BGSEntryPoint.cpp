@@ -518,13 +518,13 @@ struct EntryPointInfo
 extern EntryPointInfo BGSEntryPoint_EntryPoints[];  // the perk entry point table
 
 // A short list of up to five forms (cleared by ConditionCheckParams_ClearExtraForms, added to without duplicates by ConditionCheckParams_AddExtraForm).
-struct EntryPointFormList;
+struct ConditionCheckParams;
 
-void ConditionCheckParams_ClearExtraForms(EntryPointFormList* list);                  // clears the list
-void ConditionCheckParams_AddExtraForm(EntryPointFormList* list, TESForm* form);   // adds a form unless already there
+void ConditionCheckParams_ClearExtraForms(ConditionCheckParams* list);                  // clears the list
+void ConditionCheckParams_AddExtraForm(ConditionCheckParams* list, TESForm* form);   // adds a form unless already there
 
 // reasoned name: gathers the form arguments of an entry point's condition tabs
-void CollectEntryPointArgumentForms(int aeEntryPoint, EntryPointFormList* arParams, TESForm** const* apFilterForms)
+void CollectEntryPointArgumentForms(int aeEntryPoint, ConditionCheckParams* arParams, TESForm** const* apFilterForms)
 {
     ConditionCheckParams_ClearExtraForms(arParams);
     for (uint32_t i = 0; i < BGSEntryPoint_EntryPoints[aeEntryPoint].numTabs; ++i)

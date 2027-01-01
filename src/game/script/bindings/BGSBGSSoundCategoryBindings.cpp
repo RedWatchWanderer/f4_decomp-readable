@@ -32,11 +32,11 @@ struct EventSource {
     uint64_t unk00;
 };
 
-struct SourceOwner : SourceOwnerBase, EventSource {
+struct BGSSoundCategory : SourceOwnerBase, EventSource {
 };
 
 // Opens a scope on owner's event source and fires it with no arguments.
-void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, SourceOwner* owner) {
+void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, BGSSoundCategory* owner) {
     BSSoundCategoryHandle catHandle;
     BSSoundCategoryHandle_ctor(&catHandle, owner);
     BSSoundCategoryHandle_Pause(&catHandle, 0, 0);
@@ -156,7 +156,7 @@ struct Target {
     void* vtbl;
 };
 
-struct Holder {
+struct BGSSoundCategory {
     char pad00[0x30];
     Target target;
 };
@@ -171,7 +171,7 @@ struct TargetHandle {
 
 // Wraps the holder's target in a handle (none for a null holder) and passes the value to it.
 // src: reasoned (FUN_ placeholder until the owning class is known)
-void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, Holder* holder, float arg1)
+void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, BGSSoundCategory* holder, float arg1)
 {
     TargetHandle handle;
     handle.BSSoundCategoryHandle_ctor(holder ? &holder->target : 0);

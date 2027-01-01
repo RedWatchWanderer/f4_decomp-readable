@@ -383,7 +383,6 @@ public:
 };
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10)
-class LockpickingInputHandler;
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10); fields from this function
 struct LockpickingInputHandlerView {
@@ -401,7 +400,7 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 // src: RTTI (slot 4 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // Rotates the lock by the cubed thumbstick value (scaled by speed and frame time) for the rotate control, or turns the
 // pick for the pick control, and marks the event handled.
-void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* apEvent)
+void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingMenu* handler, ThumbstickEvent* apEvent)
 {
     if (!reinterpret_cast<LockpickingInputHandlerView*>(handler)->unk1A2 &&
         *reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotatePick) {
@@ -1586,14 +1585,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocksPicked {
+class Event;
+}
 class BSTEventSource_LocksPicked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocksPicked_Event* source) = 0;
+    virtual int ProcessEvent(const LocksPicked::Event* event, BSTEventSource_LocksPicked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1606,12 +1607,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocksPicked_Event_Notify(const LocksPicked::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const LocksPicked::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

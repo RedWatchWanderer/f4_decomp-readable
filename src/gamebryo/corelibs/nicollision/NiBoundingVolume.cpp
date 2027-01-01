@@ -150,7 +150,7 @@ bool NiBoundingVolume::TestIntersect(float fTime, const NiBoundingVolume& kBV0, 
 }   // namespace ns_NiBoundingVolume_TestIntersect
 
 // @f4 0x141bf3690  gamebryo/corelibs/nicollision/NiBoundingVolume.cpp:62
-struct Operand
+struct NiBoundingVolume
 {
     virtual void unk00();
     virtual void unk08();
@@ -158,11 +158,11 @@ struct Operand
     virtual int unk18();
 };
 
-typedef void (*Handler)(float value, Operand* first, void* mid, Operand* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5);
+typedef void (*Handler)(float value, NiBoundingVolume* first, void* mid, NiBoundingVolume* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5);
 
 extern Handler* NiBoundingVolume_ms_pfnFindFuncTable;
 
-void NiBoundingVolume_FindIntersect(float value, Operand* first, void* mid, Operand* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5)
+void NiBoundingVolume_FindIntersect(float value, NiBoundingVolume* first, void* mid, NiBoundingVolume* second, void* data1, void* data2, void* data3, uint8_t flags, void* data4, void* data5)
 {
     intptr_t firstRow = (intptr_t)first->unk18() * 6;
     Handler pFunc = NiBoundingVolume_ms_pfnFindFuncTable[firstRow + second->unk18()];

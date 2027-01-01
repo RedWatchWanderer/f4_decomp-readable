@@ -355,17 +355,17 @@ void BaseExtraList_SetLastExtra(ExtraDataList* apList, BSExtraData* apExtra)
 
 // @f4 0x140080040  shared/extradata/ExtraDataList.cpp:325
 namespace ns_BaseExtraList_ClearLastExtraAll {
-struct CachedForm;
+struct BaseExtraList;
 extern int32_t BaseExtraList_iDirty;
 extern __declspec(thread) int32_t BaseExtraList_iThreadDirty;
-extern __declspec(thread) CachedForm* BaseExtraList_pLastExtraList;
+extern __declspec(thread) BaseExtraList* BaseExtraList_pLastExtraList;
 extern __declspec(thread) unsigned char BaseExtraList_ppLastExtraData[0x6b0];
 
-void BaseExtraList_ClearLastExtraAll(CachedForm* apList)
+void BaseExtraList_ClearLastExtraAll(BaseExtraList* apList)
 {
     ++BaseExtraList_iDirty;
     ++BaseExtraList_iThreadDirty;
-    CachedForm*& cachedForm = BaseExtraList_pLastExtraList;
+    BaseExtraList*& cachedForm = BaseExtraList_pLastExtraList;
     if (apList == cachedForm)
     {
         memset(BaseExtraList_ppLastExtraData, 0, sizeof(BaseExtraList_ppLastExtraData));
@@ -3372,14 +3372,14 @@ struct Child
 	void* value;
 };
 
-struct Owner;
+struct ExtraDataList;
 
-Child* ExtraDataList_GetExtraData(Owner* self, uint8_t kind) throw();
+Child* ExtraDataList_GetExtraData(ExtraDataList* self, uint8_t kind) throw();
 Child* ExtraLockList_ctor(void* memory, void* value) throw();
-void ExtraDataList_AddExtra(Owner* self, Child* child) throw();
-void ExtraDataList_RemoveExtra_uchar(Owner* self, uint8_t kind) throw();
+void ExtraDataList_AddExtra(ExtraDataList* self, Child* child) throw();
+void ExtraDataList_RemoveExtra_uchar(ExtraDataList* self, uint8_t kind) throw();
 
-void ExtraDataList_SetLockList(Owner* self, TESForm* apList)
+void ExtraDataList_SetLockList(ExtraDataList* self, TESForm* apList)
 {
 	MemoryScope scope(0x5e);
 
@@ -6720,13 +6720,13 @@ void ExtraDataList::SetAshPileRef(BSPointerHandle<TESObjectREFR> ahRef) throw() 
 // @f4 0x14008dc80  shared/extradata/ExtraDataList.cpp:9294
 namespace ns_ExtraDataList_GetLinkedRef {
 struct Ref;
-struct Obj;
+struct BSExtraData;
 
 extern void* LinkedRefFinder_vftable;
 
-Obj* ExtraDataList_GetExtraData(Ref* self, uint8_t type);
-void ExtraAliasInstanceArray_ForEachAlias(Obj* obj, void* finder);
-Ref* ExtraLinkedRef_GetLinkedRef(Obj* obj, Ref* key, uint8_t flag);
+BSExtraData* ExtraDataList_GetExtraData(Ref* self, uint8_t type);
+void ExtraAliasInstanceArray_ForEachAlias(BSExtraData* obj, void* finder);
+Ref* ExtraLinkedRef_GetLinkedRef(BSExtraData* obj, Ref* key, uint8_t flag);
 
 struct LinkedRefFinder
 {
@@ -6738,7 +6738,7 @@ struct LinkedRefFinder
 Ref* ExtraDataList_GetLinkedRef(Ref* self, Ref* apKeyword, bool abWarn)
 {
     Ref* result = nullptr;
-    Obj* a = ExtraDataList_GetExtraData(self, EXTRA_ALIAS_INSTANCE_ARRAY);
+    BSExtraData* a = ExtraDataList_GetExtraData(self, EXTRA_ALIAS_INSTANCE_ARRAY);
     if (a)
     {
         LinkedRefFinder finder;
@@ -6752,7 +6752,7 @@ Ref* ExtraDataList_GetLinkedRef(Ref* self, Ref* apKeyword, bool abWarn)
             return result;
         }
     }
-    Obj* b = ExtraDataList_GetExtraData(self, EXTRA_LINKED_REF);
+    BSExtraData* b = ExtraDataList_GetExtraData(self, EXTRA_LINKED_REF);
     if (b)
     {
         return ExtraLinkedRef_GetLinkedRef(b, apKeyword, abWarn);
@@ -13073,7 +13073,7 @@ struct ExtraReferenceHandle
 };
 
 struct ExtraReferenceList;
-struct ReferenceSearch;
+struct BGSKeyword;
 
 void* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 
@@ -13098,9 +13098,9 @@ struct BSPointerHandleSmartPointer
 extern const ReferenceHandle BSUntypedPointerHandle_21_5_hNull;
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ReferenceHandle* handle, TESObjectREFR** reference);
-bool ExtraAliasInstanceArray_HasKeyWord(ExtraReferenceList* list, const ReferenceSearch* search);
+bool ExtraAliasInstanceArray_HasKeyWord(ExtraReferenceList* list, const BGSKeyword* search);
 
-bool ExtraDataList_HasKeyWordOnAlias(ExtraDataList* list, const ReferenceSearch* apKeyword)
+bool ExtraDataList_HasKeyWordOnAlias(ExtraDataList* list, const BGSKeyword* apKeyword)
 {
     const ExtraReferenceHandle* extra = static_cast<const ExtraReferenceHandle*>(ExtraDataList_GetExtraData(list, EXTRA_REFERENCE_HANDLE));
     const ReferenceHandle& selected = extra

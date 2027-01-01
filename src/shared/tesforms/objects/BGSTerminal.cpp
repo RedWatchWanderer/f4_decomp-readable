@@ -235,13 +235,15 @@ void BGSTerminal_MenuItem_dtor(MenuItem* apThis)
 }   // namespace ns_BGSTerminal_MenuItem_dtor
 
 // @f4 0x1403070c0  shared/tesforms/objects/BGSTerminal.cpp:675
-struct FlagsHolder
+struct BGSTerminal {
+struct MenuItem
 {
     uint8_t unk00[0x22];
     uint8_t flags;
 };
+};
 
-int BGSTerminal_MenuItem_GetResultType(const FlagsHolder* holder)
+int BGSTerminal_MenuItem_GetResultType(const BGSTerminal::MenuItem* holder)
 {
     uint8_t flags = holder->flags;
     if (flags & 4)
@@ -825,7 +827,7 @@ public:
     BSHandleRefObject handleRef;
 };
 
-class ProcessLists_AIProcess_GetOccupiedFurniture
+class AIProcess
 {
 public:
     ObjectRefHandle GetHandle_AIProcess_GetOccupiedFurniture();
@@ -883,7 +885,7 @@ class PlayerData_BGSTerminal_Activate
 {
 public:
     uint8_t pad00[0x300];
-    ProcessLists_AIProcess_GetOccupiedFurniture* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t pad308[0xbc0 - 0x308];
     uint32_t state;
 
@@ -948,7 +950,7 @@ bool BGSTerminal::Activate(TESObjectREFR* apItemActivated, Actor_BGSTerminal_Act
         {
             pPlayer->state = 0;
             SitWaitMenu_OnExitFurniture();
-            ProcessLists_AIProcess_GetOccupiedFurniture* lists = pPlayer->pCurrentProcess;
+            AIProcess* lists = pPlayer->pCurrentProcess;
             ObjectRefHandle handle(lists ? ObjectRefHandle(lists->GetHandle_AIProcess_GetOccupiedFurniture()) : ObjectRefHandle(BSUntypedPointerHandle_21_5_hNull));
             TESObjectREFR* spoccupiedFurniture = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, spoccupiedFurniture);
@@ -2537,14 +2539,14 @@ bool BGSTerminal_MenuItem_IsFlagSet_Object::BGSTerminal_MenuItem_IsFlagSet(uint3
 
 // @f4 0x140309900  shared/extradata/ExtraDataObjects.h:362
 // Object this getter reads; only the flags byte at 0x10 is known.
-struct UnkObj309900 {
+struct REFR_LOCK {
     uint64_t unk00;
     uint64_t pKey;
     char cFlags;
 };
 
 // Returns bit 0 of the flags byte.
-int REFR_LOCK_IsLocked(UnkObj309900* obj) {
+int REFR_LOCK_IsLocked(REFR_LOCK* obj) {
     return obj->cFlags & 1;
 }
 

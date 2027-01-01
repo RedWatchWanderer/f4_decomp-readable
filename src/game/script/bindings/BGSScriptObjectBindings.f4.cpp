@@ -149,13 +149,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -164,7 +164,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -172,7 +172,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -182,7 +182,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -205,7 +205,7 @@ bool GameScript_InventoryEventHandler_ValidInventoryFilter(Unknown* handler, Unk
 void GameScript_InventoryEventHandler_AddInventoryEventFilter(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* argument);
 void GameScript_LogFormError_TESForm(Unknown_Arg* argument, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
+void GameScript_mem_ScriptObject_AddInventoryEventFilter(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, Unknown_Arg* arg1)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -266,11 +266,13 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -279,7 +281,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
-    explicit Unknown_Ref(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(BSScript::Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -287,7 +289,7 @@ public:
     }
     ~Unknown_Ref()
     {
-        Unknown_Object* held = object;
+        BSScript::Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -297,7 +299,7 @@ public:
         }
     }
 
-    Unknown_Object* object;
+    BSScript::Object* object;
 };
 
 // Script type information, reference counted.  src: modding community (BSScript::ObjectTypeInfo)
@@ -417,7 +419,7 @@ public:
 
 int BSFixedString_QLength(const BSFixedString& name);
 
-ScriptObjectPtr GameScript_mem_ScriptObject_CastAs(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, const BSFixedString& arg1)
+ScriptObjectPtr GameScript_mem_ScriptObject_CastAs(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, const BSFixedString& arg1)
 {
     ScriptObjectPtr result;
     if (BSFixedString_QLength(arg1)) {
@@ -549,12 +551,12 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -563,7 +565,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -571,7 +573,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -581,7 +583,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 
@@ -611,10 +613,10 @@ public:
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_57(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, TESObjectREFR* arg1, const BSFixedString& arg2)
+bool GameScript_mem_ScriptObject_RegisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, TESObjectREFR* arg1, const BSFixedString& arg2)
 {
     bool retVal = false;
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
@@ -759,13 +761,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -774,7 +776,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -782,7 +784,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -792,7 +794,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -813,12 +815,12 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 bool GameScript_CustomEventHandler_CanReceiveCustomEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* argument);
 void GameScript_CustomEventHandler_RegisterForCustomEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* other, Unknown_Arg* argument, BSTSmartPointer_BSScript_Object* ref);
-void BSScript_Object_CastToString(Unknown_Object* object, char* buffer, uint32_t size, uint32_t flags);
+void BSScript_Object_CastToString(BSScript_Object* object, char* buffer, uint32_t size, uint32_t flags);
 const char* BSFixedString_QString(Unknown_Arg* argument);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_53(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
-void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Arg* arg2)
+void GameScript_mem_ScriptObject_RegisterForCustomEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, BSScript_Object* arg1, Unknown_Arg* arg2)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -1304,13 +1306,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1319,7 +1321,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -1327,7 +1329,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1337,7 +1339,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -1360,7 +1362,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 void GameScript_LOSEventHandler_RegisterForDirectGainLOSEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Handle* first, Unknown_Param* firstParam, Unknown_Handle* second, Unknown_Param* secondParam);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2, Unknown_Param* arg3, Unknown_Param* arg4)
+void GameScript_mem_ScriptObject_RegisterForDirectLOSGain(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2, Unknown_Param* arg3, Unknown_Param* arg4)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -1511,13 +1513,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1526,7 +1528,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -1534,7 +1536,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1544,7 +1546,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 class Unknown_TypeSource
@@ -1566,7 +1568,7 @@ extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 void BSScript_IVirtualMachine_PostErrorToLogger_char_55_uint(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 void GameScript_LOSEventHandler_RegisterForDirectLostLOSEvent(Unknown_Handler* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Info* first, Unknown_Extra* firstExtra, Unknown_Info* second, Unknown_Extra* secondExtra);
 
-void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2, Unknown_Extra* arg3, Unknown_Extra* arg4)
+void GameScript_mem_ScriptObject_RegisterForDirectLOSLost(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, TESObjectREFR* arg1, TESObjectREFR* arg2, Unknown_Extra* arg3, Unknown_Extra* arg4)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -1702,13 +1704,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1717,7 +1719,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -1725,7 +1727,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1735,7 +1737,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -1759,7 +1761,7 @@ void GameScript_DistanceEventHandler_RegisterForDistanceLessThanEvent(Unknown* h
 void GameScript_LogHandleError(Unknown_Type* type, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_72(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
+void GameScript_mem_ScriptObject_RegisterForDistanceLessThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, BSScript_Object* arg1, BSScript_Object* arg2, float arg3)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -1900,13 +1902,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+class BSScript_Object;
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript_Object* object);
+int BSScript_Object_DecRef(BSScript_Object* object);
+void BSScript_Object_dtor(BSScript_Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript_Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -1915,7 +1917,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript_Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -1923,7 +1925,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -1933,7 +1935,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript_Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -1958,7 +1960,7 @@ void GameScript_DistanceEventHandler_RegisterForDistanceGreaterThanEvent(Unknown
 void GameScript_LogHandleError(Unknown_Type* type, const char* text, IVirtualMachine* vm, uint32_t stackID, uint32_t severity);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_75(IVirtualMachine* vm, const char* text, uint32_t stackID, uint32_t severity);
 
-void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* arg1, Unknown_Object* arg2, float arg3)
+void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript_Object* apSelf, BSScript_Object* arg1, BSScript_Object* arg2, float arg3)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2377,13 +2379,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2392,7 +2396,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -2400,7 +2404,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2410,7 +2414,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -2431,7 +2435,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 void GameScript_MenuEventHandler_RegisterForLooksMenuEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref);
 
-void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForLooksMenuEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2570,13 +2574,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2585,7 +2591,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -2593,7 +2599,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2603,7 +2609,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -2628,7 +2634,7 @@ bool GameScript_MenuEventHandler_ValidMenuName(Unknown* handler, Unknown_Arg* me
 void GameScript_MenuEventHandler_RegisterForMenuOpenCloseEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* menuName);
 const char* BSFixedString_QString(Unknown_Arg* menuName);
 
-void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
+void GameScript_mem_ScriptObject_RegisterForMenuOpenCloseEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, Unknown_Arg* arg1)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2760,13 +2766,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2775,7 +2783,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -2783,7 +2791,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2793,7 +2801,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -2814,7 +2822,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
 void GameScript_SleepEventHandler_RegisterObjForEvents(Unknown* handler, BSTSmartPointer_BSScript_Object* ref);
 
-void GameScript_mem_ScriptObject_RegisterForPlayerSleep(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForPlayerSleep(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -2939,13 +2947,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -2954,7 +2964,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -2962,7 +2972,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -2972,7 +2982,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -2993,7 +3003,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void GameScript_TeleportEventHandler_RegisterObjForEvents(Unknown* handler, BSTSmartPointer_BSScript_Object* ref);
 
-void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForPlayerTeleport(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -3117,13 +3127,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3132,7 +3144,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -3140,7 +3152,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3150,7 +3162,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -3171,7 +3183,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 void GameScript_WaitEventHandler_RegisterObjForEvents(Unknown* handler, BSTSmartPointer_BSScript_Object* ref);
 
-void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf)
+void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -3537,13 +3549,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3552,7 +3566,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -3560,7 +3574,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3570,7 +3584,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -3591,7 +3605,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 bool GameScript_TrackedStatsEventHandler_RegisterObjForEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* argument, uint32_t flags);
 
-void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1, uint32_t arg2)
+void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, Unknown_Arg* arg1, uint32_t arg2)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->GetType();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -3615,11 +3629,13 @@ void GameScript_mem_ScriptObject_RegisterForTrackedStatsEvent(IVirtualMachine* a
 // @f4 0x1413d9340  game/script/bindings/BGSScriptObjectBindings.cpp:796
 namespace ns_GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3628,7 +3644,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -3636,7 +3652,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3646,7 +3662,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -3654,7 +3670,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_InventoryEventHandler;
 void GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_RemoveAllInventoryEventFilters(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_InventoryEventHandler_RemoveAllInventoryEventFilters(BSTSingletonSDMBase_pinstanceS_InventoryEventHandler, &ref);
@@ -3711,11 +3727,13 @@ struct Unknown_ValueArray
 class VirtualMachine;
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -3724,7 +3742,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -3732,7 +3750,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -3742,7 +3760,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown_Arg;
@@ -3752,7 +3770,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void BSScript_ArrayWrapper_GetArrayCopy(const Unknown_Value& value, Unknown_ValueArray* values, VirtualMachine* vm);
 void GameScript_CustomEventHandler_SendCustomEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* argument, Unknown_ValueArray* values);
 
-void GameScript_mem_ScriptObject_SendCustomEvent(VirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* object, Unknown_Arg* arg1, Unknown_Value arg2)
+void GameScript_mem_ScriptObject_SendCustomEvent(VirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* object, Unknown_Arg* arg1, Unknown_Value arg2)
 {
     Unknown_ValueArray keventArgs;
     BSScript_ArrayWrapper_GetArrayCopy(arg2, &keventArgs, apVM);
@@ -4046,13 +4064,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4061,7 +4081,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4069,7 +4089,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4079,7 +4099,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -4100,7 +4120,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_TimerEventHandler;
 void GameScript_TimerEventHandler_StartTimer(Unknown* timers, float interval, uint32_t timerID, BSTSmartPointer_BSScript_Object* ref);
 
-void GameScript_mem_ScriptObject_StartTimer(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, float arg1, uint32_t arg2)
+void GameScript_mem_ScriptObject_StartTimer(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, float arg1, uint32_t arg2)
 {
     Unknown_Type* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     if (BSScript_Object_GetHandle(apSelf) != expected) {
@@ -4116,11 +4136,13 @@ void GameScript_mem_ScriptObject_StartTimer(IVirtualMachine* apVM, uint32_t auiS
 // @f4 0x1413d9bd0  game/script/bindings/BGSScriptObjectBindings.cpp:922
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllCustomEvents {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4129,7 +4151,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4137,7 +4159,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4147,7 +4169,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -4155,7 +4177,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void GameScript_CustomEventHandler_UnregisterForAllCustomEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_CustomEventHandler_UnregisterForAllCustomEvents(BSTSingletonSDMBase_pinstanceS_CustomEventHandler, &ref);
@@ -4165,11 +4187,13 @@ void GameScript_mem_ScriptObject_UnregisterForAllCustomEvents(void* apVM, void* 
 // @f4 0x1413d9de0  game/script/bindings/BGSScriptObjectBindings.cpp:957
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4178,7 +4202,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4186,7 +4210,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4196,7 +4220,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -4204,7 +4228,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
 void GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_MenuEventHandler_UnregisterForAllMenuOpenCloseEvents(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &ref);
@@ -4225,28 +4249,30 @@ inline MemoryManager& GetMemoryManager() {
     return MemoryManager_Instance_cbuffer;
 }
 
-struct CountedObject;
-void BSScript_Object_IncRef(CountedObject* object);
-uint32_t BSScript_Object_DecRef(CountedObject* object);
-void BSScript_Object_dtor(CountedObject* object);
+namespace BSScript {
+struct Object;
+}
+void BSScript_Object_IncRef(BSScript::Object* object);
+uint32_t BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 // A counted pointer that destroys and frees its object on the last release.
 class BSTSmartPointer_BSScript_Object {
 public:
-    BSTSmartPointer_BSScript_Object(CountedObject* object) : pPtr(object) {
+    BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object) {
         if (object) {
             BSScript_Object_IncRef(object);
         }
     }
     ~BSTSmartPointer_BSScript_Object() {
-        CountedObject* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && BSScript_Object_DecRef(held) == 0) {
             BSScript_Object_dtor(held);
             GetMemoryManager().Deallocate(held, false);
         }
     }
 
-    CountedObject* pPtr;
+    BSScript::Object* pPtr;
 };
 
 struct ObjectQueue;
@@ -4254,7 +4280,7 @@ extern ObjectQueue* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(ObjectQueue* queue, BSTSmartPointer_BSScript_Object& object);
 
 // Hands object to the global queue, holding a reference for the duration.
-void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* apVM, void* auiStackID, CountedObject* object) {
+void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* apVM, void* auiStackID, BSScript::Object* object) {
     BSTSmartPointer_BSScript_Object pointer(object);
     GameScript_CombatEventHandler_UnregisterForAllRadiationDamageEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler, pointer);
 }
@@ -4263,11 +4289,13 @@ void GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents(void* apV
 // @f4 0x1413d9f90  game/script/bindings/BGSScriptObjectBindings.cpp:989
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4276,7 +4304,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4284,7 +4312,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4294,7 +4322,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -4302,7 +4330,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 void GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForAllTrackedStatsEvents(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_TrackedStatsEventHandler_UnregisterForAllStatEvents(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler, &ref);
@@ -4422,11 +4450,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4435,7 +4465,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4443,7 +4473,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4453,7 +4483,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 
@@ -4470,7 +4500,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_AnimCallbackMgr;
 void GameScript_AnimCallbackMgr_RemoveEvent(Unknown* handler, const AnimEvent& key, BSTSmartPointer_BSScript_Object& ref);
 
-void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, TESObjectREFR* form, const BSFixedString& arg2)
+void GameScript_mem_ScriptObject_UnregisterForAnimationEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, TESObjectREFR* form, const BSFixedString& arg2)
 {
     if (form) {
         BSTSmartPointer_BSScript_Object ref(apSelf);
@@ -4595,11 +4625,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4608,7 +4640,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4616,7 +4648,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4626,7 +4658,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown_Arg;
@@ -4634,7 +4666,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CustomEventHandler;
 void GameScript_CustomEventHandler_UnregisterForCustomEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* target, Unknown_Arg* argument, BSTSmartPointer_BSScript_Object* source);
 
-void GameScript_mem_ScriptObject_UnregisterForCustomEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* target, Unknown_Arg* arg2)
+void GameScript_mem_ScriptObject_UnregisterForCustomEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, BSScript::Object* target, Unknown_Arg* arg2)
 {
     if (target) {
         BSTSmartPointer_BSScript_Object sourceRef(apSelf);
@@ -4960,13 +4992,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4975,7 +5009,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -4983,7 +5017,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -4993,7 +5027,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class IObjectHandlePolicy
@@ -5013,7 +5047,7 @@ class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForMagicEffectApplyEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Type* type, Unknown_Type* baseType, Unknown_Arg* argument, bool flag);
 
-void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* typeObject, Unknown_Object* arg2, Unknown_Arg* arg3, bool arg4)
+void GameScript_mem_ScriptObject_UnregisterForMagicEffectApplyEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, BSScript::Object* typeObject, BSScript::Object* arg2, Unknown_Arg* arg3, bool arg4)
 {
     if (typeObject) {
         Unknown_Type* baseType;
@@ -5144,11 +5178,13 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5157,7 +5193,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -5165,7 +5201,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5175,7 +5211,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
@@ -5186,7 +5222,7 @@ bool GameScript_MenuEventHandler_ValidMenuName(Unknown* handler, Unknown_Arg* me
 void GameScript_MenuEventHandler_UnregisterForMenuOpenCloseEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Arg* menuName);
 const char* BSFixedString_QString(Unknown_Arg* menuName);
 
-void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Arg* arg1)
+void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, Unknown_Arg* arg1)
 {
     Unknown* handler = BSTSingletonSDMBase_pinstanceS_MenuEventHandler;
     if (GameScript_MenuEventHandler_ValidMenuName(handler, arg1)) {
@@ -5204,11 +5240,13 @@ void GameScript_mem_ScriptObject_UnregisterForMenuOpenCloseEvent(IVirtualMachine
 // @f4 0x1413dab40  game/script/bindings/BGSScriptObjectBindings.cpp:1143
 namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerSleep {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5217,7 +5255,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -5225,7 +5263,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5235,7 +5273,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -5243,7 +5281,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_SleepEventHandler;
 void GameScript_SleepEventHandler_UnregisterObjForEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_SleepEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler, &ref);
@@ -5253,11 +5291,13 @@ void GameScript_mem_ScriptObject_UnregisterForPlayerSleep(void* apVM, void* auiS
 // @f4 0x1413dabd0  game/script/bindings/BGSScriptObjectBindings.cpp:1154
 namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerTeleport {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5266,7 +5306,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -5274,7 +5314,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5284,7 +5324,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -5292,7 +5332,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void GameScript_TeleportEventHandler_UnregisterObjForEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_TeleportEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_TeleportEventHandler, &ref);
@@ -5302,11 +5342,13 @@ void GameScript_mem_ScriptObject_UnregisterForPlayerTeleport(void* apVM, void* a
 // @f4 0x1413dac60  game/script/bindings/BGSScriptObjectBindings.cpp:1165
 namespace ns_GameScript_mem_ScriptObject_UnregisterForPlayerWait {
 // A reference-counted object handed to the global owner; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5315,7 +5357,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -5323,7 +5365,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5333,7 +5375,7 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
@@ -5341,7 +5383,7 @@ extern Unknown* BSTSingletonSDMBase_pinstanceS_WaitEventHandler;
 void GameScript_WaitEventHandler_UnregisterObjForEvents(Unknown* owner, BSTSmartPointer_BSScript_Object* ref);
 
 // Passes a new reference to the object on to the global owner.
-void GameScript_mem_ScriptObject_UnregisterForPlayerWait(void* apVM, void* auiStackID, Unknown_Object* object)
+void GameScript_mem_ScriptObject_UnregisterForPlayerWait(void* apVM, void* auiStackID, BSScript::Object* object)
 {
     BSTSmartPointer_BSScript_Object ref(object);
     GameScript_WaitEventHandler_UnregisterObjForEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler, &ref);
@@ -5459,13 +5501,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5474,7 +5518,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
-    explicit BSTSmartPointer_BSScript_Object(Unknown_Object* object) : pPtr(object)
+    explicit BSTSmartPointer_BSScript_Object(BSScript::Object* object) : pPtr(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -5482,7 +5526,7 @@ public:
     }
     ~BSTSmartPointer_BSScript_Object()
     {
-        Unknown_Object* held = pPtr;
+        BSScript::Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5492,14 +5536,14 @@ public:
         }
     }
 
-    Unknown_Object* pPtr;
+    BSScript::Object* pPtr;
 };
 
 class Unknown;
 extern Unknown* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 void GameScript_CombatEventHandler_UnregisterForRadiationDamageEvent(Unknown* handler, BSTSmartPointer_BSScript_Object* ref, Unknown_Type* type);
 
-void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* source)
+void GameScript_mem_ScriptObject_UnregisterForRadiationDamageEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, BSScript::Object* source)
 {
     if (source) {
         BSTSmartPointer_BSScript_Object ref(apSelf);
@@ -5626,13 +5670,15 @@ public:
 };
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 class Unknown_Type;
 
-void BSScript_Object_IncRef(Unknown_Object* object);
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
-Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
+void BSScript_Object_IncRef(BSScript::Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+Unknown_Type* BSScript_Object_GetHandle(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5641,7 +5687,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
-    explicit Unknown_Ref(Unknown_Object* object) : object(object)
+    explicit Unknown_Ref(BSScript::Object* object) : object(object)
     {
         if (object) {
             BSScript_Object_IncRef(object);
@@ -5649,7 +5695,7 @@ public:
     }
     ~Unknown_Ref()
     {
-        Unknown_Object* held = object;
+        BSScript::Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
             if (MemoryManager_Instance_uiinitFence != 2) {
@@ -5659,11 +5705,11 @@ public:
         }
     }
 
-    Unknown_Object* object;
+    BSScript::Object* object;
 };
 
 
-void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(IVirtualMachine* apVM, uint32_t auiStackID, Unknown_Object* apSelf, Unknown_Object* typeSource, Unknown_Arg* arg2)
+void GameScript_mem_ScriptObject_UnregisterForRemoteEvent(IVirtualMachine* apVM, uint32_t auiStackID, BSScript::Object* apSelf, BSScript::Object* typeSource, Unknown_Arg* arg2)
 {
     if (typeSource) {
         Unknown_Type* type = BSScript_Object_GetHandle(typeSource);

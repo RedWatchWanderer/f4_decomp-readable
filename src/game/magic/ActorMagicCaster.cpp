@@ -3212,7 +3212,7 @@ struct SourceHolder
 };
 
 // The object this method belongs to.  src: reasoned name
-struct MethodOwner
+struct ActorMagicCaster
 {
     uint8_t m_uiUnk000[0x70];
     SourceHolder* m_pHolder;  // 0x70
@@ -3229,7 +3229,7 @@ inline void ReleaseResult(BSAnimationGraphManager* pResult)
 }
 
 // Looks the result up through the holder and passes it to both blocks.  src: reasoned name
-void ApplyResultToBlocks(MethodOwner* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
+void ApplyResultToBlocks(ActorMagicCaster* pThis, BSTSmartPointer_BSAnimationGraphManager* arspNewAnimGraphMgr, BSTSmartPointer_BSAnimationGraphManager* arspOldAnimGraphMgr)
 {
     BSAnimationGraphManager* pResult = NULL;
     SourceHolder* pHolder = pThis->m_pHolder;

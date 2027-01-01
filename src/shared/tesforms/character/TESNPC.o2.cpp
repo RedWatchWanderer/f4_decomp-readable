@@ -3102,7 +3102,7 @@ bool Bridge<TESNPC::InstanceData>::GetPropertyValue(
 // src: public symbol name, PC_PDB_2019 0x1405d0380
 
 // A colour with four float channels.
-struct LocalNiColorA
+struct NiColorA
 {
     float r;  // 0x00
     float g;  // 0x04
@@ -3112,7 +3112,7 @@ struct LocalNiColorA
 
 // NiColorA::GetRGBA: scales each channel to a byte and packs them with red
 // in the lowest byte and alpha in the highest.
-void NiColorA_GetRGBA(LocalNiColorA* self, unsigned int* auiOut)
+void NiColorA_GetRGBA(NiColorA* self, unsigned int* auiOut)
 {
     unsigned char aucChannel[4];
     unsigned int auiHigh[1];

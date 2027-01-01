@@ -149,7 +149,7 @@ public:
 };
 
 // src: Gamebryo (NiStream: slot 11 saves an object's link ID; its input stream at +0x398, output stream at +0x3A0)
-class ColliderStream {
+class NiStream {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -163,14 +163,14 @@ public:
 
 // src: modding community (NiStreamSaveBinary, inlined)
 template <class T>
-inline void ColliderSaveBinary(ColliderStream& stream, const T& value)
+inline void ColliderSaveBinary(NiStream& stream, const T& value)
 {
     ColliderBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPSysPlanarCollider@@, an NiPSysCollider); the fields this function streams
-struct NiPSysPlanarColliderStreamView {
+struct NiPSysPlanarCollider {
     uint8_t unk00[0x40];
     void* m_pkColliderObj;   // 40
     float m_fWidth;            // 48
@@ -179,12 +179,12 @@ struct NiPSysPlanarColliderStreamView {
     float m_kYAxis[3];         // 5C (an NiPoint3)
 };
 
-void NiPSysCollider_SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream);   // NiPSysCollider::SaveBinary
-void NiPoint3_SaveBinary(const float* point, ColliderStream& stream);                         // NiPoint3::SaveBinary
+void NiPSysCollider_SaveBinary(NiPSysPlanarCollider* collider, NiStream& stream);   // NiPSysCollider::SaveBinary
+void NiPoint3_SaveBinary(const float* point, NiStream& stream);                         // NiPoint3::SaveBinary
 
 // src: RTTI (slot 30 of NiPSysPlanarCollider's vtable) and Gamebryo (NiPSysPlanarCollider::SaveBinary): the base
 // collider, the link to the collider object, the width and height, then the two axes.
-void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& kStream)
+void SaveBinary(NiPSysPlanarCollider* collider, NiStream& kStream)
 {
     NiPSysCollider_SaveBinary(collider, kStream);
     kStream.SaveLinkID(collider->m_pkColliderObj);

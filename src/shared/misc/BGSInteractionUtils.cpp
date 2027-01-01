@@ -902,7 +902,7 @@ void CollectEqualityCheckFunctor(void)
 // @f4 0x14019c030  shared/misc/BGSInteractionUtils.cpp:205
 namespace ns_CollectQualifyingSubgraphsForRaceHelper {
 struct AnimationGraphManager;
-struct SubgraphFilter;
+struct IKeywordFormBase;
 struct SubgraphProperties;
 struct ScrapHeap;
 
@@ -931,7 +931,7 @@ struct CollectedSubgraph
 struct CollectSubgraphs
 {
     const void* vtable;
-    SubgraphFilter* pActor;
+    IKeywordFormBase* pActor;
     ScrapArray<FixedString> ActorKeywordA;
     SubgraphProperties* rTargetA;
     ScrapArray<FixedString>* rSubGraphA;
@@ -942,7 +942,7 @@ struct CollectSubgraphs
 
 extern AnimationGraphManager* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
-void CollectQualifyingSubgraphsFunctor_ctor(CollectSubgraphs* collector, SubgraphFilter* filter,
+void CollectQualifyingSubgraphsFunctor_ctor(CollectSubgraphs* collector, IKeywordFormBase* filter,
                    SubgraphProperties* properties, ScrapArray<FixedString>* output);
 void BGSAnimationSubGraphDataSingleton_ForEachDataOfRace_Role(AnimationGraphManager* manager, uint32_t graphId, uint32_t* flags,
                    bool includeInactive, CollectSubgraphs* collector);
@@ -951,7 +951,7 @@ void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_dtor(Sc
 void BSScrapArrayAllocator_Deallocate(ScrapAllocator<FixedString>* allocator);
 void BSTArrayBase_dtor(uint32_t* count);
 
-bool CollectQualifyingSubgraphsForRaceHelper(uint32_t auiRaceID, uint32_t aeRole, bool abFirst, SubgraphFilter* apActor,
+bool CollectQualifyingSubgraphsForRaceHelper(uint32_t auiRaceID, uint32_t aeRole, bool abFirst, IKeywordFormBase* apActor,
                    SubgraphProperties* arTargetA, ScrapArray<FixedString>* arSubGraphA)
 {
     CollectSubgraphs mycollectFunctor;
@@ -2197,7 +2197,7 @@ void BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::ConstructItems<
 namespace ns_BSTArray_ConstructItems_InteractionData {
 struct ScrapHeap;
 struct RecordValue;
-struct RecordContext;
+struct TESIdleForm;
 
 struct BSFixedString
 {
@@ -2234,9 +2234,9 @@ struct InteractionUtils_InteractionData
     ScratchArray ClipData;
     RecordValue* Identifier;
     BSFixedString DynamicAnimationFilename;
-    RecordContext* rIdleToPlay;
+    TESIdleForm* rIdleToPlay;
 
-    void Initialize(RecordContext* owner, const BSFixedString& label, RecordValue* const& data)
+    void Initialize(TESIdleForm* owner, const BSFixedString& label, RecordValue* const& data)
     {
         ClipData.Initialize();
         Identifier = data;
@@ -2252,7 +2252,7 @@ struct BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator
 };
 
 void BSTArray_ConstructItems_InteractionUtils(BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator* records, uint32_t aiStartIndex, uint32_t aiCount,
-                   RecordContext* aP0, const BSFixedString& aP1, RecordValue* const& aP2)
+                   TESIdleForm* aP0, const BSFixedString& aP1, RecordValue* const& aP2)
 {
 
     InteractionUtils_InteractionData* ploc = records->pBuffer + aiStartIndex;

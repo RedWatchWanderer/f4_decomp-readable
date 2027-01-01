@@ -704,7 +704,9 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class PapyrusProfiler;
+namespace GameScript {
+class Profiler;
+}
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -781,8 +783,8 @@ public:
     volatile long refCount;  // 08
 };
 
-PapyrusProfiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
-void GameScript_Profiler_RegisterObjectForProfile(PapyrusProfiler* profiler, uint64_t handle);    // starts profiling an object
+GameScript::Profiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
+void GameScript_Profiler_RegisterObjectForProfile(GameScript::Profiler* profiler, uint64_t handle);    // starts profiling an object
 
 // src: STRING "StartPapyrusFormProfile" in the console command table (its execute slot points here); named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
@@ -796,7 +798,7 @@ bool Cmd_StartPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, c
         return false;
     }
     if (pform) {
-        PapyrusProfiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+        GameScript::Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
         if (pprofiler) {
             IVirtualMachine* vm = NULL;
             IVirtualMachine* shared = *reinterpret_cast<IVirtualMachine**>(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_GameVM) + 0xB0);
@@ -831,7 +833,9 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const char* comp
                    TESObjectREFR* refObject, TESObjectREFR* container, Script* script, ScriptLocals* scriptLocals,
                    ...);
 
-class PapyrusProfiler;
+namespace GameScript {
+class Profiler;
+}
 
 extern void* BSTSingletonSDMBase_pinstanceS_GameVM;
 
@@ -908,8 +912,8 @@ public:
     volatile long refCount;  // 08
 };
 
-PapyrusProfiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
-void GameScript_Profiler_UnregisterObjectForProfile(PapyrusProfiler* profiler, uint64_t handle);    // stops profiling an object
+GameScript::Profiler* GameVM_GetProfiler(void* gameVM);                    // the profiler, or NULL when profiling is off
+void GameScript_Profiler_UnregisterObjectForProfile(GameScript::Profiler* profiler, uint64_t handle);    // stops profiling an object
 
 // src: STRING "StopPapyrusFormProfile" in the console command table (its execute slot points here); named the way
 // the modding community names command handlers (Cmd_<command>_Execute).
@@ -923,7 +927,7 @@ bool Cmd_StopPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, co
         return false;
     }
     if (pform) {
-        PapyrusProfiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+        GameScript::Profiler* pprofiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
         if (pprofiler) {
             IVirtualMachine* vm = NULL;
             IVirtualMachine* shared = *reinterpret_cast<IVirtualMachine**>(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_GameVM) + 0xB0);
@@ -947,7 +951,9 @@ bool Cmd_StopPapyrusFormProfile_Execute(const SCRIPT_PARAMETER* apParameters, co
 
 // @f4 0x14052e8b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17272
 namespace ns_Script_TogglePapyrusGlobalProfiler {
-struct ScriptProfiler;
+namespace GameScript {
+struct Profiler;
+}
 struct ConsoleLog;
 
 struct IVirtualMachine
@@ -965,9 +971,9 @@ struct GameVM
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
-ScriptProfiler* GameVM_GetProfiler(GameVM* runtime);
-bool GameScript_Profiler_IsGlobalProfiling(ScriptProfiler* profiler) throw();
-void GameScript_Profiler_GlobalProfiling(ScriptProfiler* profiler, bool enabled) throw();
+GameScript::Profiler* GameVM_GetProfiler(GameVM* runtime);
+bool GameScript_Profiler_IsGlobalProfiling(GameScript::Profiler* profiler) throw();
+void GameScript_Profiler_GlobalProfiling(GameScript::Profiler* profiler, bool enabled) throw();
 void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...) throw();
 
 struct ScriptInterfaceReference
@@ -992,7 +998,7 @@ struct ScriptInterfaceReference
 bool Script_TogglePapyrusGlobalProfiler(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    ScriptProfiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
+    GameScript::Profiler* profiler = GameVM_GetProfiler(BSTSingletonSDMBase_pinstanceS_GameVM);
     if (profiler)
     {
         ScriptInterfaceReference reference(BSTSingletonSDMBase_pinstanceS_GameVM->pImpl);
@@ -1165,7 +1171,7 @@ bool Script_ForceCloseFiles(const SCRIPT_PARAMETER* apParameters, const char* ap
 
 // @f4 0x14052ebd0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:17769
 namespace ns_Script_HotLoadPlugin {
-struct ConditionParameters;
+struct SCRIPT_PARAMETER;
 struct ObjectReference;
 struct ConditionSource;
 struct ConditionState;
@@ -1174,13 +1180,13 @@ struct TESDataHandler;
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-bool Script_ParseParameters(const ConditionParameters* parameters, const uint8_t* script,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* script,
     uint32_t* cursor, ObjectReference* subject, ConditionSource* source,
     ConditionState* state, ReferenceList* references, char* pluginName);
 void TESDataHandler_HotLoadPlugin(TESDataHandler* handler, const char* pluginName);
 void TESDataHandler_CloseAllTES(TESDataHandler* handler, bool refresh);
 
-bool Script_HotLoadPlugin(const ConditionParameters* apParameters, const uint8_t* apCompiledParams,
+bool Script_HotLoadPlugin(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     ObjectReference* apRefObject, ConditionSource* apContainer, ConditionState* apScript,
     ReferenceList* apScriptLocals, float*, unsigned int& auiOffset)
 {
@@ -2260,7 +2266,7 @@ bool EnableOptionalActorState(void *context, void *argument, void *reference, TE
 
 // @f4 0x1405326f0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24871
 namespace ns_Script_ToggleSegmentVisibility {
-struct ScriptParameter;
+struct SCRIPT_PARAMETER;
 struct Script;
 struct ScriptEventList;
 struct SceneNode;
@@ -2294,12 +2300,12 @@ struct TintUpdate
     uint32_t* subsegment;
 };
 
-bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* bytecode,
+bool Script_ParseParameters(const SCRIPT_PARAMETER* parameters, const uint8_t* bytecode,
     uint32_t* opcodeOffset, TESObjectREFR* subject, TESObjectREFR* owner,
     Script* script, ScriptEventList* events, ...);
 void BSVisit_TraverseScenegraphGeometries_lambda_81119e01(SceneNode* node, const TintUpdate* update);
 
-bool Script_ToggleSegmentVisibility(const ScriptParameter* apParameters, const uint8_t* apCompiledParams,
+bool Script_ToggleSegmentVisibility(const SCRIPT_PARAMETER* apParameters, const uint8_t* apCompiledParams,
     TESObjectREFR* subject, TESObjectREFR* apContainer, Script* apScript,
     ScriptEventList* apScriptLocals, double* afReturnValue, unsigned int& auiOffset)
 {
@@ -3311,17 +3317,17 @@ uint8_t GetFunctionFromPapyrusObject(SmartPtrHolder* apObjType, const String& as
 // src: public symbol PC_PDB_2019 0x140533380
 // GetOldVariableValue(asName, abWantRef, apScript, apScriptLocals, arValue)
 
-struct LocalScript;
+struct Script;
 struct LocalScriptLocals;
 
 // Script::FindVariable(asName, apIndex)
-extern "C" char Script_FindVariable(const LocalScript* apScript, const char* asName, unsigned int* apIndex);
+extern "C" char Script_FindVariable(const Script* apScript, const char* asName, unsigned int* apIndex);
 // ScriptLocals::IsReferenceVariable(auiIndex)
 extern "C" bool ScriptLocals_IsReferenceVariable(const LocalScriptLocals* apLocals, unsigned int auiIndex);
 // ScriptLocals::GetVariable(auiIndex, apScript)
-extern "C" float ScriptLocals_GetVariable(const LocalScriptLocals* apLocals, unsigned int auiIndex, const LocalScript* apScript);
+extern "C" float ScriptLocals_GetVariable(const LocalScriptLocals* apLocals, unsigned int auiIndex, const Script* apScript);
 
-bool GetOldVariableValue(const char* asName, bool abWantRef, LocalScript* apScript, LocalScriptLocals* apScriptLocals, float& arValue)
+bool GetOldVariableValue(const char* asName, bool abWantRef, Script* apScript, LocalScriptLocals* apScriptLocals, float& arValue)
 {
     bool bResult = false;
     if (apScript && apScriptLocals)
@@ -6307,15 +6313,15 @@ void printNVHBAOSettingsToLog()
 // @f4 0x140536a10  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24884
 namespace ns_TESScriptFunctions_Console_lambda_81119e01_operator_call {
 struct BehaviorGraph;
-struct BehaviorProvider;
+struct BSGeometry;
 
 struct BehaviorProviderOperations
 {
     void (*formOperations[59])();
-    BehaviorGraph* (*getGraph)(BehaviorProvider* provider);
+    BehaviorGraph* (*getGraph)(BSGeometry* provider);
 };
 
-struct BehaviorProvider
+struct BSGeometry
 {
     const BehaviorProviderOperations* operations;
 };
@@ -6330,7 +6336,7 @@ bool BSGeometrySegmentData_GetSegmentEnabled(BehaviorGraph* graph, uint32_t stat
 void BSGeometrySegmentData_DisableSegment(BehaviorGraph* graph, uint32_t state, uint32_t child, bool propagate);
 void BSGeometrySegmentData_EnableSegment(BehaviorGraph* graph, uint32_t state, uint32_t child, bool propagate);
 
-uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BehaviorProvider* apGeometry)
+uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BSGeometry* apGeometry)
 {
     BehaviorGraph* psegdata = apGeometry->operations->getGraph(apGeometry);
     if (psegdata)
@@ -15121,14 +15127,14 @@ int BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48(SlotTable* tab
 }   // namespace ns_BSQueuedResourceCollection_ProcessBusyHandles_lambda_0db57a48
 
 // @f4 0x140545ad0  bscore/bstarrayalg.inl:99
-class SortCompare;
+class TESForm_FormSortFunc;
 
 // src: reasoned name. An array sorted in place with a quicksort over index ranges.
 class SortedArray {
 public:
-    uint32_t ArrayPartitionRecursive_FormSortFunc(SortCompare& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
-    void ArrayQuickSortRecursive_FormSortFunc(SortCompare& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
-    void QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& arFunctor);
+    uint32_t ArrayPartitionRecursive_FormSortFunc(TESForm_FormSortFunc& compare, uint32_t low, uint32_t high);  // partitions [low, high], returns the pivot
+    void ArrayQuickSortRecursive_FormSortFunc(TESForm_FormSortFunc& compare, uint32_t low, uint32_t high);        // sorts [low, high] recursively
+    void QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(TESForm_FormSortFunc& arFunctor);
 
     void* pBuffer;         // 00
     uint32_t iAllocSize;  // 08
@@ -15137,7 +15143,7 @@ public:
 };
 
 // Sorts the whole array: the first quicksort step is done here, the halves recursively.
-void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(SortCompare& arFunctor)
+void SortedArray::QuickSort_TESForm_TESForm_FormSortFunc_BSTArrayHeapAllocator(TESForm_FormSortFunc& arFunctor)
 {
     if (iSize > 1) {
         uint32_t last = iSize - 1;
@@ -17081,19 +17087,21 @@ void* BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor(void* apThis)
 }   // namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor
 
 // @f4 0x140548870  bssystem/BSTSmartPointer.h:116
-struct LockedRefObject;
+namespace BSScript {
+struct Object;
+}
 
-void BSScript_Object_IncRef(LockedRefObject* object);  // takes a reference (spin-locked count at +0x28)
+void BSScript_Object_IncRef(BSScript::Object* object);  // takes a reference (spin-locked count at +0x28)
 
 // reasoned name: a smart pointer whose constructor takes a reference on the pointee
 struct LockedRefObjectPtr
 {
-    LockedRefObjectPtr(LockedRefObject* apRhs);
+    LockedRefObjectPtr(BSScript::Object* apRhs);
 
-    LockedRefObject* pPtr;  // 00
+    BSScript::Object* pPtr;  // 00
 };
 
-LockedRefObjectPtr::LockedRefObjectPtr(LockedRefObject* apRhs)
+LockedRefObjectPtr::LockedRefObjectPtr(BSScript::Object* apRhs)
 {
     pPtr = apRhs;
     if (apRhs)

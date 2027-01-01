@@ -118,11 +118,11 @@ const TESFileArray *TESFileArray::Add(TESFile *apFile) const {
 // @f4 0x140150de0  shared/formcomponents/TESFileContainer.cpp:211
 // Elements of the source array are game objects carrying a flag at +0x334,
 // tested by TESFile_GetMaster.
-struct SourceObject;
+struct TESFile;
 
 // Layout of the input container: pointer array at +0, element count at +8.
-struct SourceArray {
-    SourceObject** pElements;
+struct TESFileArray {
+    TESFile** pElements;
     uint32_t uiNumElements;
 };
 
@@ -134,7 +134,7 @@ struct TempArray {
 };
 
 extern "C" {
-bool TESFile_GetMaster(SourceObject* obj);
+bool TESFile_GetMaster(TESFile* obj);
 void* TESFileArray_GetOrCreate(void** items, uint32_t count);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(void*** out, uint64_t byteCount, uint32_t itemSize);
 void MemoryManager_AutoScrapBuffer_dtor(void*** holder);
@@ -142,7 +142,7 @@ void MemoryManager_AutoScrapBuffer_dtor(void*** holder);
 
 // TESFileArray_RemoveNonMasters: collects the flagged objects of the input array and returns the
 // interned array object for the collected set (or null when nothing qualified).
-void* TESFileArray_RemoveNonMasters(SourceArray* self)
+void* TESFileArray_RemoveNonMasters(TESFileArray* self)
 {
     uint32_t n = self->uiNumElements;
     if (n != 0) {
@@ -154,7 +154,7 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
         void* result = nullptr;
         uint32_t uimasters = 0;
         for (uint32_t I = 0; I < self->uiNumElements; ++I) {
-            SourceObject* pf = self->pElements[I];
+            TESFile* pf = self->pElements[I];
             if (pf != nullptr && TESFile_GetMaster(pf))
                 temp.cur[uimasters++] = pf;
         }

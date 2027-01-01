@@ -125,14 +125,14 @@ PathingRequestHide::PathingRequestHide(const PathingRequestHide& aRequest)
 }   // namespace ns_PathingRequestHide_ctor_2
 
 // @f4 0x140796690  shared/pathfinding/searches/PathingRequestHide.cpp:43
-struct Virtual3
+struct PathingRequestHide
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestHide_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestHide_operator_assign(void* apOut, PathingRequestHide* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;

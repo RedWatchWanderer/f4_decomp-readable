@@ -2477,11 +2477,13 @@ void BSCullingGroup::StartAdding(const NiCamera* apCamera)
 }   // namespace ns_BSCullingGroup_StartAdding
 
 // @f4 0x14064bb00  WindowsKits/8.0/include/um/directxmathmatrix.inl:388
-struct Matrix4 {
+namespace DirectX {
+struct XMMATRIX {
     __m128 r[4];
 };
+}
 
-static inline __m128 TransformRow(__m128 row, const Matrix4& b)
+static inline __m128 TransformRow(__m128 row, const DirectX::XMMATRIX& b)
 {
     __m128 x = _mm_shuffle_ps(row, row, 0x00);
     __m128 y = _mm_shuffle_ps(row, row, 0x55);
@@ -2490,14 +2492,14 @@ static inline __m128 TransformRow(__m128 row, const Matrix4& b)
     return _mm_add_ps(_mm_add_ps(_mm_mul_ps(w, b.r[3]), _mm_mul_ps(y, b.r[1])), _mm_add_ps(_mm_mul_ps(z, b.r[2]), _mm_mul_ps(x, b.r[0])));
 }
 
-Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& M1, const Matrix4& M2)
+DirectX::XMMATRIX DirectX_XMMatrixMultiplyTranspose(const DirectX::XMMATRIX& M1, const DirectX::XMMATRIX& M2)
 {
     __m128 r0 = TransformRow(M1.r[0], M2);
     __m128 r1 = TransformRow(M1.r[1], M2);
     __m128 r2 = TransformRow(M1.r[2], M2);
     __m128 r3 = TransformRow(M1.r[3], M2);
     _MM_TRANSPOSE4_PS(r0, r1, r2, r3);
-    Matrix4 result;
+    DirectX::XMMATRIX result;
     result.r[0] = r0;
     result.r[1] = r1;
     result.r[2] = r2;

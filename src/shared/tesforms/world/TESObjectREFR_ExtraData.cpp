@@ -359,7 +359,7 @@ struct AutoWriteLock {
     BSReadWriteLock* target;
 };
 
-struct SubE0 {
+struct TESBoundObject {
     uint8_t unk00[0x1a];
     uint8_t cFormType;
 };
@@ -379,12 +379,12 @@ struct GlobalFlag {
 };
 
 extern GlobalFlag* pSaveLoadGame;
-extern "C" void TESFurniture_ForEachEnabledMarkerIndex_lambda_d6da41d1(SubE0* s, void** selfPtr);
+extern "C" void TESFurniture_ForEachEnabledMarkerIndex_lambda_d6da41d1(TESBoundObject* s, void** selfPtr);
 extern "C" void BaseExtraList_RemoveExtra_uchar(void* target, uint8_t val);
 
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    SubE0* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unke8[0x18];
     ExtraDataList* spExtraList;
 
@@ -392,7 +392,7 @@ struct TESObjectREFR {
 };
 
 void TESObjectREFR::Fn() {
-    SubE0* pfurn = data_pObjectReference;
+    TESBoundObject* pfurn = data_pObjectReference;
     if (pfurn && (pfurn->cFormType == 0x2a || pfurn->cFormType == 0x37)) {
         GlobalFlag* g = pSaveLoadGame;
         if (!g || !g->IsBit1()) {
@@ -2491,7 +2491,7 @@ void TESObjectREFR::TESObjectREFR_RemoveOwner()
 // @f4 0x14047f420  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:3759
 namespace ns_TESObjectREFR_GetEncounterZone {
 struct ReferenceBase;
-struct ObjectTemplate;
+struct TESWorldSpace;
 struct ObjectInstance;
 struct InstanceData;
 
@@ -2536,10 +2536,10 @@ struct TESObjectREFR
 InstanceData* ExtraDataList_GetEncounterZone(ExtraDataList* list);
 ObjectInstance* ExtraDataList_GetLocation(ExtraDataList* list);
 InstanceData* TESObjectCELL_GetEncounterZone(ReferenceBase* base);
-ObjectTemplate* TESObjectREFR_GetWorldSpace(TESObjectREFR* reference);
-ObjectInstance* TESWorldSpace_GetLocationForWorldCoord(ObjectTemplate* objectTemplate, const uint64_t* key);
+TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* reference);
+ObjectInstance* TESWorldSpace_GetLocationForWorldCoord(TESWorldSpace* objectTemplate, const uint64_t* key);
 InstanceData* BGSLocation_GetEncounterZone(ObjectInstance* instance, bool resolve);
-InstanceData* TESWorldSpace_GetEncounterZone(ObjectTemplate* objectTemplate);
+InstanceData* TESWorldSpace_GetEncounterZone(TESWorldSpace* objectTemplate);
 
 InstanceData*TESObjectREFR::GetEncounterZone()
 {
@@ -2554,7 +2554,7 @@ InstanceData*TESObjectREFR::GetEncounterZone()
             return data;
     }
 
-    ObjectTemplate* pworld = TESObjectREFR_GetWorldSpace(this);
+    TESWorldSpace* pworld = TESObjectREFR_GetWorldSpace(this);
     if (pworld)
     {
         ObjectInstance* ploc = TESWorldSpace_GetLocationForWorldCoord(pworld, &instanceKey);
@@ -4379,11 +4379,11 @@ ExtraEntry* TESForm_GetFormComponent_2(ExtraList* list, uint32_t signature);
 
 struct Cell;
 bool ExtraDataList_HasLocationRefType(Cell* cell, uint32_t flags);
-struct CellManager;
-CellManager* ExtraDataList_GetLocation(Cell* cell);
+struct BGSLocation;
+BGSLocation* ExtraDataList_GetLocation(Cell* cell);
 
 struct TESObjectREFR;
-void BGSLocation_AddNewSpecialRef(CellManager* manager, TESObjectREFR* ref, uint32_t flags);
+void BGSLocation_AddNewSpecialRef(BGSLocation* manager, TESObjectREFR* ref, uint32_t flags);
 
 struct TESObjectREFR {
     void CleanUpNewSpecialRef();
@@ -4413,7 +4413,7 @@ void TESObjectREFR::CleanUpNewSpecialRef() {
         return;
     }
 add:
-    CellManager* ploc = ExtraDataList_GetLocation(spExtraList);
+    BGSLocation* ploc = ExtraDataList_GetLocation(spExtraList);
     if (ploc) {
         BGSLocation_AddNewSpecialRef(ploc, this, 0);
     }
@@ -8391,21 +8391,21 @@ void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(B
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSXFlags {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSXFlags* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSXFlags_operator_assign(RefCell42a* self, BSXFlags* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSXFlags* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

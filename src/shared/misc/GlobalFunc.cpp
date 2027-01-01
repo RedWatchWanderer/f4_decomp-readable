@@ -366,18 +366,18 @@ void RunOnPreDisplayOnAllControllers(NiAVObject* apObj)
 // @f4 0x1401ced80  shared/misc/GlobalFunc.cpp:528
 namespace ns_TintScenegraph {
 struct Object;
-struct Arg;
+struct NiColorA;
 
 // Captures by reference.  src: reasoned name
 struct Pack {
     void** peffectShaderData;
-    Arg* arColor;
+    NiColorA* arColor;
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_96f0f7dd(Object* object, Pack* pack);
 
 // Runs the worker with a cleared result slot.
-void TintScenegraph(Object* apRoot, Arg* arColor)
+void TintScenegraph(Object* apRoot, NiColorA* arColor)
 {
     void* result = 0;
     Pack pack = { &result, arColor };
@@ -2954,14 +2954,14 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-struct ObservedLayout1 {
+struct BSEffectShaderData {
     uint8_t unknown0[16];
     uint64_t spBaseTexture;
     uint64_t spPaletteTexture;
     uint64_t spBlockOutTexture;
 };
 
-void BSEffectShaderData_dtor(const ObservedLayout1* typed1)
+void BSEffectShaderData_dtor(const BSEffectShaderData* typed1)
 {
     const uint64_t value131 = typed1->spBlockOutTexture;
     if (!(value131 == 0)) {
@@ -3119,21 +3119,21 @@ void Json_Reader_dtor(Reader* self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiAVObjectPalette {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiAVObjectPalette* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, NiAVObjectPalette* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiAVObjectPalette* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -3796,7 +3796,7 @@ extern "C" void NiAlphaProperty_SetAlphaTesting(void* rcx, uint8_t bAlpha)
 }
 
 // @f4 0x1401d1d60  bsshader/shaders/BSEffectShaderData.h:79
-struct RefCountedObject
+struct NiTexture
 {
     virtual void unk00();
     virtual void DeleteThis() = 0;
@@ -3809,12 +3809,12 @@ struct RefHolder1d1d60
 {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
-    RefCountedObject* spBaseTexture;
+    NiTexture* spBaseTexture;
 };
 
-void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, RefCountedObject* apTex)
+void BSEffectShaderData_SetBaseTexture(RefHolder1d1d60* holder, NiTexture* apTex)
 {
-    RefCountedObject* previous = holder->spBaseTexture;
+    NiTexture* previous = holder->spBaseTexture;
 
     if (previous != apTex)
     {

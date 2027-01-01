@@ -2246,7 +2246,7 @@ void hkArrayBase<hknpBodyId>::append(hkMemoryAllocator& alloc, const hknpBodyId*
 
 // @f4 0x14063ab30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpBodyId_reserve {
-struct ArrayAllocator;
+struct hkMemoryAllocator;
 
 struct hkResult
 {
@@ -2260,11 +2260,11 @@ struct hkArrayBase_hknpBodyId
     uint32_t m_capacityAndFlags;
 };
 
-hkResult* hkArrayUtil_reserve(hkResult* result, ArrayAllocator* allocator,
+hkResult* hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator,
                            hkArrayBase_hknpBodyId* array, int32_t capacity, int32_t elementSize);
 
 hkResult* hkArrayBase_hknpBodyId_reserve(hkArrayBase_hknpBodyId* array, hkResult* result,
-                            ArrayAllocator* alloc, int32_t n)
+                            hkMemoryAllocator* alloc, int32_t n)
 {
     const int32_t capacity = array->m_capacityAndFlags & 0x3fffffffu;
     if (capacity < n)

@@ -927,7 +927,7 @@ void TESObjectMISC::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_TESObjectMISC_SaveGame
 
 // @f4 0x140344d90  shared/tesforms/objects/TESObjectMISC.cpp:207
-struct Arg;
+struct BGSLoadFormBuffer;
 
 // src: reasoned name
 struct Member {
@@ -939,14 +939,14 @@ struct Owner {
     char unknown000[0xc8];
     Member member;
 
-    void TESObjectMISC_LoadGame(Arg* arg);
+    void TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg);
 };
 
-void TESForm_LoadGame(Owner* owner, Arg* arg);
-void TESValueForm_LoadGame(Member* member, Arg* arg);
+void TESForm_LoadGame(Owner* owner, BGSLoadFormBuffer* arg);
+void TESValueForm_LoadGame(Member* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::TESObjectMISC_LoadGame(Arg* arg)
+void Owner::TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg)
 {
     TESForm_LoadGame(this, arg);
     TESValueForm_LoadGame(&member, arg);

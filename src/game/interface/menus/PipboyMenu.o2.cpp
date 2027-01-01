@@ -744,12 +744,14 @@ UnkObject* BSTScatterTableEntry_QKey_ushort_char(UnkObject* self)
 }
 
 // @f4 0x140b97d10  game/interface/Interface3DRenderer.h:205
-struct Obj {
+namespace Interface3D {
+struct Renderer {
     char m_pad_0x0[0x1b0];
     void* spCamera_NativeAspect;
 };
+}
 
-void* Interface3D_Renderer_QNativeAspectCamera(Obj* self) { return self->spCamera_NativeAspect; }
+void* Interface3D_Renderer_QNativeAspectCamera(Interface3D::Renderer* self) { return self->spCamera_NativeAspect; }
 
 // @f4 0x140b97d20  game/interface/PipboyManager.h:90
 // movzx eax, byte ptr [rcx + 0x1c4]. // src: reasoned name

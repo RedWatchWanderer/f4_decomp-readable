@@ -171,7 +171,7 @@ int32_t BGSGameBindings_lambda_55f3e88c_operator_call(void** owner)
 }   // namespace ns_BGSGameBindings_lambda_55f3e88c_operator_call
 
 // @f4 0x1413bfce0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -182,7 +182,7 @@ struct Owner6 {
 };
 
 // BGSGameBindings_lambda_04a9f9a4_operator_call: notify the optional object, then report success.
-int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, Owner6* apAlias)
+int BGSGameBindings_lambda_04a9f9a4_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -10585,7 +10585,11 @@ template bool NativeFunction0<BSScript::StaticFunctionTag, Actor*>::MarshallAndD
 
 // @f4 0x1413cc890  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_MarshallAndDispatch_StaticFunctionTag_TESObjectREFR {
-struct ScriptVM;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptStack;
 struct TESForm;
 
@@ -10600,10 +10604,10 @@ struct StackFrame
     ScriptStack* rkParent;
 };
 
-typedef TESForm* (*NativeCallback)(ScriptVM* vm, uint32_t stackId, void* staticTag);
+typedef TESForm* (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, void* staticTag);
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptStack* stack, const StackFrame* frame);
-void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(BSScript_Variable* value, TESForm* form, ScriptVM* vm);
+void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameBindings(BSScript_Variable* value, TESForm* form, BSScript::Internal::VirtualMachine* vm);
 void BSScript_Variable_Cleanup(BSScript_Variable* value);
 
 struct BSScript_NativeFunction0
@@ -10616,11 +10620,11 @@ struct BSScript_NativeFunction0
     uint64_t parameterInfo[5];
     NativeCallback pStub;
 
-    bool BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable* self, ScriptVM* vm, uint32_t stackId,
+    bool BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable* self, BSScript::Internal::VirtualMachine* vm, uint32_t stackId,
                        BSScript_Variable& result, const StackFrame& frame);
 };
 
-bool BSScript_NativeFunction0::BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable*, ScriptVM* arVM, uint32_t auiStackID,
+bool BSScript_NativeFunction0::BSScript_NativeFunction0_MarshallAndDispatch(const BSScript_Variable*, BSScript::Internal::VirtualMachine* arVM, uint32_t auiStackID,
                                   BSScript_Variable& arRetVal, const StackFrame& arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
@@ -10929,8 +10933,14 @@ int BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_BGSGameBindin
 // @f4 0x1413ccbf0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float_BSFixedString {
 struct StackFrame;
-struct VMState;
-struct VMHandle;
+namespace BSScript {
+struct Variable;
+}
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // Script stack: only the argument count is read here.
 struct StackFrame
@@ -10956,10 +10966,10 @@ FixedString* BSScript_Variable_AsStringReference(void* variable);
 void BSFixedString_ctor_char(FixedString* string, const char* text);
 int atexit_atonexit(void (*function)());
 void atexit_BSFixedString_QEmptyString_empty_address();
-bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(VMState* vm, void* callback, FixedString* argument, VMHandle* handle, uint32_t stackID, void* result);
+bool BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_float_BSFixedString(BSScript::Variable* vm, void* callback, FixedString* argument, BSScript::Internal::VirtualMachine* handle, uint32_t stackID, void* result);
 
 // Call: unpacks the string argument (or an empty string when none was passed) and invokes the callback.
-bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(BSScript_NativeFunction1* function, VMState* arSelf, VMHandle* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
+bool BSScript_NativeFunction1_MarshallAndDispatch_StaticFunctionTag_float(BSScript_NativeFunction1* function, BSScript::Variable* arSelf, BSScript::Internal::VirtualMachine* arVM, uint32_t auiStackID, void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->frame, arStackFrame);
     FixedString* argument;

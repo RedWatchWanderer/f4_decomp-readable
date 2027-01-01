@@ -10569,7 +10569,7 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
 
 // @f4 0x14041cf00  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_FindTextDataFunctor {
-struct InventoryStackVisitor;
+struct FindTextDataFunctor;
 
 struct HeapArray
 {
@@ -10595,12 +10595,12 @@ struct BGSInventoryList
     uint32_t hOwner;
     ReadWriteLock RWLock;
 
-    void BGSInventoryList_ForEach_FindTextDataFunctor(InventoryStackVisitor* visitor);
+    void BGSInventoryList_ForEach_FindTextDataFunctor(FindTextDataFunctor* visitor);
 };
 
 void BSReadWriteLock_LockForRead(ReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(ReadWriteLock* lock);
-uint32_t BSTArray_ForEach_FindTextDataFunctor(HeapArray* items, InventoryStackVisitor* visitor);
+uint32_t BSTArray_ForEach_FindTextDataFunctor(HeapArray* items, FindTextDataFunctor* visitor);
 
 struct InventoryReadScope
 {
@@ -10622,7 +10622,7 @@ struct InventoryReadScope
 static_assert(offsetof(BGSInventoryList, DataA) == 0x58, "inventory items offset");
 static_assert(offsetof(BGSInventoryList, RWLock) == 0x78, "inventory lock offset");
 
-void BGSInventoryList::BGSInventoryList_ForEach_FindTextDataFunctor(InventoryStackVisitor* arFunctor)
+void BGSInventoryList::BGSInventoryList_ForEach_FindTextDataFunctor(FindTextDataFunctor* arFunctor)
 {
     InventoryReadScope scope;
     scope.Enter(RWLock);
@@ -10727,7 +10727,7 @@ uint32_t BSTArray_ForEach_GetBestArmorFunctor(EntryArray* entries, void* functor
 
 // @f4 0x14041d080  shared/misc/BGSInventoryList.h:147
 namespace ns_BGSInventoryList_ForEach_GetBestArmorFunctor {
-struct DispatchVisitor;
+struct GetBestArmorFunctor;
 
 struct DispatchEntry;
 struct DispatchEntries
@@ -10765,12 +10765,12 @@ struct BGSInventoryList
     DispatchList DataA;
     uint64_t unknown70;
     BSReadWriteLock RWLock;
-    void ForEach(DispatchVisitor* visitor);
+    void ForEach(GetBestArmorFunctor* visitor);
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
-int BSTArray_ForEach_GetBestArmorFunctor(DispatchList* list, DispatchVisitor* visitor);
+int BSTArray_ForEach_GetBestArmorFunctor(DispatchList* list, GetBestArmorFunctor* visitor);
 
 struct ReadGuard
 {
@@ -10789,7 +10789,7 @@ struct ReadGuard
     }
 };
 
-void BGSInventoryList::ForEach(DispatchVisitor* arFunctor)
+void BGSInventoryList::ForEach(GetBestArmorFunctor* arFunctor)
 {
     ReadGuard guard;
     guard.Enter(&RWLock);
@@ -11038,7 +11038,7 @@ struct TESBoundObject
     }
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     TESBoundObject* pObject;
     InventoryStack* spStackData;
@@ -11046,21 +11046,21 @@ struct InventoryItem
 
 struct InventoryItems
 {
-    InventoryItem* entries;
+    BGSInventoryItem* entries;
     uint32_t capacity;
     uint32_t allocatorFlags;
     uint32_t count;
 
-    InventoryItem* At(uint32_t index) const
+    BGSInventoryItem* At(uint32_t index) const
     {
-        InventoryItem* item = 0;
+        BGSInventoryItem* item = 0;
         if (count)
             item = entries + index;
         return item;
     }
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const InventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
 
 uint32_t BSTArray_ForEach_GetWornMaskVisitor(const InventoryItems* inventory, GetWornMaskVisitor* functor)
 {
@@ -11068,8 +11068,8 @@ uint32_t BSTArray_ForEach_GetWornMaskVisitor(const InventoryItems* inventory, Ge
     const uint8_t weapon = 0x2B;
     const uint8_t ammo = 0x2C;
 
-    InventoryItem* item = inventory->At(0);
-    InventoryItem* end = inventory->At(inventory->count);
+    BGSInventoryItem* item = inventory->At(0);
+    BGSInventoryItem* end = inventory->At(inventory->count);
     for (; item != end; ++item)
     {
         if (!item->pObject || !BGSInventoryItem_IsEquipped_uint(item, 0))
@@ -11582,7 +11582,9 @@ void BGSInventoryList::BGSInventoryList_ForEach_RemoveOutfitItemsFunctor(void* a
 
 // @f4 0x14041da80  shared/animation/IAnimationGraphManagerHolder.h:98
 namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor {
-struct InventoryVisitor;
+namespace RagdollSystemUtils {
+struct SetUnlockedBoneConstraintsEnabledFunctor;
+}
 
 struct BSAnimationGraphManager
 {
@@ -11614,12 +11616,12 @@ struct IAnimationGraphManagerHolder
     virtual bool HasInventory();
     virtual bool GetInventory(BSTSmartPointer_BSAnimationGraphManager& inventory);
 
-    void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(InventoryVisitor* visitor);
+    void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(RagdollSystemUtils::SetUnlockedBoneConstraintsEnabledFunctor* visitor);
 };
 
-void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(BSAnimationGraphManager* inventory, InventoryVisitor* visitor);
+void BSAnimationGraphManager_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(BSAnimationGraphManager* inventory, RagdollSystemUtils::SetUnlockedBoneConstraintsEnabledFunctor* visitor);
 
-void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(InventoryVisitor* arFunctor)
+void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetUnlockedBoneConstraintsEnabledFunctor(RagdollSystemUtils::SetUnlockedBoneConstraintsEnabledFunctor* arFunctor)
 {
     BSTSmartPointer_BSAnimationGraphManager spmanager;
     if (GetInventory(spmanager))
@@ -14592,13 +14594,13 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-struct EntryVisitor;
+struct BGSInventoryList_CanUnequipObjectFunctor;
 
 bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
-uint32_t BGSInventoryList_CanUnequipObjectFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
+uint32_t BGSInventoryList_CanUnequipObjectFunctor_operator_call(BGSInventoryList_CanUnequipObjectFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, BGSInventoryList_CanUnequipObjectFunctor* arFunctor)
 {
     BGSInventoryList* list = owner->pInventoryList;
     if (!list)
@@ -14686,13 +14688,13 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-struct EntryVisitor;
+struct FindEquippedObjectFunctor;
 
 bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
-uint32_t FindEquippedObjectFunctor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
+uint32_t FindEquippedObjectFunctor_operator_call(FindEquippedObjectFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
-void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
+void EntryOwner_VisitEntries(TESObjectREFR* owner, FindEquippedObjectFunctor* arFunctor)
 {
     BGSInventoryList* list = owner->pInventoryList;
     if (!list)
@@ -18459,7 +18461,7 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
 // @f4 0x1404229e0  game/savegame/buffers/BGSSaveGameBuffer.h:147
 namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion {
 struct BGSSaveGameBuffer;
-struct Arg1;
+struct NiQuaternion;
 struct Blob2;
 
 struct BGSSaveGameBuffer
@@ -18468,10 +18470,10 @@ struct BGSSaveGameBuffer
 	unsigned __int64 Buffer;
 	unsigned int iBufferSize;
 	unsigned int iBufferPosition;
-    unsigned int SaveSimpleData(Arg1* apArg1);
+    unsigned int SaveSimpleData(NiQuaternion* apArg1);
 };
 
-struct Arg1
+struct NiQuaternion
 {
 	unsigned int m_fW;
 	unsigned int m_fX;
@@ -18489,7 +18491,7 @@ struct Blob2
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
 
-unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
+unsigned int BGSSaveGameBuffer::SaveSimpleData(NiQuaternion* aData)
 {
 	unsigned int v0 = iBufferPosition + 0x10;
 	if ((v0) > iBufferSize)
@@ -18935,7 +18937,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(TraversalNode* apAVObjec
 // @f4 0x140423250  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4 {
 struct Node;
-struct Leaf;
+struct NiLight;
 
 class NiAVObject {
 public:
@@ -18959,10 +18961,10 @@ public:
     virtual void IsParticlesGeom();
     virtual void IsParticleSystem();
     virtual void IsLinesGeom();
-    virtual Leaf* IsLight();
+    virtual NiLight* IsLight();
 };
 
-struct Leaf {
+struct NiLight {
     virtual void unk00();
     virtual void DeleteThis();
     virtual void GetRTTI();
@@ -19020,13 +19022,13 @@ struct Node {
 
 extern void* BSShaderManager_St;
 
-void ShadowSceneNode_AddLight_NiLight(void* manager, Leaf* leaf, bool flag);
+void ShadowSceneNode_AddLight_NiLight(void* manager, NiLight* leaf, bool flag);
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_5c5ea8f4(NiAVObject* apAVObject, void* visitor)
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->IsLight()) {
+        if (NiLight* leaf = apAVObject->IsLight()) {
             leaf->SetAppCulled(0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, leaf, true);
         }

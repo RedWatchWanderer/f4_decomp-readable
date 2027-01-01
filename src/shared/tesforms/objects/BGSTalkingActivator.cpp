@@ -430,7 +430,7 @@ extern "C" void BGSTalkingActivator_Revert(BGSTalkingActivator* self, BGSLoadFor
 
 // @f4 0x1403064a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -441,7 +441,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, Closable21e* apAlias)
+int BGSTalkingActivator_lambda_f1fb2522_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1069,13 +1069,13 @@ void BGSTalkingActivator::SetObjectVoiceType(BGSVoiceType* apVoiceType)
 
 // @f4 0x140306cb0  game/dialogue/MenuTopic.h:137
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct MenuTopicManager {
     uint8_t unknown0[86];
     bool b3rdPersonCameraReady;
 };
 
 // Stores the incoming value into the object's field.
-void MenuTopicManager_SetReady3rdPersonCamera(Owner* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
+void MenuTopicManager_SetReady3rdPersonCamera(MenuTopicManager* p, bool abReady) { p->b3rdPersonCameraReady = abReady; }
 
 // @f4 0x140306cc0  game/ai/PlayerCharacter.h:1315
 extern "C" void PlayerCharacter_SetSayingHello(void* rcx, uint32_t edx)

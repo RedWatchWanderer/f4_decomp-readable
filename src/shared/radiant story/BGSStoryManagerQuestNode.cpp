@@ -1269,7 +1269,7 @@ void BGSStoryManagerQuestNode::InitItemImpl()
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1407f5f80  shared/radiant story/BGSStoryManagerQuestNode.cpp:417
-class BGSStoryManagerQuestNode_AcceptVisitor_Visitor
+class BGSStoryManagerTreeVisitor
 {
 public:
     virtual void Unk00();
@@ -1280,10 +1280,10 @@ public:
 // Reasoned: presents this object to a visitor (with the flag set).
 struct BGSStoryManagerQuestNode_AcceptVisitor_Object
 {
-    void BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor);
+    void BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerTreeVisitor* aVisitor);
 };
 
-void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerQuestNode_AcceptVisitor_Visitor* aVisitor)
+void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_AcceptVisitor(BGSStoryManagerTreeVisitor* aVisitor)
 {
     aVisitor->VisitQuestNode(this, true);
 }
@@ -1575,7 +1575,7 @@ int BGSStoryManagerQuestNode_lambda_44efb4e8_operator_call(void* self, BGSBaseAl
 
 // @f4 0x1407f65b0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1586,7 +1586,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(Closable221* apAlias)
+int BGSStoryManagerQuestNode_lambda_44efb4e8_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

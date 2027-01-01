@@ -2552,13 +2552,13 @@ float TESObjectLAND::GetMinBlockHeight(int iblock)
 
 // @f4 0x1403a3ce0  shared/tesforms/world/TESLand.cpp:5351
 struct Target;
-struct Arg;
+struct NiColorA;
 
 
-void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
+void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, NiColorA* arg);
 
 // Passes the source's two values on; always succeeds.
-bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, Arg* color)
+bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& cdata, NiColorA* color)
 {
     TESObjectLAND_GetColorA(target, cdata.iBlock, cdata.iVertidx, color);
     return true;
@@ -5246,13 +5246,13 @@ void* BSMultiBoundAABB::QHalfExtents() {
 }   // namespace ns_BSMultiBoundAABB_QHalfExtents
 
 // @f4 0x1403aa8c0  gamebryo/corelibs/nimain/nismartpointer.h:82
-class SharedReferencedObject {
+class BGSQueuedGrassModelHandles {
 public:
-  virtual ~SharedReferencedObject();
+  virtual ~BGSQueuedGrassModelHandles();
 };
 // src: reasoned — releases an intrusive reference and deletes the last owner.
 void ReleaseSharedObjectReference(void *context,
-                                  SharedReferencedObject *object) {
+                                  BGSQueuedGrassModelHandles *object) {
   (void)context;
   if (object && _InterlockedDecrement(reinterpret_cast<long *>(
                     reinterpret_cast<uint8_t *>(object) + 0x30)) == 0) {

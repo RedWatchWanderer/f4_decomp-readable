@@ -512,7 +512,9 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(Po
 
 // @f4 0x140a37830  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
-struct ArrayEntry;
+struct HUDFloatingQuestMarkers {
+struct QuestMarker;
+};
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 struct EntryArray;
@@ -527,21 +529,21 @@ uint32_t BSTArrayBase_AddUninitialized(ArrayCount* count, ArrayAllocatorCall* al
 
 struct EntryArray
 {
-    ArrayEntry** entries;
+    HUDFloatingQuestMarkers::QuestMarker** entries;
     uint32_t capacity;
     uint32_t allocatorFlags;
     ArrayCount count;
 
-    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry);
+    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(HUDFloatingQuestMarkers::QuestMarker* entry);
 };
 
-uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* aP0)
+uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(HUDFloatingQuestMarkers::QuestMarker* aP0)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
     uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
     if (iindex != uint32_t(-1))
     {
-        ArrayEntry** slot = entries + iindex;
+        HUDFloatingQuestMarkers::QuestMarker** slot = entries + iindex;
         if (slot)
             *slot = aP0;
     }

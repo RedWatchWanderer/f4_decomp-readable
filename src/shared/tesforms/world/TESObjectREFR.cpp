@@ -8927,12 +8927,12 @@ namespace ns_TESObjectREFR_RemoveKeyword {
 // addr: 0x1403f70e0
 // src: reasoned (keyword override toggle on a reference)
 
-struct Keyword;
+struct BGSKeyword;
 struct ExtraList;
 
 struct KeywordSource {
     virtual void v00();
-    virtual bool HasKeyword(const Keyword* kw, void* extra);
+    virtual bool HasKeyword(const BGSKeyword* kw, void* extra);
 };
 
 struct TESObjectREFR {
@@ -8955,15 +8955,15 @@ struct TESObjectREFR {
     KeywordSource src50;
     uint8_t pad58[0xa8];
     ExtraList* spExtraList;
-    void RemoveKeyword(const Keyword* kw);
+    void RemoveKeyword(const BGSKeyword* kw);
 };
 
-void ExtraDataList_AddKeywordOverride(ExtraList* list, const Keyword& kw, bool flag);
-bool ExtraDataList_GetKeywordOverride(ExtraList* list, const Keyword& kw, bool& out);
-void ExtraDataList_RemoveKeywordOverride(ExtraList* list, const Keyword& kw);
+void ExtraDataList_AddKeywordOverride(ExtraList* list, const BGSKeyword& kw, bool flag);
+bool ExtraDataList_GetKeywordOverride(ExtraList* list, const BGSKeyword& kw, bool& out);
+void ExtraDataList_RemoveKeywordOverride(ExtraList* list, const BGSKeyword& kw);
 void TESObjectREFR_PostKeywordsModified(TESObjectREFR* ref);
 
-void TESObjectREFR::RemoveKeyword(const Keyword* kw)
+void TESObjectREFR::RemoveKeyword(const BGSKeyword* kw)
 {
     if (kw) {
         if (src50.HasKeyword(kw, 0)) {
@@ -12420,9 +12420,9 @@ void TESObjectREFR_AddWornOutfitImpl()
 // @f4 0x1403faf70  shared/tesforms/world/TESObjectREFR.cpp:11526
 namespace ns_TESObjectREFR_AddWornItem {
 struct MemoryManager;
-struct BoundObject;
+struct TESBoundObject;
 struct InventoryList;
-struct ContainerComponent;
+struct BaseFormComponent;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
@@ -12466,10 +12466,10 @@ struct BSTSmartPointer_ExtraDataList
     }
 };
 
-int32_t BGSInventoryList_GetCount(InventoryList* inventory, BoundObject* item);
-ContainerComponent* TESForm_GetFormComponent_2(Container* container, uint32_t type);
-int32_t TESContainer_GetObjectCount(ContainerComponent* component, BoundObject* item);
-void BGSInventoryList_EquipItem(InventoryList* inventory, BoundObject* item, int32_t count, ExtraDataList* extra,
+int32_t BGSInventoryList_GetCount(InventoryList* inventory, TESBoundObject* item);
+BaseFormComponent* TESForm_GetFormComponent_2(Container* container, uint32_t type);
+int32_t TESContainer_GetObjectCount(BaseFormComponent* component, TESBoundObject* item);
+void BGSInventoryList_EquipItem(InventoryList* inventory, TESBoundObject* item, int32_t count, ExtraDataList* extra,
                    int32_t source, bool silent);
 
 // Reference that owns an inventory or, before the inventory exists, a base container.
@@ -12643,21 +12643,21 @@ public:
     virtual void UnkA4();
     virtual void UnkA5();
     virtual void UnkA6();
-    virtual void InitInventoryFromContainer(ContainerComponent* component);
+    virtual void InitInventoryFromContainer(BaseFormComponent* component);
 
     char unk08[0xd8];
     Container* data_pObjectReference;
     char unke8[0x10];
     InventoryList* pInventoryList;
 
-    void TESObjectREFR_AddInventoryItem(BoundObject* item, BSTSmartPointer_ExtraDataList extra, int32_t count, void* unused0, void* unused1,
+    void TESObjectREFR_AddInventoryItem(TESBoundObject* item, BSTSmartPointer_ExtraDataList extra, int32_t count, void* unused0, void* unused1,
                        void* unused2);
-    bool TESObjectREFR_AddWornItem(BoundObject* item, BSTSmartPointer_ExtraDataList extra, int32_t count, bool silent, int32_t source);
+    bool TESObjectREFR_AddWornItem(TESBoundObject* item, BSTSmartPointer_ExtraDataList extra, int32_t count, bool silent, int32_t source);
 };
 
 // Adds the item to the inventory; when the inventory is first created from the base container the items are
 // added through it.
-bool TESObjectREFR::TESObjectREFR_AddWornItem(BoundObject* apObject, BSTSmartPointer_ExtraDataList aspExtra, int32_t aiNumber, bool abForceEquip,
+bool TESObjectREFR::TESObjectREFR_AddWornItem(TESBoundObject* apObject, BSTSmartPointer_ExtraDataList aspExtra, int32_t aiNumber, bool abForceEquip,
                                     int32_t aEquipIndex)
 {
     bool added = false;
@@ -12670,7 +12670,7 @@ bool TESObjectREFR::TESObjectREFR_AddWornItem(BoundObject* apObject, BSTSmartPoi
         }
         else if (data_pObjectReference)
         {
-            ContainerComponent* component = TESForm_GetFormComponent_2(data_pObjectReference, 0x544e4343);
+            BaseFormComponent* component = TESForm_GetFormComponent_2(data_pObjectReference, 0x544e4343);
             if (component)
                 found = TESContainer_GetObjectCount(component, apObject);
         }
@@ -12679,7 +12679,7 @@ bool TESObjectREFR::TESObjectREFR_AddWornItem(BoundObject* apObject, BSTSmartPoi
         TESObjectREFR_AddInventoryItem(apObject, aspExtra, aiNumber, 0, 0, 0);
     if (!pInventoryList && data_pObjectReference)
     {
-        ContainerComponent* component = TESForm_GetFormComponent_2(data_pObjectReference, 0x544e4343);
+        BaseFormComponent* component = TESForm_GetFormComponent_2(data_pObjectReference, 0x544e4343);
         if (component)
             InitInventoryFromContainer(component);
     }
@@ -27174,7 +27174,7 @@ bool TESObjectREFR_lambda_4ddae766_operator_call(ObjectHolder* holder, InitActio
 }   // namespace ns_TESObjectREFR_lambda_4ddae766_operator_call
 
 // @f4 0x1404132e0  shared/extradata/ExtraInitActions.h:150
-class TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor
+class InitActionI
 {
 public:
     virtual void Unk000();
@@ -27188,10 +27188,10 @@ public:
 struct TESObjectREFR_lambda_3d87b4a0_operator_call_Ref
 {
     void* object;
-    bool TESObjectREFR_lambda_3d87b4a0_operator_call(TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor* arAction);
+    bool TESObjectREFR_lambda_3d87b4a0_operator_call(InitActionI* arAction);
 };
 
-bool TESObjectREFR_lambda_3d87b4a0_operator_call_Ref::TESObjectREFR_lambda_3d87b4a0_operator_call(TESObjectREFR_lambda_3d87b4a0_operator_call_Visitor* arAction)
+bool TESObjectREFR_lambda_3d87b4a0_operator_call_Ref::TESObjectREFR_lambda_3d87b4a0_operator_call(InitActionI* arAction)
 {
     arAction->OnFinishLoadGame(object);
     return true;

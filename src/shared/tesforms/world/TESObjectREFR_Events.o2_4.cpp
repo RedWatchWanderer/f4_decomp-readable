@@ -8394,17 +8394,19 @@ LocalErrorCode LocalBSStorage::BSStorage_WriteString(const char* akValue, bool a
 // @f4 0x140479ef0  bssystem/BSStorage.h:98
 // The storage block a save buffer writes into: total capacity in bytes, the
 // base of the allocated block, and the current write position.
-struct SaveStorage
+namespace BSStorageDefs {
+struct StreamBuffer
 {
     size_t Capacity;   // +0x00
     char* Buffer;         // +0x08
     char* pHead;        // +0x10
 };
+}
 
 // Writes a string as a length prefix (2 bytes for wide text, 4 otherwise)
 // followed by its bytes. The caller has already reserved the space.
 // src: reasoned name (the byte-buffer half of the save storage string writer)
-void SaveStorageWriteString(SaveStorage* storage, const char* apValue, bool aUseShortLength)
+void SaveStorageWriteString(BSStorageDefs::StreamBuffer* storage, const char* apValue, bool aUseShortLength)
 {
     uint32_t length = apValue ? (uint32_t)strlen(apValue) : 0;
 

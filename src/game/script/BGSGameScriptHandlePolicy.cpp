@@ -1238,7 +1238,7 @@ struct WriteBuffer
     uint16_t* pHead;
 };
 
-struct RecordStream
+struct BSStorage
 {
     virtual void unk00();
     virtual void unk08();
@@ -1252,20 +1252,20 @@ struct RecordStream
     uint8_t UseStreamBuffer;
 };
 
-struct RecordHandler
+struct GameScript_BaseHandleReaderWriter
 {
     virtual void unk00();
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual bool WriteFormID(RecordStream* stream, uint32_t code);
+    virtual bool WriteFormID(BSStorage* stream, uint32_t code);
 };
 
-int BSStorage_PrepareStreamBuffer(RecordStream* stream, int size);
-int BSStorage_Write_unsigned_int(RecordStream* stream, uint32_t code);
+int BSStorage_PrepareStreamBuffer(BSStorage* stream, int size);
+int BSStorage_Write_unsigned_int(BSStorage* stream, uint32_t code);
 
-static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
+static __forceinline bool writeWord(BSStorage* stream, uint16_t word)
 {
     if (stream->UseStreamBuffer != 0 && stream->upStreamBuffer != 0)
     {
@@ -1282,7 +1282,7 @@ static __forceinline bool writeWord(RecordStream* stream, uint16_t word)
     return true;
 }
 
-bool GameScript_BaseHandleReaderWriter_WriteHandle(RecordHandler* handler, RecordStream* arkStorage, uint64_t akObjHandle)
+bool GameScript_BaseHandleReaderWriter_WriteHandle(GameScript_BaseHandleReaderWriter* handler, BSStorage* arkStorage, uint64_t akObjHandle)
 {
     uint16_t kind = (uint16_t)(akObjHandle >> 48);
     uint16_t sub = 0;

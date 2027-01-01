@@ -673,12 +673,14 @@ bool Debris_lambda_dd4abb8e_helper_func_cdecl(void** handle)
 
 // @f4 0x140260520  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes {
-struct TraversalVisitor;
+namespace NVFlex {
+struct CollectMeshes;
+}
 
-int NVFlex_CollectMeshes_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int NVFlex_CollectMeshes_operator_call(NVFlex::CollectMeshes* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, NVFlex::CollectMeshes* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -2897,13 +2899,13 @@ bool std_char_traits_char_eq_int_type(const int *first, const int *second)
 
 // @f4 0x140262b80  VC/system_error:415
 // A lookup key: an owning object and an id.
-struct QueryKey {
+struct std_error_code {
     uint32_t _Myval;
     const void* _Mycat;
 };
 
 // Tells whether the key belongs to `owner` and carries `id`.
-bool std_error_category_equivalent_error_code(const void* owner, const QueryKey* key, uint32_t id)
+bool std_error_category_equivalent_error_code(const void* owner, const std_error_code* key, uint32_t id)
 {
     return owner == key->_Mycat && key->_Myval == id;
 }

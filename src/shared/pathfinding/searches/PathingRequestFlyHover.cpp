@@ -74,14 +74,14 @@ PathingRequestFlyHover* PathingRequestFlyHover_ctor_2(PathingRequestFlyHover* ap
 }   // namespace ns_PathingRequestFlyHover_ctor_2
 
 // @f4 0x140793d90  shared/pathfinding/searches/PathingRequestFlyHover.cpp:38
-struct Virtual3
+struct PathingRequestFlyHover
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyHover_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyHover_operator_assign(void* apOut, PathingRequestFlyHover* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;

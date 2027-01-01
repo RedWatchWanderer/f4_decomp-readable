@@ -4,7 +4,7 @@
 // @f4 0x1408307d0  shared/audio/BGSAudio.cpp:281
 namespace ns_HandleThresholdMinChange {
 // src: reasoned name. A setting holder with its value at +8.
-struct DecibelSetting {
+struct Setting {
     char unk00[8];
     float value;  // 08
 };
@@ -13,7 +13,7 @@ float BSAudioUtil_DecibelsToAmplitudeRatio(float decibels);  // converts the cla
 extern float fSidechainThresholdMinAmp;  // the converted value
 
 // src: reasoned name. Clamps the setting's value to [-100, 0] and stores its conversion.
-void HandleThresholdMinChange(DecibelSetting* arSetting)
+void HandleThresholdMinChange(Setting* arSetting)
 {
     float value = arSetting->value;
     fSidechainThresholdMinAmp = BSAudioUtil_DecibelsToAmplitudeRatio(value > 0.0f ? 0.0f : (value < -100.0f ? -100.0f : value));
@@ -23,7 +23,7 @@ void HandleThresholdMinChange(DecibelSetting* arSetting)
 // @f4 0x140830810  shared/audio/BGSAudio.cpp:283
 namespace ns_HandleThresholdMaxChange {
 // src: reasoned name. A setting holder with its value at +8.
-struct DecibelSetting {
+struct Setting {
     char unk00[8];
     float value;  // 08
 };
@@ -32,7 +32,7 @@ float BSAudioUtil_DecibelsToAmplitudeRatio(float decibels);  // converts the cla
 extern float fSidechainThresholdMaxAmp;  // the converted value
 
 // src: reasoned name. Clamps the setting's value to [-100, 0] and stores its conversion.
-void HandleThresholdMaxChange(DecibelSetting* arSetting)
+void HandleThresholdMaxChange(Setting* arSetting)
 {
     float value = arSetting->value;
     fSidechainThresholdMaxAmp = BSAudioUtil_DecibelsToAmplitudeRatio(value > 0.0f ? 0.0f : (value < -100.0f ? -100.0f : value));

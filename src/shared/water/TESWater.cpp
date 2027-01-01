@@ -4442,12 +4442,12 @@ unsigned int BSTArray_Add_TESWaterObject(RefArray* array, TESWaterObject* aP0)
 
 // @f4 0x1407e3320  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddWater {
-struct TraversalVisitor;
+struct DoAddWater;
 
-int DoAddWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoAddWater_operator_call(DoAddWater* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, DoAddWater* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -4472,12 +4472,12 @@ int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, Tr
 
 // @f4 0x1407e33f0  bsmain/bsnodevisitation.h:394
 namespace ns_BSVisit_TraverseScenegraphAVObjects_DoRemoveWater {
-struct TraversalVisitor;
+struct DoRemoveWater;
 
-int DoRemoveWater_operator_call(TraversalVisitor* visitor, TraversalNode* node);
+int DoRemoveWater_operator_call(DoRemoveWater* visitor, TraversalNode* node);
 
 // Visit a node, then its children in order, stopping early on a result of 1; a result of 2 skips the node.
-int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject, TraversalVisitor* visitor)
+int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject, DoRemoveWater* visitor)
 {
     unsigned int i = 0;
     int result = 0;
@@ -6557,7 +6557,7 @@ void ImageSpaceEffectDepthOfField_DoFog(uint8_t* self)
 }
 
 // @f4 0x1407e5200  bsshader/ImageSpaceEffectDepthOfField.h:103
-struct FlagState
+struct ImageSpaceEffectDepthOfField
 {
     uint8_t unk000[0xb8];
     uint8_t* pEffectOn_m_pBase;
@@ -6568,7 +6568,7 @@ struct FlagState
     uint8_t UseFog;
 };
 
-static inline void SetFlag(FlagState* state, uint16_t index)
+static inline void SetFlag(ImageSpaceEffectDepthOfField* state, uint16_t index)
 {
     if (index >= state->pEffectOn_m_usSize) {
         state->pEffectOn_m_usSize = index + 1;
@@ -6579,7 +6579,7 @@ static inline void SetFlag(FlagState* state, uint16_t index)
     state->pEffectOn_m_pBase[index] = 1;
 }
 
-static inline void ClearFlag(FlagState* state, uint16_t index)
+static inline void ClearFlag(ImageSpaceEffectDepthOfField* state, uint16_t index)
 {
     if (index >= state->pEffectOn_m_usSize) {
         state->pEffectOn_m_usSize = index + 1;
@@ -6589,7 +6589,7 @@ static inline void ClearFlag(FlagState* state, uint16_t index)
     state->pEffectOn_m_pBase[index] = 0;
 }
 
-void ImageSpaceEffectDepthOfField_DoStandard(FlagState* state)
+void ImageSpaceEffectDepthOfField_DoStandard(ImageSpaceEffectDepthOfField* state)
 {
     SetFlag(state, 0);
     SetFlag(state, 1);

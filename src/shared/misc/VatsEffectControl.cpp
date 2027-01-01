@@ -1327,8 +1327,8 @@ void RegisterRecurse(NiAVObject* apObj, bool aAllowEffectShaderHighlight) {
 namespace ns_AccumulateSceneWithoutSkinnedDecals {
 struct ObjectType;
 struct NiNode;
-struct SceneOperation;
-struct SceneOperationContext;
+struct NiCamera;
+struct BSCullingProcess;
 
 struct NiAVObject {
     virtual void DeleteThis();
@@ -1346,10 +1346,10 @@ struct NiNode : NiAVObject {
 };
 
 extern const ObjectType BGSDecalNode_ms_RTTI;
-void BSShaderUtil_AccumulateScene(SceneOperation* operation, NiAVObject* object,
-    SceneOperationContext* context, bool includeChildren);
+void BSShaderUtil_AccumulateScene(NiCamera* operation, NiAVObject* object,
+    BSCullingProcess* context, bool includeChildren);
 
-void AccumulateSceneWithoutSkinnedDecals(SceneOperation* apCamera, NiAVObject* pCurrentTarget, SceneOperationContext* arCuller)
+void AccumulateSceneWithoutSkinnedDecals(NiCamera* apCamera, NiAVObject* pCurrentTarget, BSCullingProcess* arCuller)
 {
     if (!pCurrentTarget)
         return;

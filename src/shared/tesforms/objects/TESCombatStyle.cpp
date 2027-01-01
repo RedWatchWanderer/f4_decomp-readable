@@ -1034,11 +1034,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -1120,7 +1124,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -1215,7 +1219,7 @@ bool TESCombatStyle::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1261,7 +1265,7 @@ bool TESCombatStyle::Load(TESFile* apFile)
 
 // @f4 0x14030f3e0  shared/tesforms/objects/TESCombatStyle.cpp:370
 // The debug text output: a column/line break and formatted lines.
-class DebugTextOutput
+class IDebugText
 {
 public:
     virtual void vfn00();
@@ -1364,7 +1368,7 @@ extern uint32_t uiCoverMemberCount;
 extern uint32_t uiFlightMemberCount;
 
 // Prints a combat style's settings, group by group, to the debug text output.
-void TESCombatStyle_DisplayDebugText(StyleForm* style, DebugTextOutput* output)
+void TESCombatStyle_DisplayDebugText(StyleForm* style, IDebugText* output)
 {
     output->Print(0, 1, "COMBAT STYLE: %s", style->GetFormEditorID());
     output->SkipLine(0, 1);

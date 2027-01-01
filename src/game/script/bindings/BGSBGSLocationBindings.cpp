@@ -1907,22 +1907,26 @@ struct Variable
 };
 
 struct ScriptObject;
-struct ScriptVm;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptArguments;
-typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId, ScriptObject* target,
+typedef void (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptObject* target,
                                ScriptArguments* arguments, float input);
 
 extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable* receiver, BSScript::Internal::VirtualMachine* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_BGSKeyword_float(const Variable* arSelf, NativeCallback apStub, ScriptArguments* p1,
-                   float p2, ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
+                   float p2, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
     ScriptObject* self = BSScript_TypeTraits_BGSLocation_ExtractFromVariable(arSelf, apVM);
@@ -2231,7 +2235,11 @@ struct Self_1413adb30;
 struct Param_1413adb30;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413adb30;
-struct VirtualMachine_1413adb30;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -2301,7 +2309,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_0_BGSBGSLocationBindings_2(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413adb30*, unsigned int, Self_1413adb30*, const Param_1413adb30&), const Param_1413adb30& p1,
-	VirtualMachine_1413adb30* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413adb30* self = reinterpret_cast<Self_1413adb30*>(BSScript_TypeTraits_BGSLocation_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -2332,7 +2340,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_1413adc00;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_1413adc00;
@@ -2397,7 +2409,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSLocation_bool_BGSKeyword(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_1413adc00*, Param2_1413adc00*),
 	Param1_1413adc00* p1, Param2_1413adc00* p2,
-	VirtualMachine_1413adc00* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_BGSLocation_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -2418,7 +2430,11 @@ struct Self_1413adcd0;
 struct Param_1413adcd0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413adcd0;
-struct VirtualMachine_1413adcd0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -2488,7 +2504,7 @@ Actor* BSScript_TypeTraits_BGSLocation_ExtractFromVariable(const Variable_14139e
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_bool_BGSLocationRefType(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413adcd0*, unsigned int, Self_1413adcd0*, const Param_1413adcd0&), const Param_1413adcd0& p1,
-	VirtualMachine_1413adcd0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413adcd0* self = reinterpret_cast<Self_1413adcd0*>(BSScript_TypeTraits_BGSLocation_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -3168,14 +3184,16 @@ template bool NativeFunction1<BGSLocation, unsigned int, BGSLocationRefType*>::M
 // @f4 0x1413ae350  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword {
 class BGSKeyword;
-struct VMValue;
+namespace BSScript {
+struct Variable;
+}
 struct VMStack;
 struct VirtualMachine;
 
 // One call frame on a script stack; argCount sits at 0x38.
 struct StackFrame
 {
-    VMValue& GetVariable(uint32_t auiIndex, uint32_t auiPageHint);
+    BSScript::Variable& GetVariable(uint32_t auiIndex, uint32_t auiPageHint);
     VMStack* rkParent;
     uint8_t pad08[0x30];
     uint32_t uiSize;  // 0x38
@@ -3184,10 +3202,10 @@ struct StackFrame
 typedef float (*LocationKeywordCallback)();
 
 uint32_t BSScript_Stack_GetPageForFrame(VMStack* stack, StackFrame* frame);
-VMValue* BSScript_Stack_GetStackFrameVariable(VMStack* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
-inline VMValue& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
-BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(VMValue* value, VirtualMachine* vm);
-bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(VMValue* result, LocationKeywordCallback callback, BGSKeyword* keyword, VirtualMachine* vm,
+BSScript::Variable* BSScript_Stack_GetStackFrameVariable(VMStack* stack, StackFrame* frame, uint32_t index, uint32_t pageHint);
+inline BSScript::Variable& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
+BGSKeyword* BSScript_TypeTraits_BGSKeyword_ExtractFromVariable_BGSActorBindings(BSScript::Variable* value, VirtualMachine* vm);
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSLocation_BGSKeyword(BSScript::Variable* result, LocationKeywordCallback callback, BGSKeyword* keyword, VirtualMachine* vm,
                    uint32_t stackID, void* baseValue);
 
 // Papyrus native function binding taking one BGSKeyword argument on a BGSLocation and returning a float.
@@ -3196,11 +3214,11 @@ struct BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ptr
     uint8_t pad00[0x50];
     LocationKeywordCallback pStub;  // 0x50
 
-    bool BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
+    bool BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(BSScript::Variable* result, VirtualMachine* vm, uint32_t stackID, void* baseValue, StackFrame* frame);
 };
 
 // Unpacks the keyword argument from the frame and invokes the bound callback.
-bool BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ptr::BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(VMValue* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
+bool BSScript_NativeFunction1_BGSLocation_float_BGSKeyword_ptr::BSScript_NativeFunction1_MarshallAndDispatch_BGSLocation_BGSKeyword(BSScript::Variable* arSelf, VirtualMachine* arVM, uint32_t auiStackID,
                                                   void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);

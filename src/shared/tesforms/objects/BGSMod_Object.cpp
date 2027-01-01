@@ -430,7 +430,7 @@ BGSMod::Attachment::Mod::Mod() throw()
 
 // @f4 0x1402f1920  shared/tesforms/objects/BGSMod_Object.cpp:205
 namespace ns_BGSMod_Attachment_Mod_ctor_Data {
-struct AttachmentConfig;
+struct BGSMod_Attachment_Mod_Data;
 class TESFileArray;
 struct TESForm
 {
@@ -508,7 +508,7 @@ void BGSLocalizedString_ctor(const char** name);
 void TESDescription_ctor(TESDescription* description);
 void BGSModelMaterialSwap_ctor(Model* model);
 void BGSAttachParentArray_ctor(BGSAttachParentArray* parents);
-void BGSMod_Attachment_Mod_Set(Mod* mod, const AttachmentConfig* config);
+void BGSMod_Attachment_Mod_Set(Mod* mod, const BGSMod_Attachment_Mod_Data* config);
 
 inline void InitializeModel(Model* model)
 {
@@ -517,14 +517,14 @@ inline void InitializeModel(Model* model)
     model->uiSize = 0;
 }
 
-inline void ApplyConfig(Mod* mod, const AttachmentConfig* config)
+inline void ApplyConfig(Mod* mod, const BGSMod_Attachment_Mod_Data* config)
 {
     mod->data.rank = 0;
     mod->form.cFormType = OMOD_ID;
     BGSMod_Attachment_Mod_Set(mod, config);
 }
 
-Mod* BGSMod_Attachment_Mod_ctor_Data(Mod* mod, const AttachmentConfig* arData)
+Mod* BGSMod_Attachment_Mod_ctor_Data(Mod* mod, const BGSMod_Attachment_Mod_Data* arData)
 {
     TESForm_ctor(&mod->form);
     mod->fullName.vtable = TESFullName_vftable;

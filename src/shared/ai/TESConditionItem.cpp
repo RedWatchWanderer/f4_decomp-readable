@@ -966,7 +966,7 @@ void TESConditionItem_IsTrue_TESObjectREFR(unsigned __int64 auiArg0, unsigned __
 
 // @f4 0x14072ce00  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -977,7 +977,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESConditionItem_lambda_2ec5af14_operator_call(void* self, Closable21e* apAlias)
+int TESConditionItem_lambda_2ec5af14_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

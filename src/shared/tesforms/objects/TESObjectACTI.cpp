@@ -1780,12 +1780,12 @@ void TESObjectACTI_LoadGame(TESObjectACTI* apThis, BGSLoadFormBuffer* apLoadGame
 }   // namespace ns_TESObjectACTI_LoadGame
 
 // @f4 0x140329390  shared/tesforms/objects/TESObjectACTI.cpp:330
-struct Obj {
+struct TESObjectACTI {
     char m_pad_0x0[0x138];
     void* pWaterForm;
 };
 
-bool TESObjectACTI_IsWater(Obj* self) { return self->pWaterForm != 0; }
+bool TESObjectACTI_IsWater(TESObjectACTI* self) { return self->pWaterForm != 0; }
 
 // @f4 0x1403293b0  shared/tesforms/objects/TESObjectACTI.cpp:374
 namespace ns_TESObjectACTI_QReceiverData {
@@ -4741,17 +4741,17 @@ ConcreteFormFactory<TESObjectACTI, 27>* ConcreteObjectFormFactory_TESObjectACTI_
 
 // @f4 0x14032bcc0
 namespace ns_TESCondition_scalar_deleting_dtor {
-struct ManagedObject;
+struct TESCondition;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESCondition_dtor(ManagedObject* object);
+void TESCondition_dtor(TESCondition* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-ManagedObject* TESCondition_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
+TESCondition* TESCondition_scalar_deleting_dtor(TESCondition* object, uint32_t flags)
 {
     TESCondition_dtor(object);
     if (flags & 1)

@@ -1372,7 +1372,9 @@ struct NiPoint3
 struct Path;
 struct SceneNode;
 struct ProcessManager;
-struct Linker;
+namespace Workshop {
+struct ContextData;
+}
 
 // Reference placed between two path points.
 class TESObjectREFR
@@ -1406,11 +1408,11 @@ void SplineUtils_GetSplineSnapPointLocation(Path* path, uint32_t index, NiPoint3
 void TESObjectREFR_SetLocationOnReference(TESObjectREFR* reference, const NiPoint3* position);
 void ExtraDataList_SetBendableSplineInfo(SceneNode* node, void* unused, float* scale, NiPoint3* extent, void* data);
 void TaskQueueInterface_QueueRebuildBendableSpline(ProcessManager* manager, TESObjectREFR* reference, bool update, void* data);
-bool Workshop_CheckSplineIntersections(Linker* linker, TESObjectREFR* reference, Path* first, Path* second);
+bool Workshop_CheckSplineIntersections(Workshop::ContextData* linker, TESObjectREFR* reference, Path* first, Path* second);
 bool Workshop_IsSplineValid(TESObjectREFR* reference);
 
 // Centres the reference between the two path points, scales it by the span length and links it.
-bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
+bool SplineUtils_UpdateSpline(Workshop::ContextData* linker, TESObjectREFR& arSpline, Path* arEndpoint0, uint32_t aLinkType0, Path* arEndpoint1,
                    uint32_t aLinkType1)
 {
     NiPoint3 endPos0;

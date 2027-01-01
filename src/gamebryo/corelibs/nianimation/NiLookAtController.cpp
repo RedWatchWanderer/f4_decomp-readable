@@ -783,13 +783,13 @@ void NiLookAtController::SetFlip(bool bFlip)
 }   // namespace ns_NiLookAtController_SetFlip
 
 // @f4 0x141c3df90  gamebryo/corelibs/nianimation/NiLookAtController.inl:26
-struct C {
+struct NiLookAtController {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, m_pkTarget, m_spNext, unk48;
     long long m_pkLookAt;
 };
 
 // src: reasoned - trivial 8-byte field setter at offset 0x50
-void NiLookAtController_SetLookAt(C* self, long long pkLookAt)
+void NiLookAtController_SetLookAt(NiLookAtController* self, long long pkLookAt)
 {
     self->m_pkLookAt = pkLookAt;
 }

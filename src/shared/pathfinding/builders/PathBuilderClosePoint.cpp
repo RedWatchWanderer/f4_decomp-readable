@@ -170,7 +170,7 @@ struct NiPoint3 {
     float z;
 };
 
-struct PositionedEntryValue {
+struct BSPathingLocation {
     float Location_x;
     float Location_y;
     float Location_z;
@@ -190,11 +190,11 @@ struct PositionedEntryArray {
 
 class PositionedEntryOwner;
 
-PositionedEntryValue* BSPathingLocation_ctor_2(PositionedEntryValue* destination, const PositionedEntryValue* source);
-uint32_t BSTArray_Add_BSPathingNode(PositionedEntryArray* entries, PositionedEntryValue* value, const NiPoint3* position);
+BSPathingLocation* BSPathingLocation_ctor_2(BSPathingLocation* destination, const BSPathingLocation* source);
+uint32_t BSTArray_Add_BSPathingNode(PositionedEntryArray* entries, BSPathingLocation* value, const NiPoint3* position);
 
 // src: reasoned name from copying the value and appending it with its position.
-uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryValue* arLocation,
+uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const BSPathingLocation* arLocation,
                             const NiPoint3& arTangent)
 {
     NiPoint3 coordinates;
@@ -202,8 +202,8 @@ uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const PositionedEntryVa
     coordinates.y = arTangent.y;
     coordinates.z = arTangent.z;
 
-    PositionedEntryValue storage;
-    PositionedEntryValue* copy = BSPathingLocation_ctor_2(&storage, arLocation);
+    BSPathingLocation storage;
+    BSPathingLocation* copy = BSPathingLocation_ctor_2(&storage, arLocation);
     PositionedEntryArray* entries = reinterpret_cast<PositionedEntryArray*>(
         reinterpret_cast<unsigned char*>(owner) + 0x90);
     return BSTArray_Add_BSPathingNode(entries, copy, &coordinates);

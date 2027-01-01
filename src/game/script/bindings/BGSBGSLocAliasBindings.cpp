@@ -15,7 +15,7 @@
 
 // @f4 0x1413a9630  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -26,7 +26,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call(void* self, Closable21e* apAlias)
+int BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

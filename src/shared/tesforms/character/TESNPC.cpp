@@ -1479,8 +1479,8 @@ void Host_Dispatch(Host* self, void* argument)
 // @f4 0x1405b2ee0  shared/tesforms/character/TESNPC.cpp:726
 namespace ns_TESNPC_GetModel {
 
-struct FaceData;
-const char* TESRace_GetModel(FaceData* data, SEX sex, bool full);
+struct TESRace;
+const char* TESRace_GetModel(TESRace* data, SEX sex, bool full);
 
 class TESNPC {
 public:
@@ -1488,12 +1488,12 @@ public:
     const char* GetModel(bool full);
 
     uint8_t unk000[0x1b8];
-    FaceData* pFormRace;
+    TESRace* pFormRace;
 };
 
 // The name from the NPC's face data for its sex, or an empty string.
 const char* TESNPC::GetModel(bool abChargen) {
-    FaceData* data = pFormRace;
+    TESRace* data = pFormRace;
     if (data) {
         return TESRace_GetModel(data, GetSex(), abChargen);
     }
@@ -9266,7 +9266,7 @@ int TESNPC_lambda_aca36f50_operator_call(void* self, BGSBaseAlias* apAlias)
 
 // @f4 0x1405c10e0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -9277,7 +9277,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESNPC_lambda_aca36f50_helper_func_cdecl(Closable221* apAlias)
+int TESNPC_lambda_aca36f50_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -16986,7 +16986,7 @@ bool BSTScatterTableKernel_GetAt_TESNPC_2(BSTScatterTableKernel* t, BSTScatterTa
 
 // @f4 0x1405c8360  shared/fileio/TESFile.h:685
 namespace ns_TESFile_GetChunkDataMap_unsigned_int_float {
-class S8360Loader;
+class TESFile;
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(void* buffer, size_t size, uint32_t alignment) throw();   // allocates a scrap buffer
 void MemoryManager_AutoScrapBuffer_dtor(void* buffer) throw();                                    // frees a scrap buffer
@@ -17036,9 +17036,9 @@ struct S8360LoaderData {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_uint_float(S8360Entry* entry, uint32_t* value) throw();                     // destroys an entry
-bool TESFile_GetChunkData_uint(S8360Loader* loader, void* buffer, uint32_t size) throw();      // reads chunk data
-void TESFile_NextChunk(S8360Loader* loader) throw();                                   // moves to the next chunk
-uint32_t TESFile_GetTESChunk(S8360Loader* loader) throw();                               // the current chunk's type
+bool TESFile_GetChunkData_uint(TESFile* loader, void* buffer, uint32_t size) throw();      // reads chunk data
+void TESFile_NextChunk(TESFile* loader) throw();                                   // moves to the next chunk
+uint32_t TESFile_GetTESChunk(TESFile* loader) throw();                               // the current chunk's type
 void BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableHeapAllocator(BSTDefaultScatterTable_unsigned_int_float* map, const uint32_t* key, const uint32_t* value) throw();  // files a pair
 
 // Empties the map.
@@ -17065,7 +17065,7 @@ __forceinline void S8360Clear(BSTDefaultScatterTable_unsigned_int_float* map)
 // src: reasoned name (loads an id map; the real name is not known yet).
 // Reads the chunk's keys, then (when the next chunk has the given type) its values, and rebuilds the map from the
 // pairs. Returns whether both were read.
-bool TESFile_GetChunkDataMap_unsigned_int_float(S8360Loader* loader, uint32_t aeValueChunkID, S8360Owner* owner)
+bool TESFile_GetChunkDataMap_unsigned_int_float(TESFile* loader, uint32_t aeValueChunkID, S8360Owner* owner)
 {
     const uint32_t count = reinterpret_cast<S8360LoaderData*>(loader)->chunkSize >> 2;
     MemoryManager_AutoScrapBuffer kkeysBuf(count * sizeof(uint32_t));
@@ -17799,7 +17799,7 @@ bool BGSLoadGameBuffer_LoadFormID_BGSOutfit(Reader* reader, BGSOutfit** arpForm)
 
 // @f4 0x1405c9320  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSTextureSet {
-struct LoadBuffer;
+struct BGSLoadGameBuffer;
 
 // Texture set form.  src: RTTI
 class BGSTextureSet : public TESForm
@@ -17807,11 +17807,11 @@ class BGSTextureSet : public TESForm
 public:
 };
 
-bool BGSLoadGameBuffer_LoadFormID(LoadBuffer* buffer, uint32_t* formID);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* buffer, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
 
 // Reads a form ID from the save and resolves it to a texture set (null when it is not one); returns whether the read worked.
-bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(LoadBuffer* buffer, BGSTextureSet** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_BGSTextureSet(BGSLoadGameBuffer* buffer, BGSTextureSet** arpForm)
 {
     uint32_t iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(buffer, &iformID);

@@ -1032,13 +1032,13 @@ int BGSBodyPart_lambda_472c18a3_operator_call(unsigned char** holder, BSGeometry
 
 // @f4 0x14055d7d0  shared/tesforms/character/BGSBodyPart.cpp:905
 namespace ns_BGSBodyPart_lambda_74dd28ad_operator_call {
-struct WorkList;
+struct BSGeometrySegmentData;
 
-uint32_t BSGeometrySegmentData_GetNumSegments(WorkList* list);
-uint32_t BSGeometrySegmentData_GetSubSegmentCount(WorkList* list, uint32_t index);
-uint32_t BSGeometrySegmentData_GetUserIndex(WorkList* list, uint32_t index, uint32_t subIndex);
-void BSGeometrySegmentData_EnableSegment(WorkList* list, uint32_t index, uint32_t subIndex, bool flag);
-void BSGeometrySegmentData_DisableSegment(WorkList* list, uint32_t index, uint32_t subIndex, bool flag);
+uint32_t BSGeometrySegmentData_GetNumSegments(BSGeometrySegmentData* list);
+uint32_t BSGeometrySegmentData_GetSubSegmentCount(BSGeometrySegmentData* list, uint32_t index);
+uint32_t BSGeometrySegmentData_GetUserIndex(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex);
+void BSGeometrySegmentData_EnableSegment(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex, bool flag);
+void BSGeometrySegmentData_DisableSegment(BSGeometrySegmentData* list, uint32_t index, uint32_t subIndex, bool flag);
 
 struct BSGeometry {
     virtual void unk00();
@@ -1100,7 +1100,7 @@ struct BSGeometry {
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual WorkList* GetSegmentData();
+    virtual BSGeometrySegmentData* GetSegmentData();
 };
 
 struct Context {
@@ -1112,7 +1112,7 @@ struct Context {
 
 int BGSBodyPart_lambda_74dd28ad_operator_call(Context* context, BSGeometry* apGeometry)
 {
-    WorkList* pseg = apGeometry->GetSegmentData();
+    BSGeometrySegmentData* pseg = apGeometry->GetSegmentData();
     if (pseg != 0) {
         for (uint32_t uisegmentIndex = 0; uisegmentIndex < BSGeometrySegmentData_GetNumSegments(pseg); ++uisegmentIndex) {
             uint32_t uisubSegmentCount = BSGeometrySegmentData_GetSubSegmentCount(pseg, uisegmentIndex);
@@ -1564,16 +1564,18 @@ int BSVisit_TraverseScenegraphGeometries_lambda_85893f47(NiAVObject* apAVObject,
 extern "C" void BSFixedString_ctor(void* pString);
 
 // The object holding five strings.  src: reasoned name
-struct StringOwner {
+namespace BGSBodyPartDefs {
+struct HitReactionData {
     uint64_t ChainStart;   // +0x00
     uint64_t ChainEnd;   // +0x08
     uint64_t VariableX;   // +0x10
     uint64_t VariableY;   // +0x18
     uint64_t VariableZ;   // +0x20
 };
+}
 
 // Constructs the five strings.  src: reasoned name
-StringOwner* BGSBodyPartDefs_HitReactionData_ctor(StringOwner* self)
+BGSBodyPartDefs::HitReactionData* BGSBodyPartDefs_HitReactionData_ctor(BGSBodyPartDefs::HitReactionData* self)
 {
     BSFixedString_ctor(&self->ChainStart);
     BSFixedString_ctor(&self->ChainEnd);
@@ -1799,7 +1801,7 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(BSTList_ModelRefer
 // source flags, and only the id of that result is kept.
 
 // src: the field offsets come from the machine code; the record is not in include/ yet (Q5).
-struct DecalRecord
+struct OLD_PART_DATA
 {
     float    fDamageMult;         // 0x00
     char        unknown_04[4];
@@ -1884,7 +1886,7 @@ struct DecalForm
 
 DecalForm* ActorValue_RemapActorValueIndex(uint8_t formType);
 
-void OLD_PART_DATA_CopyTo(const DecalRecord* record, DecalState* arData)
+void OLD_PART_DATA_CopyTo(const OLD_PART_DATA* record, DecalState* arData)
 {
     arData->fDamageMult = record->fDamageMult;
     arData->pExplosionGenericDebris = record->pExplosionGenericDebris;

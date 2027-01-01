@@ -4327,7 +4327,7 @@ void* GetArrayRecordIfInRange(const RecordArray* apPairs, uint32_t auiIndex)
 // @f4 0x140155580  shared/formcomponents/TESForm.cpp:6651
 namespace ns_BGSTypedFormValuePair_ModValues {
 struct Form;
-struct ModifierContext;
+struct TESBoundObject;
 struct ValueEntries;
 
 struct ValueTable
@@ -4359,7 +4359,7 @@ Form* BGSMod_Property_Mod_GetPairForm(const Mod* value);
 uint32_t BGSTypedFormValuePair_GetFormValue(const ValueEntries* entries, const Form* form);
 void BGSTypedFormValuePair_SetFormValue(ValueTable* values, const Form* form, uint32_t value);
 
-void BGSTypedFormValuePair_ModValues(ValueTable* arpPairs, const Mod* arMod, const ModifierContext* apObj,
+void BGSTypedFormValuePair_ModValues(ValueTable* arpPairs, const Mod* arMod, const TESBoundObject* apObj,
     const ValueEntries* apOrigPairs, uint8_t acRank)
 {
     Form* pform = BGSMod_Property_Mod_GetPairForm(arMod);

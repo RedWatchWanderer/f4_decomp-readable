@@ -69,12 +69,12 @@ void** TESSpellList_ctor(void** apThis)
 
 // @f4 0x1401667f0  shared/formcomponents/TESSpellList.cpp:44
 namespace ns_TESSpellList_dtor {
-struct SpellListData;
+struct TESSpellList_SpellData;
 
 struct TESSpellList
 {
     const void* dispatch;
-    SpellListData* pSpellData;
+    TESSpellList_SpellData* pSpellData;
 };
 
 
@@ -83,14 +83,14 @@ extern const char TESSpellList_vftable;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESSpellList_SpellData_dtor(SpellListData* data);
+void TESSpellList_SpellData_dtor(TESSpellList_SpellData* data);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void TESSpellList_dtor(TESSpellList* list)
 {
     list->dispatch = &TESSpellList_vftable;
-    SpellListData* data = list->pSpellData;
+    TESSpellList_SpellData* data = list->pSpellData;
     if (data)
     {
         TESSpellList_SpellData_dtor(data);

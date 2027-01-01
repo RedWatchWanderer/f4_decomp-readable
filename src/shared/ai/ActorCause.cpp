@@ -1376,13 +1376,13 @@ int64_t BSTArray_ActorCause_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintpt
 
 // @f4 0x14069ac50  shared/ai/ActorCause.h:55
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner {
+struct ActorCause {
     uint8_t unknown0[20];
     int iRefCount;
 };
 
 // Reads the value through argument 1.
-int ActorCause_GetRefCount(Owner* p) { return p->iRefCount; }
+int ActorCause_GetRefCount(ActorCause* p) { return p->iRefCount; }
 
 // @f4 0x14069ac60  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems {

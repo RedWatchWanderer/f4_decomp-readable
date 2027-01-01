@@ -248,12 +248,12 @@ uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 }
 
 // @f4 0x140d0b0e0  game/savegame/buffers/BGSLoadGameBuffer.h:68
-struct UnkObject {
+struct BGSLoadGameBuffer {
     uint64_t unk00;
     void* Buffer_pBuffer;
 };
 
-void* BGSLoadGameBuffer_QBufferPtr(UnkObject* self) {
+void* BGSLoadGameBuffer_QBufferPtr(BGSLoadGameBuffer* self) {
     return self->Buffer_pBuffer;
 }
 

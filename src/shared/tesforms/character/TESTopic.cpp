@@ -936,24 +936,24 @@ namespace ns_TESTopic_RemoveTopicInfo {
 // Clears the slot that holds the given item and, when one was found, refreshes the owner and tells every
 // remaining item its slot number.
 
-class SlotItem;
+class TESTopicInfo;
 
 class TESTopic
 {
 public:
-    void TESTopic_RemoveTopicInfo(SlotItem* item);
+    void TESTopic_RemoveTopicInfo(TESTopicInfo* item);
 
     char       unknown_00[0x50];
-    SlotItem** pTopicInfosA;               // 0x50
+    TESTopicInfo** pTopicInfosA;               // 0x50
     uint32_t   unknown_58;
     uint32_t   unknown_5c;
     uint32_t   uiNumTopicInfos;               // 0x60
 };
 
 void TESTopic_Compact(TESTopic* owner, uint32_t flags);
-void TESTopicInfo_SetInfoIndex(SlotItem* item, uint16_t slot);
+void TESTopicInfo_SetInfoIndex(TESTopicInfo* item, uint16_t slot);
 
-void TESTopic::TESTopic_RemoveTopicInfo(SlotItem* apInfo)
+void TESTopic::TESTopic_RemoveTopicInfo(TESTopicInfo* apInfo)
 {
     uint32_t zero = 0;
     bool bfound = false;
@@ -1576,7 +1576,7 @@ void TESTopic_InitInfoTree(int64_t self)
 
 // @f4 0x14061c4b0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1587,7 +1587,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* apAlias)
+int TESTopic_lambda_8de6e4b6_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

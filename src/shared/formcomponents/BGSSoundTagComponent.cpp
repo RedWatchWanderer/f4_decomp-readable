@@ -60,17 +60,17 @@ void BGSSoundTagComponent_dtor(BGSSoundTagComponent* object)
 
 // @f4 0x140055050  shared/formcomponents/BGSSoundTagComponent.cpp:133
 namespace ns_BGSSoundTagComponent_LookupTag {
-struct BGSSoundTagComponent_LookupTag_Source;
-struct BGSSoundTagComponent_LookupTag_Handle;
+struct BGSSoundTagComponent;
+struct BGSSoundTagSet;
 struct BGSSoundTagComponent_LookupTag_Argument;
 
-BGSSoundTagComponent_LookupTag_Handle* BGSSoundTagComponent_GetTagSet(BGSSoundTagComponent_LookupTag_Source* source);
-void* BGSSoundTagSet_LookupTag(BGSSoundTagComponent_LookupTag_Handle* handle, BGSSoundTagComponent_LookupTag_Argument* argument);
+BGSSoundTagSet* BGSSoundTagComponent_GetTagSet(BGSSoundTagComponent* source);
+void* BGSSoundTagSet_LookupTag(BGSSoundTagSet* handle, BGSSoundTagComponent_LookupTag_Argument* argument);
 
 // Resolves the source to its handle and forwards the argument to it; null when there is no handle.
-void* BGSSoundTagComponent_LookupTag(BGSSoundTagComponent_LookupTag_Source* source, BGSSoundTagComponent_LookupTag_Argument* arTag)
+void* BGSSoundTagComponent_LookupTag(BGSSoundTagComponent* source, BGSSoundTagComponent_LookupTag_Argument* arTag)
 {
-    BGSSoundTagComponent_LookupTag_Handle* ptags = BGSSoundTagComponent_GetTagSet(source);
+    BGSSoundTagSet* ptags = BGSSoundTagComponent_GetTagSet(source);
     if (ptags) {
         return BGSSoundTagSet_LookupTag(ptags, arTag);
     }

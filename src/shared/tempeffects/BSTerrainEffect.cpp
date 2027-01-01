@@ -336,7 +336,7 @@ unsigned int BSTerrainEffect_Update(BSTerrainEffect* apThis, float afTimeDelta)
 }   // namespace ns_BSTerrainEffect_Update
 
 // @f4 0x14073b800  shared/tempeffects/BSTerrainEffect.cpp:482
-struct UnkObject {
+struct BSTerrainEffect {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
@@ -345,7 +345,7 @@ struct UnkObject {
     uint8_t bInitialized;
 };
 
-unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(UnkObject* self) {
+unsigned int BSTerrainEffect_GetManagerHandlesSaveLoad(BSTerrainEffect* self) {
     return self->bInitialized;
 }
 

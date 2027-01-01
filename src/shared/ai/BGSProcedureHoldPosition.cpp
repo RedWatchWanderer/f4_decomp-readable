@@ -1494,12 +1494,12 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes(cons
 }   // namespace ns_BGSProcedureTyped_GetParamRequired_kProcedureHoldPositionParamTypes
 
 // @f4 0x1406e4fd0  shared/ai/BGSProcessContext.h:373
-struct UnkObject {
+struct BGSProcedureCleanUpContext {
     uint64_t rActor;
     void* rActorPackage;
 };
 
-void* BGSProcedureCleanUpContext_QActorPackage(UnkObject* self) {
+void* BGSProcedureCleanUpContext_QActorPackage(BGSProcedureCleanUpContext* self) {
     return self->rActorPackage;
 }
 

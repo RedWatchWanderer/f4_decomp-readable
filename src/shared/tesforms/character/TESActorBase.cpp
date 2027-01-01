@@ -538,7 +538,7 @@ struct SourceFile
     bool HasExtraData() const { return ((iChangeFlags >> 5) & 1) != 0; }
 };
 
-struct LoadedForm
+struct TESActorBase
 {
     char base00[0x68];
     char component68[0x80];
@@ -547,7 +547,7 @@ struct LoadedForm
     char strFullName[8];
 };
 
-void TESForm_LoadGame(LoadedForm* form, SourceFile* file);
+void TESForm_LoadGame(TESActorBase* form, SourceFile* file);
 void TESActorBaseData_LoadGame(void* component, SourceFile* file);
 void TESSpellList_LoadGame(void* component, SourceFile* file);
 void TESAIForm_LoadGame(void* component, SourceFile* file);
@@ -555,7 +555,7 @@ void BGSLoadGameBuffer_LoadStringA_char(SourceFile* file, char* buffer);
 void BGSLocalizedString_SetString(void* extraData, char* buffer);
 
 // Loads the form's base data and components, then its extra data when the file has it.
-void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
+void TESActorBase_LoadGame(TESActorBase* form, SourceFile* file)
 {
     TESForm_LoadGame(form, file);
     TESActorBaseData_LoadGame(form->component68, file);

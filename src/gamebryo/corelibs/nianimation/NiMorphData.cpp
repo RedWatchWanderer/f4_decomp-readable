@@ -759,12 +759,12 @@ struct Triple_141c40250
     uint32_t x, y, z;
 };
 
-struct TripleArray_141c40250
+struct NiMorphData_MorphTarget
 {
     uint32_t* m_aTargetVerts;
 };
 
-Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(TripleArray_141c40250* array, Triple_141c40250* out, uint32_t uiIndex)
+Triple_141c40250* NiMorphData_MorphTarget_GetTargetVert(NiMorphData_MorphTarget* array, Triple_141c40250* out, uint32_t uiIndex)
 {
     uint64_t i = (uint64_t)uiIndex * 3;
     uint32_t* d = array->m_aTargetVerts;

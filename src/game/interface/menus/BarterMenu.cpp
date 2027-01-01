@@ -6357,13 +6357,15 @@ template unsigned SortedInsert(BSTArray<BoundObjectPointer, BSTArrayHeapAllocato
 // @f4 0x140b01ff0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_ContainerMenuBase {
 class SortedArray;
-struct ArrayEntry;
-class EntryOrder;
+struct InventoryUserUIInterfaceEntry;
+struct ContainerMenuBase {
+class ItemSorter;
+};
 
-extern int32_t FindFirstGreaterEqualSorted_ContainerMenuBase(const SortedArray* entries, const ArrayEntry& entry, const EntryOrder& compare);
-extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_ContainerMenuBase(const SortedArray* entries, const InventoryUserUIInterfaceEntry& entry, const ContainerMenuBase::ItemSorter& compare);
+extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const InventoryUserUIInterfaceEntry& entry);
 
-int32_t SortedInsert_ContainerMenuBase(SortedArray* arArray, const ArrayEntry& arValue, const EntryOrder& arFunctor)
+int32_t SortedInsert_ContainerMenuBase(SortedArray* arArray, const InventoryUserUIInterfaceEntry& arValue, const ContainerMenuBase::ItemSorter& arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_ContainerMenuBase(arArray, arValue, arFunctor);
     if (index != -1)

@@ -207,11 +207,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -293,7 +297,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -393,7 +397,7 @@ bool BGSMovementType::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1772,12 +1776,14 @@ void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, voi
 }
 
 // @f4 0x14056dd60  bspathfinding/MovementDefines.h:119
-struct WeightTable {
+namespace Movement {
+struct MaxSpeeds {
     float Speeds[7][4];
 };
+}
 
 // src: reasoned name (scales a 7x4 weight table by a non-negative factor)
-void ScaleWeightTable(WeightTable* table, float afMultiplier)
+void ScaleWeightTable(Movement::MaxSpeeds* table, float afMultiplier)
 {
     if (afMultiplier >= 0.0f) {
         for (int i = 0; i < 7; ++i)

@@ -59,10 +59,9 @@ template <class T> struct BSSimpleList {
 };
 typedef BSSimpleList<EffectSetting *> RecordList;
 extern RecordList EffectSettingCollection_Instance;
-struct EffectFilter;
-bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, unsigned);
+bool EffectSetting_FilterCompare(EffectSetting *, const EffectSetting *, bool, unsigned);
 
-RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *apFilter, bool abAnyFlags,
+RecordList *EffectSettingCollection_GetEffectSettings(const EffectSetting *apFilter, bool abAnyFlags,
                           unsigned aiFlagsNotSet, bool abSortByEffectName) {
   RecordList *presult = new RecordList;
   for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->m_pkNext) {
@@ -590,12 +589,12 @@ void* ClearValuePairStorage(void* storage)
 }
 
 // @f4 0x140072d10  shared/magic/EffectSettingCollection.cpp:64
-struct EffectCollection;
-extern void EffectSettingCollection_ClearData(EffectCollection* collection);
-extern void BSSimpleList_EffectSetting_dtor(EffectCollection* collection);
+struct EffectSettingCollection;
+extern void EffectSettingCollection_ClearData(EffectSettingCollection* collection);
+extern void BSSimpleList_EffectSetting_dtor(EffectSettingCollection* collection);
 
 // src: reasoned name; performs both stages of collection cleanup.
-void CleanupEffectCollection(EffectCollection* collection)
+void CleanupEffectCollection(EffectSettingCollection* collection)
 {
     EffectSettingCollection_ClearData(collection);
     BSSimpleList_EffectSetting_dtor(collection);

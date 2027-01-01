@@ -148,8 +148,8 @@ void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect
 }
 
 // @f4 0x140c4d300  game/magic/AccumulatingValueModifierEffect.cpp:83
-class AccumulatingSaveBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(AccumulatingSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
 
 // src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
 struct AccumulatingValueModifierEffectView {
@@ -179,11 +179,11 @@ struct AccumulatingValueModifierEffectView {
     float fHoldTimer;  // B0
 };
 
-void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer);  // the base effect's save
+void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, BGSLoadFormBuffer* buffer);  // the base effect's save
 
 // src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable). Saves the base
 // effect, then its three accumulator values.
-void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* apLoadGameBuffer)
+void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffect_LoadGame(effect, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->fAccumulatedMagnitude, 4, 4);
@@ -926,7 +926,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FindMaxMagnitudeVisitor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -937,13 +937,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FindMaxMagnitudeVisitor* arg);
 };
 
-void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* node, FindMaxMagnitudeVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FindMaxMagnitudeVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -961,7 +961,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FinishActiveEffectVisitor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -972,13 +972,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FinishActiveEffectVisitor* arg);
 };
 
-void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* node, FinishActiveEffectVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FinishActiveEffectVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;

@@ -1489,8 +1489,8 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
 
 // @f4 0x1406f9120  shared/ai/BGSProcedureSandbox.cpp:1925
 namespace ns_BGSProcedureSandboxExecState_LoadGame {
-struct SaveReader;
-struct LoadContext;
+struct BGSLoadFormBuffer;
+struct CustomActorPackageData;
 struct Entry { unsigned formId, first, second, third, fourth; };
 struct BSFixedString { const char* pData; };
 struct Procedure;
@@ -1498,21 +1498,21 @@ struct ProcedureFactory { virtual ~ProcedureFactory(); virtual Procedure* Create
 struct Bucket { const char* key; ProcedureFactory* factory; Bucket* next; };
 struct Registry;
 struct BGSProcedureSandboxExecState;
-struct PathReader { void** methods; SaveReader* apLoadGameBuffer; };
+struct PathReader { void** methods; BGSLoadFormBuffer* apLoadGameBuffer; };
 
-extern void BGSLoadGameBuffer_LoadDataEndian(SaveReader*, void*, unsigned, unsigned);
-extern void AITimeStamp_LoadGame(void*, SaveReader*);
-extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader*, void*);
-extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(SaveReader*);
+extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer*, void*, unsigned, unsigned);
+extern void AITimeStamp_LoadGame(void*, BGSLoadFormBuffer*);
+extern void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer*, void*);
+extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadFormBuffer*);
 extern void BSTArray_SandBoxTarget_BSTArrayHeapAllocator_SetSize(void*, unsigned);
 extern void BSTArray_SandboxFurnitureInfo_BSTArrayHeapAllocator_SetSize(void*, unsigned);
 extern void BSFixedString_ctor(BSFixedString*);
 extern void BSFixedString_dtor(BSFixedString*);
-extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(SaveReader*, BSFixedString*);
+extern void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadFormBuffer*, BSFixedString*);
 extern Registry* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern Registry* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern void BSCRC32_GenerateCRC_uint64(unsigned*, const char*, unsigned);
-extern void PathingStreamLoadGame_ctor(PathReader*, SaveReader*);
+extern void PathingStreamLoadGame_ctor(PathReader*, BGSLoadFormBuffer*);
 extern void PathingStreamLoadGame_dtor(PathReader*);
 template<class T> inline T& member(void* object, size_t offset)
 {
@@ -1541,9 +1541,9 @@ inline void FindEntry(Registry* registry, const BSFixedString& name, Bucket*& fo
 }
 struct ProcedureMethods {
     void* baseMethods[7];
-    void (*loadState)(Procedure*, SaveReader*, LoadContext*);
+    void (*loadState)(Procedure*, BGSLoadFormBuffer*, CustomActorPackageData*);
     void* procedureMethods[17];
-    void (*loadProcedure)(Procedure*, SaveReader*);
+    void (*loadProcedure)(Procedure*, BGSLoadFormBuffer*);
 };
 struct Procedure { ProcedureMethods* methods; };
 struct PathMethods {
@@ -1551,7 +1551,7 @@ struct PathMethods {
     void (*readPath)(PathReader*, void*);
 };
 
-void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, SaveReader* apLoadGameBuffer, LoadContext* apCustomData)
+void BGSProcedureSandboxExecState_LoadGame(BGSProcedureSandboxExecState* state, BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0x8), 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &member<unsigned>(state, 0x68), 4, 4);

@@ -1705,10 +1705,10 @@ struct AmbientColor {
     }
 };
 
-struct LightingTemplate;
+struct BGSLightingTemplate;
 struct Cell;
-extern unsigned BGSLightingTemplate_GetDataDirectionalAmbientColor(LightingTemplate*, int channel);
-extern float BGSLightingTemplate_GetDataAmbientFresnel(LightingTemplate*);
+extern unsigned BGSLightingTemplate_GetDataDirectionalAmbientColor(BGSLightingTemplate*, int channel);
+extern float BGSLightingTemplate_GetDataAmbientFresnel(BGSLightingTemplate*);
 extern unsigned TESObjectCELL_GetDataDirectionalAmbientColor(Cell*, int channel);
 extern float TESObjectCELL_GetDataAmbientFresnel(Cell*);
 
@@ -1725,7 +1725,7 @@ struct AmbientPalette {
 };
 struct Sky {
     char sceneLinks[0x28];
-    LightingTemplate* pExtLightingOverride;
+    BGSLightingTemplate* pExtLightingOverride;
     char lightSettings[0x240];
     AmbientPalette previous;
     char transitionState[0xcc];
@@ -1734,14 +1734,14 @@ struct Sky {
     AmbientPalette current;
 
     bool usesPrevious() const { return (uiFlags >> 23) & 1; }
-    void readPower(float& out, LightingTemplate* source) const {
+    void readPower(float& out, BGSLightingTemplate* source) const {
         if (source) out = BGSLightingTemplate_GetDataAmbientFresnel(source);
         else if (pExtLightingOverride) out = BGSLightingTemplate_GetDataAmbientFresnel(pExtLightingOverride);
         else if (tes->cell) out = TESObjectCELL_GetDataAmbientFresnel(tes->cell);
     }
 };
-void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, LightingTemplate* apTemplate0,
-                   LightingTemplate* apTemplate1, float afBlend, AmbientColor aColors[][2],
+void Sky_GetDirectionalAmbientColorsFromTemplate(Sky* state, BGSLightingTemplate* apTemplate0,
+                   BGSLightingTemplate* apTemplate1, float afBlend, AmbientColor aColors[][2],
                    AmbientColor& arSpecularTint, float& arSpecularFresnel)
 {
     for (unsigned uicolorIndex = 0; uicolorIndex < 7; ++uicolorIndex) {
@@ -5269,12 +5269,12 @@ bool BSTScatterTableBase_GetAtImpl_BSMultiBoundNode_BSPointerHandle(uint8_t* sel
 }
 
 // @f4 0x140658130  game/savegame/buffers/BGSSaveGameBuffer.h:52
-struct UnkObject {
+struct BGSSaveGameBuffer {
     uint64_t unk00;
     void* Buffer;
 };
 
-void* BGSSaveGameBuffer_GetBuffer(UnkObject* self) {
+void* BGSSaveGameBuffer_GetBuffer(BGSSaveGameBuffer* self) {
     return &self->Buffer;
 }
 

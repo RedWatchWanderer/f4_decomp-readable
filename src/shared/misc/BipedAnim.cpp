@@ -4713,7 +4713,7 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* apAV
 // @f4 0x1401c7050  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor {
 struct Node;
-struct Leaf;
+struct BSGeometry;
 
 class NiAVObject {
 public:
@@ -4725,7 +4725,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 struct Node {
@@ -4737,13 +4737,13 @@ struct Node {
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
-void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, Leaf* leaf);
+void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, BSGeometry* leaf);
 
 int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->IsGeometry()) {
+        if (BSGeometry* leaf = apAVObject->IsGeometry()) {
             BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, leaf);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;

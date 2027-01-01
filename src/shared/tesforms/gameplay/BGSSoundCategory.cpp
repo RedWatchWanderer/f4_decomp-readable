@@ -91,11 +91,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -178,7 +182,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -273,7 +277,7 @@ bool BGSSoundCategory::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1680,14 +1684,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace BGSSoundCategoryUtils {
+class MenuCategoryVolumeChangedEvent;
+}
 class BSTEventSource;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource* source) = 0;
+    virtual int ProcessEvent(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent* event, BSTEventSource* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1700,12 +1706,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* event);
+    void BSTEventSource_Notify_BGSSoundCategoryUtils(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource::BSTEventSource_Notify_BGSSoundCategoryUtils(const UnknownEvent* arEvent)
+void BSTEventSource::BSTEventSource_Notify_BGSSoundCategoryUtils(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

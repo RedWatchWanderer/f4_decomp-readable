@@ -4803,16 +4803,16 @@ bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* 
 
 // @f4 0x140caa2a0  game/ai/AIProcess.h:1372
 namespace ns_AIProcess_GetEquippedItems_ActorUtils {
-struct AIProcess_GetEquippedItems_ActorUtils_Owner;
+struct AIProcess;
 struct AIProcess_GetEquippedItems_ActorUtils_Target;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess_GetEquippedItems_ActorUtils_Owner* owner);
-AIProcess_GetEquippedItems_ActorUtils_Target* AIProcess_GetEquippedItemArray(AIProcess_GetEquippedItems_ActorUtils_Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+AIProcess_GetEquippedItems_ActorUtils_Target* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, int spins);
 void BSTArray_CopyTo_EquippedItem(AIProcess_GetEquippedItems_ActorUtils_Target* target, void* argument);
 
 // Forwards the argument to the owner's target while holding the owner's lock, when it has one.
-void AIProcess_GetEquippedItems_ActorUtils(AIProcess_GetEquippedItems_ActorUtils_Owner* owner, void* arEquippedItemArray)
+void AIProcess_GetEquippedItems_ActorUtils(AIProcess* owner, void* arEquippedItemArray)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock) {

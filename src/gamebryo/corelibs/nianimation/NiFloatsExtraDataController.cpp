@@ -18,12 +18,12 @@ extern "C" {
     void NiExtraDataController_CopyMembers(void* param_rcx, void* param_rdx);
 }
 
-struct UnkObject {
+struct NiFloatsExtraDataController {
     uint8_t unk00[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 };
 
-void NiFloatsExtraDataController_CopyMembers(UnkObject* self, UnkObject* pkDest) {
+void NiFloatsExtraDataController_CopyMembers(NiFloatsExtraDataController* self, NiFloatsExtraDataController* pkDest) {
     NiExtraDataController_CopyMembers(self, pkDest);
     uint32_t val = self->m_iFloatsExtraDataIndex;
     pkDest->m_iFloatsExtraDataIndex = val;

@@ -263,8 +263,8 @@ void BSExtraData::SetExtraType(bool acType) { cEtype = acType; }
 }   // namespace ns_BSExtraData_SetExtraType
 
 // @f4 0x1400b5e30  shared/extradata/ExtraDataObjects.h:3202
-struct Flags18 { char pad[0x18]; uint32_t uiFlags; };
-void SetFlagMask(Flags18* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
+struct ExtraFlags { char pad[0x18]; uint32_t uiFlags; };
+void SetFlagMask(ExtraFlags* s, uint32_t aeFlag, bool abValue) { if (abValue) s->uiFlags |= aeFlag; else s->uiFlags &= ~aeFlag; }
 
 // @f4 0x1400b5e40  shared/extradata/ExtraDataList.h:749
 void BSExtraData_SetFlags(int64_t self,uint16_t ausFlags,char abTF)

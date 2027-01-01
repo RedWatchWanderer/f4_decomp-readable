@@ -592,11 +592,11 @@ int LooksMenu_ProcessEvent()
 // @f4 0x140b3ef70  game/interface/menus/LooksMenu.cpp:1316
 // Registers the character editing menu's script callbacks by name, each with its own index.
 
-struct CharacterMenu;
+struct LooksMenu;
 
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(CharacterMenu* menu, const char* name, uint32_t index);
+void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(LooksMenu* menu, const char* name, uint32_t index);
 
-void LooksMenu_MapCodeObjectFunctions(CharacterMenu* menu)
+void LooksMenu_MapCodeObjectFunctions(LooksMenu* menu)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ConfirmAndCloseMenu", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeSex", 1);
@@ -3191,14 +3191,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class LooksMenuEvent;
 class BSTEventSource_LooksMenuEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LooksMenuEvent* source) = 0;
+    virtual int ProcessEvent(const LooksMenuEvent* event, BSTEventSource_LooksMenuEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3211,12 +3211,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_LooksMenuEvent_Notify(const LooksMenuEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LooksMenuEvent::BSTEventSource_LooksMenuEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LooksMenuEvent::BSTEventSource_LooksMenuEvent_Notify(const LooksMenuEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

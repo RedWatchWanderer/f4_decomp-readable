@@ -396,11 +396,11 @@ void BGSLocalizedString::LoadChunk(TESFile &arFile) {
 }   // namespace ns_BGSLocalizedString_LoadChunk
 
 // @f4 0x1401b3370  shared/misc/BGSLocalizedString.cpp:2770
-struct Integer {
+struct BGSLocalizedStringDL {
     int uiID;
 };
 
-Integer* BGSLocalizedStringDL_ctor(Integer* integer)
+BGSLocalizedStringDL* BGSLocalizedStringDL_ctor(BGSLocalizedStringDL* integer)
 {
     integer->uiID = 0;
     return integer;

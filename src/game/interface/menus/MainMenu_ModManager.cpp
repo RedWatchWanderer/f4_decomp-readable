@@ -3942,12 +3942,12 @@ void BSFixedString_operator_shl(BSFixedString*, const char*);
 void BSFixedString_dtor(BSFixedString*);
 
 struct DataHandler;
-struct ModFile;
+struct TESFile;
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-ModFile* TESDataHandler_GetListFile(DataHandler*, const char*);
-void TESFile_SetChecked(ModFile*, bool);
-void TESFile_CloseTES(ModFile*, bool);
-void TESDataHandler_RemoveListFile(DataHandler*, ModFile*);
+TESFile* TESDataHandler_GetListFile(DataHandler*, const char*);
+void TESFile_SetChecked(TESFile*, bool);
+void TESFile_CloseTES(TESFile*, bool);
+void TESDataHandler_RemoveListFile(DataHandler*, TESFile*);
 void TESDataHandler_CloseRegisteredArchive(DataHandler*, BSFixedString*);
 
 struct ModService;
@@ -4010,7 +4010,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
             ModManagerPluginUtility_DeleteFilesUsingManifest(strfoundManifest.Get());
             BSSystemFile_DeleteFileA(strfoundManifest.Get());
         } else {
-            ModFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
+            TESFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
             if (pfile) {
                 TESFile_SetChecked(pfile, false);
                 TESFile_CloseTES(pfile, true);

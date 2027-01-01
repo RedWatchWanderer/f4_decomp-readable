@@ -1591,21 +1591,21 @@ class ReferenceEffect;
 class ActiveEffect
 {
 public:
-    class HitEffectVisitor
+    class ForEachHitEffectVisitor
     {
     public:
-        virtual ~HitEffectVisitor();
+        virtual ~ForEachHitEffectVisitor();
         virtual int Visit(ReferenceEffect* apEffect);
     };
 
-    void ForEachHitEffect(HitEffectVisitor& arVisitor);
+    void ForEachHitEffect(ForEachHitEffectVisitor& arVisitor);
 
     char pad0[0x68];
     BSSimpleList<ReferenceEffect*>* pHitEffects;
 };
 
 // src: PC_PDB_2019 0x140c4fe80
-void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
+void ActiveEffect::ForEachHitEffect(ForEachHitEffectVisitor& arVisitor)
 {
     int result = 1;
     for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && result == 1; plist = plist->m_pkNext)

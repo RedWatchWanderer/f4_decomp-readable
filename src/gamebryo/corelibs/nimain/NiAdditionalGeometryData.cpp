@@ -759,13 +759,15 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 #pragma pop_macro("MAX_STREAM_COMP_ARRAY_SIZE")
 
 // @f4 0x141bda090  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:554
-struct SizedData {
+struct NiAdditionalGeometryData {
+struct NiAGDDataBlock {
   uint32_t m_uiDataBlockSize;
   const void *m_pucDataBlock;
 };
+};
 
 // src: reasoned name: compares byte buffers with 32-bit lengths.
-bool EqualSizedData(const SizedData *left, const SizedData *pkOther) {
+bool EqualSizedData(const NiAdditionalGeometryData::NiAGDDataBlock *left, const NiAdditionalGeometryData::NiAGDDataBlock *pkOther) {
   if (left->m_uiDataBlockSize != pkOther->m_uiDataBlockSize) {
     return false;
   }

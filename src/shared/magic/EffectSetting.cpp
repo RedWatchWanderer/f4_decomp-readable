@@ -1382,7 +1382,7 @@ void* EffectSetting::GetAssociatedKeyword()
 // @f4 0x14006fd50  shared/magic/EffectSetting.cpp:799
 namespace ns_EffectSetting_HasKeyword {
 struct PluginFileList;
-struct KeywordQueryContext;
+struct TBO_InstanceData;
 
 
 struct EffectSetting
@@ -1399,13 +1399,13 @@ struct EffectSetting
         return *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(this) + archetypeOffset);
     }
 
-    bool HasKeyword(const BGSKeyword* keyword, const KeywordQueryContext* context) const;
+    bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* context) const;
 };
 
-bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const BGSKeyword* keyword, const KeywordQueryContext* context);
+bool BGSKeywordForm_HasKeyword(const EffectSetting* effect, const BGSKeyword* keyword, const TBO_InstanceData* context);
 uint32_t EffectArchetypes_GetAssociatedFormType(int32_t archetype);
 
-bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const KeywordQueryContext* apData) const
+bool EffectSetting::HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const
 {
     bool bresult = BGSKeywordForm_HasKeyword(this, apKeyword, apData);
     if (!bresult && EffectArchetypes_GetAssociatedFormType(GetArchetype()) == KYWD_ID && apKeyword)
@@ -2413,7 +2413,7 @@ unsigned int BSTArray_Add_EffectSetting(Object* apThis, unsigned int aP0, unsign
 
 // @f4 0x140070bd0  shared/fileio/TESFile.h:665
 namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair {
-struct PluginFile;
+struct TESFile;
 
 struct BSStreamer_ScrapStreamer
 {
@@ -2464,9 +2464,9 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(PluginFile* file, SoundPair* apData, uint32_t auiCount)
+bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(TESFile* file, SoundPair* apData, uint32_t auiCount)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);

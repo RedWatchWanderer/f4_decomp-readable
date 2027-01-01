@@ -169,30 +169,30 @@ void TES_GetLandMaterialType(void)
 }
 
 // @f4 0x1400fa420  shared/fileio/TES.cpp:7356
-struct ValueProvider;
-struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
-extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
+struct TESLandTexture;
+struct TES;
+extern TESLandTexture* TES_GetLandTexture(TES* owner);
+extern float TESLandTexture_GetHavokFrictionValue(TESLandTexture* provider);
 
 // src: reasoned name; reads the available provider or returns the shared default value.
-float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
+float QueryPrimaryValueOrDefault(TES* owner)
 {
-    ValueProvider* ptex = TES_GetLandTexture(owner);
+    TESLandTexture* ptex = TES_GetLandTexture(owner);
     if (ptex)
         return TESLandTexture_GetHavokFrictionValue(ptex);
     return 0.3f;
 }
 
 // @f4 0x1400fa450  shared/fileio/TES.cpp:7370
-struct ValueProvider;
-struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
-extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
+struct TESLandTexture;
+struct TES;
+extern TESLandTexture* TES_GetLandTexture(TES* owner);
+extern float TESLandTexture_GetHavokRestitutionValue(TESLandTexture* provider);
 
 // src: reasoned name; reads the available provider or returns the shared default value.
-float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
+float QuerySecondaryValueOrDefault(TES* owner)
 {
-    ValueProvider* ptex = TES_GetLandTexture(owner);
+    TESLandTexture* ptex = TES_GetLandTexture(owner);
     if (ptex)
         return TESLandTexture_GetHavokRestitutionValue(ptex);
     return 0.3f;

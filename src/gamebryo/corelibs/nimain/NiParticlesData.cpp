@@ -818,14 +818,14 @@ void BSTArray_unsigned_short_BSScrapArrayAllocator_ConstructDefaultItems()
 }
 
 // @f4 0x141bd3a00  gamebryo/corelibs/nimain/NiParticlesData.inl:101
-struct UnkObject {
+struct NiParticlesData {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
     uint16_t m_usActive;
 };
 
-unsigned int NiParticlesData_GetActiveVertexCount(UnkObject* self) {
+unsigned int NiParticlesData_GetActiveVertexCount(NiParticlesData* self) {
     return self->m_usActive;
 }
 

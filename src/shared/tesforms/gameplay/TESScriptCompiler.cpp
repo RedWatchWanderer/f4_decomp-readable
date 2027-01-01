@@ -2847,11 +2847,11 @@ struct ScriptCompileData
     BSSimpleList_SCRIPT_LINE_ptr listLines;
 };
 
-struct ScriptBlock;
+struct ScriptCompiler;
 
 void ScriptCompiler_ScriptError(ScriptCompileData* compiler, const char* message, ...);
 
-int32_t ScriptCompiler_CountBlockLines(ScriptBlock* block, ScriptCompileData* apCompileData, const uint32_t& apStartingLine)
+int32_t ScriptCompiler_CountBlockLines(ScriptCompiler* block, ScriptCompileData* apCompileData, const uint32_t& apStartingLine)
 {
     int32_t count = 0;
     int32_t done = 0;
@@ -3409,7 +3409,7 @@ bool AreParenthesesBalanced(const char* apExpLine, int auiLineOffset) // src: re
 
 // @f4 0x1404eda80  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -3420,7 +3420,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, Closable21e* apAlias)
+int TESScriptCompiler_lambda_0da86e2f_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

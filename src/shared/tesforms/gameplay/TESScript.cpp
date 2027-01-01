@@ -4110,7 +4110,7 @@ void Script::ClearAllReferenceObjects()
 
 // @f4 0x1404e5520  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -4121,7 +4121,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScript_lambda_dc9725cb_operator_call(void* self, Closable21e* apAlias)
+int TESScript_lambda_dc9725cb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -5790,12 +5790,12 @@ TESQuest* Script::QParentQuest() {
 }   // namespace ns_Script_QParentQuest
 
 // @f4 0x1404e6a50  shared/tesforms/character/TESQuest.h:775
-struct Obj {
+struct TESQuest {
     char m_pad_0x0[0x2c8];
     void* pStartEventData;
 };
 
-void* TESQuest_QStartingEventData(Obj* self) { return self->pStartEventData; }
+void* TESQuest_QStartingEventData(TESQuest* self) { return self->pStartEventData; }
 
 // @f4 0x1404e6a60  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_SCRIPT_REFERENCED_OBJECT_Remove {

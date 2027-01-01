@@ -293,12 +293,12 @@ bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(Poi
 }
 
 // @f4 0x14027f400  gamebryo/corelibs/nimain/NiQuaternion.inl:231
-struct Quat
+struct NiQuaternion
 {
     float m_fW, m_fX, m_fY, m_fZ;
 };
 
-void NiQuaternion_Normalize(Quat* q)
+void NiQuaternion_Normalize(NiQuaternion* q)
 {
     float len = sqrtf(q->m_fW * q->m_fW + q->m_fX * q->m_fX + q->m_fY * q->m_fY + q->m_fZ * q->m_fZ);
     float inv = 1.0f / len;

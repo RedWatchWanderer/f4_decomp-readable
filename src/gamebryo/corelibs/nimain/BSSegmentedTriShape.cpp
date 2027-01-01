@@ -6,14 +6,14 @@
 #include "types/BSGeometrySegmentData.h"
 
 // @f4 0x141bc5080  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:101
-struct Arg1;
+struct BSSegmentedTriShape;
 
 struct Member150_Arg1
 {
 	char data[0x8];
 };
 
-struct Arg1
+struct BSSegmentedTriShape
 {
 	char pad00[0x150];
 	Member150_Arg1 k150;
@@ -22,7 +22,7 @@ struct Arg1
 void NiTriShape_CopyMembers();
 void BSGeometrySegmentData_CopyMembers(void*, void*, unsigned __int64);
 
-void BSSegmentedTriShape_CopyMembers(void*, Arg1* apArg1, unsigned __int64 auiArg2)
+void BSSegmentedTriShape_CopyMembers(void*, BSSegmentedTriShape* apArg1, unsigned __int64 auiArg2)
 {
 	NiTriShape_CopyMembers();
 	BSGeometrySegmentData_CopyMembers(&apArg1->k150, &apArg1->k150, auiArg2);
@@ -238,7 +238,7 @@ void* BSSegmentedTriShape_scalar_deleting_dtor(BSSegmentedTriShape* apArg1, int 
 
 // @f4 0x141bc5480  gamebryo/corelibs/nimain/NiGeometry.h:153
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct NiAlphaProperty {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
@@ -247,15 +247,15 @@ struct RefObject {
 // An object holding a counted pointer at +0x120.  src: reasoned name
 struct Holder {
     char unknown000[0x120];
-    RefObject* object;
+    NiAlphaProperty* object;
 
-    void NiGeometry_AttachProperty(RefObject* apProp);
+    void NiGeometry_AttachProperty(NiAlphaProperty* apProp);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::NiGeometry_AttachProperty(RefObject* apProp)
+void Holder::NiGeometry_AttachProperty(NiAlphaProperty* apProp)
 {
-    RefObject* old = object;
+    NiAlphaProperty* old = object;
     if (old != apProp) {
         if (apProp)
             _InterlockedIncrement(&apProp->m_uiRefCount);

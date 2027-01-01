@@ -1220,11 +1220,11 @@ struct BGSLoadFormBuffer
     SavedFormReference owner;
 };
 
-struct ActorImport;
+struct BGSObjectInstanceExtra;
 TESObjectREFR* BGSLoadFormData_GetForm(SavedFormReference* reference);
-void BGSObjectInstanceExtra_RecreateSubsegmentDamage(ActorImport* importer, TESObjectREFR* form, bool update);
+void BGSObjectInstanceExtra_RecreateSubsegmentDamage(BGSObjectInstanceExtra* importer, TESObjectREFR* form, bool update);
 
-void BGSObjectInstanceExtra_InitLoadGame(ActorImport* importer, BGSLoadFormBuffer* apLoadGameBuffer)
+void BGSObjectInstanceExtra_InitLoadGame(BGSObjectInstanceExtra* importer, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESObjectREFR* ploadform = BGSLoadFormData_GetForm(&apLoadGameBuffer->owner);
     if (ploadform && ploadform->dispatch->getData(ploadform))
@@ -1669,10 +1669,14 @@ uint32_t BGSObjectInstanceExtra_lambda_c05dacfe_operator_call(ItemCountVisitor* 
 // @f4 0x14003e040  shared/extradata/BGSObjectInstanceExtra.cpp:376
 namespace ns_BGSObjectInstanceExtra_lambda_b66542e9_operator_call {
 struct VT { char pad[0x38]; void* (*fn)(void*); };
-struct Obj { char pad[0x48]; VT* vt; };
+namespace BGSMod {
+namespace Attachment {
+struct Mod { char pad[0x48]; VT* vt; };
+}
+}
 struct Self { int* counter; };
 
-int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
+int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, BGSMod::Attachment::Mod* arMod)
 {
     void* r = arMod->vt->fn(&arMod->vt);
     if (r && *(char*)r)
@@ -1684,12 +1688,16 @@ int BGSObjectInstanceExtra_lambda_b66542e9_operator_call(Self* self, Obj* arMod)
 // @f4 0x14003e0a0  shared/extradata/BGSObjectInstanceExtra.cpp:400
 namespace ns_BGSObjectInstanceExtra_lambda_c56f24c2_operator_call {
 struct VT { char pad[0x38]; void* (*fn)(void*); };
-struct Obj { char pad[0x48]; VT* vt; };
+namespace BGSMod {
+namespace Attachment {
+struct Mod { char pad[0x48]; VT* vt; };
+}
+}
 struct Self { uint8_t* a; uint8_t* b; uint8_t* c; };
 
 extern "C" void BGSMod_Attachment_Mod_Demand3D(void* p, void* q, uint8_t x, uint8_t y);
 
-int BGSObjectInstanceExtra_lambda_c56f24c2_operator_call(Self* self, Obj* arMod)
+int BGSObjectInstanceExtra_lambda_c56f24c2_operator_call(Self* self, BGSMod::Attachment::Mod* arMod)
 {
     void* r = arMod->vt->fn(&arMod->vt);
     if (r && *(char*)r)
@@ -4544,11 +4552,11 @@ namespace ns_BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3 {
 // Stores a 64-bit value through the object's setter path.
 // src: reasoned name (thin forwarder)
 
-struct Holder;
+struct BGSObjectInstanceExtra;
 
-void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(Holder* holder, uint64_t* value);
+void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(BGSObjectInstanceExtra* holder, uint64_t* value);
 
-void BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3(Holder* holder, uint64_t arFunctor)
+void BGSObjectInstanceExtra_ForEachMod_lambda_124de6a3(BGSObjectInstanceExtra* holder, uint64_t arFunctor)
 {
     uint64_t stored = arFunctor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(holder, &stored);
@@ -7209,14 +7217,18 @@ INSTANCE_FILTER::INSTANCE_FILTER() : uiLevelOverride(0), tag(0), bEpic(0)
 }   // namespace ns_INSTANCE_FILTER_ctor_BGSObjectInstanceExtra
 
 // @f4 0x140042530  shared/tesforms/objects/BGSMod_Object.h:200
-struct ReferenceRegistry;
-struct RegistrySharedState;
-extern ReferenceRegistry* BGSMod_Attachment_LoadDataT_100_ctor(ReferenceRegistry* registry, void* source,
-                                      RegistrySharedState* shared, void* context, void* storage);
+namespace BGSMod {
+namespace Attachment {
+struct LoadData;
+}
+}
+struct NiNode;
+extern BGSMod::Attachment::LoadData* BGSMod_Attachment_LoadDataT_100_ctor(BGSMod::Attachment::LoadData* registry, void* source,
+                                      NiNode* shared, void* context, void* storage);
 
 // src: reasoned name; initializes a registry and returns the supplied registry object.
-ReferenceRegistry* InitializeReferenceRegistry(ReferenceRegistry* registry, void* apOwner,
-                                               RegistrySharedState* apParent, void* arArgs, void* apHandleList)
+BGSMod::Attachment::LoadData* InitializeReferenceRegistry(BGSMod::Attachment::LoadData* registry, void* apOwner,
+                                               NiNode* apParent, void* arArgs, void* apHandleList)
 {
     BGSMod_Attachment_LoadDataT_100_ctor(registry, apOwner, apParent, arArgs, apHandleList);
     return registry;

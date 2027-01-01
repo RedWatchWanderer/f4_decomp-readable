@@ -3012,11 +3012,15 @@ struct TESBoundObject
     InstanceData* GetValueData() { return virtualFunctions[87](this); }
 };
 
-struct ValueModifier;
-int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
+namespace BGSMod {
+namespace Property {
+struct Mod;
+}
+}
+int32_t BGSMod_Property_Mod_StepValue_int(const BGSMod::Property::Mod* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
-void ModuiHealth(InstanceData* arData, const ValueModifier* arMod, TESBoundObject* apObj,
+void ModuiHealth(InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj,
     uint8_t acRank)
 {
     int32_t ibasedata = apObj && apObj->GetValueData() ? apObj->GetValueData()->uiHealth : 0;
@@ -5288,22 +5292,24 @@ TESObjectARMO* TESObjectARMO_GetBaseInstanceData(const TESObjectARMO* self) { re
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580  shared/tesforms/objects/TESObjectARMO.h:278
-struct TESObjectARMO_GetCalculatedArmorRating_Item
+struct TESObjectARMO {
+struct InstanceData
 {
     uint8_t unk00[0x54];
     uint16_t    usRating; // 0x54
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x2a4) without an item.
 struct TESObjectARMO_GetCalculatedArmorRating_Owner
 {
-    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const;
+    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const;
 
     uint8_t unk000[0x2a4];
     uint16_t    data_usRating; // 0x2a4
 };
 
-uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const
+uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const
 {
     if (item)
         return item->usRating;

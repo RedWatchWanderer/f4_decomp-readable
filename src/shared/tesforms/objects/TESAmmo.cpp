@@ -1086,7 +1086,7 @@ void TESAmmo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14030d290  shared/tesforms/objects/TESAmmo.cpp:297
 namespace ns_TESAmmo_LoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 
 
 // An object with a member at +0xe0.  src: reasoned name
@@ -1094,14 +1094,14 @@ struct TESAmmo {
     char unknown000[0xe0];
     TESValueForm member;
 
-    void TESAmmo_LoadGame(Arg* arg);
+    void TESAmmo_LoadGame(BGSLoadFormBuffer* arg);
 };
 
-void TESForm_LoadGame(TESAmmo* owner, Arg* arg);
-void TESValueForm_LoadGame(TESValueForm* member, Arg* arg);
+void TESForm_LoadGame(TESAmmo* owner, BGSLoadFormBuffer* arg);
+void TESValueForm_LoadGame(TESValueForm* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void TESAmmo::TESAmmo_LoadGame(Arg* apLoadGameBuffer)
+void TESAmmo::TESAmmo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm_LoadGame(this, apLoadGameBuffer);
     TESValueForm_LoadGame(&member, apLoadGameBuffer);

@@ -4725,14 +4725,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CurrentRadiationSourceCount;
 class BSTEventSource_CurrentRadiationSourceCount;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadiationSourceCount* source) = 0;
+    virtual int ProcessEvent(const CurrentRadiationSourceCount* event, BSTEventSource_CurrentRadiationSourceCount* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4745,12 +4745,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* event);
+    void BSTEventSource_CurrentRadiationSourceCount_Notify(const CurrentRadiationSourceCount* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CurrentRadiationSourceCount::BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadiationSourceCount::BSTEventSource_CurrentRadiationSourceCount_Notify(const CurrentRadiationSourceCount* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4867,14 +4867,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CurrentRadsDisplayMagnitude;
 class BSTEventSource_CurrentRadsDisplayMagnitude;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadsDisplayMagnitude* source) = 0;
+    virtual int ProcessEvent(const CurrentRadsDisplayMagnitude* event, BSTEventSource_CurrentRadsDisplayMagnitude* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4887,12 +4887,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* event);
+    void BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const CurrentRadsDisplayMagnitude* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CurrentRadsDisplayMagnitude::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadsDisplayMagnitude::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const CurrentRadsDisplayMagnitude* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5009,14 +5009,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CurrentRadsPercentOfLethal;
 class BSTEventSource_CurrentRadsPercentOfLethal;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadsPercentOfLethal* source) = 0;
+    virtual int ProcessEvent(const CurrentRadsPercentOfLethal* event, BSTEventSource_CurrentRadsPercentOfLethal* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5029,12 +5029,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* event);
+    void BSTEventSource_CurrentRadsPercentOfLethal_Notify(const CurrentRadsPercentOfLethal* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CurrentRadsPercentOfLethal::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadsPercentOfLethal::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const CurrentRadsPercentOfLethal* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

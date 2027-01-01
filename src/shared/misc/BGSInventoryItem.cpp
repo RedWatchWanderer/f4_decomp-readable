@@ -957,17 +957,17 @@ struct BSTSmartPointer_BGSInventoryItem_Stack
 
 void BGSInventoryItem_Stack_MakeDeepCopy(const Stack* source, BSTSmartPointer_BGSInventoryItem_Stack* result);
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     InventoryForm* pObject;
     BSTSmartPointer_BGSInventoryItem_Stack spStackData;
 
-    InventoryItem& BGSInventoryItem_operator_assign(const InventoryItem& source);
+    BGSInventoryItem& BGSInventoryItem_operator_assign(const BGSInventoryItem& source);
 };
 
-InventoryItem& InventoryItem::BGSInventoryItem_operator_assign(const InventoryItem& arRhs)
+BGSInventoryItem& BGSInventoryItem::BGSInventoryItem_operator_assign(const BGSInventoryItem& arRhs)
 {
-    InventoryItem copy = {arRhs.pObject, {nullptr}};
+    BGSInventoryItem copy = {arRhs.pObject, {nullptr}};
     BGSInventoryItem_Stack_MakeDeepCopy(arRhs.spStackData.pPtr, &copy.spStackData);
 
     Stack* replacement = copy.spStackData.pPtr;
@@ -3565,7 +3565,7 @@ bool CheckStackIDFunctor::BGSInventoryItem_CheckStackIDFunctor_CompareData()
 }   // namespace ns_BGSInventoryItem_CheckStackIDFunctor_CompareData
 
 // @f4 0x1401a7fa0  shared/misc/BGSInventoryItem.cpp:1497
-struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
+struct BGSInventoryItem_Stack
 {
     uint8_t unk00[0x18];
     void*   spExtra; // 0x18
@@ -3574,13 +3574,13 @@ struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
 // Reasoned: whether the other object has this one's key.
 struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object
 {
-    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other* other) const;
+    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const;
 
     uint64_t unk00;
     void*    key; // 0x08
 };
 
-bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other* other) const
+bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const
 {
     return key == other->spExtra;
 }
@@ -5659,11 +5659,11 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* ot
 namespace ns_GetItemOwnershipFunctor_operator_call {
 struct GetItemOwnershipFunctor { TESForm* pOwnershipForm; };   // the members used here
 
-struct GetItemOwnershipFunctor_operator_call_Key;
-void* ExtraDataList_GetOwner(GetItemOwnershipFunctor_operator_call_Key* key);
+struct ExtraDataList;
+void* ExtraDataList_GetOwner(ExtraDataList* key);
 
 // Reasoned: looks the key up into the result; returns whether nothing was found.
-int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, GetItemOwnershipFunctor_operator_call_Key* arExtra)
+int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, ExtraDataList* arExtra)
 {
     void* found = ExtraDataList_GetOwner(arExtra);
     result->pOwnershipForm = reinterpret_cast<TESForm*>(found);
@@ -6145,14 +6145,16 @@ public:
     }
 };
 
-class UnknownEvent1401aa620;
+namespace BGSInventoryItemEvent {
+class Event;
+}
 class BSTEventSource_BGSInventoryItemEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink1401aa620 {
 public:
     virtual ~UnknownSink1401aa620();
-    virtual int ProcessEvent(const UnknownEvent1401aa620* event, BSTEventSource_BGSInventoryItemEvent_Event* source) = 0;
+    virtual int ProcessEvent(const BGSInventoryItemEvent::Event* event, BSTEventSource_BGSInventoryItemEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -6165,12 +6167,12 @@ public:
     BSTArray<UnknownSink1401aa620*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BGSInventoryItemEvent_Event_Notify(const UnknownEvent1401aa620* event);
+    void BSTEventSource_BGSInventoryItemEvent_Event_Notify(const BGSInventoryItemEvent::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSInventoryItemEvent_Event::BSTEventSource_BGSInventoryItemEvent_Event_Notify(const UnknownEvent1401aa620* arEvent)
+void BSTEventSource_BGSInventoryItemEvent_Event::BSTEventSource_BGSInventoryItemEvent_Event_Notify(const BGSInventoryItemEvent::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -6541,7 +6543,9 @@ void SetEnchantmentFunctor_WriteDataImpl(SetEnchantmentFunctor* apThis, void*, A
 // @f4 0x1401aaf10  shared/misc/BGSInventoryItem.cpp:1044
 namespace ns_SetFavoriteFunctor_WriteDataImpl {
 struct SetFavoriteFunctor;
-struct Arg2;
+struct BGSInventoryItem {
+struct Stack;
+};
 
 struct SetFavoriteFunctor
 {
@@ -6549,7 +6553,7 @@ struct SetFavoriteFunctor
 	unsigned char cIndex;
 };
 
-struct Arg2
+struct BGSInventoryItem::Stack
 {
 	char pad00[0x18];
 	unsigned __int64 spExtra;
@@ -6557,7 +6561,7 @@ struct Arg2
 
 void ExtraDataList_SetFavorite(unsigned __int64, unsigned int);
 
-void SetFavoriteFunctor_WriteDataImpl(SetFavoriteFunctor* apThis, void*, Arg2* arStack)
+void SetFavoriteFunctor_WriteDataImpl(SetFavoriteFunctor* apThis, void*, BGSInventoryItem::Stack* arStack)
 {
 	ExtraDataList_SetFavorite(arStack->spExtra, apThis->cIndex);
 }

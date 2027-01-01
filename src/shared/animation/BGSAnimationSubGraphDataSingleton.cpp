@@ -357,7 +357,7 @@ bool BGSAnimationSubGraphDataSingleton::BGSAnimationSubGraphDataSingleton_HasSub
 // @f4 0x140030ab0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:295
 namespace ns_BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData_BSTObjectArena {
 struct Registration;
-struct LookupContext;
+struct SubgraphIdentifier;
 struct ReferenceQueue;
 
 struct BSFixedString
@@ -384,7 +384,7 @@ struct BGSAnimationSubGraphDataSingleton
     uint64_t reserved40;
     uint64_t reserved48;
     BSReadWriteLock DataLock;
-    bool RetrieveSubGraphData(uint32_t id, const LookupContext* context, BSFixedString& output, ReferenceQueue* references);
+    bool RetrieveSubGraphData(uint32_t id, const SubgraphIdentifier* context, BSFixedString& output, ReferenceQueue* references);
 };
 
 struct ReferenceList
@@ -412,7 +412,7 @@ struct SubGraphData
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
-SubGraphData* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* table, uint32_t id, const LookupContext* context);
+SubGraphData* BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(BGSAnimationSubGraphDataSingleton* table, uint32_t id, const SubgraphIdentifier* context);
 BSFixedString& BSFixedString_operator_assign(BSFixedString* destination, const BSFixedString& source);
 void BSTArray_AppendTo_BSFixedString_8_32(const ReferenceList* references, ReferenceQueue* output);
 
@@ -435,7 +435,7 @@ struct ReadGuard
     }
 };
 
-bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t auiRaceFormID, const LookupContext* arIdentifier,
+bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t auiRaceFormID, const SubgraphIdentifier* arIdentifier,
                   BSFixedString& arGraphName, ReferenceQueue* arAnimationPathA)
 {
     bool found = false;
@@ -4444,13 +4444,13 @@ struct Bucket {
     uint8_t storage[0x1C];
 };
 
-class BucketVisitor {
+class IRaceSubGraphDataFunctor {
 public:
     virtual int ForEachOperator(BucketEntry* entry) = 0;
 };
 
 // src: supplied Fallout 4 1.10.163 disassembly
-void VisitBuckets(Bucket* buckets, BucketVisitor* visitor)
+void VisitBuckets(Bucket* buckets, IRaceSubGraphDataFunctor* visitor)
 {
     int result = 1;
     for (uint32_t bucket = 0; bucket < 10 && result == 1; ++bucket) {
@@ -4466,17 +4466,17 @@ void VisitBuckets(Bucket* buckets, BucketVisitor* visitor)
 
 // @f4 0x140035ef0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:66
 namespace ns_RaceSubGraphData_ForEachData_uint {
-struct ObjectGroupVisitor {
+struct IRaceSubGraphDataFunctor {
   virtual bool Visit(void *object) = 0;
 };
 struct VisitorReference {
-  ObjectGroupVisitor *arFunctor;
+  IRaceSubGraphDataFunctor *arFunctor;
 };
 extern void RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(void *registry, uint32_t group,
                           const VisitorReference *visitor);
 // src: reasoned — visits the objects associated with a group identifier.
 void VisitObjectGroup(void *registry, uint32_t aAddedRaceFilterID,
-                      ObjectGroupVisitor *arFunctor) {
+                      IRaceSubGraphDataFunctor *arFunctor) {
   VisitorReference reference = {arFunctor};
   RaceSubGraphData_ForEachSubGraphData_lambda_2b465da3(registry, aAddedRaceFilterID, &reference);
 }

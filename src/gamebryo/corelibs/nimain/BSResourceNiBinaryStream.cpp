@@ -187,7 +187,7 @@ void BSResourceNiBinaryStream::Seek(int64_t iNumBytes)
 }   // namespace ns_BSResourceNiBinaryStream_Seek
 
 // @f4 0x141b93b90  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:209
-struct UnkObject {
+struct BSResourceNiBinaryStream {
     uint64_t unk00;
     uint64_t m_uiAbsoluteCurrentPos;
     uint64_t spStream;
@@ -195,7 +195,7 @@ struct UnkObject {
     void* uiStreamPos;
 };
 
-void* BSResourceNiBinaryStream_GetPosition(UnkObject* self) {
+void* BSResourceNiBinaryStream_GetPosition(BSResourceNiBinaryStream* self) {
     return self->uiStreamPos;
 }
 

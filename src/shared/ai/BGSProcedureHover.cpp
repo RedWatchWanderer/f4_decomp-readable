@@ -1008,7 +1008,7 @@ int BGSProcedureHover_lambda_bf8a5578_operator_call(Target** slot)
 // @f4 0x1406e63c0  shared/ai/BGSProcedureHover.cpp:53
 namespace ns_UpdateActorSpeed {
 struct Actor;
-struct ActorProcess;
+struct AIProcess;
 struct AnimationState;
 
 struct ActorPackage
@@ -1021,22 +1021,22 @@ struct ActorPackage
     bool HasActiveSlot() const { return (static_cast<uint8_t>(iModifiedPackageFlag >> 13) & 1) != 0; }
 };
 
-ActorPackage* AIProcess_GetActorPackageThatIsRunning(ActorProcess* process);
+ActorPackage* AIProcess_GetActorPackageThatIsRunning(AIProcess* process);
 uint16_t ActorState_GetMoveModeForMaxSpeed(AnimationState* animation, uint8_t slot);
-void AIProcess_SetActorsAnimation(ActorProcess* process, Actor* actor, uint32_t state, bool refresh);
+void AIProcess_SetActorsAnimation(AIProcess* process, Actor* actor, uint32_t state, bool refresh);
 
 struct Actor
 {
     unsigned char referenceState[0x128];
     unsigned char animationState[0x1d8];
-    ActorProcess* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 
     void UpdateActorSpeed();
 };
 
 void Actor::UpdateActorSpeed()
 {
-    ActorProcess* pproc = pCurrentProcess;
+    AIProcess* pproc = pCurrentProcess;
     if (pproc)
     {
         ActorPackage* pactorPackC = AIProcess_GetActorPackageThatIsRunning(pproc);

@@ -538,14 +538,14 @@ struct InputEvent {
     char pad[0x10];
     int eEventType;
 };
-struct Owner;
+struct MultiActivateMenu;
 struct Manager;
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 bool BSInputDeviceManager_QUsingGamepad(Manager* m);
-bool IMenu_ShouldHandleEvent(Owner* o, InputEvent* e);
+bool IMenu_ShouldHandleEvent(MultiActivateMenu* o, InputEvent* e);
 
-bool MultiActivateMenu_ShouldHandleEvent(Owner* self, InputEvent* apEvent) {
+bool MultiActivateMenu_ShouldHandleEvent(MultiActivateMenu* self, InputEvent* apEvent) {
     if (apEvent->eEventType != IET_CURSOR_MOVE || BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)) {
         if (!IMenu_ShouldHandleEvent(self, apEvent))
             return false;
@@ -2195,14 +2195,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class MultiActivateUseRolloverEvent;
 class BSTEventSource_MultiActivateUseRolloverEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MultiActivateUseRolloverEvent* source) = 0;
+    virtual int ProcessEvent(const MultiActivateUseRolloverEvent* event, BSTEventSource_MultiActivateUseRolloverEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2215,12 +2215,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MultiActivateUseRolloverEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MultiActivateUseRolloverEvent_Notify(const MultiActivateUseRolloverEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MultiActivateUseRolloverEvent::BSTEventSource_MultiActivateUseRolloverEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MultiActivateUseRolloverEvent::BSTEventSource_MultiActivateUseRolloverEvent_Notify(const MultiActivateUseRolloverEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

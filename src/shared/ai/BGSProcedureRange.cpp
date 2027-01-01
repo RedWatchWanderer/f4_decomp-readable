@@ -403,15 +403,15 @@ void BGSProcedureRange_Process(BGSProcedureRange* self, BGSProcessContext* arCon
 
 // @f4 0x140014d10  shared/ai/BGSProcedureRange.cpp:724
 namespace ns_BGSProcedureRange_ProcessHigh {
-struct FormProcessor;
-struct FormContext;
+struct BGSProcedureRange;
+struct BGSProcessContext;
 
-void BGSProcedureRange_UpdateLeader(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_UpdateStartIdlingCooldown(FormProcessor* processor, FormContext* context);
-bool BGSProcedureRange_DoGuidedRanging(FormProcessor* processor, FormContext* context);
-void BGSProcedureRange_DoDynamicRanging(FormProcessor* processor, FormContext* context);
+void BGSProcedureRange_UpdateLeader(BGSProcedureRange* processor, BGSProcessContext* context);
+void BGSProcedureRange_UpdateStartIdlingCooldown(BGSProcedureRange* processor, BGSProcessContext* context);
+bool BGSProcedureRange_DoGuidedRanging(BGSProcedureRange* processor, BGSProcessContext* context);
+void BGSProcedureRange_DoDynamicRanging(BGSProcedureRange* processor, BGSProcessContext* context);
 
-void BGSProcedureRange_ProcessHigh(FormProcessor* processor, FormContext* arContext)
+void BGSProcedureRange_ProcessHigh(BGSProcedureRange* processor, BGSProcessContext* arContext)
 {
     BGSProcedureRange_UpdateLeader(processor, arContext);
     BGSProcedureRange_UpdateStartIdlingCooldown(processor, arContext);
@@ -4028,12 +4028,12 @@ struct LocalHazard {
     NiRefObject handleRefObject; // 0x20
 };
 
-struct LocalBGSSaveGameBuffer;
+struct BGSSaveGameBuffer;
 
 __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, LocalHazard** smartPointer) throw();
-void BGSSaveGameBuffer_SaveFormID_TESForm(LocalBGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, const LocalHazard* form, uint32_t flags) throw();
 
-void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(LocalBGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
+void BGSSaveGameBuffer_SaveFormID_Actor_BSUntypedPointerHandle_21_5(BGSSaveGameBuffer* buffer, uint32_t* ahHandle, uint32_t aiUnusuedMetaDataArg)
 {
     LocalHazard* spForm = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahHandle, &spForm);

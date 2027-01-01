@@ -1662,7 +1662,7 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamT
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureFlightGrabParamTypes
 
 // @f4 0x1406da2f0  shared/ai/BGSProcessContext.h:99
-struct UnkObject {
+struct BGSVisitProceduresInitActorLocation {
     uint64_t unk00;
     uint64_t pInitialLocation;
     uint64_t pInitialTarget;
@@ -1672,7 +1672,7 @@ struct UnkObject {
     uint8_t bLookingForSafePos;
 };
 
-unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(UnkObject* self) {
+unsigned int BGSVisitProceduresInitActorLocation_QLookingForSafePos(BGSVisitProceduresInitActorLocation* self) {
     return self->bLookingForSafePos;
 }
 

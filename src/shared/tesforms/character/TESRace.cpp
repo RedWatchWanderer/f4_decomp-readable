@@ -1195,16 +1195,16 @@ struct SlotGroup {
     SlottedList* items;
 };
 
-struct SlotOwner;
-inline SlotGroup* GetGroup(SlotOwner* owner, int32_t slot) {
+struct TESRace;
+inline SlotGroup* GetGroup(TESRace* owner, int32_t slot) {
     return reinterpret_cast<SlotGroup**>(reinterpret_cast<char*>(owner) + 0x698)[slot];
 }
 
-void TESRace_RemoveDefaultHeadPart(SlotOwner* owner, int32_t slot, BGSHeadPart* item);
-bool TESRace_AddDefaultHeadPartSimple(SlotOwner* owner, int32_t slot, BGSHeadPart* item);
+void TESRace_RemoveDefaultHeadPart(TESRace* owner, int32_t slot, BGSHeadPart* item);
+bool TESRace_AddDefaultHeadPartSimple(TESRace* owner, int32_t slot, BGSHeadPart* item);
 
 // Clears slot first when item's type is selected and the slot already holds an item of that type, then equips.
-bool TESRace_AddDefaultHeadPart(SlotOwner* owner, int32_t aeSex, BGSHeadPart* apHeadPart) {
+bool TESRace_AddDefaultHeadPart(TESRace* owner, int32_t aeSex, BGSHeadPart* apHeadPart) {
     if (apHeadPart) {
     if (IsSelectedValue(apHeadPart->eType)) {
         SlotGroup* group = GetGroup(owner, aeSex);
@@ -3708,12 +3708,12 @@ struct FacialBoneRegion {
     BSTScatterTableEntry* BoneMinMaxMap_pTable;
 };
 
-struct EffectManager;
-FacialBoneRegion* TESRace_GetFacialBoneRegion_uint(EffectManager* manager, uint32_t index);
+struct TESRace;
+FacialBoneRegion* TESRace_GetFacialBoneRegion_uint(TESRace* manager, uint32_t index);
 void BGSCharacterMorph_TransformMinMax_CalcWeightedTransform(EffectTarget* target, void* source, void* data, float strength);
 
 // Applies the effect to the target stored for key in map index; false when there is none.
-bool TESRace_CalcFacialBoneTransform(EffectManager* manager, void* arResult, const uint64_t* arcBone, uint32_t auiRegionID, void* arWeights, float aIntensity) {
+bool TESRace_CalcFacialBoneTransform(TESRace* manager, void* arResult, const uint64_t* arcBone, uint32_t auiRegionID, void* arWeights, float aIntensity) {
     FacialBoneRegion* map = TESRace_GetFacialBoneRegion_uint(manager, auiRegionID);
     if (!map) {
         return false;
@@ -4456,7 +4456,7 @@ struct TESRace_FaceRelatedData {
 };
 
 // The table that owns the slots.  src: reasoned name
-struct SlotTable {
+struct TESRace {
     char pad000[0x698];
     TESRace_FaceRelatedData* slots[1];  // +0x698
 };
@@ -4472,7 +4472,7 @@ extern "C" void AddUnique_BGSTextureSet_BSTArrayHeapAllocator(SlotList* list, vo
 
 // Returns the block of the indexed slot, creating it and its list on first
 // use, then hands the value to the list.  src: reasoned name
-void GetOrCreateSlot(SlotTable* self, int aeSex, void* apTextureSet)
+void GetOrCreateSlot(TESRace* self, int aeSex, void* apTextureSet)
 {
     if (apTextureSet == NULL)
         return;
@@ -11223,10 +11223,14 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-struct RecordArray;
-void BGSCharacterTint_Template_Groups_dtor(RecordArray* array);
+namespace BGSCharacterTint {
+namespace Template {
+struct Groups;
+}
+}
+void BGSCharacterTint_Template_Groups_dtor(BGSCharacterTint::Template::Groups* array);
 
-RecordArray* BGSCharacterTint_Template_Groups_scalar_deleting_dtor(RecordArray* array, uint32_t deleteFlags)
+BGSCharacterTint::Template::Groups* BGSCharacterTint_Template_Groups_scalar_deleting_dtor(BGSCharacterTint::Template::Groups* array, uint32_t deleteFlags)
 {
     BGSCharacterTint_Template_Groups_dtor(array);
     if (deleteFlags & 1) {

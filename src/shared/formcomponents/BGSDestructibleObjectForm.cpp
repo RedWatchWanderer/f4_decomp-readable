@@ -3340,19 +3340,19 @@ bool NiTMapBase::NiTMapBase_RemoveAt_DFALL(const BSPointerHandle_TESObjectREFR& 
 // @f4 0x14013f040  shared/formcomponents/BGSDestructibleObjectForm.h:339
 namespace ns_BGSDestructibleObjectForm_RemoveData {
 struct MemoryManager;
-struct OwnedRecord;
+struct DestructibleObjectData;
 
 struct BGSDestructibleObjectForm
 {
     const void* dispatch;
-    OwnedRecord* pData;
+    DestructibleObjectData* pData;
     void RemoveData();
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void DestructibleObjectData_dtor(OwnedRecord* record);
+void DestructibleObjectData_dtor(DestructibleObjectData* record);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -3365,7 +3365,7 @@ inline void FreeRecordMemory(void* memory)
 
 void BGSDestructibleObjectForm::RemoveData()
 {
-    OwnedRecord* record = pData;
+    DestructibleObjectData* record = pData;
     if (record)
     {
         DestructibleObjectData_dtor(record);

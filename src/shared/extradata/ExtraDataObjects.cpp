@@ -3337,7 +3337,7 @@ ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, const N
 // @f4 0x1400b9af0  shared/extradata/ExtraDataObjects.cpp:1695
 namespace ns_ExtraDistantData_UpdateFromLand {
 struct NavigationQuery;
-struct NavigationMesh;
+struct TESObjectLAND;
 
 struct ExtraData
 {
@@ -3350,14 +3350,14 @@ struct ExtraData
 struct ExtraDistantData : ExtraData
 {
     NiPoint3 LandNormal;
-    void UpdateFromLand(NavigationMesh* mesh, const NavigationQuery& query);
+    void UpdateFromLand(TESObjectLAND* mesh, const NavigationQuery& query);
 };
 
-bool TESObjectLAND_IsLoaded(const NavigationMesh* mesh);
-bool TESObjectLAND_GetLandNormal_TESLand(NavigationMesh* mesh, const NavigationQuery& query, NiPoint3* position,
+bool TESObjectLAND_IsLoaded(const TESObjectLAND* mesh);
+bool TESObjectLAND_GetLandNormal_TESLand(TESObjectLAND* mesh, const NavigationQuery& query, NiPoint3* position,
                    NiPoint3* alternatePosition);
 
-void ExtraDistantData::UpdateFromLand(NavigationMesh* apLand, const NavigationQuery& aCoord)
+void ExtraDistantData::UpdateFromLand(TESObjectLAND* apLand, const NavigationQuery& aCoord)
 {
     if (apLand && TESObjectLAND_IsLoaded(apLand))
     {
@@ -6654,16 +6654,16 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraSound_dtor
 
 // @f4 0x1400bd190  shared/extradata/ExtraDataObjects.cpp:3057
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
 extern "C" {
-void BGSSaveGameBuffer_ExpandBuffer(SaveBuffer* buffer, uint32_t requiredCapacity);
-void BGSSaveGameBuffer_SaveDataEndian(SaveBuffer* buffer, const void* data, uint32_t size,
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t requiredCapacity);
+void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* buffer, const void* data, uint32_t size,
                    uint32_t elementSize, uint32_t flags);
 }
 
 // src: reasoned name
-void SaveFloatAndField(const ExtraCreatureAwakeSound* object, SaveBuffer* apSaveGameBuffer)
+void SaveFloatAndField(const ExtraCreatureAwakeSound* object, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const ExtraCreatureAwakeSound* fields = object;
     uint8_t* storage = reinterpret_cast<uint8_t*>(apSaveGameBuffer);
@@ -8162,9 +8162,9 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(UpdateContext* apObject, T
 
 // @f4 0x1400be490  shared/extradata/ExtraDataObjects.cpp:807
 namespace ns_ExtraGuardedRefData_GuardInfo_LoadGame {
-struct SaveReader;
-void BGSLoadGameBuffer_LoadFormID(SaveReader* reader, uint32_t* formId);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
+struct BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* reader, uint32_t* formId);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t bytes, uint32_t fieldSize);
 
 struct GuardInfo
 {
@@ -8172,10 +8172,10 @@ struct GuardInfo
     uint64_t iGuardActiveTimeStamp;
     uint8_t bOldStyleGuardPackage;
 
-    void ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* reader);
+    void ExtraGuardedRefData_GuardInfo_LoadGame(BGSLoadFormBuffer* reader);
 };
 
-void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(SaveReader* apLoadGameBuffer)
+void GuardInfo::ExtraGuardedRefData_GuardInfo_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &GuardFormID);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iGuardActiveTimeStamp, sizeof(iGuardActiveTimeStamp), sizeof(iGuardActiveTimeStamp));
@@ -12333,12 +12333,14 @@ bool CompareArrayEntryMismatches(const uint8_t* left, const uint8_t* right)
 
 // @f4 0x1400c3e40  shared/extradata/ExtraDataObjects.cpp:5323
 namespace ns_ExtraWaterData_ctor {
-class RefTarget
+namespace BGSWaterCollisionManager {
+class BGSWaterUpdateI
 {
 public:
-    virtual ~RefTarget() throw();
+    virtual ~BGSWaterUpdateI() throw();
     volatile long refCount;
 };
+}
 
 class Block;
 
@@ -12366,14 +12368,14 @@ public:
 class ExtraWaterData : public BSExtraData
 {
 public:
-    ExtraWaterData(RefTarget* water) throw();
+    ExtraWaterData(BGSWaterCollisionManager::BGSWaterUpdateI* water) throw();
     virtual ~ExtraWaterData() throw();
 
-    NiPointer<RefTarget> ref;      // 0x18
+    NiPointer<BGSWaterCollisionManager::BGSWaterUpdateI> ref;      // 0x18
     Block* pCurrentArray;        // 0x20
 };
 
-ExtraWaterData::ExtraWaterData(RefTarget* apWater) throw()
+ExtraWaterData::ExtraWaterData(BGSWaterCollisionManager::BGSWaterUpdateI* apWater) throw()
     : BSExtraData(0xaa), ref(apWater), pCurrentArray(0)
 {
 }
@@ -14665,7 +14667,7 @@ void ExtraRadioReceiver::ExtraRadioReceiver_LoadGame(BGSLoadFormBuffer* apLoadGa
 
 // @f4 0x1400c6490  shared/extradata/ExtraDataObjects.cpp:6004
 namespace ns_ExtraRadioRepeater_LoadGame {
-struct SaveReader;
+struct BGSLoadFormBuffer;
 
 struct ExtraRadioRepeater
 {
@@ -14676,19 +14678,19 @@ struct ExtraRadioRepeater
     uint32_t InnerRadius;
     uint32_t OuterRadius;
     uint8_t UnlimitedRange;
-    void LoadGame(SaveReader* reader);
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
-bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveReader* reader, uint32_t* handle);
-void BGSLoadGameBuffer_LoadDataEndian(SaveReader* reader, void* destination, uint32_t size, uint32_t capacity);
+bool BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* reader, uint32_t* handle);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* reader, void* destination, uint32_t size, uint32_t capacity);
 
 template <class Value>
-inline void ReadSavedValue(SaveReader* reader, Value& value)
+inline void ReadSavedValue(BGSLoadFormBuffer* reader, Value& value)
 {
     BGSLoadGameBuffer_LoadDataEndian(reader, &value, sizeof(value), sizeof(value));
 }
 
-void ExtraRadioRepeater::LoadGame(SaveReader* apLoadGameBuffer)
+void ExtraRadioRepeater::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &TransmitterToRepeat);
     ReadSavedValue(apLoadGameBuffer, InnerRadius);

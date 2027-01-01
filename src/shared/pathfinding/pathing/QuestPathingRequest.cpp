@@ -1735,7 +1735,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSPathingRequest(Arg* arName, Arg
 
 // @f4 0x14028a6b0  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase {
-struct Arg;
+struct IPathBuilderFactoryBase;
 
 // An object with a member at +0x08.  src: reasoned name
 struct Member {
@@ -1746,13 +1746,13 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(IPathBuilderFactoryBase* first, IPathBuilderFactoryBase* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(Member* member, IPathBuilderFactoryBase* first, IPathBuilderFactoryBase** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(Arg* arName, Arg* apFactory)
+bool Holder::BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(IPathBuilderFactoryBase* arName, IPathBuilderFactoryBase* apFactory)
 {
     BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(&member, arName, &apFactory);
     return true;

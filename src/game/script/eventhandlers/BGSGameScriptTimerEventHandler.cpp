@@ -8126,7 +8126,11 @@ void BSTArray_Swap_GameScript(BSTArray_GameScript_TimerEventHandler_WaitingTimer
 
 // @f4 0x1414747f0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_GameScript {
-struct Arg;
+namespace GameScript {
+struct TimerEventHandler {
+struct WaitingTimer;
+};
+}
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -8134,10 +8138,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(GameScript::TimerEventHandler::WaitingTimer* a, GameScript::TimerEventHandler::WaitingTimer* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap_GameScript(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_Swap_GameScript(GameScript::TimerEventHandler::WaitingTimer* apItem1, GameScript::TimerEventHandler::WaitingTimer* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);

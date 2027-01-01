@@ -36,7 +36,11 @@ class HUDPerkVaultBoySwfDisplayEvent;
 
 // @f4 0x140a764d0  game/interface/hud/HUDPerkVaultBoy.cpp:30
 namespace ns_HUDPerkVaultBoy_ctor {
-struct MenuContext;
+namespace Scaleform {
+namespace GFx {
+struct Value;
+}
+}
 struct MovieView;
 struct MenuDefinition;
 struct MovieCallback;
@@ -183,7 +187,7 @@ extern PerkDisplayEventSource* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEve
 extern PerkDisplayEventSource BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 
 MenuDefinition* nsHUDModes_QPerkVaultBoyModesA();
-void HUDComponentBase_ctor(HUDPerkVaultBoy* menu, MenuContext* context, MovieView* movie, MenuDefinition* definition);
+void HUDComponentBase_ctor(HUDPerkVaultBoy* menu, Scaleform::GFx::Value* context, MovieView* movie, MenuDefinition* definition);
 PerkDisplayEventSource* BSTGlobalEvent_EventSource_ctor_ShowingPerkVaultBoyState(PerkDisplayEventSource* source, void** events);
 void BSTEventSource_RegisterSink_ShowingPerkVaultBoyState(PerkDisplayEventList* listeners, ShowingPerkVaultBoyEvent* showingEvent);
 void BSTValueEventSource_ShowingPerkVaultBoyState_BroadcastEvent(ShowingPerkVaultBoyEvent* showingEvent);
@@ -202,7 +206,7 @@ inline PerkDisplayEventSource* GetPerkDisplayEventSource()
     return BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingPerkVaultBoyState;
 }
 
-HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, MenuContext* arFlashObject, MovieView* apMemberName)
+HUDPerkVaultBoy* HUDPerkVaultBoy_ctor(HUDPerkVaultBoy* menu, Scaleform::GFx::Value* arFlashObject, MovieView* apMemberName)
 {
     HUDComponentBase_ctor(menu, arFlashObject, apMemberName, nsHUDModes_QPerkVaultBoyModesA());
     menu->dispatch = HUDPerkVaultBoy_vftable_BSGFxDisplayObject;
@@ -3064,14 +3068,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingPerkVaultBoyState;
 class BSTEventSource_ShowingPerkVaultBoyState;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingPerkVaultBoyState* source) = 0;
+    virtual int ProcessEvent(const ShowingPerkVaultBoyState* event, BSTEventSource_ShowingPerkVaultBoyState* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3084,12 +3088,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingPerkVaultBoyState_Notify(const ShowingPerkVaultBoyState* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingPerkVaultBoyState::BSTEventSource_ShowingPerkVaultBoyState_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingPerkVaultBoyState::BSTEventSource_ShowingPerkVaultBoyState_Notify(const ShowingPerkVaultBoyState* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

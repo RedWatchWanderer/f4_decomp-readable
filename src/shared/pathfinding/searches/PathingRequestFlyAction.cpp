@@ -163,14 +163,14 @@ Object* PathingRequestFlyAction_ctor_2(Object* apThis, Arg1* apArg1)
 }
 
 // @f4 0x1407931a0  shared/pathfinding/searches/PathingRequestFlyAction.cpp:52
-struct Virtual3
+struct PathingRequestFlyAction
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyAction_operator_assign(void* apOut, PathingRequestFlyAction* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;

@@ -2575,7 +2575,7 @@ uint64_t BSGraphics_GetRendererShadowState()
 }   // namespace ns_BSGraphics_GetRendererShadowState
 
 // @f4 0x1401e06c0  shared/camera/TESCameraState.h:40
-struct CameraRotation {
+struct NiQuaternion {
     uint32_t m_fW;
     uint32_t m_fX;
     uint32_t m_fY;
@@ -2587,7 +2587,7 @@ extern uint32_t NiQuaternion_ZERO_m_fX;
 extern uint32_t NiQuaternion_ZERO_m_fY;
 extern uint32_t NiQuaternion_ZERO_m_fZ;
 
-void TESCameraState_GetRotation(const void*, CameraRotation* arRotation)
+void TESCameraState_GetRotation(const void*, NiQuaternion* arRotation)
 {
     arRotation->m_fW = NiQuaternion_ZERO;
     arRotation->m_fX = NiQuaternion_ZERO_m_fX;

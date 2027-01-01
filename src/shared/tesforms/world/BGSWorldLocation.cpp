@@ -255,7 +255,7 @@ struct SavedForm
     unsigned char flags;
 };
 
-struct SaveBuffer
+struct BGSLoadGameBuffer
 {
     void BGSLoadGameBuffer_LoadDataEndian(void* a_data, unsigned int a_size, unsigned int a_elementSize);
     void BGSLoadGameBuffer_LoadFormID(unsigned int* a_formID);
@@ -265,13 +265,13 @@ SavedForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 struct SavedFormRecord
 {
-    void BGSWorldLocation_LoadGame(SaveBuffer* a_buffer);
+    void BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer);
 
     unsigned char data[0x10];
     SavedForm* pSpace;
 };
 
-void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
+void SavedFormRecord::BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     a_buffer->BGSLoadGameBuffer_LoadDataEndian(this, 12, 4);
     unsigned int formID = 0;

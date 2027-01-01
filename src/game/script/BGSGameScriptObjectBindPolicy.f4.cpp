@@ -74,12 +74,14 @@ struct EntryArray {
     BSTArrayBase base;
 };
 
-struct Owner;
+namespace GameScript {
+struct ObjectBindPolicy;
+}
 
-void BSScript_ObjectBindPolicy_GetBoundInfoImpl(Owner* owner, void* key, void* filter, EntryArray* entries);
-void GameScript_ObjectBindPolicy_InitScriptsImpl(Owner* owner, void* key, EntryArray* entries, bool flag);
+void BSScript_ObjectBindPolicy_GetBoundInfoImpl(GameScript::ObjectBindPolicy* owner, void* key, void* filter, EntryArray* entries);
+void GameScript_ObjectBindPolicy_InitScriptsImpl(GameScript::ObjectBindPolicy* owner, void* key, EntryArray* entries, bool flag);
 
-void GameScript_ObjectBindPolicy_InitScripts(Owner* owner, void* auiCObjHandle)
+void GameScript_ObjectBindPolicy_InitScripts(GameScript::ObjectBindPolicy* owner, void* auiCObjHandle)
 {
     ContextScope context(22);
     EntryArray kboundInfo;

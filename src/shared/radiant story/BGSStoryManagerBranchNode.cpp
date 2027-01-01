@@ -183,12 +183,12 @@ void BGSStoryManagerBranchNode_InitItemImpl(void* apArg1)
 }
 
 // @f4 0x1407f13e0  shared/radiant story/BGSStoryManagerBranchNode.cpp:138
-struct VirtualObject {
+struct BGSStoryManagerTreeVisitor {
   virtual void Unknown00();
   virtual void VisitBranchNode(void *value);
 };
 
-void BGSStoryManagerBranchNode_AcceptVisitor(void *value, VirtualObject *aVisitor) {
+void BGSStoryManagerBranchNode_AcceptVisitor(void *value, BGSStoryManagerTreeVisitor *aVisitor) {
   aVisitor->VisitBranchNode(value);
 }
 

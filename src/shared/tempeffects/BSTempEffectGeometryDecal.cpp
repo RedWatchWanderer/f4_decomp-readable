@@ -1119,12 +1119,12 @@ class NiNode : public NiAVObject
 };
 
 
-struct ModelSource;
+struct BGSLoadGameBuffer;
 
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(BGSLoadGameBuffer* source, NiAVObject** object);
 
 // Loads the source's 3D and keeps it when it is a node; returns whether loading worked.
-bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* arObject)
+bool BSLoadGameAVObject_NiNode_NiPointer(BGSLoadGameBuffer* apLoadGameBuffer, NiPointer<NiNode>* arObject)
 {
     NiAVObject* object = 0;
     bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
@@ -1549,13 +1549,15 @@ namespace DirectX
 
 // @f4 0x140733fd0  WindowsKits/8.0/include/um/directxmathconvert.inl:518
 // src: Gamebryo NiPoint3
-struct LocalNiPoint3
+namespace DirectX {
+struct XMFLOAT3
 {
     float x, y, z;
 };
+}
 
 // Reasoned: a point loaded into a vector (x, y, z, 0).
-__m128 DirectX_XMLoadFloat3(const LocalNiPoint3& pSource)
+__m128 DirectX_XMLoadFloat3(const DirectX::XMFLOAT3& pSource)
 {
     __m128 xy = _mm_unpacklo_ps(_mm_load_ss(&pSource.x), _mm_load_ss(&pSource.y));
     return _mm_movelh_ps(xy, _mm_load_ss(&pSource.z));

@@ -799,7 +799,7 @@ void ObjectiveState_NotifyOfObjectiveState(uint64_t apObjective, uint64_t aePrev
 
 // @f4 0x140577c70  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -810,7 +810,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSQuestObjective_lambda_76a9ebff_operator_call(void* self, Closable21e* apAlias)
+int BGSQuestObjective_lambda_76a9ebff_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2384,14 +2384,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ObjectiveState {
+class Event;
+}
 class BSTEventSource_ObjectiveState_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ObjectiveState_Event* source) = 0;
+    virtual int ProcessEvent(const ObjectiveState::Event* event, BSTEventSource_ObjectiveState_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2404,12 +2406,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ObjectiveState_Event_Notify(const ObjectiveState::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ObjectiveState_Event::BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ObjectiveState_Event::BSTEventSource_ObjectiveState_Event_Notify(const ObjectiveState::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

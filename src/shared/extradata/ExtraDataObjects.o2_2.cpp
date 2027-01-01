@@ -1623,7 +1623,7 @@ int ExtraDataObjects_lambda_fc3a8d3d_operator_call(void** a) { ExtraObjectBreaka
 
 // @f4 0x1400c9d40  shared/extradata/ExtraDataObjects.cpp:6306
 namespace ns_ExtraDataObjects_lambda_75d33986_operator_call {
-struct WeightSource;
+struct bhkNPCollisionObject;
 
 // BSTArray<float>: the shared heap block followed by the element count.
 struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -1656,11 +1656,11 @@ struct WeightVisit
 
 extern const float fDestructionMassHealthMult_uValue_str;
 
-float bhkNPCollisionObject_GetMassFromSystemData(WeightSource* source);
+float bhkNPCollisionObject_GetMassFromSystemData(bhkNPCollisionObject* source);
 
 // Records the item's scaled weight, or marks the collection invalid for a non-positive weight;
 // returns true when the walk should stop.
-bool ExtraDataObjects_lambda_75d33986_operator_call(WeightVisit* visit, WeightSource* apColObj)
+bool ExtraDataObjects_lambda_75d33986_operator_call(WeightVisit* visit, bhkNPCollisionObject* apColObj)
 {
     float weight = bhkNPCollisionObject_GetMassFromSystemData(apColObj);
     if (weight > 0.0f)
@@ -1888,16 +1888,16 @@ int ExtraDataObjects_lambda_843c60b0_helper_func_cdecl(void* apMaterialType, voi
 namespace ns_ExtraDataObjects_lambda_8c4f383c_operator_call {
 struct MemoryManager;
 struct ObjectVisitor;
-struct ManagedAttachment;
+struct BSMagicShaderParticles;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSMagicShaderParticles_Remove(ManagedAttachment* attachment);
-void BSMagicShaderParticles_dtor(ManagedAttachment* attachment);
+void BSMagicShaderParticles_Remove(BSMagicShaderParticles* attachment);
+void BSMagicShaderParticles_dtor(BSMagicShaderParticles* attachment);
 
-int ExtraDataObjects_lambda_8c4f383c_operator_call(ObjectVisitor* visitor, ManagedAttachment* apParticles)
+int ExtraDataObjects_lambda_8c4f383c_operator_call(ObjectVisitor* visitor, BSMagicShaderParticles* apParticles)
 {
     if (apParticles)
     {
@@ -1929,13 +1929,13 @@ inline void GameHeapFree(void* memory)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
-struct ListedItem;
+struct BSMagicShaderParticles;
 
-void BSMagicShaderParticles_Remove(ListedItem* item);
-void BSMagicShaderParticles_dtor(ListedItem* item);
+void BSMagicShaderParticles_Remove(BSMagicShaderParticles* item);
+void BSMagicShaderParticles_dtor(BSMagicShaderParticles* item);
 
 // Per-item callback: tears the item down and frees it; always continues (1).
-uint32_t ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl(ListedItem* apParticles)
+uint32_t ExtraDataObjects_lambda_8c4f383c_helper_func_cdecl(BSMagicShaderParticles* apParticles)
 {
     if (apParticles)
     {
@@ -2175,7 +2175,7 @@ struct hknpBodyId
     uint32_t m_value;
 };
 
-struct KeySource
+struct bhkNPCollisionObject
 {
     hknpBodyId bhkNPCollisionObject_GetBodyId() const;
 };
@@ -2222,7 +2222,7 @@ struct KeyCollector
     hkLocalArray_hknpBodyId* attachedChildBodyA;
 };
 
-int32_t ExtraDataObjects_lambda_eee3c07a_operator_call(KeyCollector* collector, const KeySource* apColObj)
+int32_t ExtraDataObjects_lambda_eee3c07a_operator_call(KeyCollector* collector, const bhkNPCollisionObject* apColObj)
 {
     const hknpBodyId childBodyId = apColObj->bhkNPCollisionObject_GetBodyId();
     if (collector->attachedBodiesA->Find(childBodyId) != -1)
@@ -6626,13 +6626,13 @@ int SortedInsert_BGSKeyword_bool(SortedArray16* arArray, const SortEntry16* arVa
 // @f4 0x1400d05d0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BGSRefAliasInstanceData {
 struct SortedArray24;
-struct SortEntry24;
-typedef int (*CompareEntry24)(const SortEntry24* value, const SortEntry24* existing);
+struct BGSRefAliasInstanceData;
+typedef int (*CompareEntry24)(const BGSRefAliasInstanceData* value, const BGSRefAliasInstanceData* existing);
 
-int FindFirstGreaterEqualSorted_BGSRefAliasInstanceData(const SortedArray24* array, const SortEntry24* value, CompareEntry24 compare);
-bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(SortedArray24* array, unsigned int position, const SortEntry24* value);
+int FindFirstGreaterEqualSorted_BGSRefAliasInstanceData(const SortedArray24* array, const BGSRefAliasInstanceData* value, CompareEntry24 compare);
+bool BSTArray_BGSRefAliasInstanceData_BSTArrayHeapAllocator_Insert(SortedArray24* array, unsigned int position, const BGSRefAliasInstanceData* value);
 
-int SortedInsert_BGSRefAliasInstanceData(SortedArray24* arArray, const SortEntry24* arValue, CompareEntry24 arFunctor)
+int SortedInsert_BGSRefAliasInstanceData(SortedArray24* arArray, const BGSRefAliasInstanceData* arValue, CompareEntry24 arFunctor)
 {
     const int position = FindFirstGreaterEqualSorted_BGSRefAliasInstanceData(arArray, arValue, arFunctor);
     if (position != -1) {

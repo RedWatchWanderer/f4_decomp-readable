@@ -909,7 +909,11 @@ struct Value {
 };
 
 
-struct Object2;
+namespace Scaleform {
+namespace GFx {
+struct Movie;
+}
+}
 struct Player { unsigned char actorState[0xcf1]; bool previewNextRank; };
 extern Player* pPlayer;
 struct BGSPerk;
@@ -941,7 +945,7 @@ struct BSStringT_char_1 {
 bool TESCondition_IsTrue_TESObjectREFR(TESCondition*, Player*, void*);
 uint16_t Actor_GetLevel(Player*);
 void BGSPerk_BuildDescriptionString(BGSPerk*, BSStringT_char_1*);
-void UIUtils_CreateManagedString(Object2*, Value*, const char*);
+void UIUtils_CreateManagedString(Scaleform::GFx::Movie*, Value*, const char*);
 
 struct Heap;
 extern Heap MemoryManager_Instance_cbuffer;
@@ -960,7 +964,7 @@ inline void FreeText(char* data) {
     }
 }
 
-void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* arMovie, Value* arItemObj, BGSPerk* apBasePerk, uint32_t auiCurrRank, uint32_t auiMaxRank, bool abPlayerOwned) {
+void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Scaleform::GFx::Movie* arMovie, Value* arItemObj, BGSPerk* apBasePerk, uint32_t auiCurrRank, uint32_t auiMaxRank, bool abPlayerOwned) {
     if (!apBasePerk) return;
     BGSPerk* pperkToShow = apBasePerk;
     uint32_t uiRankToShow = auiCurrRank;

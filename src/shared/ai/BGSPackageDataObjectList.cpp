@@ -757,14 +757,14 @@ namespace ns_ObjectListItem_LoadGame {
 class TESBoundObject : public TESForm {
 };
 
-struct SaveStream;
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveStream* stream, void* header);
-void BGSLoadGameBuffer_LoadFormID(SaveStream* stream, uint32_t* formID);
+struct BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* stream, void* header);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* stream, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* value, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* value, uint32_t size, uint32_t alignment);
 
 struct ObjectListItem {
-    void ObjectListItem_LoadGame(SaveStream* stream);
+    void ObjectListItem_LoadGame(BGSLoadFormBuffer* stream);
 
     uint64_t unk00;
     uint8_t header[8];
@@ -773,7 +773,7 @@ struct ObjectListItem {
 };
 
 // Loads the object reference and its four values from a save.
-void ObjectListItem::ObjectListItem_LoadGame(SaveStream* apLoadGameBuffer) {
+void ObjectListItem::ObjectListItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, header);
     {
         uint32_t formID = 0;
@@ -1384,7 +1384,7 @@ void BGSPackageDataObjectList::Randomize()
 
 // @f4 0x1406af6c0  shared/ai/BGSPackageDataObjectList.cpp:701
 namespace ns_BGSPackageDataObjectList_SaveGame {
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
 // Package data value; slot 7 writes it to a save buffer.
 class ObjectListItem
@@ -1397,7 +1397,7 @@ public:
     virtual void GetRefOrContainer();
     virtual void GetObjectA();
     virtual void GetAcquireType();
-    virtual void SaveGame(SaveBuffer* buffer);
+    virtual void SaveGame(BGSSaveFormBuffer* buffer);
 
     uint8_t valueData[0x20];
 };
@@ -1422,12 +1422,12 @@ struct BGSPackageDataObjectList
     uint8_t headerData[0x18];
     ObjectListArray entries;  // 0x18
 
-    void BGSPackageDataObjectList_SaveGame(SaveBuffer* buffer);
+    void BGSPackageDataObjectList_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveFormBuffer* buffer, uint32_t count);
 // Writes the entry count, then each entry's value.
-void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* apSaveGameBuffer)
+void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const ObjectListArray* list = &entries;
     uint32_t saveGameArrayCount = list ? entries.count() : 0;

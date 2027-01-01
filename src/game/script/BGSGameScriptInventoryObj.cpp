@@ -56,12 +56,14 @@ FormOrInventoryObj* GameScript_FormOrInventoryObj_ctor_uint64(FormOrInventoryObj
 }   // namespace ns_GameScript_FormOrInventoryObj_ctor_uint64
 
 // @f4 0x1412c6520  game/script/BGSGameScriptInventoryObj.cpp:40
-struct Obj {
+namespace GameScript {
+struct FormOrInventoryObj {
     void* pFormOrContainer;
     unsigned short usUniqueID;
 };
+}
 
-void* GameScript_FormOrInventoryObj_GetForm(Obj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
+void* GameScript_FormOrInventoryObj_GetForm(GameScript::FormOrInventoryObj* self) { return self->usUniqueID == 0 ? self->pFormOrContainer : 0; }
 
 // @f4 0x1412c6540  game/script/BGSGameScriptInventoryObj.cpp:48
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
@@ -76,12 +78,12 @@ void* GameScript_FormOrInventoryObj_GetContainer(char* self)
 }
 
 // @f4 0x1412c6560  game/script/BGSGameScriptInventoryObj.cpp:56
-struct UnkObject {
+struct GameScript_FormOrInventoryObj {
     uint64_t pFormOrContainer;
     uint16_t usUniqueID;
 };
 
-unsigned int GameScript_FormOrInventoryObj_GetUniqueID(UnkObject* self) {
+unsigned int GameScript_FormOrInventoryObj_GetUniqueID(GameScript_FormOrInventoryObj* self) {
     return self->usUniqueID;
 }
 

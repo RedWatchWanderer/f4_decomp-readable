@@ -255,11 +255,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -341,7 +345,7 @@ public:
     virtual void vf041();
     virtual void vf042();
     virtual void vf043();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -607,7 +611,7 @@ bool BGSStaticCollection::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -1695,7 +1699,7 @@ uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(lambda_cbeb122f* self
 }   // namespace ns_BGSStaticCollection_lambda_cbeb122f_operator_call
 
 // @f4 0x140300120  shared/tesforms/objects/BGSStaticCollection.cpp:909
-struct VisitContext;
+struct TESBoundObject;
 
 struct ListNode
 {
@@ -1708,10 +1712,10 @@ struct ListNode
 
 struct ListVisitor
 {
-    const std::function<void(VisitContext*, ListNode&) >* aFunc;
+    const std::function<void(TESBoundObject*, ListNode&) >* aFunc;
 };
 
-uint32_t BGSStaticCollection_lambda_49257cc9_operator_call(const ListVisitor* visitor, VisitContext* apObj, ListNode* apList)
+uint32_t BGSStaticCollection_lambda_49257cc9_operator_call(const ListVisitor* visitor, TESBoundObject* apObj, ListNode* apList)
 {
     while (apList)
     {
@@ -4500,13 +4504,13 @@ void PackedRefPointer::hkRefPtr_hkLocalFrame_operator_assign_BGSStaticCollection
 namespace ns_Setting_operator_assign_bool {
 struct LocalFlaggedObject;
 
-struct FlaggedObject {
+struct Setting {
     void* unk00;
     uint8_t flag;
 };
 void SettingHandlerMap_SettingUpdated(LocalFlaggedObject*);
 
-FlaggedObject* Setting_operator_assign_bool(FlaggedObject* self, bool abValue)
+Setting* Setting_operator_assign_bool(Setting* self, bool abValue)
 {
     self->flag = (uint8_t)abValue;
     SettingHandlerMap_SettingUpdated((LocalFlaggedObject*)self);
@@ -4530,37 +4534,8 @@ hknpBodyCinfo& hknpBodyCinfo::operator=(const hknpBodyCinfo& other){shape=other.
 
 // @f4 0x140303090
 namespace ns_hknpMaterial_operator_assign {
-struct Arg1;
 struct hknpMaterial;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int m_isExclusive;
-	unsigned int m_flags;
-	unsigned char m_triggerType;
-	unsigned char m_triggerManifoldTolerance;
-	unsigned short m_dynamicFriction;
-	unsigned short m_staticFriction;
-	unsigned short m_restitution;
-	unsigned char m_frictionCombinePolicy;
-	unsigned char m_restitutionCombinePolicy;
-	unsigned short m_weldingTolerance;
-	float m_maxContactImpulse;
-	float m_fractionOfClippedImpulseToApply;
-	unsigned char m_massChangerCategory;
-	char pad25[0x1];
-	unsigned short m_massChangerHeavyObjectFactor;
-	unsigned short m_softContactForceFactor;
-	unsigned short m_softContactDampFactor;
-	unsigned char m_softContactSeperationVelocity;
-	char pad2d[0x3];
-	unsigned __int64 m_surfaceVelocity;
-	unsigned short m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;
-	char pad3a[0x6];
-	unsigned __int64 m_userData;
-	unsigned char m_isShared;
-};
 
 struct hknpMaterial
 {
@@ -4593,7 +4568,7 @@ struct hknpMaterial
 
 void hkStringPtr_operator_assign();
 
-hknpMaterial* hknpMaterial_operator_assign(hknpMaterial* apThis, Arg1* apArg1)
+hknpMaterial* hknpMaterial_operator_assign(hknpMaterial* apThis, hknpMaterial* apArg1)
 {
 	hkStringPtr_operator_assign();
 	apThis->m_isExclusive = apArg1->m_isExclusive;
@@ -4636,7 +4611,7 @@ bool BGSStaticCollection_REF_COL_DATA_operator_eq(const void* param_rdi, const v
 
 // @f4 0x140303190  Havok/common/base/container/string/hkStringPtr.inl:30
 namespace ns_hkStringPtr_operator_eq {
-struct Holder
+struct hkStringPtr
 {
     uint64_t m_stringAndFlag;      // low bit is a flag
 };
@@ -4658,7 +4633,7 @@ static inline int Compare(const char* a, const char* b)
     return order;
 }
 
-int hkStringPtr_operator_eq(Holder* holder, const char* cptr)
+int hkStringPtr_operator_eq(hkStringPtr* holder, const char* cptr)
 {
     const char* text = (const char*)(holder->m_stringAndFlag & ~(uint64_t)1);
     return Compare(text, cptr) == 0;

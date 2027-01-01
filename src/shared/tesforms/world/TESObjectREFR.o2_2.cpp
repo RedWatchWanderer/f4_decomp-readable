@@ -8648,14 +8648,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ActorValueEvents {
+class ActorValueChangedEvent;
+}
 class BSTEventSource_ActorValueEvents_ActorValueChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ActorValueEvents_ActorValueChangedEvent* source) = 0;
+    virtual int ProcessEvent(const ActorValueEvents::ActorValueChangedEvent* event, BSTEventSource_ActorValueEvents_ActorValueChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8668,12 +8670,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const ActorValueEvents::ActorValueChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorValueEvents_ActorValueChangedEvent::BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ActorValueEvents_ActorValueChangedEvent::BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(const ActorValueEvents::ActorValueChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8790,14 +8792,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BSAnimationGraphEvent;
 class BSTEventSource_BSAnimationGraphEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BSAnimationGraphEvent* source) = 0;
+    virtual int ProcessEvent(const BSAnimationGraphEvent* event, BSTEventSource_BSAnimationGraphEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8810,12 +8812,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BSAnimationGraphEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BSAnimationGraphEvent_Notify(const BSAnimationGraphEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BSAnimationGraphEvent::BSTEventSource_BSAnimationGraphEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BSAnimationGraphEvent::BSTEventSource_BSAnimationGraphEvent_Notify(const BSAnimationGraphEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8932,14 +8934,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace InventoryInterface {
+class CountChangedEvent;
+}
 class BSTEventSource_InventoryInterface_CountChangedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InventoryInterface_CountChangedEvent* source) = 0;
+    virtual int ProcessEvent(const InventoryInterface::CountChangedEvent* event, BSTEventSource_InventoryInterface_CountChangedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -8952,12 +8956,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const InventoryInterface::CountChangedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InventoryInterface_CountChangedEvent::BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InventoryInterface_CountChangedEvent::BSTEventSource_InventoryInterface_CountChangedEvent_Notify(const InventoryInterface::CountChangedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9074,14 +9078,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace Activation {
+class Event;
+}
 class BSTEventSource_Activation_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_Activation_Event* source) = 0;
+    virtual int ProcessEvent(const Activation::Event* event, BSTEventSource_Activation_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9094,12 +9100,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_Activation_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_Activation_Event_Notify(const Activation::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_Activation_Event::BSTEventSource_Activation_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_Activation_Event::BSTEventSource_Activation_Event_Notify(const Activation::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -11470,12 +11476,16 @@ extern "C" void TESObjectREFR_SetRunsInLow(TESObjectREFR*, bool)
 // @f4 0x14042efa0  shared/tesforms/world/TESObjectREFR.h:1236
 namespace ns_TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex {
 // Stand-in for the owner class until include/ defines it.
-struct Owner {
+struct TESObjectREFR {
+struct HandleOutfitItemsFunctor {
+struct SecondData {
     int value;
+};
+};
 };
 
 // Stores the incoming value into the object's field.
-void TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex(void*, unsigned int auiStackIndex, Owner* arSecond) { arSecond->value = auiStackIndex; }
+void TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex(void*, unsigned int auiStackIndex, TESObjectREFR::HandleOutfitItemsFunctor::SecondData* arSecond) { arSecond->value = auiStackIndex; }
 }   // namespace ns_TESObjectREFR_HandleOutfitItemsFunctor_SetSecondDataAsStackIndex
 
 // @f4 0x14042efb0  gamebryo/corelibs/nimain/NiAVObject.inl:39

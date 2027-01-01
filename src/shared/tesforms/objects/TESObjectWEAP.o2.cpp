@@ -290,11 +290,13 @@ struct LocalRangedData {
 };
 
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP::InstanceData, fields read only)
-struct LocalInstanceData {
+struct TESObjectWEAP {
+struct InstanceData {
     uint8_t pad00[0x98];                // src: reasoned
     LocalRangedData* pRangedData;  // src: PC_PDB_2019 0x140359760
     uint8_t padA0[0x28];
     float fSpeed;                       // src: PC_PDB_2019 0x140359760
+};
 };
 
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP, fields read only)
@@ -303,10 +305,10 @@ struct Weapon {
     LocalRangedData* pRangedData;  // src: PC_PDB_2019 0x140359760
     uint8_t pad238[0x28];
     float fSpeed;                       // src: PC_PDB_2019 0x140359760
-    float TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) const;
+    float TESObjectWEAP_GetBoltChargeTime(const TESObjectWEAP::InstanceData* apData) const;
 };
 // src: PC_PDB_2019 0x140359760 (TESObjectWEAP::GetBoltChargeTime)
-float Weapon::TESObjectWEAP_GetBoltChargeTime(const LocalInstanceData* apData) const {
+float Weapon::TESObjectWEAP_GetBoltChargeTime(const TESObjectWEAP::InstanceData* apData) const {
     float charge;
     const LocalRangedData* instRanged = 0;
     if (apData) {
@@ -570,7 +572,7 @@ unsigned char BGSProjectile_GetHasExplosionAltTrigger(const Record* record)
 }
 
 // @f4 0x1403598b0  shared/tesforms/objects/TESObjectWEAP.h:726
-struct TESObjectWEAP_GetImpactDataSet_Item
+struct TESObjectWEAP_InstanceData
 {
     uint8_t unk00[0x58];
     void*    pImpactDataSet; // 0x58
@@ -579,13 +581,13 @@ struct TESObjectWEAP_GetImpactDataSet_Item
 // Reasoned: the item's value, or this object's default (0x1f0) without an item.
 struct TESObjectWEAP_GetImpactDataSet_Owner
 {
-    void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_GetImpactDataSet_Item* item) const;
+    void* TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* item) const;
 
     uint8_t unk000[0x1f0];
     void*    WeaponData_pImpactDataSet; // 0x1f0
 };
 
-void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_GetImpactDataSet_Item* item) const
+void* TESObjectWEAP_GetImpactDataSet_Owner::TESObjectWEAP_GetImpactDataSet(const TESObjectWEAP_InstanceData* item) const
 {
     if (item)
         return item->pImpactDataSet;
@@ -1524,14 +1526,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class WeaponFiredEvent;
 class BSTEventSource_WeaponFiredEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_WeaponFiredEvent* source) = 0;
+    virtual int ProcessEvent(const WeaponFiredEvent* event, BSTEventSource_WeaponFiredEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1544,12 +1546,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_WeaponFiredEvent_Notify(const WeaponFiredEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_Notify(const WeaponFiredEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

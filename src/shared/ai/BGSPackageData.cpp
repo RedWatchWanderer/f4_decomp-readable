@@ -1047,12 +1047,12 @@ extern "C" {
     uint32_t PackageLocation_GetLocType(void* param);
 }
 
-struct BGSPackageDataLocation_QIsCurrLoc_Param {
+struct BGSPackageDataLocation {
     uint8_t unk00[0x10];
     void* target;
 };
 
-bool BGSPackageDataLocation_QIsCurrLoc(BGSPackageDataLocation_QIsCurrLoc_Param* self) {
+bool BGSPackageDataLocation_QIsCurrLoc(BGSPackageDataLocation* self) {
     uint32_t result = PackageLocation_GetLocType(self->target);
     return (result == 2);
 }

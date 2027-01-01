@@ -80,13 +80,13 @@ NiAccumulator* NiAccumulator_ctor(NiAccumulator* apThis)
 }   // namespace ns_NiAccumulator_ctor
 
 // @f4 0x141bda640  gamebryo/corelibs/nimain/NiAccumulator.cpp:28
-struct UnkObject {
+struct NiAccumulator {
     uint64_t unk00;
     uint64_t unk08;
     void* m_pkCamera;
 };
 
-void NiAccumulator_StartAccumulating(UnkObject* self, void* pkCamera) {
+void NiAccumulator_StartAccumulating(NiAccumulator* self, void* pkCamera) {
     self->m_pkCamera = pkCamera;
 }
 

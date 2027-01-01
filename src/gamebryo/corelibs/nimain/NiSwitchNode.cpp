@@ -1374,7 +1374,7 @@ void NiSwitchNode_UpdateWorldBound(NiSwitchNode* node)
 
 // @f4 0x141ba7fb0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:275
 namespace ns_NiSwitchNode_OnVisible {
-struct UpdateTarget;
+struct NiCullingProcess;
 struct NiUpdateData
 {
     float fTime;
@@ -1416,9 +1416,9 @@ struct NiSwitchNode
 };
 
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(NiTPrimitiveArray_unsigned_int* versions, uint32_t index, const uint32_t& version);
-void NiAVObject_Cull(NiAVObject* animation, UpdateTarget* target);
+void NiAVObject_Cull(NiAVObject* animation, NiCullingProcess* target);
 
-void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
+void NiSwitchNode_OnVisible(NiSwitchNode* controller, NiCullingProcess* kCuller)
 {
     uint32_t index = controller->m_iIndex;
     if (static_cast<int32_t>(index) < 0)

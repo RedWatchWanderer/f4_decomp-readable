@@ -3511,12 +3511,12 @@ int BShkbAnimationGraph::QFootIKEnabled()
 }
 
 // @f4 0x14080a730  shared/tesforms/character/TESRace.h:507
-struct UnkObject {
+struct TESRace {
     uint8_t unk000[0x1a0];
     uint32_t flags;
 };
 
-bool TESRace_QFootIKUseWorldRaycasts(UnkObject* obj)
+bool TESRace_QFootIKUseWorldRaycasts(TESRace* obj)
 {
     return (obj->flags >> 17) & 1;
 }

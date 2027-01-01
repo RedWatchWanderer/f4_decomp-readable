@@ -27,7 +27,7 @@ public:
     volatile long m_uiRefCount;
 };
 
-struct TransformStream;
+struct NiStream;
 
 struct NiQuatTransform {
     float m_kTranslate_x;
@@ -46,11 +46,11 @@ struct NiTransformInterpolator {
 };
 
 
-void NiKeyBasedInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* stream);
-void NiQuatTransform_LoadBinary(NiQuatTransform* pose, TransformStream* stream);
-NiObject* NiStream_ResolveLinkID(TransformStream* stream);
+void NiKeyBasedInterpolator_LoadBinary(NiTransformInterpolator* transform, NiStream* stream);
+void NiQuatTransform_LoadBinary(NiQuatTransform* pose, NiStream* stream);
+NiObject* NiStream_ResolveLinkID(NiStream* stream);
 
-void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, TransformStream* kStream) {
+void NiTransformInterpolator_LoadBinary(NiTransformInterpolator* transform, NiStream* kStream) {
     NiKeyBasedInterpolator_LoadBinary(transform, kStream);
     NiQuatTransform_LoadBinary(&transform->m_kTransformValue, kStream);
     NiObject* next = NiStream_ResolveLinkID(kStream);

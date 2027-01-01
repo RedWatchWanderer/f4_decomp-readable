@@ -296,7 +296,11 @@ struct Self_14144f550;
 struct Return_14144f550;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14144f550;
-struct VirtualMachine_14144f550;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -341,7 +345,7 @@ void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSTESTopicInfoBindings(void
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESTopicInfo_TESQuest(BSScript_Variable& arSelf,
-	Return_14144f550* (*apStub)(IVirtualMachine_14144f550*, unsigned int, Self_14144f550*), VirtualMachine_14144f550* apVM,
+	Return_14144f550* (*apStub)(IVirtualMachine_14144f550*, unsigned int, Self_14144f550*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14144f550* self = reinterpret_cast<Self_14144f550*>(BSScript_TypeTraits_TESTopicInfo_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));

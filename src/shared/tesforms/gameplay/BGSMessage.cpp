@@ -827,7 +827,7 @@ int BGSMessage_lambda_8117d819_operator_call(void* self, BGSBaseAlias* apAlias)
 
 // @f4 0x1404b5e60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -838,7 +838,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int BGSMessage_lambda_8117d819_helper_func_cdecl(Closable221* apAlias)
+int BGSMessage_lambda_8117d819_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

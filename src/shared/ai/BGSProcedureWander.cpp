@@ -290,7 +290,7 @@ struct Request {
     Link* rExecState;
 };
 
-struct Handler {
+struct BGSProcedureWander {
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
@@ -305,7 +305,7 @@ struct Handler {
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* target, Node* node);
 
-void BGSProcedureWander_InitActorLocation(Handler* self, Request* arContext, void* arVisitor)
+void BGSProcedureWander_InitActorLocation(BGSProcedureWander* self, Request* arContext, void* arVisitor)
 {
     Link* rexecState = arContext->rExecState;
     if (!(rexecState->node && rexecState->node->IsValid()))

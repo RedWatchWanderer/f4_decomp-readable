@@ -874,7 +874,7 @@ void TESBoundObject_CopyBoundData(TESBoundObject* destination, const Source* apC
 
 // @f4 0x140324960  shared/tesforms/objects/TESObject.cpp:929
 struct SceneObject;
-struct RotationMatrix;
+struct NiMatrix3;
 
 struct BoundsProvider;
 
@@ -980,11 +980,11 @@ struct BoundsProvider
 };
 
 void TESBoundObject_CalcBoundingBoxRecursive(SceneObject* root, Point3& minimum, Point3& maximum, bool& foundGeometry,
-                 bool& skippedGeometry, const Point3& translation, const RotationMatrix& rotation,
+                 bool& skippedGeometry, const Point3& translation, const NiMatrix3& rotation,
                  float scale, bool includeNamedGeometry);
 
 bool TESBoundObject_CalcBoundingBox(BoundsProvider* provider, SceneObject* root, Point3& minimum, Point3& maximum,
-                  const Point3& translation, const RotationMatrix& rotation, const float& scale)
+                  const Point3& translation, const NiMatrix3& rotation, const float& scale)
 {
     const bool badditionalMarkersVisible = provider->operations->CanToggleGeometry(provider);
     if (badditionalMarkersVisible)

@@ -370,7 +370,7 @@ struct NiPosData_141c40680
     int32_t index;
 };
 
-struct NiStream_141c40680;
+struct NiStream;
 
 struct NiPathController
 {
@@ -393,7 +393,7 @@ void NiTimeController_LinkObject(void*);
 NiRefObject* NiStream_GetObjectFromLinkID(void*);
 float NiPathController_GetTotalPathLength(const NiPathController*);
 
-void NiPathController_LinkObject(NiPathController* object, NiStream_141c40680* kStream)
+void NiPathController_LinkObject(NiPathController* object, NiStream* kStream)
 {
     NiTimeController_LinkObject(object);
 

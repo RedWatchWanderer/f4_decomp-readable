@@ -829,7 +829,7 @@ public:
 };
 
 class LocalBGSSaveLoadManager;
-class LocalBGSSaveLoadStatsMap;
+class BGSSaveLoadStatsMap;
 
 extern LocalBGSSaveLoadManager* pSaveLoadManager;
 
@@ -840,7 +840,7 @@ void BGSSaveFormBuffer_SetHeader(BGSSaveFormBuffer* apThis, uint32_t aiFormID, B
 // BGSSaveLoadInitialData::SaveInitialData
 int BGSSaveLoadInitialData_SaveInitialData(BGSSaveFormBuffer* apSaveFormBuffer, TESForm* apForm, BGSChangeFlags aiChangeFlags);
 
-void BGSSaveLoadStatsMap_SaveForm(LocalBGSSaveLoadStatsMap* apThis, TESForm* apForm, BGSChangeFlags aiChangeFlags, BGSSaveFormBuffer* apSaveFormBuffer)
+void BGSSaveLoadStatsMap_SaveForm(BGSSaveLoadStatsMap* apThis, TESForm* apForm, BGSChangeFlags aiChangeFlags, BGSSaveFormBuffer* apSaveFormBuffer)
 {
     apSaveFormBuffer->iBufferPosition = 0;
     ENUM_FORM_ID eFormType = static_cast<ENUM_FORM_ID>(apForm->cFormType);
@@ -961,7 +961,7 @@ void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* apName, unsigned aiSize, u
 }   // namespace ns_BGSSaveLoadStatsMap_AddMiscSaveStat
 
 // @f4 0x140d02170  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -972,7 +972,7 @@ struct Owner6 {
 };
 
 // BGSSaveLoadStructs_lambda_9072a7e4_operator_call: notify the optional object, then report success.
-int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, Owner6* apAlias)
+int BGSSaveLoadStructs_lambda_9072a7e4_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -4314,7 +4314,7 @@ void BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_Swap(BSTArray_BGS
 
 // @f4 0x140d062a0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_BGSChangeFlagStats_12_Swap {
-struct Arg;
+struct BGSChangeFlagStats;
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -4322,10 +4322,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(BGSChangeFlagStats* a, BGSChangeFlagStats* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_BGSChangeFlagStats_12_Swap(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_BGSChangeFlagStats_12_Swap(BGSChangeFlagStats* apItem1, BGSChangeFlagStats* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 12);

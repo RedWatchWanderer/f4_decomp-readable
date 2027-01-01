@@ -28,7 +28,7 @@ struct Element {
 };
 
 // Owner of the element block.  src: reasoned name
-struct Obj {
+struct NiTextKeyExtraData {
     char pad000[0x18];
     uint32_t m_uiNumKeys;     // +0x18
     char pad01c[4];
@@ -36,7 +36,7 @@ struct Obj {
 };
 
 // Applies the argument to every element of the block.  src: reasoned name
-bool NiTextKeyExtraData_RegisterStreamables(Obj* self, void* stream)
+bool NiTextKeyExtraData_RegisterStreamables(NiTextKeyExtraData* self, void* stream)
 {
     if (!NiExtraData_RegisterStreamables(self, stream))
         return false;

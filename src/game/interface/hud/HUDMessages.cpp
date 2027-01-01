@@ -872,16 +872,18 @@ int32_t Find_BSTEventSink_ShowingFeaturedItemVaultBoyEvent(BSTArray_BSTEventSink
 namespace ns_BSTSingletonSDM_InitSDM_ClearHUDMessagesEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_ClearHUDMessagesEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_ClearHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent) {
         BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent, aArg1);
@@ -893,16 +895,18 @@ void BSTSingletonSDM_InitSDM_ClearHUDMessagesEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDMessage;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage = BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDMessage, aArg1);
@@ -914,16 +918,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage(LazyA
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDMessageDisplayDataEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent = BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDMessageDisplayDataEvent, aArg1);
@@ -935,16 +941,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent(Laz
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDQuestVaultBoySwfName;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName = BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDQuestVaultBoySwfName, aArg1);
@@ -956,16 +964,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName(LazyAr
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HasHUDMessagesEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HasHUDMessagesEvent, aArg1);
@@ -977,16 +987,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent(LazyArgume
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent = BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent, aArg1);
@@ -998,16 +1010,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEve
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDMessage {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDMessage;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDMessage(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDMessage(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage = BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDMessage, aArg1);
@@ -1019,16 +1033,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_CanDisplayNextHUDMessage(LazyArgumen
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDMessageDisplayDataEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDMessageDisplayDataEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDMessageDisplayDataEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent = BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent, aArg1);
@@ -1040,16 +1056,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDMessageDisplayDataEvent(LazyArgum
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDQuestVaultBoySwfName {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDQuestVaultBoySwfName;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDQuestVaultBoySwfName(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDQuestVaultBoySwfName(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName = BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDQuestVaultBoySwfName, aArg1);
@@ -1060,16 +1078,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HUDQuestVaultBoySwfName(LazyArgument
 // @f4 0x140a3f0a0  bscore/bstsingleton.h:186
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* argument)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, argument);
@@ -1080,16 +1100,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_HasHUDMessagesEvent(LazyArgument* ar
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent = BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent, aArg1);
@@ -1101,16 +1123,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent(Laz
 namespace ns_BSTSingletonSDMBase_InitSDM_ClearHUDMessagesEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_ClearHUDMessagesEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_ClearHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent) {
         BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ClearHUDMessagesEvent, aArg1);
@@ -1122,16 +1146,18 @@ void BSTSingletonSDMBase_InitSDM_ClearHUDMessagesEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDMessage;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage = BSTGlobalEvent_EventSource_ctor_CanDisplayNextHUDMessage(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_CanDisplayNextHUDMessage, aArg1);
@@ -1143,16 +1169,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_CanDisplayNextHUDMessage(L
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDMessageDisplayDataEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent = BSTGlobalEvent_EventSource_ctor_HUDMessageDisplayDataEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDMessageDisplayDataEvent, aArg1);
@@ -1164,16 +1192,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDMessageDisplayDataEvent
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDQuestVaultBoySwfName;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName = BSTGlobalEvent_EventSource_ctor_HUDQuestVaultBoySwfName(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDQuestVaultBoySwfName, aArg1);
@@ -1185,16 +1215,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HUDQuestVaultBoySwfName(La
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HasHUDMessagesEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_BSTValueRequestEvent_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HasHUDMessagesEvent, aArg1);
@@ -1206,16 +1238,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_HasHUDMessagesEvent(LazyAr
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent = BSTGlobalEvent_EventSource_ctor_ShowingFeaturedItemVaultBoyEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent, aArg1);
@@ -1227,16 +1261,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingFeaturedItemVaultBo
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDMessage {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDMessage;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDMessage(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDMessage(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage) {
         BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage = BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_CanDisplayNextHUDMessage, aArg1);
@@ -1248,16 +1284,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_CanDisplayNextHUDMessage(LazyArgume
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDMessageDisplayDataEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_HUDMessageDisplayDataEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDMessageDisplayDataEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent = BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent, aArg1);
@@ -1269,16 +1307,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDMessageDisplayDataEvent(LazyArgu
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HUDQuestVaultBoySwfName {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDQuestVaultBoySwfName;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_HUDQuestVaultBoySwfName(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HUDQuestVaultBoySwfName(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName = BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDQuestVaultBoySwfName, aArg1);
@@ -1290,16 +1330,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HUDQuestVaultBoySwfName(LazyArgumen
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_HasHUDMessagesEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_HasHUDMessagesEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_HasHUDMessagesEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HasHUDMessagesEvent, aArg1);
@@ -1311,16 +1353,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_HasHUDMessagesEvent(LazyArgument* a
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ShowingFeaturedItemVaultBoyEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ShowingFeaturedItemVaultBoyEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ShowingFeaturedItemVaultBoyEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent = BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingFeaturedItemVaultBoyEvent, aArg1);

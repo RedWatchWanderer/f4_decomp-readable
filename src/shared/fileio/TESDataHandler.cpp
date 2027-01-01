@@ -1200,13 +1200,13 @@ inline float FloatFloor(float afVal)
 }
 inline int FloatToIntFloor(float afVal) { return static_cast<int>(FloatFloor(afVal)); }
 inline int WorldToCellCoord(float afVal) { return FloatToIntFloor(afVal) >> 12; }
-struct Obj;
+struct TESDataHandler;
 
 
-void TESDataHandler_GetCellFromCellCoord(Obj* self, int a, int b, uint64_t c, uint8_t flag);
+void TESDataHandler_GetCellFromCellCoord(TESDataHandler* self, int a, int b, uint64_t c, uint8_t flag);
 
 
-void TESDataHandler_GetCellFromWorldCoord(Obj* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
+void TESDataHandler_GetCellFromWorldCoord(TESDataHandler* self, float afX, float afY, uint64_t apWorldSpace, bool abCreateCell)
 {
     int iCellX = WorldToCellCoord(afX);
     int iCellY = WorldToCellCoord(afY);
@@ -3192,9 +3192,9 @@ struct TESFile {
     char header[0x2bc];
     unsigned m_filesize;
 };
-struct PluginList;
-extern TESFile *TESDataHandler_GetListFile(PluginList *, const char *);
-unsigned __int64 TESDataHandler_GetModFileSize(PluginList *plugins, const char *apPluginName) {
+struct TESDataHandler;
+extern TESFile *TESDataHandler_GetListFile(TESDataHandler *, const char *);
+unsigned __int64 TESDataHandler_GetModFileSize(TESDataHandler *plugins, const char *apPluginName) {
     BSStaticStringT_260 pluginBaseName, pluginExt;
     FilePathUtilities_SplitExt(apPluginName, &pluginBaseName, &pluginExt);
     BSStaticStringT_260 archiveFile;
@@ -4594,7 +4594,7 @@ unsigned char TESDataHandler_IsFormIDInUse(void*, unsigned int aiFormID)
 
 // @f4 0x14011da20  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -4605,7 +4605,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESDataHandler_lambda_936d0afb_operator_call(void* self, Closable21e* apAlias)
+int TESDataHandler_lambda_936d0afb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -4690,12 +4690,12 @@ namespace ns_TESDataHandler_lambda_ea7eb199_operator_call {
 // in order, and reports success either way. The object type is not
 // in the shared headers yet, so it is only declared.
 
-struct GuardedObject;
+struct TESFile;
 
-void TESFile_RemoveFromOwnedIDMap(GuardedObject* object);
-void TESFile_ClearCompileIndex(GuardedObject* object);
+void TESFile_RemoveFromOwnedIDMap(TESFile* object);
+void TESFile_ClearCompileIndex(TESFile* object);
 
-int TESDataHandler_lambda_ea7eb199_operator_call(void* context, GuardedObject* apFile)
+int TESDataHandler_lambda_ea7eb199_operator_call(void* context, TESFile* apFile)
 {
     if (apFile != nullptr)
     {
@@ -8320,18 +8320,18 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_lambda_dbd4a933(const Load
 
 // @f4 0x1401215b0  shared/fileio/TESFile.h:822
 namespace ns_TESFileCollection_ForEachNormalFile_lambda_ea7eb199 {
-struct RegisteredObject;
+struct TESFile;
 
 struct TESFileCollection
 {
-    RegisteredObject** FileA_pBuffer;
+    TESFile** FileA_pBuffer;
     uint32_t FileA_iAllocSize;
     uint32_t allocatorFlags;
     uint32_t FileA_iSize;
 
-    RegisteredObject** GetIterator(uint32_t index) const
+    TESFile** GetIterator(uint32_t index) const
     {
-        RegisteredObject** entry = 0;
+        TESFile** entry = 0;
         if (FileA_iSize)
         {
             entry = FileA_pBuffer + index;
@@ -8341,16 +8341,16 @@ struct TESFileCollection
     uint32_t ForEachNormalFile() const;
 };
 
-void TESFile_RemoveFromOwnedIDMap(RegisteredObject* object);
-void TESFile_ClearCompileIndex(RegisteredObject* object);
+void TESFile_RemoveFromOwnedIDMap(TESFile* object);
+void TESFile_ClearCompileIndex(TESFile* object);
 
 uint32_t TESFileCollection::ForEachNormalFile() const
 {
-    RegisteredObject** current = GetIterator(0);
-    RegisteredObject** end = GetIterator(FileA_iSize);
+    TESFile** current = GetIterator(0);
+    TESFile** end = GetIterator(FileA_iSize);
     for (; current != end; ++current)
     {
-        if (RegisteredObject* object = *current)
+        if (TESFile* object = *current)
         {
             TESFile_RemoveFromOwnedIDMap(object);
             TESFile_ClearCompileIndex(object);

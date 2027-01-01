@@ -1059,8 +1059,10 @@ namespace ns_GameScript_mem_Faction_SetEnemy {
 // Papyrus Faction.SetEnemy: records the relation from this faction to the other one, and from the
 // other one back, then tells the process lists. A None other faction posts a Papyrus error.
 
-struct GameScript_mem_Faction_SetEnemy_Faction;
-struct GameScript_mem_Faction_SetEnemy_VM;
+struct TESFaction;
+namespace BSScript {
+struct IVirtualMachine;
+}
 struct GameScript_mem_Faction_SetEnemy_ProcessLists;
 
 struct GameScript_mem_Faction_SetEnemy_ErrorMessage {
@@ -1077,7 +1079,7 @@ struct GameScript_mem_Faction_SetEnemy_ErrorState {
     GameScript_mem_Faction_SetEnemy_String text;
 };
 
-void TESFaction_SetFactionFightReaction(GameScript_mem_Faction_SetEnemy_Faction* faction, GameScript_mem_Faction_SetEnemy_Faction* other, uint32_t neutral);
+void TESFaction_SetFactionFightReaction(TESFaction* faction, TESFaction* other, uint32_t neutral);
 void ProcessLists_ClearCachedFactionFightReactions(GameScript_mem_Faction_SetEnemy_ProcessLists* lists);
 void BSScript_ICachedErrorMessage_ctor(GameScript_mem_Faction_SetEnemy_ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(GameScript_mem_Faction_SetEnemy_ErrorMessage* message);
@@ -1087,9 +1089,9 @@ void BSFixedString_dtor(GameScript_mem_Faction_SetEnemy_String* text);
 extern const char BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 extern GameScript_mem_Faction_SetEnemy_ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-typedef void (*GameScript_mem_Faction_SetEnemy_PostError)(GameScript_mem_Faction_SetEnemy_VM* vm, GameScript_mem_Faction_SetEnemy_ErrorMessage* message, uint32_t stackId, int severity);
+typedef void (*GameScript_mem_Faction_SetEnemy_PostError)(BSScript::IVirtualMachine* vm, GameScript_mem_Faction_SetEnemy_ErrorMessage* message, uint32_t stackId, int severity);
 
-void GameScript_mem_Faction_SetEnemy(GameScript_mem_Faction_SetEnemy_VM* apVM, uint32_t auiStackID, GameScript_mem_Faction_SetEnemy_Faction* apSelf, GameScript_mem_Faction_SetEnemy_Faction* arg1, bool arg2, bool arg3)
+void GameScript_mem_Faction_SetEnemy(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, TESFaction* apSelf, TESFaction* arg1, bool arg2, bool arg3)
 {
     if (arg1 != 0) {
         if (!arg2) {
@@ -2632,21 +2634,25 @@ struct Variable
 };
 
 struct ScriptObject;
-struct ScriptVm;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
-typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId, ScriptObject* target);
+typedef void (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptObject* target);
 
 extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_TESFaction_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_TESFaction_ExtractFromVariable(const Variable* receiver, BSScript::Internal::VirtualMachine* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar_address();
 int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
 bool BSScript_NativeFunction0_StubHandler_CallStub_TESFaction_0_BGSTESFactionBindings_2(const Variable* arSelf, NativeCallback apStub,
-    ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
+    BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
     ScriptObject* self = BSScript_TypeTraits_TESFaction_ExtractFromVariable(arSelf, apVM);
@@ -3163,7 +3169,11 @@ struct Self_1413ed170;
 struct Param_1413ed170;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1413ed170;
-struct VirtualMachine_1413ed170;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -3233,7 +3243,7 @@ Actor* BSScript_TypeTraits_TESFaction_ExtractFromVariable(const Variable_14139e0
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESFaction_bool_0_BGSTESFactionBindings_2(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1413ed170*, unsigned int, Self_1413ed170*, const Param_1413ed170&), const Param_1413ed170& p1,
-	VirtualMachine_1413ed170* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1413ed170* self = reinterpret_cast<Self_1413ed170*>(BSScript_TypeTraits_TESFaction_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;

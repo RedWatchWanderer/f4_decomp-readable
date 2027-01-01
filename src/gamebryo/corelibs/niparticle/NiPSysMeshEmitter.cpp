@@ -1886,13 +1886,13 @@ void NiUnitRandom(void)
 }   // namespace ns_NiUnitRandom
 
 // @f4 0x141c5c000  gamebryo/corelibs/nimain/BSPositionData.h:68
-struct Self {
+struct BSPositionData {
     long long unk00, unk08, m_kName;
     long long pData;
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x18
-long long BSPositionData_QData(Self* self)
+long long BSPositionData_QData(BSPositionData* self)
 {
     return self->pData;
 }

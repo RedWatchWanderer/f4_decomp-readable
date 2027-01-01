@@ -40,17 +40,17 @@
 
 // @f4 0x141c1c1c0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:280
 namespace ns_NiMultiTargetTransformController_CopyMembers {
-struct CloningProcess;
+struct NiCloningProcess;
 
 // One item of the list; it copies itself into another item.
 struct NiBlendTransformInterpolator {
-    void NiBlendTransformInterpolator_CreateCloneInPlace(NiBlendTransformInterpolator* destination, CloningProcess* process);
+    void NiBlendTransformInterpolator_CreateCloneInPlace(NiBlendTransformInterpolator* destination, NiCloningProcess* process);
 
     uint64_t storage[9];
 };
 
 struct NiMultiTargetTransformController {
-    void NiMultiTargetTransformController_CopyMembers(NiMultiTargetTransformController* destination, CloningProcess* process);
+    void NiMultiTargetTransformController_CopyMembers(NiMultiTargetTransformController* destination, NiCloningProcess* process);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -66,11 +66,11 @@ struct NiMultiTargetTransformController {
     uint16_t m_usNumInterps;
 };
 
-void NiInterpController_CopyMembers(NiMultiTargetTransformController* owner, NiMultiTargetTransformController* destination, CloningProcess* process);
+void NiInterpController_CopyMembers(NiMultiTargetTransformController* owner, NiMultiTargetTransformController* destination, NiCloningProcess* process);
 void NiMultiTargetTransformController_AllocateStorage(NiMultiTargetTransformController* owner, uint16_t itemCount);
 
 // Copies this object into a clone: the base members, then a list of the same length with every item copied.
-void NiMultiTargetTransformController::NiMultiTargetTransformController_CopyMembers(NiMultiTargetTransformController* pkDest, CloningProcess* kCloning)
+void NiMultiTargetTransformController::NiMultiTargetTransformController_CopyMembers(NiMultiTargetTransformController* pkDest, NiCloningProcess* kCloning)
 {
     NiInterpController_CopyMembers(this, pkDest, kCloning);
     NiMultiTargetTransformController_AllocateStorage(pkDest, m_usNumInterps);

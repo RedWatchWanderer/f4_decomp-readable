@@ -2788,13 +2788,15 @@ void Workshop_ExtraData_dtor(Workshop::ExtraData *object) {
 // @f4 0x1401f77d0  shared/misc/Workshop.cpp:17100
 namespace ns_Workshop_ExtraData_AreDirectlyConnected {
 struct EntryGroup;
-struct GroupDirectory;
+namespace Workshop {
+struct ExtraData;
+}
 struct GroupKey;
 
-EntryGroup* Workshop_ExtraData_GetPowerGrid(GroupDirectory* directory, const GroupKey* key);
+EntryGroup* Workshop_ExtraData_GetPowerGrid(Workshop::ExtraData* directory, const GroupKey* key);
 bool PowerUtils_PowerGrid_AreDirectlyConnected(EntryGroup* group, const GroupKey* first, const GroupKey* second);
 
-bool Workshop_ExtraData_AreDirectlyConnected(GroupDirectory* directory, const GroupKey* arRefr0, const GroupKey* arRefr1)
+bool Workshop_ExtraData_AreDirectlyConnected(Workshop::ExtraData* directory, const GroupKey* arRefr0, const GroupKey* arRefr1)
 {
     EntryGroup* pgrid0 = Workshop_ExtraData_GetPowerGrid(directory, arRefr0);
     EntryGroup* pgrid1 = Workshop_ExtraData_GetPowerGrid(directory, arRefr1);
@@ -4895,7 +4897,7 @@ int Functor::Workshop_lambda_a927b49a_operator_call(Object* apColObj)
 namespace ns_GetSnappedReference_Workshop {
 struct WorkshopReference;
 struct ConnectionPoint;
-struct ConnectionFilter;
+struct bhkWorld;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -4934,10 +4936,10 @@ struct SnappedReferencePointStatus
 };
 
 WorkshopReference* GetSnappedReference_SnappedReferencePointStatus(WorkshopReference* source, const ConnectionPoint& point,
-                                const ConnectionFilter& filter, SnappedReferencePointStatus& result, float radius);
+                                const bhkWorld& filter, SnappedReferencePointStatus& result, float radius);
 
 WorkshopReference* GetSnappedReference_Workshop(WorkshopReference* arRefr, const ConnectionPoint& arConnectPointWS,
-                                const ConnectionFilter& arPhysicsWorld, float aRadius)
+                                const bhkWorld& arPhysicsWorld, float aRadius)
 {
     SnappedReferencePointStatus status;
     WorkshopReference* target = GetSnappedReference_SnappedReferencePointStatus(arRefr, arConnectPointWS, arPhysicsWorld, status, aRadius);
@@ -6176,7 +6178,9 @@ void BSTScrapSet_TESObjectREFR_ptr::PowerUtils_UpdatePowerOnItems(BSTScrapSet_TE
 // @f4 0x140201a60  shared/misc/Workshop.cpp:3925
 namespace ns_PowerUtils_MakeConnectionsForRadiator {
 struct TESObjectREFR;
-struct WorkshopExtraData;
+namespace Workshop {
+struct ExtraData;
+}
 
 struct BSTBTreePolicy_Node {
     TESObjectREFR* Entries[6];
@@ -6191,7 +6195,7 @@ struct BSTScrapSet_TESObjectREFR_ptr {
 
 struct RadiatorCapture {
     TESObjectREFR* arPowerRadiator;
-    WorkshopExtraData* arExtra;
+    Workshop::ExtraData* arExtra;
 };
 
 struct IterateFunctor {
@@ -6200,14 +6204,14 @@ struct IterateFunctor {
 
 extern "C" {
 int BSTBTreePolicy_IterateNode_lambda_9c9d2e4e(TESObjectREFR* node, IterateFunctor* functor);
-void PowerUtils_ConnectToRadiator(TESObjectREFR* radiator, TESObjectREFR* item, WorkshopExtraData* extra);
+void PowerUtils_ConnectToRadiator(TESObjectREFR* radiator, TESObjectREFR* item, Workshop::ExtraData* extra);
 }
 
 // Connects every item in the potentially-powered set to the radiator.
 namespace PowerUtils {
 void MakeConnectionsForRadiator(TESObjectREFR& arPowerRadiator,
                                 const BSTScrapSet_TESObjectREFR_ptr* arPotentiallyPoweredSet,
-                                WorkshopExtraData* arExtra) // src: PDB 1.10.155
+                                Workshop::ExtraData* arExtra) // src: PDB 1.10.155
 {
     RadiatorCapture capture;
     capture.arPowerRadiator = &arPowerRadiator;
@@ -11994,7 +11998,7 @@ struct BGSKeyword;
 struct BGSKeywordForm;
 struct InventoryStack;
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     TESBoundObject* pObject;
     InventoryStack* spStackData;
@@ -12015,9 +12019,9 @@ struct StackKeywordVisitor
 };
 
 BGSKeywordForm* BGSKeywordForm_GetFormAsKeywordForm(TESBoundObject* object);
-uint32_t BGSInventoryItem_ForEachStack_lambda_2a35e3c5(InventoryItem* item, StackKeywordVisitor* visitor);
+uint32_t BGSInventoryItem_ForEachStack_lambda_2a35e3c5(BGSInventoryItem* item, StackKeywordVisitor* visitor);
 
-uint32_t Workshop_lambda_b936e10c_operator_call(const KeywordCounts* counts, InventoryItem* arInventoryItem)
+uint32_t Workshop_lambda_b936e10c_operator_call(const KeywordCounts* counts, BGSInventoryItem* arInventoryItem)
 {
     BGSKeywordForm* keywordForm = BGSKeywordForm_GetFormAsKeywordForm(arInventoryItem->pObject);
     if (keywordForm)

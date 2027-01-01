@@ -506,7 +506,7 @@ struct Record {
 };
 
 // The object the chunk data is stored on.  src: reasoned name
-struct ChunkTarget {
+struct TESSoulGem {
     uint8_t m_pad00[0x168];
     uint64_t pLinkedSoulGem;  // +0x168
     uint8_t cCurrentSoul;   // +0x170
@@ -519,7 +519,7 @@ extern "C" int TESFile_GetTESForm(Record* record);
 extern "C" void TESFile_GetChunkData_uint(Record* record, void* buffer, int size);
 
 // Handles the sound chunks of a record.  src: reasoned name
-void HandleSoundChunk(ChunkTarget* self, Record* record, uint32_t chunkType)
+void HandleSoundChunk(TESSoulGem* self, Record* record, uint32_t chunkType)
 {
     if (record == 0)
         return;

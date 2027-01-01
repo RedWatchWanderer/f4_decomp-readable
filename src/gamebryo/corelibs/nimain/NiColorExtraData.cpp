@@ -15,7 +15,7 @@
 
 // @f4 0x141bd0e80  gamebryo/corelibs/nimain/NiColorExtraData.cpp:54
 struct Object;
-struct Arg1;
+struct NiColorExtraData;
 
 struct Object
 {
@@ -26,7 +26,7 @@ struct Object
 	unsigned int u24;
 };
 
-struct Arg1
+struct NiColorExtraData
 {
 	char pad00[0x18];
 	unsigned int m_kColorA_r;
@@ -37,7 +37,7 @@ struct Arg1
 
 void NiExtraData_CopyMembers();
 
-void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest)
+void NiColorExtraData_CopyMembers(Object* apThis, NiColorExtraData* pDest)
 {
 	NiExtraData_CopyMembers();
 	pDest->m_kColorA_r = apThis->m_kColorA_r;
@@ -78,7 +78,7 @@ void NiColorExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd0f20  gamebryo/corelibs/nimain/NiColorExtraData.cpp:83
-struct Arg;
+struct NiStream;
 
 // src: reasoned name
 struct Member {
@@ -90,14 +90,14 @@ struct Owner {
     char unknown000[0x18];
     Member member;
 
-    void NiColorExtraData_SaveBinary(Arg* kStream);
+    void NiColorExtraData_SaveBinary(NiStream* kStream);
 };
 
-void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
-void NiColorA_SaveBinary(Member* member, Arg* arg);
+void NiExtraData_SaveBinary(Owner* owner, NiStream* arg);
+void NiColorA_SaveBinary(Member* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiColorExtraData_SaveBinary(Arg* kStream)
+void Owner::NiColorExtraData_SaveBinary(NiStream* kStream)
 {
     NiExtraData_SaveBinary(this, kStream);
     NiColorA_SaveBinary(&member, kStream);

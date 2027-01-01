@@ -2354,12 +2354,12 @@ void* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void* object, void* al
 void BSTEventSource_PowerArmorLightData_Notify(void* array, const bool* value);
 }
 
-struct FlagOwner {
+struct PowerArmorGeometry {
     char earlierFields[0x172];
     bool bPowerArmorEmergencyLightOn;
 };
 
-void PowerArmorGeometry_SetLight(FlagOwner* self, bool value)
+void PowerArmorGeometry_SetLight(PowerArmorGeometry* self, bool value)
 {
     if (self->bPowerArmorEmergencyLightOn == value)
         return;
@@ -11312,14 +11312,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ExitPowerArmor {
+class Event;
+}
 class BSTEventSource_ExitPowerArmor_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExitPowerArmor_Event* source) = 0;
+    virtual int ProcessEvent(const ExitPowerArmor::Event* event, BSTEventSource_ExitPowerArmor_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11332,12 +11334,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ExitPowerArmor_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ExitPowerArmor_Event_Notify(const ExitPowerArmor::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ExitPowerArmor_Event::BSTEventSource_ExitPowerArmor_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExitPowerArmor_Event::BSTEventSource_ExitPowerArmor_Event_Notify(const ExitPowerArmor::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

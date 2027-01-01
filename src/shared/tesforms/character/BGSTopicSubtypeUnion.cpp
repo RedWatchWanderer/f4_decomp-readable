@@ -258,7 +258,7 @@ void BGSTopicSubtypeUnion_InitItem()
 }
 
 // @f4 0x1405a1020  shared/tesforms/character/BGSTopicSubtypeUnion.cpp:134
-struct LoadBuffer;
+struct TESFile;
 
 struct SerializedReference
 {
@@ -271,14 +271,14 @@ struct FormReference
     uint32_t kind;
     uint32_t id;
 
-    void BGSTopicSubtypeUnion_Load(LoadBuffer* buffer);
+    void BGSTopicSubtypeUnion_Load(TESFile* buffer);
 };
 
-void TESFile_GetChunkData_uint(LoadBuffer* buffer, void* destination, uint32_t size);
-void TESForm_AddCompileIndex(uint32_t* id, LoadBuffer* buffer);
+void TESFile_GetChunkData_uint(TESFile* buffer, void* destination, uint32_t size);
+void TESForm_AddCompileIndex(uint32_t* id, TESFile* buffer);
 uint32_t TESTopic_GetDialogueSubtypeFrom4CC(uint32_t id);
 
-void FormReference::BGSTopicSubtypeUnion_Load(LoadBuffer* buffer)
+void FormReference::BGSTopicSubtypeUnion_Load(TESFile* buffer)
 {
     SerializedReference record = {};
     TESFile_GetChunkData_uint(buffer, &record, sizeof(record));

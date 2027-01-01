@@ -9330,7 +9330,7 @@ CursorPair BSTObjectArena::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArena
 
 // @f4 0x1403d8970  bshavok/bhkWorldM.h:47
 namespace ns_bhkWorldM_CheckForMove_NiPoint3 {
-struct PhysicsObject;
+struct bhkWorldM;
 
 struct hkVector4f
 {
@@ -9341,9 +9341,9 @@ struct hkVector4f
 };
 
 extern float fBS2HkScaleSC_TESObjectCELL;
-void bhkWorldM_CheckForMove_hkVector4f(PhysicsObject* object, const hkVector4f& value);
+void bhkWorldM_CheckForMove_hkVector4f(bhkWorldM* object, const hkVector4f& value);
 
-void bhkWorldM_CheckForMove_NiPoint3(PhysicsObject* object, const Point3& arPos)
+void bhkWorldM_CheckForMove_NiPoint3(bhkWorldM* object, const Point3& arPos)
 {
     const float scale = fBS2HkScaleSC_TESObjectCELL;
     const hkVector4f pos = { scale * arPos.x, scale * arPos.y, scale * arPos.z, 0.0f };

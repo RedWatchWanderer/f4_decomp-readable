@@ -300,13 +300,13 @@ const NiRTTI* NiPSysInitialRotAngleCtlr::GetRTTI() const
 }   // namespace ns_NiPSysInitialRotAngleCtlr_GetRTTI
 
 // @f4 0x141c742e0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.inl:53
-struct Self {
+struct NiPSysRotationModifier {
     void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030;
     float m_fInitialRotAngle;
 };
 
 // src: reasoned - float accessor at offset 0x38
-void NiPSysRotationModifier_SetInitialRotAngle(Self* self, float fInitialRotAngle)
+void NiPSysRotationModifier_SetInitialRotAngle(NiPSysRotationModifier* self, float fInitialRotAngle)
 {
     self->m_fInitialRotAngle = fInitialRotAngle;
 }

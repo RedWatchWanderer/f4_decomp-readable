@@ -141,14 +141,14 @@ struct OutCountedDPointer {
 };
 
 // src: reasoned name. An owner with a counted member at +0x18.
-struct OutCountedDOwner18 {
+struct WeaponAnimationGraphManagerHolder {
     char unk00[0x18];
     OutCountedD* spAnimationGraphManager;  // 18
 };
 
 // src: reasoned name (one instance of a getter template). Copies the owner's member into the smart pointer (taking a
 // reference, dropping the old one) and says whether there is one.
-bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDOwner18* owner, OutCountedDPointer* result)
+bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(WeaponAnimationGraphManagerHolder* owner, OutCountedDPointer* result)
 {
     OutCountedD* object = owner->spAnimationGraphManager;
     OutCountedD* old = result->pPtr;

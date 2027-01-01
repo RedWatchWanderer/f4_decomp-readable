@@ -438,7 +438,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo(Pathing* unused, void*
 
 // @f4 0x140768300  shared/pathfinding/pathing/Pathfind.cpp:1707
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSScrapArray {
-struct Handler;
+struct NavMeshArray;
 struct Context;
 struct UpdateData {
     void* rArray;
@@ -454,15 +454,15 @@ struct TES {
 };
 
 extern TES* tes;
-Handler* TESObjectCELL_GetNavMeshArray(Context*);
-void NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(Handler*, const UpdateData&);
+NavMeshArray* TESObjectCELL_GetNavMeshArray(Context*);
+void NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(NavMeshArray*, const UpdateData&);
 
 bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* target)
 {
     TES* controller = tes;
     UpdateData update = { target };
     if (Context* context = controller->pInteriorCell) {
-        if (Handler* handler = TESObjectCELL_GetNavMeshArray(context))
+        if (NavMeshArray* handler = TESObjectCELL_GetNavMeshArray(context))
             NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(handler, update);
     } else {
         uint32_t count = controller->TES_GetExteriorBufferSize();
@@ -473,7 +473,7 @@ bool Pathing_GetAllLoadedNavmeshes_BSScrapArray(void*, void* target)
                 const char* entries = reinterpret_cast<const char*>(tes->pExteriorBuffer);
                 Context* context = *reinterpret_cast<Context* const*>(entries + offset);
                 if (context) {
-                    if (Handler* handler = TESObjectCELL_GetNavMeshArray(context))
+                    if (NavMeshArray* handler = TESObjectCELL_GetNavMeshArray(context))
                         NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSScrapArrayAllocator(handler, update);
                 }
                 offset += sizeof(Context*);
@@ -1241,8 +1241,8 @@ void* Pathing_FindClosestReachableLocation(void* apThis, void* aStartLocation, v
 }   // namespace ns_Pathing_FindClosestReachableLocation
 
 // @f4 0x14076acd0  shared/pathfinding/pathing/Pathfind.cpp:407
-struct PathSearch;
-struct PathActor;
+struct Pathing;
+struct BSPathingLocation;
 struct PathFilter;
 
 
@@ -1266,11 +1266,11 @@ struct PathResult
 void TeleportPath_ctor(PathResult* result);
 void TeleportPath_dtor(PathResult* result);
 float TeleportPath_ComputeLength(const PathResult* result);
-bool Pathing_BuildTeleportDoorPath(PathSearch* search, PathActor* actor, const Point3* destination,
+bool Pathing_BuildTeleportDoorPath(Pathing* search, BSPathingLocation* actor, const Point3* destination,
                    PathResult* result, uint32_t options, float range,
                    const PathFilter* filter, uint32_t searchFlags);
 
-float Pathing_ComputeTeleportDoorPathLength(PathSearch* search, PathActor* actor, const Point3* destination,
+float Pathing_ComputeTeleportDoorPathLength(Pathing* search, BSPathingLocation* actor, const Point3* destination,
                    float range, const PathFilter* filter, uint32_t searchFlags)
 {
     PathResult path;

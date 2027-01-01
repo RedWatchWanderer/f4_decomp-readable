@@ -2691,7 +2691,7 @@ int RobotModMenu_lambda_8f600430_operator_call(Source* source, Target* apForm, i
 
 // @f4 0x140bb0cd0  game/interface/menus/RobotModMenu.cpp:1444
 namespace ns_RobotModMenu_lambda_d99ea263_operator_call {
-struct ItemOwner;
+struct ActorValueInfo;
 
 struct EffectSetting {
     void* unk00;
@@ -2712,7 +2712,7 @@ struct EffectSetting {
 
     bool IsSkipped() const { return (data_iFlags >> 15) & 1; }
 
-    ItemOwner* EffectSetting_GetResistanceVariable();
+    ActorValueInfo* EffectSetting_GetResistanceVariable();
 };
 
 struct EffectItem {
@@ -2725,7 +2725,7 @@ struct EffectItem {
 };
 
 void BGSEntryPoint_HandleEntryPoint(int entryPoint, void* perkOwner, ...);
-uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ItemOwner* owner);
+uint32_t InventoryUserUIUtils_GetDamageTypePosition_ActorValueInfo(ActorValueInfo* owner);
 
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
@@ -2756,7 +2756,7 @@ int SumValuesFunctor::RobotModMenu_lambda_d99ea263_operator_call(EffectItem& ent
 {
     EffectSetting* form = entry.pEffectSetting;
     if (form && !form->IsSkipped()) {
-        ItemOwner* pinfo = form->EffectSetting_GetResistanceVariable();
+        ActorValueInfo* pinfo = form->EffectSetting_GetResistanceVariable();
         float mag = entry.EffectItem_GetMagnitude();
         BGSEntryPoint_HandleEntryPoint(0x1d, pPlayer, unk00, unk08, &mag);
         if (pinfo && mag > 0.0f) {
@@ -3196,13 +3196,17 @@ struct Obj {
     void** arFunctor;
 };
 
-struct Arg2 {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     uint8_t unk00[0x10];
     uint32_t unk_bits : 7;
     uint32_t bit7 : 1;
 
     bool HasBit7() const { return bit7 != 0; }
 };
+}
+}
 
 struct BGSMod_ObjectIndexData {
     uint8_t unk00[0x04];
@@ -3211,11 +3215,11 @@ struct BGSMod_ObjectIndexData {
     uint8_t bDisabled;
 };
 
-extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
+extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
+extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, Arg2* arMod, BGSMod_ObjectIndexData* arData) {
+int RobotModMenu_lambda_8c5fcc8b_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
     if (arData->bDisabled == 0 && (*obj->abIgnoreCollections == 0 || !arMod->HasBit7())) {
         uint8_t b = arData->ucIndex;
         void** p08 = obj->arFunctor;
@@ -3233,13 +3237,17 @@ struct Obj {
     void** arFunctor;
 };
 
-struct Arg2 {
+namespace BGSMod {
+namespace Attachment {
+struct Mod {
     uint8_t unk00[0x10];
     uint32_t unk_bits : 7;
     uint32_t bit7 : 1;
 
     bool HasBit7() const { return bit7 != 0; }
 };
+}
+}
 
 struct BGSMod_ObjectIndexData {
     uint8_t unk00[0x04];
@@ -3248,11 +3256,11 @@ struct BGSMod_ObjectIndexData {
     uint8_t bDisabled;
 };
 
-extern void* BGSConstructibleObject_FindRecipe(Arg2* a2);
-extern void BSTArray_Add_ExamineMenu(void* p, void* r, Arg2* a2, uint8_t b04);
+extern void* BGSConstructibleObject_FindRecipe(BGSMod::Attachment::Mod* a2);
+extern void BSTArray_Add_ExamineMenu(void* p, void* r, BGSMod::Attachment::Mod* a2, uint8_t b04);
 
 // src: reasoned from disassembly
-int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, Arg2* arMod, BGSMod_ObjectIndexData* arData) {
+int RobotModMenu_lambda_19891e11_operator_call(Obj* obj, BGSMod::Attachment::Mod* arMod, BGSMod_ObjectIndexData* arData) {
     if (arData->bDisabled == 0 && (*obj->abIgnoreCollections == 0 || !arMod->HasBit7())) {
         uint8_t b = arData->ucIndex;
         void** p08 = obj->arFunctor;
@@ -5383,7 +5391,7 @@ public:
 };
 
 // BGSConstructibleObject
-class LocalBGSConstructibleObject : public TESForm {
+class BGSConstructibleObject : public TESForm {
 public:
 };
 
@@ -5430,8 +5438,8 @@ public:
 };
 
 BGSMod_Attachment_Mod* BGSObjectInstanceExtra_GetModFromID(unsigned int auiModID); // BGSObjectInstanceExtra::GetModFromID
-LocalBGSConstructibleObject* BGSConstructibleObject_FindRecipe(const TESForm* apForm); // BGSConstructibleObject::FindRecipe
-unsigned int BSTArray_Add_ExamineMenu(ModChoiceArray* apArray, LocalBGSConstructibleObject* apRecipe,
+BGSConstructibleObject* BGSConstructibleObject_FindRecipe(const TESForm* apForm); // BGSConstructibleObject::FindRecipe
+unsigned int BSTArray_Add_ExamineMenu(ModChoiceArray* apArray, BGSConstructibleObject* apRecipe,
     BGSMod_Attachment_Mod* apMod, unsigned char aucIndex); // BSTArray<WorkbenchMenuBase::ModChoiceData>::Add
 
 void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3a1663c6(const Functor& arFunctor) const
@@ -5467,7 +5475,7 @@ void BGSObjectInstanceExtra::BGSObjectInstanceExtra_ForEachModIndexData_lambda_3
                 if (!pData[i].bDisabled && (!*pState->abIgnoreCollections || !(bool)((pMod->iFormFlags >> 7) & 1))) {
                     const unsigned char ucIndex = pData[i].ucIndex;
                     ModChoiceArray** ppArray = pState->arFunctor;
-                    LocalBGSConstructibleObject* pRecipe = BGSConstructibleObject_FindRecipe(pMod);
+                    BGSConstructibleObject* pRecipe = BGSConstructibleObject_FindRecipe(pMod);
                     BSTArray_Add_ExamineMenu(*ppArray, pRecipe, pMod, ucIndex);
                 }
             }

@@ -465,14 +465,14 @@ LazyChildNode* LazyChildNode::GetChild(bool create)
 }
 
 // @f4 0x14037f0b0  shared/tesforms/world/BGSLocation.cpp:911
-struct MatchKey;
+struct BGSKeyword;
 
 // Embedded matcher: slot 1 tests a key.
 class Matcher
 {
 public:
     virtual ~Matcher();
-    virtual bool HasKeyword(MatchKey* key, void* context);
+    virtual bool HasKeyword(BGSKeyword* key, void* context);
 };
 
 // Node of a singly linked chain of matchers.
@@ -485,7 +485,7 @@ struct MatcherNode
 };
 
 // Returns the first node from node onwards whose matcher accepts key (the start node when there is no key).
-MatcherNode* BGSLocation_FindLocationWithKeyword(MatcherNode* node, MatchKey* key)
+MatcherNode* BGSLocation_FindLocationWithKeyword(MatcherNode* node, BGSKeyword* key)
 {
     if (key)
     {
@@ -1745,13 +1745,13 @@ void BSReadWriteLock_LockForRead(BSSpinLock* lock);
 void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 
 class LookupTable;
-class LookupValue;
+class SpecialRefMetaData;
 extern LookupTable BGSLocation_MetaDataMap_at_8;
 extern BSSpinLock MetaMapLock;
-bool BSTScatterTableBase_GetAtImpl_SpecialRefMetaData(LookupTable* table, const uint32_t& key, LookupValue* value);
+bool BSTScatterTableBase_GetAtImpl_SpecialRefMetaData(LookupTable* table, const uint32_t& key, SpecialRefMetaData* value);
 
 // src: locked hash lookup by a 32-bit key; the callee copies the mapped value on a hit.
-bool FindLockedMapValue(uint32_t auiRefID, LookupValue* arOutData)
+bool FindLockedMapValue(uint32_t auiRefID, SpecialRefMetaData* arOutData)
 {
     BSReadWriteLock_LockForRead(&MetaMapLock);
     bool found = BSTScatterTableBase_GetAtImpl_SpecialRefMetaData(&BGSLocation_MetaDataMap_at_8, auiRefID, arOutData);
@@ -3144,7 +3144,7 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1403825c0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -3155,7 +3155,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSLocation_lambda_78a43bf7_operator_call(void* self, Closable21e* apAlias)
+int BGSLocation_lambda_78a43bf7_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -6727,7 +6727,7 @@ bool BSTScatterTableKernel_GetAt_BGSLocation_2(BSTScatterTableKernel* table, BST
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocation_2
 
 // @f4 0x140385ba0  shared/fileio/TESFile.h:665
-struct PluginFile;
+struct TESFile;
 
 struct ScratchBuffer
 {
@@ -6764,7 +6764,7 @@ struct SubrecordReader
     }
 };
 
-struct LoadedEntry
+struct SpecialRefData
 {
     uint64_t pType;
     uint8_t payload[12];
@@ -6778,9 +6778,9 @@ struct BufferedSubrecord
 
 void BSStreamer_ScrapAllocator_Allocate(BufferedSubrecord* buffer);
 void BSStreamer_ScrapAllocator_Free(BufferedSubrecord* buffer);
-bool TESFile_GetChunkData_uint(PluginFile* file, void* buffer, uint32_t size);
+bool TESFile_GetChunkData_uint(TESFile* file, void* buffer, uint32_t size);
 
-bool TESFile_GetChunkDataStructArrayStream_SpecialRefData(PluginFile* file, LoadedEntry* entries, uint32_t count)
+bool TESFile_GetChunkDataStructArrayStream_SpecialRefData(TESFile* file, SpecialRefData* entries, uint32_t count)
 {
     const SubrecordHeader& subrecord = *reinterpret_cast<const SubrecordHeader*>(
         reinterpret_cast<const uint8_t*>(file) + 0x2b0);
@@ -11183,14 +11183,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocationCleared {
+class Event;
+}
 class BSTEventSource_LocationCleared_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocationCleared_Event* source) = 0;
+    virtual int ProcessEvent(const LocationCleared::Event* event, BSTEventSource_LocationCleared_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11203,12 +11205,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocationCleared_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocationCleared_Event_Notify(const LocationCleared::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocationCleared_Event::BSTEventSource_LocationCleared_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocationCleared_Event::BSTEventSource_LocationCleared_Event_Notify(const LocationCleared::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -11325,14 +11327,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocationLinked {
+class Event;
+}
 class BSTEventSource_LocationLinked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocationLinked_Event* source) = 0;
+    virtual int ProcessEvent(const LocationLinked::Event* event, BSTEventSource_LocationLinked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11345,12 +11349,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocationLinked_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocationLinked_Event_Notify(const LocationLinked::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocationLinked_Event::BSTEventSource_LocationLinked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocationLinked_Event::BSTEventSource_LocationLinked_Event_Notify(const LocationLinked::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

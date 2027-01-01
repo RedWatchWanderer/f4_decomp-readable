@@ -7732,21 +7732,23 @@ FR2MatrixVTC<float>& FR2MatrixVTC<float>::operator=(const FR2MatrixVTC<float>& o
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace BSTextureArray {
+struct StaticTextureIndexed {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSTextureArray::StaticTextureIndexed* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSTextureArray_StaticTextureIndexed_operator_assign(RefCell42a* self, BSTextureArray::StaticTextureIndexed* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSTextureArray::StaticTextureIndexed* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -8235,14 +8237,14 @@ struct Mid {
     uint32_t x, y, z;
 };
 
-struct Holder {
+struct BSGeometry {
     char pad0[0x138];
     Mid* node;
 };
 
 extern char BSLightingShaderProperty_ms_RTTI;
 
-int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(Vec3** self, Holder* apGeometry)
+int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(Vec3** self, BSGeometry* apGeometry)
 {
     Mid* pprop = apGeometry->node;
     if (pprop) {

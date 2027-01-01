@@ -1776,7 +1776,7 @@ void NiAVObject_DetachFromScenegraph(Object_141ba4720* object)
 }
 
 // @f4 0x141ba4740  gamebryo/corelibs/nimain/NiAVObject.cpp:414
-class NiAVObject_Cull_Listener
+class NiCullingProcess
 {
 public:
     virtual void Unk000();
@@ -1809,13 +1809,13 @@ public:
 // Reasoned: notifies the listener unless flag bit 0 (0x108) is set.
 struct NiAVObject_Cull_Object
 {
-    void NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller);
+    void NiAVObject_Cull(NiCullingProcess* kCuller);
 
     uint8_t unk00[0x108];
     uint8_t flags; // 0x108
 };
 
-void NiAVObject_Cull_Object::NiAVObject_Cull(NiAVObject_Cull_Listener* kCuller)
+void NiAVObject_Cull_Object::NiAVObject_Cull(NiCullingProcess* kCuller)
 {
     if ((flags & 1) == 0)
         kCuller->Process(this);
@@ -1830,7 +1830,7 @@ void NiAVObject_OnVisible(NiAVObject*)
 
 // @f4 0x141ba4780  gamebryo/corelibs/nimain/NiAVObject.cpp:464
 namespace ns_NiAVObject_ProcessClone {
-struct CloningProcess;
+struct NiCloningProcess;
 
 class NiCollisionObject {
 public:
@@ -1866,7 +1866,7 @@ public:
     virtual void UnusedSlot29();
     virtual void UnusedSlot30();
     virtual void UnusedSlot31();
-    virtual void ProcessClone(CloningProcess* cloning);
+    virtual void ProcessClone(NiCloningProcess* cloning);
 };
 
 struct NiAVObject {
@@ -1874,9 +1874,9 @@ struct NiAVObject {
     NiCollisionObject* m_spCollisionObject;
 };
 
-void NiObjectNET_ProcessClone(NiAVObject* object, CloningProcess* cloning);
+void NiObjectNET_ProcessClone(NiAVObject* object, NiCloningProcess* cloning);
 
-void NiAVObject_ProcessClone(NiAVObject* object, CloningProcess* kCloning) {
+void NiAVObject_ProcessClone(NiAVObject* object, NiCloningProcess* kCloning) {
     NiObjectNET_ProcessClone(object, kCloning);
     if (object->m_spCollisionObject) {
         object->m_spCollisionObject->ProcessClone(kCloning);

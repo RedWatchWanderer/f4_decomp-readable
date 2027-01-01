@@ -2149,7 +2149,11 @@ int32_t EntryVisitor::TESFurniture_lambda_218a9c1c_operator_call(const BGSMod_Ob
 
 // @f4 0x140317860  shared/extradata/BGSObjectInstanceExtra.h:164
 namespace ns_TESFurniture_lambda_32edab63_operator_call {
-struct Form;
+namespace BGSMod {
+namespace Attachment {
+struct Mod;
+}
+}
 struct VisitorContext;
 
 struct BGSMod_ObjectIndexData
@@ -2169,12 +2173,12 @@ struct FormVisitor
     VisitResult TESFurniture_lambda_32edab63_operator_call(const BGSMod_ObjectIndexData& record) const;
 };
 
-Form* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
-VisitResult TESFurniture_lambda_6df4dd12_operator_call(VisitorContext* context, Form* form, const BGSMod_ObjectIndexData& record);
+BGSMod::Attachment::Mod* BGSObjectInstanceExtra_GetModFromID(uint32_t formId);
+VisitResult TESFurniture_lambda_6df4dd12_operator_call(VisitorContext* context, BGSMod::Attachment::Mod* form, const BGSMod_ObjectIndexData& record);
 
 VisitResult FormVisitor::TESFurniture_lambda_32edab63_operator_call(const BGSMod_ObjectIndexData& arData) const
 {
-    Form* pmod = BGSObjectInstanceExtra_GetModFromID(arData.uiObjectID);
+    BGSMod::Attachment::Mod* pmod = BGSObjectInstanceExtra_GetModFromID(arData.uiObjectID);
     if (pmod)
         return TESFurniture_lambda_6df4dd12_operator_call(arFunctor, pmod, arData);
     return Continue;

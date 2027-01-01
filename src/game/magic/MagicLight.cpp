@@ -133,7 +133,7 @@ MagicLight::MagicLight(unsigned int aiLightID, NiAVObject* apObj)
 
 // @f4 0x140c6a330  game/magic/MagicLight.cpp:96
 struct Object2;
-struct Object3;
+struct NiLight;
 struct Object4;
 
 class TESObjectLIGH;
@@ -141,7 +141,7 @@ struct MagicLight
 {
     Object2* pParent;
     TESObjectLIGH* pLightObject;
-    Object3* LightData;
+    NiLight* LightData;
     Object4* LightData_spBSLight_m_pObject;
 };
 
@@ -212,7 +212,7 @@ struct Object2
     int m_uiRefCount;
 };
 
-struct Object3
+struct NiLight
 {
     virtual void vf0();
     virtual void DeleteThis();
@@ -251,7 +251,7 @@ void MagicLight_dtor(MagicLight* apThis)
     }
     if (apThis->LightData != 0)
     {
-        Object3* lightData = apThis->LightData;
+        NiLight* lightData = apThis->LightData;
         (&apThis->LightData)[0] = 0;
         if (_InterlockedDecrement((long*)&lightData->m_uiRefCount) == 0)
         {
@@ -278,7 +278,7 @@ void MagicLight_dtor(MagicLight* apThis)
     }
     if (apThis->LightData != 0)
     {
-        Object3* lightData = apThis->LightData;
+        NiLight* lightData = apThis->LightData;
         if (_InterlockedDecrement((long*)&apThis->LightData->m_uiRefCount) == 0)
         {
             lightData->DeleteThis();

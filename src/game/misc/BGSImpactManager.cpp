@@ -625,10 +625,10 @@ unsigned int DetermineMovementMode(const ActorMovement& arActor)
 // @f4 0x140d1bae0  game/misc/BGSImpactManager.cpp:103
 namespace ns_GetFootstepLocationDetails {
 struct CellState;
-struct WorldSpaceState;
+struct TESWorldSpace;
 struct DataHandlerState;
-struct LandState;
-struct LandTextureState;
+struct TESObjectLAND;
+struct TESLandTexture;
 struct TESWaterForm;
 struct BGSMaterialType;
 
@@ -682,16 +682,16 @@ extern DataHandlerState* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint32_t uicrc_BGSImpactManager;
 extern FixedStringState DefaultWaterName;
 
-WorldSpaceState* TES_GetWorldSpace(TES* source);
-CellState* TESDataHandler_GetCellFromWorldCoord(DataHandlerState* handler, float x, float y, WorldSpaceState* world, bool useCached);
+TESWorldSpace* TES_GetWorldSpace(TES* source);
+CellState* TESDataHandler_GetCellFromWorldCoord(DataHandlerState* handler, float x, float y, TESWorldSpace* world, bool useCached);
 float Actor_IsPointDeepUnderWater(Actor* actor, NiPoint3* location, CellState* cell, void* handle);
 const char* BSFixedString_QString(FixedStringState* string);
 uint32_t BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t& crc, const char* __restrict text, uint32_t mode, uint32_t initial);
 bhkCharacterController* Actor_GetCharController(Actor* actor);
-LandState* TESObjectCELL_GetLand(CellState* cell);
-bool TESObjectLAND_GetCoordData(LandState* land, COORD_DATA* data, NiPoint3* location, uint32_t flags);
-LandTextureState* TESObjectLAND_GetMainTexture_uchar(LandState* land, uint8_t surface, uint16_t texture);
-uint32_t TESLandTexture_GetHavokMaterialType(LandTextureState* texture);
+TESObjectLAND* TESObjectCELL_GetLand(CellState* cell);
+bool TESObjectLAND_GetCoordData(TESObjectLAND* land, COORD_DATA* data, NiPoint3* location, uint32_t flags);
+TESLandTexture* TESObjectLAND_GetMainTexture_uchar(TESObjectLAND* land, uint8_t surface, uint16_t texture);
+uint32_t TESLandTexture_GetHavokMaterialType(TESLandTexture* texture);
 bool TESObjectCELL_GetLandHeight(CellState* cell, NiPoint3* location, float& height);
 
 static inline uint32_t GetWaterMaterial(Actor* actor)
@@ -724,7 +724,7 @@ void GetFootstepLocationDetails(Actor* arActor, uint32_t* material, NiPoint3* ar
     if (!haveCell)
     {
         DataHandlerState* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-        WorldSpaceState* world = TES_GetWorldSpace(source);
+        TESWorldSpace* world = TES_GetWorldSpace(source);
         pcell = TESDataHandler_GetCellFromWorldCoord(handler, arLocation->x, arLocation->y, world, haveCell);
     }
 
@@ -753,13 +753,13 @@ afterMaterial:
     if (haveCell)
         return;
 
-    LandState* pland = TESObjectCELL_GetLand(pcell);
+    TESObjectLAND* pland = TESObjectCELL_GetLand(pcell);
     if (!pland)
         return;
 
     COORD_DATA cdata;
     TESObjectLAND_GetCoordData(pland, &cdata, arLocation, 1u);
-    LandTextureState* plandTex = TESObjectLAND_GetMainTexture_uchar(pland, cdata.unk18, cdata.unk3c);
+    TESLandTexture* plandTex = TESObjectLAND_GetMainTexture_uchar(pland, cdata.unk18, cdata.unk3c);
     if (plandTex)
         *material = TESLandTexture_GetHavokMaterialType(plandTex);
 

@@ -3289,7 +3289,7 @@ void SwapElements16(Array16* self, uint32_t aiIndex1, uint32_t aiIndex2) {
 
 // @f4 0x1402e48c0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra {
-struct Arg;
+struct BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry;
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -3297,10 +3297,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* a, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_Swap_BGSAddonNodeSoundHandleExtra(BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* apItem1, BGSAddonNodeSoundHandleExtra_UpdateLoopingSounds___l2_ScoredEntry* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);

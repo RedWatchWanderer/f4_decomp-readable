@@ -867,7 +867,7 @@ ShadowSceneNode* GetShadowSceneNode(int aiIndex)
 // the layout are claimed: the flag sits at +0x40, and it is the top bit of a 16-bit flag
 // unit whose other seven bits are read elsewhere. A byte-wide unit would shift and be done;
 // the shift-then-mask form needs the wider unit.
-struct FlagWordOwner
+struct TESObjectCELL
 {
     char reserved[0x40];
     unsigned short lowBits : 7;
@@ -876,7 +876,7 @@ struct FlagWordOwner
 
 // Reads bit 7 of the flag unit at +0x40 and returns it as 0 or 1. Nothing here says whether
 // the caller treats that 0 or 1 as a flag, so the answer is left at the width it is read at.
-unsigned char TESObjectCELL_GetShowSky(FlagWordOwner* owner)
+unsigned char TESObjectCELL_GetShowSky(TESObjectCELL* owner)
 {
     return owner->highBit;
 }
@@ -895,12 +895,12 @@ uint16_t NiTArray_BGSAddonNode_NiTMallocInterface_BGSAddonNode_GetSize(WordField
 }
 
 // @f4 0x140109f70  shared/fileio/TES.h:487
-struct Obj {
+struct TES {
     char m_pad_0x0[0x98];
     void* pSky;
 };
 
-void* TES_GetSky(Obj* self) { return self->pSky; }
+void* TES_GetSky(TES* self) { return self->pSky; }
 
 // @f4 0x140109f80  bscore/bstintrusiverbtree.h:381
 extern "C" void* BSTIntrusiveRBTree_Iterate_BSShaderData(void* self);
@@ -919,7 +919,7 @@ void* Sky_GetSun(Object* obj)
 }
 
 // @f4 0x140109fa0  shared/sky/Sun.h:101
-struct UnkObject {
+struct Sun {
     uint64_t unk00;
     uint64_t spRoot;
     uint64_t spSunBaseNode;
@@ -930,7 +930,7 @@ struct UnkObject {
     void* spLight;
 };
 
-void* Sun_GetSunLight(UnkObject* self) {
+void* Sun_GetSunLight(Sun* self) {
     return &self->spLight;
 }
 

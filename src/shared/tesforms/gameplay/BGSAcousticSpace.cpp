@@ -150,11 +150,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -237,7 +241,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -328,7 +332,7 @@ bool BGSAcousticSpace::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -935,12 +939,12 @@ unsigned int AcousticSpaceFormFactory::ConcreteObjectFormFactory_BGSAcousticSpac
 }
 
 // @f4 0x14049f2e0  shared/tesforms/gameplay/BGSAcousticSpace.h:45
-struct Obj {
+struct BGSAcousticSpace {
     char m_pad[0x82];
     unsigned char bIsInterior;
 };
 
-void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->bIsInterior = v; }
+void BGSAcousticSpace_SetIsInterior(BGSAcousticSpace* self, unsigned char v) { self->bIsInterior = v; }
 
 // @f4 0x14049f2f0  shared/tesforms/gameplay/BGSAcousticSpace.h:42
 namespace ns_BGSAcousticSpace_SetLoopingSound {

@@ -862,7 +862,7 @@ uint32_t Visitor::HolotapeMenu_lambda_1992e45b_operator_call(BGSBaseAlias* apAli
 
 // @f4 0x140b83770  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -873,7 +873,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(Closable221* apAlias)
+int HolotapeMenu_lambda_1992e45b_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2212,7 +2212,7 @@ void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_Clear(BSTArray_HolotapeSave
 // @f4 0x140b848e0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu {
 struct Object;
-struct ObjectDefinition;
+struct UIMessage;
 struct Allocator;
 
 struct AllocatorDispatch
@@ -2229,7 +2229,7 @@ struct Allocator
 extern __declspec(thread) int32_t etMemContextS;
 extern Allocator* Scaleform_Memory_pGlobalHeap;
 
-Object* PipboyHolotapeMenu_ctor(Object* object, const ObjectDefinition* definition);
+Object* PipboyHolotapeMenu_ctor(Object* object, const UIMessage* definition);
 
 struct AllocationContextScope
 {
@@ -2244,7 +2244,7 @@ struct AllocationContextScope
     void Leave() { etMemContextS = previous; }
 };
 
-Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const ObjectDefinition* arMessage)
+Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(const UIMessage* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);

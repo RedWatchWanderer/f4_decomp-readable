@@ -965,14 +965,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class FaderMenuDisplayState;
 class BSTEventSource_FaderMenuDisplayState;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_FaderMenuDisplayState* source) = 0;
+    virtual int ProcessEvent(const FaderMenuDisplayState* event, BSTEventSource_FaderMenuDisplayState* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -985,12 +985,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* event);
+    void BSTEventSource_FaderMenuDisplayState_Notify(const FaderMenuDisplayState* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_FaderMenuDisplayState::BSTEventSource_FaderMenuDisplayState_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_FaderMenuDisplayState::BSTEventSource_FaderMenuDisplayState_Notify(const FaderMenuDisplayState* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

@@ -136,7 +136,7 @@ int BGSAutoWeaponSoundDef_GetTypeS()
 
 // @f4 0x1402cb3e0  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:310
 namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle {
-struct SoundHandle;
+struct BSSoundHandle;
 struct SoundManager;
 struct Weapon;
 struct WeaponInstance;
@@ -167,10 +167,10 @@ extern uint32_t uiAutoWeaponSoundDefKey;
 float TESObjectWEAP_GetShotsPerSecond(const Weapon* weapon, const WeaponInstance* instance);
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, uint32_t encoding, uint32_t seed);
 SoundManager* BSAudioManager_QInstance();
-bool BSAudioManager_GetSoundHandle(SoundManager* manager, SoundHandle* handle, BSISoundDescriptor* descriptor,
+bool BSAudioManager_GetSoundHandle(SoundManager* manager, BSSoundHandle* handle, BSISoundDescriptor* descriptor,
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(SoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
+bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(BSSoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
     uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& weapon)
 {
     const WeaponInstance* instance = weapon.spInstanceData;

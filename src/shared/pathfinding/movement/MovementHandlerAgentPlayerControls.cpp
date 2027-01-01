@@ -60,8 +60,8 @@ PlayerControlsMovementData::PlayerControlsMovementData() throw()
 }   // namespace ns_PlayerControlsMovementData_ctor_MovementHandlerAgentPlayerControls
 
 // @f4 0x140283630  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:43
-struct Blk40 { __m128 a, b; float fMovementSpeed; uint32_t pad[3]; __m128 d; };
-Blk40* CopyVectorBlock(Blk40* dst, const Blk40* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->d, _mm_load_ps((const float*)&arData->d)); return dst; }
+struct PlayerControlsMovementData { __m128 a, b; float fMovementSpeed; uint32_t pad[3]; __m128 TargetAngle_WS; };
+PlayerControlsMovementData* CopyVectorBlock(PlayerControlsMovementData* dst, const PlayerControlsMovementData* arData) { _mm_store_ps((float*)&dst->a, _mm_load_ps((const float*)&arData->a)); _mm_store_ps((float*)&dst->b, _mm_load_ps((const float*)&arData->b)); dst->fMovementSpeed = arData->fMovementSpeed; _mm_store_ps((float*)&dst->TargetAngle_WS, _mm_load_ps((const float*)&arData->TargetAngle_WS)); return dst; }
 
 // @f4 0x140283660  shared/pathfinding/movement/MovementHandlerAgentPlayerControls.cpp:48
 struct PlayerControlsMovementData_operator_assign_Struct {

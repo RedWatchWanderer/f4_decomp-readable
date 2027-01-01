@@ -8258,13 +8258,15 @@ template unsigned SortedInsert(BSTArray<unsigned short, BSTSmallArrayHeapAllocat
 // @f4 0x140a99dc0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_InventoryUserUIUtils {
 class SortedArray;
-struct ArrayEntry;
-class EntryOrder;
+struct InventoryUserUIInterfaceEntry;
+namespace InventoryUserUIUtils {
+class ItemSorter;
+}
 
-extern int32_t FindFirstGreaterEqualSorted_InventoryUserUIUtils(const SortedArray* entries, const ArrayEntry& entry, const EntryOrder& compare);
-extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_InventoryUserUIUtils(const SortedArray* entries, const InventoryUserUIInterfaceEntry& entry, const InventoryUserUIUtils::ItemSorter& compare);
+extern void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const InventoryUserUIInterfaceEntry& entry);
 
-int32_t SortedInsert_InventoryUserUIUtils(SortedArray* arArray, const ArrayEntry& arValue, const EntryOrder& arFunctor)
+int32_t SortedInsert_InventoryUserUIUtils(SortedArray* arArray, const InventoryUserUIInterfaceEntry& arValue, const InventoryUserUIUtils::ItemSorter& arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_InventoryUserUIUtils(arArray, arValue, arFunctor);
     if (index != -1)
@@ -11741,20 +11743,8 @@ extern "C" MultiActivateManager_ButtonInfo* MultiActivateManager_ButtonInfo_oper
 
 // @f4 0x140a9dd50
 namespace ns_InventoryItemDisplayData_operator_assign {
-struct Arg1;
 struct InventoryItemDisplayData;
 
-struct Arg1
-{
-	char pad00[0x8];
-	unsigned int ItemCount;
-	unsigned int EquipState;
-	unsigned int FilterFlag;
-	unsigned char IsLegendary;
-	unsigned char IsFavorite;
-	unsigned char IsTaggedForSearch;
-	unsigned char IsBetterThanEquippedItem;
-};
 
 struct InventoryItemDisplayData
 {
@@ -11770,7 +11760,7 @@ struct InventoryItemDisplayData
 
 void BSFixedStringCS_operator_assign();
 
-InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItemDisplayData* apThis, Arg1* apArg1)
+InventoryItemDisplayData* InventoryItemDisplayData_operator_assign(InventoryItemDisplayData* apThis, InventoryItemDisplayData* apArg1)
 {
 	BSFixedStringCS_operator_assign();
 	apThis->ItemCount = apArg1->ItemCount;

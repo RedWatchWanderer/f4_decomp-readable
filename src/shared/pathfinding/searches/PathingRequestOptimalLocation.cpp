@@ -74,14 +74,14 @@ PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_2(PathingReque
 }   // namespace ns_PathingRequestOptimalLocation_ctor_2
 
 // @f4 0x140797a30  shared/pathfinding/searches/PathingRequestOptimalLocation.cpp:46
-struct Virtual3
+struct PathingRequestOptimalLocation
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* aRequest)
+void* PathingRequestOptimalLocation_operator_assign(void* apOut, PathingRequestOptimalLocation* aRequest)
 {
 	aRequest->CopyTo(apOut);
 	return apOut;

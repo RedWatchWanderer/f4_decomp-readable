@@ -364,10 +364,10 @@ struct BSPointerHandleSmartPointer
     TESObjectREFR* m_pObject;
 };
 
-struct ConditionList;
+struct BSStorage;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const uint32_t* handle, BSPointerHandleSmartPointer& out);
-bool GameScript_WriteFormIDToSave(ConditionList* list, uint32_t formID);
+bool GameScript_WriteFormIDToSave(BSStorage* list, uint32_t formID);
 
 struct AttachAshPileFunctor
 {
@@ -377,11 +377,11 @@ struct AttachAshPileFunctor
     uint32_t unk14;
     TESForm* pAshObject;
 
-    bool GameScript_AttachAshPileFunctor_SaveImpl(ConditionList* list);
+    bool GameScript_AttachAshPileFunctor_SaveImpl(BSStorage* list);
 };
 
 // True when the list accepts both the target reference and the other form.
-bool AttachAshPileFunctor::GameScript_AttachAshPileFunctor_SaveImpl(ConditionList* arStorage)
+bool AttachAshPileFunctor::GameScript_AttachAshPileFunctor_SaveImpl(BSStorage* arStorage)
 {
     BSPointerHandleSmartPointer sptargetActor = { 0 };
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&targetHandle, sptargetActor);
@@ -592,7 +592,7 @@ struct PerkName {
     void** vtable;
 };
 
-struct Perk {
+struct BGSPerk {
     char reserved[0x20];
     PerkName name;
 };
@@ -606,11 +606,13 @@ struct ErrorStorage {
     char reserved[0x10];
 };
 
-struct ErrorReporter {
+namespace BSScript {
+struct IVirtualMachine {
     void** vtable;
 };
+}
 
-void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apSelf, Perk* arg1, bool arg2)
+void GameScript_mem_Actor_AddPerk(BSScript::IVirtualMachine* apVM, int auiStackID, void* apSelf, BGSPerk* arg1, bool arg2)
 {
     if (arg1) {
         Actor_AddPerk(apSelf, arg1, 0);
@@ -631,7 +633,7 @@ void GameScript_mem_Actor_AddPerk(ErrorReporter* apVM, int auiStackID, void* apS
         ErrorStorage storage;
         BSFixedString_ctor(&storage);
         void** vtable = apVM->vtable;
-        ((void (*)(ErrorReporter*, ErrorImpl*, int, int))vtable[0x1e0 / 8])(apVM, &error, auiStackID, 2);
+        ((void (*)(BSScript::IVirtualMachine*, ErrorImpl*, int, int))vtable[0x1e0 / 8])(apVM, &error, auiStackID, 2);
         BSFixedString_dtor(&storage);
         BSScript_ICachedErrorMessage_dtor(&error);
     }
@@ -1248,8 +1250,10 @@ struct CachedErrorMessage
     const char* cachedText;
 };
 
-struct ScriptLog;
-typedef void (*ReportError)(ScriptLog*, CachedErrorMessage*, uint32_t, uint32_t);
+namespace BSScript {
+struct IVirtualMachine;
+}
+typedef void (*ReportError)(BSScript::IVirtualMachine*, CachedErrorMessage*, uint32_t, uint32_t);
 
 struct ScriptLogDispatch
 {
@@ -1257,10 +1261,12 @@ struct ScriptLogDispatch
     ReportError reportError;
 };
 
-struct ScriptLog
+namespace BSScript {
+struct IVirtualMachine
 {
     const ScriptLogDispatch* dispatchTable;
 };
+}
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 CachedErrorMessage* BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* message);
@@ -1269,14 +1275,14 @@ void BSFixedString_ctor(const char** text);
 void BSFixedString_dtor(const char** text);
 
 struct Actor;
-struct Spell;
+struct SpellItem;
 struct SpellManager;
 extern SpellManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
-void BSScript_IVirtualMachine_PostErrorToLogger_char_26(ScriptLog* log, const char* text, uint32_t stackId, uint32_t severity);
-void ActorEquipManager_UnequipSpell_MagicSystem(SpellManager* manager, Actor* actor, Spell* spell, uint32_t castingSource);
+void BSScript_IVirtualMachine_PostErrorToLogger_char_26(BSScript::IVirtualMachine* log, const char* text, uint32_t stackId, uint32_t severity);
+void ActorEquipManager_UnequipSpell_MagicSystem(SpellManager* manager, Actor* actor, SpellItem* spell, uint32_t castingSource);
 
-void GameScript_mem_Actor_UnequipSpell(ScriptLog* apVM, uint32_t auiStackID, Actor* apSelf, Spell* arg1, uint32_t arg2)
+void GameScript_mem_Actor_UnequipSpell(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, SpellItem* arg1, uint32_t arg2)
 {
     const uint32_t errorSeverity = 2;
     if (arg1)
@@ -1861,14 +1867,16 @@ bool GameScript_mem_Actor_GetPlayerControls(char* apVM, char* auiStackID, char* 
 
 // @f4 0x141389110  game/script/bindings/BGSActorBindings.cpp:1346
 namespace ns_GameScript_mem_Actor_HasDetectionLOS {
-struct ScriptVM;
+namespace BSScript {
+struct IVirtualMachine;
+}
 struct ScriptObject;
 struct Form;
 
-bool GameScript_CheckDetectionLOSValid(ScriptObject* object, Form* form, ScriptVM* vm, uint32_t stackId);
+bool GameScript_CheckDetectionLOSValid(ScriptObject* object, Form* form, BSScript::IVirtualMachine* vm, uint32_t stackId);
 bool GameScript_DetectionLOSToTarget(ScriptObject* object, Form* form, bool* isActor);
 
-bool GameScript_mem_Actor_HasDetectionLOS(ScriptVM* apVM, uint32_t auiStackID, ScriptObject* apSelf, Form* arg1)
+bool GameScript_mem_Actor_HasDetectionLOS(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* apSelf, Form* arg1)
 {
     if (GameScript_CheckDetectionLOSValid(apSelf, arg1, apVM, auiStackID))
     {
@@ -3508,7 +3516,7 @@ struct IVirtualMachine {
 };
 
 struct Actor;
-struct Faction;
+struct TESFaction;
 
 struct CachedErrorMessageBase {
     void* vtable;
@@ -3521,14 +3529,14 @@ struct CachedErrorMessageImpl : CachedErrorMessageBase {
 
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
-void Actor_SetFactionRank(Actor* self, Faction* faction, bool flag);
+void Actor_SetFactionRank(Actor* self, TESFaction* faction, bool flag);
 void BSScript_ICachedErrorMessage_ctor(CachedErrorMessageBase* object);
 void BSScript_ICachedErrorMessage_dtor(CachedErrorMessageBase* object);
 void BSFixedString_ctor(BSFixedString* name);
 void BSFixedString_dtor(BSFixedString* name);
 
 // Papyrus native: sets an actor's rank in a faction, or reports a None faction to the script VM.
-void GameScript_mem_Actor_SetFactionRank(IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, Faction* arg1, bool arg2)
+void GameScript_mem_Actor_SetFactionRank(IVirtualMachine* apVM, uint32_t auiStackID, Actor* apSelf, TESFaction* arg1, bool arg2)
 {
     if (arg1 != 0) {
         Actor_SetFactionRank(apSelf, arg1, arg2);
@@ -4165,7 +4173,7 @@ void GameScript_mem_Actor_ShowBarterMenu(void* apVM, void* auiStackID, void* apS
 namespace ns_GameScript_mem_Actor_SnapIntoInteraction {
 struct Reference;
 struct SceneNode;
-struct ScriptVM;
+struct BSScript_IVirtualMachine;
 
 struct ReferenceDispatch
 {
@@ -4183,12 +4191,12 @@ struct Reference
     }
 };
 
-void GameScript_LogFormError_TESForm(Reference* reference, const char* message, ScriptVM* vm,
+void GameScript_LogFormError_TESForm(Reference* reference, const char* message, BSScript_IVirtualMachine* vm,
                    uint32_t stackId, uint32_t severity);
 bool Actor_ShouldBeRagdolled(Reference* actor);
 bool ActorUtils_SnapIntoInteraction(Reference* actor, Reference* interactionObject);
 
-bool GameScript_mem_Actor_SnapIntoInteraction(ScriptVM* apVM, uint32_t auiStackID, Reference* apSelf,
+bool GameScript_mem_Actor_SnapIntoInteraction(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, Reference* apSelf,
                    Reference* arg1)
 {
     if (!apSelf->Get3D())
@@ -4635,7 +4643,7 @@ void GameScript_mem_Actor_UnequipItemSlot(IVirtualMachine* apVM, unsigned int au
 
 // @f4 0x14138c390  game/script/bindings/BGSActorBindings.cpp:2974
 namespace ns_GameScript_mem_Actor_UnlockOwnedDoorsInCell {
-struct ScriptVM;
+struct BSScript_IVirtualMachine;
 struct Position;
 struct Cell;
 
@@ -4663,10 +4671,10 @@ bool AIProcessUtils_UnLockDoorsatLocation(ObjectReference* candidate, ObjectRefe
 bool TESObjectCELL_EnumReferencesCloseToPoint(Cell* cell, const Position* center, float radius, const Position* origin,
                    float height, bool (*visitor)(ObjectReference*, ObjectReference*),
                    ObjectReference* owner);
-void GameScript_LogFormError_TESForm(ObjectReference* reference, const char* message, ScriptVM* vm,
+void GameScript_LogFormError_TESForm(ObjectReference* reference, const char* message, BSScript_IVirtualMachine* vm,
                    uint32_t stackId, uint32_t severity);
 
-void GameScript_mem_Actor_UnlockOwnedDoorsInCell(ScriptVM* apVM, uint32_t auiStackID, ObjectReference* apSelf)
+void GameScript_mem_Actor_UnlockOwnedDoorsInCell(BSScript_IVirtualMachine* apVM, uint32_t auiStackID, ObjectReference* apSelf)
 {
     Cell* pcell = apSelf->GetParentCell();
     if (pcell && pcell->IsInterior())
@@ -6478,12 +6486,14 @@ void GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount(vo
 
 // @f4 0x141390fd0  game/script/bindings/BGSActorBindings.cpp:3293
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel {
-struct ScriptVM;
+namespace BSScript {
+struct IVirtualMachine;
+}
 struct Actor;
 
 uint16_t Actor_GetLevel(const Actor* actor);
 
-uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM* virtualMachine, uint32_t stackId, Actor* apSelf)
+uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(BSScript::IVirtualMachine* virtualMachine, uint32_t stackId, Actor* apSelf)
 {
     return Actor_GetLevel(apSelf);
 }
@@ -14291,23 +14301,27 @@ struct Variable
 };
 
 struct ScriptObject;
-struct ScriptVm;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptArguments;
 
-typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId,
+typedef void (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId,
     ScriptObject* target, ScriptArguments* arguments);
 
 extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable* receiver, BSScript::Internal::VirtualMachine* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
 bool BSScript_NativeFunction1_StubHandler_CallStub_BGSTextureSet(const Variable* arSelf, NativeCallback apStub,
-    ScriptArguments* p1, ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
+    ScriptArguments* p1, BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
     ScriptObject* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, apVM);
@@ -15452,7 +15466,11 @@ struct Self_14139e1b0;
 struct Param_14139e1b0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e1b0;
-struct VirtualMachine_14139e1b0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -15522,7 +15540,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_0_BGSActorBindings_2(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e1b0*, unsigned int, Self_14139e1b0*, const Param_14139e1b0&), const Param_14139e1b0& p1,
-	VirtualMachine_14139e1b0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e1b0* self = reinterpret_cast<Self_14139e1b0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -15553,7 +15571,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_14139e280;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_14139e280;
@@ -15618,7 +15640,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSAction(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_14139e280*, Param2_14139e280*),
 	Param1_14139e280* p1, Param2_14139e280* p2,
-	VirtualMachine_14139e280* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -15649,7 +15671,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_14139e350;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_14139e350;
@@ -15714,7 +15740,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 bool BSScript_NativeFunction2_StubHandler_CallStub_BGSAssociationType(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_14139e350*, Param2_14139e350*),
 	Param1_14139e350* p1, Param2_14139e350* p2,
-	VirtualMachine_14139e350* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -15735,7 +15761,11 @@ struct Self_14139e420;
 struct Param_14139e420;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e420;
-struct VirtualMachine_14139e420;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -15805,7 +15835,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSKeyword(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e420*, unsigned int, Self_14139e420*, const Param_14139e420&), const Param_14139e420& p1,
-	VirtualMachine_14139e420* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e420* self = reinterpret_cast<Self_14139e420*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -15826,7 +15856,11 @@ struct Self_14139e4f0;
 struct Param_14139e4f0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e4f0;
-struct VirtualMachine_14139e4f0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -15896,7 +15930,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_BGSPerk(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e4f0*, unsigned int, Self_14139e4f0*, const Param_14139e4f0&), const Param_14139e4f0& p1,
-	VirtualMachine_14139e4f0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e4f0* self = reinterpret_cast<Self_14139e4f0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -15917,7 +15951,11 @@ struct Self_14139e5c0;
 struct Param_14139e5c0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e5c0;
-struct VirtualMachine_14139e5c0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -15987,7 +16025,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_EffectSetting(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e5c0*, unsigned int, Self_14139e5c0*, const Param_14139e5c0&), const Param_14139e5c0& p1,
-	VirtualMachine_14139e5c0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e5c0* self = reinterpret_cast<Self_14139e5c0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -16008,7 +16046,11 @@ struct Self_14139e690;
 struct Param_14139e690;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e690;
-struct VirtualMachine_14139e690;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -16078,7 +16120,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_SpellItem(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e690*, unsigned int, Self_14139e690*, const Param_14139e690&), const Param_14139e690& p1,
-	VirtualMachine_14139e690* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e690* self = reinterpret_cast<Self_14139e690*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -16099,7 +16141,11 @@ struct Self_14139e840;
 struct Param_14139e840;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e840;
-struct VirtualMachine_14139e840;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -16169,7 +16215,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESFaction(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e840*, unsigned int, Self_14139e840*, const Param_14139e840&), const Param_14139e840& p1,
-	VirtualMachine_14139e840* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e840* self = reinterpret_cast<Self_14139e840*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -16190,7 +16236,11 @@ struct Self_14139e910;
 struct Param_14139e910;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e910;
-struct VirtualMachine_14139e910;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -16260,7 +16310,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESForm(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e910*, unsigned int, Self_14139e910*, const Param_14139e910&), const Param_14139e910& p1,
-	VirtualMachine_14139e910* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e910* self = reinterpret_cast<Self_14139e910*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -16281,7 +16331,11 @@ struct Self_14139e9e0;
 struct Param_14139e9e0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139e9e0;
-struct VirtualMachine_14139e9e0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -16351,7 +16405,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESIdleForm(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e9e0*, unsigned int, Self_14139e9e0*, const Param_14139e9e0&), const Param_14139e9e0& p1,
-	VirtualMachine_14139e9e0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139e9e0* self = reinterpret_cast<Self_14139e9e0*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -16382,7 +16436,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_14139eab0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_14139eab0;
@@ -16447,7 +16505,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESIdleForm(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_14139eab0*, Param2_14139eab0*),
 	Param1_14139eab0* p1, Param2_14139eab0* p2,
-	VirtualMachine_14139eab0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* self = BSScript_TypeTraits_Actor_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -16468,7 +16526,11 @@ struct Self_14139eb80;
 struct Param_14139eb80;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_14139eb80;
-struct VirtualMachine_14139eb80;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -16538,7 +16600,7 @@ Actor* BSScript_TypeTraits_Actor_ExtractFromVariable(const Variable_14139e0e0& a
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_Actor_bool_TESObjectREFR(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_14139eb80*, unsigned int, Self_14139eb80*, const Param_14139eb80&), const Param_14139eb80& p1,
-	VirtualMachine_14139eb80* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_14139eb80* self = reinterpret_cast<Self_14139eb80*>(BSScript_TypeTraits_Actor_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -17037,7 +17099,7 @@ uint32_t TypeTraits<uint32_t>::ExtractFromVariable(Variable& akVar, IVirtualMach
 // @f4 0x14139f290  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_Actor_ExtractFromVariable {
 struct ScriptValue;
-struct ScriptObject;
+struct BSScript_Object;
 struct ScriptObjectType;
 struct ScriptRegistry;
 
@@ -17058,8 +17120,8 @@ struct ScriptRegistry
 
 extern ScriptRegistry* BSScript_Object_pHandlePolicy;
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue*);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptValue*);
-ScriptObjectType* BSScript_Object_GetHandle(ScriptObject*);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptValue*);
+ScriptObjectType* BSScript_Object_GetHandle(BSScript_Object*);
 
 inline bool IsObject(const ScriptValue* value)
 {
@@ -17069,7 +17131,7 @@ inline bool IsObject(const ScriptValue* value)
 uintptr_t BSScript_TypeTraits_Actor_ExtractFromVariable(const ScriptValue* akVar)
 {
     const uint32_t expectedType = 0x41;
-    ScriptObject* object;
+    BSScript_Object* object;
     const bool isObject = IsObject(akVar);
     if (isObject && (object = *BSScript_Variable_AsObjectReference(akVar)))
     {
@@ -17077,7 +17139,7 @@ uintptr_t BSScript_TypeTraits_Actor_ExtractFromVariable(const ScriptValue* akVar
         ScriptObjectType* type = BSScript_Object_GetHandle(object);
         if (dispatch->hasType(BSScript_Object_pHandlePolicy, expectedType, type))
         {
-            ScriptObject* boundObject = *BSScript_Variable_AsObjectReference(akVar);
+            BSScript_Object* boundObject = *BSScript_Variable_AsObjectReference(akVar);
             if (boundObject)
             {
                 ScriptObjectType* boundType = BSScript_Object_GetHandle(boundObject);
@@ -17346,7 +17408,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
 // @f4 0x14139f890  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable {
 struct ScriptValue;
-struct ScriptObject;
+struct BSScript_Object;
 struct ScriptObjectType;
 struct ScriptRegistry;
 
@@ -17367,8 +17429,8 @@ struct ScriptRegistry
 
 extern ScriptRegistry* BSScript_Object_pHandlePolicy;
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue*);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptValue*);
-ScriptObjectType* BSScript_Object_GetHandle(ScriptObject*);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptValue*);
+ScriptObjectType* BSScript_Object_GetHandle(BSScript_Object*);
 
 inline bool IsObject(const ScriptValue* value)
 {
@@ -17378,7 +17440,7 @@ inline bool IsObject(const ScriptValue* value)
 uintptr_t BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable(const ScriptValue* akVar, BSScript::IVirtualMachine& arVM)
 {
     const uint32_t expectedType = 0x65;
-    ScriptObject* object;
+    BSScript_Object* object;
     const bool isObject = IsObject(akVar);
     if (isObject && (object = *BSScript_Variable_AsObjectReference(akVar)))
     {
@@ -17386,7 +17448,7 @@ uintptr_t BSScript_TypeTraits_BGSVoiceType_ExtractFromVariable(const ScriptValue
         ScriptObjectType* type = BSScript_Object_GetHandle(object);
         if (dispatch->hasType(BSScript_Object_pHandlePolicy, expectedType, type))
         {
-            ScriptObject* boundObject = *BSScript_Variable_AsObjectReference(akVar);
+            BSScript_Object* boundObject = *BSScript_Variable_AsObjectReference(akVar);
             if (boundObject)
             {
                 ScriptObjectType* boundType = BSScript_Object_GetHandle(boundObject);

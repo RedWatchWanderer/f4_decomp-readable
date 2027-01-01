@@ -453,14 +453,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CellAttachDetachEvent;
 class BSTEventSource_CellAttachDetachEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CellAttachDetachEvent* source) = 0;
+    virtual int ProcessEvent(const CellAttachDetachEvent* event, BSTEventSource_CellAttachDetachEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -473,12 +473,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_CellAttachDetachEvent_Notify(const CellAttachDetachEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CellAttachDetachEvent::BSTEventSource_CellAttachDetachEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CellAttachDetachEvent::BSTEventSource_CellAttachDetachEvent_Notify(const CellAttachDetachEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -595,14 +595,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LoadingStatusChanged {
+class Event;
+}
 class BSTEventSource_LoadingStatusChanged_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LoadingStatusChanged_Event* source) = 0;
+    virtual int ProcessEvent(const LoadingStatusChanged::Event* event, BSTEventSource_LoadingStatusChanged_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -615,12 +617,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LoadingStatusChanged_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LoadingStatusChanged_Event_Notify(const LoadingStatusChanged::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LoadingStatusChanged_Event::BSTEventSource_LoadingStatusChanged_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LoadingStatusChanged_Event::BSTEventSource_LoadingStatusChanged_Event_Notify(const LoadingStatusChanged::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2765,12 +2767,12 @@ void SetQwordBitAt108Mask40000000(uint64_t* fields, bool abBit) {
 }   // namespace ns_NiAVObject_SetWorldBoundChange
 
 // @f4 0x14010d800  bsmain/BSPortalGraph.h:157
-struct Obj {
+struct BSPortalGraphEntry {
     char m_pad[0x140];
     int uiWorldID;
 };
 
-void BSPortalGraphEntry_SetWorldID(Obj* self, int v) { self->uiWorldID = v; }
+void BSPortalGraphEntry_SetWorldID(BSPortalGraphEntry* self, int v) { self->uiWorldID = v; }
 
 // @f4 0x14010d810  bscore/BSPerformanceTimer.h:131
 // Does nothing (an empty override or callback).

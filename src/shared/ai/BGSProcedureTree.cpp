@@ -142,7 +142,7 @@ bool BGSProcedureTree_lambda_4b841932_operator_call(void* unused, Record** aHand
 
 // @f4 0x140705810  shared/ai/BGSProcedureTree.cpp:603
 namespace ns_LoadProcedureTreeItem {
-class L5810Loader;
+class TESFile;
 
 // A string as the loader reads it (a pointer to pooled text).
 struct BSFixedString {
@@ -155,7 +155,7 @@ public:
     virtual void Unk00();
     virtual void Copy();
     virtual void InitItem();
-    virtual void Load(L5810Loader* loader);  // 3
+    virtual void Load(TESFile* loader);  // 3
 };
 
 // A factory filed in the registry: slot 1 makes an object.
@@ -182,9 +182,9 @@ struct BSTFactoryManager {
     BSTScatterTableEntry* Factories_pTable;        // 320
 };
 
-int32_t TESFile_GetTESChunk(L5810Loader* loader);                  // the current chunk's type
-void TESFile_GetChunkData_char(L5810Loader* loader, char* buffer);       // reads the chunk's text
-void TESFile_NextChunk(L5810Loader* loader);                     // moves to the next chunk
+int32_t TESFile_GetTESChunk(TESFile* loader);                  // the current chunk's type
+void TESFile_GetChunkData_char(TESFile* loader, char* buffer);       // reads the chunk's text
+void TESFile_NextChunk(TESFile* loader);                     // moves to the next chunk
 void BSFixedString_ctor_char(BSFixedString* name, const char* text);       // makes a pooled string
 void BSFixedString_dtor(BSFixedString* name);                         // destroys the string
 BSTFactoryManager* BSTSingletonImplicit_QInstance_IProcedureTreeItem();                              // the factory registry
@@ -226,7 +226,7 @@ __forceinline IProcedureTreeItem* L5810Make(BSTFactoryManager* registry, const B
 // src: reasoned name (makes an object from its type name chunk; the real name is not known yet).
 // When the current chunk is ANAM, reads the type name, makes the object through the registered factory and lets it
 // load itself; returns it (or NULL).
-IProcedureTreeItem* LoadProcedureTreeItem(L5810Loader* apFile)
+IProcedureTreeItem* LoadProcedureTreeItem(TESFile* apFile)
 {
     IProcedureTreeItem* pdata = NULL;
     if (TESFile_GetTESChunk(apFile) == ANAM_ID) {
@@ -781,7 +781,7 @@ void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_ValidateExecState()
 
 // @f4 0x140705d10  shared/ai/BGSProcedureTree.cpp:274
 namespace ns_BGSProcedureTreeProcedure_SetParameterListToPointerMode {
-struct Arg;
+struct BGSPackageDataList;
 // Takes the forwarded argument.  src: reasoned name
 struct IProcedure {
     virtual void Unknown00();
@@ -814,7 +814,7 @@ struct IProcedure {
     virtual void GetAllowPreferredSpeed();
     virtual void GetFlagOverrides();
     virtual void SetFlagOverrides();
-    virtual void Handle(Arg* arg) = 0;  // vtable +0xf0
+    virtual void Handle(BGSPackageDataList* arg) = 0;  // vtable +0xf0
 };
 
 // An object with an optional part at +0x10.  src: reasoned name
@@ -822,11 +822,11 @@ struct BGSProcedureTreeProcedure {
     char unknown000[0x10];
     IProcedure* part;
 
-    void BGSProcedureTreeProcedure_SetParameterListToPointerMode(Arg* arg);
+    void BGSProcedureTreeProcedure_SetParameterListToPointerMode(BGSPackageDataList* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetParameterListToPointerMode(Arg* aPackageDataList)
+void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetParameterListToPointerMode(BGSPackageDataList* aPackageDataList)
 {
     if (part)
         part->Handle(aPackageDataList);
@@ -1855,7 +1855,7 @@ void BGSProcedureTreeOneChildExecState_SaveGame(uint64_t self, uint64_t apSaveGa
 
 // @f4 0x140706820  shared/ai/BGSProcedureTree.cpp:683
 namespace ns_BGSProcedureTreeOneChildExecState_InitLoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct IProcedureTreeExecState {
     virtual void Unknown00();
@@ -1866,7 +1866,7 @@ struct IProcedureTreeExecState {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0x40
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0x40
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -1874,11 +1874,11 @@ struct BGSProcedureTreeOneChildExecState {
     char unknown000[0x8];
     IProcedureTreeExecState* pChildState;
 
-    void BGSProcedureTreeOneChildExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureTreeOneChildExecState_InitLoadGame(BGSLoadFormBuffer* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pChildState)
         pChildState->InitLoadGame(apLoadGameBuffer);
@@ -3209,7 +3209,7 @@ void ChildInfo::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackage
 // @f4 0x140707780  shared/ai/BGSProcedureTree.cpp:1332
 namespace ns_BGSProcedureTreeSimultaneousExecState_SaveGame {
 struct FixedString;
-struct ProcedureSaveContext;
+struct CustomActorPackageData;
 struct ProcedureState;
 struct BGSSaveFormBuffer;
 
@@ -3217,7 +3217,7 @@ struct ProcedureDispatch
 {
     void (*stateOperations[5])();
     const FixedString* (*getTypeName)(ProcedureState*);
-    void (*save)(ProcedureState*, BGSSaveFormBuffer*, ProcedureSaveContext*);
+    void (*save)(ProcedureState*, BGSSaveFormBuffer*, CustomActorPackageData*);
 };
 
 struct ProcedureState
@@ -3268,7 +3268,7 @@ struct BGSSaveFormBuffer
 };
 
 void BGSProcedureTreeSimultaneousExecState_SaveGame(BGSProcedureTreeSimultaneousExecState* state, BGSSaveFormBuffer* apSaveGameBuffer,
-                   ProcedureSaveContext* apCustomData)
+                   CustomActorPackageData* apCustomData)
 {
     ChildStates* children = &state->ChildInfoA;
     size_t offset = 0;
@@ -4733,12 +4733,14 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 // @f4 0x140708a10  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_BGSProcedureTreeSimultaneousExecState_ChildInfo_ArrayQuickSortFunctor {
 class SortedArray;
-struct ArrayEntry;
+struct BGSProcedureTreeSimultaneousExecState {
+struct ChildInfo;
+};
 
-extern int32_t FindFirstGreaterEqualSorted_BGSProcedureTreeSimultaneousExecState(const SortedArray* entries, const ArrayEntry& entry);
-extern void BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_BGSProcedureTreeSimultaneousExecState(const SortedArray* entries, const BGSProcedureTreeSimultaneousExecState::ChildInfo& entry);
+extern void BSTArray_Insert_BGSProcedureTreeSimultaneousExecState(SortedArray* entries, uint32_t index, const BGSProcedureTreeSimultaneousExecState::ChildInfo& entry);
 
-int32_t SortedInsert_BGSProcedureTreeSimultaneousExecState(SortedArray* arArray, const ArrayEntry& arValue)
+int32_t SortedInsert_BGSProcedureTreeSimultaneousExecState(SortedArray* arArray, const BGSProcedureTreeSimultaneousExecState::ChildInfo& arValue)
 {
     const int32_t index = FindFirstGreaterEqualSorted_BGSProcedureTreeSimultaneousExecState(arArray, arValue);
     if (index != -1)
@@ -5253,7 +5255,7 @@ void* BGSProcessContext::BGSProcessContext_QVisitor() const
 }   // namespace ns_BGSProcessContext_QVisitor
 
 // @f4 0x1407091b0  shared/ai/BGSProcessContext.h:182
-struct UnkObject {
+struct BGSProcessParams {
     uint64_t rProcessingActor;
     uint64_t pQuest;
     uint64_t PackageData;
@@ -5261,7 +5263,7 @@ struct UnkObject {
     void* rVisitor;
 };
 
-void* BGSProcessParams_QVisitor(UnkObject* self) {
+void* BGSProcessParams_QVisitor(BGSProcessParams* self) {
     return self->rVisitor;
 }
 

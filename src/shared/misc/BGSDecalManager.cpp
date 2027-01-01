@@ -2509,7 +2509,7 @@ public:
     uint16_t count;
 };
 
-struct Leaf
+struct BSGeometry
 {
     uint8_t pad000[0x138];
     ShaderProperty* shaderProperty;
@@ -2522,7 +2522,7 @@ struct Captures
 };
 
 // src: PC_PDB_2019 0x140183ac0
-int BGSDecalManager_lambda_25264f67_operator_call(void* self, Leaf* apGeometry)
+int BGSDecalManager_lambda_25264f67_operator_call(void* self, BSGeometry* apGeometry)
 {
     Captures* captures = (Captures*)self;
     ShaderProperty* pprop = apGeometry->shaderProperty;

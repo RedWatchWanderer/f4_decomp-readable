@@ -276,7 +276,7 @@ extern "C" __declspec(dllimport) int __stdcall SetFileAttributesA(const char* fi
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char* fileName);
 
 struct MemoryManager;
-struct SaveLoadManager;
+struct BGSSaveLoadManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the game heap
 extern int MemoryManager_Instance_uiinitFence;            // heap init state (2 = ready)
@@ -285,9 +285,9 @@ extern int iSaveGameBackupCount_uValue_str;            // number of backup copie
 void BGSSaveLoadFile_dtor(char* fileName);
 void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
 void MemoryManager_Deallocate(MemoryManager* heap, void* block, bool aligned);
-void BGSSaveLoadManager_GetFullPath(SaveLoadManager* manager, const char* fileName, char* fullPath, bool forSave);
+void BGSSaveLoadManager_GetFullPath(BGSSaveLoadManager* manager, const char* fileName, char* fullPath, bool forSave);
 
-void BGSSaveLoadManager_CloseSaveFile(SaveLoadManager* manager, char* apFile, bool abWrite)
+void BGSSaveLoadManager_CloseSaveFile(BGSSaveLoadManager* manager, char* apFile, bool abWrite)
 {
     char pfileName[MAX_PATH];
     strcpy_s(pfileName, MAX_PATH, apFile);
@@ -2702,12 +2702,12 @@ void BGSSaveLoadManager::RemovePlayerID(unsigned __int64 aID)
 
 // @f4 0x140cf1de0  game/savegame/BGSSaveLoadManager.cpp:4570
 namespace ns_BGSSaveLoadManager_CleanUpSaveLoadFile {
-struct SceneCache;
+struct BGSSaveLoadFile;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-extern void BGSSaveLoadFile_dtor(SceneCache* cache);
+extern void BGSSaveLoadFile_dtor(BGSSaveLoadFile* cache);
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
@@ -2715,12 +2715,12 @@ struct BGSSaveLoadManager {
     void BGSSaveLoadManager_CleanUpSaveLoadFile();
 
     unsigned char ownerState[0x130];
-    SceneCache* pSaveLoadFile;
+    BGSSaveLoadFile* pSaveLoadFile;
 };
 
 void BGSSaveLoadManager::BGSSaveLoadManager_CleanUpSaveLoadFile()
 {
-    SceneCache* oldCache = pSaveLoadFile;
+    BGSSaveLoadFile* oldCache = pSaveLoadFile;
     if (oldCache) {
         BGSSaveLoadFile_dtor(oldCache);
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -3424,13 +3424,13 @@ extern "C" void* BSSystemUtility_QInstance();
 extern "C" void BSSystemUtility_SetLostFocus(void* owner, uint8_t mode);
 extern "C" void* pSaveLoadManager;
 
-struct Cls {
+struct BGSSaveLoadManager {
     uint8_t unk00[0x58];
-    uint8_t unk58;
+    uint8_t bSavingAllowed;
     uint8_t unk59[0xd7];
-    void* unk130;
-    uint8_t unk138;
-    uint8_t unk139;
+    void* pSaveLoadFile;
+    uint8_t bReturnedFromSysUtil;
+    uint8_t bSysUtilLoadDataComplete;
     uint8_t unk13a[0xe];
     void (*unk148)(int, void*);
 };
@@ -3453,32 +3453,32 @@ extern "C" void BGSSaveLoadManager_SysUtilLoadCompleteCallback(int aeResult, voi
             BGSSaveLoadManager_CleanUpSaveLoadFile(p);
         }
     } else {
-        Cls* p = static_cast<Cls*>(pSaveLoadManager);
+        BGSSaveLoadManager* p = static_cast<BGSSaveLoadManager*>(pSaveLoadManager);
         if (p != nullptr) {
-            p->unk139 = 1;
-            Cls* q = static_cast<Cls*>(pSaveLoadManager);
-            void* r = q->unk130;
+            p->bSysUtilLoadDataComplete = 1;
+            BGSSaveLoadManager* q = static_cast<BGSSaveLoadManager*>(pSaveLoadManager);
+            void* r = q->pSaveLoadFile;
             if (r != nullptr) {
                 Sub* s = static_cast<Sub*>(r);
                 void* t = s->unk108;
                 if (t != nullptr) {
                     Inner* u = static_cast<Inner*>(t);
-                    q->unk58 = u->unk_a80;
+                    q->bSavingAllowed = u->unk_a80;
                 }
             }
         }
     }
     void* owner = BSSystemUtility_QInstance();
     BSSystemUtility_SetLostFocus(owner, 0);
-    Cls* p = static_cast<Cls*>(pSaveLoadManager);
+    BGSSaveLoadManager* p = static_cast<BGSSaveLoadManager*>(pSaveLoadManager);
     if (p != nullptr) {
         void (*cb)(int, void*) = p->unk148;
         if (cb != nullptr) {
             cb(aeResult, apSaveDataFile);
-            p = static_cast<Cls*>(pSaveLoadManager);
+            p = static_cast<BGSSaveLoadManager*>(pSaveLoadManager);
         }
         if (p != nullptr) {
-            p->unk138 = 1;
+            p->bReturnedFromSysUtil = 1;
         }
     }
 }
@@ -3502,7 +3502,7 @@ void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
 }   // namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback
 
 // @f4 0x140cf32d0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -3513,7 +3513,7 @@ struct Owner6 {
 };
 
 // BGSSaveLoadManager_lambda_fe721b8e_operator_call: notify the optional object, then report success.
-int BGSSaveLoadManager_lambda_fe721b8e_operator_call(void* self, Owner6* apAlias)
+int BGSSaveLoadManager_lambda_fe721b8e_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -8983,14 +8983,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class EndLoadGameEvent;
 class BSTEventSource_EndLoadGameEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_EndLoadGameEvent* source) = 0;
+    virtual int ProcessEvent(const EndLoadGameEvent* event, BSTEventSource_EndLoadGameEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9003,12 +9003,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_EndLoadGameEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_EndLoadGameEvent_Notify(const EndLoadGameEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_EndLoadGameEvent::BSTEventSource_EndLoadGameEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_EndLoadGameEvent::BSTEventSource_EndLoadGameEvent_Notify(const EndLoadGameEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -9125,14 +9125,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class SaveLoadMessageTypeEvent;
 class BSTEventSource_SaveLoadMessageTypeEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_SaveLoadMessageTypeEvent* source) = 0;
+    virtual int ProcessEvent(const SaveLoadMessageTypeEvent* event, BSTEventSource_SaveLoadMessageTypeEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -9145,12 +9145,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_SaveLoadMessageTypeEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_SaveLoadMessageTypeEvent_Notify(const SaveLoadMessageTypeEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_SaveLoadMessageTypeEvent::BSTEventSource_SaveLoadMessageTypeEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_SaveLoadMessageTypeEvent::BSTEventSource_SaveLoadMessageTypeEvent_Notify(const SaveLoadMessageTypeEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

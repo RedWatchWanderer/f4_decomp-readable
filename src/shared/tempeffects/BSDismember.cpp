@@ -2701,7 +2701,7 @@ void VisitWithByteOption(void *apObject, void *arHitData, void *arShaderData, ui
 // @f4 0x1402b22d0  shared/tempeffects/BSDismember.cpp:341
 namespace ns_BSDismember_lambda_d67a0c70_operator_call {
 struct Object;
-struct Object2;
+struct BSGeometry;
 struct NiObject;
 
 struct Object
@@ -2711,7 +2711,7 @@ struct Object
     void* arShaderData; // +0x10
 };
 
-struct Object2
+struct BSGeometry
 {
     uint8_t pad0[0x138];
     NiObject* m138; // +0x138
@@ -2737,7 +2737,7 @@ void* NiObjectNET_GetOrCreateExtraData_lambda_d9a62709(void*, void*, void*);
 void* NiObjectNET_GetOrCreateExtraData_lambda_fef31736(void*, void*, void*);
 void* BSDismember_BSShaderDismembermentExtraData_AddHitData(void*, void*);
 
-int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, Object2* apGeometry)
+int BSDismember_lambda_d67a0c70_operator_call(Object* apArg1, BSGeometry* apGeometry)
 {
     __int64 tmp;
     StackObj20 tmp2;
@@ -5164,9 +5164,9 @@ namespace ns_BSDismember_lambda_ff083842_helper_func_cdecl {
 // BSDismember_lambda_ff083842_helper_func_cdecl: returns 2 when the object's name is the special name; otherwise refreshes the
 // geometry of its 3D (slot 8, then slot 59) and returns 0.
 
-struct GeometryData;
+struct BSGeometrySegmentData;
 
-void BSGeometrySegmentData_DisableAllSegments(GeometryData* a_geometry);
+void BSGeometrySegmentData_DisableAllSegments(BSGeometrySegmentData* a_geometry);
 
 class BSGeometry
 {
@@ -5230,7 +5230,7 @@ public:
     virtual void PostAttachUpdate();
     virtual void OnVisible();
     virtual void UpdatePropertyControllers();
-    virtual GeometryData* GetGeometry();
+    virtual BSGeometrySegmentData* GetGeometry();
 };
 
 extern void* FixedStrings_strLimbNodeName;
@@ -5261,7 +5261,7 @@ unsigned int NiAVObject::BSDismember_lambda_ff083842_helper_func_cdecl()
     }
     BSGeometry* loaded = Get3D();
     if (loaded) {
-        GeometryData* geometry = loaded->GetGeometry();
+        BSGeometrySegmentData* geometry = loaded->GetGeometry();
         if (geometry) {
             BSGeometrySegmentData_DisableAllSegments(geometry);
         }

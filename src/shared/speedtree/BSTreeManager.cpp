@@ -1452,19 +1452,19 @@ int TESObjectTREE::GetTreeType() { return eType; }
 
 // @f4 0x1406986b0  shared/speedtree/bstreemanager_win32.cxx:230
 // src: Havok hkVector4
-struct LocalHkVector4
+struct UpdateTreeAnimationsFunctor
 {
     __m128 quad;
 };
 
 // Reasoned: an object with four floats at 0xa0 (not 16-byte aligned).
-struct UpdateTreeAnimationsFunctor_InitCamV_Object
+struct NiCamera
 {
     uint8_t unk00[0xa0];
     float   values[4]; // 0xa0
 };
 
-void UpdateTreeAnimationsFunctor_InitCamV(LocalHkVector4& out, const UpdateTreeAnimationsFunctor_InitCamV_Object& apCamera)
+void UpdateTreeAnimationsFunctor_InitCamV(UpdateTreeAnimationsFunctor& out, const NiCamera& apCamera)
 {
     out.quad = _mm_loadu_ps(apCamera.values);
 }

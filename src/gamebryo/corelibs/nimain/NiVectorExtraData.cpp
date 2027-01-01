@@ -129,7 +129,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -137,21 +137,21 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiVectorExtraData@@); the fields this function streams
-struct NiVectorExtraDataStreamView {
+struct NiVectorExtraData {
     void* vtable;
     void* unk08;
     void* m_kName;
@@ -161,11 +161,11 @@ struct NiVectorExtraDataStreamView {
     uint32_t value24;  // 24
 };
 
-void NiExtraData_SaveBinary(NiVectorExtraDataStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiExtraData_SaveBinary(NiVectorExtraData* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiVectorExtraData) and RTTI. Streams the base part, then
 // 4 fields in the order the format keeps them.
-void SaveBinary(NiVectorExtraDataStreamView* object, PairStream& kStream)
+void SaveBinary(NiVectorExtraData* object, NiStream& kStream)
 {
     NiExtraData_SaveBinary(object, kStream);
     PairSaveBinary(kStream, object->value18);

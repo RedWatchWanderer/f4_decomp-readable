@@ -2862,7 +2862,7 @@ bool TESWorldSpace_IsFixedRef(TESObjectREFR* apRef)
 namespace ns_TESWorldSpace_FindClosestLandingZone {
 
 struct Reference;
-struct ReferenceSearch;
+struct TESWorldSpace;
 
 struct FindClosestLandingZoneFunctor {
     Point3 StartLocation;
@@ -2872,9 +2872,9 @@ struct FindClosestLandingZoneFunctor {
     Reference* pClosestCrashMarker;
 };
 
-void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(ReferenceSearch*, FindClosestLandingZoneFunctor*);
+void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(TESWorldSpace*, FindClosestLandingZoneFunctor*);
 
-Reference* TESWorldSpace_FindClosestLandingZone(ReferenceSearch* search, const Point3& arLocation,
+Reference* TESWorldSpace_FindClosestLandingZone(TESWorldSpace* search, const Point3& arLocation,
                         bool abLand, bool abCrash)
 {
     const float initialDistance = 3.402823466e+38f;
@@ -3829,12 +3829,12 @@ struct TESObjectREFR
     NiRefObject counted;  // 0x20 (refCount lands at 0x28)
 };
 
-struct Obj;
-struct Self;
+struct TESObjectCELL;
+struct TESWorldSpace;
 
-Obj* TESWorldSpace_GetSkyCell(Self* self) throw();
-void TESObjectCELL_RemoveReference(Obj* obj, TESObjectREFR* form) throw();
-void TESObjectREFR_MoveRefToNewSpace(TESObjectREFR* form, int flags, Self* self) throw();
+TESObjectCELL* TESWorldSpace_GetSkyCell(TESWorldSpace* self) throw();
+void TESObjectCELL_RemoveReference(TESObjectCELL* obj, TESObjectREFR* form) throw();
+void TESObjectREFR_MoveRefToNewSpace(TESObjectREFR* form, int flags, TESWorldSpace* self) throw();
 void* TESObjectREFR_GetCurrentLocation(TESObjectREFR* form) throw();
 void Actor_RemoveFarSkinObject(TESObjectREFR* form) throw();
 
@@ -3861,11 +3861,11 @@ struct NiPointer_TESObjectREFR
 
 void TESObjectREFR_Events_SendActorLocationChange(NiPointer_TESObjectREFR* ptr, void* from, void* to) throw();
 
-void TESWorldSpace_RemoveFromSky(Self* self, TESObjectREFR* form)
+void TESWorldSpace_RemoveFromSky(TESWorldSpace* self, TESObjectREFR* form)
 {
     if (!form)
         return;
-    Obj* pcell = TESWorldSpace_GetSkyCell(self);
+    TESObjectCELL* pcell = TESWorldSpace_GetSkyCell(self);
     if (!pcell)
         return;
     TESObjectREFR* typed = 0;

@@ -208,7 +208,8 @@ RangedData* TESObjectWEAP_RangedData_ctor(RangedData* object) {
 }   // namespace ns_TESObjectWEAP_RangedData_ctor
 
 // @f4 0x1403480c0  shared/tesforms/objects/TESObjectWEAP.cpp:2876
-struct RecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
   const unsigned char *begin;
   unsigned length;
   const unsigned char *pLoc;
@@ -223,6 +224,7 @@ struct RecordReader {
     }
   }
 };
+}
 
 struct VersionedRecord {
   unsigned __int64 reference;
@@ -230,7 +232,7 @@ struct VersionedRecord {
   unsigned char flags;
 };
 
-void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, RecordReader &reader) {
+void TESObjectWEAP_RangedData_LoadFrom(VersionedRecord &record, BSStreamer::ScrapStreamer &reader) {
   unsigned uiid = 0;
   reader.read(record.values[0]);
   reader.read(record.values[1]);
@@ -1265,7 +1267,7 @@ float TESObjectWEAP_InstanceData_GetWeight(InstanceData* self) { return self->fW
 }   // namespace ns_TESObjectWEAP_InstanceData_GetWeight
 
 // @f4 0x1403496f0  shared/tesforms/objects/TESObjectWEAP.cpp:2831
-struct C {
+struct TESObjectWEAP_InstanceData {
     long long unk00;
     long long unk08;
     long long pAttackSound;
@@ -1306,7 +1308,7 @@ struct C {
     unsigned int uiValue;
 };
 
-unsigned int TESObjectWEAP_InstanceData_GetValue(C* self)
+unsigned int TESObjectWEAP_InstanceData_GetValue(TESObjectWEAP_InstanceData* self)
 {
     return self->uiValue;
 }
@@ -5394,14 +5396,14 @@ public:
     ActorValueArray* pActorValuesA;  // +0xb8
 };
 
-class BGSModPropertyMod;
+class BGSMod_Property_Mod;
 
 // Applies one property mod to a (form, value) pair list, using the base object's list for multiplied mods.
-void BGSTypedFormValuePair_ModValues(ActorValueArray** list, const BGSModPropertyMod* mod, TESBoundObject* baseObject, ActorValueArray* baseList, unsigned char rank);
+void BGSTypedFormValuePair_ModValues(ActorValueArray** list, const BGSMod_Property_Mod* mod, TESBoundObject* baseObject, ActorValueArray* baseList, unsigned char rank);
 
 // src: reasoned name. Setter of the "vaActorValues" weapon instance property (the string sits next to it
 // in the property table).
-void SetWeaponActorValuesProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponActorValuesProperty(TBO_InstanceData* arData, const BGSMod_Property_Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, apObj->GetBaseInstanceData()->pActorValuesA, acRank);
 }
@@ -6041,17 +6043,21 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Returns the instance's own zoom data, cloning the shared one first when needed.
 BGSZoomData* WeaponProperties_GetOrCreateZoomData(TBO_InstanceData* data) throw();
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank) throw();
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank) throw();
 
 // src: reasoned name. Setter of the "fZoomDataCameraOffsetZ" weapon instance property (the string sits next to it
 // in the property table): mods the instance's zoom camera offset, using the base weapon's zoom data for multiplied mods.
-void SetWeaponZoomDataCameraOffsetZProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponZoomDataCameraOffsetZProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     Data data;
     if (apObj && apObj->zoomData)
@@ -6647,14 +6653,18 @@ public:
     float fSpeed;  // +0xc8
 };
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // Setter of the "fspeed" weapon instance property (the string sits next to it in
 // the property table): mods the speed, using the base object's own speed for multiplied mods.
-void WeaponProperties_ModfSpeed(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void WeaponProperties_ModfSpeed(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float basedata;
     if (apObj && apObj->GetBaseInstanceData())
@@ -6804,14 +6814,14 @@ public:
     float fReloadSpeed;  // +0xc4
 };
 
-class BGSModPropertyMod;
+class BGSMod_Property_Mod;
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod_Property_Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fReloadSpeed" weapon instance property (the string sits next to it
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
-void SetWeaponReloadSpeedProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponReloadSpeedProperty(TBO_InstanceData* arData, const BGSMod_Property_Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float basedata;
     if (apObj && apObj->GetBaseInstanceData())
@@ -7632,14 +7642,18 @@ public:
     float fOutOfRangeDamageMult;  // +0xe0
 };
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "foutofrangedamagemult" weapon instance property (the string sits next to it
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
-void SetWeaponOutOfRangeDamageMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponOutOfRangeDamageMultProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float basedata;
     if (apObj && apObj->GetBaseInstanceData())
@@ -7789,14 +7803,18 @@ public:
     float fSecondaryDamage;  // +0xe4
 };
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fsecondarydamage" weapon instance property (the string sits next to it
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
-void SetWeaponSecondaryDamageProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponSecondaryDamageProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float basedata;
     if (apObj && apObj->GetBaseInstanceData())
@@ -8298,14 +8316,18 @@ public:
     float fCriticalDamageMult;  // +0x104
 };
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fcriticaldamagemult" weapon instance property (the string sits next to it
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
-void SetWeaponCriticalDamageMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponCriticalDamageMultProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float basedata;
     if (apObj && apObj->GetBaseInstanceData())
@@ -8794,10 +8816,10 @@ bool WeaponProperties_GetAlternateRumble(InstanceData* arData, Value* arDest) {
 
 // @f4 0x140350080  shared/tesforms/objects/tesobjectweapbridge.cxx:560
 namespace ns_WeaponProperties_ModHoldInputToPower {
-struct ConditionState;
+struct BGSMod_Property_Mod;
 struct InstanceData;
 
-bool BGSMod_Property_Mod_StepValue_bool(const ConditionState* condition, bool currentValue, bool defaultValue, const void* context);
+bool BGSMod_Property_Mod_StepValue_bool(const BGSMod_Property_Mod* condition, bool currentValue, bool defaultValue, const void* context);
 
 struct InstanceData
 {
@@ -8807,10 +8829,10 @@ struct InstanceData
         return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + stateFlagsOffset);
     }
 
-    void WeaponProperties_ModHoldInputToPower(const ConditionState* condition, bool defaultValue, const void* context);
+    void WeaponProperties_ModHoldInputToPower(const BGSMod_Property_Mod* condition, bool defaultValue, const void* context);
 };
 
-void InstanceData::WeaponProperties_ModHoldInputToPower(const ConditionState* arMod, bool defaultValue, const void* acRank)
+void InstanceData::WeaponProperties_ModHoldInputToPower(const BGSMod_Property_Mod* arMod, bool defaultValue, const void* acRank)
 {
     const uint32_t conditionPassed = 1u << 11;
     if (BGSMod_Property_Mod_StepValue_bool(arMod, (StateFlags() >> 11) & 1, false, acRank))
@@ -9335,14 +9357,18 @@ public:
     float fWeight;  // +0xec
 };
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fweight" weapon instance property (the string sits next to it
 // in the property table): applies the mod, using the base object's own value for multiplied mods.
-void SetWeaponWeightProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponWeightProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float basedata;
     if (apObj && apObj->GetBaseInstanceData())
@@ -9579,14 +9605,14 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+class BGSMod_Property_Mod;
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod_Property_Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fAimModelConeIncreasePerShot" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelConeIncreasePerShotProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelConeIncreasePerShotProperty(TBO_InstanceData* arData, const BGSMod_Property_Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -9657,14 +9683,18 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fAimModelConeDecreasePerSec" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelConeDecreasePerSecProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelConeDecreasePerSecProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -10030,14 +10060,18 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fAimModelRecoilMaxDegPerShot" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelRecoilMaxDegPerShotProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelRecoilMaxDegPerShotProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -10131,15 +10165,15 @@ struct AimModel
 };
 
 struct Weapon;
-struct WeaponAimData;
-struct PropertyModifier;
+struct TESObjectWEAP_InstanceData;
+struct BGSMod_Property_Mod;
 
 BGSAimModel_Data* BGSAimModel_Data_ctor(BGSAimModel_Data* settings);
 BGSAimModel_Data* BGSAimModel_Data_operator_assign(BGSAimModel_Data* settings, const BGSAimModel_Data* source);
-AimModel* WeaponProperties_GetOrCreateAimModel(WeaponAimData* weapon);
-float BGSMod_Property_Mod_StepValue_float(const PropertyModifier* modifier, float current, float base, uint8_t rank);
+AimModel* WeaponProperties_GetOrCreateAimModel(TESObjectWEAP_InstanceData* weapon);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod_Property_Mod* modifier, float current, float base, uint8_t rank);
 
-void WeaponProperties_ModAMfAimModelRecoilMinDegPerShot(WeaponAimData* arData, const PropertyModifier* arMod,
+void WeaponProperties_ModAMfAimModelRecoilMinDegPerShot(TESObjectWEAP_InstanceData* arData, const BGSMod_Property_Mod* arMod,
                    const Weapon* apObj, uint8_t acRank)
 {
     BGSAimModel_Data amorigdata;
@@ -10219,14 +10253,18 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fAimModelRecoilHipMult" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelRecoilHipMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelRecoilHipMultProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -10297,14 +10335,18 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to an integer value (set, multiply-add or add, scaled by rank).
-unsigned int BGSMod_Property_Mod_StepValue_int(const BGSModPropertyMod* mod, unsigned int value, unsigned int baseValue, unsigned char rank);
+unsigned int BGSMod_Property_Mod_StepValue_int(const BGSMod::Property::Mod* mod, unsigned int value, unsigned int baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "uAimModelRecoilShotsForRunaway" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelRecoilShotsForRunawayProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelRecoilShotsForRunawayProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -10358,14 +10400,18 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fAimModelRecoilArcDeg" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelRecoilArcDegProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelRecoilArcDegProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -10436,14 +10482,18 @@ class TBO_InstanceData;
 // Returns the instance's own aim model, cloning the shared one first when needed.
 BGSAimModel* WeaponProperties_GetOrCreateAimModel(TBO_InstanceData* data);
 
-class BGSModPropertyMod;
+namespace BGSMod {
+namespace Property {
+class Mod;
+}
+}
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod::Property::Mod* mod, float value, float baseValue, unsigned char rank);
 
 // src: reasoned name. Setter of the "fAimModelRecoilArcRotateDeg" weapon instance property (the string sits next to it
 // in the property table): mods the instance's aim model, using the base weapon's aim model for multiplied mods.
-void SetWeaponAimModelRecoilArcRotateDegProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponAimModelRecoilArcRotateDegProperty(TBO_InstanceData* arData, const BGSMod::Property::Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     BGSAimModelData amorigdata;
     BGSAimModel_Data_ctor(&amorigdata);
@@ -10765,17 +10815,17 @@ public:
 };
 
 class TBO_InstanceData;
-class BGSModPropertyMod;
+class BGSMod_Property_Mod;
 
 // Returns the instance's own zoom data, cloning the shared one first when needed.
 BGSZoomData* WeaponProperties_GetOrCreateZoomData(TBO_InstanceData* data) throw();
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank) throw();
+float BGSMod_Property_Mod_StepValue_float(const BGSMod_Property_Mod* mod, float value, float baseValue, unsigned char rank) throw();
 
 // src: reasoned name. Setter of the "fZoomDataFOVMult" weapon instance property (the string sits next to it
 // in the property table): mods the instance's zoom FOV multiplier, using the base weapon's zoom data for multiplied mods.
-void SetWeaponZoomDataFOVMultProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
+void SetWeaponZoomDataFOVMultProperty(TBO_InstanceData* arData, const BGSMod_Property_Mod* arMod, TESObjectWEAP* apObj, unsigned char acRank)
 {
     Data zoomorigdata;
     if (apObj && apObj->zoomData)
@@ -10990,17 +11040,17 @@ public:
     virtual TBO_InstanceData* GetBaseInstanceData();  // slot 87
 };
 
-class BGSModPropertyMod;
+class BGSMod_Property_Mod;
 
 // Applies one property mod to a float value (set, multiply-add or add, scaled by rank).
-float BGSMod_Property_Mod_StepValue_float(const BGSModPropertyMod* mod, float value, float baseValue, unsigned char rank);
+float BGSMod_Property_Mod_StepValue_float(const BGSMod_Property_Mod* mod, float value, float baseValue, unsigned char rank);
 
 // Returns the instance's own firing data, creating it with the defaults first when needed.
 TESObjectWEAP_RangedData* WeaponProperties_GetOrCreateRangedData(TBO_InstanceData* data);
 
 // src: reasoned name. Setter of the "fFireSeconds" weapon instance property (the string sits next to it
 // in the property table): mods the instance's fire time, using the base object's for multiplied mods.
-void SetWeaponFireSecondsProperty(TBO_InstanceData* arData, const BGSModPropertyMod* arMod, TESBoundObject* apObj, unsigned char acRank)
+void SetWeaponFireSecondsProperty(TBO_InstanceData* arData, const BGSMod_Property_Mod* arMod, TESBoundObject* apObj, unsigned char acRank)
 {
     float baseValue = 0.0f;
     if (apObj)

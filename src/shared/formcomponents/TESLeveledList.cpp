@@ -3006,22 +3006,24 @@ void BSTScatterTableKernel_NoOpFunctor_TESLeveledList()
 }
 
 // @f4 0x14015f650  shared/tesforms/objects/TESObjectWEAP.h:999
-struct TESObjectWEAP_QAddAmmoList_Item
+struct TESObjectWEAP {
+struct InstanceData
 {
     uint8_t unk00[0x60];
     void*    pNPCAddAmmoList; // 0x60
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x1f8) without an item.
 struct TESObjectWEAP_QAddAmmoList_Owner
 {
-    void* TESObjectWEAP_QAddAmmoList(const TESObjectWEAP_QAddAmmoList_Item* item) const;
+    void* TESObjectWEAP_QAddAmmoList(const TESObjectWEAP::InstanceData* item) const;
 
     uint8_t unk000[0x1f8];
     void*    WeaponData_pNPCAddAmmoList; // 0x1f8
 };
 
-void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObjectWEAP_QAddAmmoList_Item* item) const
+void* TESObjectWEAP_QAddAmmoList_Owner::TESObjectWEAP_QAddAmmoList(const TESObjectWEAP::InstanceData* item) const
 {
     if (item)
         return item->pNPCAddAmmoList;

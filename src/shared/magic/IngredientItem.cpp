@@ -2403,14 +2403,14 @@ unsigned int IngredientItem_GetCastingType(const IngredientItem*)
 
 // @f4 0x140076f10  game/savegame/buffers/BGSLoadFormBuffer.h:70
 // Source record holding the counter at 0x18.
-struct CountSource
+struct BGSLoadFormData
 {
     uint8_t unknown000[0x18];
     uint32_t iChangeFlags;   // 0x18
 };
 
 // Copies the source's counter out and returns the destination pointer.
-uint32_t* BGSLoadFormData_GetChangeFlags(CountSource* source, uint32_t* destination)
+uint32_t* BGSLoadFormData_GetChangeFlags(BGSLoadFormData* source, uint32_t* destination)
 {
     *destination = source->iChangeFlags;
     return destination;
@@ -2418,14 +2418,14 @@ uint32_t* BGSLoadFormData_GetChangeFlags(CountSource* source, uint32_t* destinat
 
 // @f4 0x140076f20  game/savegame/buffers/BGSSaveFormBuffer.h:38
 // Source record whose counter sits at 0x1b (byte aligned).
-struct CountSource1b
+struct BGSSaveFormBuffer
 {
     uint8_t unknown000[0x1b];
     uint8_t Header_iChangeFlags[4];   // 0x1b
 };
 
 // Copies the source's counter out and returns the destination pointer.
-uint32_t* BGSSaveFormBuffer_GetChangeFlags(CountSource1b* source, uint32_t* destination)
+uint32_t* BGSSaveFormBuffer_GetChangeFlags(BGSSaveFormBuffer* source, uint32_t* destination)
 {
     *destination = *(const uint32_t*)source->Header_iChangeFlags;
     return destination;
@@ -2689,8 +2689,8 @@ uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** aKey
 
 // @f4 0x1400771c0  shared/magic/IngredientItem.h:84
 struct FakeVtbl { void* pad[128]; void* (*vf)(void*); };
-struct S { FakeVtbl* vtbl; };
-uint32_t IngredientItem_IsFood(S* self)
+struct IngredientItem { FakeVtbl* vtbl; };
+uint32_t IngredientItem_IsFood(IngredientItem* self)
 {
     void* p = self->vtbl->vf(self);
     return (*(uint8_t*)((char*)p + 4) >> 1) & 1;

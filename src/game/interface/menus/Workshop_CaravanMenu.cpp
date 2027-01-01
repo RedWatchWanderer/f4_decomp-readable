@@ -104,7 +104,7 @@ void Workshop_CaravanMenu_MapCodeObjectFunctions(void* apArg1)
 }
 
 // @f4 0x140c01420  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -115,7 +115,7 @@ struct Owner6 {
 };
 
 // Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call: notify the optional object, then report success.
-int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, Owner6* apAlias)
+int Workshop_CaravanMenu_lambda_2f8dd3ac_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

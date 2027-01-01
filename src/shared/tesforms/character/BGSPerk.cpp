@@ -479,13 +479,13 @@ bool BGSQuestPerkEntry::Load(TESFile* apFile)
 
 // @f4 0x14056f7b0  shared/tesforms/character/BGSPerk.cpp:321
 namespace ns_BGSQuestPerkEntry_ApplyPerkEntry {
-struct Quest;
+struct TESQuest;
 struct ObjectiveState;
 struct BGSQuestPerkEntry
 {
     void* dispatch;
     const char* text;
-    Quest* Data_pQuest;
+    TESQuest* Data_pQuest;
     uint16_t Data_uiQuestStage;
 };
 
@@ -501,14 +501,14 @@ struct Actor
     ObjectiveState* objectives;
 };
 
-bool TESQuest_EnsureQuestStarted(Quest* quest, bool* changed, bool activate);
-void TESQuest_SetStage(Quest* quest, uint16_t objectiveIndex);
+bool TESQuest_EnsureQuestStarted(TESQuest* quest, bool* changed, bool activate);
+void TESQuest_SetStage(TESQuest* quest, uint16_t objectiveIndex);
 uint32_t* Actor_GetActorHandle(Actor* actor, uint32_t* handle);
 void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(ObjectiveState** objectives, const QuestUpdate* update);
 
 void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* apActor)
 {
-    Quest* quest = objective->Data_pQuest;
+    TESQuest* quest = objective->Data_pQuest;
     if (quest)
     {
         bool changed = false;
@@ -1216,7 +1216,7 @@ struct Reader
     unsigned char* pLoc;
 };
 
-struct PackedResult
+struct PerkRankData
 {
     uint64_t pPerk;
     unsigned char cCurrentRank;
@@ -1228,7 +1228,7 @@ union Acc
     unsigned char bytes[4];
 };
 
-void PerkRankData_LoadFrom(PackedResult* out, Reader* reader)
+void PerkRankData_LoadFrom(PerkRankData* out, Reader* reader)
 {
     Acc acc;
     acc.value = 0;
@@ -2652,7 +2652,7 @@ uint32_t BGSPerk_ApplyPerksVisitor_operator_call(ApplyPerksVisitor* arg1, PerkRa
 
 // @f4 0x140571830  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2663,7 +2663,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSPerk_lambda_750c1e7b_operator_call(void* self, Closable21e* apAlias)
+int BGSPerk_lambda_750c1e7b_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -5533,14 +5533,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PerkAdded {
+class Event;
+}
 class BSTEventSource_PerkAdded_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PerkAdded_Event* source) = 0;
+    virtual int ProcessEvent(const PerkAdded::Event* event, BSTEventSource_PerkAdded_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5553,12 +5555,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PerkAdded_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_PerkAdded_Event_Notify(const PerkAdded::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PerkAdded_Event::BSTEventSource_PerkAdded_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PerkAdded_Event::BSTEventSource_PerkAdded_Event_Notify(const PerkAdded::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -5675,14 +5677,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace PerkValueEvents {
+class PerkEntryUpdatedEvent;
+}
 class BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent* source) = 0;
+    virtual int ProcessEvent(const PerkValueEvents::PerkEntryUpdatedEvent* event, BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -5695,12 +5699,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const PerkValueEvents::PerkEntryUpdatedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent::BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(const PerkValueEvents::PerkEntryUpdatedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

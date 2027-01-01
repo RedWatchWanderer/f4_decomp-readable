@@ -1621,7 +1621,7 @@ int BGSProcedureUseMagic_lambda_150b65a1_operator_call(Target** slot)
 
 // @f4 0x14070d820  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1632,7 +1632,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSProcedureUseMagic_lambda_11e89701_operator_call(void* self, Closable21e* apAlias)
+int BGSProcedureUseMagic_lambda_11e89701_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2169,7 +2169,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_53eb7f7a(TESContainer* list,
 
 // @f4 0x14070e550  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_3dd6173c {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -2177,7 +2177,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_fcf1201d(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -2201,12 +2201,12 @@ class MagicItem : public TESForm
 {
 };
 
-class LoadStream;
+class BGSLoadGameBuffer;
 
-bool BGSLoadGameBuffer_LoadFormID(LoadStream* a_stream, unsigned int* a_formID);
+bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer* a_stream, unsigned int* a_formID);
 TESForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
-bool BGSLoadGameBuffer_LoadFormID_MagicItem(LoadStream* a_stream, MagicItem** arpForm)
+bool BGSLoadGameBuffer_LoadFormID_MagicItem(BGSLoadGameBuffer* a_stream, MagicItem** arpForm)
 {
     unsigned int iformID = 0;
     bool bresult = BGSLoadGameBuffer_LoadFormID(a_stream, &iformID);
@@ -2786,12 +2786,12 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTyp
 }   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseMagicParamTypes
 
 // @f4 0x14070ec50  shared/ai/Package.h:608
-struct UnkObject {
+struct GetObjectbyPackObjTypeFunctor {
     uint64_t unk00;
     void* pFoundObj;
 };
 
-void* GetObjectbyPackObjTypeFunctor_QFoundObj(UnkObject* self) {
+void* GetObjectbyPackObjTypeFunctor_QFoundObj(GetObjectbyPackObjTypeFunctor* self) {
     return self->pFoundObj;
 }
 

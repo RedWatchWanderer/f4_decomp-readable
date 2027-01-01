@@ -797,15 +797,17 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectTy
 // @f4 0x14007d1e0  shared/magic/SpellItem.h:276
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x18.
-struct FloatValueAt18 {
+struct SpellItem {
+struct Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     float fCastDuration;
 };
+};
 
 // Returns the float at offset 0x18.
-float SpellItem_Data_QCastDuration(FloatValueAt18* self)
+float SpellItem_Data_QCastDuration(SpellItem::Data* self)
 {
     return self->fCastDuration;
 }

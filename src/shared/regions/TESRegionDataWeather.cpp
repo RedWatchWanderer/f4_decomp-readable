@@ -212,13 +212,13 @@ extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataWeather_Blend(TESRegion
 }
 
 // @f4 0x140290c70  shared/regions/TESRegionDataWeather.cpp:155
-struct S {
+struct TESRegionDataWeather {
     char pad00[0x10];
     uint64_t weatherList_m_item;
     uint64_t weatherList_m_pkNext;
 };
 
-bool TESRegionDataWeather_Validate(S* self)
+bool TESRegionDataWeather_Validate(TESRegionDataWeather* self)
 {
     int empty = (self->weatherList_m_pkNext == 0) && (self->weatherList_m_item == 0);
     return !((unsigned char)empty);

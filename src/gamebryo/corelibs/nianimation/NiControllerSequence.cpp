@@ -2258,7 +2258,7 @@ void NiControllerSequence::ProcessClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c16910  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2573
 namespace ns_NiControllerSequence_PostLinkObject {
-struct BinaryStream;
+struct NiStream;
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -2275,7 +2275,7 @@ struct IDTag
     char data[0x28];
 };
 
-void NiControllerSequence_IDTag_HandleDeprecatedExtraData(IDTag* item, NiStringPalette* palette, BinaryStream* stream);
+void NiControllerSequence_IDTag_HandleDeprecatedExtraData(IDTag* item, NiStringPalette* palette, NiStream* stream);
 
 struct NiControllerSequence
 {
@@ -2287,12 +2287,12 @@ struct NiControllerSequence
     char pad30[0x98 - 0x30];
     NiStringPalette* m_spDeprecatedStringPalette;   // 0x98
 
-    void NiControllerSequence_PostLinkObject(BinaryStream* stream);
+    void NiControllerSequence_PostLinkObject(NiStream* stream);
 };
 
-void NiObject_PostLinkObject(NiControllerSequence* self, BinaryStream* stream);
+void NiObject_PostLinkObject(NiControllerSequence* self, NiStream* stream);
 
-void NiControllerSequence::NiControllerSequence_PostLinkObject(BinaryStream* kStream)
+void NiControllerSequence::NiControllerSequence_PostLinkObject(NiStream* kStream)
 {
     NiObject_PostLinkObject(this, kStream);
     if (m_spDeprecatedStringPalette)

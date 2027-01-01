@@ -362,7 +362,7 @@ void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataCont
 namespace ns_NiColorExtraDataController_CreateBlendInterpolator {
 struct MemoryManager;
 struct ColorInterpolator;
-struct ColorExtraDataController;
+struct NiColorExtraDataController;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -370,7 +370,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 ColorInterpolator* NiBlendColorInterpolator_ctor_bool(void* memory, bool useDefault, float time, bool initialize);
 
-ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
+ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(NiColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
                                 void* bAccumulateAnimations, float fWeightThreshold, bool ucArraySize)
 {
     if (MemoryManager_Instance_uiinitFence != 2)

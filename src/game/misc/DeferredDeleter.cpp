@@ -447,15 +447,15 @@ void DeferredDeleter_Add_BSCloneReserver(layout::NiPointer_BSCloneReserver* aspC
 
 // @f4 0x140d24430  game/misc/DeferredDeleter.cpp:827
 namespace ns_DeferredDeleter_Add_MuzzleFlash {
-struct DeferredDeleter_Add_MuzzleFlash_Target;
+struct MuzzleFlash;
 struct DeferredDeleter_Add_MuzzleFlash_Manager;
 
-void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* manager, DeferredDeleter_Add_MuzzleFlash_Target* target);
+void DDQueueCollection_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Manager* manager, MuzzleFlash* target);
 
 extern DeferredDeleter_Add_MuzzleFlash_Manager* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
 // Forwards the target to the global manager.
-void DeferredDeleter_Add_MuzzleFlash(DeferredDeleter_Add_MuzzleFlash_Target* apFlash)
+void DeferredDeleter_Add_MuzzleFlash(MuzzleFlash* apFlash)
 {
     DDQueueCollection_Add_MuzzleFlash(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apFlash);
 }

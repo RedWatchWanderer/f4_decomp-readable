@@ -115,7 +115,7 @@ void NiQuaternionInterpolator_LinkObject(void)
 
 // @f4 0x141c435d0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:266
 namespace ns_NiQuaternionInterpolator_RegisterStreamables {
-class BinaryStream;
+class NiStream;
 class NiRotData {
 public:
     virtual void Slot0();
@@ -147,7 +147,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct NiQuaternionInterpolator {
@@ -155,9 +155,9 @@ struct NiQuaternionInterpolator {
     NiRotData* m_spQuaternionData;
 };
 
-extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* stream);
+extern bool NiKeyBasedInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, NiStream* stream);
 
-bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, BinaryStream* kStream)
+bool NiQuaternionInterpolator_RegisterStreamables(NiQuaternionInterpolator* interpolator, NiStream* kStream)
 {
     if (!NiKeyBasedInterpolator_RegisterStreamables(interpolator, kStream))
         return false;

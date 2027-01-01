@@ -352,11 +352,11 @@ uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119
-class Arg1;
+class BSPathingStreamRead;
 struct Object;
 class Type2_140;
 
-class Arg1
+class BSPathingStreamRead
 {
 
 public:
@@ -430,9 +430,9 @@ public:
 };
 
 void PathingRequest_Read();
-void BSPathingLocation_Read(void*, Arg1*);
+void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestClosePoint_Read(Object* apThis, Arg1* apArg1)
+void PathingRequestClosePoint_Read(Object* apThis, BSPathingStreamRead* apArg1)
 {
 	PathingRequest_Read();
 	Type2_140* p1402 = apThis->spValidGoalFunc;

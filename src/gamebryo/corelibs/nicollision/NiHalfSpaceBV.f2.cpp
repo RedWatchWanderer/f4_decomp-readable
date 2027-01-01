@@ -11,7 +11,7 @@
 #include "types/NiSphere.h"
 
 // @f4 0x141bee5c0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:30
-struct PlaneComponents
+struct NiPlane
 {
     float x;
     float y;
@@ -19,14 +19,14 @@ struct PlaneComponents
     float m_fConstant;
 };
 
-struct NormalizedPlaneStorage
+struct NiHalfSpaceBV
 {
     void* vtable;
-    PlaneComponents m_kPlane;
+    NiPlane m_kPlane;
 };
 
 // src: reasoned name; normalizes a plane's normal and scales its distance by the same length.
-void NormalizePlaneComponents(NormalizedPlaneStorage* output, const PlaneComponents* kPlane)
+void NormalizePlaneComponents(NiHalfSpaceBV* output, const NiPlane* kPlane)
 {
     float x = kPlane->x;
     float y = kPlane->y;

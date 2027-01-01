@@ -229,20 +229,20 @@ struct ActiveEffect
     volatile long uiRefCount;     // 0x08
 };
 
-struct Src;
+struct BGSLoadFormBuffer;
 
 struct ActiveEffectList
 {
     ActiveEffect** DataA_pBuffer;
-    void Load(Src* src);
+    void Load(BGSLoadFormBuffer* src);
 };
 
 void ActiveEffectList_Revert(ActiveEffectList* self);
-uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(Src* src);
+uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadFormBuffer* src);
 void BSTArray_SetSize_ActiveEffect(ActiveEffectList* self, uint32_t n);
-ActiveEffect* ActiveEffect_LoadActiveEffect(Src* src);
+ActiveEffect* ActiveEffect_LoadActiveEffect(BGSLoadFormBuffer* src);
 
-void ActiveEffectList::Load(Src* apLoadGameBuffer)
+void ActiveEffectList::Load(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffectList_Revert(this);
     uint32_t saveGameArrayCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -10578,7 +10578,7 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 
 // @f4 0x140c718d0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_88b924a5 {
-struct ResolvedTarget;
+struct ActiveEffectList;
 
 struct MagicTarget
 {
@@ -10589,16 +10589,16 @@ struct MagicTarget
     virtual void IsInvulnerable();
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
-    virtual ResolvedTarget* GetTarget();
+    virtual ActiveEffectList* GetTarget();
     void ForEachActiveEffect(void* arg);
 };
 
-void ActiveEffectList_ForEach_lambda_88b924a5(ResolvedTarget* target, void* arg);
+void ActiveEffectList_ForEach_lambda_88b924a5(ActiveEffectList* target, void* arg);
 
 // Forwards the argument to the source's target, if it has one.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
-    ResolvedTarget* target = GetTarget();
+    ActiveEffectList* target = GetTarget();
     if (target)
         ActiveEffectList_ForEach_lambda_88b924a5(target, arFunc);
 }
@@ -10962,7 +10962,9 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+namespace StartSpellHelpers {
+struct DoneEffectGatherFunctor;
+}
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -10973,13 +10975,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(StartSpellHelpers::DoneEffectGatherFunctor* arg);
 };
 
-void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_DoneEffectGatherFunctor(ActiveEffectList* node, StartSpellHelpers::DoneEffectGatherFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(StartSpellHelpers::DoneEffectGatherFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -10997,7 +10999,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FindActiveEffectByIDFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11008,13 +11010,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FindActiveEffectByIDFunctor* arg);
 };
 
-void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FindActiveEffectByIDFunctor(ActiveEffectList* node, FindActiveEffectByIDFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FindActiveEffectByIDFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11032,7 +11034,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FindEffectKeywordOnTargetFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11043,13 +11045,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FindEffectKeywordOnTargetFunctor* arg);
 };
 
-void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FindEffectKeywordOnTargetFunctor(ActiveEffectList* node, FindEffectKeywordOnTargetFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FindEffectKeywordOnTargetFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11115,7 +11117,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct IsSpellTypeTargetFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11126,13 +11128,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(IsSpellTypeTargetFunctor* arg);
 };
 
-void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_IsSpellTypeTargetFunctor(ActiveEffectList* node, IsSpellTypeTargetFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(IsSpellTypeTargetFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11150,7 +11152,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct KeywordDispelFunctor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11161,13 +11163,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(KeywordDispelFunctor* arg);
 };
 
-void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_KeywordDispelFunctor(ActiveEffectList* node, KeywordDispelFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(KeywordDispelFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -11185,7 +11187,9 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+namespace StartSpellHelpers {
+struct SpellEffectGatherFunctor;
+}
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -11196,13 +11200,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(StartSpellHelpers::SpellEffectGatherFunctor* arg);
 };
 
-void BSTArray_ForEach_SpellEffectGatherFunctor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_SpellEffectGatherFunctor(ActiveEffectList* node, StartSpellHelpers::SpellEffectGatherFunctor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(StartSpellHelpers::SpellEffectGatherFunctor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;

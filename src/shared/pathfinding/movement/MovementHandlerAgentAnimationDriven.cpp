@@ -221,12 +221,12 @@ void MovementHandlerAgentAnimationDriven_RegisterWithController(UnkObject* self,
 }
 
 // @f4 0x140280d20  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:108
-struct Obj {
+struct MovementHandlerAgentAnimationDriven {
     char m_pad_0x0[0x58];
     void* pRegisterInterface;
 };
 
-void MovementHandlerAgentAnimationDriven_UnregisterWithController(Obj* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
+void MovementHandlerAgentAnimationDriven_UnregisterWithController(MovementHandlerAgentAnimationDriven* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }
 
 // @f4 0x140280d40  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:120
 namespace ns_MovementHandlerAgentAnimationDriven_GetAgentType {
@@ -1860,14 +1860,14 @@ void MovementVector::SetDirectionAndSpeed(const NiPoint3& arDirectionAndSpeed) {
 }   // namespace ns_MovementVector_SetDirectionAndSpeed_MovementHandlerAgentAnimationDriven
 
 // @f4 0x140282a50  bspathfinding/bspathingstreamhelper.h:314
-class FloatWriter
+class BSPathingStreamWrite
 {
 public:
-    virtual ~FloatWriter();
+    virtual ~BSPathingStreamWrite();
     virtual bool DoWrite(float value);
 };
 
-bool BSPathingStream_Trait_NiPoint3_Write(FloatWriter* arStream, const Vector3& arVal)
+bool BSPathingStream_Trait_NiPoint3_Write(BSPathingStreamWrite* arStream, const Vector3& arVal)
 {
     arStream->DoWrite(arVal.x);
     arStream->DoWrite(arVal.y);

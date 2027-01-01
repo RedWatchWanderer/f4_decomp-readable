@@ -171,7 +171,8 @@ struct ShaderData {
     uint8_t ucBoneDepth;
 };
 
-struct ShaderRecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
     const uint8_t* BufferA;
     uint32_t uiSize;
     const uint8_t* pLoc;
@@ -192,8 +193,9 @@ struct ShaderRecordReader {
         pLoc += size;
     }
 };
+}
 
-void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
+void EffectShaderData_LoadFrom(ShaderData* shader, BSStreamer::ScrapStreamer& reader)
 {
     uint32_t ambientSoundId = 0;
     if (reader.usVersion >= 106) {
@@ -403,11 +405,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -489,7 +495,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -622,7 +628,7 @@ bool TESEffectShader::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;

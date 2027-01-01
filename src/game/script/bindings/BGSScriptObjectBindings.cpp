@@ -592,21 +592,21 @@ struct BSTSmartPointer_BSScript_Object
     void *pPtr;
 };
 
-struct BSScriptObject;
+struct BSScript_Object;
 struct TESForm;
 struct CombatEventHandler;
 
-unsigned __int64 BSScript_Object_GetHandle(BSScriptObject *);
-void BSScript_Object_IncRef(BSScriptObject *);
-int BSScript_Object_DecRef(BSScriptObject *);
-void BSScript_Object_dtor(BSScriptObject *);
+unsigned __int64 BSScript_Object_GetHandle(BSScript_Object *);
+void BSScript_Object_IncRef(BSScript_Object *);
+int BSScript_Object_DecRef(BSScript_Object *);
+void BSScript_Object_dtor(BSScript_Object *);
 void GameScript_CombatEventHandler_RegisterForMagicEffectApplyEvent(CombatEventHandler *, BSTSmartPointer_BSScript_Object *, unsigned __int64, unsigned __int64, TESForm *, bool);
 bool GameScript_CombatEventHandler_ValidMagicEffectApplyTarget(CombatEventHandler *, unsigned __int64);
 bool GameScript_CombatEventHandler_ValidMagicEffectApplyCasterFilter(CombatEventHandler *, unsigned __int64);
 bool GameScript_CombatEventHandler_ValidMagicEffectApplyEffectFilter(CombatEventHandler *, TESForm *);
 void GameScript_LogFormError_TESForm(TESForm *, const char *, IVirtualMachine *, unsigned int, int);
 void GameScript_LogHandleError(unsigned __int64, const char *, IVirtualMachine *, unsigned int, int);
-void MemoryManager_Deallocate(void *, BSScriptObject *, int);
+void MemoryManager_Deallocate(void *, BSScript_Object *, int);
 void MemoryManager_UpdateInitState(void *, void *);
 void BSFixedString_ctor(void *);
 void BSFixedString_dtor(void *);
@@ -614,10 +614,10 @@ void BSScript_ICachedErrorMessage_ctor(void *);
 void BSScript_ICachedErrorMessage_dtor(void *);
 
 // GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent  // src: PDB 1.10.155 GameScript::`anonymous namespace'::mem_ScriptObject_RegisterForMagicEffectApplyEvent
-void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent(IVirtualMachine *apVM, unsigned int auiStackID, BSScriptObject *apSelf,
-                   BSScriptObject *arg1, BSScriptObject *arg2, TESForm *arg3, bool arg4)
+void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent(IVirtualMachine *apVM, unsigned int auiStackID, BSScript_Object *apSelf,
+                   BSScript_Object *arg1, BSScript_Object *arg2, TESForm *arg3, bool arg4)
 {
-    BSScriptObject *pPtr;
+    BSScript_Object *pPtr;
     unsigned __int64 casterHandle;
     IObjectHandlePolicy *vmPolicy;
     ErrorLocals errorLocals;
@@ -648,7 +648,7 @@ void GameScript_mem_ScriptObject_RegisterForMagicEffectApplyEvent(IVirtualMachin
                     if (apSelf)
                         BSScript_Object_IncRef(apSelf);
                     GameScript_CombatEventHandler_RegisterForMagicEffectApplyEvent(instance, &apObject, target, casterHandle, arg3, arg4);
-                    pPtr = (BSScriptObject *)apObject.pPtr;
+                    pPtr = (BSScript_Object *)apObject.pPtr;
                     if (pPtr && BSScript_Object_DecRef(pPtr) == 0)
                     {
                         BSScript_Object_dtor(pPtr);
@@ -943,7 +943,7 @@ BSFixedString& BGSScriptObjectBindings_lambda_87513c01_operator_call(void** self
 namespace ns_GameScript_mem_ScriptObject_RegisterForTutorialEvent {
 // src: PC_PDB_2019 0x1413d91b0
 
-struct Unknown;
+struct BSScript_Object;
 struct IObjectHandlePolicy;
 struct IVirtualMachine;
 struct BSTSmartPointer_BSScript_Object;
@@ -956,10 +956,10 @@ extern "C" void BSFixedString_ctor_char(void* name, const char* text);
 extern "C" void atexit_atonexit(void* registry);
 extern "C" void MemoryManager_UpdateInitState(void* heap, int* state);
 extern "C" void MemoryManager_Deallocate(void* heap, void* object, int mode);
-extern "C" void* BSScript_Object_GetHandle(Unknown* source);
-extern "C" void BSScript_Object_IncRef(Unknown* source);
-extern "C" int BSScript_Object_DecRef(Unknown* object);
-extern "C" void BSScript_Object_dtor(Unknown* object);
+extern "C" void* BSScript_Object_GetHandle(BSScript_Object* source);
+extern "C" void BSScript_Object_IncRef(BSScript_Object* source);
+extern "C" int BSScript_Object_DecRef(BSScript_Object* object);
+extern "C" void BSScript_Object_dtor(BSScript_Object* object);
 extern "C" void GameScript_MenuEventHandler_RegisterForTutorialEvent(void* manager, BSTSmartPointer_BSScript_Object* result, BSFixedString* name);
 extern "C" void BSScript_IVirtualMachine_PostErrorToLogger_char_69(IVirtualMachine* object, const char* text, int index, int mode);
 
@@ -1059,9 +1059,9 @@ struct LocalName {
 };
 
 struct BSTSmartPointer_BSScript_Object {
-    Unknown* pPtr;
+    BSScript_Object* pPtr;
 
-    BSTSmartPointer_BSScript_Object(Unknown* value) : pPtr(value) {}
+    BSTSmartPointer_BSScript_Object(BSScript_Object* value) : pPtr(value) {}
 };
 
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
@@ -1073,7 +1073,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
 
-void GameScript_mem_ScriptObject_RegisterForTutorialEvent(IVirtualMachine* apVM, int auiStackID, Unknown* apSelf, BSFixedString* arg1)
+void GameScript_mem_ScriptObject_RegisterForTutorialEvent(IVirtualMachine* apVM, int auiStackID, BSScript_Object* apSelf, BSFixedString* arg1)
 {
     void* expected = BSScript_Object_pHandlePolicy->EmptyHandle();
     void* actual = BSScript_Object_GetHandle(apSelf);
@@ -1112,7 +1112,7 @@ void GameScript_mem_ScriptObject_RegisterForTutorialEvent(IVirtualMachine* apVM,
 
     GameScript_MenuEventHandler_RegisterForTutorialEvent(BSTSingletonSDMBase_pinstanceS_MenuEventHandler, &result, arg1);
 
-    Unknown* created = result.pPtr;
+    BSScript_Object* created = result.pPtr;
     if (created && !BSScript_Object_DecRef(created))
     {
         BSScript_Object_dtor(created);
@@ -1339,23 +1339,25 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_GameVM;
 
-struct BSScriptObject;
+namespace BSScript {
+struct Object;
+}
 
-void BSScript_Object_IncRef(BSScriptObject *);
-void GameVM_UnregisterForAllEvents_BSTSmartPointer(unsigned __int64, BSScriptObject **);
-int BSScript_Object_DecRef(BSScriptObject *);
-void BSScript_Object_dtor(BSScriptObject *);
+void BSScript_Object_IncRef(BSScript::Object *);
+void GameVM_UnregisterForAllEvents_BSTSmartPointer(unsigned __int64, BSScript::Object **);
+int BSScript_Object_DecRef(BSScript::Object *);
+void BSScript_Object_dtor(BSScript::Object *);
 void MemoryManager_UpdateInitState(void *, void *);
-void MemoryManager_Deallocate(void *, BSScriptObject *, int);
+void MemoryManager_Deallocate(void *, BSScript::Object *, int);
 
 // GameScript::`anonymous namespace'::mem_ScriptObject_UnregisterForAllEvents  // src: PDB 1.10.155
-void mem_ScriptObject_UnregisterForAllEvents(void *apVM, unsigned int auiStackID, BSScriptObject *apSelf)
+void mem_ScriptObject_UnregisterForAllEvents(void *apVM, unsigned int auiStackID, BSScript::Object *apSelf)
 {
-    BSScriptObject *apSelfa = apSelf;
+    BSScript::Object *apSelfa = apSelf;
     if (apSelf != nullptr)
         BSScript_Object_IncRef(apSelf);
     GameVM_UnregisterForAllEvents_BSTSmartPointer(BSTSingletonSDMBase_pinstanceS_GameVM, &apSelfa);
-    BSScriptObject *held = apSelfa;
+    BSScript::Object *held = apSelfa;
     if (held != nullptr && BSScript_Object_DecRef(held) == 0)
     {
         BSScript_Object_dtor(held);
@@ -1368,9 +1370,11 @@ void mem_ScriptObject_UnregisterForAllEvents(void *apVM, unsigned int auiStackID
 
 // @f4 0x1413d9c60  game/script/bindings/BGSScriptObjectBindings.cpp:934
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllHitEvents {
-struct ScriptVirtualMachine {
+namespace BSScript {
+struct IVirtualMachine {
     void** vtable;
 };
+}
 
 struct ScriptObject {
     void** vtable;
@@ -1378,7 +1382,7 @@ struct ScriptObject {
 
 struct CombatEventHandler;
 
-extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern BSScript::IVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1391,13 +1395,13 @@ void GameScript_CombatEventHandler_UnregisterForAllHitEvents(CombatEventHandler*
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* flags);
 
 // Papyrus native: removes this object's hit-event registrations for the target.
-void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
+void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
 {
     void* handle;
     if (arg1 != 0) {
         handle = BSScript_Object_GetHandle(arg1);
     } else {
-        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(ScriptVirtualMachine*)>(apVM->vtable[51])(apVM);
+        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(BSScript::IVirtualMachine*)>(apVM->vtable[51])(apVM);
         handle = reinterpret_cast<void* (*)(ScriptObject*)>(noneTarget->vtable[6])(noneTarget);
     }
     ScriptObject* previous = self;
@@ -1420,9 +1424,11 @@ void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(ScriptVirtualMachine*
 
 // @f4 0x1413d9d20  game/script/bindings/BGSScriptObjectBindings.cpp:946
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents {
-struct ScriptVirtualMachine {
+namespace BSScript {
+struct IVirtualMachine {
     void** vtable;
 };
+}
 
 struct ScriptObject {
     void** vtable;
@@ -1430,7 +1436,7 @@ struct ScriptObject {
 
 struct CombatEventHandler;
 
-extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
+extern BSScript::IVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern CombatEventHandler* BSTSingletonSDMBase_pinstanceS_CombatEventHandler;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -1443,13 +1449,13 @@ void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(Combat
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* flags);
 
 // Papyrus native: removes this object's hit-event registrations for the target.
-void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(ScriptVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
+void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
 {
     void* handle;
     if (arg1 != 0) {
         handle = BSScript_Object_GetHandle(arg1);
     } else {
-        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(ScriptVirtualMachine*)>(apVM->vtable[51])(apVM);
+        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(BSScript::IVirtualMachine*)>(apVM->vtable[51])(apVM);
         handle = reinterpret_cast<void* (*)(ScriptObject*)>(noneTarget->vtable[6])(noneTarget);
     }
     ScriptObject* previous = self;
@@ -1476,14 +1482,16 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 
-struct Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents;
-void BSScript_Object_IncRef(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* obj) throw();
-int32_t BSScript_Object_DecRef(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* obj) throw();
-void BSScript_Object_dtor(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* obj) throw();
+namespace BSScript {
+struct Object;
+}
+void BSScript_Object_IncRef(BSScript::Object* obj) throw();
+int32_t BSScript_Object_DecRef(BSScript::Object* obj) throw();
+void BSScript_Object_dtor(BSScript::Object* obj) throw();
 
 class IVirtualMachine {
 public:
-    void GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* unused, Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* arg);
+    void GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* unused, BSScript::Object* arg);
     virtual void Slot00();
     virtual void SetLoader();
     virtual void SetLinkedCallback();
@@ -1526,16 +1534,16 @@ public:
     virtual void HandleImplementsEvent();
     virtual void AddEventRelay();
     virtual void RemoveEventRelay();
-    virtual void RemoveAllEventRelays(Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents** held);
+    virtual void RemoveAllEventRelays(BSScript::Object** held);
 };
 
-void IVirtualMachine::GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* auiStackID, Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* apSelf)
+void IVirtualMachine::GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents(void* auiStackID, BSScript::Object* apSelf)
 {
-    Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* held = apSelf;
+    BSScript::Object* held = apSelf;
     if (held)
         BSScript_Object_IncRef(held);
     RemoveAllEventRelays(&held);
-    Shared_GameScript_mem_ScriptObject_UnregisterForAllRemoteEvents* obj = held;
+    BSScript::Object* obj = held;
     if (obj) {
         if (BSScript_Object_DecRef(obj) == 0) {
             BSScript_Object_dtor(obj);
@@ -1554,7 +1562,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_DistanceEventHandler;
 
-struct BSScriptObject;
+struct BSScript_Object;
 struct DistanceEventHandler;
 struct CachedErrorMessage;
 
@@ -1635,16 +1643,16 @@ struct CachedErrorMessage
 // Intrusive smart pointer to a script object.
 struct BSTSmartPointer_BSScript_Object
 {
-    BSScriptObject *pPtr;
+    BSScript_Object *pPtr;
 };
 
-unsigned __int64 BSScript_Object_GetHandle(BSScriptObject *);
-void BSScript_Object_IncRef(BSScriptObject *);
-int BSScript_Object_DecRef(BSScriptObject *);
-void BSScript_Object_dtor(BSScriptObject *);
+unsigned __int64 BSScript_Object_GetHandle(BSScript_Object *);
+void BSScript_Object_IncRef(BSScript_Object *);
+int BSScript_Object_DecRef(BSScript_Object *);
+void BSScript_Object_dtor(BSScript_Object *);
 void GameScript_DistanceEventHandler_UnregisterForDistanceEvents(DistanceEventHandler *, BSTSmartPointer_BSScript_Object *, unsigned __int64, unsigned __int64);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_56_uint(IVirtualMachine *, const char *, unsigned int, int);
-void MemoryManager_Deallocate(void *, BSScriptObject *, int);
+void MemoryManager_Deallocate(void *, BSScript_Object *, int);
 void MemoryManager_UpdateInitState(void *, void *);
 void BSFixedString_ctor(void *);
 void BSFixedString_dtor(void *);
@@ -1657,10 +1665,10 @@ namespace
 {
 // src: PDB 1.10.155
 void mem_ScriptObject_UnregisterForDistanceEvents(IVirtualMachine *apVM, unsigned int auiStackID,
-                                                  BSScriptObject *apSelf, BSScriptObject *arg1,
-                                                  BSScriptObject *arg2)
+                                                  BSScript_Object *apSelf, BSScript_Object *arg1,
+                                                  BSScript_Object *arg2)
 {
-    BSScriptObject *pPtr;
+    BSScript_Object *pPtr;
     DistanceEventHandler *instance;
     CachedErrorMessage errorMessage;
     BSTSmartPointer_BSScript_Object apObject;
@@ -1750,7 +1758,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 }
 
-struct BSScriptObject;
+struct BSScript_Object;
 struct LOSEventHandler;
 struct CachedErrorMessage;
 
@@ -1830,7 +1838,7 @@ struct IObjectHandlePolicy
     virtual void IsHandleObjectAvailable() = 0;
     virtual void ShouldAttemptToCleanHandle() = 0;
     virtual void EmptyHandle() = 0;
-    virtual unsigned __int64 GetHandleForObject(unsigned char auiFormType, BSScriptObject *apObject) = 0;
+    virtual unsigned __int64 GetHandleForObject(unsigned char auiFormType, BSScript_Object *apObject) = 0;
 };
 
 // A cached error message: its vtable, the plain-text message and a fixed string used to format it.
@@ -1844,16 +1852,16 @@ struct CachedErrorMessage
 // Intrusive smart pointer to a script object.
 struct BSTSmartPointer_BSScript_Object
 {
-    BSScriptObject *pPtr;
+    BSScript_Object *pPtr;
 };
 
 extern "C" {
-void BSScript_Object_IncRef(BSScriptObject *);
-int BSScript_Object_DecRef(BSScriptObject *);
-void BSScript_Object_dtor(BSScriptObject *);
+void BSScript_Object_IncRef(BSScript_Object *);
+int BSScript_Object_DecRef(BSScript_Object *);
+void BSScript_Object_dtor(BSScript_Object *);
 void GameScript_LOSEventHandler_UnregisterForLOSEvents(LOSEventHandler *, BSTSmartPointer_BSScript_Object *, unsigned __int64, unsigned __int64);
 void BSScript_IVirtualMachine_PostErrorToLogger_char_52(IVirtualMachine *, const char *, unsigned int, int);
-void MemoryManager_Deallocate(void *, BSScriptObject *, int);
+void MemoryManager_Deallocate(void *, BSScript_Object *, int);
 void MemoryManager_UpdateInitState(void *, void *);
 void BSFixedString_ctor(void *);
 void BSFixedString_dtor(void *);
@@ -1867,7 +1875,7 @@ namespace
 {
 // src: PDB 1.10.155
 void mem_ScriptObject_UnregisterForLOS(IVirtualMachine *apVM, unsigned int auiStackID,
-                                       BSScriptObject *apSelf, TESObjectREFR *arg1,
+                                       BSScript_Object *apSelf, TESObjectREFR *arg1,
                                        TESObjectREFR *arg2)
 {
     BSTSmartPointer_BSScript_Object apObject;
@@ -1878,7 +1886,7 @@ void mem_ScriptObject_UnregisterForLOS(IVirtualMachine *apVM, unsigned int auiSt
     unsigned __int64 targetHandle;
     unsigned __int64 viewerHandle;
     IObjectHandlePolicy *policy;
-    BSScriptObject *pPtr;
+    BSScript_Object *pPtr;
     CachedErrorMessage errorMessage;
 
     if (arg1 != nullptr)
@@ -1887,9 +1895,9 @@ void mem_ScriptObject_UnregisterForLOS(IVirtualMachine *apVM, unsigned int auiSt
         {
             policy = (IObjectHandlePolicy *)apVM->GetObjectHandlePolicy();
             sourceForm = arg1->cFormType;
-            viewerHandle = policy->GetHandleForObject(sourceForm, (BSScriptObject *)arg1);
+            viewerHandle = policy->GetHandleForObject(sourceForm, (BSScript_Object *)arg1);
             targetForm = arg2->cFormType;
-            targetHandle = policy->GetHandleForObject(targetForm, (BSScriptObject *)arg2);
+            targetHandle = policy->GetHandleForObject(targetForm, (BSScript_Object *)arg2);
             apObject.pPtr = apSelf;
             if (apSelf)
                 BSScript_Object_IncRef(apSelf);
@@ -1928,7 +1936,9 @@ void mem_ScriptObject_UnregisterForLOS(IVirtualMachine *apVM, unsigned int auiSt
 namespace ns_GameScript_mem_ScriptObject_UnregisterForTrackedStatsEvent {
 struct ScriptReceiver;
 struct ScriptContext;
-struct ScriptObject;
+namespace BSScript {
+struct Object;
+}
 struct ScriptEvent;
 struct ScriptVM;
 struct MemoryManager;
@@ -1937,18 +1947,18 @@ extern ScriptVM* BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void BSScript_Object_IncRef(ScriptObject* object);
-uint32_t BSScript_Object_DecRef(ScriptObject* object);
-void BSScript_Object_dtor(ScriptObject* object);
-void GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(ScriptVM* vm, ScriptObject* const& object, const ScriptEvent* event);
+void BSScript_Object_IncRef(BSScript::Object* object);
+uint32_t BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
+void GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(ScriptVM* vm, BSScript::Object* const& object, const ScriptEvent* event);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 struct ScriptObjectReference
 {
-    ScriptObject* object;
+    BSScript::Object* object;
 
-    explicit ScriptObjectReference(ScriptObject* source) : object(source)
+    explicit ScriptObjectReference(BSScript::Object* source) : object(source)
     {
         if (source)
             BSScript_Object_IncRef(source);
@@ -1956,7 +1966,7 @@ struct ScriptObjectReference
 
     void Release()
     {
-        ScriptObject* current = object;
+        BSScript::Object* current = object;
         if (current && BSScript_Object_DecRef(current) == 0)
         {
             BSScript_Object_dtor(current);
@@ -1967,7 +1977,7 @@ struct ScriptObjectReference
     }
 };
 
-void GameScript_mem_ScriptObject_UnregisterForTrackedStatsEvent(ScriptReceiver*, ScriptContext*, ScriptObject* object, const ScriptEvent* arg1)
+void GameScript_mem_ScriptObject_UnregisterForTrackedStatsEvent(ScriptReceiver*, ScriptContext*, BSScript::Object* object, const ScriptEvent* arg1)
 {
     ScriptObjectReference reference(object);
     GameScript_TrackedStatsEventHandler_UnregisterObjForEvent(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler, reference.object, arg1);

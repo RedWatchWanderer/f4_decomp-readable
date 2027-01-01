@@ -328,7 +328,7 @@ void BGSProcedurePlayIdleExecState_dtor(void** self)
 // @f4 0x140013220  shared/ai/BGSProcedurePlayIdle.cpp:289
 extern "C" void AIProcess_StopCurrentIdle(void* p, void* inner, int zero, bool one);
 
-struct Outer
+struct BGSProcedureCleanUpContext
 {
     void* rActor;
 };
@@ -342,10 +342,10 @@ struct Inner
 class Caller
 {
 public:
-    void BGSProcedurePlayIdleExecState_CleanUp(Outer* arg2);
+    void BGSProcedurePlayIdleExecState_CleanUp(BGSProcedureCleanUpContext* arg2);
 };
 
-void Caller::BGSProcedurePlayIdleExecState_CleanUp(Outer* self)
+void Caller::BGSProcedurePlayIdleExecState_CleanUp(BGSProcedureCleanUpContext* self)
 {
     Inner* ractor = reinterpret_cast<Inner*>(self->rActor);
     void* pproc = ractor->pCurrentProcess;
@@ -1443,7 +1443,7 @@ void BSTArray_unsigned_int_BSScrapArrayAllocator_Clear(BSTArray_unsigned_int_BSS
 }   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Clear
 
 // @f4 0x140014450  shared/misc/BGSActionData.h:130
-class C {
+class ActionOutput {
 public:
     void* AnimEvent;
     void* TargetAnimEvent;
@@ -1455,7 +1455,7 @@ public:
 };
 void BSFixedString_operator_assign(void* a, void* b);
 
-void ActionOutput_CopyTo(C* src, C* arDest)
+void ActionOutput_CopyTo(ActionOutput* src, ActionOutput* arDest)
 {
     BSFixedString_operator_assign(arDest, src);
     arDest->iResult = src->iResult;

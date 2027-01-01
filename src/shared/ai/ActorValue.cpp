@@ -1769,7 +1769,7 @@ const char* ActorValueInfo::ActorValueInfo_GetActorValueName() {
 }   // namespace ns_ActorValueInfo_GetActorValueName
 
 // @f4 0x14069f720  shared/ai/ActorValue.cpp:353
-struct ActorFlags
+struct ActorValueInfo
 {
     uint8_t unk000[0x16C];
     uint32_t uFlags;
@@ -1777,7 +1777,7 @@ struct ActorFlags
     uint32_t fDefaultValue;
 };
 
-bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
+bool ActorValueInfo_HasImplicitBaseValue(ActorValueInfo* actor, float* out)
 {
     *out = 0.0f;
 
@@ -1807,18 +1807,18 @@ bool ActorValueInfo_HasImplicitBaseValue(ActorFlags* actor, float* out)
 }
 
 // @f4 0x14069f790  shared/ai/ActorValue.cpp:387
-class CallbackQueryArgument;
-class CallbackQueryContext;
+class ActorValueOwner;
+class ActorValueInfo;
 
 // src: reasoned name from evaluating the optional callback and writing its float result.
-bool EvaluateOptionalQueryCallback(CallbackQueryContext* context, CallbackQueryArgument* argument, float* output)
+bool EvaluateOptionalQueryCallback(ActorValueInfo* context, ActorValueOwner* argument, float* output)
 {
     bool evaluated = false;
     *output = 0.0f;
     const void* const* target = reinterpret_cast<void* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x108);
     if (*target) {
-        typedef std::function<float(CallbackQueryArgument*, CallbackQueryContext&)> Callback;
+        typedef std::function<float(ActorValueOwner*, ActorValueInfo&)> Callback;
         const Callback& callback = *reinterpret_cast<const Callback*>(
             reinterpret_cast<const unsigned char*>(context) + 0xf0);
         *output = callback(argument, *context);

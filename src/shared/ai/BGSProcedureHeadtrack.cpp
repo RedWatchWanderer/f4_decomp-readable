@@ -238,9 +238,9 @@ extern "C" void AITimeStamp_SaveGame(void*);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void*, uint32_t);
 
 struct Src_fa30 { char pad[0xc]; uint8_t val; };
-struct Arr_fa30 { char pad[8]; uint8_t* Buffer; uint32_t iBufferSize; uint32_t iBufferPosition; };
+struct BGSSaveFormBuffer { char pad[8]; uint8_t* Buffer; uint32_t iBufferSize; uint32_t iBufferPosition; };
 
-void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, Arr_fa30* apSaveGameBuffer)
+void BGSProcedureHeadtrackExecState_SaveGame(Src_fa30* src, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     AITimeStamp_SaveGame((char*)src + 8);
     uint8_t v = src->val;

@@ -1928,7 +1928,7 @@ namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer {
 // Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
 
 class Item;
-class ItemSource;
+class BSScript_Variable;
 
 class TypeInfo
 {
@@ -1990,9 +1990,9 @@ static inline const Variable& EmptyVariable()
 
 typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item, bool extra);
 
-Item* BSScript_TypeTraits_ExtractFromVariable_GameScript(ItemSource* source, void* context);
+Item* BSScript_TypeTraits_ExtractFromVariable_GameScript(BSScript_Variable* source, void* context);
 
-bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(ItemSource* arSelf, ItemCallback apStub, bool p1, void* apVM, uint32_t auiStackID,
+bool BSScript_NativeFunction1_StubHandler_CallStub_BSInputEnableLayer(BSScript_Variable* arSelf, ItemCallback apStub, bool p1, void* apVM, uint32_t auiStackID,
                    Variable* arRetValue)
 {
     bool found = true;

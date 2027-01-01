@@ -429,9 +429,9 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
 // @f4 0x140059e80  shared/extradata/ExtraInitActions.h:136
 namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
 struct LocalVT { char pad[8]; void (*fn1)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->fn1(arAction, *(void**)a);
     return true;
@@ -441,9 +441,9 @@ bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
 // @f4 0x140059eb0  shared/extradata/ExtraInitActions.h:139
 namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
 struct LocalVT { char pad[0x10]; void (*fn)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->fn(arAction, *(void**)a);
     return true;
@@ -453,9 +453,9 @@ bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
 // @f4 0x140059ee0  shared/extradata/ExtraInitActions.h:150
 namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
 struct LocalVT { char pad[0x28]; void (*fn)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->fn(arAction, *(void**)a);
     return true;

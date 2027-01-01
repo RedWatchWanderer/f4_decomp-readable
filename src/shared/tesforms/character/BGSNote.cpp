@@ -459,15 +459,15 @@ struct UpdateContext
     uint32_t flags;
 };
 
-struct UpdateHandler
+struct BGSNote
 {
     unsigned char state[0x101];
     bool bHasBeenRead;
 };
 
-void TESForm_Revert(UpdateHandler* handler, const UpdateContext& update);
+void TESForm_Revert(BGSNote* handler, const UpdateContext& update);
 
-void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
+void BGSNote_Revert(BGSNote* handler, const UpdateContext& update)
 {
     TESForm_Revert(handler, update);
     if ((update.flags & 0x80000000u) != 0)
@@ -476,7 +476,7 @@ void BGSNote_Revert(UpdateHandler* handler, const UpdateContext& update)
 
 // @f4 0x14056ec10  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -487,7 +487,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSNote_lambda_dd51502d_operator_call(void* self, Closable21e* apAlias)
+int BGSNote_lambda_dd51502d_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

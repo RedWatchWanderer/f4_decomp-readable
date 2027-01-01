@@ -72,12 +72,12 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_TESWeightForm_dtor
 
 // @f4 0x14016a220  shared/formcomponents/TESWeightForm.cpp:55
-struct ObjectWithValue8 {
+struct TESWeightForm {
   void *unk00;
   float fWeight;
 };
 
-void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->fWeight = 0; }
+void TESWeightForm_InitializeDataComponent(TESWeightForm *object) { object->fWeight = 0; }
 
 // @f4 0x14016a230  shared/formcomponents/TESWeightForm.cpp:63
 // Does nothing (an empty override or callback).

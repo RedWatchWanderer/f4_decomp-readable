@@ -1713,14 +1713,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ColorUpdateEvent;
 class BSTEventSource_ColorUpdateEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ColorUpdateEvent* source) = 0;
+    virtual int ProcessEvent(const ColorUpdateEvent* event, BSTEventSource_ColorUpdateEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1733,12 +1733,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ColorUpdateEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ColorUpdateEvent_Notify(const ColorUpdateEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ColorUpdateEvent::BSTEventSource_ColorUpdateEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ColorUpdateEvent::BSTEventSource_ColorUpdateEvent_Notify(const ColorUpdateEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

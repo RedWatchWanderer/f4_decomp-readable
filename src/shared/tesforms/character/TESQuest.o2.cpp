@@ -1549,17 +1549,17 @@ int BSContainer_ArrayElementDeleter_BGSQuestObjective_operator_call(void* apArg1
 
 // @f4 0x1405efd30  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_TESQuestStage_operator_call {
-class OwnedEntry;
+class TESQuestStage;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
 void MemoryManager_UpdateInitState(void* pool, int* initState);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
-void TESQuestStage_dtor(OwnedEntry* entry);
+void TESQuestStage_dtor(TESQuestStage* entry);
 
 // src: reasoned name (destroys the entry and returns its memory to the heap; always returns 1)
-uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner, OwnedEntry* apThing)
+uint32_t BSContainer_ArrayElementDeleter_TESQuestStage_operator_call(void* owner, TESQuestStage* apThing)
 {
     if (apThing) {
         TESQuestStage_dtor(apThing);
@@ -7525,14 +7525,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace QuestStatus {
+class Event;
+}
 class BSTEventSource_QuestStatus_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_QuestStatus_Event* source) = 0;
+    virtual int ProcessEvent(const QuestStatus::Event* event, BSTEventSource_QuestStatus_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7545,12 +7547,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_QuestStatus_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_QuestStatus_Event_Notify(const QuestStatus::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_QuestStatus_Event::BSTEventSource_QuestStatus_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_QuestStatus_Event::BSTEventSource_QuestStatus_Event_Notify(const QuestStatus::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -7667,14 +7669,16 @@ public:
     }
 };
 
-class UnknownEvent1405f5110;
+namespace TESQuestEvent {
+class Event;
+}
 class BSTEventSource_TESQuestEvent_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink1405f5110 {
 public:
     virtual ~UnknownSink1405f5110();
-    virtual int ProcessEvent(const UnknownEvent1405f5110* event, BSTEventSource_TESQuestEvent_Event* source) = 0;
+    virtual int ProcessEvent(const TESQuestEvent::Event* event, BSTEventSource_TESQuestEvent_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -7687,12 +7691,12 @@ public:
     BSTArray<UnknownSink1405f5110*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_TESQuestEvent_Event_Notify(const UnknownEvent1405f5110* event);
+    void BSTEventSource_TESQuestEvent_Event_Notify(const TESQuestEvent::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_TESQuestEvent_Event::BSTEventSource_TESQuestEvent_Event_Notify(const UnknownEvent1405f5110* arEvent)
+void BSTEventSource_TESQuestEvent_Event::BSTEventSource_TESQuestEvent_Event_Notify(const TESQuestEvent::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -8343,13 +8347,13 @@ bool NiAVObject::BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_QEmpty(
 
 // @f4 0x1405f5930  shared/events/BGSStoryEvent.h:62
 // Stand-in for the pointed-to type until include/ defines it.
-struct Owner_1405f5930 {
+struct BGSStoryEvent {
     uint8_t unknown0[4];
     int uiIndex;
 };
 
 // Reads the value through argument 1.
-int BGSStoryEvent_QEventIndex(Owner_1405f5930* p) { return p->uiIndex; }
+int BGSStoryEvent_QEventIndex(BGSStoryEvent* p) { return p->uiIndex; }
 
 // @f4 0x1405f5940  shared/tesforms/character/BGSBaseAlias.h:102
 namespace ns_BGSBaseAlias_QExternallyLinked {

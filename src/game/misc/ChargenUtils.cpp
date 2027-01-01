@@ -224,7 +224,9 @@ namespace ns_BGSChargenUtils_dtor {
 
 namespace {
 class DeletableView { public: virtual ~DeletableView(); };
-class FaceGenView { public: long uiRefCount; };
+namespace BSFaceGenUtils {
+class FaceGenData { public: long uiRefCount; };
+}
 struct EntryQueueView { void* a; void* pHead; void* ppTail; };
 struct EntryDBView {
     char pad[0x22700];
@@ -293,7 +295,7 @@ private:
     BSTEventSourceView kEventSource;
     DeletableView* pCacheNPC;
     char rest[0x540 - 0x70];
-    FaceGenView* spCustomizationData_pPtr;
+    BSFaceGenUtils::FaceGenData* spCustomizationData_pPtr;
     char tail[0x1352 - 0x548];
 };
 
@@ -305,7 +307,7 @@ BGSChargenUtils::~BGSChargenUtils() throw()
     BGSChargenUtils_ClearMetadata(this);
 
     void** pSlot = (void**)&spCustomizationData_pPtr;
-    FaceGenView* pFace = *(FaceGenView**)pSlot;
+    BSFaceGenUtils::FaceGenData* pFace = *(BSFaceGenUtils::FaceGenData**)pSlot;
     if (pFace) {
         if (_InterlockedDecrement(&pFace->uiRefCount) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(pFace);
@@ -1355,8 +1357,8 @@ uint32_t BGSChargenUtils::GetHeadPartIndex(int aeType) const
 
 // @f4 0x140cad7d0  game/misc/ChargenUtils.cpp:391
 namespace ns_BGSChargenUtils_SetHeadPart {
-struct LocalItem;
-struct Race;
+struct BGSHeadPart;
+struct TESRace;
 
 
 // src: symbol map - TESNPC (slot 13 is TESForm::AddChange).
@@ -1380,15 +1382,15 @@ public:
     SEX GetSex();
 
     uint8_t pad008[0x1b0];
-    Race* pFormRace;   // 1b8
+    TESRace* pFormRace;   // 1b8
 };
 
 // Item currently in a slot, remove it, add one.
-LocalItem* TESNPC_GetHeadPart_2(TESNPC* npc, int slot);
-void TESNPC_RemoveHeadPart(TESNPC* npc, LocalItem* item, bool update);
-void TESNPC_AddHeadPart(TESNPC* npc, LocalItem* item, bool update, void* reserved, bool notify);
+BGSHeadPart* TESNPC_GetHeadPart_2(TESNPC* npc, int slot);
+void TESNPC_RemoveHeadPart(TESNPC* npc, BGSHeadPart* item, bool update);
+void TESNPC_AddHeadPart(TESNPC* npc, BGSHeadPart* item, bool update, void* reserved, bool notify);
 // The race's default item for a sex and slot.
-LocalItem* TESRace_GetDefaultHeadPart(Race* race, SEX sex, int slot);
+BGSHeadPart* TESRace_GetDefaultHeadPart(TESRace* race, SEX sex, int slot);
 
 struct Handle {
     uint32_t iBits;
@@ -1396,12 +1398,12 @@ struct Handle {
 // Resolve the owner reference.
 void* Actor_GetActorHandle(void* owner, Handle* handle);
 // Notify the manager that a slot's item changed.
-void TaskQueueInterface_QueueReplaceHeadPart(void* manager, void* reference, LocalItem* oldItem, LocalItem* newItem);
+void TaskQueueInterface_QueueReplaceHeadPart(void* manager, void* reference, BGSHeadPart* oldItem, BGSHeadPart* newItem);
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct ItemList {
-    LocalItem** data;   // 00
+    BGSHeadPart** data;   // 00
     uint64_t capacity;      // 08
     uint32_t size;          // 10
 };
@@ -1421,19 +1423,19 @@ struct BGSChargenUtils {
 // Put choice `index` of the slot's list on the NPC (or the race default), and record the change.
 void BGSChargenUtils::BGSChargenUtils_SetHeadPart(int slot, uint32_t auiIndex)
 {
-    LocalItem* poldPart = TESNPC_GetHeadPart_2(pTargetNPC, slot);
+    BGSHeadPart* poldPart = TESNPC_GetHeadPart_2(pTargetNPC, slot);
     if (poldPart != NULL)
     {
         TESNPC_RemoveHeadPart(pTargetNPC, poldPart, true);
     }
-    LocalItem* pnewPart = NULL;
+    BGSHeadPart* pnewPart = NULL;
     if (auiIndex < choices[slot].size)
     {
         pnewPart = choices[slot].data[auiIndex];
     }
     if (pnewPart == NULL)
     {
-        Race* race = pTargetNPC->pFormRace;
+        TESRace* race = pTargetNPC->pFormRace;
         pnewPart = TESRace_GetDefaultHeadPart(race, pTargetNPC->GetSex(), slot);
     }
     if (pnewPart != NULL)
@@ -5308,7 +5310,7 @@ extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(const BGSChargenUtils* sel
 namespace ns_BGSChargenUtils_GetFaceExtraIntensity {
 struct TESNPC;
 struct Object;
-struct Race;
+struct TESRace;
 struct TintEntries;
 
 struct BGSCharacterTint_Entry
@@ -5417,7 +5419,7 @@ struct TESNPC
     uint64_t unk100, unk108, AIPackList_listPackages_m_item, AIPackList_listPackages_m_pkNext, unk120, strFullName, unk130, unk138;
     uint64_t pData, unk148, pFormSkin, unk158, unk160, pKeywordsA, unk170, unk178;
     uint64_t spAttackDataMap, unk188, pPerksA, unk198, unk1a0, pProperties, unk1b0;
-    Race* pFormRace;
+    TESRace* pFormRace;
     uint64_t unk1C0, pSpectatorOverRidePackList, pObserveCorpseOverRidePackList, pGuardWarnOverRidePackList, pEnterCombatOverRidePackList, pFollowerCommandPackList, pElevatorOverRidePackList, unk1F8;
     uint64_t pForcedType, unk208, pTerminal, unk218, unk220, AttachParents_pArray, unk230, data;
     uint64_t pCl, pHeadRelatedData, pGiftFilter, pCombatStyle, unk260, pOriginalRace, pFaceNPC, unk278;
@@ -5453,7 +5455,7 @@ extern Object* pPlayer;
 
 TESNPC* Actor_GetNPC(Object* actor);
 BGSCharacterTint_Entry* BGSCharacterTint_Entries_GetEntryByID(TintEntries* entries, uint16_t id);
-Entry* TESRace_GetTintingTemplateEntryByID(Race* race, uint16_t id);
+Entry* TESRace_GetTintingTemplateEntryByID(TESRace* race, uint16_t id);
 
 // src: PC_PDB_2019 0x140cb00d0
 float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEntryIndex, bool abIncludeTempDetail)
@@ -5491,7 +5493,7 @@ float BGSChargenUtils::GetFaceExtraIntensity(uint32_t aGroupIndex, uint32_t aEnt
                 }
                 else
                 {
-                    Race* prace = pTargetNPC->pFormRace;
+                    TESRace* prace = pTargetNPC->pFormRace;
                     if (prace != 0)
                     {
                         Entry* raceEntry = TESRace_GetTintingTemplateEntryByID(prace, entry->usUniqueID);
@@ -14326,7 +14328,9 @@ void* BGSColorForm::QConditions() {
 
 // @f4 0x140cb9ef0  shared/tesforms/character/BGSCharacterTint.h:354
 // Stand-in for the block this accessor reads a counter from.
-struct CounterBlock
+namespace BGSCharacterTint {
+namespace Template {
+struct Palette
 {
     void *unk00;
     void *Name;
@@ -14335,8 +14339,10 @@ struct CounterBlock
     void *cMaskTextureName;
     int uiDefaultIndex;
 };
+}
+}
 
-int BGSCharacterTint_Template_Palette_QDefaultIndex(CounterBlock *self)
+int BGSCharacterTint_Template_Palette_QDefaultIndex(BGSCharacterTint::Template::Palette *self)
 {
     return self->uiDefaultIndex;
 }

@@ -559,11 +559,11 @@ struct Ctx
     int* res;
 };
 
-struct Arg;
-void* bhkNPCollisionObject_AccessWorld(Arg* arg);
-void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(BGSConveyorBelt_ConveyorBelt* holder, void* obj, Arg* arg, int flag);
+struct bhkNPCollisionObject;
+void* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* arg);
+void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(BGSConveyorBelt_ConveyorBelt* holder, void* obj, bhkNPCollisionObject* arg, int flag);
 
-int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
+int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, bhkNPCollisionObject* apColObj)
 {
     void* obj = bhkNPCollisionObject_AccessWorld(apColObj);
     if (obj)

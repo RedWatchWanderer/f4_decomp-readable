@@ -1711,10 +1711,10 @@ public:
     virtual void Unk00C();    virtual void Run();
 };
 
-struct TESActorBaseData_AddFormChange_Inner;
+struct TESActorBaseData;
 
 // Reasoned: runs the record a part belongs to (both may be NULL).
-void TESActorBaseData_AddFormChange(TESActorBaseData_AddFormChange_Inner* part)
+void TESActorBaseData_AddFormChange(TESActorBaseData* part)
 {
     if (part)
     {
@@ -1745,10 +1745,10 @@ public:
     virtual void Unk00D();    virtual void Run();
 };
 
-struct TESActorBaseData_RemoveFormChange_Inner;
+struct TESActorBaseData;
 
 // Reasoned: runs the record a part belongs to (both may be NULL).
-void TESActorBaseData_RemoveFormChange(TESActorBaseData_RemoveFormChange_Inner* part)
+void TESActorBaseData_RemoveFormChange(TESActorBaseData* part)
 {
     if (part)
     {

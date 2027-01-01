@@ -225,13 +225,13 @@ const NiRTTI* BSBlendTreadTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSBlendTreadTransfInterpolator_GetRTTI
 
 // @f4 0x141c2bc60  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:74
-struct Self {
+struct BSTreadTransfInterpolator {
     void* f000; void* f008; void* f010; void* Links; void* f020;
     float fDiffLerp;
 };
 
 // src: reasoned - float accessor at offset 0x28
-float BSTreadTransfInterpolator_QDiffLerp(Self* self)
+float BSTreadTransfInterpolator_QDiffLerp(BSTreadTransfInterpolator* self)
 {
     return self->fDiffLerp;
 }

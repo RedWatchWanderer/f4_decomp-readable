@@ -220,7 +220,7 @@ int Main_lambda_99f846e7_operator_call(Target** slot)
 }   // namespace ns_Main_lambda_99f846e7_operator_call
 
 // @f4 0x140d35bb0  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -231,7 +231,7 @@ struct Owner6 {
 };
 
 // Main_lambda_f5be4cdf_operator_call: notify the optional object, then report success.
-int Main_lambda_f5be4cdf_operator_call(void* self, Owner6* apAlias)
+int Main_lambda_f5be4cdf_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;

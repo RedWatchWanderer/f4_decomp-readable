@@ -5427,11 +5427,13 @@ void std_Func_impl_dtor_AnimationEventArguments(void** object)
 
 // @f4 0x1412d02f0
 namespace ns_GameScript_Internal_AnimationEventCallback_dtor {
-struct PooledSharedObject;
+namespace BSScript {
+struct Object;
+}
 
 struct GameScript_Internal_AnimationEventCallback {
     uint8_t unknown00[8];
-    PooledSharedObject* pTargetObj;
+    BSScript::Object* pTargetObj;
     uint8_t unknown10[8];
     void* sEventName;
 };
@@ -5439,8 +5441,8 @@ struct GameScript_Internal_AnimationEventCallback {
 extern uint32_t MemoryManager_Instance_uiinitFence; // pool init state
 extern uint8_t MemoryManager_Instance_cbuffer[]; // pool
 void BSFixedString_dtor(void** name);
-int BSScript_Object_DecRef(PooledSharedObject* object);
-void BSScript_Object_dtor(PooledSharedObject* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 void MemoryManager_UpdateInitState(void* pool, uint32_t* initState);
 void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
@@ -5448,7 +5450,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 void ReleaseSharedObjectHolder(GameScript_Internal_AnimationEventCallback* holder)
 {
     BSFixedString_dtor(&holder->sEventName);
-    PooledSharedObject* object = holder->pTargetObj;
+    BSScript::Object* object = holder->pTargetObj;
     if (object && BSScript_Object_DecRef(object) == 0) {
         BSScript_Object_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2)

@@ -158,7 +158,7 @@ bool TESFullName_CompareComponent(LocalTESFullName* self, void* apCompareFC)
 
 // @f4 0x140159870  shared/formcomponents/TESFullName.cpp:105
 // Stand-in for the owner: only the field at offset 8 is handed on.
-struct RecordOwner
+struct TESFullName
 {
     uint32_t unk00;
     uint32_t unk04;
@@ -169,7 +169,7 @@ int32_t TESFile_GetTESChunk(void* arg);
 void BGSLocalizedString_LoadChunk(void* field, void* arg);
 
 // Accepts the argument when it is tagged 'FULL' and the owner exists.
-void TESFullName_LoadFullNameChunk(RecordOwner* apFullName, void* apFile)
+void TESFullName_LoadFullNameChunk(TESFullName* apFullName, void* apFile)
 {
     if (apFile == 0)
         return;

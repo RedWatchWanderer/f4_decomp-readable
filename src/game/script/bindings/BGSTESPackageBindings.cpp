@@ -93,7 +93,7 @@ int BGSTESPackageBindings_lambda_2e5344d4_operator_call(Target** slot)
 
 // @f4 0x141447cc0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -104,7 +104,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, Closable21e* apAlias)
+int BGSTESPackageBindings_lambda_6446c955_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -607,7 +607,7 @@ template bool NativeFunction0<TESPackage, const TESPackage*>::MarshallAndDispatc
 // @f4 0x141448bd0  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESPackage_TypeMatches {
 struct ScriptVariable;
-struct ScriptObject;
+struct BSScript_Object;
 
 struct IObjectHandlePolicy
 {
@@ -618,8 +618,8 @@ struct IObjectHandlePolicy
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
-uint64_t BSScript_Object_GetHandle(const ScriptObject* object);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
 inline bool IsScriptObject(const ScriptVariable* value)
 {
@@ -631,7 +631,7 @@ bool BSScript_TypeTraits_TESPackage_TypeMatches(const ScriptVariable* akVar, BSS
     const bool bisObj = IsScriptObject(akVar);
     if (bisObj)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
         if (object && BSScript_Object_pHandlePolicy->HandleIsType(0x52, BSScript_Object_GetHandle(object)))
         {
             return true;

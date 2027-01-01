@@ -430,7 +430,7 @@ bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* kABV)
 }
 
 // @f4 0x141bf0ca0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:58
-struct VirtualObject {
+struct NiSphereBV {
   virtual void Unknown00();
   virtual void Unknown08();
   virtual void Unknown10();
@@ -443,7 +443,7 @@ struct VirtualObject {
   virtual bool Check();
 };
 
-bool NiSphereBV_operator_ne(VirtualObject *object) { return !object->Check(); }
+bool NiSphereBV_operator_ne(NiSphereBV *object) { return !object->Check(); }
 
 // @f4 0x141bf0cc0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:77
 namespace ns_NiSphereBV_SphereSphereTestIntersect {

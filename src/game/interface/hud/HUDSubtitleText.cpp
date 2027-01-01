@@ -2494,14 +2494,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingLongSubtitleEvent;
 class BSTEventSource_ShowingLongSubtitleEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingLongSubtitleEvent* source) = 0;
+    virtual int ProcessEvent(const ShowingLongSubtitleEvent* event, BSTEventSource_ShowingLongSubtitleEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2514,12 +2514,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingLongSubtitleEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingLongSubtitleEvent_Notify(const ShowingLongSubtitleEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingLongSubtitleEvent::BSTEventSource_ShowingLongSubtitleEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingLongSubtitleEvent::BSTEventSource_ShowingLongSubtitleEvent_Notify(const ShowingLongSubtitleEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2636,14 +2636,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ShowingWideSubtitleEvent;
 class BSTEventSource_ShowingWideSubtitleEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ShowingWideSubtitleEvent* source) = 0;
+    virtual int ProcessEvent(const ShowingWideSubtitleEvent* event, BSTEventSource_ShowingWideSubtitleEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2656,12 +2656,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ShowingWideSubtitleEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ShowingWideSubtitleEvent_Notify(const ShowingWideSubtitleEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ShowingWideSubtitleEvent::BSTEventSource_ShowingWideSubtitleEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ShowingWideSubtitleEvent::BSTEventSource_ShowingWideSubtitleEvent_Notify(const ShowingWideSubtitleEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

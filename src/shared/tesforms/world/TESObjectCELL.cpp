@@ -9314,7 +9314,7 @@ uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel,
 // @f4 0x1403b8620  shared/tesforms/world/TESObjectCELL.cpp:6014
 namespace ns_TESObjectCELL_ProcessActorsAnimPose {
 struct UpdateManager;
-struct UpdateQueue;
+struct TESObjectCELL;
 struct BSSpinLock
 {
     volatile uint32_t OwningThread;
@@ -9323,8 +9323,8 @@ struct BSSpinLock
 
 extern UpdateManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-void TESObjectCELL_CellRefLockEnter(UpdateQueue* queue);
-void ProcessLists_ProcessActorsAnimationPose(UpdateManager* manager, UpdateQueue* queue);
+void TESObjectCELL_CellRefLockEnter(TESObjectCELL* queue);
+void ProcessLists_ProcessActorsAnimationPose(UpdateManager* manager, TESObjectCELL* queue);
 
 inline void ReleaseQueueLock(BSSpinLock* lock)
 {
@@ -9341,7 +9341,7 @@ inline void ReleaseQueueLock(BSSpinLock* lock)
     }
 }
 
-void TESObjectCELL_ProcessActorsAnimPose(UpdateQueue* queue)
+void TESObjectCELL_ProcessActorsAnimPose(TESObjectCELL* queue)
 {
     TESObjectCELL_CellRefLockEnter(queue);
     ProcessLists_ProcessActorsAnimationPose(BSTSingletonSDMBase_pinstanceS_ProcessLists, queue);
@@ -10452,12 +10452,12 @@ struct OwnerExtra
 	uint32_t value;     // 88
 };
 
-struct ValueTarget;
+struct TESFile;
 
 struct ValueOwner
 {
-	ValueTarget* TESForm_GetFile(uint32_t a_index);  // owner
-	void TESObjectCELL_SetInteriorOffset(ValueTarget* a_target, uint32_t a_value);
+	TESFile* TESForm_GetFile(uint32_t a_index);  // owner
+	void TESObjectCELL_SetInteriorOffset(TESFile* a_target, uint32_t a_value);
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -10475,18 +10475,18 @@ struct ValueOwner
 	OwnerExtra* extra;    // 50
 };
 
-struct ValueTarget
+struct TESFile
 {
-	ValueTarget* TESFile_GetThreadSafeParent();                               // base object
+	TESFile* TESFile_GetThreadSafeParent();                               // base object
 	void TESFile_SetInteriorOffsetForCell(ValueOwner* a_owner, uint32_t a_value);  // set value
 };
 
-void ValueOwner::TESObjectCELL_SetInteriorOffset(ValueTarget* a_target, uint32_t a_value)
+void ValueOwner::TESObjectCELL_SetInteriorOffset(TESFile* a_target, uint32_t a_value)
 {
 	if (!(flags & 1))
 		return;
-	ValueTarget* pthreadSafeParent = a_target->TESFile_GetThreadSafeParent();
-	ValueTarget* owner = TESForm_GetFile(0);
+	TESFile* pthreadSafeParent = a_target->TESFile_GetThreadSafeParent();
+	TESFile* owner = TESForm_GetFile(0);
 	if ((pthreadSafeParent ? pthreadSafeParent : a_target) == owner) {
 		if ((flags & 1) && extra)
 			extra->value = a_value;
@@ -16667,8 +16667,8 @@ void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(hknpCollisionQueryConte
 
 // @f4 0x1403c6cb0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:694
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL {
-struct CollisionContext;
-struct ShapeInfo;
+struct hknpCollisionQueryContext;
+struct hknpShapeQueryInfo;
 struct ShapeTransform;
 struct ClosestPointsCollector;
 
@@ -16687,19 +16687,19 @@ struct hknpClosestPointsQuery
     hknpShape* m_shape;
 };
 
-void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL(CollisionContext* context, const hknpClosestPointsQuery& query,
-                   const ShapeInfo& queryInfo, const hknpShape* target,
-                   const void* targetFilter, const ShapeInfo& targetInfo,
+void hknpClosestPointFuncs_getClosestPointsFlipped_TESObjectCELL(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& query,
+                   const hknpShapeQueryInfo& queryInfo, const hknpShape* target,
+                   const void* targetFilter, const hknpShapeQueryInfo& targetInfo,
                    const ShapeTransform& queryToTarget, bool swapped, ClosestPointsCollector* collector);
 
-void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(CollisionContext* context, const hknpClosestPointsQuery& query,
-                   const ShapeInfo& queryInfo, const hknpShape* target,
-                   const void* targetFilter, const ShapeInfo& targetInfo,
+void hknpClosestPointFuncs_compoundVsShape_TESObjectCELL(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& query,
+                   const hknpShapeQueryInfo& queryInfo, const hknpShape* target,
+                   const void* targetFilter, const hknpShapeQueryInfo& targetInfo,
                    const ShapeTransform& queryToTarget, bool swapped, ClosestPointsCollector* collector);
 
-void hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL(CollisionContext* queryContext, const hknpClosestPointsQuery& query,
-                  const ShapeInfo& queryShapeInfo, const hknpShape* targetShape,
-                  const void* targetShapeFilterData, const ShapeInfo& targetShapeInfo,
+void hknpClosestPointFuncs_compoundVsCompound_TESObjectCELL(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query,
+                  const hknpShapeQueryInfo& queryShapeInfo, const hknpShape* targetShape,
+                  const void* targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
                   const ShapeTransform& queryToTarget, bool queryAndTargetSwapped, ClosestPointsCollector* collector)
 {
     if (query.m_shape->m_numShapeKeyBits > targetShape->m_numShapeKeyBits)
@@ -19836,7 +19836,7 @@ namespace BSContainer
 }
 
 struct CollectedObjectData;
-struct AttachData;
+struct NiNode;
 
 struct ObjectDataMap;
 struct FormIDSet;
@@ -19844,7 +19844,7 @@ struct InnerLambda;
 
 bool BSTBTreePolicy_GetAtImpl_uint(const ObjectDataMap* apMap, const unsigned int& arKey, CollectedObjectData*& arOut);
 bool BSTBTreePolicy_SetAtImpl_uint_BSTScrapSet(FormIDSet* apSet, const unsigned int& arKey, const unsigned int& arValue);
-BSContainer::ForEachResult TESObjectCELL_lambda_d9f67374_operator_call(const InnerLambda* apLambda, unsigned int auiFormID, CollectedObjectData* apData, AttachData* apAttach);
+BSContainer::ForEachResult TESObjectCELL_lambda_d9f67374_operator_call(const InnerLambda* apLambda, unsigned int auiFormID, CollectedObjectData* apData, NiNode* apAttach);
 
 inline bool LookupObjectData(const ObjectDataMap* apMap, unsigned int auiKey, CollectedObjectData*& arOut)
 {
@@ -19864,10 +19864,10 @@ struct CollectRefLambda
     const InnerLambda* processarrayfunc;
 
     // src: PC_PDB_2019 0x1403cc0d0
-    BSContainer::ForEachResult operator()(AttachData* apAttach, TESObjectREFR* apRef) const;
+    BSContainer::ForEachResult operator()(NiNode* apAttach, TESObjectREFR* apRef) const;
 };
 
-BSContainer::ForEachResult CollectRefLambda::operator()(AttachData* apAttach, TESObjectREFR* apRef) const
+BSContainer::ForEachResult CollectRefLambda::operator()(NiNode* apAttach, TESObjectREFR* apRef) const
 {
     if (LookupObjectData(collectedgeommap, apRef->iFormID, *pobjdata))
     {

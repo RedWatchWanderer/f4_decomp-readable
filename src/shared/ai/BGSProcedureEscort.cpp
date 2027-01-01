@@ -2543,14 +2543,14 @@ void* BGSProcessContext::BGSProcessContext_QActorPackage() const
 }   // namespace ns_BGSProcessContext_QActorPackage
 
 // @f4 0x1406d1840  shared/ai/BGSProcessContext.h:181
-struct UnkObject {
+struct BGSProcessParams {
     uint64_t rProcessingActor;
     uint64_t pQuest;
     uint64_t PackageData;
     void* rActorPackage;
 };
 
-void* BGSProcessParams_QActorPackage(UnkObject* self) {
+void* BGSProcessParams_QActorPackage(BGSProcessParams* self) {
     return self->rActorPackage;
 }
 

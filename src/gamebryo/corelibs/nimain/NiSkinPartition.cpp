@@ -714,15 +714,17 @@ bool NiSkinPartition::GetLevelActive(unsigned int auiSingleLevelLOD, unsigned in
 }   // namespace ns_NiSkinPartition_GetLevelActive
 
 // @f4 0x141bcbc90  gamebryo/corelibs/nimain/NiSkinPartition.cpp:232
-struct SortedIndexArray {
+struct NiSkinPartition {
+struct BoneSet {
     const uint16_t* m_pBase;
     uint32_t m_uiAlloced;
     uint32_t size;
 
-    bool NiSkinPartition_BoneSet_Contains(const SortedIndexArray& kThat) const;
+    bool NiSkinPartition_BoneSet_Contains(const BoneSet& kThat) const;
+};
 };
 
-bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& kThat) const
+bool NiSkinPartition::BoneSet::NiSkinPartition_BoneSet_Contains(const NiSkinPartition::BoneSet& kThat) const
 {
     uint32_t uiThis = 0;
     for (uint32_t uiThat = 0; uiThat < kThat.size; ++uiThat) {
@@ -994,13 +996,13 @@ struct WeightEntry {
     float m_fWeight;
 };
 
-struct WeightList {
+struct NiSkinPartition_VertexInteractions {
     WeightEntry* m_pBase;
     uint8_t unk08[4];
     uint32_t m_uiUsed;
 };
 
-void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
+void NiSkinPartition_VertexInteractions_Unitize(NiSkinPartition_VertexInteractions* list)
 {
     float fWeightSum = 0.0f;
     uint32_t i = 0;
@@ -1319,7 +1321,7 @@ void NiTSet_OrderedRemoveAt(PtrArray* array, uint32_t uiIndex)
 }
 
 // @f4 0x141bcc760  gamebryo/corelibs/nimain/NiSkinPartition.h:89
-struct UnkObject {
+struct NiSkinPartition_Partition {
     uint64_t pRendererData;
     uint64_t uiVertexDesc;
     uint64_t spSegmentData;
@@ -1335,7 +1337,7 @@ struct UnkObject {
     uint8_t m_bGlobalVB;
 };
 
-unsigned int NiSkinPartition_Partition_QGlobalVB(UnkObject* self) {
+unsigned int NiSkinPartition_Partition_QGlobalVB(NiSkinPartition_Partition* self) {
     return self->m_bGlobalVB;
 }
 

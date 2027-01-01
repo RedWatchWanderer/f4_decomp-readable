@@ -4251,10 +4251,12 @@ namespace ns_BSTScatterTableDefaultKVStorage_dtor_InventoryFilter {
 // Releases the two references held by a small holder: a shared block at +08, then an object at +00.
 
 // A reference-counted object; the class is not identified yet.
-class Unknown_Object;
+namespace BSScript {
+class Object;
+}
 
-int BSScript_Object_DecRef(Unknown_Object* object);
-void BSScript_Object_dtor(Unknown_Object* object);
+int BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -4274,7 +4276,7 @@ struct InventoryFilter
 
 struct BSTScatterTableDefaultKVStorage
 {
-    Unknown_Object* Key;
+    BSScript::Object* Key;
     InventoryFilter* Value;
 };
 
@@ -4289,7 +4291,7 @@ void BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(BSTScatterTableDefault
         MemoryManager_Instance_cbuffer.Deallocate(shared, false);
     }
 
-    Unknown_Object* object = holder->Key;
+    BSScript::Object* object = holder->Key;
     if (object && !BSScript_Object_DecRef(object)) {
         BSScript_Object_dtor(object);
         if (MemoryManager_Instance_uiinitFence != 2) {

@@ -252,10 +252,10 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
 
 // @f4 0x140c61b70  game/magic/LightEffect.cpp:90
 namespace ns_LightEffect_Update {
-class LightManager;
-extern LightManager* BSShaderManager_St;   // the light manager
-void* ShadowSceneNode_GetLight_NiLight(LightManager* manager, BSLight* light);           // finds the light in the manager
-void ShadowSceneNode_AddLight_NiLight(LightManager* manager, BSLight* light, bool flag);  // adds the light
+class ShadowSceneNode;
+extern ShadowSceneNode* BSShaderManager_St;   // the light manager
+void* ShadowSceneNode_GetLight_NiLight(ShadowSceneNode* manager, BSLight* light);           // finds the light in the manager
+void ShadowSceneNode_AddLight_NiLight(ShadowSceneNode* manager, BSLight* light, bool flag);  // adds the light
 void LightEffect_AttachBestLightEffect(void* value);                                       // the actor-side update
 
 // src: reasoned layout from this function: the target actor (a member at +0x110)
@@ -279,7 +279,7 @@ struct LightEffect {
 void LightEffect_Update(LightEffect* effect)
 {
     if (effect->spPointLight) {
-        LightManager* pnode = BSShaderManager_St;
+        ShadowSceneNode* pnode = BSShaderManager_St;
         if (pnode && !ShadowSceneNode_GetLight_NiLight(pnode, effect->spPointLight)) {
             ShadowSceneNode_AddLight_NiLight(pnode, effect->spPointLight, true);
         }
@@ -1145,7 +1145,9 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct LightEffect {
+struct AttachBestLightVisitor;
+};
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -1156,13 +1158,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(LightEffect::AttachBestLightVisitor* arg);
 };
 
-void BSTArray_ForEach_LightEffect(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_LightEffect(ActiveEffectList* node, LightEffect::AttachBestLightVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(LightEffect::AttachBestLightVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;

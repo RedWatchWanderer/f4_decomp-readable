@@ -950,14 +950,14 @@ struct Descriptor {
     Resolution* arkResolution;
 };
 
-struct Owner {
+struct BGSSoundDescriptorForm {
     unsigned char reserved[0x20];
     BSISoundDescriptor descriptor;
 };
 
 void BSTArray_CopyTo_BSAudioMonitor(BSTSmallArray_BSAudioMonitor_Request_3* source, BSTSmallArray_BSAudioMonitor_Request_3* destination);
 
-__int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor, Owner* apDescriptor)  // src: PC_PDB_2019 0x1402ce950
+__int64 BGSCompoundSoundDef_lambda_517a2518_operator_call(Descriptor* descriptor, BGSSoundDescriptorForm* apDescriptor)  // src: PC_PDB_2019 0x1402ce950
 {
     if (apDescriptor != 0) {
         BSISoundDescriptor* iface = &apDescriptor->descriptor;

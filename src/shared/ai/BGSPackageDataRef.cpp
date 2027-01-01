@@ -293,7 +293,7 @@ struct BSPointerHandleSmartPointer {
 };
 
 struct Alias;
-struct AliasContext;
+struct AITargetContext;
 
 struct BGSPackageDataRef {
     void* conditionType;
@@ -302,10 +302,10 @@ struct BGSPackageDataRef {
     Alias* Pointer;
 };
 
-const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AliasContext*);
+const Handle* PackageTarget_GetRef(const Alias*, Handle*, const AITargetContext*);
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const Handle*, BSPointerHandleSmartPointer*);
 
-bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AliasContext* arContext, const TESObjectREFR* apRef)
+bool BGSPackageDataRef_IsValidTarget(const BGSPackageDataRef* condition, const AITargetContext* arContext, const TESObjectREFR* apRef)
 {
     Handle handleStorage;
     const Handle* handle = PackageTarget_GetRef(condition->Pointer, &handleStorage, arContext);
@@ -605,7 +605,7 @@ void BGSPackageDataRef::BGSPackageDataRef_InitLoadGame()
 
 // @f4 0x1406b1770  shared/ai/BGSPackageDataRef.cpp:58
 namespace ns_BGSPackageDataRef_InternalLoad {
-struct SaveRecord;
+struct TESFile;
 
 
 
@@ -613,19 +613,19 @@ struct SaveRecord;
 struct BGSPackageDataRef
 {
     void* dispatch;
-    SaveRecord* record;
+    TESFile* record;
     void* NameAndFlags;
     PackageTarget* Pointer;
 };
 
-uint32_t TESFile_GetTESChunk(SaveRecord* record);
-void TESFile_NextChunk(SaveRecord* record);
-bool TESFile_GetChunkData_uint(SaveRecord* record, void* data, uint32_t size);
+uint32_t TESFile_GetTESChunk(TESFile* record);
+void TESFile_NextChunk(TESFile* record);
+bool TESFile_GetChunkData_uint(TESFile* record, void* data, uint32_t size);
 PackageTarget* PackageTarget_ctor_PACK_TARG_FILE_ALT(PackageTarget* value, const PACK_TARG_FILE_ALT* packed);
 PackageTarget* PackageTarget_ctor_PACK_TARG_FILE(PackageTarget* value, const PACK_TARG_FILE* packed);
 void PackageTarget_dtor(PackageTarget* value);
 
-void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, SaveRecord* apFile)
+void BGSPackageDataRef_InternalLoad(BGSPackageDataRef* reader, TESFile* apFile)
 {
     PackageTarget temporary;
 

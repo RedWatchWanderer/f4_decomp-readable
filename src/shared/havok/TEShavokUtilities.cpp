@@ -1026,13 +1026,13 @@ bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* apBod
 }   // namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject
 
 // @f4 0x14063c390  shared/havok/TEShavokUtilities.cpp:520
-struct TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object;
+struct bhkNPCollisionObject;
 
-bool bhkNPCollisionObject_HasProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue);
-void bhkNPCollisionObject_GetProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue, uint32_t* result);
+bool bhkNPCollisionObject_HasProperty_unsigned_int(bhkNPCollisionObject* object, uint32_t actorValue);
+void bhkNPCollisionObject_GetProperty_unsigned_int(bhkNPCollisionObject* object, uint32_t actorValue, uint32_t* result);
 
 // Reads actor value 0xcb31 from the object when it has one, otherwise 0.
-uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* apBody)
+uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(bhkNPCollisionObject* apBody)
 {
     uint32_t iresult = 0;
     if (apBody && bhkNPCollisionObject_HasProperty_unsigned_int(apBody, 0xcb31)) {

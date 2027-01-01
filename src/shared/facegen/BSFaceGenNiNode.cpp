@@ -460,7 +460,7 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 
 // @f4 0x140685560  shared/facegen/BSFaceGenNiNode.cpp:105
 // A reference-counted object that frees itself.  src: reasoned name
-struct RefObject {
+struct BSFaceGenAnimationData {
     virtual void Unknown00();
     virtual void DeleteThis() = 0;  // vtable +0x8
     volatile long m_uiRefCount;
@@ -469,15 +469,15 @@ struct RefObject {
 // An object holding a counted pointer at +0x170.  src: reasoned name
 struct Holder {
     char unknown000[0x170];
-    RefObject* spAnimationData;
+    BSFaceGenAnimationData* spAnimationData;
 
-    void BSFaceGenNiNode_SetAnimationData(RefObject* apData);
+    void BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData);
 };
 
 // Takes a reference to the new object and releases the old one.
-void Holder::BSFaceGenNiNode_SetAnimationData(RefObject* apData)
+void Holder::BSFaceGenNiNode_SetAnimationData(BSFaceGenAnimationData* apData)
 {
-    RefObject* old = spAnimationData;
+    BSFaceGenAnimationData* old = spAnimationData;
     if (old != apData) {
         if (apData)
             _InterlockedIncrement(&apData->m_uiRefCount);
@@ -668,7 +668,7 @@ namespace ns_BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap {
 // src: public symbol name, PC_PDB_2019 0x140685980
 // BSFaceGenNiNode::FixSkinInstances(apRoot, apTri, arBoneMap, abWarnOnFail)
 
-class NiNode_140685980;
+class NiNode;
 class NiAVObject_140685980;
 class NiExtraData_140685980;
 class BoneMap_140685980;
@@ -712,7 +712,7 @@ struct FixSkinLambda_140685980
     NiExtraData_140685980** pextra;
     int* I;
     BoneMap_140685980* arBoneMap;
-    NiNode_140685980** apRoot;
+    NiNode** apRoot;
     Instance** pskin;
 };
 
@@ -730,10 +730,10 @@ public:
 class BSFaceGenNiNode
 {
 public:
-    void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
+    void BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail);
 };
 
-void BSFaceGenNiNode::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode_140685980* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
+void BSFaceGenNiNode::BSFaceGenNiNode_FixSkinInstances_BSTScrapHashMap(NiNode* apRoot, BSTriShape* apTri, BoneMap_140685980& arBoneMap, bool abWarnOnFail)
 {
     if (apTri)
     {
@@ -780,7 +780,7 @@ struct FaceMorphSource {
 };
 
 // The morph target: what is applied and where.
-struct FaceMorphTarget {
+struct FaceGenUpdateData {
     void* ptri;            // 00
     char unk08[0x18];       // 08
     void* pmorph;           // 20
@@ -790,7 +790,7 @@ void BSFaceGenMorphDataHead_ApplyMorphs(void* target, int64_t count, const uint3
 
 // src: reasoned name (applies a face's active morphs; the real name is not known yet).
 // Collects the morphs whose weight is above zero and at most one, then applies them to the target.
-void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceMorphTarget* arObjData)
+void BSFaceGenNiNode_ApplyFacialMorphs(FaceMorphSource* source, FaceGenUpdateData* arObjData)
 {
     uint32_t morphsA[0x36];
     float morphValuesA[0x36];
@@ -2183,7 +2183,7 @@ const NiRTTI* BSFaceGenNiNode::GetRTTI() const
 
 // @f4 0x1406872e0  shared/facegen/BSFaceGenNiNode.h:96
 // An object that keeps part of its state packed into a single word. Only that word is read here.
-struct Flagged {
+struct BSFaceGenNiNode {
     uint8_t unknown00[0x17c];   // +0x00  the rest of the object, untouched here
     uint16_t usFlags;             // +0x17c  the packed state, several flags to a word
 };
@@ -2191,7 +2191,7 @@ struct Flagged {
 // Whether this one flag is raised. The flag is the fourteenth bit of the packed word, so the word is
 // read as it stands and brought down until the flag is the low bit of what remains, and the bit left
 // over is the answer. Raised reads as one, anything else as zero.
-uint32_t BSFaceGenNiNode_GetSex(Flagged* self)
+uint32_t BSFaceGenNiNode_GetSex(BSFaceGenNiNode* self)
 {
     uint8_t lowered = self->usFlags >> 13;
     return lowered & 1;

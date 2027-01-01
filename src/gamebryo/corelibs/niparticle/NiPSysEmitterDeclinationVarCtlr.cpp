@@ -294,13 +294,13 @@ const NiRTTI* NiPSysEmitterDeclinationVarCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterDeclinationVarCtlr_GetRTTI
 
 // @f4 0x141c709d0  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:51
-struct Self {
+struct NiPSysEmitter {
     void* f000; void* f008; void* m_kName; void* f018; void* m_pkTarget; void* f028; void* f030; void* f038;
     float m_fDeclinationVar;
 };
 
 // src: reasoned - float accessor at offset 0x40
-void NiPSysEmitter_SetDeclinationVar(Self* self, float fDeclinationVar)
+void NiPSysEmitter_SetDeclinationVar(NiPSysEmitter* self, float fDeclinationVar)
 {
     self->m_fDeclinationVar = fDeclinationVar;
 }

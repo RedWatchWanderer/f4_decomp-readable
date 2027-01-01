@@ -1262,21 +1262,25 @@ struct Variable
 };
 
 struct ScriptObject;
-struct ScriptVm;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
-typedef void (*NativeCallback)(ScriptVm* vm, uint32_t stackId, ScriptObject* target);
+typedef void (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptObject* target);
 
 extern Variable BSScript_Variable_QNoneValue_noneVar;
 extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
 
-ScriptObject* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const Variable* receiver, ScriptVm* vm);
+ScriptObject* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(const Variable* receiver, BSScript::Internal::VirtualMachine* vm);
 void atexit_BSScript_Variable_QNoneValue_noneVar();
 int atexit_atonexit(void (*cleanup)());
 void BSScript_Variable_Assign(Variable* destination, const Variable* source);
 void BSScript_Variable_Cleanup(Variable* value);
 
 bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_0(const Variable* arSelf, NativeCallback apStub,
-    ScriptVm* apVM, uint32_t auiStackID, Variable* arRetValue)
+    BSScript::Internal::VirtualMachine* apVM, uint32_t auiStackID, Variable* arRetValue)
 {
     bool invoked = true;
     ScriptObject* self = BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(arSelf, apVM);
@@ -1677,7 +1681,7 @@ Variable* BSScript_TypeTraits_Actor_QTypeInfo(Variable* out, void* source)
 // @f4 0x141386100  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_ActiveEffect_TypeMatches {
 struct ScriptVariable;
-struct ScriptObject;
+struct BSScript_Object;
 
 struct IObjectHandlePolicy
 {
@@ -1688,8 +1692,8 @@ struct IObjectHandlePolicy
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptVariable* value);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
-uint64_t BSScript_Object_GetHandle(const ScriptObject* object);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptVariable* value);
+uint64_t BSScript_Object_GetHandle(const BSScript_Object* object);
 
 inline bool IsObject(const ScriptVariable* value)
 {
@@ -1701,7 +1705,7 @@ bool BSScript_TypeTraits_ActiveEffect_TypeMatches(const ScriptVariable* akVar, B
     const bool bisObj = IsObject(akVar);
     if (bisObj)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
         if (object && BSScript_Object_pHandlePolicy->HandleIsType(0xa3, BSScript_Object_GetHandle(object)))
             return true;
         return false;

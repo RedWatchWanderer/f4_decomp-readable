@@ -40,13 +40,16 @@ struct MorphPoint {
   float x, y, z;
 };
 
-struct FaceMorphValues {
+namespace BGSCharacterMorph {
+struct Transform {
   MorphPoint position, rotation;
   float scale;
   float extra[2];
 };
+}
 
-struct MorphReader {
+namespace BSStreamer {
+struct ScrapStreamer {
   const unsigned char *BufferA;
   unsigned uiSize;
   const unsigned char *pLoc;
@@ -59,9 +62,10 @@ struct MorphReader {
     }
   }
 };
+}
 
 // src: reasoned from the paired face-morph writer
-void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &arStream) {
+void ReadFaceMorphValues(BGSCharacterMorph::Transform &morph, BSStreamer::ScrapStreamer &arStream) {
   arStream.read(morph.position.x);
   arStream.read(morph.position.y);
   arStream.read(morph.position.z);
@@ -93,11 +97,14 @@ void ReadFaceMorphValues(FaceMorphValues &morph, MorphReader &arStream) {
 }
 
 // @f4 0x1402a3730  shared/tesforms/character/BGSCharacterMorph.cpp:155
-struct Arg2;
+namespace BGSCharacterMorph {
+struct TransformMinMax;
+}
 struct Object;
 struct Type2_0;
 
-struct Arg2
+namespace BGSCharacterMorph {
+struct TransformMinMax
 {
 	float Minima_kPosition_x;
 	float Minima_kPosition_y;
@@ -118,6 +125,7 @@ struct Arg2
 	float Maxima_kScale_y;
 	float Maxima_kScale_z;
 };
+}
 
 struct Object
 {
@@ -129,7 +137,7 @@ struct Type2_0
 	unsigned int u0;
 };
 
-unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, void*, Arg2* apMinMax)
+unsigned int BGSCharacterMorph_lambda_8bf1454f_operator_call(Object* apThis, void*, BGSCharacterMorph::TransformMinMax* apMinMax)
 {
 	if (apMinMax)
 	{

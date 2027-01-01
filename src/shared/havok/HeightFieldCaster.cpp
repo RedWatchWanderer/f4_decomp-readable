@@ -6630,13 +6630,13 @@ void* hkFreeListArray_Iterator_getValue(Container* container)
 
 // @f4 0x1400690d0  Havok/physics/physics/collide/shape/convex/hknpConvexShape.h:154
 // A record whose payload begins after the leading descriptor fields.
-struct RecordData {
+struct hknpConvexShape {
     uint8_t descriptor[0x30];
     uint32_t m_vertices;
 };
 
 // Return the address of the payload held in the record.
-uint32_t* hknpConvexShape_getVertices(RecordData* self) {
+uint32_t* hknpConvexShape_getVertices(hknpConvexShape* self) {
     return &self->m_vertices;
 }
 

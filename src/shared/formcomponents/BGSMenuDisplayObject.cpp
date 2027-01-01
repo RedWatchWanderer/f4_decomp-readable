@@ -36,13 +36,13 @@ void ConstructBaseFormComponent_140142110(BaseFormComponent* object)
 }   // namespace ns_BGSMenuDisplayObject_dtor
 
 // @f4 0x140142130  shared/formcomponents/BGSMenuDisplayObject.cpp:45
-struct Self140142130 {
+struct BGSMenuDisplayObject {
     long long unk00;
     long long pMenuDispObject;
 };
 
 // src: reasoned — clear a qword field at offset 8
-void BGSMenuDisplayObject_InitializeDataComponent(Self140142130* self)
+void BGSMenuDisplayObject_InitializeDataComponent(BGSMenuDisplayObject* self)
 {
     self->pMenuDispObject = 0;
 }

@@ -51,7 +51,7 @@
 // @f4 0x141b984c0  gamebryo/corelibs/nimain/NiNode.cpp:845
 namespace ns_NiNode_CopyMembers {
 // Reference: saved FNV nipsysmeshupdatemodifier.cpp child clone loop; target adds destination resize and indexed installation. Interface names remain placeholders.
-struct Clone;
+struct NiCloningProcess;
 struct NiObject {
 virtual void slot0();
 virtual void DeleteThis();
@@ -79,7 +79,7 @@ virtual void IsBhkBlendCollisionObject();
 virtual void IsBhkRigidBody();
 virtual void IsBhkLimitedHingeConstraint();
 virtual void IsbhkNPCollisionObject();
-virtual NiObject* CreateClone(Clone*);};
+virtual NiObject* CreateClone(NiCloningProcess*);};
 struct NiTObjectArray_NiPointer_NiAVObject {void* vtable;NiObject** m_pBase;unsigned short m_usMaxSize,m_usSize,m_usESize,m_usGrowBy;void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned);};
 class NiTimeController;
 class NiExtraDataContainer;
@@ -159,8 +159,8 @@ NiCollisionObject* m_spCollisionObject;
 void* m_uFlags;
 void* uiUserData;
 void* field118;
-NiTObjectArray_NiPointer_NiAVObject m_kChildren;void NiAVObject_CopyMembers(NiNode*,Clone*);void NiNode_CopyMembers(NiNode*,Clone*);};
-void NiNode::NiNode_CopyMembers(NiNode* pkDest,Clone* kCloning){NiAVObject_CopyMembers(pkDest,kCloning);pkDest->m_kChildren.NiTArray_SetSize_NiAVObject_NiTNewInterface(m_kChildren.m_usSize);for(unsigned i=0;i<m_kChildren.m_usSize;++i){NiObject* child=m_kChildren.m_pBase[i];if(child){NiObject* result=child->CreateClone(kCloning);pkDest->SetAt(i,result);}}}
+NiTObjectArray_NiPointer_NiAVObject m_kChildren;void NiAVObject_CopyMembers(NiNode*,NiCloningProcess*);void NiNode_CopyMembers(NiNode*,NiCloningProcess*);};
+void NiNode::NiNode_CopyMembers(NiNode* pkDest,NiCloningProcess* kCloning){NiAVObject_CopyMembers(pkDest,kCloning);pkDest->m_kChildren.NiTArray_SetSize_NiAVObject_NiTNewInterface(m_kChildren.m_usSize);for(unsigned i=0;i<m_kChildren.m_usSize;++i){NiObject* child=m_kChildren.m_pBase[i];if(child){NiObject* result=child->CreateClone(kCloning);pkDest->SetAt(i,result);}}}
 }   // namespace ns_NiNode_CopyMembers
 
 // @f4 0x141b98560  gamebryo/corelibs/nimain/NiNode.cpp:902
@@ -2590,12 +2590,12 @@ void NiNode_ProcessClone(NiNode* parent, NiCloningProcess* kCloning)
 // @f4 0x141b99df0  gamebryo/corelibs/nimain/NiNode.cpp:1046
 namespace ns_NiNode_AttachProperty {
 struct SceneObject;
-struct SceneVisitContext;
+struct NiAlphaProperty;
 
 struct SceneDispatch
 {
     void (*otherOperations[42])();
-    void (*visit)(SceneObject* object, SceneVisitContext* context);
+    void (*visit)(SceneObject* object, NiAlphaProperty* context);
 };
 
 struct SceneObject
@@ -2611,7 +2611,7 @@ struct BGSDecalNode
     uint16_t m_kChildren_m_usSize;
 };
 
-void NiNode_AttachProperty(BGSDecalNode* node, SceneVisitContext* apProp)
+void NiNode_AttachProperty(BGSDecalNode* node, NiAlphaProperty* apProp)
 {
     const uint32_t iarraycount = node->m_kChildren_m_usSize;
     if (iarraycount)

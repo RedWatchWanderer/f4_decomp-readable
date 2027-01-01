@@ -67,14 +67,8 @@ Date::Date(uint16_t asDay, uint16_t asMonth, uint16_t asYear)
 
 // @f4 0x1401ce380  shared/misc/Date.cpp:77
 namespace ns_Date_ctor_2 {
-struct Arg1;
 struct Date;
 
-struct Arg1
-{
-	unsigned short sDate;
-	unsigned short sYear;
-};
 
 struct Date
 {
@@ -82,7 +76,7 @@ struct Date
 	unsigned short sYear;
 };
 
-Date* Date_ctor_2(Date* apThis, Arg1* aDate)
+Date* Date_ctor_2(Date* apThis, Date* aDate)
 {
 	apThis->sDate = (unsigned short)aDate->sDate;
 	apThis->sYear = (unsigned short)aDate->sYear;
@@ -238,14 +232,8 @@ HOLIDAY Date::IsHoliday() const
 
 // @f4 0x1401ce610  shared/misc/Date.cpp:222
 namespace ns_Date_operator_assign {
-struct Arg1;
 struct Date;
 
-struct Arg1
-{
-	unsigned short sDate;
-	unsigned short sYear;
-};
 
 struct Date
 {
@@ -253,7 +241,7 @@ struct Date
 	unsigned short sYear;
 };
 
-Date* Date_operator_assign(Date* apThis, Arg1* aDate)
+Date* Date_operator_assign(Date* apThis, Date* aDate)
 {
 	apThis->sDate = (unsigned short)aDate->sDate;
 	apThis->sYear = (unsigned short)aDate->sYear;

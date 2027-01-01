@@ -721,7 +721,7 @@ bool BGSSaveLoadGame::ShouldUnloadForm(TESForm* apForm)
 // @f4 0x140cdcd40  game/savegame/BGSSaveLoadGame.cpp:1218
 namespace ns_BGSSaveLoadGame_LoadCell {
 struct SaveForm;
-struct LoadContext;
+struct BGSLoadFormBuffer;
 
 
 struct BGSReconstructFormsInAllFilesMap
@@ -734,7 +734,7 @@ struct BGSReconstructFormsInAllFilesMap
 struct LoadContinuation
 {
     SaveForm* pCell;
-    LoadContext* rBuffer;
+    BGSLoadFormBuffer* rBuffer;
 };
 
 struct BGSSaveLoadGame
@@ -742,13 +742,13 @@ struct BGSSaveLoadGame
     std::aligned_storage<0xe0, 8>::type saveState;
     std::aligned_storage<0x280, 8>::type formIndex;
     uint32_t iGlobalFlags;
-    void LoadCell(SaveForm* form, LoadContext* context);
+    void LoadCell(SaveForm* form, BGSLoadFormBuffer* context);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
-bool BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(BGSSaveLoadGame* save, SaveForm* form, LoadContext* context);
+bool BGSSaveLoadGame_LoadForm_BGSLoadFormBuffer(BGSSaveLoadGame* save, SaveForm* form, BGSLoadFormBuffer* context);
 void BGSReconstructFormsInAllFilesMap_ctor(BGSReconstructFormsInAllFilesMap* queue);
 void BGSSaveLoadReferencesMap_LoadReferencesForCell(void* formIndex, SaveForm* form, BGSReconstructFormsInAllFilesMap* queue);
 void BGSReconstructFormsInAllFilesMap_ReconstructForms(BGSReconstructFormsInAllFilesMap* queue, bool load);
@@ -768,7 +768,7 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void BGSSaveLoadGame::LoadCell(SaveForm* apCell, LoadContext* arBuffer)
+void BGSSaveLoadGame::LoadCell(SaveForm* apCell, BGSLoadFormBuffer* arBuffer)
 {
     AllocationContext allocation;
     allocation.Enter(0x67);

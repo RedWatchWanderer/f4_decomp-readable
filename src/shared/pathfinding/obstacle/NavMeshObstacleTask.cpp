@@ -274,7 +274,7 @@ struct RefCountedObject {
     long uiRefCount;
 };
 
-struct RefHolderSource {
+struct ObstacleTaskData {
     uint64_t field00;
     uint64_t pNext;
     uint64_t pOwner;
@@ -282,7 +282,7 @@ struct RefHolderSource {
     RefCountedObject* spSrcMesh;
 };
 
-bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** target)
+bool ObstacleTaskData_GetSrcNavMesh(ObstacleTaskData* source, RefCountedObject** target)
 {
     RefCountedObject* incoming = source->spSrcMesh;
     if (incoming != 0) {

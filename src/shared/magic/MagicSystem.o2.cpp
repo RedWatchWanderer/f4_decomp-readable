@@ -136,9 +136,9 @@ const char* GetWardStateName(int aeState)
 
 // @f4 0x14007ba40  shared/magic/MagicSystem.cpp:419
 struct Inner7040 { char pad[0x70]; unsigned int data_iFlags; };
-struct Obj7040 { char pad[0x10]; Inner7040* pEffectSetting; };
+struct EffectItem { char pad[0x10]; Inner7040* pEffectSetting; };
 __inline bool bit18(unsigned int f) { unsigned int s = f >> 18; return (s & 1) != 0; }
-bool MagicSystem_CheckBoundItemEffects(Obj7040* a, Obj7040* b)
+bool MagicSystem_CheckBoundItemEffects(EffectItem* a, EffectItem* b)
 {
     return a && b && bit18(a->pEffectSetting->data_iFlags) && bit18(b->pEffectSetting->data_iFlags);
 }

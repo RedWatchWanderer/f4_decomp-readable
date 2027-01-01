@@ -1305,14 +1305,14 @@ updateFlight:
 namespace ns_BGSProcedurePatrol_GetWaitTimeForPatrolPoint {
 struct PatrolRefData { float fTimeAtRef; };   // the members used here
 
-struct ValueKey;
+struct BGSPackageDataList;
 struct ValueEntry {
     uint64_t unk00;
     uint64_t unk08;
     float value;
 };
 struct ValueTable;
-ValueEntry* BGSProcedureBase_ParameterArray_GetParam(ValueTable* table, uint32_t kind, ValueKey* key);
+ValueEntry* BGSProcedureBase_ParameterArray_GetParam(ValueTable* table, uint32_t kind, BGSPackageDataList* key);
 
 struct ActorData;
 struct CheckedActor;
@@ -1333,14 +1333,14 @@ extern float fAIPatrolMinSecondsAtNormalFurniture_uValue_str;
 struct BGSProcedurePatrol {
     uint64_t unk00;
     ValueTable* Parameters_ParametersA_pBuffer;
-    float GetWaitTimeForPatrolPoint(ValueKey* key, CheckedActor* actor);
+    float GetWaitTimeForPatrolPoint(BGSPackageDataList* key, CheckedActor* actor);
 };
 inline ValueTable* Table(BGSProcedurePatrol* source) {
     return reinterpret_cast<ValueTable*>(reinterpret_cast<char*>(source) + 8);
 }
 
 // The actor's value: its own (clamped to 0), else the table entry for key, else a default for eligible actors.
-float BGSProcedurePatrol::GetWaitTimeForPatrolPoint(ValueKey* arPackageDataList, CheckedActor* apRef) {
+float BGSProcedurePatrol::GetWaitTimeForPatrolPoint(BGSPackageDataList* arPackageDataList, CheckedActor* apRef) {
     float result = 0.0f;
     if (apRef) {
         PatrolRefData* own = ExtraDataList_GetPatrolRefData(GetData(apRef));
@@ -1673,7 +1673,7 @@ struct ProcedurePart {
   } *methods;
 };
 
-struct ProcedureState {
+struct BGSProcedurePatrolExecState {
   void *methods;
   float fStandardPatrolPointRadius;
   ProcedurePart *pPatrolData, *pUseIdleMarkerExecState, *pSitSleepExecState;
@@ -1685,7 +1685,7 @@ struct ProcedureState {
   bool flags[3];
 };
 
-void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFormBuffer *out, void *context) {
+void BGSProcedurePatrolExecState_SaveGame(const BGSProcedurePatrolExecState *state, BGSSaveFormBuffer *out, void *context) {
   bool hasTarget = state->pUseIdleMarkerExecState != 0;
   bool hasDestination = state->pSitSleepExecState != 0;
   out->SaveData(&state->fStandardPatrolPointRadius, sizeof(state->fStandardPatrolPointRadius));
@@ -3091,11 +3091,11 @@ bool BSPathingLocation_QUnused(const Self* self)
 }
 
 // @f4 0x1406f2100  shared/ai/BGSProcessContext.h:286
-struct PointerAtStart {
+struct BGSProcessContext {
   char *rParams;
 };
 
-char *BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *object) {
+char *BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(BGSProcessContext *object) {
   char *target = object->rParams;
   target[0x33] = 1;
   return target;

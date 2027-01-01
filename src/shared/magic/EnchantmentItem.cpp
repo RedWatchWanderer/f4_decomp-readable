@@ -647,10 +647,10 @@ float __fastcall EnchantmentItem_GetChargeTime(EnchantmentItem* a_this)
 
 // @f4 0x140073a60  shared/magic/EnchantmentItem.cpp:118
 struct Flags_73a60 { char pad[4]; uint8_t flag : 1; uint8_t rest : 7; };
-struct S_73a60 { void* vt; char pad[0xd4]; uint32_t data_iChargeOverride; };
+struct EnchantmentItem { void* vt; char pad[0xd4]; uint32_t data_iChargeOverride; };
 extern "C" void MagicItem_GetCost(void*, uint32_t);
 extern "C" float MagicFormulas_GetEnchantmentCharge();
-int32_t EnchantmentItem_GetCharge(S_73a60* self)
+int32_t EnchantmentItem_GetCharge(EnchantmentItem* self)
 {
     void** vt = (void**)self->vt;
     void* r = ((void*(*)(void*))vt[0x400/8])(self);
@@ -1653,13 +1653,17 @@ uint32_t EnchantmentItem::GetDelivery() const
 }   // namespace ns_EnchantmentItem_GetDelivery
 
 // @f4 0x140074b40  shared/tesforms/objects/BGSMod_Property.h:239
-struct LeadingPointer
+namespace BGSMod {
+namespace Property {
+struct Mod
 {
     void* pointer;    // 0x00
 };
+}
+}
 
 // Returns the pointer held in the object's first field.
-void* BGSMod_Property_Mod_GetForm(LeadingPointer* object, unsigned char acRank)
+void* BGSMod_Property_Mod_GetForm(BGSMod::Property::Mod* object, unsigned char acRank)
 {
     return object->pointer;
 }

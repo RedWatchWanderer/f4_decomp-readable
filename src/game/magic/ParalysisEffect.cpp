@@ -608,15 +608,15 @@ int ParalysisEffect_lambda_7a4f3a0f_operator_call(Target** slot)
 // @f4 0x140c79220  game/ai/AIProcess.h:1395
 namespace ns_ParalysisEffect_lambda_555e120d_operator_call {
 struct ScrapArray;
-struct ScrapRecord;
+struct EquippedWeapon;
 struct AppendVisitor
 {
     ScrapArray* records;
 };
 
-uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(ScrapArray* records, const ScrapRecord& record);
+uint32_t BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(ScrapArray* records, const EquippedWeapon& record);
 
-uint32_t ParalysisEffect_lambda_555e120d_operator_call(const AppendVisitor* visitor, const ScrapRecord& arEquippedWeapon)
+uint32_t ParalysisEffect_lambda_555e120d_operator_call(const AppendVisitor* visitor, const EquippedWeapon& arEquippedWeapon)
 {
     BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(visitor->records, arEquippedWeapon);
     return BSContainer::Continue;

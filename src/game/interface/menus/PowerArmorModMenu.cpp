@@ -1024,13 +1024,13 @@ bool PowerArmorModMenu::GetIsValidInventoryItem(const BGSInventoryItem& arItem, 
 }   // namespace ns_PowerArmorModMenu_GetIsValidInventoryItem
 
 // @f4 0x140ba3580  game/interface/menus/PowerArmorModMenu.cpp:198
-struct Arg;
+struct PowerArmorModMenu;
 struct Result;
-Result* InterfaceStrings_QPowerArmorModMenu(Arg* arg);
+Result* InterfaceStrings_QPowerArmorModMenu(PowerArmorModMenu* arg);
 void BSFixedString_QString(Result* result);
 
 // Passes what the first helper finds for the argument to the second.
-void PowerArmorModMenu_GetMenuName(Arg* arg)
+void PowerArmorModMenu_GetMenuName(PowerArmorModMenu* arg)
 {
     BSFixedString_QString(InterfaceStrings_QPowerArmorModMenu(arg));
 }
@@ -1362,7 +1362,7 @@ struct SelectionKey {
     unsigned int iBits;
 };
 
-struct SelectionContext;
+struct InventoryUserUIInterfaceEntry;
 
 class PowerArmorModMenu {
 public:
@@ -1394,12 +1394,12 @@ public:
     virtual void UnusedSlot25();
     virtual void UnusedSlot26();
     virtual void UnusedSlot27();
-    virtual unsigned int GetInventoryEntryEquipState(SelectionContext* context);
+    virtual unsigned int GetInventoryEntryEquipState(InventoryUserUIInterfaceEntry* context);
 };
 
 void ExamineMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* key) throw();
 
-void PowerArmorModMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* ahOwner, SelectionContext* arEntry,
+void PowerArmorModMenu_PopulateInventoryItemObj(PowerArmorModMenu* menu, const SelectionKey* ahOwner, InventoryUserUIInterfaceEntry* arEntry,
     Scaleform::GFx::Value* arItemObj) {
     const SelectionKey selected = *ahOwner;
     ExamineMenu_PopulateInventoryItemObj(menu, &selected);
@@ -2273,11 +2273,11 @@ struct InventoryUserUIInterfaceEntry { layout::InventoryInterface_Handle hInvHan
 // Lambda operator for each inventory handle: when the handle's item is the captured item, walks its stacks
 // with a second lambda, then advances the captured index and keeps going while no entry has been selected.
 
-struct LocalBGSInventoryItem;
+struct BGSInventoryItem;
 struct LocalBGSInventoryInterface;
 
 // BGSInventoryInterface::RequestInventoryItem
-const LocalBGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const LocalBGSInventoryInterface* apThis, const uint32_t& auiHandleID);
+const BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(const LocalBGSInventoryInterface* apThis, const uint32_t& auiHandleID);
 
 extern LocalBGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;   // BGSInventoryInterface singleton
 
@@ -2290,7 +2290,7 @@ enum ForEachResult
 // the outer lambda's captures, all by reference
 struct ModEntryCaptures
 {
-    const LocalBGSInventoryItem** pitem;   // 00
+    const BGSInventoryItem** pitem;   // 00
     void* spextra;                              // 08
     int* newindex;                        // 10
     int* curindex;                         // 18
@@ -2314,7 +2314,7 @@ struct StackCaptures
 };
 
 // BGSInventoryItem::ForEachStack with the stack lambda (template instance)
-void BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(const LocalBGSInventoryItem* apItem, StackCaptures& arFunctor);
+void BGSInventoryItem_ForEachStack_lambda_8a9ad0e5(const BGSInventoryItem* apItem, StackCaptures& arFunctor);
 
 ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCaptures* apCaptures, const InventoryUserUIInterfaceEntry* apEntry)
 {
@@ -2322,7 +2322,7 @@ ForEachResult PowerArmorModMenu_lambda_018e1382_operator_call(const ModEntryCapt
     if (BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry) == *apCaptures->pitem)
     {
         ModEntryContext context = { apCaptures->spextra, apCaptures->newindex, apCaptures->curindex };
-        const LocalBGSInventoryItem* pItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry);
+        const BGSInventoryItem* pItem = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, arEntry);
         if (pItem)
         {
             uint32_t uiStackIndex = 0;

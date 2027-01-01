@@ -220,7 +220,7 @@ struct VisitEntry
     void* value;
 };
 
-struct EntryVisitor
+struct PerkRankVisitor
 {
     virtual int Visit(VisitEntry& entry);
 };
@@ -231,10 +231,10 @@ struct EntryCollection
     VisitEntry* entries;
     uint32_t uiPerkCount;
 
-    void BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor);
+    void BGSPerkRankArray_ForEachPerk(PerkRankVisitor& arVisitor);
 };
 
-void EntryCollection::BGSPerkRankArray_ForEachPerk(EntryVisitor& arVisitor)
+void EntryCollection::BGSPerkRankArray_ForEachPerk(PerkRankVisitor& arVisitor)
 {
     if (entries)
     {
