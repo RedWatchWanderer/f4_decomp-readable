@@ -3136,7 +3136,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pTable; // +0x20
 };
 
 void BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData(Object3*, void*, int, void*, void*);
@@ -3147,7 +3147,7 @@ void BSTHashMapBase_GetAt_SavedManualSelectorGeneratorData(Object2* apArg1, BSFi
     int tmp;
     Object3* sub = (Object3*)&apArg1->m8;
     BSCRC32_GenerateCRC_uint64(&tmp, aKey->pData, 0);
-    BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData(sub, sub->m20, tmp, aKey, aValue);
+    BSTScatterTableKernel_GetAt_SavedManualSelectorGeneratorData(sub, sub->pTable, tmp, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_SavedManualSelectorGeneratorData
 

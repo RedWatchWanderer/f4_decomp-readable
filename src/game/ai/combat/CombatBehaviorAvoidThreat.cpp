@@ -5864,7 +5864,7 @@ struct Search {
     void* spRequest;
     uint8_t unk178[0x50];
     uint32_t eState;
-    void* unk1d0;
+    void* pSearch;
     uint8_t unk1d8[0x08];
     void* unk1e0;
     void* unk1e8;
@@ -5884,7 +5884,7 @@ Search* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathi
 {
     CombatNavmeshSearch_ctor(search);
 
-    search->unk1d0 = 0;
+    search->pSearch = 0;
 
     SearchPolicy* policy = (SearchPolicy*)&search->unk1e0;
     policy->unk00 = 0;
@@ -5900,7 +5900,7 @@ Search* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyAvoidThreat_CombatPathi
     if (!((bool(*)(void*, void*))((*(void***)unk170)[0x40 / 8]))(unk170, search))
         search->eState = 2;
 
-    search->unk1d0 = search;
+    search->pSearch = search;
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(policy, search);
 
     void* inner = *(void**)policy;

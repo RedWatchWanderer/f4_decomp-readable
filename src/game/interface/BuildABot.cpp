@@ -10043,11 +10043,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -10058,9 +10058,9 @@ void* BSTObjectArena_ctor_BSConnectPoint(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -10074,11 +10074,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -10089,9 +10089,9 @@ void* BSTObjectArena_ctor_Mod(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -14345,7 +14345,7 @@ namespace ns_BSTObjectArena_RemoveHeadPage_Mod {
 struct Node
 {
     uint8_t unknown000[0x200];
-    Node* unknown200;
+    Node* pNext;
 };
 
 struct BSTObjectArena
@@ -14364,7 +14364,7 @@ void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
 void BSTObjectArena_RemoveHeadPage_Mod(BSTObjectArena* object, bool abFreeMemory)
 {
     Node* node = object->pHead;
-    Node* next = node->unknown200;
+    Node* next = node->pNext;
     if (node == object->pCurr)
     {
         object->ppTail = &object->pHead;
@@ -14383,7 +14383,7 @@ void BSTObjectArena_RemoveHeadPage_Mod(BSTObjectArena* object, bool abFreeMemory
     }
     else
     {
-        node->unknown200 = object->pAvail;
+        node->pNext = object->pAvail;
         Node* previousHead = object->pHead;
         object->pHead = next;
         object->pAvail = previousHead;

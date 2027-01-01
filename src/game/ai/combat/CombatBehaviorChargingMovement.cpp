@@ -4997,7 +4997,7 @@ namespace ns_CombatPathingSearchPolicyCharge_GetNodeKey {
 struct Flags
 {
     uint8_t unknown000[0x48];
-    uint32_t unknown048;
+    uint32_t iKey;
 };
 
 struct CombatNavmeshSearch
@@ -5033,7 +5033,7 @@ uint32_t CombatPathingSearchPolicyCharge_GetNodeKey(CombatPathingSearchPolicyCha
     Flags* flagsPtr = holder->pLastSearchedNode;
     if (flagsPtr != nullptr)
     {
-        flags = flagsPtr->unknown048 & 0xf;
+        flags = flagsPtr->iKey & 0xf;
     }
     else
     {
@@ -8843,7 +8843,7 @@ namespace ns_BSTHashMapBase_CopyTo_BSTTuple {
 struct Entry {
     uint32_t field00;
     uint32_t field04;
-    void*    field08;
+    void*    pNext;
 };
 
 // The array that the loop clears: size at +4, two range fields after it and
@@ -8875,9 +8875,9 @@ void BSTHashMapBase_CopyTo_BSTTuple(Container* self, Container* arRhs)
         uint32_t count = arRhs->inner.uiSize;
         while (count != 0) {
             --count;
-            if (entry->field08 != 0) {
+            if (entry->pNext != 0) {
                 BSTScatterTableKernel_NoOpFunctor_BSTTuple_uchar(entry, &entry->field04);
-                entry->field08 = 0;
+                entry->pNext = 0;
             }
             ++entry;
         }
@@ -17991,9 +17991,9 @@ struct Object
     CombatPathBuilder* m168;
     CombatPathingRequest* m170;
     uint8_t pad178[0x50];
-    int m1c8;
+    int eState;
     uint8_t pad1cc[0x4];
-    Object* m1d0;
+    Object* pSearch;
     int m1d8;
     int m1dc;
     int m1e0;
@@ -18065,7 +18065,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
 {
     CombatNavmeshSearch_ctor(apBuilder);
     Object2* tunnel = (Object2*)&apBuilder->m1f8;
-    (&apBuilder->m1d0)[0] = 0;
+    (&apBuilder->pSearch)[0] = 0;
     (&tunnel->m0)[0] = 0;
     (&tunnel->m8)[0] = 0;
     (&tunnel->m14)[0] = 0;
@@ -18077,10 +18077,10 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
     apBuilder->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyWithdraw;
     if (!request->SetupSearch((apBuilder)))
     {
-        apBuilder->m1c8 = 2;
+        apBuilder->eState = 2;
     }
-    apBuilder->m1d0 = apBuilder;
-    CombatPathingRequest* request2 = apBuilder->m1d0->m170;
+    apBuilder->pSearch = apBuilder;
+    CombatPathingRequest* request2 = apBuilder->pSearch->m170;
     Object* self2 = apBuilder;
     apBuilder->m1d8 = request2->Start_Location_Location_x;
     apBuilder->m1dc = request2->Start_Location_Location_y;

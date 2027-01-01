@@ -6,7 +6,7 @@
 // @f4 0x141f9e4d0  Havok/animation/animation/animation/util/hkaAnimationPreviewColor.cpp:21
 struct IntArray {
     int32_t* data;
-    uint32_t unk08;
+    uint32_t m_size;
     uint32_t unk0c;
 };
 
@@ -30,9 +30,9 @@ void hkaAnimationPreviewColorContainer::newPreviewColor(unsigned int color)
 {
     IntArray* array = (IntArray*)&unk10;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = color;
-    array->unk08++;
+    array->data[(int64_t)(int32_t)array->m_size] = color;
+    array->m_size++;
 }

@@ -2648,7 +2648,7 @@ struct UnkStruct {
     uint64_t unk_field_40;
     uint64_t unk_field_41;
     uint64_t unk_field_42;
-    uint64_t unk150;
+    uint64_t pPortalGraphEntry;
 };
 
 extern "C" UnkStruct* DrawWorld_QGeometryListCullingProcess();
@@ -2656,7 +2656,7 @@ extern "C" UnkStruct* DrawWorld_QGeometryListCullingProcess();
 extern "C" uint64_t Main_GetCameraPortalGraphEntry()
 {
     UnkStruct* ptr = DrawWorld_QGeometryListCullingProcess();
-    return ptr->unk150;
+    return ptr->pPortalGraphEntry;
 }
 }   // namespace ns_Main_GetCameraPortalGraphEntry
 

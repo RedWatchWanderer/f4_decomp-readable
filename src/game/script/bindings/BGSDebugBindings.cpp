@@ -3714,7 +3714,7 @@ bool BSScript_NativeFunction3_HasStub_StaticFunctionTag_uint(BSScript_NativeFunc
 
 struct Ref
 {
-    uint64_t field0;
+    uint64_t pData;
 };
 
 extern uint64_t BGSLocAlias_Type;
@@ -3733,7 +3733,7 @@ Node* BGSLocAlias_IsLocAlias_BGSDebugBindings(Node* apBase)
     if (apBase != 0)
     {
         Ref* ref = apBase->QType();
-        if (ref->field0 == BGSLocAlias_Type)
+        if (ref->pData == BGSLocAlias_Type)
             pretalias = apBase;
     }
     return pretalias;

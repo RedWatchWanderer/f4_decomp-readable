@@ -375,7 +375,7 @@ struct WaitingOnSoundScripts {
 struct Entry {
     uint64_t m_00;
     WaitingOnSoundScripts* m_08;
-    uint64_t m_10;
+    uint64_t pNext;
 };
 
 extern "C" {
@@ -408,10 +408,10 @@ void SoundCallbackMgr::DropAllRunningData() {
         uint32_t n = kWaitingOnSoundFinished_uiSize;
         while (n != 0) {
             --n;
-            if (e->m_10) {
+            if (e->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(e, &e->m_08);
                 WaitingOnSoundScripts* obj = e->m_08;
-                e->m_10 = 0;
+                e->pNext = 0;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
                     BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(obj->arr);
                     if (MemoryManager_Instance_uiinitFence != 2) {

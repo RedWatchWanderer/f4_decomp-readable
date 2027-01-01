@@ -5721,7 +5721,7 @@ struct Object3
 {
     uint8_t pad0[0x8];
     void* m8;
-    void* m10;
+    void* pNext;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -5749,13 +5749,13 @@ void LoadedGraphData_dtor(LoadedGraphData* object)
             uint32_t remaining = count;
             do {
                 --remaining;
-                if (entries->m10) {
+                if (entries->pNext) {
                     void* str = entries->m8;
                     if (str) {
                         BSFixedString_dtor(str);
                         FreeMemory(str);
                     }
-                    entries->m10 = nullptr;
+                    entries->pNext = nullptr;
                     BSFixedString_dtor(entries);
                 }
                 entries = (Object3*)((uint8_t*)entries + 0x18);

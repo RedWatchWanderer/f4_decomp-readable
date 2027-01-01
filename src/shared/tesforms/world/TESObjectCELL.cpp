@@ -900,10 +900,10 @@ extern uint32_t formEnumString_63_iFormString;
 
 struct CellKey {
     uint32_t formID;    // 0x00
-    uint32_t unk04;     // 0x04
+    uint32_t length;     // 0x04
     uint32_t id;        // 0x08
     uint32_t type;      // 0x0c
-    uint32_t unk10;     // 0x10
+    uint32_t iVersionControl;     // 0x10
 };
 
 struct TESWorldSpace {
@@ -941,8 +941,8 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
                 apOutGroupFORM->formID = formEnumString_2_iFormString;
                 apOutGroupFORM->type = 1;
                 apOutGroupFORM->id = GetExterior()->id;
-                apOutGroupFORM->unk04 = 0;
-                apOutGroupFORM->unk10 = 0;
+                apOutGroupFORM->length = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
             break;
         case 1:
@@ -950,8 +950,8 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
                 apOutGroupFORM->formID = formEnumString_2_iFormString;
                 apOutGroupFORM->type = 4;
                 apOutGroupFORM->id = TESObjectCELL_GetGroupBlockKey();
-                apOutGroupFORM->unk04 = 0;
-                apOutGroupFORM->unk10 = 0;
+                apOutGroupFORM->length = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
             break;
         case 4:
@@ -959,8 +959,8 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
                 apOutGroupFORM->formID = formEnumString_2_iFormString;
                 apOutGroupFORM->type = 5;
                 apOutGroupFORM->id = TESObjectCELL_GetGroupSubBlockKey();
-                apOutGroupFORM->unk04 = 0;
-                apOutGroupFORM->unk10 = 0;
+                apOutGroupFORM->length = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
             break;
         }
@@ -968,8 +968,8 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
         apOutGroupFORM->formID = formEnumString_2_iFormString;
         apOutGroupFORM->type = 0;
         apOutGroupFORM->id = formEnumString_63_iFormString;
-        apOutGroupFORM->unk04 = 0;
-        apOutGroupFORM->unk10 = 0;
+        apOutGroupFORM->length = 0;
+        apOutGroupFORM->iVersionControl = 0;
     } else {
         switch (apParentGroup->type) {
         case 0:
@@ -977,8 +977,8 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
                 apOutGroupFORM->formID = formEnumString_2_iFormString;
                 apOutGroupFORM->type = 2;
                 apOutGroupFORM->id = TESObjectCELL_GetGroupBlockKey();
-                apOutGroupFORM->unk04 = 0;
-                apOutGroupFORM->unk10 = 0;
+                apOutGroupFORM->length = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
             break;
         case 2:
@@ -986,8 +986,8 @@ void TESObjectCELL::CreateGroupData(CellKey* apOutGroupFORM, const CellKey* apPa
                 apOutGroupFORM->formID = formEnumString_2_iFormString;
                 apOutGroupFORM->type = 3;
                 apOutGroupFORM->id = TESObjectCELL_GetGroupSubBlockKey();
-                apOutGroupFORM->unk04 = 0;
-                apOutGroupFORM->unk10 = 0;
+                apOutGroupFORM->length = 0;
+                apOutGroupFORM->iVersionControl = 0;
             }
             break;
         }

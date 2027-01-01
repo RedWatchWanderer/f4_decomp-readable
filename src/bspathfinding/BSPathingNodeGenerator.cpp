@@ -1633,11 +1633,11 @@ struct Object3
     void* m0; // +0x0
     unsigned short m8; // +0x8
     uint8_t pada[0x6];
-    int m10; // +0x10
+    int iEdgeIndex; // +0x10
     uint8_t pad14[0x4];
     int m18; // +0x18
-    int m1c; // +0x1c
-    int m20; // +0x20
+    int Location_y; // +0x1c
+    int Location_z; // +0x20
 };
 
 struct StackObj30
@@ -1662,10 +1662,10 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(BSTArray_BSF
         Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8);
         sub->m0 = aValue->pNavMesh;
         sub->m8 = aValue->usTriangle;
-        sub->m10 = aValue->iEdgeIndex;
+        sub->iEdgeIndex = aValue->iEdgeIndex;
         sub->m18 = aValue->Location_x;
-        sub->m1c = aValue->Location_y;
-        sub->m20 = aValue->Location_z;
+        sub->Location_y = aValue->Location_y;
+        sub->Location_z = aValue->Location_z;
     }
     return bres;
 }

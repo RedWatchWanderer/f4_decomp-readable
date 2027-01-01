@@ -498,11 +498,11 @@ struct State
     int unk00;
     uint8_t unk004[0x6c];
     SourceObject* source;
-    int unk78;
-    int unk7c;
+    int m_recordSize;
+    int m_arraySize;
     int unk80;
     uint8_t unk084[0x7c];
-    int unk100;
+    int m_newtableInstruction;
 };
 
 struct CodeGenerator
@@ -530,23 +530,23 @@ void hkbInternal_hks_CodeGenerator_onConstructorEnd(CodeGenerator* owner)
         if (hkbInternal_hks_CodeGenerator_hasMultipleReturn(owner, state) != 0)
         {
             hkbInternal_hks_CodeGenerator_updateReturnCount(owner, reinterpret_cast<Instruction*>(state), -1);
-            hkbInternal_hks_CodeGenerator_flushList(owner, state->source->unk08, state->unk7c, -1);
-            --state->unk7c;
+            hkbInternal_hks_CodeGenerator_flushList(owner, state->source->unk08, state->m_arraySize, -1);
+            --state->m_arraySize;
         }
         else
         {
             if (state->unk00 != 0)
                 hkbInternal_hks_CodeGenerator_fixExpressionToNextRegister(owner, state);
-            hkbInternal_hks_CodeGenerator_flushList(owner, state->source->unk08, state->unk7c, state->unk80);
+            hkbInternal_hks_CodeGenerator_flushList(owner, state->source->unk08, state->m_arraySize, state->unk80);
         }
     }
 
-    int* result = reinterpret_cast<int*>(hkbInternal_hks_CodeGenerator_getTopFunInst(owner, state->unk100));
-    int first = hkbInternal_hks_CodeGenerator_int2fb(owner, state->unk7c);
+    int* result = reinterpret_cast<int*>(hkbInternal_hks_CodeGenerator_getTopFunInst(owner, state->m_newtableInstruction));
+    int first = hkbInternal_hks_CodeGenerator_int2fb(owner, state->m_arraySize);
     int stored = hkbInternal_hks_SET_INSN_ARGB(*result, first);
     *result = stored;
 
-    uint64_t shifted = (uint64_t)(uint32_t)hkbInternal_hks_CodeGenerator_int2fb(owner, state->unk78) << 8;
+    uint64_t shifted = (uint64_t)(uint32_t)hkbInternal_hks_CodeGenerator_int2fb(owner, state->m_recordSize) << 8;
     int combined = (int)((uint32_t)shifted ^ (uint32_t)stored);
     combined &= 0xff00;
     combined ^= stored;
@@ -1058,7 +1058,7 @@ struct hkbInternal_hks_CodeGenerator_ExpDescription
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_trueExitsJumpList;
     Node m_structLookupChain;
     uint32_t m_inferredType;
     uint32_t unk64;
@@ -1074,7 +1074,7 @@ void hkbInternal_hks_CodeGenerator_onExpressionNumber(void* context, float n)
 
     Node* node = &entry->m_structLookupChain;
     entry->m_kind = 5;
-    entry->unk38 = (uint64_t)-1;
+    entry->m_trueExitsJumpList = (uint64_t)-1;
     node->next = node;
     node->prev = (uint8_t*)node - 1;
     entry->m_inferredType = 3;
@@ -1238,14 +1238,14 @@ struct InitTarget
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t m_trueExitsJumpList;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint32_t unk60;
+    uint32_t m_inferredType;
     uint32_t unk64;
-    uint64_t unk68;
+    uint64_t m_inferredProto;
 };
 
 struct GlobalHolder
@@ -1265,11 +1265,11 @@ void hkbInternal_hks_CodeGenerator_onExpressionNil()
 
     uint8_t* base = (uint8_t*)target + 0x40;
     target->unk00 = 1;
-    target->unk38 = 0xffffffffffffffffULL;
+    target->m_trueExitsJumpList = 0xffffffffffffffffULL;
     *(uint64_t*)(base + 0x10) = (uint64_t)base;
     *(uint64_t*)(base + 0x18) = (uint64_t)(base - 1);
-    target->unk68 = 0;
-    target->unk60 = 0;
+    target->m_inferredProto = 0;
+    target->m_inferredType = 0;
     target->unk08 = 0;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onExpressionNil
@@ -1285,11 +1285,11 @@ struct Node
     uint32_t unk08;
     uint32_t unk0c;
     uint8_t unk10[0x28];
-    uint64_t unk38;
+    uint64_t m_trueExitsJumpList;
     uint8_t unk40[0x20];
     uint32_t unk60;
     uint32_t unk64;
-    uint64_t unk68;
+    uint64_t m_inferredProto;
 };
 
 struct Global
@@ -1308,11 +1308,11 @@ void hkbInternal_hks_CodeGenerator_onExpressionTrue()
     {
         uint8_t* inner = (uint8_t*)node + 0x40;
         node->unk00 = 2;
-        node->unk38 = 0xffffffffffffffffULL;
+        node->m_trueExitsJumpList = 0xffffffffffffffffULL;
         *(uint64_t*)(inner + 0x10) = (uint64_t)inner;
         *(uint64_t*)(inner + 0x18) = (uint64_t)inner - 1;
         node->unk60 = 1;
-        node->unk68 = 0;
+        node->m_inferredProto = 0;
         node->unk08 = 0;
     }
 }
@@ -1323,7 +1323,7 @@ namespace ns_hkbInternal_hks_CodeGenerator_onExpressionFalse {
 struct Global
 {
     uint8_t unk00[0x3b0];
-    void* unk3b0;
+    void* m_bufferCurrentPlace;
 };
 
 struct Target
@@ -1332,12 +1332,12 @@ struct Target
     uint32_t unk04;
     uint32_t unk08;
     uint8_t unk0c[0x2c];
-    uint64_t unk38;
+    uint64_t m_trueExitsJumpList;
     uint8_t unk40[0x10];
     void* unk50;
     void* unk58;
     uint8_t unk60[0x8];
-    uint64_t unk68;
+    uint64_t m_inferredProto;
 };
 
 extern Global* hkbInternal_hks_CodeGenerator_getExpStack();
@@ -1345,16 +1345,16 @@ extern Global* hkbInternal_hks_CodeGenerator_getExpStack();
 void hkbInternal_hks_CodeGenerator_onExpressionFalse()
 {
     Global* global = hkbInternal_hks_CodeGenerator_getExpStack();
-    Target* target = (Target*)global->unk3b0;
+    Target* target = (Target*)global->m_bufferCurrentPlace;
     if (target != 0)
     {
         uint8_t* base = (uint8_t*)target + 0x40;
         target->unk00 = 3;
-        target->unk38 = 0xffffffffffffffff;
+        target->m_trueExitsJumpList = 0xffffffffffffffff;
         *(void**)(base + 0x10) = base;
         *(void**)(base + 0x18) = base - 1;
         *(uint32_t*)((uint8_t*)target + 0x60) = 1;
-        target->unk68 = 0;
+        target->m_inferredProto = 0;
         target->unk08 = 0;
     }
 }
@@ -1841,7 +1841,7 @@ struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 struct Object3
 {
     uint8_t pad0[0x1f8];
-    void* __restrict m1f8; // +0x1f8
+    void* __restrict m_bufferNextPlace; // +0x1f8
 };
 
 struct Object4
@@ -1894,7 +1894,7 @@ void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, unsigned int 
         result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
         sub = (Object3*)&result4->m1138;
         result5 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
-        result6 = hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((sub->m1f8), result5);
+        result6 = hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((sub->m_bufferNextPlace), result5);
         result7 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4(sub);
         result8 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
         hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result8);
@@ -6275,7 +6275,7 @@ struct Value {
 
 struct Global {
     uint8_t unk00[0xc44];
-    uint32_t unkC44;
+    uint32_t m_firstFreeReg;
 };
 Flags* hkbInternal_hks_CodeGenerator_getTopFunInst(void*, uint32_t);
 uint32_t hkbInternal_hks_SET_INSN_ARGB(uint32_t current, uint32_t index);
@@ -6295,7 +6295,7 @@ void hkbInternal_hks_CodeGenerator_updateReturnCount(void* context, ExpDescripti
         uint32_t result = hkbInternal_hks_SET_INSN_ARGB(value->value, numResults + 1);
         value->value = result;
         Global* global = reinterpret_cast<Global*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(context)));
-        value->value = ((global->unkC44 ^ result) & 0xff) ^ result;
+        value->value = ((global->m_firstFreeReg ^ result) & 0xff) ^ result;
         hkbInternal_hks_CodeGenerator_growStack(context, 1);
     }
 }

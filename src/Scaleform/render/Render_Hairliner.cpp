@@ -1063,11 +1063,11 @@ struct Record
     int unk6c;
     int unk70;
     int unk74;
-    int unk78;
+    int OutVertices_Size;
 };
 int Scaleform_Render_Hairliner_GetMeshVertexCount(const Record* record)
 {
-    return record->unk78;
+    return record->OutVertices_Size;
 }
 
 // @f4 0x142390720  Scaleform/render/render_containers.h:220

@@ -25,13 +25,13 @@ struct Object;
 
 struct Object
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 
 Object* hkStreamWriter_seek(void* apArg1, Object* apArg2)
 {
-    apArg2->m0 = 1;
+    apArg2->m_enum = 1;
     return apArg2;
 }
 

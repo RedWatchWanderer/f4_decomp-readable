@@ -284,8 +284,8 @@ struct hkVisualDebugger
 
 struct Object2
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_data; // +0x0
+    int m_size; // +0x8
     int mc; // +0xc
 };
 
@@ -297,16 +297,16 @@ void hkArrayUtil_reserveMore(void*, Object2*, int);
 void hkVisualDebugger::addDefaultProcess(void* processName)
 {
     Object2* sub = (Object2*)&m78;
-    if (sub->m8 == (sub->mc & 0x3fffffff))
+    if (sub->m_size == (sub->mc & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, sub, 8);
     }
-    if (((uint8_t*)sub->m0 + (__int64)sub->m8 * 8) != 0)
+    if (((uint8_t*)sub->m_data + (__int64)sub->m_size * 8) != 0)
     {
-        hkStringPtr_ctor((uint8_t*)sub->m0 + (__int64)sub->m8 * 8);
+        hkStringPtr_ctor((uint8_t*)sub->m_data + (__int64)sub->m_size * 8);
     }
-    void* value4 = (uint8_t*)sub->m0 + (__int64)sub->m8 * 8;
-    sub->m8 = sub->m8 + 1;
+    void* value4 = (uint8_t*)sub->m_data + (__int64)sub->m_size * 8;
+    sub->m_size = sub->m_size + 1;
     hkStringPtr_operator_assign_char(value4, processName);
 }
 }   // namespace ns_hkVisualDebugger_addDefaultProcess

@@ -6798,7 +6798,7 @@ struct Object3
     uint8_t pad0[0x80];
     unsigned char m80;
     uint8_t pad81[0x7];
-    void* m88;
+    void* ECache_ppTable;
     uint8_t pad90[0x698];
     unsigned char m728;
 };
@@ -6845,7 +6845,7 @@ void BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_dtor(Object* apArg1)
         cur3 = cur3 - 1;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_Data(&sub2->m80);
-    BSResource_DAP_Deallocate(sub2->m88);
+    BSResource_DAP_Deallocate(sub2->ECache_ppTable);
     BSResource_IEntryDB_dtor(apArg1);
 }
 }   // namespace ns_BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_dtor
@@ -14074,12 +14074,12 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::M
 namespace ns_BSTAtomicValue_unsigned_int_Get {
 // Stand-in for the object this getter reads; only its first field is known.
 struct Unk14036A9B0 {
-    int unk00;
+    int Value;
 };
 
 // Returns the first field of the object.
 int BSTAtomicValue_unsigned_int_Get(Unk14036A9B0* obj) {
-    return obj->unk00;
+    return obj->Value;
 }
 }   // namespace ns_BSTAtomicValue_unsigned_int_Get
 

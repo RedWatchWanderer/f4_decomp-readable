@@ -1578,7 +1578,7 @@ struct bhkCharRigidBodyController
 struct Object2
 {
     uint8_t pad0[0x48];
-    void* m48;
+    void* m_shape;
 };
 
 struct Object3
@@ -1607,7 +1607,7 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
     if (tmp != 0x7fffffff)
     {
         Object2* result2 = apArg1->GetBodyImpl();
-        if (result2->m48 != apShape)
+        if (result2->m_shape != apShape)
         {
             apArg1->GetBodyIdImpl(&tmp);
             Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;

@@ -168,7 +168,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    unsigned short m8;
+    unsigned short m_memSizeAndRefCount;
     void hkReferenceCountError(void* apArg2);
 };
 
@@ -187,7 +187,7 @@ void Object::hkReferenceCountError(void* why)
     Object& self = *this;
     unsigned char ostr[32];
     hkErrStream_ctor(ostr, assertBuf, 0x200);
-    int32_t value2 = QLoad(self.m8);
+    int32_t value2 = QLoad(self.m_memSizeAndRefCount);
     void* result2 = hkOstream_operator_shl_char_2(ostr, "Reference count error on object ");
 
     void* result3 = hkOstream_operator_shl(result2, this);

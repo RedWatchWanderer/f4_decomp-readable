@@ -8810,11 +8810,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
         return object;
     }
@@ -8905,11 +8905,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
         return object;
     }
@@ -8938,11 +8938,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
         return object;
     }
@@ -8971,11 +8971,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
         return object;
     }
@@ -9068,11 +9068,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
         return object;
     }
@@ -9101,11 +9101,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
         return object;
     }
@@ -9214,11 +9214,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
         return object;
     }
@@ -9247,11 +9247,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
         return object;
     }
@@ -9280,11 +9280,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
         return object;
     }
@@ -9313,11 +9313,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
         return object;
     }
@@ -9346,11 +9346,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
         return object;
     }
@@ -9379,11 +9379,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
         return object;
     }
@@ -9413,11 +9413,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
         return object;
     }
@@ -9447,11 +9447,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
         return object;
     }
@@ -9481,11 +9481,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
         return object;
     }
@@ -9515,11 +9515,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
         return object;
     }
@@ -9549,11 +9549,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
         return object;
     }
@@ -9583,11 +9583,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
         return object;
     }
@@ -9617,11 +9617,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
         return object;
     }
@@ -9651,11 +9651,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
         return object;
     }
@@ -9685,11 +9685,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
         return object;
     }
@@ -9719,11 +9719,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
         return object;
     }
@@ -9753,11 +9753,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
         return object;
     }
@@ -9787,11 +9787,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
         return object;
     }
@@ -9821,11 +9821,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
         return object;
     }
@@ -9855,11 +9855,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
         return object;
     }
@@ -9889,11 +9889,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
         return object;
     }
@@ -9923,11 +9923,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
         return object;
     }
@@ -9957,11 +9957,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
         return object;
     }
@@ -9991,11 +9991,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
         return object;
     }
@@ -10025,11 +10025,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
         return object;
     }
@@ -10059,11 +10059,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
         return object;
     }
@@ -10093,11 +10093,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
         return object;
     }
@@ -10127,11 +10127,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
         return object;
     }
@@ -10161,11 +10161,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
         return object;
     }
@@ -10195,11 +10195,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
         return object;
     }
@@ -10229,11 +10229,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
         return object;
     }
@@ -10263,11 +10263,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
         return object;
     }
@@ -10297,11 +10297,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
         return object;
     }
@@ -10331,11 +10331,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
         return object;
     }
@@ -10365,11 +10365,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
         return object;
     }
@@ -10399,11 +10399,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
         return object;
     }
@@ -10485,11 +10485,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
         return object;
     }
@@ -10578,11 +10578,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
         return object;
     }
@@ -10612,11 +10612,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
         return object;
     }
@@ -10646,11 +10646,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
         return object;
     }
@@ -10680,11 +10680,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
         return object;
     }
@@ -10714,11 +10714,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
         return object;
     }
@@ -10804,11 +10804,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
         return object;
     }
@@ -10838,11 +10838,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
         return object;
     }
@@ -10916,11 +10916,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
         return object;
     }
@@ -10950,11 +10950,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
         return object;
     }
@@ -10984,11 +10984,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
         return object;
     }
@@ -11018,11 +11018,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
         return object;
     }
@@ -11052,11 +11052,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
         return object;
     }
@@ -11086,11 +11086,11 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
-        object->field_38 = source->field_38;
-        object->field_40 = source->field_40;
-        object->field_44 = source->field_44;
-        object->field_48 = source->field_48;
-        object->field_4c = source->field_4c;
+        object->pEffect = source->pEffect;
+        object->fDuration = source->fDuration;
+        object->fMagnitude = source->fMagnitude;
+        object->fCost = source->fCost;
+        object->Range = source->Range;
         object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
         return object;
     }

@@ -12955,7 +12955,7 @@ struct BSExtraData;
 struct Object
 {
     uint8_t pad0[0x12];
-    unsigned char m12; // +0x12
+    unsigned char cEtype; // +0x12
     uint8_t pad13[0x15];
     int m28; // +0x28
 };
@@ -12998,7 +12998,7 @@ void ExtraDataList::RemoveAliasFromExtraInstanceArray(void* apAlias)
             if ((((uint8_t)(BGSSaveLoadGame_iThreadSpecificFlags >> 3) & 1)) == 0)
             {
                 BSReadWriteLock_LockForWrite(ExtraRWLock);
-                BSExtraData* result4 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->m12));
+                BSExtraData* result4 = (BSExtraData*)(BaseExtraList_UnlinkExtra(&m8, result->cEtype));
                 if (result4 != 0)
                 {
                     delete result4;

@@ -11642,14 +11642,14 @@ struct MovieRoot;
 struct MovieRoot
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* pMovieImpl; // +0x10
 };
 
 void Scaleform_GFx_MovieImpl_TransferFocus(void*);
 
 void Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus(MovieRoot* apArg1)
 {
-    Scaleform_GFx_MovieImpl_TransferFocus(apArg1->m10);
+    Scaleform_GFx_MovieImpl_TransferFocus(apArg1->pMovieImpl);
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_NotifyQueueSetFocus
 

@@ -12122,7 +12122,7 @@ struct Dest
 {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t Offset;
     uint32_t unk14;
     void* unk18;
     void* unk20;
@@ -12138,7 +12138,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Construct(Des
         return;
 
     Scaleform_StringDH_CopyConstructHelper(p, source, source->Name_pHeap);
-    p->unk10 = source->Offset;
+    p->Offset = source->Offset;
     p->unk14 = source->NumFrames;
     void** slot = &p->unk18;
     slot[0] = 0;
@@ -13726,14 +13726,14 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* x1; // +0x0
     void* m8; // +0x8
 };
 
 
 Object* Scaleform_GFx_CharacterDef_GetBoundsLocal(void* apArg1, Object* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->x1 = 0;
     apArg2->m8 = 0;
     return apArg2;
 }
@@ -17082,14 +17082,14 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* x1; // +0x0
     void* m8; // +0x8
 };
 
 
 Object* Scaleform_GFx_CharacterDef_GetRectBoundsLocal(void* apArg1, Object* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->x1 = 0;
     apArg2->m8 = 0;
     return apArg2;
 }

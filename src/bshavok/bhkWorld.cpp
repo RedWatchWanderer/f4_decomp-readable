@@ -2047,7 +2047,7 @@ struct Flags
     uint64_t m0;
     uint64_t m8;
     uint64_t m10;
-    volatile uint32_t m18;
+    volatile uint32_t m_iValue;
 };
 
 template<class T> inline T QLoad(const T& v) { return v; }
@@ -2061,7 +2061,7 @@ bool bhkWorld_SetCollisionGroup(NiAVObject* apObject, unsigned int aiGroup, bool
         if (abForce == 0)
         {
             Flags* pFlags = (Flags*)BSXFlags_Find();
-            unsigned int af1 = (pFlags) ? (unsigned int)((QLoad(pFlags->m18)) & 2) : 0;
+            unsigned int af1 = (pFlags) ? (unsigned int)((QLoad(pFlags->m_iValue)) & 2) : 0;
             if ((af1) == 0) goto done;
         }
         {
@@ -2311,7 +2311,7 @@ struct Flags
     uint64_t m0; // +0x0
     uint64_t m8; // +0x8
     uint64_t m10; // +0x10
-    volatile uint32_t m18; // +0x18
+    volatile uint32_t m_iValue; // +0x18
 };
 
 template<class T> inline T QLoad(const T& v) { return v; }
@@ -2325,7 +2325,7 @@ bool bhkWorld_IsActive(NiAVObject* apObject, bool abRecurse, bool abForce)
         if (abForce == 0)
         {
             Flags* pFlags = (Flags*)BSXFlags_Find();
-            unsigned int af1 = (pFlags) ? (unsigned int)((QLoad(pFlags->m18)) & 2) : 0;
+            unsigned int af1 = (pFlags) ? (unsigned int)((QLoad(pFlags->m_iValue)) & 2) : 0;
             if ((af1) == 0) goto done;
         }
         {

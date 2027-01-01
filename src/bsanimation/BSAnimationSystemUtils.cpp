@@ -277,13 +277,13 @@ struct Secondary {
 };
 
 struct Object {
-    void* unk00;
+    void* pHead;
     Object* link;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
+    void* pCurr;
+    void* pAvail;
+    void* pCurrAddPos;
+    void* pCurrHeadPos;
+    uint32_t Size;
 };
 
 struct AnimationFileListener {
@@ -306,30 +306,30 @@ AnimationFileListener* AnimationFileListener_ctor(AnimationFileListener* listene
     listener->dispatch = AnimationFileListener_vftable;
 
     Object* first = &listener->entries[0];
-    first->unk00 = nullptr;
-    first->unk10 = nullptr;
-    first->unk18 = nullptr;
-    first->unk20 = nullptr;
-    first->unk28 = nullptr;
-    first->unk30 = zero;
+    first->pHead = nullptr;
+    first->pCurr = nullptr;
+    first->pAvail = nullptr;
+    first->pCurrAddPos = nullptr;
+    first->pCurrHeadPos = nullptr;
+    first->Size = zero;
     first->link = first;
 
     Object* second = &listener->entries[1];
-    second->unk00 = nullptr;
-    second->unk10 = nullptr;
-    second->unk18 = nullptr;
-    second->unk20 = nullptr;
-    second->unk28 = nullptr;
-    second->unk30 = zero;
+    second->pHead = nullptr;
+    second->pCurr = nullptr;
+    second->pAvail = nullptr;
+    second->pCurrAddPos = nullptr;
+    second->pCurrHeadPos = nullptr;
+    second->Size = zero;
     second->link = second;
 
     Object* third = &listener->entries[2];
-    third->unk00 = nullptr;
-    third->unk10 = nullptr;
-    third->unk18 = nullptr;
-    third->unk20 = nullptr;
-    third->unk28 = nullptr;
-    third->unk30 = zero;
+    third->pHead = nullptr;
+    third->pCurr = nullptr;
+    third->pAvail = nullptr;
+    third->pCurrAddPos = nullptr;
+    third->pCurrHeadPos = nullptr;
+    third->Size = zero;
     third->link = third;
 
     BSResource_RegisterArchive2RegisteredEvent(listener);

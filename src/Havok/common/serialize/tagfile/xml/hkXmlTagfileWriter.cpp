@@ -345,7 +345,7 @@ struct hkDataClass
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* m_impl; // +0x0
 };
 
 void hkArrayUtil_reserveMore(void*, hkArrayBase_hkDataClass*, int);
@@ -359,7 +359,7 @@ void hkArrayBase_hkDataClass_pushBack(hkArrayBase_hkDataClass* apArg1, void* all
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 8);
-        sub->m0 = t->m_impl;
+        sub->m_impl = t->m_impl;
     }
     ++apArg1->m_size;
 }

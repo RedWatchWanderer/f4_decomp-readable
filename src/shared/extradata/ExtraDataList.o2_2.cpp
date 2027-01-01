@@ -6157,7 +6157,7 @@ void ExtraPortalRefData::Clear()
 namespace ns_ExtraPreVisRefs_Clear {
 struct Entry {
     void* unk00;
-    void* unk08;
+    void* pNext;
 };
 
 struct ExtraPreVisRefs {
@@ -6186,9 +6186,9 @@ void ExtraPreVisRefs::Clear()
             void* zero = nullptr;
             do {
                 --n;
-                if (entry->unk08 != zero) {
+                if (entry->pNext != zero) {
                     BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(entry, entry);
-                    entry->unk08 = zero;
+                    entry->pNext = zero;
                 }
                 ++entry;
             } while (n);

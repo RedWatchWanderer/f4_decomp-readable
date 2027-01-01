@@ -5100,7 +5100,7 @@ struct Object
 {
     uint64_t unknown000;
     uint64_t unknown008;
-    uint64_t unknown010;
+    uint64_t pForm;
     uint64_t unknown018;
     uint64_t unknown020;
 };
@@ -5135,7 +5135,7 @@ Object* BGSLoadFormData::CreateDataCopy()
     {
         object->unknown000 = this->unknown000;
         object->unknown008 = this->unknown008;
-        object->unknown010 = this->pForm;
+        object->pForm = this->pForm;
         object->unknown018 = this->unknown018;
         object->unknown020 = this->unknown020;
         return object;

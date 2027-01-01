@@ -5371,7 +5371,7 @@ struct Object
     uint8_t unknown000[0x8];
     uint32_t unknown008;
     uint32_t unknown00c;
-    Result* unknown010;
+    Result* pRoot;
     void* unknown018;
 };
 
@@ -5383,12 +5383,12 @@ Object* BSTBTree_ctor_hknpBodyId_uint(Object* object)
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
     object->unknown008 = 0;
-    object->unknown010 = nullptr;
+    object->pRoot = nullptr;
     object->unknown018 = nullptr;
     Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
     result->unknown068 = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->pRoot = result;
     return object;
 }
 }   // namespace ns_BSTBTree_ctor_hknpBodyId_uint
@@ -5445,7 +5445,7 @@ struct Object
     uint8_t unknown000[0x8];
     uint32_t unknown008;
     uint32_t unknown00c;
-    Result* unknown010;
+    Result* pRoot;
     void* unknown018;
 };
 
@@ -5457,12 +5457,12 @@ Object* BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjec
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
     object->unknown008 = 0;
-    object->unknown010 = nullptr;
+    object->pRoot = nullptr;
     object->unknown018 = nullptr;
     Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
     result->unknown068 = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->pRoot = result;
     return object;
 }
 }   // namespace ns_BSTHashMapBase_ctor_hknpBodyId_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint
@@ -5482,7 +5482,7 @@ struct Object
     uint8_t unknown000[0x8];
     uint32_t unknown008;
     uint32_t unknown00c;
-    Result* unknown010;
+    Result* Map_pRoot;
     void* unknown018;
 };
 
@@ -5494,12 +5494,12 @@ Object* BSTScrapSet_hknpBodyId_ctor(Object* object)
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
     object->unknown008 = 0;
-    object->unknown010 = nullptr;
+    object->Map_pRoot = nullptr;
     object->unknown018 = nullptr;
     Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
     result->unknown068 = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->Map_pRoot = result;
     return object;
 }
 }   // namespace ns_BSTScrapSet_hknpBodyId_ctor_uint

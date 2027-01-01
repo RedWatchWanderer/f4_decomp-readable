@@ -6730,9 +6730,9 @@ void hkArray<NodeContextT, hkContainerHeapAllocator>::pushBack(const NodeContext
 // @f4 0x141600d20  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_SubTree {
 struct Object {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_node;
+    uint64_t m_layer;
+    uint64_t m_numVertices;
 };
 
 struct hkArray {
@@ -6753,9 +6753,9 @@ void hkArray_pushBack_SubTree(hkArray* array, const Object* e)
     Object* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
-        slot->unk00 = e->unk00;
-        slot->unk08 = e->unk08;
-        slot->unk10 = e->unk10;
+        slot->m_node = e->m_node;
+        slot->m_layer = e->m_layer;
+        slot->m_numVertices = e->m_numVertices;
     }
     ++array->m_size;
 }

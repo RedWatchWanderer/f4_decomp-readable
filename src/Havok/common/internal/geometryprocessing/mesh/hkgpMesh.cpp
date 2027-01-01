@@ -17187,7 +17187,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x10];
-    Object2* m10; // +0x10
+    Object2* m_vertices; // +0x10
     Object4* m18; // +0x18
     Object3* m20; // +0x20
 };
@@ -17214,7 +17214,7 @@ void hkGeometryProcessing_computeMedian(void*, void*, void*, void*);
 
 void* hkgpMesh_getCentroid(void* apArg1, Object* triangle)
 {
-    hkGeometryProcessing_computeMedian(apArg1, &triangle->m10->m20, &triangle->m18->m20, &triangle->m20->m20);
+    hkGeometryProcessing_computeMedian(apArg1, &triangle->m_vertices->m20, &triangle->m18->m20, &triangle->m20->m20);
     return apArg1;
 }
 }   // namespace ns_hkgpMesh_getCentroid

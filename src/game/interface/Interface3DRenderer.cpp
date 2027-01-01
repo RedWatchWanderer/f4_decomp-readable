@@ -3137,7 +3137,7 @@ struct Object3
 {
     void* m0;
     uint8_t pad8[0x8];
-    int m10;
+    int iSize;
 };
 
 struct Object4
@@ -3175,9 +3175,9 @@ void Renderer::DisableDisplays()
     {
         unsigned __int64 value11 = (unsigned __int64)this;
         Object4* value12 = (Object4*)sub2->m0;
-        if (sub2->m10 != 0)
+        if (sub2->iSize != 0)
         {
-            int value6 = sub2->m10;
+            int value6 = sub2->iSize;
             void* value7 = sub2->m0;
             Object4* cur2 = (Object4*)value7;
             unsigned __int64 cur3 = (unsigned int)value6;
@@ -3199,7 +3199,7 @@ void Renderer::DisableDisplays()
             value12 = cur2;
         }
         BSTArrayHeapAllocator_Deallocate(sub2);
-        sub2->m10 = 0;
+        sub2->iSize = 0;
         value13 = value11;
         value14 = value12;
     }

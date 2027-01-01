@@ -3725,7 +3725,7 @@ struct BGSProcedureTreeRandomExecState
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
 };
 
 void* BGSProcedureTreeOneChildExecState_SaveGame(void*, void*);
@@ -3770,11 +3770,11 @@ void BGSProcedureTreeRandomExecState_SaveGame(BGSProcedureTreeRandomExecState* a
         {
             Object3* sub = (Object3*)&apThis->m18;
             value17 = apSaveGameBuffer->iBufferPosition + 4;
-            value18 = (*(int*)((uint8_t*)sub->m0 + cur2));
+            value18 = (*(int*)((uint8_t*)sub->pBuffer + cur2));
             if (((unsigned int)(apSaveGameBuffer->iBufferPosition + 4)) > apSaveGameBuffer->iBufferSize)
             {
                 int value14 = apSaveGameBuffer->iBufferPosition + 4;
-                int value15 = (*(int*)((uint8_t*)sub->m0 + cur2));
+                int value15 = (*(int*)((uint8_t*)sub->pBuffer + cur2));
                 BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, apSaveGameBuffer->iBufferPosition + 4);
                 value17 = value14;
                 value18 = value15;

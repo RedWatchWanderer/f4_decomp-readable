@@ -3662,7 +3662,7 @@ struct NiControllerManager
 struct Node
 {
     uint8_t unknown000[0x08];
-    Node* unknown008;
+    Node* m_pkBaseRTTI;
 };
 
 extern Node NiAVObject_ms_RTTI;
@@ -3679,7 +3679,7 @@ bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
     {
         if (node == &NiAVObject_ms_RTTI)
             return true;
-        node = node->unknown008;
+        node = node->m_pkBaseRTTI;
     } while (node != nullptr);
     return false;
 }

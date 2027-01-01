@@ -2296,7 +2296,7 @@ struct Object4
     void* m30; // +0x30
     void* m38; // +0x38
     uint8_t pad40[0x28];
-    int m68; // +0x68
+    int uiUsedEntries; // +0x68
 };
 
 struct BSTBTreePolicy_PreviousValueInvokedDetect
@@ -2345,7 +2345,7 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
             arpNode->mc += 6;
             value5 = (Object4*)result2;
         }
-        value5->m68 = 1;
+        value5->uiUsedEntries = 1;
         value5->m30 = pnode;
         value5->m0 = accum.Entry;
         value5->m38 = accum.pNode;

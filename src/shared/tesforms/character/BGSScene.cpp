@@ -10580,7 +10580,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -10598,7 +10598,7 @@ void BSTHashMapBase_Remove_BGSScene_float(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_float(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_float(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSScene_float
 
@@ -10610,7 +10610,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -10628,7 +10628,7 @@ void BSTHashMapBase_Remove_BGSScene_BGSKeywordForm(UnkOwner* owner, uint64_t* aK
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_BGSKeywordForm(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_BGSKeywordForm(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSScene_BGSKeywordForm
 
@@ -10640,7 +10640,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -10658,7 +10658,7 @@ void BSTHashMapBase_Remove_BGSScene_SCENE_QUESTSTAGEDATA(UnkOwner* owner, uint64
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_SCENE_QUESTSTAGEDATA(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSScene_SCENE_QUESTSTAGEDATA(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSScene_SCENE_QUESTSTAGEDATA
 

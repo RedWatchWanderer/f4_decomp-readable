@@ -90,9 +90,9 @@ struct Object2;
 
 struct ShapeDataInterface
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    unsigned int m8; // +0x8
+    int x1; // +0x0
+    int y1; // +0x4
+    unsigned int x2; // +0x8
     unsigned int mc; // +0xc
 };
 
@@ -113,9 +113,9 @@ void Scaleform_Render_ExpandBoundsToStrokesSimplified(void*, void*, void*);
 
 void* Scaleform_Render_ComputeBoundsFillAndStrokesSimplified(ShapeDataInterface* apArg1, Object2* shape, void* trans)
 {
-    apArg1->m0 = 0x7149f2ca;
-    apArg1->m4 = 0x7149f2ca;
-    apArg1->m8 = 0xf149f2ca;
+    apArg1->x1 = 0x7149f2ca;
+    apArg1->y1 = 0x7149f2ca;
+    apArg1->x2 = 0xf149f2ca;
     apArg1->mc = 0xf149f2ca;
     Scaleform_Render_ExpandBoundsToFill_Scaleform_Render_Matrix2x4_float(shape, trans, apArg1);
     if (shape->GetStrokeStyleCount() != 0)
@@ -2999,14 +2999,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* x2; // +0x8
 };
 
 
 Object* Scaleform_Render_MeshProvider_GetBounds(void* apArg1, Object* apArg2)
 {
     apArg2->m0 = 0;
-    apArg2->m8 = 0;
+    apArg2->x2 = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_MeshProvider_GetBounds
@@ -3018,14 +3018,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* x2; // +0x8
 };
 
 
 Object* Scaleform_Render_MeshProvider_GetCorrectBounds(void* apArg1, Object* apArg2)
 {
     apArg2->m0 = 0;
-    apArg2->m8 = 0;
+    apArg2->x2 = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_MeshProvider_GetCorrectBounds
@@ -7440,14 +7440,14 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Tr; // +0x8
 };
 
 void Scaleform_Render_Scale9GridInfo_Transform(void*);
 
 void Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo(Object* apArg1)
 {
-    Scaleform_Render_Scale9GridInfo_Transform(apArg1->m8);
+    Scaleform_Render_Scale9GridInfo_Transform(apArg1->Tr);
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Scale9GridInfo
 

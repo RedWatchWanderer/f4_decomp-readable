@@ -99,7 +99,7 @@ struct Object
     uint8_t unknown000[0x8];
     uint32_t unknown008;
     uint32_t unknown00c;
-    Result* unknown010;
+    Result* Map_pRoot;
     void* unknown018;
 };
 
@@ -111,12 +111,12 @@ Object* BSTScrapSet_ctor_uint(Object* object)
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
     object->unknown008 = 0;
-    object->unknown010 = nullptr;
+    object->Map_pRoot = nullptr;
     object->unknown018 = nullptr;
     Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
     result->unknown068 = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->Map_pRoot = result;
     return object;
 }
 }   // namespace ns_BSTScrapSet_ctor_uint

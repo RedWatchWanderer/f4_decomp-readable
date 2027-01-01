@@ -18792,14 +18792,14 @@ struct DisplayObject;
 
 struct DisplayObject
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(void*, DisplayObject*);
 
 void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(apArg1, apArg2);
     return apArg2;
 }

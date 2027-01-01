@@ -97,7 +97,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x8];
-    Object4* m8;
+    Object4* Value;
     void* m10;
 };
 
@@ -146,7 +146,7 @@ void BSScript_Internal_LinkedType_dtor(LinkedType* apArg1)
                 count--;
                 if (cur->m10 != zero)
                 {
-                    Object4* value6 = cur->m8;
+                    Object4* value6 = cur->Value;
                     if (value6 != 0)
                     {
                         BSTScatterTableBase_dtor_BSTSmartPointer_IFunction(&((Object4*)((uint8_t*)value6 - 0x8))->m10);

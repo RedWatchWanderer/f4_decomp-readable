@@ -363,7 +363,7 @@ struct Item
 {
     uint8_t unknown000[0x8];
     void* unknown008;
-    uint64_t unknown010;
+    uint64_t pNext;
 };
 
 struct bhkCharProxyManager
@@ -394,10 +394,10 @@ void bhkCharProxyManager::UnregisterAllCharProxyControllers()
         uint32_t remaining = mProxyControllerIndex_uiSize;
         while (remaining--)
         {
-            if (items->unknown010 != 0)
+            if (items->pNext != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_bhkCharProxyController(items, &items->unknown008);
-                items->unknown010 = 0;
+                items->pNext = 0;
             }
             ++items;
         }

@@ -1281,7 +1281,7 @@ struct Object4
 {
     void* m0;
     uint8_t pad8[0x8];
-    unsigned int m10;
+    unsigned int iSize;
 };
 
 struct Object5
@@ -1322,7 +1322,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
     else
     {
         unsigned int cur3 = 0;
-        if (arSubA->m10 > cur3)
+        if (arSubA->iSize > cur3)
         {
             do
             {
@@ -1336,7 +1336,7 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
                     }
                 }
                 cur3 = cur3 + 1;
-            } while (((unsigned int)(cur3)) < arSubA->m10);
+            } while (((unsigned int)(cur3)) < arSubA->iSize);
         }
     }
 }
@@ -2544,7 +2544,7 @@ extern void BSTArrayBase_ctor(uint64_t);
 extern void BSTArrayHeapAllocator_ctor(void);
 
 struct SwapDataFields {
-  uint64_t field18;
+  uint64_t m_pntr;
   uint64_t field20;
   uint64_t field28;
 };
@@ -2555,7 +2555,7 @@ int64_t BShkbAnimationGraphSwapData_ctor(int64_t self,uint64_t arInstanceDataLoc
   BSTArrayBase_ctor((uint64_t)(self + 0x10));
   SwapDataFields* fields = (SwapDataFields*)(self + 0x18);
   uint64_t* tail = (uint64_t*)(self + 0x28);
-  fields->field18 = 0;
+  fields->m_pntr = 0;
   fields->field20 = 0;
   *tail = arInstanceDataLock;
   return self;

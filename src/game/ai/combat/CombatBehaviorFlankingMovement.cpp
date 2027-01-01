@@ -8059,7 +8059,7 @@ struct Object
     uint8_t pad178[0x50];
     int eState;
     uint8_t pad1cc[0x4];
-    void* m1d0;
+    void* pSearch;
     uint8_t pad1d8[0x20];
     void* m1f8;
     unsigned char m200;
@@ -8131,7 +8131,7 @@ void* CombatPathingGoalPolicyLocation_SetupGoal(void*, void*);
 void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyDistract(Object* apArg1)
 {
     CombatNavmeshSearch_ctor(apArg1);
-    apArg1->m1d0 = 0;
+    apArg1->pSearch = 0;
     apArg1->m1f8 = 0;
     CombatPathingSearchPolicyFlank* sub = (CombatPathingSearchPolicyFlank*)&apArg1->m200;
     sub->pSearch = 0;
@@ -8150,8 +8150,8 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
     {
         (&apArg1->eState)[0] = 2;
     }
-    apArg1->m1d0 = apArg1;
-    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->m1d0, (&apArg1->spRequest)[0]);
+    apArg1->pSearch = apArg1;
+    CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->pSearch, (&apArg1->spRequest)[0]);
     CombatPathingSearchPolicyFlank_Setup(sub, apArg1);
     {
       auto t1 = sub->spSearchData;
@@ -8340,7 +8340,7 @@ struct Object
     CombatPathingRequest* spRequest;
     uint8_t unk178[0x50];
     uint32_t eState;
-    uint64_t unk1d0;
+    uint64_t pSearch;
     uint8_t unk1d8[0x20];
     uint64_t unk1f8;
     uint64_t unk200;
@@ -8359,7 +8359,7 @@ Object* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSear
     CombatNavmeshSearch_ctor(object);
 
     uint64_t zero = 0;
-    object->unk1d0 = zero;
+    object->pSearch = zero;
     object->unk1f8 = zero;
     object->unk200 = zero;
 
@@ -8382,7 +8382,7 @@ Object* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSear
     if (!policy->SetupSearch(object))
         object->eState = 2;
 
-    CombatPathingGoalPolicyFindTargetLocation_Setup(&object->unk1d0, object);
+    CombatPathingGoalPolicyFindTargetLocation_Setup(&object->pSearch, object);
     CombatPathingSearchPolicyFlank_Setup(part, object);
     return object;
 }

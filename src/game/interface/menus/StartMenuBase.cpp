@@ -414,7 +414,7 @@ struct InputEvent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QRightStick_local_static_guard;
@@ -436,7 +436,7 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
             atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
         }
         Object2* result4 = apEvent->QUserEvent();
-        if (result4->m0 != UserEvents_QRightStick_RightStickStr)
+        if (result4->pData != UserEvents_QRightStick_RightStickStr)
         {
             return false;
         }

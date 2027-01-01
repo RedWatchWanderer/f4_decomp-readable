@@ -10094,7 +10094,7 @@ struct BSScript_TypeInfo;
 struct Object
 {
     void* m0;
-    void* m8;
+    void* kWrappedVar_uiValue;
 };
 
 struct BSScript_TypeInfo
@@ -10117,13 +10117,13 @@ void* BSScript_ArrayWrapper_Actor_ctor_IVirtualMachine(Object* arVM)
     BSScript_Variable tmp2;
     arVM->m0 = 0;
     (*(int*)&arVM->m0) = 0;
-    arVM->m8 = 0;
+    arVM->kWrappedVar_uiValue = 0;
     BSScript_TypeInfo* __restrict typeInfo = BSScript_ArrayWrapper_Actor_QTypeInfo(&tmp);
     void* old0 = arVM->m0;
     tmp2.VarType = old0;
     arVM->m0 = typeInfo->uData;
-    void* old8 = arVM->m8;
-    (&arVM->m8)[0] = 0;
+    void* old8 = arVM->kWrappedVar_uiValue;
+    (&arVM->kWrappedVar_uiValue)[0] = 0;
     tmp2.uiValue = old8;
     BSScript_Variable_Cleanup(&tmp2);
     return arVM;

@@ -732,7 +732,7 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -784,10 +784,10 @@ void TESQuest_ClearData(TESQuest* apArg1)
         {
             Object2* value9 = apArg1->pTextGlobalA;
             BSTArrayHeapAllocator_Deallocate(apArg1->pTextGlobalA);
-            value9->m10 = 0;
+            value9->iSize = 0;
             value11 = value9;
         }
-        BSTArrayBase_dtor(&value11->m10);
+        BSTArrayBase_dtor(&value11->iSize);
         BSTArrayHeapAllocator_dtor(value11);
         if (MemoryManager_Instance_uiinitFence != 2)
         {

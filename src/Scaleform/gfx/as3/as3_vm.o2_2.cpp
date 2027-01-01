@@ -5478,13 +5478,13 @@ struct Container {
     Element* data;
     uint64_t count;
     uint8_t unk10[8];
-    void* unk18;
+    void* Data_pHeap;
 };
 
 void Scaleform_GFx_AS3_Traits_Add2StoredScopeStack(void* self, void* o)
 {
     Container* container = (Container*)((uint8_t*)self + 0xa8);
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(container, container->unk18, container->count + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(container, container->Data_pHeap, container->count + 1);
     Element* element = container->data + container->count - 1;
     Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_Construct(element, o);
 }
@@ -17389,7 +17389,7 @@ void* HeapLimit::Collect(MemoryHeap* heap)
 namespace ns_Scaleform_ConstructorMov_Scaleform_Render_FillStyleType_Construct {
 struct CopyTarget
 {
-    uint32_t unk00;
+    uint32_t Color;
     uint32_t unk04;
     void* unk08;
 };
@@ -17407,7 +17407,7 @@ void Scaleform_ConstructorMov_Scaleform_Render_FillStyleType_Construct(CopyTarge
 {
     if (p == 0)
         return;
-    p->unk00 = source->Color;
+    p->Color = source->Color;
     if (source->pFill_pObject != 0)
         Scaleform_RefCountImpl_AddRef(source->pFill_pObject);
     p->unk08 = source->pFill_pObject;

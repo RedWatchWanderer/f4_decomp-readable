@@ -2457,7 +2457,7 @@ struct Object3
     uint8_t pad0[0x80];
     unsigned char m80;
     uint8_t pad81[0x7];
-    void* m88;
+    void* ECache_ppTable;
     uint8_t pad90[0x2478];
     unsigned char m2508;
 };
@@ -2504,7 +2504,7 @@ void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(Object* apArg1)
         cur3 = cur3 - 1;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_LipSynchAnim(&sub2->m80);
-    BSResource_DAP_Deallocate(sub2->m88);
+    BSResource_DAP_Deallocate(sub2->ECache_ppTable);
     BSResource_IEntryDB_dtor(apArg1);
 }
 }   // namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor

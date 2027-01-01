@@ -1237,7 +1237,7 @@ struct FuncImpl
 {
 	void* vftable;
 	void* field08;
-	void* field10;
+	void* _Callee__Object_bheaderShown;
 
 	FuncImpl* std_Func_impl_Copy_lambda_bddc1f6b(FuncImpl* dest);
 };
@@ -1256,7 +1256,7 @@ FuncImpl* FuncImpl::std_Func_impl_Copy_lambda_bddc1f6b(FuncImpl* _Where)
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_bddc1f6b;
 	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_bheaderShown = this->_Callee__Object_bheaderShown;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_bddc1f6b
@@ -4428,7 +4428,7 @@ struct FuncImpl
 {
 	void* vftable;
 	void* field08;
-	void* field10;
+	void* _Callee__Object_bheaderShown;
 
 	FuncImpl* std_Func_impl_Move_lambda_bddc1f6b(FuncImpl* dest);
 };
@@ -4447,7 +4447,7 @@ FuncImpl* FuncImpl::std_Func_impl_Move_lambda_bddc1f6b(FuncImpl* _Where)
 
 	_Where->vftable = &std_Func_impl_vftable_lambda_bddc1f6b;
 	_Where->field08 = this->field08;
-	_Where->field10 = this->field10;
+	_Where->_Callee__Object_bheaderShown = this->_Callee__Object_bheaderShown;
 	return _Where;
 }
 }   // namespace ns_std_Func_impl_Move_lambda_bddc1f6b

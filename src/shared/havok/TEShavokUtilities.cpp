@@ -2984,7 +2984,7 @@ struct Node {
 
 struct SubInner {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* m_pkSceneObject;
 };
 
 struct SubInner2 {
@@ -3002,8 +3002,8 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
         if (sub) {
             if (sub->IsbhkNPCollisionObject()) {
                 SubInner* inner = (SubInner*)sub;
-                if (inner->unk10) {
-                    SubInner2* inner2 = (SubInner2*)inner->unk10;
+                if (inner->m_pkSceneObject) {
+                    SubInner2* inner2 = (SubInner2*)inner->m_pkSceneObject;
                     if (!(inner2->flags & 1)) {
                         float* target = *visitor;
                         float value = bhkNPCollisionObject_GetMass(sub);

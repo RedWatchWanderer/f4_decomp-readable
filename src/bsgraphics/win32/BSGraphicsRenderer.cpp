@@ -956,7 +956,7 @@ namespace BSGraphics {
         IUnknown* pDevice;                 // +0x48
         IUnknown* pContext;                // +0x50
         RendererWindow RenderWindowA[32];       // +0x58
-        IUnknown* unkA58;                 // +0xa58
+        IUnknown* pRenderTargetsA;                 // +0xa58
         IUnknown* unkA60;
         IUnknown* unkA68;
         IUnknown* unkA70;
@@ -1035,12 +1035,12 @@ void BSGraphics::Renderer::Shutdown()
         if (Data.unkA80) {
             Data.unkA80->Release();
         }
-        if (Data.unkA58) {
-            Data.unkA58->Release();
+        if (Data.pRenderTargetsA) {
+            Data.pRenderTargetsA->Release();
         }
         Data.unkA68 = 0;
         Data.unkA70 = 0;
-        Data.unkA58 = 0;
+        Data.pRenderTargetsA = 0;
         if (Data.unkA60) {
             Data.unkA60->Release();
             if (Data.unkA78) {

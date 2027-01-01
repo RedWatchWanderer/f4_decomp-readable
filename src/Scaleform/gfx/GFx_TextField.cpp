@@ -11539,14 +11539,14 @@ struct Object3
     int m24; // +0x24
     int m28; // +0x28
     int m2c; // +0x2c
-    float m30; // +0x30
+    float ShadowParams_Offset_y; // +0x30
     int m34; // +0x34
     int m38; // +0x38
     int m3c; // +0x3c
     int m40; // +0x40
     int m44; // +0x44
     int m48; // +0x48
-    unsigned char m4c; // +0x4c
+    unsigned char ShadowAlpha; // +0x4c
 };
 
 unsigned char Scaleform_Render_Text_TextFilter_operator_eq(void*, void*);
@@ -11567,14 +11567,14 @@ bool DocView::SetFilters(TextFilter* f)
     sub->m28 = f->ShadowParams_BlurY;
     float value2 = f->ShadowParams_Offset_y;
     sub->m2c = f->ShadowParams_Offset_x;
-    sub->m30 = value2;
+    sub->ShadowParams_Offset_y = value2;
     sub->m34 = f->ShadowParams_Strength;
     sub->m38 = f->m38;
     sub->m3c = f->m3c;
     sub->m40 = f->ShadowFlags;
     sub->m44 = f->ShadowAngle;
     sub->m48 = f->ShadowDistance;
-    sub->m4c = f->ShadowAlpha;
+    sub->ShadowAlpha = f->ShadowAlpha;
     return true;
 }
 }   // namespace ns_Scaleform_Render_Text_DocView_SetFilters

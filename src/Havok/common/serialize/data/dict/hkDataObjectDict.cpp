@@ -8297,10 +8297,10 @@ struct VariableIntArrayImplementation {
 
 struct Result {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t m_tupleSize;
     uint64_t value;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t m_stride;
 };
 
 Result* VariableIntArrayImplementation_asStridedBasicArray(VariableIntArrayImplementation* source, Result* out, Result* arrOut)
@@ -8309,14 +8309,14 @@ Result* VariableIntArrayImplementation_asStridedBasicArray(VariableIntArrayImple
         arrOut->unk00 = 7;
         arrOut->unk10 = source->m_int32Array_m_size;
         arrOut->value = source->m_int32Array_m_data;
-        arrOut->unk14 = 4;
+        arrOut->m_stride = 4;
     } else {
         arrOut->unk00 = 9;
         arrOut->unk10 = source->m_int64Array_m_size;
         arrOut->value = source->m_int64Array_m_data;
-        arrOut->unk14 = 8;
+        arrOut->m_stride = 8;
     }
-    arrOut->unk04 = 1;
+    arrOut->m_tupleSize = 1;
     out->unk00 = 0;
     return out;
 }

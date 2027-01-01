@@ -9933,7 +9933,7 @@ struct FocusEvent
     void* m40; // +0x40
     void* m48; // +0x48
     void* m50; // +0x50
-    int m58; // +0x58
+    int Phase; // +0x58
     unsigned char m5c; // +0x5c
     uint8_t pad5d[0x3];
     unsigned char m60; // +0x60
@@ -9988,7 +9988,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_ctor(FocusEvent* apArg1)
     apArg1->m50 = 0;
     (&apArg1->m5c)[0] &= -0x40;
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_vftable;
-    apArg1->m58 = 2;
+    apArg1->Phase = 2;
     apArg1->m60 = 0;
     (&apArg1->m64)[0] = 0;
     apArg1->m68 = 0;
@@ -10694,7 +10694,7 @@ struct KeyboardEvent
     int EvtId_KeyCode; // +0x68
     unsigned char EvtId_AsciiCode; // +0x6c
     uint8_t pad6d[0x3];
-    int m70; // +0x70
+    int EvtId_RollOverCnt; // +0x70
     unsigned int KeyLocation; // +0x74
 };
 
@@ -10748,7 +10748,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctor(KeyboardEvent* ap
     apArg1->m60 = 0;
     apArg1->EvtId_KeyCode = 0;
     (&apArg1->EvtId_AsciiCode)[0] = 0;
-    apArg1->m70 = 0xff00;
+    apArg1->EvtId_RollOverCnt = 0xff00;
     (&apArg1->KeyLocation)[0] = 0xffffffff;
     return apArg1;
 }

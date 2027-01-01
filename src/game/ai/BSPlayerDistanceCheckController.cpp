@@ -269,7 +269,7 @@ struct BSPlayerDistanceCheckController
 struct Node
 {
     uint8_t unknown000[0x08];
-    Node* unknown008;
+    Node* m_pkBaseRTTI;
 };
 
 extern Node NiAVObject_ms_RTTI;
@@ -286,7 +286,7 @@ bool BSPlayerDistanceCheckController_TargetIsRequiredType(const BSPlayerDistance
     {
         if (node == &NiAVObject_ms_RTTI)
             return true;
-        node = node->unknown008;
+        node = node->m_pkBaseRTTI;
     } while (node != nullptr);
     return false;
 }

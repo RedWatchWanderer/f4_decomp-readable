@@ -5832,7 +5832,7 @@ struct UnkTable_141276090
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner_141276090
@@ -5850,7 +5850,7 @@ void BSTHashMapBase_Remove_TESBoundObject_uint(UnkOwner_141276090* owner, uint64
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESBoundObject_AlwaysMatchFunctor(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESBoundObject_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESBoundObject_uint
 
@@ -5892,7 +5892,7 @@ struct UnkTable_141276120
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner_141276120
@@ -5910,7 +5910,7 @@ void BSTSetBase_RemoveElement_BGSConstructibleObject(UnkOwner_141276120* owner, 
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSConstructibleObject_BSTSetKeyValuePolicy(table, table->unk20, hash, arElem, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSConstructibleObject_BSTSetKeyValuePolicy(table, table->pTable, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_BGSConstructibleObject
 

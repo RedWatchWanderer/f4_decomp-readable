@@ -2167,7 +2167,7 @@ typedef struct {
     unsigned int unk04;
     void (*callback)(void* context, bool found);
     void* context;
-    void* unk18;
+    void* pNext;
 } Listener;
 
 typedef struct {
@@ -2221,7 +2221,7 @@ void ForEachImpl(Table* table)
         bool done = false;
         do {
             if (slot >= scanEnd) { done = true; break; }
-            if (slot->unk18 != 0) { done = true; break; }
+            if (slot->pNext != 0) { done = true; break; }
             ++slot;
         } while (!done);
     }
@@ -2240,7 +2240,7 @@ void ForEachImpl(Table* table)
 
         do {
             ++slot;
-        } while (slot < scanEnd && slot->unk18 == 0);
+        } while (slot < scanEnd && slot->pNext == 0);
     } while (slot != end);
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_6278f97b
@@ -4119,7 +4119,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -4137,7 +4137,7 @@ void BSTHashMapBase_Remove_NiAVObject_BSTTuple_bool(UnkOwner* owner, uint64_t* a
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTTuple_bool(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_NiAVObject_BSTTuple_bool
 

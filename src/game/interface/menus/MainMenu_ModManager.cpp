@@ -7862,9 +7862,9 @@ struct BSUserContent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -7882,14 +7882,14 @@ void* BSTArrayHeapAllocator_dtor(void*);
 BSUserContent::~BSUserContent()
 {
     Object2* sub = (Object2*)&this->m140;
-    void* value9 = sub->m0;
-    if (sub->m0 != 0)
+    void* value9 = sub->pBuffer;
+    if (sub->pBuffer != 0)
     {
-        void* value7 = sub->m0;
-        if (sub->m10 != 0)
+        void* value7 = sub->pBuffer;
+        if (sub->iSize != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
+            void* value2 = sub->pBuffer;
+            int value3 = sub->iSize;
             void* cur = value2;
             unsigned __int64 cur2 = (unsigned int)value3;
             do
@@ -7901,10 +7901,10 @@ BSUserContent::~BSUserContent()
             value7 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value9 = value7;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     if (this->RequiredDLC_pBuffer != 0)
     {

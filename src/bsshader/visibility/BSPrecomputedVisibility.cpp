@@ -4944,7 +4944,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -4962,7 +4962,7 @@ void BSTSetBase_RemoveElement_NiAVObject(UnkOwner* owner, uint64_t* arElem)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(table, table->unk20, hash, arElem, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_NiAVObject_BSTSetKeyValuePolicy(table, table->pTable, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_NiAVObject
 

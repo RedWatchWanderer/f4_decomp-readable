@@ -4132,7 +4132,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -4150,7 +4150,7 @@ void BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable(UnkOwner* own
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_hkbBehaviorGraph_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_hkbBehaviorGraph_BSTDefaultScatterTable
 
@@ -4162,7 +4162,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -4180,7 +4180,7 @@ void BSTHashMapBase_Remove_UniqueBehaviorServerHelper(UnkOwner* owner, uint64_t*
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_UniqueBehaviorServerHelper(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_UniqueBehaviorServerHelper
 

@@ -58,7 +58,7 @@ struct Object
 {
     uint16_t m0; // +0x0
     char pad2[0x16];
-    void* m18; // +0x18
+    void* m_next; // +0x18
 };
 
 extern void* volatile hkContentPredicate_m_head;
@@ -73,10 +73,10 @@ void hkContentPredicate_mergePredicateList(hkContentPredicate* otherListHead)
         void* next;
         do
         {
-            next = cur->m18;
+            next = cur->m_next;
             if (0 == hkContentPredicate_findPredicate((&cur->m0)[0]))
             {
-                (&cur->m18)[0] = head;
+                (&cur->m_next)[0] = head;
                 head = hkContentPredicate_m_head;
                 hkContentPredicate_m_head = head;
             }

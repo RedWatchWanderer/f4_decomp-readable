@@ -4422,15 +4422,15 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* pCurrentScanline; // +0x8
+    void* pImage; // +0x10
 };
 
 void Scaleform_Render_ImageData_GetPixelInScanline(void*, void*, void*);
 
 void* Scaleform_Render_ImageSwizzler_GetPixelInScanline(void* apArg1, void* apArg2, Object* ctx)
 {
-    Scaleform_Render_ImageData_GetPixelInScanline(ctx->m10, apArg2, ctx->m8);
+    Scaleform_Render_ImageData_GetPixelInScanline(ctx->pImage, apArg2, ctx->pCurrentScanline);
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_ImageSwizzler_GetPixelInScanline

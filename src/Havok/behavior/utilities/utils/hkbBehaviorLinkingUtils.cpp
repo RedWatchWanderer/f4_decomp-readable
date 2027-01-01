@@ -1107,7 +1107,7 @@ extern "C" void reactivateClip(Arg* self, Cls* obj)
 namespace ns_hkbVariableValueSet_addWord_int {
 struct IntArray {
     int32_t* data;
-    uint32_t unk08;
+    uint32_t m_size;
     uint32_t unk0c;
 };
 
@@ -1131,11 +1131,11 @@ uint32_t hkbVariableValueSet::addWord(int32_t value)
     uint32_t previous = m_wordVariableValues_m_size;
     IntArray* array = (IntArray*)&unk10;
 
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
+    if (array->m_size == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    array->data[(int64_t)(int32_t)array->unk08] = value;
-    array->unk08++;
+    array->data[(int64_t)(int32_t)array->m_size] = value;
+    array->m_size++;
     return previous;
 }
 }   // namespace ns_hkbVariableValueSet_addWord_int

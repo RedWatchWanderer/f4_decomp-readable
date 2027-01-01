@@ -2149,7 +2149,7 @@ struct Object
     void* m0; // +0x0
     uint8_t pad8[0x28];
     int m30; // +0x30
-    int m34; // +0x34
+    int DestChannel; // +0x34
 };
 
 struct DICommand_CopyChannel
@@ -2169,7 +2169,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_CopyChannel(Object* p, DICo
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
         p->m0 = Scaleform_Render_DICommand_CopyChannel_vftable;
         p->m30 = source->SourceChannel;
-        p->m34 = source->DestChannel;
+        p->DestChannel = source->DestChannel;
         return p;
     }
     return 0;
@@ -2392,9 +2392,9 @@ struct Object
     void* m0; // +0x0
     uint8_t pad8[0x28];
     int m30; // +0x30
-    int m34; // +0x34
+    int GreenMultiplier; // +0x34
     int m38; // +0x38
-    int m3c; // +0x3c
+    int AlphaMultiplier; // +0x3c
 };
 
 struct DICommand_Merge
@@ -2416,9 +2416,9 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_Merge(Object* p, DICommand_
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
         p->m0 = Scaleform_Render_DICommand_Merge_vftable;
         p->m30 = source->RedMultiplier;
-        p->m34 = source->GreenMultiplier;
+        p->GreenMultiplier = source->GreenMultiplier;
         p->m38 = source->BlueMultiplier;
-        p->m3c = source->AlphaMultiplier;
+        p->AlphaMultiplier = source->AlphaMultiplier;
         return p;
     }
     return 0;
@@ -2435,7 +2435,7 @@ struct Object
     void* m0; // +0x0
     uint8_t pad8[0x28];
     int m30; // +0x30
-    int m34; // +0x34
+    int Y; // +0x34
 };
 
 struct DICommand_Scroll
@@ -2455,7 +2455,7 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_Scroll(Object* p, DICommand
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
         p->m0 = Scaleform_Render_DICommand_Scroll_vftable;
         p->m30 = source->X;
-        p->m34 = source->Y;
+        p->Y = source->Y;
         return p;
     }
     return 0;
@@ -2472,9 +2472,9 @@ struct Object
     void* m0; // +0x0
     uint8_t pad8[0x28];
     int m30; // +0x30
-    int m34; // +0x34
+    int Threshold; // +0x34
     int m38; // +0x38
-    int m3c; // +0x3c
+    int Mask; // +0x3c
     unsigned char m40; // +0x40
 };
 
@@ -2498,9 +2498,9 @@ void* Scaleform_Construct_Scaleform_Render_DICommand_Threshold(Object* p, DIComm
         Scaleform_Render_DICommand_SourceRect_ctor_DICommand_SourceRect(p, source);
         p->m0 = Scaleform_Render_DICommand_Threshold_vftable;
         p->m30 = source->Operation;
-        p->m34 = source->Threshold;
+        p->Threshold = source->Threshold;
         p->m38 = source->ThresholdColor;
-        p->m3c = source->Mask;
+        p->Mask = source->Mask;
         p->m40 = source->CopySource;
         return p;
     }
@@ -11800,7 +11800,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x3];
-    unsigned char m3; // +0x3
+    unsigned char Alpha; // +0x3
 };
 
 void Scaleform_Render_DrawableImage_GetPixel32(void*, void*);
@@ -11808,7 +11808,7 @@ void Scaleform_Render_DrawableImage_GetPixel32(void*, void*);
 void* Scaleform_Render_DrawableImage_GetPixel(void* apArg1, Object* apArg2)
 {
     Scaleform_Render_DrawableImage_GetPixel32(apArg1, apArg2);
-    apArg2->m3 = 0;
+    apArg2->Alpha = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_Render_DrawableImage_GetPixel

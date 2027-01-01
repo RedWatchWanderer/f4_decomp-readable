@@ -9673,8 +9673,8 @@ void VM::RegisterGlobalObject(void* go)
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_CTraits_RegisterImplementedInterface {
 struct PendingEntry
 {
-    void* unk00;
-    uint64_t unk08;
+    void* Data;
+    uint64_t Data_Size;
 };
 
 struct CTraits
@@ -9693,9 +9693,9 @@ void CTraits::RegisterImplementedInterface(void* mn)
 {
     PendingEntry* pending = (PendingEntry*)&ImplementsInterfaces_Data_Data;
 
-    Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname(pending, pending, pending->unk08 + 1);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_Multiname(pending, pending, pending->Data_Size + 1);
 
-    PendingEntry* entry = (PendingEntry*)((uint8_t*)pending->unk00 - 0x30 + (pending->unk08 * 3) * 16);
+    PendingEntry* entry = (PendingEntry*)((uint8_t*)pending->Data - 0x30 + (pending->Data_Size * 3) * 16);
     if (entry != 0)
         Scaleform_GFx_AS3_Multiname_ctor_AS3_All(entry, mn);
 }

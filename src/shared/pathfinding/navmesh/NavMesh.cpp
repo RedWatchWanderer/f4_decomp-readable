@@ -2470,7 +2470,7 @@ namespace ns_BSTHashMapBase_CopyTo_uint_BSTDefaultScatterTable {
 struct Entry {
     uint32_t field00;
     uint32_t field04;
-    void*    field08;
+    void*    pNext;
 };
 
 // The array that the loop clears: size at +4, two range fields after it and
@@ -2502,9 +2502,9 @@ void BSTHashMapBase_CopyTo_uint_BSTDefaultScatterTable(Container* self, Containe
         uint32_t count = arRhs->inner.uiSize;
         while (count != 0) {
             --count;
-            if (entry->field08 != 0) {
+            if (entry->pNext != 0) {
                 BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton(entry, &entry->field04);
-                entry->field08 = 0;
+                entry->pNext = 0;
             }
             ++entry;
         }

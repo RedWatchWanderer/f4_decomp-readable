@@ -99,7 +99,7 @@ hkXmlParser* hkXmlParser_ctor(hkXmlParser* object)
 namespace ns_hkXmlParser_putBack {
 struct PointerArray {
     void** data;
-    uint32_t unk08;
+    uint32_t m_size;
     uint32_t unk0c;
 };
 
@@ -122,11 +122,11 @@ void hkXmlParser_putBack(hkXmlParser* owner, void* node)
 {
     PointerArray* array = (PointerArray*)&owner->unk10;
 
-    if (array->unk08 == (owner->m_pendingNodes_m_capacityAndFlags & 0x3fffffff))
+    if (array->m_size == (owner->m_pendingNodes_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
-    array->data[(int64_t)(int32_t)array->unk08] = node;
-    array->unk08++;
+    array->data[(int64_t)(int32_t)array->m_size] = node;
+    array->m_size++;
 }
 }   // namespace ns_hkXmlParser_putBack
 

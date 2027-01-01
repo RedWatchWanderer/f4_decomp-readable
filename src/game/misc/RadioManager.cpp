@@ -9620,7 +9620,7 @@ struct RepeaterData {
 
 struct StaticObjectCache {
     RepeaterData ObjectCache[16];
-    uint8_t unk300[2];
+    uint8_t ObjectStatus[2];
     uint32_t iOverflowCount;
 };
 
@@ -9636,7 +9636,7 @@ StaticObjectCache* StaticObjectCache_RepeaterData_16_ctor(StaticObjectCache* cac
         ++entry;
     }
     cache->iOverflowCount = 0;
-    memset(cache->unk300, 0, sizeof(cache->unk300));
+    memset(cache->ObjectStatus, 0, sizeof(cache->ObjectStatus));
     return cache;
 }
 }   // namespace ns_StaticObjectCache_RepeaterData_16_ctor

@@ -7376,14 +7376,14 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* Data_Size; // +0x8
 };
 
 void Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd(Object*, int, void*, int);
 
 void Scaleform_Alg_QuickSortSafe_CompareAsNumberInd(Object* arr, unsigned char less, Tag)
 {
-    Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd(arr, 0, arr->m8, less);
+    Scaleform_Alg_QuickSortSlicedSafe_CompareAsNumberInd(arr, 0, arr->Data_Size, less);
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSafe_CompareAsNumberInd
 
@@ -20453,7 +20453,7 @@ struct Object2
     uint8_t pad0[0x58];
     unsigned char m58;
     uint8_t pad59[0x7];
-    unsigned int m60;
+    unsigned int V_ValueA_Data_Size;
 };
 
 struct Scaleform_GFx_AS3_CheckResult
@@ -20473,7 +20473,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_DeleteProperty(Object2* a
     if (check->Result != 0)
     {
         unsigned int index = ind;
-        if (index >= apArg1->m60)
+        if (index >= apArg1->V_ValueA_Data_Size)
         {
             apArg2->Result = 0;
             return apArg2;
@@ -20754,7 +20754,7 @@ struct Object2
     uint8_t pad0[0x58];
     uint8_t m58;
     uint8_t pad59[0x7];
-    uint32_t m60;
+    uint32_t V_ValueA_Data_Size;
 };
 
 struct Scaleform_GFx_AS3_CheckResult
@@ -20773,7 +20773,7 @@ void* Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_DeleteProperty(Object2* apA
     if ((Scaleform_GFx_AS3_GetVectorInd_Multiname(&tmp2, prop_name, &ind))->Result != 0)
     {
         uint32_t index = ind;
-        if (index >= apArg1->m60)
+        if (index >= apArg1->V_ValueA_Data_Size)
         {
             (&apArg2->Result)[0] = 0;
             return apArg2;

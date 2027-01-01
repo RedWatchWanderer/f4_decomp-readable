@@ -2644,7 +2644,7 @@ struct BSSearchParams
 struct Object2
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
@@ -2663,10 +2663,10 @@ void BSSearchParams::ClearCategories()
     {
         Object2* sub = (Object2*)&Categories_pBuffer;
         Object3* value6 = (Object3*)Categories_pBuffer;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
             void* value2 = Categories_pBuffer;
-            int value3 = sub->m10;
+            int value3 = sub->iSize;
             Object3* cur = (Object3*)value2;
             unsigned __int64 cur2 = (unsigned int)value3;
             do
@@ -2682,7 +2682,7 @@ void BSSearchParams::ClearCategories()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value7 = value6;
         value8 = sub;
     }

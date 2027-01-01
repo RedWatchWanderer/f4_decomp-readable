@@ -14521,17 +14521,17 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x4];
-    int m4;
+    int uiSize;
     int m8;
     int mc;
     uint8_t pad10[0x10];
-    void* m20;
+    void* pTable;
 };
 
 struct Object4
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* pNext;
 };
 
 struct StackObj20
@@ -14568,20 +14568,20 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
     }
 
     sub = (Object3*)&arGrid->m8;
-    cur = (Object4*)sub->m20;
+    cur = (Object4*)sub->pTable;
 
     if (cur != 0)
     {
-        count = sub->m4;
+        count = sub->uiSize;
         if (count != 0)
         {
             while (count != 0)
             {
                 --count;
-                if (cur->m10 != 0)
+                if (cur->pNext != 0)
                 {
                     void* result3 = BSTScatterTableKernel_NoOpFunctor_BSTSet(cur, (uint8_t*)cur + 8);
-                    cur->m10 = 0;
+                    cur->pNext = 0;
                 }
                 cur = (Object4*)((uint8_t*)cur + 0x18);
             }
@@ -14589,11 +14589,11 @@ void PowerUtils_PowerGrid_Merge(void* apArg1, PowerGrid* arGrid)
     }
     else
     {
-        sub->m4 = 0;
+        sub->uiSize = 0;
     }
 
-    sub->m8 = sub->m4;
-    sub->mc = sub->m4;
+    sub->m8 = sub->uiSize;
+    sub->mc = sub->uiSize;
 }
 }   // namespace ns_PowerUtils_PowerGrid_Merge
 

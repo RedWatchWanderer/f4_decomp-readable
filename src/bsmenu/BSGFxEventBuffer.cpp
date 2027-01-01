@@ -162,13 +162,13 @@ GamePadAnalogEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetGamePadAnalogEvent(int
 #pragma pack(push, 4)
 struct EventQueueState {
     uint32_t unk00;
-    uint64_t unk04;
-    uint64_t unk0C;
+    uint64_t uiTopKeyEventIndex;
+    uint64_t uiTopMouseEventIndex;
 };
 #pragma pack(pop)
 
 void ProcessEventQueue_Internal(EventQueueState* state)
 {
-    state->unk0C = 0;
-    state->unk04 = 0;
+    state->uiTopMouseEventIndex = 0;
+    state->uiTopKeyEventIndex = 0;
 }

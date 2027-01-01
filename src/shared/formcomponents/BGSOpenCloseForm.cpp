@@ -3178,7 +3178,7 @@ struct BSAutoCloseController
 struct Node
 {
     uint8_t unknown000[0x08];
-    Node* unknown008;
+    Node* m_pkBaseRTTI;
 };
 
 extern Node NiNode_ms_RTTI;
@@ -3195,7 +3195,7 @@ bool BSAutoCloseController::TargetIsRequiredType()
     {
         if (node == &NiNode_ms_RTTI)
             return true;
-        node = node->unknown008;
+        node = node->m_pkBaseRTTI;
     } while (node != nullptr);
     return false;
 }

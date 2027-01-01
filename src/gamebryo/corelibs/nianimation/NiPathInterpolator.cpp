@@ -358,7 +358,7 @@ struct SharedObject_141c214a0
     uint32_t unk0c;
     int32_t unk10;
     uint32_t unk14;
-    void* unk18;
+    void* m_pkKeys;
     int32_t unk20;
 };
 
@@ -434,7 +434,7 @@ void NiPathInterpolator_LinkObject(NiPathInterpolator* object, void* kStream)
     if (valueObject != 0)
     {
         int32_t uiNumPathKeys = valueObject->unk10;
-        void* context = valueObject->unk18;
+        void* context = valueObject->m_pkKeys;
         if (uiNumPathKeys != 0)
         {
             ValueFn_141c214a0 pfnCF = reinterpret_cast<ValueFn_141c214a0*>(&NiAnimationKey_ms_curves_6)[valueObject->unk20];

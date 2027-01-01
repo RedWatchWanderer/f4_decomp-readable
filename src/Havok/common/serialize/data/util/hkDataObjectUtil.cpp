@@ -3463,7 +3463,7 @@ namespace ns_hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack {
 struct Chunk
 {
     uint64_t pointer;
-    uint64_t unknown008;
+    uint64_t numBytes;
 };
 
 struct hkArray_hkPackfileData_Chunk
@@ -3485,7 +3485,7 @@ void hkArray_hkPackfileData_Chunk_hkContainerHeapAllocator_pushBack(hkArray_hkPa
     if (entry != nullptr)
     {
         entry->pointer = e->pointer;
-        entry->unknown008 = e->unknown008;
+        entry->numBytes = e->numBytes;
     }
     array->m_size++;
 }

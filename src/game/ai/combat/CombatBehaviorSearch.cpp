@@ -9681,7 +9681,7 @@ struct Object
     uint8_t pad178[0x50];
     int eState;
     uint8_t pad1cc[0x4u];
-    CombatNavmeshSearch* m1d0;
+    CombatNavmeshSearch* pSearch;
     void* m1d8;
     void* m1e0;
     uint8_t pad1e8[0x28];
@@ -9734,7 +9734,7 @@ void* CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Object2*, void
 void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel(Object* apArg1)
 {
     CombatNavmeshSearch_ctor(apArg1);
-    apArg1->m1d0 = 0;
+    apArg1->pSearch = 0;
     apArg1->m1d8 = 0;
     apArg1->m1e0 = 0;
     Object2* sub = (Object2*)&apArg1->m210;
@@ -9752,9 +9752,9 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_Comba
         apArg1->eState = 2;
     }
     void* value5 = apArg1->m1d8;
-    (&apArg1->m1d0)[0] = (CombatNavmeshSearch *)(apArg1);
+    (&apArg1->pSearch)[0] = (CombatNavmeshSearch *)(apArg1);
     CombatCoverSearch_SetRequest(value5, apArg1->spRequest);
-    CombatNavmeshSearch* value7 = apArg1->m1d0;
+    CombatNavmeshSearch* value7 = apArg1->pSearch;
     (&apArg1->m1e0)[0] = apArg1;
     CombatPathingGoalPolicyLocation_SetupGoal(&apArg1->m1e0, value7->spRequest);
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);

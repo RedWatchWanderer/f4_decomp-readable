@@ -5111,7 +5111,7 @@ struct MountCameraActorView {
     uint8_t unk000[0x128];
     ActorState state;   // 128
     uint8_t unk130[0x1d0];
-    void* unk300;                  // 300 (the mount data)
+    void* pCurrentProcess;                  // 300 (the mount data)
 };
 
 int32_t Actor_GetProcessLevel(Actor* actor);                       // a count for the actor
@@ -5125,7 +5125,7 @@ bool ExecuteHandler(StopMountCameraHandler* handler, Actor& arActor, const BSFix
 {
     MountCameraActorView* view = reinterpret_cast<MountCameraActorView*>(&arActor);
     if (view->state.DoGetSitSleepState() == 4) {
-        void* mount = view->unk300;
+        void* mount = view->pCurrentProcess;
         if (mount && Actor_GetProcessLevel(&arActor) <= 1) {
             AIProcess_SetSitSleepState(mount, &arActor, SIT_SLEEP_NORMAL);
         } else {

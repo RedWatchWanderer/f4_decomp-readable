@@ -557,7 +557,7 @@ struct Object2
 {
     uint8_t pad0[0x8];
     NiRefObject* m8;
-    void* m10;
+    void* pNext;
 };
 
 struct BSTScatterTableBase
@@ -589,11 +589,11 @@ void BSTScatterTableBase_dtor_BSFaceGenModelMap(BSTScatterTableBase* apArg1)
             do
             {
                 --count;
-                if (pTable->m10 != zero)
+                if (pTable->pNext != zero)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFaceGenModelMap(pTable, (uint8_t*)pTable + 8);
                     NiRefObject* value = pTable->m8;
-                    pTable->m10 = zero;
+                    pTable->pNext = zero;
                     if (value != nullptr)
                     {
                         long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);

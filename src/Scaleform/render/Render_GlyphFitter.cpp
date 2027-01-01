@@ -51,8 +51,8 @@ struct Object2
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
-    void* m18; // +0x18
-    void* m20; // +0x20
+    void* pLastPage; // +0x18
+    void* MaxPages; // +0x20
 };
 
 extern unsigned char Scaleform_Render_GlyphFitter_vftable[];
@@ -65,8 +65,8 @@ GlyphFitter* Scaleform_Render_GlyphFitter_ctor(GlyphFitter* apArg1, void* heap, 
     (&apArg1->LHeap_Granularity)[0] = 0x2000;
     Object2* sub = (Object2*)&apArg1->m10;
     sub->m10 = 0;
-    sub->m18 = 0;
-    sub->m20 = 0;
+    sub->pLastPage = 0;
+    sub->MaxPages = 0;
     apArg1->Contours_pHeap = sub;
     apArg1->Contours_Size = 0;
     apArg1->Contours_NumPages = 0;

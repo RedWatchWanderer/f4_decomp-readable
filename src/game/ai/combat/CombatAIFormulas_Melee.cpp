@@ -424,9 +424,9 @@ struct Result
 {
     uint8_t unk00[0x5c];
     float unk5c;
-    float unk60;
-    float unk64;
-    float unk68;
+    float MeleeData_fBashRecoiledMult;
+    float MeleeData_fBashAttackMult;
+    float MeleeData_fBashPowerAttackMult;
 };
 
 struct Actor
@@ -450,11 +450,11 @@ float CombatAIFormulas::CalcBashChanceMult(Actor* first, Actor* second)
     float fmult = pcombatStyle->unk5c;
 
     if (second->unk134 & 0xc0)
-        fmult *= pcombatStyle->unk60;
+        fmult *= pcombatStyle->MeleeData_fBashRecoiledMult;
     else if (Actor_IsPowerAttacking(second))
-        fmult *= pcombatStyle->unk68;
+        fmult *= pcombatStyle->MeleeData_fBashPowerAttackMult;
     else if (Actor_IsAttacking(second, BGSEquipIndex_INVALID))
-        fmult *= pcombatStyle->unk64;
+        fmult *= pcombatStyle->MeleeData_fBashAttackMult;
     else if (Actor_GetBlocking(second))
         if (CombatUtilities_IsTargetWithinStrikeAngle(second, first, 0, 1.0f, 0, false))
             fmult *= fCombatBashTargetBlockingMult_uValue_str;

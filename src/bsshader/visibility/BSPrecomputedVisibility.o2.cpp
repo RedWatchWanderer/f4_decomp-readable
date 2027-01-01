@@ -488,7 +488,7 @@ struct MultiCellVisibilityData
 struct Object2
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pNext;
 };
 
 struct Object3
@@ -546,10 +546,10 @@ void MultiCellVisibilityData::ClearAllData()
         while (count != 0)
         {
             count = count - 1;
-            if (cur->m8 != 0)
+            if (cur->pNext != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy(cur, cur);
-                (&cur->m8)[0] = 0;
+                (&cur->pNext)[0] = 0;
             }
             cur = (Object2*)((uint8_t*)cur + 0x10);
         }

@@ -7088,7 +7088,7 @@ struct Queue {
     void** data;
     uint64_t size;
     uint64_t capacity;
-    uint64_t unk18;
+    uint64_t Data_pHeap;
 };
 
 struct Vector_String {
@@ -7123,7 +7123,7 @@ void Vector_String::PushBack(ASStringNode* v)
     if (!V_Fixed)
     {
         Queue* queue = &this->queue;
-        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(queue, (void*)queue->unk18, queue->size + 1);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(queue, (void*)queue->Data_pHeap, queue->size + 1);
         uint64_t index = queue->size - 1;
         ASStringNode** slot = reinterpret_cast<ASStringNode**>(queue->data) + index;
         if (slot != 0)
@@ -7648,7 +7648,7 @@ struct Scaleform_GFx_AS3_VectorBase
 struct Object4
 {
     void* m0; // +0x0
-    unsigned __int64 m8; // +0x8
+    unsigned __int64 Data_Size; // +0x8
 };
 
 struct Object5
@@ -7670,12 +7670,12 @@ void Scaleform_GFx_AS3_VectorBase_PushBackValueUnsafe(Scaleform_GFx_AS3_VectorBa
     }
     Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(&apArg1->m18, apArg1->ValueA_Data_pHeap, apArg1->ValueA_Data_Size + 1);
     Object4* sub = (Object4*)&apArg1->m18;
-    if (((uint8_t*)sub->m0 + (sub->m8 - 1) * 8) != 0)
+    if (((uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8) != 0)
     {
-        Object5* value6 = (Object5*)((uint8_t*)sub->m0 + (sub->m8 - 1) * 8);
+        Object5* value6 = (Object5*)((uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8);
         if (value2 != 0)
         {
-            void* value5 = (uint8_t*)sub->m0 + (sub->m8 - 1) * 8;
+            void* value5 = (uint8_t*)sub->m0 + (sub->Data_Size - 1) * 8;
             ++value2->RefCount;
             value6 = (Object5*)value5;
         }

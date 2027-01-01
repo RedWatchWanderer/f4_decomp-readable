@@ -1191,7 +1191,7 @@ struct Object3
     void* m20;
     int m28;
     int m2c;
-    int m30;
+    int MaterialFriction;
 };
 
 struct StackObj20
@@ -1220,7 +1220,7 @@ int BSTArray_Add_AddConstraintImmediateCmd(BSTArray* apArg1, AddConstraintImmedi
             sub->m20 = aValue->pSolverData;
             sub->m28 = aValue->BodyId_m_value;
             sub->m2c = aValue->OtherBodyId_m_value;
-            sub->m30 = aValue->MaterialFriction;
+            sub->MaterialFriction = aValue->MaterialFriction;
         }
     }
     return iindex;

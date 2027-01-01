@@ -963,7 +963,7 @@ struct PoolTable2
     uint32_t unk00;
     uint32_t count;
     uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t uiLastFree;
     uint64_t unk10;
     uint64_t unk18;
     PoolEntry2* entries;
@@ -1006,13 +1006,13 @@ void BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString(void* tablePtr)
         table->count = 0;
         table->unk08 = 0;
         table->entries = nullptr;
-        table->unk0c = 0;
+        table->uiLastFree = 0;
     }
     else
     {
         table->count = 0;
         table->unk08 = 0;
-        table->unk0c = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_TESLevItem_BGSLocalizedString
@@ -1572,7 +1572,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -1590,7 +1590,7 @@ void BSTHashMapBase_Remove_TESLevItem_BGSLocalizedString(UnkOwner* owner, uint64
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_TESLevItem_BGSLocalizedString(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_TESLevItem_BGSLocalizedString(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_TESLevItem_BGSLocalizedString
 

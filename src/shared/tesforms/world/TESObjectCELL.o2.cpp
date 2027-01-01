@@ -2446,7 +2446,7 @@ struct HashEntry
     uint32_t key;
     uint32_t unk04;
     NiRefObject* value;
-    NiRefObject* unk10;
+    NiRefObject* pNext;
 };
 
 struct HashTable
@@ -2476,12 +2476,12 @@ void BSTScatterTableBase_KillTable_NiPointer_BSMultiBoundNode(HashTable* table, 
         while (uisize != 0)
         {
             --uisize;
-            if (pentry->unk10 != 0)
+            if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->key;
                 aFunctor(&key, &pentry->value);
                 NiRefObject* value = pentry->value;
-                pentry->unk10 = 0;
+                pentry->pNext = 0;
                 if (value != 0 && _InterlockedDecrement(&value->m_uiRefCount) == 0)
                     value->DeleteThis();
             }
@@ -3998,7 +3998,7 @@ struct Object
     uint8_t unknown000[0x8];
     uint32_t unknown008;
     uint32_t unknown00c;
-    Result* unknown010;
+    Result* pRoot;
     void* unknown018;
 };
 
@@ -4010,12 +4010,12 @@ Object* BSTBTree_ctor_TESObjectCELL(Object* object)
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
     object->unknown008 = 0;
-    object->unknown010 = nullptr;
+    object->pRoot = nullptr;
     object->unknown018 = nullptr;
     Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
     result->unknown068 = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->pRoot = result;
     return object;
 }
 }   // namespace ns_BSTBTree_ctor_TESObjectCELL
@@ -4805,7 +4805,7 @@ struct Object
     uint8_t unknown000[0x8];
     uint32_t unknown008;
     uint32_t unknown00c;
-    Result* unknown010;
+    Result* Map_pRoot;
     void* unknown018;
 };
 
@@ -4817,12 +4817,12 @@ Object* BSTScrapSet_unsigned_int_ctor_TESObjectCELL(Object* object)
     BSTObjectArenaScrapAllocBase_ctor(object);
     object->unknown00c = 8;
     object->unknown008 = 0;
-    object->unknown010 = nullptr;
+    object->Map_pRoot = nullptr;
     object->unknown018 = nullptr;
     Result* result = BSTObjectArenaScrapAlloc_Allocate(object, 0x80);
     result->unknown068 = 0;
     result->unknown020 = nullptr;
-    object->unknown010 = result;
+    object->Map_pRoot = result;
     return object;
 }
 }   // namespace ns_BSTScrapSet_unsigned_int_ctor_TESObjectCELL

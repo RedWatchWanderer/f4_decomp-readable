@@ -5050,13 +5050,13 @@ struct Top {
     uint8_t unk00[0x128];
     void* unk128;
     uint8_t unk130[2];
-    uint16_t unk132;
+    uint16_t m_kChildren_m_usSize;
 };
 
 extern "C" void* TESObjectCELL_GetLandNode(void* self, uint32_t aiQuad)
 {
     Top* p = static_cast<Top*>(TESObjectCELL_Get3D(self));
-    if (p != nullptr && static_cast<uint16_t>(2) < p->unk132) {
+    if (p != nullptr && static_cast<uint16_t>(2) < p->m_kChildren_m_usSize) {
         Mid* m = static_cast<Mid*>(p->unk128);
         void* pn = m->unk10;
         if (pn != nullptr) {

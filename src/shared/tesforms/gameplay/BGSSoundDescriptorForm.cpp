@@ -777,7 +777,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x1a];
-    unsigned char m1a; // +0x1a
+    unsigned char cFormType; // +0x1a
     uint8_t pad1b[0x5];
     unsigned char m20; // +0x20
 };
@@ -789,7 +789,7 @@ void BSAudioManager_PrecacheDescriptor(void*, void*, float, int, __int64);
 uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 {
     Object* result = TESForm_GetFormByNumericID();
-    if (result != 0 && result->m1a == 0x84)
+    if (result != 0 && result->cFormType == 0x84)
     {
         BSAudioManager_PrecacheDescriptor((BSAudioManager_QInstance()), &result->m20, 0.0f, 0x200, 0);
     }

@@ -246,13 +246,13 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
 };
 
 
 Object* hkbNullPhysicsInterface_getRigidBodyPropertyImpl(void* apArg1, Object* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->m_data = 0;
     return apArg2;
 }
 

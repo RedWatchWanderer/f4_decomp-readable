@@ -11106,7 +11106,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -11124,7 +11124,7 @@ void BSTHashMapBase_Remove_bhkNPCollisionObject(UnkOwner* owner, uint64_t* aKey)
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSNavmeshObstacleData(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSNavmeshObstacleData(table, table->pTable, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_bhkNPCollisionObject
 
@@ -11233,7 +11233,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -11251,7 +11251,7 @@ void BSTSetBase_RemoveElement_bhkNPCollisionObject(UnkOwner* owner, uint64_t* ar
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSTSetKeyValuePolicy(table, table->unk20, hash, arElem, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_bhkNPCollisionObject_BSTSetKeyValuePolicy(table, table->pTable, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_bhkNPCollisionObject
 
@@ -11729,14 +11729,14 @@ namespace ns_hkSignal2_MemberSlot_call_hknpEventHandlerInput_NavMeshObstacleMana
 struct Object
 {
     uint8_t unknown000[0x10];
-    uint64_t unknown010;
+    uint64_t m_object;
     void (*unknown018)(uint64_t);
     int32_t unknown020;
 };
 
 void hkSignal2_MemberSlot_call_hknpEventHandlerInput_NavMeshObstacleManager(Object* object)
 {
-    object->unknown018(object->unknown010 + object->unknown020);
+    object->unknown018(object->m_object + object->unknown020);
 }
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpEventHandlerInput_NavMeshObstacleManager
 

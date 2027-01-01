@@ -271,7 +271,7 @@ void hkbHoldFromBlendingTransitionEffect::updateSync(const hkbContext& context) 
 namespace ns_hkbHoldFromBlendingTransitionEffect_computePartitionInfo {
 struct StackObj20
 {
-    int m0; // +0x0
+    int m_boneMask; // +0x0
     int m4; // +0x4
     int m8; // +0x8
     int mc; // +0xc
@@ -279,8 +279,8 @@ struct StackObj20
     int m14; // +0x14
     int m18; // +0x18
     int m1c; // +0x1c
-    int m20; // +0x20
-    int m24; // +0x24
+    int m_partitionMask; // +0x20
+    int m_numBones; // +0x24
 };
 
 struct hkbHoldFromBlendingTransitionEffect;
@@ -306,7 +306,7 @@ int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlending
 {
     StackObj20 partitionInfo;
     hkbGeneratorPartitionInfo_ctor(&partitionInfo);
-    apArg1->m50 = partitionInfo.m0;
+    apArg1->m50 = partitionInfo.m_boneMask;
     apArg1->m54 = partitionInfo.m4;
     apArg1->m58 = partitionInfo.m8;
     apArg1->m5c = partitionInfo.mc;
@@ -314,9 +314,9 @@ int hkbHoldFromBlendingTransitionEffect_computePartitionInfo(hkbHoldFromBlending
     apArg1->m64 = partitionInfo.m14;
     apArg1->m68 = partitionInfo.m18;
     apArg1->m6c = partitionInfo.m1c;
-    apArg1->m_partitionInfo_m_partitionMask = partitionInfo.m20;
-    apArg1->m74 = partitionInfo.m24;
-    return partitionInfo.m24;
+    apArg1->m_partitionInfo_m_partitionMask = partitionInfo.m_partitionMask;
+    apArg1->m74 = partitionInfo.m_numBones;
+    return partitionInfo.m_numBones;
 }
 }   // namespace ns_hkbHoldFromBlendingTransitionEffect_computePartitionInfo
 

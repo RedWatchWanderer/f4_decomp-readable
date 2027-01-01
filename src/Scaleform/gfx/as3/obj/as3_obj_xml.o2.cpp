@@ -13060,14 +13060,14 @@ struct Value;
 
 struct Value
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_SPtr(void*, Value*);
 
 void* Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_AS3_Obj_All(void* apArg1, Value* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_SPtr(apArg1, apArg2);
     return apArg2;
 }
@@ -13240,14 +13240,14 @@ struct Value;
 
 struct Value
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Instances_fl_XML_AS3child_SPtr(void*, Value*);
 
 void* Scaleform_GFx_AS3_Instances_fl_XML_AS3child_AS3_Obj_All(void* apArg1, Value* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     Scaleform_GFx_AS3_Instances_fl_XML_AS3child_SPtr(apArg1, apArg2);
     return apArg2;
 }
@@ -14331,14 +14331,14 @@ struct ASString;
 
 struct ASString
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_SPtr(void*, ASString*);
 
 void* Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_AS3_Obj_All(void* apArg1, ASString* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_SPtr(apArg1, apArg2);
     return apArg2;
 }
@@ -18628,14 +18628,14 @@ struct Value;
 
 struct Value
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(void*, Value*);
 
 void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_AS3_Obj_All(void* apArg1, Value* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(apArg1, apArg2);
     return apArg2;
 }
@@ -18793,7 +18793,7 @@ struct Owner {
     uint64_t unk48;
     uint64_t unk50;
     void** unk58;
-    uint64_t unk60;
+    uint64_t List_Data_Size;
 };
 
 struct Result {
@@ -18810,7 +18810,7 @@ Result* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3replace_AS3_Obj_All(Owner* own
 {
     result->unk00 = 0;
 
-    if (owner->unk60 != 1) {
+    if (owner->List_Data_Size != 1) {
         void* arg = *(void**)((uint8_t*)owner->unk28 + 0x80);
         uint8_t buffer[0x10];
         void* ret = Scaleform_GFx_AS3_VM_Error_ctor(buffer, Scaleform::GFx::AS3::VM_ErrorID::eXMLOnlyWorksWithOneItemLists, arg);
@@ -18990,14 +18990,14 @@ struct Value;
 
 struct Value
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(void*, Value*);
 
 void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_AS3_Obj_All(void* apArg1, Value* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->pObject = 0;
     Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(apArg1, apArg2);
     return apArg2;
 }

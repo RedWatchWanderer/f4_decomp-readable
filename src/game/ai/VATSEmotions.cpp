@@ -428,7 +428,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x4];
-    int m4; // +0x4
+    int eNewMode; // +0x4
 };
 
 struct Object2
@@ -459,7 +459,7 @@ void* Actor_SetFaceToArchetypeExpression(void*);
 
 int VATSFaceEmotionManager_ProcessEvent(void* apArg1, Object* apArg2)
 {
-    if (apArg2->m4 == 0)
+    if (apArg2->eNewMode == 0)
     {
         Object3* value3 = BSTSingletonSDMBase_pinstanceS_VATS->m98;
         if (BSTSingletonSDMBase_pinstanceS_VATS->m98 != 0)

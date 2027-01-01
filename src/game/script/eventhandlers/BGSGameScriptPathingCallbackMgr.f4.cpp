@@ -668,7 +668,7 @@ struct Entry {
     uint64_t m_00;
     uint64_t m_08;
     IVirtualMachine* m_10;
-    uint64_t m_18;
+    uint64_t pNext;
 };
 
 extern "C" {
@@ -697,10 +697,10 @@ void PathingCallbackMgr::DropAllRunningData() {
         uint32_t n = LatentCalls_uiSize;
         while (n != 0) {
             --n;
-            if (e->m_18) {
+            if (e->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_LatentPathingCallback(e, &e->m_08);
                 IVirtualMachine* r = e->m_10;
-                e->m_18 = 0;
+                e->pNext = 0;
                 if (r && _InterlockedDecrement(&r->refCount) == 0) {
                     r->v0(1);
                 }

@@ -1053,7 +1053,7 @@ struct Object3
     uint8_t pad0[0x40];
     void* m40;
     uint8_t pad48[0x20];
-    uint32_t m68;
+    uint32_t uiUsedEntries;
 };
 
 void BSTBTreePolicy_ClearNode_Setting(BSTBTreePolicy*, void*, void*, int);
@@ -1066,7 +1066,7 @@ void SettingCollectionMap_Setting_Clear(Object* apArg1)
     Object3* root = tree->pRoot;
     if (root != 0)
     {
-        uint32_t count = root->m68;
+        uint32_t count = root->uiUsedEntries;
         if (count != 0)
         {
             void** child = (void**)((uint8_t*)root + 0x40);
@@ -1082,7 +1082,7 @@ void SettingCollectionMap_Setting_Clear(Object* apArg1)
             BSTBTreePolicy_ClearNode_Setting(tree, child, &allocatorUD, 0);
         }
         root->m40 = tree->pAvailNodes;
-        root->m68 = 0;
+        root->uiUsedEntries = 0;
         tree->pAvailNodes = root;
         (&tree->pRoot)[0] = 0;
         tree->uiActiveEntry = 0;

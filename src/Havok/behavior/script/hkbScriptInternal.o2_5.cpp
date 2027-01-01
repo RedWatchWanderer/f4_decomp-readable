@@ -4720,7 +4720,7 @@ void hkbInternal_hks_HashTable_insertInteger(HashTable* state, lua_State* s, int
 namespace ns_hkbInternal_hks_HashTable_getValue {
 struct HksObject {
     union {
-        uint64_t m0;
+        uint64_t t;
         uint32_t m0lo;
     };
     uint64_t v;
@@ -4753,11 +4753,11 @@ HksObject* hkbInternal_hks_HashTable_getValue(HashTable* apThis, HksObject* resu
     }
     Node* node = hkbInternal_hks_HashTable_findKeyPosition(apThis, key);
     if (node != 0) {
-        result->m0 = node->m10;
+        result->t = node->m10;
         result->v = node->m18;
         return result;
     }
-    result->m0 = hkbInternal_hks_NilValue;
+    result->t = hkbInternal_hks_NilValue;
     result->v = hkbInternal_hks_NilValue_v_cClosure;
     return result;
 }
@@ -12338,7 +12338,7 @@ struct World
     uint8_t unk17A0[0x17C0 - 0x17A0];
     uint8_t unk17C0;
     uint8_t unk17C1[0x1D50 - 0x17C1];
-    void* unk1D50;
+    void* m_expListStack_m_bufferCurrentPlace;
 };
 
 void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, unsigned int numExpressions)
@@ -12353,7 +12353,7 @@ void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, unsigned i
     hkbInternal_hks_HksDynamicVector_decrement_ExpDescription((Object*)(hkbInternal_hks_CodeGenerator_getExpStack(self)));
 
     World* world2 = (World*)hkbInternal_hks_CodeGenerator_getTopFun((Target*)self);
-    void* target = world2->unk1D50;
+    void* target = world2->m_expListStack_m_bufferCurrentPlace;
     hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&world2->unk17C0);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(target);
 }
@@ -12706,7 +12706,7 @@ struct CodeGenerator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_type; // +0x8
 };
 
 void* hkbInternal_hks_CodeGenerator_getTopExp(void*);
@@ -12719,7 +12719,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionFirstName(CodeGenerator* apArg1, vo
     if (result != 0)
     {
         result->m0 = name;
-        result->m8 = 0;
+        result->m_type = 0;
     }
     void* result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
     hkbInternal_hks_CodeGenerator_resolveVariable(apArg1, name, result2);
@@ -12773,7 +12773,7 @@ struct CodeGenerator
 struct Object2
 {
     void* m0; // +0x0
-    int m8; // +0x8
+    int m_type; // +0x8
 };
 
 void* hkbInternal_hks_CodeGenerator_getTopExp(void*);
@@ -12786,7 +12786,7 @@ void hkbInternal_hks_CodeGenerator_onFunctionNeedsSelf(CodeGenerator* apArg1, vo
     if (result != 0)
     {
         result->m0 = name;
-        result->m8 = 2;
+        result->m_type = 2;
     }
     void* result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
     hkbInternal_hks_CodeGenerator_generateField(apArg1, name, result2);
@@ -13103,8 +13103,8 @@ struct hkbInternal_hks_CodeGenerator_FunctionGenerationState
 struct Object5
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_data; // +0x10
+    void* m_currentPosition; // +0x18
 };
 
 void* hkbInternal_hks_CodeGenerator_getExpStack(void*);
@@ -13134,8 +13134,8 @@ void CodeGenerator::onLocalFunctionName(void* name)
         result4->m_kind = 6;
         result4->m38 = -1;
         Object5* sub = (Object5*)&result4->m40;
-        sub->m10 = &result4->m40;
-        sub->m18 = ((uint8_t*)sub - 1);
+        sub->m_data = &result4->m40;
+        sub->m_currentPosition = ((uint8_t*)sub - 1);
         result4->m_inferredType = 9;
         result4->m_inferredProto = 0;
         result4->m8 = value6;

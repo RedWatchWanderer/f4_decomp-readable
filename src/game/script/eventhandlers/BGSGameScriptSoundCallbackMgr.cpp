@@ -399,7 +399,7 @@ struct IVirtualMachine
 struct Object4
 {
     uint8_t pad0[0x10];
-    int m10;
+    int iSize;
 };
 
 struct Object5
@@ -437,10 +437,10 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
         Object4* sub2 = (Object4*)&kScripts_pBuffer;
         Object6* value10 = (Object6*)kScripts_pBuffer;
         unsigned __int64 value11 = (unsigned __int64)this;
-        if (sub2->m10 != 0)
+        if (sub2->iSize != 0)
         {
             void* value5 = &kScripts_pBuffer->pVM;
-            int value6 = sub2->m10;
+            int value6 = sub2->iSize;
             Object6* cur2 = (Object6*)value5;
             unsigned __int64 cur3 = (unsigned int)value6;
             do
@@ -460,7 +460,7 @@ void WaitingOnSoundScripts::ResumeAllScripts(void* akRetVal)
             value11 = cur3;
         }
         BSTArrayHeapAllocator_Deallocate(sub2);
-        sub2->m10 = 0;
+        sub2->iSize = 0;
         value12 = value10;
         value13 = sub2;
         value14 = value11;

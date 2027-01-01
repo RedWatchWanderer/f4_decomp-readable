@@ -182,7 +182,7 @@ struct Params
     uint8_t pad14c1[0x83f];
     unsigned char m1d00; // +0x1d00
     uint8_t pad1d01[0x83f];
-    void* m2540; // +0x2540
+    void* ScanlineWithAlphas; // +0x2540
     void* m2548; // +0x2548
     void* m2550; // +0x2550
     unsigned char m2558; // +0x2558
@@ -243,7 +243,7 @@ Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* jin, unsigned int width,
     apArg1->Jin = jin;
     apArg1->Width = width;
     apArg1->Success = 1;
-    apArg1->m2540 = sub2;
+    apArg1->ScanlineWithAlphas = sub2;
     apArg1->m2548 = sub3;
     (&apArg1->m2550)[0] = sub4;
     memset_2(apArg1->ScanlineWithAlpha0_pReadScanline, 0, apArg1->ScanlineWithAlpha0_ReadScanlineSize);

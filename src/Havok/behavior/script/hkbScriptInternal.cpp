@@ -5546,7 +5546,7 @@ struct HksGlobal;
 struct lua_State
 {
     uint8_t pad0[0x10];
-    HksGlobal* m10; // +0x10
+    HksGlobal* m_global; // +0x10
 };
 
 struct HksGlobal
@@ -5559,7 +5559,7 @@ void hkbInternal_hks_GarbageCollector_setWeights(void*);
 
 void hkbInternal_hksi_hks_setgcweights(lua_State* s)
 {
-    hkbInternal_hks_GarbageCollector_setWeights(&s->m10->m58);
+    hkbInternal_hks_GarbageCollector_setWeights(&s->m_global->m58);
 }
 }   // namespace ns_hkbInternal_hksi_hks_setgcweights
 

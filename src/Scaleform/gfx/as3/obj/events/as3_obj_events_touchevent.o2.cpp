@@ -3541,7 +3541,7 @@ struct TouchEvent
     uint8_t pad65[0x3];
     unsigned char m68; // +0x68
     uint8_t pad69[0x7];
-    void* m70; // +0x70
+    void* LocalX; // +0x70
     void* m78; // +0x78
     void* m80; // +0x80
     void* m88; // +0x88
@@ -3620,7 +3620,7 @@ Scaleform_GFx_AS3_SPtr TouchEvent::Clone() const
         value9 = sub;
         value10 = sub2;
     }
-    pObject2->m70 = this->m70;
+    pObject2->LocalX = this->LocalX;
     pObject2->m78 = this->m78;
     pObject2->m90 = this->m90;
     pObject2->m98 = this->m98;

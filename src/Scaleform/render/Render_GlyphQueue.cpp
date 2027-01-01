@@ -1781,8 +1781,8 @@ struct Texture
     void* unk20;
     void* unk28;
     uint32_t unk30;
-    uint16_t unk34;
-    uint16_t unk36;
+    uint16_t mRect_w;
+    uint16_t mRect_h;
 };
 
 struct GlyphQueue
@@ -1816,7 +1816,7 @@ uint32_t GlyphQueue::ComputeUsedArea()
         if (texture != 0)
         {
             if (texture->unk00 != 0)
-                used = (uint32_t)texture->unk36 * texture->unk34;
+                used = (uint32_t)texture->mRect_h * texture->mRect_w;
 
             Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk20, &used);
             Scaleform_Render_GlyphQueue_computeGlyphArea(this, texture->unk28, &used);

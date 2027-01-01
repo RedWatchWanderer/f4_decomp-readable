@@ -2174,7 +2174,7 @@ struct PendingWrite {
     uint64_t m_klass;
     uint64_t m_origPointer;
     uint64_t m_origClass;
-    uint64_t unk20;
+    uint64_t m_sectionIndex;
 };
 
 struct hkArray_hkPackfileWriter_PendingWrite {
@@ -2198,7 +2198,7 @@ void hkArray_hkPackfileWriter_PendingWrite_hkContainerHeapAllocator_pushBack(hkA
         slot->m_klass = e->m_klass;
         slot->m_origPointer = e->m_origPointer;
         slot->m_origClass = e->m_origClass;
-        slot->unk20 = e->unk20;
+        slot->m_sectionIndex = e->m_sectionIndex;
     }
     ++array->m_size;
 }

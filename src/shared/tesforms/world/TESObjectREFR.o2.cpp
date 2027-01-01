@@ -21958,8 +21958,8 @@ struct BGSHavokSaveData
     void* pObj3D; // +0x48
     void* __restrict pCollisionRoot; // +0x50
     void* pSaveLoadBuffer; // +0x58
-    void* m60; // +0x60
-    void* m68; // +0x68
+    void* ActiveBodyCount; // +0x60
+    void* KeyframedBodyCount; // +0x68
     char Flags; // +0x70
 };
 
@@ -21978,8 +21978,8 @@ void* BGSHavokSaveData_ctor(BGSHavokSaveData* apArg1)
     apArg1->pObj3D = 0;
     apArg1->pCollisionRoot = 0;
     apArg1->pSaveLoadBuffer = 0;
-    apArg1->m60 = 0;
-    apArg1->m68 = 0;
+    apArg1->ActiveBodyCount = 0;
+    apArg1->KeyframedBodyCount = 0;
     apArg1->Flags = 0;
     return apArg1;
 }

@@ -631,18 +631,18 @@ struct BSStateVariableFilter_XAPO
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m30; // +0x30
+    void* fLowpassDelayA; // +0x30
     void* m38; // +0x38
     void* m40; // +0x40
     void* m48; // +0x48
-    void* m50; // +0x50
+    void* fBandpassDelayA; // +0x50
     void* m58; // +0x58
     void* m60; // +0x60
     void* m68; // +0x68
     int m70; // +0x70
     float m74; // +0x74
     __int64 m78; // +0x78
-    int m80; // +0x80
+    int eFilterMode; // +0x80
 };
 
 extern unsigned char BSStateVariableFilter_XAPO_vftable[];
@@ -656,12 +656,12 @@ void* BSStateVariableFilter_XAPO_ctor(BSStateVariableFilter_XAPO* apArg1)
     apArg1->m78 = 0x3f800000;
     apArg1->m0 = BSStateVariableFilter_XAPO_vftable;
     apArg1->m70 = 0;
-    apArg1->m80 = 0;
-    apArg1->m30 = 0;
+    apArg1->eFilterMode = 0;
+    apArg1->fLowpassDelayA = 0;
     apArg1->m38 = 0;
     apArg1->m40 = 0;
     apArg1->m48 = 0;
-    apArg1->m50 = 0;
+    apArg1->fBandpassDelayA = 0;
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     (&apArg1->m68)[0] = 0;

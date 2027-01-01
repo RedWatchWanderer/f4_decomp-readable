@@ -1150,13 +1150,13 @@ struct Object;
 
 struct Object
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 
 Object* hkMemoryMeshBody_setPickingData(void* apArg1, Object* apArg2)
 {
-    apArg2->m0 = 1;
+    apArg2->m_enum = 1;
     return apArg2;
 }
 }   // namespace ns_hkMemoryMeshBody_setPickingData
@@ -1167,13 +1167,13 @@ struct Object;
 
 struct Object
 {
-    int m0; // +0x0
+    int m_enum; // +0x0
 };
 
 
 Object* hkMeshBody_setPickingData(void* apArg1, Object* apArg2)
 {
-    apArg2->m0 = 0;
+    apArg2->m_enum = 0;
     return apArg2;
 }
 }   // namespace ns_hkMeshBody_setPickingData

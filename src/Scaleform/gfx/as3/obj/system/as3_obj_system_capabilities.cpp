@@ -3819,7 +3819,7 @@ struct System
 struct Traits
 {
     uint8_t pad0[0x80];
-    VM* m80; // +0x80
+    VM* pVM; // +0x80
 };
 
 struct VM
@@ -3837,8 +3837,8 @@ struct ASRefCountCollector
 
 void*System::gc()
 {
-    void* value = pTraits->m80->m18;
-    pTraits->m80->m18->CollectionScheduledFlags = 0x28;
+    void* value = pTraits->pVM->m18;
+    pTraits->pVM->m18->CollectionScheduledFlags = 0x28;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_gc

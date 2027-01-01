@@ -263,7 +263,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 struct ListEntry {
     ListEntry* next;
-    ListEntry* unk08;
+    ListEntry* m_pkNext;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
@@ -307,9 +307,9 @@ void BGSDebris_ClearData(BGSDebris* owner)
         ListEntry* tail = owner->DataList_m_pkNext;
         if (tail != nullptr)
         {
-            owner->DataList_m_pkNext = tail->unk08;
+            owner->DataList_m_pkNext = tail->m_pkNext;
             owner->DataList_m_item = tail->next;
-            tail->unk08 = nullptr;
+            tail->m_pkNext = nullptr;
             BSSimpleList_BGSDebrisData_RemoveAll(tail, 0, 0);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

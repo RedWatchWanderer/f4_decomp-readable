@@ -12238,7 +12238,7 @@ namespace ns_BSTHashMapBase_Remove_ushort_BSTDefaultScatterTable {
 struct Inner
 {
     char pad00[0x20];
-    void* field20;                  // 0x20
+    void* pTable;                  // 0x20
 };
 
 struct Owner
@@ -12258,7 +12258,7 @@ void Owner::BSTHashMapBase_Remove_ushort_BSTDefaultScatterTable(uint16_t* messag
     uint32_t value;
     bool extra;
     BSCRC32_GenerateCRC_2(&value, *message, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchFunctor(target, target->field20, value, message, &extra);
+    BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchFunctor(target, target->pTable, value, message, &extra);
 }
 }   // namespace ns_BSTHashMapBase_Remove_ushort_BSTDefaultScatterTable
 
@@ -12417,7 +12417,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* pTable; // +0x20
 };
 
 void BSCRC32_GenerateCRC_2(void*, int, int);
@@ -12429,7 +12429,7 @@ void BSTSetBase_RemoveElement_ushort(Object2* apArg1, Object* apArg2)
     char tmp2;
     Object3* sub = (Object3*)&apArg1->m8;
     BSCRC32_GenerateCRC_2(&tmp, apArg2->m0, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSTSetKeyValuePolicy(sub, sub->m20, tmp, apArg2, &tmp2);
+    BSTScatterTableKernel_ConditionalRemoveAt_ushort_BSTSetKeyValuePolicy(sub, sub->pTable, tmp, apArg2, &tmp2);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_ushort
 

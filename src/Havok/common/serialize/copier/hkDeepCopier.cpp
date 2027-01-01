@@ -143,7 +143,7 @@ struct Object3
 {
     void* m0; // +0x0
     void* m8; // +0x8
-    void* m10; // +0x10
+    void* klass; // +0x10
 };
 
 void hkArrayUtil_reserveMore(void*, Object*, int);
@@ -159,7 +159,7 @@ void hkArrayBase_Copy_pushBack(Object* apArg1, void* alloc, Copy* t)
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = t->m0;
         sub->m8 = t->original;
-        sub->m10 = t->klass;
+        sub->klass = t->klass;
     }
     ++apArg1->m_size;
 }
@@ -219,8 +219,8 @@ struct Copy
 struct Object3
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
+    void* original; // +0x8
+    void* klass; // +0x10
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -236,8 +236,8 @@ void hkArray_Copy_hkContainerHeapAllocator_pushBack(Object* apArg1, Copy* e)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
         sub->m0 = e->m0;
-        sub->m8 = e->original;
-        sub->m10 = e->klass;
+        sub->original = e->original;
+        sub->klass = e->klass;
     }
     ++apArg1->m_size;
 }

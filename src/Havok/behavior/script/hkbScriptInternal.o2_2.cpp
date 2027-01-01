@@ -21052,7 +21052,7 @@ struct LocalNode;
 
 struct Node {
     uint8_t unk00[0x7840];
-    Node* unk7840;
+    Node* m_buffer;
     Node* unk7848;
 };
 
@@ -21077,14 +21077,14 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_FunctionGenerationState_4(hkb
 {
     if (root->m_bufferCurrentPlace) {
         Node* container = root->m_firstNode;
-        Node* node = container->unk7840;
+        Node* node = container->m_buffer;
         while (node) {
             hkbInternal_hks_CodeGenerator_FunctionGenerationState_dtor(node);
-            Node* current = container->unk7840;
+            Node* current = container->m_buffer;
             if (node == (Node*)((uint8_t*)current + 0x5a30)) {
                 container = container->unk7848;
                 if (container)
-                    node = container->unk7840;
+                    node = container->m_buffer;
                 else {
                     node = 0;
                     container = 0;

@@ -6751,7 +6751,7 @@ struct Object
     uint8_t pad178[0x50];
     int eState;
     uint8_t pad1cc[0x4];
-    void* m1d0;
+    void* pSearch;
     float m1d8;
     float m1dc;
     float m1e0;
@@ -6802,7 +6802,7 @@ float CombatTunnelPathController_CalculateTunnelCost(void*);
 void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyTunnel(Object* apArg1)
 {
     CombatNavmeshSearch_ctor(apArg1);
-    apArg1->m1d0 = 0;
+    apArg1->pSearch = 0;
     apArg1->m1d8 = NiPoint3_ZERO;
     apArg1->m1dc = NiPoint3_ZERO_y;
     apArg1->m1e0 = NiPoint3_ZERO_z;
@@ -6822,7 +6822,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchP
     if (result2 == 0)
         apArg1->eState = 2;
 
-    apArg1->m1d0 = apArg1;
+    apArg1->pSearch = apArg1;
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
 
     CombatNavmeshSearch* pathBuilder = sub->m0;

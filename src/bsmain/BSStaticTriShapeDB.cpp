@@ -10955,8 +10955,8 @@ namespace ns_BSBTreeFile_PGFSEDL_TryReplaceAt_BSStaticTriShapeDB {
 struct Object {
     uint32_t lo;
     uint32_t hi;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t NameID_uiDir;
+    uint32_t BaseOffset;
     uint64_t unk10;
     uint64_t unk18;
     uint32_t unk20;
@@ -10975,22 +10975,22 @@ bool BSBTreeFile_PGFSEDL_TryReplaceAt_BSStaticTriShapeDB(Object* apNode, Object*
     Object* a = &apNode[auiPos];
     Object* b = arEntry;
 
-    arPrevious->unk08 = a->unk08;
+    arPrevious->NameID_uiDir = a->NameID_uiDir;
     uint64_t key = ((uint64_t)a->hi << 32) | a->lo;
     arPrevious->lo = (uint32_t)key;
     arPrevious->hi = (uint32_t)(key >> 32);
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&arPrevious->unk10, &a->unk10);
-    arPrevious->unk0c = a->unk0c;
+    arPrevious->BaseOffset = a->BaseOffset;
     arPrevious->unk18 = a->unk18;
     arPrevious->unk20 = a->unk20;
     arPrevious->unk24 = a->unk24;
 
-    a->unk08 = b->unk08;
+    a->NameID_uiDir = b->NameID_uiDir;
     uint64_t key2 = ((uint64_t)b->hi << 32) | b->lo;
     a->lo = (uint32_t)key2;
     a->hi = (uint32_t)(key2 >> 32);
     BSTSmartPointer_operator_assign_BSResource_TESDataHandler(&a->unk10, &b->unk10);
-    a->unk0c = b->unk0c;
+    a->BaseOffset = b->BaseOffset;
     a->unk18 = b->unk18;
     a->unk20 = b->unk20;
     a->unk24 = b->unk24;

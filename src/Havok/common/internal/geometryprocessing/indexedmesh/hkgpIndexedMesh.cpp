@@ -4109,8 +4109,8 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 namespace ns_hkArray_pushBack_hkgpIndexedMeshDefinitions_Edge {
 struct Edge
 {
-    uint64_t unknown000;
-    uint64_t unknown008;
+    uint64_t m_triangle;
+    uint64_t m_index;
 };
 
 struct hkArray_hkgpIndexedMeshDefinitions_Edge
@@ -4131,8 +4131,8 @@ void hkArray_pushBack_hkgpIndexedMeshDefinitions_Edge(hkArray_hkgpIndexedMeshDef
     Edge* entry = array->m_data + array->m_size;
     if (entry != nullptr)
     {
-        entry->unknown000 = e->unknown000;
-        entry->unknown008 = e->unknown008;
+        entry->m_triangle = e->m_triangle;
+        entry->m_index = e->m_index;
     }
     array->m_size++;
 }

@@ -3441,7 +3441,7 @@ struct InputEvent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QZoomIn_local_static_guard;
@@ -3462,7 +3462,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
     Object2* result3 = apEvent->QUserEvent();
-    if (result3->m0 != UserEvents_QZoomIn_ZoomInStr)
+    if (result3->pData != UserEvents_QZoomIn_ZoomInStr)
     {
         if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
         {
@@ -3471,7 +3471,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
             atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
         Object2* result6 = apEvent->QUserEvent();
-        if (result6->m0 != UserEvents_QZoomOut_ZoomOutStr)
+        if (result6->pData != UserEvents_QZoomOut_ZoomOutStr)
         {
             return false;
         }
@@ -3855,7 +3855,7 @@ struct InputEvent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 struct BSGameStreamUtility
@@ -3884,7 +3884,7 @@ bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* 
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
     Object2* result3 = apEvent->QUserEvent();
-    if (result3->m0 == UserEvents_QScreenshot_ScreenshotStr)
+    if (result3->pData == UserEvents_QScreenshot_ScreenshotStr)
     {
         BSGameStreamUtility* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
         unsigned char result5 = result4->doGetAllGameDataAvailable();

@@ -1493,13 +1493,13 @@ struct Stream
     uint8_t unk75;
     uint8_t unk76;
     uint8_t unk77;
-    uint64_t unk78;
-    uint16_t unk80;
+    uint64_t SorterShapeNode_pChain;
+    uint16_t SorterShapeNode_ChainHeight;
     uint16_t unk82;
     uint64_t unk88;
     uint64_t unk90;
     void* unk98;
-    uint8_t unkA0;
+    uint8_t SorterShapeNode_Removed;
 };
 
 void Scaleform_Render_CacheEffectChain_UpdateEffects(void* self, Stream* stream, uint32_t flags);
@@ -1523,15 +1523,15 @@ bool Scaleform_Render_TreeCacheMeshBase_GetPatternChain(Stream* stream, StreamRe
     result->begin = buffer;
 
     void* unk38 = stream->Effects;
-    stream->unkA0 = 0;
+    stream->SorterShapeNode_Removed = 0;
 
     if (unk38 == 0 && (stream->UpdateFlags & 0x7e0000) == 0)
     {
         void* unk98 = stream->unk98;
         if (unk98 != 0)
             *(uint8_t*)((uint8_t*)unk98 + 0x30) = 1;
-        stream->unk78 = 0;
-        stream->unk80 = 0;
+        stream->SorterShapeNode_pChain = 0;
+        stream->SorterShapeNode_ChainHeight = 0;
         return true;
     }
 

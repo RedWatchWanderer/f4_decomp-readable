@@ -672,14 +672,14 @@ struct VirtualTable
     void* unk18;
     void* unk20;
     int32_t unk28;
-    void* unk30;
+    void* rTypedOwner;
 };
 
 void BSTFunction_HUDActorValueMeterBase_CallFlashFunction(void* self)
 {
     VirtualTable* vtable = static_cast<VirtualTable*>(self);
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
+    func(static_cast<char*>(vtable->rTypedOwner) + vtable->unk28);
 }
 
 // @f4 0x140a0e4c0  game/interface/UIMessageData.h:56

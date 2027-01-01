@@ -5554,8 +5554,8 @@ struct Batch {
     __int64 m8; // +0x8
     __int64 m10; // +0x10
     __int64 m18; // +0x18
-    __int64 m20; // +0x20
-    int m28; // +0x28
+    __int64 MeshNode_pMeshItem; // +0x20
+    int Type; // +0x28
 };
 struct HAL {
     virtual void s0();
@@ -5769,8 +5769,8 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
         }
     }
     Batch* batch = (Batch*)v1008;
-    (&batch->m28)[0] = (int)((int)3);
-    if ((&batch->m20)[0] != (__int64)0) {
+    (&batch->Type)[0] = (int)((int)3);
+    if ((&batch->MeshNode_pMeshItem)[0] != (__int64)0) {
         v1077 = (__int64)(*(__int64*)((char*)(v1008) + 16));
         v1078 = (__int64)(*(__int64*)((char*)(v1008) + 24));
         *(__int64*)((char*)(v1077) + 8) = (__int64)(v1078);

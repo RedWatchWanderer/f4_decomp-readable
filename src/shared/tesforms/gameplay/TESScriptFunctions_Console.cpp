@@ -8980,7 +8980,7 @@ struct SCRIPT_PARAMETER;
 
 // The cinematic part of the active image-space settings; three of its values are set here.
 struct ImageSpaceCinematic {
-    float unk00;
+    float fHDRDataA;
     float unk04;
     float unk08;
     float unk0C;
@@ -9032,7 +9032,7 @@ bool Cmd_SetHDRParam_Execute(const SCRIPT_PARAMETER* apParameters, const char* a
     settings->unk14 = ftargetLUMmax;
     settings->unk08 = fbrightpassThresh;
     settings->unk0C = fbrightpassOffset;
-    settings->unk00 = feyeAdapt;
+    settings->fHDRDataA = feyeAdapt;
     settings->unk04 = fblurRadius;
     settings->unk18 = fsunlightScale;
     settings->unk1C = fskyScale;

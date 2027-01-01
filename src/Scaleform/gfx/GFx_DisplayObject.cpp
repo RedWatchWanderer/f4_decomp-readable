@@ -5306,7 +5306,7 @@ namespace ns_Scaleform_GFx_DisplayObjectBase_GlobalToLocal3D {
 struct Vec2 {
     float x;
     float y;
-    uint32_t unk08;
+    uint32_t z;
 };
 
 void Scaleform_GFx_DisplayObjectBase_GlobalToLocal(void* self, float* out);
@@ -5315,7 +5315,7 @@ Vec2* Scaleform_GFx_DisplayObjectBase_GlobalToLocal3D(void* self, Vec2* result)
 {
     float tmp[2];
     Scaleform_GFx_DisplayObjectBase_GlobalToLocal(self, tmp);
-    result->unk08 = 0;
+    result->z = 0;
     result->x = tmp[0];
     result->y = tmp[1];
     return result;

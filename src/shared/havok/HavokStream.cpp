@@ -711,7 +711,7 @@ struct Inner
     uint8_t pad000[0x60];
     int32_t iAuxTrueFilePos;    // +0x60
     uint8_t pad064[0x11c];
-    int32_t field180;   // +0x180
+    int32_t uiTrueFilePos;   // +0x180
 };
 
 // The writer holding the stream state.  src: reasoned name
@@ -730,7 +730,7 @@ int32_t HavokFileStreambufWriter_tell(Writer* self)
     {
         int32_t v = p->iAuxTrueFilePos;
         if (v == -1)
-            v = p->field180;
+            v = p->uiTrueFilePos;
         return v;
     }
     return 0;

@@ -6486,7 +6486,7 @@ struct UserDefined
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void* Scaleform_GFx_AS3_ClassTraits_Traits_ForEachChild_GC(void*, void*, void*);
@@ -6495,7 +6495,7 @@ void Scaleform_GFx_AS3_ClassTraits_UserDefined_ForEachChild_GC(UserDefined* apAr
 {
     Scaleform_GFx_AS3_ClassTraits_Traits_ForEachChild_GC(apArg1, prcc, op);
     Object2* sub = (Object2*)&apArg1->File;
-    if (sub->m0 != 0)
+    if (sub->pObject != 0)
     {
         ((void* (*)(void*, Object2*))op)(prcc, sub);
     }
@@ -6515,7 +6515,7 @@ struct UserDefined
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pObject; // +0x0
 };
 
 void Scaleform_GFx_AS3_InstanceTraits_Traits_ForEachChild_GC(void*, void*, void*);
@@ -6524,7 +6524,7 @@ void Scaleform_GFx_AS3_InstanceTraits_UserDefined_ForEachChild_GC(UserDefined* a
 {
     Scaleform_GFx_AS3_InstanceTraits_Traits_ForEachChild_GC(apArg1, prcc, op);
     Object2* sub = (Object2*)&apArg1->Script;
-    if (sub->m0 != 0)
+    if (sub->pObject != 0)
     {
         ((void (*)(void*, Object2*))op)(prcc, sub);
     }
@@ -19956,7 +19956,7 @@ struct Scaleform_Pickable_Scaleform_GFx_AS3_Instances_fl_Object
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pV; // +0x0
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_Object_vftable[];
@@ -19970,7 +19970,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_Interface_MakeInstance(void* apArg1, Scal
     {
         Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(result, t);
         apArg2->pV = result;
-        result->m0 = Scaleform_GFx_AS3_Instances_fl_Object_vftable;
+        result->pV = Scaleform_GFx_AS3_Instances_fl_Object_vftable;
         return apArg2;
     }
     apArg2->pV = 0;

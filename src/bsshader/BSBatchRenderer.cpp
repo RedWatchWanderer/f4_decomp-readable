@@ -1063,7 +1063,7 @@ struct BSShaderProperty
 struct Context
 {
     uint8_t pad000[0x148];
-    void*   field148;   // +0x148
+    void*   pRendererData;   // +0x148
     void*   field150;   // +0x150
     uint8_t pad158[8];
     uint32_t field160;  // +0x160
@@ -1120,7 +1120,7 @@ void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* apRenderpass, uint32_
 
     Context* ptrishape = apRenderpass->pGeometry;
     uint32_t count = ptrishape->field160;
-    void* data = ptrishape->field148;
+    void* data = ptrishape->pRendererData;
     void* extra = BSGeometry_GetVertexDesc(ptrishape);
     BSGraphics_Renderer_DrawInstancedTriShape(BSGraphics_gRenderer, data, 0, count, auiInstanceCount, extra, 0);
 

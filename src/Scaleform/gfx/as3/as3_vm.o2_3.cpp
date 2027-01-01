@@ -4121,7 +4121,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x20];
-    Object3* m20; // +0x20
+    Object3* UI; // +0x20
 };
 
 struct Object3
@@ -4180,7 +4180,7 @@ void ThunkInfo::EmptyFunc(Object* ti, Object2* vm)
         Scaleform_String_AppendString_char(&str, "()", -1);
     }
     Scaleform_String_AppendString_char(&str, " is not implemented\012", -1);
-    vm->m20->vf1(2, (((unsigned __int64)str) & 0xfffffffffffffffc) + 0xc);
+    vm->UI->vf1(2, (((unsigned __int64)str) & 0xfffffffffffffffc) + 0xc);
     Object4* sub = (Object4*)(((unsigned __int64)str) & 0xfffffffffffffffc);
     long result8 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
     if ((result8 - 1) == 0)
@@ -6955,7 +6955,7 @@ struct Node {
     uint8_t unk00[0x10];
     Node* parent;
     uint8_t unk18[0x8];
-    void* unk20;
+    void* pDefImpl;
 };
 
 struct MovieRoot {
@@ -6974,7 +6974,7 @@ bool MovieRoot::FindLibrarySymbolInAllABCs(void* dobj, void* pccinfo)
         uint8_t* end = base ? base - 8 : 0;
         if (node == (Node*)end)
             return false;
-        if (Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_FindLibarySymbol(dobj, pccinfo, node->unk20))
+        if (Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_FindLibarySymbol(dobj, pccinfo, node->pDefImpl))
             return true;
         node = node->parent;
     }
@@ -13032,7 +13032,7 @@ struct Key
     uint64_t unk08;
     uint64_t unk10;
     uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t HashFlags;
 };
 
 int64_t Scaleform_HashSetBase_findIndexCore_MovieImpl(Scaleform_Hash* container, Key** keySource, uint64_t mask);
@@ -13043,7 +13043,7 @@ bool Scaleform_Hash_Get_MovieImpl(Scaleform_Hash* container, Key** keySource, ui
     if (elements != 0)
     {
         Key* key = *keySource;
-        uint64_t mask = (uint64_t)key->unk1c & elements->value;
+        uint64_t mask = (uint64_t)key->HashFlags & elements->value;
         int64_t index = Scaleform_HashSetBase_findIndexCore_MovieImpl(container, keySource, mask);
         if (index >= 0)
         {
@@ -15789,14 +15789,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    void* x2; // +0x8
 };
 
 
 Object* Scaleform_GFx_DisplayObjectBase_GetBounds(void* apArg1, Object* apArg2)
 {
     apArg2->m0 = 0;
-    apArg2->m8 = 0;
+    apArg2->x2 = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_GetBounds

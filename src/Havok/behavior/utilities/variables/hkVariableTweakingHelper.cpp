@@ -1951,7 +1951,7 @@ struct RealVariableInfo
 struct Object3
 {
     void* m0;
-    int m8;
+    int m_value;
     unsigned char m10;
 };
 
@@ -1969,7 +1969,7 @@ void hkArray_pushBack_RealVariableInfo(hkArray_hkVariableTweakingHelper_RealVari
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 16);
         hkStringPtr_ctor_2(sub, e);
-        sub->m8 = e->m_value;
+        sub->m_value = e->m_value;
         sub->m10 = e->m_tweakOn_m_bool;
     }
     ++apArg1->m_size;

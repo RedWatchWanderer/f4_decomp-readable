@@ -507,7 +507,7 @@ struct ThumbstickEvent
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 struct VatsMenuObj
@@ -542,7 +542,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
     Object2* result3 = apEvent->QUserEvent();
-    if (result3->m0 == UserEvents_QChangePart_ChangePartStr)
+    if (result3->pData == UserEvents_QChangePart_ChangePartStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apEvent->fXValue, apEvent->fYValue);
         apEvent->eHandled = InputEvent::HR_HANDLED_STOP;
@@ -555,7 +555,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
     Object2* result7 = apEvent->QUserEvent();
-    if (result7->m0 == UserEvents_QLook_LookStr)
+    if (result7->pData == UserEvents_QLook_LookStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apEvent->fXValue, apEvent->fYValue);
         apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);

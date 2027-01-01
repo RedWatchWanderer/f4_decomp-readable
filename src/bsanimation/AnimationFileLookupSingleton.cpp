@@ -124,14 +124,14 @@ struct AnimationFileLookupSingletonHelper {
     EightBytes unk10;
     EightBytes unk18;
     uint32_t unk20;
-    EightBytes unk24;
+    EightBytes mProjectFiles_uiSize;
     uint32_t mProjectFiles_uiLastFree;
     void* mProjectFiles_pTerminator;
     EightBytes unk38;
     EightBytes mProjectFiles_pTable;
     EightBytes unk48;
     uint32_t unk50;
-    EightBytes unk54;
+    EightBytes mSubgraphFiles_uiSize;
     uint32_t mSubgraphFiles_uiLastFree;
     void* mSubgraphFiles_pTerminator;
     EightBytes unk68;
@@ -169,11 +169,11 @@ AnimationFileLookupSingletonHelper* AnimationFileLookupSingletonHelper_ctor(Anim
 
     self->setupSinkVtable = &AnimationFileLookupSingletonHelper_vftable_AnimationDataSetupEvent;
     (&self->cleanupSinkVtable)[0] = &AnimationFileLookupSingletonHelper_vftable_AnimationDataCleanupEvent;
-    zeroEight(&self->unk24);
+    zeroEight(&self->mProjectFiles_uiSize);
     self->mProjectFiles_uiLastFree = 0;
     zeroEight(&self->mProjectFiles_pTable);
     (&self->mProjectFiles_pTerminator)[0] = &BSTScatterTableKernel_deadbeef_BSFixedString_BSTArray;
-    zeroEight(&self->unk54);
+    zeroEight(&self->mSubgraphFiles_uiSize);
     self->mSubgraphFiles_uiLastFree = 0;
     zeroEight(&self->mSubgraphFiles_pTable);
     (&self->mSubgraphFiles_pTerminator)[0] = &BSTScatterTableKernel_deadbeef_SubgraphIdentifier_BSTArray;

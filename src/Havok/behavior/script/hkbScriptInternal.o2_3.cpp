@@ -176,14 +176,14 @@ struct lua_State;
 struct lua_State
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_global; // +0x10
 };
 
 void hkbInternal_hks_MemoryManager_release(void*);
 
 void hkbInternal_hks_freeMemoryNoHeader(lua_State* s)
 {
-    hkbInternal_hks_MemoryManager_release(s->m10);
+    hkbInternal_hks_MemoryManager_release(s->m_global);
 }
 }   // namespace ns_hkbInternal_hks_freeMemoryNoHeader
 
@@ -194,14 +194,14 @@ struct lua_State;
 struct lua_State
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_global; // +0x10
 };
 
 void hkbInternal_hks_MemoryManager_release(void*);
 
 void hkbInternal_hks_freeNoSweeper(lua_State* s)
 {
-    hkbInternal_hks_MemoryManager_release(s->m10);
+    hkbInternal_hks_MemoryManager_release(s->m_global);
 }
 }   // namespace ns_hkbInternal_hks_freeNoSweeper
 
@@ -1978,9 +1978,9 @@ struct Node
     uint8_t unk00[0x1960];
     Node* unk1960;
     uint8_t unk1968[0x18];
-    Node* unk1980;
+    Node* m_firstNode;
     uint8_t unk1988[8];
-    void* unk1990;
+    void* m_bufferCurrentPlace;
 };
 
 struct hkbInternal_hks_HksDynamicVector_iterator
@@ -1995,9 +1995,9 @@ hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getS
 {
     result->m_container = node;
 
-    if (node->unk1990 != 0)
+    if (node->m_bufferCurrentPlace != 0)
     {
-        Node* parent = node->unk1980;
+        Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
         result->m_iterPos = parent->unk1960;
         result->m_index = 0;
@@ -2106,9 +2106,9 @@ struct Node
     uint8_t unk00[0x1c0];
     void* unk1c0;
     uint8_t unk1c8[0x18];
-    Node* unk1e0;
+    Node* m_firstNode;
     uint8_t unk1e8[8];
-    void* unk1f0;
+    void* m_bufferCurrentPlace;
 };
 
 struct hkbInternal_hks_HksDynamicVector_iterator
@@ -2121,10 +2121,10 @@ struct hkbInternal_hks_HksDynamicVector_iterator
 
 hkbInternal_hks_HksDynamicVector_iterator* hkbInternal_hks_HksDynamicVector_getStartIterator_ExpDescription_4(Node* node, hkbInternal_hks_HksDynamicVector_iterator* result)
 {
-    if (node->unk1f0 != 0)
+    if (node->m_bufferCurrentPlace != 0)
     {
         result->m_container = node;
-        Node* parent = node->unk1e0;
+        Node* parent = node->m_firstNode;
         result->m_iterNode = parent;
         result->m_iterPos = parent->unk1c0;
         result->m_index = 0;
@@ -2276,9 +2276,9 @@ struct hkbInternal_hks_HksDynamicVector;
 struct Result
 {
     hkbInternal_hks_HksDynamicVector* source;
-    hkbInternal_hks_HksDynamicVector_Node* unknown008;
-    void* unknown010;
-    uint32_t unknown018;
+    hkbInternal_hks_HksDynamicVector_Node* m_iterNode;
+    void* m_iterPos;
+    uint32_t m_index;
 };
 
 struct hkbInternal_hks_HksDynamicVector
@@ -2296,15 +2296,15 @@ Result hkbInternal_hks_HksDynamicVector::hkbInternal_hks_HksDynamicVector_getSta
     result.source = this;
     if (m_bufferCurrentPlace != 0)
     {
-        result.unknown008 = m_firstNode;
-        result.unknown010 = result.unknown008->m_buffer;
-        result.unknown018 = 0;
+        result.m_iterNode = m_firstNode;
+        result.m_iterPos = result.m_iterNode->m_buffer;
+        result.m_index = 0;
     }
     else
     {
-        result.unknown008 = 0;
-        result.unknown010 = 0;
-        result.unknown018 = 0;
+        result.m_iterNode = 0;
+        result.m_iterPos = 0;
+        result.m_index = 0;
     }
     return result;
 }

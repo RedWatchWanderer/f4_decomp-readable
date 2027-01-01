@@ -26189,7 +26189,7 @@ namespace ns_Actor_GetStartingAngle {
 // say - the first is cleared as eight bytes, the second is stored as four.
 struct ValueCell
 {
-    void* field_00;      // +0x00: left empty
+    void* x;      // +0x00: left empty
     uint32_t z;   // +0x08: the actor's dword
 };
 
@@ -26206,7 +26206,7 @@ struct Actor
 // caller asked to be filled, so it is what comes back.
 ValueCell* Actor::GetStartingAngle(ValueCell* value)
 {
-    memset(&value->field_00, 0, sizeof(value->field_00));
+    memset(&value->x, 0, sizeof(value->x));
     value->z = EditorLocRot_z;
     return value;
 }

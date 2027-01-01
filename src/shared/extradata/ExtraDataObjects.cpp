@@ -10817,7 +10817,7 @@ struct ExtraAttachedArrows3D
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
 };
 
 struct BGSSaveFormBuffer
@@ -10853,7 +10853,7 @@ void ExtraAttachedArrows3D::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
         do
         {
             Object2* sub = (Object2*)&m18;
-            ExtraAttachedArrows3D_DataItem_SaveGame((uint8_t*)sub->m0 + cur, apSaveGameBuffer);
+            ExtraAttachedArrows3D_DataItem_SaveGame((uint8_t*)sub->pBuffer + cur, apSaveGameBuffer);
             cur = cur + 0x18;
             cur2 = cur2 - 1;
         } while ((cur2) != 0);

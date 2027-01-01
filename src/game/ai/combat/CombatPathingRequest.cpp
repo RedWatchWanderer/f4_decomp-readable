@@ -4077,13 +4077,13 @@ struct Object
     uint8_t pad178[0x50];
     int eState; // +0x1c8
     uint8_t pad1cc[0x4];
-    void* m1d0; // +0x1d0
+    void* pSearch; // +0x1d0
     void* m1d8; // +0x1d8
-    unsigned short m1e0; // +0x1e0
+    unsigned short Goal_usTriangle; // +0x1e0
     uint8_t pad1e2[0x6];
     float m1e8; // +0x1e8
-    float m1ec; // +0x1ec
-    float m1f0; // +0x1f0
+    float Goal_Location_y; // +0x1ec
+    float Goal_Location_z; // +0x1f0
     uint8_t pad1f4[0x4];
     unsigned char m1f8; // +0x1f8
 };
@@ -4096,7 +4096,7 @@ struct Object2
     unsigned char m14; // +0x14
     uint8_t pad15[0x3];
     int m18; // +0x18
-    unsigned char m1c; // +0x1c
+    unsigned char bTunneled; // +0x1c
 };
 
 struct CombatPathingRequest
@@ -4132,14 +4132,14 @@ void* CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Object2*, void
 void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel(Object* apArg1)
 {
     CombatNavmeshSearch_ctor(apArg1);
-    apArg1->m1d0 = 0;
+    apArg1->pSearch = 0;
     Object2* sub = (Object2*)&apArg1->m1f8;
     sub->m0 = 0;
     sub->m8 = 0;
     sub->m10 = 0x10000;
     sub->m14 = 0;
     sub->m18 = 0;
-    sub->m1c = 0;
+    sub->bTunneled = 0;
     CombatPathingRequest* value3 = apArg1->spRequest;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyMultiGoal;
     unsigned char result2 = value3->SetupSearch(apArg1);
@@ -4147,7 +4147,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     {
         apArg1->eState = 2;
     }
-    (&apArg1->m1d0)[0] = apArg1;
+    (&apArg1->pSearch)[0] = apArg1;
     if ((((uint8_t)(apArg1->spRequest->Flags >> 1) & 1)) == 0)
     {
         float value6 = apArg1->spRequest->Start_Location_Location_x;
@@ -4155,15 +4155,15 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
         value7 = apArg1->spRequest->Start_Location_Location_y;
         float value8 = apArg1->spRequest->Start_Location_Location_z;
         (&apArg1->m1d8)[0] = 0;
-        apArg1->m1e0 = 0xffff;
+        apArg1->Goal_usTriangle = 0xffff;
         apArg1->m1e8 = value6;
-        apArg1->m1ec = value7;
-        apArg1->m1f0 = value8;
+        apArg1->Goal_Location_y = value7;
+        apArg1->Goal_Location_z = value8;
     }
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apArg1);
     auto t1 = sub->m0->spRequest;
     float result4 = CombatTunnelPathController_CalculateTunnelCost(t1);
-    sub->m1c = 0;
+    sub->bTunneled = 0;
     (*(float*)&sub->m18) = result4;
     return apArg1;
 }
@@ -4734,9 +4734,9 @@ struct CombatPathingRequestMultiGoal
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 void CombatPathingRequest_dtor(CombatPathingRequestMultiGoal*);
@@ -4755,14 +4755,14 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
     BSTArrayBase_dtor(&apArg1->GoalLocationArray_iSize);
     BSTArrayHeapAllocator_dtor(&apArg1->GoalLocationArray_pBuffer);
     Object2* sub = (Object2*)&apArg1->m168;
-    void* value12 = sub->m0;
-    if (sub->m0 != 0)
+    void* value12 = sub->pBuffer;
+    if (sub->pBuffer != 0)
     {
-        void* value10 = sub->m0;
-        if (sub->m10 != 0)
+        void* value10 = sub->pBuffer;
+        if (sub->iSize != 0)
         {
-            int value5 = sub->m10;
-            void* value6 = sub->m0;
+            int value5 = sub->iSize;
+            void* value6 = sub->pBuffer;
             void* cur = value6;
             unsigned __int64 cur2 = (unsigned int)value5;
             do
@@ -4774,10 +4774,10 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
             value10 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value12 = value10;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     CombatPathingRequest_dtor(apArg1);
 }

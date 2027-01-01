@@ -304,7 +304,7 @@ struct Node
     uint8_t unk48[0x18];
     Node* unk60;
     uint8_t unk68[0x20];
-    void* unk88;
+    void* FenceAlloc_FirstEmptySlot;
 };
 
 struct Fence
@@ -404,14 +404,14 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
                 Node* nodeAfter = (&endFence->unk00)[0];
                 nodeAfter->unk00 = oldHead;
                 manager->unk60 = nodeAfter;
-                endFence->unk00 = (Node*)(&manager->unk88)[0];
-                manager->unk88 = endFence;
+                endFence->unk00 = (Node*)(&manager->FenceAlloc_FirstEmptySlot)[0];
+                manager->FenceAlloc_FirstEmptySlot = endFence;
             }
             else
             {
                 Node* node = endFence->unk00;
-                endFence->unk00 = (Node*)node->unk88;
-                node->unk88 = endFence;
+                endFence->unk00 = (Node*)node->FenceAlloc_FirstEmptySlot;
+                node->FenceAlloc_FirstEmptySlot = endFence;
             }
         }
     }

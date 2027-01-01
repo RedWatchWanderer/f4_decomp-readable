@@ -3638,7 +3638,7 @@ struct ScatterTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct BSAudioManager
@@ -3692,7 +3692,7 @@ void BSAudioManager::HandleUnRegisterMovingSound(uint32_t auiID)
 
     NiRefObject** outputSlot = &spobjTest;
 
-    if (BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(table, table->unk20, crc, auiID, (NiRefObject **)(&outputSlot)))
+    if (BSTScatterTableKernel_ConditionalRemoveAt_NiPointer_NiAVObject_AlwaysMatchExtractValueFunctor(table, table->pTable, crc, auiID, (NiRefObject **)(&outputSlot)))
     {
         holder.m_pObject = spobjTest;
         if (spobjTest != 0)

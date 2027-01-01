@@ -6938,9 +6938,9 @@ struct IOTask
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 
@@ -6964,14 +6964,14 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
         }
     }
     Object3* sub = (Object3*)&apArg1->mb8;
-    void* value8 = sub->m0;
-    if (sub->m0 != 0)
+    void* value8 = sub->pBuffer;
+    if (sub->pBuffer != 0)
     {
-        void* value7 = sub->m0;
-        if (sub->m10 != 0)
+        void* value7 = sub->pBuffer;
+        if (sub->iSize != 0)
         {
-            void* value3 = sub->m0;
-            int value4 = sub->m10;
+            void* value3 = sub->pBuffer;
+            int value4 = sub->iSize;
             void* cur = value3;
             unsigned __int64 cur2 = (unsigned int)value4;
             do
@@ -6983,10 +6983,10 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
             value7 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value8 = value7;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     BSTArray_Clear_BSTextureDB_1(&apArg1->m88, 1);
     BSTArrayBase_dtor(&apArg1->ma8);
@@ -9048,7 +9048,7 @@ struct UnkTable
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* unk20;
+    void* pTable;
 };
 
 struct UnkOwner
@@ -9066,7 +9066,7 @@ void BSTSetBase_RemoveElement_Inventory3DManager(UnkOwner* owner, uint64_t* arEl
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *arElem, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(table, table->unk20, hash, arElem, &result);
+    BSTScatterTableKernel_ConditionalRemoveAt_Inventory3DManager(table, table->pTable, hash, arElem, &result);
 }
 }   // namespace ns_BSTSetBase_RemoveElement_Inventory3DManager
 

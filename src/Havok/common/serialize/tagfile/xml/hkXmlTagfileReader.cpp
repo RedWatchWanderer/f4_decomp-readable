@@ -222,8 +222,8 @@ struct Reader
 
 struct Object2
 {
-    void* m0; // +0x0
-    int m8; // +0x8
+    void* m_data; // +0x0
+    int m_size; // +0x8
     int mc; // +0xc
 };
 
@@ -238,13 +238,13 @@ void* Reader_pushBlock(Reader* apArg1)
     void* result = hkXmlStreamParser_getBlockName(apArg1, tmp);
     void* result2 = Reader_getString(apArg1, result);
     Object2* sub = (Object2*)&apArg1->m100;
-    if (sub->m8 == (sub->mc & 0x3fffffff))
+    if (sub->m_size == (sub->mc & 0x3fffffff))
     {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, sub, 8);
     }
-    void* value5 = sub->m0;
-    ((void**)sub->m0)[(__int64)sub->m8] = result2;
-    ++sub->m8;
+    void* value5 = sub->m_data;
+    ((void**)sub->m_data)[(__int64)sub->m_size] = result2;
+    ++sub->m_size;
     return value5;
 }
 }   // namespace ns_Reader_pushBlock

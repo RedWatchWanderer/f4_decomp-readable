@@ -43,7 +43,7 @@ struct IMEManager
 struct Object2
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int Type; // +0x8
     uint8_t padc[0x4];
     void* m10; // +0x10
 };
@@ -59,19 +59,19 @@ void* Scaleform_GFx_AS3_IMEManager_ctor(IMEManager* apArg1)
     Object2* sub;
     sub = (Object2*)&apArg1->mb8;
     sub->m0 = 0;
-    (&sub->m8)[0] = 0;
+    (&sub->Type)[0] = 0;
     (&apArg1->pCustomFunc)[0] = 0;
     apArg1->UnsupportedIMEWindowsFlag = 3;
     apArg1->pTextField = 0;
     apArg1->pMovie = 0;
     apArg1->CandidateListState = 0;
-    if (0 != (((uint8_t)(sub->m8 >> 6) & 1)))
+    if (0 != (((uint8_t)(sub->Type >> 6) & 1)))
     {
         auto t1 = sub->m10;
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(sub->m0, sub, t1);
         sub->m0 = 0;
     }
-    sub->m8 = 1;
+    sub->Type = 1;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_IMEManager_ctor

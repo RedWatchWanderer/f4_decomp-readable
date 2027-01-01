@@ -13364,7 +13364,7 @@ namespace ns_BSTHashMapBase_CopyTo_float {
 struct Entry {
     uint32_t field00;
     uint32_t field04;
-    void*    field08;
+    void*    pNext;
 };
 
 // The array that the loop clears: size at +4, two range fields after it and
@@ -13396,9 +13396,9 @@ void BSTHashMapBase_CopyTo_float(Container* self, Container* arRhs)
         uint32_t count = arRhs->inner.uiSize;
         while (count != 0) {
             --count;
-            if (entry->field08 != 0) {
+            if (entry->pNext != 0) {
                 BSTScatterTableKernel_NoOpFunctor_uint_float(entry, &entry->field04);
-                entry->field08 = 0;
+                entry->pNext = 0;
             }
             ++entry;
         }
@@ -13433,7 +13433,7 @@ struct BSTHashMapBase
 struct Object2
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* pNext;
 };
 
 struct Object3
@@ -13464,10 +13464,10 @@ void BSTHashMapBase_CopyTo_BGSCharacterMorph(Object3* arRhs, BSTHashMapBase* apA
                 do
                 {
                     --i;
-                    if (cur->m28 != 0)
+                    if (cur->pNext != 0)
                     {
                         BSTScatterTableKernel_NoOpFunctor_Transform(cur, (uint8_t*)cur + 4);
-                        cur->m28 = 0;
+                        cur->pNext = 0;
                     }
                     cur = (Object2*)((uint8_t*)cur + 0x30);
                 } while (i != 0);

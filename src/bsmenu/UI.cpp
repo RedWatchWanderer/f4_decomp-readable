@@ -181,7 +181,7 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 extern unsigned char UI_vftable[];
@@ -209,9 +209,9 @@ UI::~UI()
     if (sub->m0 != 0)
     {
         void* value9 = sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
-            int value4 = sub->m10;
+            int value4 = sub->iSize;
             void* value5 = sub->m0;
             void* cur = value5;
             unsigned __int64 cur2 = (unsigned int)value4;
@@ -224,10 +224,10 @@ UI::~UI()
             value9 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value11 = value9;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     BSTEventSource_TutorialEvent_dtor(&this->m120);
     BSTEventSource_MenuModeCounterChangedEvent_dtor(&this->mc8);

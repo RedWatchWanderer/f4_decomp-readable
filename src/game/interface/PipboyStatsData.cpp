@@ -185,7 +185,7 @@ struct Object2
 {
     ActiveEffect* m0;
     void* m8;
-    void* m10;
+    void* pNext;
 };
 
 struct ActiveEffect
@@ -212,10 +212,10 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
             do
             {
                 count--;
-                if (entry->m10 != nullptr)
+                if (entry->pNext != nullptr)
                 {
                     BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject(entry, &entry->m8);
-                    entry->m10 = nullptr;
+                    entry->pNext = nullptr;
                 }
                 entry = (Object2*)((uint8_t*)entry + 0x18);
             } while (count != 0);
@@ -236,11 +236,11 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
             do
             {
                 count--;
-                if (entry->m10 != nullptr)
+                if (entry->pNext != nullptr)
                 {
                     BSTScatterTableKernel_NoOpFunctor_ActiveEffect(entry, &entry->m8);
                     ActiveEffect* sp = entry->m0;
-                    entry->m10 = nullptr;
+                    entry->pNext = nullptr;
                     if (sp != nullptr)
                     {
                         if (_InterlockedDecrement((long*)&sp->uiRefCount) == 0)

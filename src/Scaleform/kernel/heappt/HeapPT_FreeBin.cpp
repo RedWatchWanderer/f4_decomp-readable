@@ -1140,7 +1140,7 @@ extern "C"
 struct BinTNode
 {
     void* unk00;
-    void* unk08;
+    void* pNext;
 };
 
 struct PullBinResult
@@ -1155,7 +1155,7 @@ PullBinResult Scaleform_HeapPT_TreeBin_PullBest(void* self, unsigned __int64 siz
     result.m_node = found;
     if (found != 0)
     {
-        BinTNode* node = (BinTNode*)found->unk08;
+        BinTNode* node = (BinTNode*)found->pNext;
         Scaleform_HeapPT_TreeBin_PullNode(self, node);
         result.m_node = node;
     }

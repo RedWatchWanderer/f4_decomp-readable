@@ -154,7 +154,7 @@ namespace ns_hkArray_pushBack_hkaPoseMatchingUtility {
 struct CandidatePoseInfo
 {
     __m128 unk00;
-    __m128 unk10;
+    __m128 m_binding;
 };
 
 struct hkArray_hkaPoseMatchingUtility_CandidatePoseInfo
@@ -176,7 +176,7 @@ void hkArray_pushBack_hkaPoseMatchingUtility(hkArray_hkaPoseMatchingUtility_Cand
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
-        slot->unk10 = e->unk10;
+        slot->m_binding = e->m_binding;
     }
 
     ++array->m_size;
