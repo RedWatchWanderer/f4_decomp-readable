@@ -3444,6 +3444,10 @@ struct CombatBehaviorThread {
 
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegateBase* request, CombatBehaviorThread* context, char* item);
@@ -3453,7 +3457,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegateBase* requ
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorContextGrenade(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegateBase delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorContextGrenade;
@@ -4016,6 +4020,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorContextGrenade {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -4046,7 +4054,7 @@ extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorContextGrenade(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -4728,6 +4736,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name
 struct Worker {
@@ -4740,7 +4752,7 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextGrenade_Abort()
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2 && pthread->IsPending() && (!pthread->pParentThread || pthread->pParentThread->eStatus != 2)) {
         pthread->eStatus = 0;
         pthread->Flags &= ~8u;

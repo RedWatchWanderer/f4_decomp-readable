@@ -859,6 +859,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorChargePast {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -889,7 +893,7 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorChargePast(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -903,6 +907,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorContextChargingMovement_
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -933,7 +941,7 @@ extern uint32_t CombatEventT_CombatActorHitEvent_uiEventID;  // the event's id
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorContextChargingMovement_CombatActorHitEvent(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject10* object = static_cast<EventObject10*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -962,12 +970,16 @@ struct WorkRange {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern uint32_t CombatEventT_CombatMeleeAttackEvent_uiEventID;
 extern WorkRange* CombatPtr_ctor_CombatBehaviorThread(WorkRange* range, CombatBehaviorThread* context, uintptr_t index);
 extern void CombatEventSource_Unregister(WorkQueue* queue, uint32_t category, const WorkRange* range);
 
 void CombatBehaviorEventSink_dtor_CombatMeleeAttackEvent(uintptr_t handle) {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     const uintptr_t index = handle ? handle - 0x11 : 0;
     WorkQueue* queue = pthread->pController->pCombatController;
     WorkRange range;
@@ -982,6 +994,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorFlipDynamicObject {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -1012,7 +1028,7 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorFlipDynamicObject(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -1026,6 +1042,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorSideswipe {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -1056,7 +1076,7 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorSideswipe(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -1070,6 +1090,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorSprintAway {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -1100,7 +1124,7 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorSprintAway(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -1114,6 +1138,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWithdraw {
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -1144,7 +1172,7 @@ extern uint32_t CombatEventT_CombatNonSupportContactEvent_uiEventID;  // the eve
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorWithdraw(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -8353,10 +8381,14 @@ public:
 
 // Current behavior thread; no published name for this TLS variable.
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: PC_PDB_2019 0x140868670
 template <> void CombatBehaviorContext<CombatBehaviorContextCloseMovement>::Abort() {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->state() == CombatBehaviorThread::Aborted && pthread->flags().abortDuringUpdate() && (!pthread->parent() || pthread->parent()->state() != CombatBehaviorThread::Aborted)) {
             pthread->state() = CombatBehaviorThread::Normal;
             pthread->flags().clearAbort();

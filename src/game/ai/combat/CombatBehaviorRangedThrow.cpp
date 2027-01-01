@@ -1629,6 +1629,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name
 struct Worker {
@@ -1641,7 +1645,7 @@ struct Worker {
 // Drops the thread's pending mode unless its parent is in the same mode, then carries on.
 void Worker::CombatBehaviorContext_CombatBehaviorContextThrow_Abort()
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2 && pthread->IsPending() && (!pthread->pParentThread || pthread->pParentThread->eStatus != 2)) {
         pthread->eStatus = 0;
         pthread->Flags &= ~8u;

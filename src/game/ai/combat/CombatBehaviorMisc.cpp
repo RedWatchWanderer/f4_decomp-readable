@@ -1653,6 +1653,10 @@ namespace ns_CombatBehaviorFollowPath_Update {
 // The per-thread combat context.  src: reasoned name
 struct CombatContext;
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -1686,11 +1690,11 @@ void CombatBehaviorFollowPath::CombatBehaviorFollowPath_Update()
 {
     spPath->Update();
     if (spPath->IsDone()) {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         CombatBehaviorThread_Ascend(context);
     } else if (!spPath->IsRunning()) {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
 }
 }   // namespace ns_CombatBehaviorFollowPath_Update
@@ -1910,6 +1914,10 @@ namespace ns_CombatBehaviorFindValidLocation_Update {
 // The per-thread combat context.  src: reasoned name
 struct CombatContext;
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool flag);
 void CombatBehaviorThread_Ascend(CombatContext* context);
@@ -1944,11 +1952,11 @@ void CombatBehaviorFindValidLocation::CombatBehaviorFindValidLocation_Update()
 {
     spPath->Update();
     if (spPath->IsDone()) {
-        CombatContext* context = CombatBehaviorController_pCurrentThread;
+        CombatContext* context = CombatBehaviorAccessors::GetThread();
         CombatBehaviorThread_SetFailed(context, true);
         CombatBehaviorThread_Ascend(context);
     } else if (!spPath->IsRunning()) {
-        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorAccessors::GetThread());
     }
 }
 }   // namespace ns_CombatBehaviorFindValidLocation_Update
@@ -7048,6 +7056,10 @@ struct CombatDelegate_void_CombatUnreachableTargetAddedEvent {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatUnreachableTargetAddedEvent* request, CombatBehaviorThread* context, char* item);
@@ -7057,7 +7069,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatUnreachableTargetAddedEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForEvent;
@@ -7096,6 +7108,10 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // the running combat behavior thread
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CombatPtr
 {
@@ -7148,7 +7164,7 @@ class CombatBehaviorCheckUnreachableTarget : public CombatBehavior, public Comba
 template <class Behavior, class Event>
 CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate<Event> delegate;
     delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread(pthread, static_cast<Behavior*>(this));
     delegate.pFunction = &EvalBehaviorFunction;
@@ -7179,6 +7195,10 @@ struct CombatDelegate_void_CombatUnreachableTargetAddedEvent {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 
 void CombatPtr_ctor_CombatBehaviorThread(CombatDelegate_void_CombatUnreachableTargetAddedEvent* request, CombatBehaviorThread* context, char* item);
@@ -7188,7 +7208,7 @@ void CombatEventSource_Register(Target* target, int id, CombatDelegate_void_Comb
 // Builds a request for an item and its context and hands it to the context's target.
 char* CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent(char* object)
 {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     CombatDelegate_void_CombatUnreachableTargetAddedEvent delegate;
     CombatPtr_ctor_CombatBehaviorThread(&delegate, pthread, object ? object - 1 : 0);
     delegate.pFunction = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorCheckUnreachableTarget;
@@ -9773,6 +9793,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorWaitForEvent_CombatUnrea
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -9803,7 +9827,7 @@ extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;  // th
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -9817,6 +9841,10 @@ namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorCheckUnreachableTarget_C
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -9847,7 +9875,7 @@ extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;  // th
 // and sends the event to that state's event handler.
 void CombatBehaviorEventSink_dtor_CombatBehaviorCheckUnreachableTarget_CombatUnreachableTargetAddedEvent(EventObjectBack* part)
 {
-    ThreadState* pthread = CombatBehaviorController_pCurrentThread;
+    ThreadState* pthread = CombatBehaviorAccessors::GetThread();
     EventObject1* object = static_cast<EventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(pthread)->owner->handler;
     EventObjectHandle handle;
@@ -9891,6 +9919,10 @@ struct TrackedEvent
 };
 
 extern __declspec(thread) ThreadContext* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static ThreadContext* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 
 EventValue* CombatPtr_ctor_CombatBehaviorThread(EventValue* result, ThreadContext* context, const void* value);
@@ -9899,7 +9931,7 @@ void CombatEventSource_Unregister(EventTable* table, uint32_t eventID, const Eve
 void CombatBehaviorWaitForEvent_CombatUnreachableTargetAddedEvent_dtor(TrackedEvent* event)
 {
     const uint8_t* tag = &event->eventTag;
-    ThreadContext* thread = CombatBehaviorController_pCurrentThread;
+    ThreadContext* thread = CombatBehaviorAccessors::GetThread();
     const void* value = tag ? tag - offsetof(TrackedEvent, eventTag) : 0;
 
     EventTable* table = thread->GetGroup()->GetTable();
@@ -9914,6 +9946,10 @@ namespace ns_CombatBehaviorWaitForEventBase_dtor_CombatUnreachableTargetAddedEve
 struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+struct CombatBehaviorAccessors
+{
+    static ThreadState* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 // src: reasoned name. The part of the state object holding the owner.
 struct ThreadStateView158 {
@@ -9950,7 +9986,7 @@ extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;  // th
 void CombatBehaviorWaitForEventBase_dtor_CombatUnreachableTargetAddedEvent(HeldEventObject1* whole)
 {
     EventObjectHeldPart* part = whole->Part();
-    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    ThreadState* state = CombatBehaviorAccessors::GetThread();
     HeldEventObject1* object = static_cast<HeldEventObject1*>(part);
     EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
     EventObjectHandle handle;
@@ -14235,6 +14271,10 @@ struct CombatBehaviorThread : OffsetHeap
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 extern unsigned int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -14274,7 +14314,7 @@ public:
 
 inline UnreachableTargetAddedSink::~UnreachableTargetAddedSink()
 {
-	CombatBehaviorThread* heap = CombatBehaviorController_pCurrentThread;
+	CombatBehaviorThread* heap = CombatBehaviorAccessors::GetThread();
 	CombatWaitHolder* source = static_cast<CombatWaitHolder*>(this);
 	CombatEventSource* queue = heap->pController->pCombatController;
 	CombatPtr ptr;

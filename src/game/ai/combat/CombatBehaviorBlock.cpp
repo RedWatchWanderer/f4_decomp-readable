@@ -2799,6 +2799,10 @@ struct CombatBehaviorThread {
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+struct CombatBehaviorAccessors
+{
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
+};
 
 class CombatBehaviorContextMelee;
 
@@ -2810,7 +2814,7 @@ public:
 
 // src: PC_PDB_2019 0x1410f5dc0
 void CombatBehaviorContext_CombatBehaviorContextMelee_Abort(CombatBehaviorContext<CombatBehaviorContextMelee>* context) {
-    CombatBehaviorThread* pthread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2 && pthread->IsAborting()) {
         CombatBehaviorThread* parent = pthread->pParentThread;
         if (!parent || parent->eStatus != 2) {
